@@ -1,4 +1,4 @@
-import { BLACKJACK_MAX_START, blackjackTarget, CHOCOLATE_BAR_MAX_STACK, CHOCOLATE_BAR_MIN_SIDE, CHOCOLATE_DIVISION_PORTRAITS, chocolateDivisionResult, DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, mazePaths, MULTIPLICATION_PICTURE_LIMIT, multiplicationImageMinObjects, pictureMathTypes, productPyramidBaseMax, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
+import { BLACKJACK_MAX_START, blackjackTarget, CHOCOLATE_BAR_MAX_STACK, CHOCOLATE_BAR_MIN_SIDE, CHOCOLATE_DIVISION_PORTRAITS, CHOCOLATE_PORTION_MAX, chocolateDivisionResult, DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, mazePaths, MULTIPLICATION_PICTURE_LIMIT, multiplicationImageMinObjects, pictureMathTypes, productPyramidBaseMax, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureResult, divisionPictureStyle, ILLUSTRATED_DIVISION } from './illustrated-division'
 import type { MathItem } from './types'
@@ -23,30 +23,41 @@ export function pictureMathEditor(item: MathItem) {
   switch (picture.kind) {
     case 'chocolate-division':
       return model([
-        field('Carrés voulus', picture.squares, 1, DIVISION_PICTURE_MAX_TOTAL),
+        field('Carrés à la fois', picture.squares, 1, CHOCOLATE_PORTION_MAX),
         field('Lignes par plaque', picture.rows, CHOCOLATE_BAR_MIN_SIDE, MULTIPLICATION_PICTURE_LIMIT),
         field('Colonnes par plaque', picture.columns, CHOCOLATE_BAR_MIN_SIDE, MULTIPLICATION_PICTURE_LIMIT),
         field('Nombre de plaques', picture.groups, 1, CHOCOLATE_BAR_MAX_STACK),
         field('Illustration', picture.portrait, 1, CHOCOLATE_DIVISION_PORTRAITS),
       ], ([squares, rows, columns, groups, portrait]) => {
-        const perBar = rows! * columns!
-        if (squares! > groups! * perBar) return 'Les plaques doivent contenir assez de carrés.'
-        if (!picture.allowRemainder && squares! % perBar !== 0) {
-          return `Choisissez un nombre de carrés multiple de ${perBar}, ou autorisez le reste.`
+        const total = rows! * columns! * groups!
+        if (!picture.allowRemainder && total % squares! !== 0) {
+          return `Choisissez une portion qui divise ${total} sans reste, ou autorisez le reste.`
         }
         const division = { ...picture, squares: squares!, rows: rows!, columns: columns!, groups: groups!, portrait: portrait! }
         return result(division, chocolateDivisionResult(division).answer)
       })
     case 'divide': {
       const { capacityMin, capacityMax } = divisionPictureStyle(picture.form)
-      const labels = picture.form === 'glaces' ? ['Boules de glace', 'Boules par coupe']
+      const iceCream = picture.form === 'glaces'
+      const labels = iceCream ? ['Boules de glace', 'Boules par plateau']
         : picture.form === 'billes' ? ['Nombre de billes', 'Billes par lettre'] : ['Nombre de crayons', 'Places par boîte']
       return model([field(labels[0]!, picture.total, 1, DIVISION_PICTURE_MAX_TOTAL),
-        field(labels[1]!, picture.capacity, capacityMin, capacityMax)], ([total, capacity]) => {
-        if (!picture.allowRemainder && total! % capacity! !== 0) {
-          return `Choisissez un total multiple de ${capacity} ou autorisez le reste.`
+        field(labels[1]!, picture.capacity, capacityMin, capacityMax)], ([requestedTotal, requestedCapacity], position) => {
+        let total = requestedTotal!
+        let capacity = requestedCapacity!
+        if (!picture.allowRemainder && total % capacity !== 0) {
+          if (!iceCream) return `Choisissez un total multiple de ${capacity} ou autorisez le reste.`
+          // La valeur saisie reste prioritaire quand la division doit être exacte.
+          if (position === 1) {
+            const cups = Math.round(total / capacity)
+            total = capacity * Math.max(1, Math.min(cups, Math.floor(DIVISION_PICTURE_MAX_TOTAL / capacity)))
+          } else {
+            const sizes = Array.from({ length: capacityMax }, (_, i) => i + 1)
+            capacity = sizes.filter(size => total % size === 0).reduce((best, size) =>
+              Math.abs(size - requestedCapacity!) < Math.abs(best - requestedCapacity!) ? size : best, capacityMin)
+          }
         }
-        const division = { ...picture, total: total!, capacity: capacity! }
+        const division = { ...picture, total, capacity }
         return result(division, divisionPictureResult(division).answer)
       })
     }

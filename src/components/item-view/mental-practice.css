@@ -44,6 +44,32 @@
   white-space: nowrap;
 }
 .a5-half .butterfly-board { grid-template-rows: 14% minmax(0, 1fr) 14%; gap: 1mm; }
+.ladybug-board {
+  display: grid; width: 100%; flex: 1 1 0; min-height: 0;
+  grid-template: repeat(6, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr));
+  gap: 1mm; print-color-adjust: exact;
+}
+.ladybug-board > div {
+  position: relative; display: grid; place-items: center; min-width: 0; min-height: 0;
+  container-type: inline-size;
+}
+.ladybug-board > div::before {
+  content: ''; position: absolute; inset: 0;
+  mask: var(--ladybug-image) center / contain no-repeat;
+}
+.ladybug-target::before {
+  background:
+    radial-gradient(circle at 27% 51%, #23202a 0 5%, transparent 5.5%),
+    radial-gradient(circle at 73% 51%, #23202a 0 5%, transparent 5.5%),
+    radial-gradient(circle at 33% 71%, #23202a 0 5%, transparent 5.5%),
+    radial-gradient(circle at 67% 71%, #23202a 0 5%, transparent 5.5%),
+    linear-gradient(#23202a 25%, var(--marker-color) 25%);
+}
+.ladybug-leaf::before { background: var(--marker-color, var(--ink)); }
+.ladybug-board b, .ladybug-board span { position: relative; line-height: 1.1; }
+.ladybug-target b { margin-top: .36em; font-size: clamp(1em, 24cqi, 1.5em); }
+.ladybug-leaf span { text-align: center; white-space: nowrap; font-size: clamp(8px, 13cqi, 1em); font-weight: 600; }
+.ladybug-leaf small { display: block; margin-top: .15em; font-size: .78em; color: var(--math-answer-color, var(--purple)); }
 .mental-color-key { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .mental-choice-row { grid-template-columns: repeat(auto-fit, minmax(16mm, 1fr)); }
 .mental-key-chip, .mental-result {

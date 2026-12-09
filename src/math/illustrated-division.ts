@@ -7,11 +7,12 @@ export const ILLUSTRATED_DIVISION_VARIANTS = { crayons: 'Crayons', glaces: 'Glac
 export const DIVISION_PICTURE_MAX_TOTAL = 144
 export const DIVISION_PICTURE_DEFAULT_MIN = 4
 export const DIVISION_PICTURE_MAX_QUESTIONS = 6
+export const ICE_CREAM_SCOOP_VARIANTS = 10
 type DivisionPictureForm = keyof typeof ILLUSTRATED_DIVISION_VARIANTS
 type DivisionPictureStyle = { capacityMin: number; capacityMax: number; illustrationCount: number }
 const styles: Record<DivisionPictureForm, DivisionPictureStyle> = {
   crayons: { capacityMin: 4, capacityMax: 12, illustrationCount: 10 },
-  glaces: { capacityMin: 1, capacityMax: 6, illustrationCount: 6 },
+  glaces: { capacityMin: 1, capacityMax: 12, illustrationCount: 6 },
   billes: { capacityMin: 7, capacityMax: 12, illustrationCount: 12 },
 }
 
@@ -35,9 +36,9 @@ const pictureWording = {
     unit: 'boîte pleine', units: 'boîtes pleines', leftover: 'crayon restant', leftovers: 'crayons restants',
   },
   glaces: {
-    read: 'Lisez le nombre de boules de glace sur le pot.', count: 'Comptez les boules dans la coupe.',
-    calculate: 'Calculez combien de coupes identiques vous pouvez servir.', remaining: 'Indiquez combien de boules restent.',
-    unit: 'coupe', units: 'coupes', leftover: 'boule restante', leftovers: 'boules restantes',
+    read: 'Lisez le nombre de boules de glace sur le pot.', count: 'Comptez les boules sur le plateau.',
+    calculate: 'Calculez combien de plateaux identiques vous pouvez servir.', remaining: 'Indiquez combien de boules restent.',
+    unit: 'plateau', units: 'plateaux', leftover: 'boule restante', leftovers: 'boules restantes',
   },
   billes: {
     read: 'Lisez le nombre de billes sur le sac.', count: 'Comptez les billes qui forment la lettre.',

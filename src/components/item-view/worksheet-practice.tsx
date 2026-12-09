@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from 'react'
+import { Fragment } from 'react'
 import { integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
@@ -62,27 +62,26 @@ function UnitGrid({ model, show }: { model: PracticeGrid; show: boolean }) {
 }
 
 function CrossedNumbers({ grid, show }: { grid: NonNullable<WorksheetPractice['arithmeticGrid']>; show: boolean }) {
-  const numbers = grid.values.flat().sort((a, b) => a - b)
-  const cardRows = Array.from({ length: 3 }, (_, row) =>
-    numbers.slice(Math.ceil(row * numbers.length / 3), Math.ceil((row + 1) * numbers.length / 3)))
+  const operator = grid.operator ?? '×'
+  const lastRow = grid.values.length - 1
   return <div className="practice-crossed-frame">
-    <div className="practice-crossed-values" role="group" aria-label="Nombres à placer"
-      style={{ '--crossed-card-columns': Math.ceil(numbers.length / 3) } as CSSProperties}>
-      {cardRows.map((row, index) => <div key={index} className="practice-crossed-card-row">
-        {row.map((value, column) => <span key={column}>{value}</span>)}
-      </div>)}
-    </div>
-    <table className="practice-crossed" aria-label="Produits en lignes et en colonnes">
+    <table className="practice-crossed" aria-label={grid.operator ? 'Quotients en lignes et en colonnes' : 'Produits en lignes et en colonnes'}>
     <tbody>
       {grid.values.map((line, y) => <Fragment key={y}>
-        {y > 0 && <tr>{line.map((_, x) => <td colSpan={2} key={x}>×</td>)}</tr>}
-        <tr>{line.map((value, x) => <Fragment key={x}>
-          <td className="practice-crossed-cell"><span className="practice-correct">{show && value}</span></td>
-          <td className="practice-crossed-row-total">{x < line.length - 1 ? '×' : '='}</td>
-        </Fragment>)}<td className="practice-crossed-row-total">{grid.rowTotals[y]}</td></tr>
+        {y > 0 && <tr>{line.map((_, x) => <Fragment key={x}><td>{operator}</td><td /></Fragment>)}</tr>}
+        <tr>{line.map((value, x) => {
+          // La dernière ligne et la dernière colonne se déduisent des autres cases.
+          const given = y < lastRow && x < line.length - 1
+          return <Fragment key={x}>
+            <td className="practice-crossed-cell" data-given={given || undefined}>
+              {given ? value : show && <span className="practice-correct">{value}</span>}
+            </td>
+            <td className="practice-crossed-row-total">{x < line.length - 1 ? operator : '='}</td>
+          </Fragment>
+        })}<td className="practice-crossed-row-total">{grid.rowTotals[y]}</td></tr>
       </Fragment>)}
-      <tr>{grid.columnTotals.map((_, x) => <td key={x} colSpan={2}>=</td>)}</tr>
-      <tr>{grid.columnTotals.map((value, x) => <td key={x} colSpan={2}>{value}</td>)}</tr>
+      <tr>{grid.columnTotals.map((_, x) => <Fragment key={x}><td>=</td><td /></Fragment>)}</tr>
+      <tr>{grid.columnTotals.map((value, x) => <Fragment key={x}><td className="practice-crossed-column-total">{value}</td><td /></Fragment>)}</tr>
     </tbody>
     </table>
   </div>

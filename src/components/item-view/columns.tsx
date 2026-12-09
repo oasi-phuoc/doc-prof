@@ -46,9 +46,8 @@ function DigitRow({
   )
 }
 
-export function ColumnOp({ item, mode, headingNumber }: { item: MathItem; mode: PreviewMode; headingNumber?: number }) {
+export function ColumnOp({ item, mode, centered = false }: { item: MathItem; mode: PreviewMode; centered?: boolean }) {
   const empty = item.blankOperands || item.layout === 'column-empty'
-  const centered = headingNumber !== undefined
   const show = mode === 'answers'
   const carries = item.subtractionExchange?.digits ?? item.carries ?? item.digitsA?.map(() => '') ?? []
   const partials = item.digitsPartials ?? []
@@ -97,12 +96,9 @@ export function ColumnOp({ item, mode, headingNumber }: { item: MathItem; mode: 
       style={centered ? { '--column-digits': item.digitsA?.length ?? 7 } as CSSProperties : undefined}>
       {!centered && item.prompt && <p className="column-prompt">{item.prompt}</p>}
       <div className="column-grid school">
-        {centered && <div className="column-line column-heading-line">
+        {centered && item.prompt && <div className="column-line column-heading-line">
           <span className="column-line-sign" aria-hidden />
-          <div className="column-item-heading">
-            <span className="column-item-number">{headingNumber}.</span>
-            {item.prompt && <span>{item.prompt}</span>}
-          </div>
+          <p className="column-item-heading">{item.prompt}</p>
         </div>}
         {(item.additionCarryPractice === 'guided' || item.subtractionExchange?.guided) && (
           <div className="column-line column-place-labels">
@@ -146,13 +142,15 @@ function blankDigits(width: number): string[] {
   return Array.from({ length: Math.max(1, width) }, () => '')
 }
 
-export function DivisionColumn({ item, mode }: { item: MathItem; mode: PreviewMode }) {
+export function DivisionColumn({ item, mode, centered = false }: { item: MathItem; mode: PreviewMode; centered?: boolean }) {
   const show = mode === 'answers'
   const empty = Boolean(item.blankOperands)
   const workRows = item.digitsPartials ?? []
   const decimalPlaces = item.decimalPlaces ?? 0
   const fixedRows = item.divisionRows ?? 0
   const digitCount = Math.max(2, (item.digitsA?.length ?? 0) + Math.max(item.digitsB?.length ?? 0, item.digitsResult?.length ?? 0))
+  const className = `division-column school${centered ? ' has-centered-heading' : ''}`
+  const boardStyle = { '--division-digit-count': digitCount } as CSSProperties
 
   if (fixedRows > 0) {
     const width = Math.max(1, item.digitsA?.length ?? 5)
@@ -162,9 +160,9 @@ export function DivisionColumn({ item, mode }: { item: MathItem; mode: PreviewMo
     const right = [item.digitsB ?? blankDigits(rightWidth), item.digitsResult ?? blankDigits(rightWidth)]
     while (right.length < fixedRows) right.push(blankDigits(rightWidth))
     return (
-      <div className="division-column school is-fixed-grid">
+      <div className={`${className} is-fixed-grid`}>
         {item.prompt && <p className="column-prompt">{item.prompt}</p>}
-        <div className="division-board">
+        <div className="division-board" style={boardStyle}>
           <div className="division-work-side">
             {left.slice(0, fixedRows).map((digits, index) => (
               <div className="column-line" key={`work-${index}`}>
@@ -199,9 +197,9 @@ export function DivisionColumn({ item, mode }: { item: MathItem; mode: PreviewMo
   }
 
   return (
-    <div className="division-column school">
+    <div className={className}>
       {item.prompt && <p className="column-prompt">{item.prompt}</p>}
-      <div className="division-board" style={{ '--division-digit-count': digitCount } as CSSProperties}>
+      <div className="division-board" style={boardStyle}>
         <div className="division-work-side">
           <div className="column-line">
             <span className="column-line-sign" aria-hidden />

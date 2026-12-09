@@ -3,11 +3,11 @@ import { ALICIA_DOMAIN } from '@/alicia/access'
 import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, isMeasurementWorkshop, measurementWorkshopItems, SPLIT_PRODUCTS, splitProductSize } from './measurement-workshop'
-import { CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK, isIntegerTrackPractice, isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
-import { PRODUCT_MOSAIC } from './product-mosaic'
+import { CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
+import { isArithmeticMosaic, PRODUCT_MOSAIC } from './product-mosaic'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
-import { butterflyDecoyCount, butterflyFlowerCount, butterflyFlowerProducts, closestResultGroups, closestResultItems, isClosestResultPractice, isMentalTable, mentalPracticeItems, mentalTypes, ORGANISED_PRODUCTS_EXTRA_GAP, PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
+import { butterflyDecoyCount, butterflyFlowerCount, butterflyFlowerProducts, closestResultGroups, closestResultItems, isClosestResultPractice, isMentalTable, isOrganisedCalculation, mentalPracticeItems, mentalTypes, ORGANISED_CALCULATION_EXTRA_GAP, PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
 import { comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
 import { measurementPictures, measurementTypes } from './measurement-pictures'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
@@ -29,9 +29,9 @@ import { CONNECT_NUMBERS } from './number-reading'
 import { countingItems, countingTypes, NUMBER_WRITING_INSTRUCTIONS, numberWritingVariant, resizeCountingPairs,
   resizeCountingChoices } from './counting'
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
-import { divisionPictureInstruction, illustratedDivisionItems, ILLUSTRATED_DIVISION } from './illustrated-division'
+import { divisionPictureInstruction, divisionPictureResult, illustratedDivisionItems, ILLUSTRATED_DIVISION } from './illustrated-division'
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticSettings, normalizeMentalStrategy,
-  beeMazeInstruction, blackjackInstruction, chocolateDivisionInstruction, completePirateScrolls, feederDecoyCount, feederInstruction, fillsPictureActivityPage, isFeederDefaultInstruction, isPicturePyramid, pictureMathTypes, pyramidRows, resizeKeyDoorPuzzle, resizeSubtractionPaths } from './arithmetic-pictures'
+  beeMazeInstruction, blackjackInstruction, chocolateDivisionInstruction, chocolateDivisionResult, completePirateScrolls, feederDecoyCount, feederInstruction, fillsPictureActivityPage, isFeederDefaultInstruction, isPicturePyramid, normalizeChocolateDivision, pictureMathTypes, pyramidRows, resizeKeyDoorPuzzle, resizeSubtractionPaths } from './arithmetic-pictures'
 import { keyDoorCounts, keyDoorInstruction } from './key-doors'
 import { BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, isBagArithmetic, isFishingPractice, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagArithmetic, normalizeBubbles, normalizeFishingPractice, resizeCalculationChain, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
@@ -680,7 +680,8 @@ export function buildPage(
     const savedInstruction = block.libreInstruction
     const outdatedInstruction =
       block.exerciseType === pictureMathTypes.productPyramid && /^Écri(?:s|vez) dans chaque alvéole le produit des deux nombres juste en dessous\.$/.test(savedInstruction ?? '') ||
-      block.exerciseType === CROSSED_NUMBERS && savedInstruction === 'Le produit de chaque ligne se lit à droite. Le produit de chaque colonne se lit en bas.' ||
+      block.exerciseType === CROSSED_NUMBERS && ['Le produit de chaque ligne se lit à droite. Le produit de chaque colonne se lit en bas.',
+        'Utilisez une fois chacun des nombres proposés.'].includes(savedInstruction ?? '') ||
       block.exerciseType === ESTIMATE_PRODUCTS_ON_TRACK &&
         /^Place(?:z)? chaque lettre près de la valeur du produit\. Vérifie(?:z)? ensuite par le calcul\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === mentalTypes.closestProducts && savedInstruction === PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION ||
@@ -690,6 +691,10 @@ export function buildPage(
         savedInstruction === 'Dans chaque case où des flèches arrivent, écris la somme des nombres indiqués par ces flèches.' ||
       block.exerciseType === FISHING_MULTIPLICATION &&
         savedInstruction === 'Relie chaque calcul à son résultat. Si le résultat manque, laisse le calcul sans trait.' ||
+      block.exerciseType === ILLUSTRATED_DIVISION && block.numeracyVariant === 'glaces' &&
+        /^Lisez le nombre de boules de glace sur le pot\.\s+Comptez les boules dans la coupe\.\s+Calculez combien de coupes identiques vous pouvez servir\.(?:\s+Indiquez combien de boules restent\.)?$/u.test(savedInstruction ?? '') ||
+      block.exerciseType === pictureMathTypes.chocolateDivision &&
+        /^Lisez combien de carrés de chocolat l’adolescente veut manger\.\s+Comptez les carrés d’une plaque\.\s+Calculez combien de plaques entières elle peut prendre\.(?:\s+Indiquez combien de carrés elle doit prendre en plus\.)?$/u.test(savedInstruction ?? '') ||
       block.exerciseType === mentalTypes.butterfly && (
         savedInstruction === 'Calcule chaque multiplication. Colorie la fleur qui porte son résultat avec la même couleur. Tu peux aussi écrire la lettre sur la fleur.' ||
         /^Coloriez chaque fleur avec la couleur du papillon qui porte le même résultat\.\s+Laissez les autres fleurs blanches\.$/u.test(savedInstruction ?? '')
@@ -767,7 +772,7 @@ export function buildPage(
           ? { ...result.items[0], libreId: item.libreId, libreLocked: item.libreLocked, points: item.points } : item)
       : multiplicationPictures ? selectedItems.slice(0, MULTIPLICATION_PICTURE_QUESTION_LIMIT)
       : isClosestResultPractice(block.exerciseType) ? closestResultItems(selectedItems, result.items, block.count, block.closestDecoyCount)
-      : integerTrack || block.exerciseType === PRODUCT_MOSAIC ? selectedItems.map((item, i) => {
+      : integerTrack || isArithmeticMosaic(block.exerciseType) ? selectedItems.map((item, i) => {
         const generated = result.items[i % result.items.length]
         const track = item.worksheetPractice?.track
         const mosaic = item.worksheetPractice?.mosaic
@@ -816,7 +821,14 @@ export function buildPage(
       const sanitized = item.logistiqueWording
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
-      if (block.exerciseType === CROSSED_NUMBERS && sanitized.worksheetPractice?.arithmeticGrid) {
+      if (libre && sanitized.pictureMath?.kind === 'divide' && sanitized.pictureMath.form === 'glaces') {
+        return { ...sanitized, answer: divisionPictureResult(sanitized.pictureMath).answer }
+      }
+      if (libre && sanitized.pictureMath?.kind === 'chocolate-division') {
+        const pictureMath = normalizeChocolateDivision(sanitized.pictureMath)
+        return { ...sanitized, pictureMath, answer: chocolateDivisionResult(pictureMath).answer }
+      }
+      if (isCrossedNumbers(block.exerciseType) && sanitized.worksheetPractice?.arithmeticGrid) {
         return { ...sanitized, hideItemNumber: true }
       }
       if (libre && sanitized.mathTheory) {
@@ -1019,7 +1031,7 @@ export function buildPage(
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
       sourceQuestionCount: items.length,
-      columns: items.some(item => item.worksheetPractice?.priority) ? 2
+      columns: isCrossedNumbers(block.exerciseType) || items.some(item => item.worksheetPractice?.priority) ? 2
         : isTopicGlossary || combineDigits || config.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
         items.some(item => item.spatialReasoning || item.worksheetPractice || item.measurementWorkshop || item.mentalPractice || item.readingChart)
         ? 1 : isPicturePyramid(block.exerciseType)
@@ -1239,7 +1251,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       !(block.items[0]?.numberWorkshop?.kind === 'group' && (block.items[0].numberWorkshop.circle || block.items[0].numberWorkshop.frogs)) &&
       !isMathTopicGlossary(block.exerciseType) &&
       !isMentalTable(block.exerciseType) && (!isWorksheetPractice(block.exerciseType) || isIntegerTrackPractice(block.exerciseType) ||
-        block.exerciseType === CROSSED_NUMBERS)
+        isCrossedNumbers(block.exerciseType))
     const hasFullPageContent = (block: WorksheetBlock) =>
       (!flowsWithAlgebra(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
@@ -1314,11 +1326,15 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
         const largeText = (logisticsLayout?.fontScale ?? 1) > 1.25
         if (isClosestResultPractice(block.exerciseType)) {
           const groups = [...closestResultGroups(block.items).values()]
+          if (!groups.length) {
+            append([{ ...block, sourceBlockIndex }])
+            return
+          }
           const groupSize = groups[0]?.length ?? 0
           const first = block.items[0]?.mentalPractice
           const resultCount = groupSize + (first?.kind === 'closest' ? first.distractors?.length ?? 1 : 0)
           const rows = Math.ceil(groupSize / (a5 ? 4 : 5)) + Math.ceil(resultCount / (a5 ? 8 : 10))
-          const extraGap = block.exerciseType === mentalTypes.closestProducts ? ORGANISED_PRODUCTS_EXTRA_GAP : 0
+          const extraGap = isOrganisedCalculation(block.exerciseType) ? ORGANISED_CALCULATION_EXTRA_GAP : 0
           const height = (rows * 40 + 24 + (block.questionGapPx ?? 0)) * Math.max(1, logisticsLayout?.fontScale ?? 1) + extraGap
           let itemOffset = 0
           for (let start = 0; start < groups.length;) {

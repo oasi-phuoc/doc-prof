@@ -3,7 +3,7 @@ import { NumberEntry } from './NumberEntry'
 import { SelectBox } from './SelectBox'
 import { freeDecimalPlaces, MAX_FREE_DECIMAL_PLACES } from '@/math/difficulty'
 import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX } from '@/math/counting-collections'
-import { pictureMathTypes } from '@/math/arithmetic-pictures'
+import { CHOCOLATE_PORTION_MAX, pictureMathTypes } from '@/math/arithmetic-pictures'
 import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureForm, divisionPictureStyle, ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import type { ExerciseBlock } from '@/math/types'
 import { worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, worksheetValueKind, worksheetValueRange, type WorksheetValueFields } from '@/math/worksheet-values'
@@ -21,11 +21,13 @@ export function MathValuesSettings({ block, onApply }: {
   const kind = worksheetValueKind(block)
   const operation = worksheetOperandOperation(block.exerciseType)
   const divisionPicture = block.exerciseType === ILLUSTRATED_DIVISION
+  const chocolateDivision = block.exerciseType === pictureMathTypes.chocolateDivision
   const form = divisionPictureForm(block.numeracyVariant)
-  const capacity = divisionPicture ? divisionPictureStyle(form) : undefined
+  const capacity = divisionPicture ? divisionPictureStyle(form)
+    : chocolateDivision ? { capacityMin: 1, capacityMax: CHOCOLATE_PORTION_MAX } : undefined
   const operands = divisionPicture ? {
-    crayons: ['Crayons', 'Places'], glaces: ['Boules', 'Par coupe'], billes: ['Billes', 'Par lettre'],
-  }[form] : block.exerciseType === pictureMathTypes.chocolateDivision ? ['Carrés', 'Par plaque']
+    crayons: ['Crayons', 'Places'], glaces: ['Boules', 'Par plateau'], billes: ['Billes', 'Par lettre'],
+  }[form] : chocolateDivision ? ['Carrés', 'Par fois']
     : operation === '÷' ? ['Dividende', 'Diviseur'] : ['Facteur 1', 'Facteur 2']
   const allowsDecimals = kind !== 'integer' && kind !== 'bounded-activity'
   const collection = block.exerciseType === COUNT_COLLECTIONS

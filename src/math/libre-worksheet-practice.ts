@@ -1,13 +1,13 @@
 import { fmt } from './column-arith'
 import { control, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
-import { completePriorityGrid, crossedNumberGrid, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, productPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
+import { calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
 
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
 export function withWorksheetPractice(item: MathItem, worksheetPractice: WorksheetPractice): MathItem {
   return { ...item, worksheetPractice, answer: worksheetPractice.rows?.map(row => row.answer).join(' · ') ||
-    worksheetPractice.arithmeticGrid?.values.map(line => line.join(' × ')).join(' et ') ||
+    (worksheetPractice.arithmeticGrid && crossedNumberAnswer(worksheetPractice.arithmeticGrid)) ||
     worksheetPractice.pyramid?.values.flat().join(' · ') || worksheetPractice.priority?.values.map(value =>
       fmt(worksheetPractice.priority!.decimals ? value / 100 : value)).join(' · ') ||
     (worksheetPractice.track ? worksheetPractice.track.points.map(point => `${point.label} = ${point.at}`).join(' · ') : item.answer) }
@@ -19,9 +19,19 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   const model = numericQuestionModel(item)
   const update = (changes: Partial<WorksheetPractice>) => withWorksheetPractice(item, { ...practice, ...changes })
   if (practice.arithmeticGrid) {
-    const { values: previous, columnTotals } = practice.arithmeticGrid
+    const { values: previous, columnTotals, operator } = practice.arithmeticGrid
     const columns = columnTotals.length
     const cells = previous.flatMap((row, y) => row.map((value, x) => control(`Ligne ${y + 1} · colonne ${x + 1}`, value, 1, 999)))
+    if (operator === '÷') {
+      return model(cells, numbers => {
+        const values = previous.map((_, y) => numbers.slice(y * columns, (y + 1) * columns))
+        const grid = crossedNumberGrid(values, operator)
+        if ([...grid.rowTotals, ...grid.columnTotals].some(value => !Number.isInteger(value))) {
+          return 'Les divisions doivent être sans reste sur chaque ligne et chaque colonne.'
+        }
+        return update({ rows: undefined, arithmeticGrid: grid })
+      })
+    }
     return model([control('Nombre de lignes', previous.length, 1, 4), control('Nombre de colonnes', columns, 1, 4), ...cells],
       ([height, width, ...numbers]) => {
         const used = new Set(numbers)
@@ -83,27 +93,31 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
     })
   }
   if (practice.track && isIntegerTrackPractice(type)) {
-    const { track, trackProducts } = practice
+    const { track, trackProducts, trackOperator } = practice
     const step = track.step ?? 1
     const fields = trackProducts
       ? trackProducts.flatMap(([a, b], i) => [
-          control(`${track.points[i]!.label} · premier facteur`, a, 1, 999),
-          control(`${track.points[i]!.label} · second facteur`, b, 1, 999),
+          control(`${track.points[i]!.label} · ${trackOperator ? 'dividende' : 'premier facteur'}`, a, trackOperator ? 0 : 1, trackOperator ? Number.MAX_SAFE_INTEGER : 999),
+          control(`${track.points[i]!.label} · ${trackOperator ? 'diviseur' : 'second facteur'}`, b, 1, 999),
         ])
       : track.points.map(({ at, label }) => control(`Point ${label}`, at, 0, Number.MAX_SAFE_INTEGER))
     return model([control('Début de la droite', track.start, 0, Number.MAX_SAFE_INTEGER),
       control('Fin de la droite', track.end, 0, Number.MAX_SAFE_INTEGER), ...fields], ([start, end, ...values]) => {
       const factors = trackProducts?.map((_, i): [number, number] => [values[2 * i]!, values[2 * i + 1]!])
-      const points = track.points.map((point, i) => ({ ...point, at: factors ? product(factors[i]!) : values[i]! }))
+      const points = track.points.map((point, i) => {
+        const operands = factors?.[i]
+        const at = !operands ? values[i]! : trackOperator ? operands[0] / operands[1] : product(operands)
+        return { ...point, at }
+      })
       const span = end! - start!
       if (span <= 0 || span % step !== 0 || span / step > 300 ||
           new Set(points.map(({ at }) => at)).size < points.length ||
-          points.some(({ at }) => at < start! || at > end! || !factors && (at - start!) % step !== 0)) {
+          points.some(({ at }) => !Number.isInteger(at) || at < start! || at > end! || !factors && (at - start!) % step !== 0)) {
         return 'Choisissez des bornes compatibles avec le pas et des positions distinctes sur la droite.'
       }
       const nextTrack = { ...track, start: start!, end: end!, points, labels: integerTrackLabels(start!, end!, step) }
       return update({ track: nextTrack, trackProducts: factors,
-        rows: factors ? productPlacementRows(factors, points) : largeNumberPlacementRows(points) })
+        rows: factors ? calculationPlacementRows(factors, points, trackOperator) : largeNumberPlacementRows(points) })
     })
   }
   const tracks = practice.tracks ?? (practice.track ? [practice.track] : [])

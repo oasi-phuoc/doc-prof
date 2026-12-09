@@ -28,6 +28,22 @@ export function mentalValueEditor(item: MathItem) {
   if (!data) return undefined
   const model = numericQuestionModel(item)
   const update = (mentalPractice: MentalPractice, answer: string) => ({ mentalPractice, answer })
+  if (data.kind === 'ladybugs') {
+    const controls = data.leaves.flatMap(({ dividend, divisor }) =>
+      [control('Dividende', dividend, 2, 10_000), control('Diviseur', divisor, 2, 12)])
+    return model(controls, values => {
+      const leaves = data.leaves.map((_, index) => ({ dividend: values[index * 2]!, divisor: values[index * 2 + 1]! }))
+      const remainders = leaves.map(({ dividend, divisor }) => dividend % divisor)
+      if (leaves.some(({ dividend, divisor }, index) => dividend < divisor || !data.targets.includes(remainders[index]!))) {
+        return 'Choisissez une division dont le reste figure sur une coccinelle.'
+      }
+      if (data.targets.some(target => !remainders.includes(target))) return 'Gardez au moins une feuille pour chaque coccinelle.'
+      if (new Set(leaves.map(({ dividend, divisor }) => `${dividend} ÷ ${divisor}`)).size !== leaves.length) {
+        return 'Choisissez une division différente pour chaque feuille.'
+      }
+      return update({ ...data, leaves }, remainders.join(' · '))
+    }, mathObjects('Feuille', 'Feuilles', data.leaves.length, 2))
+  }
   if (data.kind === 'butterflies') {
     const flowers = butterflyFlowerProducts(data.flowers)
     const targetCount = data.targets.length
@@ -73,15 +89,19 @@ export function mentalValueEditor(item: MathItem) {
     const operands = numbers(data.calculation)
     const subtract = data.calculation.includes('−')
     const multiply = data.calculation.includes('×')
-    const operator = multiply ? '×' : subtract ? '−' : '+'
+    const divide = data.calculation.includes('÷')
+    const operator = divide ? '÷' : multiply ? '×' : subtract ? '−' : '+'
     const statements = data.kind === 'truth' ? data.statements : []
-    return model([...operands.map((n, i) => field(`${multiply ? 'Facteur' : 'Terme'} ${i + 1}`, n)),
+    return model([...operands.map((n, i) => divide
+      ? control(i === 0 ? 'Dividende' : 'Diviseur', n, i === 0 ? 0 : 1, 999_999)
+      : field(`${multiply ? 'Facteur' : 'Terme'} ${i + 1}`, n)),
       ...statements.flatMap(({ text }, i) => numbers(text).map((value, j) => field(`Affirmation ${i + 1} · nombre ${j + 1}`, value))),
       ...(data.kind === 'closest' ? [control('Pas d’arrondi', data.unit ?? Math.min(100, gcd(data.target, data.distractor)), 1, 5000),
         field('Autre résultat proposé', data.distractor)] : [])], values => {
       const terms = values.slice(0, operands.length)
       const calculation = terms.map(fmt).join(` ${operator} `)
-      const value = multiply ? terms[0]! * terms[1]! : result(terms, subtract)
+      if (divide && terms[0]! % terms[1]! !== 0) return 'Choisissez une division sans reste.'
+      const value = divide ? terms[0]! / terms[1]! : multiply ? terms[0]! * terms[1]! : result(terms, subtract)
       if (value < 0) return 'Le résultat doit être positif ou nul.'
       if (data.kind === 'closest') {
         const [unit, distractor] = values.slice(operands.length) as [number, number]

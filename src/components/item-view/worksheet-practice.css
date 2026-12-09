@@ -33,21 +33,15 @@
 .practice-solution-mark, .practice-solution-mark path { stroke: var(--math-answer-color, #135b44); stroke-width: 1; fill: none; }
 .practice-solution-mark text { fill: var(--math-answer-color, #135b44); stroke: none; font-weight: 700; }
 .practice-crossed-frame {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; align-items: start;
   border: 1px solid var(--purple); border-radius: 2mm; padding: 2mm; break-inside: avoid;
 }
 .practice-crossed { max-width: 100%; border-spacing: 0 .18em; margin: 0 auto; text-align: center; color: #17645e; }
 .practice-crossed td { padding-inline: .12em; }
 .practice-crossed .practice-crossed-row-total { color: #5b3192; font-weight: 700; }
-.practice-crossed td[colspan="2"] { font-weight: 700; }
-.practice-crossed :is(.practice-crossed-row-total, td[colspan="2"]) { overflow-wrap: anywhere; }
+.practice-crossed .practice-crossed-column-total { font-weight: 700; }
+.practice-crossed :is(.practice-crossed-row-total, .practice-crossed-column-total) { overflow-wrap: anywhere; }
 .practice-crossed .practice-crossed-cell { min-width: 1.7em; width: 2.1em; height: 1.8em; border: 1px solid #394959; }
-.practice-crossed-values { display: grid; grid-template-rows: repeat(3, minmax(min-content, 1fr)); gap: .3em; align-self: stretch; }
-.practice-crossed-card-row { display: grid; grid-template-columns: repeat(var(--crossed-card-columns), minmax(0, 2.8em)); gap: .3em; }
-.practice-crossed-card-row > span {
-  display: grid; place-items: center; min-width: 0; line-height: 1.1; border: 1px solid var(--purple); border-radius: .25em;
-  background: var(--lavender, #efe7ff); print-color-adjust: exact;
-}
+.practice-crossed-cell[data-given] { color: var(--ink); background: var(--lavender); print-color-adjust: exact; }
 .practice-pyramid { display: block; width: min(100%, 220px); margin: .5em auto; }
 .practice-pyramid polygon { fill: #fff; stroke: #394959; stroke-width: 1; }
 .practice-pyramid text { font: 14px system-ui, sans-serif; }

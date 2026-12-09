@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { MathItem } from '@/math/types'
-import { butterflyFlowerProducts, closestResultGroups, ORGANISED_PRODUCTS_EXTRA_GAP, type MentalPractice } from '@/math/mental-practice'
+import { butterflyFlowerProducts, closestResultGroups, ORGANISED_CALCULATION_EXTRA_GAP, type MentalPractice } from '@/math/mental-practice'
 import { PictureCalculationLines } from './picture-elements'
 import './mental-practice.css'
 
@@ -19,19 +19,19 @@ function AnswerLine({ value }: { value?: string | number }) {
   return <span className="answer-line-field">{value == null ? '' : <b className="mental-correction">{value}</b>}</span>
 }
 
-export function MentalTable({ items, offset, show, evaluation, organisedProducts }: {
-  items: MathItem[]; offset: number; show: boolean; evaluation: boolean; organisedProducts?: boolean
+export function MentalTable({ items, offset, show, evaluation, organisedCalculation }: {
+  items: MathItem[]; offset: number; show: boolean; evaluation: boolean; organisedCalculation?: boolean
 }) {
   const first = items[0]?.mentalPractice
   if (first?.kind === 'closest') {
-    return <div className={`mental-closest${organisedProducts ? ' is-unnumbered' : ''}`}
-      style={organisedProducts ? { rowGap: `calc(max(3mm, var(--question-gap, 3mm)) + ${ORGANISED_PRODUCTS_EXTRA_GAP}px)` } : undefined}>
+    return <div className={`mental-closest${organisedCalculation ? ' is-unnumbered' : ''}`}
+      style={organisedCalculation ? { rowGap: `calc(max(3mm, var(--question-gap, 3mm)) + ${ORGANISED_CALCULATION_EXTRA_GAP}px)` } : undefined}>
       {[...closestResultGroups(items)].map(([group, entries]) => {
       const choices = entries.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'closest' ? [mentalPractice] : [])
       const distractors = choices[0]?.distractors ?? [choices[0]!.distractor]
       const results = [...new Set([...choices.map(({ target }) => target), ...distractors])].sort((a, b) => a - b)
       return <section className="mental-closest-question" key={group}>
-        {!organisedProducts && <b className="item-number">{group + 1}.</b>}
+        {!organisedCalculation && <b className="item-number">{group + 1}.</b>}
         <div className="mental-color-key">
           {choices.map(({ calculation }, index) => <div className="mental-key-chip" key={index} style={markerStyle(index)}>
             <b>{markers[index]}</b><span>{calculation}</span>
@@ -48,7 +48,7 @@ export function MentalTable({ items, offset, show, evaluation, organisedProducts
       </section>
     })}</div>
   }
-  if (first?.kind !== 'truth') return null
+  if (first?.kind !== 'truth') return items[0]?.prompt ? <p>{items[0].prompt}</p> : null
   const groups = items.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'truth' ? [mentalPractice] : [])
   const example = {
     kind: 'truth' as const, calculation: '48 + 31', result: 79,
@@ -227,6 +227,36 @@ function ButterflyBoard({ activity, show }: { activity: Extract<MentalPractice, 
   </div>
 }
 
+const ladybugArt = '/lib/images/maths/collections/coccinelles/'
+const ladybugCells = [14, 15, 20, 21]
+const leafCells = Array.from({ length: 36 }, (_, index) => index)
+  .filter(index => !ladybugCells.includes(index) && index !== 13 && index !== 22)
+
+function ladybugCell(index: number, image: string): CSSProperties {
+  return {
+    gridRow: Math.floor(index / 6) + 1,
+    gridColumn: index % 6 + 1,
+    '--ladybug-image': `url(${ladybugArt}${image}.webp)`,
+  } as CSSProperties
+}
+
+function LadybugBoard({ activity, show }: { activity: Extract<MentalPractice, { kind: 'ladybugs' }>; show: boolean }) {
+  return <div className="ladybug-board">
+    {activity.targets.map((value, index) => <div className="ladybug-target" key={value}
+      style={{ ...markerStyle(index), ...ladybugCell(ladybugCells[index]!, `coccinelle-${index + 1}`) }}>
+      <b aria-label={`Reste ${value}`}>{value}</b>
+    </div>)}
+    {activity.leaves.map(({ dividend, divisor }, index) => {
+      const remainder = dividend % divisor
+      const target = activity.targets.indexOf(remainder)
+      return <div className="ladybug-leaf" key={`${dividend}-${divisor}`}
+        style={{ ...ladybugCell(leafCells[index]!, `feuille-${index % 15 + 1}`), ...(show && markerStyle(target)) }}>
+        <span>{dividend} ÷ {divisor}{show && <small>Reste {remainder}</small>}</span>
+      </div>
+    })}
+  </div>
+}
+
 function TrayView({ activity, show }: { activity: Extract<MentalPractice, { rows: number }>; show: boolean }) {
   const { rows, columns } = activity
   const visible = new Set(activity.visible)
@@ -249,6 +279,7 @@ export function MentalPracticeView({ activity, show }: { activity: MentalPractic
     case 'match': return <ProductMatchView activity={activity} show={show} />
     case 'flowers': return <FlowerView activity={activity} show={show} />
     case 'butterflies': return <ButterflyBoard activity={activity} show={show} />
+    case 'ladybugs': return <LadybugBoard activity={activity} show={show} />
     case 'pastries':
     case 'chocolates': return <TrayView activity={activity} show={show} />
     default: return null

@@ -1,6 +1,6 @@
 import { Fragment, useState, type CSSProperties } from 'react'
 import { WorksheetImage } from '@/components/WorksheetImage'
-import { scatterCountingObjects } from '@/math/counting-scatter'
+import { scatterCountingObjects, staggerCountingObjects } from '@/math/counting-scatter'
 import { createRng } from '@/math/rng'
 import { bagSweets, BUBBLE_CHARACTERS, bubbleTarget, calculationChainColumns, fishingDecoys, fishingOrientations, matchingArithmeticTotal, type IllustratedArithmetic } from '@/math/illustrated-arithmetic'
 import type { MathItem, PreviewMode } from '@/math/types'
@@ -26,16 +26,16 @@ const fish: FishingAnimal[] = [
   { name: 'poisson-bourse', mouth: [4, 58] },
 ]
 const birds: FishingAnimal[] = [
-  { name: 'rouge-gorge', mouth: [8.8, 17.8] },
-  { name: 'mesange', mouth: [7.7, 22.4] },
-  { name: 'moineau', mouth: [3.5, 17.8] },
-  { name: 'merle', mouth: [4.4, 18.8] },
-  { name: 'hirondelle', mouth: [11, 56] },
-  { name: 'bergeronnette', mouth: [2.7, 20.7] },
-  { name: 'chardonneret', mouth: [9.7, 21] },
-  { name: 'geai', mouth: [4.6, 22] },
-  { name: 'pic', mouth: [14.6, 13.8] },
-  { name: 'sittelle', mouth: [2.9, 31] },
+  { name: 'rouge-gorge', mouth: [8.8, 17.8], center: [35, 49] },
+  { name: 'mesange', mouth: [7.7, 22.4], center: [34, 47] },
+  { name: 'moineau', mouth: [3.5, 17.8], center: [33, 45] },
+  { name: 'merle', mouth: [4.4, 18.8], center: [37, 47] },
+  { name: 'hirondelle', mouth: [11, 56], center: [33, 56] },
+  { name: 'bergeronnette', mouth: [2.7, 20.7], center: [31, 46] },
+  { name: 'chardonneret', mouth: [9.7, 21], center: [36, 47] },
+  { name: 'geai', mouth: [4.6, 22], center: [35, 51] },
+  { name: 'pic', mouth: [14.6, 13.8], center: [42, 44] },
+  { name: 'sittelle', mouth: [2.9, 31], center: [41, 51] },
 ]
 const forestAnimals: FishingAnimal[] = [
   { name: 'cerf', mouth: [6, 64], center: [46, 55], label: 'Cerf' },
@@ -239,7 +239,9 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
       const rng = createRng(seed)
       const mirrored = exercise.mirroredFish ?? fishingOrientations(rng, exercise.totals.length)
       const totals = [...exercise.totals, ...fishingDecoys(exercise.totals, rng, exercise.decoyCount, multiplication)]
-      const { positions, columns, rows, symbolWidth } = scatterCountingObjects(totals.length, .62, rng)
+      const { positions, columns, rows, symbolWidth } = hunting || multiplication
+        ? staggerCountingObjects(totals.length, Math.ceil(Math.sqrt(totals.length * .62)), rng)
+        : scatterCountingObjects(totals.length, .62, rng)
       const animals = hunting ? forestAnimals : multiplication ? birds : fish
       const animalFolder = hunting ? 'grande-chasse' : multiplication ? 'chasse-oiseaux' : 'peche'
       const tool = hunting ? 'grande-chasse/fusil.webp' : multiplication ? 'chasse-oiseaux/filet.webp' : 'canne-a-peche.webp'
@@ -266,9 +268,10 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
             const { name, mouth, center, label } = animals[index % animals.length]!
             return <div className={`fishing-fish${hunting ? ' fishing-forest-animal' : multiplication ? ' fishing-bird' : ''}`}
               data-correct={correct || undefined} data-mirrored={(mirrored[index] ?? index % 2 === 0) || undefined}
+              data-long-label={(multiplication && total >= 1000) || undefined}
               key={total} style={{ left: `calc(2mm + (100% - 4mm) * ${x / columns})`, top: `${100 * y / rows}%`,
                 '--fish-mouth-x': `${mouth[0]}%`, '--fish-mouth-y': `${mouth[1]}%`,
-                ...(center && { '--forest-label-x': `${center[0]}%`, '--forest-label-y': `${center[1]}%` }),
+                ...(center && { '--animal-label-x': `${center[0]}%`, '--animal-label-y': `${center[1]}%` }),
               } as CSSProperties}>
               <img src={`${art}${animalFolder}/${name}.webp`} alt={label ?? ''} />
               <span>{total}</span><i className="fishing-point" data-correct={correct || undefined} aria-hidden="true" />

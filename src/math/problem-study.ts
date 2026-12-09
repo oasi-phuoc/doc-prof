@@ -12,6 +12,10 @@ export type ProblemChoiceFormat = 'texte' | 'images'
 type Picture = { src: string; alt: string }
 type QuantityPicture = { src: string; singular: string; plural: string }
 
+export function problemObjectImage(src: string) {
+  return src.replace(/^\/lib\/images\/vocabulaire\/[^/]+\//u, '/lib/images/maths/collections/comprendre-probleme/')
+}
+
 export type ProblemStudy =
   | { kind: 'recognise'; picture?: Picture }
   | { kind: 'choose'; picture: QuantityPicture; quantities: [number, number] }
@@ -105,7 +109,7 @@ function problem(prompt: string, object: keyof typeof objects, total: number, di
   const phrase = (quantity: number) => `${prefix} ${quantity} ${quantity === 1 ? singular : plural}.`
   return {
     prompt,
-    picture: { src: `/lib/images/vocabulaire/${path}.webp`, singular, plural },
+    picture: { src: problemObjectImage(`/lib/images/vocabulaire/${path}.webp`), singular, plural },
     total,
     distractor,
     answer: phrase(total),

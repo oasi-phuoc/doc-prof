@@ -7,12 +7,12 @@ import { comparisonTypes } from './comparison'
 import { countingTypes } from './counting'
 import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX, COUNTING_COLLECTION_RANGE } from './counting-collections'
 import { DIVISION_PICTURE_DEFAULT_MIN, DIVISION_PICTURE_MAX_TOTAL, divisionPictureStyle, ILLUSTRATED_DIVISION } from './illustrated-division'
-import { CROSSED_NUMBERS, INTEGER_TRACK_RANGES } from './worksheet-practice'
+import { CROSSED_DIVISIONS, CROSSED_NUMBERS, INTEGER_TRACK_RANGES } from './worksheet-practice'
 import { isAreaExercise, isPerimeterExercise, isVolumeExercise } from './mesures'
-import { CHOCOLATE_BAR_MIN_SIDE, DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, pictureMathTypes } from './arithmetic-pictures'
+import { CHOCOLATE_BAR_MIN_SIDE, CHOCOLATE_PORTION_MAX, DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, pictureMathTypes } from './arithmetic-pictures'
 import { FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, HUNT_DIVIDEND_MAX, HUNT_DIVISOR_MAX, MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
 import { mentalTypes } from './mental-practice'
-import { PRODUCT_MOSAIC } from './product-mosaic'
+import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
 import { REPEATED_ADDITION } from './number-representations'
 import type { ExerciseBlock } from './types'
 
@@ -36,10 +36,11 @@ const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>
   [pictureMathTypes.pyramid]: [0, 25], [pictureMathTypes.productPyramid]: [1, 5],
   [pictureMathTypes.multiplicationImages]: [1, 12], [pictureMathTypes.grids]: [2, 12],
   [pictureMathTypes.dessertTrays]: [1, DESSERT_TRAY_MAX_ROWS], [pictureMathTypes.chocolate]: [1, 12],
-  [pictureMathTypes.chocolateDivision]: [1, DIVISION_PICTURE_MAX_TOTAL],
+  [pictureMathTypes.chocolateDivision]: [2 * CHOCOLATE_BAR_MIN_SIDE ** 2, DIVISION_PICTURE_MAX_TOTAL],
   [MISSING_NUMBER_TYPES.multiplication]: [1, 12], [MISSING_NUMBER_TYPES.division]: [1, 100],
-  [mentalTypes.butterfly]: [1, 12], [mentalTypes.closestProducts]: [1, 12],
-  [CROSSED_NUMBERS]: [2, 12], [PRODUCT_MOSAIC]: [1, 12],
+  [mentalTypes.butterfly]: [1, 12], [mentalTypes.closestProducts]: [1, 12], [mentalTypes.closestQuotients]: [4, 999],
+  [mentalTypes.ladybugs]: [4, 144],
+  [CROSSED_NUMBERS]: [2, 12], [CROSSED_DIVISIONS]: [2, 999], [PRODUCT_MOSAIC]: [1, 12], [DIVISION_MOSAIC]: [2, 144],
   'problemes-addition': [0, 100], 'problemes-soustraction': [0, 100],
   'problemes-add-sub': [0, 100], 'problemes-multiplication': [0, 100],
   'problemes-division': [0, 100], 'problemes-melange': [0, 100],
@@ -68,7 +69,8 @@ export function worksheetOperandOperation(type: string): '×' | '÷' | undefined
   const op = freeArithmeticType(type)
   if (op === '×' || binaryProductActivities.has(type)) return '×'
   if (op === '÷' || type === MISSING_NUMBER_TYPES.division || type === ILLUSTRATED_DIVISION ||
-    type === FISHING_DIVISION || type === pictureMathTypes.chocolateDivision) return '÷'
+    type === FISHING_DIVISION || type === pictureMathTypes.chocolateDivision || type === mentalTypes.closestQuotients ||
+    type === DIVISION_MOSAIC || type === mentalTypes.ladybugs) return '÷'
 }
 
 export function worksheetValueKind(config: ValueConfig) {
@@ -135,12 +137,14 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
     const [defaultMin, defaultMax] = activityBounds[type]!
     const min = config.numberMin ?? defaultMin
     const max = config.numberMax ?? defaultMax
-    const secondMin = type === FISHING_DIVISION ? 2 : type === pictureMathTypes.chocolateDivision ? CHOCOLATE_BAR_MIN_SIDE ** 2 : min
-    const secondMax = type === FISHING_DIVISION ? HUNT_DIVISOR_MAX : type === pictureMathTypes.chocolateDivision ? DIVISION_PICTURE_MAX_TOTAL / 2
+    const isQuotientActivity = type === FISHING_DIVISION || type === mentalTypes.closestQuotients || type === DIVISION_MOSAIC || type === mentalTypes.ladybugs
+    const secondMin = isQuotientActivity ? 2 : type === pictureMathTypes.chocolateDivision ? 1 : min
+    const secondMax = type === FISHING_DIVISION ? HUNT_DIVISOR_MAX : type === pictureMathTypes.chocolateDivision ? CHOCOLATE_PORTION_MAX
       : type === pictureMathTypes.dessertTrays ? DESSERT_TRAY_MAX_COLUMNS
+      : isQuotientActivity ? 12
       : type === MISSING_NUMBER_TYPES.division ? 10 : max
     return { min, max, decimals: false, resultMax: config.numberResultMax,
-      ...(operation && (includeActivityDefaults || independent || type === FISHING_DIVISION || type === pictureMathTypes.chocolateDivision) &&
+      ...(operation && (includeActivityDefaults || independent || isQuotientActivity || type === pictureMathTypes.chocolateDivision) &&
         { secondMin: config.numberSecondMin ?? secondMin, secondMax: config.numberSecondMax ?? secondMax }) }
   }
   const saved = numberRangeFrom(config)
@@ -161,6 +165,13 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
 export function worksheetValueError(config: ValueConfig): string | undefined {
   const kind = worksheetValueKind(config)
   if (!kind) return undefined
+  if (config.exerciseType === pictureMathTypes.chocolateDivision) {
+    const low = config.numberSecondMin ?? 1
+    const high = config.numberSecondMax ?? CHOCOLATE_PORTION_MAX
+    if (!Number.isInteger(low) || !Number.isInteger(high) || low < 1 || low > high || high > CHOCOLATE_PORTION_MAX) {
+      return `Choisissez des portions entre 1 et ${CHOCOLATE_PORTION_MAX} carrés.`
+    }
+  }
   if (config.exerciseType === ILLUSTRATED_DIVISION) {
     const { min, max, secondMin, secondMax, resultMax } = divisionPictureRange(config)
     const { capacityMin, capacityMax } = divisionPictureStyle(config.numeracyVariant)

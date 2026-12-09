@@ -1,7 +1,11 @@
 import { multiplicationTableProducts, valuesInRange, type NumberRange } from './difficulty'
 import { pick, shuffle, type Rng } from './rng'
+import { divisionMosaicPatterns } from './division-mosaic-patterns'
 
 export const PRODUCT_MOSAIC = 'multiplication-produits-motifs'
+export const DIVISION_MOSAIC = 'division-quotients-motifs'
+export const DIVISION_MOSAIC_COUNT = divisionMosaicPatterns.length
+export const isArithmeticMosaic = (type: string) => type === PRODUCT_MOSAIC || type === DIVISION_MOSAIC
 
 const SIZE = 15
 const EDGE = 2
@@ -94,17 +98,21 @@ export function productCategory(total: number, low: number, middle: number, high
   return total <= high ? 2 : 3
 }
 
-export function productMosaics(rng: Rng, count: number, range?: NumberRange): ProductMosaic[] {
-  const products = multiplicationTableProducts.filter(({ left, right, total }) => valuesInRange(range, [left, right], [total]))
-  const totals = [...new Set(products.map(({ total }) => total))].sort((a, b) => a - b)
+export function arithmeticMosaics(type: string, rng: Rng, count: number, range?: NumberRange): ProductMosaic[] {
+  const division = type === DIVISION_MOSAIC
+  const candidates = division ? multiplicationTableProducts.map(({ left, right, total }) => ({ left: total, right, total: left }))
+    : multiplicationTableProducts
+  const calculations = candidates.filter(({ left, right, total }) => valuesInRange(range, [left, right], [total]))
+  const totals = [...new Set(calculations.map(({ total }) => total))].sort((a, b) => a - b)
   if (totals.length < 4) return []
-  return shuffle(rng, motifs).slice(0, count).map(({ name, pixels }) => {
-    const low = range ? totals[Math.floor(totals.length / 4)]! : pick(rng, [20, 25, 30, 35])
-    const middle = range ? totals[Math.floor(totals.length / 2) - 1]! : pick(rng, [45, 50, 55])
-    const high = range ? totals[Math.floor(totals.length * .75) - 1]! : pick(rng, [65, 75, 85, 95])
+  const byRange = division || range
+  return shuffle<{ name: string; pixels: readonly string[] }>(rng, division ? divisionMosaicPatterns : motifs).slice(0, count).map(({ name, pixels }) => {
+    const low = byRange ? totals[Math.floor(totals.length / 4)]! : pick(rng, [20, 25, 30, 35])
+    const middle = byRange ? totals[Math.floor(totals.length / 2) - 1]! : pick(rng, [45, 50, 55])
+    const high = byRange ? totals[Math.floor(totals.length * .75) - 1]! : pick(rng, [65, 75, 85, 95])
     const rules = [`De ${low} à ${middle}`, `De ${middle + 1} à ${high}`, `Plus grand que ${high}`]
     const legend = shuffle(rng, palette).slice(0, 3).map((entry, i) => ({ ...entry, rule: rules[i]! }))
-    const pools = [0, 1, 2, 3].map(category => products.filter(({ total }) =>
+    const pools = [0, 1, 2, 3].map(category => calculations.filter(({ total }) =>
       productCategory(total, low, middle, high) === category))
     const values = Array.from({ length: SIZE }, (_, y) => Array.from({ length: SIZE }, (_, x) => {
       const pixel = pixels[y - EDGE]?.[x - EDGE]
@@ -112,7 +120,7 @@ export function productMosaics(rng: Rng, count: number, range?: NumberRange): Pr
       const beside = pixels[y - EDGE]?.[x - EDGE - 1]
       const category = pixel === 'o' ? 3 : pixel === 'x' ? up === 'x' || beside === 'x' ? 2 : 1 : 0
       const { left, right } = pick(rng, pools[category]!)
-      return { text: `${left} × ${right}`, category }
+      return { text: `${left} ${division ? '÷' : '×'} ${right}`, category }
     }))
     return { name, low, middle, high, legend, values }
   })

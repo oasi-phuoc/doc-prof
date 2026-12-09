@@ -55,7 +55,7 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
     case DICE_TOTALS:
       return [{ diceOutcome: 'wins' }, { diceOutcome: 'loses' }]
     case UNDERSTAND_PROBLEM:
-      return [{ problemChoiceFormat: 'texte' }, { problemChoiceFormat: 'images' }]
+      return [{ problemChoiceFormat: 'images' }, { problemChoiceFormat: 'texte' }]
     case FRISE_TYPE:
       return [{ friseMode: 'formes', count: 7 }, { friseMode: 'quadrillage', count: 1 }]
     case CONNECT_NUMBERS:

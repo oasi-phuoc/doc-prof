@@ -349,10 +349,8 @@ html,body,#root{
 }
 .column-heading-line{margin-bottom:5px}
 .column-item-heading{
-  flex:1 1 0;min-width:0;text-align:center;font-weight:600;line-height:1.3;overflow-wrap:anywhere
+  flex:1 1 0;min-width:0;margin:0;text-align:center;font-weight:600;line-height:1.3;overflow-wrap:anywhere
 }
-.column-item-number{font-weight:700;color:var(--purple)}
-.column-item-number:not(:last-child){margin-inline-end:.52em}
 .column-line{display:flex;align-items:center;gap:6px}
 .column-line-sign{
   flex:0 0 1.1em;width:1.1em;min-width:1.1em;
@@ -391,8 +389,8 @@ html,body,#root{
   margin:4px 0 3px
 }
 .division-column.school{width:100%;max-width:100%;min-width:0;overflow:hidden}
-:is([data-exercise-type="division-colonne"],[data-exercise-type="division-colonne-poser"]) .division-column.school{container-type:inline-size}
-:is([data-exercise-type="division-colonne"],[data-exercise-type="division-colonne-poser"]) .division-board .digit-cell{
+.division-column.school.has-centered-heading{container-type:inline-size;text-align:center}
+.division-column.has-centered-heading .division-board .digit-cell{
   width:min(28px,calc((100cqi - 30px) / var(--division-digit-count,10)));
   height:min(28px,calc((100cqi - 30px) / var(--division-digit-count,10)));
 }

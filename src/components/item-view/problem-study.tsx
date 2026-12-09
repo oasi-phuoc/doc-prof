@@ -1,5 +1,5 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
-import type { ProblemChoiceFormat, ProblemStudy } from '@/math/problem-study'
+import { problemObjectImage, type ProblemChoiceFormat, type ProblemStudy } from '@/math/problem-study'
 import type { MathItem, PreviewMode } from '@/math/types'
 import './problem-study.css'
 
@@ -7,7 +7,7 @@ function ChoiceBox({ checked }: { checked: boolean }) {
   return <span className="problem-study-box" aria-hidden="true" data-worksheet-checked={checked || undefined} />
 }
 
-export function ProblemStudyView({ item, study, mode, format }: {
+export function ProblemStudyView({ item, study, mode, format = 'images' }: {
   item: MathItem
   study: ProblemStudy
   mode: PreviewMode
@@ -40,7 +40,7 @@ export function ProblemStudyView({ item, study, mode, format }: {
               <span className="problem-study-objects" role="img"
                 aria-label={`${quantity} ${quantity === 1 ? study.picture.singular : study.picture.plural}`}>
                 {Array.from({ length: quantity }, (_, position) =>
-                  <img key={position} src={study.picture.src} alt="" width={40} height={40} />)}
+                  <img key={position} src={problemObjectImage(study.picture.src)} alt="" width={40} height={40} />)}
               </span>
             ) : <span>{option}</span>}
             {selected && <span className="sr-only">Bonne réponse</span>}

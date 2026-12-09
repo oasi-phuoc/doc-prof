@@ -7,11 +7,13 @@ export const mentalTypes = {
   differences: 'estimation-differences-vrai-faux',
   closest: 'estimation-differences-proches',
   closestProducts: 'multiplication-produits-decomposer',
+  closestQuotients: 'division-quotients-organises',
   squirrel: 'addition-ecureuil',
   pond: 'comparaison-nenuphars',
   move: 'problemes-demenagement',
   marbles: 'multiplication-billes-couleur',
   butterfly: 'multiplication-papillon',
+  ladybugs: 'division-coccinelles',
   pastries: 'multiplication-petits-gateaux',
   chocolates: 'multiplication-boite-chocolats',
 } as const
@@ -21,14 +23,16 @@ export const MIN_CLOSEST_QUESTIONS = 5
 export const MAX_CLOSEST_QUESTIONS = 10
 export const MAX_CLOSEST_DECOYS = 5
 export const MAX_CLOSEST_GROUPS = 12
-export const ORGANISED_PRODUCTS_EXTRA_GAP = 25
+export const ORGANISED_CALCULATION_EXTRA_GAP = 25
 export const MIN_BUTTERFLY_FLOWERS = 4
 export const MAX_BUTTERFLY_FLOWERS = 24
 export const MAX_BUTTERFLY_DECOYS = 16
 export const BUTTERFLY_INSTRUCTION = 'Calculez le résultat dans chaque fleur.\nColoriez les fleurs qui correspondent à un papillon avec sa couleur.'
+export const LADYBUG_INSTRUCTION = 'Trouvez le reste de chaque division.\nColoriez chaque feuille avec la couleur de la coccinelle qui porte ce reste.'
+export const LADYBUG_LEAF_COUNT = 30
 
-export function butterflyFlowerCount(value = 12) {
-  return Number.isFinite(value) ? Math.min(MAX_BUTTERFLY_FLOWERS, Math.max(MIN_BUTTERFLY_FLOWERS, Math.trunc(value))) : 12
+export function butterflyFlowerCount(value = MAX_BUTTERFLY_FLOWERS) {
+  return Number.isFinite(value) ? Math.min(MAX_BUTTERFLY_FLOWERS, Math.max(MIN_BUTTERFLY_FLOWERS, Math.trunc(value))) : MAX_BUTTERFLY_FLOWERS
 }
 
 export function butterflyDecoyCount(value = 8) {
@@ -45,7 +49,7 @@ export function closestDecoyCount(value = 3) {
 }
 
 export function closestGroupCount(value?: number, type?: string) {
-  const fallback = type === mentalTypes.closestProducts ? 5 : 1
+  const fallback = isOrganisedCalculation(type) ? 5 : 1
   return value != null && Number.isFinite(value) ? Math.min(MAX_CLOSEST_GROUPS, Math.max(1, Math.trunc(value))) : fallback
 }
 export const SQUIRREL_MIN = 20
@@ -77,6 +81,7 @@ export type MentalPractice =
   | { kind: 'match'; productMatch: ProductMatch }
   | { kind: 'flowers'; productColors: ProductColors }
   | { kind: 'butterflies'; targets: number[]; flowers: Product[] | number[] }
+  | { kind: 'ladybugs'; targets: number[]; leaves: { dividend: number; divisor: number }[] }
   | { kind: 'pastries' | 'chocolates'; rows: number; columns: number; visible: number[] }
 
 export function isMentalTable(type: string): boolean {
@@ -84,7 +89,11 @@ export function isMentalTable(type: string): boolean {
 }
 
 export function isClosestResultPractice(type: string): boolean {
-  return type === mentalTypes.closest || type === mentalTypes.closestProducts
+  return type === mentalTypes.closest || isOrganisedCalculation(type)
+}
+
+export function isOrganisedCalculation(type?: string): boolean {
+  return type === mentalTypes.closestProducts || type === mentalTypes.closestQuotients
 }
 
 export function isArithmeticTrail(type: string): boolean {
@@ -169,11 +178,14 @@ function closestDifferences(count: number, decoyCount: number, difficulty: Diffi
   })
 }
 
-function closestProducts(count: number, decoyCount: number, rng: Rng, group: number, range?: NumberRange): MathItem[] {
+function closestCalculations(type: string, count: number, decoyCount: number, rng: Rng, group: number, range?: NumberRange): MathItem[] {
   const unit = 10
+  const divide = type === mentalTypes.closestQuotients
+  const candidates = divide ? shuffle(rng, Array.from({ length: 149 }, (_, i) => i + 6).flatMap(total =>
+    Array.from({ length: 11 }, (_, i) => ({ left: total * (i + 2), right: i + 2, total })))) : products(rng)
   const round = (value: number) => Math.round(value / unit) * unit
   const byTarget = new Map<number, Product>()
-  for (const product of products(rng)) {
+  for (const product of candidates) {
     const target = round(product.total)
     if (Math.abs(product.total - target) < unit / 2 && !byTarget.has(target) &&
         valuesInRange(range, [product.left, product.right], [product.total, target])) byTarget.set(target, product)
@@ -182,7 +194,7 @@ function closestProducts(count: number, decoyCount: number, rng: Rng, group: num
   if (options.length < count + decoyCount) return [noWorksheetValues()]
   const distractors = options.slice(count, count + decoyCount).map(([target]) => target)
   return options.slice(0, count).map(([target, { left, right }]) =>
-    item({ kind: 'closest', calculation: `${left} × ${right}`, target, distractor: distractors[0]!, distractors, unit, group }, String(target)))
+    item({ kind: 'closest', calculation: `${left} ${divide ? '÷' : '×'} ${right}`, target, distractor: distractors[0]!, distractors, unit, group }, String(target)))
 }
 
 export function closestResultGroups(items: readonly MathItem[]) {
@@ -199,7 +211,9 @@ export function closestResultGroups(items: readonly MathItem[]) {
 
 export function closestResultItems(saved: MathItem[], generated: MathItem[], count: number, requestedDecoys?: number): MathItem[] {
   const previous = closestResultGroups(saved)
-  return [...closestResultGroups(generated)].flatMap(([group, entries]) =>
+  const groups = closestResultGroups(generated)
+  if (!groups.size) return generated.slice(0, 1)
+  return [...groups].flatMap(([group, entries]) =>
     completeClosestGroup(previous.get(group) ?? [], entries, count, requestedDecoys))
 }
 
@@ -218,10 +232,10 @@ function completeClosestGroup(saved: MathItem[], generated: MathItem[], count: n
   const first = choices[0]
   if (!first) return items
   const check = choices.map(({ calculation, target }) => {
-    const [left, operator, right] = calculation.split(/\s([−×])\s/u)
+    const [left, operator, right] = calculation.split(/\s([−×÷])\s/u)
     const a = Number(left?.replace(',', '.'))
     const b = Number(right?.replace(',', '.'))
-    const actual = operator === '×' ? a * b : a - b
+    const actual = operator === '×' ? a * b : operator === '÷' ? a / b : a - b
     return { actual, distance: Math.abs(actual - target) }
   })
   const unit = first.unit || 10
@@ -449,6 +463,26 @@ function butterflyFlowers(config: PageConfig, rng: Rng, range?: NumberRange): Ma
   return item({ kind: 'butterflies', targets, flowers }, targets.join(' · '))
 }
 
+function ladybugLeaves(rng: Rng, range?: NumberRange): MathItem {
+  const max = Math.min(10_000, Math.floor(range?.max ?? 144))
+  const pools = new Map<number, { dividend: number; divisor: number }[]>()
+  for (let divisor = Math.max(2, Math.ceil(range?.secondMin ?? 2)); divisor <= Math.min(12, range?.secondMax ?? 12); divisor++) {
+    for (let dividend = Math.max(divisor, Math.ceil(range?.min ?? 4)); dividend <= max; dividend++) {
+      if (!valuesInRange(range, [dividend, divisor], [Math.floor(dividend / divisor)])) continue
+      const remainder = dividend % divisor
+      const leaf = { dividend, divisor }
+      const pool = pools.get(remainder)
+      if (pool) pool.push(leaf)
+      else pools.set(remainder, [leaf])
+    }
+  }
+  const targets = shuffle(rng, [...pools.keys()].filter(remainder => pools.get(remainder)!.length >= Math.ceil(LADYBUG_LEAF_COUNT / 4))).slice(0, 4)
+  if (targets.length < 4) return noWorksheetValues()
+  const leaves = shuffle(rng, targets.flatMap((target, index) => shuffle(rng, pools.get(target)!)
+    .slice(0, Math.floor((LADYBUG_LEAF_COUNT + 3 - index) / 4))))
+  return item({ kind: 'ladybugs', targets, leaves }, leaves.map(({ dividend, divisor }) => dividend % divisor).join(' · '))
+}
+
 function filledTray(kind: 'pastries' | 'chocolates', difficulty: Difficulty, rng: Rng): MathItem {
   const rows = int(rng, 3, difficulty === 'facile' ? 4 : 7)
   const columns = int(rng, 4, difficulty === 'facile' ? 6 : 8)
@@ -462,14 +496,15 @@ export function mentalPracticeItems(config: PageConfig, difficulty: Difficulty, 
   const type = config.exerciseType
   if (!Object.values<string>(mentalTypes).includes(type)) return undefined
   if (type === mentalTypes.butterfly) return [butterflyFlowers(config, rng, range)]
+  if (type === mentalTypes.ladybugs) return [ladybugLeaves(rng, range)]
   const count = type === mentalTypes.squirrel ? 1 : Math.max(1, Math.min(config.count, TRAIL_MAX_COUNT))
   if (type === mentalTypes.sums || type === mentalTypes.differences) return truthQuestions(type, count, difficulty, rng)
   if (isClosestResultPractice(type)) {
     const questions = closestQuestionCount(count)
     const decoys = closestDecoyCount(config.closestDecoyCount)
     return Array.from({ length: closestGroupCount(config.closestGroupCount, type) }, (_, group) =>
-      type === mentalTypes.closestProducts
-        ? closestProducts(questions, decoys, rng, group, range)
+      isOrganisedCalculation(type)
+        ? closestCalculations(type, questions, decoys, rng, group, range)
         : closestDifferences(questions, decoys, difficulty, rng, group)).flat()
   }
   const used = new Set<string>()

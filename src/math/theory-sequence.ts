@@ -11,8 +11,8 @@ import { FISHING_DIVISION, FISHING_MULTIPLICATION, MISSING_NUMBER_TYPES } from '
 import { pictureMathTypes } from './arithmetic-pictures'
 import { mentalTypes } from './mental-practice'
 import { SPLIT_PRODUCTS } from './measurement-workshop'
-import { CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK } from './worksheet-practice'
-import { PRODUCT_MOSAIC } from './product-mosaic'
+import { CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK, ESTIMATE_QUOTIENTS_ON_TRACK } from './worksheet-practice'
+import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
 
 type TheoryUnitPlan = {
   id: string
@@ -69,7 +69,8 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Dans 14, le chiffre 1 vaut 10. Son produit occupe la ligne des dizaines.', 'Je multiplie par les unités, puis par les dizaines, et j’additionne les résultats.'),
   ],
   division: [
-    unit('partager', ['division-en-ligne', 'division'], [ILLUSTRATED_DIVISION, FISHING_DIVISION, pictureMathTypes.chocolateDivision, 'division-ligne'],
+    unit('partager', ['division-en-ligne', 'division'], [ILLUSTRATED_DIVISION, FISHING_DIVISION, pictureMathTypes.chocolateDivision,
+      mentalTypes.closestQuotients, ESTIMATE_QUOTIENTS_ON_TRACK, DIVISION_MOSAIC, CROSSED_DIVISIONS, mentalTypes.ladybugs, 'division-ligne'],
       'Le reste est plus petit que le nombre par lequel tu divises.', 'Je vérifie le partage avec quotient × diviseur + reste.'),
     unit('trous', ['division-a-trou', 'division-depart-manquant'], [MISSING_NUMBER_TYPES.division],
       'Repère quel nombre manque. Le nombre à partager et le diviseur ont des rôles différents.', 'Je remplace le trou par le nombre trouvé et je refais la division.'),

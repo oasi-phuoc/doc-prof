@@ -1,20 +1,28 @@
 import { int, pick, shuffle, type Rng } from './rng'
 import { calcBound, multiplicationTableProducts, noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { NUMBER_SEQUENCES_TOPIC } from './numeracy-workshop'
-import { PRODUCT_MOSAIC, productMosaics, type ProductMosaic } from './product-mosaic'
+import { arithmeticMosaics, DIVISION_MOSAIC, DIVISION_MOSAIC_COUNT, isArithmeticMosaic, PRODUCT_MOSAIC, type ProductMosaic } from './product-mosaic'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
 export const PLACE_LARGE_NUMBERS = 'nombres-placer-entiers'
 export const ESTIMATE_PRODUCTS_ON_TRACK = 'multiplication-placer-produits'
+export const ESTIMATE_QUOTIENTS_ON_TRACK = 'division-placer-quotients'
 export const TRACK_QUESTION_EXTRA_GAP = 25
 export const CROSSED_NUMBERS = 'multiplication-nombres-croises'
+export const CROSSED_DIVISIONS = 'division-nombres-croises'
+export const CROSSED_NUMBERS_INSTRUCTION = 'Complétez les cases pour obtenir les résultats indiqués à droite et en bas.'
 export const INTEGER_TRACK_RANGES: Readonly<Partial<Record<string, NumberRange>>> = {
   [PLACE_LARGE_NUMBERS]: { min: 0, max: 100, decimals: false },
   [ESTIMATE_PRODUCTS_ON_TRACK]: { min: 0, max: 150, decimals: false },
+  [ESTIMATE_QUOTIENTS_ON_TRACK]: { min: 0, max: 100, decimals: false },
 }
 
 export function isIntegerTrackPractice(type: string): boolean {
-  return type === PLACE_LARGE_NUMBERS || type === ESTIMATE_PRODUCTS_ON_TRACK
+  return Object.hasOwn(INTEGER_TRACK_RANGES, type)
+}
+
+export function isCrossedNumbers(type: string): boolean {
+  return type === CROSSED_NUMBERS || type === CROSSED_DIVISIONS
 }
 
 export type PracticeTrack = {
@@ -34,11 +42,13 @@ export type WorksheetPractice = {
   track?: PracticeTrack
   compactTrack?: boolean
   trackProducts?: [number, number][]
+  trackOperator?: '÷'
   tracks?: PracticeTrack[]
   arithmeticGrid?: {
     values: number[][]
     rowTotals: number[]
     columnTotals: number[]
+    operator?: '÷'
   }
   pyramid?: { values: number[][]; visible: [number, number][] }
   priority?: { values: number[]; printed: number[]; decimals: boolean }
@@ -269,8 +279,8 @@ export function largeNumberPlacementRows(points: PracticeTrack['points']): NonNu
   return [row(`Place ${prompt}.`, `${answer} (de gauche à droite)`)]
 }
 
-export function productPlacementRows(factors: [number, number][], points: PracticeTrack['points']): NonNullable<WorksheetPractice['rows']> {
-  return [row(factors.map(([left, right], i) => `${points[i]!.label} = ${left} × ${right}`).join(' · '),
+export function calculationPlacementRows(operands: [number, number][], points: PracticeTrack['points'], operator = '×'): NonNullable<WorksheetPractice['rows']> {
+  return [row(operands.map(([left, right], i) => `${points[i]!.label} = ${left} ${operator} ${right}`).join(' · '),
     points.map(({ at, label }) => `${label} = ${at}`).join(' · '))]
 }
 
@@ -283,12 +293,21 @@ function placeIntegersOnTrack(rng: Rng, range = INTEGER_TRACK_RANGES[PLACE_LARGE
   return { track, compactTrack: true, rows: largeNumberPlacementRows(track.points) }
 }
 
-function placeProductsOnTrack(rng: Rng, range = INTEGER_TRACK_RANGES[ESTIMATE_PRODUCTS_ON_TRACK]!): WorksheetPractice | undefined {
-  const track = integerTrack(range)
+function placeCalculationsOnTrack(rng: Rng, type: string, range?: NumberRange): WorksheetPractice | undefined {
+  const track = integerTrack(range ?? INTEGER_TRACK_RANGES[type]!)
   if (!track) return
-  const products = new Map(shuffle(rng, multiplicationTableProducts)
-    .filter(({ total }) => total >= track.start && total <= track.end).map(product => [product.total, product]))
-  const ordered = [...products.values()].sort((a, b) => a.total - b.total)
+  const divide = type === ESTIMATE_QUOTIENTS_ON_TRACK
+  const candidates = divide
+    ? Array.from({ length: 24 }, (_, i) => {
+      const total = int(rng, Math.floor(track.start + i * (track.end - track.start) / 24),
+        Math.floor(track.start + (i + 1) * (track.end - track.start) / 24))
+      const right = int(rng, 2, 12)
+      return { left: total * right, right, total }
+    })
+    : shuffle(rng, multiplicationTableProducts)
+  const byResult = new Map(candidates
+    .filter(({ total }) => total >= track.start && total <= track.end).map(calculation => [calculation.total, calculation]))
+  const ordered = [...byResult.values()].sort((a, b) => a.total - b.total)
   const size = Math.min(4, ordered.length)
   if (!size) return
   // Un produit par tranche pour répartir les réponses le long de la droite.
@@ -301,7 +320,8 @@ function placeProductsOnTrack(rng: Rng, range = INTEGER_TRACK_RANGES[ESTIMATE_PR
     track,
     compactTrack: true,
     trackProducts,
-    rows: productPlacementRows(trackProducts, track.points),
+    trackOperator: divide ? '÷' : undefined,
+    rows: calculationPlacementRows(trackProducts, track.points, divide ? '÷' : '×'),
   }
 }
 
@@ -400,9 +420,34 @@ function multiplicativePractice(rng: Rng, difficulty: Difficulty): WorksheetPrac
   ] }
 }
 
-export function crossedNumberGrid(values: number[][]): NonNullable<WorksheetPractice['arithmeticGrid']> {
-  return { values, rowTotals: values.map(product),
-    columnTotals: values[0]!.map((_, column) => product(values.map(line => line[column]!))) }
+export function crossedNumberGrid(values: number[][], operator?: '÷'): NonNullable<WorksheetPractice['arithmeticGrid']> {
+  const result = operator === '÷' ? ([first, ...rest]: number[]) => first! / product(rest) : product
+  return { values, operator, rowTotals: values.map(result),
+    columnTotals: values[0]!.map((_, column) => result(values.map(line => line[column]!))) }
+}
+
+export function crossedNumberAnswer(grid: NonNullable<WorksheetPractice['arithmeticGrid']>) {
+  return grid.values.map(line => line.join(` ${grid.operator ?? '×'} `)).join(' et ')
+}
+
+function crossedDivisions(rng: Rng, _difficulty: Difficulty, range?: NumberRange): WorksheetPractice | undefined {
+  const base = [1, 2, 3, 4, 5, 6]
+  const min = range?.min ?? 2
+  const max = range?.max ?? 999
+  const pool = base.filter(value => value >= min && value <= max)
+  if (!pool.length) return
+  const transpose = rng() < .5
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const [b, c, rowQuotient, e, f, multiplier] = [
+      pick(rng, pool), pick(rng, pool), pick(rng, base), pick(rng, base), pick(rng, base), pick(rng, base),
+    ] as const
+    const start = b * c * rowQuotient
+    const first = [start * e * f * multiplier, b * e, c * f]
+    const second = [start, b, c]
+    const grid = crossedNumberGrid(transpose ? first.map((n, i) => [n, second[i]!]) : [first, second], '÷')
+    if (Math.max(...grid.values.flat()) <= max &&
+        valuesInRange(range, grid.values.flat(), [...grid.rowTotals, ...grid.columnTotals])) return { arithmeticGrid: grid }
+  }
 }
 
 function arithmeticGrid(rng: Rng, _difficulty: Difficulty, range?: NumberRange): WorksheetPractice | undefined {
@@ -543,10 +588,13 @@ const definitions = {
   'estimation-remplacer-nombres-ronds': ['estimation', 'Remplacer par des nombres ronds', 'En CSC, arrondis à la dizaine. En CFR, arrondis à la centaine. En CAP, arrondis au millier.', rounding],
   'estimation-nombres-cibles': ['estimation', 'Atteindre un nombre cible', 'Complète chaque calcul pour atteindre le résultat indiqué.', targets],
   'estimation-placer-resultats': ['estimation', 'Estimer et placer les résultats', 'Place chaque lettre près de la valeur du résultat. Vérifie ensuite par le calcul.', estimateOnTrack],
-  [ESTIMATE_PRODUCTS_ON_TRACK]: ['multiplication', 'Estime les produits sur une droite', 'Coloriez l’intervalle où se trouve chaque produit.', (rng, _level, range) => placeProductsOnTrack(rng, range)],
+  [ESTIMATE_PRODUCTS_ON_TRACK]: ['multiplication', 'Estime les produits sur une droite', 'Coloriez l’intervalle où se trouve chaque produit.', (rng, _level, range) => placeCalculationsOnTrack(rng, ESTIMATE_PRODUCTS_ON_TRACK, range)],
+  [ESTIMATE_QUOTIENTS_ON_TRACK]: ['division', 'Estimer les quotients sur une droite', 'Coloriez l’intervalle où se trouve chaque quotient.', (rng, _level, range) => placeCalculationsOnTrack(rng, ESTIMATE_QUOTIENTS_ON_TRACK, range)],
   [PRODUCT_MOSAIC]: ['multiplication', 'Motif caché dans les produits', 'Calculez chaque produit. Coloriez les cases selon la légende.'],
+  [DIVISION_MOSAIC]: ['division', 'Motif caché dans les quotients', 'Calculez chaque quotient. Coloriez les cases selon la légende.'],
   'multiplication-multiples-et-trous': ['multiplication', 'Bouts de tables et multiples', 'Vérifie les produits et les multiples.', multiplicativePractice],
-  [CROSSED_NUMBERS]: ['multiplication', 'Nombres croisés', 'Utilisez une fois chacun des nombres proposés.', arithmeticGrid],
+  [CROSSED_NUMBERS]: ['multiplication', 'Nombres croisés', CROSSED_NUMBERS_INSTRUCTION, arithmeticGrid],
+  [CROSSED_DIVISIONS]: ['division', 'Nombres croisés', CROSSED_NUMBERS_INSTRUCTION, crossedDivisions],
   'addition-pyramide-apicole': ['addition', 'Pyramide apicole des sommes', 'Écris dans chaque alvéole la somme des deux nombres juste en dessous.', (rng, level) => pyramid(rng, level, false)],
   'addition-nombres-prioritaires': ['addition', 'Nombres prioritaires', PRIORITY_INSTRUCTION, (rng, _, range) => priorityNumbers(rng, false, range)],
   'decimaux-nombres-prioritaires': ['decimaux', 'Nombres à virgule prioritaires', PRIORITY_INSTRUCTION, (rng, _, range) => priorityNumbers(rng, true, range)],
@@ -559,15 +607,15 @@ export function isWorksheetPractice(type: string): boolean {
 
 export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions).map(([id, [topic, label, instruction]]) => ({
   id, topic, label, description: instruction, instruction,
-  visual: 'texte', supportsNumberRange: isIntegerTrackPractice(id) ? undefined : false,
-  preferredColumns: id.endsWith('-nombres-prioritaires') ? 2 : 1,
-  preferredCount: id === CROSSED_NUMBERS ? 3 : isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
-  maxCount: id === PRODUCT_MOSAIC ? 15 : 12,
+  visual: 'texte', supportsNumberRange: isIntegerTrackPractice(id) || id === CROSSED_DIVISIONS || id === DIVISION_MOSAIC ? undefined : false,
+  preferredColumns: isCrossedNumbers(id) || id.endsWith('-nombres-prioritaires') ? 2 : 1,
+  preferredCount: isCrossedNumbers(id) || isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
+  maxCount: id === DIVISION_MOSAIC ? DIVISION_MOSAIC_COUNT : id === PRODUCT_MOSAIC ? 15 : 12,
 }))
 
 export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty, range?: NumberRange): MathItem[] | undefined {
-  if (type === PRODUCT_MOSAIC) {
-    const mosaics = productMosaics(rng, count, range)
+  if (isArithmeticMosaic(type)) {
+    const mosaics = arithmeticMosaics(type, rng, count, range)
     return mosaics.length ? mosaics.map(mosaic => ({
       layout: 'picture-math', hideItemNumber: true, worksheetPractice: { mosaic }, answer: mosaic.name,
     })) : [noWorksheetValues()]
@@ -579,7 +627,7 @@ export function worksheetPracticeItems(type: string, count: number, rng: Rng, le
     if (!worksheetPractice) return noWorksheetValues()
     return { layout: 'picture-math', hideItemNumber: !isIntegerTrackPractice(type), worksheetPractice,
       answer: worksheetPractice.rows?.map(({ answer }) => answer).join(' · ') ??
-        worksheetPractice.arithmeticGrid?.values.map(line => line.join(' × ')).join(' et ') ??
+        (worksheetPractice.arithmeticGrid && crossedNumberAnswer(worksheetPractice.arithmeticGrid)) ??
         worksheetPractice.pyramid?.values.map(line => line.join(' · ')).join(' / ') ??
         worksheetPractice.priority?.values.map(n => worksheetPractice.priority!.decimals ? decimal(n) : n).join(' · ') ?? '' }
   })

@@ -22,8 +22,8 @@ const { numericExerciseFields } = load(root + '/src/math/libre-numeric-exercises
 const { withMathObjectQuantities } = load(root + '/src/math/object-quantities.ts')
 const { pictureMathEditor } = load(root + '/src/math/libre-picture-math.ts')
 const { mentalValueEditor } = load(root + '/src/math/libre-mental-values.ts')
-const { PRODUCT_MOSAIC, productCategory } = load(root + '/src/math/product-mosaic.ts')
-const { completePriorityGrid, CROSSED_NUMBERS } = load(root + '/src/math/worksheet-practice.ts')
+const { DIVISION_MOSAIC, PRODUCT_MOSAIC, productCategory } = load(root + '/src/math/product-mosaic.ts')
+const { completePriorityGrid, CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_QUOTIENTS_ON_TRACK } = load(root + '/src/math/worksheet-practice.ts')
 const { worksheetPracticeValueEditor } = load(root + '/src/math/libre-worksheet-practice.ts')
 const { updateColumnCalculation } = load(root + '/src/components/generator/libre/column-calculation.ts')
 const { rerollFlatActivity } = load(root + '/src/components/generator/libre/flat-items.ts')
@@ -41,7 +41,7 @@ test('illustrated division shares pencils, ice cream and marbles with independen
   assert(division.includes(exerciseType) && division.indexOf(exerciseType) < division.indexOf('division-ligne'))
   assert.deepEqual(mathTopicVariants(exerciseType).map(variant => variant.numeracyVariant), ['crayons', 'glaces', 'billes'])
 
-  for (const [numeracyVariant, low, high] of [['crayons', 4, 12], ['glaces', 1, 6], ['billes', 7, 12]]) {
+  for (const [numeracyVariant, low, high] of [['crayons', 4, 12], ['glaces', 1, 12], ['billes', 7, 12]]) {
     const range = worksheetValueRange({ exerciseType, numeracyVariant })
     assert.deepEqual([range.min, range.max, range.secondMin, range.secondMax], [4, 144, low, high])
     const items = worksheet('algèbre', exerciseType, 'facile', 42, { numeracyVariant, count: 3 })
@@ -71,14 +71,38 @@ test('illustrated division shares pencils, ice cream and marbles with independen
   assert.equal(pictureMathEditor(exact).change(0, 36).answer, '6 boîtes pleines')
   assert.equal(typeof pictureMathEditor(exact).change(0, 31), 'string')
   assert(worksheetValueError({ exerciseType, numberMin: 0 }))
-  assert(worksheetValueError({ exerciseType, numeracyVariant: 'glaces', numberSecondMax: 7 }))
+  assert(worksheetValueError({ exerciseType, numeracyVariant: 'glaces', numberSecondMax: 13 }))
+})
+
+test('editing ice cream scoops updates the platter and keeps the requested count', () => {
+  const pictureMath = { kind: 'divide', form: 'glaces', total: 21, capacity: 3, illustration: 1, allowRemainder: false }
+  const item = { layout: 'picture-math', pictureMath, answer: '7 coupes' }
+  const editor = pictureMathEditor(item)
+  const fourScoops = editor.change(1, 4)
+  assert.deepEqual([fourScoops.pictureMath.total, fourScoops.pictureMath.capacity, fourScoops.answer], [20, 4, '5 plateaux'])
+  const twentyFive = pictureMathEditor(fourScoops).change(0, 25)
+  assert.deepEqual([twentyFive.pictureMath.total, twentyFive.pictureMath.capacity, twentyFive.answer], [25, 5, '5 plateaux'])
+  const twelveScoops = editor.change(1, 12)
+  assert.deepEqual([twelveScoops.pictureMath.total, twelveScoops.pictureMath.capacity, twelveScoops.answer], [24, 12, '2 plateaux'])
+  const withRemainder = pictureMathEditor({ ...item, pictureMath: { ...pictureMath, allowRemainder: true } }).change(1, 4)
+  assert.deepEqual([withRemainder.pictureMath.total, withRemainder.pictureMath.capacity, withRemainder.answer], [21, 4, '5 plateaux et 1 boule restante'])
+
+  const [saved] = buildWorksheets([{
+    domain: 'algèbre', topic: 'division', exerciseType: ILLUSTRATED_DIVISION, numeracyVariant: 'glaces', count: 1, columns: 1,
+    libreItems: [item],
+    libreInstruction: 'Lisez le nombre de boules de glace sur le pot.\nComptez les boules dans la coupe.\nCalculez combien de coupes identiques vous pouvez servir.',
+  }], 19)
+  assert.match(saved.blocks[0].instruction, /Comptez les boules sur le plateau/)
+  assert.equal(saved.items[0].answer, '7 plateaux')
 })
 
 test('the hunt and the chocolate bars precede line division and both have exact corrections', () => {
   const chocolate = pictureMathTypes.chocolateDivision
   const types = typesForTopic('division').map(type => type.id)
   const next = types.indexOf('division-ligne')
-  assert.deepEqual(types.slice(next - 3, next), [ILLUSTRATED_DIVISION, FISHING_DIVISION, chocolate])
+  const organised = 'division-quotients-organises'
+  assert.deepEqual(types.slice(next - 8, next), [ILLUSTRATED_DIVISION, FISHING_DIVISION, chocolate,
+    organised, ESTIMATE_QUOTIENTS_ON_TRACK, DIVISION_MOSAIC, CROSSED_DIVISIONS, 'division-coccinelles'])
   assert.equal(exerciseTypeById[FISHING_DIVISION].label, 'La grande chasse')
 
   const [hunt] = worksheet('algèbre', FISHING_DIVISION, 'facile', 19, {
@@ -103,19 +127,19 @@ test('the hunt and the chocolate bars precede line division and both have exact 
     assert.equal(new Set(bars.map(({ pictureMath }) => pictureMath.portrait)).size, 6)
     for (const item of bars) {
       const { squares, rows, columns, groups, portrait } = item.pictureMath
-      const size = rows * columns
-      assert(squares % size === 0 && squares <= size * groups)
+      assert(squares >= 1 && squares <= 12 && rows * columns * groups % squares === 0)
       assert.equal(item.answer, chocolateDivisionResult(item.pictureMath).answer)
       portraits.add(portrait)
     }
   }
   assert.equal(portraits.size, 10)
   const [withRemainder] = worksheet('algèbre', chocolate, 'facile', 19, {
-    count: 1, divisionWithRemainder: true, numberLibre: true, numberMin: 79, numberMax: 79,
-    numberSecondMin: 36, numberSecondMax: 36,
+    count: 1, divisionWithRemainder: true, numberLibre: true, numberMin: 108, numberMax: 108,
+    numberSecondMin: 5, numberSecondMax: 5,
   })
-  assert.equal(withRemainder.answer, '2 plaques entières et 7 carrés')
-  assert.equal(pictureMathEditor(withRemainder).change(0, 75).answer, '2 plaques entières et 3 carrés')
+  assert.equal(withRemainder.answer, '21 fois et il reste 3 carrés')
+  assert.equal(pictureMathEditor(withRemainder).change(0, 7).answer, '15 fois et il reste 3 carrés')
+  assert.equal(typeof pictureMathEditor(withRemainder).change(0, 13), 'string')
 })
 
 test('picture subtraction numbers run from zero to ten in the draw and the editors', () => {
@@ -729,16 +753,85 @@ test('four movable clues solve the priority grid and both grid activities can re
   }
 })
 
-test('crossed numbers default to three unnumbered questions with rectangular grids', () => {
-  assert.equal(exerciseTypeById[CROSSED_NUMBERS].preferredCount, 3)
-  const items = worksheet('algèbre', CROSSED_NUMBERS, 'facile', 63, { count: 12 })
-  const shapes = new Set()
-  for (const { worksheetPractice: { arithmeticGrid: grid }, hideItemNumber } of items) {
-    assert.equal(hideItemNumber, true)
-    shapes.add(`${grid.values.length}×${grid.columnTotals.length}`)
-    assert.equal(new Set(grid.values.flat()).size, 6)
+test('crossed numbers use four unnumbered grids in two columns and compute the indicated operation', () => {
+  for (const type of [CROSSED_NUMBERS, CROSSED_DIVISIONS]) {
+    const { preferredCount, preferredColumns } = exerciseTypeById[type]
+    assert.deepEqual([preferredCount, preferredColumns], [4, 2])
+    const [sheet] = buildWorksheets([{ domain: 'algèbre', topic: exerciseTypeById[type].topic, exerciseType: type, count: 4, columns: 2 }], 63)
+    assert.equal(worksheetBlockColumns(sheet.blocks[0]), 2)
+    const items = worksheet('algèbre', type, 'facile', 63, { count: 12 })
+    const shapes = new Set()
+    for (const { worksheetPractice: { arithmeticGrid: grid }, hideItemNumber } of items) {
+      assert.equal(hideItemNumber, true)
+      shapes.add(`${grid.values.length}×${grid.columnTotals.length}`)
+      const result = values => values.reduce((a, b) => type === CROSSED_DIVISIONS ? a / b : a * b)
+      assert.deepEqual(grid.rowTotals, grid.values.map(result))
+      assert.deepEqual(grid.columnTotals, grid.values[0].map((_, x) => result(grid.values.map(line => line[x]))))
+      assert([...grid.rowTotals, ...grid.columnTotals].every(Number.isInteger))
+    }
+    assert.deepEqual([...shapes].sort(), ['2×3', '3×2'])
   }
-  assert.deepEqual([...shapes].sort(), ['2×3', '3×2'])
+})
+
+test('division practice generates solvable estimates, 25 unique mosaics and 30 distinct leaves', () => {
+  const organisedType = 'division-quotients-organises'
+  const estimates = worksheet('algèbre', organisedType, 'facile', 23)
+  assert.equal(estimates.length, 25)
+  for (const { mentalPractice: { calculation, target, distractors }, answer } of estimates) {
+    const [dividend, divisor] = readNumbers(calculation)
+    assert.equal(dividend % divisor, 0)
+    assert.equal(Math.round(dividend / divisor / 10) * 10, target)
+    assert(distractors.every(decoy => Math.abs(dividend / divisor - decoy) > Math.abs(dividend / divisor - target)))
+    assert.equal(answer, String(target))
+  }
+  const [track] = worksheet('algèbre', ESTIMATE_QUOTIENTS_ON_TRACK, 'facile', 23, { count: 1 })
+  const practice = track.worksheetPractice
+  assert.equal(practice.track.points.length, 4)
+  assert(practice.track.points.every(({ at }, i) => practice.trackProducts[i][0] / practice.trackProducts[i][1] === at))
+  assert.match(practice.rows[0].question, /÷/)
+  const mosaics = worksheet('algèbre', DIVISION_MOSAIC, 'facile', 23, { count: 25 })
+    .map(({ worksheetPractice }) => worksheetPractice.mosaic)
+  assert.equal(mosaics.length, 25)
+  assert.equal(new Set(mosaics.map(({ name }) => name)).size, 25)
+  assert.equal(new Set(mosaics.map(({ values }) => values.map(line => line.map(({ category }) => category > 0).join()).join())).size, 25)
+  for (const { values, low, middle, high } of mosaics) {
+    for (const { text, category } of values.flat()) {
+      const [dividend, divisor] = readNumbers(text)
+      assert.match(text, /÷/)
+      assert.equal(dividend % divisor, 0)
+      assert.equal(productCategory(dividend / divisor, low, middle, high), category)
+    }
+  }
+  const [ladies] = worksheet('algèbre', 'division-coccinelles', 'facile', 23, { count: 1 })
+  const { targets, leaves } = ladies.mentalPractice
+  assert.equal(new Set(targets).size, 4)
+  assert.equal(leaves.length, 30)
+  assert.equal(new Set(leaves.map(({ dividend, divisor }) => `${dividend}/${divisor}`)).size, 30)
+  assert.deepEqual(new Set(leaves.map(({ dividend, divisor }) => dividend % divisor)), new Set(targets))
+  assert.equal(mentalValueEditor(ladies).objects.groups.length, 30)
+})
+
+test('the first pastry tray is large and all the trays fit within twelve rows and columns', () => {
+  for (let seed = 1; seed <= 6; seed++) {
+    const trays = worksheet('algèbre', pictureMathTypes.dessertTrays, 'facile', seed, { count: 6 })
+    assert.equal(trays.length, 6)
+    assert(trays[0].pictureMath.rows >= 5 && trays[0].pictureMath.columns >= 7)
+    assert(trays.every(({ pictureMath }) => pictureMath.rows <= 12 && pictureMath.columns <= 12))
+  }
+})
+
+test('the problems menu keeps the reading and comprehension exercises with their requested defaults', () => {
+  const types = typesForTopic('problemes')
+  assert.equal(types[0].id, 'problemes-lire')
+  assert.equal(types[0].preferredCount, 12)
+  assert.equal(types.find(type => type.id === 'problemes-comprendre').preferredCount, 8)
+  assert(!types.some(type => /^théorie|^theorie/i.test(type.label)))
+  const items = worksheet('algèbre', 'problemes-comprendre', 'facile', 42, { count: 8 })
+  assert.equal(items.length, 8)
+  for (const { problemStudy } of items) {
+    assert.match(problemStudy.picture.src, /\/comprendre-probleme\/.*\.webp$/u)
+    assert.equal(problemStudy.quantities.length, 2)
+  }
 })
 
 test('birds match unique net products and butterfly targets keep the selected flower counts', () => {
@@ -767,7 +860,7 @@ test('birds match unique net products and butterfly targets keep the selected fl
     const { targets, flowers } = item.mentalPractice
     assert.equal(new Set(targets).size, 4)
     assert(flowers.every(({ left, right, total }) => left * right === total))
-    assert.equal(flowers.filter(({ total }) => targets.includes(total)).length, flowerCount ?? 12)
+    assert.equal(flowers.filter(({ total }) => targets.includes(total)).length, flowerCount ?? 24)
     assert.equal(flowers.filter(({ total }) => !targets.includes(total)).length, decoyCount ?? 8)
     for (const target of targets) {
       const factorizations = flowers.filter(({ total }) => total === target)
@@ -790,7 +883,7 @@ test('birds match unique net products and butterfly targets keep the selected fl
     const rerolled = rerollFlatActivity({ ...page, libreItems: [item] }, 0, 0, 63, 510873, new Set())
     const next = rerolled.libreItems[0].mentalPractice
     assert.notDeepEqual(next, item.mentalPractice)
-    assert.equal(next.flowers.filter(({ total }) => next.targets.includes(total)).length, flowerCount ?? 12)
+    assert.equal(next.flowers.filter(({ total }) => next.targets.includes(total)).length, flowerCount ?? 24)
     assert.equal(next.flowers.filter(({ total }) => !next.targets.includes(total)).length, decoyCount ?? 8)
   }
 })

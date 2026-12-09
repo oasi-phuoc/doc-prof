@@ -7,7 +7,7 @@ import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMPARISON_TOPIC, comparisonTypes } from './comparison'
 import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, chocolateDivisionInstruction, LEGACY_HEXAGON_ADDITION, pictureMathTypes, SUBTRACTION_MENTAL } from './arithmetic-pictures'
-import { BUTTERFLY_INSTRUCTION, MAX_CLOSEST_QUESTIONS, mentalTypes, MIN_CLOSEST_QUESTIONS, squirrelInstruction, TRAIL_MAX_COUNT } from './mental-practice'
+import { BUTTERFLY_INSTRUCTION, LADYBUG_INSTRUCTION, MAX_CLOSEST_QUESTIONS, mentalTypes, MIN_CLOSEST_QUESTIONS, squirrelInstruction, TRAIL_MAX_COUNT } from './mental-practice'
 import { countingTypes } from './counting'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyMultiplicationPicturePractices, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
@@ -209,10 +209,10 @@ const choiceNumberType = (topic: keyof typeof MISSING_NUMBER_TYPES) =>
     { preferredColumns: topic === 'addition' || topic === 'soustraction' ? 3 : 2, preferredCount: topic === 'addition' || topic === 'soustraction' ? 12 : 10,
       maxCount: 25, supportsNumberRange: false })
 
-const closestResultType = (id: string, topic: string, label: string, operation: 'soustraction' | 'multiplication') =>
+const closestResultType = (id: string, topic: string, label: string, operation: 'soustraction' | 'multiplication' | 'division') =>
   t(id, topic, label, `Associer chaque ${operation} à son résultat approché.`,
-    `Pour chaque ${operation}, colorie le nombre le plus proche du résultat. Tu peux aussi noter la lettre dans la case.`,
-    'texte', { preferredColumns: 1, preferredCount: MIN_CLOSEST_QUESTIONS, maxCount: MAX_CLOSEST_QUESTIONS, supportsNumberRange: false })
+    `Pour chaque ${operation}, coloriez le nombre le plus proche du résultat. Vous pouvez aussi noter la lettre dans la case.`,
+    'texte', { preferredColumns: 1, preferredCount: MIN_CLOSEST_QUESTIONS, maxCount: MAX_CLOSEST_QUESTIONS, supportsNumberRange: operation === 'division' ? undefined : false })
 
 const bagExerciseOptions = { preferredColumns: 1, preferredCount: 5, maxCount: 24, supportsNumberRange: false } satisfies Partial<ExerciseType>
 
@@ -776,8 +776,11 @@ export const exerciseTypes: ExerciseType[] = [
     divisionPictureInstruction(), 'texte', { preferredColumns: 1, preferredCount: 3, maxCount: DIVISION_PICTURE_MAX_QUESTIONS }),
   t(FISHING_DIVISION, 'division', 'La grande chasse', 'Associer des divisions exactes à leurs quotients.',
     fishingInstruction(undefined, '÷'), 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
-  t(pictureMathTypes.chocolateDivision, 'division', 'Les plaques de chocolat', 'Trouver le nombre de plaques de chocolat à prendre.',
+  t(pictureMathTypes.chocolateDivision, 'division', 'Les plaques de chocolat', 'Trouver combien de fois on peut manger la même quantité de chocolat.',
     chocolateDivisionInstruction(), 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: DIVISION_PICTURE_MAX_QUESTIONS }),
+  closestResultType(mentalTypes.closestQuotients, 'division', 'Calcul organisé', 'division'),
+  t(mentalTypes.ladybugs, 'division', 'Coccinelles et feuilles', 'Associer chaque division à son reste.',
+    LADYBUG_INSTRUCTION, 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
   t('division-ligne', 'division', 'En ligne', 'Calculer 56 ÷ 7 = ?', 'Calculez chaque quotient.', 'ligne'),
   choiceNumberType('division'),
   t('division-colonne', 'division', 'En colonnes', 'Division posée en grille (dividende, étapes, quotient, reste).', 'Effectuez les divisions en colonnes. Écrivez les étapes, le quotient et le reste.', 'colonne', { preferredColumns: 2, preferredCount: 6 }),
@@ -787,9 +790,9 @@ export const exerciseTypes: ExerciseType[] = [
   t(mentalTypes.move, 'problemes', 'Déménagement · Le moins de trajets', 'Répartir les caisses en respectant une charge maximale.', '', 'texte',
     { preferredColumns: 1, preferredCount: 1, maxCount: 25, supportsNumberRange: false }),
   t(READ_PROBLEM, 'problemes', 'Lire un problème', 'Reconnaître les textes qui demandent un calcul.', READ_PROBLEM_INSTRUCTION, 'texte',
-    { preferredColumns: 2, preferredCount: PROBLEM_READING_COUNT, maxCount: PROBLEM_READING_COUNT, supportsNumberRange: false }),
+    { preferredColumns: 2, preferredCount: 12, maxCount: PROBLEM_READING_COUNT, supportsNumberRange: false }),
   t(UNDERSTAND_PROBLEM, 'problemes', 'Comprendre le problème', 'Choisir la réponse en texte ou en images.', UNDERSTAND_PROBLEM_INSTRUCTION, 'texte',
-    { preferredColumns: 1, preferredCount: PROBLEM_CHOICE_COUNT, maxCount: PROBLEM_CHOICE_COUNT, supportsNumberRange: false }),
+    { preferredColumns: 1, preferredCount: 8, maxCount: PROBLEM_CHOICE_COUNT, supportsNumberRange: false }),
   t('problemes-addition', 'problemes', 'Addition', 'Petits problèmes d’addition.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
   t('problemes-soustraction', 'problemes', 'Soustraction', 'Petits problèmes de soustraction.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
   t('problemes-add-sub', 'problemes', 'Addition et soustraction', 'Problèmes mêlant additions et soustractions.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
@@ -1312,6 +1315,7 @@ export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[
     return [exerciseTypeById[FORMES_VOCABULARY]!, ...topicChoices.filter(({ id }) =>
       id !== FORMES_VOCABULARY && !id.startsWith(MATH_THEORY_PREFIX))]
   }
+  if (topic === 'problemes') return topicChoices.filter(({ id }) => !id.startsWith(MATH_THEORY_PREFIX))
   return topicChoices
 }
 

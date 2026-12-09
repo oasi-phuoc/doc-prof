@@ -28,18 +28,19 @@
 }
 .problem-study-row {
   display: grid; grid-template-columns: minmax(0, 1.75fr) repeat(2, minmax(0, 1fr));
-  align-items: stretch;
+  align-items: stretch; min-block-size: max(25mm, calc(5.28em + 4mm + 2px));
 }
 .problem-study-row > :is(p, div) { padding: 2mm; }
 .problem-study-option { display: flex; align-items: center; gap: 1.4mm; border-inline-start: 1px solid var(--problem-card-line); }
 .problem-study-option[data-correct] { background: var(--math-answer-fill, #e1f1df); color: var(--math-answer-color, #164d23); font-weight: 700; }
 .problem-study-objects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: .65mm; }
-.problem-study-objects img { display: block; width: 100%; height: 6mm; object-fit: contain; }
+.problem-study-objects img { display: block; width: 100%; height: 6mm; object-fit: contain; background: transparent; }
 .a5-half .exercise-item[data-problem-study] { gap: 1.5mm; }
 .a5-half .exercise-item[data-problem-study] > .item-content { font-size: calc(9.6pt * var(--app-font-scale, 1)); line-height: 1.24; }
 .a5-half .problem-study-card { padding: 1.5mm; min-height: 23mm; }
 .a5-half .problem-study-card-footer img { height: 13mm; max-width: 19mm; }
 .a5-half .problem-study-row > :is(p, div) { padding: 1.25mm; }
+.a5-half .problem-study-row { min-block-size: max(19mm, calc(4.96em + 2.5mm + 2px)); }
 .a5-half .problem-study-option { gap: .85mm; }
 .a5-half .problem-study-box { width: 3.6mm; height: 3.6mm; }
 .a5-half .problem-study-objects img { height: 4.5mm; }

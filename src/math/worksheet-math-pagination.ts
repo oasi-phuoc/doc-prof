@@ -31,7 +31,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.additionObject || item.subtractionObjects) return a5 ? 76 : 103
   if (item.repeatedAdditionCards) return a5 ? 105 : 118
   if (item.pictureMath?.kind === 'thirty') return a5 ? 108 : 130
-  if (item.pictureMath?.kind === 'divide') return a5 ? 164 : 190
+  if (item.pictureMath?.kind === 'divide') return item.pictureMath.form === 'glaces' ? (a5 ? 187 : 220) : (a5 ? 164 : 190)
   if (item.pictureMath?.kind === 'chocolate-division') return (a5 ? 61 : 75) + (item.pictureMath.rows * 4.5 + 12) * 96 / 25.4
   if (item.pictureMath?.kind === 'multiply') {
     const { form, rows, columns, groups } = item.pictureMath

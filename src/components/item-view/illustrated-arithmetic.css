@@ -257,15 +257,23 @@
   line-height: 1;
 }
 .fishing-fish[data-mirrored] span { left: 55%; }
-.fishing-bird span { color: var(--ink); background: #fff; border-radius: .35em; padding: .08em .28em; }
-.fishing-forest-animal span { left: var(--forest-label-x); top: var(--forest-label-y); }
-.fishing-forest-animal[data-mirrored] span { left: calc(100% - var(--forest-label-x)); }
+:is(.fishing-bird, .fishing-forest-animal) span {
+  left: var(--animal-label-x);
+  top: var(--animal-label-y);
+  font-size: min(.92em, calc(var(--fish-size) * .16));
+}
+:is(.fishing-bird, .fishing-forest-animal)[data-mirrored] span { left: calc(100% - var(--animal-label-x)); }
+.fishing-bird span { font-size: min(.92em, calc(var(--fish-size) * .13)); }
+.fishing-bird[data-long-label] span {
+  font-size: min(.85em, calc(var(--fish-size) * .10));
+}
 .fishing-fish[data-correct] span {
   color: var(--math-answer-color, var(--purple));
   background: var(--math-answer-fill, var(--lavender));
   border-radius: .35em;
   padding: .08em .28em;
 }
+.fishing-bird[data-correct] span { padding-inline: .12em; }
 .fishing-point {
   position: absolute;
   width: 1.7mm;

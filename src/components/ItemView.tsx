@@ -128,7 +128,7 @@ export function ItemView({
   assessmentPoints,
   itemLabel,
   seriesNumber,
-  centerColumnHeading = false,
+  centerColumnCalculation = false,
   hideNumber: hideNumberOverride = false,
   grammarTheory = false,
   letterOrder = false,
@@ -181,7 +181,7 @@ export function ItemView({
   itemLabel?: string
   /** Bandeau de série pour le rangement et la logique du TCM CSC. */
   seriesNumber?: number
-  centerColumnHeading?: boolean
+  centerColumnCalculation?: boolean
   hideNumber?: boolean
   grammarTheory?: boolean
   letterOrder?: boolean
@@ -335,10 +335,12 @@ export function ItemView({
   const santeNumberInside = item.santePractice?.kind === 'image-phrase' || item.santePractice?.kind === 'draw' ||
     item.santePractice?.kind === 'line' && Boolean(item.santePractice.image) ||
     item.santePractice?.kind === 'choice' && Boolean(item.santePractice.audio) && !item.santePractice.transcript
+  const isColumnCalculation = item.layout === 'column' || item.layout === 'column-empty' || item.layout === 'division-column'
   const hideNumber =
-    hideNumberOverride || centerColumnHeading ||
+    hideNumberOverride || centerColumnCalculation && isColumnCalculation ||
     Boolean(item.spatialReasoning) ||
     Boolean(item.hideItemNumber) ||
+    Boolean(item.problemStudy) ||
     item.cscTask?.kind === 'large-count' ||
     item.cscTask?.kind === 'number-grid' ||
     item.cscTask?.kind === 'problem' ||
@@ -440,8 +442,8 @@ export function ItemView({
         {assessmentPoints && <p className="logistique-assessment-points">{assessmentPoints}</p>}
         {item.layout === 'acm' && item.acm ? <AcmActivityView activity={item.acm} stepOffset={item.acmStepOffset} /> : null}
         {item.layout==='grammar' ? isGrammarQuestion(item.grammar) ? <GrammarQuestionView question={item.grammar} mode={mode}/> : <p>Question grammaticale à vérifier.</p> : null}
-        {(item.layout === 'column' || item.layout === 'column-empty') && <ColumnOp item={item} mode={mode} headingNumber={centerColumnHeading ? index + 1 : undefined} />}
-        {item.layout === 'division-column' && <DivisionColumn item={item} mode={mode} />}
+        {(item.layout === 'column' || item.layout === 'column-empty') && <ColumnOp item={item} mode={mode} centered={centerColumnCalculation} />}
+        {item.layout === 'division-column' && <DivisionColumn item={item} mode={mode} centered={centerColumnCalculation} />}
         {item.layout === 'op-table' && <OpTableBlock item={item} mode={mode} />}
         {item.layout === 'decompose' && <DecomposeBlock item={item} mode={mode} />}
         {item.layout === 'csc-task' && <CscTaskBlock item={item} mode={mode} />}

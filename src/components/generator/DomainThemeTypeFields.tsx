@@ -686,7 +686,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {activeBlock.exerciseType === UNDERSTAND_PROBLEM && (
-                <SelectBox label="Variante" value={activeBlock.problemChoiceFormat ?? 'texte'}
+                <SelectBox label="Variante" value={activeBlock.problemChoiceFormat ?? 'images'}
                   onChange={value => updatePage({ problemChoiceFormat: value === 'images' ? 'images' : 'texte' })}>
                   <option value="texte">Texte</option>
                   <option value="images">Images</option>

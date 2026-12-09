@@ -720,9 +720,19 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   <span>Forme des cases</span>
                   <div className="mode-toggle is-2" role="group" aria-label="Forme des cases">
                     <button type="button" className={activeBlock.pyramidShape !== 'hexagone' ? 'active' : undefined}
-                      aria-pressed={activeBlock.pyramidShape !== 'hexagone'} onClick={() => updatePage({ pyramidShape: 'carre' })}>Carré</button>
+                      aria-label="Carré" title="Carré" aria-pressed={activeBlock.pyramidShape !== 'hexagone'}
+                      onClick={() => updatePage({ pyramidShape: 'carre' })}>
+                      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7">
+                        <rect x="3.5" y="3.5" width="13" height="13" />
+                      </svg>
+                    </button>
                     <button type="button" className={activeBlock.pyramidShape === 'hexagone' ? 'active' : undefined}
-                      aria-pressed={activeBlock.pyramidShape === 'hexagone'} onClick={() => updatePage({ pyramidShape: 'hexagone' })}>Hexagone</button>
+                      aria-label="Hexagone" title="Hexagone" aria-pressed={activeBlock.pyramidShape === 'hexagone'}
+                      onClick={() => updatePage({ pyramidShape: 'hexagone' })}>
+                      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7">
+                        <polygon points="10,2.5 16.5,6.25 16.5,13.75 10,17.5 3.5,13.75 3.5,6.25" />
+                      </svg>
+                    </button>
                   </div>
                 </div>
                 <SelectBox label="Nombre d’étages" value={String(pyramidLevelCount(activeBlock.pyramidLevels))}

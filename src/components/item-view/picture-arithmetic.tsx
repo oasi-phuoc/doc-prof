@@ -4,7 +4,7 @@ import { PictureCalculationLines, PictureAnswer, PictureSprite, TileGrid } from 
 import { DecomposeFormula, DecomposeFormulaExample } from './decompose'
 import { KeyDoorView } from './key-doors'
 import { COLLECTION_ART } from '@/math/counting-collections'
-import { divisionPictureResult, type DivisionPicture } from '@/math/illustrated-division'
+import { divisionPictureResult, ICE_CREAM_SCOOP_VARIANTS, type DivisionPicture } from '@/math/illustrated-division'
 
 const beeColors = ['#b8e8b1', '#ffe78d', '#aad8ef']
 type Maze = Extract<PictureMathActivity, { cells: unknown }>
@@ -178,7 +178,7 @@ function ChocolateDivision({ activity, show }: {
     <div className="picture-chocolate-scene">
       <ChocolateStack rows={rows} columns={columns} groups={groups} label={`${groups} plaques de ${rows} rangées de ${columns} carrés`} />
       <div className="picture-chocolate-person">
-        <span className="picture-chocolate-bubble">Je veux <strong>{squares}</strong> carré{squares > 1 ? 's' : ''}.</span>
+        <span className="picture-chocolate-bubble">Je mange <strong>{squares}</strong> carré{squares > 1 ? 's' : ''} à la fois.</span>
         <img src={`${COLLECTION_ART}division-chocolat/adolescente-${portrait}.webp`} alt="Une adolescente" />
       </div>
     </div>
@@ -208,19 +208,23 @@ function Multiply({ activity, show, answer }: { activity: Multiplication; show: 
 const divisionArt = COLLECTION_ART + 'division/'
 const marbleLetterNames = ['A', 'B', 'C', 'D', 'E', 'F', 'H', 'I', 'L', 'O', 'T', 'U']
 
-function PencilBox({ capacity }: { capacity: number }) {
-  const width = capacity * 13 + 24
-  return <svg className="picture-division-box" viewBox={`0 0 ${width} 108`} role="img"
-    aria-label={`Boîte de crayons vide avec ${capacity} places`}>
-    <rect x="6" y="4" width={width - 12} height="48" rx="7" fill="#bde1dd" stroke="#3b6764" strokeWidth="2" />
-    <rect x="12" y="10" width={width - 24} height="36" rx="4" fill="#eaf6f4" stroke="#91c0bc" />
-    <rect x="3" y="46" width={width - 6} height="58" rx="6" fill="#87b9b5" stroke="#3b6764" strokeWidth="2" />
-    <rect x="8" y="50" width={width - 16} height="47" rx="3" fill="#e3f1ef" stroke="#62938f" />
-    {Array.from({ length: capacity }, (_, index) => <rect className="picture-division-slot"
-      key={index} x={14 + index * 13} y="53" width="9" height="41" rx="4.5"
-      fill="#b5d3d0" stroke="#587d7a" strokeWidth="1.2" />)}
-    <path d={`M${width / 2 - 9},102h18`} stroke="#3b6764" strokeWidth="3" strokeLinecap="round" />
-  </svg>
+function IceCreamTray({ capacity, illustration }: { capacity: number; illustration: number }) {
+  const onRing = capacity > 1 ? Math.min(capacity, ICE_CREAM_SCOOP_VARIANTS) : 0
+  const radius = onRing <= 4 ? 21 : onRing <= 8 ? 27 : 31
+  const positions = Array.from({ length: onRing }, (_, i) => {
+    const angle = 2 * Math.PI * i / onRing - Math.PI / 2
+    return { x: 50 + radius * Math.cos(angle), y: 50 + radius * Math.sin(angle) }
+  })
+  if (capacity - onRing === 1) positions.push({ x: 50, y: 50 })
+  if (capacity - onRing === 2) positions.push({ x: 40.5, y: 50 }, { x: 59.5, y: 50 })
+  const size = capacity <= 4 ? 24 : capacity <= 8 ? 19 : 16
+  return <div className="picture-division-tray" role="img"
+    aria-label={`Plateau de glace avec ${capacity} ${capacity === 1 ? 'boule' : 'boules'}`}>
+    <img className="division-ice-plate" src={divisionArt + 'plateau-glace.webp'} alt="" />
+    {positions.map(({ x, y }, index) => <img key={index} className="division-ice-scoop"
+      src={divisionArt + `boule-glace-${(illustration - 1 + index) % ICE_CREAM_SCOOP_VARIANTS + 1}.webp`}
+      alt="" style={{ left: `${x}%`, top: `${y}%`, width: `${size}%` }} />)}
+  </div>
 }
 
 function DivisionPictureView({ activity, show }: { activity: DivisionPicture; show: boolean }) {
@@ -231,24 +235,21 @@ function DivisionPictureView({ activity, show }: { activity: DivisionPicture; sh
   const source = marbles ? COLLECTION_ART + 'sac-ouvert-jetons.webp'
     : divisionArt + (iceCream ? `pot-glace-${illustration}.webp` : `pot-crayons-${illustration}.webp`)
   const symbol = marbleLetterNames[illustration - 1]
+  const marbleColor = marbleColors[(illustration - 1) % marbleColors.length]!
   return <div className={`picture-division is-${form}`}>
     <div className="picture-division-visual">
-      <div className="picture-division-source" role="img" aria-label={marbles ? `Sac de ${total} billes`
-        : iceCream ? `Pot de ${total} boules de glace` : `Pot de ${total} crayons`}>
+      <div className="picture-division-source" role="img"
+        aria-label={marbles ? `Sac de ${total} billes` : iceCream ? `Pot de ${total} boules de glace` : `Pot de ${total} crayons`}
+        style={marbles ? { '--marble-color': marbleColor } as CSSProperties : undefined}>
         <img src={source} alt="" />
-        {marbles && <span className="picture-division-bag-beads" aria-hidden="true">
-          {marbleColors.slice(0, Math.min(total, marbleColors.length)).map(color =>
-            <i key={color} style={{ '--marble-color': color } as CSSProperties} />)}
-        </span>}
         <strong aria-hidden="true">{total}</strong>
       </div>
-      {iceCream ? <img className="picture-division-cup" src={divisionArt + `coupe-${capacity}.webp`}
-        alt={`Coupe de glace avec ${capacity} ${capacity === 1 ? 'boule' : 'boules'}`} />
+      {iceCream ? <IceCreamTray capacity={capacity} illustration={illustration} />
         : marbles ? <div className="picture-division-letter">
-          <MarbleLetter size={capacity} pattern={illustration - 1} color={marbleColors[(illustration - 1) % marbleColors.length]!}
+          <MarbleLetter size={capacity} pattern={illustration - 1} color={marbleColor}
             label={`Lettre ${symbol} formée avec ${capacity} billes`} />
-          <b aria-hidden="true">{symbol}</b>
-        </div> : <PencilBox capacity={capacity} />}
+        </div> : <img className="picture-division-box" src={divisionArt + `boite-crayons-${capacity}.webp`}
+          alt={`Boîte de crayons vide avec ${capacity} places`} />}
     </div>
     <PictureCalculationLines calculation={show ? calculation : undefined} result={show ? answer : undefined} resultLabel="Résultat" />
   </div>

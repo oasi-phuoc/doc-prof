@@ -631,8 +631,7 @@
   flex: 0 1 34mm;
   height: 30mm;
 }
-.picture-division-source img,
-.picture-division-cup {
+.picture-division-source img {
   display: block;
   width: 100%;
   height: 100%;
@@ -654,32 +653,37 @@
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
-.picture-division-box { display: block; width: auto; height: 27mm; max-width: 50%; }
-.picture-division-cup { width: 37mm; height: 30mm; max-width: 50%; }
+.picture-division-box { display: block; width: auto; height: 27mm; max-width: 50%; object-fit: contain; }
+.picture-division-tray { position: relative; width: 38mm; max-width: 50%; aspect-ratio: 1; }
+.division-ice-plate { display: block; width: 100%; height: 100%; object-fit: contain; }
+.division-ice-scoop {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
 .picture-division.is-glaces .picture-division-source strong { top: 69%; }
 .picture-division.is-billes .picture-division-source { flex-basis: 41mm; }
-.picture-division.is-billes .picture-division-source strong { top: 62%; }
-.picture-division-bag-beads {
-  position: absolute;
-  top: 28%;
-  left: 22%;
-  right: 29%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: .8mm 1.1mm;
-  justify-content: center;
-}
-.picture-division-bag-beads i {
-  width: 3mm;
+.picture-division.is-billes .picture-division-source strong {
+  top: 49%;
+  left: 46%;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 2.3em;
   aspect-ratio: 1;
+  padding: 0;
   border-radius: 50%;
-  outline: .4px solid var(--marble-color);
-  background: radial-gradient(circle at 32% 30%, #ffffffbf, transparent 42%), var(--marble-color);
+  border-color: var(--marble-color);
+  background: radial-gradient(circle at 37% 32%, #fff 13%, #fff 30%, color-mix(in srgb, var(--marble-color) 44%, #fff) 76%, var(--marble-color));
 }
-.picture-division-letter { display: flex; align-items: center; gap: 2mm; width: 36mm; }
-.picture-division-letter .multiply-letter { max-width: 29mm; }
+.picture-division-letter { display: grid; place-items: center; width: 36mm; }
+.picture-division-letter .multiply-letter { max-width: 33mm; }
 .a5-half .picture-division-source { height: 23mm; flex-basis: 28mm; }
-.a5-half .picture-division-box, .a5-half .picture-division-cup { height: 23mm; }
+.a5-half .picture-division-box { height: 23mm; }
+.a5-half .picture-division-tray { width: 29mm; }
 .a5-half .picture-division-letter { width: 28mm; }
 .a5-half .picture-division-letter .multiply-letter { max-width: 22mm; }
 .multiply-dessert-tray {

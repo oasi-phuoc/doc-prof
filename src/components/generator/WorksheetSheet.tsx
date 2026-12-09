@@ -1,6 +1,6 @@
 import { fillsPictureActivityPage, SUBTRACTION_MENTAL, isMentalArithmetic, isPicturePyramid, mentalArithmeticSettings } from '@/math/arithmetic-pictures'
 import { MentalTable } from '@/components/item-view/mental-practice'
-import { isMentalTable, mentalTypes } from '@/math/mental-practice'
+import { isMentalTable, isOrganisedCalculation } from '@/math/mental-practice'
 import { picturePracticeCapacity } from '@/math/picture-exercise-catalog'
 import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
 import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
@@ -21,7 +21,6 @@ import { StudyTheoryLayout } from './StudyTheoryLayout'
 import '@/logistique-pq/worksheet.css'
 import { ExerciseFrame } from '@/components/math/ExerciseFrame'
 import { renderMathInstruction, renderSheetCopy } from '@/components/sheet-copy'
-import { isColumnMultiplication, isSchoolColumnLayout } from '@/math/column-arith'
 import { isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from '@/math/worksheet-practice'
 import { minimumColumnGap } from '@/math/activity-spacing'
 import { ItemView, tokenizeAlgebra } from '@/components/ItemView'
@@ -650,7 +649,7 @@ export function WorksheetSheet({
               {!continuedSlice && numberWorkshop?.kind === 'between' && <NumberBetweenExample />}
               {!continuedSlice && numberWorkshop?.kind === 'group' && numberWorkshop.consecutiveNumbers && <NumberCombinationExample />}
               {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0}
-                show={mode === 'answers'} evaluation={evalMode} organisedProducts={block.exerciseType === mentalTypes.closestProducts} /> : <WorksheetItems
+                show={mode === 'answers'} evaluation={evalMode} organisedCalculation={isOrganisedCalculation(block.exerciseType)} /> : <WorksheetItems
                 data-columns={blockColumns}
                 data-priority-grid={priorityGrid || undefined}
                 data-interval-columns={intervalColumnGap > 0 || undefined}
@@ -774,7 +773,7 @@ export function WorksheetSheet({
                         : pyramid ? pyramid.example ? 'Exemple' : `Question ${sourceIndex}` : `Question ${sourceIndex + 1}`}
                       mode={mode}
                       showSolidDrawingExample={!evalMode && sourceIndex === 0}
-                      centerColumnHeading={isSchoolColumnLayout(block.exerciseType) || isColumnMultiplication(block.exerciseType)}
+                      centerColumnCalculation={page.domain === 'algèbre'}
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
                       seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
                       hideNumber={block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||

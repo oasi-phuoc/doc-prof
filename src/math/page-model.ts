@@ -1,6 +1,6 @@
 import { BLOCK_SEED_STEP } from './rng'
 import { countingTypes } from './counting'
-import { normalizeLegacyDessertBlock } from './arithmetic-pictures'
+import { CHOCOLATE_PORTION_MAX, normalizeLegacyDessertBlock, pictureMathTypes } from './arithmetic-pictures'
 import type { ExerciseBlock, PageConfig } from './types'
 
 export function blockFromPage(page: PageConfig): ExerciseBlock {
@@ -222,6 +222,11 @@ export function pageBlocks(page: PageConfig): ExerciseBlock[] {
   const blocks = [blockFromPage(page), ...(page.extraBlocks ?? [])]
   if (page.domain !== 'algèbre') return blocks
   return blocks.map(block => {
+    if (block.exerciseType === pictureMathTypes.chocolateDivision &&
+      ((block.numberSecondMin ?? 0) > CHOCOLATE_PORTION_MAX || (block.numberSecondMax ?? 0) > CHOCOLATE_PORTION_MAX)) {
+      return { ...block, numberMin: undefined, numberMax: undefined, numberSecondMin: undefined,
+        numberSecondMax: undefined, numberResultMax: undefined, numberLibre: undefined }
+    }
     if (block.topic === 'denombrement') return { ...block, topic: 'nombres' }
     if (block.topic !== 'compter') return normalizeLegacyDessertBlock(block)
     const isNumberLine = block.exerciseType === countingTypes.bubbles || block.exerciseType === countingTypes.interval || block.exerciseType === countingTypes.arrow

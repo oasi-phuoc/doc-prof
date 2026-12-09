@@ -52,11 +52,12 @@ type MultiplicationDessertForm = keyof typeof MULTIPLICATION_DESSERT_VARIANTS
 export const MULTIPLICATION_PICTURE_LIMIT = MULTIPLICATION_TABLE_RANGE.max
 export const MULTIPLICATION_BAG_STYLES = 10
 const MULTIPLICATION_MARBLE_LETTERS = 12
-export const DESSERT_TRAY_MAX_ROWS = 6
-export const DESSERT_TRAY_MAX_COLUMNS = 24
+export const DESSERT_TRAY_MAX_ROWS = 12
+export const DESSERT_TRAY_MAX_COLUMNS = 12
 export const CHOCOLATE_BAR_MIN_SIDE = 6
 export const CHOCOLATE_BAR_MAX_STACK = 10
 export const CHOCOLATE_DIVISION_PORTRAITS = 10
+export const CHOCOLATE_PORTION_MAX = 12
 const chocolateBarSides = Array.from({ length: MULTIPLICATION_PICTURE_LIMIT - CHOCOLATE_BAR_MIN_SIDE + 1 },
   (_, i) => CHOCOLATE_BAR_MIN_SIDE + i)
 const chocolateStacks = [2, 3].flatMap(groups => chocolateBarSides.flatMap(rows => chocolateBarSides.map(columns => ({
@@ -69,7 +70,7 @@ export const multiplicationImageForm = (variant?: string): MultiplicationImageFo
 export function fillsPictureActivityPage(type: string): boolean {
   return type === pictureMathTypes.paths || type === pictureMathTypes.keys || type === pictureMathTypes.pirates ||
     type === SUBTRACTION_TARGETS || type === SHEEP_PEN_SUBTRACTION ||
-    type === FISHING_MULTIPLICATION || type === FISHING_DIVISION || type === mentalTypes.butterfly
+    type === FISHING_MULTIPLICATION || type === FISHING_DIVISION || type === mentalTypes.butterfly || type === mentalTypes.ladybugs
 }
 
 export const ADDITION_MENTAL = 'addition-decompose'
@@ -331,22 +332,30 @@ function activity(pictureMath: PictureMathActivity, answer: string): MathItem {
 
 export function chocolateDivisionInstruction(allowRemainder = false) {
   return [
-    'Lisez combien de carrés de chocolat l’adolescente veut manger.',
-    'Comptez les carrés d’une plaque.',
-    'Calculez combien de plaques entières elle peut prendre.',
-    ...(allowRemainder ? ['Indiquez combien de carrés elle doit prendre en plus.'] : []),
+    'Comptez les carrés de chocolat sur toutes les plaques.',
+    'Lisez combien de carrés l’adolescente mange à la fois.',
+    'Combien de fois peut-elle manger cette quantité ?',
+    ...(allowRemainder ? ['Indiquez le nombre de carrés qui restent.'] : []),
   ].join('\n')
 }
 
-export function chocolateDivisionResult({ rows, columns, squares, allowRemainder }: Extract<PictureMathActivity, { kind: 'chocolate-division' }>) {
-  const perBar = rows * columns
-  const whole = Math.floor(squares / perBar)
-  const remainder = squares % perBar
+export function chocolateDivisionResult({ rows, columns, groups, squares, allowRemainder }: Extract<PictureMathActivity, { kind: 'chocolate-division' }>) {
+  const total = rows * columns * groups
+  const whole = Math.floor(total / squares)
+  const remainder = total % squares
   return {
-    calculation: `${squares} ÷ ${perBar} = ${whole}${remainder ? ` (reste ${remainder})` : ''}`,
-    answer: `${whole} plaque${whole > 1 ? 's entières' : ' entière'}${allowRemainder && remainder
-      ? ` et ${remainder} carré${remainder > 1 ? 's' : ''}` : ''}`,
+    calculation: `${total} ÷ ${squares} = ${whole}${remainder ? ` (reste ${remainder})` : ''}`,
+    answer: `${whole} fois${allowRemainder && remainder ? ` et il reste ${remainder} carré${remainder > 1 ? 's' : ''}` : ''}`,
   }
+}
+
+export function normalizeChocolateDivision(picture: Extract<PictureMathActivity, { kind: 'chocolate-division' }>) {
+  let squares = Math.max(1, Math.min(CHOCOLATE_PORTION_MAX, Math.trunc(picture.squares)))
+  const total = picture.rows * picture.columns * picture.groups
+  if (!picture.allowRemainder) {
+    while (squares > 1 && total % squares !== 0) squares--
+  }
+  return { ...picture, squares }
 }
 
 function mentalStrategy(a: number, b: number, subtract: boolean, round: boolean, example?: string) {
@@ -587,9 +596,12 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
     const form = settings.numeracyVariant === 'chocolates' ? 'chocolates' : 'pastries'
     const available = pairs(1, DESSERT_TRAY_MAX_ROWS, 1, DESSERT_TRAY_MAX_COLUMNS)
     if (available?.length === 0) return [noWorksheetValues()]
-    return Array.from({ length: count }, () => {
-      const [rows, columns] = available ? pick(rng, available) :
-        [int(rng, 2, DESSERT_TRAY_MAX_ROWS), int(rng, DESSERT_TRAY_MAX_ROWS, DESSERT_TRAY_MAX_COLUMNS)]
+    const largeTrays = available?.filter(([rows, columns]) => rows >= 5 && columns >= 7)
+    return Array.from({ length: count }, (_, index) => {
+      const large = index === 0
+      const options = large && largeTrays?.length ? largeTrays : available
+      const [rows, columns] = options ? pick(rng, options) :
+        [int(rng, large ? 5 : 2, DESSERT_TRAY_MAX_ROWS), int(rng, large ? 7 : 2, DESSERT_TRAY_MAX_COLUMNS)]
       return activity({ kind: 'multiply', form, groups: 1, rows, columns,
         scatterSeed: int(rng, 1, 1_000_000) }, String(rows * columns))
     })
@@ -605,20 +617,19 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
   }
   if (kind === 'chocolateDivision') {
     const allowRemainder = settings.divisionWithRemainder ?? false
-    const candidates = chocolateStacks.flatMap(({ rows, columns, groups, total }) => {
-      const perBar = rows * columns
-      return Array.from({ length: allowRemainder ? total : groups },
-        (_, i) => allowRemainder ? i + 1 : (i + 1) * perBar)
-        .filter(squares => valuesInRange(range, [squares, perBar], [Math.floor(squares / perBar)]))
-        .map(squares => ({ rows, columns, groups, squares }))
-    })
+    const candidates = chocolateStacks.flatMap(({ rows, columns, groups, total }) =>
+      Array.from({ length: CHOCOLATE_PORTION_MAX }, (_, i) => i + 1)
+        .filter(squares => (allowRemainder || total % squares === 0) &&
+          valuesInRange(range, [total, squares], [Math.floor(total / squares)]))
+        .map(squares => ({ rows, columns, groups, squares, total })))
     if (!candidates.length) return [noWorksheetValues()]
-    const withRemainder = allowRemainder ? candidates.filter(({ squares, rows, columns }) => squares % (rows * columns) !== 0) : []
+    const withRemainder = allowRemainder ? candidates.filter(({ squares, total }) => total % squares !== 0) : []
     const choices = shuffle(rng, withRemainder.length ? withRemainder : candidates)
     const portraits = shuffle(rng, Array.from({ length: CHOCOLATE_DIVISION_PORTRAITS }, (_, i) => i + 1))
     return Array.from({ length: count }, (_, index) => {
+      const { rows, columns, groups, squares } = choices[index % choices.length]!
       const picture: Extract<PictureMathActivity, { kind: 'chocolate-division' }> = {
-        kind: 'chocolate-division', ...choices[index % choices.length]!, portrait: portraits[index % portraits.length]!, allowRemainder,
+        kind: 'chocolate-division', rows, columns, groups, squares, portrait: portraits[index % portraits.length]!, allowRemainder,
       }
       return { ...activity(picture, chocolateDivisionResult(picture).answer), hideItemNumber: true }
     })
