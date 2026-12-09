@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { NumberEntry } from './NumberEntry'
 import { SelectBox } from './SelectBox'
 import { freeDecimalPlaces, MAX_FREE_DECIMAL_PLACES } from '@/math/difficulty'
+import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX } from '@/math/counting-collections'
 import type { ExerciseBlock } from '@/math/types'
 import { worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, worksheetValueKind, worksheetValueRange, type WorksheetValueFields } from '@/math/worksheet-values'
 
@@ -19,6 +20,9 @@ export function MathValuesSettings({ block, onApply }: {
   const operation = worksheetOperandOperation(block.exerciseType)
   const operands = operation === '÷' ? ['Dividende', 'Diviseur'] : ['Facteur 1', 'Facteur 2']
   const allowsDecimals = kind !== 'integer' && kind !== 'bounded-activity'
+  const collection = block.exerciseType === COUNT_COLLECTIONS
+  const inputBounds = collection ? { min: 1, max: COUNTING_COLLECTION_MAX, step: 1, inputMode: 'numeric' as const }
+    : { min: 0, step: 'any', inputMode: 'decimal' as const }
   const separatePrecision = kind === 'operands'
   const secondIntegers = !allowsDecimals || kind === 'column-multiplication'
   const [edits, setEdits] = useState<WorksheetValueFields>({})
@@ -59,12 +63,12 @@ export function MathValuesSettings({ block, onApply }: {
         <div className="worksheet-value-bounds">
           <label className="select-shell">
             <span>{operation ? `${operands[0]} min` : 'Min'}</span>
-            <NumberEntry className="pill-input" inputMode="decimal" min={0} step="any" value={fields.numberMin}
+            <NumberEntry className="pill-input" {...inputBounds} value={fields.numberMin}
               onChange={event => change({ numberMin: event.currentTarget.valueAsNumber })} />
           </label>
           <label className="select-shell">
             <span>{operation ? `${operands[0]} max` : 'Max'}</span>
-            <NumberEntry className="pill-input" inputMode="decimal" min={0} step="any" value={fields.numberMax}
+            <NumberEntry className="pill-input" {...inputBounds} value={fields.numberMax}
               onChange={event => change({ numberMax: event.currentTarget.valueAsNumber })} />
           </label>
         </div>

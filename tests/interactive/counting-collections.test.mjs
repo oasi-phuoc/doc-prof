@@ -8,8 +8,8 @@ const { COUNT_COLLECTIONS, COUNTING_CASES, countPictureSource, countingCollectio
   countingInstructionParts, matchingPaintPots } = load(root + '/src/math/counting-collections.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 
-function generate(id, { count = 1, seed = 27, quantities } = {}) {
-  return countingCollectionItems(count, createRng(seed), id, quantities)
+function generate(id, { count = 1, seed = 27, quantities, range } = {}) {
+  return countingCollectionItems(count, createRng(seed), id, quantities, range)
 }
 
 function panelTotal(panel) {
@@ -49,6 +49,36 @@ test('les modèles exposent des quantités et gardent le tirage sans réglage', 
     assert.deepEqual(generate(id, { quantities: {} }), items, id)
     items.forEach(checkDrawingAndCorrection)
   }
+})
+
+test('la fiche tire les quantités dans les bornes par défaut ou choisies', () => {
+  const { buildPage } = load(root + '/src/math/generate.ts')
+  const { worksheetValueError, worksheetValueRange } = load(root + '/src/math/worksheet-values.ts')
+  const page = { domain: 'algèbre', topic: 'nombres', exerciseType: COUNT_COLLECTIONS, count: 1, columns: 1,
+    countingCollectionTemplate: 'moutons' }
+  assert.deepEqual(worksheetValueRange(page), { min: 1, max: 25, decimals: false })
+  const generated = new Set(Array.from({ length: 50 }, (_, seed) => Number(buildPage(page, seed).items[0].answer)))
+  assert([...generated].every(count => count >= 1 && count <= 25))
+  assert(generated.has(1) && generated.has(25))
+
+  const fixed = { ...page, numberLibre: true, numberMin: 25, numberMax: 25 }
+  const mixed = new Set(['dessins', 'hiver', 'tableau-de-formes'])
+  for (const { id } of COUNTING_CASES) {
+    const [item] = buildPage({ ...fixed, countingCollectionTemplate: id }, 27).items
+    assert(item.countingCase, id)
+    for (const [index, panel] of item.countingCase.panels.entries()) {
+      if (!panel.draw) assert.equal(panelTotal(panel), mixed.has(id) || id === 'pinceaux' && index === 0 ? 50 : 25, id)
+    }
+    checkDrawingAndCorrection(item)
+  }
+
+  const [manual] = buildPage({ ...fixed, countingCollectionQuantities: { '1:moutons:moutons': 35 } }, 27).items
+  assert.equal(panelTotal(manual.countingCase.panels[0]), 35)
+  assert(worksheetValueError({ ...fixed, numberMin: 2.5 }))
+  assert(worksheetValueError({ ...fixed, numberMin: 26 }))
+  const [tooFewForTen] = buildPage({ ...fixed, numberMin: 1, numberMax: 9, countingCollectionTemplate: 'groupes-de-dix' }, 27).items
+  assert(tooFewForTen.noPoints)
+  assert.match(tooFewForTen.prompt, /Aucune collection/)
 })
 
 test('le pré mélange dix moutons et garde tous les animaux à l’intérieur, sans recouvrement', () => {
@@ -125,7 +155,7 @@ test('Otarie et Dessins calculent les réponses à partir des collections illust
     assert.equal(predators.length, 3)
     assert.equal(exercise.questions[0].answer, panelTotal(exercise.panels[0]) - predators.reduce((sum, { count }) => sum + count, 0))
     for (const { label, count } of predators) {
-      assert(exercise.instructions.some(line => line.toLowerCase().includes(`${label.toLowerCase()} mange ${count} poissons`)), label)
+      assert(exercise.instructions.some(line => line.toLowerCase().includes(`${label.toLowerCase()} mange ${count} poisson${count > 1 ? 's' : ''}`)), label)
     }
     checkDrawingAndCorrection(otarie)
 
@@ -294,7 +324,7 @@ test('les paniers gardent une seule variété de pomme pour toute une générati
 
 test('les objets à compter sont dispersés sans chevauchement et les supports structurés gardent leur disposition', () => {
   for (const id of ['verger', 'dessins', 'otarie', 'fete']) {
-    const [{ countingCase }] = generate(id)
+    const [{ countingCase }] = generate(id, { range: { min: 5, max: 25 } })
     for (const panel of countingCase.panels) {
       const { positions, columns, rows, symbolWidth, symbolHeight = symbolWidth } = panel.scatterLayout
       const halfWidth = symbolWidth / 2

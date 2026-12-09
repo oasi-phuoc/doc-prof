@@ -5,6 +5,7 @@ import { isOperationTable } from './op-table'
 import { FIND_EXTREME, NUMBER_LINE, NUMBER_SEQUENCE, SORT_NUMBERS, comparisonWorkshopVariant } from './numeracy-workshop'
 import { comparisonTypes } from './comparison'
 import { countingTypes } from './counting'
+import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX, COUNTING_COLLECTION_RANGE } from './counting-collections'
 import { CROSSED_NUMBERS, INTEGER_TRACK_RANGES } from './worksheet-practice'
 import { isAreaExercise, isPerimeterExercise, isVolumeExercise } from './mesures'
 import { DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, pictureMathTypes } from './arithmetic-pictures'
@@ -19,6 +20,7 @@ const integerTypes = new Set<string>([
   'nombres-encadrer-10', 'nombres-encadrer-100', ...Object.values(comparisonTypes).filter(type => type !== comparisonTypes.digits && type !== comparisonTypes.lotto),
   'multiples-reconnaitre', 'relatifs-comparer',
   FIND_EXTREME, SORT_NUMBERS, NUMBER_LINE,
+  COUNT_COLLECTIONS,
   countingTypes.bubbles, countingTypes.arrow, countingTypes.interval, 'nombres-intercaler',
 ])
 
@@ -102,6 +104,11 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   if (!kind) return undefined
   if (kind === 'column-multiplication') return columnMultiplicationRange(config)
   const type = config.exerciseType
+  if (type === COUNT_COLLECTIONS) return config.numberLibre ? {
+    ...COUNTING_COLLECTION_RANGE,
+    min: config.numberMin ?? COUNTING_COLLECTION_RANGE.min,
+    max: config.numberMax ?? COUNTING_COLLECTION_RANGE.max,
+  } : COUNTING_COLLECTION_RANGE
   const operation = worksheetOperandOperation(type)
   const independent = config.numberSecondMin != null || config.numberSecondMax != null
   if (kind === 'bounded-activity') {
@@ -133,6 +140,14 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
 export function worksheetValueError(config: ValueConfig): string | undefined {
   const kind = worksheetValueKind(config)
   if (!kind) return undefined
+  if (config.exerciseType === COUNT_COLLECTIONS) {
+    const low = config.numberMin ?? COUNTING_COLLECTION_RANGE.min
+    const high = config.numberMax ?? COUNTING_COLLECTION_RANGE.max
+    if (!Number.isInteger(low) || !Number.isInteger(high) || low < 1 || high > COUNTING_COLLECTION_MAX || low > high) {
+      return `Choisissez deux nombres entiers entre 1 et ${COUNTING_COLLECTION_MAX}, avec un minimum inférieur ou égal au maximum.`
+    }
+    return undefined
+  }
   const defaults = INTEGER_TRACK_RANGES[config.exerciseType]
   const columnRange = kind === 'column-multiplication' ? columnMultiplicationRange(config) : undefined
   const activityRange = activityBounds[config.exerciseType]

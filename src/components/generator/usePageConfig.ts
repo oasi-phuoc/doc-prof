@@ -149,7 +149,8 @@ export function usePageConfig({
         const feasible = (items: MathItem[]) => items.length > 0 && items.every(item => !item.noPoints || item.answer)
         if (!feasible(left) || rightItems && !feasible(rightItems)) {
           skipped++
-          firstError ??= 'Aucun calcul ne correspond aux valeurs choisies pour cette activité.'
+          firstError ??= (feasible(left) ? rightItems : left)?.find(item => item.noPoints && !item.answer)?.prompt ??
+            'Aucun calcul ne correspond aux valeurs choisies pour cette activité.'
           return block
         }
         const redraw = (items: MathItem[], generated: MathItem[]) => items.map((item, i) => {

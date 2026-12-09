@@ -147,7 +147,11 @@ export function generateItems(
   if (typeId === 'figures-nommer') return schoolNamingFigures(count, rng)
   if (typeId === CONNECT_NUMBERS) return numberDrawingItems(count, rng, coordOptions?.numberDrawingMode, coordOptions?.numberDrawingTemplateId)
   if (typeId === COUNT_COLLECTIONS) {
-    return countingCollectionItems(count, rng, coordOptions?.countingCollectionTemplate, coordOptions?.countingCollectionQuantities)
+    const collections = countingCollectionItems(count, rng, coordOptions?.countingCollectionTemplate,
+      coordOptions?.countingCollectionQuantities, range)
+    return collections.length ? collections : [{
+      ...noWorksheetValues(), prompt: 'Aucune collection ne correspond à ces valeurs. Modifiez la plage pour cette variante.',
+    }]
   }
   if (isProblemStudyType(typeId)) return problemStudyItems(typeId, count, rng)
   const measurement = measurementPictures(typeId, count, rng)
