@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { MathItem } from '@/math/types'
-import { closestResultGroups, ORGANISED_PRODUCTS_EXTRA_GAP, type MentalPractice } from '@/math/mental-practice'
+import { butterflyFlowerProducts, closestResultGroups, ORGANISED_PRODUCTS_EXTRA_GAP, type MentalPractice } from '@/math/mental-practice'
 import { PictureCalculationLines } from './picture-elements'
 import './mental-practice.css'
 
@@ -213,12 +213,13 @@ function ButterflyBoard({ activity, show }: { activity: Extract<MentalPractice, 
   return <div className="butterfly-board">
     <div className="butterfly-corners">{activity.targets.slice(0, 2).map(butterfly)}</div>
     <div className="butterfly-flowers" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
-      {activity.flowers.map((value, index) => {
-        const target = activity.targets.indexOf(value)
+      {butterflyFlowerProducts(activity.flowers).map(({ left, right, total }, index) => {
+        const target = activity.targets.indexOf(total)
+        const calculation = `${left} × ${right}`
         return <div className="butterfly-flower" key={index} data-correct={show && target >= 0 || undefined}
-          style={show && target >= 0 ? markerStyle(target) : undefined}>
+          style={{ ...(show && target >= 0 && markerStyle(target)), '--flower-calculation-length': calculation.length } as CSSProperties}>
           <svg viewBox="0 0 80 80" aria-hidden="true"><path d={flowerOutline[index % flowerOutline.length]} /></svg>
-          <b>{value}</b>
+          <b>{calculation}</b>
         </div>
       })}
     </div>

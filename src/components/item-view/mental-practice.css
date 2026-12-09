@@ -37,6 +37,12 @@
 .butterfly-flower path { fill: var(--marker-color, white); }
 .butterfly-target b, .butterfly-flower b { position: relative; font-size: .91em; line-height: 1; }
 .butterfly-target b { padding: .12em .32em; border-radius: .35em; background: var(--marker-color); }
+.butterfly-flower { container-type: inline-size; }
+.butterfly-flower b {
+  font-size: min(.91em, calc(115cqi / var(--flower-calculation-length)));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .a5-half .butterfly-board { grid-template-rows: 14% minmax(0, 1fr) 14%; gap: 1mm; }
 .mental-color-key { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .mental-choice-row { grid-template-columns: repeat(auto-fit, minmax(16mm, 1fr)); }

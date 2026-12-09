@@ -7,7 +7,7 @@ import { CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK, isIntegerTrackPractice, is
 import { PRODUCT_MOSAIC } from './product-mosaic'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
-import { butterflyDecoyCount, butterflyFlowerCount, closestResultGroups, closestResultItems, isClosestResultPractice, isMentalTable, mentalPracticeItems, mentalTypes, ORGANISED_PRODUCTS_EXTRA_GAP, PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
+import { butterflyDecoyCount, butterflyFlowerCount, butterflyFlowerProducts, closestResultGroups, closestResultItems, isClosestResultPractice, isMentalTable, mentalPracticeItems, mentalTypes, ORGANISED_PRODUCTS_EXTRA_GAP, PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
 import { comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
 import { measurementPictures, measurementTypes } from './measurement-pictures'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
@@ -687,8 +687,10 @@ export function buildPage(
         savedInstruction === 'Dans chaque case où des flèches arrivent, écris la somme des nombres indiqués par ces flèches.' ||
       block.exerciseType === FISHING_MULTIPLICATION &&
         savedInstruction === 'Relie chaque calcul à son résultat. Si le résultat manque, laisse le calcul sans trait.' ||
-      block.exerciseType === mentalTypes.butterfly &&
+      block.exerciseType === mentalTypes.butterfly && (
         savedInstruction === 'Calcule chaque multiplication. Colorie la fleur qui porte son résultat avec la même couleur. Tu peux aussi écrire la lettre sur la fleur.' ||
+        /^Coloriez chaque fleur avec la couleur du papillon qui porte le même résultat\.\s+Laissez les autres fleurs blanches\.$/u.test(savedInstruction ?? '')
+      ) ||
       savedInstruction === 'Coloriez la pastille correcte.' && block.exerciseType.endsWith('-comparer') ||
       savedInstruction === 'Entourez le bon symbole.' && comparisonFormat && comparisonUsesLine ||
       savedInstruction === 'Le nombre indique combien de noix contient chaque sac. Lis la phrase. Entoure tous les sacs qui conviennent.' &&
@@ -748,9 +750,12 @@ export function buildPage(
       : block.exerciseType === mentalTypes.butterfly ? selectedItems.slice(0, 1).map(item => {
         const practice = item.mentalPractice
         if (practice?.kind === 'butterflies') {
-          const correct = practice.flowers.filter(value => practice.targets.includes(value)).length
+          const flowers = butterflyFlowerProducts(practice.flowers)
+          const correct = flowers.filter(({ total }) => practice.targets.includes(total)).length
           if (correct === butterflyFlowerCount(block.butterflyFlowerCount) &&
-              practice.flowers.length - correct === butterflyDecoyCount(block.butterflyDecoyCount)) return item
+              flowers.length - correct === butterflyDecoyCount(block.butterflyDecoyCount)) {
+            return { ...item, mentalPractice: { ...practice, flowers } }
+          }
         }
         return result.items[0] ? { ...result.items[0], libreId: item.libreId, libreLocked: item.libreLocked, points: item.points } : item
       })

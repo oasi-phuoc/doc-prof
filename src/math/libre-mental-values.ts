@@ -1,6 +1,6 @@
 import { fmt, gcd } from './column-arith'
-import { control, numericQuestionModel } from './libre-question-values'
-import { isPondValue, mentalTypes, optimalTrips, type MentalPractice } from './mental-practice'
+import { control, mathObjects, numericQuestionModel } from './libre-question-values'
+import { butterflyFlowerProducts, butterflyProductsForTotal, isPondValue, mentalTypes, optimalTrips, type MentalPractice } from './mental-practice'
 import type { MathItem } from './types'
 
 const types = new Set<string>(Object.values(mentalTypes))
@@ -29,14 +29,45 @@ export function mentalValueEditor(item: MathItem) {
   const model = numericQuestionModel(item)
   const update = (mentalPractice: MentalPractice, answer: string) => ({ mentalPractice, answer })
   if (data.kind === 'butterflies') {
-    const decoys = data.flowers.filter(value => !data.targets.includes(value))
-    return model([...data.targets.map((value, index) => field(`Papillon ${index + 1}`, value)),
-      ...decoys.map((value, index) => field(`Fleur leurre ${index + 1}`, value))], values => {
-      if (new Set(values).size !== values.length) return 'Choisissez des résultats tous différents.'
-      const targets = values.slice(0, 4)
-      const changed = new Map([...data.targets, ...decoys].map((value, index) => [value, values[index]!]))
-      return update({ ...data, targets, flowers: data.flowers.map(value => changed.get(value)!) }, targets.join(' · '))
-    })
+    const flowers = butterflyFlowerProducts(data.flowers)
+    const targetCount = data.targets.length
+    const controls = [...data.targets.map((value, index) => field(`Papillon ${index + 1}`, value)),
+      ...flowers.flatMap(({ left, right }) => [field('Facteur 1', left), field('Facteur 2', right)])]
+    return model(controls, (values, position) => {
+      const targets = values.slice(0, targetCount)
+      if (position < targetCount) {
+        const oldTotal = data.targets[position]!
+        const total = targets[position]!
+        if (new Set(targets).size !== targetCount || flowers.some(flower => flower.total === total && !data.targets.includes(total))) {
+          return 'Choisissez un résultat différent des autres papillons et des fleurs leurres.'
+        }
+        if (oldTotal === total) return update({ ...data, flowers }, targets.join(' · '))
+        const choices = butterflyProductsForTotal(total)
+        let used = 0
+        return update({ ...data, targets, flowers: flowers.map(flower =>
+          flower.total === oldTotal ? choices[used++ % choices.length]! : flower) }, targets.join(' · '))
+      }
+      const index = Math.floor((position - targetCount) / 2)
+      const first = (position - targetCount) % 2 === 0
+      const flower = flowers[index]!
+      const factor = values[position]!
+      let left = first ? factor : flower.left
+      let right = first ? flower.right : factor
+      if (targets.includes(flower.total)) {
+        if ((factor === 0 && flower.total !== 0) || (factor !== 0 && flower.total % factor !== 0)) {
+          return `Choisissez un facteur qui permet d’obtenir ${flower.total}.`
+        }
+        if (factor !== 0) {
+          if (first) right = flower.total / factor
+          else left = flower.total / factor
+        }
+      } else if (targets.includes(left * right) || flowers.some((other, i) => i !== index && other.total === left * right)) {
+        return 'Choisissez un produit différent des résultats déjà utilisés.'
+      }
+      if (left * right > 999_999) return 'Choisissez un produit inférieur ou égal à 999 999.'
+      const next = flowers.map((entry, i) => i === index ? { left, right, total: left * right } : entry)
+      return update({ ...data, flowers: next }, targets.join(' · '))
+    }, mathObjects('Fleur', 'Fleurs', flowers.length, 2, targetCount))
   }
   if (data.kind === 'truth' || data.kind === 'closest') {
     const operands = numbers(data.calculation)

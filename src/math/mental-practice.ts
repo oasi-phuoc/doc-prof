@@ -25,7 +25,7 @@ export const ORGANISED_PRODUCTS_EXTRA_GAP = 25
 export const MIN_BUTTERFLY_FLOWERS = 4
 export const MAX_BUTTERFLY_FLOWERS = 24
 export const MAX_BUTTERFLY_DECOYS = 16
-export const BUTTERFLY_INSTRUCTION = 'Coloriez chaque fleur avec la couleur du papillon qui porte le même résultat. Laissez les autres fleurs blanches.'
+export const BUTTERFLY_INSTRUCTION = 'Calculez le résultat dans chaque fleur.\nColoriez les fleurs qui correspondent à un papillon avec sa couleur.'
 
 export function butterflyFlowerCount(value = 12) {
   return Number.isFinite(value) ? Math.min(MAX_BUTTERFLY_FLOWERS, Math.max(MIN_BUTTERFLY_FLOWERS, Math.trunc(value))) : 12
@@ -76,7 +76,7 @@ export type MentalPractice =
   | { kind: 'marbles'; colors: Marbles[] }
   | { kind: 'match'; productMatch: ProductMatch }
   | { kind: 'flowers'; productColors: ProductColors }
-  | { kind: 'butterflies'; targets: number[]; flowers: number[] }
+  | { kind: 'butterflies'; targets: number[]; flowers: Product[] | number[] }
   | { kind: 'pastries' | 'chocolates'; rows: number; columns: number; visible: number[] }
 
 export function isMentalTable(type: string): boolean {
@@ -395,15 +395,57 @@ function productsWithDifferentResults(source: Product[], count: number): Product
   }).slice(0, count)
 }
 
+function differentFactorPairs(products: readonly Product[]) {
+  const pairs = new Set<number>()
+  const first: Product[] = []
+  const reversed: Product[] = []
+  for (const product of products) {
+    const pair = Math.min(product.left, product.right)
+    if (pairs.has(pair)) reversed.push(product)
+    else first.push(product)
+    pairs.add(pair)
+  }
+  return { first, ordered: [...first, ...reversed] }
+}
+
+export function butterflyProductsForTotal(total: number) {
+  const products = differentFactorPairs(multiplicationTableProducts.filter(product => product.total === total)).ordered
+  return products.length ? products : [{ left: 1, right: total, total }]
+}
+
+export function butterflyFlowerProducts(flowers: Product[] | number[]): Product[] {
+  const byResult = new Map<number, { products: Product[]; used: number }>()
+  return flowers.map(flower => {
+    if (typeof flower !== 'number') return flower
+    const choices = byResult.get(flower) ?? { products: butterflyProductsForTotal(flower), used: 0 }
+    byResult.set(flower, choices)
+    return choices.products[choices.used++ % choices.products.length]!
+  })
+}
+
 function butterflyFlowers(config: PageConfig, rng: Rng, range?: NumberRange): MathItem {
-  const count = butterflyDecoyCount(config.butterflyDecoyCount)
+  const count = butterflyFlowerCount(config.butterflyFlowerCount)
+  const decoys = butterflyDecoyCount(config.butterflyDecoyCount)
   const candidates = products(rng).filter(({ left, right, total }) => valuesInRange(range, [left, right], [total]))
-  const targetsAndDecoys = productsWithDifferentResults(candidates, 4 + count).map(({ total }) => total)
-  if (targetsAndDecoys.length < 4 + count) return noWorksheetValues()
-  const targets = targetsAndDecoys.slice(0, 4)
-  const correct = Array.from({ length: butterflyFlowerCount(config.butterflyFlowerCount) }, (_, index) => targets[index % 4]!)
-  const decoys = targetsAndDecoys.slice(4)
-  const flowers = shuffle(rng, [...correct, ...decoys])
+  const byResult = new Map<number, Product[]>()
+  for (const product of candidates) {
+    const sameResult = byResult.get(product.total) ?? []
+    sameResult.push(product)
+    byResult.set(product.total, sameResult)
+  }
+  if (byResult.size < 4 + decoys) return noWorksheetValues()
+  const perTarget = Math.ceil(count / 4)
+  const ranked = [...byResult].map(([total, group]) => ({ total, ...differentFactorPairs(group) })).sort((a, b) =>
+    Math.min(perTarget, b.ordered.length) - Math.min(perTarget, a.ordered.length) ||
+    Math.min(perTarget, b.first.length) - Math.min(perTarget, a.first.length))
+  const matching = ranked.slice(0, 4)
+  const targets = matching.map(({ total }) => total)
+  const correct = Array.from({ length: count }, (_, index) => {
+    const { ordered } = matching[index % matching.length]!
+    return ordered[Math.floor(index / matching.length) % ordered.length]!
+  })
+  const wrong = productsWithDifferentResults(candidates.filter(({ total }) => !targets.includes(total)), decoys)
+  const flowers = shuffle(rng, [...correct, ...wrong])
   return item({ kind: 'butterflies', targets, flowers }, targets.join(' · '))
 }
 

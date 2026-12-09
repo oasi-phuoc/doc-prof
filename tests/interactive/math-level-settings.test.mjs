@@ -722,13 +722,32 @@ test('birds match unique net products and butterfly targets keep the selected fl
     const [item] = buildWorksheets([page], 63).flatMap(sheet => sheet.items)
     const { targets, flowers } = item.mentalPractice
     assert.equal(new Set(targets).size, 4)
-    assert.equal(flowers.filter(value => targets.includes(value)).length, flowerCount ?? 12)
-    assert.equal(flowers.filter(value => !targets.includes(value)).length, decoyCount ?? 8)
+    assert(flowers.every(({ left, right, total }) => left * right === total))
+    assert.equal(flowers.filter(({ total }) => targets.includes(total)).length, flowerCount ?? 12)
+    assert.equal(flowers.filter(({ total }) => !targets.includes(total)).length, decoyCount ?? 8)
+    for (const target of targets) {
+      const factorizations = flowers.filter(({ total }) => total === target)
+        .map(({ left, right }) => Math.min(left, right))
+      assert(new Set(factorizations).size > 1)
+    }
+    const matchingIndex = flowers.findIndex(({ total }) => total === targets[0])
+    const editor = mentalValueEditor(item)
+    assert.equal(editor.objects.groups.length, flowers.length)
+    const swapped = editor.change(editor.objects.groups[matchingIndex][0], flowers[matchingIndex].right)
+    assert.equal(swapped.mentalPractice.flowers[matchingIndex].left, flowers[matchingIndex].right)
+    assert.equal(swapped.mentalPractice.flowers[matchingIndex].total, targets[0])
+
+    const legacy = { ...item, mentalPractice: { ...item.mentalPractice, flowers: flowers.map(({ total }) => total) } }
+    const [restored] = buildWorksheets([{ ...page, libreItems: [legacy],
+      libreInstruction: 'Coloriez chaque fleur avec la couleur du papillon qui porte le même résultat. Laissez les autres fleurs blanches.',
+    }], 63)
+    assert.deepEqual(restored.items[0].mentalPractice.flowers.map(({ total }) => total), legacy.mentalPractice.flowers)
+    assert(!restored.blocks[0].instruction.includes('Laissez les autres fleurs blanches'))
     const rerolled = rerollFlatActivity({ ...page, libreItems: [item] }, 0, 0, 63, 510873, new Set())
     const next = rerolled.libreItems[0].mentalPractice
     assert.notDeepEqual(next, item.mentalPractice)
-    assert.equal(next.flowers.filter(value => next.targets.includes(value)).length, flowerCount ?? 12)
-    assert.equal(next.flowers.filter(value => !next.targets.includes(value)).length, decoyCount ?? 8)
+    assert.equal(next.flowers.filter(({ total }) => next.targets.includes(total)).length, flowerCount ?? 12)
+    assert.equal(next.flowers.filter(({ total }) => !next.targets.includes(total)).length, decoyCount ?? 8)
   }
 })
 
