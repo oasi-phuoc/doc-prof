@@ -98,16 +98,23 @@ export const legacyMultiplicationPicturePractices = [
   practice(p.counters, 'multiplication', 'Les groupes de jetons', 'Compte les groupes. Compte les jetons dans un groupe. Écris la multiplication et le nombre total de jetons. Tu peux utiliser la calculatrice.', 3, 4),
   practice(p.patio, 'multiplication', 'Pavés de bonnes intentions', 'Regarde les pavés autour du parasol. Trouve combien il y a de lignes et de colonnes. Calcule le nombre total de pavés. Tu peux utiliser la calculatrice.', 2, 3, 2),
 ]
+export const MULTIPLICATION_PICTURE_QUESTION_LIMIT = 6
+
+export function isMultiplicationPicturePractice(type: string) {
+  return type === p.multiplicationImages || type === p.grids || type === p.dessertTrays || type === p.chocolate
+}
+
 export const multiplicationPicturePractices = [
   practice(p.productPyramid, 'multiplication', 'Pyramide apicole des produits',
     'Regardez la pyramide complétée. Multipliez les deux nombres du dessous pour remplir la case juste au-dessus.', 4, 12),
   practice(p.multiplicationImages, 'multiplication', 'Multiplication en image',
-    'Compte les groupes, puis les objets dans un groupe. Écris la multiplication et le total.', 3, 4),
+    'Compte les groupes, puis les objets dans un groupe. Écris la multiplication et le total.', 3, MULTIPLICATION_PICTURE_QUESTION_LIMIT),
   practice(p.grids, 'multiplication', 'Quadrillages et pavés',
-    'Compte les lignes et les colonnes. Écris la multiplication et le nombre total de cases, même si certaines sont cachées.', 4, 4, 2),
+    'Compte les lignes et les colonnes. Écris la multiplication et le nombre total de cases, même si certaines sont cachées.', 4, MULTIPLICATION_PICTURE_QUESTION_LIMIT, 2),
   practice(p.dessertTrays, 'multiplication', 'Petits gâteaux',
-    'Compte les contenants, puis les pièces dans un contenant. Écris la multiplication et le nombre total de pièces.', 2, 8),
-  practice(p.chocolate, 'multiplication', 'Les plaques de chocolat', 'Compte les plaques. Calcule le nombre de carrés d’une plaque, puis le nombre total de carrés.', 2, 3),
+    'Compte les contenants, puis les pièces dans un contenant. Écris la multiplication et le nombre total de pièces.', 2, MULTIPLICATION_PICTURE_QUESTION_LIMIT),
+  practice(p.chocolate, 'multiplication', 'Les plaques de chocolat', 'Compte les plaques. Calcule le nombre de carrés d’une plaque, puis le nombre total de carrés.',
+    2, MULTIPLICATION_PICTURE_QUESTION_LIMIT),
 ]
 export const measurementPractices = [
   practice(g.paper, 'aires', 'L’air de rien',

@@ -2,12 +2,13 @@ import { inlineOp, fmt, frac, gcd, lcm, roundTo, simplify } from './column-arith
 import { roundToPlaces } from './difficulty'
 import { BAG_MAX_MOVED, BAG_MAX_START, isBagArithmetic } from './illustrated-arithmetic'
 import { lineArithmeticItem } from './line-arithmetic'
+import { REPEATED_ADDITION, REPEATED_ADDITION_MAX_CARDS } from './number-representations'
 import type { MathItem } from './types'
 import { parseFrNumber } from '@/tpm/libre-parse'
 
 const TYPES = new Set([
   'estimation-dizaine', 'estimation-centaine', 'estimation-somme', 'estimation-difference',
-  'multiplication-addition-iteree', 'multiples-reconnaitre', 'multiples-pgcd', 'multiples-ppcm',
+  REPEATED_ADDITION, 'multiples-reconnaitre', 'multiples-pgcd', 'multiples-ppcm',
   'fractions-identifier', 'fractions-vers-decimal', 'fractions-equivalentes', 'fractions-simplifier',
   'fractions-add', 'fractions-mul', 'fractions-div', 'decimaux-mul-ligne', 'decimaux-div-ligne',
   'proportion-notion', 'proportion-de', 'proportion-var', 'relatifs-add', 'relatifs-mul',
@@ -98,9 +99,9 @@ export function numericExerciseFields(item: MathItem, type: string): ExerciseFie
         withCode(`${fmt(x!)} ${plus ? '+' : '−'} ${fmt(y!)} ≈`,
           String(roundTo(x!, 10) + (plus ? 1 : -1) * roundTo(y!, 10))))
     }
-    case 'multiplication-addition-iteree': {
+    case REPEATED_ADDITION: {
       const terms = numbers(prompt)
-      return editor([field('Nombre de cartes', terms.length, 2, 12), signed('Nombre sur une carte', terms[0]!)],
+      return editor([field('Nombre de cartes', terms.length, 1, REPEATED_ADDITION_MAX_CARDS), signed('Nombre sur une carte', terms[0]!)],
         ([count, value]) => {
           const term = value! < 0 ? `(${fmt(value!)})` : fmt(value!)
           return withCode(`${Array.from({ length: count! }, () => term).join(' + ')} =`, `${count} × ${term} = ${rendered(count! * value!)}`)

@@ -27,6 +27,7 @@ import { MoneyChangeBoard } from './money-change'
 import { LogistiqueTableView } from './logistique-table'
 import { LogistiqueVisualExerciseView } from './logistique-visual'
 import { AdditionGroups } from './addition-theory-visuals'
+import { MultiplicationAnswerLines } from './picture-elements'
 import { PictureSubtractionEquation, SubtractionObjectRow } from './subtraction'
 import { formatPointsLabel } from '@/tpm/test'
 import type { LogistiqueResponseLines, MathItem, PreviewMode } from '@/math/types'
@@ -954,13 +955,16 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
 
   if (item.repeatedAdditionCards) {
     const terms = prompt.replace(/\s*=\s*$/u, '').split(' + ')
-    return <div className={`repeated-addition${terms.length > 8 ? ' is-dense' : ''}`}>
-      {terms.map((term, index) => <Fragment key={index}>
-        {index > 0 && <span>+</span>}
-        <span className="repeated-addition-card">{renderMathText(term)}</span>
-      </Fragment>)}
-      <span>=</span>
-      <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? item.answer : '\u00a0'}</span>
+    const [calculation, total] = item.answer.split(/\s*=\s*/u)
+    return <div className="repeated-addition-exercise">
+      <div className={`repeated-addition${terms.length > 8 ? ' is-dense' : ''}`}>
+        {terms.map((term, index) => <Fragment key={index}>
+          {index > 0 && <span>+</span>}
+          <span className="repeated-addition-card">{renderMathText(term)}</span>
+        </Fragment>)}
+      </div>
+      <MultiplicationAnswerLines calculation={show ? total === undefined ? `${terms.length} × ${terms[0]}` : calculation : undefined}
+        total={show ? total ?? calculation : undefined} />
     </div>
   }
 

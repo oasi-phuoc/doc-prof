@@ -5,6 +5,13 @@ export function PictureAnswer({ value, label = 'Réponse', className = '' }: { v
   return <span className={`picture-answer ${className}`} aria-label={value == null ? label : undefined}>{value ?? '\u00a0'}</span>
 }
 
+export function MultiplicationAnswerLines({ calculation, total }: { calculation?: string; total?: string | number }) {
+  return <div className="picture-multiply-answers">
+    <span>Calcul :</span><PictureAnswer label="Calcul" value={calculation} />
+    <span>Total :</span><PictureAnswer label="Total" value={total} />
+  </div>
+}
+
 export function PictureSprite({ file, index, columns = 3, rows = 1, className = '' }: {
   file: string; index: number; columns?: number; rows?: number; className?: string
 }) {

@@ -11,7 +11,7 @@ import { closestResultGroups, closestResultItems, isClosestResultPractice, isMen
 import { comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
 import { measurementPictures, measurementTypes } from './measurement-pictures'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
-import { picturePracticeCapacity } from './picture-exercise-catalog'
+import { isMultiplicationPicturePractice, MULTIPLICATION_PICTURE_QUESTION_LIMIT, picturePracticeCapacity } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { subtractionTheoryForType, updateSavedSubtractionTheory } from './subtraction-theory'
 import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
@@ -723,9 +723,11 @@ export function buildPage(
     const needsPyramidExample = isPicturePyramid(block.exerciseType) &&
       !selectedItems.some(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.example)
     const integerTrack = isIntegerTrackPractice(block.exerciseType)
+    const multiplicationPictures = isMultiplicationPicturePractice(block.exerciseType)
     const rawItems = isSchoolColumnLayout(block.exerciseType)
       ? resizeSchoolColumns(selectedItems, block.additionColumnDigits)
       : block.exerciseType === FISHING_ADDITION ? selectedItems.slice(0, 1)
+      : multiplicationPictures ? selectedItems.slice(0, MULTIPLICATION_PICTURE_QUESTION_LIMIT)
       : isClosestResultPractice(block.exerciseType) ? closestResultItems(selectedItems, result.items, block.count, block.closestDecoyCount)
       : integerTrack || block.exerciseType === PRODUCT_MOSAIC ? selectedItems.map((item, i) => {
         const generated = result.items[i % result.items.length]
@@ -783,9 +785,7 @@ export function buildPage(
         const mathTheory = updateSavedSubtractionTheory(block.exerciseType, sanitized.mathTheory)
         if (mathTheory !== sanitized.mathTheory) return { ...sanitized, mathTheory }
       }
-      if (sanitized.pictureMath?.kind === 'multiply' &&
-        (block.exerciseType === pictureMathTypes.multiplicationImages || block.exerciseType === pictureMathTypes.grids ||
-          block.exerciseType === pictureMathTypes.patio || block.exerciseType === pictureMathTypes.chocolate)) {
+      if (sanitized.pictureMath?.kind === 'multiply' && (multiplicationPictures || block.exerciseType === pictureMathTypes.patio)) {
         return { ...sanitized, hideItemNumber: true }
       }
       if (block.exerciseType === REPEATED_ADDITION && sanitized.layout === 'inline') {
@@ -984,7 +984,7 @@ export function buildPage(
         ? 1 : isPicturePyramid(block.exerciseType)
           ? block.pyramidColumns ?? (items.every(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.rows.length === 3) ? 3 : 1)
           : block.columns,
-      questionGapPx: block.exerciseType === pictureMathTypes.dessertTrays ? 50 : block.questionGapPx,
+      questionGapPx: block.questionGapPx ?? (multiplicationPictures ? 25 : undefined),
       columnGapPx: block.columnGapPx,
       exerciseType: block.exerciseType,
       soutienSourceWords,
