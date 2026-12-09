@@ -40,8 +40,9 @@ export const simpleArithmeticTheory = {
   multiplication: {
     title: 'Multiplier en ligne', heading: 'Comment compter les pommes en tout ?',
     goal: 'Chaque groupe contient le même nombre de pommes.',
-    words: [['×', 'Ce signe se lit « fois ».', 'step'], ['Produit', 'Le résultat de la multiplication.', 'result']],
-    steps: ['Je vois 2 groupes.', 'Il y a 3 pommes dans chaque groupe.', 'J’additionne 3 et 3. Cela fait 6.'],
+    words: [['×', 'Ce signe se lit « fois ».', 'step'], ['Facteurs', 'Les nombres que je multiplie. Dans 2 × 3, les facteurs sont 2 et 3.', 'given'],
+      ['Produit', 'Le résultat de la multiplication.', 'result']],
+    steps: ['Je vois 2 groupes.', 'Il y a 3 pommes dans chaque groupe.', 'J’additionne 3 et 3. Cela fait 6.', 'J’écris 2 × 3 = 6.'],
     example: '2 × 3 = 3 + 3 = 6.',
     visualAlt: 'Deux groupes de trois pommes. Les six pommes sont réunies dans un groupe de six.',
     illustration: 'multiplication-en-ligne',

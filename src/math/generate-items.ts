@@ -11,6 +11,7 @@ import {
 import {
   columnAddPair,
   calcBound,
+  MULTIPLICATION_TABLE_RANGE,
   columnDivPair,
   columnMulPair,
   columnSubPair,
@@ -125,7 +126,7 @@ export function generateItems(
   worksheetSeed?: number,
   orderAscending?: boolean,
   coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; bubbleCount?: number; bubbleTarget?: number; fishingRodCount?: number; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
-    Pick<ExerciseBlock, 'chainLoopCount' | 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId' | 'additionColumnVariant' | 'additionTableVariant'> & LineArithmeticSettings & PictureMathSettings,
+    Pick<ExerciseBlock, 'chainLoopCount' | 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId' | 'additionColumnVariant' | 'additionTableVariant' | 'repeatedAdditionCardCount'> & LineArithmeticSettings & PictureMathSettings,
 ): MathItem[] {
   const typeId = isSchoolColumn(configuredType) && coordOptions?.additionColumnVariant === 'a-poser'
     ? configuredType === ADDITION_COLUMN ? LEGACY_ADDITION_COLUMN : LEGACY_SUBTRACTION_COLUMN
@@ -192,7 +193,7 @@ export function generateItems(
   if (geometryPractice) return geometryPractice
   const shapeProperties = tryGenerateShapeProperties(typeId, rng, count, difficulty)
   if (shapeProperties) return shapeProperties
-  const numberRepresentations = tryGenerateNumberRepresentations(typeId, rng, count, difficulty, range)
+  const numberRepresentations = tryGenerateNumberRepresentations(typeId, rng, count, difficulty, range, coordOptions?.repeatedAdditionCardCount)
   if (numberRepresentations) return numberRepresentations
   if (typeId === 'conversions-longueur' && count >= 2) {
     // Lot unique (pas deux fois mm→cm) ; Q5–Q6 en décimal si count ≥ 5.
@@ -467,11 +468,11 @@ function generateOne(
       return { layout: 'inline', prompt: `${fmt(p.a)} − ${fmt(p.b)} ≈`, answer: String(roundTo(p.a, 10) - roundTo(p.b, 10)) }
     }
     case 'multiplication-ligne': {
-      const p = pairMul(rng, difficulty, range)
+      const p = pairMul(rng, difficulty, range ?? MULTIPLICATION_TABLE_RANGE)
       return inlineOp('×', p.a, p.b, p.result)
     }
     case 'multiplication-trou': {
-      const p = pairMul(rng, difficulty, range)
+      const p = pairMul(rng, difficulty, range ?? MULTIPLICATION_TABLE_RANGE)
       return inlineOp('×', p.a, p.b, p.result, pick(rng, ['a', 'b'] as const))
     }
     case 'multiplication-colonne':

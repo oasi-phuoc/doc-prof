@@ -332,6 +332,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     pyramidLevels: prev?.exerciseType === type.id ? prev.pyramidLevels : undefined,
     pyramidVariant: prev?.exerciseType === type.id ? prev.pyramidVariant : undefined,
     lineTermCount: prev?.exerciseType === type.id ? prev.lineTermCount : undefined,
+    repeatedAdditionCardCount: prev?.exerciseType === type.id ? prev.repeatedAdditionCardCount : undefined,
     lineRoundPair: prev?.exerciseType === type.id ? prev.lineRoundPair : undefined,
     problemChoiceFormat: undefined,
     frisePalette: undefined,

@@ -13,6 +13,9 @@ export type NumberRange = {
   resultMax?: number
 }
 
+export const MULTIPLICATION_TABLE_RANGE = { min: 1, max: 12, decimals: false, resultMax: 144 } as const
+export const isTableMultiplication = (type: string) => type === 'multiplication-ligne' || type === 'multiplication-trou'
+
 export const MAX_FREE_DECIMAL_PLACES = 3
 
 export const noWorksheetValues = (): MathItem => ({ layout: 'text',

@@ -106,6 +106,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     pyramidLevels: page.pyramidLevels,
     pyramidVariant: page.pyramidVariant,
     lineTermCount: page.lineTermCount,
+    repeatedAdditionCardCount: page.repeatedAdditionCardCount,
     lineRoundPair: page.lineRoundPair,
     problemChoiceFormat: page.problemChoiceFormat,
     frisePalette: page.frisePalette,

@@ -93,12 +93,19 @@ export const decompositionPractices = {
   subtractionRound: practice(p.subRound, 'soustraction', 'Soustraire 10 puis ajouter',
     'Soustrayez 10. Ajoutez ce que vous avez enlevé en trop. Complétez les traits.', 6, 8),
 }
-export const multiplicationPicturePractices = [
+export const legacyMultiplicationPicturePractices = [
   practice(p.eggs, 'multiplication', 'Œufs par 4, 5 ou 6', 'Compte les boîtes. Compte les œufs dans une boîte. Écris la multiplication et le nombre total d’œufs. Tu peux utiliser la calculatrice.', 3, 4),
   practice(p.counters, 'multiplication', 'Les groupes de jetons', 'Compte les groupes. Compte les jetons dans un groupe. Écris la multiplication et le nombre total de jetons. Tu peux utiliser la calculatrice.', 3, 4),
-  practice(p.grids, 'multiplication', 'Quadrillages', 'Compte les lignes. Compte les carreaux dans une ligne. Écris ton calcul et le total. Tu peux utiliser la calculatrice.', 3, 4, 2),
   practice(p.patio, 'multiplication', 'Pavés de bonnes intentions', 'Regarde les pavés autour du parasol. Trouve combien il y a de lignes et de colonnes. Calcule le nombre total de pavés. Tu peux utiliser la calculatrice.', 2, 3, 2),
-  practice(p.chocolate, 'multiplication', 'Les plaques de chocolat', 'Les plaques sont identiques. Calcule les carrés d’une plaque. Cherche ensuite le nombre total de carrés. Tu peux utiliser la calculatrice.', 2, 3, 2),
+]
+export const multiplicationPicturePractices = [
+  practice(p.multiplicationImages, 'multiplication', 'Multiplication en image',
+    'Compte les groupes, puis les objets dans un groupe. Écris la multiplication et le total.', 3, 4),
+  practice(p.grids, 'multiplication', 'Quadrillages et pavés',
+    'Compte les lignes et les colonnes. Écris la multiplication et le nombre total de cases, même si certaines sont cachées.', 4, 4, 2),
+  practice(p.dessertTrays, 'multiplication', 'Petits gâteaux',
+    'Compte les contenants, puis les pièces dans un contenant. Écris la multiplication et le nombre total de pièces.', 2, 8),
+  practice(p.chocolate, 'multiplication', 'Les plaques de chocolat', 'Compte les plaques. Calcule le nombre de carrés d’une plaque, puis le nombre total de carrés.', 2, 3),
 ]
 export const measurementPractices = [
   practice(g.paper, 'aires', 'L’air de rien',
@@ -114,6 +121,7 @@ export const measurementPractices = [
 const picturePractices = [
   ...comparisonPractices, ...countingPractices, ...measurementPractices,
   ...additionPicturePractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, ...subtractionPicturePractices, subtractionBlackjackPractice, ...multiplicationPicturePractices,
+  ...legacyMultiplicationPicturePractices,
   ...decompositionPractices.addition, decompositionPractices.subtraction, decompositionPractices.subtractionRound,
 ]
 const picturePracticeById = new Map([...picturePractices, legacyTwentyCardsPractice].map((type) => [type.id, type]))
@@ -124,10 +132,12 @@ const a5Capacity: Readonly<Record<string, number>> = {
   [n.dots]: 1, [n.bubbles]: 5, [n.arrow]: 5, [n.interval]: 5, [n.write]: 10, [n.choice]: 8, [n.tiles]: 6,
   [p.pyramid]: 9, [p.bricks]: 9, [p.thirty]: 12, [p.blackjackSubtract]: 12, [p.twenty]: 12, [p.maze]: 3,
   [p.addBridge]: 8, [p.addRound]: 8, [p.subBridge]: 8, [p.subRound]: 8, [p.eggs]: 4, [p.counters]: 4,
-  [p.grids]: 4, [p.patio]: 3, [p.chocolate]: 3,
+  [p.multiplicationImages]: 2, [p.grids]: 4, [p.patio]: 3, [p.dessertTrays]: 2, [p.chocolate]: 2,
 }
 
 export function picturePracticeCapacity(exerciseType: string, a5: boolean): number | undefined {
+  if (exerciseType === p.multiplicationImages && !a5) return 3
+  if (exerciseType === p.dessertTrays && !a5) return 4
   const type = picturePracticeById.get(exerciseType)
   return type && (a5 ? a5Capacity[exerciseType] ?? 1 : exerciseType === n.dots ? 2 : exerciseType === n.arrow ? 6 : type.maxCount)
 }

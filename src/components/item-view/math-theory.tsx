@@ -31,6 +31,7 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
   compact?: boolean
 }) {
   if (lesson.additionSheet) return <AdditionTheoryView lesson={lesson} sheet={lesson.additionSheet} page={studyPage} />
+  if (lesson.multiplicationTables) return <MultiplicationTables title={lesson.title} />
   const page = studyPage === 3 ? undefined : studyPage
   if (lesson.topic === COMPARISON_TOPIC && !lesson.illustration) return <ComparisonTheoryView lesson={lesson} page={page} />
   if (lesson.topic === MEASUREMENT_TOPIC) return <RulerTheoryView lesson={lesson} page={page} />
@@ -111,6 +112,26 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
       </div>}
     </article>
   )
+}
+
+const tableFactors = Array.from({ length: 12 }, (_, index) => index + 1)
+
+function MultiplicationTables({ title }: { title: string }) {
+  return <StudyTheorySheet className="math-study-sheet multiplication-tables" data-math-model>
+    <h2>{title}</h2>
+    <div className="multiplication-tables-grid">
+      {tableFactors.map(factor => <table key={factor}>
+        <caption>Table de {factor}</caption>
+        <tbody>
+          {tableFactors.map(multiplier => <tr key={multiplier}>
+            <td>{factor} × {multiplier}</td>
+            <td>=</td>
+            <td>{factor * multiplier}</td>
+          </tr>)}
+        </tbody>
+      </table>)}
+    </div>
+  </StudyTheorySheet>
 }
 
 function PlaceValueWithZero({ lesson }: { lesson: NonNullable<MathItem['mathTheory']> }) {

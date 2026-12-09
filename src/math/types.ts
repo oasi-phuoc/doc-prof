@@ -551,6 +551,7 @@ export type MathItem = {
   figureConstruction?: import('./figure-construction').FigureConstruction
   figureAppearance?: import('./figures-school').FigureAppearance
   lineOperands?: number[]
+  repeatedAdditionCards?: true
   additionObject?: import('./addition-theory-content').AdditionObject
   missing?: MissingPos
   digitsA?: string[]
@@ -1187,6 +1188,7 @@ export type ExerciseBlock = {
   pyramidLevels?: number
   pyramidVariant?: import('./arithmetic-pictures').PyramidVariant
   lineTermCount?: import('./line-arithmetic').LineTermCount
+  repeatedAdditionCardCount?: number
   lineRoundPair?: boolean
   problemChoiceFormat?: import('./problem-study').ProblemChoiceFormat
   frisePalette?: import('@/logique/frise').FrisePalette

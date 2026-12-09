@@ -1,4 +1,4 @@
-import { BLACKJACK_MAX_START, blackjackTarget, mazePaths, pictureMathTypes, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
+import { BLACKJACK_MAX_START, blackjackTarget, CHOCOLATE_BAR_MIN_SIDE, mazePaths, MULTIPLICATION_PICTURE_LIMIT, MULTIPLICATION_TRAY_LIMIT, multiplicationImageMinObjects, pictureMathTypes, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 
@@ -153,11 +153,29 @@ export function pictureMathEditor(item: MathItem) {
         return result({ ...picture, code, scrolls }, scrolls.filter(({ valid }) => valid).map(({ name }) => name).join(', '))
       }, mathObjects('Nombre', 'Nombres du code', picture.code.length))
     case 'multiply': {
-      const groups = field('Nombre de groupes', picture.groups, 1, 16)
-      if (picture.groupSize) return model([groups, field('Objets par groupe', picture.groupSize, 1, 12)], ([count, size]) =>
-        result({ ...picture, groups: count!, groupSize: size!, columns: Math.ceil(size! / picture.rows) }, String(count! * size!)))
-      return model([field('Nombre de lignes', picture.rows, 1, 12), field('Nombre de colonnes', picture.columns, 1, 12),
-        ...(picture.form === 'chocolate' ? [groups] : [])], ([rows, columns, count = picture.groups]) =>
+      const { form } = picture
+      if (form === 'eggs' || form === 'counters' || form === 'marbles' || form === 'pastries' || form === 'chocolates') {
+        const labels = {
+          eggs: ['Nombre de boîtes', 'Œufs par boîte'],
+          counters: ['Nombre de sacs', 'Jetons par sac'],
+          marbles: ['Nombre de lettres', 'Billes par lettre'],
+          pastries: ['Nombre de plateaux', 'Gâteaux par plateau'],
+          chocolates: ['Nombre de boîtes', 'Morceaux de chocolat par boîte'],
+        } as const
+        const [groupLabel, sizeLabel] = labels[form]
+        const tray = form === 'pastries' || form === 'chocolates'
+        const groupLimit = tray ? MULTIPLICATION_TRAY_LIMIT : Math.max(picture.groups, MULTIPLICATION_PICTURE_LIMIT)
+        return model([field(groupLabel, picture.groups, 1, groupLimit),
+          field(sizeLabel, picture.groupSize ?? picture.rows * picture.columns, multiplicationImageMinObjects(form), MULTIPLICATION_PICTURE_LIMIT)],
+        ([count, size]) => result({ ...picture, groups: count!, groupSize: size! }, String(count! * size!)))
+      }
+      const chocolate = form === 'chocolate'
+      const groups = field('Nombre de plaques', picture.groups, 1, Math.max(3, picture.groups))
+      const minimumRows = chocolate ? Math.min(CHOCOLATE_BAR_MIN_SIDE, picture.rows) : 1
+      const minimumColumns = chocolate ? Math.min(CHOCOLATE_BAR_MIN_SIDE, picture.columns) : 1
+      return model([field('Nombre de lignes', picture.rows, minimumRows, MULTIPLICATION_PICTURE_LIMIT),
+        field('Nombre de colonnes', picture.columns, minimumColumns, MULTIPLICATION_PICTURE_LIMIT),
+        ...(chocolate ? [groups] : [])], ([rows, columns, count = picture.groups]) =>
         result({ ...picture, rows: rows!, columns: columns!, groups: count }, String(rows! * columns! * count)))
     }
   }

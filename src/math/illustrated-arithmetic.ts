@@ -1,4 +1,5 @@
 import { inlineOp } from './column-arith'
+import { MULTIPLICATION_TABLE_RANGE } from './difficulty'
 import { createRng, int, pick, shuffle, type Rng } from './rng'
 import { SHEEP_PEN_SUBTRACTION, sheepPenItems } from './subtraction-objects'
 import type { ArithOp, MathItem } from './types'
@@ -252,8 +253,9 @@ export function illustratedArithmeticItems(type: string, count: number, rng: Rng
   if (isBagArithmetic(type)) return bagArithmeticItems(type, count, rng)
   const op = choiceOperators[type]
   if (op) {
+    const factorMax = op === '×' ? MULTIPLICATION_TABLE_RANGE.max : 10
     const pairs = op === '+' ? Array.from({ length: 11 }, (_, a) => [a, 10 - a] as const)
-      : Array.from({ length: 10 }, (_, a) => Array.from({ length: 10 }, (_, b) => [a + 1, b + 1] as const)).flat()
+      : Array.from({ length: factorMax }, (_, a) => Array.from({ length: factorMax }, (_, b) => [a + 1, b + 1] as const)).flat()
     const selected = shuffle(rng, pairs).slice(0, count)
     if (op === '+' && count > selected.length) {
       const more = [8, 9].flatMap(total => Array.from({ length: total + 1 }, (_, a) => [a, total - a] as const))
@@ -262,7 +264,8 @@ export function illustratedArithmeticItems(type: string, count: number, rng: Rng
     return selected.map(([a, b]) => {
       const [left, missing, result] = op === '+' ? [a, b, a + b] : op === '−'
         ? [a + b, b, a] : op === '×' ? [a, b, a * b] : [a * b, b, a]
-      const first = Math.max(op === '+' ? 0 : 1, missing - int(rng, 0, 3))
+      const offset = missing - int(rng, 0, 3)
+      const first = op === '×' ? Math.max(1, Math.min(factorMax - 3, offset)) : Math.max(op === '+' ? 0 : 1, offset)
       return {
         ...inlineOp(op, left, missing, result, 'b'),
         illustratedArithmetic: { kind: 'choice', choices: Array.from({ length: 4 }, (_, i) => first + i) },

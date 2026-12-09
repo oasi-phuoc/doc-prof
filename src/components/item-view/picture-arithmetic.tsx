@@ -1,8 +1,11 @@
 import type { CSSProperties } from 'react'
-import { beeColorTargets, BLACKJACK_OUTLINES, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
+import { beeColorTargets, BLACKJACK_OUTLINES, CHOCOLATE_BAR_MIN_SIDE, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
 import { PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
 import { DecomposeFormula, DecomposeFormulaExample } from './decompose'
 import { KeyDoorView } from './key-doors'
+import { COLLECTION_ART } from '@/math/counting-collections'
+import { scatterCountingObjectsInArea } from '@/math/counting-scatter'
+import { createRng, int } from '@/math/rng'
 
 const beeColors = ['#b8e8b1', '#ffe78d', '#aad8ef']
 type Maze = Extract<PictureMathActivity, { cells: unknown }>
@@ -76,21 +79,104 @@ function SquareMaze({ activity, show }: { activity: Maze; show: boolean }) {
   </div>
 }
 
+// The first five points trace the letter. Additional points fill in the strokes.
+const marbleLetters = [
+  [[0, 6], [3, 0], [6, 6], [1.5, 3], [4.5, 3], [3, 3], [.75, 4.5], [5.25, 4.5], [2.25, 1.5], [3.75, 1.5], [.35, 5.3], [5.65, 5.3]],
+  [[5.5, .4], [2, 0], [0, 3], [2, 6], [5.5, 5.6], [3.75, 0], [.55, 1.35], [.55, 4.65], [3.75, 6], [0, 2.1], [0, 3.9], [1.3, .45]],
+  [[0, 0], [5.8, 0], [0, 3], [0, 6], [5.8, 6], [4.6, 3], [2.6, 0], [2.6, 6], [2.4, 3], [0, 1.5], [0, 4.5], [4.25, 0]],
+  [[0, 0], [5.8, 0], [0, 3], [4.7, 3], [0, 6], [2.6, 0], [2.2, 3], [0, 1.5], [0, 4.5], [4.2, 0], [3.4, 3], [0, 5.25]],
+  [[0, 0], [6, 0], [3, 3], [0, 6], [6, 6], [0, 3], [6, 3], [0, 1.5], [6, 1.5], [0, 4.5], [6, 4.5], [1.5, 3]],
+  [[1, 0], [5, 0], [3, 3], [1, 6], [5, 6], [3, 0], [3, 6], [3, 1.5], [3, 4.5], [2, 0], [4, 6], [4, 0]],
+  [[0, 0], [0, 2.6], [0, 6], [3, 6], [6, 6], [0, 4.2], [0, 1.3], [4.5, 6], [1.5, 6], [0, 5.1], [5.25, 6], [.75, 6]],
+  [[0, 6], [0, 0], [3, 3.2], [6, 0], [6, 6], [1.5, 1.6], [4.5, 1.6], [0, 3], [6, 3], [0, 4.5], [6, 4.5], [0, 1.5]],
+  [[0, 6], [0, 0], [3, 3], [6, 6], [6, 0], [1.5, 1.5], [4.5, 4.5], [0, 3], [6, 3], [0, 4.5], [6, 1.5], [6, 4.5]],
+  [[3, 0], [5.8, 1.8], [4.9, 5.4], [1.1, 5.4], [.2, 1.8], [6, 3.6], [0, 3.6], [3, 6], [1.45, .35], [4.55, .35], [.5, 4.6], [5.5, 4.6]],
+  [[0, 0], [3, 0], [6, 0], [3, 3], [3, 6], [1.5, 0], [4.5, 0], [3, 1.5], [3, 4.5], [3, 2.25], [3, 5.25], [5.25, 0]],
+  [[0, 0], [6, 0], [0, 3.5], [6, 3.5], [3, 6], [1.3, 5.55], [4.7, 5.55], [0, 1.7], [6, 1.7], [.45, 4.65], [5.55, 4.65], [6, 2.6]],
+] as const
+const marbleColors = ['#397fae', '#af456d', '#288970', '#b36d15', '#7756ae', '#a94735']
+const bagHues = [0, 34, 71, 110, 147, 183, 218, 252, 291, 325]
+
+function MultiplicationGroups({ form, groups, size, bagStyle = 0 }: {
+  form: 'eggs' | 'counters' | 'marbles'; groups: number; size: number; bagStyle?: number
+}) {
+  const columns = Math.min(4, groups)
+  return <div className="picture-multiply-groups" style={{ '--multiply-columns': columns } as CSSProperties}>
+    {Array.from({ length: groups }, (_, index) => {
+      if (form === 'marbles') return <span key={index} className="multiply-letter" role="img" aria-label="Lettre en billes"
+        style={{ '--marble-color': marbleColors[index % marbleColors.length] } as CSSProperties}>
+        {marbleLetters[index]!.slice(0, size).map(([x, y], i) =>
+          <i key={i} style={{ left: `${12 + x * 12.67}%`, top: `${12 + y * 12.67}%` }} />)}
+      </span>
+      if (form === 'eggs') return <span key={index} className="multiply-carton" role="img" aria-label="Boîte d’œufs">
+        <img className="multiply-container" src={COLLECTION_ART + 'egg-carton-empty-12.webp'} alt="" />
+        {Array.from({ length: size }, (_, i) => <img className="multiply-egg" key={i}
+          src={COLLECTION_ART + 'egg-group-1.webp'} alt=""
+          style={{ left: `${11.2 + (i % 6) * 15.52}%`, top: i < 6 ? '55%' : '80%' }} />)}
+      </span>
+      return <span key={index} className="multiply-counter-bag" role="img" aria-label="Sac de jetons">
+        <img className="multiply-container" src={COLLECTION_ART + 'sac-ouvert-jetons.webp'} alt=""
+          style={{ filter: `saturate(1.7) hue-rotate(${bagHues[bagStyle] ?? 0}deg)` }} />
+        {Array.from({ length: size }, (_, i) => <i className="multiply-counter" key={i}
+          style={{ left: `${26 + i % 4 * 16}%`, top: `${32 + Math.floor(i / 4) * 18}%` }} />)}
+      </span>
+    })}
+  </div>
+}
+
+function DessertTrays({ chocolate, groups, size, seed }: {
+  chocolate: boolean; groups: number; size: number; seed: number
+}) {
+  const rng = createRng(seed)
+  const object = COLLECTION_ART + (chocolate ? 'morceau-de-chocolat.webp' : 'macaron-individuel.webp')
+  return <div className="multiply-dessert-trays" style={{ '--tray-count': groups } as CSSProperties}>
+    {Array.from({ length: groups }, (_, tray) => {
+      const { columns, rows, positions, symbolWidth } = scatterCountingObjectsInArea(size, 5, 3, rng, .62)
+      return <div key={tray} className="multiply-dessert-tray" role="img"
+        aria-label={chocolate ? 'Boîte de chocolats' : 'Plateau de petits gâteaux'}>
+        {positions.map(({ x, y }, index) => <img key={index} src={object} alt="" style={{
+          left: `${x / columns * 100}%`, top: `${y / rows * 100}%`, width: `${symbolWidth / columns * 100}%`,
+          rotate: `${int(rng, -25, 25)}deg`,
+        }} />)}
+      </div>
+    })}
+  </div>
+}
+
+function ChocolateStack({ rows, columns, groups }: { rows: number; columns: number; groups: number }) {
+  const barWidth = columns * 3
+  const barHeight = rows * 3
+  const offset = barWidth * .38
+  const angle = [11, -13, 4]
+  return <div className="multiply-chocolate-stack" role="img" aria-label="Plaques de chocolat superposées"
+    style={{ width: `${barWidth + (groups - 1) * offset + 12}mm`, height: `${barHeight + 12}mm` }}>
+    {Array.from({ length: groups }, (_, i) => <img key={i} alt=""
+      src={`${COLLECTION_ART}plaques-de-chocolat/${rows}x${columns}.webp`}
+      style={{ width: `${barWidth}mm`, left: `${6 + i * offset}mm`, rotate: `${angle[i]}deg` }} />)}
+  </div>
+}
+
 function Multiply({ activity, show, answer }: { activity: Multiplication; show: boolean; answer: string }) {
   const { form, groups, rows, columns } = activity
-  const grouped = form === 'eggs' || form === 'counters'
+  const grouped = form === 'eggs' || form === 'counters' || form === 'marbles'
+  const grid = form === 'grids' || form === 'patio'
+  const dessert = form === 'pastries' || form === 'chocolates'
+  const chocolate = form === 'chocolate'
+  const illustratedChocolate = chocolate && rows >= CHOCOLATE_BAR_MIN_SIDE && columns >= CHOCOLATE_BAR_MIN_SIDE && groups <= 3
+  const stackedAnswers = grid || dessert || chocolate
   const total = activity.groupSize ?? rows * columns
-  const calculation = groups === 1 ? `${rows} × ${columns}` : grouped ? `${groups} × ${total}` : `${groups} × (${rows} × ${columns})`
+  const calculation = grouped || dessert ? `${groups} × ${total}` : groups === 1 ? `${rows} × ${columns}` : `${groups} × (${rows} × ${columns})`
   return <div className={`picture-multiply is-${form}`}>
-    {grouped ? <div className="picture-multiply-groups">
-      {Array.from({ length: groups }, (_, i) => <span key={i} className="picture-multiply-collection" style={{ '--group-columns': columns } as CSSProperties}>
-        {Array.from({ length: total }, (_, unit) => <i key={unit} aria-hidden="true" />)}
-      </span>)}
-    </div> : <div className="picture-multiply-grids">
+    {grouped ? <MultiplicationGroups form={form} groups={groups} size={total} bagStyle={activity.bagStyle} />
+    : dessert ? <DessertTrays chocolate={form === 'chocolates'} groups={groups} size={total} seed={activity.scatterSeed ?? 1} />
+    : illustratedChocolate ? <ChocolateStack rows={rows} columns={columns} groups={groups} />
+    : <div className="picture-multiply-grids">
       {Array.from({ length: groups }, (_, i) => <TileGrid key={i} rows={rows} columns={columns} className={form === 'chocolate' ? 'is-chocolate' : ''} covered={form === 'patio'} />)}
     </div>}
-    <div className="picture-multiply-answers"><span>Calcul <PictureAnswer value={show ? calculation : undefined} /></span>
-      <span>Total <PictureAnswer value={show ? answer : undefined} /></span></div>
+    <div className={`picture-multiply-answers${stackedAnswers ? ' is-stacked' : ''}`}>
+      <span>{stackedAnswers ? 'Calcul :' : 'Calcul'} <PictureAnswer value={show ? calculation : undefined} /></span>
+      <span>{stackedAnswers ? 'Total :' : 'Total'} <PictureAnswer value={show ? answer : undefined} /></span>
+    </div>
   </div>
 }
 

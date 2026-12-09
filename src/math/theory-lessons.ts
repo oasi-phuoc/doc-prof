@@ -57,11 +57,18 @@ export type MathTheoryLesson = {
   placeValueWithZero?: true
   singleStudyPage?: true
   additionSheet?: { lesson: AdditionTheoryKind; page: 1 | 2 }
+  multiplicationTables?: true
   jumps?: { start: number; moves: number[] }
   chart?: ReadingChart
 }
 
 type MathTheoryCourse = MathTheoryLesson & { continuation?: MathTheoryLesson[] }
+
+const multiplicationTables: MathTheoryLesson = {
+  title: 'Tables de multiplication de 1 à 12',
+  goal: '', words: [], steps: [], example: '', visualAlt: '',
+  multiplicationTables: true, singleStudyPage: true,
+}
 
 export const MATH_THEORY_PREFIX = 'math-theorie-'
 export const ARCHIVED_WRITE_NUMBERS_THEORY = `${MATH_THEORY_PREFIX}nombres-ecrire`
@@ -212,16 +219,7 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
   },
   multiplication: {
     ...simple.multiplication,
-    continuation: [{
-      title: 'Multiplier des groupes',
-      heading: 'Comment compter des groupes égaux ?',
-      goal: 'Je compte plusieurs groupes de même taille.',
-      words: [['Facteurs', 'Les nombres que je multiplie. Ici, 3 et 4.', 'step'], ['Produit', 'Le résultat de la multiplication.', 'result']],
-      steps: ['Je compte 3 groupes.', 'Je compte 4 objets dans chaque groupe.', 'Je multiplie 3 par 4.'],
-      example: '3 × 4 = 12.',
-      visualAlt: 'Trois plateaux contiennent chacun quatre jetons. Le produit 12 est le nombre total de jetons.',
-      illustration: 'multiplication',
-    }, simple.multiplicationGap, extra.multiplyOneDigit, extra.multiplyTwoDigits],
+    continuation: [multiplicationTables, simple.multiplicationGap, extra.multiplyOneDigit, extra.multiplyTwoDigits],
   },
   division: {
     ...simple.division,
@@ -702,6 +700,7 @@ function shapeTheoryUnit(id: string, part: MathTheoryLesson, exercise: string): 
 
 const archivedCountShapes = curriculumTheory('nombres').find(part => part.illustration === 'nombres-compter-formes')!
 lessonsByIllustration.set('nombres-compter-formes', archivedCountShapes)
+lessonsByIllustration.set('tables-de-multiplication', multiplicationTables)
 
 const numberStudyIntroductions = {
   'place-value': {

@@ -21,7 +21,7 @@ export function MathValuesSettings({ block, onApply }: {
   const [feedback, setFeedback] = useState<ReturnType<ApplyMathValues>>()
   const fields = {
     numberMin: range.min, numberMax: range.max,
-    numberResultMax: block.numberResultMax,
+    numberResultMax: block.numberResultMax ?? (!block.numberLibre && range.resultMax !== range.max ? range.resultMax : undefined),
     numberDecimals: range.decimals, numberDecimalPlaces: range.places, numberSecondDecimalPlaces: range.secondPlaces,
     ...edits,
   }

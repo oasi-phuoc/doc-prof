@@ -55,7 +55,7 @@ try {
           assert(mathTheory.heading.endsWith('?'))
           assert.notEqual(mathTheory.heading, mathTheory.title)
         }
-        assert(mathTheory.words.length)
+        assert(mathTheory.words.length || mathTheory.multiplicationTables)
         if (mathTheory.illustration) await access(resolve('src/math/media/theory/falc', mathTheory.illustration + '.png'))
       }
     }
@@ -311,7 +311,8 @@ try {
     })), 41)
     assert.deepEqual(openings(sheets).map(({ items }) => items[0].mathTheory.subtraction.numeral), ['I', 'II', 'IV', 'V'])
     assert.deepEqual(sheets.map(({ blocks }) => blocks[0].mathStudyPage), [1, 2, 1, 2, 1, 2, 1, 2])
-    assert.deepEqual(parts('multiplication').map(({ illustration }) => illustration), ['multiplication-en-ligne', 'multiplication', 'multiplication-a-trou', 'multiplication-colonne', 'multiplication-deux-chiffres'])
+    assert.deepEqual(parts('multiplication').map(({ illustration, title }) => illustration ?? title),
+      ['multiplication-en-ligne', 'Tables de multiplication de 1 à 12', 'multiplication-a-trou', 'multiplication-colonne', 'multiplication-deux-chiffres'])
     assert.deepEqual(parts('division').slice(0, 5).map(({ illustration }) => illustration), ['division-en-ligne', 'division-a-trou', 'division', 'division-posee', 'division-zero-quotient'])
     assert(parts('decimaux').some(({ example }) => example === '7,5 ÷ 0,3 = 75 ÷ 3 = 25.'))
     assert.deepEqual(parts('problemes').slice(0, 4).map(({ illustration }) => illustration),
@@ -321,6 +322,18 @@ try {
       'equations', 'equation-isoler', 'equation-deux-cotes', 'equation-fraction', 'equation-racine', 'equation-carre',
       'systeme-verifier', 'systeme-substitution', 'systeme-addition', 'systeme-addition-preparer',
     ])
+  })
+
+  await test('la théorie I de multiplication présente les facteurs et réserve sa troisième page aux tables', () => {
+    const config = { ...defaultPage('algèbre'), topic: 'multiplication', exerciseType: 'math-theorie-multiplication-groupes', count: 1, columns: 1 }
+    for (const a5 of [false, true]) {
+      const sheets = buildWorksheets([config], 41, 1, { a5 })
+      assert.equal(sheets.length, 3)
+      assert.deepEqual(sheets.map(({ blocks }) => blocks[0].mathStudyPage), [1, 2, undefined])
+      assert(sheets[0].items[0].mathTheory.words.some(([word]) => word === 'Facteurs'))
+      assert.equal(sheets[2].items[0].mathTheory.multiplicationTables, true)
+      assert(sheets.every(({ items }) => items[0].mathTheory.title !== 'Multiplier des groupes'))
+    }
   })
 
   await test('geometry worksheets put each study unit ahead of its exercises', async () => {

@@ -27,6 +27,13 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.pictureMath?.kind === 'paths' || item.pictureMath?.kind === 'keys') return a5 ? 370 : 545
   if (item.additionObject || item.subtractionObjects) return a5 ? 76 : 103
   if (item.pictureMath?.kind === 'thirty') return a5 ? 108 : 130
+  if (item.pictureMath?.kind === 'multiply') {
+    const { form, rows, groups } = item.pictureMath
+    if (form === 'grids' || form === 'patio') return 55 + (a5 ? 7.6 : 11.4) * rows
+    if (form === 'chocolate') return 87 + rows * 11.4
+    if (form === 'pastries' || form === 'chocolates') return a5 ? 120 : 155
+    return 30 + Math.ceil(groups / 4) * 78
+  }
   if (block.exerciseType === pictureMathTypes.pyramid && item.pictureMath?.kind === 'pyramid') {
     return item.pictureMath.rows.length * 42.2 + (item.pictureMath.example ? 40 : 15)
   }

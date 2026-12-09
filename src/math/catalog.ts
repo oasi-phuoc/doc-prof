@@ -10,7 +10,7 @@ import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, SUBTRACTION_MENTAL, LEGACY_H
 import { mentalTypes, squirrelInstruction, TRAIL_MAX_COUNT } from './mental-practice'
 import { countingTypes } from './counting'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
-import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
+import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyMultiplicationPicturePractices, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
 import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
@@ -233,6 +233,16 @@ const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES
 })
 
 const archivedMathPractices = [
+  ...legacyMultiplicationPicturePractices,
+  t(mentalTypes.marbles, 'multiplication', 'Billes de couleur', 'Compter des billes en multipliant le nombre de groupes.',
+    'Pour chaque couleur, compte les groupes et les billes dans un groupe. Écris le calcul et le total.', 'texte',
+    { preferredColumns: 1, preferredCount: 1, maxCount: 8, supportsNumberRange: false }),
+  t(mentalTypes.pastries, 'multiplication', 'Petits gâteaux sur un plateau', 'Retrouver combien de gâteaux tenaient sur un plateau plein.',
+    'Au départ, toutes les rangées étaient pleines. Combien de gâteaux y avait-il sur chaque plateau ?',
+    'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 8, supportsNumberRange: false }),
+  t(mentalTypes.chocolates, 'multiplication', 'Boîte de chocolats', 'Calculer la capacité d’une boîte rectangulaire.',
+    'Compte les lignes et les colonnes. Combien de chocolats y avait-il dans chaque boîte pleine ?',
+    'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 8, supportsNumberRange: false }),
   ...comparisonWorkshopPractices.filter(({ id }) => id === SORT_NUMBERS),
   ...countingPractices.filter(({ id }) => id === countingTypes.bubbles || id === countingTypes.interval || id === countingTypes.choice),
   ...['compter', 'denombrement'].map(topic => {
@@ -740,23 +750,14 @@ export const exerciseTypes: ExerciseType[] = [
     'texte', { preferredColumns: 1, preferredCount: 7, maxCount: 25, supportsNumberRange: false }),
 
   ...multiplicationPicturePractices,
-  t(mentalTypes.marbles, 'multiplication', 'Billes de couleur', 'Compter des billes en multipliant le nombre de groupes.',
-    'Pour chaque couleur, compte les groupes et les billes dans un groupe. Écris le calcul et le total.', 'texte',
-    { preferredColumns: 1, preferredCount: 1, maxCount: 8, supportsNumberRange: false }),
   t(mentalTypes.tens, 'multiplication', 'Relier les produits de dizaines', 'Associer des produits de dizaines à leurs résultats.',
     'Relie chaque calcul à son résultat. Si le résultat manque, laisse le calcul sans trait.', 'texte',
     { preferredColumns: 1, preferredCount: 1, maxCount: 8, supportsNumberRange: false }),
   t(mentalTypes.butterfly, 'multiplication', 'Papillon · Les fleurs à colorier', 'Associer les produits aux fleurs correspondantes.',
     'Calcule chaque multiplication. Colorie la fleur qui porte son résultat avec la même couleur. Tu peux aussi écrire la lettre sur la fleur.',
     'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 8, supportsNumberRange: false }),
-  t(mentalTypes.pastries, 'multiplication', 'Petits gâteaux sur un plateau', 'Retrouver combien de gâteaux tenaient sur un plateau plein.',
-    'Au départ, toutes les rangées étaient pleines. Combien de gâteaux y avait-il sur chaque plateau ?',
-    'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 8, supportsNumberRange: false }),
-  t(mentalTypes.chocolates, 'multiplication', 'Boîte de chocolats', 'Calculer la capacité d’une boîte rectangulaire.',
-    'Compte les lignes et les colonnes. Combien de chocolats y avait-il dans chaque boîte pleine ?',
-    'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 8, supportsNumberRange: false }),
   t('multiplication-ligne', 'multiplication', 'En ligne (tables)', 'Calculer 7 × 8 = ?', 'Calculez chaque produit.', 'ligne'),
-  t('multiplication-addition-iteree', 'multiplication', 'Transformer une addition répétée', 'Reconnaître des termes identiques puis écrire et calculer la multiplication correspondante.', 'Écrivez le nombre de termes × la valeur d’un terme, puis calculez.', 'ligne', { preferredColumns: 2, preferredCount: 8 }),
+  t('multiplication-addition-iteree', 'multiplication', 'Transformer une addition répétée', 'Reconnaître des termes identiques puis écrire et calculer la multiplication correspondante.', 'Écrivez le nombre de cartes × le nombre sur une carte, puis calculez.', 'ligne', { preferredColumns: 1, preferredCount: 8 }),
   choiceNumberType('multiplication'),
   t('multiplication-trou', 'multiplication', 'En ligne avec des trous', 'Compléter 7 × ? = 56.', 'Complétez le nombre manquant.', 'trou'),
   t('multiplication-colonne', 'multiplication', 'En colonnes × 1 chiffre', 'Nombres déjà posés, multiplicateur à 1 chiffre.', 'Effectuez les multiplications en colonnes.', 'colonne', { preferredColumns: 2 }),

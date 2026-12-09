@@ -55,6 +55,7 @@ import { tryGenerateAlgebraBatch } from './algebra'
 import { exerciseTypeById, topicById } from './catalog'
 import { noWorksheetValues, numberRangeFrom } from './difficulty'
 import { worksheetValueError, worksheetValueRange } from './worksheet-values'
+import { REPEATED_ADDITION } from './number-representations'
 import { generateConstruire } from './coord-construire'
 import { generateDroites } from './coord-droites'
 import { tryGenerateReperage } from './coord-reperage'
@@ -539,6 +540,8 @@ function buildSingleBlock(
       feederBagCount: config.feederBagCount, feederDecoyCount: config.feederDecoyCount,
       blackjackTarget: config.blackjackTarget, blackjackCards: config.blackjackCards,
       additionMentalVariant: config.additionMentalVariant,
+      numeracyVariant: config.numeracyVariant,
+      repeatedAdditionCardCount: config.repeatedAdditionCardCount,
       additionColumnVariant: config.additionColumnVariant,
       additionTableVariant: config.additionTableVariant,
       pyramidLevels: config.pyramidLevels, pyramidVariant: config.pyramidVariant,
@@ -751,6 +754,14 @@ export function buildPage(
         const mathTheory = updateSavedSubtractionTheory(block.exerciseType, sanitized.mathTheory)
         if (mathTheory !== sanitized.mathTheory) return { ...sanitized, mathTheory }
       }
+      if (sanitized.pictureMath?.kind === 'multiply' &&
+        (block.exerciseType === pictureMathTypes.multiplicationImages || block.exerciseType === pictureMathTypes.grids ||
+          block.exerciseType === pictureMathTypes.patio || block.exerciseType === pictureMathTypes.chocolate)) {
+        return { ...sanitized, hideItemNumber: true }
+      }
+      if (block.exerciseType === REPEATED_ADDITION && sanitized.layout === 'inline') {
+        return { ...sanitized, repeatedAdditionCards: true }
+      }
       if (block.exerciseType === pictureMathTypes.pyramid && sanitized.pictureMath?.kind === 'pyramid') {
         const pictureMath = { ...sanitized.pictureMath, shape: block.pyramidShape }
         if (!pictureMath.example) return { ...sanitized, pictureMath, hideItemNumber: true }
@@ -946,7 +957,7 @@ export function buildPage(
         ? 1 : block.exerciseType === pictureMathTypes.pyramid
           ? block.pyramidColumns ?? (items.every(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.rows.length === 3) ? 3 : 1)
           : block.columns,
-      questionGapPx: block.questionGapPx,
+      questionGapPx: block.exerciseType === pictureMathTypes.dessertTrays ? 50 : block.questionGapPx,
       columnGapPx: block.columnGapPx,
       exerciseType: block.exerciseType,
       soutienSourceWords,

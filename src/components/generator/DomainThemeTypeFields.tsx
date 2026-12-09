@@ -49,6 +49,7 @@ import { SelectBox } from '@/components/generator/SelectBox'
 import { applyType, clearLibreContentFreeze } from '@/components/generator/page-helpers'
 import { DIFFICULTY_OPTIONS } from '@/math/difficulty'
 import { worksheetValueRange } from '@/math/worksheet-values'
+import { REPEATED_ADDITION, REPEATED_ADDITION_MAX_CARDS, repeatedAdditionCardCount } from '@/math/number-representations'
 import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueSubthemes, logistiqueType, logistiqueTypeForDomain, logistiqueTypeForSubtheme, type LogistiqueDiploma } from '@/logistique/catalog'
 import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { logistiquePqMethod, logistiquePqPosts } from '@/logistique-pq/catalog'
@@ -991,6 +992,13 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     onClick={() => updatePage({ ...clearLibreContentFreeze(), lineRoundPair: activeBlock.lineRoundPair === false })} />
                 </div>
               </>}
+              {activeBlock.exerciseType === REPEATED_ADDITION && (
+                <SelectBox label="Nombre de cartes" value={String(repeatedAdditionCardCount(activeBlock.repeatedAdditionCardCount))}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), repeatedAdditionCardCount: Number(value) })}>
+                  {Array.from({ length: REPEATED_ADDITION_MAX_CARDS - 1 }, (_, i) => i + 2)
+                    .map(count => <option key={count} value={count}>{count}</option>)}
+                </SelectBox>
+              )}
               {activeBlock.exerciseType === FRISE_TYPE && activeBlock.friseMode !== 'quadrillage' && (
                 <SelectBox label="Couleurs du lot" value={activeBlock.frisePalette ?? 'auto'}
                   onChange={value => updatePage({ frisePalette: Object.hasOwn(FRISE_PALETTES, value) ? value as FrisePalette : undefined })}>

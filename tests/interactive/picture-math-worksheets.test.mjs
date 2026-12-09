@@ -12,6 +12,9 @@ const { measurementTypes, measurementPictures, paperFigureArea } = load(root + '
 const { pictureMathTypes, pictureMathItems } = load(root + '/src/math/arithmetic-pictures.ts')
 const { pageBlocks } = load(root + '/src/math/page-model.ts')
 const { mathTopicVariants } = load(root + '/src/components/generator/math-topic-variants.ts')
+const { pictureMathEditor } = load(root + '/src/math/libre-picture-math.ts')
+const { worksheetValueRange } = load(root + '/src/math/worksheet-values.ts')
+const { tryGenerateNumberRepresentations } = load(root + '/src/math/number-representations.ts')
 function read(type, seed, caseIndex, count = exerciseTypeById[type].preferredCount) {
   const rng = createRng(seed)
   return comparisonItems(type, count, rng) ?? countingItems(type, count, rng, caseIndex)
@@ -28,6 +31,55 @@ test('les nouvelles activités ont une consigne et un corrigé pour chaque quest
       type === countingTypes.matching ? 1 : preferredCount, type)
     assert(items.every((item) => item.answer), type)
   }
+})
+
+test('les exercices de multiplication illustrée apparaissent une fois dans l’ordre demandé', () => {
+  const { multiplicationImages, grids, dessertTrays, chocolate, eggs, counters, patio } = pictureMathTypes
+  const ids = typesForTopic('multiplication').map(({ id }) => id)
+  assert.deepEqual(ids.slice(1, 6), [multiplicationImages, grids, dessertTrays, chocolate, 'multiplication-ligne'])
+  for (const archived of [eggs, counters, patio, 'multiplication-billes-couleur', 'multiplication-petits-gateaux', 'multiplication-boite-chocolats']) {
+    assert(!ids.includes(archived))
+    assert(exerciseTypeById[archived])
+  }
+  assert.equal(exerciseTypeById[grids].preferredCount, 4)
+  assert.equal(exerciseTypeById[chocolate].preferredColumns, 1)
+  for (const [id, variants] of [[multiplicationImages, ['eggs', 'counters', 'marbles']],
+    [grids, ['grids', 'patio']], [dessertTrays, ['pastries', 'chocolates']]]) {
+    assert.deepEqual(mathTopicVariants(id).map(({ numeracyVariant }) => numeracyVariant), variants)
+    for (const numeracyVariant of variants) {
+      const [item] = pictureMathItems(id, 1, createRng(42), 'facile', { numeracyVariant })
+      assert.equal(item.pictureMath.form, numeracyVariant)
+      const editor = pictureMathEditor(item)
+      assert.equal(typeof editor.change(1, 13), 'string')
+      const edited = editor.change(1, 12)
+      assert.equal(Number(edited.answer), 12 * (edited.pictureMath.groupSize ? edited.pictureMath.groups : edited.pictureMath.rows))
+    }
+  }
+})
+
+test('une addition répétée conserve jusqu’à douze cartes et le produit correspondant', () => {
+  for (const count of [2, 4, 12, 13]) {
+    const [item] = tryGenerateNumberRepresentations('multiplication-addition-iteree', createRng(47), 1, 'facile', undefined, count)
+    assert(item.repeatedAdditionCards)
+    const terms = item.prompt.replace(' =', '').split(' + ').map(Number)
+    assert.equal(terms.length, Math.min(count, 12))
+    assert(terms.every(value => value >= 1 && value <= 12 && value === terms[0]))
+    assert.equal(item.answer, `${terms.length} × ${terms[0]} = ${terms.length * terms[0]}`)
+  }
+})
+
+test('les tables par défaut vont de 1 à 12 avec un produit maximal de 144', () => {
+  for (const id of ['multiplication-ligne', 'multiplication-trou']) {
+    assert.deepEqual(worksheetValueRange({ exerciseType: id }), { min: 1, max: 12, decimals: false, resultMax: 144 })
+  }
+  assert.equal(worksheetValueRange({ exerciseType: 'multiplication-colonne' }).max, 100)
+  const rng = createRng(57)
+  const bags = pictureMathItems(pictureMathTypes.multiplicationImages, 128, rng, 'facile', { numeracyVariant: 'counters' })
+  assert.equal(new Set(bags.map(({ pictureMath }) => pictureMath.bagStyle)).size, 10)
+  assert(bags.every(({ answer }) => Number(answer) <= 144))
+  const plaques = pictureMathItems(pictureMathTypes.chocolate, 128, rng)
+  assert(plaques.every(({ pictureMath: { rows, columns, groups }, answer }) =>
+    rows >= 6 && columns >= 6 && groups >= 2 && Number(answer) === rows * columns * groups && Number(answer) <= 144))
 })
 
 test('la ruche respecte le niveau, la taille et les cases du chemin', () => {

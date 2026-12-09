@@ -6,6 +6,7 @@ import { doughVariants, measurementTypes } from './measurement-pictures'
 import { NUMBER_RIDDLE_INSTRUCTION, NUMBER_RIDDLE_MAX_QUESTIONS, numberRiddle, numberRiddleOrder } from './number-riddles'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
+import { MULTIPLICATION_DESSERT_VARIANTS, MULTIPLICATION_GRID_VARIANTS, MULTIPLICATION_IMAGE_VARIANTS, pictureMathTypes } from './arithmetic-pictures'
 
 export const BASE_TEN_EXCHANGES = 'nombres-echanges-base-dix'
 export const NUMBER_TAGS = 'nombres-associer-ecritures'
@@ -59,6 +60,9 @@ export const NUMERACY_VARIANTS = {
   [comparisonTypes.bricks]: selectionComparisonVariants,
   [comparisonTypes.bags]: selectionComparisonVariants,
   [measurementTypes.dough]: doughVariants,
+  [pictureMathTypes.multiplicationImages]: MULTIPLICATION_IMAGE_VARIANTS,
+  [pictureMathTypes.grids]: MULTIPLICATION_GRID_VARIANTS,
+  [pictureMathTypes.dessertTrays]: MULTIPLICATION_DESSERT_VARIANTS,
 } as const
 export type NumeracyVariantType = keyof typeof NUMERACY_VARIANTS
 

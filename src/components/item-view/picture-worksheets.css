@@ -572,15 +572,94 @@
 .a5-half .picture-pirate-chest { width: min(100%, 44mm); }
 .a5-half .picture-pirate-scrolls { --scroll-edge: 6mm; gap: 2mm; }
 .picture-multiply { display: grid; gap: 1mm; }
-.picture-multiply-groups, .picture-multiply-grids { display: flex; flex-wrap: wrap; gap: 1.1mm; align-items: center; }
-.picture-multiply-collection { display: grid; grid-template-columns: repeat(var(--group-columns), 2.4mm); place-items: center; gap: .48mm; border: 1px solid #69869f; border-radius: 1mm; padding: .45mm; }
-.picture-multiply-collection i { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #1387ab; }
-.picture-multiply.is-eggs .picture-multiply-collection { background: #dce9f3; }
-.picture-multiply.is-eggs .picture-multiply-collection i { height: 2.6mm; border-radius: 55% 55% 49% 49% / 70% 70% 38% 38%; background: #f4d1a2; border: 1px solid #ac764c; }
+.picture-multiply-groups {
+  display: grid;
+  grid-template-columns: repeat(var(--multiply-columns), minmax(0, 31mm));
+  gap: 1.2mm 2mm;
+  align-items: center;
+  justify-content: center;
+  justify-items: center;
+}
+.picture-multiply-grids { display: flex; flex-wrap: wrap; gap: 1.1mm; align-items: center; }
+.multiply-carton, .multiply-counter-bag, .multiply-letter { position: relative; display: block; width: 100%; }
+.multiply-counter-bag { max-width: 26mm; }
+.multiply-container { display: block; width: 100%; }
+.multiply-egg, .multiply-counter, .multiply-letter i { position: absolute; translate: -50% -50%; }
+.multiply-egg { width: 8.3%; }
+.multiply-counter {
+  width: 12.3%;
+  aspect-ratio: 1.15;
+  border: 1px solid #22556e;
+  border-radius: 50%;
+  background: #58adc7;
+  box-shadow: inset 0 -1px #22556e;
+}
+.multiply-letter { max-width: 18mm; aspect-ratio: 1; }
+.multiply-letter i {
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #ffffffbf, transparent 42%), var(--marble-color);
+  outline: .4px solid var(--marble-color);
+}
 .picture-multiply-answers { display: flex; flex-wrap: wrap; gap: 2mm; }
 .picture-multiply-answers .picture-answer { min-width: 13mm; white-space: nowrap; }
+.picture-multiply-answers.is-stacked { display: grid; gap: 1mm; }
+.picture-multiply-answers.is-stacked > span { display: grid; grid-template-columns: 12mm minmax(0, 32mm); align-items: baseline; gap: 2mm; }
+.multiply-dessert-trays {
+  display: grid;
+  grid-template-columns: repeat(var(--tray-count), minmax(0, 42mm));
+  gap: 2mm;
+  justify-content: center;
+}
+.multiply-dessert-tray {
+  display: block;
+  position: relative;
+  aspect-ratio: 5 / 3;
+  border: 2px solid #878e97;
+  border-radius: 8%;
+  background: #eef0f1;
+  box-shadow: inset 0 0 0 1px #fff;
+  print-color-adjust: exact;
+}
+.picture-multiply.is-chocolates .multiply-dessert-tray {
+  border-color: #8e5d42;
+  border-radius: 4%;
+  background: #f8ebd9;
+  box-shadow: inset 0 0 0 1px #d3b497;
+}
+.multiply-dessert-tray img { position: absolute; translate: -50% -50%; }
+.picture-multiply:is(.is-grids, .is-patio) { justify-items: center; }
+.multiply-chocolate-stack { position: relative; max-width: 100%; margin-inline: auto; }
+.multiply-chocolate-stack img {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  filter: drop-shadow(0 .6mm .7mm #26110254);
+}
+.repeated-addition {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: .35em;
+  white-space: nowrap;
+}
+.repeated-addition-card {
+  min-width: 2.1em;
+  padding: .1em .32em;
+  box-sizing: border-box;
+  border: 1px solid #697990;
+  border-radius: .26em;
+  background: #f6f8fc;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  print-color-adjust: exact;
+}
+.repeated-addition.is-dense { gap: .16em; font-size: .86em; }
+.repeated-addition.is-dense .repeated-addition-card { min-width: 1.42em; padding-inline: .14em; }
+.repeated-addition .answer-line-field { flex: 0 1 25mm; min-width: 14mm; }
 .picture-tile-grid.is-chocolate { --tile-side: 1.9mm; border-color: #533317; background-color: #b7743f; background-image: repeating-linear-gradient(to right, transparent 0 calc(var(--tile-side) - 1px), #59391a calc(var(--tile-side) - 1px) var(--tile-side)), repeating-linear-gradient(to bottom, transparent 0 calc(var(--tile-side) - 1px), #59391a calc(var(--tile-side) - 1px) var(--tile-side)); }
-.picture-parasol { width: 54%; aspect-ratio: 1; position: absolute; top: 18%; left: 23%; background: conic-gradient(#fcd42e 0 45deg, #4da881 45deg 90deg, #fcd42e 90deg 135deg, #4da881 135deg 180deg, #fcd42e 180deg 225deg, #4da881 225deg 270deg, #fcd42e 270deg 315deg, #4da881 315deg); border: 1px solid #654d44; clip-path: polygon(50% 0,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0 50%,15% 15%); }
+.picture-parasol { width: calc(min(var(--tile-columns), var(--tile-rows)) * var(--tile-side) * .63); aspect-ratio: 1; position: absolute; top: 50%; left: 50%; translate: -50% -50%; background: conic-gradient(#fcd42e 0 45deg, #4da881 45deg 90deg, #fcd42e 90deg 135deg, #4da881 135deg 180deg, #fcd42e 180deg 225deg, #4da881 225deg 270deg, #fcd42e 270deg 315deg, #4da881 315deg); border: 1px solid #654d44; clip-path: polygon(50% 0,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0 50%,15% 15%); }
 .picture-measure { display: grid; justify-items: start; gap: 2mm; }
 .picture-measure p, .picture-dough p { margin: 0; }
 .picture-petanque { width: min(100%, 96mm); }
@@ -627,7 +706,7 @@
 :is(.a5-half, .a5-preview-half) .picture-number-line { max-height: 16mm; }
 :is(.a5-half, .a5-preview-half) .picture-multiply .picture-tile-grid { --tile-side: 2mm; }
 @media print {
-  :is(.picture-teen-comparison, .picture-ticket, .picture-selection, .picture-pyramid, .picture-complement, .picture-maze-grid, .picture-multiply-collection, .picture-parasol) { print-color-adjust: exact; }
+  :is(.picture-teen-comparison, .picture-ticket, .picture-selection, .picture-pyramid, .picture-complement, .picture-maze-grid, .picture-multiply-groups, .picture-parasol) { print-color-adjust: exact; }
 }
 
 .a5-half .exercise-block:has(:is(.layout-comparison-activity, .layout-counting-activity, .layout-picture-math, .layout-measurement-picture)) {

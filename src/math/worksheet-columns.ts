@@ -9,6 +9,7 @@ import { isConfigurableArithmeticLine } from './line-arithmetic'
 import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { comparisonTypes } from './comparison'
 import { measurementTypes } from './measurement-pictures'
+import { REPEATED_ADDITION } from './number-representations'
 
 const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
   'vocab-table', 'letter-grid', 'syllable-table', 'vocab-match', 'syllable-complete',
@@ -26,7 +27,8 @@ export function worksheetBlockColumns({ columns, exerciseType, items }: Workshee
       exerciseType === SORT_NUMBERS || exerciseType === comparisonTypes.bricks || exerciseType === comparisonTypes.bags ||
       exerciseType === measurementTypes.dough) return 1
   if (fillsPictureActivityPage(exerciseType) || [PICTURE_ADDITIONS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, SUM_BUBBLES,
-    FISHING_ADDITION, CALCULATION_CHAIN, pictureMathTypes.bee].includes(exerciseType)) return 1
+    FISHING_ADDITION, CALCULATION_CHAIN, pictureMathTypes.bee, pictureMathTypes.multiplicationImages,
+    pictureMathTypes.dessertTrays, pictureMathTypes.chocolate, REPEATED_ADDITION].includes(exerciseType)) return 1
   if (isBlackjackType(exerciseType) &&
     items.some(item => item.pictureMath?.kind === 'thirty' && item.pictureMath.values.length === 4)) return Math.min(columns ?? 2, 2)
   if (exerciseType === UNDERSTAND_PROBLEM ||

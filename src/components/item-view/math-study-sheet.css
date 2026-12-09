@@ -197,3 +197,30 @@
 :is(.a5-half, .a5-preview-half) .is-geometry-theory .math-study-step-image {
   height: 18mm;
 }
+.multiplication-tables-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5mm;
+}
+.multiplication-tables-grid table {
+  width: 100%;
+  border: 1px solid #667890;
+  border-spacing: 0;
+  font-size: .9em;
+  line-height: 1.33;
+  font-variant-numeric: tabular-nums;
+}
+.multiplication-tables-grid caption {
+  padding: 1mm .4mm;
+  border: 1px solid #667890;
+  border-bottom: 0;
+  background: #eaf0f6;
+  font-weight: 700;
+  print-color-adjust: exact;
+}
+.multiplication-tables-grid td { padding: 0 .4mm; white-space: nowrap; }
+.multiplication-tables-grid td:first-child { text-align: right; }
+.multiplication-tables-grid td:nth-child(2) { width: 1em; text-align: center; }
+.multiplication-tables-grid td:last-child { font-weight: 700; }
+:is(.a5-half, .a5-preview-half) .multiplication-tables-grid { gap: 1.4mm; }
+:is(.a5-half, .a5-preview-half) .multiplication-tables-grid table { font-size: .84em; line-height: 1.18; }

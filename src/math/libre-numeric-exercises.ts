@@ -100,7 +100,7 @@ export function numericExerciseFields(item: MathItem, type: string): ExerciseFie
     }
     case 'multiplication-addition-iteree': {
       const terms = numbers(prompt)
-      return editor([field('Nombre de termes', terms.length, 2, 12), signed('Valeur d’un terme', terms[0]!)],
+      return editor([field('Nombre de cartes', terms.length, 2, 12), signed('Nombre sur une carte', terms[0]!)],
         ([count, value]) => {
           const term = value! < 0 ? `(${fmt(value!)})` : fmt(value!)
           return withCode(`${Array.from({ length: count! }, () => term).join(' + ')} =`, `${count} × ${term} = ${rendered(count! * value!)}`)

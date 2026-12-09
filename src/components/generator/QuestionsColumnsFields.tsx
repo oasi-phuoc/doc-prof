@@ -304,7 +304,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const beeSize = beeMazeSize(activeBlock.beeColumns, activeBlock.beeRows)
   const pathSize = subtractionPathSize(activeBlock.subtractionPathColumns, activeBlock.subtractionPathRows)
   const hasFixedMathColumns = countsBubbles || countsChainLoops || countsKeysAndDoors || sizesBeeMaze || sizesSubtractionPath || sizesPyramid ||
-    [PICTURE_ADDITIONS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, FISHING_ADDITION].includes(activeBlock.exerciseType) || hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
+    [PICTURE_ADDITIONS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, FISHING_ADDITION, pictureMathTypes.multiplicationImages,
+      pictureMathTypes.dessertTrays, pictureMathTypes.chocolate, 'multiplication-addition-iteree'].includes(activeBlock.exerciseType) ||
+    hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
     isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
     Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||
     chartExerciseTypes.some(({ id }) => id === activeBlock.exerciseType)

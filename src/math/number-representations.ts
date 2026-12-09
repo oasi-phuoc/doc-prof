@@ -1,7 +1,14 @@
 import { fmt } from './column-arith'
-import { calcBound, pickInRange, type NumberRange } from './difficulty'
+import { MULTIPLICATION_TABLE_RANGE, pickInRange, type NumberRange } from './difficulty'
 import { int, pick, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
+
+export const REPEATED_ADDITION = 'multiplication-addition-iteree'
+export const REPEATED_ADDITION_MAX_CARDS = MULTIPLICATION_TABLE_RANGE.max
+
+export function repeatedAdditionCardCount(value = 4) {
+  return Number.isFinite(value) ? Math.max(2, Math.min(REPEATED_ADDITION_MAX_CARDS, Math.trunc(value))) : 4
+}
 
 function generateNumberLine(rng: Rng, difficulty: Difficulty, range?: NumberRange): MathItem {
   const intervals = 5
@@ -31,12 +38,12 @@ function generateNumberLine(rng: Rng, difficulty: Difficulty, range?: NumberRang
   }
 }
 
-function generateRepeatedAddition(rng: Rng, difficulty: Difficulty, range?: NumberRange): MathItem {
-  const copies = int(rng, 2, difficulty === 'facile' ? 4 : 6)
-  const value = range ? pickInRange(rng, range) : int(rng, 2, Math.floor(calcBound(difficulty) / copies))
+function generateRepeatedAddition(rng: Rng, copies: number, range?: NumberRange): MathItem {
+  const value = pickInRange(rng, range ?? MULTIPLICATION_TABLE_RANGE)
   const term = value < 0 ? `(${fmt(value)})` : fmt(value)
   return {
     layout: 'inline',
+    repeatedAdditionCards: true,
     prompt: `${Array.from({ length: copies }, () => term).join(' + ')} =`,
     answer: `${copies} × ${term} = ${fmt(copies * value)}`,
   }
@@ -64,12 +71,13 @@ export function tryGenerateNumberRepresentations(
   count: number,
   difficulty: Difficulty,
   range?: NumberRange,
+  repeatedAdditionCards?: number,
 ): MathItem[] | null {
   switch (typeId) {
     case 'nombres-droite-graduee':
       return Array.from({ length: count }, () => generateNumberLine(rng, difficulty, range))
-    case 'multiplication-addition-iteree':
-      return Array.from({ length: count }, () => generateRepeatedAddition(rng, difficulty, range))
+    case REPEATED_ADDITION:
+      return Array.from({ length: count }, () => generateRepeatedAddition(rng, repeatedAdditionCardCount(repeatedAdditionCards), range))
     case 'fonctions-regle':
       return Array.from({ length: count }, () => generateFunctionRule(rng, difficulty))
     default:

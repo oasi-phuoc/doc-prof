@@ -1,4 +1,5 @@
 import { int, pick, shuffle, type Rng } from './rng'
+import { MULTIPLICATION_TABLE_RANGE } from './difficulty'
 import type { Difficulty, MathItem, PageConfig } from './types'
 
 export const mentalTypes = {
@@ -343,9 +344,11 @@ function marbles(difficulty: Difficulty, rng: Rng, index: number): MathItem {
   return item({ kind: 'marbles', colors }, colors.map(({ name, groups, size }) => `${name} : ${groups} × ${size} = ${groups * size}`).join(' · '))
 }
 
-function products(rng: Rng): Product[] {
-  return shuffle(rng, Array.from({ length: 8 }, (_, i) => i + 2).flatMap(tens =>
-    Array.from({ length: 8 }, (_, i) => ({ left: tens * 10, right: i + 2, total: tens * 10 * (i + 2) }))))
+function products(rng: Rng, tens = false): Product[] {
+  const factors = Array.from({ length: MULTIPLICATION_TABLE_RANGE.max }, (_, i) => i + 1)
+  const leftFactors = tens ? factors.filter(factor => factor % 10 === 0) : factors
+  const entries = leftFactors.flatMap(left => factors.map(right => ({ left, right, total: left * right })))
+  return shuffle(rng, entries.filter(({ total }) => total <= MULTIPLICATION_TABLE_RANGE.resultMax))
 }
 
 function productsWithDifferentResults(source: Product[], count: number): Product[] {
@@ -358,7 +361,7 @@ function productsWithDifferentResults(source: Product[], count: number): Product
 }
 
 function matchTens(rng: Rng): MathItem {
-  const ordered = productsWithDifferentResults(products(rng), 5)
+  const ordered = productsWithDifferentResults(products(rng, true), 5)
   const left = ordered.slice(0, 4)
   const right = shuffle(rng, [ordered[0]!, ordered[1]!, ordered[3]!, ordered[4]!])
     .map(({ left, right, total }) => ({ left: right, right: left, total }))

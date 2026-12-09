@@ -1,4 +1,4 @@
-import { freeDecimalPlaces, numberRangeFrom, type NumberRange } from './difficulty'
+import { freeDecimalPlaces, isTableMultiplication, MULTIPLICATION_TABLE_RANGE, numberRangeFrom, type NumberRange } from './difficulty'
 import { freeArithmeticType } from './free-arithmetic'
 import { isOperationTable } from './op-table'
 import { FIND_EXTREME, NUMBER_LINE, NUMBER_SEQUENCE, SORT_NUMBERS, comparisonWorkshopVariant } from './numeracy-workshop'
@@ -36,6 +36,7 @@ export function worksheetValueRange(config: ValueConfig): NumberRange | undefine
   const kind = worksheetValueKind(config)
   if (!kind) return undefined
   const saved = numberRangeFrom(config)
+  if (!saved && isTableMultiplication(config.exerciseType)) return MULTIPLICATION_TABLE_RANGE
   const min = saved?.min ?? 1
   const max = saved?.max ?? 100
   const decimals = kind !== 'integer' && (saved?.decimals ?? config.exerciseType.startsWith('decimaux-'))

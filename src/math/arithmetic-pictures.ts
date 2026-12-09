@@ -1,5 +1,5 @@
 import { int, pick, shuffle, type Rng } from './rng'
-import { calcBound } from './difficulty'
+import { calcBound, MULTIPLICATION_TABLE_RANGE } from './difficulty'
 import { keyDoorAnswer, keyDoorPuzzle, type KeyDoorPuzzle, type KeyDoorSettings } from './key-doors'
 import { SUBTRACTION_TARGETS } from './illustrated-arithmetic'
 import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
@@ -21,12 +21,42 @@ export const pictureMathTypes = {
   addRound: 'addition-decompose-compenser',
   subBridge: 'soustraction-decompose-dizaine',
   subRound: 'soustraction-decompose-compenser',
+  multiplicationImages: 'multiplication-images',
+  dessertTrays: 'multiplication-images-petits-gateaux',
   eggs: 'multiplication-images-oeufs',
   counters: 'multiplication-images-jetons',
   grids: 'multiplication-images-quadrillages',
   patio: 'multiplication-images-terrasses',
   chocolate: 'multiplication-images-chocolat',
 } as const
+
+export const MULTIPLICATION_IMAGE_VARIANTS = {
+  eggs: 'Boîtes d’œufs',
+  counters: 'Sacs de jetons',
+  marbles: 'Billes de couleur',
+} as const
+export const MULTIPLICATION_GRID_VARIANTS = {
+  grids: 'Quadrillage sans parasol',
+  patio: 'Pavés avec parasol',
+} as const
+export const MULTIPLICATION_DESSERT_VARIANTS = {
+  pastries: 'Petits gâteaux sur un plateau',
+  chocolates: 'Boîtes de chocolats',
+} as const
+export type MultiplicationImageForm = keyof typeof MULTIPLICATION_IMAGE_VARIANTS
+type MultiplicationDessertForm = keyof typeof MULTIPLICATION_DESSERT_VARIANTS
+export const MULTIPLICATION_PICTURE_LIMIT = MULTIPLICATION_TABLE_RANGE.max
+export const MULTIPLICATION_BAG_STYLES = 10
+export const MULTIPLICATION_TRAY_LIMIT = 4
+export const CHOCOLATE_BAR_MIN_SIDE = 6
+const chocolateBarSides = Array.from({ length: MULTIPLICATION_PICTURE_LIMIT - CHOCOLATE_BAR_MIN_SIDE + 1 },
+  (_, i) => CHOCOLATE_BAR_MIN_SIDE + i)
+const chocolateStacks = [2, 3].flatMap(groups => chocolateBarSides.flatMap(rows => chocolateBarSides.map(columns => ({
+  groups, rows, columns, total: rows * columns * groups,
+})))).filter(({ total }) => total <= MULTIPLICATION_TABLE_RANGE.resultMax)
+export const multiplicationImageMinObjects = (form: MultiplicationImageForm | MultiplicationDessertForm) => form === 'marbles' ? 7 : 1
+export const multiplicationImageForm = (variant?: string): MultiplicationImageForm =>
+  variant === 'counters' || variant === 'marbles' ? variant : 'eggs'
 
 export function fillsPictureActivityPage(type: string): boolean {
   return type === pictureMathTypes.paths || type === pictureMathTypes.keys || type === pictureMathTypes.pirates ||
@@ -122,6 +152,7 @@ export type PictureMathSettings = KeyDoorSettings & {
   blackjackTarget?: number
   blackjackCards?: 2 | 4
   additionMentalVariant?: AdditionMentalVariant
+  numeracyVariant?: string
 }
 
 export function beeMazeSize(columns?: number, rows?: number) {
@@ -243,7 +274,8 @@ export type PictureMathActivity =
   | KeyDoorPuzzle
   | { kind: 'birds'; bags: number[]; birds: { name: string; given: number[]; bags: number[]; total: number }[] }
   | { kind: 'pirates'; code: number[]; scrolls: { name: string; calculations: Calculation[]; valid: boolean }[] }
-  | { kind: 'multiply'; form: 'eggs' | 'counters' | 'grids' | 'patio' | 'chocolate'; rows: number; columns: number; groups: number; groupSize?: number }
+  | { kind: 'multiply'; form: MultiplicationImageForm | MultiplicationDessertForm | 'grids' | 'patio' | 'chocolate';
+      rows: number; columns: number; groups: number; groupSize?: number; bagStyle?: number; scatterSeed?: number }
 
 const names = ['Iris', 'Yanis', 'Mina', 'Noham', 'Lina', 'Sam', 'Awa', 'Nina']
 const sum = (numbers: readonly number[]) => numbers.reduce((total, n) => total + n, 0)
@@ -458,6 +490,40 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
   const entry = Object.entries(pictureMathTypes).find(([, id]) => id === type)
   if (!entry) return
   const kind = entry[0] as keyof typeof pictureMathTypes
+  if (kind === 'multiplicationImages') {
+    const form = multiplicationImageForm(settings.numeracyVariant)
+    return Array.from({ length: count }, () => {
+      const groups = int(rng, 1, MULTIPLICATION_PICTURE_LIMIT)
+      const groupSize = int(rng, multiplicationImageMinObjects(form), MULTIPLICATION_PICTURE_LIMIT)
+      const rows = form === 'counters' ? 3 : 2
+      const bagStyle = form === 'counters' ? int(rng, 0, MULTIPLICATION_BAG_STYLES - 1) : undefined
+      return activity({ kind: 'multiply', form, groups, groupSize, rows, columns: Math.ceil(groupSize / rows), bagStyle },
+        String(groups * groupSize))
+    })
+  }
+  if (kind === 'grids') {
+    const form = settings.numeracyVariant === 'patio' ? 'patio' : 'grids'
+    return Array.from({ length: count }, () => {
+      const rows = int(rng, 2, MULTIPLICATION_PICTURE_LIMIT)
+      const columns = int(rng, 2, MULTIPLICATION_PICTURE_LIMIT)
+      return activity({ kind: 'multiply', form, rows, columns, groups: 1 }, String(rows * columns))
+    })
+  }
+  if (kind === 'dessertTrays') {
+    const form = settings.numeracyVariant === 'chocolates' ? 'chocolates' : 'pastries'
+    return Array.from({ length: count }, () => {
+      const groups = int(rng, 2, MULTIPLICATION_TRAY_LIMIT)
+      const groupSize = int(rng, 1, MULTIPLICATION_PICTURE_LIMIT)
+      return activity({ kind: 'multiply', form, groups, groupSize, rows: 3, columns: 5,
+        scatterSeed: int(rng, 1, 1_000_000) }, String(groups * groupSize))
+    })
+  }
+  if (kind === 'chocolate') {
+    return Array.from({ length: count }, () => {
+      const { rows, columns, groups, total } = pick(rng, chocolateStacks)
+      return activity({ kind: 'multiply', form: 'chocolate', rows, columns, groups }, String(total))
+    })
+  }
   const max = calcBound(difficulty)
   const eggCase = kind === 'eggs' ? int(rng, 0, 29) : 0
   const outlines = isBlackjackType(type) ? shuffle(rng, BLACKJACK_OUTLINES) : BLACKJACK_OUTLINES
@@ -550,7 +616,7 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
     const rows = groupSize ? 2 : 4 + Math.floor(dimensions / 7)
     const columns = groupSize ? Math.ceil(groupSize / rows) : 4 + dimensions % 7
     const groups = kind === 'eggs' ? 2 + (i === 0 ? eggCase % 10 : int(rng, 0, 9)) :
-      kind === 'counters' ? 2 + counterCase % 8 : kind === 'chocolate' ? int(rng, 2, 3) : 1
+      kind === 'counters' ? 2 + counterCase % 8 : 1
     return activity({ kind: 'multiply', form: kind, rows, columns, groups, groupSize }, String((groupSize ?? rows * columns) * groups))
   })
 }

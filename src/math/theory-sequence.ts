@@ -7,6 +7,7 @@ import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
+import { pictureMathTypes } from './arithmetic-pictures'
 
 type TheoryUnitPlan = {
   id: string
@@ -49,7 +50,9 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Le signe ≈ indique une valeur approchée.', 'J’arrondis les nombres pour prévoir l’ordre de grandeur du résultat.'),
   ],
   multiplication: [
-    unit('groupes', ['multiplication-en-ligne', 'multiplication'], ['multiplication-ligne', 'multiplication-addition-iteree'],
+    unit('groupes', ['multiplication-en-ligne', 'tables-de-multiplication'],
+      [pictureMathTypes.multiplicationImages, pictureMathTypes.grids, pictureMathTypes.dessertTrays, pictureMathTypes.chocolate,
+        'multiplication-ligne', 'multiplication-addition-iteree'],
       'Vérifie que tous les groupes contiennent la même quantité.', 'Je multiplie le nombre de groupes par le nombre d’objets par groupe.'),
     unit('trous', ['multiplication-a-trou'], [MISSING_NUMBER_TYPES.multiplication, 'multiplication-trou'],
       'Le trou représente un facteur dans 3 × □ = 12.', 'Pour trouver un facteur manquant, je divise le produit par le facteur connu.'),

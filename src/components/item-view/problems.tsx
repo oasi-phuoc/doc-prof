@@ -952,6 +952,18 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
   const prompt = item.prompt ?? ''
   const show = mode === 'answers'
 
+  if (item.repeatedAdditionCards) {
+    const terms = prompt.replace(/\s*=\s*$/u, '').split(' + ')
+    return <div className={`repeated-addition${terms.length > 8 ? ' is-dense' : ''}`}>
+      {terms.map((term, index) => <Fragment key={index}>
+        {index > 0 && <span>+</span>}
+        <span className="repeated-addition-card">{renderMathText(term)}</span>
+      </Fragment>)}
+      <span>=</span>
+      <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? item.answer : '\u00a0'}</span>
+    </div>
+  }
+
   if (item.lineOperands) {
     const expression = prompt.replace(/\s*=\s*□\s*$/u, '')
     const operator = item.op === '−' ? '−' : '+'
