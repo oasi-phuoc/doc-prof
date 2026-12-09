@@ -133,9 +133,27 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
     {activity.arithmeticGrid && <CrossedNumbers grid={activity.arithmeticGrid} show={show} />}
     {activity.pyramid && <HexagonPyramid pyramid={activity.pyramid} show={show} />}
     {activity.priority && <PrioritySquare puzzle={activity.priority} show={show} />}
-    {activity.mosaic && <table className="practice-mosaic" aria-label="Motif à colorier"><tbody>
-      {activity.mosaic.values.map((line, y) => <tr key={y}>{line.map(({ filled, text }, x) =>
-        <td key={x} className={filled && show ? 'practice-fill' : undefined}>{text}</td>)}</tr>)}
-    </tbody></table>}
+    {activity.mosaic && <Mosaic mosaic={activity.mosaic} show={show} />}
   </div>
+}
+
+function Mosaic({ mosaic, show }: { mosaic: NonNullable<WorksheetPractice['mosaic']>; show: boolean }) {
+  if ('legend' in mosaic) {
+    return <div className="practice-mosaic-activity">
+      <ul className="practice-mosaic-legend" aria-label="Couleurs à utiliser">
+        {mosaic.legend.map(({ name, color, rule }) => <li key={name}>
+          <span className="practice-mosaic-swatch" style={{ backgroundColor: color }} aria-hidden />
+          <span><strong>{name}</strong> · {rule}</span>
+        </li>)}
+      </ul>
+      <table className="practice-mosaic is-three-color" aria-label={show ? mosaic.name : 'Motif à colorier'}><tbody>
+        {mosaic.values.map((line, y) => <tr key={y}>{line.map(({ category, text }, x) =>
+          <td key={x} style={show ? { backgroundColor: mosaic.legend[category]?.color } : undefined}>{text}</td>)}</tr>)}
+      </tbody></table>
+    </div>
+  }
+  return <table className="practice-mosaic" aria-label="Motif à colorier"><tbody>
+    {mosaic.values.map((line, y) => <tr key={y}>{line.map(({ filled, text }, x) =>
+      <td key={x} className={filled && show ? 'practice-fill' : undefined}>{text}</td>)}</tr>)}
+  </tbody></table>
 }

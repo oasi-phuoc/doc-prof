@@ -31,14 +31,16 @@ export function mentalValueEditor(item: MathItem) {
   if (data.kind === 'truth' || data.kind === 'closest') {
     const operands = numbers(data.calculation)
     const subtract = data.calculation.includes('−')
+    const multiply = data.calculation.includes('×')
+    const operator = multiply ? '×' : subtract ? '−' : '+'
     const statements = data.kind === 'truth' ? data.statements : []
-    return model([...operands.map((n, i) => field(`Terme ${i + 1}`, n)),
+    return model([...operands.map((n, i) => field(`${multiply ? 'Facteur' : 'Terme'} ${i + 1}`, n)),
       ...statements.flatMap(({ text }, i) => numbers(text).map((value, j) => field(`Affirmation ${i + 1} · nombre ${j + 1}`, value))),
       ...(data.kind === 'closest' ? [control('Pas d’arrondi', data.unit ?? Math.min(100, gcd(data.target, data.distractor)), 1, 5000),
         field('Autre résultat proposé', data.distractor)] : [])], values => {
       const terms = values.slice(0, operands.length)
-      const calculation = terms.map(fmt).join(subtract ? ' − ' : ' + ')
-      const value = result(terms, subtract)
+      const calculation = terms.map(fmt).join(` ${operator} `)
+      const value = multiply ? terms[0]! * terms[1]! : result(terms, subtract)
       if (value < 0) return 'Le résultat doit être positif ou nul.'
       if (data.kind === 'closest') {
         const [unit, distractor] = values.slice(operands.length) as [number, number]

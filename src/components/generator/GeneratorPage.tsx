@@ -1190,8 +1190,9 @@ export function GeneratorPage({
           </GeneratorMobileToolbar>}
           preview={<ResultPanel {...resultPanelProps} documentMode={isMobile ? undefined : documentMode} />}
         >
-          <SettingsPanel
+          {optionsSeparator => <SettingsPanel
             settings={settingsPanelProps}
+            optionsSeparator={optionsSeparator}
             header={<LibrePanelHeader>{!isMobile && worksheetActions}</LibrePanelHeader>}
             pdfFeedbackRef={isMobile ? undefined : setPdfFeedbackTarget}
             optionsMenu={activityOptionsMenu}
@@ -1347,7 +1348,7 @@ export function GeneratorPage({
                 Valider les changements
               </button>
             )}
-          </SettingsPanel>
+          </SettingsPanel>}
         </GeneratorWorkspace>
         </WorksheetImageProvider>
       </main>

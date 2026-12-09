@@ -1,7 +1,7 @@
 import { fmt } from './column-arith'
 import { control, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
-import type { PracticeTrack, WorksheetPractice } from './worksheet-practice'
+import { integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, productPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
 
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
@@ -75,6 +75,30 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
         return { ...partition, shade, widths }
       })
       return update({ ...(grids.length && { grids: nextGrids }), ...(partitions.length && { partitions: nextPartitions }) })
+    })
+  }
+  if (practice.track && isIntegerTrackPractice(type)) {
+    const { track, trackProducts } = practice
+    const step = track.step ?? 1
+    const fields = trackProducts
+      ? trackProducts.flatMap(([a, b], i) => [
+          control(`${track.points[i]!.label} · premier facteur`, a, 1, 999),
+          control(`${track.points[i]!.label} · second facteur`, b, 1, 999),
+        ])
+      : track.points.map(({ at, label }) => control(`Point ${label}`, at, 0, Number.MAX_SAFE_INTEGER))
+    return model([control('Début de la droite', track.start, 0, Number.MAX_SAFE_INTEGER),
+      control('Fin de la droite', track.end, 0, Number.MAX_SAFE_INTEGER), ...fields], ([start, end, ...values]) => {
+      const factors = trackProducts?.map((_, i): [number, number] => [values[2 * i]!, values[2 * i + 1]!])
+      const points = track.points.map((point, i) => ({ ...point, at: factors ? product(factors[i]!) : values[i]! }))
+      const span = end! - start!
+      if (span <= 0 || span % step !== 0 || span / step > 300 ||
+          new Set(points.map(({ at }) => at)).size < points.length ||
+          points.some(({ at }) => at < start! || at > end! || !factors && (at - start!) % step !== 0)) {
+        return 'Choisissez des bornes compatibles avec le pas et des positions distinctes sur la droite.'
+      }
+      const nextTrack = { ...track, start: start!, end: end!, points, labels: integerTrackLabels(start!, end!) }
+      return update({ track: nextTrack, trackProducts: factors,
+        rows: factors ? productPlacementRows(factors, points) : largeNumberPlacementRows(points) })
     })
   }
   const tracks = practice.tracks ?? (practice.track ? [practice.track] : [])

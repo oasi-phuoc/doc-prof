@@ -187,13 +187,14 @@ export type SettingsPanelProps = {
 }
 
 export function SettingsPanel({
-  settings, header, pdfFeedbackRef, optionsMenu, onOptionsMenu, questionScope, sheetLayout, sheetChrome, activityActions, presentation, mobileStructureTarget, children,
+  settings, header, pdfFeedbackRef, optionsMenu, optionsSeparator, onOptionsMenu, questionScope, sheetLayout, sheetChrome, activityActions, presentation, mobileStructureTarget, children,
 }: {
   settings: SettingsPanelProps
   header?: ReactNode
   pdfFeedbackRef?: (target: HTMLDivElement | null) => void
   mobileStructureTarget?: HTMLDivElement | null
   optionsMenu: ActivityOptionsMenu | null
+  optionsSeparator?: ReactNode
   onOptionsMenu: (menu: ActivityOptionsMenu | null) => void
   questionScope: string
   sheetLayout: ReactNode
@@ -263,6 +264,7 @@ export function SettingsPanel({
             </details>}
         </div>
       </aside>
+      {menu && optionsSeparator}
       <ActivityOptionsPanel settings={settings} menu={menu} onClose={() => onOptionsMenu(null)}
         sheetLayout={sheetLayout} sheetChrome={sheetChrome} questionTarget={setTarget} focusQuestions={Boolean(mobileStructureTarget)} />
     </>

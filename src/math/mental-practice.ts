@@ -1,11 +1,12 @@
 import { int, pick, shuffle, type Rng } from './rng'
-import { MULTIPLICATION_TABLE_RANGE } from './difficulty'
+import { multiplicationTableProducts } from './difficulty'
 import type { Difficulty, MathItem, PageConfig } from './types'
 
 export const mentalTypes = {
   sums: 'comparaison-sommes-vrai-faux',
   differences: 'estimation-differences-vrai-faux',
   closest: 'estimation-differences-proches',
+  closestProducts: 'multiplication-produits-decomposer',
   squirrel: 'addition-ecureuil',
   pond: 'comparaison-nenuphars',
   move: 'problemes-demenagement',
@@ -21,6 +22,7 @@ export const MIN_CLOSEST_QUESTIONS = 5
 export const MAX_CLOSEST_QUESTIONS = 10
 export const MAX_CLOSEST_DECOYS = 5
 export const MAX_CLOSEST_GROUPS = 5
+export const PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION = 'Utilise les dizaines et les unités pour décomposer et estimer.'
 
 export function closestQuestionCount(value = MIN_CLOSEST_QUESTIONS) {
   return Number.isFinite(value) ? Math.min(MAX_CLOSEST_QUESTIONS, Math.max(MIN_CLOSEST_QUESTIONS, Math.trunc(value))) : MIN_CLOSEST_QUESTIONS
@@ -64,7 +66,11 @@ export type MentalPractice =
   | { kind: 'pastries' | 'chocolates'; rows: number; columns: number; visible: number[] }
 
 export function isMentalTable(type: string): boolean {
-  return type === mentalTypes.sums || type === mentalTypes.differences || type === mentalTypes.closest
+  return type === mentalTypes.sums || type === mentalTypes.differences || isClosestResultPractice(type)
+}
+
+export function isClosestResultPractice(type: string): boolean {
+  return type === mentalTypes.closest || type === mentalTypes.closestProducts
 }
 
 export function isArithmeticTrail(type: string): boolean {
@@ -149,6 +155,20 @@ function closestDifferences(count: number, decoyCount: number, difficulty: Diffi
   })
 }
 
+function closestProducts(count: number, decoyCount: number, rng: Rng, group: number): MathItem[] {
+  const unit = 10
+  const round = (value: number) => Math.round(value / unit) * unit
+  const byTarget = new Map<number, Product>()
+  for (const product of products(rng)) {
+    const target = round(product.total)
+    if (Math.abs(product.total - target) < unit / 2 && !byTarget.has(target)) byTarget.set(target, product)
+  }
+  const options = shuffle(rng, [...byTarget])
+  const distractors = options.slice(count, count + decoyCount).map(([target]) => target)
+  return options.slice(0, count).map(([target, { left, right }]) =>
+    item({ kind: 'closest', calculation: `${left} × ${right}`, target, distractor: distractors[0]!, distractors, unit, group }, String(target)))
+}
+
 export function closestResultGroups(items: readonly MathItem[]) {
   const groups = new Map<number, MathItem[]>()
   for (const entry of items) {
@@ -182,8 +202,10 @@ function completeClosestGroup(saved: MathItem[], generated: MathItem[], count: n
   const first = choices[0]
   if (!first) return items
   const check = choices.map(({ calculation, target }) => {
-    const [a, b] = calculation.split(' − ').map(value => Number(value.replace(',', '.')))
-    const actual = a! - b!
+    const [left, operator, right] = calculation.split(/\s([−×])\s/u)
+    const a = Number(left?.replace(',', '.'))
+    const b = Number(right?.replace(',', '.'))
+    const actual = operator === '×' ? a * b : a - b
     return { actual, distance: Math.abs(actual - target) }
   })
   const unit = first.unit || 10
@@ -345,10 +367,7 @@ function marbles(difficulty: Difficulty, rng: Rng, index: number): MathItem {
 }
 
 function products(rng: Rng, tens = false): Product[] {
-  const factors = Array.from({ length: MULTIPLICATION_TABLE_RANGE.max }, (_, i) => i + 1)
-  const leftFactors = tens ? factors.filter(factor => factor % 10 === 0) : factors
-  const entries = leftFactors.flatMap(left => factors.map(right => ({ left, right, total: left * right })))
-  return shuffle(rng, entries.filter(({ total }) => total <= MULTIPLICATION_TABLE_RANGE.resultMax))
+  return shuffle(rng, tens ? multiplicationTableProducts.filter(({ left }) => left % 10 === 0) : multiplicationTableProducts)
 }
 
 function productsWithDifferentResults(source: Product[], count: number): Product[] {
@@ -393,8 +412,14 @@ export function mentalPracticeItems(config: PageConfig, difficulty: Difficulty, 
   if (!Object.values<string>(mentalTypes).includes(type)) return undefined
   const count = type === mentalTypes.squirrel ? 1 : Math.max(1, Math.min(config.count, TRAIL_MAX_COUNT))
   if (type === mentalTypes.sums || type === mentalTypes.differences) return truthQuestions(type, count, difficulty, rng)
-  if (type === mentalTypes.closest) return Array.from({ length: closestGroupCount(config.closestGroupCount) }, (_, group) =>
-    closestDifferences(closestQuestionCount(count), closestDecoyCount(config.closestDecoyCount), difficulty, rng, group)).flat()
+  if (isClosestResultPractice(type)) {
+    const questions = closestQuestionCount(count)
+    const decoys = closestDecoyCount(config.closestDecoyCount)
+    return Array.from({ length: closestGroupCount(config.closestGroupCount) }, (_, group) =>
+      type === mentalTypes.closestProducts
+        ? closestProducts(questions, decoys, rng, group)
+        : closestDifferences(questions, decoys, difficulty, rng, group)).flat()
+  }
   const used = new Set<string>()
   return Array.from({ length: count }, (_, index) => {
     const make = () => {

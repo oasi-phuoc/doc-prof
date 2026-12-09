@@ -3,10 +3,11 @@ import { ALICIA_DOMAIN } from '@/alicia/access'
 import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { isMeasurementWorkshop, measurementWorkshopItems } from './measurement-workshop'
-import { isWorksheetPractice, PLACE_LARGE_NUMBERS, worksheetPracticeItems } from './worksheet-practice'
+import { isIntegerTrackPractice, isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
+import { PRODUCT_MOSAIC } from './product-mosaic'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
-import { closestResultGroups, closestResultItems, isMentalTable, mentalPracticeItems, mentalTypes, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
+import { closestResultGroups, closestResultItems, isClosestResultPractice, isMentalTable, mentalPracticeItems, mentalTypes, PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
 import { comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
 import { measurementPictures, measurementTypes } from './measurement-pictures'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
@@ -512,7 +513,7 @@ function buildSingleBlock(
   if (workshop) return { title: fallbackTitle, ...workshop }
   const measurementWorkshop = measurementWorkshopItems(config.exerciseType, config.count, rng, difficulty)
   if (measurementWorkshop) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: measurementWorkshop }
-  const practice = worksheetPracticeItems(config.exerciseType, config.count, rng, difficulty)
+  const practice = worksheetPracticeItems(config.exerciseType, config.count, rng, difficulty, range)
   if (practice) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: practice }
   const charts = readingChartItems(config.exerciseType, config.count, rng)
   if (charts) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: charts }
@@ -665,6 +666,8 @@ export function buildPage(
     const comparisonUsesLine = block.numeracyVariant !== 'pastilles'
     const savedInstruction = block.libreInstruction
     const outdatedInstruction =
+      block.exerciseType === mentalTypes.closestProducts && savedInstruction === PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION ||
+      block.exerciseType === PRODUCT_MOSAIC && savedInstruction === 'Calcule dans chaque case. Respecte la limite donnée pour colorier.' ||
       savedInstruction === 'Coloriez la pastille correcte.' && block.exerciseType.endsWith('-comparer') ||
       savedInstruction === 'Entourez le bon symbole.' && comparisonFormat && comparisonUsesLine ||
       savedInstruction === 'Le nombre indique combien de noix contient chaque sac. Lis la phrase. Entoure tous les sacs qui conviennent.' &&
@@ -715,10 +718,22 @@ export function buildPage(
           }) : libre?.items ?? result.items
     const needsPyramidExample = block.exerciseType === pictureMathTypes.pyramid &&
       !selectedItems.some(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.example)
+    const integerTrack = isIntegerTrackPractice(block.exerciseType)
     const rawItems = isSchoolColumnLayout(block.exerciseType)
       ? resizeSchoolColumns(selectedItems, block.additionColumnDigits)
       : block.exerciseType === FISHING_ADDITION ? selectedItems.slice(0, 1)
-      : block.exerciseType === mentalTypes.closest ? closestResultItems(selectedItems, result.items, block.count, block.closestDecoyCount)
+      : isClosestResultPractice(block.exerciseType) ? closestResultItems(selectedItems, result.items, block.count, block.closestDecoyCount)
+      : integerTrack || block.exerciseType === PRODUCT_MOSAIC ? selectedItems.map((item, i) => {
+        const generated = result.items[i % result.items.length]
+        const track = item.worksheetPractice?.track
+        const mosaic = item.worksheetPractice?.mosaic
+        const current = integerTrack ? track && item.worksheetPractice?.compactTrack &&
+          [track.start, track.end, track.step, ...track.points.map(({ at }) => at), ...track.labels.map(({ at }) => at)].every(Number.isInteger)
+          : mosaic && 'legend' in mosaic
+        return !current && generated
+          ? { ...generated, libreId: item.libreId, libreLocked: item.libreLocked, points: item.points }
+          : item
+      })
       : needsPyramidExample ? [...result.items.slice(0, 1), ...selectedItems] : selectedItems
     const sheepOnly = rawItems.length > 0 && rawItems.every(item => item.countingCase?.id === 'moutons')
     const numbered = !isTheory && !isTopicGlossary && !isJeux && !sheepOnly && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
@@ -775,8 +790,6 @@ export function buildPage(
       if (isMentalArithmetic(block.exerciseType) && sanitized.pictureMath?.kind === 'decompose') return normalizeMentalStrategy(sanitized, block.exerciseType)
       if (block.exerciseType === 'nombres-position') return normalizeDigitPositionItem(sanitized)
       if (isOperationTable(block.exerciseType) && sanitized.layout === 'op-table') return { ...sanitized, hideItemNumber: true }
-      if (block.exerciseType === PLACE_LARGE_NUMBERS && sanitized.worksheetPractice?.track) return { ...sanitized, hideItemNumber: false,
-        worksheetPractice: { ...sanitized.worksheetPractice, compactTrack: true } }
       if (sanitized.numberWorkshop?.kind === 'sequence') return { ...sanitized,
         numberWorkshop: { ...sanitized.numberWorkshop, stepDisplay: block.sequenceStepDisplay ?? 'texte' } }
       if (block.exerciseType === comparisonTypes.lotto || block.exerciseType === measurementTypes.dough ||
@@ -1078,7 +1091,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   noHeader: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
-  if (type === PLACE_LARGE_NUMBERS) return a5 ? 4 : largeText ? 5 : 6
+  if (isIntegerTrackPractice(type)) return a5 ? 4 : largeText ? 5 : 6
   if (block.items.some(item => item.worksheetPractice?.priority)) return 4
   if (isWorksheetPractice(type) || isMeasurementWorkshop(type)) return 1
   if (isOperationWordProblem(type)) return a5 ? 6 : 10
@@ -1241,7 +1254,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           return
         }
         const largeText = (logisticsLayout?.fontScale ?? 1) > 1.25
-        if (block.exerciseType === mentalTypes.closest) {
+        if (isClosestResultPractice(block.exerciseType)) {
           const groups = [...closestResultGroups(block.items).values()]
           const groupSize = groups[0]?.length ?? 0
           const first = block.items[0]?.mentalPractice

@@ -49,6 +49,7 @@ import { DIGIT_PLACE_LABELS, availableDigitPlaces } from '@/math/digit-positions
 import { numberQuestion } from './libre/number-notation'
 import { numberSequence } from './libre/number-sequence'
 import { withWorksheetPractice } from '@/math/libre-worksheet-practice'
+import { productCategory } from '@/math/product-mosaic'
 import { buildDecompose, decomposeAnswer, decomposeError } from '@/math/decompose'
 import { algebraProblemOptions, rebuildAlgebraProblem, rollAlgebraProblem } from '@/math/word-problems'
 import { rebuildShortProblem } from '@/math/short-problems'
@@ -1020,6 +1021,7 @@ function renderFields(
   if (practice) {
     const editRow = (indexRow: number, changes: { question?: string; answer?: string }) => patch(index,
       withWorksheetPractice(item, { ...practice, rows: practice.rows?.map((row, i) => i === indexRow ? { ...row, ...changes } : row) }))
+    const mosaic = practice.mosaic
     return <>
       {construction && <MathValueFields model={construction} item={item} transient={transient} onChange={next => patch(index, next)} />}
       {practice.rows?.map(({ question, answer }, i) => <details className="phrase-settings" key={i} open={!construction || undefined}>
@@ -1029,11 +1031,25 @@ function renderFields(
         <Field label="Corrigé"><LineInput value={answer} wide ariaLabel={`Corrigé ${i + 1}`}
           onChange={value => editRow(i, { answer: value })} /></Field>
       </details>)}
-      {practice.mosaic && <details className="phrase-settings"><summary>Cases de la mosaïque</summary>
-        {practice.mosaic.values.map((row, y) => <div className="libre-sequence-cells" key={y}>
+      {mosaic && 'legend' in mosaic && <details className="phrase-settings"><summary>Cases de la mosaïque</summary>
+        {mosaic.values.map((row, y) => <div className="libre-sequence-cells" key={y}>
+          {row.map(({ text }, x) => <div className="libre-sequence-cell" key={x}>
+            <LineInput value={text} ariaLabel={`Mosaïque ligne ${y + 1}, colonne ${x + 1}`} onChange={value => {
+              const factors = /^(\d+)\s*[×x*]\s*(\d+)$/u.exec(value.trim())
+              if (!factors) return
+              const category = productCategory(Number(factors[1]) * Number(factors[2]), mosaic.low, mosaic.high)
+              const values = mosaic.values.map((line, lineIndex) => lineIndex === y
+                ? line.map((cell, colIndex) => colIndex === x ? { text: value, category } : cell) : line)
+              patch(index, withWorksheetPractice(item, { ...practice, mosaic: { ...mosaic, values } }))
+            }} />
+          </div>)}
+        </div>)}
+      </details>}
+      {mosaic && !('legend' in mosaic) && <details className="phrase-settings"><summary>Cases de la mosaïque</summary>
+        {mosaic.values.map((row, y) => <div className="libre-sequence-cells" key={y}>
           {row.map(({ text, filled }, x) => {
             const edit = (changes: { text?: string; filled?: boolean }) => patch(index, withWorksheetPractice(item,
-              { ...practice, mosaic: { values: practice.mosaic!.values.map((line, lineIndex) => lineIndex === y
+              { ...practice, mosaic: { values: mosaic.values.map((line, lineIndex) => lineIndex === y
                 ? line.map((cell, colIndex) => colIndex === x ? { ...cell, ...changes } : cell) : line) } }))
             return <div className="libre-sequence-cell" key={x}>
               <LineInput value={text} ariaLabel={`Mosaïque ligne ${y + 1}, colonne ${x + 1}`} onChange={text => edit({ text })} />

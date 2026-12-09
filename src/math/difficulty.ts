@@ -15,6 +15,9 @@ export type NumberRange = {
 
 export const MULTIPLICATION_TABLE_RANGE = { min: 1, max: 12, decimals: false, resultMax: 144 } as const
 export const isTableMultiplication = (type: string) => type === 'multiplication-ligne' || type === 'multiplication-trou'
+const tableFactors = Array.from({ length: MULTIPLICATION_TABLE_RANGE.max }, (_, i) => i + 1)
+export const multiplicationTableProducts = tableFactors.flatMap(left =>
+  tableFactors.map(right => ({ left, right, total: left * right })))
 
 export const MAX_FREE_DECIMAL_PLACES = 3
 

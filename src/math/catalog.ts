@@ -7,7 +7,7 @@ import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMPARISON_TOPIC, comparisonTypes } from './comparison'
 import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, SUBTRACTION_MENTAL, LEGACY_HEXAGON_ADDITION } from './arithmetic-pictures'
-import { mentalTypes, squirrelInstruction, TRAIL_MAX_COUNT } from './mental-practice'
+import { MAX_CLOSEST_QUESTIONS, mentalTypes, MIN_CLOSEST_QUESTIONS, squirrelInstruction, TRAIL_MAX_COUNT } from './mental-practice'
 import { countingTypes } from './counting'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyMultiplicationPicturePractices, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
@@ -207,6 +207,11 @@ const choiceNumberType = (topic: keyof typeof MISSING_NUMBER_TYPES) =>
     'Calcule. Entoure le nombre qui complète le calcul.', 'trou',
     { preferredColumns: topic === 'addition' || topic === 'soustraction' ? 3 : 2, preferredCount: topic === 'addition' || topic === 'soustraction' ? 12 : 10,
       maxCount: 25, supportsNumberRange: false })
+
+const closestResultType = (id: string, topic: string, label: string, operation: 'soustraction' | 'multiplication') =>
+  t(id, topic, label, `Associer chaque ${operation} à son résultat approché.`,
+    `Pour chaque ${operation}, colorie le nombre le plus proche du résultat. Tu peux aussi noter la lettre dans la case.`,
+    'texte', { preferredColumns: 1, preferredCount: MIN_CLOSEST_QUESTIONS, maxCount: MAX_CLOSEST_QUESTIONS, supportsNumberRange: false })
 
 const bagExerciseOptions = { preferredColumns: 1, preferredCount: 5, maxCount: 24, supportsNumberRange: false } satisfies Partial<ExerciseType>
 
@@ -732,6 +737,7 @@ export const exerciseTypes: ExerciseType[] = [
   ...countingPractices.filter(({ id }) => id !== countingTypes.french && id !== countingTypes.bubbles && id !== countingTypes.interval && id !== countingTypes.choice),
   ...measurementPractices,
   ...worksheetPracticeTypes.filter(({ id }) => !archivedWorksheetPracticeIds.has(id)),
+  closestResultType(mentalTypes.closestProducts, 'multiplication', 'Calculs organisés et produits approchés', 'multiplication'),
   ...measurementWorkshopTypes,
   ...chartExerciseTypes,
 
@@ -742,9 +748,7 @@ export const exerciseTypes: ExerciseType[] = [
     { preferredColumns: 3, preferredCount: 15 }),
   t('estimation-difference', 'estimation', 'Estimer une différence', 'Estimer 91 − 28 à la dizaine.', 'Estimez le résultat à la dizaine la plus proche.', 'ligne',
     { preferredColumns: 3, preferredCount: 15 }),
-  t(mentalTypes.closest, 'estimation', 'Résultats les plus proches', 'Associer chaque soustraction à son résultat approché.',
-    'Pour chaque soustraction, colorie le nombre le plus proche du résultat. Tu peux aussi noter la lettre dans la case.',
-    'texte', { preferredColumns: 1, preferredCount: 5, maxCount: 10, supportsNumberRange: false }),
+  closestResultType(mentalTypes.closest, 'estimation', 'Résultats les plus proches', 'soustraction'),
   t(mentalTypes.differences, 'estimation', 'Estimer des différences · Vrai ou faux', 'Comparer et estimer des différences.',
     'Coche Vrai ou Faux. Tu peux utiliser un ordre de grandeur ou regarder le chiffre des unités.',
     'texte', { preferredColumns: 1, preferredCount: 7, maxCount: 25, supportsNumberRange: false }),

@@ -155,7 +155,7 @@ export function generateItems(
     ? mentalArithmeticSettings(typeId, coordOptions?.additionMentalVariant).pictureType ?? typeId : typeId
   const pictureMath = pictureMathItems(pictureType, count, rng, difficulty, coordOptions)
   if (pictureMath) return pictureMath
-  const counting = countingItems(typeId, count, rng, coordOptions?.countingFrenchCase)
+  const counting = countingItems(typeId, count, rng, coordOptions?.countingFrenchCase, range)
   if (counting) return counting
   const comparison = comparisonItems(typeId, count, rng, undefined, undefined, undefined, difficulty, range?.resultMax === undefined ? undefined : range)
   if (comparison) return comparison

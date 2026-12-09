@@ -5719,7 +5719,6 @@ textarea.pill-input,
     display:flex;flex-direction:column;overflow:hidden
   }
   .generator-workspace{
-    --workspace-splitter-size:14px;
     --workspace-pane-width:calc(100% - var(--workspace-splitter-size));
     flex:1 1 auto;min-height:0;max-width:none;width:100%;margin:0;
     display:grid;
@@ -5749,7 +5748,12 @@ textarea.pill-input,
     grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)
   }
   .generator-workspace[data-activity-options] > .workspace-activity-panes{
-    grid-template-columns:minmax(var(--activity-editor-min-width),1.3fr) minmax(var(--activity-options-min-width),1fr)
+    --activity-pane-width:calc(100% - var(--workspace-splitter-size));
+    grid-template-columns:clamp(
+      var(--activity-editor-min-width),
+      calc(var(--activity-pane-width) * var(--activity-editor-share)),
+      calc(var(--activity-pane-width) - var(--activity-options-min-width))
+    ) var(--workspace-splitter-size) minmax(var(--activity-options-min-width),1fr)
   }
   .workspace-activity-panes > .side-tool-panel{
     display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;
@@ -5761,7 +5765,7 @@ textarea.pill-input,
   }
   .generator-workspace .sheet-preview-wrap{padding:clamp(12px,1.4vw,22px)}
   .generator-workspace[data-activity-options] #activity-editor{
-    border-radius:0;border-right:1px solid var(--line)
+    border-radius:0
   }
   .generator-workspace[data-activity-options] .workspace-panel-head{
     block-size:max(108px,calc(3.4em + 16px))

@@ -5,7 +5,7 @@ import test from 'node:test'
 const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-loader.cjs')
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { exerciseTypeById, typesForTopic } = load(root + '/src/math/catalog.ts')
-const { worksheetValueError } = load(root + '/src/math/worksheet-values.ts')
+const { worksheetValueError, worksheetValueKind, worksheetValueRange } = load(root + '/src/math/worksheet-values.ts')
 const { normalizeLegacySchoolColumn } = load(root + '/src/math/column-arith.ts')
 const { normalizeLegacyOperationTable } = load(root + '/src/math/op-table.ts')
 const { worksheetBlockColumns } = load(root + '/src/math/worksheet-columns.ts')
@@ -21,6 +21,8 @@ const { illustratedArithmeticValueEditor } = load(root + '/src/math/libre-illust
 const { numericExerciseFields } = load(root + '/src/math/libre-numeric-exercises.ts')
 const { withMathObjectQuantities } = load(root + '/src/math/object-quantities.ts')
 const { pictureMathEditor } = load(root + '/src/math/libre-picture-math.ts')
+const { mentalValueEditor } = load(root + '/src/math/libre-mental-values.ts')
+const { PRODUCT_MOSAIC } = load(root + '/src/math/product-mosaic.ts')
 
 const readNumbers = (text = '') => (text.match(/\d+(?:,\d+)?/g) ?? []).map(value => Number(value.replace(',', '.')))
 const worksheet = (domain, exerciseType, difficulty, seed, extra = {}) => buildWorksheets([{
@@ -447,4 +449,77 @@ test('four large-number lines are grouped on one worksheet page', () => {
     }], 63)
     assert.deepEqual(pages.map(({ items }) => items.filter(item => item.worksheetPractice?.track).length), [4])
   }
+})
+
+test('organised multiplication uses the same nearest-result groups and answer choices as estimation', () => {
+  const type = 'multiplication-produits-decomposer'
+  const items = worksheet('algèbre', type, 'facile', 57, { count: 10, closestGroupCount: 5, closestDecoyCount: 5 })
+  assert.equal(items.length, 50)
+  assert.equal(exerciseTypeById[type].preferredCount, exerciseTypeById['estimation-differences-proches'].preferredCount)
+  for (let group = 0; group < 5; group++) {
+    const entries = items.filter(({ mentalPractice }) => mentalPractice.group === group)
+    const possible = [...entries.map(({ mentalPractice }) => mentalPractice.target), ...entries[0].mentalPractice.distractors]
+    assert.equal(new Set(possible).size, 15)
+    for (const { mentalPractice: { calculation, target }, answer } of entries) {
+      const [a, b] = calculation.split(' × ').map(Number)
+      assert(a >= 1 && b >= 1 && a <= 12 && b <= 12)
+      assert.equal(answer, String(target))
+      assert(possible.every(n => n === target || Math.abs(a * b - target) < Math.abs(a * b - n)))
+    }
+  }
+  const editor = mentalValueEditor({
+    layout: 'picture-math', answer: '90',
+    mentalPractice: { kind: 'closest', calculation: '7 × 12', target: 80, distractor: 40, distractors: [40], unit: 10 },
+  })
+  const edited = editor.change(0, 9)
+  assert.equal(edited.mentalPractice.calculation, '9 × 12')
+  assert.equal(edited.answer, '110')
+})
+
+test('number placement and product estimation have editable integer tracks and exact default bounds', () => {
+  for (const [exerciseType, max] of [['nombres-placer-entiers', 100], ['multiplication-placer-produits', 150]]) {
+    assert.equal(worksheetValueKind({ exerciseType }), 'integer')
+    const bounds = worksheetValueRange({ exerciseType })
+    assert.deepEqual([bounds.min, bounds.max, bounds.decimals], [0, max, false])
+    const config = { domain: 'algèbre', exerciseType, topic: exerciseTypeById[exerciseType].topic,
+      difficulty: 'facile', count: 4, columns: 1 }
+    for (const a5 of [false, true]) {
+      const [page] = buildWorksheets([{ ...config, worksheetPaper: a5 ? 'a5' : 'a4' }], 63)
+      assert.equal(page.items.length, 4)
+      for (const item of page.items) {
+        const { track, trackProducts } = item.worksheetPractice
+        assert.deepEqual([track.start, track.end, item.hideItemNumber], [0, max, false])
+        assert([track.step, ...track.points.map(({ at }) => at)].every(Number.isInteger))
+        if (trackProducts) assert.deepEqual(track.points.map(({ at }) => at), trackProducts.map(([a, b]) => a * b))
+      }
+    }
+    const [item] = worksheet('algèbre', exerciseType, 'facile', 63, { numberLibre: true, numberMin: 30, numberMax: 65, numberDecimals: true })
+    const { track } = item.worksheetPractice
+    assert(track.start >= 30 && track.end <= 65)
+    assert(track.labels.every(({ at }) => Number.isInteger(at)))
+  }
+  const legacy = { layout: 'picture-math', answer: '', worksheetPractice: { compactTrack: true,
+    track: { start: 4, end: 7, step: .1, labelEvery: 1, labels: [], points: [{ at: 4.1, label: 'A' }] },
+  } }
+  const [item] = worksheet('algèbre', 'nombres-placer-entiers', 'facile', 63, { count: 1, libreItems: [legacy] })
+  assert.equal(item.worksheetPractice.track.end, 100)
+})
+
+test('the hidden-product mosaic has fifteen distinct 15 by 15 patterns with three correct colours', () => {
+  const items = worksheet('algèbre', PRODUCT_MOSAIC, 'facile', 63, { count: 15 })
+  assert.equal(items.length, 15)
+  const categories = new Set()
+  for (const { worksheetPractice: { mosaic } } of items) {
+    assert.equal(mosaic.values.length, 15)
+    assert(mosaic.values.every(row => row.length === 15))
+    assert.equal(new Set(mosaic.legend.map(({ color }) => color)).size, 3)
+    assert.equal(new Set(mosaic.values.flat().map(({ category }) => category)).size, 3)
+    categories.add(mosaic.values.map(row => row.map(({ category }) => category).join('')).join('/'))
+    for (const { category, text } of mosaic.values.flat()) {
+      const [a, b] = text.split(' × ').map(Number)
+      assert(a >= 1 && b >= 1 && a <= 12 && b <= 12)
+      assert.equal(category, a * b < mosaic.low ? 0 : a * b > mosaic.high ? 2 : 1)
+    }
+  }
+  assert.equal(categories.size, 15)
 })
