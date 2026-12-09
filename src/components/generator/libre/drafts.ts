@@ -1,4 +1,5 @@
 import type { PreviewMode } from '@/math/types'
+import type { WorksheetLocation } from '../sheet-items'
 import type { LibreRevision } from './history'
 
 export type LibreDraftSnapshot = {
@@ -6,6 +7,7 @@ export type LibreDraftSnapshot = {
   libreMode: boolean
   previewMode?: PreviewMode
   sheetIndex: number
+  sheetLocation?: WorksheetLocation
   blockIndex: number
   fields: Record<string, string>
   fiche: { id: string; name: string } | null

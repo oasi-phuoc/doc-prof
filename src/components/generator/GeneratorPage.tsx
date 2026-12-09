@@ -49,7 +49,7 @@ import {
   pairA5Worksheets,
   type SheetFormat,
 } from '@/components/generator/sheet-format'
-import { blockItemsForConfig, tcfExerciseOnConfig } from '@/components/generator/sheet-items'
+import { blockItemsForConfig, tcfExerciseOnConfig, worksheetIndexAt, worksheetLocationAt, type WorksheetLocation } from '@/components/generator/sheet-items'
 import {
   ALPHA_SOUTIEN_REFERENCE,
   isAlphaSoutienDomain,
@@ -136,9 +136,11 @@ export function GeneratorPage({
     ...initial, ...readSpacingPreferences(spacingPreferenceKey(draftOwner, initial.domain, initial.exerciseType, 'a4-portrait')),
   }])
   const initialDomain = openedFiche?.recipe.pages[0]?.domain ?? initial.domain
-  const [sheetIndex, setSheetIndex] = useState(0)
+  const [sheetSelection, setSheetSelection] = useState<WorksheetLocation | number>(() => ({
+    configIndex: openedFiche?.activity?.pageIndex ?? 0,
+    offset: 0,
+  }))
   const [blockIndex, setBlockIndex] = useState(() => openedFiche?.activity?.blockIndex ?? 0)
-  const openingActivity = useRef(openedFiche?.activity)
   const [editableHalf, setEditableHalf] = useState<'left' | 'right'>('left')
   const [mode, setMode] = useState<PreviewMode>('student')
   const [institutional, setInstitutional] = useState<InstitutionalHeader>(() =>
@@ -288,6 +290,17 @@ export function GeneratorPage({
     algebraMetricsByConfig,
   }), [sheetFormat, hideChrome, fontSizes.default, evalMode, mathMaxItemsByConfig, algebraMetricsByConfig])
   const worksheets = useMemo(() => buildWorksheets(pages, seed, pointsPerQuestion, logisticsLayout), [pages, seed, pointsPerQuestion, logisticsLayout])
+  const sheetLocation = useMemo(() => typeof sheetSelection === 'number'
+    ? worksheetLocationAt(worksheets, sheetSelection) : sheetSelection, [worksheets, sheetSelection])
+  const safeSheetIndex = worksheetIndexAt(worksheets, sheetLocation)
+  const activeSheet = worksheets[safeSheetIndex]
+  const pageIndex = activeSheet?.configIndex ?? Math.min(safeSheetIndex, Math.max(0, pages.length - 1))
+  const activePage = pages[pageIndex] ?? pages[0]!
+  const setSheetIndex = (index: number) => setSheetSelection(worksheetLocationAt(worksheets, index))
+  const selectConfigPage = (configIndex: number) => setSheetSelection({ configIndex, offset: 0 })
+  useLayoutEffect(() => {
+    if (typeof sheetSelection === 'number') setSheetSelection(sheetLocation)
+  }, [sheetSelection, sheetLocation])
   const [libreSnapshot, setLibreSnapshot] = useState<PageConfig[] | null>(
     () => openedFiche?.recipe.libreMode ? openedFiche.recipe.libreSnapshot : null,
   )
@@ -313,8 +326,8 @@ export function GeneratorPage({
   }
   const libreHistory = useLibreHistory(revision, true, restoreRevision)
   const draftSnapshot = useMemo(() => ({
-    revision, libreMode: true, previewMode: mode, sheetIndex, blockIndex, fields: transientFields, fiche: ficheRef,
-  }), [revision, mode, sheetIndex, blockIndex, transientFields, ficheRef])
+    revision, libreMode: true, previewMode: mode, sheetIndex: safeSheetIndex, sheetLocation, blockIndex, fields: transientFields, fiche: ficheRef,
+  }), [revision, mode, safeSheetIndex, sheetLocation, blockIndex, transientFields, ficheRef])
   const libreDraft = useLibreDraft({
     owner: draftOwner,
     savedId: ficheRef?.id,
@@ -325,24 +338,12 @@ export function GeneratorPage({
       restoreRevision(next.revision)
       setLibreView('editor')
       if (next.previewMode !== undefined) setMode(next.previewMode)
-      setSheetIndex(next.sheetIndex)
+      setSheetSelection(next.sheetLocation ?? next.sheetIndex)
       setBlockIndex(next.blockIndex)
       setTransientFields(next.fields)
       setFicheRef(next.fiche ?? null)
     },
   })
-  useLayoutEffect(() => {
-    const target = openingActivity.current
-    if (!target) return
-    const index = worksheets.findIndex((sheet, index) => (sheet.configIndex ?? index) === target.pageIndex)
-    if (index < 0) return
-    openingActivity.current = undefined
-    setSheetIndex(index)
-  }, [worksheets])
-  const safeSheetIndex = Math.min(sheetIndex, Math.max(0, worksheets.length - 1))
-  const activeSheet = worksheets[safeSheetIndex] ?? worksheets[0]
-  const pageIndex = activeSheet?.configIndex ?? Math.min(sheetIndex, Math.max(0, pages.length - 1))
-  const activePage = pages[pageIndex] ?? pages[0]!
   const chromeFamily = isTestSheetDomain(activePage.domain) ? 'test' : 'other'
   useLayoutEffect(() => {
     setPageBorder(readPageBorder(activePage.domain))
@@ -439,7 +440,8 @@ export function GeneratorPage({
       logisticsLayout,
     )
   }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout])
-  const previewSheet = previewWorksheets[Math.min(safeSheetIndex, previewWorksheets.length - 1)]
+  const previewSheetIndex = worksheetIndexAt(previewWorksheets, sheetLocation)
+  const previewSheet = previewWorksheets[previewSheetIndex]
   const a5Pairs = useMemo(() => a5LeftWorksheets && a5RightWorksheets
     ? pairA5Worksheets(a5LeftWorksheets, a5RightWorksheets) : null, [a5LeftWorksheets, a5RightWorksheets])
   const halfSheets = editableHalf === 'left' ? a5LeftWorksheets : a5RightWorksheets
@@ -473,7 +475,7 @@ export function GeneratorPage({
     previewWorksheets,
     physicalSheets: a5Pairs,
     pageIndex,
-    sheetIndex,
+    sheetIndex: previewSheetIndex,
     mode,
     seed,
     activeBlock,
@@ -619,6 +621,7 @@ export function GeneratorPage({
     updatePage,
     setPages,
     setSheetIndex,
+    selectConfigPage,
     setBlockIndex,
     setEvalMode,
     setPointsPerQuestion,
@@ -865,12 +868,7 @@ export function GeneratorPage({
     if (next === pages) return
     setPages(next)
     setLibreSnapshot(next)
-    if (delta === -1) {
-      setSheetIndex(worksheets.findIndex((sheet) => sheet.configIndex === to))
-    } else {
-      const start = worksheets.findIndex((sheet) => sheet.configIndex === pageIndex)
-      setSheetIndex(start + worksheets.filter((sheet) => sheet.configIndex === to).length)
-    }
+    selectConfigPage(to)
   }
 
   function moveAssessmentBlock(delta: -1 | 1) {
@@ -879,7 +877,7 @@ export function GeneratorPage({
     setPages(moved.pages)
     setLibreSnapshot(moved.pages)
     setBlockIndex(moved.blockIndex)
-    setSheetIndex(worksheets.findIndex((sheet) => sheet.configIndex === pageIndex))
+    selectConfigPage(pageIndex)
   }
 
   const automaticLogistiqueTitle = isLogistiqueDomain(pages[0]?.domain ?? activePage.domain)
@@ -1104,7 +1102,7 @@ export function GeneratorPage({
     sheetProps,
     chromeProps,
     previewSheet,
-    safeSheetIndex,
+    previewSheetIndex,
     pageExerciseBlocks,
     activeBlock,
     toggleDraftGrid,

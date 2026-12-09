@@ -11,14 +11,14 @@ const tinyPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFEl
 
 async function open(context, data) {
   const page = await context.newPage()
-  await page.addInitScript(({ printCorrections = false, evalMode = false, sheetFormat, ...pageConfig }) => history.replaceState({
+  await page.addInitScript(({ printCorrections = false, evalMode = false, sheetFormat, pages, ...pageConfig }) => history.replaceState({
     ...history.state,
     clairfleFiche: {
       id: 'native-fixture', name: 'Activité témoin',
       recipe: {
         version: 1, seed: 20261127, institutional: {}, evalMode, pointsPerQuestion: 1,
         libreMode: false, libreSnapshot: null, printCorrections, sheetFormat,
-        pages: [{ difficulty: 'moyen', count: 2, columns: 1, ...pageConfig }],
+        pages: pages ?? [{ difficulty: 'moyen', count: 2, columns: 1, ...pageConfig }],
       },
     },
   }, ''), data)
@@ -47,6 +47,23 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium' })
   const context = await browser.newContext({ baseURL, viewport: { width: 1366, height: 900 } })
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
+
+  const multiplication = { domain: 'algèbre', topic: 'multiplication', difficulty: 'facile', columns: 1, count: 4 }
+  const paginated = await open(context, { pages: [
+    { ...multiplication, exerciseType: 'multiplication-colonne', count: 15, columns: 3 },
+    { ...multiplication, exerciseType: 'multiplication-addition-iteree' },
+    { ...multiplication, exerciseType: 'multiplication-ligne' },
+  ] })
+  const firstConfig = '.print-only-sheets [data-worksheet-config="0"]'
+  await paginated.waitForFunction(selector => document.querySelectorAll(selector).length === 2, firstConfig)
+  const secondPage = button(paginated, 'Page 2')
+  await secondPage.click()
+  await button(paginated, 'Maximum de cartes · 12').click()
+  await paginated.getByRole('option', { name: '4', exact: true }).click()
+  assert.equal(await secondPage.getAttribute('aria-pressed'), 'true')
+  assert.equal(await preview(paginated).getAttribute('data-worksheet-config'), '1')
+  assert(await button(paginated, 'Maximum de cartes · 4').evaluate(node => node === document.activeElement))
+  await paginated.close()
 
   const calligraphy = await open(context, {
     domain: 'calligraphie', topic: 'calli-libre', exerciseType: 'calli-mots', calliText: 'école\nmaison',

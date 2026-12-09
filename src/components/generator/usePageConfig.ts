@@ -635,13 +635,12 @@ export function usePageConfig({
     )
   }
 
-  const cycleOralAnswerMode = (itemIndex: number, targetBlock = safeBlockIndex, sheetAt = safeSheetIndex) => {
+  const cycleOralAnswerMode = (itemIndex: number, targetBlock = safeBlockIndex, sheet = worksheets[safeSheetIndex]) => {
     setPages((current) =>
       current.map((page, index) => {
         if (index !== pageIndex) return page
         const block = pageBlocks(page)[targetBlock] ?? blockFromPage(page)
         const modes = resizeOralAnswerModes(block.oralAnswerModes, block.count)
-        const sheet = worksheets[sheetAt]
         const sheetBlock = sheet?.blocks.find((entry, i) => (entry.sourceBlockIndex ?? i) === targetBlock)
         const item = sheetBlock?.items[itemIndex]
         const imagesAvailable = Boolean(item?.imagesAvailable)

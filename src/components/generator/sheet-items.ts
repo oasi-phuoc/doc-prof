@@ -2,6 +2,23 @@ import type { MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
 import type { TcfExercise } from '@/tcf/types'
 export { worksheetBlockColumns } from '@/math/worksheet-columns'
 
+export type WorksheetLocation = { configIndex: number; offset: number }
+
+export function worksheetLocationAt(worksheets: readonly WorksheetPage[], sheetIndex: number): WorksheetLocation {
+  const index = Math.min(Math.max(0, sheetIndex), Math.max(0, worksheets.length - 1))
+  const configIndex = worksheets[index]?.configIndex ?? index
+  return {
+    configIndex,
+    offset: worksheets.slice(0, index).filter((sheet, i) => (sheet.configIndex ?? i) === configIndex).length,
+  }
+}
+
+export function worksheetIndexAt(worksheets: readonly WorksheetPage[], { configIndex, offset }: WorksheetLocation): number {
+  const matching = worksheets.flatMap((sheet, index) => (sheet.configIndex ?? index) === configIndex ? [index] : [])
+  if (matching.length) return matching[Math.min(offset, matching.length - 1)]!
+  return Math.max(0, worksheets.findLastIndex((sheet, index) => (sheet.configIndex ?? index) < configIndex))
+}
+
 export type SheetBlockItems = {
   items: MathItem[]
   instruction: string

@@ -107,11 +107,11 @@ export type ResultPanelProps = {
     pairs: A5WorksheetPair[] | null
   }
   previewSheet: WorksheetPage | undefined
-  safeSheetIndex: number
+  previewSheetIndex: number
   pageExerciseBlocks: ExerciseBlock[]
   activeBlock: ExerciseBlock
   toggleDraftGrid: (itemIndex: number, targetBlock?: number) => void
-  cycleOralAnswerMode: (itemIndex: number, targetBlock?: number, sheetIndex?: number) => void
+  cycleOralAnswerMode: (itemIndex: number, targetBlock?: number, renderedSheet?: WorksheetPage) => void
   selectTcfForm?: (itemIndex: number, form: TcfTypeReponse, targetBlock?: number, renderedSheet?: WorksheetPage) => void
   selectTcfFormForExercise?: (form: TcfTypeReponse, targetBlock?: number, renderedSheet?: WorksheetPage) => void
   toggleFormulaireLetterGrid: (targetBlock?: number) => void
@@ -171,7 +171,7 @@ export function ResultPanel({
   sheetProps,
   chromeProps,
   previewSheet,
-  safeSheetIndex,
+  previewSheetIndex: activePreviewIndex,
   pageExerciseBlocks,
   activeBlock,
   toggleDraftGrid,
@@ -281,7 +281,6 @@ export function ResultPanel({
   const imageSources = useWorksheetImageSources()
   const includeCorrections = printCorrections && hasCorrections
   const printLabel = includeCorrections ? 'Imprimer la fiche et le corrigé' : 'Imprimer la fiche'
-  const activePreviewIndex = Math.min(safeSheetIndex, Math.max(0, previewWorksheets.length - 1))
   const activePreview = previewWorksheets[activePreviewIndex]
   const activeConfig = activePreview?.configIndex ?? activePreviewIndex
   /** Feuilles physiques du bouton de page (principale, puis sauts de page). */
@@ -326,7 +325,7 @@ export function ResultPanel({
       interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}
       onToggleDraftGrid={toggleDraftGrid}
       interactiveOralModes={isOralComprehensionExercise(activeBlock.exerciseType)}
-      onCycleOralAnswerMode={(itemIndex, block) => cycleOralAnswerMode(itemIndex, block, index)}
+      onCycleOralAnswerMode={(itemIndex, block) => cycleOralAnswerMode(itemIndex, block, sheet)}
       interactiveTcfOptions={
         isTcf || sheet.domain === 'santé' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire' || (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)
       }
@@ -753,7 +752,7 @@ export function ResultPanel({
                     {a5Group ? a5Group.map(({ pair: { left, right }, index }, stackIndex) => {
                       const domain = (left ?? right)?.domain
                       return (
-                        <Fragment key={`a5-${activeConfig}-${seed}-${index}`}>
+                        <Fragment key={`a5-${activeConfig}-${seed}-${stackIndex}`}>
                           <A4Frame
                             ref={stackIndex === 0 ? previewFrameRef : undefined}
                             className="is-landscape">
@@ -790,7 +789,7 @@ export function ResultPanel({
                       )
                     }) : showPageStack ? (
                       pageGroup.map(({ sheet, index }, stackIdx) => (
-                        <Fragment key={`page-stack-${sheet.exerciseType}-${seed}-${index}`}>
+                        <Fragment key={`page-stack-${activeConfig}-${sheet.exerciseType}-${seed}-${stackIdx}`}>
                           <A4Frame
                             ref={(showCardStack ? index === activePreviewIndex : stackIdx === 0) ? previewFrameRef : undefined}
                             className={sheet.cePosterLandscape ? 'is-landscape' : undefined}
@@ -805,9 +804,9 @@ export function ResultPanel({
                         <A4Frame
                           ref={previewFrameRef}
                           className={previewSheet?.cePosterLandscape ? 'is-landscape' : undefined}
-                          key={`${previewSheet?.exerciseType}-${seed}-${safeSheetIndex}-${pageExerciseBlocks.length}`}
+                          key={`${previewSheet?.exerciseType}-${seed}-${activeConfig}-${pageExerciseBlocks.length}`}
                         >
-                          {previewSheet ? renderEditableSheet(previewSheet, safeSheetIndex) : null}
+                          {previewSheet ? renderEditableSheet(previewSheet, activePreviewIndex) : null}
                         </A4Frame>
                         {renderPreviewAppendices(activePreviewIndex)}
                       </>

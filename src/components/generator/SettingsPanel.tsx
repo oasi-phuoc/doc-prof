@@ -68,7 +68,7 @@ export type SettingsPanelProps = {
   worksheets: WorksheetPage[]
   pages: PageConfig[]
   safeSheetIndex: number
-  setSheetIndex: Dispatch<SetStateAction<number>>
+  setSheetIndex: (index: number) => void
   setBlockIndex: Dispatch<SetStateAction<number>>
   setPages: Dispatch<SetStateAction<PageConfig[]>>
   pageIndex: number

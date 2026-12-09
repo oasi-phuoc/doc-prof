@@ -41,8 +41,12 @@ function usableSnapshot(draft: LibreDraft, owner: string | undefined, allowed: r
       !Number.isSafeInteger(snapshot.blockIndex) || snapshot.blockIndex < 0 ||
       !snapshot.fields || typeof snapshot.fields !== 'object' || Array.isArray(snapshot.fields) ||
       !Object.values(snapshot.fields).every((text) => typeof text === 'string')) return
+    const location = snapshot.sheetLocation
+    const sheetLocation = location && Number.isSafeInteger(location.configIndex) && location.configIndex >= 0 &&
+      Number.isSafeInteger(location.offset) && location.offset >= 0 ? location : undefined
     return {
       ...snapshot,
+      sheetLocation,
       revision: { ...snapshot.revision, pages: recipe.pages, libreSnapshot: recipe.libreSnapshot, imageOverrides: recipe.imageOverrides ?? {} },
     }
   } catch {

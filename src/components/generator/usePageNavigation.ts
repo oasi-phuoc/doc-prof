@@ -94,7 +94,8 @@ export type UsePageNavigationParams = {
   soutienSelection: ReadingSeriesSelection | null
   updatePage: (patch: Partial<PageConfig>) => void
   setPages: Dispatch<SetStateAction<PageConfig[]>>
-  setSheetIndex: Dispatch<SetStateAction<number>>
+  setSheetIndex: (index: number) => void
+  selectConfigPage: (index: number) => void
   setBlockIndex: Dispatch<SetStateAction<number>>
   setEvalMode: Dispatch<SetStateAction<boolean>>
   setPointsPerQuestion: Dispatch<SetStateAction<number>>
@@ -167,6 +168,7 @@ export function usePageNavigation({
   updatePage,
   setPages,
   setSheetIndex,
+  selectConfigPage,
   setBlockIndex,
   setEvalMode,
   setPointsPerQuestion,
@@ -177,7 +179,7 @@ export function usePageNavigation({
 }: UsePageNavigationParams) {
   function loadReadingSeries(series: NonNullable<ReturnType<typeof readingSeries>>, nextSeed = randomSeed()) {
     setSeed(nextSeed)
-    setSheetIndex(0)
+    selectConfigPage(0)
     setBlockIndex(0)
     setEvalMode(false)
     setMode('student')
@@ -197,7 +199,7 @@ export function usePageNavigation({
 
   function loadAssessmentTemplate(next: PageConfig[], course: string, title: string, nextSeed: number) {
     setSeed(nextSeed)
-    setSheetIndex(0)
+    selectConfigPage(0)
     setBlockIndex(0)
     setPages(next)
     setEvalMode(true)
@@ -236,7 +238,7 @@ export function usePageNavigation({
     setPages(next)
     setSeed(nextSeed)
     setMode('student')
-    setSheetIndex(0)
+    selectConfigPage(0)
     setBlockIndex(0)
     setLibreSnapshot(null)
   }
@@ -384,7 +386,7 @@ export function usePageNavigation({
     }
     // Insérée juste après la page active, pas en fin de document.
     setPages((current) => [...current.slice(0, pageIndex + 1), next, ...current.slice(pageIndex + 1)])
-    setSheetIndex(worksheets.filter((sheet) => (sheet.configIndex ?? 0) <= pageIndex).length)
+    selectConfigPage(pageIndex + 1)
     setBlockIndex(0)
   }
 
@@ -396,7 +398,7 @@ export function usePageNavigation({
       if (current.length <= 1) return current
       return current.filter((_, pageIdx) => pageIdx !== configIdx)
     })
-    setSheetIndex(0)
+    selectConfigPage(0)
     setBlockIndex(0)
   }
 
@@ -428,8 +430,7 @@ export function usePageNavigation({
           ids.includes(blocks[blockIndex - 1]?.exerciseType ?? '')) return page
       return insertPageBlocks(page, blockIndex, theories)
     }))
-    const first = worksheets.findIndex((sheet, index) => (sheet.configIndex ?? index) === pageIndex)
-    if (first >= 0) setSheetIndex(first)
+    selectConfigPage(pageIndex)
     setBlockIndex(blockIndex)
   }
 
@@ -463,7 +464,7 @@ export function usePageNavigation({
     if (loadMathAssessment(next)) return
     if (isTpfFamilyDomain(next)) {
       setPages([tcfConsignesPage(tpfNiveauxForDomain(next)[0]!, next)])
-      setSheetIndex(0)
+      selectConfigPage(0)
       setEvalMode(false)
       setPointsPerQuestion(1)
       setMode('student')
@@ -479,7 +480,7 @@ export function usePageNavigation({
       ? logistiqueEvaluationType(diploma ?? currentDiploma ?? 'AFP', currentDiploma ? activeBlock.exerciseType : '')
       : firstTypeFor(next)
     if (replacesDocument) {
-      setSheetIndex(0)
+      selectConfigPage(0)
       setPages([{ ...defaultPage(next), ...applyType(type), ...spacingForType(type.id, next), domain: next }])
     } else {
       updatePage({ domain: next, ...applyType(type) })
