@@ -761,7 +761,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(mentalTypes.butterfly, 'multiplication', 'Papillon · Les fleurs à colorier', 'Associer les produits aux fleurs correspondantes.',
     'Calcule chaque multiplication. Colorie la fleur qui porte son résultat avec la même couleur. Tu peux aussi écrire la lettre sur la fleur.',
     'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 8, supportsNumberRange: false }),
-  t('multiplication-ligne', 'multiplication', 'En ligne (tables)', 'Calculer 7 × 8 = ?', 'Calculez chaque produit.', 'ligne'),
+  t('multiplication-ligne', 'multiplication', 'En ligne (tables)', 'Calculer 7 × 8 = ?', 'Calculez chaque produit.', 'ligne', { preferredCount: 12 }),
   t('multiplication-addition-iteree', 'multiplication', 'Transformer une addition répétée', 'Reconnaître des termes identiques puis écrire et calculer la multiplication correspondante.', 'Écrivez le nombre de cartes × le nombre sur une carte, puis calculez.', 'ligne', { preferredColumns: 1, preferredCount: 8 }),
   choiceNumberType('multiplication'),
   t('multiplication-trou', 'multiplication', 'En ligne avec des trous', 'Compléter 7 × ? = 56.', 'Complétez le nombre manquant.', 'trou'),
