@@ -18,8 +18,8 @@ function AnswerLine({ value }: { value?: string | number }) {
   return <span className="answer-line-field">{value == null ? '' : <b className="mental-correction">{value}</b>}</span>
 }
 
-export function MentalTable({ items, offset, show, evaluation, totalItems = items.length }: {
-  items: MathItem[]; offset: number; show: boolean; evaluation: boolean; totalItems?: number
+export function MentalTable({ items, offset, show, evaluation }: {
+  items: MathItem[]; offset: number; show: boolean; evaluation: boolean
 }) {
   const first = items[0]?.mentalPractice
   if (first?.kind === 'closest') {
@@ -28,7 +28,7 @@ export function MentalTable({ items, offset, show, evaluation, totalItems = item
       const distractors = choices[0]?.distractors ?? [choices[0]!.distractor]
       const results = [...new Set([...choices.map(({ target }) => target), ...distractors])].sort((a, b) => a - b)
       return <section className="mental-closest-question" key={group}>
-        {totalItems > choices.length && <h4>Question {group + 1}</h4>}
+        <b className="item-number">{group + 1}.</b>
         <div className="mental-color-key">
           {choices.map(({ calculation }, index) => <div className="mental-key-chip" key={index} style={markerStyle(index)}>
             <b>{markers[index]}</b><span>{calculation}</span>

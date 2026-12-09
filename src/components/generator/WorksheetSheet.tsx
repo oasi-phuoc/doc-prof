@@ -1,4 +1,4 @@
-import { fillsPictureActivityPage, SUBTRACTION_MENTAL, isMentalArithmetic, mentalArithmeticSettings, pictureMathTypes } from '@/math/arithmetic-pictures'
+import { fillsPictureActivityPage, SUBTRACTION_MENTAL, isMentalArithmetic, isPicturePyramid, mentalArithmeticSettings } from '@/math/arithmetic-pictures'
 import { MentalTable } from '@/components/item-view/mental-practice'
 import { isMentalTable } from '@/math/mental-practice'
 import { picturePracticeCapacity } from '@/math/picture-exercise-catalog'
@@ -648,8 +648,8 @@ export function WorksheetSheet({
               {!continuedSlice && numberWorkshop?.kind === 'bounds' && <NumberBoundsExample step={numberWorkshop.step} />}
               {!continuedSlice && numberWorkshop?.kind === 'between' && <NumberBetweenExample />}
               {!continuedSlice && numberWorkshop?.kind === 'group' && numberWorkshop.consecutiveNumbers && <NumberCombinationExample />}
-              {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0} show={mode === 'answers'} evaluation={evalMode}
-                totalItems={block.sourceQuestionCount ?? block.items.length} /> : <WorksheetItems
+              {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0}
+                show={mode === 'answers'} evaluation={evalMode} /> : <WorksheetItems
                 data-columns={blockColumns}
                 data-priority-grid={priorityGrid || undefined}
                 data-interval-columns={intervalColumnGap > 0 || undefined}
@@ -746,7 +746,7 @@ export function WorksheetSheet({
                     (marginForm || !parseGramExerciseType(block.exerciseType))
                   const isFormulaireItem = item.layout === 'tcf' && item.tcf?.kind === 'formulaire'
                   const itemOffset = block.itemOffset ?? 0
-                  const pyramid = block.exerciseType === pictureMathTypes.pyramid && item.pictureMath?.kind === 'pyramid'
+                  const pyramid = isPicturePyramid(block.exerciseType) && item.pictureMath?.kind === 'pyramid'
                     ? item.pictureMath : undefined
                   return (
                     <ItemView

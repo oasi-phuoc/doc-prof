@@ -8,6 +8,7 @@ import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
 import { pictureMathTypes } from './arithmetic-pictures'
+import { SPLIT_PRODUCTS } from './measurement-workshop'
 
 type TheoryUnitPlan = {
   id: string
@@ -58,7 +59,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Le trou représente un facteur dans 3 × □ = 12.', 'Pour trouver un facteur manquant, je divise le produit par le facteur connu.'),
     unit('colonnes', ['multiplication-colonne'], ['multiplication-colonne', 'multiplication-colonne-poser'],
       'Reporte les retenues dans la bonne colonne.', 'J’aligne les unités et je multiplie en commençant à droite.'),
-    unit('deux-chiffres', ['multiplication-deux-chiffres'], ['multiplication-2chiffres', 'multiplication-2chiffres-poser'],
+    unit('deux-chiffres', ['multiplication-deux-chiffres'], [SPLIT_PRODUCTS, 'multiplication-2chiffres', 'multiplication-2chiffres-poser'],
       'Dans 14, le chiffre 1 vaut 10. Son produit occupe la ligne des dizaines.', 'Je multiplie par les unités, puis par les dizaines, et j’additionne les résultats.'),
   ],
   division: [

@@ -1,4 +1,5 @@
 import { ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
+import { NumberEntry } from '../NumberEntry'
 import {
   areaChoices, areaInputs, editArea, editPerimeter, editVolume,
   perimeterChoices, perimeterInputs, volumeChoices, volumeInputs,
@@ -76,6 +77,7 @@ export function FigureMeasureEditor({ type, difficulty, items, instruction, fiel
             )}
             {inputs.map(({ key, label, value }) => {
               const field = `${id}:${key}`
+              const isPi = key.endsWith('Pi')
               const error = Boolean(fields[field]?.trim())
               const read = Number.isFinite(value) ? String(value).replace('.', ',') : ''
               const apply = (text: string) => {
@@ -100,14 +102,18 @@ export function FigureMeasureEditor({ type, difficulty, items, instruction, fiel
                 <div key={key}>
                   <label className="libre-field is-line">
                     <span>{label}</span>
-                    <input className="libre-line-input" type="text" inputMode="decimal" value={fields[field] ?? read}
+                    <NumberEntry className="pill-input" inputMode="decimal" min={isPi ? 3 : 0.01} max={isPi ? 4 : undefined} step={0.01}
+                      value={(fields[field] ?? read).replace(',', '.')}
                       aria-invalid={error} aria-describedby={error ? field : undefined} data-applied-value={read}
-                      onChange={event => apply(event.target.value)}
-                      onBlur={event => { if (!event.currentTarget.value.trim()) apply('1') }}
+                      onChange={event => apply(isPi ? String(Math.min(4, event.currentTarget.valueAsNumber)) : event.currentTarget.value)}
+                      onBlur={event => {
+                        if (!event.currentTarget.value) apply(isPi ? '3' : '1')
+                        else if (isPi && event.currentTarget.valueAsNumber < 3) apply('3')
+                      }}
                       onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }} />
                   </label>
                   {error && <span id={field} className="libre-field-error" role="alert">
-                    {key.endsWith('Pi') ? 'Pour π, saisissez une valeur de 3 à 4.'
+                    {isPi ? 'Pour π, saisissez une valeur de 3 à 4.'
                       : 'Saisissez une mesure positive compatible avec les autres cotes de la figure.'}
                   </span>}
                 </div>

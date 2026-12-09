@@ -1,4 +1,4 @@
-import { pictureMathTypes } from './arithmetic-pictures'
+import { CHOCOLATE_BAR_MIN_SIDE, isPicturePyramid } from './arithmetic-pictures'
 import { headingForSlice } from './page-break-heading'
 import { worksheetBlockColumns } from './worksheet-columns'
 import { isWrittenProblem } from './problem-help'
@@ -19,6 +19,8 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
+  if (item.worksheetPractice?.compactTrack) return a5 ? 63 : 82
+  if (item.worksheetPractice?.arithmeticGrid) return 84 + item.worksheetPractice.arithmeticGrid.values.length * 40
   if (item.illustratedArithmetic?.kind === 'chain') {
     const loops = item.illustratedArithmetic.changes.length + 1
     const rows = Math.ceil(loops / calculationChainColumns(loops))
@@ -28,13 +30,15 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.additionObject || item.subtractionObjects) return a5 ? 76 : 103
   if (item.pictureMath?.kind === 'thirty') return a5 ? 108 : 130
   if (item.pictureMath?.kind === 'multiply') {
-    const { form, rows, groups } = item.pictureMath
+    const { form, rows, columns, groups } = item.pictureMath
     if (form === 'grids' || form === 'patio') return 55 + (a5 ? 7.6 : 11.4) * rows
-    if (form === 'chocolate') return 87 + rows * 11.4
+    if (form === 'chocolate') return rows >= CHOCOLATE_BAR_MIN_SIDE && columns >= CHOCOLATE_BAR_MIN_SIDE
+      ? 56 + Math.ceil(groups / 5) * ((rows * 4.5 + 14) * 96 / 25.4) : 87 + rows * 11.4
     if (form === 'pastries' || form === 'chocolates') return a5 ? 120 : 155
+    if (form === 'counters') return 30 + Math.ceil(groups / 4) * (a5 ? 85 : 132)
     return 30 + Math.ceil(groups / 4) * 78
   }
-  if (block.exerciseType === pictureMathTypes.pyramid && item.pictureMath?.kind === 'pyramid') {
+  if (isPicturePyramid(block.exerciseType) && item.pictureMath?.kind === 'pyramid') {
     return item.pictureMath.rows.length * 42.2 + (item.pictureMath.example ? 40 : 15)
   }
   if (item.bagObject) return a5 ? 118 : 112

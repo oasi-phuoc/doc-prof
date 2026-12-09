@@ -2,7 +2,7 @@ import { NumberEntry } from '@/components/generator/NumberEntry'
 import { countingTypes, matchingPairCount } from '@/math/counting'
 import { isSchoolColumn, ADDITION_GRID_MIN, ADDITION_GRID_MAX, additionGridColumns } from '@/math/column-arith'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
-import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, isBlackjackType, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount, SUBTRACTION_PATH_COLUMNS, SUBTRACTION_PATH_ROWS, subtractionPathSize } from '@/math/arithmetic-pictures'
+import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, isBlackjackType, isPicturePyramid, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount, SUBTRACTION_PATH_COLUMNS, SUBTRACTION_PATH_ROWS, subtractionPathSize } from '@/math/arithmetic-pictures'
 import { bubbleCount, bubbleTarget, CALCULATION_CHAIN, chainLoopCount, DEFAULT_TARGET_COUNT, FISHING_ADDITION, fishingDecoyCount, fishingRodCount, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_CHAIN_LOOPS, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_CHAIN_LOOPS, MIN_FISHING_COUNT, PICTURE_ADDITIONS, SUBTRACTION_TARGETS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { keyDoorCounts, MAX_DECOY_DOORS, MAX_KEYS, MIN_KEYS } from '@/math/key-doors'
 import { closestDecoyCount, closestGroupCount, closestQuestionCount, isArithmeticTrail, isClosestResultPractice, MAX_CLOSEST_DECOYS, MAX_CLOSEST_GROUPS, mentalTypes, MIN_CLOSEST_QUESTIONS, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
@@ -300,7 +300,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const sizesSubtractionPath = activeBlock.exerciseType === pictureMathTypes.paths
   const countsKeysAndDoors = activeBlock.exerciseType === pictureMathTypes.keys
   const keyCounts = keyDoorCounts(activeBlock)
-  const sizesPyramid = activeBlock.exerciseType === pictureMathTypes.pyramid
+  const sizesPyramid = isPicturePyramid(activeBlock.exerciseType)
   const beeSize = beeMazeSize(activeBlock.beeColumns, activeBlock.beeRows)
   const pathSize = subtractionPathSize(activeBlock.subtractionPathColumns, activeBlock.subtractionPathRows)
   const hasFixedMathColumns = countsBubbles || countsChainLoops || countsKeysAndDoors || sizesBeeMaze || sizesSubtractionPath || sizesPyramid ||
@@ -436,11 +436,12 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     <option value="coordinates">Coordonnées (2 ; 3)</option>
                   </SelectBox>
                   {(mapPlan.id !== GENEVA_MAP_ID || activeBlock.realMapNotation === 'coordinates') && (
-                  <SelectBox label="Questions du plan" value={String(mapQuestionCount(activeBlock.realMapNotation, activeBlock.realMapQuestionCount))}
-                    onChange={(value) => updatePage({ realMapQuestionCount: Number(value) })}>
-                    {Array.from({ length: mapQuestionLimit(activeBlock.realMapNotation) - 3 }, (_, index) => index + 4)
-                      .map(count => <option key={count} value={count}>{count}</option>)}
-                  </SelectBox>
+                    <label className="select-shell">
+                      <span>Questions du plan</span>
+                      <NumberEntry className="pill-input" min={4} max={mapQuestionLimit(activeBlock.realMapNotation)}
+                        value={mapQuestionCount(activeBlock.realMapNotation, activeBlock.realMapQuestionCount)}
+                        onChange={event => updatePage({ realMapQuestionCount: mapQuestionCount(activeBlock.realMapNotation, event.currentTarget.valueAsNumber) })} />
+                    </label>
                   )}
                 </>
               )}
@@ -485,11 +486,12 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <option value="normal">Normal</option>
                 <option value="falc">FALC</option>
               </SelectBox>}
-              {isClosest && <SelectBox label="Questions" value={String(closestGroupCount(activeBlock.closestGroupCount))}
-                onChange={value => updatePage({ closestGroupCount: Number(value) })}>
-                {Array.from({ length: MAX_CLOSEST_GROUPS }, (_, index) => index + 1)
-                  .map(value => <option key={value} value={value}>{value}</option>)}
-              </SelectBox>}
+              {isClosest && <label className="select-shell">
+                <span>Questions</span>
+                <NumberEntry className="pill-input" min={1} max={MAX_CLOSEST_GROUPS}
+                  value={closestGroupCount(activeBlock.closestGroupCount)}
+                  onChange={event => updatePage({ closestGroupCount: closestGroupCount(event.currentTarget.valueAsNumber) })} />
+              </label>}
               {countsBubbles || countsFishingDecoys || isSquirrel || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
               (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? activeBlock.santeListeningTrack === 'phrases'
                 : santePracticeForType(activeBlock.exerciseType)?.kind === 'ecouter') && Boolean(activeBlock.santeListeningPhrases?.length) ||

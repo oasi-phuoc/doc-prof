@@ -34,7 +34,7 @@ import { buildTpfFamilyTestPages, tcfConsignesPage } from '@/tcf/generate'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import { randomSeed } from '@/math/rng'
 import { worksheetValueError, worksheetValueKind } from '@/math/worksheet-values'
-import { pictureMathTypes } from '@/math/arithmetic-pictures'
+import { isPicturePyramid } from '@/math/arithmetic-pictures'
 import {
   buildTpmTestPages,
   isTpmDomain,
@@ -269,7 +269,7 @@ export function usePageNavigation({
       : nextChoice
     const fields = applyType(nextType, activeBlock)
     const isSoutienNext = nextType.topic.startsWith('soutien-')
-    const count = isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', pictureMathTypes.pyramid].includes(nextType.id)
+    const count = isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer'].includes(nextType.id) || isPicturePyramid(nextType.id)
       ? (fields.count ?? nextType.preferredCount ?? 6)
       : Math.min(fields.count ?? 4, 4)
     return {

@@ -16,8 +16,9 @@
 .mental-truth-table .mental-true-choice { width: 12mm; text-align: center; }
 .mental-true-choice strong { color: var(--purple); font-size: 1.2em; line-height: .9; }
 .mental-closest { display: grid; gap: max(3mm, var(--question-gap, 3mm)); width: 100%; }
-.mental-closest-question { display: grid; gap: 3mm; border: 1px solid var(--purple); border-radius: 2mm; padding: 3mm; break-inside: avoid; }
-.mental-closest-question h4 { margin: 0; color: var(--purple); font-size: .93em; }
+.mental-closest-question { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2mm; border: 1px solid var(--purple); border-radius: 2mm; padding: 2mm; break-inside: avoid; }
+.mental-closest-question > .item-number { align-self: center; }
+.mental-closest-question > .mental-choice-row { grid-column: 2; }
 .mental-color-key, .mental-choice-row { display: grid; gap: 2mm; }
 .mental-color-key { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .mental-choice-row { grid-template-columns: repeat(auto-fit, minmax(16mm, 1fr)); }

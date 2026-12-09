@@ -6206,7 +6206,7 @@ textarea.pill-input,
 .libre-item-num.is-accent{color:var(--purple);font-size:calc(14px * var(--app-font-scale, 1))}
 .libre-options{display:flex;flex-direction:column;gap:6px}
 .libre-options>b{font-size:calc(12px * var(--app-font-scale, 1));color:var(--ink)}
-/* TPM libre : n° à gauche, champs à droite ; traits (pas pastilles). */
+/* TPM libre : n° à gauche, champs à droite. */
 .libre-item-list.is-tpm{gap:10px}
 .libre-item-card.is-tpm-row{
   display:grid!important;grid-template-columns:2.2em minmax(0,1fr);gap:8px 10px;
@@ -6318,6 +6318,13 @@ textarea.pill-input,
 .libre-field-error{
   margin:2px 0 0;font-size:calc(12px * var(--app-font-scale, 1));font-weight:600;line-height:1.3;color:#b42318
 }
+.libre-number-input.is-num{width:min(100%,8em);min-width:0;padding-inline:10px}
+:is(.libre-inline-triple.is-op,.libre-inline-triple.is-compare,.libre-inline-triple.is-eq-line)>.libre-number-input.is-num{
+  width:auto;flex:1 1 5em;min-width:4em
+}
+.libre-seq-chip .libre-number-input.is-num{width:100%}
+.libre-seq-chip.is-blank .libre-number-input{background:#e6e4ea}
+.libre-number-chip>.libre-number-input.is-num{width:5em}
 /* Ex. 11 : numérateur + dénominateur sur une ligne. */
 .libre-inline-triple.is-frac{
   flex-wrap:nowrap;align-items:end;gap:10px

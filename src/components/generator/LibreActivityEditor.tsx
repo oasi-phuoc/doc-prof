@@ -1,5 +1,6 @@
 import { mathInstructionLines } from '@/math/instructions'
 import { FISHING_ADDITION, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
+import { COUNT_COLLECTIONS } from '@/math/counting-collections'
 import { useState } from 'react'
 import type { ExerciseBlock, MathItem, WorksheetPage } from '@/math/types'
 import type { GameTemplate } from '@/jeux/templates'
@@ -268,6 +269,7 @@ export function LibreActivityEditor({
     },
   } : undefined
   const renderedBlock = activeSheet?.blocks.find((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex)
+  const countCollections = activeBlock.exerciseType === COUNT_COLLECTIONS
   const santeMatch = renderedBlock?.items.find(({ santePractice }) =>
     santePractice?.kind === 'match' && santePractice.left.some(({ id }) => id),
   )?.santePractice
@@ -278,8 +280,11 @@ export function LibreActivityEditor({
   const vocabContent = grammarWordVocab && (schoolVocabulary ? halfEditor?.content ?? grammarWordVocab : grammarWordVocab)
   const editedActivityId = halfEditor?.id ?? arithmeticId
   const resizedIllustration = [FISHING_ADDITION, SUM_BUBBLES].includes(activeBlock.exerciseType) ? renderedBlock?.items : undefined
+  const legacyQuantities = liveArithmetic && Boolean(activeBlock.countingCollectionQuantities)
+  const renderedQuantities = legacyQuantities ? arithmeticContent?.items : undefined
   const arithmeticItems = liveArithmetic ? identifyItems(halfEditor?.content?.items ?? resizedIllustration ??
-    activeBlock.libreItems ?? arithmeticContent?.items ?? activeItems, editedActivityId) : activeItems
+    renderedQuantities ?? activeBlock.libreItems ?? arithmeticContent?.items ?? activeItems, editedActivityId)
+    : countCollections ? genericContent?.items ?? activeItems : activeItems
   const logicContent = logic && (halfEditor?.content ?? logic)
   const questions = textExercise ? halfEditor?.content ?? textExercise :
     logistiqueQuestionType ? halfEditor?.content ?? { items: genericItems,
@@ -334,19 +339,29 @@ export function LibreActivityEditor({
     ?.items[0]?.grammarScenarioStage ?? 0
   const stage = scenario?.stages[stageIndex]
   function editActivityItems(items: MathItem[], instruction: string, keepCount = false, newCount?: number) {
+    const twin = halfEditor?.twin
+    const previousQuantities = legacyQuantities && twin?.content ? {
+      id: twin.id, instruction: twin.content.instruction, items: identifyItems(twin.content.items, twin.id),
+    } : undefined
+    const quantityPatch = legacyQuantities ? { countingCollectionQuantities: undefined } : {}
     if (rightHalf) {
-      updatePage({ a5RightLibre: { id: editedActivityId, items, instruction, count: newCount ?? activeBlock.a5RightLibre?.count } })
+      updatePage({ ...quantityPatch,
+        ...(previousQuantities && { libreId: previousQuantities.id, libreItems: previousQuantities.items, libreInstruction: previousQuantities.instruction }),
+        a5RightLibre: { id: editedActivityId, items, instruction, count: newCount ?? activeBlock.a5RightLibre?.count },
+      })
       return
     }
     const breaks = logistiqueEditor && activeBlock.tcfPageBreakAfter && questions
       ? new Set(identifyItems(questions.items, editedActivityId).flatMap(({ libreId }, index) =>
         activeBlock.tcfPageBreakAfter?.[index] ? [libreId] : []))
       : undefined
-    const count = logistiqueEditor ? Math.max(1, items.length) : items.length
-    const twin = composeLogistique && !activeBlock.a5RightLibre ? halfEditor?.twin : undefined
+    const count = logistiqueEditor ? Math.max(1, items.length)
+      : items.filter(({ pictureMath }) => pictureMath?.kind !== 'pyramid' || !pictureMath.example).length
     const patch: Partial<ExerciseBlock> = {
       libreId: editedActivityId, libreItems: items, libreInstruction: instruction,
-      ...(twin?.content ? { a5RightLibre: {
+      ...quantityPatch,
+      ...(previousQuantities ? { a5RightLibre: { ...previousQuantities, count: activeBlock.a5RightLibre?.count } }
+        : composeLogistique && !activeBlock.a5RightLibre && twin?.content ? { a5RightLibre: {
         id: twin.id, instruction: twin.content.instruction, count: activeBlock.count,
         items: identifyItems(twin.content.items.map((item) => ({ ...item, libreId: undefined })), twin.id),
       } } : {}),
@@ -605,6 +620,10 @@ export function LibreActivityEditor({
           givens={renderedBlock?.givens}
           maxQuestions={maxQuestions}
           transient={liveArithmetic ? { fields: transientFields, write: onTransientField } : undefined}
+          onChangeQuantity={countCollections ? (key, value) => updatePage({
+            libreItems: undefined,
+            countingCollectionQuantities: { ...activeBlock.countingCollectionQuantities, [key]: value },
+          }) : undefined}
           onRegenerate={liveArithmetic ? (id) => onRegenerateBlock?.(safeBlockIndex, halfEditor?.value, id) : undefined}
           onChangeInstruction={(libreInstruction) => {
             if (liveArithmetic) editActivityItems(arithmeticItems, libreInstruction)

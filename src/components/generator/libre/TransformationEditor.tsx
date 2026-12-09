@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { NumberEntry } from '../NumberEntry'
 import { ReperageAxesFields } from '@/components/generator/FormesPalette'
 import type { CoordTool } from '@/components/generator/useCoordEditing'
 import { resolveAxesGrid } from '@/math/coord-reperage'
@@ -54,20 +55,19 @@ export function TransformationEditor({ config, item, tool, onTool, update, id, f
             const invalid = fields[key] !== undefined
             const errorId = `${fieldsId}-${index}-${component}`
             const label = component === 'x' ? 'Abscisse' : 'Ordonnée'
+            const limit = Math.floor((component === 'x' ? grid.rangeX : grid.rangeY) * grid.unitSquares) / grid.unitSquares
             return (
               <label key={component}>
                 {label}
-                <input className="pill-input" type="text" aria-label={label}
-                  value={fields[key] ?? String(mark[component])} data-applied-value={mark[component]}
+                <NumberEntry className="pill-input" aria-label={label} step={1 / grid.unitSquares} min={-limit} max={limit}
+                  value={(fields[key] ?? String(mark[component])).replace(',', '.')} data-applied-value={mark[component]}
                   aria-invalid={invalid} aria-describedby={invalid ? errorId : undefined}
                   onChange={(event) => {
-                    const value = event.target.value
-                    const coordinate = Number(value.trim().replace(',', '.'))
+                    const coordinate = Math.max(-limit, Math.min(limit, event.currentTarget.valueAsNumber))
                     const next = marks.map((point, row) => index === row ? { ...point, [component]: coordinate } : point)
-                    const valid = /^[-+]?\d+(?:[.,]\d+)?$/.test(value.trim()) &&
-                      Number.isInteger(coordinate * grid.unitSquares) &&
+                    const valid = Number.isInteger(coordinate * grid.unitSquares) &&
                       (coordinate === mark[component] || edit(next))
-                    writeField(key, valid ? null : value)
+                    writeField(key, valid ? null : String(coordinate))
                   }} />
                 {invalid && <span id={errorId} className="libre-field-error" role="alert">Placez le point et son image sur le repère en gardant une figure valide.</span>}
               </label>

@@ -1,12 +1,13 @@
 import { fmt } from './column-arith'
 import { control, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
-import { integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, productPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
+import { crossedNumberGrid, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, productPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
 
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
 export function withWorksheetPractice(item: MathItem, worksheetPractice: WorksheetPractice): MathItem {
   return { ...item, worksheetPractice, answer: worksheetPractice.rows?.map(row => row.answer).join(' · ') ||
+    worksheetPractice.arithmeticGrid?.values.map(line => line.join(' × ')).join(' et ') ||
     worksheetPractice.pyramid?.values.flat().join(' · ') || worksheetPractice.priority?.values.map(value =>
       fmt(worksheetPractice.priority!.decimals ? value / 100 : value)).join(' · ') ||
     (worksheetPractice.track ? worksheetPractice.track.points.map(point => `${point.label} = ${point.at}`).join(' · ') : item.answer) }
@@ -18,15 +19,20 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   const model = numericQuestionModel(item)
   const update = (changes: Partial<WorksheetPractice>) => withWorksheetPractice(item, { ...practice, ...changes })
   if (practice.arithmeticGrid) {
-    const old = practice.arithmeticGrid
-    const cols = old.columnTotals.length
-    return model(old.values.flatMap((row, y) => row.map((value, x) => control(`Ligne ${y + 1} · colonne ${x + 1}`, value, 1, 999))), numbers => {
-      const values = old.values.map((_, i) => numbers.slice(i * cols, (i + 1) * cols))
-      const columnTotals = old.columnTotals.map((_, i) => product(values.map(row => row[i]!)))
-      const rows = [{ question: `Utilise une fois chacun de ces nombres.   ${numbers.toSorted((a, b) => a - b).join(' · ')}`,
-        answer: values.map(line => line.join(' × ')).join(' et ') }]
-      return update({ rows, arithmeticGrid: { values, rowTotals: values.map(product), columnTotals } })
-    })
+    const { values: previous, columnTotals } = practice.arithmeticGrid
+    const columns = columnTotals.length
+    const cells = previous.flatMap((row, y) => row.map((value, x) => control(`Ligne ${y + 1} · colonne ${x + 1}`, value, 1, 999)))
+    return model([control('Nombre de lignes', previous.length, 1, 4), control('Nombre de colonnes', columns, 1, 4), ...cells],
+      ([height, width, ...numbers]) => {
+        const used = new Set(numbers)
+        let next = 2
+        const values = Array.from({ length: height! }, (_, y) => Array.from({ length: width! }, (_, x) => {
+          if (y < previous.length && x < columns) return numbers[y * columns + x]!
+          while (used.has(next)) next++
+          return next++
+        }))
+        return update({ rows: undefined, arithmeticGrid: crossedNumberGrid(values) })
+      })
   }
   if (practice.pyramid) {
     const pyramid = practice.pyramid
@@ -96,7 +102,7 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
           points.some(({ at }) => at < start! || at > end! || !factors && (at - start!) % step !== 0)) {
         return 'Choisissez des bornes compatibles avec le pas et des positions distinctes sur la droite.'
       }
-      const nextTrack = { ...track, start: start!, end: end!, points, labels: integerTrackLabels(start!, end!) }
+      const nextTrack = { ...track, start: start!, end: end!, points, labels: integerTrackLabels(start!, end!, step) }
       return update({ track: nextTrack, trackProducts: factors,
         rows: factors ? productPlacementRows(factors, points) : largeNumberPlacementRows(points) })
     })

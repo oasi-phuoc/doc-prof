@@ -4,10 +4,7 @@ import { updateInlineCalculation, type InlineCalculation } from '@/components/ge
 import { updateColumnCalculation } from '@/components/generator/libre/column-calculation'
 /**
  * Éditeur libre TPM / TCM CFR / TCM CSC :
- * numérotation à gauche (couleur), champs à droite, traits (pas pastilles),
- * sélecteurs selon le type, sans libellé « Énoncé ».
- * Corrigés en lecture seule (recalcul à la validation) ; nombres saisissables
- * avec brouillon local (retour arrière OK ; vide → valeur précédente).
+ * Numérotation à gauche, champs à droite et corrigés en lecture seule.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { TcmCscFields } from './TcmCscFields'
@@ -226,7 +223,9 @@ function NumInput({
   ariaLabel,
   compact,
   wide,
-  requireNumber = true,
+  min,
+  max,
+  step = 1,
   applyWhileTyping = false,
   transient,
   validate,
@@ -237,8 +236,9 @@ function NumInput({
   ariaLabel: string
   compact?: boolean
   wide?: boolean
-  /** Si true, refuse les textes non numériques (restaure). */
-  requireNumber?: boolean
+  min?: number
+  max?: number
+  step?: number
   applyWhileTyping?: boolean
   transient?: { value?: string; write: (value: string | null) => void }
   validate?: (value: number) => string | undefined
@@ -246,60 +246,59 @@ function NumInput({
   listId?: string
 }) {
   const [draft, setDraft] = useState(value)
-  const prevRef = useRef(value)
   const inputRef = useRef<HTMLInputElement>(null)
   const displayed = transient?.value ?? draft
-  const invalidity = (text: string) => {
-    const number = parseFrNumber(text)
-    return number === null ? 'Saisissez un nombre.' : validate?.(number)
-  }
-  const error = applyWhileTyping && displayed.trim() && displayed !== value ? invalidity(displayed) : undefined
+  const number = parseFrNumber(displayed)
+  const error = applyWhileTyping && number !== null && number >= (min ?? -Infinity) && displayed !== value
+    ? validate?.(number) : undefined
 
   useEffect(() => {
     if (!applyWhileTyping || document.activeElement !== inputRef.current) setDraft(value)
-    prevRef.current = value
   }, [applyWhileTyping, value])
 
-  const finish = () => {
-    if (!displayed.trim() && requireNumber) {
-      const error = invalidity('1')
-      setDraft('1')
-      transient?.write(error ? '1' : null)
-      if (!error) onCommit('1')
+  const update = (raw: string, commit: boolean, finish = false) => {
+    const entered = parseFrNumber(raw) ?? 1
+    if (!finish && min !== undefined && entered < min) {
+      setDraft(raw.replace('.', ','))
+      transient?.write(null)
       return
     }
-    if (applyWhileTyping) return
-    const trimmed = draft.trim()
-    if (!trimmed || (requireNumber && parseFrNumber(trimmed) == null)) {
-      setDraft(prevRef.current)
-      return
-    }
-    onCommit(trimmed)
+    const bounded = Math.min(max ?? Infinity, Math.max(min ?? -Infinity, entered))
+    const next = step > 1 && min !== undefined
+      ? Math.min(max ?? Infinity, min + Math.round((bounded - min) / step) * step) : bounded
+    const text = next === entered && raw ? raw.replace('.', ',') : fmt(next)
+    setDraft(text)
+    if (!commit) return
+    const error = validate?.(next)
+    transient?.write(error ? text : null)
+    if (!error && text !== value) onCommit(text)
   }
 
   const input = (
-    <input
+    <NumberEntry
       ref={inputRef}
-      className={`libre-line-input${wide ? ' is-wide' : ''}${compact ? ' is-num' : ''}`}
-      type="text"
+      className={`pill-input libre-number-input${wide ? ' is-wide' : ''}${compact ? ' is-num' : ''}`}
       inputMode="decimal"
+      lang="fr-CH"
       list={listId}
-      value={displayed}
+      min={min}
+      max={max}
+      step={step}
+      value={displayed.replace(/[\s'’]/g, '').replace(/^\+/, '').replace(/^−/, '-').replace(',', '.')}
       aria-label={ariaLabel}
       aria-invalid={error ? true : undefined}
       data-applied-value={applyWhileTyping ? value : undefined}
-      onChange={(event) => {
-        const text = event.target.value
-        setDraft(text)
-        if (applyWhileTyping) {
-          const valid = !invalidity(text)
-          transient?.write(valid ? null : text)
-          if (valid) onCommit(text)
+      onChange={event => update(event.currentTarget.value, applyWhileTyping)}
+      onBlur={({ currentTarget }) => {
+        if (currentTarget.validity.badInput) setDraft(value)
+        else if (!applyWhileTyping || currentTarget.value === '' || currentTarget.valueAsNumber < (min ?? -Infinity)) {
+          update(currentTarget.value, true, true)
         }
       }}
-      onBlur={finish}
       onKeyDown={(event) => {
-        if (event.key === 'Enter') event.currentTarget.blur()
+        if (event.key !== 'Enter') return
+        event.preventDefault()
+        event.currentTarget.blur()
       }}
     />
   )
@@ -627,6 +626,7 @@ export function TpmLibreEditor({
   liveArithmetic = false,
   fixedTest = false,
   assessmentPoints,
+  onChangeQuantity,
   onRegenerate,
   maxQuestions,
   transient,
@@ -640,6 +640,7 @@ export function TpmLibreEditor({
   liveArithmetic?: boolean
   fixedTest?: boolean
   assessmentPoints?: number
+  onChangeQuantity?: (key: string, value: number) => void
   onRegenerate?: (target?: string | readonly string[]) => void
   maxQuestions?: number
   transient?: TransientArithmeticInputs
@@ -723,7 +724,7 @@ export function TpmLibreEditor({
   const questionPoints = (item: MathItem, index: number) => canSetPoints && isScoredItem(item) && (
     <label className="libre-field">
       <span>Points de la question {index + 1}</span>
-      <NumberEntry className="libre-line-input" min={0} max={100} step={0.5}
+      <NumberEntry className="pill-input" min={0} max={100} step={0.5}
         value={item.points ?? assessmentPoints} onChange={event => {
           const points = normalizeQuestionPoints(event.currentTarget.valueAsNumber)
           if (points !== undefined) patch(index, { ...item, points })
@@ -739,7 +740,7 @@ export function TpmLibreEditor({
       <div className="activity-question-batch">
         {scored.length > 0 && <label className="libre-field is-line">
           <span>Points par question notée de la sélection</span>
-          <NumberEntry className="libre-line-input" min={0} max={100} step={0.5}
+          <NumberEntry className="pill-input" min={0} max={100} step={0.5}
             value={mixedPoints ? '' : pointsValue} placeholder={mixedPoints ? 'Plusieurs valeurs' : undefined}
             onChange={(event) => {
               const points = normalizeQuestionPoints(event.currentTarget.valueAsNumber)
@@ -812,7 +813,7 @@ export function TpmLibreEditor({
           <div className="libre-inline-triple">
             {givens.map(({ letter, value }, position) => (
               <Field label={letter} key={letter}>
-                <NumInput compact value={fmt(value)} ariaLabel={'Valeur de ' + letter} applyWhileTyping
+                <NumInput compact value={fmt(value)} ariaLabel={'Valeur de ' + letter} min={-999} max={999} applyWhileTyping
                   validate={(value) => !Number.isInteger(value) || Math.abs(value) > 999
                     ? 'Choisissez un entier entre −999 et 999.' : undefined}
                   onCommit={(raw) => {
@@ -887,7 +888,19 @@ export function TpmLibreEditor({
               </button>}
             </div>
             <div className="libre-item-body">
-              {renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest, givens)}
+              {item.countingCase && onChangeQuantity ? <>
+                {item.countingCase.quantityFields?.map(({ key, label, value, min, max, step, choices }) => (
+                  <Field key={key} label={label}>
+                    {choices ? <LineSelect value={String(value)} ariaLabel={label}
+                      options={choices.map(choice => ({ value: String(choice), label: String(choice) }))}
+                      onChange={selected => onChangeQuantity(key, Number(selected))} /> : (
+                      <NumInput value={String(value)} ariaLabel={label} min={min} max={max} step={step}
+                        onCommit={next => onChangeQuantity(key, Number(next))} />
+                    )}
+                  </Field>
+                ))}
+                <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={`Corrigé ${index + 1}`} /></Field>
+              </> : renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest, givens)}
               {questionPoints(item, index)}
             </div>
           </li>
@@ -950,7 +963,7 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
 }) {
   return <div className="libre-inline-triple">
     {positions.map(position => {
-      const { label, value, options } = model.controls[position]!
+      const { label, value, min, max, integer, options } = model.controls[position]!
       return <Field key={position} label={label}>
         {options ? <LineSelect value={String(value)} ariaLabel={label}
           options={options.map((label, index) => ({ label, value: String(index) }))}
@@ -959,6 +972,7 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
             if (typeof next !== 'string') onChange(next)
           }} /> : (
           <NumInput compact value={fmt(value)} ariaLabel={label} applyWhileTyping
+            min={min} max={max} step={integer === false ? 0.01 : 1}
             transient={transientInput(transient, item, 'tracé-' + position)}
             validate={number => {
               const next = model.change(position, number)
@@ -994,9 +1008,10 @@ function renderFields(
     return (
       <>
         <div className="libre-inline-triple">
-          {numeric.fields.map(({ label, value }, position) => (
+          {numeric.fields.map(({ label, value, min, max, integer }, position) => (
             <Field key={label} label={label}>
               <NumInput compact value={fmt(value)} ariaLabel={label} applyWhileTyping
+                min={min} max={max} step={integer ? 1 : 0.01}
                 transient={transientInput(transient, item, 'valeur-' + position)}
                 validate={(number) => {
                   const next = numeric.change(position, number)
@@ -1024,7 +1039,7 @@ function renderFields(
     const mosaic = practice.mosaic
     return <>
       {construction && <MathValueFields model={construction} item={item} transient={transient} onChange={next => patch(index, next)} />}
-      {practice.rows?.map(({ question, answer }, i) => <details className="phrase-settings" key={i} open={!construction || undefined}>
+      {!practice.arithmeticGrid && practice.rows?.map(({ question, answer }, i) => <details className="phrase-settings" key={i} open={!construction || undefined}>
         <summary>Énoncé et corrigé {i + 1}</summary>
         <Field label="Énoncé"><LineInput value={question} wide ariaLabel={`Énoncé ${i + 1}`}
           onChange={value => editRow(i, { question: value })} /></Field>
@@ -1074,6 +1089,7 @@ function renderFields(
           <Field label={`Choix ${i + 1}`}><LineInput wide value={option} ariaLabel={`Choix ${i + 1}`}
             onChange={value => patch(index, { ...item, options: options.with(i, value), answer: correct === i ? value : item.answer })} /></Field>
           <Field label="Objets illustrés"><NumInput value={String(study.quantities[i] ?? 0)} ariaLabel={`Quantité du choix ${i + 1}`}
+            min={0} max={100}
             validate={value => Number.isInteger(value) && value >= 0 && value <= 100 ? undefined : 'Saisissez un entier de 0 à 100.'}
             onCommit={raw => {
               const value = parseFrNumber(raw)
@@ -2297,6 +2313,7 @@ function renderFields(
           compact
           value={item.left ?? ''}
           ariaLabel={`Gauche ${index + 1}`}
+          min={exerciseType === 'relatifs-comparer' ? undefined : 0} max={isCscCompare ? 100 : undefined}
           applyWhileTyping={liveArithmetic}
           transient={transientInput(transient, item, 'gauche')}
           validate={validate}
@@ -2311,6 +2328,7 @@ function renderFields(
           compact
           value={item.right ?? ''}
           ariaLabel={`Droite ${index + 1}`}
+          min={exerciseType === 'relatifs-comparer' ? undefined : 0} max={isCscCompare ? 100 : undefined}
           applyWhileTyping={liveArithmetic}
           transient={transientInput(transient, item, 'droite')}
           validate={validate}
@@ -2327,6 +2345,7 @@ function renderFields(
         <>
           <Field label="Nombre">
             <NumInput value={item.prompt ?? ''} ariaLabel={`Nombre ${index + 1}`}
+              min={11} max={9999}
               transient={transientInput(transient, item, 'nombre')} applyWhileTyping
               validate={(number) => !Number.isInteger(number) || number < 11 || number > 9999
                 ? 'Choisissez un entier entre 11 et 9 999.' : undefined}
@@ -2797,6 +2816,7 @@ function renderFields(
             <div key={position} className="libre-inline-triple">
               <Field label={`Segment ${String.fromCharCode(65 + position)}`}>
                 <NumInput value={seg.display} ariaLabel={`Longueur ${position + 1}`} applyWhileTyping
+                  min={seg.unit === 'cm' ? 1 : 10} max={seg.unit === 'cm' ? 16 : 160} step={seg.unit === 'cm' ? 0.1 : 1}
                   transient={transientInput(transient, item, `longueur-${position}`)}
                   validate={(value) => {
                     const mm = Math.round(seg.unit === 'cm' ? value * 10 : value)

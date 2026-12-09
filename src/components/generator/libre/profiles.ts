@@ -33,6 +33,7 @@ import { hasEditableTextExercise } from '@/math/libre-text-exercises'
 import { isSchoolAlgebraExercise } from '@/math/libre-algebra'
 import { isSpatialLibreExercise } from '@/math/libre-spatial-exercises'
 import { isGuidedColumnType } from '@/math/guided-practice'
+import { COUNT_COLLECTIONS } from '@/math/counting-collections'
 import type { Domain } from '@/math/types'
 import type { SheetFormat } from '../sheet-format'
 
@@ -69,6 +70,7 @@ export function isTestColumnType(exerciseType: string): boolean {
 }
 
 function structuredMathProfile(domain: Domain, type: string) {
+  if (domain === 'algèbre' && type === COUNT_COLLECTIONS) return 'quantites-collection'
   if ((domain === 'algèbre' || domain === 'tpm') && isGuidedColumnType(type) || isTestColumnType(type)) return 'calcul-en-colonnes'
   if (domain === 'tpm' && (type === 'tpm-operations' || type === 'tpm-quatre-ops')) return 'calcul-en-ligne'
   if (domain === 'tpm' && type === 'tpm-conversions-mixte') return 'conversion'
@@ -238,7 +240,7 @@ export function opensWithoutOverlay(profile: LiveEditorProfile): boolean {
     profile === 'question-simple' || profile === 'grammaire-graduee' || profile === 'questions-de-reperage' || profile === 'mots-dans-l-ordre' ||
     isIndependentListProfile(profile) || profile === 'association-audio' || profile === 'symetrie' ||
     profile === 'points-de-reperage' || profile === 'tableau-gattegno' || profile === 'activite-manuelle' ||
-    profile === 'parcours-grammaire' || profile === 'informations-tcf' || profile === 'association-sante'
+    profile === 'parcours-grammaire' || profile === 'informations-tcf' || profile === 'association-sante' || profile === 'quantites-collection'
 }
 
 export function isWordListProfile(profile: LiveEditorProfile): boolean {

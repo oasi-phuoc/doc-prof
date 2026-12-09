@@ -10,10 +10,13 @@
 .practice-fill-second { fill: #f1c3ad; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .practice-empty { fill: #fff; }
 .practice-track { display: block; width: 100%; max-width: 35rem; margin: .15em auto; }
+.practice-number-track { max-width: none; margin-inline: 0; }
+.practice-track-entries { display: flex; flex-wrap: wrap; gap: 3px 8px; line-height: 1.2; }
+.practice-track-entries > span { border: 1px solid #8996a5; padding: 2px 6px; white-space: nowrap; }
 :is([data-exercise-type="nombres-placer-entiers"], [data-exercise-type="multiplication-placer-produits"]) .worksheet-practice { gap: 0; }
 :is([data-exercise-type="nombres-placer-entiers"], [data-exercise-type="multiplication-placer-produits"]) .practice-answer { display: none; }
-:is([data-exercise-type="nombres-placer-entiers"], [data-exercise-type="multiplication-placer-produits"]) .practice-track { max-width: 27rem; margin-block: 0; }
-.a5-half :is([data-exercise-type="nombres-placer-entiers"], [data-exercise-type="multiplication-placer-produits"]) .exercise-grid > .exercise-item { padding-block: 0; }
+:is([data-exercise-type="nombres-placer-entiers"], [data-exercise-type="multiplication-placer-produits"]) .practice-track { margin-block: 0; }
+:is([data-exercise-type="nombres-placer-entiers"], [data-exercise-type="multiplication-placer-produits"]) .exercise-grid > .exercise-item { padding-block: 0; }
 .practice-track path { stroke: #293748; fill: none; }
 .practice-track .practice-other-tick { stroke: #64879e; }
 .practice-track text { font: 14px system-ui, sans-serif; fill: #16283a; }
@@ -21,23 +24,33 @@
 .practice-solution-mark text { fill: var(--math-answer-color, #135b44); stroke: none; font-weight: 700; }
 .practice-crossed { border-spacing: .3rem .18rem; margin: .4em auto; text-align: center; }
 .practice-crossed .practice-crossed-cell { width: 2.4em; height: 2em; border: 1px solid #394959; }
+.practice-crossed-values { display: flex; flex-wrap: wrap; gap: .3em; }
+.practice-crossed-values > span {
+  min-width: 1.8em; padding: .1em .4em; text-align: center; border: 1px solid var(--purple); border-radius: .25em;
+  background: var(--lavender, #efe7ff); print-color-adjust: exact;
+}
 .practice-pyramid { display: block; width: min(100%, 220px); margin: .5em auto; }
 .practice-pyramid polygon { fill: #fff; stroke: #394959; stroke-width: 1; }
 .practice-pyramid text { font: 14px system-ui, sans-serif; }
 .practice-mosaic { margin: .4em auto; text-align: center; border-collapse: collapse; }
 .practice-mosaic td { border: 1px solid #394959; min-width: 2em; height: 1.85em; padding: .1em; }
-.practice-mosaic-activity { width: 100%; print-color-adjust: exact; }
+.practice-mosaic-activity { width: 100%; container-type: inline-size; print-color-adjust: exact; }
 .practice-mosaic-legend {
   display: flex; flex-wrap: wrap; justify-content: center; gap: .25em 1em; margin: 0 0 .5em; padding: 0;
   list-style: none; font-size: .88em;
 }
 .practice-mosaic-legend li { display: flex; align-items: center; gap: .35em; }
 .practice-mosaic-swatch { width: .85em; height: .85em; border: 1px solid #546479; border-radius: .15em; }
-.practice-mosaic.is-three-color { width: min(100%, 126mm); table-layout: fixed; font-size: .77em; }
+.practice-mosaic.is-three-color { width: 100%; table-layout: fixed; font-size: min(.77em, 1.85cqi); }
 .practice-mosaic.is-three-color td { height: 7.7mm; min-width: 0; padding: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
-:is(.a5-half, .a5-preview-half) .practice-mosaic.is-three-color { font-size: .7em; }
+:is(.a5-half, .a5-preview-half) .practice-mosaic.is-three-color { font-size: min(.7em, 1.85cqi); }
 :is(.a5-half, .a5-preview-half) .practice-mosaic.is-three-color td { height: 5mm; }
 .measurement-drawing { display: block; width: 100%; max-width: 30rem; margin: .4em auto; }
+.measurement-drawing.is-split-products { max-width: 100%; margin-inline: 0; print-color-adjust: exact; }
+.measurement-drawing.is-split-products :is(polyline, polygon) { vector-effect: non-scaling-stroke; stroke-width: 1px; }
+.practice-question-number { color: var(--purple); }
+.practice-split-product-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+.practice-split-product-table :is(th, td) { height: 1.8em; padding: .1em .4em; border: 1px solid #8996a5; print-color-adjust: exact; }
 .measurement-drawing.is-physical { width: auto; max-width: none; flex: none; }
 .measurement-drawing line, .measurement-drawing polygon, .measurement-drawing polyline { stroke: #30455a; stroke-width: .34; }
 .measurement-drawing text { font: 3.25px system-ui, sans-serif; fill: #16283a; }

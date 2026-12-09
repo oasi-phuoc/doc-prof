@@ -10,6 +10,7 @@ import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { comparisonTypes } from './comparison'
 import { measurementTypes } from './measurement-pictures'
 import { REPEATED_ADDITION } from './number-representations'
+import { isIntegerTrackPractice } from './worksheet-practice'
 
 const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
   'vocab-table', 'letter-grid', 'syllable-table', 'vocab-match', 'syllable-complete',
@@ -18,6 +19,7 @@ const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
 ])
 
 export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
+  if (isIntegerTrackPractice(exerciseType)) return 1
   if (exerciseType === NUMBER_RIDDLES || exerciseType === BASE_TEN_EXCHANGES || exerciseType === 'nombres-groupements' || exerciseType === NUMBER_TAGS) return 1
   if (exerciseType === READ_PROBLEM) return 2
   if (isComparisonWorkshop(exerciseType) && items.some(({ numberWorkshop }) => numberWorkshop?.kind === 'group' && numberWorkshop.circle)) {

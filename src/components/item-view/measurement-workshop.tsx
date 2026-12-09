@@ -21,12 +21,13 @@ function Mark({ mark }: { mark: DrawingMark }) {
 }
 
 export function MeasurementWorkshopView({ activity, show }: { activity: MeasurementWorkshop; show: boolean }) {
-  const { width, height, grid } = activity
+  const { width, height, grid, splitProducts } = activity
   const axis = (origin: number, limit: number, step: number) =>
     Array.from({ length: Math.floor((limit - origin) / step) + 1 }, (_, i) => origin + i * step)
   return <div className="worksheet-practice">
-    <svg className={`measurement-drawing${activity.physical ? ' is-physical' : ''}${grid ? ' has-grid' : ''}`}
-      style={activity.physical ? { width: width + 'mm', height: height + 'mm' } : undefined}
+    <svg className={`measurement-drawing${activity.physical ? ' is-physical' : ''}${grid ? ' has-grid' : ''}${splitProducts ? ' is-split-products' : ''}`}
+      style={activity.physical ? { width: width + 'mm', height: height + 'mm' }
+        : splitProducts ? { width: `min(100%, ${width * 8}px)` } : undefined}
       viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Figure de l’exercice">
       {grid && <g className="measurement-grid">
         {axis(grid.x, width, grid.step).map(x => <line key={'x' + x} x1={x} y1="0" x2={x} y2={height} />)}
@@ -34,9 +35,14 @@ export function MeasurementWorkshopView({ activity, show }: { activity: Measurem
       </g>}
       {activity.marks.map((mark, i) => (show || !mark.solution) && <Mark key={i} mark={mark} />)}
     </svg>
-    {activity.questions.map(({ prompt, solution }) => <div className="practice-row" key={prompt}>
-      <p>{prompt}</p>
-      <span className="practice-answer">{show && <b className="practice-correct">{solution}</b>}</span>
+    {activity.questions.map(({ prompt, solution }, index) => <div className="practice-row" key={prompt}>
+      <p>{splitProducts && <b className="practice-question-number">{index + 1}. </b>}{prompt}</p>
+      {splitProducts && index === 0 ? <table className="practice-split-product-table">
+        <thead><tr>{splitProducts.colors.map(({ name, fill }) => <th scope="col" key={name} style={{ backgroundColor: fill }}>{name}</th>)}</tr></thead>
+        <tbody><tr>{splitProducts.expressions.map((expression, i) => <td key={splitProducts.colors[i]!.name}>
+          {show && <b className="practice-correct">{expression}</b>}
+        </td>)}</tr></tbody>
+      </table> : <span className="practice-answer">{show && <b className="practice-correct">{solution}</b>}</span>}
     </div>)}
   </div>
 }

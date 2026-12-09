@@ -8,6 +8,7 @@ import type { Difficulty, ExerciseBlock, MathItem } from './types'
 export const pictureMathTypes = {
   bee: 'addition-images-abeille',
   pyramid: 'addition-images-pyramides',
+  productPyramid: 'multiplication-pyramide-apicole',
   bricks: 'addition-images-briques',
   thirty: 'addition-images-somme-30',
   blackjackSubtract: 'soustraction-images-blackjack',
@@ -47,8 +48,10 @@ export type MultiplicationImageForm = keyof typeof MULTIPLICATION_IMAGE_VARIANTS
 type MultiplicationDessertForm = keyof typeof MULTIPLICATION_DESSERT_VARIANTS
 export const MULTIPLICATION_PICTURE_LIMIT = MULTIPLICATION_TABLE_RANGE.max
 export const MULTIPLICATION_BAG_STYLES = 10
+const MULTIPLICATION_MARBLE_LETTERS = 12
 export const MULTIPLICATION_TRAY_LIMIT = 4
 export const CHOCOLATE_BAR_MIN_SIDE = 6
+export const CHOCOLATE_BAR_MAX_STACK = 10
 const chocolateBarSides = Array.from({ length: MULTIPLICATION_PICTURE_LIMIT - CHOCOLATE_BAR_MIN_SIDE + 1 },
   (_, i) => CHOCOLATE_BAR_MIN_SIDE + i)
 const chocolateStacks = [2, 3].flatMap(groups => chocolateBarSides.flatMap(rows => chocolateBarSides.map(columns => ({
@@ -224,11 +227,19 @@ export function blackjackInstruction(value?: number, subtract = false) {
     : `Additionne les nombres sur les cartes. Complète la dernière carte pour faire ${target}.`
 }
 
-export function pyramidRows(base: number[]) {
+export function isPicturePyramid(type: string): boolean {
+  return type === pictureMathTypes.pyramid || type === pictureMathTypes.productPyramid
+}
+
+export function productPyramidBaseMax(levels: number): number {
+  return Math.min(12, Math.floor(999_999 ** (1 / 2 ** (levels - 1))))
+}
+
+export function pyramidRows(base: number[], multiply = false) {
   const rows = [base]
   while (rows.at(-1)!.length > 1) {
     const below = rows.at(-1)!
-    rows.push(below.slice(1).map((value, index) => below[index]! + value))
+    rows.push(below.slice(1).map((value, index) => multiply ? below[index]! * value : below[index]! + value))
   }
   return rows
 }
@@ -238,13 +249,15 @@ export function pyramidLevelCount(value?: number) {
 }
 
 export function normalizeLegacyPyramidBlock<T extends ExerciseBlock>(block: T): T {
-  if (block.exerciseType === LEGACY_HEXAGON_ADDITION) {
+  const multiply = block.exerciseType === pictureMathTypes.productPyramid
+  const previousProduct = multiply && block.libreItems?.find(item => item.worksheetPractice?.pyramid)?.worksheetPractice?.pyramid
+  if (block.exerciseType === LEGACY_HEXAGON_ADDITION || previousProduct) {
     return {
       ...block,
-      exerciseType: pictureMathTypes.pyramid,
-      pyramidShape: 'hexagone',
-      pyramidLevels: 4,
-      pyramidVariant: block.difficulty && block.difficulty !== 'facile' ? 'trous' : 'base',
+      exerciseType: multiply ? pictureMathTypes.productPyramid : pictureMathTypes.pyramid,
+      pyramidShape: block.pyramidShape ?? 'hexagone',
+      pyramidLevels: block.pyramidLevels ?? (previousProduct ? previousProduct.values.length : 4),
+      pyramidVariant: block.pyramidVariant ?? (block.difficulty && block.difficulty !== 'facile' ? 'trous' : 'base'),
       libreItems: block.libreItems?.map(item => {
         const { worksheetPractice, ...rest } = item
         const previous = worksheetPractice?.pyramid
@@ -252,7 +265,7 @@ export function normalizeLegacyPyramidBlock<T extends ExerciseBlock>(block: T): 
         const given = previous.visible.map(([row, col]) =>
           previous.values.slice(0, row).reduce((offset, values) => offset + values.length, col))
         return { ...rest, hideItemNumber: undefined,
-          pictureMath: { kind: 'pyramid', rows: previous.values, given, example: false, shape: 'hexagone' } }
+          pictureMath: { kind: 'pyramid', rows: previous.values, given, example: false, shape: 'hexagone', multiply } }
       }),
     }
   }
@@ -267,7 +280,7 @@ type MazeCell = { text: string; route?: number; color?: number }
 export type PictureMathActivity =
   | { kind: 'bee' | 'paths' | 'maze'; width: number; height: number; cells: MazeCell[]; route: number[];
       target?: number; beeTargetMax?: number; pathTargets?: [number, number] }
-  | { kind: 'pyramid'; rows: number[][]; given: number[]; example: boolean; shape?: PyramidShape }
+  | { kind: 'pyramid'; rows: number[][]; given: number[]; example: boolean; shape?: PyramidShape; multiply?: boolean }
   | { kind: 'thirty'; values: number[]; hidden: number; target?: number; outline?: typeof BLACKJACK_OUTLINES[number]; subtract?: boolean }
   | { kind: 'twenty'; values: number[]; hidden: number }
   | { kind: 'decompose'; formula: (number | string)[]; missing: number[]; example?: string }
@@ -275,7 +288,8 @@ export type PictureMathActivity =
   | { kind: 'birds'; bags: number[]; birds: { name: string; given: number[]; bags: number[]; total: number }[] }
   | { kind: 'pirates'; code: number[]; scrolls: { name: string; calculations: Calculation[]; valid: boolean }[] }
   | { kind: 'multiply'; form: MultiplicationImageForm | MultiplicationDessertForm | 'grids' | 'patio' | 'chocolate';
-      rows: number; columns: number; groups: number; groupSize?: number; bagStyle?: number; scatterSeed?: number }
+      rows: number; columns: number; groups: number; groupSize?: number; bagStyle?: number;
+      marbleLetter?: number; scatterSeed?: number }
 
 const names = ['Iris', 'Yanis', 'Mina', 'Noham', 'Lina', 'Sam', 'Awa', 'Nina']
 const sum = (numbers: readonly number[]) => numbers.reduce((total, n) => total + n, 0)
@@ -497,7 +511,8 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
       const groupSize = int(rng, multiplicationImageMinObjects(form), MULTIPLICATION_PICTURE_LIMIT)
       const rows = form === 'counters' ? 3 : 2
       const bagStyle = form === 'counters' ? int(rng, 0, MULTIPLICATION_BAG_STYLES - 1) : undefined
-      return activity({ kind: 'multiply', form, groups, groupSize, rows, columns: Math.ceil(groupSize / rows), bagStyle },
+      const marbleLetter = form === 'marbles' ? int(rng, 0, MULTIPLICATION_MARBLE_LETTERS - 1) : undefined
+      return activity({ kind: 'multiply', form, groups, groupSize, rows, columns: Math.ceil(groupSize / rows), bagStyle, marbleLetter },
         String(groups * groupSize))
     })
   }
@@ -528,7 +543,8 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
   const eggCase = kind === 'eggs' ? int(rng, 0, 29) : 0
   const outlines = isBlackjackType(type) ? shuffle(rng, BLACKJACK_OUTLINES) : BLACKJACK_OUTLINES
   const startOffsets = kind === 'blackjackSubtract' ? shuffle(rng, Array.from({ length: 60 }, (_, i) => i + 5)) : []
-  return Array.from({ length: count + (kind === 'pyramid' ? 1 : 0) }, (_, i) => {
+  const pyramid = kind === 'pyramid' || kind === 'productPyramid'
+  return Array.from({ length: count + (pyramid ? 1 : 0) }, (_, i) => {
     if (kind === 'bee') return bee(rng, difficulty, settings)
     if (kind === 'paths') {
       const { width, height } = subtractionPathSize(settings.subtractionPathColumns, settings.subtractionPathRows)
@@ -536,11 +552,15 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
       return subtractionPaths(rng, width, height, [first, first === 3 ? 5 : 3])
     }
     if (kind === 'maze') return sumMaze(rng, max)
-    if (kind === 'pyramid' || kind === 'bricks') {
-      const example = kind === 'pyramid' && i === 0
-      const size = example ? 3 : kind === 'pyramid' ? pyramidLevelCount(settings.pyramidLevels) : i % 2 === 0 ? 4 : 3
+    if (pyramid || kind === 'bricks') {
+      const example = pyramid && i === 0
+      const size = example ? 3 : pyramid ? pyramidLevelCount(settings.pyramidLevels) : i % 2 === 0 ? 4 : 3
+      const multiply = kind === 'productPyramid'
       const baseMax = example ? 9 : Math.floor(max / 2 ** (size - 1))
-      const rows = pyramidRows(Array.from({ length: size }, () => int(rng, 0, baseMax)))
+      const base = multiply ? example ? [2, 3, 2] : Array.from({ length: size }, () =>
+        int(rng, 1, Math.min(productPyramidBaseMax(size), difficulty === 'facile' ? 5 : difficulty === 'moyen' ? 7 : 9)))
+        : Array.from({ length: size }, () => int(rng, 0, baseMax))
+      const rows = pyramidRows(base, multiply)
       const given = rows[0]!.map((_, at) => at)
       if (kind === 'bricks' ? i % 3 !== 0 : !example && settings.pyramidVariant === 'trous') {
         const missing = int(rng, 0, size - 1)
@@ -548,7 +568,7 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
         given.push(size + Math.max(0, missing - 1))
       }
       return {
-        ...activity({ kind: 'pyramid', rows, given, example }, rows.flat().join(', ')),
+        ...activity({ kind: 'pyramid', rows, given, example, ...(multiply && { multiply }) }, rows.flat().join(', ')),
         ...(example && { hideItemNumber: true, noPoints: true }),
       }
     }

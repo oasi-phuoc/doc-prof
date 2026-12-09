@@ -6,6 +6,7 @@ import type { Difficulty, ExerciseType, MathItem } from './types'
 
 export const PLACE_LARGE_NUMBERS = 'nombres-placer-entiers'
 export const ESTIMATE_PRODUCTS_ON_TRACK = 'multiplication-placer-produits'
+export const CROSSED_NUMBERS = 'multiplication-nombres-croises'
 export const INTEGER_TRACK_RANGES: Readonly<Partial<Record<string, NumberRange>>> = {
   [PLACE_LARGE_NUMBERS]: { min: 0, max: 100, decimals: false },
   [ESTIMATE_PRODUCTS_ON_TRACK]: { min: 0, max: 150, decimals: false },
@@ -238,8 +239,15 @@ function placeDecimalsOnTrack(rng: Rng, difficulty: Difficulty): WorksheetPracti
 
 const placementLetters = ['A', 'B', 'C', 'D', 'E']
 
-export function integerTrackLabels(start: number, end: number): PracticeTrack['labels'] {
-  return [start, end].map(at => ({ at, text: String(at) }))
+export function integerTrackLabels(start: number, end: number, step: number): PracticeTrack['labels'] {
+  const intervals = Math.round((end - start) / step)
+  const stride = intervals >= 20 ? 5 * Math.ceil(intervals / 30) : Math.max(1, Math.ceil(intervals / 5))
+  const marks = [start]
+  for (let index = stride; index < intervals; index += stride) {
+    if (intervals - index >= stride / 2) marks.push(start + index * step)
+  }
+  marks.push(end)
+  return marks.map(at => ({ at, text: String(at) }))
 }
 
 function integerTrack(range: NumberRange): PracticeTrack | undefined {
@@ -251,7 +259,7 @@ function integerTrack(range: NumberRange): PracticeTrack | undefined {
   const magnitude = 10 ** Math.floor(Math.log10(maxStep))
   const step = [5, 2, 1].map(value => value * magnitude).find(value => value <= maxStep)!
   const end = start + step * Math.floor(span / step)
-  return { start, end, step, labelEvery: step * 5, labels: integerTrackLabels(start, end), points: [] }
+  return { start, end, step, labelEvery: step * 5, labels: integerTrackLabels(start, end, step), points: [] }
 }
 
 export function largeNumberPlacementRows(points: PracticeTrack['points']): NonNullable<WorksheetPractice['rows']> {
@@ -391,19 +399,16 @@ function multiplicativePractice(rng: Rng, difficulty: Difficulty): WorksheetPrac
   ] }
 }
 
+export function crossedNumberGrid(values: number[][]): NonNullable<WorksheetPractice['arithmeticGrid']> {
+  return { values, rowTotals: values.map(product),
+    columnTotals: values[0]!.map((_, column) => product(values.map(line => line[column]!))) }
+}
+
 function arithmeticGrid(rng: Rng, difficulty: Difficulty): WorksheetPractice {
   const width = difficulty === 'facile' ? 2 : 3
   const numbers = shuffle(rng, Array.from({ length: 2 * width }, (_, i) => i + intBase(difficulty)))
   const values = [numbers.slice(0, width), numbers.slice(width)]
-  return {
-    arithmeticGrid: {
-      values,
-      rowTotals: values.map(product),
-      columnTotals: values[0]!.map((n, i) => n * values[1]![i]!),
-    },
-    rows: [row(`Utilise une fois chacun de ces nombres.   ${[...numbers].sort((a, b) => a - b).join(' · ')}`,
-      values.map(line => line.join(' × ')).join(' et '))],
-  }
+  return { arithmeticGrid: crossedNumberGrid(values) }
 }
 
 function intBase(difficulty: Difficulty): number {
@@ -507,8 +512,7 @@ const definitions = {
   [ESTIMATE_PRODUCTS_ON_TRACK]: ['multiplication', 'Estime les produits sur une droite', 'Place chaque lettre près de la valeur du produit. Vérifie ensuite par le calcul.', (rng, _level, range) => placeProductsOnTrack(rng, range)],
   [PRODUCT_MOSAIC]: ['multiplication', 'Motif caché dans les produits', 'Calcule chaque produit. Colorie la case selon la légende.'],
   'multiplication-multiples-et-trous': ['multiplication', 'Bouts de tables et multiples', 'Vérifie les produits et les multiples.', multiplicativePractice],
-  'multiplication-nombres-croises': ['multiplication', 'Nombres croisés', 'Le produit de chaque ligne se lit à droite. Le produit de chaque colonne se lit en bas.', arithmeticGrid],
-  'multiplication-pyramide-apicole': ['multiplication', 'Pyramide apicole des produits', 'Écris dans chaque alvéole le produit des deux nombres juste en dessous.', (rng, level) => pyramid(rng, level, true)],
+  [CROSSED_NUMBERS]: ['multiplication', 'Nombres croisés', 'Utilisez une fois chacun des nombres proposés.', arithmeticGrid],
   'addition-pyramide-apicole': ['addition', 'Pyramide apicole des sommes', 'Écris dans chaque alvéole la somme des deux nombres juste en dessous.', (rng, level) => pyramid(rng, level, false)],
   'addition-nombres-prioritaires': ['addition', 'Nombres prioritaires', 'Dans chaque case où des flèches arrivent, écris la somme des nombres indiqués par ces flèches.', (rng, level) => priorityNumbers(rng, level, false)],
   'decimaux-nombres-prioritaires': ['decimaux', 'Nombres à virgule prioritaires', 'Dans chaque case où des flèches arrivent, écris la somme des nombres indiqués par ces flèches.', (rng, level) => priorityNumbers(rng, level, true)],
@@ -536,8 +540,9 @@ export function worksheetPracticeItems(type: string, count: number, rng: Rng, le
   return Array.from({ length: Math.min(count, 12) }, () => {
     const worksheetPractice = builder?.(rng, level, range)
     if (!worksheetPractice) return noWorksheetValues()
-    return { layout: 'picture-math', hideItemNumber: !isIntegerTrackPractice(type), worksheetPractice,
+    return { layout: 'picture-math', hideItemNumber: !isIntegerTrackPractice(type) && type !== CROSSED_NUMBERS, worksheetPractice,
       answer: worksheetPractice.rows?.map(({ answer }) => answer).join(' · ') ??
+        worksheetPractice.arithmeticGrid?.values.map(line => line.join(' × ')).join(' et ') ??
         worksheetPractice.pyramid?.values.map(line => line.join(' · ')).join(' / ') ??
         worksheetPractice.priority?.values.map(n => worksheetPractice.priority!.decimals ? decimal(n) : n).join(' · ') ?? '' }
   })

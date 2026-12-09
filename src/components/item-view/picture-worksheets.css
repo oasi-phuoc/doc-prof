@@ -582,13 +582,21 @@
 }
 .picture-multiply-grids { display: flex; flex-wrap: wrap; gap: 1.1mm; align-items: center; }
 .multiply-carton, .multiply-counter-bag, .multiply-letter { position: relative; display: block; width: 100%; }
-.multiply-counter-bag { max-width: 26mm; }
+.picture-multiply.is-counters .picture-multiply-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .multiply-container { display: block; width: 100%; }
-.multiply-egg, .multiply-counter, .multiply-letter i { position: absolute; translate: -50% -50%; }
+.multiply-egg, .multiply-letter i { position: absolute; translate: -50% -50%; }
 .multiply-egg { width: 8.3%; }
+.multiply-counter-area {
+  position: absolute;
+  inset: 25% 18% 23%;
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  place-items: center;
+}
 .multiply-counter {
-  width: 12.3%;
-  aspect-ratio: 1.15;
+  box-sizing: border-box;
+  width: 74%;
+  aspect-ratio: 1;
   border: 1px solid #22556e;
   border-radius: 50%;
   background: #58adc7;
@@ -596,7 +604,7 @@
 }
 .multiply-letter { max-width: 18mm; aspect-ratio: 1; }
 .multiply-letter i {
-  width: 9%;
+  width: 8%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 30%, #ffffffbf, transparent 42%), var(--marble-color);
@@ -604,8 +612,8 @@
 }
 .picture-multiply-answers { display: flex; flex-wrap: wrap; gap: 2mm; }
 .picture-multiply-answers .picture-answer { min-width: 13mm; white-space: nowrap; }
-.picture-multiply-answers.is-stacked { display: grid; gap: 1mm; }
-.picture-multiply-answers.is-stacked > span { display: grid; grid-template-columns: 12mm minmax(0, 32mm); align-items: baseline; gap: 2mm; }
+.picture-multiply-answers.is-stacked { display: grid; grid-template-columns: max-content minmax(0, 32mm); gap: 1mm 2mm; }
+.picture-multiply-answers.is-stacked > span { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; white-space: nowrap; }
 .multiply-dessert-trays {
   display: grid;
   grid-template-columns: repeat(var(--tray-count), minmax(0, 42mm));
@@ -613,8 +621,11 @@
   justify-content: center;
 }
 .multiply-dessert-tray {
-  display: block;
-  position: relative;
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr));
+  place-items: center;
+  box-sizing: border-box;
+  padding: 5%;
   aspect-ratio: 5 / 3;
   border: 2px solid #878e97;
   border-radius: 8%;
@@ -628,8 +639,12 @@
   background: #f8ebd9;
   box-shadow: inset 0 0 0 1px #d3b497;
 }
-.multiply-dessert-tray img { position: absolute; translate: -50% -50%; }
-.picture-multiply:is(.is-grids, .is-patio) { justify-items: center; }
+.multiply-dessert-tray img { width: 74%; max-height: 100%; object-fit: contain; }
+.picture-multiply:is(.is-grids, .is-patio) > .picture-multiply-grids { justify-content: center; }
+.picture-multiply:is(.is-grids, .is-patio) > .picture-multiply-answers { justify-self: start; text-align: left; }
+.exercise-block:is([data-exercise-type="multiplication-images-quadrillages"], [data-exercise-type="multiplication-images-terrasses"])
+  .exercise-grid[data-columns="2"] > :nth-child(even) { padding-inline-start: 25px; }
+.multiply-chocolate-stacks { display: grid; gap: 2mm; }
 .multiply-chocolate-stack { position: relative; max-width: 100%; margin-inline: auto; }
 .multiply-chocolate-stack img {
   position: absolute;

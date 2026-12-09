@@ -2,7 +2,7 @@ import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, sequenceValues, type NumberWorkshop } from './numeracy-workshop'
-import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasuredSegments, buildPointsAtDistance, buildSplitProducts, buildUnitStrip, type DrawingMark, type MeasurementWorkshop } from './measurement-workshop'
+import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasuredSegments, buildPointsAtDistance, buildSplitProducts, buildUnitStrip, SPLIT_PRODUCTS, splitProductSize, type MeasurementWorkshop } from './measurement-workshop'
 import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, buildSkiChart, chartExerciseTypes, type ReadingChart } from './reading-charts'
 import { numberRiddle } from './number-riddles'
 import { createRng } from './rng'
@@ -18,7 +18,7 @@ import { hasMentalValues, mentalValueEditor } from './libre-mental-values'
 
 const measurementTypes = new Set([
   'grandeurs-segments-a-mesurer', 'grandeurs-petits-traits', 'grandeurs-trace-et-mesure',
-  'grandeurs-sur-la-ligne', 'figures-comparer-angles', 'mesures-aires-decompositions', 'multiplication-rectangle-decoupe',
+  'grandeurs-sur-la-ligne', 'figures-comparer-angles', 'mesures-aires-decompositions', SPLIT_PRODUCTS,
 ])
 
 export function hasEditableWorkshop(type: string): boolean {
@@ -203,14 +203,13 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
       measurementWorkshop,
       answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · '),
     })
-    if (type === 'multiplication-rectangle-decoupe') {
-      const [left, right] = marks.filter((mark): mark is Extract<DrawingMark, { points: unknown }> => mark.kind === 'polygon')
-      if (!left || !right) return undefined
-      const rows = (left.points[2]![1] - left.points[0]![1]) / 4
-      const cols = (points: typeof left.points) => (points[1]![0] - points[0]![0]) / 4
-      return model([control('Nombre de rangées', rows, 1, 12), control('Colonnes de gauche', cols(left.points), 1, 26),
-        control('Colonnes de droite', cols(right.points), 1, 26)], ([height, first, second]) =>
-        first! + second! > 28 ? 'Le quadrillage peut contenir au plus 28 colonnes.' : updated(buildSplitProducts(height!, first!, second!)))
+    if (type === SPLIT_PRODUCTS) {
+      const size = splitProductSize(item.measurementWorkshop)
+      if (!size) return undefined
+      const [rows, left, right] = size
+      return model([control('Nombre de rangées', rows, 1, 12), control('Colonnes de gauche', left, 1, 28 - right),
+        control('Colonnes de droite', right, 1, 28 - left)], ([height, first, second]) =>
+        updated(buildSplitProducts(height!, first!, second!, item.measurementWorkshop?.splitProducts?.colors)))
     }
     if (type === 'grandeurs-segments-a-mesurer' && lengths.length === 4) {
       const starts = segments.map(({ points }) => points[0]![0])

@@ -34,7 +34,6 @@ import { MAX_REGLEMENT_COUNT, reglementCount, TCF_REGLEMENT_TYPE } from '@/tcf/c
 import { PhraseImageLabelControls } from './PhraseImageLabelControls'
 import { GrammarCoLevelControl } from './GrammarCoLevelControl'
 import { GrammarLevelControl } from './GrammarLevelControl'
-import { CountingCollectionSettings } from './CountingCollectionSettings'
 import { grammarSupportChange, GrammarSupportPicker } from './GrammarSupportPicker'
 import { CurriculumSupportPicker } from './CurriculumSupportPicker'
 import { canReplaceActivitySupport } from './SupportBankSelect'
@@ -200,13 +199,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     : undefined
   const isCountingCollection = activeBlock.exerciseType === COUNT_COLLECTIONS
   const collectionTemplate = countingCollectionTemplateFor(activeBlock.countingCollectionTemplate)
-  const countingItems = activePage.domain === 'algèbre'
-    ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items : undefined
-  const countingStart = countingItems?.length ? worksheets.flatMap((sheet, index) =>
-    (sheet.configIndex ?? index) === pageIndex
-      ? sheet.blocks.filter((block, blockIndex) => (block.sourceBlockIndex ?? blockIndex) === safeBlockIndex)
-      : [],
-  )[0]?.exerciseIndex : undefined
   const santeLevels = activePage.domain === 'santé' ? santeMenuLevels(activeBlock.topic) : []
   const santeMenuLevel = santeLevelForMenu(activeBlock.exerciseType, santeLevels)
   const santeBodyGame = activeBlock.exerciseType === BODY_GAME_TYPE
@@ -943,14 +935,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     updatePage({ numberMax: limit })
                   }} />
               </label>}
-              {countingItems && <CountingCollectionSettings
-                  key={`${pageIndex}:${safeBlockIndex}`}
-                  items={countingItems}
-                  exerciseType={activeBlock.exerciseType}
-                  firstExerciseNumber={countingStart ?? 1}
-                  quantities={activeBlock.countingCollectionQuantities}
-                  onChange={(countingCollectionQuantities) => updatePage({ ...(isCountingCollection ? clearLibreContentFreeze() : {}), countingCollectionQuantities })}
-                />}
               {activeBlock.exerciseType === NUMBER_SEQUENCE && <>
                 <SelectBox label="Pas de la suite" value={String(activeBlock.sequenceIncrement == null || !sequenceMax ? 'auto' : Math.min(activeBlock.sequenceIncrement, sequenceMax))}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), sequenceIncrement: value === 'auto' ? undefined : Number(value) })}>

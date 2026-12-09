@@ -10,11 +10,12 @@ import { recalculateCsc } from '@/tcm-csc/recalculate'
 
 function NumberField({ label, value, min = 0, max = 100, change }: { label: string; value: number; min?: number; max?: number; change: (value: number) => void }) {
   const [draft, setDraft] = useState(String(value))
-  return <label>{label}<NumberEntry aria-label={label} min={min} max={max} step="1" value={draft}
-    onChange={event => setDraft(event.target.value)} onBlur={event => {
+  return <label>{label}<NumberEntry className="pill-input" aria-label={label} min={min} max={max} step="1" value={draft}
+    onChange={event => setDraft(String(Math.min(max, Math.trunc(event.currentTarget.valueAsNumber))))} onBlur={event => {
       const number = event.currentTarget.valueAsNumber
-      if (!Number.isInteger(number) || number < min || number > max) setDraft(String(value))
-      else change(number)
+      const next = Number.isFinite(number) ? Math.max(min, Math.min(max, Math.trunc(number))) : value
+      setDraft(String(next))
+      if (next !== value) change(next)
     }} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }} /></label>
 }
 function NumberList({ label, values, change }: { label: string; values: number[]; change: (values: number[]) => void }) {

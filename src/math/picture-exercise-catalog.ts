@@ -99,6 +99,8 @@ export const legacyMultiplicationPicturePractices = [
   practice(p.patio, 'multiplication', 'Pavés de bonnes intentions', 'Regarde les pavés autour du parasol. Trouve combien il y a de lignes et de colonnes. Calcule le nombre total de pavés. Tu peux utiliser la calculatrice.', 2, 3, 2),
 ]
 export const multiplicationPicturePractices = [
+  practice(p.productPyramid, 'multiplication', 'Pyramide apicole des produits',
+    'Regardez la pyramide complétée. Multipliez les deux nombres du dessous pour remplir la case juste au-dessus.', 4, 12),
   practice(p.multiplicationImages, 'multiplication', 'Multiplication en image',
     'Compte les groupes, puis les objets dans un groupe. Écris la multiplication et le total.', 3, 4),
   practice(p.grids, 'multiplication', 'Quadrillages et pavés',
@@ -130,7 +132,7 @@ const a5Capacity: Readonly<Record<string, number>> = {
   [c.digits]: 5, [c.tickets]: 4, [c.bricks]: 3, [c.bags]: 3,
   [g.dough]: 6,
   [n.dots]: 1, [n.bubbles]: 5, [n.arrow]: 5, [n.interval]: 5, [n.write]: 10, [n.choice]: 8, [n.tiles]: 6,
-  [p.pyramid]: 9, [p.bricks]: 9, [p.thirty]: 12, [p.blackjackSubtract]: 12, [p.twenty]: 12, [p.maze]: 3,
+  [p.pyramid]: 9, [p.productPyramid]: 9, [p.bricks]: 9, [p.thirty]: 12, [p.blackjackSubtract]: 12, [p.twenty]: 12, [p.maze]: 3,
   [p.addBridge]: 8, [p.addRound]: 8, [p.subBridge]: 8, [p.subRound]: 8, [p.eggs]: 4, [p.counters]: 4,
   [p.multiplicationImages]: 2, [p.grids]: 4, [p.patio]: 3, [p.dessertTrays]: 2, [p.chocolate]: 2,
 }

@@ -443,15 +443,18 @@ export function GeneratorPage({
   const a5Pairs = useMemo(() => a5LeftWorksheets && a5RightWorksheets
     ? pairA5Worksheets(a5LeftWorksheets, a5RightWorksheets) : null, [a5LeftWorksheets, a5RightWorksheets])
   const halfSheets = editableHalf === 'left' ? a5LeftWorksheets : a5RightWorksheets
+  const twinHalf = editableHalf === 'left' ? 'right' : 'left'
+  const twinSheets = twinHalf === 'left' ? a5LeftWorksheets : a5RightWorksheets
+  const editLegacyQuantities = arithmetic && Boolean(activeBlock.countingCollectionQuantities)
   const reservedActivityIds = useMemo(() => worksheetActivityIds(pages), [pages])
   const halfEditor = usesIndependentHalves(activeProfile) && halfSheets ? {
     value: editableHalf,
     setValue: setEditableHalf,
     content: blockItemsForConfig(halfSheets, pageIndex, safeBlockIndex),
     id: arithmeticActivityId(activeBlock, seed, pageIndex, safeBlockIndex, reservedActivityIds, editableHalf),
-    twin: independentLogistique && editableHalf === 'left' && a5RightWorksheets ? {
-      content: blockItemsForConfig(a5RightWorksheets, pageIndex, safeBlockIndex),
-      id: arithmeticActivityId(activeBlock, seed, pageIndex, safeBlockIndex, reservedActivityIds, 'right'),
+    twin: (editLegacyQuantities || independentLogistique && editableHalf === 'left') && twinSheets ? {
+      content: blockItemsForConfig(twinSheets, pageIndex, safeBlockIndex),
+      id: arithmeticActivityId(activeBlock, seed, pageIndex, safeBlockIndex, reservedActivityIds, twinHalf),
     } : undefined,
   } : undefined
   const selectedWorksheets = halfEditor && halfSheets ? halfSheets : worksheets
@@ -1263,7 +1266,8 @@ export function GeneratorPage({
                 }}
                 activeBlock={activeBlock}
                 activeSheet={activeSheet}
-                genericContent={!activeProfile ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : undefined}
+                genericContent={!activeProfile || activeProfile === 'quantites-collection'
+                  ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : undefined}
                 logistiqueItemsOnSheet={logistiqueItemsOnSheet}
                 logistiqueDefaultPoints={pointsPerQuestion}
                 logistiqueActiveItems={logistiqueItemsOnSheet

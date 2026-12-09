@@ -50,6 +50,7 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
     case pictureMathTypes.blackjackSubtract:
       return [{ blackjackCards: 2 }, { blackjackCards: 4 }]
     case pictureMathTypes.pyramid:
+    case pictureMathTypes.productPyramid:
       return [{ pyramidVariant: 'base' }, { pyramidVariant: 'trous' }]
     case DICE_TOTALS:
       return [{ diceOutcome: 'wins' }, { diceOutcome: 'loses' }]

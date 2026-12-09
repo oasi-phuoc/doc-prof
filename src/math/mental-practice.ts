@@ -21,7 +21,7 @@ export const TRAIL_MAX_COUNT = 25
 export const MIN_CLOSEST_QUESTIONS = 5
 export const MAX_CLOSEST_QUESTIONS = 10
 export const MAX_CLOSEST_DECOYS = 5
-export const MAX_CLOSEST_GROUPS = 5
+export const MAX_CLOSEST_GROUPS = 12
 export const PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION = 'Utilise les dizaines et les unités pour décomposer et estimer.'
 
 export function closestQuestionCount(value = MIN_CLOSEST_QUESTIONS) {

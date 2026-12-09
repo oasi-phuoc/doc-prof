@@ -1,4 +1,4 @@
-import { BLACKJACK_MAX_START, blackjackTarget, CHOCOLATE_BAR_MIN_SIDE, mazePaths, MULTIPLICATION_PICTURE_LIMIT, MULTIPLICATION_TRAY_LIMIT, multiplicationImageMinObjects, pictureMathTypes, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
+import { BLACKJACK_MAX_START, blackjackTarget, CHOCOLATE_BAR_MAX_STACK, CHOCOLATE_BAR_MIN_SIDE, mazePaths, MULTIPLICATION_PICTURE_LIMIT, MULTIPLICATION_TRAY_LIMIT, multiplicationImageMinObjects, pictureMathTypes, productPyramidBaseMax, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 
@@ -39,11 +39,14 @@ export function pictureMathEditor(item: MathItem) {
         return result({ ...picture, values: numbers }, String(missing))
       }, mathObjects('Carte', 'Cartes', positions.length))
     }
-    case 'pyramid':
-      return model(picture.rows[0]!.map((value, i) => field(`Brique de la base ${i + 1}`, value, 0, 100)), (base) => {
-        const rows = pyramidRows(base)
+    case 'pyramid': {
+      const max = picture.multiply ? productPyramidBaseMax(picture.rows.length) : 100
+      return model(picture.rows[0]!.map((value, i) => field(`Brique de la base ${i + 1}`, value, picture.multiply ? 1 : 0,
+        Math.max(max, value))), (base) => {
+        const rows = pyramidRows(base, picture.multiply)
         return result({ ...picture, rows }, rows.flat().join(', '))
       }, mathObjects('Brique', 'Briques de la base', picture.rows[0]!.length))
+    }
     case 'decompose': {
       const subtract = picture.formula[1] === ' − '
       const compensate = !subtract && picture.formula[7] === ' − '
@@ -170,7 +173,7 @@ export function pictureMathEditor(item: MathItem) {
         ([count, size]) => result({ ...picture, groups: count!, groupSize: size! }, String(count! * size!)))
       }
       const chocolate = form === 'chocolate'
-      const groups = field('Nombre de plaques', picture.groups, 1, Math.max(3, picture.groups))
+      const groups = field('Nombre de plaques', picture.groups, 1, Math.max(CHOCOLATE_BAR_MAX_STACK, picture.groups))
       const minimumRows = chocolate ? Math.min(CHOCOLATE_BAR_MIN_SIDE, picture.rows) : 1
       const minimumColumns = chocolate ? Math.min(CHOCOLATE_BAR_MIN_SIDE, picture.columns) : 1
       return model([field('Nombre de lignes', picture.rows, minimumRows, MULTIPLICATION_PICTURE_LIMIT),

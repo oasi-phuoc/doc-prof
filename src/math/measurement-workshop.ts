@@ -4,6 +4,16 @@ import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
 type Point = readonly [number, number]
+export const SPLIT_PRODUCTS = 'multiplication-rectangle-decoupe'
+const splitProductColors = [
+  { name: 'Rouge', plural: 'rouges', fill: '#f3b6ac' },
+  { name: 'Bleu', plural: 'bleues', fill: '#a8cee8' },
+  { name: 'Vert', plural: 'vertes', fill: '#b9daa6' },
+  { name: 'Violet', plural: 'violettes', fill: '#d8bee8' },
+  { name: 'Orange', plural: 'orange', fill: '#f4c291' },
+  { name: 'Jaune', plural: 'jaunes', fill: '#f1dc94' },
+] as const
+type SplitProductColors = readonly [typeof splitProductColors[number], typeof splitProductColors[number]]
 export type DrawingMark =
   | { kind: 'line' | 'polygon'; points: Point[]; fill?: string; endMarks?: boolean; dashed?: boolean; solution?: boolean }
   | { kind: 'text'; at: Point; text: string; align?: 'start' | 'middle' | 'end'; solution?: boolean }
@@ -16,6 +26,7 @@ export type MeasurementWorkshop = {
   grid?: { step: number; x: number; y: number }
   marks: DrawingMark[]
   questions: { prompt: string; solution: string }[]
+  splitProducts?: { colors: SplitProductColors; expressions: [string, string] }
 }
 
 const line = (points: Point[], options: Partial<Omit<Extract<DrawingMark, { points: Point[] }>, 'kind' | 'points'>> = {}): DrawingMark =>
@@ -157,24 +168,33 @@ function splitProducts(rng: Rng, difficulty: Difficulty): MeasurementWorkshop {
   const tens = difficulty === 'facile' ? 10 : 20
   const rest = int(rng, 2, 8)
   const rows = int(rng, 3, Math.min(8, Math.floor(calcBound(difficulty) / (tens + rest))))
-  return buildSplitProducts(rows, tens, rest)
+  const [first, second] = shuffle(rng, splitProductColors)
+  return buildSplitProducts(rows, tens, rest, [first!, second!])
 }
 
-export function buildSplitProducts(rows: number, tens: number, rest: number): MeasurementWorkshop {
+export function splitProductSize(activity: MeasurementWorkshop) {
+  const [left, right] = activity.marks.filter((mark): mark is Extract<DrawingMark, { points: Point[] }> => mark.kind === 'polygon')
+  if (!left || !right) return
+  const columns = (points: Point[]) => (points[1]![0] - points[0]![0]) / 4
+  return [(left.points[2]![1] - left.points[0]![1]) / 4, columns(left.points), columns(right.points)] as const
+}
+
+export function buildSplitProducts(rows: number, tens: number, rest: number,
+  colors: SplitProductColors = [splitProductColors[0], splitProductColors[1]]): MeasurementWorkshop {
   const cols = tens + rest
   const step = 4
-  const x = 4, y = 8
+  const x = 1, y = 1
+  const expressions: [string, string] = [`${rows} × ${tens}`, `${rows} × ${rest}`]
   return {
-    width: 119, height: Math.max(45, rows * step + y + 3), marks: [
-      polygon(rectangle(x, y, tens * step, rows * step), colors[0]),
-      polygon(rectangle(x + tens * step, y, rest * step, rows * step), colors[1]),
+    width: cols * step + 2, height: rows * step + 2, splitProducts: { colors, expressions }, marks: [
+      polygon(rectangle(x, y, tens * step, rows * step), colors[0].fill),
+      polygon(rectangle(x + tens * step, y, rest * step, rows * step), colors[1].fill),
       ...Array.from({ length: cols - 1 }, (_, index) => line([[x + (index + 1) * step, y], [x + (index + 1) * step, y + rows * step]])),
       ...Array.from({ length: rows - 1 }, (_, index) => line([[x, y + (index + 1) * step], [x + cols * step, y + (index + 1) * step]])),
-      text(x + tens * step / 2, 5, String(tens)), text(x + (tens + rest / 2) * step, 5, String(rest)),
     ],
     questions: [
-      question('Compte les rangées. Écris le produit qui donne le nombre de cases de tout le rectangle.', `${rows} × ${cols} = ${rows * cols}`),
-      question('Écris un calcul par couleur et additionne les deux résultats.', `(${rows} × ${tens}) + (${rows} × ${rest}) = ${rows * tens} + ${rows * rest} = ${rows * cols}`),
+      question(`Écrivez le produit des cases ${colors[0].plural} et ${colors[1].plural}.`, expressions.join(' · ')),
+      question('Écrivez le résultat des deux calculs et additionnez les deux résultats.', `${rows * tens} + ${rows * rest} = ${rows * cols}`),
     ],
   }
 }
@@ -407,7 +427,7 @@ const definitions = {
   'mesures-aires-decompositions': ['aires', 'Décompositions', 'Imprime à 100 %. Tous les angles de la figure sont droits.', cutout],
   'mesures-aires-papiers-a-trier': ['aires', 'Papiers à trier', 'Imprime à 100 %. Les figures sont des rectangles.', areasToSort],
   'mesures-aires-metamorphoses': ['aires', 'Métamorphoses', 'Découpe ou déplace des parties de la figure pour former un rectangle.', metamorphosis],
-  'multiplication-rectangle-decoupe': ['multiplication', 'Calculs organisés sur un quadrillage', 'Utilise les deux rectangles pour décomposer le produit.', splitProducts],
+  [SPLIT_PRODUCTS]: ['multiplication', 'Calculs organisés sur un quadrillage', 'Utilisez les deux rectangles pour décomposer le produit.', splitProducts],
 } satisfies Record<string, Definition>
 
 export const measurementWorkshopTypes: ExerciseType[] = Object.entries(definitions).map(([id, [topic, label, instruction]]) => ({

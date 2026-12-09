@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import type { PracticeGrid, PracticeTrack, WorksheetPractice } from '@/math/worksheet-practice'
+import { integerTrackLabels, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
 export function PracticeNumberTrack({ track, show, compact = false }: { track: PracticeTrack; show: boolean; compact?: boolean }) {
@@ -7,21 +7,28 @@ export function PracticeNumberTrack({ track, show, compact = false }: { track: P
   const from = 30
   const to = width - from
   const step = track.step ?? 1
+  const axis = compact ? 39 : 55
   const x = (at: number) => from + (at - track.start) * (to - from) / (track.end - track.start)
   const ticks = Array.from({ length: (track.end - track.start) / step + 1 }, (_, i) => track.start + i * step)
   const points = track.points.filter(({ given }) => given || show).slice().sort((a, b) => a.at - b.at)
-  return <svg className="practice-track" viewBox={compact ? `0 2 ${width} 85` : `0 0 ${width} 100`}
+  const labels = compact && track.labels.length <= 2 && step > 0
+    ? integerTrackLabels(track.start, track.end, step) : track.labels
+  const ticksWithLabels = new Set(labels.filter(({ solution }) => show || !solution).map(({ at }) => at))
+  return <svg className="practice-track practice-number-track" viewBox={`0 0 ${width} ${compact ? 68 : 100}`}
     role="img" aria-label="Droite graduée">
-    <path d={`M17 55H${width - 14}l-7 -4m7 4-7 4`} />
+    <path d={`M8 ${axis}H${width - 8}l-7 -4m7 4-7 4`} />
     {ticks.map(at => {
-      const major = (at - track.start) % track.labelEvery === 0
-      return <path key={at} className={major ? undefined : 'practice-other-tick'} d={`M${x(at)} ${major ? 44 : 50}v${major ? 22 : 10}`} />
+      const major = ticksWithLabels.has(at) || (at - track.start) % track.labelEvery === 0
+      const half = major ? 9 : 4
+      return <path key={at} className={major ? undefined : 'practice-other-tick'} d={`M${x(at)} ${axis - half}v${2 * half}`} />
     })}
-    {track.labels.map(({ at, text, solution }) => (show || !solution) && <text key={at} x={x(at)} y="83" textAnchor="middle">{text}</text>)}
+    {labels.map(({ at, text, solution }) => (show || !solution) && <text key={at}
+      x={x(at)} y={axis + 25}
+      textAnchor={text.length > 6 && at === track.start ? 'start' : text.length > 6 && at === track.end ? 'end' : 'middle'}>{text}</text>)}
     {points.map(({ at, label, given }, i) => {
-      const tip = i > 0 && x(at) - x(points[i - 1]!.at) < 45 ? 18 : 33
+      const tip = i > 0 && x(at) - x(points[i - 1]!.at) < 45 ? axis - 26 : axis - 17
       return <g key={label} className={given ? undefined : 'practice-solution-mark'}>
-        <path d={`M${x(at)} ${tip}V45m-3-4 3 4 3-4`} />
+        <path d={`M${x(at)} ${tip}V${axis - 8}m-3-4 3 4 3-4`} />
         <text x={x(at)} y={tip - 4} textAnchor="middle">{label}</text>
       </g>
     })}
@@ -55,7 +62,12 @@ function UnitGrid({ model, show }: { model: PracticeGrid; show: boolean }) {
 }
 
 function CrossedNumbers({ grid, show }: { grid: NonNullable<WorksheetPractice['arithmeticGrid']>; show: boolean }) {
-  return <table className="practice-crossed" aria-label="Produits en lignes et en colonnes">
+  const numbers = grid.values.flat().sort((a, b) => a - b)
+  return <>
+    <div className="practice-crossed-values" role="group" aria-label="Nombres à placer">
+      {numbers.map((value, index) => <span key={index}>{value}</span>)}
+    </div>
+    <table className="practice-crossed" aria-label="Produits en lignes et en colonnes">
     <tbody>
       {grid.values.map((line, y) => <Fragment key={y}>
         {y > 0 && <tr>{line.map((_, x) => <td colSpan={2} key={x}>×</td>)}</tr>}
@@ -67,7 +79,8 @@ function CrossedNumbers({ grid, show }: { grid: NonNullable<WorksheetPractice['a
       <tr>{grid.columnTotals.map((_, x) => <td key={x} colSpan={2}>=</td>)}</tr>
       <tr>{grid.columnTotals.map((value, x) => <td key={x} colSpan={2}>{value}</td>)}</tr>
     </tbody>
-  </table>
+    </table>
+  </>
 }
 
 function HexagonPyramid({ pyramid, show }: { pyramid: NonNullable<WorksheetPractice['pyramid']>; show: boolean }) {
@@ -114,11 +127,15 @@ function PrioritySquare({ puzzle, show }: { puzzle: NonNullable<WorksheetPractic
 
 export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
   return <div className="worksheet-practice">
-    {activity.rows?.map(({ question, answer }, index) => <div className="practice-row" key={index}>
-      <p>{question}</p>
-      {activity.grids?.[index] && <UnitGrid model={activity.grids[index]} show={show} />}
-      <span className="practice-answer">{show && <b className="practice-correct">{answer}</b>}</span>
-    </div>)}
+    {!activity.arithmeticGrid && activity.rows?.map(({ question, answer }, index) => {
+      const entries = activity.track?.points.length ? question.replace(/^Place /, '').replace(/\.$/, '').split(' · ') : []
+      const boxed = entries.length > 0 && entries.every(entry => /^[A-Z]\s*=/.test(entry))
+      return <div className="practice-row" key={index}>
+        {boxed ? <div className="practice-track-entries">{entries.map((entry, entryIndex) => <span key={entryIndex}>{entry}</span>)}</div> : <p>{question}</p>}
+        {activity.grids?.[index] && <UnitGrid model={activity.grids[index]} show={show} />}
+        <span className="practice-answer">{show && <b className="practice-correct">{answer}</b>}</span>
+      </div>
+    })}
     {activity.track && <PracticeNumberTrack track={activity.track} show={show} compact={activity.compactTrack} />}
     {activity.tracks?.map((track, index) => <PracticeNumberTrack key={index} track={track} show={show} />)}
     {activity.partitions && <div className="practice-partitions">
