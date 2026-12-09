@@ -305,6 +305,20 @@ test('algebra and geometry use the worksheet values regardless of the legacy lev
   assert.ok(worksheet('algèbre', 'nombres-lettres', undefined, 42).every(item => Number(item.prompt) >= 1))
 })
 
+test('one-digit column multiplication keeps a single integer multiplier digit', () => {
+  for (const type of ['multiplication-colonne', 'multiplication-colonne-poser']) {
+    for (const seed of [13, 42, 246]) {
+      const items = worksheet('algèbre', type, 'avance', seed, { numberLibre: true, numberMax: 300, numberResultMax: 300 })
+      assert.equal(items.length, 5, type)
+      for (const item of items) {
+        assert.ok(Number.isInteger(item.b) && item.b >= 1 && item.b <= 9, type)
+        assert.equal(item.result, item.a * item.b)
+        assert.ok(!item.digitsPartials?.length, type)
+      }
+    }
+  }
+})
+
 test('bounds and precision constrain the operands and computed totals', () => {
   const custom = { numberLibre: true, numberMin: 2.5, numberMax: 12, numberDecimals: true, numberDecimalPlaces: 1,
     numberSecondDecimalPlaces: 2 }

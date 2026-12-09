@@ -324,6 +324,10 @@ html,body,#root{
   font-variant-numeric:tabular-nums;font-family:inherit;
 }
 .column-op.has-centered-heading{container-type:inline-size}
+[data-exercise-type="multiplication-colonne"] .exercise-grid[data-columns="3"],
+[data-exercise-type="multiplication-colonne-poser"] .exercise-grid[data-columns="3"]{
+  --ex-pad-y:6px
+}
 .column-op.has-centered-heading .column-grid.school{
   --column-cell-size:min(28px, calc((100cqi - 6px - 17.6px * var(--app-font-scale, 1)) / var(--column-digits)));
   margin-inline:auto

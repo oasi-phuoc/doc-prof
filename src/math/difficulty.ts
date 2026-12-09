@@ -373,8 +373,7 @@ export function columnMulPair(
     const b = int(rng, 2, Math.max(2, bMax))
     return { a, b, result: a * b }
   }
-  const bMax = difficulty === 'avance' ? 12 : 9
-  const b = int(rng, 2, bMax)
+  const b = int(rng, 2, 9)
   const a = int(rng, 10, Math.floor(calcBound(difficulty) / b))
   return { a, b, result: a * b }
 }

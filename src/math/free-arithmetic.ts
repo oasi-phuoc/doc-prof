@@ -26,10 +26,12 @@ export function tryGenerateFreeArithmetic(
   const sb = 10 ** pb
   const limit = range.resultMax ?? Infinity
   const twoDigits = typeId.includes('-2chiffres')
+  const oneDigitMultiplier = pb === 0 && /^multiplication-colonne(?:-poser)?$/.test(typeId)
   const loA = Math.max(0, Math.ceil(range.min * sa - 1e-9))
   const loB = Math.max(twoDigits ? 10 * sb : op === '÷' ? 1 : 0, Math.ceil(range.min * sb - 1e-9))
   const hiA = Math.floor(Math.min(range.max, op === '+' ? limit - loB / sb : op === '×' && loB ? limit / (loB / sb) : Infinity) * sa + 1e-9)
-  const hiB = Math.floor(Math.min(range.max, twoDigits ? 99 : Infinity) * sb + 1e-9)
+  const maxMultiplier = oneDigitMultiplier ? 9 : twoDigits ? 99 : Infinity
+  const hiB = Math.floor(Math.min(range.max, maxMultiplier) * sb + 1e-9)
   const firstMin = op === '−' ? Math.max(loA, Math.ceil(loB * sa / sb)) : loA
   const empty = typeId.endsWith('-poser')
   const inColumns = typeId.includes('-colonne') || twoDigits

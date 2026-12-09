@@ -771,7 +771,8 @@ export function WorksheetSheet({
                         : pyramid ? pyramid.example ? 'Exemple' : `Question ${sourceIndex}` : `Question ${sourceIndex + 1}`}
                       mode={mode}
                       showSolidDrawingExample={!evalMode && sourceIndex === 0}
-                      centerColumnHeading={isSchoolColumnLayout(block.exerciseType)}
+                      centerColumnHeading={isSchoolColumnLayout(block.exerciseType) ||
+                        block.exerciseType === 'multiplication-colonne' || block.exerciseType === 'multiplication-colonne-poser'}
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
                       seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
                       hideNumber={block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||
