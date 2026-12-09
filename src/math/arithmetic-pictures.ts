@@ -530,7 +530,7 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
     if (available?.length === 0) return [noWorksheetValues()]
     return Array.from({ length: count }, () => {
       const [rows, columns] = available ? pick(rng, available) :
-        [int(rng, 2, MULTIPLICATION_PICTURE_LIMIT), int(rng, 2, MULTIPLICATION_PICTURE_LIMIT)]
+        [int(rng, 5, MULTIPLICATION_PICTURE_LIMIT), int(rng, 6, MULTIPLICATION_PICTURE_LIMIT)]
       return activity({ kind: 'multiply', form, rows, columns, groups: 1 }, String(rows * columns))
     })
   }
