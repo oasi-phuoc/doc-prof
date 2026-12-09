@@ -135,13 +135,13 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
     const pairs = activity.values.length / 2
     const number = activity.values.reduce((seed, value) => seed * 3 + value, 0)
     const outline = activity.outline ?? BLACKJACK_OUTLINES[number % BLACKJACK_OUTLINES.length]
-    return <div className="picture-blackjack" data-outline={outline} data-subtract={activity.subtract || undefined} style={{ '--card-pairs': pairs } as CSSProperties}>
+    return <div className="picture-blackjack" data-outline={outline} style={{ '--card-pairs': pairs } as CSSProperties}>
       {Array.from({ length: pairs }, (_, pair) => (
         <div className="picture-blackjack-pair" key={pair}>
           {activity.values.slice(pair * 2, pair * 2 + 2).map((value, i) => {
             const missing = pair * 2 + i === activity.hidden && !show
             const first = activity.subtract && pair === 0 && i === 0
-            return <span className="picture-blackjack-face" data-start={first || undefined} data-solution={show && pair * 2 + i === activity.hidden || undefined}
+            return <span className="picture-blackjack-face" data-solution={show && pair * 2 + i === activity.hidden || undefined}
               key={i} aria-label={missing ? 'Carte à compléter' : first ? `Nombre de départ ${value}` : undefined}>
               {missing ? '' : value}
             </span>

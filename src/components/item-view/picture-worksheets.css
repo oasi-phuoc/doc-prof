@@ -223,16 +223,6 @@
 .picture-blackjack[data-outline="ardoise"] { --blackjack-outline: #636f7e; }
 .picture-blackjack[data-outline="bronze"] { --blackjack-outline: #8e624a; }
 .picture-blackjack[data-outline="rose"] { --blackjack-outline: #8f536c; }
-.picture-blackjack[data-subtract], .picture-blackjack[data-subtract] .picture-blackjack-pair { gap: 1em; }
-.picture-blackjack[data-subtract] .picture-blackjack-face { position: relative; }
-.picture-blackjack[data-subtract] .picture-blackjack-face:not([data-start])::before {
-  content: '−';
-  position: absolute;
-  inset-inline-end: calc(100% + .25em);
-  top: 50%;
-  translate: 0 -50%;
-  color: var(--ink);
-}
 .picture-complement.is-twenty .picture-answer { border-radius: .8mm; height: 8mm; background: #fff0c5; border-color: #8e7237; }
 .picture-example { display: inline-block; border: 1px solid #8a7477; padding: .5mm 1mm; }
 .picture-bee {
@@ -256,7 +246,7 @@
   flex: 1 1 0;
   min-height: 0;
 }
-.sheet-body > [data-fill-picture-page] .exercise-item:is(.layout-picture-math, .layout-text) {
+.sheet-body > [data-fill-picture-page] .exercise-item:is(.layout-picture-math, .layout-text, .layout-inline) {
   flex: 1 1 0;
   align-self: stretch;
   align-items: stretch;

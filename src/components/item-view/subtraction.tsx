@@ -1,6 +1,15 @@
 import { subtractionObjects, type SubtractionObjectGroup } from '@/math/subtraction-objects'
 import { createRng, shuffle } from '@/math/rng'
 
+const SHEPHERD_BREEDS = [
+  { file: 'border-collie', name: 'Border collie' },
+  { file: 'berger-allemand', name: 'Berger allemand' },
+  { file: 'berger-australien', name: 'Berger australien' },
+  { file: 'berger-des-shetland', name: 'Berger des Shetland' },
+  { file: 'bobtail', name: 'Bobtail' },
+]
+const COLLECTION_IMAGES = `${import.meta.env.BASE_URL}lib/images/maths/collections`
+
 export function SubtractionObjectRow({ object, start, removed, transparent }: SubtractionObjectGroup & { transparent?: boolean }) {
   const { src, singular, plural } = subtractionObjects[object]
   const label = `${start} ${start === 1 ? singular : plural} au départ, ${removed} à enlever.`
@@ -30,22 +39,22 @@ export function PictureSubtractionEquation({ values, show }: { values: readonly 
 export function SheepPenView({ start, eaten, dogs, seed, number, show }: {
   start: number; eaten: number; dogs: number; seed: number; number: number; show: boolean
 }) {
+  const shepherds = shuffle(createRng(seed), SHEPHERD_BREEDS).slice(0, dogs)
   const animals = shuffle(createRng(seed), [
-    ...Array.from({ length: start }, (_, i) => `mouton-${i % 4 + 1}`),
-    ...Array.from({ length: dogs }, () => 'chien'),
-    ...Array<string | undefined>(14 - start - dogs).fill(undefined),
+    ...Array.from({ length: start }, (_, i) => ({ file: `mouton-${i % 4 + 1}`, alt: 'Mouton' })),
+    ...shepherds.map(({ file, name }) => ({ file: `enclos-moutons/${file}`, alt: `Chien de berger (${name})` })),
+    ...Array<undefined>(14 - start - shepherds.length).fill(undefined),
   ])
-  return <div className="sheep-pen-exercise" data-pen-color={number % 2 ? 'green' : 'ochre'}>
+  const sleeping = number % 2 === 0
+  return <div className="sheep-pen-exercise" data-pen-color={sleeping ? 'ochre' : 'green'} data-sleeping-wolf={sleeping || undefined}>
     <div className="sheep-pen">
       {animals.map((animal, index) => <span className="sheep-pen-slot" key={index}>
-        {animal === 'chien'
-          ? <span className="sheep-pen-dog"><img src="/lib/images/tcf/qcm-audit/vocab-chiens.webp" alt="Chien de berger" /></span>
-          : animal && <img src={`/lib/images/maths/collections/${animal}.webp`} alt="Mouton" />}
+        {animal && <img src={`${COLLECTION_IMAGES}/${animal.file}.webp`} alt={animal.alt} />}
       </span>)}
     </div>
     <div className="sheep-pen-wolf">
-      <img src="/lib/images/vocabulaire/animaux-sauvages/loup.webp" alt="Loup" />
       <strong aria-label={`${eaten} ${eaten === 1 ? 'mouton mangé' : 'moutons mangés'}`}>{eaten}</strong>
+      <img src={`${COLLECTION_IMAGES}/enclos-moutons/loup-${sleeping ? 'endormi' : 'debout'}.webp`} alt={sleeping ? 'Loup endormi' : 'Loup debout'} />
     </div>
     <PictureSubtractionEquation values={[start, eaten, start - eaten]} show={show} />
   </div>

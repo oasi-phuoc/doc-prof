@@ -2,6 +2,7 @@ import { int, pick, shuffle, type Rng } from './rng'
 import { calcBound } from './difficulty'
 import { keyDoorAnswer, keyDoorPuzzle, type KeyDoorPuzzle, type KeyDoorSettings } from './key-doors'
 import { SUBTRACTION_TARGETS } from './illustrated-arithmetic'
+import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
 import type { Difficulty, ExerciseBlock, MathItem } from './types'
 
 export const pictureMathTypes = {
@@ -28,7 +29,8 @@ export const pictureMathTypes = {
 } as const
 
 export function fillsPictureActivityPage(type: string): boolean {
-  return type === pictureMathTypes.paths || type === pictureMathTypes.keys || type === pictureMathTypes.pirates || type === SUBTRACTION_TARGETS
+  return type === pictureMathTypes.paths || type === pictureMathTypes.keys || type === pictureMathTypes.pirates ||
+    type === SUBTRACTION_TARGETS || type === SHEEP_PEN_SUBTRACTION
 }
 
 export const ADDITION_MENTAL = 'addition-decompose'
@@ -398,7 +400,7 @@ function makePiratePuzzle(rng: Rng, code: number[], previous: PirateScroll[] = [
     scrolls.push({ name: availableNames.pop()!, calculations, valid })
   }
   const mixed = shuffle(rng, scrolls)
-  return activity({ kind: 'pirates', code, scrolls: mixed }, mixed.filter(({ valid }) => valid).map(({ name }) => name).join(', '))
+  return { ...activity({ kind: 'pirates', code, scrolls: mixed }, mixed.filter(({ valid }) => valid).map(({ name }) => name).join(', ')), hideItemNumber: true }
 }
 
 export function completePirateScrolls(item: MathItem, rng: Rng): MathItem {
@@ -408,7 +410,7 @@ export function completePirateScrolls(item: MathItem, rng: Rng): MathItem {
   const calculations = scrolls.flatMap(scroll => scroll.calculations.map(pirateCalculationKey))
   if (scrolls.length === 6 && scrolls.filter(({ valid }) => valid).length === 2 &&
     scrolls.every(scroll => scroll.calculations.length === 4 && scroll.valid === matchesPirateCode(scroll, code)) &&
-    new Set(calculations).size === calculations.length) return item
+    new Set(calculations).size === calculations.length) return item.hideItemNumber ? item : { ...item, hideItemNumber: true }
   return { ...item, ...makePiratePuzzle(rng, code, scrolls) }
 }
 

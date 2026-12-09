@@ -69,7 +69,11 @@ test('sheep pens and the target game are generated and ordered in the subtractio
   const first = order.indexOf(SHEEP_PEN_SUBTRACTION)
   assert.deepEqual(order.slice(first, first + 5), [SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, BAG_SUBTRACT, SUBTRACTION_TARGETS, CALCULATION_CHAIN])
   assert.equal(sheepPenItems(createRng(42), 25).length, 25)
-  const pens = worksheet('algèbre', SHEEP_PEN_SUBTRACTION, 'facile', 42, { count: 2 })
+  const [sheet, extra] = buildWorksheets([{
+    domain: 'algèbre', topic: 'soustraction', exerciseType: SHEEP_PEN_SUBTRACTION, difficulty: 'facile', count: 2, columns: 1,
+  }], 42, 1, { a5: true, mathMaxItemsByConfig: { 0: 1 } })
+  assert.equal(extra, undefined)
+  const pens = sheet.items
   assert.equal(pens.length, 2)
   for (const pen of pens) {
     assert.ok(pen.hideItemNumber && pen.b <= pen.a && pen.a <= 10)
@@ -89,6 +93,13 @@ test('sheep pens and the target game are generated and ordered in the subtractio
     assert.equal(item.answer, correct.map(pair => pair.join(' − ')).join(', '))
   }
   assert.equal(players.size, 10)
+
+  const [saved] = worksheet('algèbre', SUBTRACTION_TARGETS, 'facile', 42, { count: 1, bubbleTarget: 57 })
+  const [reopened] = buildWorksheets([{
+    domain: 'algèbre', topic: 'soustraction', exerciseType: SUBTRACTION_TARGETS, count: 1, columns: 1,
+    libreItems: [saved], libreInstruction: 'Effectuez les soustractions sur les cibles. Entourez celles qui donnent le résultat demandé.',
+  }], 77)
+  assert.equal(reopened.blocks[0].instruction, 'Entourez toutes les cibles qui donnent 57.')
 })
 
 test('calculation link counts retain saved steps and missing signs default to twelve in two columns', () => {
@@ -145,8 +156,9 @@ test('the illustrated subtraction grids, keys and treasure chest have the reques
     return a - b === result && resizedKeys.doors.includes(result)
   }))
   const chest = build('pirates')
-  const verifyChest = ({ pictureMath: { code, scrolls }, answer }) => {
+  const verifyChest = ({ pictureMath: { code, scrolls }, answer, hideItemNumber }) => {
     const compare = (a, b) => a - b
+    assert.equal(hideItemNumber, true)
     assert.equal(new Set(code).size, 4)
     assert.equal(new Set(scrolls.map(({ name }) => name)).size, 6)
     assert.deepEqual(scrolls.map(({ calculations }) => calculations.length), [4, 4, 4, 4, 4, 4])
@@ -167,6 +179,7 @@ test('the illustrated subtraction grids, keys and treasure chest have the reques
     assert.equal(answer, winners.map(({ name }) => name).join(', '))
   }
   verifyChest(chest)
+  verifyChest(build('pirates', { libreItems: [{ ...chest, hideItemNumber: false }] }))
   const { code, scrolls } = chest.pictureMath
   const previous = scrolls.filter(({ valid }) => !valid).slice(0, 2).concat(scrolls.find(({ valid }) => valid))
   const reopened = build('pirates', { libreItems: [{ ...chest, pictureMath: { kind: 'pirates', code, scrolls: previous } }] })

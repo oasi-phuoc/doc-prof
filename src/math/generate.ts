@@ -13,6 +13,7 @@ import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { picturePracticeCapacity } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { subtractionTheoryForType, updateSavedSubtractionTheory } from './subtraction-theory'
+import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
 import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
@@ -30,7 +31,7 @@ import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionS
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticSettings, normalizeMentalStrategy,
   beeMazeInstruction, blackjackInstruction, completePirateScrolls, feederDecoyCount, feederInstruction, fillsPictureActivityPage, isFeederDefaultInstruction, pictureMathTypes, pyramidRows, resizeKeyDoorPuzzle, resizeSubtractionPaths } from './arithmetic-pictures'
 import { keyDoorCounts, keyDoorInstruction } from './key-doors'
-import { BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagArithmetic, normalizeBubbles, normalizeFishingAddition, resizeCalculationChain, SUM_BUBBLES } from './illustrated-arithmetic'
+import { BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagArithmetic, normalizeBubbles, normalizeFishingAddition, resizeCalculationChain, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { GENEVA_MAP_ID } from './real-map-catalog'
 import { REAL_MAP_TYPE } from './guided-practice'
@@ -924,6 +925,8 @@ export function buildPage(
         : block.exerciseType === FISHING_ADDITION && items[0]?.illustratedArithmetic?.kind === 'fishing'
           ? block.libreInstruction && block.libreInstruction !== fishingInstruction() && block.libreInstruction !== fishingInstruction(0)
             ? block.libreInstruction : fishingInstruction(items[0].illustratedArithmetic.decoyCount)
+        : items[0]?.illustratedArithmetic?.kind === 'subtraction-targets'
+          ? subtractionTargetInstruction(items[0].illustratedArithmetic.target, libre?.instruction)
         : block.exerciseType === pictureMathTypes.keys
           ? savedInstruction && ![keyDoorInstruction(0), keyDoorInstruction(1),
               'Calcule le résultat sur chaque clé. Relie la clé à la porte qui porte ce nombre. Certaines clés n’ouvrent aucune porte.'].includes(savedInstruction)
@@ -1266,7 +1269,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           }
         }
         const noHeader = Boolean(logisticsLayout?.hideChrome) || !a5 && (index > 0 || continuation)
-        const capacity = Math.min(mathMaxItems ?? Infinity,
+        const capacity = block.exerciseType === SHEEP_PEN_SUBTRACTION ? 2 : Math.min(mathMaxItems ?? Infinity,
           worksheetActivityCapacity(block, a5, largeText, noHeader, soutienOrders.has(block)))
         for (let offset = 0; offset < block.items.length; offset += capacity) {
           const end = offset + capacity

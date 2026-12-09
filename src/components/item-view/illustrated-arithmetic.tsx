@@ -66,30 +66,37 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
       return <SheepPenView start={item.a!} eaten={item.b!} dogs={exercise.dogs} seed={exercise.seed} number={number} show={solved} />
     case 'subtraction-targets': {
       const count = exercise.differences.length
-      const dense = count > 12
-      return <div className="subtraction-target-game" style={{
-        '--target-rows': Math.ceil(count / (dense ? 4 : 3)),
-        '--a5-target-rows': Math.ceil(count / (dense ? 5 : 3)),
-      } as CSSProperties}>
-        <div className="subtraction-target-player">
-          <p>Résultat à trouver <strong>{exercise.target}</strong></p>
-          <WorksheetImage src={`${art}tir-au-but/joueur-${exercise.player}.webp`} alt="Une jeune footballeuse tire dans un ballon." />
-        </div>
-        <div className="subtraction-targets" data-dense={dense || undefined}>
-          {exercise.differences.map(([a, b], index) => {
-            const key = `target:${exercise.player}:${exercise.target}:${a}:${b}:${index}`
-            const selected = solved ? a - b === exercise.target : colored.has(key)
-            return <button type="button" className="subtraction-target" key={key} aria-pressed={selected}
-              disabled={solved} data-correct={selected || undefined} onClick={() => setColored(current => {
-                const next = new Set(current)
-                if (next.has(key)) next.delete(key)
-                else next.add(key)
-                return next
-              })}>
-              <span>{a} − {b}</span>
-            </button>
-          })}
-        </div>
+      const split = count < 2 ? count : Math.min(count - 1, Math.ceil(count * .72))
+      const rng = createRng(exercise.player * 101 + exercise.target)
+      const fields = [
+        { area: 'top', ratio: 1.65, differences: exercise.differences.slice(0, split) },
+        { area: 'lower', ratio: 1.3, differences: exercise.differences.slice(split) },
+      ]
+      return <div className="subtraction-target-game">
+        {fields.map(({ area, ratio, differences }) => {
+          const { positions, columns, rows, symbolWidth } = scatterCountingObjects(differences.length, ratio, rng)
+          return <div className="subtraction-targets" data-zone={area} key={area} style={{
+            '--target-width': `${100 * symbolWidth / columns}cqw`,
+            '--target-height': `${100 * symbolWidth / rows}cqh`,
+          } as CSSProperties}>
+            {differences.map(([a, b], index) => {
+              const { x, y } = positions[index]!
+              const key = `target:${exercise.player}:${exercise.target}:${a}:${b}:${area}:${index}`
+              const selected = solved ? a - b === exercise.target : colored.has(key)
+              return <button type="button" className="subtraction-target" key={key} aria-pressed={selected}
+                style={{ left: `${100 * x / columns}%`, top: `${100 * y / rows}%` }}
+                disabled={solved} data-correct={selected || undefined} onClick={() => setColored(current => {
+                  const next = new Set(current)
+                  if (next.has(key)) next.delete(key)
+                  else next.add(key)
+                  return next
+                })}>
+                <span>{a} − {b}</span>
+              </button>
+            })}
+          </div>
+        })}
+        <WorksheetImage className="subtraction-target-player" src={`${art}tir-au-but/joueur-${exercise.player}.webp`} alt="Une jeune footballeuse tire dans un ballon." />
       </div>
     }
     case 'dice':

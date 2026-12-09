@@ -76,6 +76,16 @@ export function bubbleTarget(value = DEFAULT_BUBBLE_TARGET) {
   return Number.isFinite(value) ? Math.max(1, Math.min(MAX_BUBBLE_TARGET, Math.trunc(value))) : DEFAULT_BUBBLE_TARGET
 }
 
+export function subtractionTargetInstruction(target = DEFAULT_BUBBLE_TARGET, saved?: string) {
+  const instruction = saved?.trim()
+  if (!instruction || /^Entourez toutes les cibles qui donnent \d+\.$/.test(instruction) ||
+    instruction === 'Effectuez les soustractions sur les cibles. Entourez celles qui donnent le résultat demandé.') {
+    return `Entourez toutes les cibles qui donnent ${target}.`
+  }
+  const custom = instruction.replace(/\nLe résultat à trouver est \d+\.$/, '')
+  return custom.match(/\d+/g)?.includes(String(target)) ? custom : `${custom}\nLe résultat à trouver est ${target}.`
+}
+
 export const isBagArithmetic = (type: string) => type === BAG_ADD || type === BAG_SUBTRACT
 const choiceOperators: Readonly<Record<string, ArithOp>> = {
   [MISSING_NUMBER_TYPES.addition]: '+',
