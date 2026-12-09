@@ -10,6 +10,8 @@ export type NumberRange = {
   decimals: boolean
   places?: number
   secondPlaces?: number
+  secondMin?: number
+  secondMax?: number
   resultMax?: number
 }
 
@@ -23,6 +25,11 @@ export const MAX_FREE_DECIMAL_PLACES = 3
 
 export const noWorksheetValues = (): MathItem => ({ layout: 'text',
   prompt: 'Aucun calcul ne correspond à ces valeurs. Élargissez la plage dans les paramètres de l’exercice.', answer: '', noPoints: true, hideItemNumber: true })
+
+export function valuesInRange(range: NumberRange | undefined, operands: readonly number[], results: readonly number[]): boolean {
+  return !range || operands.every(value => value >= range.min && value <= range.max) &&
+    (range.resultMax == null || results.every(value => value <= range.resultMax!))
+}
 
 export function freeDecimalPlaces(value: number | undefined): number {
   return value != null && Number.isFinite(value)

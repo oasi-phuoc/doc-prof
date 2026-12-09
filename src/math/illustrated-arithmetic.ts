@@ -1,5 +1,5 @@
 import { inlineOp } from './column-arith'
-import { MULTIPLICATION_TABLE_RANGE } from './difficulty'
+import { MULTIPLICATION_TABLE_RANGE, noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { createRng, int, pick, shuffle, type Rng } from './rng'
 import { SHEEP_PEN_SUBTRACTION, sheepPenItems } from './subtraction-objects'
 import type { ArithOp, MathItem } from './types'
@@ -28,10 +28,13 @@ export const BUBBLE_CHARACTERS = [
   'bulles-jeune-adulte-chignon',
 ] as const
 export const FISHING_ADDITION = 'addition-peche-aux-resultats'
+export const FISHING_MULTIPLICATION = 'multiplication-relier-dizaines'
+export const isFishingPractice = (type: string) => type === FISHING_ADDITION || type === FISHING_MULTIPLICATION
 export const FISHING_COUNT = 10
 export const MIN_FISHING_COUNT = 4
 export const MAX_FISHING_COUNT = 20
 export const FISHING_MAX_TOTAL = 100
+export const NET_MAX_OPERAND = 99
 export const MAX_FISHING_DECOYS = 10
 const DEFAULT_FISHING_DECOYS = 4
 export const CALCULATION_CHAIN = 'soustraction-chaines-de-calcul'
@@ -100,14 +103,14 @@ export type IllustratedArithmetic =
   | { kind: 'sheep-pen'; dogs: number; seed: number }
   | { kind: 'subtraction-targets'; differences: [number, number][]; target: number; player: number }
   | { kind: 'bubbles'; sums: [number, number][]; target?: number; character?: typeof BUBBLE_CHARACTERS[number] }
-  | { kind: 'fishing'; sums: [number, number][]; totals: number[]; mirroredFish?: boolean[]; decoyCount?: number }
+  | { kind: 'fishing'; sums: [number, number][]; totals: number[]; mirroredFish?: boolean[]; decoyCount?: number; operation?: '×' }
   | { kind: 'chain'; start: number; changes: number[] }
   | { kind: 'signs'; numbers: number[]; signs: string[] }
   | { kind: 'choice'; choices: number[] }
 
 export function isIllustratedArithmetic(type: string) {
-  return isBagArithmetic(type) || Object.hasOwn(choiceOperators, type) ||
-    [SUM_BUBBLES, DICE_TOTALS, FISHING_ADDITION, CALCULATION_CHAIN, MISSING_SIGNS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_TARGETS].includes(type)
+  return isBagArithmetic(type) || isFishingPractice(type) || Object.hasOwn(choiceOperators, type) ||
+    [SUM_BUBBLES, DICE_TOTALS, CALCULATION_CHAIN, MISSING_SIGNS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_TARGETS].includes(type)
 }
 
 export function subtractionTargetAnswer(differences: readonly [number, number][], target: number) {
@@ -177,30 +180,46 @@ export function fishingOrientations(rng: Rng, count = FISHING_COUNT) {
   return shuffle(rng, Array.from({ length: count }, (_, index) => index < count / 2))
 }
 
-export function fishingDecoyCount(value = DEFAULT_FISHING_DECOYS) {
-  return Number.isFinite(value) ? Math.max(0, Math.min(MAX_FISHING_DECOYS, Math.trunc(value))) : DEFAULT_FISHING_DECOYS
+export function fishingDecoyCount(value?: number, multiplication = false) {
+  const fallback = multiplication ? 5 : DEFAULT_FISHING_DECOYS
+  return value != null && Number.isFinite(value) ? Math.max(0, Math.min(MAX_FISHING_DECOYS, Math.trunc(value))) : fallback
 }
 
-export function fishingInstruction(requestedDecoys?: number) {
+export function fishingInstruction(requestedDecoys?: number, multiplication = false) {
+  if (multiplication) {
+    const instruction = 'Calculez chaque multiplication. Reliez chaque filet à l’oiseau qui porte le résultat.'
+    return fishingDecoyCount(requestedDecoys, true) ? `${instruction} Certains oiseaux ne correspondent à aucun filet.` : instruction
+  }
   const instruction = 'Calcule chaque addition. Relie la canne au poisson qui porte le résultat.'
   return fishingDecoyCount(requestedDecoys) ? `${instruction} Certains poissons ne correspondent à aucune canne.` : instruction
 }
 
-export function fishingDecoys(totals: readonly number[], rng: Rng, requestedDecoys?: number): number[] {
-  const count = fishingDecoyCount(requestedDecoys)
+export function fishingDecoys(totals: readonly number[], rng: Rng, requestedDecoys?: number, multiplication = false): number[] {
+  const count = fishingDecoyCount(requestedDecoys, multiplication)
   if (count === 0) return []
   const used = new Set(totals)
-  const unused = Array.from({ length: FISHING_MAX_TOTAL + 1 }, (_, value) => value).filter(value => !used.has(value))
-  const nearby = unused.filter(value => totals.some(total => Math.abs(total - value) <= 2))
+  const step = multiplication ? 10 : 1
+  const maximum = multiplication ? Math.max(...totals) + 10 * MAX_FISHING_DECOYS : FISHING_MAX_TOTAL
+  const unused = Array.from({ length: Math.floor(maximum / step) + 1 }, (_, value) => value * step).filter(value => !used.has(value))
+  const nearby = unused.filter(value => totals.some(total => Math.abs(total - value) <= 2 * step))
   const close = new Set(nearby)
   return [...shuffle(rng, nearby), ...shuffle(rng, unused.filter(value => !close.has(value)))].slice(0, count)
 }
 
-export function normalizeFishingAddition(item: MathItem, requestedDecoys?: number, requestedRods?: number,
+export function matchingArithmeticTotal(a: number, b: number, operation?: '×') {
+  return operation === '×' ? a * b : a + b
+}
+
+export function matchingArithmeticAnswer(pairs: readonly [number, number][], operation?: '×') {
+  return pairs.map(([a, b]) => `${a} ${operation ?? '+'} ${b} = ${matchingArithmeticTotal(a, b, operation)}`).join(', ')
+}
+
+export function normalizeFishingPractice(item: MathItem, requestedDecoys?: number, requestedRods?: number,
   generated?: MathItem['illustratedArithmetic']): MathItem {
   const fishing = item.illustratedArithmetic
   if (fishing?.kind !== 'fishing') return item
-  const decoyCount = fishingDecoyCount(requestedDecoys ?? fishing.decoyCount)
+  const operation = fishing.operation
+  const decoyCount = fishingDecoyCount(requestedDecoys ?? fishing.decoyCount, operation === '×')
   const count = fishingRodCount(requestedRods)
   if (fishing.sums.length === count && fishing.totals.length === count) {
     return decoyCount === fishing.decoyCount ? item : { ...item, illustratedArithmetic: { ...fishing, decoyCount } }
@@ -208,17 +227,17 @@ export function normalizeFishingAddition(item: MathItem, requestedDecoys?: numbe
   const sumsByTotal = new Map<number, [number, number]>()
   const extraSums = generated?.kind === 'fishing' ? generated.sums : []
   for (const pair of [...fishing.sums, ...extraSums]) {
-    const total = pair[0] + pair[1]
+    const total = matchingArithmeticTotal(...pair, operation)
     if (!sumsByTotal.has(total)) sumsByTotal.set(total, pair)
   }
-  for (let total = 0; sumsByTotal.size < count; total++) {
+  for (let total = 0; !operation && sumsByTotal.size < count; total++) {
     if (!sumsByTotal.has(total)) sumsByTotal.set(total, [0, total])
   }
   const sums = [...sumsByTotal.values()].slice(0, count)
-  const possible = new Set(sums.map(([a, b]) => a + b))
+  const possible = new Set(sums.map(([a, b]) => matchingArithmeticTotal(a, b, operation)))
   const totals = [...fishing.totals.filter(total => possible.delete(total)), ...possible]
   return { ...item, illustratedArithmetic: { ...fishing, sums, totals, decoyCount },
-    answer: sums.map(([a, b]) => `${a} + ${b} = ${a + b}`).join(', ') }
+    answer: matchingArithmeticAnswer(sums, operation) }
 }
 
 export function bagArithmeticItems(type: string, count: number, rng: Rng): MathItem[] {
@@ -249,7 +268,8 @@ const SIGN_ROWS = [
 ] satisfies [number[], string[]][]
 
 export function illustratedArithmeticItems(type: string, count: number, rng: Rng, diceOutcome: DiceOutcome = 'wins',
-  requestedBubbles?: number, requestedTarget?: number, requestedRods?: number, requestedLoops?: number): MathItem[] | undefined {
+  requestedBubbles?: number, requestedTarget?: number, requestedRods?: number, requestedLoops?: number,
+  range?: NumberRange): MathItem[] | undefined {
   if (isBagArithmetic(type)) return bagArithmeticItems(type, count, rng)
   const op = choiceOperators[type]
   if (op) {
@@ -325,12 +345,28 @@ export function illustratedArithmeticItems(type: string, count: number, rng: Rng
       answer: correct.map(([a, b]) => `${a} + ${b}`).join(', '),
     }]
   }
-  if (type === FISHING_ADDITION) {
+  if (isFishingPractice(type)) {
     const rods = fishingRodCount(requestedRods)
     return Array.from({ length: count }, () => {
-      const totals = shuffle(rng, Array.from({ length: FISHING_MAX_TOTAL + 1 }, (_, total) => total)).slice(0, rods)
+      if (type === FISHING_MULTIPLICATION) {
+        const candidates = shuffle(rng, Array.from({ length: 9 }, (_, i) => (i + 1) * 10)
+          .flatMap(tens => Array.from({ length: range ? NET_MAX_OPERAND - 1 : 11 }, (_, i): [number, number] => [tens, i + 2]))
+          .filter(([a, b]) => valuesInRange(range, [a, b], [a * b])))
+        const distinct = new Map(candidates.map(pair => [pair[0] * pair[1], pair]))
+        if (distinct.size < rods) return noWorksheetValues()
+        const sums = [...distinct.values()].slice(0, rods).map(([a, b]): [number, number] => rng() < .5 ? [a, b] : [b, a])
+        const totals = shuffle(rng, sums.map(([a, b]) => a * b))
+        return { layout: 'text', illustratedArithmetic: { kind: 'fishing', operation: '×', sums, totals, mirroredFish: fishingOrientations(rng, rods), decoyCount: 5 },
+          answer: matchingArithmeticAnswer(sums, '×') }
+      }
+      const min = Math.max(0, Math.ceil(range?.min ?? 0))
+      const max = Math.min(FISHING_MAX_TOTAL, Math.floor(range?.max ?? Infinity))
+      const limit = Math.min(FISHING_MAX_TOTAL, 2 * max, Math.floor(range?.resultMax ?? Infinity))
+      const options = Array.from({ length: Math.max(0, limit - 2 * min + 1) }, (_, i) => i + 2 * min)
+      if (options.length < rods) return noWorksheetValues()
+      const totals = shuffle(rng, options).slice(0, rods)
       const sums = shuffle(rng, totals.map((total): [number, number] => {
-        const a = int(rng, 0, total)
+        const a = int(rng, Math.max(min, total - max), Math.min(max, total - min))
         return [a, total - a]
       }))
       return { layout: 'text', illustratedArithmetic: { kind: 'fishing', sums, totals, mirroredFish: fishingOrientations(rng, rods) },

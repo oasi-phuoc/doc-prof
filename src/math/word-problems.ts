@@ -4,7 +4,7 @@
  * Situations adaptées des fiches de compréhension (pas une copie des énoncés).
  */
 import { fmt } from './column-arith'
-import { calcBound } from './difficulty'
+import { calcBound, noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { describeSwissChange } from './money-change'
 import { createRng, int, pick, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
@@ -770,15 +770,17 @@ function pool(kind: ProblemKind, difficulty?: Difficulty): Spec[] {
   return byLevel.length > 0 ? byLevel : byKind
 }
 
-export function generateWordProblem(rng: Rng, difficulty: Difficulty, kind: ProblemKind): MathItem {
+export function generateWordProblem(rng: Rng, difficulty: Difficulty, kind: ProblemKind, range?: NumberRange): MathItem {
   const candidates = pool(kind, difficulty)
   const max = calcBound(difficulty)
-  for (let attempt = 0; attempt < 40; attempt++) {
+  for (let attempt = 0; attempt < (range ? 160 : 40); attempt++) {
     const spec = pick(rng, candidates)
     const vars = spec.roll(rng)
     const built = spec.build(vars)
-    if ([...Object.values(vars), built.result].every(value => value >= 0 && value <= max)) return itemFrom(spec, vars, built)
+    if (range ? valuesInRange(range, Object.values(vars), [built.result])
+      : [...Object.values(vars), built.result].every(value => value >= 0 && value <= max)) return itemFrom(spec, vars, built)
   }
+  if (range) return noWorksheetValues()
   for (const [index, spec] of candidates.entries()) {
     const vars = spec.roll(createRng(531 + index))
     const built = spec.build(vars)

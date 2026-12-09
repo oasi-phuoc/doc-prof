@@ -38,7 +38,8 @@ test('les nouvelles activités ont une consigne et un corrigé pour chaque quest
 test('les exercices de multiplication illustrée apparaissent une fois dans l’ordre demandé', () => {
   const { multiplicationImages, grids, dessertTrays, chocolate, eggs, counters, patio } = pictureMathTypes
   const ids = typesForTopic('multiplication').map(({ id }) => id)
-  assert.deepEqual(ids.slice(1, 6), [multiplicationImages, grids, dessertTrays, chocolate, 'multiplication-ligne'])
+  assert.deepEqual(ids.slice(1, 9), [multiplicationImages, grids, dessertTrays, chocolate,
+    pictureMathTypes.productPyramid, 'multiplication-relier-dizaines', 'multiplication-papillon', 'multiplication-ligne'])
   for (const archived of [eggs, counters, patio, 'multiplication-billes-couleur', 'multiplication-petits-gateaux', 'multiplication-boite-chocolats']) {
     assert(!ids.includes(archived))
     assert(exerciseTypeById[archived])
@@ -92,7 +93,7 @@ test('les tables par défaut vont de 1 à 12 avec un produit maximal de 144', ()
   for (const id of ['multiplication-ligne', 'multiplication-trou']) {
     assert.deepEqual(worksheetValueRange({ exerciseType: id }), { min: 1, max: 12, decimals: false, resultMax: 144 })
   }
-  assert.equal(worksheetValueRange({ exerciseType: 'multiplication-colonne' }).max, 100)
+  assert.equal(worksheetValueRange({ exerciseType: 'multiplication-colonne' }).max, 999)
   const rng = createRng(57)
   const bags = pictureMathItems(pictureMathTypes.multiplicationImages, 128, rng, 'facile', { numeracyVariant: 'counters' })
   assert.equal(new Set(bags.map(({ pictureMath }) => pictureMath.bagStyle)).size, 10)

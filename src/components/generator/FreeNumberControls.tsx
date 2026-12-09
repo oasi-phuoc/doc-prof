@@ -16,12 +16,15 @@ export function MathValuesSettings({ block, onApply }: {
 }) {
   const range = worksheetValueRange(block)!
   const kind = worksheetValueKind(block)
+  const separateFactors = kind === 'column-multiplication'
+  const allowsDecimals = kind !== 'integer' && kind !== 'bounded-activity'
   const separatePrecision = kind === 'operands'
   const [edits, setEdits] = useState<WorksheetValueFields>({})
   const [feedback, setFeedback] = useState<ReturnType<ApplyMathValues>>()
   const fields = {
     numberMin: range.min, numberMax: range.max,
-    numberResultMax: block.numberResultMax ?? (!block.numberLibre && range.resultMax !== range.max ? range.resultMax : undefined),
+    numberSecondMin: range.secondMin, numberSecondMax: range.secondMax,
+    numberResultMax: block.numberResultMax ?? (!separateFactors && !block.numberLibre && range.resultMax !== range.max ? range.resultMax : undefined),
     numberDecimals: range.decimals, numberDecimalPlaces: range.places, numberSecondDecimalPlaces: range.secondPlaces,
     ...edits,
   }
@@ -32,17 +35,19 @@ export function MathValuesSettings({ block, onApply }: {
   }
   function apply(all: boolean) {
     if (error) return
-    const { numberMin, numberMax, numberResultMax, numberDecimals, numberDecimalPlaces, numberSecondDecimalPlaces } = fields
+    const { numberMin, numberMax, numberSecondMin, numberSecondMax, numberResultMax, numberDecimals, numberDecimalPlaces, numberSecondDecimalPlaces } = fields
     const result = onApply({ numberMin, numberMax,
+      ...(separateFactors && { numberSecondMin, numberSecondMax }),
       ...(worksheetHasResultMax(kind) && { numberResultMax }),
-      ...(kind !== 'integer' && { numberDecimals, numberDecimalPlaces }),
+      ...(allowsDecimals && { numberDecimals, numberDecimalPlaces }),
       ...(separatePrecision && { numberSecondDecimalPlaces }),
     }, all)
     setFeedback(result)
     if (result.applied) setEdits({})
   }
   return <details className="phrase-settings activity-math-values">
-    <summary><span>Valeurs</span><small>{display(range.min)} à {display(range.max)}</small></summary>
+    <summary><span>Valeurs</span><small>{display(range.min)} à {display(range.max)}
+      {range.secondMin != null && range.secondMax != null && ` × ${display(range.secondMin)} à ${display(range.secondMax)}`}</small></summary>
     <form noValidate onSubmit={event => {
       event.preventDefault()
       apply(false)
@@ -50,23 +55,35 @@ export function MathValuesSettings({ block, onApply }: {
       <div className="number-libre-fields">
         <div className="worksheet-value-bounds">
           <label className="select-shell">
-            <span>Min</span>
+            <span>{separateFactors ? '1er nombre min' : 'Min'}</span>
             <NumberEntry className="pill-input" inputMode="decimal" min={0} step="any" value={fields.numberMin}
               onChange={event => change({ numberMin: event.currentTarget.valueAsNumber })} />
           </label>
           <label className="select-shell">
-            <span>Max</span>
+            <span>{separateFactors ? '1er nombre max' : 'Max'}</span>
             <NumberEntry className="pill-input" inputMode="decimal" min={0} step="any" value={fields.numberMax}
               onChange={event => change({ numberMax: event.currentTarget.valueAsNumber })} />
           </label>
         </div>
+        {separateFactors && <div className="worksheet-value-bounds">
+          <label className="select-shell">
+            <span>2e nombre min</span>
+            <NumberEntry className="pill-input" inputMode="numeric" min={0} step={1} value={fields.numberSecondMin}
+              onChange={event => change({ numberSecondMin: event.currentTarget.valueAsNumber })} />
+          </label>
+          <label className="select-shell">
+            <span>2e nombre max</span>
+            <NumberEntry className="pill-input" inputMode="numeric" min={0} step={1} value={fields.numberSecondMax}
+              onChange={event => change({ numberSecondMax: event.currentTarget.valueAsNumber })} />
+          </label>
+        </div>}
         {worksheetHasResultMax(kind) && <label className="select-shell worksheet-result-max">
           <span>Résultat max</span>
           <input className="pill-input" type="number" inputMode="decimal" min={0} step="any"
-            placeholder={String(fields.numberMax)} value={fields.numberResultMax ?? ''}
+            placeholder={String(separateFactors ? fields.numberMax * (fields.numberSecondMax ?? 0) : fields.numberMax)} value={fields.numberResultMax ?? ''}
             onChange={event => change({ numberResultMax: event.currentTarget.value === '' ? undefined : event.currentTarget.valueAsNumber })} />
         </label>}
-        {kind !== 'integer' && <>
+        {allowsDecimals && <>
           <div className="mode-toggle-block">
             <b>Décimales</b>
             <div className="mode-toggle" role="group" aria-label="Décimales">
@@ -77,7 +94,7 @@ export function MathValuesSettings({ block, onApply }: {
             </div>
           </div>
           {fields.numberDecimals && <>
-            <SelectBox label={separatePrecision ? 'Décimales du 1er nombre' : 'Chiffres après la virgule'}
+            <SelectBox label={separatePrecision || separateFactors ? 'Décimales du 1er nombre' : 'Chiffres après la virgule'}
               value={String(freeDecimalPlaces(fields.numberDecimalPlaces))}
               onChange={value => change({ numberDecimalPlaces: Number(value) })}>
               {decimalPlaceOptions}

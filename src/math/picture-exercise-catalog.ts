@@ -105,8 +105,6 @@ export function isMultiplicationPicturePractice(type: string) {
 }
 
 export const multiplicationPicturePractices = [
-  practice(p.productPyramid, 'multiplication', 'Pyramide apicole des produits',
-    'Regardez la pyramide complétée. Multipliez les deux nombres du dessous pour remplir la case juste au-dessus.', 4, 12),
   practice(p.multiplicationImages, 'multiplication', 'Multiplication en image',
     'Compte les groupes, puis les objets dans un groupe. Écris la multiplication et le total.', 3, MULTIPLICATION_PICTURE_QUESTION_LIMIT),
   practice(p.grids, 'multiplication', 'Quadrillages et pavés',
@@ -115,6 +113,8 @@ export const multiplicationPicturePractices = [
     'Compte les contenants, puis les pièces dans un contenant. Écris la multiplication et le nombre total de pièces.', 2, MULTIPLICATION_PICTURE_QUESTION_LIMIT),
   practice(p.chocolate, 'multiplication', 'Les plaques de chocolat', 'Compte les plaques. Calcule le nombre de carrés d’une plaque, puis le nombre total de carrés.',
     2, MULTIPLICATION_PICTURE_QUESTION_LIMIT),
+  practice(p.productPyramid, 'multiplication', 'Les pyramides',
+    'Regardez la pyramide complétée. Multipliez les deux nombres du dessous pour remplir la case juste au-dessus.', 9, 12),
 ]
 export const measurementPractices = [
   practice(g.paper, 'aires', 'L’air de rien',

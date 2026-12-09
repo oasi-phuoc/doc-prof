@@ -19,7 +19,25 @@
 .mental-closest-question { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2mm; border: 1px solid var(--purple); border-radius: 2mm; padding: 2mm; break-inside: avoid; }
 .mental-closest-question > .item-number { align-self: center; }
 .mental-closest-question > .mental-choice-row { grid-column: 2; }
+.mental-closest.is-unnumbered .mental-closest-question { grid-template-columns: minmax(0, 1fr); }
+.mental-closest.is-unnumbered .mental-choice-row { grid-column: 1; }
 .mental-color-key, .mental-choice-row { display: grid; gap: 2mm; }
+.butterfly-board {
+  display: grid; grid-template-rows: min(18%, 27mm) minmax(0, 1fr) min(18%, 27mm);
+  flex: 1 1 0; min-height: 0; width: 100%; gap: 2mm; print-color-adjust: exact;
+}
+.butterfly-corners { display: flex; justify-content: space-between; min-height: 0; }
+.butterfly-target, .butterfly-flower { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; }
+.butterfly-target { width: min(24%, 38mm); }
+.butterfly-flowers { display: grid; gap: 1mm; grid-auto-rows: minmax(0, 1fr); min-height: 0; }
+.butterfly-target svg, .butterfly-flower svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.butterfly-target path, .butterfly-flower path { stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.butterfly-target path { fill: var(--marker-color); }
+.butterfly-target .butterfly-antennae { fill: none; }
+.butterfly-flower path { fill: var(--marker-color, white); }
+.butterfly-target b, .butterfly-flower b { position: relative; font-size: .91em; line-height: 1; }
+.butterfly-target b { padding: .12em .32em; border-radius: .35em; background: var(--marker-color); }
+.a5-half .butterfly-board { grid-template-rows: 14% minmax(0, 1fr) 14%; gap: 1mm; }
 .mental-color-key { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .mental-choice-row { grid-template-columns: repeat(auto-fit, minmax(16mm, 1fr)); }
 .mental-key-chip, .mental-result {

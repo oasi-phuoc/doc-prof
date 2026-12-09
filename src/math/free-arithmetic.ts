@@ -1,4 +1,4 @@
-import { columnItem, divisionColumnItem, fmt, fmtOperand, inlineOp } from './column-arith'
+import { columnItem, divisionColumnItem, fmt, fmtOperand, inlineOp, isColumnMultiplication, padColumnMultiplication } from './column-arith'
 import { boundedDifference, noWorksheetValues, type NumberRange } from './difficulty'
 import { int, pick, type Rng } from './rng'
 import type { ArithOp, MathItem } from './types'
@@ -25,13 +25,14 @@ export function tryGenerateFreeArithmetic(
   const sa = 10 ** pa
   const sb = 10 ** pb
   const limit = range.resultMax ?? Infinity
+  const columnMultiplication = isColumnMultiplication(typeId)
   const twoDigits = typeId.includes('-2chiffres')
-  const oneDigitMultiplier = pb === 0 && /^multiplication-colonne(?:-poser)?$/.test(typeId)
+  const oneDigitMultiplier = pb === 0 && columnMultiplication && !twoDigits
   const loA = Math.max(0, Math.ceil(range.min * sa - 1e-9))
-  const loB = Math.max(twoDigits ? 10 * sb : op === '÷' ? 1 : 0, Math.ceil(range.min * sb - 1e-9))
+  const loB = Math.max(twoDigits ? 10 * sb : op === '÷' ? 1 : 0, Math.ceil((range.secondMin ?? range.min) * sb - 1e-9))
   const hiA = Math.floor(Math.min(range.max, op === '+' ? limit - loB / sb : op === '×' && loB ? limit / (loB / sb) : Infinity) * sa + 1e-9)
   const maxMultiplier = oneDigitMultiplier ? 9 : twoDigits ? 99 : Infinity
-  const hiB = Math.floor(Math.min(range.max, maxMultiplier) * sb + 1e-9)
+  const hiB = Math.floor(Math.min(range.secondMax ?? range.max, maxMultiplier) * sb + 1e-9)
   const firstMin = op === '−' ? Math.max(loA, Math.ceil(loB * sa / sb)) : loA
   const empty = typeId.endsWith('-poser')
   const inColumns = typeId.includes('-colonne') || twoDigits
@@ -119,7 +120,7 @@ export function tryGenerateFreeArithmetic(
       const missing = typeId.endsWith('-trou') ? pick(rng, ['a', 'b'] as const) : 'result'
       item = inlineOp(op, a, b, result, missing, places)
     }
-    items.push({ ...item, freeOperandPlaces: places })
+    items.push({ ...(columnMultiplication ? padColumnMultiplication(item) : item), freeOperandPlaces: places })
   }
   return items
 }

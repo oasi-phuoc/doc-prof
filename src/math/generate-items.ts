@@ -21,6 +21,7 @@ import {
   decimalSubPair,
   distinctRangeValues,
   noWorksheetValues,
+  valuesInRange,
   nombreBound,
   pairAdd,
   pairDiv,
@@ -139,7 +140,7 @@ export function generateItems(
   const line = lineArithmeticItems(typeId, count, rng, difficulty, range, coordOptions)
   if (line) return line
   const illustratedArithmetic = illustratedArithmeticItems(typeId, count, rng, coordOptions?.diceOutcome, coordOptions?.bubbleCount,
-    coordOptions?.bubbleTarget, coordOptions?.fishingRodCount, coordOptions?.chainLoopCount)
+    coordOptions?.bubbleTarget, coordOptions?.fishingRodCount, coordOptions?.chainLoopCount, range)
   if (illustratedArithmetic) return illustratedArithmetic
   const constructionsForShape = figureConstructionItems(typeId, count, rng, coordOptions?.targetShape, coordOptions?.figureCompletionVariant)
   if (constructionsForShape) return constructionsForShape
@@ -153,7 +154,7 @@ export function generateItems(
   if (measurement) return measurement
   const pictureType = isMentalArithmetic(typeId)
     ? mentalArithmeticSettings(typeId, coordOptions?.additionMentalVariant).pictureType ?? typeId : typeId
-  const pictureMath = pictureMathItems(pictureType, count, rng, difficulty, coordOptions)
+  const pictureMath = pictureMathItems(pictureType, count, rng, difficulty, coordOptions, range)
   if (pictureMath) return pictureMath
   const counting = countingItems(typeId, count, rng, coordOptions?.countingFrenchCase, range)
   if (counting) return counting
@@ -447,25 +448,29 @@ function generateOne(
         answer: left < right ? '<' : left > right ? '>' : '=',
       }
     }
-    case 'estimation-dizaine': {
-      const draw = () => (range ? pickInRange(rng, range) : int(rng, 1, max - 1))
-      let n = draw()
-      for (let guard = 0; guard < 20 && n % 10 === 0; guard++) n = draw()
-      return { layout: 'inline', prompt: `${fmt(n)} ≈`, answer: String(roundTo(n, 10)) }
-    }
+    case 'estimation-dizaine':
     case 'estimation-centaine': {
-      const draw = () => (range ? pickInRange(rng, range) : int(rng, 1, max - 1))
+      const step = typeId === 'estimation-dizaine' ? 10 : 100
+      const available = range?.resultMax == null ? max
+        : Math.min(max, Math.floor(range.resultMax / step) * step + step / 2 - 1)
+      if (range && Math.ceil(range.min) > Math.floor(available)) return noWorksheetValues()
+      const draw = () => range ? pickInRange(rng, { ...range, max: available }) : int(rng, 1, max - 1)
       let n = draw()
-      for (let guard = 0; guard < 20 && n % 100 === 0; guard++) n = draw()
-      return { layout: 'inline', prompt: `${fmt(n)} ≈`, answer: String(roundTo(n, 100)) }
+      for (let guard = 0; guard < 20 && n % step === 0; guard++) n = draw()
+      return { layout: 'inline', prompt: `${fmt(n)} ≈`, answer: String(roundTo(n, step)) }
     }
-    case 'estimation-somme': {
-      const p = pairAdd(rng, difficulty, range)
-      return { layout: 'inline', prompt: `${fmt(p.a)} + ${fmt(p.b)} ≈`, answer: String(roundTo(p.a, 10) + roundTo(p.b, 10)) }
-    }
+    case 'estimation-somme':
     case 'estimation-difference': {
-      const p = pairSub(rng, difficulty, range)
-      return { layout: 'inline', prompt: `${fmt(p.a)} − ${fmt(p.b)} ≈`, answer: String(roundTo(p.a, 10) - roundTo(p.b, 10)) }
+      const addition = typeId === 'estimation-somme'
+      const pair = addition ? pairAdd : pairSub
+      for (let attempt = 0; attempt < 48; attempt++) {
+        const { a, b } = range && attempt === 47 ? { a: Math.ceil(range.min), b: Math.ceil(range.min) } : pair(rng, difficulty, range)
+        const result = roundTo(a, 10) + (addition ? 1 : -1) * roundTo(b, 10)
+        if (valuesInRange(range, [a, b], [result])) return {
+          layout: 'inline', prompt: `${fmt(a)} ${addition ? '+' : '−'} ${fmt(b)} ≈`, answer: String(result),
+        }
+      }
+      return noWorksheetValues()
     }
     case 'multiplication-ligne': {
       const p = pairMul(rng, difficulty, range ?? MULTIPLICATION_TABLE_RANGE)
@@ -515,19 +520,22 @@ function generateOne(
       return divisionColumnItem(dividend, divisor, typeId.endsWith('poser'), 0)
     }
     case 'problemes-addition':
-      return makeWordProblem(rng, difficulty, 'addition')
+      return makeWordProblem(rng, difficulty, 'addition', range)
     case 'problemes-soustraction':
-      return makeWordProblem(rng, difficulty, 'soustraction')
+      return makeWordProblem(rng, difficulty, 'soustraction', range)
     case 'problemes-add-sub':
-      return makeWordProblem(rng, difficulty, 'add-sub')
+      return makeWordProblem(rng, difficulty, 'add-sub', range)
     case 'problemes-multiplication':
-      return makeWordProblem(rng, difficulty, 'multiplication')
+      return makeWordProblem(rng, difficulty, 'multiplication', range)
     case 'problemes-division':
-      return makeWordProblem(rng, difficulty, 'division')
+      return makeWordProblem(rng, difficulty, 'division', range)
     case 'problemes-melange':
-      return makeWordProblem(rng, difficulty, 'melange')
+      return makeWordProblem(rng, difficulty, 'melange', range)
     case 'multiples-reconnaitre': {
-      const base = int(rng, 2, 9)
+      const low = range ? Math.max(2, Math.ceil(range.min)) : 2
+      const high = range ? Math.floor(range.max) : 9
+      if (high < low) return noWorksheetValues()
+      const base = int(rng, low, high)
       const yes = rng() < 0.5
       const n = range
         ? (() => {
@@ -541,12 +549,39 @@ function generateOne(
       return { layout: 'inline', prompt: `${n} est-il un multiple de ${base} ?`, answer: n % base === 0 ? 'oui' : 'non' }
     }
     case 'multiples-diviseurs': {
-      const n = pick(rng, [12, 18, 20, 24, 30, 36, 42, 48])
-      const list: number[] = []
-      for (let d = 1; d <= n; d++) if (n % d === 0) list.push(d)
-      return { layout: 'text', prompt: `Quels sont les diviseurs de ${n} ?`, answer: list.join(' ; ') }
+      const min = range ? Math.max(1, Math.ceil(range.min)) : 1
+      const max = range ? Math.floor(Math.min(range.max, range.resultMax ?? Infinity, 999_999)) : 48
+      if (max < min) return noWorksheetValues()
+      const n = range ? int(rng, min, max) : pick(rng, [12, 18, 20, 24, 30, 36, 42, 48])
+      const list = new Set<number>()
+      for (let d = 1; d * d <= n; d++) if (n % d === 0) { list.add(d); list.add(n / d) }
+      return { layout: 'text', prompt: `Quels sont les diviseurs de ${n} ?`, answer: [...list].sort((a, b) => a - b).join(' ; ') }
     }
+    case 'multiples-ppcm':
     case 'multiples-pgcd': {
+      if (range) {
+        const min = Math.max(1, Math.ceil(range.min))
+        const max = Math.min(999_999, Math.floor(range.max))
+        if (max < min) return noWorksheetValues()
+        const divisor = typeId === 'multiples-pgcd'
+        for (let attempt = 0; attempt < 96; attempt++) {
+          const a = attempt === 95 ? min : int(rng, min, max)
+          const b = attempt === 95 ? min : int(rng, min, max)
+          const result = divisor ? gcd(a, b) : lcm(a, b)
+          if (valuesInRange(range, [a, b], [result])) return { layout: 'inline',
+            prompt: `${divisor ? 'PGCD' : 'PPCM'}(${a} ; ${b}) =`, answer: String(result) }
+        }
+        return noWorksheetValues()
+      }
+      if (typeId === 'multiples-ppcm') {
+        const k1 = int(rng, 2, difficulty === 'facile' ? 8 : difficulty === 'moyen' ? 16 : 28)
+        let k2 = int(rng, 2, difficulty === 'facile' ? 8 : difficulty === 'moyen' ? 16 : 28)
+        while (k2 === k1) k2 = int(rng, 2, difficulty === 'facile' ? 8 : difficulty === 'moyen' ? 16 : 28)
+        const upper = Math.floor(calcBound(difficulty) / lcm(k1, k2))
+        const g = int(rng, Math.min(difficulty === 'facile' ? 1 : difficulty === 'moyen' ? 2 : 4, upper),
+          Math.min(difficulty === 'facile' ? 4 : difficulty === 'moyen' ? 12 : 24, upper))
+        return { layout: 'inline', prompt: `PPCM(${g * k1} ; ${g * k2}) =`, answer: String(lcm(g * k1, g * k2)) }
+      }
       const gMin = difficulty === 'facile' ? 2 : difficulty === 'moyen' ? 4 : 8
       const gMax = difficulty === 'facile' ? 8 : difficulty === 'moyen' ? 24 : 48
       const fMin = difficulty === 'facile' ? 2 : 3
@@ -559,20 +594,6 @@ function generateOne(
       const a = g * k1
       const b = g * k2
       return { layout: 'inline', prompt: `PGCD(${a} ; ${b}) =`, answer: String(gcd(a, b)) }
-    }
-    case 'multiples-ppcm': {
-      const gMin = difficulty === 'facile' ? 1 : difficulty === 'moyen' ? 2 : 4
-      const gMax = difficulty === 'facile' ? 4 : difficulty === 'moyen' ? 12 : 24
-      const fMin = difficulty === 'facile' ? 2 : 3
-      const fMax = difficulty === 'facile' ? 8 : difficulty === 'moyen' ? 16 : 28
-      const k1 = int(rng, fMin, fMax)
-      let k2 = int(rng, fMin, fMax)
-      while (k2 === k1) k2 = int(rng, fMin, fMax)
-      const upper = Math.floor(calcBound(difficulty) / lcm(k1, k2))
-      const g = int(rng, Math.min(gMin, upper), Math.min(gMax, upper))
-      const a = g * k1
-      const b = g * k2
-      return { layout: 'inline', prompt: `PPCM(${a} ; ${b}) =`, answer: String(lcm(a, b)) }
     }
     case 'fractions-identifier': {
       const n = int(rng, 1, 9)
@@ -711,15 +732,20 @@ function generateOne(
       return { layout: 'inline', prompt: askPct ? `${pair[0]} =` : `${pair[1]} =`, answer: askPct ? pair[1] : pair[0] }
     }
     case 'proportion-de': {
-      const pct = pick(rng, [10, 20, 25, 50])
-      const n = range ? pickInRange(rng, range) : pct === 25 ? int(rng, 2, 8) * 4 : int(rng, 2, 12) * 10
+      const eligible = [10, 20, 25, 50].filter(pct => range?.resultMax == null || Math.ceil(range.min) * pct / 100 <= range.resultMax)
+      if (eligible.length === 0) return noWorksheetValues()
+      const pct = pick(rng, eligible)
+      const n = range ? pickInRange(rng, { ...range, max: Math.min(range.max, (range.resultMax ?? Infinity) * 100 / pct) })
+        : pct === 25 ? int(rng, 2, 8) * 4 : int(rng, 2, 12) * 10
       return { layout: 'inline', prompt: `${pct} % de ${fmt(n)} =`, answer: fmt(roundToPlaces((pct * n) / 100, 4)) }
     }
     case 'proportion-var': {
-      const n = range ? pickInRange(rng, range) : int(rng, 2, 12) * 10
-      const pct = pick(rng, [10, 20, 25])
-      const up = rng() < 0.5
-      const result = roundToPlaces(up ? n * (1 + pct / 100) : n * (1 - pct / 100), 4)
+      const choices = [10, 20, 25].flatMap(pct => [true, false].map(up => ({ pct, up, rate: 1 + (up ? pct : -pct) / 100 })))
+        .filter(({ rate }) => range?.resultMax == null || Math.ceil(range.min) * rate <= range.resultMax)
+      if (!choices.length) return noWorksheetValues()
+      const { pct, up, rate } = pick(rng, choices)
+      const n = range ? pickInRange(rng, { ...range, max: Math.min(range.max, (range.resultMax ?? Infinity) / rate) }) : int(rng, 2, 12) * 10
+      const result = roundToPlaces(n * rate, 4)
       return {
         layout: 'inline',
         prompt: up ? `${fmt(n)} augmenté de ${pct} % =` : `${fmt(n)} diminué de ${pct} % =`,
@@ -727,8 +753,11 @@ function generateOne(
       }
     }
     case 'proportion-problemes': {
-      const n = range ? pickInRange(rng, range) : int(rng, 4, 12) * 10
-      const pct = pick(rng, [10, 20, 25, 50])
+      const eligible = [10, 20, 25, 50].filter(pct => range?.resultMax == null || Math.ceil(range.min) * (1 - pct / 100) <= range.resultMax)
+      if (!eligible.length) return noWorksheetValues()
+      const pct = pick(rng, eligible)
+      const n = range ? pickInRange(rng, { ...range, max: Math.min(range.max, (range.resultMax ?? Infinity) / (1 - pct / 100)) })
+        : int(rng, 4, 12) * 10
       const result = fmt(roundToPlaces(n - (pct * n) / 100, 4))
       return {
         layout: 'text',
@@ -747,21 +776,31 @@ function generateOne(
     }
     case 'relatifs-add': {
       const signed = () => (range ? pickInRange(rng, range) * (rng() < 0.5 ? -1 : 1) : int(rng, -15, 15))
-      const a = signed()
-      const b = signed()
-      const op: ArithOp = rng() < 0.5 ? '+' : '−'
-      const result = roundToPlaces(op === '+' ? a + b : a - b, 4)
-      return { layout: 'inline', prompt: `(${fmt(a)}) ${op} (${fmt(b)}) =`, answer: fmt(result) }
+      for (let attempt = 0; attempt < 48; attempt++) {
+        const a = signed()
+        const b = attempt === 47 ? a : signed()
+        const op = attempt !== 47 && rng() < 0.5 ? '+' : '−'
+        const result = roundToPlaces(op === '+' ? a + b : a - b, 4)
+        if (valuesInRange(range, [Math.abs(a), Math.abs(b)], [Math.abs(result)])) return {
+          layout: 'inline', prompt: `(${fmt(a)}) ${op} (${fmt(b)}) =`, answer: fmt(result),
+        }
+      }
+      return noWorksheetValues()
     }
     case 'relatifs-mul': {
       if (range) {
-        const a = pickInRange(rng, range) * (rng() < 0.5 ? -1 : 1) || 2
-        const b = int(rng, 2, 9) * (rng() < 0.5 ? -1 : 1)
-        if (rng() < 0.6) {
-          return { layout: 'inline', prompt: `(${fmt(a)}) × (${b}) =`, answer: fmt(roundToPlaces(a * b, 4)) }
+        for (let attempt = 0; attempt < 96; attempt++) {
+          const a = (attempt === 95 ? Math.ceil(range.min) : pickInRange(rng, range)) * (rng() < 0.5 ? -1 : 1)
+          const b = (attempt === 95 ? Math.ceil(range.min) : pickInRange(rng, range)) * (rng() < 0.5 ? -1 : 1)
+          const prod = a * b
+          if (attempt !== 95 && rng() > .6 && b !== 0 && valuesInRange(range, [Math.abs(prod), Math.abs(b)], [Math.abs(a)])) {
+            return { layout: 'inline', prompt: `(${fmt(prod)}) ÷ (${fmt(b)}) =`, answer: fmt(a) }
+          }
+          if (valuesInRange(range, [Math.abs(a), Math.abs(b)], [Math.abs(prod)])) return {
+            layout: 'inline', prompt: `(${fmt(a)}) × (${fmt(b)}) =`, answer: fmt(prod),
+          }
         }
-        const dividend = roundToPlaces(a * b, 4)
-        return { layout: 'inline', prompt: `(${fmt(dividend)}) ÷ (${b}) =`, answer: fmt(a) }
+        return noWorksheetValues()
       }
       const a = int(rng, -9, 9) || 2
       const b = int(rng, -9, 9) || 3
@@ -775,24 +814,38 @@ function generateOne(
       return { layout: 'inline', prompt: mul ? `(${a}) × (${b}) =` : `(${a}) ÷ (${b}) =`, answer: fmt(result) }
     }
     case 'puissances-calcul': {
-      const a = range ? pickInRange(rng, range) : int(rng, 2, 9)
-      const p = pick(rng, [2, 3])
+      const exponents = [2, 3].filter(p => range?.resultMax == null || Math.ceil(range.min) ** p <= range.resultMax)
+      if (!exponents.length) return noWorksheetValues()
+      const p = pick(rng, exponents)
+      const a = range ? pickInRange(rng, { ...range, max: Math.min(range.max, (range.resultMax ?? Infinity) ** (1 / p)) }) : int(rng, 2, 9)
       const result = roundToPlaces(a ** p, 6)
       return { layout: 'inline', prompt: `${fmt(a)}${p === 2 ? '²' : '³'} =`, answer: fmt(result) }
     }
     case 'puissances-10': {
-      const p = int(rng, 1, 4)
-      return { layout: 'inline', prompt: `10${['¹', '²', '³', '⁴'][p - 1]} =`, answer: String(10 ** p) }
+      const min = range ? Math.ceil(range.min) : 1
+      const max = range ? Math.min(15, Math.floor(range.max), Math.floor(Math.log10(range.resultMax ?? Infinity))) : 4
+      if (max < min) return noWorksheetValues()
+      const p = int(rng, min, max)
+      const exponent = String(p).replace(/\d/g, digit => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(digit)]!)
+      return { layout: 'inline', prompt: `10${exponent} =`, answer: fmt(10 ** p) }
     }
     case 'puissances-racine': {
-      const a = int(rng, 2, 12)
+      const min = range ? Math.ceil(Math.sqrt(range.min)) : 2
+      const max = range ? Math.floor(Math.min(Math.sqrt(range.max), range.resultMax ?? Infinity)) : 12
+      if (max < min) return noWorksheetValues()
+      const a = int(rng, min, max)
       return { layout: 'inline', prompt: `√${a * a} =`, answer: String(a) }
     }
     case 'puissances-priorite': {
-      const a = int(rng, 2, 6)
-      const b = int(rng, 2, 5)
-      const c = int(rng, 2, 4)
-      return { layout: 'inline', prompt: `${a} + ${b} × ${c} =`, answer: String(a + b * c) }
+      const min = Math.ceil(range?.min ?? 0)
+      for (let attempt = 0; attempt < 48; attempt++) {
+        const operands = range ? [0, 1, 2].map(() => attempt === 47 ? min : pickInRange(rng, range))
+          : [int(rng, 2, 6), int(rng, 2, 5), int(rng, 2, 4)]
+        const [a, b, c] = operands as [number, number, number]
+        const result = a + b * c
+        if (valuesInRange(range, operands, [result])) return { layout: 'inline', prompt: `${a} + ${b} × ${c} =`, answer: String(result) }
+      }
+      return noWorksheetValues()
     }
     case 'expressions-substituer': {
       const n = int(rng, 2, 6)

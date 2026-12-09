@@ -1,5 +1,5 @@
 import { fmt } from './column-arith'
-import { MULTIPLICATION_TABLE_RANGE, pickInRange, type NumberRange } from './difficulty'
+import { MULTIPLICATION_TABLE_RANGE, noWorksheetValues, pickInRange, type NumberRange } from './difficulty'
 import { int, pick, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
 
@@ -77,8 +77,14 @@ export function tryGenerateNumberRepresentations(
     case 'nombres-droite-graduee':
       return Array.from({ length: count }, () => generateNumberLine(rng, difficulty, range))
     case REPEATED_ADDITION: {
-      const maxCards = repeatedAdditionCardLimit(repeatedAdditionMaxCards)
-      return Array.from({ length: count }, () => generateRepeatedAddition(rng, int(rng, 1, maxCards), range))
+      const resultMax = range?.resultMax ?? Infinity
+      const min = Math.ceil(range?.min ?? 1)
+      const maxCards = Math.min(repeatedAdditionCardLimit(repeatedAdditionMaxCards), min > 0 ? Math.floor(resultMax / min) : Infinity)
+      if (maxCards < 1) return [noWorksheetValues()]
+      return Array.from({ length: count }, () => {
+        const cards = int(rng, 1, maxCards)
+        return generateRepeatedAddition(rng, cards, range ? { ...range, max: Math.min(range.max, Math.floor(resultMax / cards)) } : undefined)
+      })
     }
     case 'fonctions-regle':
       return Array.from({ length: count }, () => generateFunctionRule(rng, difficulty))

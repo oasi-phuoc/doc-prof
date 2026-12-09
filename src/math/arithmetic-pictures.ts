@@ -1,7 +1,8 @@
 import { int, pick, shuffle, type Rng } from './rng'
-import { calcBound, MULTIPLICATION_TABLE_RANGE } from './difficulty'
+import { calcBound, MULTIPLICATION_TABLE_RANGE, noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { keyDoorAnswer, keyDoorPuzzle, type KeyDoorPuzzle, type KeyDoorSettings } from './key-doors'
-import { SUBTRACTION_TARGETS } from './illustrated-arithmetic'
+import { FISHING_MULTIPLICATION, SUBTRACTION_TARGETS } from './illustrated-arithmetic'
+import { mentalTypes } from './mental-practice'
 import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
 import type { Difficulty, ExerciseBlock, MathItem } from './types'
 
@@ -63,7 +64,8 @@ export const multiplicationImageForm = (variant?: string): MultiplicationImageFo
 
 export function fillsPictureActivityPage(type: string): boolean {
   return type === pictureMathTypes.paths || type === pictureMathTypes.keys || type === pictureMathTypes.pirates ||
-    type === SUBTRACTION_TARGETS || type === SHEEP_PEN_SUBTRACTION
+    type === SUBTRACTION_TARGETS || type === SHEEP_PEN_SUBTRACTION ||
+    type === FISHING_MULTIPLICATION || type === mentalTypes.butterfly
 }
 
 export const ADDITION_MENTAL = 'addition-decompose'
@@ -500,15 +502,21 @@ function sumMaze(rng: Rng, max: number) {
 }
 
 export function pictureMathItems(type: string, count: number, rng: Rng,
-  difficulty: Difficulty = 'moyen', settings: PictureMathSettings = {}): MathItem[] | undefined {
+  difficulty: Difficulty = 'moyen', settings: PictureMathSettings = {}, range?: NumberRange): MathItem[] | undefined {
   const entry = Object.entries(pictureMathTypes).find(([, id]) => id === type)
   if (!entry) return
   const kind = entry[0] as keyof typeof pictureMathTypes
+  const pairs = (leftMin: number, leftMax: number, rightMin: number, rightMax: number) =>
+    range ? Array.from({ length: leftMax - leftMin + 1 }, (_, a) => a + leftMin)
+      .flatMap(a => Array.from({ length: rightMax - rightMin + 1 }, (_, b): [number, number] => [a, b + rightMin]))
+      .filter(([a, b]) => valuesInRange(range, [a, b], [a * b])) : undefined
   if (kind === 'multiplicationImages') {
     const form = multiplicationImageForm(settings.numeracyVariant)
+    const available = pairs(1, MULTIPLICATION_PICTURE_LIMIT, multiplicationImageMinObjects(form), MULTIPLICATION_PICTURE_LIMIT)
+    if (available?.length === 0) return [noWorksheetValues()]
     return Array.from({ length: count }, () => {
-      const groups = int(rng, 1, MULTIPLICATION_PICTURE_LIMIT)
-      const groupSize = int(rng, multiplicationImageMinObjects(form), MULTIPLICATION_PICTURE_LIMIT)
+      const [groups, groupSize] = available ? pick(rng, available) :
+        [int(rng, 1, MULTIPLICATION_PICTURE_LIMIT), int(rng, multiplicationImageMinObjects(form), MULTIPLICATION_PICTURE_LIMIT)]
       const rows = form === 'counters' ? 3 : 2
       const bagStyle = form === 'counters' ? int(rng, 0, MULTIPLICATION_BAG_STYLES - 1) : undefined
       const marbleLetter = form === 'marbles' ? int(rng, 0, MULTIPLICATION_MARBLE_LETTERS - 1) : undefined
@@ -518,24 +526,31 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
   }
   if (kind === 'grids') {
     const form = settings.numeracyVariant === 'patio' ? 'patio' : 'grids'
+    const available = pairs(2, MULTIPLICATION_PICTURE_LIMIT, 2, MULTIPLICATION_PICTURE_LIMIT)
+    if (available?.length === 0) return [noWorksheetValues()]
     return Array.from({ length: count }, () => {
-      const rows = int(rng, 2, MULTIPLICATION_PICTURE_LIMIT)
-      const columns = int(rng, 2, MULTIPLICATION_PICTURE_LIMIT)
+      const [rows, columns] = available ? pick(rng, available) :
+        [int(rng, 2, MULTIPLICATION_PICTURE_LIMIT), int(rng, 2, MULTIPLICATION_PICTURE_LIMIT)]
       return activity({ kind: 'multiply', form, rows, columns, groups: 1 }, String(rows * columns))
     })
   }
   if (kind === 'dessertTrays') {
     const form = settings.numeracyVariant === 'chocolates' ? 'chocolates' : 'pastries'
+    const available = pairs(2, MULTIPLICATION_TRAY_LIMIT, 1, MULTIPLICATION_PICTURE_LIMIT)
+    if (available?.length === 0) return [noWorksheetValues()]
     return Array.from({ length: count }, () => {
-      const groups = int(rng, 2, MULTIPLICATION_TRAY_LIMIT)
-      const groupSize = int(rng, 1, MULTIPLICATION_PICTURE_LIMIT)
+      const [groups, groupSize] = available ? pick(rng, available) :
+        [int(rng, 2, MULTIPLICATION_TRAY_LIMIT), int(rng, 1, MULTIPLICATION_PICTURE_LIMIT)]
       return activity({ kind: 'multiply', form, groups, groupSize, rows: 3, columns: 5,
         scatterSeed: int(rng, 1, 1_000_000) }, String(groups * groupSize))
     })
   }
   if (kind === 'chocolate') {
+    const available = range ? chocolateStacks.filter(({ rows, columns, groups, total }) =>
+      valuesInRange(range, [groups, rows, columns], [total])) : chocolateStacks
+    if (available.length === 0) return [noWorksheetValues()]
     return Array.from({ length: count }, () => {
-      const { rows, columns, groups, total } = pick(rng, chocolateStacks)
+      const { rows, columns, groups, total } = pick(rng, available)
       return activity({ kind: 'multiply', form: 'chocolate', rows, columns, groups }, String(total))
     })
   }
@@ -557,7 +572,15 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
       const size = example ? 3 : pyramid ? pyramidLevelCount(settings.pyramidLevels) : i % 2 === 0 ? 4 : 3
       const multiply = kind === 'productPyramid'
       const baseMax = example ? 9 : Math.floor(max / 2 ** (size - 1))
-      const base = multiply ? example ? [2, 3, 2] : Array.from({ length: size }, () =>
+      const factor = 2 ** (size - 1)
+      const resultMax = range?.resultMax ?? Infinity
+      const customMin = Math.max(multiply ? 1 : 0, Math.ceil(range?.min ?? 0))
+      const customMax = Math.floor(Math.min(range?.max ?? Infinity,
+        multiply ? productPyramidBaseMax(size) : 999_999 / factor,
+        multiply ? resultMax ** (1 / factor) : resultMax / factor))
+      if (range && !example && customMax < customMin) return noWorksheetValues()
+      const base = range && !example ? Array.from({ length: size }, () => int(rng, customMin, customMax))
+        : multiply ? example ? [2, 3, 2] : Array.from({ length: size }, () =>
         int(rng, 1, Math.min(productPyramidBaseMax(size), difficulty === 'facile' ? 5 : difficulty === 'moyen' ? 7 : 9)))
         : Array.from({ length: size }, () => int(rng, 0, baseMax))
       const rows = pyramidRows(base, multiply)

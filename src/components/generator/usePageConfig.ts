@@ -122,6 +122,7 @@ export function usePageConfig({
   spacingForType,
 }: UsePageConfigParams) {
   function applyMathValues(fields: WorksheetValueFields, all: boolean) {
+    const separateFactors = fields.numberSecondMin !== undefined || fields.numberSecondMax !== undefined
     let applied = 0
     let skipped = 0
     let firstError: string | undefined
@@ -129,7 +130,8 @@ export function usePageConfig({
       if ((!all && index !== pageIndex) || (page.domain !== 'algèbre' && page.domain !== 'géométrie')) return page
       let changed = false
       const blocks = pageBlocks(page).map((block, blockIndex) => {
-        if (!worksheetValueKind(block)) return block
+        const kind = worksheetValueKind(block)
+        if (!kind || (separateFactors && kind !== 'column-multiplication')) return block
         const next: ExerciseBlock = { ...block, ...fields, numberLibre: true }
         const problem = worksheetValueError(next)
         if (problem) {
@@ -191,7 +193,8 @@ export function usePageConfig({
       : change
     const next = { ...activeBlock, ...patch }
     const rangeChanged = next.numberLibre &&
-      (['numberLibre', 'numberMin', 'numberMax', 'numberResultMax', 'numberDecimals', 'numberDecimalPlaces', 'numberSecondDecimalPlaces'] as const)
+      (['numberLibre', 'numberMin', 'numberMax', 'numberSecondMin', 'numberSecondMax',
+        'numberResultMax', 'numberDecimals', 'numberDecimalPlaces', 'numberSecondDecimalPlaces'] as const)
         .some(key => Object.hasOwn(patch, key)) && !worksheetValueError(next)
     const feederSizeChanged = patch.feederBagCount !== undefined || patch.feederDecoyCount !== undefined
     if ((rangeChanged || feederSizeChanged) && activeSheet &&

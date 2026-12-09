@@ -123,14 +123,14 @@ export function rerollFlatActivity(
     symmetryFigure, gridRotation, cscTask, audioSrc, audioParts, metroMap, metroQuestions, compositeScene,
     baseTen, numberLine, functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage,
     spatialReasoning, spatial, sionMap, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures,
-    translationPractice, numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, aliciaVoca, vocabEntries, labels, result, counting,
+    translationPractice, numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, aliciaVoca, vocabEntries, labels, result, counting, worksheetPractice,
   }: MathItem) => JSON.stringify([layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
     logique?.id, figure, dims, grammarWordVocab?.id, fracShape, opTable, countIcons,
     segments?.map(({ mm, unit }) => [mm, unit]), coordScene, symmetryFigure, gridRotation, cscTask,
     audioSrc, audioParts, metroMap?.id, metroQuestions, compositeScene, baseTen, numberLine,
     functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage, spatialReasoning, spatial,
     sionMap, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures, translationPractice,
-    numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, aliciaVoca, vocabEntries, labels, result, counting])
+    numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, aliciaVoca, vocabEntries, labels, result, counting, worksheetPractice])
   const signatures = new Set(items.map(signature))
   const sources = new Set(items.flatMap((item) => item.logistiqueSource ? [item.logistiqueSource.id] : []))
   const alreadyPresent = (item: MathItem) => signatures.has(signature(item)) ||
@@ -142,6 +142,13 @@ export function rerollFlatActivity(
   const mixedConversions = block.exerciseType === 'tpm-conversions-mixte'
   const mixedProportions = block.exerciseType === 'tpm-proportion-kg'
   const matchingExercise = (item: MathItem, candidate: MathItem) => {
+    const clues = item.worksheetPractice?.priority?.printed
+    if (clues) return candidate.worksheetPractice?.priority?.printed.join(',') !== clues.join(',')
+    const mosaic = item.worksheetPractice?.mosaic
+    if (mosaic && 'name' in mosaic) {
+      const nextMosaic = candidate.worksheetPractice?.mosaic
+      return nextMosaic && 'name' in nextMosaic && nextMosaic.name !== mosaic.name
+    }
     if (guided) return candidate.additionCarryPractice === item.additionCarryPractice &&
       candidate.subtractionExchange?.guided === item.subtractionExchange?.guided
     if (fixedColumns) return candidate.layout === item.layout && candidate.op === item.op &&

@@ -1,4 +1,5 @@
 import { fmt } from './column-arith'
+import { noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { int, pick, shuffle, type Rng } from './rng'
 import { generateTpmEvaluerBatch } from '@/tpm/evaluer'
 import type { AlgebraGiven, Difficulty, MathItem } from './types'
@@ -826,7 +827,7 @@ export function generateSystemAddition(rng: Rng): MathItem {
   })
 }
 
-export function tryGenerateAlgebraBatch(
+function drawAlgebraBatch(
   exerciseType: string,
   count: number,
   rng: Rng,
@@ -861,4 +862,36 @@ export function tryGenerateAlgebraBatch(
     default:
       return null
   }
+}
+
+// Les bornes portent sur les valeurs absolues des nombres visibles dans les expressions.
+const algebraNumbers = (text = '') => (text.match(/\d+(?:[,.]\d+)?/g) ?? []).map(value => Number(value.replace(',', '.')))
+
+export function tryGenerateAlgebraBatch(
+  exerciseType: string, count: number, rng: Rng, difficulty: Difficulty = 'moyen', range?: NumberRange,
+): AlgebraBatch | null {
+  let draw = drawAlgebraBatch(exerciseType, count, rng, difficulty)
+  if (!range || !draw) return draw
+  const valid = (item: MathItem, givens: readonly AlgebraGiven[] = []) => valuesInRange(range,
+    [...algebraNumbers(item.prompt), ...givens.map(({ value }) => Math.abs(value))], algebraNumbers(item.answer))
+  if (draw.givens?.length) {
+    for (let attempt = 0; attempt < 64 && draw; attempt++) {
+      if (draw.items.every(item => valid(item, draw?.givens))) return draw
+      draw = drawAlgebraBatch(exerciseType, count, rng, difficulty)
+    }
+  } else {
+    const items: MathItem[] = []
+    const signatures = new Set<string>()
+    for (let attempt = 0; attempt < 64 && draw; attempt++) {
+      for (const item of draw.items) {
+        const key = item.prompt ?? item.answer
+        if (!valid(item) || signatures.has(key)) continue
+        signatures.add(key)
+        items.push(item)
+        if (items.length === count) return { ...draw, items }
+      }
+      draw = drawAlgebraBatch(exerciseType, count, rng, difficulty)
+    }
+  }
+  return { items: [noWorksheetValues()] }
 }

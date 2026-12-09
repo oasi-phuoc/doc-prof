@@ -1,5 +1,5 @@
 import { mathInstructionLines } from '@/math/instructions'
-import { FISHING_ADDITION, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
+import { isFishingPractice, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { COUNT_COLLECTIONS } from '@/math/counting-collections'
 import { useState } from 'react'
 import type { ExerciseBlock, MathItem, WorksheetPage } from '@/math/types'
@@ -279,7 +279,8 @@ export function LibreActivityEditor({
   const schoolVocabulary = isSchoolKind(activeBlock.exerciseType, 'lexique')
   const vocabContent = grammarWordVocab && (schoolVocabulary ? halfEditor?.content ?? grammarWordVocab : grammarWordVocab)
   const editedActivityId = halfEditor?.id ?? arithmeticId
-  const resizedIllustration = [FISHING_ADDITION, SUM_BUBBLES].includes(activeBlock.exerciseType) ? renderedBlock?.items : undefined
+  const resizedIllustration = isFishingPractice(activeBlock.exerciseType) || activeBlock.exerciseType === SUM_BUBBLES
+    ? renderedBlock?.items : undefined
   const legacyQuantities = liveArithmetic && Boolean(activeBlock.countingCollectionQuantities)
   const renderedQuantities = legacyQuantities ? arithmeticContent?.items : undefined
   const arithmeticItems = liveArithmetic ? identifyItems(halfEditor?.content?.items ?? resizedIllustration ??

@@ -222,8 +222,12 @@
   padding: .3em 0;
 }
 .fishing-rod { position: relative; display: grid; justify-items: center; align-content: center; gap: .15em; text-align: center; }
-.fishing-rod img { display: block; width: min(100%, var(--fishing-image-width), calc(var(--fishing-image-space) / var(--fishing-rows))); height: auto; }
-.fishing-rods-right img { transform: scaleX(-1); }
+.fishing-rod :is(img, .fishing-net) { display: block; width: min(100%, var(--fishing-image-width), calc(var(--fishing-image-space) / var(--fishing-rows))); height: auto; }
+.fishing-rods-right :is(img, .fishing-net) { transform: scaleX(-1); }
+.arithmetic-fishing.is-bird-catching { grid-template-rows: minmax(0, 1fr); }
+.is-bird-catching .fishing-rods { min-height: 0; }
+.is-bird-catching .fishing-rod { grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.is-bird-catching .fishing-net { height: 100%; max-height: 20mm; align-self: end; }
 .fishing-calculation { font-size: .85em; line-height: 1.15; white-space: nowrap; }
 .fishing-calculation strong { display: block; color: var(--math-answer-color, #215d45); }
 .fishing-sums {
@@ -240,8 +244,9 @@
   width: var(--fish-size);
   aspect-ratio: 452 / 304;
 }
-.fishing-fish img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.fishing-fish[data-mirrored] img { transform: scaleX(-1); }
+.fishing-fish :is(img, .fishing-bird-outline) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fishing-fish[data-mirrored] :is(img, .fishing-bird-outline) { transform: scaleX(-1); }
+.fishing-bird span { color: var(--ink); margin-top: .35em; }
 .fishing-fish span {
   position: absolute;
   left: 45%;
@@ -341,6 +346,7 @@
 }
 .a5-half .fishing-rods { gap: .2em; }
 .a5-half .fishing-calculation { font-size: .72em; }
+.a5-half .is-bird-catching .fishing-calculation strong { display: inline; margin-inline-start: .25em; }
 .sheep-pen-exercise {
   --pen-rail: #55753e;
   --pen-field: #eef5e2;

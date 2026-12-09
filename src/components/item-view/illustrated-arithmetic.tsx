@@ -2,12 +2,39 @@ import { Fragment, useState, type CSSProperties } from 'react'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { scatterCountingObjects } from '@/math/counting-scatter'
 import { createRng } from '@/math/rng'
-import { bagSweets, BUBBLE_CHARACTERS, bubbleTarget, calculationChainColumns, fishingDecoys, fishingOrientations, type IllustratedArithmetic } from '@/math/illustrated-arithmetic'
+import { bagSweets, BUBBLE_CHARACTERS, bubbleTarget, calculationChainColumns, fishingDecoys, fishingOrientations, matchingArithmeticTotal, type IllustratedArithmetic } from '@/math/illustrated-arithmetic'
 import type { MathItem, PreviewMode } from '@/math/types'
 import { SheepPenView } from './subtraction'
 import './illustrated-arithmetic.css'
 
 const art = '/lib/images/maths/collections/'
+const birdOutlines = ['#367196', '#845474', '#46724a', '#986333', '#68598f'] as const
+const birdShapes = [
+  'M10 26 22 21c4-17 22-18 31-4l8 9c9-2 20-1 25 1l19-8-9 14 8 1-12 9c-7 15-28 23-51 17-13-4-20-13-21-23Z',
+  'M8 24 21 21C24 9 36 7 45 13l16 15 22 2 22-14-9 22 8 5-20 5c-13 15-31 18-48 11-10-5-16-13-17-25Z',
+  'M9 27 22 21c3-12 10-16 21-12l13 18c10 0 22 0 32 3l17-2-12 13c-6 16-25 25-48 23-13-1-22-10-25-25Z',
+  'M10 24 21 20l6-7 1-10 7 7 6-7 4 11 11 10c15-1 24 0 30 4l20-7-9 14-8 5c-9 14-25 22-46 19-13-2-22-10-23-25Z',
+  'M7 25 21 22c7-12 18-14 29-7l12 12 24-2 18-11-6 13 7 3-15 10c-8 15-33 24-53 17-10-4-17-11-18-20Z',
+] as const
+
+function CatchNet() {
+  return <svg className="fishing-net" viewBox="0 0 130 64" aria-hidden="true">
+    <path d="M12 55 64 26" stroke="#845732" strokeWidth="7" strokeLinecap="round" />
+    <path d="M67 18c10-11 39-13 51-2 9 9 3 23-9 29-11 6-24 5-34-2-11-8-15-17-8-25Z"
+      fill="#edf7f5" stroke="#356b66" strokeWidth="2.8" />
+    <path d="m69 18 32 29m-21-36 33 31M94 9l27 24m-56-7 25 22m26-35L77 44m43-21L89 48m12-38L67 34"
+      fill="none" stroke="#6d9992" strokeWidth="1" />
+  </svg>
+}
+
+function OutlineBird({ shape }: { shape: number }) {
+  return <svg className="fishing-bird-outline" viewBox="0 0 110 70" aria-hidden="true">
+    <path d={birdShapes[shape % birdShapes.length]}
+      fill="#fff" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M44 60v5m12-4v5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    <circle cx="33" cy="20" r="2.4" fill="currentColor" />
+  </svg>
+}
 const diePips = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]]
 const chainLinkColors = ['#3869a8', '#b76724', '#2c806a', '#a44a7e', '#5b813a',
   '#a83c47', '#208294', '#7654aa', '#89721e', '#556779']
@@ -212,22 +239,24 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
       </div>
     }
     case 'fishing': {
+      const multiplication = exercise.operation === '×'
       const mid = Math.ceil(exercise.sums.length / 2)
       const seed = exercise.totals.reduce((value, total) => (value * 31 + total) % 2147483647, 1)
       const rng = createRng(seed)
       const mirrored = exercise.mirroredFish ?? fishingOrientations(rng, exercise.totals.length)
-      const totals = [...exercise.totals, ...fishingDecoys(exercise.totals, rng, exercise.decoyCount)]
+      const totals = [...exercise.totals, ...fishingDecoys(exercise.totals, rng, exercise.decoyCount, multiplication)]
       const { positions, columns, rows, symbolWidth } = scatterCountingObjects(totals.length, .62, rng)
       const rods = (sums: [number, number][], side: 'left' | 'right') => (
         <div className={`fishing-rods fishing-rods-${side}`}>
           {sums.map(([a, b], index) => <div className="fishing-rod" key={index}>
             <i className="fishing-point" data-correct={solved || undefined} aria-hidden="true" />
-            <img src={art + 'canne-a-peche.webp'} alt="" />
-            <span className="fishing-calculation">{a} + {b}{solved && <strong>= {a + b}</strong>}</span>
+            {multiplication ? <CatchNet /> : <img src={art + 'canne-a-peche.webp'} alt="" />}
+            <span className="fishing-calculation">{a} {exercise.operation ?? '+'} {b}
+              {solved && <strong>= {matchingArithmeticTotal(a, b, exercise.operation)}</strong>}</span>
           </div>)}
         </div>
       )
-      return <div className="arithmetic-fishing" style={{ '--fishing-rows': mid } as CSSProperties}>
+      return <div className={`arithmetic-fishing${multiplication ? ' is-bird-catching' : ''}`} style={{ '--fishing-rows': mid } as CSSProperties}>
         {rods(exercise.sums.slice(0, mid), 'left')}
         <div className="fishing-sums" style={{
           '--fish-width': `calc((100cqw - 4mm) * ${symbolWidth / columns})`,
@@ -237,10 +266,11 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
             const { x, y } = positions[index]!
             const correct = solved && index < exercise.totals.length
             const { name, mouth } = fish[index % fish.length]!
-            return <div className="fishing-fish" data-correct={correct || undefined} data-mirrored={(mirrored[index] ?? index % 2 === 0) || undefined}
+            return <div className={`fishing-fish${multiplication ? ' fishing-bird' : ''}`} data-correct={correct || undefined} data-mirrored={(mirrored[index] ?? index % 2 === 0) || undefined}
               key={total} style={{ left: `calc(2mm + (100% - 4mm) * ${x / columns})`, top: `${100 * y / rows}%`,
-                '--fish-mouth-x': `${mouth[0]}%`, '--fish-mouth-y': `${mouth[1]}%` } as CSSProperties}>
-              <img src={`${art}peche/${name}.webp`} alt="" />
+                '--fish-mouth-x': multiplication ? '9%' : `${mouth[0]}%`, '--fish-mouth-y': multiplication ? '37%' : `${mouth[1]}%`,
+                color: multiplication ? birdOutlines[index % birdOutlines.length] : undefined } as CSSProperties}>
+              {multiplication ? <OutlineBird shape={index} /> : <img src={`${art}peche/${name}.webp`} alt="" />}
               <span>{total}</span><i className="fishing-point" data-correct={correct || undefined} aria-hidden="true" />
             </div>
           })}

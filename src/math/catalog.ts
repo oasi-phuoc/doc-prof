@@ -7,7 +7,7 @@ import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMPARISON_TOPIC, comparisonTypes } from './comparison'
 import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, SUBTRACTION_MENTAL, LEGACY_HEXAGON_ADDITION } from './arithmetic-pictures'
-import { MAX_CLOSEST_QUESTIONS, mentalTypes, MIN_CLOSEST_QUESTIONS, squirrelInstruction, TRAIL_MAX_COUNT } from './mental-practice'
+import { BUTTERFLY_INSTRUCTION, MAX_CLOSEST_QUESTIONS, mentalTypes, MIN_CLOSEST_QUESTIONS, squirrelInstruction, TRAIL_MAX_COUNT } from './mental-practice'
 import { countingTypes } from './counting'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyMultiplicationPicturePractices, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
@@ -20,7 +20,7 @@ import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS, SORT_NUMBERS } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
-import { BAG_ADD, BAG_MAX_MOVED, BAG_MAX_START, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUBTRACTION_TARGETS, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
+import { BAG_ADD, BAG_MAX_MOVED, BAG_MAX_START, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_MULTIPLICATION, fishingInstruction, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUBTRACTION_TARGETS, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, PROBLEM_CHOICE_COUNT, PROBLEM_READING_COUNT, READ_PROBLEM, READ_PROBLEM_INSTRUCTION, UNDERSTAND_PROBLEM, UNDERSTAND_PROBLEM_INSTRUCTION } from './problem-study'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, SUBTRACTION_IMAGE_MAX_TOTAL } from './subtraction-objects'
 import { subtractionTheories } from './subtraction-theory'
@@ -755,20 +755,19 @@ export const exerciseTypes: ExerciseType[] = [
     'texte', { preferredColumns: 1, preferredCount: 7, maxCount: 25, supportsNumberRange: false }),
 
   ...multiplicationPicturePractices,
-  t(mentalTypes.tens, 'multiplication', 'Relier les produits de dizaines', 'Associer des produits de dizaines à leurs résultats.',
-    'Relie chaque calcul à son résultat. Si le résultat manque, laisse le calcul sans trait.', 'texte',
-    { preferredColumns: 1, preferredCount: 1, maxCount: 8, supportsNumberRange: false }),
-  t(mentalTypes.butterfly, 'multiplication', 'Papillon · Les fleurs à colorier', 'Associer les produits aux fleurs correspondantes.',
-    'Calcule chaque multiplication. Colorie la fleur qui porte son résultat avec la même couleur. Tu peux aussi écrire la lettre sur la fleur.',
-    'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 8, supportsNumberRange: false }),
+  t(FISHING_MULTIPLICATION, 'multiplication', 'La chasse aux oiseaux', 'Associer des produits de dizaines à leurs résultats.',
+    fishingInstruction(undefined, true), 'texte',
+    { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
+  t(mentalTypes.butterfly, 'multiplication', 'Papillons et fleurs', 'Associer les fleurs et les papillons qui portent le même résultat.',
+    BUTTERFLY_INSTRUCTION, 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
   t('multiplication-ligne', 'multiplication', 'En ligne (tables)', 'Calculer 7 × 8 = ?', 'Calculez chaque produit.', 'ligne', { preferredCount: 12 }),
   t('multiplication-addition-iteree', 'multiplication', 'Transformer une addition répétée', 'Reconnaître des termes identiques puis écrire et calculer la multiplication correspondante.', 'Écrivez le nombre de cartes × le nombre sur une carte, puis calculez.', 'ligne', { preferredColumns: 1, preferredCount: 8 }),
   choiceNumberType('multiplication'),
   t('multiplication-trou', 'multiplication', 'En ligne avec des trous', 'Compléter 7 × ? = 56.', 'Complétez le nombre manquant.', 'trou', { preferredCount: 12 }),
   t('multiplication-colonne', 'multiplication', 'En colonnes × 1 chiffre', 'Nombres déjà posés, multiplicateur à 1 chiffre.', 'Effectuez les multiplications en colonnes.', 'colonne', { preferredColumns: 3, preferredCount: 12 }),
   t('multiplication-colonne-poser', 'multiplication', 'En colonnes à poser × 1 chiffre', 'Poser le calcul dans le tableau.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 3, preferredCount: 9 }),
-  t('multiplication-2chiffres', 'multiplication', 'En colonnes × 2 chiffres', 'Produits partiels (unités puis dizaines), puis addition.', 'Effectuez les multiplications en colonnes. Écrivez les deux produits partiels, puis additionnez.', 'colonne', { preferredColumns: 1 }),
-  t('multiplication-2chiffres-poser', 'multiplication', 'En colonnes à poser × 2 chiffres', 'Poser le calcul dans le tableau vide, puis les deux produits partiels.', 'Posez les nombres, écrivez les deux produits partiels, puis additionnez.', 'colonne-vide', { preferredColumns: 2 }),
+  t('multiplication-2chiffres', 'multiplication', 'En colonnes × 2 chiffres', 'Produits partiels (unités puis dizaines), puis addition.', 'Effectuez les multiplications en colonnes. Écrivez les deux produits partiels, puis additionnez.', 'colonne', { preferredColumns: 3, preferredCount: 12 }),
+  t('multiplication-2chiffres-poser', 'multiplication', 'En colonnes à poser × 2 chiffres', 'Poser le calcul dans le tableau vide, puis les deux produits partiels.', 'Posez les nombres, écrivez les deux produits partiels, puis additionnez.', 'colonne-vide', { preferredColumns: 3, preferredCount: 9 }),
 
   t('division-ligne', 'division', 'En ligne', 'Calculer 56 ÷ 7 = ?', 'Calculez chaque quotient.', 'ligne'),
   choiceNumberType('division'),

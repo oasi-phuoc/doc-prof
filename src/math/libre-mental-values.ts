@@ -28,6 +28,16 @@ export function mentalValueEditor(item: MathItem) {
   if (!data) return undefined
   const model = numericQuestionModel(item)
   const update = (mentalPractice: MentalPractice, answer: string) => ({ mentalPractice, answer })
+  if (data.kind === 'butterflies') {
+    const decoys = data.flowers.filter(value => !data.targets.includes(value))
+    return model([...data.targets.map((value, index) => field(`Papillon ${index + 1}`, value)),
+      ...decoys.map((value, index) => field(`Fleur leurre ${index + 1}`, value))], values => {
+      if (new Set(values).size !== values.length) return 'Choisissez des résultats tous différents.'
+      const targets = values.slice(0, 4)
+      const changed = new Map([...data.targets, ...decoys].map((value, index) => [value, values[index]!]))
+      return update({ ...data, targets, flowers: data.flowers.map(value => changed.get(value)!) }, targets.join(' · '))
+    })
+  }
   if (data.kind === 'truth' || data.kind === 'closest') {
     const operands = numbers(data.calculation)
     const subtract = data.calculation.includes('−')

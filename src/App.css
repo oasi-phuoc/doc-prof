@@ -31,7 +31,8 @@
   --ex-pad-y: 8px;
   --ex-pad-x: 2px;
   --ex-num-gap: 8px;
-  --ex-grid-gap: 10px 15px;
+  --ex-grid-row-gap: 10px;
+  --ex-grid-gap: var(--ex-grid-row-gap) 15px;
   --ex-prompt-gap: 6px;
   --ex-answer-h: 1.35em;
   --ex-block-before: 15px;
@@ -324,9 +325,11 @@ html,body,#root{
   font-variant-numeric:tabular-nums;font-family:inherit;
 }
 .column-op.has-centered-heading{container-type:inline-size}
-[data-exercise-type="multiplication-colonne"] .exercise-grid[data-columns="3"],
-[data-exercise-type="multiplication-colonne-poser"] .exercise-grid[data-columns="3"]{
+:is([data-exercise-type^="multiplication-colonne"], [data-exercise-type^="multiplication-2chiffres"]) .exercise-grid[data-columns="3"]{
   --ex-pad-y:6px
+}
+[data-exercise-type^="multiplication-2chiffres"] .exercise-grid[data-columns="3"] :is(.digit-cell:not(.carry), .column-line:not(.carry-line) .column-line-sign){
+  height:25px;line-height:25px
 }
 .column-op.has-centered-heading .column-grid.school{
   --column-cell-size:min(28px, calc((100cqi - 6px - 17.6px * var(--app-font-scale, 1)) / var(--column-digits)));

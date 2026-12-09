@@ -1,7 +1,7 @@
 import { fmt } from './column-arith'
 import { control, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
-import { crossedNumberGrid, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, productPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
+import { completePriorityGrid, crossedNumberGrid, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, productPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
 
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
@@ -50,11 +50,10 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   if (practice.priority) {
     const priority = practice.priority
     const scale = priority.decimals ? 100 : 1
-    return model([3, 4, 8, 9].map((i, index) => control(`Nombre de départ ${index + 1}`, priority.values[i]! / scale, 0, 999, !priority.decimals)), entries => {
-      const [a, b, c, d] = entries.map(value => Math.round(value * scale)) as [number, number, number, number]
-      const top = a + b, left = a + c, right = b + d, bottom = c + d
-      return update({ priority: { ...priority, values: [top + left, top, top + right, a, b, left, a + b + c + d,
-        right, c, d, left + bottom, bottom, right + bottom] } })
+    return model(priority.printed.map((i, index) => control(`Nombre de départ ${index + 1}`, priority.values[i]! / scale, 0, 999, !priority.decimals)), entries => {
+      const values = completePriorityGrid(priority.printed, entries.map(value => Math.round(value * scale)))
+      return values ? update({ priority: { ...priority, values } })
+        : 'Choisissez des nombres de départ qui donnent des résultats positifs ou nuls.'
     })
   }
   if (practice.grids?.length || practice.partitions?.length) {

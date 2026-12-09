@@ -34,6 +34,8 @@ import { buildTpfFamilyTestPages, tcfConsignesPage } from '@/tcf/generate'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import { randomSeed } from '@/math/rng'
 import { worksheetValueError, worksheetValueKind } from '@/math/worksheet-values'
+import { isColumnMultiplication } from '@/math/column-arith'
+import { CROSSED_NUMBERS } from '@/math/worksheet-practice'
 import { isPicturePyramid } from '@/math/arithmetic-pictures'
 import {
   buildTpmTestPages,
@@ -144,8 +146,12 @@ export function buildTopicWorksheetPages(
     if (!expandVariants) return [config]
     return mathTopicVariants(type.id).map(variant => {
       const page = { ...config, ...variant }
-      if (!block.numberLibre || !worksheetValueKind(page)) return page
+      const kind = worksheetValueKind(page)
+      if (!block.numberLibre || !kind ||
+          (worksheetValueKind(block) === 'column-multiplication' && kind !== 'column-multiplication')) return page
       const withValues = { ...page, numberLibre: true, numberMin: block.numberMin, numberMax: block.numberMax,
+        numberSecondMin: kind === 'column-multiplication' ? block.numberSecondMin : undefined,
+        numberSecondMax: kind === 'column-multiplication' ? block.numberSecondMax : undefined,
         numberResultMax: block.numberResultMax,
         numberDecimals: block.numberDecimals, numberDecimalPlaces: block.numberDecimalPlaces,
         numberSecondDecimalPlaces: block.numberSecondDecimalPlaces }
@@ -271,7 +277,8 @@ export function usePageNavigation({
       : nextChoice
     const fields = applyType(nextType, activeBlock)
     const isSoutienNext = nextType.topic.startsWith('soutien-')
-    const count = isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer'].includes(nextType.id) || isPicturePyramid(nextType.id)
+    const count = isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', CROSSED_NUMBERS].includes(nextType.id) ||
+      isPicturePyramid(nextType.id) || isColumnMultiplication(nextType.id)
       ? (fields.count ?? nextType.preferredCount ?? 6)
       : Math.min(fields.count ?? 4, 4)
     return {
@@ -284,6 +291,10 @@ export function usePageNavigation({
       comparisonGridRows: fields.comparisonGridRows,
       comparisonGridColumns: fields.comparisonGridColumns,
       doughBalanceCount: fields.doughBalanceCount,
+      fishingRodCount: fields.fishingRodCount,
+      fishingDecoyCount: fields.fishingDecoyCount,
+      butterflyFlowerCount: fields.butterflyFlowerCount,
+      butterflyDecoyCount: fields.butterflyDecoyCount,
       sequenceIncrement: fields.sequenceIncrement,
       sequenceStepDisplay: fields.sequenceStepDisplay,
       difficulty: activeBlock.difficulty,

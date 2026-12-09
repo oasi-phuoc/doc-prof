@@ -1,5 +1,6 @@
 import { fmt } from './column-arith'
-import { calcBound, type NumberRange } from './difficulty'
+import { calcBound, noWorksheetValues, type NumberRange } from './difficulty'
+import { tryGenerateFreeArithmetic } from './free-arithmetic'
 import { int, type Rng } from './rng'
 import type { DecomposeCalc, DecomposeTerm, Difficulty, MathItem } from './types'
 
@@ -69,7 +70,12 @@ export function generateDecomposeItem(
   const max = calcBound(difficulty)
   let a = pickOperand(rng, op === '+' ? max - 11 : max, range)
   let b = pickOperand(rng, op === '+' ? max - a : max, range)
-  if (op === '−') {
+  if (range?.resultMax !== undefined) {
+    const [item] = tryGenerateFreeArithmetic(op === '+' ? 'addition-ligne' : 'soustraction-ligne', rng, 1, range) ?? []
+    if (item?.a == null || item.b == null) return noWorksheetValues()
+    a = item.a
+    b = item.b
+  } else if (op === '−') {
     for (let i = 0; i < 16 && a <= b; i++) {
       a = pickOperand(rng, max, range)
       b = pickOperand(rng, max, range)

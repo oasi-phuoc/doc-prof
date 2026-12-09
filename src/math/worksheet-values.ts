@@ -1,21 +1,55 @@
 import { freeDecimalPlaces, isTableMultiplication, MULTIPLICATION_TABLE_RANGE, numberRangeFrom, type NumberRange } from './difficulty'
 import { freeArithmeticType } from './free-arithmetic'
+import { COLUMN_MULTIPLICATION_GRID_DIGITS, hasTwoDigitMultiplier, isColumnMultiplication } from './column-arith'
 import { isOperationTable } from './op-table'
 import { FIND_EXTREME, NUMBER_LINE, NUMBER_SEQUENCE, SORT_NUMBERS, comparisonWorkshopVariant } from './numeracy-workshop'
 import { comparisonTypes } from './comparison'
 import { countingTypes } from './counting'
-import { INTEGER_TRACK_RANGES } from './worksheet-practice'
+import { CROSSED_NUMBERS, INTEGER_TRACK_RANGES } from './worksheet-practice'
 import { isAreaExercise, isPerimeterExercise, isVolumeExercise } from './mesures'
+import { pictureMathTypes } from './arithmetic-pictures'
+import { FISHING_ADDITION, FISHING_MULTIPLICATION } from './illustrated-arithmetic'
+import { mentalTypes } from './mental-practice'
+import { PRODUCT_MOSAIC } from './product-mosaic'
+import { REPEATED_ADDITION } from './number-representations'
 import type { ExerciseBlock } from './types'
 
 const integerTypes = new Set<string>([
   'nombres-chiffres', 'nombres-lettres', 'nombres-pair', 'nombres-decompose', 'nombres-position',
   'nombres-encadrer-10', 'nombres-encadrer-100', ...Object.values(comparisonTypes).filter(type => type !== comparisonTypes.digits && type !== comparisonTypes.lotto),
+  'multiples-reconnaitre', 'relatifs-comparer',
   FIND_EXTREME, SORT_NUMBERS, NUMBER_LINE,
   countingTypes.bubbles, countingTypes.arrow, countingTypes.interval, 'nombres-intercaler',
 ])
 
-export type WorksheetValueFields = Pick<ExerciseBlock, 'numberMin' | 'numberMax' | 'numberResultMax' | 'numberDecimals' |
+const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>>> = {
+  'estimation-dizaine': [1, 100], 'estimation-centaine': [1, 100],
+  'estimation-somme': [1, 100], 'estimation-difference': [1, 100],
+  'addition-decompose': [1, 100], 'soustraction-decompose': [1, 100],
+  'addition-nombres-prioritaires': [2, 23], 'decimaux-nombres-prioritaires': [0, 1],
+  [REPEATED_ADDITION]: [1, 12],
+  [FISHING_ADDITION]: [0, 100], [FISHING_MULTIPLICATION]: [2, 90],
+  [pictureMathTypes.pyramid]: [0, 25], [pictureMathTypes.productPyramid]: [1, 5],
+  [pictureMathTypes.multiplicationImages]: [1, 12], [pictureMathTypes.grids]: [2, 12],
+  [pictureMathTypes.dessertTrays]: [1, 12], [pictureMathTypes.chocolate]: [1, 12],
+  [mentalTypes.butterfly]: [1, 12], [mentalTypes.closestProducts]: [1, 12],
+  [CROSSED_NUMBERS]: [2, 12], [PRODUCT_MOSAIC]: [1, 12],
+  'problemes-addition': [0, 100], 'problemes-soustraction': [0, 100],
+  'problemes-add-sub': [0, 100], 'problemes-multiplication': [0, 100],
+  'problemes-division': [0, 100], 'problemes-melange': [0, 100],
+  'multiples-diviseurs': [1, 50],
+  'multiples-pgcd': [2, 100], 'multiples-ppcm': [2, 100],
+  'proportion-problemes': [1, 120], 'proportion-de': [1, 120], 'proportion-var': [1, 120],
+  'puissances-calcul': [2, 9], 'puissances-10': [1, 4], 'puissances-racine': [4, 144], 'puissances-priorite': [2, 6],
+  'relatifs-add': [0, 15], 'relatifs-mul': [1, 9],
+  'expressions-substituer': [0, 20], 'expressions-evaluer-2var': [0, 20], 'expressions-evaluer-3var': [0, 20],
+  'expressions-evaluer-avances': [0, 100], 'expressions-produits': [0, 20], 'expressions-reduire': [0, 20],
+  'expressions-developper': [0, 20], 'expressions-factoriser': [0, 100],
+  'equations-simple': [0, 100], 'equations-deux-cotes': [0, 100], 'equations-fractions': [0, 100],
+}
+
+export type WorksheetValueFields = Pick<ExerciseBlock, 'numberMin' | 'numberMax' | 'numberSecondMin' | 'numberSecondMax' |
+  'numberResultMax' | 'numberDecimals' |
   'numberDecimalPlaces' | 'numberSecondDecimalPlaces'>
 
 type ValueConfig = WorksheetValueFields & Pick<ExerciseBlock, 'exerciseType' | 'numberLibre' | 'numeracyVariant' | 'lineTermCount'>
@@ -24,6 +58,8 @@ export function worksheetValueKind(config: ValueConfig) {
   const { exerciseType: type } = config
   if (/^decimaux-(?:mul|div)-ligne$/.test(type)) return undefined
   if (Object.hasOwn(INTEGER_TRACK_RANGES, type)) return 'integer'
+  if (isColumnMultiplication(type)) return 'column-multiplication'
+  if (Object.hasOwn(activityBounds, type)) return 'bounded-activity'
   if (freeArithmeticType(type) || /^(?:addition|soustraction)-comparer$/.test(type)) return 'operands'
   if (isOperationTable(type)) return 'table'
   if (isPerimeterExercise(type) || isAreaExercise(type) || isVolumeExercise(type)) return 'measure'
@@ -33,12 +69,32 @@ export function worksheetValueKind(config: ValueConfig) {
 }
 
 export function worksheetHasResultMax(kind: ReturnType<typeof worksheetValueKind>) {
-  return kind === 'operands' || kind === 'table' || kind === 'measure' || kind === 'conversion'
+  return kind === 'operands' || kind === 'column-multiplication' || kind === 'bounded-activity' ||
+    kind === 'table' || kind === 'measure' || kind === 'conversion'
 }
 
-export function worksheetValueRange(config: ValueConfig): NumberRange | undefined {
+function columnMultiplicationRange(config: ValueConfig) {
+  const twoDigits = hasTwoDigitMultiplier(config.exerciseType)
+  const min = config.numberMin ?? 11
+  const max = config.numberMax ?? 999
+  const secondMin = config.numberSecondMin ?? (twoDigits ? 11 : 2)
+  const secondMax = config.numberSecondMax ?? (twoDigits ? 99 : 9)
+  return {
+    min, max, secondMin, secondMax, decimals: Boolean(config.numberDecimals),
+    places: freeDecimalPlaces(config.numberDecimalPlaces), secondPlaces: 0,
+    resultMax: config.numberResultMax ?? max * secondMax,
+  }
+}
+
+export function worksheetValueRange(config: ValueConfig, includeActivityDefaults = true): NumberRange | undefined {
   const kind = worksheetValueKind(config)
   if (!kind) return undefined
+  if (kind === 'column-multiplication') return columnMultiplicationRange(config)
+  if (kind === 'bounded-activity') {
+    if (!config.numberLibre && !includeActivityDefaults) return undefined
+    const [min, max] = activityBounds[config.exerciseType]!
+    return { min: config.numberMin ?? min, max: config.numberMax ?? max, decimals: false, resultMax: config.numberResultMax }
+  }
   const saved = numberRangeFrom(config)
   if (!saved && isTableMultiplication(config.exerciseType)) return MULTIPLICATION_TABLE_RANGE
   const defaults = INTEGER_TRACK_RANGES[config.exerciseType]
@@ -53,9 +109,11 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
   const kind = worksheetValueKind(config)
   if (!kind) return undefined
   const defaults = INTEGER_TRACK_RANGES[config.exerciseType]
-  const min = config.numberMin ?? defaults?.min ?? 1
-  const max = config.numberMax ?? defaults?.max ?? 100
-  const decimals = kind !== 'integer' && !!config.numberDecimals
+  const columnRange = kind === 'column-multiplication' ? columnMultiplicationRange(config) : undefined
+  const activityRange = activityBounds[config.exerciseType]
+  const min = columnRange?.min ?? config.numberMin ?? activityRange?.[0] ?? defaults?.min ?? 1
+  const max = columnRange?.max ?? config.numberMax ?? activityRange?.[1] ?? defaults?.max ?? 100
+  const decimals = kind !== 'integer' && kind !== 'bounded-activity' && !!config.numberDecimals
   if (!Number.isFinite(min) || !Number.isFinite(max) || min < 0 || max < min) {
     return 'Choisissez des bornes positives ou nulles, avec un minimum inférieur ou égal au maximum.'
   }
@@ -71,6 +129,19 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
   }
   const minimumForType = config.exerciseType === 'nombres-position' ? 10 : config.exerciseType === 'nombres-decompose' ? 11 : 0
   const places = decimals ? freeDecimalPlaces(config.numberDecimalPlaces) : 0
+  if (columnRange) {
+    const { secondMin, secondMax } = columnRange
+    const twoDigits = hasTwoDigitMultiplier(config.exerciseType)
+    if (!Number.isInteger(secondMin) || !Number.isInteger(secondMax) || secondMin > secondMax ||
+        secondMin < (twoDigits ? 10 : 0) || secondMax > (twoDigits ? 99 : 9)) {
+      return twoDigits ? 'Choisissez des bornes entières entre 10 et 99 pour le 2e nombre.'
+        : 'Choisissez des bornes entières entre 0 et 9 pour le 2e nombre.'
+    }
+    const largest = Math.max(max, Math.min(columnRange.resultMax, max * secondMax))
+    if (largest * 10 ** places >= 10 ** COLUMN_MULTIPLICATION_GRID_DIGITS) {
+      return `Le calcul dépasse la grille de ${COLUMN_MULTIPLICATION_GRID_DIGITS} chiffres.`
+    }
+  }
   const second = kind === 'operands' && decimals ? freeDecimalPlaces(config.numberSecondDecimalPlaces) : places
   for (const precision of new Set([places, second])) {
     const scale = 10 ** precision

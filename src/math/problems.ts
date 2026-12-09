@@ -1,5 +1,6 @@
 import type { Difficulty } from './types'
 import type { Rng } from './rng'
+import type { NumberRange } from './difficulty'
 import { PROBLEM_BANKS } from './problem-banks'
 import { generateWordProblem } from './word-problems'
 
@@ -11,8 +12,8 @@ export type ProblemKind =
   | 'add-sub'
   | 'melange'
 
-export function makeWordProblem(rng: Rng, difficulty: Difficulty, kind: ProblemKind) {
-  return generateWordProblem(rng, difficulty, kind)
+export function makeWordProblem(rng: Rng, difficulty: Difficulty, kind: ProblemKind, range?: NumberRange) {
+  return generateWordProblem(rng, difficulty, kind, range)
 }
 
 /** Vérification : l’ancienne banque générée reste complète si on s’en sert encore. */

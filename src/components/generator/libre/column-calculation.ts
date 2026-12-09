@@ -1,4 +1,5 @@
-import { columnItem, divisionColumnItem, twoDigitMulItem } from '@/math/column-arith'
+import { COLUMN_MULTIPLICATION_GRID_DIGITS, columnItem, divisionColumnItem, isColumnMultiplication,
+  padColumnMultiplication, twoDigitMulItem } from '@/math/column-arith'
 import type { MathItem } from '@/math/types'
 import { ADDITION_CARRY_TYPE, SUBTRACTION_EXCHANGE_TYPE, subtractionExchangeItem } from '@/math/guided-practice'
 import { recalcTpmLibreItem } from '@/tpm/libre-recalc'
@@ -60,11 +61,17 @@ export function updateColumnCalculation(item: MathItem, exerciseType: string, a:
     return next.libreError ? { error: next.libreError } : { item: next }
   }
   const empty = item.layout === 'column-empty' || Boolean(item.blankOperands)
+  const columnMultiplication = isColumnMultiplication(exerciseType)
+  const precision: [number, number] | undefined = columnMultiplication ? [places, 0] : undefined
+  if (precision && item.freeOperandPlaces && fitsDecimals(a, item.freeOperandPlaces[0])) {
+    precision[0] = item.freeOperandPlaces[0]
+  }
   const built = op === '÷' ? divisionColumnItem(a, b, empty, decimal ? undefined : 0)
-    : twoDigits ? twoDigitMulItem(a, b, empty)
+    : precision ? columnItem('×', a, b, result, empty, precision, twoDigits)
+      : twoDigits ? twoDigitMulItem(a, b, empty)
       : columnItem(op, a, b, result, empty)
-  if (Math.max(built.digitsA?.length ?? 0, built.digitsResult?.length ?? 0) > 9) {
+  if (Math.max(built.digitsA?.length ?? 0, built.digitsResult?.length ?? 0) > COLUMN_MULTIPLICATION_GRID_DIGITS) {
     return { error: 'Le calcul dépasse les neuf colonnes de la grille.' }
   }
-  return { item: { ...item, ...built, libreError: undefined } }
+  return { item: { ...item, ...(columnMultiplication ? padColumnMultiplication(built) : built), libreError: undefined } }
 }

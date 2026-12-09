@@ -1,5 +1,5 @@
 import { inlineOp } from './column-arith'
-import { bubbleTarget, DEFAULT_BUBBLE_TARGET, FISHING_MAX_TOTAL, isBagArithmetic, isIllustratedArithmetic, MAX_BUBBLE_TARGET, MAX_TARGET_OPERAND, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, subtractionTargetAnswer, type IllustratedArithmetic } from './illustrated-arithmetic'
+import { bubbleTarget, DEFAULT_BUBBLE_TARGET, FISHING_MAX_TOTAL, isBagArithmetic, isIllustratedArithmetic, matchingArithmeticAnswer, matchingArithmeticTotal, MAX_BUBBLE_TARGET, MAX_TARGET_OPERAND, NET_MAX_OPERAND, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, subtractionTargetAnswer, type IllustratedArithmetic } from './illustrated-arithmetic'
 import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import { SHEEP_PEN_MAX_DOGS, SUBTRACTION_IMAGES, SUBTRACTION_IMAGE_MAX_TOTAL } from './subtraction-objects'
@@ -73,7 +73,8 @@ export function illustratedArithmeticValueEditor(item: MathItem): MathEditorMode
   }
   if (picture?.kind === 'bubbles' || picture?.kind === 'fishing') {
     const target = picture.kind === 'bubbles' ? bubbleTarget(picture.target) : DEFAULT_BUBBLE_TARGET
-    const maxOperand = picture.kind === 'fishing' ? FISHING_MAX_TOTAL : MAX_BUBBLE_TARGET
+    const multiplication = picture.kind === 'fishing' && picture.operation === '×'
+    const maxOperand = picture.kind === 'fishing' ? multiplication ? NET_MAX_OPERAND : FISHING_MAX_TOTAL : MAX_BUBBLE_TARGET
     const slots = picture.sums.flatMap(([a, b], index) => [
       control(`Calcul ${index + 1} · premier nombre`, a, 0, maxOperand),
       control(`Calcul ${index + 1} · second nombre`, b, 0, maxOperand),
@@ -83,15 +84,18 @@ export function illustratedArithmeticValueEditor(item: MathItem): MathEditorMode
       if (picture.kind === 'bubbles') {
         return updated({ ...picture, sums }, sums.filter(([a, b]) => a + b === target).map(([a, b]) => `${a} + ${b}`).join(', '))
       }
-      const newTotals = new Set(sums.map(([a, b]) => a + b))
-      if ([...newTotals].some(total => total > FISHING_MAX_TOTAL)) {
+      if (multiplication && sums.some(([a, b]) => a < 2 || b < 2 || a % 10 !== 0 && b % 10 !== 0)) {
+        return 'Choisissez deux facteurs d’au moins 2, dont une dizaine entière.'
+      }
+      const newTotals = new Set(sums.map(([a, b]) => matchingArithmeticTotal(a, b, picture.operation)))
+      if (!multiplication && [...newTotals].some(total => total > FISHING_MAX_TOTAL)) {
         return `Le résultat doit être compris entre 0 et ${FISHING_MAX_TOTAL}.`
       }
-      if (newTotals.size !== sums.length) return 'Choisissez un résultat différent pour chaque poisson.'
+      if (newTotals.size !== sums.length) return 'Choisissez un résultat différent pour chaque calcul.'
       const totalsInOrder = [...picture.totals.filter(total => newTotals.delete(total)), ...newTotals]
-      return updated({ ...picture, sums, totals: totalsInOrder }, sums.map(([a, b]) => `${a} + ${b} = ${a + b}`).join(', '))
+      return updated({ ...picture, sums, totals: totalsInOrder }, matchingArithmeticAnswer(sums, picture.operation))
     }, picture.kind === 'bubbles' ? mathObjects('Bulle', 'Bulles', picture.sums.length, 2)
-      : mathObjects('Canne', 'Cannes à pêche', picture.sums.length, 2))
+      : mathObjects(multiplication ? 'Filet' : 'Canne', multiplication ? 'Filets' : 'Cannes à pêche', picture.sums.length, 2))
   }
   if (picture?.kind === 'choice' && item.a != null && item.b != null && item.op) {
     const { op } = item

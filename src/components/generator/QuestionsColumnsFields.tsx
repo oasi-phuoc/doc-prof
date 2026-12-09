@@ -4,9 +4,9 @@ import { isSchoolColumn, ADDITION_GRID_MIN, ADDITION_GRID_MAX, additionGridColum
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isMultiplicationPicturePractice } from '@/math/picture-exercise-catalog'
 import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, isBlackjackType, isPicturePyramid, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount, SUBTRACTION_PATH_COLUMNS, SUBTRACTION_PATH_ROWS, subtractionPathSize } from '@/math/arithmetic-pictures'
-import { bubbleCount, bubbleTarget, CALCULATION_CHAIN, chainLoopCount, DEFAULT_TARGET_COUNT, FISHING_ADDITION, fishingDecoyCount, fishingRodCount, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_CHAIN_LOOPS, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_CHAIN_LOOPS, MIN_FISHING_COUNT, PICTURE_ADDITIONS, SUBTRACTION_TARGETS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
+import { bubbleCount, bubbleTarget, CALCULATION_CHAIN, chainLoopCount, DEFAULT_TARGET_COUNT, FISHING_MULTIPLICATION, fishingDecoyCount, fishingRodCount, isFishingPractice, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_CHAIN_LOOPS, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_CHAIN_LOOPS, MIN_FISHING_COUNT, PICTURE_ADDITIONS, SUBTRACTION_TARGETS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { keyDoorCounts, MAX_DECOY_DOORS, MAX_KEYS, MIN_KEYS } from '@/math/key-doors'
-import { closestDecoyCount, closestGroupCount, closestQuestionCount, isArithmeticTrail, isClosestResultPractice, MAX_CLOSEST_DECOYS, MAX_CLOSEST_GROUPS, mentalTypes, MIN_CLOSEST_QUESTIONS, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
+import { butterflyDecoyCount, butterflyFlowerCount, closestDecoyCount, closestGroupCount, closestQuestionCount, isArithmeticTrail, isClosestResultPractice, MAX_BUTTERFLY_DECOYS, MAX_BUTTERFLY_FLOWERS, MAX_CLOSEST_DECOYS, MAX_CLOSEST_GROUPS, mentalTypes, MIN_BUTTERFLY_FLOWERS, MIN_CLOSEST_QUESTIONS, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
 import { isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
@@ -296,7 +296,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const countsTargets = activeBlock.exerciseType === SUBTRACTION_TARGETS
   const countsBubbles = activeBlock.exerciseType === SUM_BUBBLES || countsTargets
   const countsChainLoops = activeBlock.exerciseType === CALCULATION_CHAIN
-  const countsFishingDecoys = activeBlock.exerciseType === FISHING_ADDITION
+  const countsFishingDecoys = isFishingPractice(activeBlock.exerciseType)
+  const usesNets = activeBlock.exerciseType === FISHING_MULTIPLICATION
+  const countsFlowers = activeBlock.exerciseType === mentalTypes.butterfly
   const sizesBeeMaze = activeBlock.exerciseType === pictureMathTypes.bee
   const sizesSubtractionPath = activeBlock.exerciseType === pictureMathTypes.paths
   const countsKeysAndDoors = activeBlock.exerciseType === pictureMathTypes.keys
@@ -305,7 +307,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const beeSize = beeMazeSize(activeBlock.beeColumns, activeBlock.beeRows)
   const pathSize = subtractionPathSize(activeBlock.subtractionPathColumns, activeBlock.subtractionPathRows)
   const hasFixedMathColumns = countsBubbles || countsChainLoops || countsKeysAndDoors || sizesBeeMaze || sizesSubtractionPath || sizesPyramid ||
-    [PICTURE_ADDITIONS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, FISHING_ADDITION, pictureMathTypes.multiplicationImages,
+    countsFishingDecoys || [PICTURE_ADDITIONS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, pictureMathTypes.multiplicationImages,
       pictureMathTypes.dessertTrays, pictureMathTypes.chocolate, 'multiplication-addition-iteree'].includes(activeBlock.exerciseType) ||
     hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
     isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
@@ -490,10 +492,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               {isClosest && <label className="select-shell">
                 <span>Questions</span>
                 <NumberEntry className="pill-input" min={1} max={MAX_CLOSEST_GROUPS}
-                  value={closestGroupCount(activeBlock.closestGroupCount)}
-                  onChange={event => updatePage({ closestGroupCount: closestGroupCount(event.currentTarget.valueAsNumber) })} />
+                  value={closestGroupCount(activeBlock.closestGroupCount, activeBlock.exerciseType)}
+                  onChange={event => updatePage({ closestGroupCount: closestGroupCount(event.currentTarget.valueAsNumber, activeBlock.exerciseType) })} />
               </label>}
-              {countsBubbles || countsFishingDecoys || isSquirrel || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
+              {countsBubbles || countsFishingDecoys || countsFlowers || isSquirrel || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
               (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? activeBlock.santeListeningTrack === 'phrases'
                 : santePracticeForType(activeBlock.exerciseType)?.kind === 'ecouter') && Boolean(activeBlock.santeListeningPhrases?.length) ||
               activeBlock.grammarPresentation==='document-set' || activeBlock.grammarSupportId || grammarAudioOnly || isPhraseChart ||
@@ -609,17 +611,31 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 </div>
               </>}
               {countsFishingDecoys && <>
-                <SelectBox label="Nombre de cannes à pêche" value={String(fishingRodCount(activeBlock.fishingRodCount))}
+                <SelectBox label={usesNets ? 'Nombre de filets' : 'Nombre de cannes à pêche'} value={String(fishingRodCount(activeBlock.fishingRodCount))}
                   onChange={value => updatePage({ fishingRodCount: Number(value) })}>
                   {Array.from({ length: MAX_FISHING_COUNT - MIN_FISHING_COUNT + 1 }, (_, index) => index + MIN_FISHING_COUNT)
                     .map(value => <option key={value} value={value}>{value}</option>)}
                 </SelectBox>
                 <div className="select-shell">
-                <label htmlFor={quantityId}>Nombre de poissons leurres</label>
+                <label htmlFor={quantityId}>{usesNets ? 'Oiseaux leurres' : 'Nombre de poissons leurres'}</label>
                 <NumberEntry id={quantityId} className="pill-input" min={0} max={MAX_FISHING_DECOYS} step={1}
-                  value={fishingDecoyCount(activeBlock.fishingDecoyCount)}
-                  onChange={event => updatePage({ fishingDecoyCount: fishingDecoyCount(Number(event.target.value)) })} />
+                  value={fishingDecoyCount(activeBlock.fishingDecoyCount, usesNets)}
+                  onChange={event => updatePage({ fishingDecoyCount: fishingDecoyCount(Number(event.target.value), usesNets) })} />
                 </div>
+              </>}
+              {countsFlowers && <>
+                <label className="select-shell">
+                  <span>Fleurs à colorier</span>
+                  <NumberEntry className="pill-input" min={MIN_BUTTERFLY_FLOWERS} max={MAX_BUTTERFLY_FLOWERS}
+                    value={butterflyFlowerCount(activeBlock.butterflyFlowerCount)}
+                    onChange={event => updatePage({ butterflyFlowerCount: butterflyFlowerCount(event.currentTarget.valueAsNumber) })} />
+                </label>
+                <label className="select-shell">
+                  <span>Fleurs leurres</span>
+                  <NumberEntry className="pill-input" min={0} max={MAX_BUTTERFLY_DECOYS}
+                    value={butterflyDecoyCount(activeBlock.butterflyDecoyCount)}
+                    onChange={event => updatePage({ butterflyDecoyCount: butterflyDecoyCount(event.currentTarget.valueAsNumber) })} />
+                </label>
               </>}
               {sizesFeeders && <>
                 <SelectBox label="Sacs à relier" value={String(feederBagCount(activeBlock.feederBagCount))}
@@ -698,13 +714,12 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   <option value="trous">À trous</option>
                 </SelectBox>
                 <div className="select-shell">
-                  <span className="pyramid-shape-label">Forme des cases</span>
-                  <div className="pyramid-shape-choice">
-                    <span>Carré</span>
-                    <button type="button" role="switch" className="libre-number-generation-switch"
-                      aria-label="Cases hexagonales" aria-checked={activeBlock.pyramidShape === 'hexagone'}
-                      onClick={() => updatePage({ pyramidShape: activeBlock.pyramidShape === 'hexagone' ? 'carre' : 'hexagone' })} />
-                    <span>Hexagone</span>
+                  <span>Forme des cases</span>
+                  <div className="mode-toggle is-2" role="group" aria-label="Forme des cases">
+                    <button type="button" className={activeBlock.pyramidShape !== 'hexagone' ? 'active' : undefined}
+                      aria-pressed={activeBlock.pyramidShape !== 'hexagone'} onClick={() => updatePage({ pyramidShape: 'carre' })}>Carré</button>
+                    <button type="button" className={activeBlock.pyramidShape === 'hexagone' ? 'active' : undefined}
+                      aria-pressed={activeBlock.pyramidShape === 'hexagone'} onClick={() => updatePage({ pyramidShape: 'hexagone' })}>Hexagone</button>
                   </div>
                 </div>
                 <SelectBox label="Nombre d’étages" value={String(pyramidLevelCount(activeBlock.pyramidLevels))}

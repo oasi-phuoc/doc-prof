@@ -1,11 +1,12 @@
 import { int, pick, shuffle, type Rng } from './rng'
-import { calcBound, multiplicationTableProducts, noWorksheetValues, type NumberRange } from './difficulty'
+import { calcBound, multiplicationTableProducts, noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { NUMBER_SEQUENCES_TOPIC } from './numeracy-workshop'
 import { PRODUCT_MOSAIC, productMosaics, type ProductMosaic } from './product-mosaic'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
 export const PLACE_LARGE_NUMBERS = 'nombres-placer-entiers'
 export const ESTIMATE_PRODUCTS_ON_TRACK = 'multiplication-placer-produits'
+export const TRACK_QUESTION_EXTRA_GAP = 25
 export const CROSSED_NUMBERS = 'multiplication-nombres-croises'
 export const INTEGER_TRACK_RANGES: Readonly<Partial<Record<string, NumberRange>>> = {
   [PLACE_LARGE_NUMBERS]: { min: 0, max: 100, decimals: false },
@@ -404,15 +405,18 @@ export function crossedNumberGrid(values: number[][]): NonNullable<WorksheetPrac
     columnTotals: values[0]!.map((_, column) => product(values.map(line => line[column]!))) }
 }
 
-function arithmeticGrid(rng: Rng, difficulty: Difficulty): WorksheetPractice {
-  const width = difficulty === 'facile' ? 2 : 3
-  const numbers = shuffle(rng, Array.from({ length: 2 * width }, (_, i) => i + intBase(difficulty)))
-  const values = [numbers.slice(0, width), numbers.slice(width)]
-  return { arithmeticGrid: crossedNumberGrid(values) }
-}
-
-function intBase(difficulty: Difficulty): number {
-  return difficulty === 'facile' ? 2 : difficulty === 'moyen' ? 3 : 4
+function arithmeticGrid(rng: Rng, _difficulty: Difficulty, range?: NumberRange): WorksheetPractice | undefined {
+  const width = pick(rng, [2, 3])
+  const height = 6 / width
+  const min = Math.max(1, Math.ceil(range?.min ?? 2))
+  const max = Math.min(999, Math.floor(range?.max ?? 12), Math.floor((range?.resultMax ?? Infinity) / min ** 2))
+  const pool = Array.from({ length: Math.max(0, max - min + 1) }, (_, i) => i + min)
+  if (pool.length < 6) return undefined
+  for (let attempt = 0; attempt < 72; attempt++) {
+    const numbers = shuffle(rng, attempt < 48 ? pool : pool.slice(0, 6)).slice(0, 6)
+    const grid = crossedNumberGrid(Array.from({ length: height }, (_, row) => numbers.slice(row * width, (row + 1) * width)))
+    if (valuesInRange(range, numbers, [...grid.rowTotals, ...grid.columnTotals])) return { arithmeticGrid: grid }
+  }
 }
 
 function pyramid(rng: Rng, difficulty: Difficulty, multiply: boolean): WorksheetPractice {
@@ -439,16 +443,46 @@ function money(rng: Rng, difficulty: Difficulty): WorksheetPractice {
   }) }
 }
 
-function priorityNumbers(rng: Rng, level: Difficulty, decimals: boolean): WorksheetPractice {
-  const [a, b, c, d] = Array.from({ length: 4 }, () => int(rng, 2, decimals ? 90 : 23)) as [number, number, number, number]
-  const top = a + b, left = a + c, right = b + d, bottom = c + d
-  return {
-    priority: {
-      values: [top + left, top, top + right, a, b, left, a + b + c + d, right, c, d, left + bottom, bottom, right + bottom],
-      printed: level === 'facile' ? [3, 4, 8, 9] : level === 'moyen' ? [1, 3, 5, 7] : [0, 1, 3, 7],
-      decimals,
-    },
+export const PRIORITY_SUMS = [
+  [0, 1, 5], [1, 3, 4], [2, 1, 7], [5, 3, 8], [6, 3, 4, 8, 9], [7, 4, 9], [10, 5, 11], [11, 8, 9], [12, 7, 11],
+] as const
+const priorityPositions = Array.from({ length: 13 }, (_, index) => index)
+const priorityBase = [3, 4, 8, 9]
+export const PRIORITY_INSTRUCTION = 'Additionnez les nombres indiqués par les flèches. Si la somme est déjà écrite, soustrayez les nombres connus pour trouver celui qui manque.'
+
+export function completePriorityGrid(positions: readonly number[], clues: readonly number[]): number[] | undefined {
+  const values = Array<number | undefined>(priorityPositions.length).fill(undefined)
+  positions.forEach((position, index) => { values[position] = clues[index] })
+  for (let pass = 0; pass < values.length; pass++) {
+    let progressed = false
+    for (const [total, ...inputs] of PRIORITY_SUMS) {
+      const missing = inputs.filter(index => values[index] === undefined)
+      const known = inputs.reduce((sum, index) => sum + (values[index] ?? 0), 0)
+      const target = values[total]
+      if (target === undefined && missing.length === 0) values[total] = known
+      else if (target !== undefined && missing.length === 1) values[missing[0]!] = target - known
+      else continue
+      progressed = true
+    }
+    if (!progressed) break
   }
+  if (values.some(value => value === undefined || value < 0) ||
+      PRIORITY_SUMS.some(([total, ...inputs]) => values[total] !== inputs.reduce((sum, index) => sum + values[index]!, 0))) return
+  return values as number[]
+}
+
+const priorityCluePatterns = priorityPositions.flatMap(a => priorityPositions.slice(a + 1).flatMap(b =>
+  priorityPositions.slice(b + 1).flatMap(c => priorityPositions.slice(c + 1).map(d => [a, b, c, d]))))
+  .filter(positions => positions.filter(position => priorityBase.includes(position)).length >= 2 &&
+    completePriorityGrid(positions, [0, 0, 0, 0]) !== undefined)
+
+function priorityNumbers(rng: Rng, decimals: boolean, range?: NumberRange): WorksheetPractice | undefined {
+  const scale = decimals ? 100 : 1
+  const min = range ? Math.ceil(range.min * scale) : 2
+  const max = range ? Math.floor(Math.min(range.max, (range.resultMax ?? Infinity) / 4, 999) * scale) : decimals ? 90 : 23
+  if (max < min) return undefined
+  const base = priorityBase.map(() => int(rng, min, max))
+  return { priority: { values: completePriorityGrid(priorityBase, base)!, printed: pick(rng, priorityCluePatterns), decimals } }
 }
 
 function chains(rng: Rng, difficulty: Difficulty): WorksheetPractice {
@@ -510,12 +544,12 @@ const definitions = {
   'estimation-nombres-cibles': ['estimation', 'Atteindre un nombre cible', 'Complète chaque calcul pour atteindre le résultat indiqué.', targets],
   'estimation-placer-resultats': ['estimation', 'Estimer et placer les résultats', 'Place chaque lettre près de la valeur du résultat. Vérifie ensuite par le calcul.', estimateOnTrack],
   [ESTIMATE_PRODUCTS_ON_TRACK]: ['multiplication', 'Estime les produits sur une droite', 'Place chaque lettre près de la valeur du produit. Vérifie ensuite par le calcul.', (rng, _level, range) => placeProductsOnTrack(rng, range)],
-  [PRODUCT_MOSAIC]: ['multiplication', 'Motif caché dans les produits', 'Calcule chaque produit. Colorie la case selon la légende.'],
+  [PRODUCT_MOSAIC]: ['multiplication', 'Motif caché dans les produits', 'Calculez chaque produit. Coloriez les cases selon la légende.'],
   'multiplication-multiples-et-trous': ['multiplication', 'Bouts de tables et multiples', 'Vérifie les produits et les multiples.', multiplicativePractice],
   [CROSSED_NUMBERS]: ['multiplication', 'Nombres croisés', 'Utilisez une fois chacun des nombres proposés.', arithmeticGrid],
   'addition-pyramide-apicole': ['addition', 'Pyramide apicole des sommes', 'Écris dans chaque alvéole la somme des deux nombres juste en dessous.', (rng, level) => pyramid(rng, level, false)],
-  'addition-nombres-prioritaires': ['addition', 'Nombres prioritaires', 'Dans chaque case où des flèches arrivent, écris la somme des nombres indiqués par ces flèches.', (rng, level) => priorityNumbers(rng, level, false)],
-  'decimaux-nombres-prioritaires': ['decimaux', 'Nombres à virgule prioritaires', 'Dans chaque case où des flèches arrivent, écris la somme des nombres indiqués par ces flèches.', (rng, level) => priorityNumbers(rng, level, true)],
+  'addition-nombres-prioritaires': ['addition', 'Nombres prioritaires', PRIORITY_INSTRUCTION, (rng, _, range) => priorityNumbers(rng, false, range)],
+  'decimaux-nombres-prioritaires': ['decimaux', 'Nombres à virgule prioritaires', PRIORITY_INSTRUCTION, (rng, _, range) => priorityNumbers(rng, true, range)],
   'multiplication-livraisons-carrelage': ['multiplication', 'Livraisons et carrelage', 'Écris les produits qui t’aident à répondre.', deliveries],
 } satisfies Record<string, Definition>
 
@@ -527,20 +561,23 @@ export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions
   id, topic, label, description: instruction, instruction,
   visual: 'texte', supportsNumberRange: isIntegerTrackPractice(id) ? undefined : false,
   preferredColumns: id.endsWith('-nombres-prioritaires') ? 2 : 1,
-  preferredCount: isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
+  preferredCount: id === CROSSED_NUMBERS ? 3 : isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
   maxCount: id === PRODUCT_MOSAIC ? 15 : 12,
 }))
 
 export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty, range?: NumberRange): MathItem[] | undefined {
-  if (type === PRODUCT_MOSAIC) return productMosaics(rng, count).map(mosaic => ({
-    layout: 'picture-math', hideItemNumber: true, worksheetPractice: { mosaic }, answer: mosaic.name,
-  }))
+  if (type === PRODUCT_MOSAIC) {
+    const mosaics = productMosaics(rng, count, range)
+    return mosaics.length ? mosaics.map(mosaic => ({
+      layout: 'picture-math', hideItemNumber: true, worksheetPractice: { mosaic }, answer: mosaic.name,
+    })) : [noWorksheetValues()]
+  }
   if (!isWorksheetPractice(type)) return undefined
   const [, , , builder]: Definition = definitions[type as keyof typeof definitions]
   return Array.from({ length: Math.min(count, 12) }, () => {
     const worksheetPractice = builder?.(rng, level, range)
     if (!worksheetPractice) return noWorksheetValues()
-    return { layout: 'picture-math', hideItemNumber: !isIntegerTrackPractice(type) && type !== CROSSED_NUMBERS, worksheetPractice,
+    return { layout: 'picture-math', hideItemNumber: !isIntegerTrackPractice(type), worksheetPractice,
       answer: worksheetPractice.rows?.map(({ answer }) => answer).join(' · ') ??
         worksheetPractice.arithmeticGrid?.values.map(line => line.join(' × ')).join(' et ') ??
         worksheetPractice.pyramid?.values.map(line => line.join(' · ')).join(' / ') ??

@@ -13,6 +13,9 @@ export const ADDITION_COLUMN_VARIANTS = {
 } as const
 export const ADDITION_GRID_MIN = 2
 export const ADDITION_GRID_MAX = 12
+export const COLUMN_MULTIPLICATION_GRID_DIGITS = 9
+export const isColumnMultiplication = (type: string) => /^multiplication-(?:colonne|2chiffres)(?:-poser)?$/.test(type)
+export const hasTwoDigitMultiplier = (type: string) => /^multiplication-2chiffres(?:-poser)?$/.test(type)
 export type AdditionColumnVariant = keyof typeof ADDITION_COLUMN_VARIANTS
 
 const SUBTRACTION_COLUMN_VARIANTS = {
@@ -382,6 +385,21 @@ function padDigitRow(row: string[] | undefined, width: number): string[] {
   const src = row ?? []
   if (src.length >= width) return src
   return [...Array.from({ length: width - src.length }, () => ''), ...src]
+}
+
+export function padColumnMultiplication(item: MathItem): MathItem {
+  if (item.layout !== 'column' && item.layout !== 'column-empty') return item
+  const width = Math.max(COLUMN_MULTIPLICATION_GRID_DIGITS,
+    item.digitsA?.length ?? 0, item.digitsB?.length ?? 0, item.digitsResult?.length ?? 0,
+    ...(item.digitsPartials?.map(row => row.length) ?? []))
+  return {
+    ...item,
+    digitsA: padDigitRow(item.digitsA, width),
+    digitsB: padDigitRow(item.digitsB, width),
+    digitsResult: padDigitRow(item.digitsResult, width),
+    carries: padDigitRow(item.carries, width),
+    digitsPartials: item.digitsPartials?.map(row => padDigitRow(row, width)),
+  }
 }
 
 export function resizeSchoolColumns(items: MathItem[], columns?: number): MathItem[] {

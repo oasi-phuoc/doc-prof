@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { integerTrackLabels, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
+import { integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
 export function PracticeNumberTrack({ track, show, compact = false }: { track: PracticeTrack; show: boolean; compact?: boolean }) {
@@ -63,7 +63,7 @@ function UnitGrid({ model, show }: { model: PracticeGrid; show: boolean }) {
 
 function CrossedNumbers({ grid, show }: { grid: NonNullable<WorksheetPractice['arithmeticGrid']>; show: boolean }) {
   const numbers = grid.values.flat().sort((a, b) => a - b)
-  return <>
+  return <div className="practice-crossed-frame">
     <div className="practice-crossed-values" role="group" aria-label="Nombres à placer">
       {numbers.map((value, index) => <span key={index}>{value}</span>)}
     </div>
@@ -73,14 +73,14 @@ function CrossedNumbers({ grid, show }: { grid: NonNullable<WorksheetPractice['a
         {y > 0 && <tr>{line.map((_, x) => <td colSpan={2} key={x}>×</td>)}</tr>}
         <tr>{line.map((value, x) => <Fragment key={x}>
           <td className="practice-crossed-cell"><span className="practice-correct">{show && value}</span></td>
-          <td>{x < line.length - 1 ? '×' : '='}</td>
-        </Fragment>)}<td>{grid.rowTotals[y]}</td></tr>
+          <td className="practice-crossed-row-total">{x < line.length - 1 ? '×' : '='}</td>
+        </Fragment>)}<td className="practice-crossed-row-total">{grid.rowTotals[y]}</td></tr>
       </Fragment>)}
       <tr>{grid.columnTotals.map((_, x) => <td key={x} colSpan={2}>=</td>)}</tr>
       <tr>{grid.columnTotals.map((value, x) => <td key={x} colSpan={2}>{value}</td>)}</tr>
     </tbody>
     </table>
-  </>
+  </div>
 }
 
 function HexagonPyramid({ pyramid, show }: { pyramid: NonNullable<WorksheetPractice['pyramid']>; show: boolean }) {
@@ -100,8 +100,7 @@ function PrioritySquare({ puzzle, show }: { puzzle: NonNullable<WorksheetPractic
     [25, 16], [110, 16], [195, 16], [66, 58], [154, 58], [25, 100], [110, 100],
     [195, 100], [66, 142], [154, 142], [25, 184], [110, 184], [195, 184],
   ] as const
-  const arrows = [[1, 0], [1, 2], [5, 0], [7, 2], [3, 1], [4, 1], [3, 5], [8, 5], [4, 7], [9, 7],
-    [3, 6], [4, 6], [8, 6], [9, 6], [8, 11], [9, 11], [5, 10], [7, 12], [11, 10], [11, 12]] as const
+  const arrows = PRIORITY_SUMS.flatMap(([to, ...inputs]) => inputs.map(from => [from, to] as const))
   return <svg className="practice-priority" viewBox="0 0 220 200" role="img" aria-label="Grille de nombres et de flèches">
     {arrows.map(([from, to]) => {
       const [x, y] = coordinates[from]
@@ -158,6 +157,10 @@ function Mosaic({ mosaic, show }: { mosaic: NonNullable<WorksheetPractice['mosai
   if ('legend' in mosaic) {
     return <div className="practice-mosaic-activity">
       <ul className="practice-mosaic-legend" aria-label="Couleurs à utiliser">
+        {mosaic.middle !== undefined && <li>
+          <span className="practice-mosaic-swatch" aria-hidden />
+          <span><strong>Blanc</strong> · Plus petit que {mosaic.low}</span>
+        </li>}
         {mosaic.legend.map(({ name, color, rule }) => <li key={name}>
           <span className="practice-mosaic-swatch" style={{ backgroundColor: color }} aria-hidden />
           <span><strong>{name}</strong> · {rule}</span>
@@ -165,7 +168,7 @@ function Mosaic({ mosaic, show }: { mosaic: NonNullable<WorksheetPractice['mosai
       </ul>
       <table className="practice-mosaic is-three-color" aria-label={show ? mosaic.name : 'Motif à colorier'}><tbody>
         {mosaic.values.map((line, y) => <tr key={y}>{line.map(({ category, text }, x) =>
-          <td key={x} style={show ? { backgroundColor: mosaic.legend[category]?.color } : undefined}>{text}</td>)}</tr>)}
+          <td key={x} style={show ? { backgroundColor: mosaic.legend[mosaic.middle === undefined ? category : category - 1]?.color } : undefined}>{text}</td>)}</tr>)}
       </tbody></table>
     </div>
   }

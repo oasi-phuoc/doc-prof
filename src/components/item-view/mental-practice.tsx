@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { MathItem } from '@/math/types'
-import { closestResultGroups, type MentalPractice } from '@/math/mental-practice'
+import { closestResultGroups, ORGANISED_PRODUCTS_EXTRA_GAP, type MentalPractice } from '@/math/mental-practice'
 import { MultiplicationAnswerLines } from './picture-elements'
 import './mental-practice.css'
 
@@ -19,17 +19,19 @@ function AnswerLine({ value }: { value?: string | number }) {
   return <span className="answer-line-field">{value == null ? '' : <b className="mental-correction">{value}</b>}</span>
 }
 
-export function MentalTable({ items, offset, show, evaluation }: {
-  items: MathItem[]; offset: number; show: boolean; evaluation: boolean
+export function MentalTable({ items, offset, show, evaluation, organisedProducts }: {
+  items: MathItem[]; offset: number; show: boolean; evaluation: boolean; organisedProducts?: boolean
 }) {
   const first = items[0]?.mentalPractice
   if (first?.kind === 'closest') {
-    return <div className="mental-closest">{[...closestResultGroups(items)].map(([group, entries]) => {
+    return <div className={`mental-closest${organisedProducts ? ' is-unnumbered' : ''}`}
+      style={organisedProducts ? { rowGap: `calc(max(3mm, var(--question-gap, 3mm)) + ${ORGANISED_PRODUCTS_EXTRA_GAP}px)` } : undefined}>
+      {[...closestResultGroups(items)].map(([group, entries]) => {
       const choices = entries.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'closest' ? [mentalPractice] : [])
       const distractors = choices[0]?.distractors ?? [choices[0]!.distractor]
       const results = [...new Set([...choices.map(({ target }) => target), ...distractors])].sort((a, b) => a - b)
       return <section className="mental-closest-question" key={group}>
-        <b className="item-number">{group + 1}.</b>
+        {!organisedProducts && <b className="item-number">{group + 1}.</b>}
         <div className="mental-color-key">
           {choices.map(({ calculation }, index) => <div className="mental-key-chip" key={index} style={markerStyle(index)}>
             <b>{markers[index]}</b><span>{calculation}</span>
@@ -177,6 +179,53 @@ function FlowerView({ activity, show }: { activity: Extract<MentalPractice, { ki
   </div>
 }
 
+const butterflyWings = [
+  'M49 29C38 9 9 5 8 21c-1 12 9 15 18 18-12 4-11 21 3 22 11 1 18-8 21-20',
+  'M49 30C38 17 19 8 6 13l7 14 14 8c-13 6-11 19 0 21l-3 8 12-7c7-4 12-9 14-16',
+  'M49 31C42 12 33 9 23 12 9 5 4 22 13 29c3 6 10 6 15 9-10 3-12 14-4 19 11 8 23-2 26-16',
+  'M49 31C37 11 16 4 8 13c-8 9 4 19 19 23l-11 10 5 8 5-3c-1 9 11 12 17 4l7-14',
+]
+const flowerOutline = Array.from({ length: 25 }, (_, index) => {
+  const petals = 5 + index % 5
+  const profile = Math.floor(index / 5)
+  const radius = profile % 2 ? 31 : 34
+  const valley = [20, 22, 23, 25, 27][profile]!
+  const step = Math.PI * 2 / petals
+  const point = (angle: number, distance: number) =>
+    `${(40 + Math.cos(angle) * distance).toFixed(2)},${(40 + Math.sin(angle) * distance).toFixed(2)}`
+  const start = -Math.PI / 2
+  return `M${point(start, valley)}` + Array.from({ length: petals }, (_, i) => {
+    const angle = start + i * step
+    return `C${point(angle + step * .07, radius + 10)} ${point(angle + step * .93, radius + 10)} ${point(angle + step, valley)}`
+  }).join('') + 'Z'
+})
+
+function ButterflyBoard({ activity, show }: { activity: Extract<MentalPractice, { kind: 'butterflies' }>; show: boolean }) {
+  const butterfly = (value: number, index: number) => <div className="butterfly-target" style={markerStyle(index)} key={value}>
+    <svg viewBox="0 0 100 70" aria-hidden="true">
+      <path d={butterflyWings[index]} />
+      <path d={butterflyWings[index]} transform="translate(100 0) scale(-1 1)" />
+      <path className="butterfly-antennae" d="M50 28c-1-10-7-15-11-16m11 16c1-10 7-15 11-16" />
+    </svg>
+    <b>{value}</b>
+  </div>
+  const columns = Math.min(8, Math.ceil(Math.sqrt(activity.flowers.length * 1.4)))
+  return <div className="butterfly-board">
+    <div className="butterfly-corners">{activity.targets.slice(0, 2).map(butterfly)}</div>
+    <div className="butterfly-flowers" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+      {activity.flowers.map((value, index) => {
+        const target = activity.targets.indexOf(value)
+        return <div className="butterfly-flower" key={index} data-correct={show && target >= 0 || undefined}
+          style={show && target >= 0 ? markerStyle(target) : undefined}>
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d={flowerOutline[index % flowerOutline.length]} /></svg>
+          <b>{value}</b>
+        </div>
+      })}
+    </div>
+    <div className="butterfly-corners">{activity.targets.slice(2).map((value, index) => butterfly(value, index + 2))}</div>
+  </div>
+}
+
 function TrayView({ activity, show }: { activity: Extract<MentalPractice, { rows: number }>; show: boolean }) {
   const { rows, columns } = activity
   const visible = new Set(activity.visible)
@@ -198,6 +247,7 @@ export function MentalPracticeView({ activity, show }: { activity: MentalPractic
     case 'marbles': return <MarbleView activity={activity} show={show} />
     case 'match': return <ProductMatchView activity={activity} show={show} />
     case 'flowers': return <FlowerView activity={activity} show={show} />
+    case 'butterflies': return <ButterflyBoard activity={activity} show={show} />
     case 'pastries':
     case 'chocolates': return <TrayView activity={activity} show={show} />
     default: return null

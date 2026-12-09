@@ -11,6 +11,7 @@ import { TcmCscFields } from './TcmCscFields'
 import { hasCscFields } from '@/tcm-csc/recalculate'
 import type { AlgebraGiven, ArithOp, Figure, FigureDims, MathItem, MissingPos } from '@/math/types'
 import { fmt } from '@/math/column-arith'
+import { matchingArithmeticTotal } from '@/math/illustrated-arithmetic'
 import { isScoredItem } from '@/tpm/test'
 import type { ShapeKind } from '@/components/math/FractionShape'
 import {
@@ -849,7 +850,7 @@ export function TpmLibreEditor({
                 <b>{objects.label} {index + 1}</b>
                 <MathValueFields model={objectModel} item={onlyItem} positions={positions}
                   transient={transient} onChange={next => patch(0, next)} />
-                {pair ? <Field label="Résultat"><CorrigeBox value={fmt(pair[0] + pair[1])}
+                {pair ? <Field label="Résultat"><CorrigeBox value={fmt(matchingArithmeticTotal(...pair, picture?.kind === 'fishing' ? picture.operation : undefined))}
                   ariaLabel={`Résultat du calcul ${index + 1}`} /></Field> : null}
               </div>
             </li>
@@ -1048,11 +1049,14 @@ function renderFields(
       </details>)}
       {mosaic && 'legend' in mosaic && <details className="phrase-settings"><summary>Cases de la mosaïque</summary>
         {mosaic.values.map((row, y) => <div className="libre-sequence-cells" key={y}>
-          {row.map(({ text }, x) => <div className="libre-sequence-cell" key={x}>
+          {row.map(({ text, category: previousCategory }, x) => <div className="libre-sequence-cell" key={x}>
             <LineInput value={text} ariaLabel={`Mosaïque ligne ${y + 1}, colonne ${x + 1}`} onChange={value => {
               const factors = /^(\d+)\s*[×x*]\s*(\d+)$/u.exec(value.trim())
               if (!factors) return
-              const category = productCategory(Number(factors[1]) * Number(factors[2]), mosaic.low, mosaic.high)
+              const total = Number(factors[1]) * Number(factors[2])
+              const category = mosaic.middle === undefined ? total < mosaic.low ? 0 : total > mosaic.high ? 2 : 1
+                : productCategory(total, mosaic.low, mosaic.middle, mosaic.high)
+              if (mosaic.middle !== undefined && category !== previousCategory) return
               const values = mosaic.values.map((line, lineIndex) => lineIndex === y
                 ? line.map((cell, colIndex) => colIndex === x ? { text: value, category } : cell) : line)
               patch(index, withWorksheetPractice(item, { ...practice, mosaic: { ...mosaic, values } }))

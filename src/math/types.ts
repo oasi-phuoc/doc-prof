@@ -1164,6 +1164,8 @@ export type ExerciseBlock = {
   bubbleTarget?: number
   fishingRodCount?: number
   fishingDecoyCount?: number
+  butterflyFlowerCount?: number
+  butterflyDecoyCount?: number
   blackjackTarget?: number
   blackjackCards?: 2 | 4
   squirrelColumns?: number
@@ -1271,6 +1273,8 @@ export type ExerciseBlock = {
   plainInstructionColors?: boolean
   numberMin?: number
   numberMax?: number
+  numberSecondMin?: number
+  numberSecondMax?: number
   numberResultMax?: number
   numberDecimals?: boolean
   numberDecimalPlaces?: number

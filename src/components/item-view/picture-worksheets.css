@@ -167,16 +167,14 @@
 .picture-pyramid { display: grid; justify-items: center; gap: .65mm; }
 .picture-pyramid p { margin: 0; }
 .picture-pyramid .picture-answer { width: clamp(4mm, 2em, 7mm); height: 5.8mm; border-color: #af7336; }
-[data-exercise-type="addition-images-pyramides"] .picture-pyramid .picture-answer {
+:is([data-exercise-type="addition-images-pyramides"], [data-exercise-type="multiplication-pyramide-apicole"]) .picture-pyramid .picture-answer {
   --pyramid-cell: min(10.5mm, calc(100cqw / var(--pyramid-levels) - 1mm));
   flex: 0 0 var(--pyramid-cell);
   width: var(--pyramid-cell);
   height: var(--pyramid-cell);
 }
-[data-exercise-type="addition-images-pyramides"] .picture-pyramid { container-type: inline-size; }
-[data-exercise-type="addition-images-pyramides"] .exercise-item:has(.picture-pyramid[data-example]) { grid-column: 1 / -1; }
-.pyramid-shape-choice { display: flex; align-items: center; gap: .5em; min-height: 2.5em; }
-.pyramid-shape-label { font-weight: 700; font-size: .85em; }
+:is([data-exercise-type="addition-images-pyramides"], [data-exercise-type="multiplication-pyramide-apicole"]) .picture-pyramid { container-type: inline-size; }
+:is([data-exercise-type="addition-images-pyramides"], [data-exercise-type="multiplication-pyramide-apicole"]) .exercise-item:has(.picture-pyramid[data-example]) { grid-column: 1 / -1; }
 .pyramid-hexagon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pyramid-hexagon polygon { fill: white; stroke: #af7336; }
 .pyramid-hexagon.is-given polygon { fill: #f9e2a6; }
