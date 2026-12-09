@@ -9,7 +9,7 @@ const { comparisonTypes, COMPARISON_THEORY, compareSign, comparisonItems } = loa
 const { COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, NUMBER_LINE, NUMERACY_VARIANTS, numeracyItems } = load(root + '/src/math/numeracy-workshop.ts')
 const { countingTypes, frenchCountingCase, FRENCH_COUNTING_CASES, countingItems, countingDotPattern, DOT_COUNTING_CASES, resizeCountingPairs } = load(root + '/src/math/counting.ts')
 const { measurementTypes, measurementPictures, paperFigureArea } = load(root + '/src/math/measurement-pictures.ts')
-const { pictureMathTypes, pictureMathItems } = load(root + '/src/math/arithmetic-pictures.ts')
+const { dessertTrayRowsByColumn, pictureMathTypes, pictureMathItems } = load(root + '/src/math/arithmetic-pictures.ts')
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { pageBlocks } = load(root + '/src/math/page-model.ts')
 const { mathTopicVariants } = load(root + '/src/components/generator/math-topic-variants.ts')
@@ -61,10 +61,30 @@ test('les exercices de multiplication illustrée apparaissent une fois dans l’
       const [item] = pictureMathItems(id, 1, createRng(42), 'facile', { numeracyVariant })
       assert.equal(item.pictureMath.form, numeracyVariant)
       const editor = pictureMathEditor(item)
-      assert.equal(typeof editor.change(1, 13), 'string')
+      assert.equal(typeof editor.change(1, editor.controls[1].max + 1), 'string')
       const edited = editor.change(1, 12)
       assert.equal(Number(edited.answer), 12 * (edited.pictureMath.groupSize ? edited.pictureMath.groups : edited.pictureMath.rows))
     }
+  }
+})
+
+test('les gâteaux et les chocolats occupent une place par colonne sur un seul plateau', () => {
+  const exerciseType = pictureMathTypes.dessertTrays
+  for (const numeracyVariant of ['pastries', 'chocolates']) {
+    const [item] = pictureMathItems(exerciseType, 1, createRng(42), 'facile', { numeracyVariant })
+    const edited = pictureMathEditor(pictureMathEditor(item).change(0, 6)).change(1, 24)
+    assert.deepEqual([edited.pictureMath.groups, edited.pictureMath.rows, edited.pictureMath.columns, edited.answer],
+      [1, 6, 24, '144'])
+    const rows = dessertTrayRowsByColumn(6, 24, edited.pictureMath.scatterSeed)
+    assert.equal(rows.length, 24)
+    assert.deepEqual(Array.from({ length: 6 }, (_, row) => rows.filter(value => value === row).length), [4, 4, 4, 4, 4, 4])
+
+    const legacy = { ...item, answer: '15', pictureMath: { ...item.pictureMath, groups: 3, groupSize: 5 } }
+    const [sheet] = buildWorksheets([{ domain: 'algèbre', topic: 'multiplication', exerciseType, count: 1,
+      libreItems: [legacy] }], 42)
+    const [restored] = sheet.items
+    assert.deepEqual([restored.pictureMath.groups, restored.pictureMath.rows, restored.pictureMath.columns, restored.answer],
+      [1, 3, 5, '15'])
   }
 })
 

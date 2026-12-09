@@ -35,9 +35,11 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
     const { form, rows, columns, groups } = item.pictureMath
     const answerLines = a5 ? 64 : 75
     if (form === 'grids' || form === 'patio') return answerLines + (a5 ? 95 : 140)
-    if (form === 'chocolate') return rows >= CHOCOLATE_BAR_MIN_SIDE && columns >= CHOCOLATE_BAR_MIN_SIDE
-      ? answerLines + Math.ceil(groups / 5) * ((rows * 4.5 + 14) * 96 / 25.4) : answerLines + 31 + rows * 11.4
-    if (form === 'pastries' || form === 'chocolates') return a5 ? 135 : 170
+    if (form === 'chocolate') {
+      const cellSize = rows >= CHOCOLATE_BAR_MIN_SIDE && columns >= CHOCOLATE_BAR_MIN_SIDE ? 4.5 : 1.9
+      return answerLines + (rows * cellSize + 14) * 96 / 25.4
+    }
+    if (form === 'pastries' || form === 'chocolates') return answerLines + 20 + rows * (a5 ? 19 : 23)
     if (form === 'eggs') return answerLines + Math.ceil(groups / 4) * (a5 ? 65 : 85)
     if (form === 'counters') return answerLines + Math.ceil(groups / 4) * (a5 ? 85 : 132)
     return answerLines + Math.ceil(groups / 4) * 78

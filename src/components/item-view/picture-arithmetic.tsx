@@ -1,10 +1,9 @@
 import type { CSSProperties } from 'react'
-import { beeColorTargets, BLACKJACK_OUTLINES, CHOCOLATE_BAR_MIN_SIDE, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
+import { beeColorTargets, BLACKJACK_OUTLINES, CHOCOLATE_BAR_MIN_SIDE, dessertTrayRowsByColumn, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
 import { MultiplicationAnswerLines, PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
 import { DecomposeFormula, DecomposeFormulaExample } from './decompose'
 import { KeyDoorView } from './key-doors'
 import { COLLECTION_ART } from '@/math/counting-collections'
-import { createRng, shuffle } from '@/math/rng'
 
 const beeColors = ['#b8e8b1', '#ffe78d', '#aad8ef']
 type Maze = Extract<PictureMathActivity, { cells: unknown }>
@@ -125,42 +124,38 @@ function MultiplicationGroups({ form, groups, size, bagStyle = 0, marbleLetter =
   </div>
 }
 
-function DessertTrays({ chocolate, groups, size, seed }: {
-  chocolate: boolean; groups: number; size: number; seed: number
+function DessertTray({ chocolate, rows, columns, seed }: {
+  chocolate: boolean; rows: number; columns: number; seed: number
 }) {
-  const rng = createRng(seed)
   const object = COLLECTION_ART + (chocolate ? 'morceau-de-chocolat.webp' : 'macaron-individuel.webp')
-  const cells = Array.from({ length: 15 }, (_, index) => index)
-  return <div className="multiply-dessert-trays" style={{ '--tray-count': groups } as CSSProperties}>
-    {Array.from({ length: groups }, (_, tray) => {
-      return <div key={tray} className="multiply-dessert-tray" role="img"
-        aria-label={chocolate ? 'Boîte de chocolats' : 'Plateau de petits gâteaux'}>
-        {shuffle(rng, cells).slice(0, size).map(cell => <img key={cell} src={object} alt="" style={{
-          gridColumn: cell % 5 + 1, gridRow: Math.floor(cell / 5) + 1,
-        }} />)}
-      </div>
-    })}
+  const rowsByColumn = dessertTrayRowsByColumn(rows, columns, seed)
+  const label = chocolate ? 'Boîte de chocolats' : 'Plateau de petits gâteaux'
+  return <div className="multiply-dessert-tray" role="img" aria-label={`${label}, grille de ${rows} × ${columns}`}
+    style={{ '--tray-rows': rows, '--tray-columns': columns } as CSSProperties}>
+    {Array.from({ length: rows * columns }, (_, cell) => <span key={cell}>
+      {rowsByColumn[cell % columns] === Math.floor(cell / columns) && <img src={object} alt="" />}
+    </span>)}
   </div>
 }
 
 function ChocolateStack({ rows, columns, groups }: { rows: number; columns: number; groups: number }) {
-  const barWidth = columns * 4.5
-  const barHeight = rows * 4.5
+  const illustrated = rows >= CHOCOLATE_BAR_MIN_SIDE && columns >= CHOCOLATE_BAR_MIN_SIDE
+  const cellSize = illustrated ? 4.5 : 1.9
+  const barWidth = columns * cellSize
+  const barHeight = rows * cellSize
   const offset = barWidth * .38
-  const angle = [11, -13, 4]
-  const barsPerRow = 5
-  return <div className="multiply-chocolate-stacks" role="img" aria-label="Plaques de chocolat superposées">
-    {Array.from({ length: Math.ceil(groups / barsPerRow) }, (_, row) => {
-      const bars = Math.min(barsPerRow, groups - row * barsPerRow)
-      const width = barWidth + (bars - 1) * offset + 12
-      return <div className="multiply-chocolate-stack" key={row}
-        style={{ width: `${width}mm`, aspectRatio: `${width} / ${barHeight + 12}` }}>
-        {Array.from({ length: bars }, (_, i) => <img key={i} alt=""
-          src={`${COLLECTION_ART}plaques-de-chocolat/${rows}x${columns}.webp`}
-          style={{ width: `${barWidth / width * 100}%`, left: `${(6 + i * offset) / width * 100}%`,
-            rotate: `${angle[i % angle.length]}deg` }} />)}
-      </div>
-    })}
+  const fullWidth = groups > 5
+  const angle = fullWidth ? [5, -5, 2] : [11, -13, 4]
+  const width = barWidth + (groups - 1) * offset + 12
+  return <div className="multiply-chocolate-stack" role="img" aria-label="Plaques de chocolat superposées"
+    style={{ width: fullWidth ? '100%' : `${width}mm`, height: `${barHeight + 12}mm`,
+      '--chocolate-bar-width': `min(${barWidth}mm, ${barWidth / width * 100}%)` } as CSSProperties}>
+    {Array.from({ length: groups }, (_, i) => <div className="multiply-chocolate-bar" key={i}
+      style={{ left: `calc(6mm + (100% - 12mm - var(--chocolate-bar-width)) * ${i / Math.max(1, groups - 1)})`,
+        rotate: `${angle[i % angle.length]}deg` }}>
+      {illustrated ? <img alt="" src={`${COLLECTION_ART}plaques-de-chocolat/${rows}x${columns}.webp`} />
+        : <TileGrid rows={rows} columns={columns} className="is-chocolate" />}
+    </div>)}
   </div>
 }
 
@@ -169,16 +164,15 @@ function Multiply({ activity, show, answer }: { activity: Multiplication; show: 
   const grouped = form === 'eggs' || form === 'counters' || form === 'marbles'
   const dessert = form === 'pastries' || form === 'chocolates'
   const chocolate = form === 'chocolate'
-  const illustratedChocolate = chocolate && rows >= CHOCOLATE_BAR_MIN_SIDE && columns >= CHOCOLATE_BAR_MIN_SIDE
   const total = activity.groupSize ?? rows * columns
-  const calculation = grouped || dessert ? `${groups} × ${total}` : groups === 1 ? `${rows} × ${columns}` : `${groups} × (${rows} × ${columns})`
+  const calculation = grouped ? `${groups} × ${total}` : groups === 1 ? `${rows} × ${columns}` : `${groups} × (${rows} × ${columns})`
   return <div className={`picture-multiply is-${form}`}>
     {grouped ? <MultiplicationGroups form={form} groups={groups} size={total} bagStyle={activity.bagStyle}
       marbleLetter={activity.marbleLetter} />
-    : dessert ? <DessertTrays chocolate={form === 'chocolates'} groups={groups} size={total} seed={activity.scatterSeed ?? 1} />
-    : illustratedChocolate ? <ChocolateStack rows={rows} columns={columns} groups={groups} />
+    : dessert ? <DessertTray chocolate={form === 'chocolates'} rows={rows} columns={columns} seed={activity.scatterSeed ?? 1} />
+    : chocolate ? <ChocolateStack rows={rows} columns={columns} groups={groups} />
     : <div className="picture-multiply-grids">
-      {Array.from({ length: groups }, (_, i) => <TileGrid key={i} rows={rows} columns={columns} className={form === 'chocolate' ? 'is-chocolate' : ''} covered={form === 'patio'} />)}
+      {Array.from({ length: groups }, (_, i) => <TileGrid key={i} rows={rows} columns={columns} covered={form === 'patio'} />)}
     </div>}
     <MultiplicationAnswerLines calculation={show ? calculation : undefined} total={show ? answer : undefined} />
   </div>

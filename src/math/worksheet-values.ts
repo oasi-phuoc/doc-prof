@@ -7,7 +7,7 @@ import { comparisonTypes } from './comparison'
 import { countingTypes } from './counting'
 import { CROSSED_NUMBERS, INTEGER_TRACK_RANGES } from './worksheet-practice'
 import { isAreaExercise, isPerimeterExercise, isVolumeExercise } from './mesures'
-import { pictureMathTypes } from './arithmetic-pictures'
+import { DESSERT_TRAY_MAX_COLUMNS, pictureMathTypes } from './arithmetic-pictures'
 import { FISHING_ADDITION, FISHING_MULTIPLICATION } from './illustrated-arithmetic'
 import { mentalTypes } from './mental-practice'
 import { PRODUCT_MOSAIC } from './product-mosaic'
@@ -31,7 +31,7 @@ const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>
   [FISHING_ADDITION]: [0, 100], [FISHING_MULTIPLICATION]: [2, 90],
   [pictureMathTypes.pyramid]: [0, 25], [pictureMathTypes.productPyramid]: [1, 5],
   [pictureMathTypes.multiplicationImages]: [1, 12], [pictureMathTypes.grids]: [2, 12],
-  [pictureMathTypes.dessertTrays]: [1, 12], [pictureMathTypes.chocolate]: [1, 12],
+  [pictureMathTypes.dessertTrays]: [1, DESSERT_TRAY_MAX_COLUMNS], [pictureMathTypes.chocolate]: [1, 12],
   [mentalTypes.butterfly]: [1, 12], [mentalTypes.closestProducts]: [1, 12],
   [CROSSED_NUMBERS]: [2, 12], [PRODUCT_MOSAIC]: [1, 12],
   'problemes-addition': [0, 100], 'problemes-soustraction': [0, 100],

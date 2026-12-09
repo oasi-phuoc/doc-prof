@@ -1,4 +1,4 @@
-import { BLACKJACK_MAX_START, blackjackTarget, CHOCOLATE_BAR_MAX_STACK, CHOCOLATE_BAR_MIN_SIDE, mazePaths, MULTIPLICATION_PICTURE_LIMIT, MULTIPLICATION_TRAY_LIMIT, multiplicationImageMinObjects, pictureMathTypes, productPyramidBaseMax, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
+import { BLACKJACK_MAX_START, blackjackTarget, CHOCOLATE_BAR_MAX_STACK, CHOCOLATE_BAR_MIN_SIDE, DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, mazePaths, MULTIPLICATION_PICTURE_LIMIT, multiplicationImageMinObjects, pictureMathTypes, productPyramidBaseMax, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 
@@ -157,17 +157,19 @@ export function pictureMathEditor(item: MathItem) {
       }, mathObjects('Nombre', 'Nombres du code', picture.code.length))
     case 'multiply': {
       const { form } = picture
-      if (form === 'eggs' || form === 'counters' || form === 'marbles' || form === 'pastries' || form === 'chocolates') {
+      if (form === 'pastries' || form === 'chocolates') {
+        return model([field('Nombre de lignes', picture.rows, 1, DESSERT_TRAY_MAX_ROWS),
+          field('Nombre de colonnes', picture.columns, 1, DESSERT_TRAY_MAX_COLUMNS)], ([rows, columns]) =>
+          result({ ...picture, rows: rows!, columns: columns! }, String(rows! * columns!)))
+      }
+      if (form === 'eggs' || form === 'counters' || form === 'marbles') {
         const labels = {
           eggs: ['Nombre de boîtes', 'Œufs par boîte'],
           counters: ['Nombre de sacs', 'Jetons par sac'],
           marbles: ['Nombre de lettres', 'Billes par lettre'],
-          pastries: ['Nombre de plateaux', 'Gâteaux par plateau'],
-          chocolates: ['Nombre de boîtes', 'Morceaux de chocolat par boîte'],
         } as const
         const [groupLabel, sizeLabel] = labels[form]
-        const tray = form === 'pastries' || form === 'chocolates'
-        const groupLimit = tray ? MULTIPLICATION_TRAY_LIMIT : Math.max(picture.groups, MULTIPLICATION_PICTURE_LIMIT)
+        const groupLimit = Math.max(picture.groups, MULTIPLICATION_PICTURE_LIMIT)
         return model([field(groupLabel, picture.groups, 1, groupLimit),
           field(sizeLabel, picture.groupSize ?? picture.rows * picture.columns, multiplicationImageMinObjects(form), MULTIPLICATION_PICTURE_LIMIT)],
         ([count, size]) => result({ ...picture, groups: count!, groupSize: size! }, String(count! * size!)))

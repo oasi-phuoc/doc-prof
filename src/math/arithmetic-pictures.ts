@@ -50,7 +50,8 @@ type MultiplicationDessertForm = keyof typeof MULTIPLICATION_DESSERT_VARIANTS
 export const MULTIPLICATION_PICTURE_LIMIT = MULTIPLICATION_TABLE_RANGE.max
 export const MULTIPLICATION_BAG_STYLES = 10
 const MULTIPLICATION_MARBLE_LETTERS = 12
-export const MULTIPLICATION_TRAY_LIMIT = 4
+export const DESSERT_TRAY_MAX_ROWS = 6
+export const DESSERT_TRAY_MAX_COLUMNS = 24
 export const CHOCOLATE_BAR_MIN_SIDE = 6
 export const CHOCOLATE_BAR_MAX_STACK = 10
 const chocolateBarSides = Array.from({ length: MULTIPLICATION_PICTURE_LIMIT - CHOCOLATE_BAR_MIN_SIDE + 1 },
@@ -58,7 +59,7 @@ const chocolateBarSides = Array.from({ length: MULTIPLICATION_PICTURE_LIMIT - CH
 const chocolateStacks = [2, 3].flatMap(groups => chocolateBarSides.flatMap(rows => chocolateBarSides.map(columns => ({
   groups, rows, columns, total: rows * columns * groups,
 })))).filter(({ total }) => total <= MULTIPLICATION_TABLE_RANGE.resultMax)
-export const multiplicationImageMinObjects = (form: MultiplicationImageForm | MultiplicationDessertForm) => form === 'marbles' ? 7 : 1
+export const multiplicationImageMinObjects = (form: MultiplicationImageForm) => form === 'marbles' ? 7 : 1
 export const multiplicationImageForm = (variant?: string): MultiplicationImageForm =>
   variant === 'counters' || variant === 'marbles' ? variant : 'eggs'
 
@@ -275,6 +276,28 @@ export function normalizeLegacyPyramidBlock<T extends ExerciseBlock>(block: T): 
   const first = block.libreItems?.find(item => item.pictureMath?.kind === 'pyramid')?.pictureMath
   return { ...block, exerciseType: pictureMathTypes.pyramid, pyramidVariant: 'trous',
     pyramidLevels: block.pyramidLevels ?? (first?.kind === 'pyramid' ? first.rows.length : 4) }
+}
+
+export function normalizeLegacyDessertBlock(block: ExerciseBlock): ExerciseBlock {
+  if (block.exerciseType !== pictureMathTypes.dessertTrays || !block.libreItems) return block
+  const obsoleteInstruction = /^Compte(?:z)? les contenants, puis les pièces dans un contenant\. Écri(?:s|vez) la multiplication et le nombre total de pièces\.$/u
+  const previousItems = block.libreItems
+  const libreItems = previousItems.map(item => {
+    const picture = item.pictureMath
+    if (picture?.kind !== 'multiply' || (picture.form !== 'pastries' && picture.form !== 'chocolates')) return item
+    const { groupSize, ...tray } = picture
+    if (groupSize === undefined) return item
+    return { ...item, pictureMath: { ...tray, rows: tray.groups, columns: groupSize, groups: 1 } }
+  })
+  const libreInstruction = obsoleteInstruction.test(block.libreInstruction ?? '') ? undefined : block.libreInstruction
+  if (libreInstruction === block.libreInstruction && libreItems.every((item, i) => item === previousItems[i])) return block
+  return { ...block, libreInstruction, libreItems }
+}
+
+export function dessertTrayRowsByColumn(rows: number, columns: number, seed: number): number[] {
+  const rng = createRng(seed)
+  const rowOrder = shuffle(rng, Array.from({ length: rows }, (_, row) => row))
+  return shuffle(rng, Array.from({ length: columns }, (_, column) => rowOrder[column % rows]!))
 }
 
 type Calculation = { text: string; result: number }
@@ -536,13 +559,13 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
   }
   if (kind === 'dessertTrays') {
     const form = settings.numeracyVariant === 'chocolates' ? 'chocolates' : 'pastries'
-    const available = pairs(2, MULTIPLICATION_TRAY_LIMIT, 1, MULTIPLICATION_PICTURE_LIMIT)
+    const available = pairs(1, DESSERT_TRAY_MAX_ROWS, 1, DESSERT_TRAY_MAX_COLUMNS)
     if (available?.length === 0) return [noWorksheetValues()]
     return Array.from({ length: count }, () => {
-      const [groups, groupSize] = available ? pick(rng, available) :
-        [int(rng, 2, MULTIPLICATION_TRAY_LIMIT), int(rng, 1, MULTIPLICATION_PICTURE_LIMIT)]
-      return activity({ kind: 'multiply', form, groups, groupSize, rows: 3, columns: 5,
-        scatterSeed: int(rng, 1, 1_000_000) }, String(groups * groupSize))
+      const [rows, columns] = available ? pick(rng, available) :
+        [int(rng, 2, DESSERT_TRAY_MAX_ROWS), int(rng, DESSERT_TRAY_MAX_ROWS, DESSERT_TRAY_MAX_COLUMNS)]
+      return activity({ kind: 'multiply', form, groups: 1, rows, columns,
+        scatterSeed: int(rng, 1, 1_000_000) }, String(rows * columns))
     })
   }
   if (kind === 'chocolate') {

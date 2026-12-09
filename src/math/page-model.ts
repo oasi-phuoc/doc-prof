@@ -1,5 +1,6 @@
 import { BLOCK_SEED_STEP } from './rng'
 import { countingTypes } from './counting'
+import { normalizeLegacyDessertBlock } from './arithmetic-pictures'
 import type { ExerciseBlock, PageConfig } from './types'
 
 export function blockFromPage(page: PageConfig): ExerciseBlock {
@@ -221,7 +222,7 @@ export function pageBlocks(page: PageConfig): ExerciseBlock[] {
   if (page.domain !== 'algèbre') return blocks
   return blocks.map(block => {
     if (block.topic === 'denombrement') return { ...block, topic: 'nombres' }
-    if (block.topic !== 'compter') return block
+    if (block.topic !== 'compter') return normalizeLegacyDessertBlock(block)
     const isNumberLine = block.exerciseType === countingTypes.bubbles || block.exerciseType === countingTypes.interval || block.exerciseType === countingTypes.arrow
     return { ...block, topic: isNumberLine ? 'suites-nombres' : 'nombres' }
   })
