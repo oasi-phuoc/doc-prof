@@ -29,6 +29,9 @@ const { updateColumnCalculation } = load(root + '/src/components/generator/libre
 const { rerollFlatActivity } = load(root + '/src/components/generator/libre/flat-items.ts')
 const { mathTopicVariants } = load(root + '/src/components/generator/math-topic-variants.ts')
 const { ILLUSTRATED_DIVISION, divisionPictureResult } = load(root + '/src/math/illustrated-division.ts')
+const { ALL_OPERATIONS_PROBLEMS, groupedProblemFamilies, groupedProblemOptions, isGroupedProblemSource, singleProblemOperation } = load(root + '/src/math/grouped-problems.ts')
+const { problemIllustrations } = load(root + '/src/math/problem-illustrations.ts')
+const { rebuildAlgebraProblem } = load(root + '/src/math/word-problems.ts')
 
 const readNumbers = (text = '') => (text.match(/\d+(?:,\d+)?/g) ?? []).map(value => Number(value.replace(',', '.')))
 const worksheet = (domain, exerciseType, difficulty, seed, extra = {}) => buildWorksheets([{
@@ -832,6 +835,39 @@ test('the problems menu keeps the reading and comprehension exercises with their
     assert.match(problemStudy.picture.src, /\/comprendre-probleme\/.*\.webp$/u)
     assert.equal(problemStudy.quantities.length, 2)
   }
+})
+
+test('problem families keep selectable sources and cover four operations in each random mixed draw', () => {
+  const visible = typesForTopic('problemes').map(({ id }) => id)
+  for (const [id, label] of Object.entries(groupedProblemFamilies)) {
+    assert(visible.includes(id), label)
+    assert(groupedProblemOptions(id).length > 0, label)
+  }
+  assert(!visible.some(isGroupedProblemSource))
+  const page = { domain: 'algèbre', topic: 'problemes', exerciseType: ALL_OPERATIONS_PROBLEMS, count: 4, columns: 1 }
+  const symbols = new Set(['+', '−', '×', '÷'])
+  assert.equal(buildWorksheets([{ ...page, count: 2 }], 42).flatMap(({ items }) => items).length, 4)
+  for (const seed of [12, 42, 95, 616]) {
+    const items = buildWorksheets([page], seed).flatMap(({ items }) => items)
+    assert.deepEqual(new Set(items.map(singleProblemOperation)), symbols)
+    const refreshed = rerollFlatActivity(page, 0, 0, seed, 918372, new Set())
+    assert.deepEqual(new Set(refreshed.libreItems.map(singleProblemOperation)), symbols)
+  }
+
+  const template = { ...page, exerciseType: 'problemes-multiplications-divisions', count: 1, problemSelection: 'wp-pattes' }
+  const [text] = buildWorksheets([template], 42)
+  const [images] = buildWorksheets([{ ...template, problemHelp: true }], 42)
+  assert.equal(text.items[0].problemTemplateId, 'wp-pattes')
+  assert.deepEqual(images.items, text.items)
+  assert.equal(images.blocks[0].problemHelp, true)
+
+  const animalProblem = rebuildAlgebraProblem('wp-pattes', { a: 2, b: 2, c: 0 })
+  assert.equal(animalProblem.answer, '12')
+  assert.deepEqual(problemIllustrations(animalProblem).map(({ count, label }) => [count, label]),
+    [[2, 'vaches'], [2, 'poules'], [0, 'cheval']])
+
+  assert(groupedProblemOptions('problemes-argent').some(({ id }) => id === 'wp-billets'))
+  assert.equal(groupedProblemOptions('problemes-horaires').length, 9)
 })
 
 test('birds match unique net products and butterfly targets keep the selected flower counts', () => {

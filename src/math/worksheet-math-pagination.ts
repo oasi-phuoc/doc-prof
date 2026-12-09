@@ -2,6 +2,7 @@ import { CHOCOLATE_BAR_MIN_SIDE, isPicturePyramid } from './arithmetic-pictures'
 import { headingForSlice } from './page-break-heading'
 import { worksheetBlockColumns } from './worksheet-columns'
 import { isWrittenProblem } from './problem-help'
+import { isGroupedProblem } from './grouped-problems'
 import { calculationChainColumns } from './illustrated-arithmetic'
 import { comparisonSelectionLayout, COMPARISON_PORTRAIT_LIMIT, isPortraitComparison } from './comparison'
 import { isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from './worksheet-practice'
@@ -66,6 +67,10 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.numberWorkshop) return 130
   if (item.pictureMath || item.countingCase || item.mentalPractice) return a5 ? 205 : 265
   if (item.baseTen) return 220
+  if (isGroupedProblem(block.exerciseType)) {
+    const prompts = (item.prompt ?? '').split('\n').reduce((lines, paragraph) => lines + Math.max(1, Math.ceil(paragraph.length / (a5 ? 56 : 82))), 0)
+    return 127 + prompts * 22 + (item.menuPrices ? 144 : 0) + (block.problemHelp ? 84 : 0)
+  }
   if (item.problemStudy || block.problemHelp || isWrittenProblem(item)) return 235
   if (item.layout === 'count-icons') return 350
   if (item.coordScene || item.layout === 'coord' || item.spatialReasoning) return 320

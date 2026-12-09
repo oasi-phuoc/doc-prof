@@ -4,6 +4,7 @@ import { isSchoolColumn, ADDITION_GRID_MIN, ADDITION_GRID_MAX, additionGridColum
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isMultiplicationPicturePractice } from '@/math/picture-exercise-catalog'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
+import { problemFamilyMinimumCount } from '@/math/grouped-problems'
 import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, isBlackjackType, isPicturePyramid, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount, SUBTRACTION_PATH_COLUMNS, SUBTRACTION_PATH_ROWS, subtractionPathSize } from '@/math/arithmetic-pictures'
 import { bubbleCount, bubbleTarget, CALCULATION_CHAIN, chainLoopCount, DEFAULT_TARGET_COUNT, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingDecoyCount, fishingRodCount, isFishingPractice, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_CHAIN_LOOPS, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_CHAIN_LOOPS, MIN_FISHING_COUNT, PICTURE_ADDITIONS, SUBTRACTION_TARGETS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { keyDoorCounts, MAX_DECOY_DOORS, MAX_KEYS, MIN_KEYS } from '@/math/key-doors'
@@ -263,7 +264,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const countsBowls = activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'bols-de-confettis'
   const countsPairs = activeBlock.exerciseType === countingTypes.matching
   const isClosest = isClosestResultPractice(activeBlock.exerciseType)
-  const questionMin = isClosest ? MIN_CLOSEST_QUESTIONS : countsAppleTrees ? APPLE_TREE_MIN : isTransform ? 3 : activeBlock.exerciseType === 'tcm-csc-ex14' || countsGroups || countsBowls || countsPairs ? 2 : 1
+  const questionMin = isClosest ? MIN_CLOSEST_QUESTIONS : countsAppleTrees ? APPLE_TREE_MIN : isTransform ? 3
+    : activeBlock.exerciseType === 'tcm-csc-ex14' || countsGroups || countsBowls || countsPairs ? 2
+      : problemFamilyMinimumCount(activeBlock.exerciseType, activeBlock.problemSelection)
   const countsSupports = activeBlock.exerciseType === COUNT_COLLECTIONS && isCountingCollectionSupportTemplate(activeBlock.countingCollectionTemplate)
   const limitsCollectionQuestions = activeBlock.exerciseType === COUNT_COLLECTIONS &&
     countingCollectionQuestionLimit(activeBlock.countingCollectionTemplate) !== undefined
@@ -561,7 +564,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     : countsAppleTrees ? countingCollectionAppleTreeCount(activeBlock.count, activeBlock.countingCollectionQuantities)
                       : countsDiscs || countsGroups || countsSupports || limitsCollectionQuestions || limitsPlacementQuestions || isMultiplicationPicturePractice(activeBlock.exerciseType) ||
                         [THROWING_GAME, NUMBER_RIDDLES].includes(activeBlock.exerciseType)
-                        ? Math.min(maxQuestions, Math.max(questionMin, activeBlock.count)) : activeBlock.count}
+                        ? Math.min(maxQuestions, Math.max(questionMin, activeBlock.count)) : Math.max(questionMin, activeBlock.count)}
                   onChange={(event) => {
                     const next = Math.max(
                       questionMin,

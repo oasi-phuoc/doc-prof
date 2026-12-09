@@ -15,6 +15,7 @@ import { isMathReferenceType, mathTheoryTopic, mathTheoryUnitForType } from '@/m
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isMathProblemHelpType } from '@/math/problem-help'
+import { groupedProblemOptions, isGroupedProblemSource, problemFamilyDefaultCount } from '@/math/grouped-problems'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, countingCollectionTemplateFor } from '@/math/counting-collections'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
@@ -192,6 +193,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     quadPool,
   } = p
   const math = activePage.domain === 'algèbre' || activePage.domain === 'géométrie'
+  const problemOptions = groupedProblemOptions(activeBlock.exerciseType)
   const sequenceMax = activeBlock.exerciseType === NUMBER_SEQUENCE ? sequenceStepLimit(activeBlock.difficulty ?? 'moyen',
     math ? worksheetValueRange(activeBlock) : undefined) : 0
   const readingQuestionCount = isGrammaireDomain && activeBlock.grammarPresentation === 'document-set'
@@ -215,8 +217,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, COMPLETE_FIGURES, SHAPE_REASONS,
       DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
   const TypeFields = hasVariant ? 'div' : Fragment
+  const currentProblemSource = isGroupedProblemSource(activeBlock.exerciseType) ? exerciseTypeById[activeBlock.exerciseType] : undefined
   const visibleTypeChoices = activePage.domain === 'santé'
-    ? santeTypeMenuChoices(typeChoices, activeBlock.exerciseType, santeMenuLevel) : typeChoices
+    ? santeTypeMenuChoices(typeChoices, activeBlock.exerciseType, santeMenuLevel)
+    : currentProblemSource && !typeChoices.some(({ id }) => id === currentProblemSource.id)
+      ? [currentProblemSource, ...typeChoices] : typeChoices
   const santePractice = santePracticeForType(activeBlock.exerciseType)
   const definitionFormat = santeDefinitionFormatFor(activeBlock.santeDefinitionFormat)
   const diagramFormat = activeBlock.santeDiagramFormat ?? 'texte'
@@ -999,7 +1004,27 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {Object.entries(FRISE_PALETTES).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
-              {isNumberLibreDomain && isMathProblemHelpType(activeBlock.exerciseType) && (
+              {problemOptions ? <>
+                <SelectBox label="Problème" value={activeBlock.problemSelection ?? ''}
+                  onChange={selection => updatePage({
+                    ...clearLibreContentFreeze(),
+                    problemSelection: selection || undefined,
+                    count: selection ? 1 : problemFamilyDefaultCount(activeBlock.exerciseType),
+                  })}>
+                  <option value="">Aléatoire</option>
+                  {problemOptions.map(({ id, label }) =>
+                    <option key={id} value={id}>{label}</option>)}
+                </SelectBox>
+                <div className="mode-toggle-block">
+                  <b>Présentation</b>
+                  <div className="mode-toggle" role="group" aria-label="Présentation du problème">
+                    <button type="button" className={!activeBlock.problemHelp ? 'active' : ''}
+                      aria-pressed={!activeBlock.problemHelp} onClick={() => updatePage({ problemHelp: false })}>Texte</button>
+                    <button type="button" className={activeBlock.problemHelp ? 'active' : ''}
+                      aria-pressed={Boolean(activeBlock.problemHelp)} onClick={() => updatePage({ problemHelp: true })}>Images</button>
+                  </div>
+                </div>
+              </> : isNumberLibreDomain && isMathProblemHelpType(activeBlock.exerciseType) && (
                 <button
                   type="button"
                   className="button small secondary"

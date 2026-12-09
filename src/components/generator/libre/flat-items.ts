@@ -7,6 +7,7 @@ import { isCfrProblemExercise } from '@/tcm-cfr/problems'
 import { hasTcfLockedQuestions } from '@/tcf/libre-questions'
 import { buildPage } from '@/math/generate'
 import { countingTypes, nextFrenchCountingCase } from '@/math/counting'
+import { ALL_OPERATIONS_PROBLEMS, singleProblemOperation } from '@/math/grouped-problems'
 import { createRng } from '@/math/rng'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import type { ExerciseBlock, MathItem, PageConfig } from '@/math/types'
@@ -139,6 +140,7 @@ export function rerollFlatActivity(
   const fixedColumns = isTestColumnType(block.exerciseType)
   const guided = isGuidedColumnType(block.exerciseType)
   const mixedOperations = ['tpm-operations', 'tpm-quatre-ops'].includes(block.exerciseType)
+  const mixedProblems = block.exerciseType === ALL_OPERATIONS_PROBLEMS && !block.problemSelection
   const mixedConversions = block.exerciseType === 'tpm-conversions-mixte'
   const mixedProportions = block.exerciseType === 'tpm-proportion-kg'
   const matchingExercise = (item: MathItem, candidate: MathItem) => {
@@ -155,6 +157,10 @@ export function rerollFlatActivity(
       Number.isInteger(candidate.a) === Number.isInteger(item.a)
     if (mixedOperations) return candidate.op === item.op &&
       (block.exerciseType !== 'tpm-operations' || candidate.missing === item.missing)
+    if (mixedProblems) {
+      const operation = singleProblemOperation(item)
+      return operation === undefined || operation === singleProblemOperation(candidate)
+    }
     if (mixedProportions) return candidate.labels?.[0] === item.labels?.[0]
     if (mixedConversions) return candidate.convert?.family === item.convert?.family ||
       !['poids', 'litre', 'temps'].includes(item.convert?.family ?? '') &&

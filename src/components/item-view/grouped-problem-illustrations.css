@@ -1,0 +1,42 @@
+.problem-word-picture { white-space: nowrap; }
+.problem-word-picture img { width: 1.2em; height: 1.25em; margin-left: .25em; object-fit: contain; vertical-align: -.28em; }
+
+.grouped-problem-illustrations {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2mm 5mm;
+  margin: 1.2mm 0 2mm;
+}
+.grouped-problem-illustrations figure { display: grid; justify-items: center; gap: .8mm; margin: 0; min-width: 17mm; max-width: 36mm; }
+.grouped-problem-pictures {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: max-content;
+  gap: .55mm;
+}
+.grouped-problem-pictures img { display: block; width: 13mm; height: 13mm; object-fit: contain; }
+.grouped-problem-pictures.has-multiple { grid-template-columns: repeat(3, minmax(0, max-content)); }
+.grouped-problem-pictures.has-multiple img { width: 8mm; height: 6.4mm; }
+.grouped-problem-illustrations figcaption { font-size: .78em; font-weight: 600; line-height: 1.2; text-align: center; }
+.grouped-problem-illustrations .is-absent img { opacity: .28; filter: grayscale(1); }
+.grouped-problem-absence { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); font-size: 1.3em; font-weight: 700; }
+.grouped-problem-clock-hands { position: absolute; inset: 0; }
+.grouped-problem-clock-hands::before, .grouped-problem-clock-hands::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: .38mm;
+  height: 26%;
+  background: var(--ink);
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) rotate(var(--minute-hand));
+  print-color-adjust: exact;
+}
+.grouped-problem-clock-hands::before { height: 18%; width: .53mm; transform: translateX(-50%) rotate(var(--hour-hand)); }
+.a5-half .grouped-problem-illustrations { gap: 1.5mm 3mm; }
+.a5-half .grouped-problem-pictures img { width: 10mm; height: 10mm; }
+.a5-half .grouped-problem-pictures.has-multiple img { width: 6.5mm; height: 5mm; }

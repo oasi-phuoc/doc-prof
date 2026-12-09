@@ -1,0 +1,154 @@
+import { fmt } from './column-arith'
+import type { MathItem } from './types'
+
+const collection = '/lib/images/maths/collections/'
+const picture = (id: string) => `${collection}problemes-illustres/${id}.webp`
+const counting = (id: string) => `${collection}comprendre-probleme/${id}.webp`
+
+export const animalLegPicture = picture('patte')
+
+type PictureCue = {
+  image: string
+  label: string
+  count?: number
+  clock?: { hour: number; minute: number }
+}
+
+const nouns = [
+  ['vaches?', picture('vache')], ['cheval|chevaux', picture('cheval')], ['poules?', counting('poule')],
+  ['lapins?', picture('lapin')], ['moutons?', picture('mouton')], ['souris', picture('souris')],
+  ['papillons?', picture('papillon')], ['canards?', picture('canard')], ['oiseaux?', picture('oiseau')],
+  ['grenouilles?|crapauds?', picture('grenouille')], ['salamandres?', picture('salamandre')],
+  ['crayons?', counting('crayon')], ['cahiers?', counting('cahier')], ['gommes?', counting('gomme')],
+  ['stylos?', picture('stylo')], ['livres?|romans?|pages?', counting('livre')], ['bandes dessinées|BD', picture('bande-dessinee')],
+  ['feuilles?', picture('feuilles')], ['papiers?', picture('feuilles')], ['fournitures?', picture('crayons')],
+  ['pommes?', counting('pomme')], ['poires?', counting('poire')], ['oranges?', counting('orange')],
+  ['bananes?', picture('banane')], ['citrons?', picture('citron')], ['raisins?', picture('raisin')],
+  ['carottes?', counting('carotte')], ['tomates?', counting('tomate')], ['choux?', picture('chou')],
+  ['biscuits?|gâteaux?|cookies?', counting('biscuit')], ['bonbons?', counting('bonbon')], ['muffins?', counting('muffin')],
+  ['noisettes?', picture('noisette')], ['salades?', picture('salade')], ['cafés?', picture('cafe')],
+  ['croissants?', counting('croissant')], ['pains?|baguettes?', picture('pain')], ['pailles?', picture('paille')],
+  ['sandwichs?', picture('sandwich')], ['soupes?', picture('soupe')], ['jus(?: de pomme)?', picture('jus')],
+  ['glaces?', picture('glace')], ['pralines?', picture('praline')], ['chocolats?|tablettes?', picture('chocolat')], ['œufs?', counting('œuf')],
+  ['bouteilles?', counting('bouteille-deau')], ['tasses?', counting('tasse')], ['verres?', picture('verre')],
+  ['crayons? de couleur', counting('crayon')], ['billes?', counting('bille')], ['perles?', picture('perle')],
+  ['toupies?', counting('toupie')], ['ballons? de baudruche', picture('ballon')], ['ballons?(?: de foot(?:ball)?)?|buts?', counting('ballon')],
+  ['balles?', picture('balle')], ['sauts?', picture('corde')], ['puzzles?', picture('puzzle')], ['pions?', picture('pion')],
+  ['fléchettes?', picture('flechette')], ['raquettes?|tennis de table', picture('raquette')], ['filets?', picture('filet')],
+  ['bowling', picture('bowling')], ['course', picture('course')], ['cartes?', picture('carte-a-jouer')],
+  ['autocollants?|vignettes?', picture('autocollant')], ['invitations?|enveloppes?', picture('enveloppe')],
+  ['timbres?', picture('timbre')], ['boîtes?|cartons?', picture('boite')], ['paquets?|sachets?', picture('paquet')],
+  ['paniers?', picture('panier')], ['chaises?|sièges?', picture('chaise')], ['tables?', picture('table')],
+  ['ascenseurs?|étages?', picture('ascenseur')], ['immeubles?|appartements?|villages?|habitants?', picture('immeuble')],
+  ['élèves?|enfants?|garçons?|filles?|personnes?', picture('enfant')],
+  ['arbres?|sapins?|érables?|plants?', picture('arbre')], ['fleurs?|tulipes?', counting('tulipe')], ['roses?', picture('rose')],
+  ['bouquets?', picture('bouquet')], ['bûches?', picture('buche')], ['cailloux?|pierres?', picture('pierre')],
+  ['briques?', picture('brique')], ['blocs?|cubes?', counting('cube')], ['photos?|photographies?', picture('appareil-photo')],
+  ['carreaux|carrés?|tesselles?|mosaïques?', picture('carreau')], ['bâtonnets?', picture('batonnet')],
+  ['fossiles?', picture('fossile')], ['montagnes?|glaciers?', picture('montagne')], ['barrières?', picture('barriere')],
+  ['drapeaux?', picture('drapeau')], ['broches?', picture('broche')], ['peluches?', picture('peluche')],
+  ['maillots?|hauts?', picture('maillot')], ['bonnets?', picture('bonnet')], ['chaussures?', picture('chaussure')],
+  ['boutons?', counting('bouton')], ['médailles?', picture('medaille')], ['sacs?|cartables?', picture('cartable')],
+  ['bus|autobus', picture('bus')], ['trains?', picture('train')], ['trams?', picture('tram')],
+  ['voitures?', counting('voiture')], ['vélos?|cyclistes?', picture('velo')], ['tickets?|billets? (?:de train|de bus)', picture('ticket')],
+  ['cinémas?|spectacles?|musées?', picture('cinema')], ['trajets?|distances?|chemins?', picture('carte')], ['valises?', picture('valise')],
+  ['piscines?|traversées?', picture('natation')],
+  ['pièces? de monnaie', counting('pièce-de-monnaie')], ['billets? de banque', picture('billet')], ['économies?|porte-monnaie', picture('porte-monnaie')],
+] as const
+
+const words: Readonly<Record<string, number>> = {
+  aucun: 0, aucune: 0, zéro: 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7,
+  huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16,
+  'dix-sept': 17, 'dix-huit': 18, 'dix-neuf': 19, vingt: 20,
+}
+const number = String.raw`\d{1,3}(?:[\u00a0\u202f ]\d{3})*(?:[,.]\d+)?|\d+(?:[,.]\d+)?`
+const countToken = `${number}|${Object.keys(words).join('|')}`
+const nounPatterns = nouns.map(([noun, image]) => ({
+  image,
+  quantified: new RegExp(`(?<![\\p{L}\\d])(${countToken})[ \\u00a0\\u202f]+(${noun})(?!\\p{L})`, 'giu'),
+  order: new RegExp(`(?<!\\p{L})(${noun})\\s*×\\s*(${number})`, 'giu'),
+  mention: new RegExp(`(?<!\\p{L})(${noun})(?!\\p{L})`, 'iu'),
+}))
+
+function readCount(text: string) {
+  return words[text.toLowerCase()] ?? Number(text.replace(/\s/gu, '').replace(',', '.'))
+}
+
+const clockTime = /(?:à|dès|depuis|de|jusqu’à|arrivée|départ)\s+(\d{1,2})\s*h\b(?:\s*([0-5]?\d)(?!\d))?/giu
+const duration = new RegExp(`(?<![\\p{L}\\d])(${number})\\s*(minutes?|min|secondes?)(?!\\p{L})`, 'giu')
+const amounts = new RegExp(`(?<![\\p{L}\\d])(${number})\\s*(?:CHF|francs?)(?!\\p{L})`, 'giu')
+const measures = new RegExp(`(?<![\\p{L}\\d])(${number})\\s*(kilomètres?|centimètres?|mètres?|km|cm|mm|m|kg|litres?|g)(?!\\p{L})`, 'giu')
+const ordinals = /\b(\d+)(?:er|re|e)\b(?:\s+(étage|place))?/giu
+const implicitQuantity = new RegExp(`(?<!\\p{L})en (?:a|avait|achète|ajoute|apporte|compte|donne|mange|perd|prend|ramasse|reçoit|vend) (${countToken})(?![\\p{L}\\d])`, 'giu')
+
+function lastMention(text: string) {
+  const mentions = nounPatterns.flatMap(({ image, mention }) => {
+    const match = mention.exec(text)
+    return match ? [{ image, label: match[0].toLowerCase(), index: match.index }] : []
+  })
+  return mentions.sort((a, b) => b.index - a.index)[0]
+}
+
+export function problemIllustrations(item: MathItem): PictureCue[] {
+  const prompt = item.prompt ?? ''
+  if (item.problemTemplateId === 'wp-pattes' && item.problemVars) {
+    const { a = 0, b = 0, c = 0 } = item.problemVars
+    return [
+      { image: picture('vache'), label: a > 1 ? 'vaches' : 'vache', count: a },
+      { image: counting('poule'), label: b > 1 ? 'poules' : 'poule', count: b },
+      { image: picture('cheval'), label: c > 1 ? 'chevaux' : 'cheval', count: c },
+    ]
+  }
+  const facts = prompt.replace(/(?:^|(?<=[.!?])\s+|\n)[^.!?\n]*\?\s*$/u, '') || prompt
+  const cues = nounPatterns.flatMap(({ image, quantified, order }): Array<PictureCue & { at: number }> => [
+    ...Array.from(facts.matchAll(quantified), match =>
+      ({ image, at: match.index, count: readCount(match[1]!), label: match[2]!.toLowerCase() })),
+    ...Array.from(facts.matchAll(order), match =>
+      ({ image, at: match.index, count: readCount(match[2]!), label: match[1]!.toLowerCase() })),
+  ]).sort((a, b) => a.at - b.at)
+  const linked = Array.from(facts.matchAll(implicitQuantity)).flatMap((match): Array<PictureCue & { at: number }> => {
+    const antecedent = cues.findLast(cue => cue.at < match.index)
+    if (!antecedent || /^\s*(?:(?:CHF|francs?)\b)/iu.test(facts.slice(match.index + match[0].length))) return []
+    return [{ ...antecedent, count: readCount(match[1]!), at: match.index }]
+  })
+  const mentions = nounPatterns.flatMap(({ image, mention }): PictureCue[] => {
+    const found = mention.exec(facts)
+    return found ? [{ image, label: found[0].toLowerCase() }] : []
+  })
+  const clocks: PictureCue[] = Array.from(facts.matchAll(clockTime), match => {
+    const hour = Number(match[1])
+    const minute = Number(match[2] ?? 0)
+    return { image: picture('horloge'), label: `${hour} h ${String(minute).padStart(2, '0')}`, clock: { hour, minute } }
+  })
+  const durations: PictureCue[] = Array.from(facts.matchAll(duration), match => ({
+    image: picture('chronometre'), label: `${match[1]} ${match[2]}`,
+  }))
+  const prices = Array.from(facts.matchAll(amounts), match => {
+    const earlier = facts.slice(0, match.index)
+    const payment = /billet\s+de\s*$/iu.test(earlier)
+    const fragment = earlier.split(/\n|(?<=[.!?;,])\s+|\bet\b|\b(?:CHF|francs?)\b/iu).at(-1) ?? ''
+    const subject = lastMention(fragment)
+    const value = `${fmt(readCount(match[1]!))} CHF`
+    return { image: payment ? picture('billet') : subject?.image ?? picture('etiquette-prix'),
+      label: payment ? `Billet · ${value}` : subject ? `${subject.label} · ${value}` : value, payment }
+  }).sort((a, b) => Number(b.payment) - Number(a.payment))
+  const lengths: PictureCue[] = Array.from(facts.matchAll(measures), match => ({
+    image: picture('regle'), label: `${match[1]} ${match[2]}`,
+  }))
+  const positions: PictureCue[] = Array.from(facts.matchAll(ordinals), match => ({
+    image: picture(match[2] === 'étage' ? 'ascenseur' : 'course'),
+    label: match[2] ? match[0] : `${match[0]} place`,
+  }))
+  const menu = item.menuPrices?.map(({ label, cents }): PictureCue => ({
+    image: nounPatterns.find(({ mention }) => mention.test(label))?.image ?? picture('etiquette-prix'),
+    label: `${label} · ${fmt(cents / 100)} CHF`,
+  })) ?? []
+  const ordered: PictureCue[] = [...clocks, ...durations, ...prices, ...menu, ...[...cues, ...linked].sort((a, b) => a.at - b.at), ...lengths, ...positions,
+    ...mentions.filter(mention => !cues.some(cue => cue.image === mention.image))]
+  const unique = [...new Map(ordered.map(cue => [`${cue.image}:${cue.label}:${cue.count ?? ''}`, cue])).values()]
+  if (unique.length) return unique.slice(0, 4)
+
+  // Quand la situation emploie un objet peu courant, reprendre la donnée telle qu’elle est écrite.
+  return Array.from(new Set(facts.match(new RegExp(`(?:${number})[ \\u00a0\\u202f]+[\\p{L}]+(?:[ -][\\p{L}]+)?`, 'gu'))))
+    .slice(0, 4).map(label => ({ image: picture('feuilles'), label }))
+}

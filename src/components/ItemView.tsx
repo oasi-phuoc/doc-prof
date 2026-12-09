@@ -143,6 +143,7 @@ export function ItemView({
   algebraPadLeft = 0,
   draftGrid = true,
   problemHelp = false,
+  groupedProblem = false,
   onToggleDraftGrid,
   oralAnswerMode,
   onCycleOralAnswerMode,
@@ -198,6 +199,7 @@ export function ItemView({
   /** Zone de brouillon avec grille 4×4 mm (problèmes). */
   draftGrid?: boolean
   problemHelp?: boolean
+  groupedProblem?: boolean
   geometryWorkshopPart?: 'figures' | 'clues'
   mixedBaseTen?: boolean
   problemChoiceFormat?: ProblemChoiceFormat
@@ -581,7 +583,7 @@ export function ItemView({
         {item.layout === 'segment-measure' && <SegmentMeasureBlock item={item} mode={mode} />}
         {item.layout === 'metro-map' && <MetroMapBlock item={item} mode={mode} />}
         {item.menuPrices && <MenuPriceTable prices={item.menuPrices} />}
-        {isProblem && <ProblemBlock mathInstructions={mathInstructions} item={item} mode={mode} draftGrid={draftGrid} showHelp={problemHelp} />}
+        {isProblem && <ProblemBlock mathInstructions={mathInstructions} item={item} mode={mode} draftGrid={draftGrid} showHelp={problemHelp} grouped={groupedProblem} />}
         {item.audioSrc && item.layout !== 'audio-dictation' && item.layout !== 'societe-support' ? (
           <audio className="oral-audio" controls preload="none" src={item.audioSrc}>
             Écoutez l’enregistrement.

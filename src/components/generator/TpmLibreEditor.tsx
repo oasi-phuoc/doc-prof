@@ -50,6 +50,7 @@ import { withWorksheetPractice } from '@/math/libre-worksheet-practice'
 import { productCategory } from '@/math/product-mosaic'
 import { buildDecompose, decomposeAnswer, decomposeError } from '@/math/decompose'
 import { algebraProblemOptions, rebuildAlgebraProblem, rollAlgebraProblem } from '@/math/word-problems'
+import { groupedProblemItems, groupedProblemOptions, isGroupedProblem } from '@/math/grouped-problems'
 import { rebuildShortProblem } from '@/math/short-problems'
 import { opTableAnswer, opTableCell, opTableError } from '@/math/op-table'
 import { mulAudioParts, numberAudioParts } from '@/tcm-cfr/audio-nombres'
@@ -671,6 +672,11 @@ export function TpmLibreEditor({
       return
     }
     const seed = randomSeed()
+    if (isGroupedProblem(exerciseType)) {
+      const [next] = groupedProblemItems(exerciseType, 1, createRng(seed), 'facile')
+      if (next) patch(index, { ...next, points: items[index]?.points })
+      return
+    }
     const batch = generateItems(exerciseType, Math.max(items.length, index + 1), createRng(seed), 'moyen', undefined, undefined, seed)
     const next = batch[index]
     if (!next) return
@@ -2692,7 +2698,8 @@ function renderFields(
     const editDefs = defs.filter((d) => d.editOn === 'both' || d.editOn === part)
     const vars = item.problemVars ?? {}
     const algebraOptions = algebraProblemOptions(exerciseType)
-    const problemOptions = algebraOptions ?? problemOptionsForExercise(exerciseType)
+    const groupedOptions = groupedProblemOptions(exerciseType)
+    const problemOptions = groupedOptions ?? algebraOptions ?? problemOptionsForExercise(exerciseType)
     const commitVar = (key: string, raw: string) => {
       const n = parseFrNumber(raw)
       if (n == null) return
@@ -2720,10 +2727,18 @@ function renderFields(
             <LineSelect
               value={item.problemTemplateId ?? problemOptions[0]?.id ?? ''}
               ariaLabel={`Choisir le problème ${index + 1}`}
-              options={problemOptions.map((o) => ({ value: o.id, label: o.label }))}
+              options={[
+                ...(groupedOptions ? [{ value: '', label: 'Aléatoire' }] : []),
+                ...problemOptions.map((o) => ({ value: o.id, label: o.label })),
+              ]}
               onChange={(id) => {
                 libreProblemRoll = (libreProblemRoll + 1) >>> 0
                 const rng = createRng((id.length * 997 + libreProblemRoll * 2654435761) >>> 0)
+                if (isGroupedProblem(exerciseType)) {
+                  const [one] = groupedProblemItems(exerciseType, 1, rng, 'facile', id)
+                  if (one) patch(index, { ...one, points: item.points })
+                  return
+                }
                 if (id.startsWith('wp-')) {
                   const one = rollAlgebraProblem(id, rng)
                   if (one) patch(index, one)

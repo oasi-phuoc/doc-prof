@@ -8,6 +8,7 @@ import { sliceLogistiqueMatch } from '@/logistique/matching'
 import { logistiquePageHasFalc } from '@/logistique/pagination'
 import { isLogistiqueChartPresentation, sliceLogistiqueTable } from '@/logistique/tables'
 import { isWrittenProblem } from '@/math/problem-help'
+import { isGroupedProblem } from '@/math/grouped-problems'
 import epcaLogo from '@/assets/logos/epca.svg'
 import { grammarPageBreakQuestionId } from '@/grammaire/curriculum/pagination'
 import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
@@ -475,7 +476,8 @@ export function WorksheetSheet({
             <IllustratedCountingInstructions math={mathInstruction} lines={!block.instruction && collection.id === 'tableau-de-formes' ? collection.instructions : [instructionText]}
               pictures={Object.assign({}, ...block.items.map(item => item.countingCase?.pictures))} />
           )
-          const shortProblem = block.items[0]?.shortProblem
+          const groupedProblem = isGroupedProblem(block.exerciseType)
+          const shortProblem = groupedProblem ? undefined : block.items[0]?.shortProblem
           const studyTheory = isStudyTheoryBlock(block)
           const isTheoryBlock = studyTheory || block.items.some((item) => item.layout === 'theory')
           const blockColumns = worksheetBlockColumns(block)
@@ -786,6 +788,7 @@ export function WorksheetSheet({
                       algebraPadLeft={padLeft}
                       draftGrid={draftGrid}
                       problemHelp={block.problemHelp ?? false}
+                      groupedProblem={groupedProblem}
                       problemChoiceFormat={block.problemChoiceFormat}
                       geometryWorkshopPart={block.geometryWorkshopPart}
                       frisePalette={block.frisePalette}

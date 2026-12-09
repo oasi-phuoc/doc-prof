@@ -23,6 +23,7 @@ import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOS
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
 import { BAG_ADD, BAG_MAX_MOVED, BAG_MAX_START, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUBTRACTION_TARGETS, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, PROBLEM_CHOICE_COUNT, PROBLEM_READING_COUNT, READ_PROBLEM, READ_PROBLEM_INSTRUCTION, UNDERSTAND_PROBLEM, UNDERSTAND_PROBLEM_INSTRUCTION } from './problem-study'
+import { groupedProblemFamilies, isGroupedProblemSource, problemFamilyDefaultCount } from './grouped-problems'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, SUBTRACTION_IMAGE_MAX_TOTAL } from './subtraction-objects'
 import { subtractionTheories } from './subtraction-theory'
 import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyType, shapeStudies } from './shape-properties'
@@ -793,6 +794,9 @@ export const exerciseTypes: ExerciseType[] = [
     { preferredColumns: 2, preferredCount: 12, maxCount: PROBLEM_READING_COUNT, supportsNumberRange: false }),
   t(UNDERSTAND_PROBLEM, 'problemes', 'Comprendre le problème', 'Choisir la réponse en texte ou en images.', UNDERSTAND_PROBLEM_INSTRUCTION, 'texte',
     { preferredColumns: 1, preferredCount: 8, maxCount: PROBLEM_CHOICE_COUNT, supportsNumberRange: false }),
+  ...Object.entries(groupedProblemFamilies).map(([id, label]) => t(id, 'problemes', label,
+    'Résoudre les problèmes de la famille.', 'Lisez chaque problème.\nÉcrivez votre calcul.\nRépondez par une phrase.', 'texte',
+    { preferredColumns: 1, preferredCount: problemFamilyDefaultCount(id), supportsNumberRange: false })),
   t('problemes-addition', 'problemes', 'Addition', 'Petits problèmes d’addition.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
   t('problemes-soustraction', 'problemes', 'Soustraction', 'Petits problèmes de soustraction.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
   t('problemes-add-sub', 'problemes', 'Addition et soustraction', 'Problèmes mêlant additions et soustractions.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
@@ -1315,7 +1319,13 @@ export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[
     return [exerciseTypeById[FORMES_VOCABULARY]!, ...topicChoices.filter(({ id }) =>
       id !== FORMES_VOCABULARY && !id.startsWith(MATH_THEORY_PREFIX))]
   }
-  if (topic === 'problemes') return topicChoices.filter(({ id }) => !id.startsWith(MATH_THEORY_PREFIX))
+  if (topic === 'problemes') {
+    const study = new Set([READ_PROBLEM, UNDERSTAND_PROBLEM])
+    const others = topicChoices.filter(({ id }) => !id.startsWith(MATH_THEORY_PREFIX) && !isGroupedProblemSource(id) && !study.has(id))
+    return [exerciseTypeById[READ_PROBLEM]!, exerciseTypeById[UNDERSTAND_PROBLEM]!,
+      ...Object.keys(groupedProblemFamilies).map(id => exerciseTypeById[id]!),
+      ...others.filter(({ id }) => !Object.hasOwn(groupedProblemFamilies, id))]
+  }
   return topicChoices
 }
 

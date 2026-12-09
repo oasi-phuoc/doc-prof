@@ -1143,6 +1143,7 @@ export type ExerciseBlock = {
    */
   problemDraftGrids?: boolean[]
   problemHelp?: boolean
+  problemSelection?: string
   numeracyVariant?: string
   divisionWithRemainder?: boolean
   beamNumberCount?: number

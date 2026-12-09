@@ -8,6 +8,7 @@ export const SHORT_PROBLEM_PRICES = 'problemes-courts-prix'
 export const SHORT_PROBLEM_DISTANCES = 'problemes-courts-distances'
 
 type ShortProblemType = typeof SHORT_PROBLEM_HOURS | typeof SHORT_PROBLEM_PRICES | typeof SHORT_PROBLEM_DISTANCES
+export type HourQuestion = 'duration' | 'arrival' | 'departure'
 
 type Fact = { label: string; value: string }
 export type ShortProblemDiagram = {
@@ -19,6 +20,7 @@ export type ShortProblem = {
   type: ShortProblemType
   difficulty: Difficulty
   variant: number
+  hourQuestion?: HourQuestion
   guided: boolean
   diagram: ShortProblemDiagram
 }
@@ -54,7 +56,7 @@ function clock(minutes: number): string {
   return `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`
 }
 
-function hours({ variant }: ShortProblemContext, { hour, minute, duration }: Values): ProblemDetails | undefined {
+function hours({ variant, hourQuestion = 'duration' }: ShortProblemContext, { hour, minute, duration }: Values): ProblemDetails | undefined {
   const departure = hour! * 60 + minute!
   const arrival = departure + duration!
   if (!Number.isInteger(hour) || hour! < 0 || hour! > 23 || !Number.isInteger(minute) || minute! < 0 || minute! > 59 ||
@@ -71,12 +73,25 @@ function hours({ variant }: ShortProblemContext, { hour, minute, duration }: Val
     : `${minute! + duration!} min − ${minute} min = ${duration} min.`
   const startFact = { label: 'Départ', value: start }
   const endFact = { label: 'Arrivée', value: end }
+  const labels = { hour: 'Heure de départ', minute: 'Minute de départ', duration: 'Durée en min' }
+  if (hourQuestion !== 'duration') {
+    const findArrival = hourQuestion === 'arrival'
+    const durationFact = { label: 'Durée', value: `${duration} min` }
+    return {
+      prompt: [findArrival ? `${vehicle} part à ${start}.` : `${vehicle} arrive à ${end}.`, `Le trajet dure ${duration} min.`,
+        findArrival ? 'À quelle heure arrive-t-il ?' : 'À quelle heure est-il parti ?'],
+      calculation: findArrival ? `${start} + ${duration} min = ${end}.` : `${end} − ${duration} min = ${start}.`,
+      response: findArrival ? `Il arrive à ${end}.` : `Il est parti à ${start}.`,
+      diagram: { connector: '→', rows: [{ facts: findArrival ? [startFact, durationFact] : [durationFact, endFact] }] },
+      labels,
+    }
+  }
   return {
     prompt: [`${vehicle} part à ${start}.`, `Il arrive à ${end}.`, 'Combien de minutes dure le trajet ?'],
     calculation, response: `Le trajet dure ${duration} min.`,
     diagram: { connector: '→', rows: [{ facts: [startFact, endFact] }] },
     exampleDiagram: afterHour > 0 ? { connector: '→', rows: [{ facts: [startFact, { label: 'Heure suivante', value: nextHour }, endFact] }] } : undefined,
-    labels: { hour: 'Heure de départ', minute: 'Minute de départ', duration: 'Durée en min' },
+    labels,
   }
 }
 
@@ -141,10 +156,7 @@ export function rebuildShortProblem(context: ShortProblemContext, values: Values
     calcAnswer: details.calculation, responseAnswer: details.response, answer: details.response,
     problemVars: values,
     problemVarDefs: Object.entries(details.labels).map(([key, label]) => ({ key, label, editOn: 'both' })),
-    shortProblem: {
-      type: context.type, difficulty: context.difficulty, variant: context.variant, guided: context.guided,
-      diagram: details.diagram,
-    },
+    shortProblem: { ...context, diagram: details.diagram },
   }
 }
 
@@ -174,6 +186,11 @@ export function tryGenerateShortProblems(type: string, rng: Rng, count: number, 
   return Array.from({ length: count }, (_, index) => rebuildShortProblem({
     type, difficulty, variant: (firstVariant + index) % vehicles.length, guided: index === 0,
   }, generateValues(type, difficulty, rng))!)
+}
+
+export function rollShortProblem(type: ShortProblemType, variant: number, difficulty: Difficulty, rng: Rng,
+  hourQuestion?: HourQuestion): MathItem {
+  return rebuildShortProblem({ type, variant, difficulty, guided: false, hourQuestion }, generateValues(type, difficulty, rng))!
 }
 
 const examples = {

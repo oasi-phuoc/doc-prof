@@ -285,6 +285,8 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     grammarPageBreakAfterQuestionIds: undefined,
     ...(grammarUsesGradedDefault(type.id) ? defaultGrammarPilot(type.id) : {}),
     columns: type.preferredColumns ?? 2,
+    problemSelection: prev?.exerciseType === type.id ? prev.problemSelection : undefined,
+    problemHelp: prev?.exerciseType === type.id ? prev.problemHelp : undefined,
     ...(type.id === ILLUSTRATED_DIVISION && prev?.exerciseType !== type.id && {
       numberLibre: undefined, numberMin: undefined, numberMax: undefined, numberResultMax: undefined,
     }),

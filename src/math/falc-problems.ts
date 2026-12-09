@@ -199,13 +199,23 @@ function operationWords(count: number, difficulty: Difficulty, rng: Rng): MathIt
   })
 }
 
+function writtenProblem([title, facts, question, calcAnswer, responseAnswer]: Problem): MathItem {
+  return {
+    layout: 'text', prompt: `${title}\n${facts.replace(/(?<=\.) (?=[A-ZÀ-Ö])/gu, '\n')}\n${question}`,
+    answer: responseAnswer, calcAnswer, responseAnswer,
+  }
+}
+
+export function listFalcProblems() {
+  return Object.entries(banks).flatMap(([source, { rows }]) => rows.map((row, index) => ({
+    id: `${source}-${index + 1}`, label: row[0], item: writtenProblem(row),
+  })))
+}
+
 export function falcProblemItems(type: string, count: number, difficulty: Difficulty, rng: Rng): MathItem[] | undefined {
   if (type === wordType) return operationWords(Math.min(count, 25), difficulty, rng)
   if (type === sayType) return sayCalculations(Math.min(count, 25), difficulty, rng)
   if (!Object.hasOwn(banks, type)) return undefined
   const { rows } = banks[type as keyof typeof banks]
-  return shuffle(rng, rows).slice(0, count).map(([title, facts, question, calcAnswer, responseAnswer]) => ({
-    layout: 'text', prompt: `${title}\n${facts.replace(/(?<=\.) (?=[A-ZÀ-Ö])/gu, '\n')}\n${question}`,
-    answer: responseAnswer, calcAnswer, responseAnswer,
-  }))
+  return shuffle(rng, rows).slice(0, count).map(writtenProblem)
 }

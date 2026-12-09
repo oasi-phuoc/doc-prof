@@ -761,10 +761,10 @@ const BASE_SPECS: Spec[] = [
   },
 ]
 
-const SPECS: Spec[] = [...BASE_SPECS, ...SUITE_SPECS]
+export const wordProblemSpecs: readonly Spec[] = [...BASE_SPECS, ...SUITE_SPECS]
 
 function pool(kind: ProblemKind, difficulty?: Difficulty): Spec[] {
-  const byKind = SPECS.filter((s) => s.kinds.includes(kind))
+  const byKind = wordProblemSpecs.filter((s) => s.kinds.includes(kind))
   if (!difficulty) return byKind
   const byLevel = byKind.filter((s) => s.levels.includes(difficulty))
   return byLevel.length > 0 ? byLevel : byKind
@@ -799,13 +799,13 @@ export function algebraProblemOptions(exerciseType: string): { id: string; label
 }
 
 export function rebuildAlgebraProblem(templateId: string, vars: Vars): MathItem | undefined {
-  const spec = SPECS.find((s) => s.id === templateId)
+  const spec = wordProblemSpecs.find((s) => s.id === templateId)
   if (!spec) return undefined
   return itemFrom(spec, vars)
 }
 
 export function rollAlgebraProblem(templateId: string, rng: Rng): MathItem | undefined {
-  const spec = SPECS.find((s) => s.id === templateId)
+  const spec = wordProblemSpecs.find((s) => s.id === templateId)
   if (!spec) return undefined
   return itemFrom(spec, spec.roll(rng))
 }

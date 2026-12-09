@@ -18,6 +18,7 @@ import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
 import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
+import { groupedProblemItems, isGroupedProblem, problemFamilyMinimumCount } from './grouped-problems'
 import { isShortProblemType } from './short-problems'
 import { comparisonOperations, isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
@@ -193,6 +194,11 @@ function buildSingleBlock(
   const values = math ? worksheetValueRange(config, false) : undefined
   const range = values ?? numberRangeFrom(config)
   const fallbackTitle = type?.label ?? topic?.label ?? 'Exercices'
+  if (isGroupedProblem(config.exerciseType)) return {
+    title: fallbackTitle, instruction: type?.instruction ?? '',
+    items: groupedProblemItems(config.exerciseType, Math.max(config.count,
+      problemFamilyMinimumCount(config.exerciseType, config.problemSelection)), rng, difficulty, config.problemSelection),
+  }
   if (config.exerciseType === countingTypes.write) {
     const variant = numberWritingVariant(config.numeracyVariant)
     return { title: fallbackTitle, instruction: NUMBER_WRITING_INSTRUCTIONS[variant],
@@ -1256,7 +1262,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       (!flowsWithAlgebra(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
       block.exerciseType === pictureMathTypes.bee || fillsPictureActivityPage(block.exerciseType) ||
-      block.problemHelp || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
+      (block.problemHelp && !isGroupedProblem(block.exerciseType)) || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
       block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning) ||
       (worksheet.blocks.length > 1 && isGrammaireTheoryType(block.exerciseType))
     const mathPagination = usesMathAutoPagination(page.domain)

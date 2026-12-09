@@ -23,6 +23,7 @@ import {
 } from './theory-marks'
 import { problemAid } from '@/math/problem-help'
 import { ShortProblemDiagram } from './short-problems'
+import { GroupedProblemIllustrations, GroupedProblemPrompt } from './grouped-problem-illustrations'
 import { MoneyChangeBoard } from './money-change'
 import { LogistiqueTableView } from './logistique-table'
 import { LogistiqueVisualExerciseView } from './logistique-visual'
@@ -1155,12 +1156,14 @@ export function ProblemBlock({
   mode,
   draftGrid = true,
   showHelp = false,
+  grouped = false,
   mathInstructions = false,
 }: {
   item: MathItem
   mode: PreviewMode
   draftGrid?: boolean
   showHelp?: boolean
+  grouped?: boolean
   mathInstructions?: boolean
 }) {
   const show = mode === 'answers'
@@ -1170,17 +1173,18 @@ export function ProblemBlock({
     <div className={`problem-block${item.logistiqueTable ? ' has-logistique-table' : ''}${item.shortProblem ? ' short-problem' : ''}`}>
       <LogistiqueIllustratedPrompt item={item} mode={mode}>
         <p className="problem-prompt">
-          {mathInstructions ? renderMathInstruction(prompt) : parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
+          {grouped && showHelp ? <GroupedProblemPrompt text={prompt} />
+            : mathInstructions ? renderMathInstruction(prompt) : parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
         </p>
       </LogistiqueIllustratedPrompt>
       {item.logistiqueTable ? <LogistiqueTableView table={item.logistiqueTable} mode={mode} /> : null}
-      {item.shortProblem?.guided && (
+      {!grouped && item.shortProblem?.guided && (
         <aside className="short-problem-guide" aria-label="Données utiles">
           <ShortProblemDiagram diagram={item.shortProblem.diagram} />
         </aside>
       )}
-      {showHelp && <ProblemHelp item={item} />}
-      {showHelp && item.labels?.includes('sketch-change') ? (
+      {showHelp && (grouped ? <GroupedProblemIllustrations item={item} /> : <ProblemHelp item={item} />)}
+      {!grouped && showHelp && item.labels?.includes('sketch-change') ? (
         <MoneyChangeBoard parts={item.changeParts ?? []} mode={mode} />
       ) : null}
       <div className="problem-field">
