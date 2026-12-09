@@ -16,6 +16,7 @@ const { mathTopicVariants } = load(root + '/src/components/generator/math-topic-
 const { pictureMathEditor } = load(root + '/src/math/libre-picture-math.ts')
 const { worksheetValueRange } = load(root + '/src/math/worksheet-values.ts')
 const { tryGenerateNumberRepresentations } = load(root + '/src/math/number-representations.ts')
+const { numericExerciseFields } = load(root + '/src/math/libre-numeric-exercises.ts')
 function read(type, seed, caseIndex, count = exerciseTypeById[type].preferredCount) {
   const rng = createRng(seed)
   return comparisonItems(type, count, rng) ?? countingItems(type, count, rng, caseIndex)
@@ -66,15 +67,25 @@ test('les exercices de multiplication illustrée apparaissent une fois dans l’
   }
 })
 
-test('une addition répétée conserve jusqu’à douze cartes et le produit correspondant', () => {
-  for (const count of [2, 4, 12, 13]) {
-    const [item] = tryGenerateNumberRepresentations('multiplication-addition-iteree', createRng(47), 1, 'facile', undefined, count)
-    assert(item.repeatedAdditionCards)
-    const terms = item.prompt.replace(' =', '').split(' + ').map(Number)
-    assert.equal(terms.length, Math.min(count, 12))
-    assert(terms.every(value => value >= 1 && value <= 12 && value === terms[0]))
-    assert.equal(item.answer, `${terms.length} × ${terms[0]} = ${terms.length * terms[0]}`)
+test('une addition répétée tire entre une carte et le maximum choisi', () => {
+  for (const limit of [1, 4, undefined, 12, 13]) {
+    const max = Math.min(limit ?? 12, 12)
+    const lengths = new Set()
+    for (const item of tryGenerateNumberRepresentations('multiplication-addition-iteree', createRng(47), 120, 'facile', undefined, limit)) {
+      assert(item.repeatedAdditionCards)
+      const terms = item.prompt.replace(' =', '').split(' + ').map(Number)
+      lengths.add(terms.length)
+      assert(terms.every(value => value >= 1 && value <= 12 && value === terms[0]))
+      assert.equal(item.answer, `${terms.length} × ${terms[0]} = ${terms.length * terms[0]}`)
+    }
+    assert.deepEqual([...lengths].sort((a, b) => a - b), Array.from({ length: max }, (_, i) => i + 1))
   }
+  const type = 'multiplication-addition-iteree'
+  const [singleCard] = tryGenerateNumberRepresentations(type, createRng(47), 1, 'facile', undefined, 1)
+  const editor = numericExerciseFields(singleCard, type)
+  assert.equal(editor.fields[0].min, 1)
+  assert.equal(editor.change(1, 7).item.answer, '1 × 7 = 7')
+  assert.equal(editor.change(0, 1).item.answer, singleCard.answer)
 })
 
 test('les tables par défaut vont de 1 à 12 avec un produit maximal de 144', () => {

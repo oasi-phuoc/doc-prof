@@ -6,8 +6,8 @@ import type { Difficulty, MathItem } from './types'
 export const REPEATED_ADDITION = 'multiplication-addition-iteree'
 export const REPEATED_ADDITION_MAX_CARDS = MULTIPLICATION_TABLE_RANGE.max
 
-export function repeatedAdditionCardCount(value = 4) {
-  return Number.isFinite(value) ? Math.max(2, Math.min(REPEATED_ADDITION_MAX_CARDS, Math.trunc(value))) : 4
+export function repeatedAdditionCardLimit(value: number = REPEATED_ADDITION_MAX_CARDS) {
+  return Number.isFinite(value) ? Math.max(1, Math.min(REPEATED_ADDITION_MAX_CARDS, Math.trunc(value))) : REPEATED_ADDITION_MAX_CARDS
 }
 
 function generateNumberLine(rng: Rng, difficulty: Difficulty, range?: NumberRange): MathItem {
@@ -71,13 +71,15 @@ export function tryGenerateNumberRepresentations(
   count: number,
   difficulty: Difficulty,
   range?: NumberRange,
-  repeatedAdditionCards?: number,
+  repeatedAdditionMaxCards?: number,
 ): MathItem[] | null {
   switch (typeId) {
     case 'nombres-droite-graduee':
       return Array.from({ length: count }, () => generateNumberLine(rng, difficulty, range))
-    case REPEATED_ADDITION:
-      return Array.from({ length: count }, () => generateRepeatedAddition(rng, repeatedAdditionCardCount(repeatedAdditionCards), range))
+    case REPEATED_ADDITION: {
+      const maxCards = repeatedAdditionCardLimit(repeatedAdditionMaxCards)
+      return Array.from({ length: count }, () => generateRepeatedAddition(rng, int(rng, 1, maxCards), range))
+    }
     case 'fonctions-regle':
       return Array.from({ length: count }, () => generateFunctionRule(rng, difficulty))
     default:
