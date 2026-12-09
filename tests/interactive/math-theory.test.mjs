@@ -73,7 +73,6 @@ try {
       ['math-theorie-addition-decomposition', 'Décomposer pour additionner'],
       ['addition-decompose', 'Calcul mental'],
       ['math-theorie-addition-trou', 'Compléter une addition à trou'],
-      ['addition-trou', 'En ligne avec des trous'],
       ['math-theorie-addition-colonne', 'L’addition en colonnes'],
       ['addition-colonne', 'En colonnes'],
     ]

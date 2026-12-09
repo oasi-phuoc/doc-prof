@@ -109,7 +109,7 @@ import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { studyColumnWidths } from '@/francais/study-lesson'
 import { mathStudyWords } from './study-words'
 import { mathStudySummaryOnThirdPage } from './study-pagination'
-import { isColumnMultiplication, isSchoolColumn, isSchoolColumnLayout, padColumnMultiplication, schoolColumnVariants,
+import { arithmeticVariantExerciseType, COLUMN_DIVISION_GRID_DIGITS, isColumnDivision, isColumnMultiplication, isSchoolColumn, isSchoolColumnLayout, normalizeDivisionLayouts, padColumnMultiplication, schoolColumnVariants,
   resizeSchoolColumns, sanitizeItemNumberNoise } from './column-arith'
 import { isOperationTable, additionTableVariant, operationTableVariants } from './op-table'
 import { BLOCK_SEED_STEP, createRng, shuffle } from './rng'
@@ -521,8 +521,9 @@ function buildSingleBlock(
   if (falc) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: falc }
   const mental = mentalPracticeItems(config, difficulty, rng, range)
   if (mental) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: mental }
+  const generationType = arithmeticVariantExerciseType(config.exerciseType, config.numeracyVariant)
   const generated = generateItems(
-    config.exerciseType,
+    generationType,
     Math.min(config.count, type?.maxCount ?? config.count),
     rng,
     difficulty,
@@ -556,6 +557,7 @@ function buildSingleBlock(
     (config.domain === 'tpm' || config.domain === 'algèbre' && config.numeracyVariant !== 'pastilles')
   const arithmeticInstruction = isOperationTable(config.exerciseType)
     ? operationTableVariants(config.exerciseType)[additionTableVariant(config.additionTableVariant)].instruction
+    : generationType !== config.exerciseType ? exerciseTypeById[generationType]?.instruction
     : isSchoolColumn(config.exerciseType)
       ? schoolColumnVariants(config.exerciseType)[config.additionColumnVariant === 'a-poser' ? 'a-poser' : 'poses'].instruction
     : compareOperations
@@ -736,6 +738,7 @@ export function buildPage(
     const rawItems = isSchoolColumnLayout(block.exerciseType)
       ? resizeSchoolColumns(selectedItems, block.additionColumnDigits)
       : isColumnMultiplication(block.exerciseType) ? selectedItems.map(padColumnMultiplication)
+      : isColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(selectedItems, COLUMN_DIVISION_GRID_DIGITS)
       : block.exerciseType === mentalTypes.butterfly ? selectedItems.slice(0, 1).map(item => {
         const practice = item.mentalPractice
         if (practice?.kind === 'butterflies') {

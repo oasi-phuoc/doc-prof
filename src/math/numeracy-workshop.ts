@@ -1,6 +1,6 @@
 import { comparisonTypes, portraitComparisonVariants, selectionComparisonVariants } from './comparison'
 import { calcBound, distinctRangeValues, noWorksheetValues, roundToPlaces, type NumberRange } from './difficulty'
-import { fmt } from './column-arith'
+import { ARITHMETIC_COLUMN_VARIANTS, ARITHMETIC_LINE_VARIANTS, fmt } from './column-arith'
 import { countingItems, countingTypes, NUMBER_LINE_COUNTING_VARIANTS, NUMBER_WRITING_VARIANTS } from './counting'
 import { doughVariants, measurementTypes } from './measurement-pictures'
 import { NUMBER_RIDDLE_INSTRUCTION, NUMBER_RIDDLE_MAX_QUESTIONS, numberRiddle, numberRiddleOrder } from './number-riddles'
@@ -49,6 +49,13 @@ export const COMPARISON_WORKSHOP_EXERCISES = {
   classer: 'Nombres à classer', ranger: 'Ranger les nombres', extremes: 'Plus petit ou plus grand',
 } as const
 export const NUMERACY_VARIANTS = {
+  'addition-ligne': ARITHMETIC_LINE_VARIANTS,
+  'soustraction-ligne': ARITHMETIC_LINE_VARIANTS,
+  'multiplication-ligne': ARITHMETIC_LINE_VARIANTS,
+  'division-ligne': ARITHMETIC_LINE_VARIANTS,
+  'multiplication-colonne': ARITHMETIC_COLUMN_VARIANTS,
+  'multiplication-2chiffres': ARITHMETIC_COLUMN_VARIANTS,
+  'division-colonne': ARITHMETIC_COLUMN_VARIANTS,
   [BASE_TEN_EXCHANGES]: { blocs: 'Compter les pièces', argent: 'Échanger des billets et des pièces', somme: 'Somme des billets et des pièces' },
   [NUMBER_DECOMPOSITION]: { guidee: 'Aide sous les nombres', ligne: 'Exemple puis un seul trait' },
   [NUMBER_LINE]: { bulles: 'Complète les bulles', ecart: 'L’écart entre les graduations', fleches: 'Lire les flèches',

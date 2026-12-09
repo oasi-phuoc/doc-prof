@@ -964,7 +964,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     : Array.from({ length: 8 }, (_, i) => i + 1)).map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
               )}
-              {isConfigurableArithmeticLine(activeBlock.exerciseType) && <>
+              {isConfigurableArithmeticLine(activeBlock.exerciseType) && activeBlock.numeracyVariant !== 'trous' && <>
                 <SelectBox label="Nombre de termes" value={String(activeBlock.lineTermCount ?? 2)}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), lineTermCount: Number(value) as LineTermCount })}>
                   {[2, 3, 4, 5].map(count => <option key={count} value={count}>{count}</option>)}

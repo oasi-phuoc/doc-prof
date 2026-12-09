@@ -276,10 +276,17 @@ export function illustratedArithmeticItems(type: string, count: number, rng: Rng
     const factorMax = op === '×' ? MULTIPLICATION_TABLE_RANGE.max : 10
     const pairs = op === '+' ? Array.from({ length: 11 }, (_, a) => [a, 10 - a] as const)
       : Array.from({ length: factorMax }, (_, a) => Array.from({ length: factorMax }, (_, b) => [a + 1, b + 1] as const)).flat()
-    const selected = shuffle(rng, pairs).slice(0, count)
+    const eligible = range && (op === '×' || op === '÷') ? pairs.filter(([a, b]) => op === '×'
+      ? valuesInRange(range, [a, b], [a * b]) : valuesInRange(range, [a * b, b], [a])) : pairs
+    if (eligible.length === 0) return [noWorksheetValues()]
+    const selected = shuffle(rng, eligible).slice(0, count)
     if (op === '+' && count > selected.length) {
       const more = [8, 9].flatMap(total => Array.from({ length: total + 1 }, (_, a) => [a, total - a] as const))
       selected.push(...shuffle(rng, more).slice(0, count - selected.length))
+    }
+    if (range && (op === '×' || op === '÷')) {
+      const initial = selected.length
+      for (let i = initial; i < count; i++) selected.push(selected[i % initial]!)
     }
     return selected.map(([a, b]) => {
       const [left, missing, result] = op === '+' ? [a, b, a + b] : op === '−'
@@ -349,12 +356,15 @@ export function illustratedArithmeticItems(type: string, count: number, rng: Rng
     const rods = fishingRodCount(requestedRods)
     return Array.from({ length: count }, () => {
       if (type === FISHING_MULTIPLICATION) {
+        const independent = range?.secondMin !== undefined || range?.secondMax !== undefined
         const candidates = shuffle(rng, Array.from({ length: 9 }, (_, i) => (i + 1) * 10)
           .flatMap(tens => Array.from({ length: range ? NET_MAX_OPERAND - 1 : 11 }, (_, i): [number, number] => [tens, i + 2]))
+          .flatMap(([a, b]): [number, number][] => independent && a !== b ? [[a, b], [b, a]] : [[a, b]])
           .filter(([a, b]) => valuesInRange(range, [a, b], [a * b])))
         const distinct = new Map(candidates.map(pair => [pair[0] * pair[1], pair]))
         if (distinct.size < rods) return noWorksheetValues()
-        const sums = [...distinct.values()].slice(0, rods).map(([a, b]): [number, number] => rng() < .5 ? [a, b] : [b, a])
+        const sums = [...distinct.values()].slice(0, rods)
+          .map(([a, b]): [number, number] => independent || rng() < .5 ? [a, b] : [b, a])
         const totals = shuffle(rng, sums.map(([a, b]) => a * b))
         return { layout: 'text', illustratedArithmetic: { kind: 'fishing', operation: '×', sums, totals, mirroredFish: fishingOrientations(rng, rods), decoyCount: 5 },
           answer: matchingArithmeticAnswer(sums, '×') }

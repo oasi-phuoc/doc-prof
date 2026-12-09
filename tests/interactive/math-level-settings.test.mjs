@@ -6,7 +6,7 @@ const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-lo
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { exerciseTypeById, typesForTopic } = load(root + '/src/math/catalog.ts')
 const { worksheetValueError, worksheetValueKind, worksheetValueRange } = load(root + '/src/math/worksheet-values.ts')
-const { normalizeLegacySchoolColumn } = load(root + '/src/math/column-arith.ts')
+const { normalizeLegacyArithmeticVariant, normalizeLegacySchoolColumn } = load(root + '/src/math/column-arith.ts')
 const { normalizeLegacyOperationTable } = load(root + '/src/math/op-table.ts')
 const { worksheetBlockColumns } = load(root + '/src/math/worksheet-columns.ts')
 const { normalizeLegacyMentalBlock } = load(root + '/src/math/arithmetic-pictures.ts')
@@ -27,6 +27,7 @@ const { completePriorityGrid, CROSSED_NUMBERS } = load(root + '/src/math/workshe
 const { worksheetPracticeValueEditor } = load(root + '/src/math/libre-worksheet-practice.ts')
 const { updateColumnCalculation } = load(root + '/src/components/generator/libre/column-calculation.ts')
 const { rerollFlatActivity } = load(root + '/src/components/generator/libre/flat-items.ts')
+const { mathTopicVariants } = load(root + '/src/components/generator/math-topic-variants.ts')
 
 const readNumbers = (text = '') => (text.match(/\d+(?:,\d+)?/g) ?? []).map(value => Number(value.replace(',', '.')))
 const worksheet = (domain, exerciseType, difficulty, seed, extra = {}) => buildWorksheets([{
@@ -356,6 +357,69 @@ test('bounds and precision constrain the operands and computed totals', () => {
   assert(suites.every(({ numberWorkshop }) => numberWorkshop.values.every(value => value >= 2.5 && value <= 2.55)))
   assert(worksheetValueError({ ...custom, exerciseType: 'addition-ligne', numberMin: 15 }))
   assert(worksheet('algèbre', 'addition-ligne', undefined, 42, { ...custom, numberMin: 9 }).every(({ noPoints }) => noPoints))
+})
+
+test('independent factor, dividend and divisor bounds apply to complete, missing and posed calculations', () => {
+  for (const [type, variant, bounds, ceiling] of [
+    ['multiplication-ligne', 'complet', [3, 5, 18, 21], 100],
+    ['multiplication-ligne', 'trous', [3, 5, 18, 21], 100],
+    ['multiplication-2chiffres', 'a-poser', [101, 128, 18, 21], 2000],
+    ['division-ligne', 'complet', [240, 260, 12, 16], 25],
+    ['division-ligne', 'trous', [240, 260, 12, 16], 25],
+    ['division-colonne', 'poses', [6, 8, 11, 13], 0],
+    ['division-colonne', 'a-poser', [240, 260, 12, 16], 20],
+  ]) {
+    const [numberMin, numberMax, numberSecondMin, numberSecondMax] = bounds
+    const settings = { numberLibre: true, numberMin, numberMax, numberSecondMin, numberSecondMax,
+      numberResultMax: ceiling, numeracyVariant: variant }
+    assert.equal(worksheetValueError({ exerciseType: type, ...settings }), undefined, type)
+    for (const seed of [42, 109, 300]) {
+      const items = worksheet('algèbre', type, 'facile', seed, settings)
+      assert.equal(items.length, 5, type)
+      for (const item of items) {
+        assert(item.a >= numberMin && item.a <= numberMax, type)
+        assert(item.b >= numberSecondMin && item.b <= numberSecondMax, type)
+        assert((item.quotient ?? item.result) <= ceiling, type)
+        if (type === 'division-colonne') {
+          assert.equal(item.a, item.b * item.quotient + item.remainder)
+          assert.equal(item.blankOperands, variant === 'a-poser')
+        } else {
+          assert.equal(item.result, item.op === '×' ? item.a * item.b : item.a / item.b)
+        }
+      }
+    }
+  }
+  const decimal = { numberLibre: true, numberDecimals: true, numberDecimalPlaces: 1, numberSecondDecimalPlaces: 1,
+    numberMin: 12.6, numberMax: 12.6, numberSecondMin: 0.3, numberSecondMax: 0.3 }
+  const [item] = worksheet('algèbre', 'division-ligne', 'facile', 42, decimal)
+  assert.deepEqual([item.a, item.b, item.result], [12.6, 0.3, 42])
+  assert(worksheetValueError({ exerciseType: 'division-ligne', ...decimal, numberSecondMin: 0, numberSecondMax: 0 }))
+  const [infeasible] = worksheet('algèbre', 'division-ligne', 'facile', 42,
+    { numberLibre: true, numberMin: 241, numberMax: 241, numberSecondMin: 13, numberSecondMax: 15 })
+  assert.equal(infeasible.noPoints, true)
+})
+
+test('arithmetic variants use one menu entry and both column divisions default to six five-by-five grids', () => {
+  for (const topic of ['addition', 'soustraction', 'multiplication', 'division']) {
+    const type = `${topic}-ligne`
+    assert(!typesForTopic(topic).some(({ id }) => id === `${topic}-trou`))
+    assert(!typesForTopic(topic).some(({ id }) => id === `${topic}-colonne-poser`))
+    assert.deepEqual(mathTopicVariants(type).map(({ numeracyVariant }) => numeracyVariant), ['complet', 'trous'])
+    const [withBlank] = worksheet('algèbre', type, 'facile', 42, { numeracyVariant: 'trous' })
+    assert(['a', 'b'].includes(withBlank.missing), type)
+    assert.deepEqual(normalizeLegacyArithmeticVariant({ exerciseType: `${topic}-trou` }), { exerciseType: type, numeracyVariant: 'trous' })
+  }
+  const { preferredCount, preferredColumns } = exerciseTypeById['division-colonne']
+  assert.deepEqual([preferredCount, preferredColumns], [6, 2])
+  for (const numeracyVariant of ['poses', 'a-poser']) {
+    const items = worksheet('algèbre', 'division-colonne', 'facile', 42,
+      { numeracyVariant, count: preferredCount, columns: preferredColumns })
+    assert.equal(items.length, 6)
+    for (const item of items) {
+      assert.deepEqual([item.digitsA.length, item.digitsB.length, item.digitsResult.length], [5, 5, 5])
+      assert.equal(item.blankOperands, numeracyVariant === 'a-poser')
+    }
+  }
 })
 
 test('a custom number range remains available for existing worksheets', () => {

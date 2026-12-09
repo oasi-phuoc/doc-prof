@@ -14,8 +14,12 @@ export const ADDITION_COLUMN_VARIANTS = {
 export const ADDITION_GRID_MIN = 2
 export const ADDITION_GRID_MAX = 12
 export const COLUMN_MULTIPLICATION_GRID_DIGITS = 9
+export const COLUMN_DIVISION_GRID_DIGITS = 5
 export const isColumnMultiplication = (type: string) => /^multiplication-(?:colonne|2chiffres)(?:-poser)?$/.test(type)
 export const hasTwoDigitMultiplier = (type: string) => /^multiplication-2chiffres(?:-poser)?$/.test(type)
+export const isColumnDivision = (type: string) => /^division-colonne(?:-poser)?$/.test(type)
+export const ARITHMETIC_LINE_VARIANTS = { complet: 'Calcul complet', trous: 'À trous' } as const
+export const ARITHMETIC_COLUMN_VARIANTS = { poses: 'Nombres posés', 'a-poser': 'À poser' } as const
 export type AdditionColumnVariant = keyof typeof ADDITION_COLUMN_VARIANTS
 
 const SUBTRACTION_COLUMN_VARIANTS = {
@@ -39,6 +43,27 @@ export function normalizeLegacySchoolColumn<T extends ExerciseBlock>(block: T): 
     return { ...block, exerciseType, additionColumnVariant: 'a-poser' }
   }
   return block
+}
+
+export function arithmeticVariantExerciseType(type: string, variant?: string): string {
+  if (variant === 'trous' && /^(?:addition|soustraction|multiplication|division)-ligne$/.test(type)) {
+    return type.replace(/-ligne$/, '-trou')
+  }
+  if (variant === 'a-poser' && (isColumnMultiplication(type) || isColumnDivision(type)) && !type.endsWith('-poser')) {
+    return `${type}-poser`
+  }
+  return type
+}
+
+export function normalizeLegacyArithmeticVariant<T extends ExerciseBlock>(block: T): T {
+  const type = block.exerciseType
+  if (/^(?:addition|soustraction|multiplication|division)-trou$/.test(type)) {
+    return { ...block, exerciseType: type.replace(/-trou$/, '-ligne'), numeracyVariant: 'trous' }
+  }
+  if ((isColumnMultiplication(type) || isColumnDivision(type)) && type.endsWith('-poser')) {
+    return { ...block, exerciseType: type.replace(/-poser$/, ''), numeracyVariant: 'a-poser' }
+  }
+  return normalizeLegacySchoolColumn(block)
 }
 
 /**
@@ -577,13 +602,13 @@ export function divisionColumnItem(dividend: number, divisor: number, empty: boo
 }
 
 /** Aligne les divisions posées d’une fiche (même largeur / même nb de lignes de travail). */
-export function normalizeDivisionLayouts(items: MathItem[]): MathItem[] {
+export function normalizeDivisionLayouts(items: MathItem[], minWidth = 1): MathItem[] {
   const divItems = items.filter((item) => item.layout === 'division-column')
   if (divItems.length === 0) return items
-  const maxWidth = Math.max(1, ...divItems.map((item) => item.digitsA?.length ?? 0))
+  const maxWidth = Math.max(minWidth, ...divItems.map((item) => item.digitsA?.length ?? 0))
   const maxWork = Math.max(2, ...divItems.map((item) => item.digitsPartials?.length ?? 0))
-  const maxDivisor = Math.max(1, ...divItems.map((item) => item.digitsB?.length ?? 0))
-  const maxQuotient = Math.max(1, ...divItems.map((item) => item.digitsResult?.length ?? 0))
+  const maxDivisor = Math.max(minWidth, ...divItems.map((item) => item.digitsB?.length ?? 0))
+  const maxQuotient = Math.max(minWidth, ...divItems.map((item) => item.digitsResult?.length ?? 0))
   const maxRem = Math.max(1, ...divItems.map((item) => item.digitsRemainder?.length ?? 0))
   return items.map((item) => {
     if (item.layout !== 'division-column') return item

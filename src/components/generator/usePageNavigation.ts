@@ -33,7 +33,7 @@ import {
 import { buildTpfFamilyTestPages, tcfConsignesPage } from '@/tcf/generate'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import { randomSeed } from '@/math/rng'
-import { worksheetValueError, worksheetValueKind } from '@/math/worksheet-values'
+import { worksheetOperandOperation, worksheetValueError, worksheetValueKind } from '@/math/worksheet-values'
 import { isColumnMultiplication } from '@/math/column-arith'
 import { CROSSED_NUMBERS } from '@/math/worksheet-practice'
 import { isPicturePyramid } from '@/math/arithmetic-pictures'
@@ -141,17 +141,19 @@ export function buildTopicWorksheetPages(
     for (const [id, type] of types) if (!ordered.has(id)) ordered.set(id, type)
   }
   const expandVariants = domain === 'algèbre' || domain === 'géométrie'
+  const sourceOperation = block.numberSecondMin !== undefined || block.numberSecondMax !== undefined
+    ? worksheetOperandOperation(block.exerciseType) : undefined
   return [...ordered.values()].flatMap(type => {
     const config = { ...defaults, ...applyType(type, block), ...spacingForType(type.id, domain), difficulty: block.difficulty }
     if (!expandVariants) return [config]
     return mathTopicVariants(type.id).map(variant => {
       const page = { ...config, ...variant }
       const kind = worksheetValueKind(page)
-      if (!block.numberLibre || !kind ||
-          (worksheetValueKind(block) === 'column-multiplication' && kind !== 'column-multiplication')) return page
+      const operation = worksheetOperandOperation(page.exerciseType)
+      if (!block.numberLibre || !kind || (sourceOperation && operation !== sourceOperation)) return page
       const withValues = { ...page, numberLibre: true, numberMin: block.numberMin, numberMax: block.numberMax,
-        numberSecondMin: kind === 'column-multiplication' ? block.numberSecondMin : undefined,
-        numberSecondMax: kind === 'column-multiplication' ? block.numberSecondMax : undefined,
+        numberSecondMin: operation ? block.numberSecondMin : undefined,
+        numberSecondMax: operation ? block.numberSecondMax : undefined,
         numberResultMax: block.numberResultMax,
         numberDecimals: block.numberDecimals, numberDecimalPlaces: block.numberDecimalPlaces,
         numberSecondDecimalPlaces: block.numberSecondDecimalPlaces }

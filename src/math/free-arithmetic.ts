@@ -16,6 +16,53 @@ function decimalDivisorCore(value: number): number {
   return value
 }
 
+function integerDivisions(type: string, rng: Rng, count: number, aMin: number, aMax: number,
+  bMin: number, bMax: number, quotientMax: number, inColumns: boolean): MathItem[] {
+  if (inColumns) {
+    const minimum = Math.max(bMin, Math.floor(aMin / (quotientMax + 1)) + 1)
+    if (minimum > bMax) return [noWorksheetValues()]
+    return Array.from({ length: count }, () => {
+      const b = int(rng, minimum, bMax)
+      const a = int(rng, aMin, Math.min(aMax, (quotientMax + 1) * b - 1))
+      return divisionColumnItem(a, b, type.endsWith('-poser'), 0)
+    })
+  }
+  if (aMin > 0 && quotientMax === 0) return [noWorksheetValues()]
+  const minDivisor = Math.max(bMin, quotientMax === 0 ? bMin : Math.ceil(aMin / quotientMax))
+  const maxDivisor = aMin === 0 ? bMax : Math.min(bMax, aMax)
+  const bounds = (b: number) => [Math.ceil(aMin / b), Math.min(quotientMax, Math.floor(aMax / b))] as const
+  let fallback: number | undefined
+  const findFirstDivisor = () => {
+    // Si l’intervalle de quotients est vide, il le reste tant que sa borne basse ne diminue pas.
+    for (let b = minDivisor; b <= maxDivisor;) {
+      const [lo, hi] = bounds(b)
+      if (lo <= hi) return b
+      if (lo <= 1) break
+      b = Math.max(b + 1, Math.ceil(aMin / (lo - 1)))
+    }
+  }
+  if (minDivisor > maxDivisor) return [noWorksheetValues()]
+  const items: MathItem[] = []
+  for (let i = 0; i < count; i++) {
+    let b = int(rng, minDivisor, maxDivisor)
+    let [lo, hi] = bounds(b)
+    for (let attempt = 0; lo > hi && attempt < 24; attempt++) {
+      b = int(rng, minDivisor, maxDivisor)
+      ;[lo, hi] = bounds(b)
+    }
+    if (lo > hi) {
+      fallback ??= findFirstDivisor()
+      if (fallback === undefined) return [noWorksheetValues()]
+      b = fallback
+      ;[lo, hi] = bounds(b)
+    }
+    const quotient = int(rng, lo, hi)
+    const missing = type.endsWith('-trou') ? quotient === 0 ? 'a' : pick(rng, ['a', 'b'] as const) : 'result'
+    items.push(inlineOp('÷', quotient * b, b, quotient, missing))
+  }
+  return items
+}
+
 export function tryGenerateFreeArithmetic(
   typeId: string, rng: Rng, count: number, range: NumberRange,
 ): MathItem[] | undefined {
@@ -40,21 +87,7 @@ export function tryGenerateFreeArithmetic(
       (op === '×' && !Number.isSafeInteger(Math.min(hiA * hiB, limit * sa * sb)))) return [noWorksheetValues()]
 
   if (range.resultMax !== undefined && op === '÷' && pa === 0 && pb === 0) {
-    const lastDivisor = Math.min(hiB, hiA)
-    const quotientMax = Math.floor(limit)
-    const minDivisor = quotientMax === 0 && inColumns ? Math.max(loB, loA + 1) : loB
-    if (minDivisor > lastDivisor || quotientMax === 0 && !inColumns && loA > 0) return [noWorksheetValues()]
-    return Array.from({ length: count }, () => {
-      const high = Math.min(lastDivisor, Math.max(12, minDivisor))
-      const b = int(rng, minDivisor === 1 && high > 1 ? 2 : minDivisor, high)
-      if (inColumns) {
-        const min = quotientMax === 0 ? loA : Math.max(loA, b)
-        return divisionColumnItem(int(rng, min, Math.min(hiA, (quotientMax + 1) * b - 1)), b, empty, 0)
-      }
-      const result = quotientMax === 0 ? 0 : int(rng, Math.max(1, Math.ceil(loA / b)), Math.min(quotientMax, Math.floor(hiA / b)))
-      const missing = typeId.endsWith('-trou') ? pick(rng, ['a', 'b'] as const) : 'result'
-      return inlineOp('÷', result * b, b, result, missing)
-    })
+    return integerDivisions(typeId, rng, count, loA, hiA, loB, hiB, Math.floor(limit), inColumns)
   }
 
   const items: MathItem[] = []

@@ -124,7 +124,8 @@ select.select-control{text-overflow:ellipsis}
 .worksheet-value-bounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-column:1 / -1;align-items:end}
 .worksheet-result-max{grid-column:1 / -1}
 .activity-math-values .worksheet-value-bounds :is(label,input),.activity-math-values .worksheet-result-max input{width:100%;min-width:0}
-.worksheet-value-actions{display:flex;gap:8px}
+.worksheet-value-toolbar{grid-column:1 / -1;display:flex;align-items:flex-end;gap:8px}
+.worksheet-value-actions{display:flex;gap:8px;margin-inline-start:auto;flex-shrink:0}
 .worksheet-value-actions .print-chip.is-icon{width:44px;height:44px}
 .activity-math-values form>small{color:var(--muted)}
 .quad-libre-block{display:flex;flex-direction:column;gap:10px}
@@ -390,6 +391,11 @@ html,body,#root{
   margin:4px 0 3px
 }
 .division-column.school{width:100%;max-width:100%;min-width:0;overflow:hidden}
+:is([data-exercise-type="division-colonne"],[data-exercise-type="division-colonne-poser"]) .division-column.school{container-type:inline-size}
+:is([data-exercise-type="division-colonne"],[data-exercise-type="division-colonne-poser"]) .division-board .digit-cell{
+  width:min(28px,calc((100cqi - 30px) / var(--division-digit-count,10)));
+  height:min(28px,calc((100cqi - 30px) / var(--division-digit-count,10)));
+}
 .division-board{
   display:inline-flex;align-items:stretch;gap:0;max-width:100%;
   font-variant-numeric:tabular-nums;font-family:inherit;

@@ -27,7 +27,9 @@ export const noWorksheetValues = (): MathItem => ({ layout: 'text',
   prompt: 'Aucun calcul ne correspond à ces valeurs. Élargissez la plage dans les paramètres de l’exercice.', answer: '', noPoints: true, hideItemNumber: true })
 
 export function valuesInRange(range: NumberRange | undefined, operands: readonly number[], results: readonly number[]): boolean {
-  return !range || operands.every(value => value >= range.min && value <= range.max) &&
+  return !range || operands.every((value, index) => index === 1 && operands.length === 2
+    ? value >= (range.secondMin ?? range.min) && value <= (range.secondMax ?? range.max)
+    : value >= range.min && value <= range.max) &&
     (range.resultMax == null || results.every(value => value <= range.resultMax!))
 }
 

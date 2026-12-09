@@ -41,7 +41,8 @@ test('les exercices de multiplication illustrée apparaissent une fois dans l’
   assert.deepEqual(ids.slice(1, 12), [multiplicationImages, 'multiplication-produits-decomposer', grids, dessertTrays, chocolate,
     'multiplication-placer-produits', 'multiplication-produits-motifs', 'multiplication-nombres-croises',
     'multiplication-relier-dizaines', 'multiplication-papillon', 'multiplication-ligne'])
-  assert.equal(ids[ids.indexOf('multiplication-2chiffres-poser') + 1], pictureMathTypes.productPyramid)
+  assert.equal(ids[ids.indexOf('multiplication-2chiffres') + 1], pictureMathTypes.productPyramid)
+  assert.deepEqual(mathTopicVariants('multiplication-2chiffres').map(({ numeracyVariant }) => numeracyVariant), ['poses', 'a-poser'])
   assert.equal(ids.filter(id => id === pictureMathTypes.productPyramid).length, 1)
   for (const archived of [eggs, counters, patio, 'multiplication-billes-couleur', 'multiplication-petits-gateaux', 'multiplication-boite-chocolats']) {
     assert(!ids.includes(archived))

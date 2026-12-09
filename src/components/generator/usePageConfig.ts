@@ -1,4 +1,4 @@
-import { worksheetValueError, worksheetValueKind, type WorksheetValueFields } from '@/math/worksheet-values'
+import { worksheetOperandOperation, worksheetValueError, worksheetValueKind, type WorksheetValueFields } from '@/math/worksheet-values'
 import { grammarPageBreakQuestionId } from '@/grammaire/curriculum/pagination'
 import { generateGrammarSelection, grammarCutIds, grammarRequestKey, grammarSelectionCount, withGrammarQuestions } from '@/grammaire/curriculum/generate'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
@@ -122,7 +122,8 @@ export function usePageConfig({
   spacingForType,
 }: UsePageConfigParams) {
   function applyMathValues(fields: WorksheetValueFields, all: boolean) {
-    const separateFactors = fields.numberSecondMin !== undefined || fields.numberSecondMax !== undefined
+    const operation = fields.numberSecondMin !== undefined || fields.numberSecondMax !== undefined
+      ? worksheetOperandOperation(activeBlock.exerciseType) : undefined
     let applied = 0
     let skipped = 0
     let firstError: string | undefined
@@ -131,7 +132,7 @@ export function usePageConfig({
       let changed = false
       const blocks = pageBlocks(page).map((block, blockIndex) => {
         const kind = worksheetValueKind(block)
-        if (!kind || (separateFactors && kind !== 'column-multiplication')) return block
+        if (!kind || (operation && worksheetOperandOperation(block.exerciseType) !== operation)) return block
         const next: ExerciseBlock = { ...block, ...fields, numberLibre: true }
         const problem = worksheetValueError(next)
         if (problem) {

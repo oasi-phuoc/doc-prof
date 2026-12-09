@@ -239,6 +239,13 @@ const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES
 })
 
 const archivedMathPractices = [
+  t('addition-trou', 'addition', 'En ligne avec des trous', 'Compléter 46 + ? = 83 ou ? + 37 = 83.', 'Complétez le nombre manquant.', 'trou'),
+  t('soustraction-trou', 'soustraction', 'En ligne avec des trous', 'Compléter 83 − ? = 46 ou ? − 37 = 46.', 'Complétez le nombre manquant.', 'trou'),
+  t('multiplication-trou', 'multiplication', 'En ligne avec des trous', 'Compléter 7 × ? = 56.', 'Complétez le nombre manquant.', 'trou', { preferredCount: 12 }),
+  t('division-trou', 'division', 'En ligne avec des trous', 'Compléter 56 ÷ ? = 8.', 'Complétez le nombre manquant.', 'trou'),
+  t('multiplication-colonne-poser', 'multiplication', 'En colonnes à poser × 1 chiffre', 'Poser le calcul dans le tableau.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 3, preferredCount: 9 }),
+  t('multiplication-2chiffres-poser', 'multiplication', 'En colonnes à poser × 2 chiffres', 'Poser le calcul dans le tableau vide, puis les deux produits partiels.', 'Posez les nombres, écrivez les deux produits partiels, puis additionnez.', 'colonne-vide', { preferredColumns: 3, preferredCount: 9 }),
+  t('division-colonne-poser', 'division', 'En colonnes (à poser)', 'Poser dividende et diviseur dans la grille, puis diviser.', 'Posez la division, puis calculez le quotient et le reste.', 'colonne-vide', { preferredColumns: 2, preferredCount: 6 }),
   ...legacyMultiplicationPicturePractices,
   t(mentalTypes.marbles, 'multiplication', 'Billes de couleur', 'Compter des billes en multipliant le nombre de groupes.',
     'Pour chaque couleur, compte les groupes et les billes dans un groupe. Écris le calcul et le total.', 'texte',
@@ -679,7 +686,6 @@ export const exerciseTypes: ExerciseType[] = [
   ),
   additionTheoryType(ADDITION_THEORY.trou),
   choiceNumberType('addition'),
-  t('addition-trou', 'addition', 'En ligne avec des trous', 'Compléter 46 + ? = 83 ou ? + 37 = 83.', 'Complétez le nombre manquant.', 'trou'),
   additionTheoryType(ADDITION_THEORY.colonne),
   t(ADDITION_COLUMN, 'addition', 'En colonnes', 'Effectuer des additions en colonnes, avec des nombres posés ou à poser.',
     ADDITION_COLUMN_VARIANTS.poses.instruction, 'colonne', { preferredColumns: 3, preferredCount: 12 }),
@@ -722,7 +728,6 @@ export const exerciseTypes: ExerciseType[] = [
   ),
   subtractionTheoryTypes[2]!,
   choiceNumberType('soustraction'),
-  t('soustraction-trou', 'soustraction', 'En ligne avec des trous', 'Compléter 83 − ? = 46 ou ? − 37 = 46.', 'Complétez le nombre manquant.', 'trou'),
   subtractionTheoryTypes[3]!,
   t(SUBTRACTION_COLUMN, 'soustraction', 'En colonnes', 'Effectuer des soustractions en colonnes, avec des nombres posés ou à poser.',
     schoolColumnVariants(SUBTRACTION_COLUMN).poses.instruction, 'colonne', { preferredColumns: 3, preferredCount: 12 }),
@@ -763,17 +768,12 @@ export const exerciseTypes: ExerciseType[] = [
   t('multiplication-ligne', 'multiplication', 'En ligne (tables)', 'Calculer 7 × 8 = ?', 'Calculez chaque produit.', 'ligne', { preferredCount: 12 }),
   t('multiplication-addition-iteree', 'multiplication', 'Transformer une addition répétée', 'Reconnaître des termes identiques puis écrire et calculer la multiplication correspondante.', 'Écrivez le nombre de cartes × le nombre sur une carte, puis calculez.', 'ligne', { preferredColumns: 1, preferredCount: 8 }),
   choiceNumberType('multiplication'),
-  t('multiplication-trou', 'multiplication', 'En ligne avec des trous', 'Compléter 7 × ? = 56.', 'Complétez le nombre manquant.', 'trou', { preferredCount: 12 }),
   t('multiplication-colonne', 'multiplication', 'En colonnes × 1 chiffre', 'Nombres déjà posés, multiplicateur à 1 chiffre.', 'Effectuez les multiplications en colonnes.', 'colonne', { preferredColumns: 3, preferredCount: 12 }),
-  t('multiplication-colonne-poser', 'multiplication', 'En colonnes à poser × 1 chiffre', 'Poser le calcul dans le tableau.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 3, preferredCount: 9 }),
   t('multiplication-2chiffres', 'multiplication', 'En colonnes × 2 chiffres', 'Produits partiels (unités puis dizaines), puis addition.', 'Effectuez les multiplications en colonnes. Écrivez les deux produits partiels, puis additionnez.', 'colonne', { preferredColumns: 3, preferredCount: 12 }),
-  t('multiplication-2chiffres-poser', 'multiplication', 'En colonnes à poser × 2 chiffres', 'Poser le calcul dans le tableau vide, puis les deux produits partiels.', 'Posez les nombres, écrivez les deux produits partiels, puis additionnez.', 'colonne-vide', { preferredColumns: 3, preferredCount: 9 }),
 
   t('division-ligne', 'division', 'En ligne', 'Calculer 56 ÷ 7 = ?', 'Calculez chaque quotient.', 'ligne'),
   choiceNumberType('division'),
-  t('division-trou', 'division', 'En ligne avec des trous', 'Compléter 56 ÷ ? = 8.', 'Complétez le nombre manquant.', 'trou'),
-  t('division-colonne', 'division', 'En colonnes (nombres posés)', 'Division posée en grille (dividende, étapes, quotient, reste).', 'Effectuez les divisions en colonnes. Écrivez les étapes, le quotient et le reste.', 'colonne', { preferredColumns: 1 }),
-  t('division-colonne-poser', 'division', 'En colonnes (à poser)', 'Poser dividende et diviseur dans la grille, puis diviser.', 'Posez la division, puis calculez le quotient et le reste.', 'colonne-vide', { preferredColumns: 1 }),
+  t('division-colonne', 'division', 'En colonnes', 'Division posée en grille (dividende, étapes, quotient, reste).', 'Effectuez les divisions en colonnes. Écrivez les étapes, le quotient et le reste.', 'colonne', { preferredColumns: 2, preferredCount: 6 }),
 
   theoryType(`${MATH_THEORY_PREFIX}problemes`, 'problemes', 'Théorie'),
   ...falcProblemTypes,

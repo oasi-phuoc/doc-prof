@@ -7,8 +7,8 @@ import { comparisonTypes } from './comparison'
 import { countingTypes } from './counting'
 import { CROSSED_NUMBERS, INTEGER_TRACK_RANGES } from './worksheet-practice'
 import { isAreaExercise, isPerimeterExercise, isVolumeExercise } from './mesures'
-import { DESSERT_TRAY_MAX_COLUMNS, pictureMathTypes } from './arithmetic-pictures'
-import { FISHING_ADDITION, FISHING_MULTIPLICATION } from './illustrated-arithmetic'
+import { DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, pictureMathTypes } from './arithmetic-pictures'
+import { FISHING_ADDITION, FISHING_MULTIPLICATION, MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
 import { mentalTypes } from './mental-practice'
 import { PRODUCT_MOSAIC } from './product-mosaic'
 import { REPEATED_ADDITION } from './number-representations'
@@ -31,7 +31,8 @@ const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>
   [FISHING_ADDITION]: [0, 100], [FISHING_MULTIPLICATION]: [2, 90],
   [pictureMathTypes.pyramid]: [0, 25], [pictureMathTypes.productPyramid]: [1, 5],
   [pictureMathTypes.multiplicationImages]: [1, 12], [pictureMathTypes.grids]: [2, 12],
-  [pictureMathTypes.dessertTrays]: [1, DESSERT_TRAY_MAX_COLUMNS], [pictureMathTypes.chocolate]: [1, 12],
+  [pictureMathTypes.dessertTrays]: [1, DESSERT_TRAY_MAX_ROWS], [pictureMathTypes.chocolate]: [1, 12],
+  [MISSING_NUMBER_TYPES.multiplication]: [1, 12], [MISSING_NUMBER_TYPES.division]: [1, 100],
   [mentalTypes.butterfly]: [1, 12], [mentalTypes.closestProducts]: [1, 12],
   [CROSSED_NUMBERS]: [2, 12], [PRODUCT_MOSAIC]: [1, 12],
   'problemes-addition': [0, 100], 'problemes-soustraction': [0, 100],
@@ -53,6 +54,16 @@ export type WorksheetValueFields = Pick<ExerciseBlock, 'numberMin' | 'numberMax'
   'numberDecimalPlaces' | 'numberSecondDecimalPlaces'>
 
 type ValueConfig = WorksheetValueFields & Pick<ExerciseBlock, 'exerciseType' | 'numberLibre' | 'numeracyVariant' | 'lineTermCount'>
+
+const binaryProductActivities = new Set<string>([pictureMathTypes.multiplicationImages, pictureMathTypes.grids,
+  pictureMathTypes.dessertTrays, FISHING_MULTIPLICATION, PRODUCT_MOSAIC, mentalTypes.butterfly,
+  mentalTypes.closestProducts, MISSING_NUMBER_TYPES.multiplication])
+
+export function worksheetOperandOperation(type: string): '×' | '÷' | undefined {
+  const op = freeArithmeticType(type)
+  if (op === '×' || binaryProductActivities.has(type)) return '×'
+  if (op === '÷' || type === MISSING_NUMBER_TYPES.division) return '÷'
+}
 
 export function worksheetValueKind(config: ValueConfig) {
   const { exerciseType: type } = config
@@ -90,10 +101,19 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   const kind = worksheetValueKind(config)
   if (!kind) return undefined
   if (kind === 'column-multiplication') return columnMultiplicationRange(config)
+  const type = config.exerciseType
+  const operation = worksheetOperandOperation(type)
+  const independent = config.numberSecondMin != null || config.numberSecondMax != null
   if (kind === 'bounded-activity') {
     if (!config.numberLibre && !includeActivityDefaults) return undefined
-    const [min, max] = activityBounds[config.exerciseType]!
-    return { min: config.numberMin ?? min, max: config.numberMax ?? max, decimals: false, resultMax: config.numberResultMax }
+    const [defaultMin, defaultMax] = activityBounds[type]!
+    const min = config.numberMin ?? defaultMin
+    const max = config.numberMax ?? defaultMax
+    const secondMax = type === pictureMathTypes.dessertTrays ? DESSERT_TRAY_MAX_COLUMNS
+      : type === MISSING_NUMBER_TYPES.division ? 10 : max
+    return { min, max, decimals: false, resultMax: config.numberResultMax,
+      ...(operation && (includeActivityDefaults || independent) &&
+        { secondMin: config.numberSecondMin ?? min, secondMax: config.numberSecondMax ?? secondMax }) }
   }
   const saved = numberRangeFrom(config)
   if (!saved && isTableMultiplication(config.exerciseType)) return MULTIPLICATION_TABLE_RANGE
@@ -101,8 +121,13 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   const min = saved?.min ?? defaults?.min ?? 1
   const max = saved?.max ?? defaults?.max ?? 100
   const decimals = kind !== 'integer' && (saved?.decimals ?? config.exerciseType.startsWith('decimaux-'))
-  const resultMax = config.numberLibre && worksheetHasResultMax(kind) ? config.numberResultMax ?? max : max
-  return { min, max, decimals, places: saved?.places ?? 1, secondPlaces: saved?.secondPlaces ?? 1, resultMax }
+  const secondMin = config.numberSecondMin ?? min
+  const secondMax = config.numberSecondMax ?? (operation === '÷' && !saved ? 12 : max)
+  const defaultResultMax = operation === '×' && independent ? max * secondMax
+    : operation === '÷' && independent ? max / (secondMin || 10 ** -(decimals ? saved?.secondPlaces ?? 1 : 0)) : max
+  const resultMax = config.numberLibre && worksheetHasResultMax(kind) ? config.numberResultMax ?? defaultResultMax : max
+  return { min, max, decimals, places: saved?.places ?? 1, secondPlaces: saved?.secondPlaces ?? 1, resultMax,
+    ...(operation && { secondMin, secondMax }) }
 }
 
 export function worksheetValueError(config: ValueConfig): string | undefined {
@@ -143,10 +168,19 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
     }
   }
   const second = kind === 'operands' && decimals ? freeDecimalPlaces(config.numberSecondDecimalPlaces) : places
-  for (const precision of new Set([places, second])) {
+  const operation = worksheetOperandOperation(config.exerciseType)
+  const range = operation && worksheetValueRange({ ...config, numberLibre: true })
+  const secondMin = range ? range.secondMin ?? min : min
+  const secondMax = range ? range.secondMax ?? max : max
+  if (operation && !columnRange && (!Number.isFinite(secondMin) || !Number.isFinite(secondMax) || secondMin < 0 || secondMax < secondMin)) {
+    return `Choisissez des bornes positives ou nulles et dans l’ordre pour ${operation === '÷' ? 'le diviseur' : 'le deuxième facteur'}.`
+  }
+  const checkedRanges: [number, number, number, number][] = [[min, max, places, kind === 'measure' ? 1 : minimumForType]]
+  if (!columnRange && (operation || second !== places)) checkedRanges.push([secondMin, secondMax, second, operation === '÷' ? 1 : minimumForType])
+  for (const [low, high, precision, minimum] of checkedRanges) {
     const scale = 10 ** precision
-    const first = Math.max(kind === 'measure' ? 1 : minimumForType, Math.ceil(min * scale - 1e-9))
-    const last = Math.floor(max * scale + 1e-9)
+    const first = Math.max(minimum, Math.ceil(low * scale - 1e-9))
+    const last = Math.floor(high * scale + 1e-9)
     if (!Number.isSafeInteger(last) || first > last) return 'La plage ne contient aucune valeur utilisable avec cette précision.'
   }
 }

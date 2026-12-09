@@ -152,6 +152,7 @@ export function DivisionColumn({ item, mode }: { item: MathItem; mode: PreviewMo
   const workRows = item.digitsPartials ?? []
   const decimalPlaces = item.decimalPlaces ?? 0
   const fixedRows = item.divisionRows ?? 0
+  const digitCount = Math.max(2, (item.digitsA?.length ?? 0) + Math.max(item.digitsB?.length ?? 0, item.digitsResult?.length ?? 0))
 
   if (fixedRows > 0) {
     const width = Math.max(1, item.digitsA?.length ?? 5)
@@ -200,7 +201,7 @@ export function DivisionColumn({ item, mode }: { item: MathItem; mode: PreviewMo
   return (
     <div className="division-column school">
       {item.prompt && <p className="column-prompt">{item.prompt}</p>}
-      <div className="division-board">
+      <div className="division-board" style={{ '--division-digit-count': digitCount } as CSSProperties}>
         <div className="division-work-side">
           <div className="column-line">
             <span className="column-line-sign" aria-hidden />

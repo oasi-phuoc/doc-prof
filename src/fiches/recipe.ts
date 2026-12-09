@@ -9,7 +9,7 @@ import {hasRetiredGrammarRecipe} from '@/grammaire/curriculum/retirement'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { isSheetFontId, type SheetFontId } from '@/typography/font-ids'
 import type { SheetFormat } from '@/components/generator/sheet-format'
-import { normalizeLegacySchoolColumn } from '@/math/column-arith'
+import { normalizeLegacyArithmeticVariant } from '@/math/column-arith'
 import { normalizeLegacyOperationTable } from '@/math/op-table'
 import { normalizeLegacyMentalBlock, normalizeLegacyPyramidBlock } from '@/math/arithmetic-pictures'
 import type { Domain, PageConfig } from '@/math/types'
@@ -116,7 +116,7 @@ export function migrateTpmToken(value: string): string {
 }
 
 function migrateArithmeticSettings<T extends import('@/math/types').ExerciseBlock>(block: T): T {
-  return normalizeLegacyOperationTable(normalizeLegacySchoolColumn(normalizeLegacyMentalBlock(normalizeLegacyPyramidBlock(block))))
+  return normalizeLegacyOperationTable(normalizeLegacyArithmeticVariant(normalizeLegacyMentalBlock(normalizeLegacyPyramidBlock(block))))
 }
 
 function migratePage(page: PageConfig): PageConfig {
