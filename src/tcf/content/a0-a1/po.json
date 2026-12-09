@@ -613,6 +613,12 @@
           "locuteur": "eleve",
           "texte": "Merci beaucoup. Bonne journée !"
         }
+      ],
+      "descriptions_images": [
+        "Une famille arrive à la réception de l’hôtel avec une valise : un père, une mère et deux enfants.",
+        "La réceptionniste montre un plan de l’hôtel.",
+        "Elle lève le doigt et explique où est la chambre.",
+        "Elle donne une clé au père."
       ]
     },
     "questions": []
@@ -691,6 +697,12 @@
           "locuteur": "eleve",
           "texte": "Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une jeune femme avec un sac à dos arrive au comptoir de la bibliothèque avec trois livres, et la bibliothécaire dit bonjour.",
+        "Elle donne les livres à la bibliothécaire.",
+        "La bibliothécaire scanne les livres et la jeune femme montre sa carte.",
+        "La bibliothécaire rend la carte et la jeune femme dit merci."
       ]
     },
     "questions": []
@@ -1003,6 +1015,12 @@
           "locuteur": "eleve",
           "texte": "Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme est au guichet de la poste avec un colis et l’employée lui dit bonjour.",
+        "L’employée prend le colis.",
+        "Elle pèse le colis sur une balance et elle écrit dessus.",
+        "Elle donne un reçu à l’homme."
       ]
     },
     "questions": []
@@ -1159,6 +1177,12 @@
           "locuteur": "eleve",
           "texte": "Merci beaucoup, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme avec un plan parle à un jeune homme à un arrêt de bus, et le jeune homme montre la direction.",
+        "Le jeune homme réfléchit.",
+        "Il regarde sa montre et il montre l’heure.",
+        "Le jeune homme part et l’homme dit au revoir."
       ]
     },
     "questions": []
@@ -1237,6 +1261,12 @@
           "locuteur": "eleve",
           "texte": "Non merci. L’addition, s’il vous plaît."
         }
+      ],
+      "descriptions_images": [
+        "Une femme est assise à la terrasse d’un café avec une limonade, et la serveuse arrive avec une coupe de glace.",
+        "La serveuse pose la glace sur la table.",
+        "La femme est très contente et la serveuse dit « Bon appétit ! ».",
+        "La femme mange la glace et la serveuse sourit."
       ]
     },
     "questions": []
@@ -1393,6 +1423,12 @@
           "locuteur": "eleve",
           "texte": "Merci beaucoup, au revoir."
         }
+      ],
+      "descriptions_images": [
+        "Une jeune femme arrive au poste de police et elle explique son problème à un policier.",
+        "Le policier est assis derrière le bureau et il écrit sur une feuille.",
+        "Il lève le doigt et il explique quelque chose à la jeune femme.",
+        "Ils se disent au revoir avec la main."
       ]
     },
     "questions": []
@@ -1471,6 +1507,12 @@
           "locuteur": "eleve",
           "texte": "Voilà. Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une jeune femme avec un sac arrive à un stand de fruits et légumes et elle montre les pommes au vendeur.",
+        "Le vendeur prend une pomme rouge et il la montre à la cliente.",
+        "Il met les pommes sur la balance.",
+        "Il donne un sachet de pommes à la cliente."
       ]
     },
     "questions": []
@@ -1705,6 +1747,12 @@
           "locuteur": "eleve",
           "texte": "Oui, c’est très joli. Merci beaucoup !"
         }
+      ],
+      "descriptions_images": [
+        "Une cliente est assise dans un salon de coiffure et elle explique à la coiffeuse ce qu’elle veut.",
+        "La coiffeuse tient un peigne et elle pose une question à la cliente.",
+        "La coiffeuse coupe les cheveux de la cliente avec des ciseaux.",
+        "La cliente a les cheveux courts, elle est contente et la coiffeuse lève le pouce."
       ]
     },
     "questions": []
@@ -1783,6 +1831,12 @@
           "locuteur": "eleve",
           "texte": "Merci beaucoup, docteur. Au revoir."
         }
+      ],
+      "descriptions_images": [
+        "Une jeune femme est assise dans un cabinet médical et elle a mal à la tête.",
+        "Elle explique son problème et la médecin lui pose des questions.",
+        "La médecin lui donne une ordonnance.",
+        "La patiente sourit et elle dit merci à la médecin."
       ]
     },
     "questions": []
@@ -1861,6 +1915,12 @@
           "locuteur": "eleve",
           "texte": "Merci beaucoup. Au revoir."
         }
+      ],
+      "descriptions_images": [
+        "Un papa est assis dans le cabinet de la pédiatre avec sa petite fille sur les genoux, et la pédiatre leur dit bonjour.",
+        "La pédiatre montre le dessin d’un ours et elle montre le ventre avec un stylo.",
+        "La pédiatre lève le doigt et elle donne un conseil au papa.",
+        "Tout le monde sourit."
       ]
     },
     "questions": []
@@ -1887,7 +1947,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, un jeune homme est assis dans le train près de la fenêtre et le contrôleur arrive. Ensuite, le voyageur donne son billet et sa carte d’identité au contrôleur. Puis, le contrôleur regarde le billet et la carte. À la fin, le contrôleur sourit et les deux hommes se saluent de la main.",
+      "description_modele": "D’abord, un jeune homme est assis dans le train près de la fenêtre et le contrôleur arrive. Ensuite, le voyageur donne son billet et sa carte d’identité au contrôleur. Puis, le contrôleur regarde le billet et la carte. À la fin, le contrôleur sourit et serre la main du voyageur.",
       "je_suis": "le contrôleur",
       "vous_etes": "un voyageur ou une voyageuse",
       "lieu": "dans le train",
@@ -1939,6 +1999,12 @@
           "locuteur": "eleve",
           "texte": "Très bien. Merci beaucoup."
         }
+      ],
+      "descriptions_images": [
+        "Un jeune homme est assis dans le train près de la fenêtre et le contrôleur arrive.",
+        "Le voyageur donne son billet et sa carte d’identité au contrôleur.",
+        "Le contrôleur regarde le billet et la carte.",
+        "Le contrôleur sourit et serre la main du voyageur."
       ]
     },
     "questions": []
@@ -2089,6 +2155,12 @@
           "locuteur": "eleve",
           "texte": "Super, merci beaucoup !"
         }
+      ],
+      "descriptions_images": [
+        "Une femme voit de l’eau sous l’évier de sa cuisine et elle téléphone.",
+        "Elle parle au téléphone avec une plombière.",
+        "La plombière répare le tuyau avec une clé.",
+        "Le tuyau est réparé et la femme remercie la plombière."
       ]
     },
     "questions": []
@@ -2167,6 +2239,12 @@
           "locuteur": "eleve",
           "texte": "Merci. Je commence mardi."
         }
+      ],
+      "descriptions_images": [
+        "Un jeune homme avec un sac de sport arrive à l’accueil d’un club de karaté et il dit bonjour ; au fond, des personnes font du karaté.",
+        "Il pose une question à la femme derrière le comptoir.",
+        "La femme explique les cours ; il y a un formulaire sur le comptoir.",
+        "La femme donne le formulaire au jeune homme et il est content."
       ]
     },
     "questions": []
@@ -2329,6 +2407,12 @@
           "locuteur": "eleve",
           "texte": "Avec plaisir. Merci, c’est gentil !"
         }
+      ],
+      "descriptions_images": [
+        "Une femme prend du café à la machine.",
+        "Elles boivent un café et elles parlent.",
+        "Elles prennent leur sac et une femme regarde sa montre : la pause est finie.",
+        "Elles se disent au revoir, une tasse à la main."
       ]
     },
     "questions": []
@@ -2407,6 +2491,12 @@
           "locuteur": "eleve",
           "texte": "Merci beaucoup, madame !"
         }
+      ],
+      "descriptions_images": [
+        "Un jeune homme est devant un ordinateur portable : il a oublié son mot de passe.",
+        "Une femme lui explique quelque chose.",
+        "La femme tape un nouveau mot de passe sur le clavier.",
+        "Ça marche : le jeune homme est très content et la femme lève le pouce."
       ]
     },
     "questions": []
@@ -2433,7 +2523,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, une dame âgée prend le téléphone dans son salon. Ensuite, elle appelle le cabinet médical. Puis, elle note l’heure du rendez-vous dans son carnet. À la fin, elle raccroche avec le sourire.",
+      "description_modele": "D’abord, une dame âgée est assise à la table de son salon et elle prend le téléphone. Ensuite, elle parle avec la secrétaire du cabinet médical. Puis, la dame note l’heure du rendez-vous dans son carnet pendant l’appel. À la fin, la dame raccroche et elle est contente.",
       "je_suis": "la secrétaire du cabinet médical",
       "vous_etes": "un patient ou une patiente",
       "lieu": "au téléphone",
@@ -2485,6 +2575,12 @@
           "locuteur": "eleve",
           "texte": "D’accord. Merci, au revoir."
         }
+      ],
+      "descriptions_images": [
+        "Une dame âgée est assise à la table de son salon et elle prend le téléphone.",
+        "Elle parle avec la secrétaire du cabinet médical.",
+        "La dame note l’heure du rendez-vous dans son carnet pendant l’appel.",
+        "La dame raccroche et elle est contente."
       ]
     },
     "questions": []
@@ -2563,6 +2659,12 @@
           "locuteur": "eleve",
           "texte": "Parfait. Merci beaucoup."
         }
+      ],
+      "descriptions_images": [
+        "Un homme est assis dans une agence immobilière et une employée l’accueille.",
+        "L’employée montre le plan d’un appartement avec un stylo.",
+        "Elle montre la photo d’un immeuble.",
+        "L’homme sourit et l’employée dit au revoir."
       ]
     },
     "questions": []
@@ -2641,6 +2743,12 @@
           "locuteur": "eleve",
           "texte": "D’accord. Merci, au revoir."
         }
+      ],
+      "descriptions_images": [
+        "Un jeune homme arrive au guichet avec son passeport et un formulaire.",
+        "Il donne son passeport, le formulaire et une photo à l’employée.",
+        "L’employée regarde les documents et le jeune homme attend.",
+        "L’employée lui rend le passeport et il dit au revoir."
       ]
     },
     "questions": []
@@ -2667,7 +2775,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, un jeune homme malade est assis sur le canapé et il téléphone. Ensuite, il explique au médecin qu’il a mal à la gorge. Puis le médecin donne des conseils et le jeune homme les écrit. À la fin, il relit sa feuille et il sourit.",
+      "description_modele": "D’abord, un jeune homme malade est assis sur le canapé et il téléphone. Ensuite, il explique au médecin qu’il a mal à la gorge. Puis, le médecin lui donne des conseils au téléphone. À la fin, il relit sa feuille et il sourit.",
       "je_suis": "le médecin",
       "vous_etes": "un patient ou une patiente",
       "lieu": "au téléphone",
@@ -2719,6 +2827,12 @@
           "locuteur": "eleve",
           "texte": "Merci beaucoup, docteur. Au revoir."
         }
+      ],
+      "descriptions_images": [
+        "Un jeune homme malade est assis sur le canapé et il téléphone.",
+        "Il explique au médecin qu’il a mal à la gorge.",
+        "Le médecin lui donne des conseils au téléphone.",
+        "Il relit sa feuille et il sourit."
       ]
     },
     "questions": []
@@ -2821,7 +2935,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, une femme entre dans une petite épicerie et dit bonjour à l’épicier. Ensuite, elle montre une bouteille de lait sur le comptoir et demande le prix. Puis, l’épicier pose un pot de confiture à côté du lait, du pain et du fromage. À la fin, la femme donne un billet à l’épicier et les courses sont dans un sac en papier.",
+      "description_modele": "D’abord, une femme entre dans une petite épicerie et dit bonjour à l’épicier. Ensuite, elle montre une bouteille de lait et demande le prix. Puis, l’épicier pose un pot de confiture à côté du lait, du pain et du fromage. À la fin, la femme donne un billet à l’épicier et les courses sont dans un sac en papier.",
       "je_suis": "l’épicier",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans une petite épicerie de quartier à Lausanne",
@@ -2884,6 +2998,12 @@
           "locuteur": "eleve",
           "texte": "Voilà 20 francs. Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une femme entre dans une petite épicerie et dit bonjour à l’épicier.",
+        "Elle montre une bouteille de lait et demande le prix.",
+        "L’épicier pose un pot de confiture à côté du lait, du pain et du fromage.",
+        "La femme donne un billet à l’épicier et les courses sont dans un sac en papier."
       ]
     },
     "questions": []
@@ -2973,6 +3093,12 @@
             "Voilà, je paie par carte. Merci !"
           ]
         }
+      ],
+      "descriptions_images": [
+        "Un homme entre dans une boutique de cadeaux et parle avec la vendeuse.",
+        "La vendeuse lui montre un grand livre de photos.",
+        "L’homme tient une tasse et la vendeuse lui montre une boîte de chocolats.",
+        "L’homme paie par carte et le cadeau est dans un paquet rouge."
       ]
     },
     "questions": []
@@ -3059,6 +3185,12 @@
             "Je paie par carte. Merci, bonne journée !"
           ]
         }
+      ],
+      "descriptions_images": [
+        "Il neige dehors et une femme a froid aux mains dans une boutique de vêtements.",
+        "Elle essaie des gants noirs et le vendeur lui montre d’autres gants et un bonnet.",
+        "La femme porte un bonnet bleu et le vendeur lui montre une écharpe.",
+        "La femme porte le bonnet et les gants et elle paie à la caisse."
       ]
     },
     "questions": []
@@ -3145,6 +3277,12 @@
             "Voici un billet de 10 francs. Merci, bon week-end !"
           ]
         }
+      ],
+      "descriptions_images": [
+        "Un homme arrive au marché et dit bonjour à la marchande.",
+        "Il montre les tomates et la marchande prend une tomate dans sa main.",
+        "La marchande pèse des carottes sur une balance.",
+        "L’homme donne un billet à la marchande et son sac est plein de légumes et de fruits."
       ]
     },
     "questions": []
@@ -3231,6 +3369,12 @@
           "locuteur": "eleve",
           "texte": "Je peux payer par carte ?"
         }
+      ],
+      "descriptions_images": [
+        "Une femme entre dans un magasin d’informatique avec son vieil ordinateur sous le bras.",
+        "Elle montre un ordinateur portable sur le comptoir, elle hésite.",
+        "Elle prend une souris dans la main et le vendeur lui montre un casque.",
+        "Elle paie par carte et elle sourit."
       ]
     },
     "questions": []
@@ -3317,6 +3461,12 @@
             "Je paie par carte. Merci et bonne journée !"
           ]
         }
+      ],
+      "descriptions_images": [
+        "Une femme entre dans une librairie et parle au libraire.",
+        "Le libraire lui montre une bande dessinée avec beaucoup d’images.",
+        "Elle a deux livres dans les mains, mais elle ne prend pas le gros dictionnaire.",
+        "Elle paie avec des billets à la caisse."
       ]
     },
     "questions": []
@@ -3403,6 +3553,12 @@
           "locuteur": "eleve",
           "texte": "Je paie par carte. Merci beaucoup !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme montre une grande table en bois à la vendeuse.",
+        "La vendeuse lui montre une petite table blanche.",
+        "Il regarde une lampe de bureau noire.",
+        "Il paie par carte à la caisse."
       ]
     },
     "questions": []
@@ -3486,6 +3642,12 @@
           "locuteur": "eleve",
           "texte": "Voilà 20 francs. Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme entre dans une papeterie et parle à la vendeuse.",
+        "La vendeuse lui donne des cahiers et un paquet de stylos.",
+        "Elle montre un cartable rouge, mais il dit non.",
+        "Il paie avec un billet et la vendeuse met le matériel dans un sac."
       ]
     },
     "questions": []
@@ -3512,7 +3674,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, une femme parle au vendeur devant le mur de chaussures. Ensuite, le vendeur lui montre des chaussures de course bleues. Puis, elle est assise avec les chaussures et le vendeur lui montre un short noir. À la fin, elle paie par carte à la caisse.",
+      "description_modele": "D’abord, une femme parle au vendeur devant le mur de chaussures. Ensuite, le vendeur lui montre des chaussures de course bleues. Puis, elle attache ses lacets, pendant que le vendeur lui montre un short noir. À la fin, elle paie par carte à la caisse.",
       "je_suis": "le vendeur",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans un magasin de sport à Lausanne",
@@ -3572,6 +3734,12 @@
             "Voilà ma carte. Merci, au revoir !"
           ]
         }
+      ],
+      "descriptions_images": [
+        "Une femme parle au vendeur devant le mur de chaussures.",
+        "Le vendeur lui montre des chaussures de course bleues.",
+        "Elle attache ses lacets, pendant que le vendeur lui montre un short noir.",
+        "Elle paie par carte à la caisse."
       ]
     },
     "questions": []
@@ -3658,6 +3826,12 @@
           "locuteur": "eleve",
           "texte": "Voilà 35 francs. Gardez la monnaie. Merci !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme est assis au restaurant et la serveuse arrive.",
+        "Il montre un plat sur la carte et la serveuse note la commande.",
+        "Il mange un rösti avec un œuf et la serveuse apporte une tarte aux pommes.",
+        "Il donne de l’argent à la serveuse pour payer l’addition."
       ]
     },
     "questions": []
@@ -3744,6 +3918,12 @@
             "Oui, je paie maintenant, par carte."
           ]
         }
+      ],
+      "descriptions_images": [
+        "Une femme arrive à la réception d’un hôtel avec sa valise et dit bonjour au réceptionniste.",
+        "Le réceptionniste lui montre une brochure avec un lit, une douche, un petit-déjeuner et le wifi.",
+        "La femme montre deux doigts pour réserver deux nuits, et le réceptionniste tape sur le clavier.",
+        "Elle paie par carte et le réceptionniste lui donne la carte de la chambre."
       ]
     },
     "questions": []
@@ -3808,6 +3988,12 @@
           "locuteur": "eleve",
           "texte": "Merci, bonne journée !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme avec un sac de sport parle à l’employée au guichet de la piscine, et son ami attend derrière.",
+        "L’employée montre l’horloge pour expliquer les heures d’ouverture.",
+        "Les deux amis sont devant le guichet et l’homme montre deux doigts : il veut deux entrées.",
+        "Il donne un billet de banque à l’employée pour payer."
       ]
     },
     "questions": []
@@ -3891,6 +4077,12 @@
           "locuteur": "eleve",
           "texte": "Par carte, s’il vous plaît. Merci beaucoup !"
         }
+      ],
+      "descriptions_images": [
+        "Une femme entre au centre de loisirs et l’employé lui dit bonjour.",
+        "L’employé montre les photos des activités au mur : du théâtre, du dessin, du tennis et de la danse.",
+        "La femme montre une photo pour choisir une activité, et l’employé écrit sur une feuille.",
+        "Elle paie l’inscription par carte."
       ]
     },
     "questions": []
@@ -3977,6 +4169,12 @@
             "En espèces : voilà 50 francs."
           ]
         }
+      ],
+      "descriptions_images": [
+        "Un homme arrive à la billetterie et dit bonjour à la caissière.",
+        "La caissière montre les affiches des concerts et l’homme réfléchit.",
+        "Il regarde le plan de la salle sur l’écran et il choisit une place.",
+        "Il paie par carte et la caissière lui donne son billet."
       ]
     },
     "questions": []
@@ -4060,6 +4258,12 @@
           "locuteur": "eleve",
           "texte": "Voilà. Merci beaucoup !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme avec un grand sac à dos arrive à l’accueil du camping et dit bonjour à l’employée.",
+        "L’employée montre les douches et la prise électrique.",
+        "Elle montre la piscine du camping et l’homme est content.",
+        "Il paie avec des billets de banque."
       ]
     },
     "questions": []
@@ -4143,6 +4347,12 @@
           "locuteur": "eleve",
           "texte": "Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une femme arrive à la billetterie du théâtre et elle dit bonjour à l’employé.",
+        "L’employé montre les affiches des pièces au mur.",
+        "La femme choisit une pièce et l’employé prépare le billet sur l’ordinateur.",
+        "La femme paie et l’employé lui donne son billet."
       ]
     },
     "questions": []
@@ -4316,6 +4526,12 @@
             "En espèces. Voilà 30 francs."
           ]
         }
+      ],
+      "descriptions_images": [
+        "Une jeune femme est dans une boutique de décoration et le vendeur l’accueille.",
+        "Elle montre un poster de montagne au mur.",
+        "Le vendeur lui montre une lampe rouge, mais elle hésite.",
+        "Elle paie par carte et le poster est sur le comptoir."
       ]
     },
     "questions": []
@@ -4405,6 +4621,12 @@
           "locuteur": "eleve",
           "texte": "Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme entre dans un magasin de sacs et la vendeuse lui montre les étagères.",
+        "La vendeuse lui montre un sac à dos bleu et il touche le tissu.",
+        "Il y a trois sacs à dos sur le comptoir et l’homme choisit le noir.",
+        "Il paie par carte et la vendeuse sourit."
       ]
     },
     "questions": []
@@ -4497,6 +4719,12 @@
             "Tenez, 20 francs. Merci, au revoir !"
           ]
         }
+      ],
+      "descriptions_images": [
+        "Un homme avec un panier arrive devant un stand de fruits et légumes au marché.",
+        "La marchande pèse des pommes sur la balance.",
+        "L’homme montre les tomates et la marchande met des tomates dans un sac en papier.",
+        "L’homme donne un billet à la marchande et son panier est plein."
       ]
     },
     "questions": []
@@ -4586,6 +4814,12 @@
           "locuteur": "eleve",
           "texte": "Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme entre dans une boulangerie et dit bonjour à la vendeuse.",
+        "La vendeuse montre les sandwichs et les parts de tarte dans la vitrine.",
+        "Elle prépare un menu : un sandwich, une canette et une part de tarte.",
+        "L’homme paie avec sa carte et la vendeuse lui donne un sac en papier."
       ]
     },
     "questions": []
@@ -4667,6 +4901,12 @@
             "Je peux payer par carte ?"
           ]
         }
+      ],
+      "descriptions_images": [
+        "Une femme entre dans une papeterie et parle au vendeur.",
+        "Le vendeur montre les tubes de peinture et les pinceaux sur l’étagère.",
+        "La femme prend une boîte de peinture et le vendeur lui montre trois pinceaux et un bloc de papier.",
+        "La femme paie avec des billets et ses achats sont dans un sac."
       ]
     },
     "questions": []
@@ -4756,6 +4996,12 @@
           "locuteur": "eleve",
           "texte": "Merci beaucoup. Au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une jeune femme entre dans une librairie et parle au libraire.",
+        "Le libraire lui montre un guide de la ville avec de belles photos.",
+        "La femme regarde un livre de cuisine et garde le guide avec elle.",
+        "Le libraire fait un paquet cadeau et la femme paie avec sa carte."
       ]
     },
     "questions": []
@@ -4834,6 +5080,12 @@
           "locuteur": "eleve",
           "texte": "Par carte. Merci, bonne soirée !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme entre dans une pâtisserie et dit bonjour au vendeur.",
+        "Le vendeur montre le gâteau au chocolat et la tarte aux fruits, et l’homme réfléchit.",
+        "L’homme choisit le gâteau au chocolat et le vendeur le met dans une boîte.",
+        "L’homme paie avec sa carte et le vendeur lui donne la boîte."
       ]
     },
     "questions": []
@@ -4923,6 +5175,12 @@
           "locuteur": "eleve",
           "texte": "Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme entre dans une boutique de souvenirs au bord du lac et parle à la vendeuse.",
+        "La vendeuse lui montre deux boîtes de chocolats, une petite et une grande.",
+        "Elle montre un tee-shirt bleu et l’homme le regarde.",
+        "L’homme donne un billet et la vendeuse lui rend la monnaie."
       ]
     },
     "questions": []
@@ -5009,6 +5267,12 @@
           "locuteur": "eleve",
           "texte": "Voilà. Merci beaucoup, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une jeune femme entre dans une boutique de cadeaux et dit bonjour au vendeur.",
+        "Le vendeur lui montre un stylo.",
+        "Elle prend un stylo bleu et regarde un carnet.",
+        "Elle paie avec des billets et le paquet cadeau est prêt sur le comptoir."
       ]
     },
     "questions": []
@@ -5095,6 +5359,12 @@
           "locuteur": "eleve",
           "texte": "Par carte, s’il vous plaît. Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Un jeune homme entre dans un magasin de vêtements et parle à la vendeuse.",
+        "La vendeuse lui montre un pantalon de ski noir et un pantalon bleu.",
+        "Il regarde le pantalon bleu et des gants noirs devant le miroir.",
+        "Il paie par carte à la caisse."
       ]
     },
     "questions": []
@@ -5181,6 +5451,12 @@
           "locuteur": "eleve",
           "texte": "Voilà. Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une femme entre dans un magasin de jeux et parle au vendeur.",
+        "Le vendeur lui montre une grande boîte de jeu et un petit jeu de cartes.",
+        "Elle regarde le jeu de cartes avec le vendeur.",
+        "Le vendeur fait un paquet cadeau et elle paie avec un billet."
       ]
     },
     "questions": []
@@ -5267,6 +5543,12 @@
           "locuteur": "eleve",
           "texte": "Voilà. Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Un jeune homme entre dans un magasin de sport et dit bonjour à la vendeuse.",
+        "Il essaie des chaussures de football noires.",
+        "La vendeuse lui montre un polo de sport bleu.",
+        "Il paie à la caisse avec des billets."
       ]
     },
     "questions": []
@@ -5353,6 +5635,12 @@
           "locuteur": "eleve",
           "texte": "Merci beaucoup, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme entre chez le fleuriste et parle à la fleuriste.",
+        "Il montre les roses jaunes.",
+        "La fleuriste prépare un grand bouquet de roses jaunes avec un ruban.",
+        "Il paie par carte et la fleuriste lui donne le bouquet."
       ]
     },
     "questions": []
@@ -5431,6 +5719,12 @@
           "locuteur": "eleve",
           "texte": "Merci beaucoup. Au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une jeune fille entre dans un musée et le vendeur de billets lui dit bonjour.",
+        "Elle pose une question et le vendeur montre la salle avec les tableaux et une statue.",
+        "Elle sort son porte-monnaie et le vendeur lui donne un billet.",
+        "Elle part voir l’exposition avec son billet et elle dit au revoir."
       ]
     },
     "questions": []
@@ -5512,6 +5806,12 @@
           "locuteur": "eleve",
           "texte": "En espèces. Voilà. Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme arrive au guichet de la patinoire et dit bonjour à la vendeuse.",
+        "Il montre l’affiche du match de hockey et pose une question.",
+        "La vendeuse montre un plan de la patinoire et l’homme choisit une place.",
+        "L’homme paie en espèces et la vendeuse sourit."
       ]
     },
     "questions": []
@@ -5590,6 +5890,12 @@
           "locuteur": "eleve",
           "texte": "Voilà. Merci beaucoup, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une dame arrive à l’office du tourisme et l’employé l’accueille avec un sourire.",
+        "L’employé montre une brochure avec des photos de la vieille ville et d’un bateau sur le lac.",
+        "La dame choisit la visite de la vieille ville et l’employé écrit sur l’ordinateur.",
+        "La dame paie avec un billet de banque."
       ]
     },
     "questions": []
@@ -5679,6 +5985,12 @@
           "locuteur": "eleve",
           "texte": "Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une jeune femme arrive à la billetterie et montre les affiches des concerts.",
+        "Le vendeur lui répond et montre l’affiche avec la guitare.",
+        "Elle demande deux billets avec deux doigts et le vendeur pose deux billets sur le comptoir.",
+        "Elle paie avec sa carte et le vendeur lui donne les billets."
       ]
     },
     "questions": []
@@ -5757,6 +6069,12 @@
           "locuteur": "eleve",
           "texte": "Par carte. Merci beaucoup !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme avec un sac de sport arrive à l’accueil du club et l’employée lui dit bonjour.",
+        "L’employée montre la salle de basket derrière la vitre.",
+        "L’homme remplit une fiche d’inscription et l’employée lui explique.",
+        "L’homme paie avec sa carte et ils sourient."
       ]
     },
     "questions": []
@@ -5843,6 +6161,12 @@
           "locuteur": "eleve",
           "texte": "Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une élève arrive au secrétariat de l’école et dit bonjour à la secrétaire.",
+        "La secrétaire montre une feuille avec quatre activités : cinéma, théâtre, dessin et musique.",
+        "L’élève choisit le théâtre et la secrétaire écrit sur un formulaire.",
+        "L’élève paie avec un billet et la secrétaire lui donne un reçu."
       ]
     },
     "questions": []
@@ -5915,6 +6239,12 @@
           "locuteur": "eleve",
           "texte": "Voilà. Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme entre dans un café et va au comptoir ; le serveur lui dit bonjour.",
+        "Le serveur montre les croissants et les tartines dans la vitrine, et le client demande le prix.",
+        "Le client est assis à une table et le serveur apporte un chocolat chaud, un jus d’orange et une tartine de confiture.",
+        "Le client paie avec sa carte au comptoir."
       ]
     },
     "questions": []
@@ -6004,6 +6334,12 @@
             "Je peux payer par carte ?"
           ]
         }
+      ],
+      "descriptions_images": [
+        "Une femme arrive seule au restaurant ; elle montre un doigt et le serveur lui montre une table.",
+        "Elle est assise, elle regarde la carte et elle choisit un plat ; le serveur écrit la commande.",
+        "Elle mange du poulet avec des frites et le serveur apporte un morceau de gâteau au chocolat.",
+        "Elle donne de l’argent au serveur pour payer l’addition."
       ]
     },
     "questions": []
@@ -6030,7 +6366,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, une femme arrive au guichet de la poste et parle à l’employé. Ensuite, elle prend une carte postale et demande le prix. Puis l’employé pose trois cartes postales, des timbres et une enveloppe sur le comptoir. À la fin, la femme paie et elle garde les cartes et l’enveloppe dans sa main.",
+      "description_modele": "D’abord, une femme arrive au guichet de la poste et parle à l’employé. Ensuite, elle prend une carte postale et demande le prix. Puis, l’employé pose trois cartes postales, des timbres et une enveloppe sur le comptoir. À la fin, la femme paie par carte. Elle tient ses cartes postales et son enveloppe.",
       "je_suis": "l’employé de la poste",
       "vous_etes": "un client ou une cliente",
       "lieu": "à la poste",
@@ -6077,19 +6413,25 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Voilà 20 francs.",
+          "texte": "Je paie par carte, s’il vous plaît.",
           "variantes": [
             "Je peux payer par carte ?"
           ]
         },
         {
           "locuteur": "examinateur",
-          "texte": "Merci. Voici votre monnaie : 6 francs 60."
+          "texte": "Merci. Votre paiement est accepté. Bonne journée !"
         },
         {
           "locuteur": "eleve",
           "texte": "Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une femme arrive au guichet de la poste et parle à l’employé.",
+        "Elle prend une carte postale et demande le prix.",
+        "L’employé pose trois cartes postales, des timbres et une enveloppe sur le comptoir.",
+        "La femme paie par carte. Elle tient ses cartes postales et son enveloppe."
       ]
     },
     "questions": []
@@ -6116,7 +6458,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, un homme arrive au guichet du métro ; sa femme et ses deux enfants attendent derrière lui. Ensuite, l’employée montre trois titres de transport sur le comptoir et l’homme réfléchit. Puis l’homme lève la main pour dire combien de personnes il y a, et l’employée tape sur son clavier. À la fin, l’homme paie avec sa carte bancaire.",
+      "description_modele": "D’abord, un homme arrive au guichet du métro ; sa femme et ses deux enfants attendent derrière lui. Ensuite, l’employée montre trois titres de transport sur le comptoir et l’homme réfléchit. Puis, le père demande des cartes pour toute sa famille et l’employée tape sur son clavier. À la fin, l’homme paie avec sa carte bancaire.",
       "je_suis": "l’employée du guichet",
       "vous_etes": "un voyageur ou une voyageuse",
       "lieu": "au guichet des transports publics de Lausanne",
@@ -6168,6 +6510,12 @@
             "Je peux payer par carte ?"
           ]
         }
+      ],
+      "descriptions_images": [
+        "Un homme arrive au guichet du métro ; sa femme et ses deux enfants attendent derrière lui.",
+        "L’employée montre trois titres de transport sur le comptoir et l’homme réfléchit.",
+        "Le père demande des cartes pour toute sa famille et l’employée tape sur son clavier.",
+        "L’homme paie avec sa carte bancaire."
       ]
     },
     "questions": []
@@ -6194,7 +6542,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, une femme entre chez un loueur de vélos près du lac. Il lui montre différents vélos. Ensuite, elle essaie un vélo. Le loueur roule à côté d’elle. À la fin, elle paie au comptoir.",
+      "description_modele": "D’abord, une femme en veste jaune entre dans un magasin de vélos, au bord du lac, et elle dit bonjour au loueur. Ensuite, le loueur lui montre les vélos : un vélo de ville, un VTT et un tandem. Puis, la dame et le loueur font un tour à vélo au bord du lac. À la fin, la femme paie avec sa carte et elle donne sa carte d’identité.",
       "je_suis": "le loueur de vélos",
       "vous_etes": "une cliente qui veut faire le tour du lac",
       "lieu": "dans un magasin de location de vélos, à Neuchâtel",
@@ -6240,6 +6588,12 @@
           "locuteur": "eleve",
           "texte": "Merci, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Une femme en veste jaune entre dans un magasin de vélos, au bord du lac, et elle dit bonjour au loueur.",
+        "Le loueur lui montre les vélos : un vélo de ville, un VTT et un tandem.",
+        "La dame et le loueur font un tour à vélo au bord du lac.",
+        "La femme paie avec sa carte et elle donne sa carte d’identité."
       ]
     },
     "questions": []
@@ -6266,7 +6620,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, un homme en pull bleu arrive à l’accueil de la médiathèque et il dit bonjour à l’employé. Ensuite, il remplit une fiche d’inscription et il montre sa carte d’identité. Puis, il choisit des livres et un DVD dans les rayons. À la fin, il est au comptoir avec ses livres et il paie sa carte de membre.",
+      "description_modele": "D’abord, un homme en pull bleu arrive à l’accueil de la médiathèque et il dit bonjour à l’employé. Ensuite, il remplit une fiche d’inscription et il montre sa carte d’identité. Puis, il choisit un livre et un DVD dans les rayons. À la fin, il est au comptoir avec ses livres et il paie sa carte de membre.",
       "je_suis": "l’employé de la médiathèque",
       "vous_etes": "un habitant ou une habitante du quartier",
       "lieu": "à l’accueil de la médiathèque du quartier, à Genève",
@@ -6318,6 +6672,12 @@
           "locuteur": "eleve",
           "texte": "Voilà. Merci beaucoup, au revoir !"
         }
+      ],
+      "descriptions_images": [
+        "Un homme en pull bleu arrive à l’accueil de la médiathèque et il dit bonjour à l’employé.",
+        "Il remplit une fiche d’inscription et il montre sa carte d’identité.",
+        "Il choisit un livre et un DVD dans les rayons.",
+        "Il est au comptoir avec ses livres et il paie sa carte de membre."
       ]
     },
     "questions": []
@@ -6385,6 +6745,12 @@
           "locuteur": "eleve",
           "texte": "Merci beaucoup !"
         }
+      ],
+      "descriptions_images": [
+        "Une femme entre dans la commune et regarde le guichet.",
+        "Elle parle à l’employé et tient un formulaire.",
+        "Elle remplit le document avec un stylo pendant que l’employé montre où écrire.",
+        "Elle rend le formulaire rempli."
       ]
     },
     "questions": []
@@ -6449,6 +6815,12 @@
           "locuteur": "eleve",
           "texte": "Il monte dans le bus avec son billet."
         }
+      ],
+      "descriptions_images": [
+        "Un homme arrive à l’arrêt de bus et regarde l’automate.",
+        "Il paie avec sa carte.",
+        "Il prend son ticket.",
+        "Il monte dans le bus avec son billet."
       ]
     },
     "questions": []
@@ -6475,7 +6847,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, la femme arrive devant le distributeur. Ensuite, elle insère sa carte. Puis, elle prend ce que le distributeur lui donne. À la fin, elle range les billets dans son portefeuille.",
+      "description_modele": "D’abord, une femme arrive devant le distributeur. Ensuite, elle met sa carte. Puis, elle tape son code sur le clavier. À la fin, elle range les billets dans son portefeuille.",
       "je_suis": "l’examinateur qui pose des questions sur les images",
       "vous_etes": "la personne qui explique les étapes du retrait",
       "lieu": "devant le distributeur",
@@ -6513,6 +6885,12 @@
           "locuteur": "eleve",
           "texte": "Elle range les billets dans son portefeuille."
         }
+      ],
+      "descriptions_images": [
+        "Une femme arrive devant le distributeur.",
+        "Elle met sa carte.",
+        "Elle tape son code sur le clavier.",
+        "Elle range les billets dans son portefeuille."
       ]
     },
     "questions": []
@@ -6577,6 +6955,12 @@
           "locuteur": "eleve",
           "texte": "Merci !"
         }
+      ],
+      "descriptions_images": [
+        "Une cliente entre dans le magasin.",
+        "Elle prend un vêtement avec l’aide de la vendeuse.",
+        "Elle entre dans la cabine d’essayage.",
+        "Elle sort et montre le vêtement à la vendeuse."
       ]
     },
     "questions": []

@@ -45,7 +45,13 @@ for (const image of manifest.images) {
     hashes.add(preparedHash)
     assert.ok(image.prepared_width >= 1200 && image.prepared_width > image.prepared_height)
   }
-  if (image.level === 'a2') assert.equal(image.mode, 'new-scene', image.path)
+  if (image.level === 'a2') {
+    assert.equal(image.mode, 'new-scene', image.path)
+    if (process.argv.includes('--cfr-dialogues')) {
+      assert.equal(image.foreground_interlocutors, 2, image.path)
+      assert.ok(image.foreground_review, image.path)
+    }
+  }
 }
 assert.deepEqual(counts, manifest.counts)
 if (process.argv.includes('--complete')) assert.equal(counts.generated, 407, 'regeneration is still incomplete')
@@ -75,6 +81,9 @@ for (const [level, folder, count] of [['a0-a1', 'a1', 76], ['a1-a2', 'a2', 99]])
       if (folder === 'a1') {
         assert.equal(image.casting, series[0].casting, 'same cast across the sequence')
         assert.equal(image.story, series[0].story)
+        if (process.argv.includes('--csc-43')) {
+          assert.equal(image.width * 3, image.height * 4, image.path)
+        }
       }
     })
     exercises++

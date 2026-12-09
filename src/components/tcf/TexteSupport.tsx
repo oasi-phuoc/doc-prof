@@ -568,6 +568,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
       )
     case 'image_interaction': {
       const s = ex.support
+      const cscSequence = s.images.every(src => /^\/lib\/images\/tcf\/po\/a1\/(?!classe-presentation-)/.test(tcfImageSrc(src)))
       return (
         <div className="tcf-po">
           <ul className="tcf-po-questions">
@@ -576,7 +577,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
             ))}
           </ul>
           {s.images.length > 1 ? (
-            <ol className="tcf-timeline">
+            <ol className={`tcf-timeline${cscSequence ? ' is-csc' : ''}`}>
               {s.images.map((src, i) => (
                 <li key={i} className="tcf-timeline-step">
                   <span className="tcf-timeline-num">{i + 1}</span>

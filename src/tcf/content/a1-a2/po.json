@@ -454,62 +454,47 @@
         "/lib/images/tcf/po/a2/accident.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où est la jeune fille ?",
-        "Qu’est-ce qui s’est passé ?",
-        "À qui est-ce qu’elle téléphone, à votre avis ?"
+        "Où sont les deux personnes ?",
+        "Où l’adolescente a-t-elle mal, d’après l’image ?",
+        "Qu’est-ce qui a pu se passer ?"
       ],
-      "description_modele": "Je vois une adolescente assise par terre, sur un trottoir, près d’un parc. Derrière elle, il y a un arbre, une barrière blanche et des fleurs. Son vélo est couché sur le sol à côté d’elle. Elle tient son genou blessé et elle téléphone. Peut-être que c’est sa maman et que la jeune fille est tombée de vélo.",
+      "description_modele": "Une adolescente est assise près de son vélo, au bord d’un chemin. Elle tient son genou. Sa mère se penche vers elle et lui parle.",
       "je_suis": "votre maman",
       "vous_etes": "une adolescente ou un adolescent",
-      "lieu": "au téléphone",
+      "lieu": "près du parc, après une chute à vélo",
       "vous_voulez": "raconter votre chute à vélo et demander de l’aide",
       "repliques": [
         {
           "locuteur": "examinateur",
-          "texte": "Allô ? Qu’est-ce qui se passe ? Tu as une drôle de voix."
+          "texte": "Tu es tombée ? Qu’est-ce qui s’est passé ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Maman, je suis tombée de vélo. J’ai très mal au genou.",
-          "variantes": [
-            "Allô maman, j’ai eu un petit accident de vélo. Mon genou me fait mal."
-          ]
+          "texte": "Maman, j’ai glissé avec mon vélo. J’ai mal au genou."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Oh là là ! Où est-ce que tu es maintenant ?"
+          "texte": "Tu peux le plier un peu ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Je suis par terre sur le trottoir, près du parc, à côté de la boulangerie."
+          "texte": "Oui, mais j’ai du mal à me relever."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Est-ce que tu saignes ? Tu peux marcher ?"
+          "texte": "Je vais t’aider. Tu peux te tenir à mon bras ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Mon genou saigne un peu. Je peux me lever, mais je ne peux pas rouler à vélo.",
-          "variantes": [
-            "Il y a un peu de sang. Je peux marcher, mais doucement."
-          ]
+          "texte": "Oui, merci. Tu peux aussi m’aider à relever le vélo ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "D’accord. Ne bouge pas, je vais venir te chercher en voiture."
+          "texte": "Bien sûr. On va rentrer à pied, tranquillement."
         },
         {
           "locuteur": "eleve",
-          "texte": "Merci maman. Tu pourrais prendre un pansement, s’il te plaît ?"
-        },
-        {
-          "locuteur": "examinateur",
-          "texte": "Bien sûr. J’arrive dans dix minutes."
-        },
-        {
-          "locuteur": "eleve",
-          "texte": "D’accord, je t’attends ici avec mon vélo. À tout de suite !"
+          "texte": "D’accord. Merci de m’aider, maman."
         }
       ]
     },
@@ -675,11 +660,11 @@
         "/lib/images/tcf/po/a2/boulangerie.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Qui est dans la boulangerie ?",
-        "Qu’est-ce que la famille regarde ?"
+        "Où se passe la scène ?",
+        "Que montre la boulangère au client ?",
+        "Que peut-on acheter d’autre dans ce magasin ?"
       ],
-      "description_modele": "Je vois une boulangerie avec beaucoup de pains différents. Il y a des baguettes dans un panier et des pains dans la vitrine. Une boulangère avec un tablier est derrière le comptoir. Elle présente un grand gâteau à la crème et aux fraises. Un homme et deux enfants regardent le gâteau, ils ont l’air contents. Peut-être que c’est un gâteau pour un anniversaire.",
+      "description_modele": "Une boulangère montre un gâteau aux fraises à un client. Du pain est présenté près du comptoir.",
       "je_suis": "la boulangère",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans une boulangerie",
@@ -969,11 +954,11 @@
         "/lib/images/tcf/po/a2/cinema.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où sont les jeunes ?",
-        "Qu’est-ce que la jeune fille donne à l’employée ?"
+        "Où se passe la scène ?",
+        "Que tend la cliente à l’employée ?",
+        "Qu’est-ce qu’on voit près de la caisse ?"
       ],
-      "description_modele": "Je vois l’entrée d’un cinéma. Il y a des affiches de films sur les murs et du pop-corn sur le comptoir. Un jeune homme et une jeune fille sont devant la caisse. La jeune fille donne une carte à l’employée. L’employée sourit et prend la carte. Peut-être que les jeunes achètent deux billets pour voir un film ensemble.",
+      "description_modele": "Une cliente tend une carte à l’employée du cinéma. Deux billets et du pop-corn sont près de la caisse.",
       "je_suis": "l’employée de la caisse",
       "vous_etes": "un spectateur ou une spectatrice",
       "lieu": "à la caisse d’un cinéma",
@@ -1263,62 +1248,47 @@
         "/lib/images/tcf/po/a2/fuite.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où est la femme ?",
-        "Quel est le problème ?",
-        "À qui est-ce qu’elle téléphone, à votre avis ?"
+        "Où sont les deux personnes ?",
+        "Que montre le plombier ?",
+        "À quoi sert le seau ?"
       ],
-      "description_modele": "Je vois une cuisine avec un évier, des assiettes et des plantes. Sous l’évier, le placard est ouvert et un tuyau fuit. L’eau coule dans un seau et sur le sol. Une jeune femme regarde la fuite, elle a l’air inquiète, et elle téléphone. Peut-être que c’est un plombier et qu’elle lui demande de venir vite.",
+      "description_modele": "Une locataire et un plombier regardent sous l’évier de la cuisine. Le plombier montre le tuyau. Un seau est posé sous la fuite.",
       "je_suis": "le plombier",
       "vous_etes": "un ou une locataire",
-      "lieu": "au téléphone",
+      "lieu": "dans votre cuisine, devant l’évier",
       "vous_voulez": "faire réparer une fuite d’eau sous l’évier de votre cuisine",
       "repliques": [
         {
           "locuteur": "examinateur",
-          "texte": "Allô, entreprise de plomberie, bonjour !"
+          "texte": "Bonjour, je suis le plombier. Pouvez-vous me montrer la fuite ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Bonjour monsieur. J’ai une fuite d’eau sous l’évier de ma cuisine !",
-          "variantes": [
-            "Bonjour, il y a de l’eau qui coule sous mon évier, c’est urgent !"
-          ]
+          "texte": "Oui, c’est sous l’évier. J’ai mis un seau pour récupérer l’eau."
         },
         {
           "locuteur": "examinateur",
-          "texte": "D’accord. Il y a beaucoup d’eau ?"
+          "texte": "Depuis quand est-ce que le tuyau fuit ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Oui, le tuyau fuit. J’ai mis un seau, mais il y a de l’eau partout par terre."
+          "texte": "Depuis ce matin. Est-ce que vous pouvez le réparer aujourd’hui ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Vous avez fermé le robinet d’arrivée d’eau ?"
+          "texte": "Oui, je vais d’abord fermer l’arrivée d’eau, puis je vais vérifier le tuyau."
         },
         {
           "locuteur": "eleve",
-          "texte": "Non, je ne sais pas où il est. Vous pourriez m’expliquer ?",
-          "variantes": [
-            "Non, pas encore. Il se trouve où, en général ?"
-          ]
+          "texte": "D’accord. Combien de temps faut-il ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "En général, il est sous l’évier, à côté du tuyau. Tournez-le vers la droite."
+          "texte": "Je pense qu’il me faut une demi-heure."
         },
         {
           "locuteur": "eleve",
-          "texte": "Voilà, c’est fait, l’eau ne coule plus. Vous pouvez venir quand ?"
-        },
-        {
-          "locuteur": "examinateur",
-          "texte": "Je vais passer cet après-midi, vers 15 heures. Quelle est votre adresse ?"
-        },
-        {
-          "locuteur": "eleve",
-          "texte": "J’habite rue du Lac 12, au deuxième étage. Merci beaucoup, à tout à l’heure !"
+          "texte": "Très bien, merci."
         }
       ]
     },
@@ -1484,12 +1454,11 @@
         "/lib/images/tcf/po/a2/hotel.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où est la famille ?",
-        "Combien de personnes il y a dans la famille ?",
-        "Qu’est-ce que la réceptionniste montre ?"
+        "Où sont les deux personnes ?",
+        "Quel document montre le client ?",
+        "Que voit-on dans le hall ?"
       ],
-      "description_modele": "Je vois la réception d’un hôtel. Il y a une famille avec un père, une mère et deux enfants. Ils ont des valises et un sac à dos, et la petite fille tient un ours en peluche. La réceptionniste, en veste bleu foncé, est derrière le comptoir : elle sourit et elle montre un plan de la ville. Sur le comptoir, il y a une sonnette et, au mur, un tableau avec un lac. Peut-être que la famille arrive en vacances et qu’elle a réservé une chambre.",
+      "description_modele": "Un client montre son passeport à la réception de l’hôtel. La réceptionniste lui parle de l’autre côté du comptoir. Sa famille attend dans le hall.",
       "je_suis": "la réceptionniste de l’hôtel",
       "vous_etes": "un client ou une cliente",
       "lieu": "à la réception d’un hôtel",
@@ -1854,12 +1823,11 @@
         "/lib/images/tcf/po/a2/pediatre.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
         "Où sont les personnes ?",
-        "Qui sont les personnes, à votre avis ?",
-        "Qu’est-ce que la médecin montre à la petite fille ?"
+        "Qui parle avec la pédiatre ?",
+        "Où est la petite fille ?"
       ],
-      "description_modele": "Je vois un cabinet de médecin pour enfants. Il y a des dessins d’animaux au mur et des ours en peluche. Un homme en pull gris est assis avec une petite fille sur ses genoux. C’est peut-être son père. Une médecin en blouse blanche sourit et montre à l’enfant le dessin d’un ours. La petite fille regarde la médecin, elle n’a pas l’air d’avoir peur.",
+      "description_modele": "Un père parle avec la pédiatre dans un cabinet médical. Sa fille est assise derrière lui, sur le lit d’examen.",
       "je_suis": "la pédiatre",
       "vous_etes": "le père ou la mère d’une petite fille",
       "lieu": "dans le cabinet de la pédiatre",
@@ -1928,12 +1896,11 @@
         "/lib/images/tcf/po/a2/pharmacie.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où sont les personnes ?",
-        "Qu’est-ce qu’il y a sur le comptoir ?",
-        "Qu’est-ce que la jeune femme demande, à votre avis ?"
+        "Où les deux personnes se parlent-elles ?",
+        "Que tient la mère dans ses mains ?",
+        "Où est le bébé ?"
       ],
-      "description_modele": "Je vois une pharmacie. Derrière le comptoir, il y a des étagères avec beaucoup de boîtes et de flacons blancs. Une pharmacienne aux cheveux blancs, avec des lunettes et une blouse blanche, parle avec une jeune femme. La jeune femme porte un bébé dans ses bras et elle a un sac à l’épaule. Sur le comptoir, il y a une boîte de médicaments et une feuille. Peut-être que le bébé est malade et que la mère demande un conseil.",
+      "description_modele": "Une mère tient une boîte de médicaments et demande conseil à la pharmacienne. Le bébé est dans une poussette en arrière-plan.",
       "je_suis": "la pharmacienne",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans une pharmacie",
@@ -2068,28 +2035,27 @@
     "niveau": "A1-A2",
     "competence": "PO",
     "type_exercice": "image_interaction",
-    "theme": "Prendre rendez-vous par téléphone",
+    "theme": "Prendre rendez-vous au cabinet",
     "scenario": "sante",
-    "scene": "Prendre rendez-vous par téléphone",
+    "scene": "Prendre rendez-vous au cabinet",
     "support": {
       "images": [
         "/lib/images/tcf/po/a2/rendez-vous.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où est la dame âgée ?",
-        "Avec qui parle-t-elle au téléphone, à votre avis ?",
-        "Quels objets peut-elle utiliser pour noter son rendez-vous ?"
+        "Où sont les deux femmes ?",
+        "Que montre l’assistante médicale ?",
+        "Pourquoi la dame est-elle venue, à votre avis ?"
       ],
-      "description_modele": "Je vois une dame âgée dans son salon. Elle est assise à une table ronde et elle téléphone avec un téléphone fixe. Sur la table, il y a un carnet, un stylo, des lunettes et un vase avec des fleurs. Peut-être que c’est l’assistante d’un médecin et que la dame prend un rendez-vous.",
+      "description_modele": "Une dame se tient devant le comptoir du cabinet médical. L’assistante lui montre un calendrier pour choisir un rendez-vous.",
       "je_suis": "l’assistante médicale",
       "vous_etes": "un patient ou une patiente",
-      "lieu": "au téléphone",
+      "lieu": "à l’accueil du cabinet médical",
       "vous_voulez": "prendre rendez-vous chez le médecin pour la semaine prochaine",
       "repliques": [
         {
           "locuteur": "examinateur",
-          "texte": "Cabinet du docteur Favre, bonjour !"
+          "texte": "Bonjour madame. Je peux vous aider ?"
         },
         {
           "locuteur": "eleve",
@@ -2150,12 +2116,11 @@
         "/lib/images/tcf/po/a2/restaurant.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où sont les personnes ?",
-        "Qu’est-ce que le serveur fait ?",
-        "Qu’est-ce qu’il y a sur la table ?"
+        "Qui parle avec le client ?",
+        "Que contient l’assiette ?",
+        "Qu’est-ce qui vous indique que la scène se passe au restaurant ?"
       ],
-      "description_modele": "Je vois un restaurant élégant, avec des nappes blanches, des tableaux et des lampes. Une jeune femme et un jeune homme sont assis à une table. Sur la table, il y a des verres, des couverts, une bougie et un petit vase avec des fleurs. Un serveur avec un gilet et un nœud papillon pose une assiette de viande avec de la salade devant l’homme. Les deux clients sourient. Peut-être qu’ils fêtent quelque chose ensemble.",
+      "description_modele": "Un serveur pose une assiette de steak et de salade devant un client. Ils se parlent au restaurant.",
       "je_suis": "le serveur",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans un restaurant",
@@ -2186,10 +2151,7 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "C’était délicieux, merci. Nous allons partager une mousse au chocolat.",
-          "variantes": [
-            "C’était très bon. Une mousse au chocolat pour deux, s’il vous plaît."
-          ]
+          "texte": "C’était délicieux, merci. Je prendrai une mousse au chocolat, s’il vous plaît."
         },
         {
           "locuteur": "examinateur",
@@ -2212,35 +2174,31 @@
     "niveau": "A1-A2",
     "competence": "PO",
     "type_exercice": "image_interaction",
-    "theme": "Appeler le médecin",
+    "theme": "Une consultation chez le médecin",
     "scenario": "sante",
-    "scene": "Appeler le médecin",
+    "scene": "Une consultation chez le médecin",
     "support": {
       "images": [
         "/lib/images/tcf/po/a2/telephone.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où est le jeune homme ?",
-        "Avec qui parle-t-il au téléphone ?",
-        "À votre avis, pourquoi est-ce qu’il appelle ?"
+        "Où sont les deux hommes ?",
+        "Que tient le patient ?",
+        "Qu’est-ce que le patient pourrait expliquer au médecin ?"
       ],
-      "description_modele": "Je vois un jeune homme assis sur un canapé, dans un salon. Il téléphone avec un téléphone fixe et il tient un mouchoir dans la main. Il a le nez rouge, il a l’air malade. Sur la table basse, il y a un carnet, un téléphone portable et une tasse. Peut-être que le jeune homme explique ses symptômes.",
+      "description_modele": "Un homme tient un mouchoir. Il explique son problème au médecin, qui l’écoute dans son cabinet.",
       "je_suis": "le médecin",
       "vous_etes": "un patient ou une patiente",
-      "lieu": "au téléphone",
-      "vous_voulez": "expliquer vos symptômes et savoir si vous devez venir au cabinet",
+      "lieu": "dans le cabinet du médecin",
+      "vous_voulez": "expliquer vos symptômes et demander conseil",
       "repliques": [
         {
           "locuteur": "examinateur",
-          "texte": "Allô, docteur Rochat, je vous écoute."
+          "texte": "Bonjour. Qu’est-ce qui vous amène ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Bonjour docteur. Je ne me sens pas bien depuis hier. J’ai mal à la gorge et je tousse.",
-          "variantes": [
-            "Bonjour. Depuis hier, j’ai mal à la gorge et je tousse beaucoup."
-          ]
+          "texte": "Bonjour docteur. J’ai mal à la gorge et je tousse depuis hier."
         },
         {
           "locuteur": "examinateur",
@@ -2248,34 +2206,31 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Oui, ce matin j’avais trente-huit degrés. J’ai aussi mal à la tête."
+          "texte": "Oui, j’ai pris ma température ce matin. J’ai aussi mal à la tête."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Vous avez du mal à respirer ?"
+          "texte": "Est-ce que vous respirez bien ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Non, je respire bien. Est-ce que je dois venir au cabinet ?",
-          "variantes": [
-            "Non. Il faut que je vienne vous voir ?"
-          ]
+          "texte": "Oui. Qu’est-ce que je dois faire maintenant ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Pour l’instant, restez au lit et buvez beaucoup. Si la fièvre monte, venez demain matin."
+          "texte": "Je vais vous examiner, puis nous en parlerons."
         },
         {
           "locuteur": "eleve",
-          "texte": "D’accord. Est-ce que vous pourriez me faire un certificat pour mon travail ?"
+          "texte": "D’accord. Est-ce que vous pourrez aussi me faire un certificat pour mon travail ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Oui, je vous l’envoie par e-mail aujourd’hui."
+          "texte": "Oui, nous verrons cela après l’examen."
         },
         {
           "locuteur": "eleve",
-          "texte": "Merci beaucoup, docteur. Je vais rappeler demain si ça ne va pas mieux."
+          "texte": "Merci, docteur."
         }
       ]
     },
@@ -3331,11 +3286,11 @@
         "/lib/images/tcf/po/a2/a2j-012.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où sont les personnes ?",
-        "Qu’est-ce qu’elles font ?"
+        "Où sont les deux personnes ?",
+        "Que montre l’employé ?",
+        "Qui attend à l’arrière-plan ?"
       ],
-      "description_modele": "Nous sommes dans une station de métro. Un employé est derrière la vitre du guichet. Il montre trois cartes de couleurs différentes : bleue, verte et rouge. Un adolescent tient sa carte d’identité. Derrière lui, il y a ses parents avec une valise. Peut-être qu’ils sont en vacances et qu’ils achètent des cartes pour les transports.",
+      "description_modele": "Un jeune touriste parle avec un employé du métro. L’employé lui montre trois cartes de transport. Les parents du jeune homme attendent plus loin.",
       "je_suis": "l’employé du métro",
       "vous_etes": "un jeune touriste ou une jeune touriste",
       "lieu": "au guichet du métro, à Bruxelles",
@@ -3705,11 +3660,11 @@
         "/lib/images/tcf/po/a2/a2j-017.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où sont les personnes ?",
-        "Qu’est-ce qu’elles font ?"
+        "Où sont les deux personnes ?",
+        "Que montre l’employée ?",
+        "Qu’est-ce que la touriste peut lui demander ?"
       ],
-      "description_modele": "Nous sommes dans un office du tourisme. Une employée souriante montre un plan de la ville. Une adolescente avec un sac à dos regarde le plan. Sur le comptoir, il y a des cartes postales avec des paysages. Derrière, près de la porte, il y a ses parents. Peut-être que la famille cherche des idées de visites.",
+      "description_modele": "Une jeune touriste et une employée regardent un plan à l’office du tourisme. Des cartes postales sont près du comptoir. Sa famille attend plus loin.",
       "je_suis": "l’employée de l’Office du tourisme",
       "vous_etes": "un jeune touriste ou une jeune touriste",
       "lieu": "à l’Office du tourisme de Bruxelles",
@@ -3779,11 +3734,11 @@
         "/lib/images/tcf/po/a2/a2j-018.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où sont les personnes ?",
-        "Qu’est-ce qu’elles font ?"
+        "Où se passe la scène ?",
+        "Que lit la cliente ?",
+        "Qu’est-ce que le serveur tient dans sa main ?"
       ],
-      "description_modele": "Nous sommes dans un petit restaurant, le soir. Un serveur avec un tablier noir tient un carnet et un stylo. Une jeune femme avec un foulard lit la carte et pose une question. Sur la table, il y a une carafe d’eau et des verres. Derrière elle, il y a deux personnes de sa famille. Peut-être qu’elle demande ce qu’il y a dans un plat.",
+      "description_modele": "Une cliente lit la carte et parle à un serveur. Le serveur tient un carnet pour noter la commande. Des personnes mangent en arrière-plan.",
       "je_suis": "le serveur",
       "vous_etes": "un client ou une cliente",
       "lieu": "au restaurant",
@@ -5900,12 +5855,11 @@
         "/lib/images/tcf/po/a2/a2r-021.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où est la femme ?",
-        "Qu’est-ce qu’elle fait ?",
-        "À votre avis, à qui est-ce qu’elle parle ?"
+        "Où se trouvent les deux personnes ?",
+        "Que montre Marc à sa collègue ?",
+        "Que fait sa collègue ?"
       ],
-      "description_modele": "La scène se passe dans un bureau. Une femme est debout à côté d’un bureau vide. Elle téléphone avec son portable et elle prend des notes dans un carnet. Sur le bureau, il y a un ordinateur, une tasse et une pile de dossiers. Derrière la porte vitrée, on voit une salle de réunion avec une table et des chaises. Peut-être qu’un collègue est malade et qu’il lui explique son travail.",
+      "description_modele": "Deux collègues discutent au bureau. Marc montre les dossiers à préparer et sa collègue prend des notes.",
       "je_suis": "votre collègue Marc",
       "vous_etes": "son collègue ou sa collègue",
       "lieu": "au bureau",
@@ -5913,14 +5867,11 @@
       "repliques": [
         {
           "locuteur": "examinateur",
-          "texte": "Allô ? Salut, c’est Marc. Je suis malade et je ne peux pas venir au bureau aujourd’hui. Tu peux m’aider ?"
+          "texte": "Salut. Je dois quitter le bureau plus tôt aujourd’hui. Est-ce que tu peux reprendre une partie de mon travail ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Salut Marc ! J’espère que ce n’est pas grave. Bien sûr, qu’est-ce que je dois faire ?",
-          "variantes": [
-            "Pas de problème, je t’aide. Qu’est-ce qu’il faut faire en priorité ?"
-          ]
+          "texte": "Bien sûr, Marc. Qu’est-ce que je dois faire ?"
         },
         {
           "locuteur": "examinateur",
@@ -5940,18 +5891,15 @@
         },
         {
           "locuteur": "examinateur",
-          "texte": "Ils sont sur mon ordinateur, dans le dossier « Réunion »."
+          "texte": "Je les ai mis dans le dossier partagé « Réunion » sur le serveur du bureau."
         },
         {
           "locuteur": "eleve",
-          "texte": "Je n’ai pas ton mot de passe. Comment je fais ?",
-          "variantes": [
-            "Et pour ouvrir ton ordinateur, j’ai besoin de ton mot de passe ?"
-          ]
+          "texte": "D’accord. Il faudra aussi préparer des copies ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Demande à Julie, la secrétaire, elle va t’aider."
+          "texte": "Oui, demande à Julie si tu as besoin de l’imprimante de la salle de réunion."
         },
         {
           "locuteur": "eleve",
@@ -5963,7 +5911,7 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Très bien, je m’en occupe. Repose-toi bien !"
+          "texte": "Très bien, je m’en occupe. À demain !"
         }
       ]
     },
@@ -6283,47 +6231,39 @@
         "/lib/images/tcf/po/a2/courses-supermarche.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où sont les personnes ?",
-        "Qu’est-ce qu’elles font ?",
-        "Qu’est-ce qu’il y a dans le caddie ?"
+        "Où se trouvent les deux personnes ?",
+        "Qui pousse un caddie ?",
+        "Quel rayon l’autre personne montre-t-elle ?"
       ],
-      "description_modele": "Je vois l’allée d’un supermarché. Une personne pousse un caddie rempli de courses. Une autre personne choisit un produit sur une étagère. Elles font leurs courses alimentaires.",
+      "description_modele": "Une cliente avec un caddie demande son chemin à un autre client. Il lui montre le rayon des produits frais.",
       "je_suis": "un client ou une cliente dans le magasin",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans un supermarché",
       "vous_voulez": "demander où se trouve un produit",
       "repliques": [
         {
+          "locuteur": "examinateur",
+          "texte": "Bonjour. Vous cherchez quelque chose ?"
+        },
+        {
           "locuteur": "eleve",
-          "texte": "Pardon, vous savez où sont les yaourts ?",
-          "variantes": [
-            "Excusez-moi, où est le rayon des fruits ?"
-          ]
+          "texte": "Oui, pardon. Où sont les yaourts ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Oui, au fond, à gauche, près des fromages."
+          "texte": "Juste ici, regardez les pots sur l’étagère."
         },
         {
           "locuteur": "eleve",
-          "texte": "Merci. Et le pain, c’est où ?"
+          "texte": "Merci. Et où puis-je trouver le pain ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "À l’entrée, juste à droite."
+          "texte": "Près de l’entrée, à droite."
         },
         {
           "locuteur": "eleve",
-          "texte": "Parfait, merci beaucoup !"
-        },
-        {
-          "locuteur": "examinateur",
-          "texte": "De rien. Bonne journée !"
-        },
-        {
-          "locuteur": "eleve",
-          "texte": "Bonne journée !"
+          "texte": "Parfait, merci beaucoup. Bonne journée !"
         }
       ]
     },
@@ -6342,48 +6282,47 @@
         "/lib/images/tcf/po/a2/billet-bus-automate.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où est la personne ?",
-        "Qu’est-ce qu’elle fait ?",
-        "Avec quoi paie-t-elle ?"
+        "Où sont les deux personnes ?",
+        "Que tient la voyageuse ?",
+        "Quel appareil l’agent lui montre-t-il ?"
       ],
-      "description_modele": "Je vois un arrêt de bus. Une personne utilise un automate à billets et tient une carte bancaire. Un bus arrive en arrière-plan. Elle achète probablement un ticket de bus.",
-      "je_suis": "l’examinateur qui pose des questions sur la scène",
-      "vous_etes": "la personne qui explique comment acheter le billet",
+      "description_modele": "Près de l’arrêt de bus, une voyageuse tient une carte bancaire. Un agent lui montre comment utiliser l’automate à billets.",
+      "je_suis": "un agent des transports",
+      "vous_etes": "un voyageur ou une voyageuse",
       "lieu": "à l’arrêt de bus, devant l’automate",
-      "vous_voulez": "expliquer comment la voyageuse achète son billet à l’automate",
+      "vous_voulez": "demander comment acheter un billet de bus à l’automate",
       "repliques": [
         {
           "locuteur": "examinateur",
-          "texte": "Où se trouve la voyageuse ?"
+          "texte": "Bonjour, je peux vous aider ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Elle attend à l’arrêt de bus, devant l’automate."
+          "texte": "Oui, je voudrais acheter un billet. Comment ça fonctionne ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Qu’est-ce qu’elle tient et à quoi cela sert ?"
+          "texte": "Choisissez votre trajet sur l’écran."
         },
         {
           "locuteur": "eleve",
-          "texte": "Elle tient sa carte bancaire. Elle va l’utiliser pour payer son billet."
+          "texte": "D’accord. Est-ce que je peux payer par carte ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Que doit-elle faire avant de payer ?"
+          "texte": "Oui. Présentez votre carte ici."
         },
         {
           "locuteur": "eleve",
-          "texte": "Elle doit choisir le billet qui correspond à son trajet sur l’écran."
+          "texte": "Merci. Où est-ce que le billet sort ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Que peut-elle faire quand le paiement est terminé ?"
+          "texte": "Vous le récupérez en bas de l’automate, avant de monter dans le bus."
         },
         {
           "locuteur": "eleve",
-          "texte": "Elle peut prendre le billet et monter dans le bus."
+          "texte": "Merci pour votre aide."
         }
       ]
     },
@@ -6402,12 +6341,11 @@
         "/lib/images/tcf/po/a2/distributeur-billets.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où est la scène ?",
-        "Qu’est-ce que la personne fait ?",
-        "Qu’est-ce qu’elle tient dans la main ?"
+        "Où sont les deux personnes ?",
+        "Que tient la cliente ?",
+        "Quel appareil montre l’agent de sécurité ?"
       ],
-      "description_modele": "Une femme présente sa carte à un distributeur de billets. Un homme attend derrière elle. Un agent de sécurité en uniforme se tient près de l’entrée vitrée de la banque.",
+      "description_modele": "Une cliente tient sa carte devant un distributeur de billets. Elle demande de l’aide à un agent de sécurité qui lui montre l’appareil.",
       "je_suis": "un agent de sécurité de la banque",
       "vous_etes": "un client ou une cliente",
       "lieu": "devant le distributeur de billets",
@@ -6580,12 +6518,11 @@
         "/lib/images/tcf/po/a2/laverie.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où sont les personnes ?",
-        "Qu’est-ce qu’elles font ?",
-        "Quels objets voyez-vous ?"
+        "Où sont les deux personnes ?",
+        "Que contient le panier ?",
+        "Qu’est-ce que la cliente peut demander à l’autre personne ?"
       ],
-      "description_modele": "Je vois une laverie. Une personne met du linge dans une machine. Une autre plie des habits. Il y a des machines et des paniers.",
+      "description_modele": "Deux clients discutent dans une laverie. L’une tient un panier de linge et l’autre lui montre où payer près des machines.",
       "je_suis": "une personne qui connaît la laverie",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans une laverie automatique",
@@ -7016,48 +6953,47 @@
         "/lib/images/tcf/po/a2/parcmetre.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Où est la personne ?",
-        "Qu’est-ce qu’elle fait ?",
-        "Qu’y a-t-il à côté ?"
+        "Où sont les deux personnes ?",
+        "Quel appareil montre l’agente ?",
+        "Avec quoi la conductrice peut-elle payer ?"
       ],
-      "description_modele": "Je vois une rue. Une personne paie au parcmètre près d’une voiture. Elle tient probablement une carte.",
-      "je_suis": "l’examinateur qui pose des questions sur l’image",
-      "vous_etes": "la personne qui explique le paiement",
+      "description_modele": "Une conductrice demande de l’aide à une agente du stationnement. Elle tient une carte bancaire et l’agente lui montre le parcmètre. Une voiture est garée derrière elles.",
+      "je_suis": "une agente du stationnement",
+      "vous_etes": "un conducteur ou une conductrice",
       "lieu": "dans la rue, près du parcmètre",
-      "vous_voulez": "expliquer comment la conductrice paie son stationnement au parcmètre",
+      "vous_voulez": "demander comment payer le stationnement au parcmètre",
       "repliques": [
         {
           "locuteur": "examinateur",
-          "texte": "Où la conductrice a-t-elle garé sa voiture ?"
+          "texte": "Bonjour, vous avez besoin d’aide ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Elle a garé sa voiture le long du trottoir, près d’un parcmètre."
+          "texte": "Oui, c’est la première fois que j’utilise ce parcmètre. Par quoi je commence ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Que fait-elle devant le parcmètre ?"
+          "texte": "Choisissez d’abord la durée du stationnement."
         },
         {
           "locuteur": "eleve",
-          "texte": "Elle présente sa carte pour payer le stationnement."
+          "texte": "D’accord. Je voudrais payer pour une heure. Je peux utiliser ma carte ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Que peut-elle choisir avant de payer ?"
+          "texte": "Oui, vous pouvez la présenter ici."
         },
         {
           "locuteur": "eleve",
-          "texte": "Elle peut choisir la durée pendant laquelle elle veut rester."
+          "texte": "Comment savoir si le paiement a réussi ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Que peut-elle vérifier avant de partir ?"
+          "texte": "Attendez la confirmation et vérifiez l’heure de fin sur l’écran."
         },
         {
           "locuteur": "eleve",
-          "texte": "Elle peut vérifier que le paiement est accepté et regarder l’heure de fin du stationnement."
+          "texte": "D’accord, merci beaucoup."
         }
       ]
     },
@@ -7076,12 +7012,11 @@
         "/lib/images/tcf/po/a2/inscription-creche.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
-        "Qui sont les personnes ?",
-        "Où est la scène ?",
-        "Que veulent-elles, à votre avis ?"
+        "Où sont les deux adultes ?",
+        "Que regardent-ils ensemble ?",
+        "Que fait l’enfant derrière eux ?"
       ],
-      "description_modele": "Je vois l’accueil d’une crèche. Un parent tient un enfant par la main et parle à une éducatrice derrière le comptoir.",
+      "description_modele": "Un père parle avec une éducatrice à l’accueil de la crèche. Ils regardent un formulaire. L’enfant joue derrière eux.",
       "je_suis": "l’éducatrice",
       "vous_etes": "un parent",
       "lieu": "à l’accueil de la crèche",

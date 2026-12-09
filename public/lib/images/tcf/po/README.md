@@ -20,13 +20,19 @@ Le contrôle du style a entraîné **14 corrections CFR**, avec la [référence 
 
 Le manifeste distingue l’état de génération (`counts`) et le suivi du style (`style_reviewed`, `style_revision`, `style_pending`). Les champs `original` sont historiques. Les descriptions ne mentionnent plus de médaillon téléphonique lorsque le nouvel appel est montré dans un seul décor. Les dialogues sont conservés.
 
+## Révision du 9 décembre 2026
+
+Les 99 scènes uniques CFR ont été revues pour montrer deux interlocuteurs au premier plan. Vingt scènes ont été recréées et les dialogues correspondants ont été adaptés aux rôles visibles. [Inventaire CFR](../../../../../docs/tcf/audit-dialogues-images-cfr-20261209.csv)
+
+Les 256 illustrations CSC signalées dans l’audit ont été recréées. Chaque série conserve quatre scènes successives en fichiers WebP distincts au format 4:3. [Inventaire CSC](../../../../../docs/tcf/reprise-series-csc-20261209.csv)
+
 ## Vérification
 
 ```sh
 # Fichiers, liens, empreintes, suites complètes et compatibilité des anciens chemins :
 node scripts/check-tcf-po-images.mjs --complete
 # À lancer après résolution de toutes les corrections de style identifiées :
-node scripts/check-tcf-po-images.mjs --complete --style-complete
+node scripts/check-tcf-po-images.mjs --complete --style-complete --cfr-dialogues --csc-43
 ```
 
 Le script `scripts/stage-tcf-po-image.py` permet de conserver et de relire des images préparées avant de publier des suites CSC complètes. Les corrections d’une suite déjà publiée doivent également être appliquées aux quatre scènes ensemble, en conservant les noms et les identités.

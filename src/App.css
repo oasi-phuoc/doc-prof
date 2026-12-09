@@ -5337,11 +5337,15 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 }
 .tcf-timeline-step{position:relative;min-width:0;padding:0;border:0;background:transparent}
 .tcf-po .tcf-image.is-large{margin-top:8px}
-/* Bordure couleur collée à l’image. Ratio 3:2 des photos PO. */
+/* Bordure couleur collée à l’image. */
 .tcf-timeline-step .tcf-image{
   display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;
   border:2px solid var(--purple);background:transparent;padding:0;margin:0;
   -webkit-print-color-adjust:exact;print-color-adjust:exact
+}
+.tcf-timeline.is-csc .tcf-timeline-step .tcf-image {
+  aspect-ratio:4/3;
+  object-fit:contain;
 }
 [data-exercise-type^="vie-scolaire-"][data-exercise-type$="-po"] .tcf-timeline {
   width:96%;margin-inline:auto;row-gap:14px;
