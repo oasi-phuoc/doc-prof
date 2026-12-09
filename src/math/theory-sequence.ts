@@ -1,5 +1,6 @@
 import { COMPARISON_TOPIC } from './comparison'
 import { countingTypes } from './counting'
+import { ILLUSTRATED_DIVISION } from './illustrated-division'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { BASE_TEN_EXCHANGES, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
@@ -68,7 +69,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Dans 14, le chiffre 1 vaut 10. Son produit occupe la ligne des dizaines.', 'Je multiplie par les unités, puis par les dizaines, et j’additionne les résultats.'),
   ],
   division: [
-    unit('partager', ['division-en-ligne', 'division'], ['division-ligne'],
+    unit('partager', ['division-en-ligne', 'division'], [ILLUSTRATED_DIVISION, 'division-ligne'],
       'Le reste est plus petit que le nombre par lequel tu divises.', 'Je vérifie le partage avec quotient × diviseur + reste.'),
     unit('trous', ['division-a-trou', 'division-depart-manquant'], [MISSING_NUMBER_TYPES.division],
       'Repère quel nombre manque. Le nombre à partager et le diviseur ont des rôles différents.', 'Je remplace le trou par le nombre trouvé et je refais la division.'),

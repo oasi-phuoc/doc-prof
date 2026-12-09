@@ -1,5 +1,6 @@
 import { MathValuesSettings, type ApplyMathValues } from './FreeNumberControls'
 import { worksheetValueKind } from '@/math/worksheet-values'
+import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { PhraseSettings } from './PhraseSettings'
 import type { LogistiqueDiploma } from '@/logistique/catalog'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
@@ -249,7 +250,9 @@ export function SettingsPanel({
           <div className="activity-settings">
             <ActivitySettings {...settings} activityActions={activityActions} presentation={presentation} mobileStructureTarget={mobileStructureTarget} />
           </div>
-          {valueKind && <MathValuesSettings key={questionScope} block={activeBlock} onApply={settings.applyMathValues} />}
+          {valueKind && <MathValuesSettings
+            key={activeBlock.exerciseType === ILLUSTRATED_DIVISION ? `${questionScope}:${activeBlock.numeracyVariant ?? ''}` : questionScope}
+            block={activeBlock} onApply={settings.applyMathValues} />}
           <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions }}>
             {children}
           </ActivityQuestionsContext.Provider>

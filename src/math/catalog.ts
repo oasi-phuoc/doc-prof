@@ -16,6 +16,7 @@ import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique
 import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
+import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED_DIVISION } from './illustrated-division'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS, SORT_NUMBERS } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
@@ -771,6 +772,8 @@ export const exerciseTypes: ExerciseType[] = [
   t('multiplication-colonne', 'multiplication', 'En colonnes × 1 chiffre', 'Nombres déjà posés, multiplicateur à 1 chiffre.', 'Effectuez les multiplications en colonnes.', 'colonne', { preferredColumns: 3, preferredCount: 12 }),
   t('multiplication-2chiffres', 'multiplication', 'En colonnes × 2 chiffres', 'Produits partiels (unités puis dizaines), puis addition.', 'Effectuez les multiplications en colonnes. Écrivez les deux produits partiels, puis additionnez.', 'colonne', { preferredColumns: 3, preferredCount: 12 }),
 
+  t(ILLUSTRATED_DIVISION, 'division', 'Division en image', 'Partager des crayons, des boules de glace ou des billes en groupes égaux.',
+    divisionPictureInstruction(), 'texte', { preferredColumns: 1, preferredCount: 3, maxCount: DIVISION_PICTURE_MAX_QUESTIONS }),
   t('division-ligne', 'division', 'En ligne', 'Calculer 56 ÷ 7 = ?', 'Calculez chaque quotient.', 'ligne'),
   choiceNumberType('division'),
   t('division-colonne', 'division', 'En colonnes', 'Division posée en grille (dividende, étapes, quotient, reste).', 'Effectuez les divisions en colonnes. Écrivez les étapes, le quotient et le reste.', 'colonne', { preferredColumns: 2, preferredCount: 6 }),

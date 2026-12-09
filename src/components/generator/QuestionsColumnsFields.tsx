@@ -3,6 +3,7 @@ import { countingTypes, matchingPairCount } from '@/math/counting'
 import { isSchoolColumn, ADDITION_GRID_MIN, ADDITION_GRID_MAX, additionGridColumns } from '@/math/column-arith'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isMultiplicationPicturePractice } from '@/math/picture-exercise-catalog'
+import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, isBlackjackType, isPicturePyramid, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount, SUBTRACTION_PATH_COLUMNS, SUBTRACTION_PATH_ROWS, subtractionPathSize } from '@/math/arithmetic-pictures'
 import { bubbleCount, bubbleTarget, CALCULATION_CHAIN, chainLoopCount, DEFAULT_TARGET_COUNT, FISHING_MULTIPLICATION, fishingDecoyCount, fishingRodCount, isFishingPractice, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_CHAIN_LOOPS, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_CHAIN_LOOPS, MIN_FISHING_COUNT, PICTURE_ADDITIONS, SUBTRACTION_TARGETS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { keyDoorCounts, MAX_DECOY_DOORS, MAX_KEYS, MIN_KEYS } from '@/math/key-doors'
@@ -308,7 +309,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const pathSize = subtractionPathSize(activeBlock.subtractionPathColumns, activeBlock.subtractionPathRows)
   const hasFixedMathColumns = countsBubbles || countsChainLoops || countsKeysAndDoors || sizesBeeMaze || sizesSubtractionPath || sizesPyramid ||
     countsFishingDecoys || [PICTURE_ADDITIONS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, pictureMathTypes.multiplicationImages,
-      pictureMathTypes.dessertTrays, pictureMathTypes.chocolate, 'multiplication-addition-iteree'].includes(activeBlock.exerciseType) ||
+      pictureMathTypes.dessertTrays, pictureMathTypes.chocolate, ILLUSTRATED_DIVISION, 'multiplication-addition-iteree'].includes(activeBlock.exerciseType) ||
     hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
     isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
     Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||

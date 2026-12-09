@@ -68,6 +68,7 @@ import {
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isDraftPadExercise } from '@/math/catalog'
 import { COUNT_COLLECTIONS, DEFAULT_COUNTING_COLLECTION_TEMPLATE } from '@/math/counting-collections'
+import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import type { ExerciseBlock, ExerciseType } from '@/math/types'
 import { tcfPeSlotDefaults } from '@/tcf/pe-defaults'
 import { tcfNiveauFromDifficulty } from '@/tcf/catalog'
@@ -284,12 +285,16 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     grammarPageBreakAfterQuestionIds: undefined,
     ...(grammarUsesGradedDefault(type.id) ? defaultGrammarPilot(type.id) : {}),
     columns: type.preferredColumns ?? 2,
+    ...(type.id === ILLUSTRATED_DIVISION && prev?.exerciseType !== type.id && {
+      numberLibre: undefined, numberMin: undefined, numberMax: undefined, numberResultMax: undefined,
+    }),
     numberSecondMin: prev?.exerciseType === type.id ? prev.numberSecondMin : undefined,
     numberSecondMax: prev?.exerciseType === type.id ? prev.numberSecondMax : undefined,
     ...clearLibreContentFreeze(),
     santeDefinitionFormat: undefined,
     santeDiagramFormat: undefined,
     numeracyVariant: prev?.exerciseType === type.id ? prev.numeracyVariant : undefined,
+    divisionWithRemainder: prev?.exerciseType === type.id ? prev.divisionWithRemainder : undefined,
     beamNumberCount: prev?.exerciseType === type.id ? prev.beamNumberCount : undefined,
     comparisonNumberCount: prev?.exerciseType === type.id ? prev.comparisonNumberCount : undefined,
     comparisonPlainNumbers: prev?.exerciseType === type.id ? prev.comparisonPlainNumbers : undefined,

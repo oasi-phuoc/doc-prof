@@ -1,9 +1,10 @@
 import type { CSSProperties } from 'react'
 import { beeColorTargets, BLACKJACK_OUTLINES, CHOCOLATE_BAR_MIN_SIDE, dessertTrayRowsByColumn, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
-import { MultiplicationAnswerLines, PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
+import { PictureCalculationLines, PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
 import { DecomposeFormula, DecomposeFormulaExample } from './decompose'
 import { KeyDoorView } from './key-doors'
 import { COLLECTION_ART } from '@/math/counting-collections'
+import { divisionPictureResult, type DivisionPicture } from '@/math/illustrated-division'
 
 const beeColors = ['#b8e8b1', '#ffe78d', '#aad8ef']
 type Maze = Extract<PictureMathActivity, { cells: unknown }>
@@ -95,18 +96,25 @@ const marbleLetters = [
 const marbleColors = ['#397fae', '#af456d', '#288970', '#b36d15', '#7756ae', '#a94735']
 const bagHues = [0, 34, 71, 110, 147, 183, 218, 252, 291, 325]
 
+function MarbleLetter({ size, pattern, color, label = 'Lettre en billes' }: {
+  size: number; pattern: number; color: string; label?: string
+}) {
+  const letter = marbleLetters[pattern] ?? marbleLetters[0]
+  return <span className="multiply-letter" role="img" aria-label={label}
+    style={{ '--marble-color': color } as CSSProperties}>
+    {letter.slice(0, size).map(([x, y], i) =>
+      <i key={i} style={{ left: `${12 + x * 12.67}%`, top: `${12 + y * 12.67}%` }} />)}
+  </span>
+}
+
 function MultiplicationGroups({ form, groups, size, bagStyle = 0, marbleLetter = 0 }: {
   form: 'eggs' | 'counters' | 'marbles'; groups: number; size: number; bagStyle?: number; marbleLetter?: number
 }) {
   const columns = Math.min(4, groups)
-  const letter = marbleLetters[marbleLetter] ?? marbleLetters[0]
   return <div className="picture-multiply-groups" style={{ '--multiply-columns': columns } as CSSProperties}>
     {Array.from({ length: groups }, (_, index) => {
-      if (form === 'marbles') return <span key={index} className="multiply-letter" role="img" aria-label="Lettre en billes"
-        style={{ '--marble-color': marbleColors[index % marbleColors.length] } as CSSProperties}>
-        {letter.slice(0, size).map(([x, y], i) =>
-          <i key={i} style={{ left: `${12 + x * 12.67}%`, top: `${12 + y * 12.67}%` }} />)}
-      </span>
+      if (form === 'marbles') return <MarbleLetter key={index} size={size} pattern={marbleLetter}
+        color={marbleColors[index % marbleColors.length]!} />
       if (form === 'eggs') return <span key={index} className="multiply-carton" role="img" aria-label="Boîte d’œufs">
         <img className="multiply-container" src={COLLECTION_ART + 'egg-carton-empty-12.webp'} alt="" />
         {Array.from({ length: size }, (_, i) => <img className="multiply-egg" key={i}
@@ -174,7 +182,56 @@ function Multiply({ activity, show, answer }: { activity: Multiplication; show: 
     : <div className="picture-multiply-grids">
       {Array.from({ length: groups }, (_, i) => <TileGrid key={i} rows={rows} columns={columns} covered={form === 'patio'} />)}
     </div>}
-    <MultiplicationAnswerLines calculation={show ? calculation : undefined} total={show ? answer : undefined} />
+    <PictureCalculationLines calculation={show ? calculation : undefined} result={show ? answer : undefined} />
+  </div>
+}
+
+const divisionArt = COLLECTION_ART + 'division/'
+const marbleLetterNames = ['A', 'B', 'C', 'D', 'E', 'F', 'H', 'I', 'L', 'O', 'T', 'U']
+
+function PencilBox({ capacity }: { capacity: number }) {
+  const width = capacity * 13 + 24
+  return <svg className="picture-division-box" viewBox={`0 0 ${width} 108`} role="img"
+    aria-label={`Boîte de crayons vide avec ${capacity} places`}>
+    <rect x="6" y="4" width={width - 12} height="48" rx="7" fill="#bde1dd" stroke="#3b6764" strokeWidth="2" />
+    <rect x="12" y="10" width={width - 24} height="36" rx="4" fill="#eaf6f4" stroke="#91c0bc" />
+    <rect x="3" y="46" width={width - 6} height="58" rx="6" fill="#87b9b5" stroke="#3b6764" strokeWidth="2" />
+    <rect x="8" y="50" width={width - 16} height="47" rx="3" fill="#e3f1ef" stroke="#62938f" />
+    {Array.from({ length: capacity }, (_, index) => <rect className="picture-division-slot"
+      key={index} x={14 + index * 13} y="53" width="9" height="41" rx="4.5"
+      fill="#b5d3d0" stroke="#587d7a" strokeWidth="1.2" />)}
+    <path d={`M${width / 2 - 9},102h18`} stroke="#3b6764" strokeWidth="3" strokeLinecap="round" />
+  </svg>
+}
+
+function DivisionPictureView({ activity, show }: { activity: DivisionPicture; show: boolean }) {
+  const { form, total, capacity, illustration } = activity
+  const { calculation, answer } = divisionPictureResult(activity)
+  const iceCream = form === 'glaces'
+  const marbles = form === 'billes'
+  const source = marbles ? COLLECTION_ART + 'sac-ouvert-jetons.webp'
+    : divisionArt + (iceCream ? `pot-glace-${illustration}.webp` : `pot-crayons-${illustration}.webp`)
+  const symbol = marbleLetterNames[illustration - 1]
+  return <div className={`picture-division is-${form}`}>
+    <div className="picture-division-visual">
+      <div className="picture-division-source" role="img" aria-label={marbles ? `Sac de ${total} billes`
+        : iceCream ? `Pot de ${total} boules de glace` : `Pot de ${total} crayons`}>
+        <img src={source} alt="" />
+        {marbles && <span className="picture-division-bag-beads" aria-hidden="true">
+          {marbleColors.slice(0, Math.min(total, marbleColors.length)).map(color =>
+            <i key={color} style={{ '--marble-color': color } as CSSProperties} />)}
+        </span>}
+        <strong aria-hidden="true">{total}</strong>
+      </div>
+      {iceCream ? <img className="picture-division-cup" src={divisionArt + `coupe-${capacity}.webp`}
+        alt={`Coupe de glace avec ${capacity} ${capacity === 1 ? 'boule' : 'boules'}`} />
+        : marbles ? <div className="picture-division-letter">
+          <MarbleLetter size={capacity} pattern={illustration - 1} color={marbleColors[(illustration - 1) % marbleColors.length]!}
+            label={`Lettre ${symbol} formée avec ${capacity} billes`} />
+          <b aria-hidden="true">{symbol}</b>
+        </div> : <PencilBox capacity={capacity} />}
+    </div>
+    <PictureCalculationLines calculation={show ? calculation : undefined} result={show ? answer : undefined} resultLabel="Résultat" />
   </div>
 }
 
@@ -287,5 +344,6 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
     </section>)}</div>
   </div>
   if (activity.kind === 'multiply') return <Multiply activity={activity} show={show} answer={answer} />
+  if (activity.kind === 'divide') return <DivisionPictureView activity={activity} show={show} />
   return null
 }

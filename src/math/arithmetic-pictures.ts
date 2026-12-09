@@ -4,6 +4,7 @@ import { keyDoorAnswer, keyDoorPuzzle, type KeyDoorPuzzle, type KeyDoorSettings 
 import { FISHING_MULTIPLICATION, SUBTRACTION_TARGETS } from './illustrated-arithmetic'
 import { mentalTypes } from './mental-practice'
 import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
+import type { DivisionPicture } from './illustrated-division'
 import type { Difficulty, ExerciseBlock, MathItem } from './types'
 
 export const pictureMathTypes = {
@@ -315,6 +316,7 @@ export type PictureMathActivity =
   | { kind: 'multiply'; form: MultiplicationImageForm | MultiplicationDessertForm | 'grids' | 'patio' | 'chocolate';
       rows: number; columns: number; groups: number; groupSize?: number; bagStyle?: number;
       marbleLetter?: number; scatterSeed?: number }
+  | DivisionPicture
 
 const names = ['Iris', 'Yanis', 'Mina', 'Noham', 'Lina', 'Sam', 'Awa', 'Nina']
 const sum = (numbers: readonly number[]) => numbers.reduce((total, n) => total + n, 0)

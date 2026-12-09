@@ -27,7 +27,7 @@ import { MoneyChangeBoard } from './money-change'
 import { LogistiqueTableView } from './logistique-table'
 import { LogistiqueVisualExerciseView } from './logistique-visual'
 import { AdditionGroups } from './addition-theory-visuals'
-import { MultiplicationAnswerLines } from './picture-elements'
+import { PictureCalculationLines } from './picture-elements'
 import { PictureSubtractionEquation, SubtractionObjectRow } from './subtraction'
 import { formatPointsLabel } from '@/tpm/test'
 import type { LogistiqueResponseLines, MathItem, PreviewMode } from '@/math/types'
@@ -964,8 +964,8 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
             style={{ '--repeated-term-length': Math.max(1, term.length) } as CSSProperties}>{renderMathText(term)}</span>
         </Fragment>)}
       </div>
-      <MultiplicationAnswerLines calculation={show ? total === undefined ? `${terms.length} × ${terms[0]}` : calculation : undefined}
-        total={show ? total ?? calculation : undefined} />
+      <PictureCalculationLines calculation={show ? total === undefined ? `${terms.length} × ${terms[0]}` : calculation : undefined}
+        result={show ? total ?? calculation : undefined} />
     </div>
   }
 

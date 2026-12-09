@@ -29,6 +29,7 @@ import { CONNECT_NUMBERS } from './number-reading'
 import { countingItems, countingTypes, NUMBER_WRITING_INSTRUCTIONS, numberWritingVariant, resizeCountingPairs,
   resizeCountingChoices } from './counting'
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
+import { divisionPictureInstruction, illustratedDivisionItems, ILLUSTRATED_DIVISION } from './illustrated-division'
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticSettings, normalizeMentalStrategy,
   beeMazeInstruction, blackjackInstruction, completePirateScrolls, feederDecoyCount, feederInstruction, fillsPictureActivityPage, isFeederDefaultInstruction, isPicturePyramid, pictureMathTypes, pyramidRows, resizeKeyDoorPuzzle, resizeSubtractionPaths } from './arithmetic-pictures'
 import { keyDoorCounts, keyDoorInstruction } from './key-doors'
@@ -200,6 +201,11 @@ function buildSingleBlock(
   }
   if (values && config.numberLibre && worksheetValueError(config)) return {
     title: fallbackTitle, instruction: '', items: [noWorksheetValues()],
+  }
+  if (config.exerciseType === ILLUSTRATED_DIVISION) return {
+    title: fallbackTitle,
+    instruction: divisionPictureInstruction(config.numeracyVariant, config.divisionWithRemainder),
+    items: illustratedDivisionItems(config.count, rng, config.numeracyVariant, config.divisionWithRemainder, range),
   }
   if (config.domain === ALICIA_DOMAIN && config.exerciseType === ALICIA_VOCA_TYPE.id)
     return { title: fallbackTitle, instruction: '', items: aliciaVocaItems(rng) }
@@ -1011,7 +1017,7 @@ export function buildPage(
         ? 1 : isPicturePyramid(block.exerciseType)
           ? block.pyramidColumns ?? (items.every(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.rows.length === 3) ? 3 : 1)
           : block.columns,
-      questionGapPx: block.questionGapPx ?? (multiplicationPictures ? 25 : undefined),
+      questionGapPx: block.questionGapPx ?? (multiplicationPictures || block.exerciseType === ILLUSTRATED_DIVISION ? 25 : undefined),
       columnGapPx: block.columnGapPx,
       exerciseType: block.exerciseType,
       soutienSourceWords,

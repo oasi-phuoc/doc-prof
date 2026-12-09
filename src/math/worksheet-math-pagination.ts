@@ -31,6 +31,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.additionObject || item.subtractionObjects) return a5 ? 76 : 103
   if (item.repeatedAdditionCards) return a5 ? 105 : 118
   if (item.pictureMath?.kind === 'thirty') return a5 ? 108 : 130
+  if (item.pictureMath?.kind === 'divide') return a5 ? 164 : 190
   if (item.pictureMath?.kind === 'multiply') {
     const { form, rows, columns, groups } = item.pictureMath
     const answerLines = a5 ? 64 : 75

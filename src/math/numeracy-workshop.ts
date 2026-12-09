@@ -7,6 +7,7 @@ import { NUMBER_RIDDLE_INSTRUCTION, NUMBER_RIDDLE_MAX_QUESTIONS, numberRiddle, n
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
 import { MULTIPLICATION_DESSERT_VARIANTS, MULTIPLICATION_GRID_VARIANTS, MULTIPLICATION_IMAGE_VARIANTS, pictureMathTypes } from './arithmetic-pictures'
+import { ILLUSTRATED_DIVISION, ILLUSTRATED_DIVISION_VARIANTS } from './illustrated-division'
 
 export const BASE_TEN_EXCHANGES = 'nombres-echanges-base-dix'
 export const NUMBER_TAGS = 'nombres-associer-ecritures'
@@ -70,6 +71,7 @@ export const NUMERACY_VARIANTS = {
   [pictureMathTypes.multiplicationImages]: MULTIPLICATION_IMAGE_VARIANTS,
   [pictureMathTypes.grids]: MULTIPLICATION_GRID_VARIANTS,
   [pictureMathTypes.dessertTrays]: MULTIPLICATION_DESSERT_VARIANTS,
+  [ILLUSTRATED_DIVISION]: ILLUSTRATED_DIVISION_VARIANTS,
 } as const
 export type NumeracyVariantType = keyof typeof NUMERACY_VARIANTS
 

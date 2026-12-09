@@ -1144,6 +1144,7 @@ export type ExerciseBlock = {
   problemDraftGrids?: boolean[]
   problemHelp?: boolean
   numeracyVariant?: string
+  divisionWithRemainder?: boolean
   beamNumberCount?: number
   comparisonNumberCount?: number
   comparisonPlainNumbers?: boolean

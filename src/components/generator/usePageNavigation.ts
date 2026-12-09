@@ -37,6 +37,7 @@ import { worksheetOperandOperation, worksheetValueError, worksheetValueKind } fr
 import { isColumnMultiplication } from '@/math/column-arith'
 import { CROSSED_NUMBERS } from '@/math/worksheet-practice'
 import { isPicturePyramid } from '@/math/arithmetic-pictures'
+import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import {
   buildTpmTestPages,
   isTpmDomain,
@@ -278,6 +279,7 @@ export function usePageNavigation({
         ?? nextChoice
       : nextChoice
     const fields = applyType(nextType, activeBlock)
+    const enteringIllustratedDivision = nextType.id === ILLUSTRATED_DIVISION && activeBlock.exerciseType !== nextType.id
     const isSoutienNext = nextType.topic.startsWith('soutien-')
     const count = isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', CROSSED_NUMBERS].includes(nextType.id) ||
       isPicturePyramid(nextType.id) || isColumnMultiplication(nextType.id)
@@ -375,10 +377,12 @@ export function usePageNavigation({
       coordUnitSquares: fields.coordUnitSquares,
       coordOriginCol: fields.coordOriginCol,
       coordOriginRow: fields.coordOriginRow,
-      numberLibre: activeBlock.numberLibre,
-      numberMin: activeBlock.numberMin,
-      numberMax: activeBlock.numberMax,
-      numberResultMax: activeBlock.numberResultMax,
+      ...(enteringIllustratedDivision ? {
+        numberLibre: fields.numberLibre, numberMin: fields.numberMin, numberMax: fields.numberMax, numberResultMax: fields.numberResultMax,
+      } : {
+        numberLibre: activeBlock.numberLibre, numberMin: activeBlock.numberMin, numberMax: activeBlock.numberMax,
+        numberResultMax: activeBlock.numberResultMax,
+      }),
       numberDecimals: activeBlock.numberDecimals,
       numberDecimalPlaces: activeBlock.numberDecimalPlaces,
       numberSecondDecimalPlaces: activeBlock.numberSecondDecimalPlaces,

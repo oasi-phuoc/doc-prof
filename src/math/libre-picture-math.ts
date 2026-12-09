@@ -1,8 +1,9 @@
 import { BLACKJACK_MAX_START, blackjackTarget, CHOCOLATE_BAR_MAX_STACK, CHOCOLATE_BAR_MIN_SIDE, DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, mazePaths, MULTIPLICATION_PICTURE_LIMIT, multiplicationImageMinObjects, pictureMathTypes, productPyramidBaseMax, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
+import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureResult, divisionPictureStyle, ILLUSTRATED_DIVISION } from './illustrated-division'
 import type { MathItem } from './types'
 
-const editableTypes = new Set<string>(Object.values(pictureMathTypes))
+const editableTypes = new Set<string>([...Object.values(pictureMathTypes), ILLUSTRATED_DIVISION])
 export const hasPictureMathValues = (type: string) => editableTypes.has(type)
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0)
 const unique = (values: number[]) => new Set(values).size === values.length
@@ -20,6 +21,19 @@ export function pictureMathEditor(item: MathItem) {
   const result = (pictureMath: PictureMathActivity, answer: string) => ({ pictureMath, answer })
 
   switch (picture.kind) {
+    case 'divide': {
+      const { capacityMin, capacityMax } = divisionPictureStyle(picture.form)
+      const labels = picture.form === 'glaces' ? ['Boules de glace', 'Boules par coupe']
+        : picture.form === 'billes' ? ['Nombre de billes', 'Billes par lettre'] : ['Nombre de crayons', 'Places par boîte']
+      return model([field(labels[0]!, picture.total, 1, DIVISION_PICTURE_MAX_TOTAL),
+        field(labels[1]!, picture.capacity, capacityMin, capacityMax)], ([total, capacity]) => {
+        if (!picture.allowRemainder && total! % capacity! !== 0) {
+          return `Choisissez un total multiple de ${capacity} ou autorisez le reste.`
+        }
+        const division = { ...picture, total: total!, capacity: capacity! }
+        return result(division, divisionPictureResult(division).answer)
+      })
+    }
     case 'thirty': case 'twenty': {
       const total = picture.kind === 'thirty' ? blackjackTarget(picture.target) : 20
       const positions = picture.values.flatMap((_, index) => index === picture.hidden ? [] : [index])

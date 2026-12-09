@@ -3,6 +3,7 @@ import { NumberEntry } from './NumberEntry'
 import { SelectBox } from './SelectBox'
 import { freeDecimalPlaces, MAX_FREE_DECIMAL_PLACES } from '@/math/difficulty'
 import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX } from '@/math/counting-collections'
+import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureForm, divisionPictureStyle, ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import type { ExerciseBlock } from '@/math/types'
 import { worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, worksheetValueKind, worksheetValueRange, type WorksheetValueFields } from '@/math/worksheet-values'
 
@@ -18,10 +19,17 @@ export function MathValuesSettings({ block, onApply }: {
   const range = worksheetValueRange(block)!
   const kind = worksheetValueKind(block)
   const operation = worksheetOperandOperation(block.exerciseType)
-  const operands = operation === '÷' ? ['Dividende', 'Diviseur'] : ['Facteur 1', 'Facteur 2']
+  const divisionPicture = block.exerciseType === ILLUSTRATED_DIVISION
+  const form = divisionPictureForm(block.numeracyVariant)
+  const capacity = divisionPicture ? divisionPictureStyle(form) : undefined
+  const operands = divisionPicture ? {
+    crayons: ['Crayons', 'Places'], glaces: ['Boules', 'Par coupe'], billes: ['Billes', 'Par lettre'],
+  }[form] : operation === '÷' ? ['Dividende', 'Diviseur'] : ['Facteur 1', 'Facteur 2']
   const allowsDecimals = kind !== 'integer' && kind !== 'bounded-activity'
   const collection = block.exerciseType === COUNT_COLLECTIONS
-  const inputBounds = collection ? { min: 1, max: COUNTING_COLLECTION_MAX, step: 1, inputMode: 'numeric' as const }
+  const inputBounds = collection || divisionPicture ? {
+    min: 1, max: collection ? COUNTING_COLLECTION_MAX : DIVISION_PICTURE_MAX_TOTAL, step: 1, inputMode: 'numeric' as const,
+  }
     : { min: 0, step: 'any', inputMode: 'decimal' as const }
   const separatePrecision = kind === 'operands'
   const secondIntegers = !allowsDecimals || kind === 'column-multiplication'
@@ -75,13 +83,15 @@ export function MathValuesSettings({ block, onApply }: {
         {operation && <div className="worksheet-value-bounds">
           <label className="select-shell">
             <span>{operands[1]} min</span>
-            <NumberEntry className="pill-input" inputMode={secondIntegers ? 'numeric' : 'decimal'} min={0}
+            <NumberEntry className="pill-input" inputMode={secondIntegers ? 'numeric' : 'decimal'}
+              min={capacity?.capacityMin ?? 0} max={capacity?.capacityMax}
               step={secondIntegers ? 1 : 'any'} value={fields.numberSecondMin}
               onChange={event => change({ numberSecondMin: event.currentTarget.valueAsNumber })} />
           </label>
           <label className="select-shell">
             <span>{operands[1]} max</span>
-            <NumberEntry className="pill-input" inputMode={secondIntegers ? 'numeric' : 'decimal'} min={0}
+            <NumberEntry className="pill-input" inputMode={secondIntegers ? 'numeric' : 'decimal'}
+              min={capacity?.capacityMin ?? 0} max={capacity?.capacityMax}
               step={secondIntegers ? 1 : 'any'} value={fields.numberSecondMax}
               onChange={event => change({ numberSecondMax: event.currentTarget.valueAsNumber })} />
           </label>

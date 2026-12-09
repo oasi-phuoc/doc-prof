@@ -28,11 +28,51 @@ const { worksheetPracticeValueEditor } = load(root + '/src/math/libre-worksheet-
 const { updateColumnCalculation } = load(root + '/src/components/generator/libre/column-calculation.ts')
 const { rerollFlatActivity } = load(root + '/src/components/generator/libre/flat-items.ts')
 const { mathTopicVariants } = load(root + '/src/components/generator/math-topic-variants.ts')
+const { ILLUSTRATED_DIVISION, divisionPictureResult } = load(root + '/src/math/illustrated-division.ts')
 
 const readNumbers = (text = '') => (text.match(/\d+(?:,\d+)?/g) ?? []).map(value => Number(value.replace(',', '.')))
 const worksheet = (domain, exerciseType, difficulty, seed, extra = {}) => buildWorksheets([{
   domain, exerciseType, difficulty, topic: exerciseTypeById[exerciseType].topic, count: 5, columns: 1, ...extra,
 }], seed).flatMap(({ items }) => items)
+
+test('illustrated division shares pencils, ice cream and marbles with independently editable bounds', () => {
+  const exerciseType = ILLUSTRATED_DIVISION
+  const division = typesForTopic('division').map(type => type.id)
+  assert(division.includes(exerciseType) && division.indexOf(exerciseType) < division.indexOf('division-ligne'))
+  assert.deepEqual(mathTopicVariants(exerciseType).map(variant => variant.numeracyVariant), ['crayons', 'glaces', 'billes'])
+
+  for (const [numeracyVariant, low, high] of [['crayons', 4, 12], ['glaces', 1, 6], ['billes', 7, 12]]) {
+    const range = worksheetValueRange({ exerciseType, numeracyVariant })
+    assert.deepEqual([range.min, range.max, range.secondMin, range.secondMax], [4, 144, low, high])
+    const items = worksheet('algèbre', exerciseType, 'facile', 42, { numeracyVariant, count: 3 })
+    assert.equal(items.length, 3)
+    assert.equal(new Set(items.map(item => item.pictureMath.illustration)).size, 3)
+    for (const item of items) {
+      const { total, capacity, form } = item.pictureMath
+      assert.equal(form, numeracyVariant)
+      assert(total >= 4 && total <= 144 && capacity >= low && capacity <= high)
+      assert.equal(total % capacity, 0)
+      assert.equal(item.answer, divisionPictureResult(item.pictureMath).answer)
+    }
+  }
+
+  const fixed = { numberLibre: true, numberMin: 29, numberMax: 29, numberSecondMin: 6, numberSecondMax: 6, count: 1 }
+  const [impossible] = worksheet('algèbre', exerciseType, 'facile', 42, fixed)
+  assert(impossible.noPoints)
+  const [remainder] = worksheet('algèbre', exerciseType, 'facile', 42, { ...fixed, divisionWithRemainder: true })
+  assert.equal(remainder.answer, '4 boîtes pleines et 5 crayons restants')
+  const [capped] = worksheet('algèbre', exerciseType, 'facile', 42, { ...fixed, divisionWithRemainder: true, numberResultMax: 3 })
+  assert(capped.noPoints)
+  const editor = pictureMathEditor(remainder)
+  assert.equal(editor.change(0, 31).answer, '5 boîtes pleines et 1 crayon restant')
+  assert.equal(editor.change(1, 7).answer, '4 boîtes pleines et 1 crayon restant')
+  assert.equal(typeof editor.change(1, 13), 'string')
+  const exact = { ...remainder, pictureMath: { ...remainder.pictureMath, total: 30, allowRemainder: false } }
+  assert.equal(pictureMathEditor(exact).change(0, 36).answer, '6 boîtes pleines')
+  assert.equal(typeof pictureMathEditor(exact).change(0, 31), 'string')
+  assert(worksheetValueError({ exerciseType, numberMin: 0 }))
+  assert(worksheetValueError({ exerciseType, numeracyVariant: 'glaces', numberSecondMax: 7 }))
+})
 
 test('picture subtraction numbers run from zero to ten in the draw and the editors', () => {
   const bank = subtractionObjectItems(createRng(42), 100)

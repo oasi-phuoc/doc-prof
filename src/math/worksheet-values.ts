@@ -6,6 +6,7 @@ import { FIND_EXTREME, NUMBER_LINE, NUMBER_SEQUENCE, SORT_NUMBERS, comparisonWor
 import { comparisonTypes } from './comparison'
 import { countingTypes } from './counting'
 import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX, COUNTING_COLLECTION_RANGE } from './counting-collections'
+import { DIVISION_PICTURE_DEFAULT_MIN, DIVISION_PICTURE_MAX_TOTAL, divisionPictureStyle, ILLUSTRATED_DIVISION } from './illustrated-division'
 import { CROSSED_NUMBERS, INTEGER_TRACK_RANGES } from './worksheet-practice'
 import { isAreaExercise, isPerimeterExercise, isVolumeExercise } from './mesures'
 import { DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, pictureMathTypes } from './arithmetic-pictures'
@@ -64,7 +65,7 @@ const binaryProductActivities = new Set<string>([pictureMathTypes.multiplication
 export function worksheetOperandOperation(type: string): '×' | '÷' | undefined {
   const op = freeArithmeticType(type)
   if (op === '×' || binaryProductActivities.has(type)) return '×'
-  if (op === '÷' || type === MISSING_NUMBER_TYPES.division) return '÷'
+  if (op === '÷' || type === MISSING_NUMBER_TYPES.division || type === ILLUSTRATED_DIVISION) return '÷'
 }
 
 export function worksheetValueKind(config: ValueConfig) {
@@ -72,7 +73,7 @@ export function worksheetValueKind(config: ValueConfig) {
   if (/^decimaux-(?:mul|div)-ligne$/.test(type)) return undefined
   if (Object.hasOwn(INTEGER_TRACK_RANGES, type)) return 'integer'
   if (isColumnMultiplication(type)) return 'column-multiplication'
-  if (Object.hasOwn(activityBounds, type)) return 'bounded-activity'
+  if (type === ILLUSTRATED_DIVISION || Object.hasOwn(activityBounds, type)) return 'bounded-activity'
   if (freeArithmeticType(type) || /^(?:addition|soustraction)-comparer$/.test(type)) return 'operands'
   if (isOperationTable(type)) return 'table'
   if (isPerimeterExercise(type) || isAreaExercise(type) || isVolumeExercise(type)) return 'measure'
@@ -99,11 +100,26 @@ function columnMultiplicationRange(config: ValueConfig) {
   }
 }
 
+function divisionPictureRange(config: ValueConfig) {
+  const { capacityMin, capacityMax } = divisionPictureStyle(config.numeracyVariant)
+  return {
+    min: config.numberMin ?? DIVISION_PICTURE_DEFAULT_MIN,
+    max: config.numberMax ?? DIVISION_PICTURE_MAX_TOTAL,
+    secondMin: config.numberSecondMin ?? capacityMin,
+    secondMax: config.numberSecondMax ?? capacityMax,
+    decimals: false,
+    resultMax: config.numberResultMax,
+  }
+}
+
 export function worksheetValueRange(config: ValueConfig, includeActivityDefaults = true): NumberRange | undefined {
   const kind = worksheetValueKind(config)
   if (!kind) return undefined
   if (kind === 'column-multiplication') return columnMultiplicationRange(config)
   const type = config.exerciseType
+  if (type === ILLUSTRATED_DIVISION) return divisionPictureRange(config.numberLibre ? config : {
+    exerciseType: type, numeracyVariant: config.numeracyVariant,
+  })
   if (type === COUNT_COLLECTIONS) return config.numberLibre ? {
     ...COUNTING_COLLECTION_RANGE,
     min: config.numberMin ?? COUNTING_COLLECTION_RANGE.min,
@@ -140,6 +156,16 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
 export function worksheetValueError(config: ValueConfig): string | undefined {
   const kind = worksheetValueKind(config)
   if (!kind) return undefined
+  if (config.exerciseType === ILLUSTRATED_DIVISION) {
+    const { min, max, secondMin, secondMax, resultMax } = divisionPictureRange(config)
+    const { capacityMin, capacityMax } = divisionPictureStyle(config.numeracyVariant)
+    const valid = (low: number, high: number, lowerLimit: number, upperLimit: number) =>
+      Number.isInteger(low) && Number.isInteger(high) && low >= lowerLimit && high <= upperLimit && low <= high
+    if (!valid(min, max, 1, DIVISION_PICTURE_MAX_TOTAL)) return `Choisissez un total entre 1 et ${DIVISION_PICTURE_MAX_TOTAL} et des bornes dans l’ordre.`
+    if (!valid(secondMin, secondMax, capacityMin, capacityMax)) return `Choisissez une capacité entre ${capacityMin} et ${capacityMax} et des bornes dans l’ordre.`
+    if (resultMax != null && (!Number.isInteger(resultMax) || resultMax < 0)) return 'Choisissez un résultat maximal entier et positif ou nul.'
+    return undefined
+  }
   if (config.exerciseType === COUNT_COLLECTIONS) {
     const low = config.numberMin ?? COUNTING_COLLECTION_RANGE.min
     const high = config.numberMax ?? COUNTING_COLLECTION_RANGE.max
