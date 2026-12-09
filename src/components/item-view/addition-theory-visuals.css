@@ -116,22 +116,28 @@
 }
 
 .addition-picture-exercise.is-subtraction {
-  grid-template-columns: minmax(0, 120mm) max-content 1em 2.8em;
+  grid-template-columns: minmax(0, 76mm) max-content;
+  column-gap: 6mm;
 }
-
 .addition-picture-exercise .subtraction-object-row {
-  align-content: center;
-  justify-content: center;
-  max-width: 65mm;
-  min-height: 22mm;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 10mm);
+  justify-items: center;
   margin: 0;
 }
-
+.addition-picture-exercise .subtraction-object-row img { max-width: 100%; }
+.a5-half .addition-picture-exercise.is-subtraction { grid-template-columns: minmax(0, 60mm) max-content; column-gap: 4mm; }
 .a5-half .addition-picture-exercise .subtraction-object-row {
-  min-height: 16mm;
+  grid-template-rows: repeat(2, 8mm);
 }
-
-.subtraction-picture-expression {
+.picture-subtraction-equation, .picture-subtraction-term {
+  display: flex;
+  align-items: baseline;
+  gap: .4em;
+  text-align: center;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
+.picture-subtraction-term > span:not(.answer-line-field) { width: 1em; }
+.picture-subtraction-term > .answer-line-field { flex: 0 0 2.4em; width: 2.4em; }
+.picture-subtraction-term { flex: none; }

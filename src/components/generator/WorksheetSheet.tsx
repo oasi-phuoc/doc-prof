@@ -1,4 +1,4 @@
-import { SUBTRACTION_MENTAL, isMentalArithmetic, mentalArithmeticSettings, pictureMathTypes } from '@/math/arithmetic-pictures'
+import { fillsPictureActivityPage, SUBTRACTION_MENTAL, isMentalArithmetic, mentalArithmeticSettings, pictureMathTypes } from '@/math/arithmetic-pictures'
 import { MentalTable } from '@/components/item-view/mental-practice'
 import { isMentalTable } from '@/math/mental-practice'
 import { picturePracticeCapacity } from '@/math/picture-exercise-catalog'
@@ -524,6 +524,7 @@ export function WorksheetSheet({
             <section
               className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}${answerLineClass}`}
               data-exercise-type={block.exerciseType}
+              data-fill-picture-page={fillsPictureActivityPage(block.exerciseType) || undefined}
               data-plain-instruction-colors={mathInstruction && block.plainInstructionColors || undefined}
               data-collection-grid={collectionGrid ? collection?.id : undefined}
               data-source-block-index={blockIndex}
@@ -647,7 +648,8 @@ export function WorksheetSheet({
               {!continuedSlice && numberWorkshop?.kind === 'bounds' && <NumberBoundsExample step={numberWorkshop.step} />}
               {!continuedSlice && numberWorkshop?.kind === 'between' && <NumberBetweenExample />}
               {!continuedSlice && numberWorkshop?.kind === 'group' && numberWorkshop.consecutiveNumbers && <NumberCombinationExample />}
-              {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0} show={mode === 'answers'} evaluation={evalMode} /> : <WorksheetItems
+              {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0} show={mode === 'answers'} evaluation={evalMode}
+                totalItems={block.sourceQuestionCount ?? block.items.length} /> : <WorksheetItems
                 data-columns={blockColumns}
                 data-priority-grid={priorityGrid || undefined}
                 data-interval-columns={intervalColumnGap > 0 || undefined}
@@ -773,7 +775,7 @@ export function WorksheetSheet({
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
                       seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
                       hideNumber={block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||
-                        item.illustratedArithmetic?.kind === 'fishing' || item.illustratedArithmetic?.kind === 'bubbles' || item.illustratedArithmetic?.kind === 'dice' ||
+                        item.illustratedArithmetic?.kind === 'fishing' || item.illustratedArithmetic?.kind === 'bubbles' || item.illustratedArithmetic?.kind === 'dice' || item.illustratedArithmetic?.kind === 'chain' ||
                         item.pictureMath?.kind === 'bee' || item.pictureMath?.kind === 'thirty' || item.pictureMath?.kind === 'pyramid' || item.pictureMath?.kind === 'birds' ||
                         /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
                       mixedBaseTen={block.exerciseType === 'nombres-groupements'}

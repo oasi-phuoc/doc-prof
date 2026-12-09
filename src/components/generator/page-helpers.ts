@@ -320,6 +320,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     doorCount: prev?.exerciseType === type.id ? prev.doorCount : undefined,
     doorDecoyCount: prev?.exerciseType === type.id ? prev.doorDecoyCount : undefined,
     closestDecoyCount: prev?.exerciseType === type.id ? prev.closestDecoyCount : undefined,
+    closestGroupCount: prev?.exerciseType === type.id ? prev.closestGroupCount : undefined,
     feederBagCount: prev?.exerciseType === type.id ? prev.feederBagCount : undefined,
     feederDecoyCount: prev?.exerciseType === type.id ? prev.feederDecoyCount : undefined,
     beeRows: prev?.exerciseType === type.id ? prev.beeRows : undefined,

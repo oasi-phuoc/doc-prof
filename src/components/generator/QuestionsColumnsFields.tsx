@@ -1,11 +1,11 @@
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { countingTypes, matchingPairCount } from '@/math/counting'
 import { isSchoolColumn, ADDITION_GRID_MIN, ADDITION_GRID_MAX, additionGridColumns } from '@/math/column-arith'
-import { SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
-import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount, SUBTRACTION_PATH_COLUMNS, SUBTRACTION_PATH_ROWS, subtractionPathSize } from '@/math/arithmetic-pictures'
-import { bubbleCount, bubbleTarget, CALCULATION_CHAIN, chainLoopCount, FISHING_ADDITION, fishingDecoyCount, fishingRodCount, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_CHAIN_LOOPS, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_CHAIN_LOOPS, MIN_FISHING_COUNT, MISSING_SIGNS, PICTURE_ADDITIONS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
+import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
+import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, isBlackjackType, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount, SUBTRACTION_PATH_COLUMNS, SUBTRACTION_PATH_ROWS, subtractionPathSize } from '@/math/arithmetic-pictures'
+import { bubbleCount, bubbleTarget, CALCULATION_CHAIN, chainLoopCount, DEFAULT_TARGET_COUNT, FISHING_ADDITION, fishingDecoyCount, fishingRodCount, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_CHAIN_LOOPS, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_CHAIN_LOOPS, MIN_FISHING_COUNT, PICTURE_ADDITIONS, SUBTRACTION_TARGETS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { keyDoorCounts, MAX_DECOY_DOORS, MAX_KEYS, MIN_KEYS } from '@/math/key-doors'
-import { closestDecoyCount, closestQuestionCount, isArithmeticTrail, MAX_CLOSEST_DECOYS, mentalTypes, MIN_CLOSEST_QUESTIONS, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
+import { closestDecoyCount, closestGroupCount, closestQuestionCount, isArithmeticTrail, MAX_CLOSEST_DECOYS, MAX_CLOSEST_GROUPS, mentalTypes, MIN_CLOSEST_QUESTIONS, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
 import { isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
@@ -292,7 +292,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const squirrelSize = squirrelDimensions(activeBlock.difficulty ?? 'moyen', activeBlock.numberMax,
     activeBlock.squirrelColumns, activeBlock.squirrelRows)
   const sizesFeeders = activeBlock.exerciseType === pictureMathTypes.birds
-  const countsBubbles = activeBlock.exerciseType === SUM_BUBBLES
+  const countsTargets = activeBlock.exerciseType === SUBTRACTION_TARGETS
+  const countsBubbles = activeBlock.exerciseType === SUM_BUBBLES || countsTargets
   const countsChainLoops = activeBlock.exerciseType === CALCULATION_CHAIN
   const countsFishingDecoys = activeBlock.exerciseType === FISHING_ADDITION
   const sizesBeeMaze = activeBlock.exerciseType === pictureMathTypes.bee
@@ -303,7 +304,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const beeSize = beeMazeSize(activeBlock.beeColumns, activeBlock.beeRows)
   const pathSize = subtractionPathSize(activeBlock.subtractionPathColumns, activeBlock.subtractionPathRows)
   const hasFixedMathColumns = countsBubbles || countsChainLoops || countsKeysAndDoors || sizesBeeMaze || sizesSubtractionPath || sizesPyramid ||
-    [PICTURE_ADDITIONS, SUBTRACTION_IMAGES, FISHING_ADDITION, MISSING_SIGNS].includes(activeBlock.exerciseType) || hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
+    [PICTURE_ADDITIONS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, FISHING_ADDITION].includes(activeBlock.exerciseType) || hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
     isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
     Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||
     chartExerciseTypes.some(({ id }) => id === activeBlock.exerciseType)
@@ -482,6 +483,11 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <option value="normal">Normal</option>
                 <option value="falc">FALC</option>
               </SelectBox>}
+              {isClosest && <SelectBox label="Questions" value={String(closestGroupCount(activeBlock.closestGroupCount))}
+                onChange={value => updatePage({ closestGroupCount: Number(value) })}>
+                {Array.from({ length: MAX_CLOSEST_GROUPS }, (_, index) => index + 1)
+                  .map(value => <option key={value} value={value}>{value}</option>)}
+              </SelectBox>}
               {countsBubbles || countsFishingDecoys || isSquirrel || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
               (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? activeBlock.santeListeningTrack === 'phrases'
                 : santePracticeForType(activeBlock.exerciseType)?.kind === 'ecouter') && Boolean(activeBlock.santeListeningPhrases?.length) ||
@@ -504,7 +510,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               <div className="select-shell" data-control-help>
                 <div className="help-field-heading">
                   <label htmlFor={quantityId}>
-                    {countsPairs ? 'Paires' : countsBowls ? 'Bols' : countsDiscs ? 'Disques' : countsAppleTrees ? 'Pommiers' : countsSupports ? (countsRugs ? 'Tapis' : 'Tables') : countsGroups ? 'Groupes' : grammarSituations?'SITUATIONS':isTransform
+                    {isClosest ? 'Calculs' : countsPairs ? 'Paires' : countsBowls ? 'Bols' : countsDiscs ? 'Disques' : countsAppleTrees ? 'Pommiers' : countsSupports ? (countsRugs ? 'Tapis' : 'Tables') : countsGroups ? 'Groupes' : grammarSituations?'SITUATIONS':isTransform
                       ? 'Sommets'
                       : isReperage
                         ? 'Questions'
@@ -521,7 +527,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   aria-describedby={quantityHelp ? `${quantityId}-help` : undefined}
                   className={`pill-input${questionsInputOverflow ? ' is-overflow' : ''}`}
                   aria-label={
-                    countsPairs ? 'Nombre de paires' : countsBowls ? 'Nombre de bols' : countsDiscs ? 'Nombre de disques' : countsAppleTrees ? 'Nombre de pommiers' : countsSupports ? (countsRugs ? 'Nombre de tapis' : 'Nombre de tables') : countsGroups ? 'Nombre de groupes' : isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
+                    isClosest ? 'Nombre de calculs' : countsPairs ? 'Nombre de paires' : countsBowls ? 'Nombre de bols' : countsDiscs ? 'Nombre de disques' : countsAppleTrees ? 'Nombre de pommiers' : countsSupports ? (countsRugs ? 'Nombre de tapis' : 'Nombre de tables') : countsGroups ? 'Nombre de groupes' : isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
                       ? 'Nombre de lignes'
                       : isSoutienMotsCount
                         ? 'Nombre de mots'
@@ -551,7 +557,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       questionMin,
                       Math.min(maxQuestions, Math.trunc(Number(event.target.value)) || questionMin),
                     )
-                    changeQuestionCount(next)
+                    if (isClosest) updatePage({ count: next })
+                    else changeQuestionCount(next)
                   }}
                 />
                 {bankOverflow ? (
@@ -577,20 +584,20 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 {Array.from({ length: MAX_CLOSEST_DECOYS }, (_, index) => index + 1)
                   .map(value => <option key={value} value={value}>{value}</option>)}
               </SelectBox>}
-              {countsChainLoops && <SelectBox label="Nombre de boucles" value={String(chainLoopCount(activeBlock.chainLoopCount))}
+              {countsChainLoops && <SelectBox label="Nombre de maillons" value={String(chainLoopCount(activeBlock.chainLoopCount))}
                 onChange={value => updatePage({ chainLoopCount: chainLoopCount(Number(value)) })}>
                 {Array.from({ length: MAX_CHAIN_LOOPS - MIN_CHAIN_LOOPS + 1 }, (_, index) => index + MIN_CHAIN_LOOPS)
                   .map(value => <option key={value} value={value}>{value}</option>)}
               </SelectBox>}
               {countsBubbles && <>
                 <div className="select-shell">
-                  <label htmlFor={quantityId}>Nombre de bulles</label>
+                  <label htmlFor={quantityId}>{countsTargets ? 'Nombre de cibles' : 'Nombre de bulles'}</label>
                   <NumberEntry id={quantityId} className="pill-input" min={1} max={MAX_BUBBLE_COUNT} step={1}
-                    value={bubbleCount(activeBlock.bubbleCount)}
-                    onChange={event => updatePage({ bubbleCount: bubbleCount(Number(event.target.value)) })} />
+                    value={bubbleCount(activeBlock.bubbleCount ?? (countsTargets ? DEFAULT_TARGET_COUNT : undefined))}
+                    onChange={event => updatePage({ ...(countsTargets ? clearLibreContentFreeze() : {}), bubbleCount: bubbleCount(Number(event.target.value)) })} />
                 </div>
                 <div className="select-shell">
-                  <label htmlFor={`${quantityId}-target`}>Total à obtenir</label>
+                  <label htmlFor={`${quantityId}-target`}>{countsTargets ? 'Résultat cible' : 'Total à obtenir'}</label>
                   <NumberEntry id={`${quantityId}-target`} className="pill-input" min={1} max={MAX_BUBBLE_TARGET} step={1}
                     value={bubbleTarget(activeBlock.bubbleTarget)}
                     onChange={event => updatePage({ ...clearLibreContentFreeze(), bubbleTarget: bubbleTarget(Number(event.target.value)) })} />
@@ -666,8 +673,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   choices={Array.from({ length: ADDITION_GRID_MAX - ADDITION_GRID_MIN + 1 }, (_, i) => i + ADDITION_GRID_MIN)}
                   onChange={additionColumnDigits => updatePage({ additionColumnDigits })} />
               }
-              {activeBlock.exerciseType === pictureMathTypes.thirty && <>
-                <SelectBox label="Nombre de cartes" value={String(activeBlock.blackjackCards ?? 2)}
+              {isBlackjackType(activeBlock.exerciseType) && <>
+                <SelectBox label="Variante" value={String(activeBlock.blackjackCards ?? 2)}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), blackjackCards: value === '4' ? 4 : 2 })}>
                   <option value="2">Deux cartes</option>
                   <option value="4">Quatre cartes</option>

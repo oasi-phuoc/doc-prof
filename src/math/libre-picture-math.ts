@@ -1,4 +1,4 @@
-import { blackjackTarget, mazePaths, pictureMathTypes, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
+import { BLACKJACK_MAX_START, blackjackTarget, mazePaths, pictureMathTypes, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 
@@ -23,6 +23,14 @@ export function pictureMathEditor(item: MathItem) {
     case 'thirty': case 'twenty': {
       const total = picture.kind === 'thirty' ? blackjackTarget(picture.target) : 20
       const positions = picture.values.flatMap((_, index) => index === picture.hidden ? [] : [index])
+      if (picture.kind === 'thirty' && picture.subtract) {
+        const controls = positions.map((position, index) => field(index ? 'Nombre à retirer' : 'Départ', picture.values[position]!, index ? 0 : total + 1, BLACKJACK_MAX_START))
+        return model(controls, ([start, ...removed]) => {
+          const missing = start! - sum(removed) - total
+          if (missing < 0) return `Les nombres retirés doivent permettre d’atteindre ${total}.`
+          return result({ ...picture, values: [start!, ...removed, missing] }, String(missing))
+        }, mathObjects('Carte', 'Cartes', positions.length))
+      }
       return model(positions.map((pos, index) => field(`Nombre donné ${index + 1}`, picture.values[pos]!, 0, total)), (values) => {
         const missing = total - sum(values)
         if (missing < 0) return `Le total des nombres donnés doit être au plus ${total}.`

@@ -1,5 +1,6 @@
 import type { SubtractionObjectGroup } from './subtraction-objects'
 import type { MathTheoryLesson } from './theory-lessons'
+import type { MathItem } from './types'
 
 export type SubtractionTheoryExample = {
   label: string
@@ -25,6 +26,8 @@ type SubtractionTheory = {
   id: string
   lesson: MathTheoryLesson & { subtraction: SubtractionTheoryDetails }
 }
+
+export const SUBTRACTION_DECOMPOSITION_THEORY = 'math-theorie-soustraction-decomposition'
 
 export const subtractionTheories: readonly SubtractionTheory[] = [
   {
@@ -57,12 +60,12 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
     },
   },
   {
-    id: 'math-theorie-soustraction-decomposition',
+    id: SUBTRACTION_DECOMPOSITION_THEORY,
     lesson: {
       title: 'Décomposer pour soustraire',
       goal: 'Je sépare les dizaines et les unités pour calculer de tête.',
-      illustration: 'soustraire-dizaines-et-unites',
-      visualAlt: '54 se décompose en 50 et 4. 23 se décompose en 20 et 3. Il reste 30 et 1, soit 31.',
+      jumps: { start: 54, moves: [-20, -3] },
+      visualAlt: 'Sur la droite des nombres, on recule de 20 de 54 à 34, puis de 3 de 34 à 31.',
       words: [
         ['54', 'Nombre au départ', 'given'],
         ['−', 'Moins'],
@@ -74,7 +77,7 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
       subtraction: {
         numeral: 'II',
         objectives: ['Séparer un nombre en dizaines et unités.', 'Soustraire les dizaines et les unités.'],
-        recall: 'Une dizaine vaut 10 unités. Par exemple, 54 = 50 + 4.',
+        recall: 'Je recule de 20 sur la droite. J’arrive à 34. Je recule encore de 3. Il reste 31 vis.',
         context: 'Un atelier a 54 vis. On utilise 23 vis. Combien de vis reste-t-il ?',
         examples: [
           { label: 'Les unités suffisent', text: 'Enlève 20 à 60, puis 2 à 8. Réunis 40 et 6.', calculation: '68 − 22 = 40 + 6 = 46' },
@@ -100,7 +103,7 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
       steps: ['Je lis le calcul et je repère où se trouve le trou.', 'Je trouve la quantité enlevée avec une soustraction. Je retrouve le nombre au départ avec une addition.', 'Je remplace le trou et je vérifie le calcul.'],
       example: '8 − □ = 5 → 8 − 5 = 3 → 8 − 3 = 5',
       subtraction: {
-        numeral: 'IV',
+        numeral: 'III',
         objectives: ['Trouver la quantité enlevée.', 'Retrouver la quantité de départ.'],
         recall: 'Le signe = dit que les deux côtés ont la même valeur. Si 5 + 3 = 8, alors 8 − 3 = 5 et 8 − 5 = 3.',
         context: 'Il y a 8 cahiers sur la table. À la fin, il en reste 5. Combien de cahiers a-t-on rangés ?',
@@ -129,7 +132,7 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
       steps: ['J’écris les unités sous les unités et les dizaines sous les dizaines.', 'Si je manque d’unités, je change 1 dizaine en 10 unités.', 'Je calcule les unités, puis les dizaines.'],
       example: '42 − 17 = 25',
       subtraction: {
-        numeral: 'V',
+        numeral: 'IV',
         objectives: ['Aligner les chiffres dans les bonnes colonnes.', 'Faire un échange si nécessaire.'],
         recall: 'D veut dire dizaines et U veut dire unités. 42 vaut 4 dizaines et 2 unités, ou 3 dizaines et 12 unités.',
         context: 'Il y a 42 cartons au dépôt. On en expédie 17. Combien de cartons restent au dépôt ?',
@@ -147,4 +150,20 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
 
 export function subtractionTheoryForType(type: string) {
   return subtractionTheories.find(({ id }) => id === type)
+}
+
+type SavedTheory = NonNullable<MathItem['mathTheory']>
+
+export function updateSavedSubtractionTheory(type: string, saved: SavedTheory): SavedTheory {
+  const current = subtractionTheoryForType(type)?.lesson
+  if (!current || !saved.subtraction) return saved
+  const mergeJumps = type === SUBTRACTION_DECOMPOSITION_THEORY && !saved.jumps
+  if (!mergeJumps && current.subtraction.numeral === saved.subtraction.numeral) return saved
+  const recall = mergeJumps && saved.subtraction.recall === 'Une dizaine vaut 10 unités. Par exemple, 54 = 50 + 4.'
+    ? current.subtraction.recall : saved.subtraction.recall
+  return {
+    ...saved,
+    ...(mergeJumps ? { jumps: current.jumps, visualAlt: current.visualAlt } : {}),
+    subtraction: { ...saved.subtraction, recall, numeral: current.subtraction.numeral },
+  }
 }

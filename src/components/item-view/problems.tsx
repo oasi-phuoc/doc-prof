@@ -27,7 +27,7 @@ import { MoneyChangeBoard } from './money-change'
 import { LogistiqueTableView } from './logistique-table'
 import { LogistiqueVisualExerciseView } from './logistique-visual'
 import { AdditionGroups } from './addition-theory-visuals'
-import { SubtractionObjectRow } from './subtraction'
+import { PictureSubtractionEquation, SubtractionObjectRow } from './subtraction'
 import { formatPointsLabel } from '@/tpm/test'
 import type { LogistiqueResponseLines, MathItem, PreviewMode } from '@/math/types'
 import {
@@ -968,13 +968,17 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
   const addition = item.additionObject && item.a != null && item.b != null &&
     Number.isInteger(item.a) && Number.isInteger(item.b) && item.a > 0 && item.b > 0 && item.a + item.b <= PICTURE_ADDITION_MAX_TOTAL
     ? { object: item.additionObject, left: item.a, right: item.b } : undefined
-  if (addition || subtraction) {
+  if (subtraction) {
+    const { start, removed } = subtraction
+    return <div className="addition-picture-exercise is-subtraction">
+      <div className="addition-theory-group"><SubtractionObjectRow {...subtraction} transparent /></div>
+      <PictureSubtractionEquation values={[start, removed, start - removed]} show={show} />
+    </div>
+  }
+  if (addition) {
     return (
-      <div className={`addition-picture-exercise${subtraction ? ' is-subtraction' : ''}`} data-addition-object={addition?.object}>
-        {subtraction ? <>
-          <div className="addition-theory-group"><SubtractionObjectRow {...subtraction} transparent /></div>
-          <span className="subtraction-picture-expression">{subtraction.start} − {subtraction.removed}</span>
-        </> : addition && <AdditionGroups {...addition} />}
+      <div className="addition-picture-exercise" data-addition-object={addition.object}>
+        <AdditionGroups {...addition} />
         <span className="addition-picture-equals">=</span>
         <span className={`answer-line-field compact inline-answer-line${show ? ' filled' : ''}`}>
           {show ? item.answer : '\u00a0'}

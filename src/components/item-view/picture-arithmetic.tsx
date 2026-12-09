@@ -55,7 +55,8 @@ function SquareMaze({ activity, show }: { activity: Maze; show: boolean }) {
   const ends = paths.map((path) => path.at(-1) ?? 0)
   const solutions = new Set(route)
   const targets = subtractionPathTargets(activity)
-  const iconRow = (positions: number[], footer: boolean) => <div className="picture-maze-animals">
+  const iconRow = (positions: number[], footer: boolean) => <div className="picture-maze-animals"
+    data-adjacent={Math.abs(positions[0]! % width - positions[1]! % width) < 2 || undefined}>
     {positions.map((position, i) => {
       const label = footer ? ['Faon', 'Renardeau'][i] : ['Biche', 'Renarde'][i] + `, résultat ${targets[i]}`
       return <div key={i} style={{ gridColumn: position % width + 1 }} role="img" aria-label={label}>
@@ -134,12 +135,14 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
     const pairs = activity.values.length / 2
     const number = activity.values.reduce((seed, value) => seed * 3 + value, 0)
     const outline = activity.outline ?? BLACKJACK_OUTLINES[number % BLACKJACK_OUTLINES.length]
-    return <div className="picture-blackjack" data-outline={outline} style={{ '--card-pairs': pairs } as CSSProperties}>
+    return <div className="picture-blackjack" data-outline={outline} data-subtract={activity.subtract || undefined} style={{ '--card-pairs': pairs } as CSSProperties}>
       {Array.from({ length: pairs }, (_, pair) => (
         <div className="picture-blackjack-pair" key={pair}>
           {activity.values.slice(pair * 2, pair * 2 + 2).map((value, i) => {
             const missing = pair * 2 + i === activity.hidden && !show
-            return <span className="picture-blackjack-face" data-solution={show && pair * 2 + i === activity.hidden || undefined} key={i} aria-label={missing ? 'Carte à compléter' : undefined}>
+            const first = activity.subtract && pair === 0 && i === 0
+            return <span className="picture-blackjack-face" data-start={first || undefined} data-solution={show && pair * 2 + i === activity.hidden || undefined}
+              key={i} aria-label={missing ? 'Carte à compléter' : first ? `Nombre de départ ${value}` : undefined}>
               {missing ? '' : value}
             </span>
           })}
@@ -191,7 +194,6 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
       </div>
     </div>
     <div className="picture-pirate-scrolls">{activity.scrolls.map(({ name, calculations, valid }) => <section key={name}>
-      <img src="/lib/images/maths/collections/parchemin-pirates.webp" alt="" />
       <div className="picture-pirate-scroll-content">
         <strong className={show && valid ? 'is-solution' : ''}>{name}</strong>
         <ul>{calculations.map(({ text, result }, i) => <li key={i}>{text}

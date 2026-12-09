@@ -2,9 +2,9 @@ import type { MathItem, WorksheetBlock } from './types'
 import { isGuidedColumnType, isSingleColumnPractice } from './guided-practice'
 import { isFundamentalPractice, SHAPE_PRACTICE } from './fundamental-practice'
 import { BASE_TEN_EXCHANGES, isComparisonWorkshop, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, SORT_NUMBERS } from './numeracy-workshop'
-import { pictureMathTypes } from './arithmetic-pictures'
-import { CALCULATION_CHAIN, FISHING_ADDITION, MISSING_SIGNS, PICTURE_ADDITIONS, SUM_BUBBLES } from './illustrated-arithmetic'
-import { SUBTRACTION_IMAGES } from './subtraction-objects'
+import { fillsPictureActivityPage, isBlackjackType, pictureMathTypes } from './arithmetic-pictures'
+import { CALCULATION_CHAIN, FISHING_ADDITION, PICTURE_ADDITIONS, SUM_BUBBLES } from './illustrated-arithmetic'
+import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from './subtraction-objects'
 import { isConfigurableArithmeticLine } from './line-arithmetic'
 import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { comparisonTypes } from './comparison'
@@ -22,12 +22,12 @@ export function worksheetBlockColumns({ columns, exerciseType, items }: Workshee
   if (isComparisonWorkshop(exerciseType) && items.some(({ numberWorkshop }) => numberWorkshop?.kind === 'group' && numberWorkshop.circle)) {
     return items.length > 1 ? 2 : 1
   }
-  if (exerciseType === NUMBER_LINE || exerciseType === NUMBER_SEQUENCE || exerciseType === MISSING_SIGNS ||
+  if (exerciseType === NUMBER_LINE || exerciseType === NUMBER_SEQUENCE ||
       exerciseType === SORT_NUMBERS || exerciseType === comparisonTypes.bricks || exerciseType === comparisonTypes.bags ||
       exerciseType === measurementTypes.dough) return 1
-  if ([PICTURE_ADDITIONS, SUBTRACTION_IMAGES, SUM_BUBBLES, FISHING_ADDITION, CALCULATION_CHAIN,
-    pictureMathTypes.bee, pictureMathTypes.paths, pictureMathTypes.keys].includes(exerciseType)) return 1
-  if (exerciseType === pictureMathTypes.thirty &&
+  if (fillsPictureActivityPage(exerciseType) || [PICTURE_ADDITIONS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, SUM_BUBBLES,
+    FISHING_ADDITION, CALCULATION_CHAIN, pictureMathTypes.bee].includes(exerciseType)) return 1
+  if (isBlackjackType(exerciseType) &&
     items.some(item => item.pictureMath?.kind === 'thirty' && item.pictureMath.values.length === 4)) return Math.min(columns ?? 2, 2)
   if (exerciseType === UNDERSTAND_PROBLEM ||
     !isConfigurableArithmeticLine(exerciseType) && items.some(item => (item.lineOperands?.length ?? 0) > 2)) return 1

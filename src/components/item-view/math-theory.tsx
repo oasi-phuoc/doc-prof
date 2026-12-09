@@ -48,8 +48,8 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
       </div>)}
     </div>} />
   if (lesson.chart || lesson.jumps) return <MathStudySheet lesson={lesson} page={page}
-    stepsOnSecondPage={Boolean(page)} visual={lesson.chart ? <ReadingChartView chart={lesson.chart} show={false} />
-      : <JumpDiagram jumps={lesson.jumps!} />} />
+    stepsOnSecondPage={Boolean(page && (compact || !lesson.subtraction))} visual={lesson.chart ? <ReadingChartView chart={lesson.chart} show={false} />
+      : <JumpDiagram jumps={lesson.jumps!} alt={lesson.visualAlt} />} />
 
   const filename = lesson.illustration ? `falc/${lesson.illustration}` : lesson.topic
   const defaultImage = lesson.illustration?.startsWith('/') ? lesson.illustration : visuals[`../../math/media/theory/${filename}.png`]
@@ -136,13 +136,13 @@ function PlaceValueWithZero({ lesson }: { lesson: NonNullable<MathItem['mathTheo
   )
 }
 
-function JumpDiagram({ jumps }: { jumps: { start: number; moves: number[] } }) {
+function JumpDiagram({ jumps, alt }: { jumps: { start: number; moves: number[] }; alt: string }) {
   const stops = jumps.moves.reduce((stops, change) => [...stops, stops.at(-1)! + change], [jumps.start])
   const descending = jumps.moves[0]! < 0
   const width = 460
   const begin = 28, end = 432
   const x = (index: number) => (descending ? end : begin) + index * (end - begin) * (descending ? -1 : 1) / jumps.moves.length
-  return <svg className="practice-track" viewBox={`0 0 ${width} 86`} role="img" aria-label="Sauts entre les étapes du calcul">
+  return <svg className="practice-track" viewBox={`0 0 ${width} 86`} role="img" aria-label={alt || 'Sauts entre les étapes du calcul'}>
     <path d="M20 55H440l-6-4m6 4-6 4" />
     {stops.map((stop, i) => <g key={stop}>
       <path d={`M${x(i)} 50v11`} />

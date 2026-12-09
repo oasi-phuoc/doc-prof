@@ -1176,6 +1176,7 @@ export type ExerciseBlock = {
   doorCount?: number
   doorDecoyCount?: number
   closestDecoyCount?: number
+  closestGroupCount?: number
   feederBagCount?: number
   feederDecoyCount?: number
   additionColumnVariant?: import('./column-arith').AdditionColumnVariant

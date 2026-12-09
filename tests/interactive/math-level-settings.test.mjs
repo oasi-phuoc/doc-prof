@@ -15,8 +15,8 @@ const { workshopValueEditor } = load(root + '/src/math/libre-workshop-values.ts'
 const { numberSequence } = load(root + '/src/components/generator/libre/number-sequence.ts')
 const { textExerciseEditor } = load(root + '/src/math/libre-text-exercises.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
-const { SUBTRACTION_IMAGES, subtractionObjectItems } = load(root + '/src/math/subtraction-objects.ts')
-const { BAG_ADD, BAG_SUBTRACT, bagArithmeticItems, bagSweets, CALCULATION_CHAIN, MISSING_SIGNS } = load(root + '/src/math/illustrated-arithmetic.ts')
+const { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, sheepPenItems, subtractionObjectItems } = load(root + '/src/math/subtraction-objects.ts')
+const { BAG_ADD, BAG_SUBTRACT, bagArithmeticItems, bagSweets, CALCULATION_CHAIN, MISSING_SIGNS, SUBTRACTION_TARGETS } = load(root + '/src/math/illustrated-arithmetic.ts')
 const { illustratedArithmeticValueEditor } = load(root + '/src/math/libre-illustrated-arithmetic.ts')
 const { numericExerciseFields } = load(root + '/src/math/libre-numeric-exercises.ts')
 const { withMathObjectQuantities } = load(root + '/src/math/object-quantities.ts')
@@ -64,7 +64,34 @@ test('subtraction and addition share bag limits and illustrations', () => {
     [[1, 100], [1, 20]])
 })
 
-test('calculation loop counts persist and retain saved steps, and missing signs default to ten in one column', () => {
+test('sheep pens and the target game are generated and ordered in the subtraction topic', () => {
+  const order = typesForTopic('soustraction').map(({ id }) => id)
+  const first = order.indexOf(SHEEP_PEN_SUBTRACTION)
+  assert.deepEqual(order.slice(first, first + 5), [SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, BAG_SUBTRACT, SUBTRACTION_TARGETS, CALCULATION_CHAIN])
+  assert.equal(sheepPenItems(createRng(42), 25).length, 25)
+  const pens = worksheet('algèbre', SHEEP_PEN_SUBTRACTION, 'facile', 42, { count: 2 })
+  assert.equal(pens.length, 2)
+  for (const pen of pens) {
+    assert.ok(pen.hideItemNumber && pen.b <= pen.a && pen.a <= 10)
+    assert.equal(pen.answer, String(pen.a - pen.b))
+    assert.equal(illustratedArithmeticValueEditor(pen).change(2, 3).illustratedArithmetic.dogs, 3)
+  }
+  const players = new Set()
+  for (let seed = 1; seed <= 100; seed++) {
+    const [item] = worksheet('algèbre', SUBTRACTION_TARGETS, 'facile', seed, { count: 1, bubbleCount: 24, bubbleTarget: seed })
+    const { differences, target, player } = item.illustratedArithmetic
+    players.add(player)
+    assert.equal(target, seed)
+    assert.equal(differences.length, 24)
+    assert.equal(new Set(differences.map(pair => pair.join())).size, 24)
+    const correct = differences.filter(([a, b]) => a - b === target)
+    assert.equal(correct.length, 8)
+    assert.equal(item.answer, correct.map(pair => pair.join(' − ')).join(', '))
+  }
+  assert.equal(players.size, 10)
+})
+
+test('calculation link counts retain saved steps and missing signs default to twelve in two columns', () => {
   const build = (type, settings) => worksheet('algèbre', type, 'facile', 42, settings)
   const saved = build(CALCULATION_CHAIN, { count: 1 })[0]
   const chain = saved.illustratedArithmetic
@@ -82,8 +109,12 @@ test('calculation loop counts persist and retain saved steps, and missing signs 
     assert.equal(item.answer, String(value))
   }
   const { preferredCount, preferredColumns } = exerciseTypeById[MISSING_SIGNS]
-  assert.deepEqual([preferredCount, preferredColumns], [10, 1])
-  assert.equal(build(MISSING_SIGNS, { count: preferredCount, columns: preferredColumns }).length, 10)
+  assert.deepEqual([preferredCount, preferredColumns], [12, 2])
+  for (const columns of [1, 2, 3]) {
+    const items = build(MISSING_SIGNS, { count: preferredCount, columns })
+    assert.equal(worksheetBlockColumns({ exerciseType: MISSING_SIGNS, columns, items }), columns)
+    assert.equal(items.length, 12)
+  }
 })
 
 test('the illustrated subtraction grids, keys and treasure chest have the requested counts', () => {
@@ -113,9 +144,34 @@ test('the illustrated subtraction grids, keys and treasure chest have the reques
     const [a, b] = text.split(' − ').map(Number)
     return a - b === result && resizedKeys.doors.includes(result)
   }))
-  const chest = build('pirates').pictureMath
-  assert.equal(chest.code.length, 4)
-  assert.deepEqual(chest.scrolls.map(scroll => scroll.calculations.length), [4, 4, 4])
+  const chest = build('pirates')
+  const verifyChest = ({ pictureMath: { code, scrolls }, answer }) => {
+    const compare = (a, b) => a - b
+    assert.equal(new Set(code).size, 4)
+    assert.equal(new Set(scrolls.map(({ name }) => name)).size, 6)
+    assert.deepEqual(scrolls.map(({ calculations }) => calculations.length), [4, 4, 4, 4, 4, 4])
+    const calculations = new Set()
+    for (const scroll of scrolls) {
+      const results = scroll.calculations.map(({ text, result }) => {
+        const [a, sign, b] = text.split(' ')
+        const [first, second] = [Number(a), Number(b)]
+        assert.equal(result, sign === '−' ? first - second : first + second)
+        calculations.add(sign === '−' ? text : [first, second].sort(compare).join(' + '))
+        return result
+      })
+      assert.equal(scroll.valid, results.sort(compare).join() === [...code].sort(compare).join())
+    }
+    assert.equal(calculations.size, 24)
+    const winners = scrolls.filter(({ valid }) => valid)
+    assert.equal(winners.length, 2)
+    assert.equal(answer, winners.map(({ name }) => name).join(', '))
+  }
+  verifyChest(chest)
+  const { code, scrolls } = chest.pictureMath
+  const previous = scrolls.filter(({ valid }) => !valid).slice(0, 2).concat(scrolls.find(({ valid }) => valid))
+  const reopened = build('pirates', { libreItems: [{ ...chest, pictureMath: { kind: 'pirates', code, scrolls: previous } }] })
+  verifyChest(reopened)
+  for (const saved of previous) assert.deepEqual(reopened.pictureMath.scrolls.find(({ name }) => name === saved.name), saved)
 })
 
 test('both arithmetic strategies have the same layout and the theory is ordered before mental calculation', () => {
@@ -130,9 +186,14 @@ test('both arithmetic strategies have the same layout and the theory is ordered 
     }
   }
   const subtraction = typesForTopic('soustraction').map(({ id }) => id)
-  const strategy = subtraction.indexOf('math-theorie-soustraction-en-deux-sauts')
-  assert.ok(strategy >= 0 && subtraction[strategy + 1] === 'soustraction-decompose')
+  const strategy = 'math-theorie-soustraction-decomposition'
+  assert.ok(subtraction.indexOf(strategy) < subtraction.indexOf('soustraction-decompose'))
+  assert.ok(!subtraction.includes('math-theorie-soustraction-en-deux-sauts'))
   assert.ok(!subtraction.includes('math-theorie-soustraction-compter-en-avant'))
+  const theories = subtraction.filter(type => type.startsWith('math-theorie-')).map(type =>
+    worksheet('algèbre', type, 'facile', 42, { count: 1 })[0].mathTheory)
+  assert.deepEqual(theories.map(lesson => lesson.subtraction.numeral), ['I', 'II', 'III', 'IV'])
+  assert.deepEqual(theories[1].jumps, { start: 54, moves: [-20, -3] })
 })
 
 test('estimation groups the rounding theory and respects the question and distractor settings', () => {
@@ -156,6 +217,46 @@ test('estimation groups the rounding theory and respects the question and distra
     for (const { calculation, target } of choices) {
       const [a, b] = calculation.split(' − ').map(Number)
       assert.ok(results.every(value => value === target || Math.abs(a - b - target) < Math.abs(a - b - value)))
+    }
+  }
+  const sheets = buildWorksheets([{ domain: 'algèbre', exerciseType: type, difficulty: 'facile', topic: 'estimation',
+    count: 8, columns: 1, closestGroupCount: 5, closestDecoyCount: 4 }], 42)
+  const printed = new Map()
+  for (const [pageIndex, sheet] of sheets.entries()) {
+    for (const { mentalPractice } of sheet.items) {
+      const { group, target, distractors } = mentalPractice
+      const print = printed.get(group) ?? { pageIndex, targets: new Set(), distractors }
+      assert.equal(print.pageIndex, pageIndex)
+      assert.deepEqual(print.distractors, distractors)
+      print.targets.add(target)
+      printed.set(group, print)
+    }
+  }
+  assert.equal(printed.size, 5)
+  for (const { targets, distractors } of printed.values()) {
+    assert.equal(targets.size, 8)
+    assert.equal(new Set([...targets, ...distractors]).size, 12)
+  }
+})
+
+test('subtraction blackjack starts above the target and closes the difference in both variants', () => {
+  const type = 'soustraction-images-blackjack'
+  const order = typesForTopic('soustraction').map(({ id }) => id)
+  assert.ok(order.indexOf(type) >= 0 && order.indexOf(type) < order.indexOf('soustraction-decompose'))
+  for (const blackjackCards of [2, 4]) {
+    const items = worksheet('algèbre', type, 'facile', 42, { count: 9, blackjackCards, blackjackTarget: 30 })
+    assert.equal(items.length, 9)
+    assert.equal(new Set(items.map(item => item.pictureMath.values[0])).size, 9)
+    for (const item of items) {
+      const { values, target, hidden } = item.pictureMath
+      const [start, ...removed] = values
+      assert.equal(values.length, blackjackCards)
+      assert.equal(hidden, blackjackCards - 1)
+      assert.ok(start > target)
+      assert.equal(start - removed.reduce((sum, amount) => sum + amount, 0), target)
+      assert.equal(Number(item.answer), values[hidden])
+      const adjusted = pictureMathEditor(item).change(0, start + 1)
+      assert.equal(Number(adjusted.answer), Number(item.answer) + 1)
     }
   }
 })

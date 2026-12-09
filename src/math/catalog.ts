@@ -10,7 +10,7 @@ import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, SUBTRACTION_MENTAL, LEGACY_H
 import { mentalTypes, squirrelInstruction, TRAIL_MAX_COUNT } from './mental-practice'
 import { countingTypes } from './counting'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
-import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionPicturePractices } from './picture-exercise-catalog'
+import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
 import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
@@ -20,9 +20,9 @@ import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS, SORT_NUMBERS } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
-import { BAG_ADD, BAG_MAX_MOVED, BAG_MAX_START, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUM_BUBBLES } from './illustrated-arithmetic'
+import { BAG_ADD, BAG_MAX_MOVED, BAG_MAX_START, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUBTRACTION_TARGETS, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, PROBLEM_CHOICE_COUNT, PROBLEM_READING_COUNT, READ_PROBLEM, READ_PROBLEM_INSTRUCTION, UNDERSTAND_PROBLEM, UNDERSTAND_PROBLEM_INSTRUCTION } from './problem-study'
-import { SUBTRACTION_IMAGES, SUBTRACTION_IMAGE_MAX_TOTAL } from './subtraction-objects'
+import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, SUBTRACTION_IMAGE_MAX_TOTAL } from './subtraction-objects'
 import { subtractionTheories } from './subtraction-theory'
 import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyType, shapeStudies } from './shape-properties'
 import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRACTICE } from './fundamental-practice'
@@ -262,6 +262,7 @@ const archivedMathPractices = [
   decompositionPractices.subtractionRound,
   theoryType(ARCHIVED_ROUNDING_HUNDRED_THEORY, 'estimation', mathTheoryUnitForType(ARCHIVED_ROUNDING_HUNDRED_THEORY)!.label),
   theoryType(ARCHIVED_SUBTRACTION_FORWARD_THEORY, 'soustraction', mathTheoryUnitForType(ARCHIVED_SUBTRACTION_FORWARD_THEORY)!.label),
+  theoryType(SUBTRACTION_JUMPS_THEORY, 'soustraction', mathTheoryUnitForType(SUBTRACTION_JUMPS_THEORY)!.label),
   ...worksheetPracticeTypes.filter(({ id }) => archivedWorksheetPracticeIds.has(id)),
   ...comparisonPractices.filter(({ id }) => archivedComparisonIds.has(id)),
   t(mentalTypes.pond, COMPARISON_TOPIC, 'Nénuphars · Traverser l’étang', 'Tracer un chemin avec des résultats inférieurs à 50 ou supérieurs à 100.',
@@ -672,22 +673,28 @@ export const exerciseTypes: ExerciseType[] = [
     ADDITION_TABLE_VARIANTS.cells.instruction, 'ligne', { preferredColumns: 2, preferredCount: 4 }),
 
   subtractionTheoryTypes[0]!,
-  t(SUBTRACTION_IMAGES, 'soustraction', 'Soustractions en images', `Compter ce qui reste en partant de 0 à ${SUBTRACTION_IMAGE_MAX_TOTAL} objets.`, 'Regardez les objets barrés. Comptez les objets qui restent. Complétez chaque soustraction.', 'ligne', {
+  t(SHEEP_PEN_SUBTRACTION, 'soustraction', 'Soustractions en images I', 'Trouver combien de moutons restent dans l’enclos.',
+    'Comptez les moutons dans chaque enclos. Le loup a mangé le nombre de moutons indiqué dans sa bulle. Écrivez la soustraction pour trouver combien de moutons restent.', 'ligne',
+    { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
+  t(SUBTRACTION_IMAGES, 'soustraction', 'Soustractions en images II', `Compter ce qui reste en partant de 0 à ${SUBTRACTION_IMAGE_MAX_TOTAL} objets.`, 'Regardez les objets barrés. Comptez les objets qui restent. Complétez chaque soustraction.', 'ligne', {
     preferredColumns: 1, preferredCount: 6, maxCount: 8, supportsNumberRange: false,
   }),
-  t(BAG_SUBTRACT, 'soustraction', 'Soustraction en images II', `Retirer jusqu’à ${BAG_MAX_MOVED} sucreries du contenu d’un sac de 1 à ${BAG_MAX_START} sucreries.`,
+  t(BAG_SUBTRACT, 'soustraction', 'Soustractions en images III', `Retirer jusqu’à ${BAG_MAX_MOVED} sucreries du contenu d’un sac de 1 à ${BAG_MAX_START} sucreries.`,
     'Lisez le nombre sur le sac. Comptez les sucreries dans le cadre. Soustrayez-les du total. Écrivez le résultat.', 'ligne',
     bagExerciseOptions),
+  t(SUBTRACTION_TARGETS, 'soustraction', 'Tir au but', 'Repérer les soustractions qui donnent le résultat demandé.',
+    'Effectuez les soustractions sur les cibles. Entourez celles qui donnent le résultat demandé.', 'ligne',
+    { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(CALCULATION_CHAIN, 'soustraction', 'Chaînes de calcul', 'Enchaîner des additions et des soustractions.',
-    'Suivez les flèches. Effectuez chaque calcul. Écrivez le résultat dans la boucle suivante.', 'ligne',
+    'Suivez les flèches. Effectuez chaque calcul. Écrivez le résultat dans le maillon suivant.', 'ligne',
     { preferredColumns: 1, preferredCount: 3, maxCount: 15, supportsNumberRange: false }),
   t(MISSING_SIGNS, 'soustraction', '=, + ou − ?', 'Retrouver les signes qui rendent une égalité vraie.',
     'Écris les signes =, + ou − entre les nombres. L’égalité doit être correcte.', 'ligne',
-    { preferredColumns: 1, preferredCount: 10, maxCount: 25, supportsNumberRange: false }),
+    { preferredColumns: 2, preferredCount: 12, maxCount: 25, supportsNumberRange: false }),
   ...subtractionPicturePractices,
   t('soustraction-ligne', 'soustraction', 'En ligne', 'Calculer 83 − 46 = ?', 'Calculez chaque soustraction.', 'ligne', { preferredColumns: 2, preferredCount: 12 }),
   subtractionTheoryTypes[1]!,
-  theoryType(SUBTRACTION_JUMPS_THEORY, 'soustraction', mathTheoryUnitForType(SUBTRACTION_JUMPS_THEORY)!.label),
+  subtractionBlackjackPractice,
   t(
     SUBTRACTION_MENTAL,
     'soustraction',

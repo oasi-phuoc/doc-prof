@@ -6,13 +6,13 @@ import { isMeasurementWorkshop, measurementWorkshopItems } from './measurement-w
 import { isWorksheetPractice, PLACE_LARGE_NUMBERS, worksheetPracticeItems } from './worksheet-practice'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
-import { closestResultItems, isMentalTable, MAX_CLOSEST_QUESTIONS, mentalPracticeItems, mentalTypes, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
+import { closestResultGroups, closestResultItems, isMentalTable, mentalPracticeItems, mentalTypes, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
 import { comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
 import { measurementPictures, measurementTypes } from './measurement-pictures'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { picturePracticeCapacity } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
-import { subtractionTheoryForType } from './subtraction-theory'
+import { subtractionTheoryForType, updateSavedSubtractionTheory } from './subtraction-theory'
 import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
@@ -28,7 +28,7 @@ import { countingItems, countingTypes, NUMBER_WRITING_INSTRUCTIONS, numberWritin
   resizeCountingChoices } from './counting'
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticSettings, normalizeMentalStrategy,
-  beeMazeInstruction, blackjackInstruction, feederDecoyCount, feederInstruction, isFeederDefaultInstruction, limitPirateScrolls, pictureMathTypes, pyramidRows, resizeKeyDoorPuzzle, resizeSubtractionPaths } from './arithmetic-pictures'
+  beeMazeInstruction, blackjackInstruction, completePirateScrolls, feederDecoyCount, feederInstruction, fillsPictureActivityPage, isFeederDefaultInstruction, pictureMathTypes, pyramidRows, resizeKeyDoorPuzzle, resizeSubtractionPaths } from './arithmetic-pictures'
 import { keyDoorCounts, keyDoorInstruction } from './key-doors'
 import { BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagArithmetic, normalizeBubbles, normalizeFishingAddition, resizeCalculationChain, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
@@ -671,7 +671,10 @@ export function buildPage(
         savedInstruction === 'Compte les objets au départ. Enlève les objets entourés. Compte les objets qui restent. Écris la soustraction.' ||
         savedInstruction === 'Lisez le nombre dans le sac. Comptez les objets dans le cadre. Soustrayez-les du total. Écrivez le résultat.'
       ) ||
-      block.exerciseType === CALCULATION_CHAIN && savedInstruction === 'Suis les flèches. Fais le calcul. Écris chaque résultat dans la case suivante.' ||
+      block.exerciseType === CALCULATION_CHAIN && (
+        savedInstruction === 'Suis les flèches. Fais le calcul. Écris chaque résultat dans la case suivante.' ||
+        savedInstruction === 'Suivez les flèches. Effectuez chaque calcul. Écrivez le résultat dans la boucle suivante.'
+      ) ||
       block.exerciseType === pictureMathTypes.paths &&
         savedInstruction === 'Calcule les soustractions. Lis le nombre sous chaque animal. Colorie son chemin jusqu’à son petit. Utilise une couleur différente pour chaque animal.'
     const libre =
@@ -731,7 +734,8 @@ export function buildPage(
           ? resizeSubtractionPaths(originalItem, createRng(blockGenerationSeed + index * 7919), block)
         : block.exerciseType === pictureMathTypes.keys
           ? resizeKeyDoorPuzzle(originalItem, createRng(blockGenerationSeed + index * 7919), block)
-        : block.exerciseType === pictureMathTypes.pirates ? limitPirateScrolls(originalItem)
+        : block.exerciseType === pictureMathTypes.pirates
+          ? completePirateScrolls(originalItem, createRng(blockGenerationSeed + index * 7919))
         : block.exerciseType === FISHING_ADDITION ? normalizeFishingAddition(originalItem, block.fishingDecoyCount, block.fishingRodCount, result.items[index]?.illustratedArithmetic)
         : block.exerciseType === SUM_BUBBLES ? normalizeBubbles(originalItem, block.bubbleCount, result.items[index]?.illustratedArithmetic)
         : riddle && originalItem.numberWorkshop?.kind === 'group' && !originalItem.numberWorkshop.riddle
@@ -742,6 +746,10 @@ export function buildPage(
       const sanitized = item.logistiqueWording
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      if (libre && sanitized.mathTheory) {
+        const mathTheory = updateSavedSubtractionTheory(block.exerciseType, sanitized.mathTheory)
+        if (mathTheory !== sanitized.mathTheory) return { ...sanitized, mathTheory }
+      }
       if (block.exerciseType === pictureMathTypes.pyramid && sanitized.pictureMath?.kind === 'pyramid') {
         const pictureMath = { ...sanitized.pictureMath, shape: block.pyramidShape }
         if (!pictureMath.example) return { ...sanitized, pictureMath, hideItemNumber: true }
@@ -920,8 +928,8 @@ export function buildPage(
           ? savedInstruction && ![keyDoorInstruction(0), keyDoorInstruction(1),
               'Calcule le résultat sur chaque clé. Relie la clé à la porte qui porte ce nombre. Certaines clés n’ouvrent aucune porte.'].includes(savedInstruction)
             ? savedInstruction : keyDoorInstruction(keyDoorCounts(block).decoys)
-        : block.exerciseType === pictureMathTypes.thirty && items[0]?.pictureMath?.kind === 'thirty'
-          ? blackjackInstruction(items[0].pictureMath.target)
+        : items[0]?.pictureMath?.kind === 'thirty'
+          ? blackjackInstruction(items[0].pictureMath.target, items[0].pictureMath.subtract)
         : commonComparisonInstruction ? result.instruction : frogColoring || combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
         ? libre?.instruction.trim() || result.instruction : libre?.instruction ?? result.instruction,
       plainInstructionColors: block.plainInstructionColors,
@@ -1064,7 +1072,6 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   const gap = Math.max(0, (block.questionGapPx ?? 4) - 4)
   if (type === mentalTypes.sums) return Math.max(2, Math.floor((a5 ? 5 : largeText ? 7 : 10) * 60 / (60 + gap)))
   if (type === mentalTypes.differences) return Math.max(3, Math.floor((a5 ? 9 : largeText ? 12 : 16) * 31 / (31 + gap)))
-  if (type === mentalTypes.closest) return MAX_CLOSEST_QUESTIONS
   if (type === mentalTypes.pastries || type === mentalTypes.chocolates) return a5 ? 1 : 2
   if (Object.values<string>(mentalTypes).includes(type)) return 1
   if (isMathTopicGlossary(type)) return a5 ? (largeText ? 3 : 4) : (largeText ? 6 : 8)
@@ -1151,7 +1158,8 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
     const hasFullPageContent = (block: WorksheetBlock) =>
       (!flowsWithAlgebra(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || block.exerciseType === FISHING_ADDITION || block.exerciseType === mentalTypes.squirrel ||
-      block.exerciseType === pictureMathTypes.bee || block.problemHelp || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
+      block.exerciseType === pictureMathTypes.bee || fillsPictureActivityPage(block.exerciseType) ||
+      block.problemHelp || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
       block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning) ||
       (worksheet.blocks.length > 1 && isGrammaireTheoryType(block.exerciseType))
     const mathPagination = usesMathAutoPagination(page.domain)
@@ -1219,6 +1227,25 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           return
         }
         const largeText = (logisticsLayout?.fontScale ?? 1) > 1.25
+        if (block.exerciseType === mentalTypes.closest) {
+          const groups = [...closestResultGroups(block.items).values()]
+          const groupSize = groups[0]?.length ?? 0
+          const first = block.items[0]?.mentalPractice
+          const resultCount = groupSize + (first?.kind === 'closest' ? first.distractors?.length ?? 1 : 0)
+          let itemOffset = 0
+          for (let start = 0; start < groups.length;) {
+            const header = !logisticsLayout?.hideChrome && index === 0 && !continuation
+            // A dense group uses three rows of cards in A5. Keep each question intact.
+            const groupsPerPage = a5
+              ? largeText || header || start === 0 || groupSize > 8 || resultCount > 14 ? 1 : 2
+              : largeText || header ? 2 : 3
+            const items = groups.slice(start, start + groupsPerPage).flat()
+            append([{ ...block, ...headingForSlice(block, itemOffset, block.items), items, itemOffset, sourceBlockIndex }])
+            itemOffset += items.length
+            start += groupsPerPage
+          }
+          return
+        }
         const [additionOpening, additionPractice] = block.items
         if (page.domain === 'algèbre' && a5 && block.items.length === 2 &&
           additionOpening?.mathTheory?.additionSheet?.page === 1 && additionPractice?.mathTheory?.additionSheet?.page === 2) {

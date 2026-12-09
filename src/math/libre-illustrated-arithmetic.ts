@@ -1,8 +1,8 @@
 import { inlineOp } from './column-arith'
-import { bubbleTarget, DEFAULT_BUBBLE_TARGET, FISHING_MAX_TOTAL, isBagArithmetic, isIllustratedArithmetic, MAX_BUBBLE_TARGET, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, type IllustratedArithmetic } from './illustrated-arithmetic'
+import { bubbleTarget, DEFAULT_BUBBLE_TARGET, FISHING_MAX_TOTAL, isBagArithmetic, isIllustratedArithmetic, MAX_BUBBLE_TARGET, MAX_TARGET_OPERAND, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, subtractionTargetAnswer, type IllustratedArithmetic } from './illustrated-arithmetic'
 import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
-import { SUBTRACTION_IMAGES, SUBTRACTION_IMAGE_MAX_TOTAL } from './subtraction-objects'
+import { SHEEP_PEN_MAX_DOGS, SUBTRACTION_IMAGES, SUBTRACTION_IMAGE_MAX_TOTAL } from './subtraction-objects'
 import type { MathItem } from './types'
 
 export function hasIllustratedArithmeticValues(type: string) {
@@ -29,6 +29,25 @@ export function illustratedArithmeticValueEditor(item: MathItem): MathEditorMode
         subtractionObjects: { object, start: a!, removed: b! },
       })
   }
+  if (picture?.kind === 'sheep-pen' && item.a != null && item.b != null) {
+    return model([control('Moutons au départ', item.a, 1, SUBTRACTION_IMAGE_MAX_TOTAL),
+      control('Moutons mangés', item.b, 0, SUBTRACTION_IMAGE_MAX_TOTAL),
+      control('Chiens de berger', picture.dogs, 1, SHEEP_PEN_MAX_DOGS)], ([start, eaten, dogs]) =>
+      eaten! > start! ? 'Le loup ne peut pas manger plus de moutons qu’il y en a dans l’enclos.' : {
+        ...inlineOp('−', start!, eaten!, start! - eaten!),
+        illustratedArithmetic: { ...picture, dogs: dogs! },
+      })
+  }
+  if (picture?.kind === 'subtraction-targets') {
+    const controls = picture.differences.flatMap(([a, b]) => [control('Premier nombre', a, 0, MAX_TARGET_OPERAND), control('Nombre à retirer', b, 0, MAX_TARGET_OPERAND)])
+    return model(controls, values => {
+      const differences = picture.differences.map((_, index): [number, number] => [values[index * 2]!, values[index * 2 + 1]!])
+      if (differences.some(([a, b]) => a < b)) return 'Le nombre à retirer doit être inférieur ou égal au premier nombre.'
+      if (new Set(differences.map(pair => pair.join('−'))).size !== differences.length) return 'Chaque cible doit proposer un calcul différent.'
+      const answer = subtractionTargetAnswer(differences, picture.target)
+      return answer ? updated({ ...picture, differences }, answer) : 'Gardez au moins une cible avec le résultat demandé.'
+    }, mathObjects('Cible', 'Cibles', picture.differences.length, 2))
+  }
   if (picture?.kind === 'chain') {
     return model([control('Nombre de départ', picture.start, 0, 20),
       ...picture.changes.map((value, index) => control(`Variation ${index + 1}`, value, -20, 20))], ([start, ...changes]) => {
@@ -38,7 +57,7 @@ export function illustratedArithmeticValueEditor(item: MathItem): MathEditorMode
         if (total < 0 || total > 20) return 'Chaque résultat de la chaîne doit rester entre 0 et 20.'
       }
       return updated({ ...picture, start: start!, changes }, String(total))
-    }, { label: 'Boucle', title: 'Boucles', groups: picture.changes.map((_, index) => index === 0 ? [0, 1] : [index + 1]) })
+    }, { label: 'Maillon', title: 'Maillons', groups: picture.changes.map((_, index) => index === 0 ? [0, 1] : [index + 1]) })
   }
   if (picture?.kind === 'dice') {
     const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)

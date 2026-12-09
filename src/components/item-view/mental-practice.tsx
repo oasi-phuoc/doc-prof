@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { MathItem } from '@/math/types'
-import type { MentalPractice } from '@/math/mental-practice'
+import { closestResultGroups, type MentalPractice } from '@/math/mental-practice'
 import './mental-practice.css'
 
 const directory = '/lib/images/maths/parcours/'
@@ -18,28 +18,32 @@ function AnswerLine({ value }: { value?: string | number }) {
   return <span className="answer-line-field">{value == null ? '' : <b className="mental-correction">{value}</b>}</span>
 }
 
-export function MentalTable({ items, offset, show, evaluation }: {
-  items: MathItem[]; offset: number; show: boolean; evaluation: boolean
+export function MentalTable({ items, offset, show, evaluation, totalItems = items.length }: {
+  items: MathItem[]; offset: number; show: boolean; evaluation: boolean; totalItems?: number
 }) {
   const first = items[0]?.mentalPractice
   if (first?.kind === 'closest') {
-    const choices = items.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'closest' ? [mentalPractice] : [])
-    const results = [...new Set([...choices.map(({ target }) => target), ...(first.distractors ?? [first.distractor])])].sort((a, b) => a - b)
-    return <div className="mental-closest">
-      <div className="mental-color-key">
-        {choices.map(({ calculation }, index) => <div className="mental-key-chip" key={calculation} style={markerStyle(index)}>
-          <b>{markers[index]}</b> {calculation}
-        </div>)}
-      </div>
-      <div className="mental-choice-row">
-        {results.map(result => {
-          const index = show ? choices.findIndex(({ target }) => target === result) : -1
-          return <div className={`mental-result${index < 0 ? '' : ' is-selected'}`} key={result} style={markerStyle(index)}>
-            {result}{index >= 0 && <b> · {markers[index]}</b>}
-          </div>
-        })}
-      </div>
-    </div>
+    return <div className="mental-closest">{[...closestResultGroups(items)].map(([group, entries]) => {
+      const choices = entries.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'closest' ? [mentalPractice] : [])
+      const distractors = choices[0]?.distractors ?? [choices[0]!.distractor]
+      const results = [...new Set([...choices.map(({ target }) => target), ...distractors])].sort((a, b) => a - b)
+      return <section className="mental-closest-question" key={group}>
+        {totalItems > choices.length && <h4>Question {group + 1}</h4>}
+        <div className="mental-color-key">
+          {choices.map(({ calculation }, index) => <div className="mental-key-chip" key={index} style={markerStyle(index)}>
+            <b>{markers[index]}</b><span>{calculation}</span>
+          </div>)}
+        </div>
+        <div className="mental-choice-row">
+          {results.map(result => {
+            const index = show ? choices.findIndex(({ target }) => target === result) : -1
+            return <div className={`mental-result${index < 0 ? '' : ' is-selected'}`} key={result}>
+              {result}{index >= 0 && <b> · {markers[index]}</b>}
+            </div>
+          })}
+        </div>
+      </section>
+    })}</div>
   }
   if (first?.kind !== 'truth') return null
   const groups = items.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'truth' ? [mentalPractice] : [])

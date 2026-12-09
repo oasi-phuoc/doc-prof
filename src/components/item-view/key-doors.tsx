@@ -8,9 +8,9 @@ const rightEdge = 79
 export function KeyDoorView({ activity, show }: { activity: KeyDoorPuzzle; show: boolean }) {
   const rows = Math.ceil(activity.keys.length / 2)
   const sides = [activity.keys.slice(0, rows), activity.keys.slice(rows)]
-  const doorColumns = activity.doors.length <= 5 ? 2 : activity.doors.length <= 15 ? 3 : 4
+  const doorColumns = 2
   const doorRows = Math.ceil(activity.doors.length / doorColumns)
-  const doorWidth = Math.min(11, 42 / doorColumns)
+  const doorWidth = 11
   const doors = activity.doors.map((number, index) => ({
     number,
     x: 23 + (index % doorColumns + .5) * 54 / doorColumns,

@@ -4,10 +4,13 @@ import { scatterCountingObjects } from '@/math/counting-scatter'
 import { createRng } from '@/math/rng'
 import { bagSweets, BUBBLE_CHARACTERS, bubbleTarget, calculationChainColumns, fishingDecoys, fishingOrientations, type IllustratedArithmetic } from '@/math/illustrated-arithmetic'
 import type { MathItem, PreviewMode } from '@/math/types'
+import { SheepPenView } from './subtraction'
 import './illustrated-arithmetic.css'
 
 const art = '/lib/images/maths/collections/'
 const diePips = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]]
+const chainLinkColors = ['#3869a8', '#b76724', '#2c806a', '#a44a7e', '#5b813a',
+  '#a83c47', '#208294', '#7654aa', '#89721e', '#556779']
 // Position de la bouche dans chaque image, tournée vers la gauche.
 const fish = [
   { name: 'poisson-clown', mouth: [2.4, 55] },
@@ -59,6 +62,36 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
   const [colored, setColored] = useState<Set<string>>(() => new Set())
 
   switch (exercise.kind) {
+    case 'sheep-pen':
+      return <SheepPenView start={item.a!} eaten={item.b!} dogs={exercise.dogs} seed={exercise.seed} number={number} show={solved} />
+    case 'subtraction-targets': {
+      const count = exercise.differences.length
+      const dense = count > 12
+      return <div className="subtraction-target-game" style={{
+        '--target-rows': Math.ceil(count / (dense ? 4 : 3)),
+        '--a5-target-rows': Math.ceil(count / (dense ? 5 : 3)),
+      } as CSSProperties}>
+        <div className="subtraction-target-player">
+          <p>Résultat à trouver <strong>{exercise.target}</strong></p>
+          <WorksheetImage src={`${art}tir-au-but/joueur-${exercise.player}.webp`} alt="Une jeune footballeuse tire dans un ballon." />
+        </div>
+        <div className="subtraction-targets" data-dense={dense || undefined}>
+          {exercise.differences.map(([a, b], index) => {
+            const key = `target:${exercise.player}:${exercise.target}:${a}:${b}:${index}`
+            const selected = solved ? a - b === exercise.target : colored.has(key)
+            return <button type="button" className="subtraction-target" key={key} aria-pressed={selected}
+              disabled={solved} data-correct={selected || undefined} onClick={() => setColored(current => {
+                const next = new Set(current)
+                if (next.has(key)) next.delete(key)
+                else next.add(key)
+                return next
+              })}>
+              <span>{a} − {b}</span>
+            </button>
+          })}
+        </div>
+      </div>
+    }
     case 'dice':
       return <figure className="dice-question"><figcaption>Lancé n° {number}</figcaption><div className="dice-comparison">
         {exercise.players.map((dice, player) => <div data-player={player === 0 ? 'tina' : 'ali'} key={player}>
@@ -100,8 +133,10 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
     case 'chain': {
       const loops = exercise.changes.length + 1
       const columns = calculationChainColumns(loops)
+      const color = chainLinkColors[(number - 1) % chainLinkColors.length]
       let value = exercise.start
-      return <ol className="calculation-chain" style={{ '--chain-columns': columns } as CSSProperties}>
+      return <ol className="calculation-chain" role="list"
+        style={{ '--chain-columns': columns, '--chain-link-color': color } as CSSProperties}>
         {Array.from({ length: loops }, (_, i) => {
           const previous = value
           const step = exercise.changes[i]
@@ -112,18 +147,15 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
           const reversed = row % 2 === 1
           const direction = offset === columns - 1 ? 'down' : reversed ? 'left' : 'right'
           return <li key={i} style={{ gridRow: row + 1, gridColumn: reversed ? columns - offset : offset + 1 }}>
-            <div className="chain-loop">
-              <img src={art + 'boucle-chaine-calcul.webp'} alt="" />
-              <div className={`chain-loop-content${final ? '' : ' is-divided'}`}>
+            <div className="chain-link">
+              <div className={`chain-link-content${final ? '' : ' is-divided'}`}>
                 <span className={`chain-value${i === 0 ? '' : ' answer-line-field compact'}${solved && i > 0 ? ' filled' : ''}`}>
                   {i === 0 || solved ? previous : '\u00a0'}
                 </span>
                 {!final && <strong className="chain-operation">{step < 0 ? '−' : '+'}{Math.abs(step)}</strong>}
               </div>
             </div>
-            {!final && <span className={`chain-arrow is-${direction}`} aria-hidden="true">
-              {direction === 'down' ? '↓' : direction === 'left' ? '←' : '→'}
-            </span>}
+            {!final && <span className={`chain-arrow is-${direction}`} aria-hidden="true" />}
           </li>
         })}
       </ol>

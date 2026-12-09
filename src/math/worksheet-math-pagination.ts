@@ -19,6 +19,7 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
+  if (item.illustratedArithmetic?.kind === 'sheep-pen') return a5 ? 145 : 180
   if (item.illustratedArithmetic?.kind === 'chain') {
     const loops = item.illustratedArithmetic.changes.length + 1
     const rows = Math.ceil(loops / calculationChainColumns(loops))

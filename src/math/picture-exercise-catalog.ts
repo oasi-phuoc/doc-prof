@@ -78,8 +78,9 @@ export const subtractionPicturePractices = [
   practice(p.keys, 'soustraction', 'Les clés et les portes',
     keyDoorInstruction(3), 1),
   practice(p.pirates, 'soustraction', 'Le coffre des pirates',
-    'Regarde les quatre nombres du coffre. Calcule les opérations sur les parchemins. Entoure les noms des pirates qui trouvent les quatre bons nombres, dans n’importe quel ordre.', 1),
+    'Regardez les quatre nombres du coffre. Effectuez les calculs sur les parchemins. Entourez les noms des deux pirates qui obtiennent ces quatre nombres, dans n’importe quel ordre.', 1),
 ]
+export const subtractionBlackjackPractice = practice(p.blackjackSubtract, 'soustraction', 'Black Jack', blackjackInstruction(undefined, true), 9, 12, 3)
 export const decompositionPractices = {
   addition: [
     practice(p.addBridge, 'addition', 'Décomposer · Passer par la dizaine',
@@ -112,7 +113,7 @@ export const measurementPractices = [
 
 const picturePractices = [
   ...comparisonPractices, ...countingPractices, ...measurementPractices,
-  ...additionPicturePractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, ...subtractionPicturePractices, ...multiplicationPicturePractices,
+  ...additionPicturePractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, ...subtractionPicturePractices, subtractionBlackjackPractice, ...multiplicationPicturePractices,
   ...decompositionPractices.addition, decompositionPractices.subtraction, decompositionPractices.subtractionRound,
 ]
 const picturePracticeById = new Map([...picturePractices, legacyTwentyCardsPractice].map((type) => [type.id, type]))
@@ -121,7 +122,7 @@ const a5Capacity: Readonly<Record<string, number>> = {
   [c.digits]: 5, [c.tickets]: 4, [c.bricks]: 3, [c.bags]: 3,
   [g.dough]: 6,
   [n.dots]: 1, [n.bubbles]: 5, [n.arrow]: 5, [n.interval]: 5, [n.write]: 10, [n.choice]: 8, [n.tiles]: 6,
-  [p.pyramid]: 9, [p.bricks]: 9, [p.thirty]: 12, [p.twenty]: 12, [p.maze]: 3,
+  [p.pyramid]: 9, [p.bricks]: 9, [p.thirty]: 12, [p.blackjackSubtract]: 12, [p.twenty]: 12, [p.maze]: 3,
   [p.addBridge]: 8, [p.addRound]: 8, [p.subBridge]: 8, [p.subRound]: 8, [p.eggs]: 4, [p.counters]: 4,
   [p.grids]: 4, [p.patio]: 3, [p.chocolate]: 3,
 }

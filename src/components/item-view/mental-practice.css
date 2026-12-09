@@ -15,18 +15,22 @@
 .mental-truth-table :is(.is-example, tbody th > b) { color: var(--purple); }
 .mental-truth-table .mental-true-choice { width: 12mm; text-align: center; }
 .mental-true-choice strong { color: var(--purple); font-size: 1.2em; line-height: .9; }
-.mental-color-key, .mental-choice-row {
-  display: flex; flex-wrap: wrap; justify-content: center;
-  gap: var(--question-gap, 2.5mm); margin-block: 2mm;
-}
+.mental-closest { display: grid; gap: max(3mm, var(--question-gap, 3mm)); width: 100%; }
+.mental-closest-question { display: grid; gap: 3mm; border: 1px solid var(--purple); border-radius: 2mm; padding: 3mm; break-inside: avoid; }
+.mental-closest-question h4 { margin: 0; color: var(--purple); font-size: .93em; }
+.mental-color-key, .mental-choice-row { display: grid; gap: 2mm; }
+.mental-color-key { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mental-choice-row { grid-template-columns: repeat(auto-fit, minmax(16mm, 1fr)); }
 .mental-key-chip, .mental-result {
-  display: inline-block; padding: 1mm 2.5mm; white-space: nowrap;
-  border: .35mm solid var(--marker-color, #58616d);
+  display: flex; align-items: center; justify-content: center; min-height: 8mm; gap: .25em;
+  padding: 1.2mm .8mm; white-space: nowrap; font-variant-numeric: tabular-nums;
+  border: .35mm solid var(--marker-color, #58616d); border-radius: 1mm;
 }
 .mental-key-chip { background: color-mix(in srgb, var(--marker-color) 25%, white); }
-.mental-key-chip b { margin-inline-end: 1mm; }
-.mental-result { min-width: 12mm; text-align: center; }
-.mental-result.is-selected { background: var(--marker-color); }
+.mental-result.is-selected { border-color: var(--purple); color: var(--purple); background: var(--math-answer-fill, var(--lavender)); print-color-adjust: exact; }
+.a5-half .mental-color-key { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.a5-half .mental-choice-row { grid-template-columns: repeat(auto-fit, minmax(14mm, 1fr)); }
+.a5-half .mental-key-chip, .a5-half .mental-result { font-size: .9em; }
 .mental-trail-guide, .mental-move-intro { display: flex; gap: 4mm; align-items: center; margin-block: 1mm 2mm; }
 .mental-trail-guide img, .mental-move-intro img { width: 29mm; height: 20mm; object-fit: contain; }
 .mental-example { font-size: .87em; }

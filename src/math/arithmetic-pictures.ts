@@ -1,6 +1,7 @@
 import { int, pick, shuffle, type Rng } from './rng'
 import { calcBound } from './difficulty'
 import { keyDoorAnswer, keyDoorPuzzle, type KeyDoorPuzzle, type KeyDoorSettings } from './key-doors'
+import { SUBTRACTION_TARGETS } from './illustrated-arithmetic'
 import type { Difficulty, ExerciseBlock, MathItem } from './types'
 
 export const pictureMathTypes = {
@@ -8,6 +9,7 @@ export const pictureMathTypes = {
   pyramid: 'addition-images-pyramides',
   bricks: 'addition-images-briques',
   thirty: 'addition-images-somme-30',
+  blackjackSubtract: 'soustraction-images-blackjack',
   twenty: 'addition-images-cartes-20',
   maze: 'addition-images-labyrinthe',
   birds: 'addition-images-mangeoires',
@@ -24,6 +26,10 @@ export const pictureMathTypes = {
   patio: 'multiplication-images-terrasses',
   chocolate: 'multiplication-images-chocolat',
 } as const
+
+export function fillsPictureActivityPage(type: string): boolean {
+  return type === pictureMathTypes.paths || type === pictureMathTypes.keys || type === pictureMathTypes.pirates || type === SUBTRACTION_TARGETS
+}
 
 export const ADDITION_MENTAL = 'addition-decompose'
 export const SUBTRACTION_MENTAL = 'soustraction-decompose'
@@ -95,6 +101,7 @@ export const SUBTRACTION_PATH_ROWS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
 export const SUBTRACTION_PATH_MAX_TARGET = 10
 export const PYRAMID_LEVELS = [3, 4, 5] as const
 export const BLACKJACK_MAX_TARGET = 100
+export const BLACKJACK_MAX_START = BLACKJACK_MAX_TARGET + 64
 export const BLACKJACK_OUTLINES = ['bleu', 'prune', 'foret', 'ocre', 'sarcelle',
   'rouge', 'indigo', 'ardoise', 'bronze', 'rose'] as const
 export const LEGACY_HEXAGON_ADDITION = 'addition-pyramide-apicole'
@@ -173,8 +180,15 @@ export function blackjackTarget(value = 30) {
   return Number.isFinite(value) ? Math.max(0, Math.min(BLACKJACK_MAX_TARGET, Math.trunc(value))) : 30
 }
 
-export function blackjackInstruction(value?: number) {
-  return `Additionne les nombres sur les cartes. Complète la dernière carte pour faire ${blackjackTarget(value)}.`
+export function isBlackjackType(type: string) {
+  return type === pictureMathTypes.thirty || type === pictureMathTypes.blackjackSubtract
+}
+
+export function blackjackInstruction(value?: number, subtract = false) {
+  const target = blackjackTarget(value)
+  return subtract
+    ? `Partez du nombre sur la première carte. Soustrayez les nombres des cartes suivantes. Complétez la dernière carte pour obtenir ${target}.`
+    : `Additionne les nombres sur les cartes. Complète la dernière carte pour faire ${target}.`
 }
 
 export function pyramidRows(base: number[]) {
@@ -221,7 +235,7 @@ export type PictureMathActivity =
   | { kind: 'bee' | 'paths' | 'maze'; width: number; height: number; cells: MazeCell[]; route: number[];
       target?: number; beeTargetMax?: number; pathTargets?: [number, number] }
   | { kind: 'pyramid'; rows: number[][]; given: number[]; example: boolean; shape?: PyramidShape }
-  | { kind: 'thirty'; values: number[]; hidden: number; target?: number; outline?: typeof BLACKJACK_OUTLINES[number] }
+  | { kind: 'thirty'; values: number[]; hidden: number; target?: number; outline?: typeof BLACKJACK_OUTLINES[number]; subtract?: boolean }
   | { kind: 'twenty'; values: number[]; hidden: number }
   | { kind: 'decompose'; formula: (number | string)[]; missing: number[]; example?: string }
   | KeyDoorPuzzle
@@ -335,14 +349,67 @@ export function resizeKeyDoorPuzzle(item: MathItem, rng: Rng, settings: KeyDoorS
   }
 }
 
-export function limitPirateScrolls(item: MathItem): MathItem {
+type PirateScroll = Extract<PictureMathActivity, { kind: 'pirates' }>['scrolls'][number]
+
+function matchesPirateCode(scroll: PirateScroll, code: number[]): boolean {
+  return scroll.calculations.length === code.length && code.every(value =>
+    scroll.calculations.some(({ result }) => result === value))
+}
+
+function pirateCalculationKey({ text }: Calculation) {
+  const operands = text.split(' + ').map(Number)
+  return operands.length === 2 ? operands.sort((a, b) => a - b).join(' + ') : text
+}
+
+function makePiratePuzzle(rng: Rng, code: number[], previous: PirateScroll[] = []): MathItem {
+  const complete = previous.filter(scroll => scroll.calculations.length === code.length)
+  const winners = complete.filter(scroll => matchesPirateCode(scroll, code)).slice(0, 2)
+  const distractors = complete.filter(scroll => !matchesPirateCode(scroll, code)).slice(0, 4)
+  const retained = [...winners, ...distractors]
+  const usedCalculations = new Set<string>()
+  const distinctCalculation = (result: number, subtract: boolean, saved?: Calculation): Calculation => {
+    if (saved && !usedCalculations.has(pirateCalculationKey(saved))) {
+      usedCalculations.add(pirateCalculationKey(saved))
+      return saved
+    }
+    const choices = (minus: boolean) => Array.from({
+      length: minus ? 9 : Math.min(9, Math.floor((result - 1) / 2)),
+    }, (_, index) => {
+      const term = index + 1
+      return { result, text: minus ? `${result + term} − ${term}` : `${result - term} + ${term}` }
+    }).filter(entry => !usedCalculations.has(pirateCalculationKey(entry)))
+    const preferred = choices(subtract)
+    const fresh = pick(rng, preferred.length ? preferred : choices(!subtract))
+    usedCalculations.add(pirateCalculationKey(fresh))
+    return fresh
+  }
+  const scrolls = retained.map(scroll => ({
+    ...scroll,
+    valid: winners.includes(scroll),
+    calculations: scroll.calculations.map(entry => distinctCalculation(entry.result, entry.text.includes('−'), entry)),
+  }))
+  const availableNames = shuffle(rng, names.filter(name => !retained.some(scroll => scroll.name === name)))
+  const start = Math.min(...code)
+  const wrongNumbers = shuffle(rng, Array.from({ length: 12 }, (_, i) => start + i + 1).filter(n => !code.includes(n)))
+  for (let index = scrolls.length; index < 6; index++) {
+    const valid = index - retained.length < 2 - winners.length
+    const values = valid ? [...code] : code.map((value, position) => position === index % code.length ? wrongNumbers.pop()! : value)
+    const calculations = shuffle(rng, values).map((value, position) => distinctCalculation(value, (position + index) % 2 === 0))
+    scrolls.push({ name: availableNames.pop()!, calculations, valid })
+  }
+  const mixed = shuffle(rng, scrolls)
+  return activity({ kind: 'pirates', code, scrolls: mixed }, mixed.filter(({ valid }) => valid).map(({ name }) => name).join(', '))
+}
+
+export function completePirateScrolls(item: MathItem, rng: Rng): MathItem {
   const picture = item.pictureMath
-  if (picture?.kind !== 'pirates' || picture.scrolls.length <= 3) return item
-  const winners = picture.scrolls.filter(({ valid }) => valid).slice(0, 2)
-  const preferred = [...winners, ...picture.scrolls.filter(({ valid }) => !valid)]
-  const selected = new Set([...new Set([...preferred, ...picture.scrolls])].slice(0, 3))
-  const scrolls = picture.scrolls.filter(scroll => selected.has(scroll))
-  return { ...item, pictureMath: { ...picture, scrolls }, answer: scrolls.filter(({ valid }) => valid).map(({ name }) => name).join(', ') }
+  if (picture?.kind !== 'pirates') return item
+  const { code, scrolls } = picture
+  const calculations = scrolls.flatMap(scroll => scroll.calculations.map(pirateCalculationKey))
+  if (scrolls.length === 6 && scrolls.filter(({ valid }) => valid).length === 2 &&
+    scrolls.every(scroll => scroll.calculations.length === 4 && scroll.valid === matchesPirateCode(scroll, code)) &&
+    new Set(calculations).size === calculations.length) return item
+  return { ...item, ...makePiratePuzzle(rng, code, scrolls) }
 }
 
 export function mazePaths(width: number, height: number, finish: number): number[][] {
@@ -391,7 +458,8 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
   const kind = entry[0] as keyof typeof pictureMathTypes
   const max = calcBound(difficulty)
   const eggCase = kind === 'eggs' ? int(rng, 0, 29) : 0
-  const outlines = kind === 'thirty' ? shuffle(rng, BLACKJACK_OUTLINES) : BLACKJACK_OUTLINES
+  const outlines = isBlackjackType(type) ? shuffle(rng, BLACKJACK_OUTLINES) : BLACKJACK_OUTLINES
+  const startOffsets = kind === 'blackjackSubtract' ? shuffle(rng, Array.from({ length: 60 }, (_, i) => i + 5)) : []
   return Array.from({ length: count + (kind === 'pyramid' ? 1 : 0) }, (_, i) => {
     if (kind === 'bee') return bee(rng, difficulty, settings)
     if (kind === 'paths') {
@@ -424,6 +492,15 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
       const values = [...cuts, target].map((end, index) => end - (cuts[index - 1] ?? 0))
       const shuffled = shuffle(rng, values)
       return activity({ kind, values: shuffled, hidden, target, outline: outlines[i % outlines.length] }, String(shuffled[hidden]))
+    }
+    if (kind === 'blackjackSubtract') {
+      const target = blackjackTarget(settings.blackjackTarget)
+      const offset = startOffsets[i % startOffsets.length]!
+      const start = target + offset
+      const hidden = settings.blackjackCards === 4 ? 3 : 1
+      const cuts = hidden === 3 ? shuffle(rng, Array.from({ length: offset - 1 }, (_, n) => n + 1)).slice(0, 2).sort((a, b) => a - b) : []
+      const amounts = [...cuts, offset].map((end, index) => end - (cuts[index - 1] ?? 0))
+      return activity({ kind: 'thirty', values: [start, ...amounts], hidden, target, subtract: true, outline: outlines[i % outlines.length] }, String(amounts.at(-1)))
     }
     if (kind === 'twenty') {
       const numbers = [int(rng, 1, 7), int(rng, 1, 7), int(rng, 1, 6)]
@@ -462,14 +539,7 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
     }
     if (kind === 'pirates') {
       const numbers = shuffle(rng, Array.from({ length: max - 24 }, (_, n) => n + 15))
-      const code = numbers.slice(0, 4)
-      const winners = new Set(shuffle(rng, [0, 1, 2]).slice(0, 2))
-      const scrolls = shuffle(rng, names).slice(0, 3).map((name, at) => {
-        const valid = winners.has(at)
-        const values = valid ? code : [...code.slice(0, 3), numbers[4 + at]!]
-        return { name, valid, calculations: shuffle(rng, values.map((n, j) => calculation(rng, n, (j + at) % 2 === 0))) }
-      })
-      return activity({ kind, code, scrolls }, scrolls.filter(({ valid }) => valid).map(({ name }) => name).join(', '))
+      return makePiratePuzzle(rng, numbers.slice(0, 4))
     }
     const dimensions = int(rng, 0, 41)
     const counterCase = kind === 'counters' ? int(rng, 0, 31) : 0

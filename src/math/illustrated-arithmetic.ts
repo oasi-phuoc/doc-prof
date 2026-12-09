@@ -1,5 +1,6 @@
 import { inlineOp } from './column-arith'
 import { createRng, int, pick, shuffle, type Rng } from './rng'
+import { SHEEP_PEN_SUBTRACTION, sheepPenItems } from './subtraction-objects'
 import type { ArithOp, MathItem } from './types'
 
 export const PICTURE_ADDITIONS = 'addition-images'
@@ -33,6 +34,10 @@ export const FISHING_MAX_TOTAL = 100
 export const MAX_FISHING_DECOYS = 10
 const DEFAULT_FISHING_DECOYS = 4
 export const CALCULATION_CHAIN = 'soustraction-chaines-de-calcul'
+export const SUBTRACTION_TARGETS = 'soustraction-tir-au-but'
+export const DEFAULT_TARGET_COUNT = 10
+export const MAX_TARGET_OPERAND = 124
+const SHOOTER_COUNT = 10
 export const MIN_CHAIN_LOOPS = 2
 export const MAX_CHAIN_LOOPS = 12
 const DEFAULT_CHAIN_LOOPS = 9
@@ -81,6 +86,8 @@ const choiceOperators: Readonly<Record<string, ArithOp>> = {
 
 export type IllustratedArithmetic =
   | { kind: 'dice'; players: [number[], number[]]; blanks: number[] }
+  | { kind: 'sheep-pen'; dogs: number; seed: number }
+  | { kind: 'subtraction-targets'; differences: [number, number][]; target: number; player: number }
   | { kind: 'bubbles'; sums: [number, number][]; target?: number; character?: typeof BUBBLE_CHARACTERS[number] }
   | { kind: 'fishing'; sums: [number, number][]; totals: number[]; mirroredFish?: boolean[]; decoyCount?: number }
   | { kind: 'chain'; start: number; changes: number[] }
@@ -89,7 +96,11 @@ export type IllustratedArithmetic =
 
 export function isIllustratedArithmetic(type: string) {
   return isBagArithmetic(type) || Object.hasOwn(choiceOperators, type) ||
-    [SUM_BUBBLES, DICE_TOTALS, FISHING_ADDITION, CALCULATION_CHAIN, MISSING_SIGNS].includes(type)
+    [SUM_BUBBLES, DICE_TOTALS, FISHING_ADDITION, CALCULATION_CHAIN, MISSING_SIGNS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_TARGETS].includes(type)
+}
+
+export function subtractionTargetAnswer(differences: readonly [number, number][], target: number) {
+  return differences.filter(([a, b]) => a - b === target).map(([a, b]) => `${a} − ${b}`).join(', ')
 }
 
 export function normalizeBagArithmetic(item: MathItem): MathItem {
@@ -247,6 +258,19 @@ export function illustratedArithmeticItems(type: string, count: number, rng: Rng
         illustratedArithmetic: { kind: 'choice', choices: Array.from({ length: 4 }, (_, i) => first + i) },
       }
     })
+  }
+  if (type === SHEEP_PEN_SUBTRACTION) return sheepPenItems(rng, count)
+  if (type === SUBTRACTION_TARGETS) {
+    const target = bubbleTarget(requestedTarget)
+    const targetCount = bubbleCount(requestedBubbles ?? DEFAULT_TARGET_COUNT)
+    const calculations = (result: number) => Array.from({ length: 25 }, (_, b): [number, number] => [result + b, b])
+    const right = shuffle(rng, calculations(target)).slice(0, Math.ceil(targetCount / 3))
+    const alternatives = [target - 3, target - 2, target - 1, target + 1, target + 2, target + 3]
+      .filter(result => result >= 0 && result <= MAX_BUBBLE_TARGET)
+    const wrong = shuffle(rng, alternatives.flatMap(calculations)).slice(0, targetCount - right.length)
+    const differences = shuffle(rng, [...right, ...wrong])
+    return [{ layout: 'text', hideItemNumber: true, answer: subtractionTargetAnswer(differences, target),
+      illustratedArithmetic: { kind: 'subtraction-targets', differences, target, player: int(rng, 0, SHOOTER_COUNT - 1) } }]
   }
   if (type === DICE_TOTALS) {
     const masks = [[3], [0, 4], [1, 5], [0, 1, 3, 5], [1, 4, 5], [0, 3, 4, 5]]

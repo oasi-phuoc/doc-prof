@@ -19,6 +19,7 @@ export const TRAIL_MAX_COUNT = 25
 export const MIN_CLOSEST_QUESTIONS = 5
 export const MAX_CLOSEST_QUESTIONS = 10
 export const MAX_CLOSEST_DECOYS = 5
+export const MAX_CLOSEST_GROUPS = 5
 
 export function closestQuestionCount(value = MIN_CLOSEST_QUESTIONS) {
   return Number.isFinite(value) ? Math.min(MAX_CLOSEST_QUESTIONS, Math.max(MIN_CLOSEST_QUESTIONS, Math.trunc(value))) : MIN_CLOSEST_QUESTIONS
@@ -26,6 +27,10 @@ export function closestQuestionCount(value = MIN_CLOSEST_QUESTIONS) {
 
 export function closestDecoyCount(value = 3) {
   return Number.isFinite(value) ? Math.min(MAX_CLOSEST_DECOYS, Math.max(1, Math.trunc(value))) : 3
+}
+
+export function closestGroupCount(value = 1) {
+  return Number.isFinite(value) ? Math.min(MAX_CLOSEST_GROUPS, Math.max(1, Math.trunc(value))) : 1
 }
 export const SQUIRREL_MIN = 20
 export const SQUIRREL_MAX = 9999
@@ -49,7 +54,7 @@ type Marbles = { name: string; groups: number; size: number; pattern: number }
 
 export type MentalPractice =
   | { kind: 'truth'; calculation: string; statements: Statement[]; result: number }
-  | { kind: 'closest'; calculation: string; target: number; distractor: number; distractors?: number[]; unit?: number }
+  | { kind: 'closest'; calculation: string; target: number; distractor: number; distractors?: number[]; unit?: number; group?: number }
   | { kind: 'squirrel' | 'pond'; trail: Trail }
   | { kind: 'move'; limit: number; weights: number[]; trips: number[][]; total: number }
   | { kind: 'marbles'; colors: Marbles[] }
@@ -131,7 +136,7 @@ function truthQuestions(type: string, count: number, difficulty: Difficulty, rng
   })
 }
 
-function closestDifferences(count: number, decoyCount: number, difficulty: Difficulty, rng: Rng): MathItem[] {
+function closestDifferences(count: number, decoyCount: number, difficulty: Difficulty, rng: Rng, group: number): MathItem[] {
   const unit = difficulty === 'facile' ? 10 : difficulty === 'avance' ? 500 : 100
   const pool = shuffle(rng, Array.from({ length: Math.max(9, count + decoyCount) }, (_, i) => (i + 1) * unit))
   const distractors = pool.slice(0, decoyCount)
@@ -139,11 +144,29 @@ function closestDifferences(count: number, decoyCount: number, difficulty: Diffi
     const actual = target + int(rng, -Math.floor(unit / 2) + 1, Math.floor(unit / 2) - 1)
     const subtract = int(rng, 4, unit * 3)
     return item({ kind: 'closest', calculation: `${actual + subtract} − ${subtract}`, target,
-      distractor: distractors[0]!, distractors, unit }, String(target))
+      distractor: distractors[0]!, distractors, unit, group }, String(target))
   })
 }
 
+export function closestResultGroups(items: readonly MathItem[]) {
+  const groups = new Map<number, MathItem[]>()
+  for (const entry of items) {
+    if (entry.mentalPractice?.kind !== 'closest') continue
+    const group = entry.mentalPractice.group ?? 0
+    const choices = groups.get(group)
+    if (choices) choices.push(entry)
+    else groups.set(group, [entry])
+  }
+  return groups
+}
+
 export function closestResultItems(saved: MathItem[], generated: MathItem[], count: number, requestedDecoys?: number): MathItem[] {
+  const previous = closestResultGroups(saved)
+  return [...closestResultGroups(generated)].flatMap(([group, entries]) =>
+    completeClosestGroup(previous.get(group) ?? [], entries, count, requestedDecoys))
+}
+
+function completeClosestGroup(saved: MathItem[], generated: MathItem[], count: number, requestedDecoys?: number): MathItem[] {
   const questionCount = closestQuestionCount(count)
   const items = saved.slice(0, questionCount)
   const targets = new Set(items.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'closest' ? [mentalPractice.target] : []))
@@ -367,7 +390,8 @@ export function mentalPracticeItems(config: PageConfig, difficulty: Difficulty, 
   if (!Object.values<string>(mentalTypes).includes(type)) return undefined
   const count = type === mentalTypes.squirrel ? 1 : Math.max(1, Math.min(config.count, TRAIL_MAX_COUNT))
   if (type === mentalTypes.sums || type === mentalTypes.differences) return truthQuestions(type, count, difficulty, rng)
-  if (type === mentalTypes.closest) return closestDifferences(closestQuestionCount(count), closestDecoyCount(config.closestDecoyCount), difficulty, rng)
+  if (type === mentalTypes.closest) return Array.from({ length: closestGroupCount(config.closestGroupCount) }, (_, group) =>
+    closestDifferences(closestQuestionCount(count), closestDecoyCount(config.closestDecoyCount), difficulty, rng, group)).flat()
   const used = new Set<string>()
   return Array.from({ length: count }, (_, index) => {
     const make = () => {

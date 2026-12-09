@@ -1,6 +1,6 @@
 import { parseAlphaType } from '@/alphabetisation/kinds'
 import { TRANSLATION_PRACTICE_TYPE } from '@/math/guided-practice'
-import { SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
+import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isCfrGuidedType } from '@/math/cfr-guided-practice'
 import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
@@ -21,7 +21,7 @@ import { isFalcProblem, isOperationWordProblem } from '@/math/falc-problems'
 // Les générateurs de ces séries utilisent leurs propres bornes et règles de tirage.
 const fixedDifficultyTypes = new Set([
   SUBTRACTION_IMAGES,
-  pictureMathTypes.paths, pictureMathTypes.thirty, pictureMathTypes.twenty,
+  pictureMathTypes.paths, pictureMathTypes.thirty, pictureMathTypes.blackjackSubtract, pictureMathTypes.twenty,
   ...Object.values(countingTypes), ...Object.values(measurementTypes),
   comparisonTypes.girls, comparisonTypes.boys, comparisonTypes.lotto, comparisonTypes.digits,
   'nombres-compter-formes',
@@ -59,6 +59,7 @@ export function supportsActivityDifficulty(type: string, _count: number, variant
 }
 
 const fixedQuestionCounts = new Set([
+  SHEEP_PEN_SUBTRACTION,
   'mesures-segments', 'acm-placeholder', 'sante-placeholder', 'vocabulaire-placeholder',
   'tpm-rect-peri-aire', 'tpm-para-peri-aire', 'tpm-tri-peri-aire', 'tpm-rhombus-peri-aire',
   'tpm-trap-peri-aire', 'tpm-circle-peri-aire', 'tpm-expressions-evaluer',

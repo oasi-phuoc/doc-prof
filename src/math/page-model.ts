@@ -95,6 +95,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     doorCount: page.doorCount,
     doorDecoyCount: page.doorDecoyCount,
     closestDecoyCount: page.closestDecoyCount,
+    closestGroupCount: page.closestGroupCount,
     feederBagCount: page.feederBagCount,
     feederDecoyCount: page.feederDecoyCount,
     additionColumnVariant: page.additionColumnVariant,

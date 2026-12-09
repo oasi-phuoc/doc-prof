@@ -47,6 +47,7 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
     case SUBTRACTION_MENTAL:
       return [{ additionMentalVariant: 'decomposition' }, { additionMentalVariant: 'compenser' }, { additionMentalVariant: 'dizaine' }]
     case pictureMathTypes.thirty:
+    case pictureMathTypes.blackjackSubtract:
       return [{ blackjackCards: 2 }, { blackjackCards: 4 }]
     case pictureMathTypes.pyramid:
       return [{ pyramidVariant: 'base' }, { pyramidVariant: 'trous' }]
