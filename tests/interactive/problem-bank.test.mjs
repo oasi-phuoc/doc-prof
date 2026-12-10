@@ -80,7 +80,10 @@ test('les énoncés sont distincts sans les valeurs numériques et chaque modèl
   const assets = new Set(execFileSync('git', ['ls-files', '-z', 'public/lib/images/maths/collections', 'public/lib/images/vocabulaire'], { cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }).split('\0'))
   const statements = new Map()
   const actionImages = new Set()
-  const illustratedOperationFolders = new Map([['−', 'soustraction'], ['+−', 'addition-soustraction']])
+  const illustratedOperationFolders = new Map([
+    ['−', 'soustraction'], ['+−', 'addition-soustraction'],
+    ['−×', 'soustraction-multiplication'], ['−÷', 'soustraction-division'],
+  ])
   for (const { id, label, operations } of options) {
     const item = once(id)
     const prompt = withoutWrittenProblemTitle(item.prompt)

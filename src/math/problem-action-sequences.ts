@@ -1,6 +1,7 @@
 import { additionSubtractionCaptions, additionSubtractionSceneCounts } from './addition-subtraction-scenes'
 import divisionScenes from './division-problem-scenes.json'
 import { withoutWrittenProblemTitle } from './falc-problems'
+import mixedSubtractionScenes from './mixed-subtraction-problem-scenes.json'
 import multiplicationScenes from './multiplication-problem-scenes.json'
 import { subtractionActionSequence } from './subtraction-illustrations'
 import type { MathItem } from './types'
@@ -8,13 +9,19 @@ import type { MathItem } from './types'
 const actionImages = '/lib/images/maths/collections/problemes-illustres/actions/'
 const divisionScenesByProblem: Readonly<Record<string, readonly string[]>> = divisionScenes
 const multiplicationScenesByProblem: Readonly<Record<string, readonly string[]>> = multiplicationScenes
+const numberedSceneFolders: ReadonlyArray<readonly [string, ReadonlyMap<string, number>]> = [
+  ['addition-soustraction', additionSubtractionSceneCounts],
+  ['soustraction-multiplication', new Map(Object.entries(mixedSubtractionScenes['soustraction-multiplication']))],
+  ['soustraction-division', new Map(Object.entries(mixedSubtractionScenes['soustraction-division']))],
+]
 
 export function problemActionSequence(item: MathItem) {
   const subtraction = subtractionActionSequence(item)
   if (subtraction) return subtraction
   const id = item.problemTemplateId
   if (!id || !item.prompt) return
-  const combinedCount = additionSubtractionSceneCounts.get(id)
+  const numbered = numberedSceneFolders.find(([, counts]) => counts.has(id))
+  const combinedCount = numbered?.[1].get(id)
   const divisionFiles = Object.hasOwn(divisionScenesByProblem, id) ? divisionScenesByProblem[id] : undefined
   const multiplicationFiles = Object.hasOwn(multiplicationScenesByProblem, id) ? multiplicationScenesByProblem[id] : undefined
   const singleOperationFiles = divisionFiles ?? multiplicationFiles
@@ -24,8 +31,8 @@ export function problemActionSequence(item: MathItem) {
   const questionStart = sentences.findIndex(sentence => sentence.endsWith('?'))
   if (questionStart < 1) return
   const facts = sentences.slice(0, questionStart)
-  const folder = combinedCount !== undefined ? 'addition-soustraction' : divisionFiles ? 'division' : 'multiplication'
-  const captions = combinedCount === undefined ? facts : additionSubtractionCaptions(id, facts)
+  const folder = numbered?.[0] ?? (divisionFiles ? 'division' : 'multiplication')
+  const captions = folder === 'addition-soustraction' ? additionSubtractionCaptions(id, facts) : facts
   const files = combinedCount === undefined ? singleOperationFiles! : Array.from({ length: combinedCount }, (_, index) => `${id}-${index + 1}`)
   if (captions.length !== files.length) return
 
