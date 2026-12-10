@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 11358,
-    "visually_reviewed": 7816,
+    "total": 11609,
+    "visually_reviewed": 8067,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 952,
+      "Identité visuelle": 1203,
       "Gattegno": 225,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -200481,6 +200481,3727 @@
       ],
       "current_label": "Des pierres triées dans des bols",
       "current_keywords": "pierres bols en verre lunettes minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-achat-10-des-tasses-achetees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dc1a4421ee1ac2a2cf67d7dc5c2f221032f109dc894ff66046d8ab972798bf7c",
+      "visual_label": "Des tasses achetées au comptoir",
+      "visual_keywords": [
+        "tasses de couleur",
+        "anses",
+        "paiement",
+        "comptoir"
+      ],
+      "current_label": "Des tasses achetées au comptoir",
+      "current_keywords": "tasses de couleur anses paiement comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-achat-11-un-client-achete-des-feuilles-de-papier-colore.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "249c80860c0b69133746039888a4719f09d647accb0349019f62e5649daf13b1",
+      "visual_label": "Un client achète des feuilles de papier coloré",
+      "visual_keywords": [
+        "feuilles colorées",
+        "affiches",
+        "paiement en pièces",
+        "fauteuil roulant"
+      ],
+      "current_label": "Un client achète des feuilles de papier coloré",
+      "current_keywords": "feuilles colorées affiches paiement en pièces fauteuil roulant"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-achat-12-des-boutons-de-couture-achetes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0185474f4a3924e6a241d26576ee02c014ea41e491e19428191b7e33daf9f88b",
+      "visual_label": "Des boutons de couture achetés",
+      "visual_keywords": [
+        "boutons multicolores",
+        "couture",
+        "paiement",
+        "comptoir"
+      ],
+      "current_label": "Des boutons de couture achetés",
+      "current_keywords": "boutons multicolores couture paiement comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-achat-16-des-casques-de-velo-achetes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0cf786a81543a6f3b9a055857bb4d34998cebbc555c3527092ae9ec420ff8fed",
+      "visual_label": "Des casques de vélo achetés au comptoir",
+      "visual_keywords": [
+        "casques de vélo bleus et blancs",
+        "paiement",
+        "comptoir"
+      ],
+      "current_label": "Des casques de vélo achetés au comptoir",
+      "current_keywords": "casques de vélo bleus et blancs paiement comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-achat-17-des-pains-achetes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7fa3f8f886e887151e4c01e7d1e5455063dddc076409894ce7f574eacb273b29",
+      "visual_label": "Des pains achetés au comptoir",
+      "visual_keywords": [
+        "pains",
+        "baguettes",
+        "pain rond",
+        "paiement"
+      ],
+      "current_label": "Des pains achetés au comptoir",
+      "current_keywords": "pains baguettes pain rond paiement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-achat-2-deux-personnes-reglent-une-commande-de-maillots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f78a391d1392f302c1a1f9b46ff691e71083df8ea2b75f0a05ec640e8b1f181a",
+      "visual_label": "Deux personnes règlent une commande de maillots",
+      "visual_keywords": [
+        "maillots pliés",
+        "bleu et rouge",
+        "paiement",
+        "comptoir"
+      ],
+      "current_label": "Deux personnes règlent une commande de maillots",
+      "current_keywords": "maillots pliés bleu et rouge paiement comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-achat-4-des-lanternes-de-couleur-achetees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "031bb6cd1bd025c575e20e54352f8c2b4ea13f4534789f37f68add90f28218fe",
+      "visual_label": "Des lanternes de couleur achetées au comptoir",
+      "visual_keywords": [
+        "lanternes rouges vertes et bleues",
+        "paiement",
+        "poignées"
+      ],
+      "current_label": "Des lanternes de couleur achetées au comptoir",
+      "current_keywords": "lanternes rouges vertes et bleues paiement poignées"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-achat-6-des-balles-de-jonglage-achetees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f710415a40a133850bf4a66d7e04aec788a3c59f868e5a7a54f60fcbf6c6f910",
+      "visual_label": "Des balles de jonglage achetées au comptoir",
+      "visual_keywords": [
+        "balles multicolores",
+        "tissu",
+        "jonglage",
+        "pièces"
+      ],
+      "current_label": "Des balles de jonglage achetées au comptoir",
+      "current_keywords": "balles multicolores tissu jonglage pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-achat-79-des-stylos-achetes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0f30e17b2b42098afb9fca2a01025321ecdf0b0bb2a9d9b9dd19ee344b6d1080",
+      "visual_label": "Des stylos achetés au comptoir",
+      "visual_keywords": [
+        "stylos bleus",
+        "pot à crayons",
+        "paiement par carte",
+        "fauteuil roulant"
+      ],
+      "current_label": "Des stylos achetés au comptoir",
+      "current_keywords": "stylos bleus pot à crayons paiement par carte fauteuil roulant"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-achat-8-des-ballons-de-baudruche-achetes-en-lot.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3f4989a1f6ef020f827829353bac23a32b71caa8b1066f8a957c75be9faf02c9",
+      "visual_label": "Des ballons de baudruche achetés en lot",
+      "visual_keywords": [
+        "ballons non gonflés",
+        "ballons colorés",
+        "paiement",
+        "comptoir"
+      ],
+      "current_label": "Des ballons de baudruche achetés en lot",
+      "current_keywords": "ballons non gonflés ballons colorés paiement comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-b-livraison-1-le-paiement-dune-livraison-au-livreur-en-bleu.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8dce416e808c92d6ef540700ad8a5a6ed173debd0db4cdfba54a5bd990412658",
+      "visual_label": "Le paiement d’une livraison au livreur en bleu",
+      "visual_keywords": [
+        "livraison",
+        "colis ouvert",
+        "reçu",
+        "pièce",
+        "manche bleue"
+      ],
+      "current_label": "Le paiement d’une livraison au livreur en bleu",
+      "current_keywords": "livraison colis ouvert reçu pièce manche bleue"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-b-livraison-2-une-piece-donnee-au-livreur-en-vert.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "084a7aff698ceefc2fb67b66b4f6fc09e7f45f93abeb969a8984bb9748ec5b81",
+      "visual_label": "Une pièce donnée au livreur en vert",
+      "visual_keywords": [
+        "livraison",
+        "colis ouvert",
+        "reçu",
+        "pièce",
+        "manche verte"
+      ],
+      "current_label": "Une pièce donnée au livreur en vert",
+      "current_keywords": "livraison colis ouvert reçu pièce manche verte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-b-livraison-3-une-livraison-reglee-au-livreur-en-violet.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "632644b34a2ddfb9c81b85261f65a079e7f3e3cff27d65dd1b7519e6fbcc2abc",
+      "visual_label": "Une livraison réglée au livreur en violet",
+      "visual_keywords": [
+        "livraison",
+        "colis ouvert",
+        "reçu",
+        "pièce",
+        "manche violette"
+      ],
+      "current_label": "Une livraison réglée au livreur en violet",
+      "current_keywords": "livraison colis ouvert reçu pièce manche violette"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-b-partager-1-des-pieces-et-billets-repartis-en-trois-parts.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2a120b8a13b89dc2975baa992d65691dbf2308aeef0041c36eac82c326ef80f8",
+      "visual_label": "Des pièces et billets répartis en trois parts",
+      "visual_keywords": [
+        "pièces",
+        "billets",
+        "trois parts égales",
+        "mains",
+        "manche bleue"
+      ],
+      "current_label": "Des pièces et billets répartis en trois parts",
+      "current_keywords": "pièces billets trois parts égales mains manche bleue"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-b-partager-2-une-facture-partagee-en-trois-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6e17efd694c0266060c2b9be31ddef2b2e040cb84685ae9afdd93b2aa7436537",
+      "visual_label": "Une facture partagée en trois parts égales",
+      "visual_keywords": [
+        "pièces",
+        "billets",
+        "trois parts",
+        "mains",
+        "manche verte"
+      ],
+      "current_label": "Une facture partagée en trois parts égales",
+      "current_keywords": "pièces billets trois parts mains manche verte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-b-partager-3-trois-personnes-repartissent-des-pieces-et-des-billets.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "441c50fbdb7b114f6441a57dc5b167cb9678993f4dd9ca5751ea9f5bb7c65986",
+      "visual_label": "Trois personnes répartissent des pièces et des billets",
+      "visual_keywords": [
+        "pièces",
+        "billets",
+        "trois parts égales",
+        "mains",
+        "manche violette"
+      ],
+      "current_label": "Trois personnes répartissent des pièces et des billets",
+      "current_keywords": "pièces billets trois parts égales mains manche violette"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-b-prix-1-une-etiquette-de-prix-comparee-a-un-recu.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "64b818a9ec597c332f164014c09183999f6b840039ecd42d9d7ffbad12c05860",
+      "visual_label": "Une étiquette de prix comparée à un reçu",
+      "visual_keywords": [
+        "étiquette vierge",
+        "reçu",
+        "stylo bleu",
+        "pièce",
+        "mains"
+      ],
+      "current_label": "Une étiquette de prix comparée à un reçu",
+      "current_keywords": "étiquette vierge reçu stylo bleu pièce mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-b-prix-2-le-prix-dun-article-verifie-sur-un-recu.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0d8cacfa8f0fc6d4a6bd1c03d6ecb22d473726505e432319696a6630bf47cd13",
+      "visual_label": "Le prix d’un article vérifié sur un reçu",
+      "visual_keywords": [
+        "étiquette vierge",
+        "reçu",
+        "stylo vert",
+        "pièce",
+        "mains"
+      ],
+      "current_label": "Le prix d’un article vérifié sur un reçu",
+      "current_keywords": "étiquette vierge reçu stylo vert pièce mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-b-prix-3-une-etiquette-presentee-a-cote-dun-recu.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8f0d6b8bc69aabd0530b4563259f5245f82750869ae0b13e2f11f9adc5acd6e1",
+      "visual_label": "Une étiquette présentée à côté d’un reçu",
+      "visual_keywords": [
+        "étiquette vierge",
+        "reçu",
+        "stylo violet",
+        "pièce",
+        "mains"
+      ],
+      "current_label": "Une étiquette présentée à côté d’un reçu",
+      "current_keywords": "étiquette vierge reçu stylo violet pièce mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-b-transport-1-des-pieces-versees-pour-le-transport.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2bf5c856718c44245fa92ac1dc961f387afdc1b5da15fde7458068d7af627819",
+      "visual_label": "Des pièces versées pour le transport",
+      "visual_keywords": [
+        "pièces",
+        "ticket bleu",
+        "utilitaire",
+        "mains"
+      ],
+      "current_label": "Des pièces versées pour le transport",
+      "current_keywords": "pièces ticket bleu utilitaire mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-b-transport-2-un-paiement-pour-le-transport-avec-un-ticket-vert.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1888207f68ee6ade3c27d78376cfa27a2aee2ea979eab32871c9ca624ddd8db5",
+      "visual_label": "Un paiement pour le transport avec un ticket vert",
+      "visual_keywords": [
+        "pièces",
+        "ticket vert",
+        "pictogramme utilitaire",
+        "mains"
+      ],
+      "current_label": "Un paiement pour le transport avec un ticket vert",
+      "current_keywords": "pièces ticket vert pictogramme utilitaire mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-b-transport-3-un-paiement-pour-le-transport-avec-un-ticket-violet.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9f4872ddaa9bdf99df5688341108031f6158889050edc2b4ba49417d09ef97c0",
+      "visual_label": "Un paiement pour le transport avec un ticket violet",
+      "visual_keywords": [
+        "pièces",
+        "ticket violet",
+        "pictogramme utilitaire",
+        "mains"
+      ],
+      "current_label": "Un paiement pour le transport avec un ticket violet",
+      "current_keywords": "pièces ticket violet pictogramme utilitaire mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-10-deux-clients-commandent-des-tasses-blanches.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1382c7a5d2fc83385f2bf5819a497ad44611c676e97e3ff44f252a169602a98b",
+      "visual_label": "Deux clients commandent des tasses blanches",
+      "visual_keywords": [
+        "tasses blanches",
+        "anses",
+        "pièces de monnaie"
+      ],
+      "current_label": "Deux clients commandent des tasses blanches",
+      "current_keywords": "tasses blanches anses pièces de monnaie"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-12-une-commande-de-boutons-de-couture.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a0185b714bc8e44bc08aaf22c30448b7694e5d1473567e2c8dfdf2899e800171",
+      "visual_label": "Une commande de boutons de couture",
+      "visual_keywords": [
+        "boutons de couture",
+        "boutons colorés",
+        "cagette",
+        "pièces"
+      ],
+      "current_label": "Une commande de boutons de couture",
+      "current_keywords": "boutons de couture boutons colorés cagette pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-14-des-sandwichs-commandes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d480b5f3423a1677091f871d3cfe3c47e9cda0069a5bf034fb6e25f6d9286769",
+      "visual_label": "Des sandwichs commandés au comptoir",
+      "visual_keywords": [
+        "sandwichs",
+        "pain",
+        "salade",
+        "pièces"
+      ],
+      "current_label": "Des sandwichs commandés au comptoir",
+      "current_keywords": "sandwichs pain salade pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-16-une-commande-de-casques-de-velo.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "55825199297a17c28265d8e0dfa66c306ea6d8ef9fdf9f7597a5535a4336b068",
+      "visual_label": "Une commande de casques de vélo",
+      "visual_keywords": [
+        "casques de vélo",
+        "casques multicolores",
+        "pièces"
+      ],
+      "current_label": "Une commande de casques de vélo",
+      "current_keywords": "casques de vélo casques multicolores pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-18-une-commande-de-carreaux-de-mosaique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "41ba9eaecaa67c1188327a1f9d502253e097ce530e8544b03c38a6c961b20628",
+      "visual_label": "Une commande de carreaux de mosaïque",
+      "visual_keywords": [
+        "carreaux carrés",
+        "carreaux bleus",
+        "bois",
+        "pièces"
+      ],
+      "current_label": "Une commande de carreaux de mosaïque",
+      "current_keywords": "carreaux carrés carreaux bleus bois pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-2-deux-clients-commandent-des-maillots-bleus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "689ba8c070fd33be1cdbcec5ae80b17e338e70ec497b93200fab9155b2536732",
+      "visual_label": "Deux clients commandent des maillots bleus",
+      "visual_keywords": [
+        "maillots de sport",
+        "pièces",
+        "commande",
+        "cagette"
+      ],
+      "current_label": "Deux clients commandent des maillots bleus",
+      "current_keywords": "maillots de sport pièces commande cagette"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-20-des-muffins-commandes-par-deux-clients.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bf37834a07a9f66638909443fff2d7743e0287251c4bd7c3b1715f766a9ebfba",
+      "visual_label": "Des muffins commandés par deux clients",
+      "visual_keywords": [
+        "muffins",
+        "pépites",
+        "cagette",
+        "achat en pièces"
+      ],
+      "current_label": "Des muffins commandés par deux clients",
+      "current_keywords": "muffins pépites cagette achat en pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-22-des-toupies-en-bois-commandees-en-lot.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "56abf2c2c02a120e939b3bcc5273ee682de3abd0e08bedd208f55f364ae1fbad",
+      "visual_label": "Des toupies en bois commandées en lot",
+      "visual_keywords": [
+        "toupies",
+        "jouets en bois",
+        "cagette",
+        "pièces"
+      ],
+      "current_label": "Des toupies en bois commandées en lot",
+      "current_keywords": "toupies jouets en bois cagette pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-4-des-lanternes-rouges-commandees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "10e7e1e1cb40dbbfd2a6df8783113ceaa3ef488e1f3f2488ac9ebe5427bb7552",
+      "visual_label": "Des lanternes rouges commandées au comptoir",
+      "visual_keywords": [
+        "lanternes rouges",
+        "métal",
+        "pièces",
+        "cagette"
+      ],
+      "current_label": "Des lanternes rouges commandées au comptoir",
+      "current_keywords": "lanternes rouges métal pièces cagette"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-6-des-balles-de-jonglage-commandees-en-lot.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d555aba21d15f3cb8a6075ca4dd4ea6755e0193a83363065ba7081a55027de80",
+      "visual_label": "Des balles de jonglage commandées en lot",
+      "visual_keywords": [
+        "balles de jonglage",
+        "balles multicolores",
+        "pièces",
+        "lot"
+      ],
+      "current_label": "Des balles de jonglage commandées en lot",
+      "current_keywords": "balles de jonglage balles multicolores pièces lot"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-76-des-jeux-de-puzzle-commandes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "641b9e18431b8eb6e905a0a0636efa434443e1b9cc4a8308dd73d60b2076c172",
+      "visual_label": "Des jeux de puzzle commandés au comptoir",
+      "visual_keywords": [
+        "puzzles",
+        "boîtes illustrées",
+        "plateau en bois",
+        "pièces"
+      ],
+      "current_label": "Des jeux de puzzle commandés au comptoir",
+      "current_keywords": "puzzles boîtes illustrées plateau en bois pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-78-des-paniers-en-osier-commandes-en-lot.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "554758ab1f25db11dcfc171648ea1b25519a30bff36f18b6af4d2d060f37bda4",
+      "visual_label": "Des paniers en osier commandés en lot",
+      "visual_keywords": [
+        "paniers en osier",
+        "anses",
+        "pièces",
+        "plateau"
+      ],
+      "current_label": "Des paniers en osier commandés en lot",
+      "current_keywords": "paniers en osier anses pièces plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-commande-8-des-ballons-degonfles-commandes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "154a422cfa7c117e97ddea247524deacf51ac207ab0f47935b853846a9301ab3",
+      "visual_label": "Des ballons dégonflés commandés au comptoir",
+      "visual_keywords": [
+        "ballons de baudruche",
+        "ballons colorés",
+        "pièces",
+        "cagette"
+      ],
+      "current_label": "Des ballons dégonflés commandés au comptoir",
+      "current_keywords": "ballons de baudruche ballons colorés pièces cagette"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-10-1-des-tasses-blanches-preparees-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cb547a9e8f4848f418de124e14c288fbd974bfba5e1d3eef6a4a26f6bf30da57",
+      "visual_label": "Des tasses blanches préparées en lots",
+      "visual_keywords": [
+        "tasses blanches",
+        "anses",
+        "bacs en bois",
+        "préparer"
+      ],
+      "current_label": "Des tasses blanches préparées en lots",
+      "current_keywords": "tasses blanches anses bacs en bois préparer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-10-2-deux-personnes-ajoutent-un-lot-de-tasses.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3d05a756cacca1d685e466c8a7256510f52e5a3b49cc19e549bf18e5a5ced486",
+      "visual_label": "Deux personnes ajoutent un lot de tasses",
+      "visual_keywords": [
+        "tasses blanches",
+        "anses",
+        "trois bacs",
+        "ajouter"
+      ],
+      "current_label": "Deux personnes ajoutent un lot de tasses",
+      "current_keywords": "tasses blanches anses trois bacs ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-10-3-verification-de-deux-lots-de-tasses-blanches.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d14365dc6f2fb179f45011f1e1db569792255e12f594c6994eac01a1264b9769",
+      "visual_label": "Vérification de deux lots de tasses blanches",
+      "visual_keywords": [
+        "tasses blanches",
+        "deux lots",
+        "bacs en bois",
+        "doigt"
+      ],
+      "current_label": "Vérification de deux lots de tasses blanches",
+      "current_keywords": "tasses blanches deux lots bacs en bois doigt"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-12-1-des-boutons-de-couture-ranges-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fca0ef5de0821ca2cdc92ca21c9366a069b22b173100eb6abbfa1cb5612e32a2",
+      "visual_label": "Des boutons de couture rangés en lots",
+      "visual_keywords": [
+        "boutons de couture",
+        "boutons colorés",
+        "bacs",
+        "rangement"
+      ],
+      "current_label": "Des boutons de couture rangés en lots",
+      "current_keywords": "boutons de couture boutons colorés bacs rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-12-2-un-lot-de-boutons-ajoute-aux-autres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b066c5785d344b9a26a64dfe5113082c426861dc5162727aa7394699c3d75fe8",
+      "visual_label": "Un lot de boutons ajouté aux autres",
+      "visual_keywords": [
+        "boutons colorés",
+        "trois bacs en bois",
+        "deux personnes"
+      ],
+      "current_label": "Un lot de boutons ajouté aux autres",
+      "current_keywords": "boutons colorés trois bacs en bois deux personnes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-12-3-deux-lots-de-boutons-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5fc436614032375bd7e691a5a7ad3a38162383a82cc6e4848fe578e839eb7fd6",
+      "visual_label": "Deux lots de boutons comparés",
+      "visual_keywords": [
+        "boutons de couture",
+        "assortiment de couleurs",
+        "bacs",
+        "comparaison"
+      ],
+      "current_label": "Deux lots de boutons comparés",
+      "current_keywords": "boutons de couture assortiment de couleurs bacs comparaison"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-14-1-des-sandwichs-prepares-dans-deux-bacs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bac650157a49da09316e8649dc7835a93eeeaf5326434511a2d92e97b598510f",
+      "visual_label": "Des sandwichs préparés dans deux bacs",
+      "visual_keywords": [
+        "sandwichs",
+        "bacs transparents",
+        "préparer",
+        "lots"
+      ],
+      "current_label": "Des sandwichs préparés dans deux bacs",
+      "current_keywords": "sandwichs bacs transparents préparer lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-14-2-deux-personnes-preparent-un-lot-supplementaire-de-sandwichs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "19d0125882c588901c12bd92e2fd8bf18dfbb4527d427fced4b8f45fc1533287",
+      "visual_label": "Deux personnes préparent un lot supplémentaire de sandwichs",
+      "visual_keywords": [
+        "sandwichs",
+        "bacs transparents",
+        "ajouter",
+        "deux personnes"
+      ],
+      "current_label": "Deux personnes préparent un lot supplémentaire de sandwichs",
+      "current_keywords": "sandwichs bacs transparents ajouter deux personnes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-14-3-deux-lots-de-sandwichs-identiques-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "306380f3de996b62d0ed0481eb6fbacef1460673fb012f7f4f6834990fd2df53",
+      "visual_label": "Deux lots de sandwichs identiques comparés",
+      "visual_keywords": [
+        "sandwichs",
+        "lots",
+        "bacs transparents",
+        "pointer"
+      ],
+      "current_label": "Deux lots de sandwichs identiques comparés",
+      "current_keywords": "sandwichs lots bacs transparents pointer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-16-1-des-casques-blancs-prepares-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "310200b74223916ed50eb96eeb45b2e7ee9b1296458d75c62815328362cdb86f",
+      "visual_label": "Des casques blancs préparés en lots",
+      "visual_keywords": [
+        "casques de vélo",
+        "casques blancs",
+        "bacs",
+        "préparation"
+      ],
+      "current_label": "Des casques blancs préparés en lots",
+      "current_keywords": "casques de vélo casques blancs bacs préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-16-2-un-lot-de-casques-blancs-ajoute-aux-autres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "55fd3685693aedbcd5192f2e35c8082b1cc567716bdc5988e128f562b9777167",
+      "visual_label": "Un lot de casques blancs ajouté aux autres",
+      "visual_keywords": [
+        "casques de vélo",
+        "trois bacs transparents",
+        "ajouter"
+      ],
+      "current_label": "Un lot de casques blancs ajouté aux autres",
+      "current_keywords": "casques de vélo trois bacs transparents ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-16-3-deux-lots-de-casques-de-velo-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ac4fb97e93248045e85ce7e8d2209783cd243e3915980ea5b7ba46539c6ea97f",
+      "visual_label": "Deux lots de casques de vélo comparés",
+      "visual_keywords": [
+        "casques blancs",
+        "deux bacs",
+        "compter"
+      ],
+      "current_label": "Deux lots de casques de vélo comparés",
+      "current_keywords": "casques blancs deux bacs compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-18-1-des-carreaux-prepares-dans-des-bacs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a3ab4c128c5f75be1530e59421c142d0234b314aa2da458b2871435c8cf76620",
+      "visual_label": "Des carreaux préparés dans des bacs",
+      "visual_keywords": [
+        "carreaux carrés",
+        "carreaux clairs",
+        "bacs transparents"
+      ],
+      "current_label": "Des carreaux préparés dans des bacs",
+      "current_keywords": "carreaux carrés carreaux clairs bacs transparents"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-18-2-un-nouveau-lot-de-carreaux-ajoute.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "47f1ebebe48792bb2f808bde8923a28c68684ef3c4032ef63d65f851aa29ea4a",
+      "visual_label": "Un nouveau lot de carreaux ajouté",
+      "visual_keywords": [
+        "carreaux",
+        "piles de carreaux",
+        "bacs transparents",
+        "ajouter"
+      ],
+      "current_label": "Un nouveau lot de carreaux ajouté",
+      "current_keywords": "carreaux piles de carreaux bacs transparents ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-18-3-deux-lots-de-carreaux-identiques-verifies.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7a2123bc561122d9d6b04c51828f806c2fa449f4252adac45dd5ab6de690952e",
+      "visual_label": "Deux lots de carreaux identiques vérifiés",
+      "visual_keywords": [
+        "carreaux carrés",
+        "deux lots",
+        "bacs transparents",
+        "pointer"
+      ],
+      "current_label": "Deux lots de carreaux identiques vérifiés",
+      "current_keywords": "carreaux carrés deux lots bacs transparents pointer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-2-1-des-maillots-bleus-prepares-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0ab70473af67d2a096401a9a67a2edb61abbe533b5ed72baf533119d64a1cb56",
+      "visual_label": "Des maillots bleus préparés en lots",
+      "visual_keywords": [
+        "maillots bleus",
+        "vêtements de sport",
+        "bacs en bois",
+        "préparation"
+      ],
+      "current_label": "Des maillots bleus préparés en lots",
+      "current_keywords": "maillots bleus vêtements de sport bacs en bois préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-2-2-une-nouvelle-pile-de-maillots-ajoutee-aux-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cea4036d480e7f555c43b255f3686bd321b2b549526df1aa774073bd47b880e8",
+      "visual_label": "Une nouvelle pile de maillots ajoutée aux lots",
+      "visual_keywords": [
+        "maillots bleus",
+        "cagettes",
+        "trois lots",
+        "ajouter"
+      ],
+      "current_label": "Une nouvelle pile de maillots ajoutée aux lots",
+      "current_keywords": "maillots bleus cagettes trois lots ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-2-3-des-lots-de-maillots-bleus-identiques-verifies.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "06414a4a7c50ca6b0a48f4a8bacb3371d713757a9f3c15525f5d26e526b5d353",
+      "visual_label": "Des lots de maillots bleus identiques vérifiés",
+      "visual_keywords": [
+        "maillots bleus",
+        "trois cagettes",
+        "comparaison"
+      ],
+      "current_label": "Des lots de maillots bleus identiques vérifiés",
+      "current_keywords": "maillots bleus trois cagettes comparaison"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-20-1-des-muffins-prepares-dans-deux-cagettes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "aacbe20dc2ec3f7fc87d14fac08ea9e901a126dd52ca910f4dc2d52aede13ef0",
+      "visual_label": "Des muffins préparés dans deux cagettes",
+      "visual_keywords": [
+        "muffins",
+        "pépites de chocolat",
+        "cagettes",
+        "préparer"
+      ],
+      "current_label": "Des muffins préparés dans deux cagettes",
+      "current_keywords": "muffins pépites de chocolat cagettes préparer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-20-2-des-muffins-ajoutes-dans-un-deuxieme-temps.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0c7c89f3a17292abb86e46b04c6925ee5cddd9f902073f1e0d5661aecdb38572",
+      "visual_label": "Des muffins ajoutés dans un deuxième temps",
+      "visual_keywords": [
+        "muffins",
+        "pépites de chocolat",
+        "trois cagettes",
+        "ajouter"
+      ],
+      "current_label": "Des muffins ajoutés dans un deuxième temps",
+      "current_keywords": "muffins pépites de chocolat trois cagettes ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-20-3-deux-lots-de-muffins-identiques-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ce07eddee735ed6d560b41497a2bdc88cb74028d5d165b2d2b11905b21073483",
+      "visual_label": "Deux lots de muffins identiques comparés",
+      "visual_keywords": [
+        "muffins",
+        "lots de pâtisseries",
+        "bacs en bois",
+        "compter"
+      ],
+      "current_label": "Deux lots de muffins identiques comparés",
+      "current_keywords": "muffins lots de pâtisseries bacs en bois compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-22-1-des-toupies-assorties-preparees-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "612511c9cfe35d7d541e63ea589cd38559959f3f4cdd0f44546c741ee0c0bdb6",
+      "visual_label": "Des toupies assorties préparées en lots",
+      "visual_keywords": [
+        "toupies en bois",
+        "jouets colorés",
+        "préparation",
+        "bacs"
+      ],
+      "current_label": "Des toupies assorties préparées en lots",
+      "current_keywords": "toupies en bois jouets colorés préparation bacs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-22-2-un-nouveau-lot-de-toupies-ajoute-aux-premiers.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "82795a66752ec48b6b174843e83aa567985141472857905e56cda9df2cf1e0ee",
+      "visual_label": "Un nouveau lot de toupies ajouté aux premiers",
+      "visual_keywords": [
+        "toupies",
+        "trois bacs en bois",
+        "ajouter",
+        "deux personnes"
+      ],
+      "current_label": "Un nouveau lot de toupies ajouté aux premiers",
+      "current_keywords": "toupies trois bacs en bois ajouter deux personnes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-22-3-verification-de-deux-lots-identiques-de-toupies.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e62819d9c83cc2d70e903d3bbc4e88924a5049b8ac0b5533ea42de3815233953",
+      "visual_label": "Vérification de deux lots identiques de toupies",
+      "visual_keywords": [
+        "toupies en bois",
+        "deux bacs",
+        "geste de vérification"
+      ],
+      "current_label": "Vérification de deux lots identiques de toupies",
+      "current_keywords": "toupies en bois deux bacs geste de vérification"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-26-1-des-cahiers-prepares-dans-deux-bacs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6d366af8d57dd50462c42d77a5e0e6c207e9f2ddb93e9c3ab06ccdabbcfc36ae",
+      "visual_label": "Des cahiers préparés dans deux bacs",
+      "visual_keywords": [
+        "cahiers à spirale",
+        "cahiers bleus",
+        "bacs",
+        "préparation"
+      ],
+      "current_label": "Des cahiers préparés dans deux bacs",
+      "current_keywords": "cahiers à spirale cahiers bleus bacs préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-26-2-une-pile-de-cahiers-ajoutee-a-cote-des-autres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ce45e9d176460d932c5fe18e3342488f054f59e49f539b8c0eb84837484ede5e",
+      "visual_label": "Une pile de cahiers ajoutée à côté des autres",
+      "visual_keywords": [
+        "cahiers à spirale",
+        "piles",
+        "trois bacs",
+        "ajouter"
+      ],
+      "current_label": "Une pile de cahiers ajoutée à côté des autres",
+      "current_keywords": "cahiers à spirale piles trois bacs ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-26-3-verification-de-deux-lots-de-cahiers-identiques.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d2eaf96873200f125875c54fabdc688a35ffc9d20d5b7325db0117db3e44c3c7",
+      "visual_label": "Vérification de deux lots de cahiers identiques",
+      "visual_keywords": [
+        "cahiers à spirale",
+        "lots identiques",
+        "un doigt qui désigne"
+      ],
+      "current_label": "Vérification de deux lots de cahiers identiques",
+      "current_keywords": "cahiers à spirale lots identiques un doigt qui désigne"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-28-1-des-raquettes-de-tennis-preparees-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fc49fb9c9cc3da39868117e573f3c3c9f85cae6ffe36e6d6cc691bb028772e96",
+      "visual_label": "Des raquettes de tennis préparées en lots",
+      "visual_keywords": [
+        "raquettes de tennis",
+        "bacs",
+        "raquettes colorées",
+        "préparation"
+      ],
+      "current_label": "Des raquettes de tennis préparées en lots",
+      "current_keywords": "raquettes de tennis bacs raquettes colorées préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-28-2-un-lot-de-raquettes-ajoute-aux-autres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "640414b68f55ff66dd27eb31b8661b967da33885f3aa80fc48cfbb4adb36d0ab",
+      "visual_label": "Un lot de raquettes ajouté aux autres",
+      "visual_keywords": [
+        "raquettes de tennis",
+        "trois bacs",
+        "ajouter",
+        "deux personnes"
+      ],
+      "current_label": "Un lot de raquettes ajouté aux autres",
+      "current_keywords": "raquettes de tennis trois bacs ajouter deux personnes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-28-3-verification-de-deux-lots-de-raquettes-identiques.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5f00def33d1520b1f397a29606eb2595186ac0f31005319f6561bbc512e126a5",
+      "visual_label": "Vérification de deux lots de raquettes identiques",
+      "visual_keywords": [
+        "raquettes de tennis",
+        "lots",
+        "bacs beiges",
+        "comparer"
+      ],
+      "current_label": "Vérification de deux lots de raquettes identiques",
+      "current_keywords": "raquettes de tennis lots bacs beiges comparer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-30-1-des-batonnets-de-bois-ranges-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "217771ba24f012794de8317abb7bcc04e48b79fcb672415e024960bd7421dead",
+      "visual_label": "Des bâtonnets de bois rangés en lots",
+      "visual_keywords": [
+        "bâtonnets en bois",
+        "bacs beiges",
+        "rangement",
+        "lots"
+      ],
+      "current_label": "Des bâtonnets de bois rangés en lots",
+      "current_keywords": "bâtonnets en bois bacs beiges rangement lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-30-2-une-nouvelle-serie-de-batonnets-preparee.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "35c6e1e6c2f219ce6dc2885d1de53011b5466f13cdb89a67f6331b8dda72ac8e",
+      "visual_label": "Une nouvelle série de bâtonnets préparée",
+      "visual_keywords": [
+        "bâtonnets en bois",
+        "bacs",
+        "fauteuil roulant",
+        "ajouter"
+      ],
+      "current_label": "Une nouvelle série de bâtonnets préparée",
+      "current_keywords": "bâtonnets en bois bacs fauteuil roulant ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-30-3-deux-lots-de-batonnets-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3fc45316a8e8bf3a9c47643ac40d9761a2937d72639d665a3cb4d9b1aed4cdfb",
+      "visual_label": "Deux lots de bâtonnets comparés",
+      "visual_keywords": [
+        "bâtonnets en bois",
+        "deux bacs",
+        "doigt",
+        "comparaison"
+      ],
+      "current_label": "Deux lots de bâtonnets comparés",
+      "current_keywords": "bâtonnets en bois deux bacs doigt comparaison"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-32-1-des-paquets-de-cartes-deposes-dans-des-bacs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5baa9f3f0763b43fabb2850c252d14d9a119fa0753647efbcfb24d4c9c6b3fb6",
+      "visual_label": "Des paquets de cartes déposés dans des bacs",
+      "visual_keywords": [
+        "cartes à jouer",
+        "dos rouges",
+        "paquets",
+        "bacs gris"
+      ],
+      "current_label": "Des paquets de cartes déposés dans des bacs",
+      "current_keywords": "cartes à jouer dos rouges paquets bacs gris"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-32-2-une-nouvelle-serie-de-cartes-ajoutee.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d424043fedb333f7f5ad00fa77e820890927b3347e5921bcfaf8e0168ca83e32",
+      "visual_label": "Une nouvelle série de cartes ajoutée",
+      "visual_keywords": [
+        "cartes à jouer",
+        "trois bacs",
+        "lots",
+        "ajouter"
+      ],
+      "current_label": "Une nouvelle série de cartes ajoutée",
+      "current_keywords": "cartes à jouer trois bacs lots ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-32-3-trois-paquets-de-cartes-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0f6daa4738b1cd91940ca818abc2ba5a3e4d4b4cf5850b31edc894a9ec9c108f",
+      "visual_label": "Trois paquets de cartes comparés",
+      "visual_keywords": [
+        "cartes à jouer",
+        "trois lots",
+        "doigt",
+        "vérifier"
+      ],
+      "current_label": "Trois paquets de cartes comparés",
+      "current_keywords": "cartes à jouer trois lots doigt vérifier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-34-1-des-bouteilles-deau-rangees-en-petits-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e46f7484129eff2fa7bad1a5aa6d82b06e07965108b440da4dc69baec4487ed9",
+      "visual_label": "Des bouteilles d’eau rangées en petits lots",
+      "visual_keywords": [
+        "bouteilles d’eau",
+        "bouchons bleus",
+        "bacs gris"
+      ],
+      "current_label": "Des bouteilles d’eau rangées en petits lots",
+      "current_keywords": "bouteilles d’eau bouchons bleus bacs gris"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-34-2-un-lot-de-bouteilles-deau-ajoute.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "881d9ab52a2c38071e15c1d6bad5778fe35554021f4545b39ba51cada0709bfd",
+      "visual_label": "Un lot de bouteilles d’eau ajouté",
+      "visual_keywords": [
+        "bouteilles d’eau",
+        "trois bacs gris",
+        "ajouter"
+      ],
+      "current_label": "Un lot de bouteilles d’eau ajouté",
+      "current_keywords": "bouteilles d’eau trois bacs gris ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-34-3-trois-lots-de-bouteilles-deau-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fd1e6d8b158851ff4c785733f566f2275924f4c6e10b812845011352f72455a6",
+      "visual_label": "Trois lots de bouteilles d’eau comparés",
+      "visual_keywords": [
+        "bouteilles d’eau",
+        "bouchons bleus",
+        "lots identiques",
+        "comparer"
+      ],
+      "current_label": "Trois lots de bouteilles d’eau comparés",
+      "current_keywords": "bouteilles d’eau bouchons bleus lots identiques comparer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-36-1-des-bandes-dessinees-mises-dans-des-bacs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7d9b4e350d7183310f6a0f12814e6d5d045cb08229abf16446ef711ea8070438",
+      "visual_label": "Des bandes dessinées mises dans des bacs",
+      "visual_keywords": [
+        "bandes dessinées",
+        "livres illustrés",
+        "rangement",
+        "bacs gris"
+      ],
+      "current_label": "Des bandes dessinées mises dans des bacs",
+      "current_keywords": "bandes dessinées livres illustrés rangement bacs gris"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-36-2-un-lot-de-bandes-dessinees-ajoute.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "24e7a97a4dcf0d61ea1f0ea3717ede564a8b134a74c90562493a07b66374c4cb",
+      "visual_label": "Un lot de bandes dessinées ajouté",
+      "visual_keywords": [
+        "bandes dessinées",
+        "trois bacs gris",
+        "ajouter",
+        "deux personnes"
+      ],
+      "current_label": "Un lot de bandes dessinées ajouté",
+      "current_keywords": "bandes dessinées trois bacs gris ajouter deux personnes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-36-3-verification-de-trois-lots-de-bandes-dessinees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ac5afefedc1fb2eb7b32a1a40e73d54b8246810e4c69d437d69e897f3cdfc50e",
+      "visual_label": "Vérification de trois lots de bandes dessinées",
+      "visual_keywords": [
+        "bandes dessinées",
+        "lots identiques",
+        "doigt",
+        "bacs"
+      ],
+      "current_label": "Vérification de trois lots de bandes dessinées",
+      "current_keywords": "bandes dessinées lots identiques doigt bacs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-38-1-des-planches-de-bois-preparees-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cf1eff5d9a33d60d37c70bd45fcc519fce98ebf1771a3456f8b812d339c77aee",
+      "visual_label": "Des planches de bois préparées en lots",
+      "visual_keywords": [
+        "planches de bois",
+        "cagettes",
+        "préparer",
+        "piles"
+      ],
+      "current_label": "Des planches de bois préparées en lots",
+      "current_keywords": "planches de bois cagettes préparer piles"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-38-2-deux-personnes-ajoutent-une-pile-de-planches.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "46d811fb3ef824cb2bb4ae71b0b4851471522f4f14df31cee0cb91ac0e378416",
+      "visual_label": "Deux personnes ajoutent une pile de planches",
+      "visual_keywords": [
+        "planches de bois",
+        "trois cagettes",
+        "ajouter"
+      ],
+      "current_label": "Deux personnes ajoutent une pile de planches",
+      "current_keywords": "planches de bois trois cagettes ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-38-3-deux-lots-de-planches-verifies.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "eb392d3a8f044d5fb5b9c3b4209e852e5e464733be510cddcb95707dafaa93cf",
+      "visual_label": "Deux lots de planches vérifiés",
+      "visual_keywords": [
+        "planches de bois",
+        "deux lots",
+        "comparaison"
+      ],
+      "current_label": "Deux lots de planches vérifiés",
+      "current_keywords": "planches de bois deux lots comparaison"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-4-1-des-lanternes-rouges-rangees-par-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3399ce78facaf1059328c1ae6beb5b6922c8e6feb20cd47973ef770857ec65ae",
+      "visual_label": "Des lanternes rouges rangées par lots",
+      "visual_keywords": [
+        "lanternes rouges allumées",
+        "cagettes en bois",
+        "préparation"
+      ],
+      "current_label": "Des lanternes rouges rangées par lots",
+      "current_keywords": "lanternes rouges allumées cagettes en bois préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-4-2-un-nouveau-lot-de-lanternes-prepare.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f8533af72e370f31f32bf4c56ccefae8b4d8726c24f1ebb6b9cd55bfd2ef9470",
+      "visual_label": "Un nouveau lot de lanternes préparé",
+      "visual_keywords": [
+        "lanternes rouges",
+        "lumières",
+        "trois cagettes",
+        "ajouter"
+      ],
+      "current_label": "Un nouveau lot de lanternes préparé",
+      "current_keywords": "lanternes rouges lumières trois cagettes ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-4-3-des-lots-de-lanternes-rouges-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "917689a69cb6b4d0385f93c2e87690c3a156775e891d7a9e5ff4f8fa58a34cc9",
+      "visual_label": "Des lots de lanternes rouges comparés",
+      "visual_keywords": [
+        "lanternes rouges",
+        "trois bacs",
+        "pointer"
+      ],
+      "current_label": "Des lots de lanternes rouges comparés",
+      "current_keywords": "lanternes rouges trois bacs pointer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-40-1-des-medailles-rangees-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bec4e35dbeac8536c3543f7c2004ea88661a7e155e2ee8baa72a521e1efcf8c0",
+      "visual_label": "Des médailles rangées en lots",
+      "visual_keywords": [
+        "médailles dorées",
+        "rubans tricolores",
+        "rangement"
+      ],
+      "current_label": "Des médailles rangées en lots",
+      "current_keywords": "médailles dorées rubans tricolores rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-40-2-un-nouveau-lot-de-medailles-prepare.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "14e05104f1c7c7cd6fd2783f8559ecfd3de161d690f559e42749abac6a176e74",
+      "visual_label": "Un nouveau lot de médailles préparé",
+      "visual_keywords": [
+        "médailles",
+        "rubans",
+        "trois cagettes",
+        "ajouter"
+      ],
+      "current_label": "Un nouveau lot de médailles préparé",
+      "current_keywords": "médailles rubans trois cagettes ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-40-3-deux-lots-de-medailles-identiques-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "710d4985deedeabb1e7300262acf44f80a89f2f4db78fcec23e76880d7161533",
+      "visual_label": "Deux lots de médailles identiques comparés",
+      "visual_keywords": [
+        "médailles dorées",
+        "caisses en bois",
+        "compter"
+      ],
+      "current_label": "Deux lots de médailles identiques comparés",
+      "current_keywords": "médailles dorées caisses en bois compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-42-1-des-quilles-de-bowling-preparees-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dc595a719c10843e1a72f5363fae5ef4374afc0b269915e3d66d82ec94fe89ba",
+      "visual_label": "Des quilles de bowling préparées en lots",
+      "visual_keywords": [
+        "quilles de bowling",
+        "bandes rouges",
+        "bacs en bois"
+      ],
+      "current_label": "Des quilles de bowling préparées en lots",
+      "current_keywords": "quilles de bowling bandes rouges bacs en bois"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-42-2-un-lot-de-quilles-ajoute-aux-deux-premiers.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d6c7f549da41760e4bbaac372b3f05e59e7d267e7dae4d0d421853b273b8eec3",
+      "visual_label": "Un lot de quilles ajouté aux deux premiers",
+      "visual_keywords": [
+        "quilles de bowling",
+        "trois bacs",
+        "ajouter"
+      ],
+      "current_label": "Un lot de quilles ajouté aux deux premiers",
+      "current_keywords": "quilles de bowling trois bacs ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-42-3-deux-lots-de-quilles-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "873baf36552d882774eb6b12449c0837b68aab441daa5ee99233e9a57fd2974a",
+      "visual_label": "Deux lots de quilles comparés",
+      "visual_keywords": [
+        "quilles de bowling",
+        "bacs",
+        "deux lots",
+        "pointer"
+      ],
+      "current_label": "Deux lots de quilles comparés",
+      "current_keywords": "quilles de bowling bacs deux lots pointer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-44-1-des-boites-en-carton-rangees-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "aef19d7418a6a8d70c259dd0dc72e3fd9a9526b027af0f8013be538dfd5c0e35",
+      "visual_label": "Des boîtes en carton rangées en lots",
+      "visual_keywords": [
+        "boîtes en carton",
+        "cagettes",
+        "petits lots"
+      ],
+      "current_label": "Des boîtes en carton rangées en lots",
+      "current_keywords": "boîtes en carton cagettes petits lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-44-2-un-lot-supplementaire-de-boites-en-carton.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c0239409858e7bcc7e3b2f24b13b90b7a280824c3c2fa1e9cea8cb700f5aa260",
+      "visual_label": "Un lot supplémentaire de boîtes en carton",
+      "visual_keywords": [
+        "boîtes en carton",
+        "trois bacs",
+        "ajouter"
+      ],
+      "current_label": "Un lot supplémentaire de boîtes en carton",
+      "current_keywords": "boîtes en carton trois bacs ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-44-3-deux-lots-de-boites-en-carton-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5da1d18a57484bdc5667ba6a2c2907a0046f932cfa501ea21b4926d25c80ad58",
+      "visual_label": "Deux lots de boîtes en carton comparés",
+      "visual_keywords": [
+        "boîtes en carton",
+        "deux cagettes",
+        "pointer"
+      ],
+      "current_label": "Deux lots de boîtes en carton comparés",
+      "current_keywords": "boîtes en carton deux cagettes pointer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-46-1-des-chaussures-blanches-preparees-par-paires.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b9a4a5b1529d2aa0f311c5ef59e22b31383ca256c608d661444bd1ba76d4beb6",
+      "visual_label": "Des chaussures blanches préparées par paires",
+      "visual_keywords": [
+        "baskets blanches",
+        "lacets",
+        "paires de chaussures",
+        "cagettes"
+      ],
+      "current_label": "Des chaussures blanches préparées par paires",
+      "current_keywords": "baskets blanches lacets paires de chaussures cagettes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-46-2-une-paire-de-baskets-ajoutee-aux-autres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "37be5ab9ded89ee0f16e2f2ad12124e3962790e1e9a340f5a187a9d1eb67823c",
+      "visual_label": "Une paire de baskets ajoutée aux autres",
+      "visual_keywords": [
+        "baskets blanches",
+        "trois cagettes",
+        "ajouter"
+      ],
+      "current_label": "Une paire de baskets ajoutée aux autres",
+      "current_keywords": "baskets blanches trois cagettes ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-46-3-deux-lots-de-chaussures-blanches-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2e13af4c1e159c95bb5d6e584cbae2ab62c01dfc0b89c389e9719179540e6160",
+      "visual_label": "Deux lots de chaussures blanches comparés",
+      "visual_keywords": [
+        "baskets blanches",
+        "paires de chaussures",
+        "deux cagettes"
+      ],
+      "current_label": "Deux lots de chaussures blanches comparés",
+      "current_keywords": "baskets blanches paires de chaussures deux cagettes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-48-1-des-assiettes-blanches-preparees-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "61918181ffbffe7174b6aa51b417f5028ea26df9fa56b501684b021725b9baa5",
+      "visual_label": "Des assiettes blanches préparées en lots",
+      "visual_keywords": [
+        "assiettes blanches",
+        "vaisselle",
+        "cagettes"
+      ],
+      "current_label": "Des assiettes blanches préparées en lots",
+      "current_keywords": "assiettes blanches vaisselle cagettes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-48-2-un-lot-dassiettes-ajoute-aux-autres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5a7662f3b4967542ded4c5923a4cea120faa47f1609346e8dbc04dc67f8aa686",
+      "visual_label": "Un lot d’assiettes ajouté aux autres",
+      "visual_keywords": [
+        "assiettes blanches",
+        "trois cagettes",
+        "ajouter"
+      ],
+      "current_label": "Un lot d’assiettes ajouté aux autres",
+      "current_keywords": "assiettes blanches trois cagettes ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-48-3-deux-lots-identiques-dassiettes-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d3c17e32e09010aaeaa9962314915b0896cb2c40f8358fdab5d6de4f78bd5b7e",
+      "visual_label": "Deux lots identiques d’assiettes comparés",
+      "visual_keywords": [
+        "assiettes",
+        "vaisselle",
+        "deux cagettes",
+        "compter"
+      ],
+      "current_label": "Deux lots identiques d’assiettes comparés",
+      "current_keywords": "assiettes vaisselle deux cagettes compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-50-1-des-cones-de-sport-prepares-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e591dc2ca4c98234927c593a131a55ce4ec2b2cd2f6999565913998c33d5dec7",
+      "visual_label": "Des cônes de sport préparés en lots",
+      "visual_keywords": [
+        "cônes orange",
+        "coupelles de sport",
+        "piles",
+        "bacs"
+      ],
+      "current_label": "Des cônes de sport préparés en lots",
+      "current_keywords": "cônes orange coupelles de sport piles bacs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-50-2-un-lot-de-cones-orange-ajoute.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cee3d567ef746e0bb0720a81296a72ffaec907e19aaff71f617cd8042e7db4a0",
+      "visual_label": "Un lot de cônes orange ajouté",
+      "visual_keywords": [
+        "cônes de sport",
+        "trois bacs",
+        "ajouter"
+      ],
+      "current_label": "Un lot de cônes orange ajouté",
+      "current_keywords": "cônes de sport trois bacs ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-50-3-deux-lots-de-cones-orange-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "30664313b5dff8e39ee4b5e5339cc90c788bcb8ef1f09c55672a0592b9bb33a0",
+      "visual_label": "Deux lots de cônes orange comparés",
+      "visual_keywords": [
+        "cônes de sport",
+        "piles orange",
+        "deux bacs",
+        "compter"
+      ],
+      "current_label": "Deux lots de cônes orange comparés",
+      "current_keywords": "cônes de sport piles orange deux bacs compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-52-1-des-carnets-a-spirale-repartis-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "17eed213e91ab2225e42df688766adac80c7e8b34cc68f987419ff56ed069984",
+      "visual_label": "Des carnets à spirale répartis en lots",
+      "visual_keywords": [
+        "carnets à spirale",
+        "piles de carnets",
+        "bacs"
+      ],
+      "current_label": "Des carnets à spirale répartis en lots",
+      "current_keywords": "carnets à spirale piles de carnets bacs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-52-2-un-lot-de-carnets-ajoute-a-cote-des-autres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8b2a8d7b0b99adaccff77a8d311515e24d5262f6e3c22502c2e8667a3d34a777",
+      "visual_label": "Un lot de carnets ajouté à côté des autres",
+      "visual_keywords": [
+        "carnets à spirale",
+        "trois bacs",
+        "ajouter"
+      ],
+      "current_label": "Un lot de carnets ajouté à côté des autres",
+      "current_keywords": "carnets à spirale trois bacs ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-52-3-deux-lots-de-carnets-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cb08e2c90c345e95717db4db568c79f19846826d39bdf57f31f33e51f16ea923",
+      "visual_label": "Deux lots de carnets comparés",
+      "visual_keywords": [
+        "carnets à spirale",
+        "deux piles",
+        "main",
+        "comparer"
+      ],
+      "current_label": "Deux lots de carnets comparés",
+      "current_keywords": "carnets à spirale deux piles main comparer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-54-1-des-genouilleres-noires-preparees-par-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d03d9a9f3307bed1baf7327be53dfb4ed94e76d01600c297ce60f92221fd7ba5",
+      "visual_label": "Des genouillères noires préparées par lots",
+      "visual_keywords": [
+        "genouillères noires",
+        "protections",
+        "paires",
+        "bacs"
+      ],
+      "current_label": "Des genouillères noires préparées par lots",
+      "current_keywords": "genouillères noires protections paires bacs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-54-2-un-lot-de-genouilleres-ajoute-aux-autres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8858c2617fda3da87177aa7520da02da19d9566c69509542189612e6de1f01bd",
+      "visual_label": "Un lot de genouillères ajouté aux autres",
+      "visual_keywords": [
+        "genouillères noires",
+        "protections",
+        "trois bacs",
+        "ajouter"
+      ],
+      "current_label": "Un lot de genouillères ajouté aux autres",
+      "current_keywords": "genouillères noires protections trois bacs ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-54-3-deux-lots-de-genouilleres-identiques-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fafcac149d179e2b8d24fd80fb99986c56e6049eae948f995ce71a8791a88dc8",
+      "visual_label": "Deux lots de genouillères identiques comparés",
+      "visual_keywords": [
+        "genouillères",
+        "lots",
+        "deux bacs",
+        "compter"
+      ],
+      "current_label": "Deux lots de genouillères identiques comparés",
+      "current_keywords": "genouillères lots deux bacs compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-56-1-des-cordes-violettes-preparees-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c473012d320c47b61924269f63d17549364c44000b8d6c9602c51dba21950efa",
+      "visual_label": "Des cordes violettes préparées en lots",
+      "visual_keywords": [
+        "cordes de gymnastique",
+        "poignées",
+        "cordes violettes",
+        "préparation"
+      ],
+      "current_label": "Des cordes violettes préparées en lots",
+      "current_keywords": "cordes de gymnastique poignées cordes violettes préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-56-2-un-lot-de-cordes-enroulees-ajoute.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dcbb77286dafc2f619eb9e9e2fe3b9862ddb233b9c2a59c230e8ccaea08f2c4b",
+      "visual_label": "Un lot de cordes enroulées ajouté",
+      "visual_keywords": [
+        "cordes violettes",
+        "trois cagettes",
+        "ajouter"
+      ],
+      "current_label": "Un lot de cordes enroulées ajouté",
+      "current_keywords": "cordes violettes trois cagettes ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-56-3-deux-lots-de-cordes-de-gymnastique-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a96bc9d7e364de9e1ed2b34457f19c3ac4b842debe453e53c97527f19e649023",
+      "visual_label": "Deux lots de cordes de gymnastique comparés",
+      "visual_keywords": [
+        "cordes violettes",
+        "poignées",
+        "deux bacs",
+        "compter"
+      ],
+      "current_label": "Deux lots de cordes de gymnastique comparés",
+      "current_keywords": "cordes violettes poignées deux bacs compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-58-1-des-peluches-preparees-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6e8075e73d72f71346a7feb13141321fa56cce0d752b1edee2ba0b9a6f1d7212",
+      "visual_label": "Des peluches préparées en lots",
+      "visual_keywords": [
+        "peluches",
+        "ours",
+        "lapins",
+        "cagettes",
+        "préparation"
+      ],
+      "current_label": "Des peluches préparées en lots",
+      "current_keywords": "peluches ours lapins cagettes préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-58-2-un-lot-de-peluches-ajoute-aux-autres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "610b5db1cb49c059c92c18dc42f1140acd2e0b838aa91e769278a81240c42fbe",
+      "visual_label": "Un lot de peluches ajouté aux autres",
+      "visual_keywords": [
+        "peluches",
+        "ours et lapins",
+        "cagettes",
+        "ajouter"
+      ],
+      "current_label": "Un lot de peluches ajouté aux autres",
+      "current_keywords": "peluches ours et lapins cagettes ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-58-3-deux-lots-de-peluches-identiques-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f6b2140d1f9860132bc8a5f070c242d242be9d05c48144f5bcb1408a801f8e3a",
+      "visual_label": "Deux lots de peluches identiques comparés",
+      "visual_keywords": [
+        "peluches",
+        "ours",
+        "lapins",
+        "deux lots"
+      ],
+      "current_label": "Deux lots de peluches identiques comparés",
+      "current_keywords": "peluches ours lapins deux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-6-1-des-balles-de-jonglage-preparees-par-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e774ee4b9a4c75a34fe5341192bd95a2375f1fb696f8efee7103ebe6dfb5c4e0",
+      "visual_label": "Des balles de jonglage préparées par lots",
+      "visual_keywords": [
+        "balles de jonglage",
+        "balles multicolores",
+        "lots",
+        "bacs"
+      ],
+      "current_label": "Des balles de jonglage préparées par lots",
+      "current_keywords": "balles de jonglage balles multicolores lots bacs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-6-2-un-nouveau-lot-de-balles-prepare-a-deux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e1826c5b17d2f9d99cd2a846c607f962369522b6e93f720c7fe7e55f21b3f211",
+      "visual_label": "Un nouveau lot de balles préparé à deux",
+      "visual_keywords": [
+        "balles de jonglage",
+        "trois bacs",
+        "ajouter",
+        "deux personnes"
+      ],
+      "current_label": "Un nouveau lot de balles préparé à deux",
+      "current_keywords": "balles de jonglage trois bacs ajouter deux personnes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-6-3-trois-lots-de-balles-de-jonglage-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b36925711d795e811545dfe2974b6a833b7744a05fd1ac27699aa193b922adb0",
+      "visual_label": "Trois lots de balles de jonglage comparés",
+      "visual_keywords": [
+        "balles multicolores",
+        "jonglage",
+        "trois lots",
+        "compter"
+      ],
+      "current_label": "Trois lots de balles de jonglage comparés",
+      "current_keywords": "balles multicolores jonglage trois lots compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-60-1-des-bouteilles-de-jus-rangees-en-petits-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4983128e5c045f919641d182b8ab5e95f65d8c8dea52c0f802a64e17f4d245b4",
+      "visual_label": "Des bouteilles de jus rangées en petits lots",
+      "visual_keywords": [
+        "bouteilles de jus",
+        "bouchons verts",
+        "cagettes"
+      ],
+      "current_label": "Des bouteilles de jus rangées en petits lots",
+      "current_keywords": "bouteilles de jus bouchons verts cagettes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-60-2-un-lot-de-bouteilles-de-jus-ajoute.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "083055bce26bf9e545894605a01ace6448008b3f545b4f474d8c0977ce64bf58",
+      "visual_label": "Un lot de bouteilles de jus ajouté",
+      "visual_keywords": [
+        "bouteilles de verre",
+        "jus",
+        "trois cagettes",
+        "ajouter"
+      ],
+      "current_label": "Un lot de bouteilles de jus ajouté",
+      "current_keywords": "bouteilles de verre jus trois cagettes ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-60-3-deux-lots-de-bouteilles-de-jus-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "339d49584f54f59d4cd3dd3085f31d2a2ee1426d7a0dc39d4193b6175207a6d7",
+      "visual_label": "Deux lots de bouteilles de jus comparés",
+      "visual_keywords": [
+        "bouteilles de jus",
+        "bouchons verts",
+        "deux bacs",
+        "compter"
+      ],
+      "current_label": "Deux lots de bouteilles de jus comparés",
+      "current_keywords": "bouteilles de jus bouchons verts deux bacs compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-62-1-des-laitues-preparees-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "05d46bad33c4b701bed44072eba88fb9f7a3751de36ab22cbe73e8256e82809e",
+      "visual_label": "Des laitues préparées en lots",
+      "visual_keywords": [
+        "laitues vertes",
+        "feuilles frisées",
+        "bacs",
+        "préparation"
+      ],
+      "current_label": "Des laitues préparées en lots",
+      "current_keywords": "laitues vertes feuilles frisées bacs préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-62-2-un-lot-de-laitues-ajoute-aux-autres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bccfa38577eabf274de2d5c47607639c0bf28f74b421accc8acc169a48196e7b",
+      "visual_label": "Un lot de laitues ajouté aux autres",
+      "visual_keywords": [
+        "laitues vertes",
+        "trois bacs",
+        "ajouter"
+      ],
+      "current_label": "Un lot de laitues ajouté aux autres",
+      "current_keywords": "laitues vertes trois bacs ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-62-3-deux-lots-de-laitues-identiques-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "49e589d9de71d51e203b755546db53fa3d24bc558e24af6c98db74f467cdd187",
+      "visual_label": "Deux lots de laitues identiques comparés",
+      "visual_keywords": [
+        "laitues",
+        "deux bacs",
+        "pointer",
+        "compter"
+      ],
+      "current_label": "Deux lots de laitues identiques comparés",
+      "current_keywords": "laitues deux bacs pointer compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-64-1-des-sacs-de-sport-ranges-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bb9d95bba86712471227da8e2558bfca5f9f64191b11ab46c9ecf28114fe017d",
+      "visual_label": "Des sacs de sport rangés en lots",
+      "visual_keywords": [
+        "sacs de sport",
+        "sacs bleus",
+        "anses",
+        "bacs"
+      ],
+      "current_label": "Des sacs de sport rangés en lots",
+      "current_keywords": "sacs de sport sacs bleus anses bacs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-64-2-deux-personnes-ajoutent-un-lot-de-sacs-de-sport.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fe68ca3a345df439ed4f2bbdccd9fbe1e17aa5311baa3224833c9ec4c097f810",
+      "visual_label": "Deux personnes ajoutent un lot de sacs de sport",
+      "visual_keywords": [
+        "sacs de sport",
+        "trois bacs",
+        "fauteuil roulant",
+        "ajouter"
+      ],
+      "current_label": "Deux personnes ajoutent un lot de sacs de sport",
+      "current_keywords": "sacs de sport trois bacs fauteuil roulant ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-64-3-deux-lots-de-sacs-bleus-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a2e06c2c78a554fff0a726aca2c777d83d6652f984a056c0ff8cabfc1afdb7a2",
+      "visual_label": "Deux lots de sacs bleus comparés",
+      "visual_keywords": [
+        "sacs de sport bleus",
+        "deux bacs",
+        "doigt",
+        "comparer"
+      ],
+      "current_label": "Deux lots de sacs bleus comparés",
+      "current_keywords": "sacs de sport bleus deux bacs doigt comparer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-66-1-des-paquets-ficeles-prepares-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "56e39c3893589638940dcd3f1d88e29c1d979ca04c23ebc7a759a030f7380639",
+      "visual_label": "Des paquets ficelés préparés en lots",
+      "visual_keywords": [
+        "paquets en papier kraft",
+        "ficelle",
+        "bacs",
+        "préparation"
+      ],
+      "current_label": "Des paquets ficelés préparés en lots",
+      "current_keywords": "paquets en papier kraft ficelle bacs préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-66-2-un-lot-de-colis-ajoute-aux-autres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "79c657bc4584a977ab2ab2ac1aabf75530271fb30a3f205c4615fb3ea3d61319",
+      "visual_label": "Un lot de colis ajouté aux autres",
+      "visual_keywords": [
+        "colis ficelés",
+        "cartons",
+        "trois bacs",
+        "ajouter"
+      ],
+      "current_label": "Un lot de colis ajouté aux autres",
+      "current_keywords": "colis ficelés cartons trois bacs ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-66-3-deux-lots-de-paquets-ficeles-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "27cf49188a8b97918024ed7dd5437c4ad4e87e4d49919ac64cc4579dce9640ae",
+      "visual_label": "Deux lots de paquets ficelés comparés",
+      "visual_keywords": [
+        "colis",
+        "papier kraft",
+        "ficelle",
+        "deux bacs"
+      ],
+      "current_label": "Deux lots de paquets ficelés comparés",
+      "current_keywords": "colis papier kraft ficelle deux bacs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-68-1-des-briques-de-construction-preparees-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ccd39fe5b1ca65847ef2f66f4da9f9ea8fc7600ef1e6c5f7d231e236b9400f24",
+      "visual_label": "Des briques de construction préparées en lots",
+      "visual_keywords": [
+        "briques rouges",
+        "terre cuite",
+        "bacs",
+        "préparer"
+      ],
+      "current_label": "Des briques de construction préparées en lots",
+      "current_keywords": "briques rouges terre cuite bacs préparer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-68-2-deux-personnes-ajoutent-un-lot-de-briques.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e44c233bd84b39233e9d28b4085ae87a80398470774bf6a9cfd8bc97eb40a866",
+      "visual_label": "Deux personnes ajoutent un lot de briques",
+      "visual_keywords": [
+        "briques creuses",
+        "terre cuite",
+        "trois bacs",
+        "ajouter"
+      ],
+      "current_label": "Deux personnes ajoutent un lot de briques",
+      "current_keywords": "briques creuses terre cuite trois bacs ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-68-3-des-lots-de-briques-creuses-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6c8088fe9bfae711f819334be2f8a4d6cb7c6f7e87ade59539d20a495ca934c8",
+      "visual_label": "Des lots de briques creuses comparés",
+      "visual_keywords": [
+        "briques en terre cuite",
+        "trois bacs",
+        "vérifier"
+      ],
+      "current_label": "Des lots de briques creuses comparés",
+      "current_keywords": "briques en terre cuite trois bacs vérifier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-70-1-des-bouquets-colores-prepares-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cfcfba50db4ad3c17cd76ccb7f0267a0e69bfe386ed3207c98c01f96784ed50d",
+      "visual_label": "Des bouquets colorés préparés en lots",
+      "visual_keywords": [
+        "bouquets",
+        "fleurs roses et jaunes",
+        "bacs",
+        "préparation"
+      ],
+      "current_label": "Des bouquets colorés préparés en lots",
+      "current_keywords": "bouquets fleurs roses et jaunes bacs préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-70-2-un-lot-de-bouquets-ajoute-aux-autres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2645ddd0d686f290af71121c24fe29e667385d4f9a9cc00afbb70a34158bb0d1",
+      "visual_label": "Un lot de bouquets ajouté aux autres",
+      "visual_keywords": [
+        "bouquets",
+        "fleurs coupées",
+        "trois bacs",
+        "ajouter"
+      ],
+      "current_label": "Un lot de bouquets ajouté aux autres",
+      "current_keywords": "bouquets fleurs coupées trois bacs ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-70-3-des-lots-de-bouquets-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ad97a20c3162401fa6f70c1c9a92602495db50a155f33dadea8f626993715230",
+      "visual_label": "Des lots de bouquets comparés",
+      "visual_keywords": [
+        "bouquets",
+        "fleurs roses",
+        "trois bacs",
+        "pointer"
+      ],
+      "current_label": "Des lots de bouquets comparés",
+      "current_keywords": "bouquets fleurs roses trois bacs pointer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-8-1-des-ballons-de-baudruche-prepares-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "734c9722fc1b4701f1ca76f6898e319f9705dccfe2e6837ac327132e2fe673d8",
+      "visual_label": "Des ballons de baudruche préparés en lots",
+      "visual_keywords": [
+        "ballons de baudruche",
+        "ballons non gonflés",
+        "couleurs",
+        "bacs"
+      ],
+      "current_label": "Des ballons de baudruche préparés en lots",
+      "current_keywords": "ballons de baudruche ballons non gonflés couleurs bacs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-8-2-un-nouveau-lot-de-ballons-de-baudruche-prepare.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ac0c1bac38114f21cf9dbcd0eb4987f23b9ebd33685457cb27dbcfa084eddf2c",
+      "visual_label": "Un nouveau lot de ballons de baudruche préparé",
+      "visual_keywords": [
+        "ballons non gonflés",
+        "trois bacs en bois",
+        "deux personnes"
+      ],
+      "current_label": "Un nouveau lot de ballons de baudruche préparé",
+      "current_keywords": "ballons non gonflés trois bacs en bois deux personnes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-am-8-3-deux-lots-de-ballons-de-baudruche-compares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f700a6ebbb03e0d89a3e652ca5073d8e3d2c98d35523765ebe600e178fd47359",
+      "visual_label": "Deux lots de ballons de baudruche comparés",
+      "visual_keywords": [
+        "ballons non gonflés",
+        "lots identiques",
+        "bacs",
+        "doigt"
+      ],
+      "current_label": "Deux lots de ballons de baudruche comparés",
+      "current_keywords": "ballons non gonflés lots identiques bacs doigt"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-10-1-des-tasses-de-couleur-reunies-dans-une-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cd6e3576302cd82c632114b8228f488729a5ea960b62cc67fc5f27e107f3c553",
+      "visual_label": "Des tasses de couleur réunies dans une caisse",
+      "visual_keywords": [
+        "tasses de couleur",
+        "céramique",
+        "anses",
+        "caisse"
+      ],
+      "current_label": "Des tasses de couleur réunies dans une caisse",
+      "current_keywords": "tasses de couleur céramique anses caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-10-2-des-tasses-reparties-dans-trois-bacs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "30c4fea4e606e73878faa3ee6936a60d27d0af69930f309151f30fbb3a7fc08d",
+      "visual_label": "Des tasses réparties dans trois bacs",
+      "visual_keywords": [
+        "tasses de couleur",
+        "anses",
+        "bacs en bois",
+        "répartition"
+      ],
+      "current_label": "Des tasses réparties dans trois bacs",
+      "current_keywords": "tasses de couleur anses bacs en bois répartition"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-10-3-deux-tasses-ajoutees-a-une-part.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d567170d6fbb9cae547fdb95733718fd42f719531c22e47020d5eb4899316d80",
+      "visual_label": "Deux tasses ajoutées à une part",
+      "visual_keywords": [
+        "tasses",
+        "bacs en bois",
+        "tasses bleue et blanche",
+        "supplément"
+      ],
+      "current_label": "Deux tasses ajoutées à une part",
+      "current_keywords": "tasses bacs en bois tasses bleue et blanche supplément"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-12-1-des-boutons-multicolores-regroupes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c5c59bea194e22c0d03420fbc2be876d990f19bf8cc455dae7a71f13f4f31c40",
+      "visual_label": "Des boutons multicolores regroupés",
+      "visual_keywords": [
+        "boutons de couture",
+        "boutons colorés",
+        "caisse",
+        "mains"
+      ],
+      "current_label": "Des boutons multicolores regroupés",
+      "current_keywords": "boutons de couture boutons colorés caisse mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-12-2-des-boutons-de-couture-repartis-dans-trois-bacs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "df55fec375c8a055564e4d5a2a753cce07f13562041a8b2aa65b38222a2e366b",
+      "visual_label": "Des boutons de couture répartis dans trois bacs",
+      "visual_keywords": [
+        "boutons de couture",
+        "boutons multicolores",
+        "cagettes",
+        "partage"
+      ],
+      "current_label": "Des boutons de couture répartis dans trois bacs",
+      "current_keywords": "boutons de couture boutons multicolores cagettes partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-12-3-des-boutons-supplementaires-ajoutes-dans-une-boite.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c6a891eafeb6dd3ed4a4ca780e748f5865bf9bcd4196810a0df14a9f63a23af7",
+      "visual_label": "Des boutons supplémentaires ajoutés dans une boîte",
+      "visual_keywords": [
+        "boutons de couture",
+        "boîte en bois",
+        "ajouter"
+      ],
+      "current_label": "Des boutons supplémentaires ajoutés dans une boîte",
+      "current_keywords": "boutons de couture boîte en bois ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-14-1-des-sandwichs-ranges-ensemble-dans-une-cagette.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dd972496fce64b60849a36b2427e9312821053a634245cbbd622f2b9df3ea52e",
+      "visual_label": "Des sandwichs rangés ensemble dans une cagette",
+      "visual_keywords": [
+        "sandwichs triangulaires",
+        "salade",
+        "cagette",
+        "mains"
+      ],
+      "current_label": "Des sandwichs rangés ensemble dans une cagette",
+      "current_keywords": "sandwichs triangulaires salade cagette mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-14-2-des-sandwichs-repartis-entre-trois-cagettes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ee096266f49a1db62cfbfcdfc606f4b5f4535df35e14b920f8cc21d3e55354c1",
+      "visual_label": "Des sandwichs répartis entre trois cagettes",
+      "visual_keywords": [
+        "sandwichs triangulaires",
+        "bacs en bois",
+        "répartition"
+      ],
+      "current_label": "Des sandwichs répartis entre trois cagettes",
+      "current_keywords": "sandwichs triangulaires bacs en bois répartition"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-14-3-un-sandwich-supplementaire-apporte-a-un-groupe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1b763afe3003958979d05c1e10a21f2d958cb05d44d6572a37e4f8667dbfee1d",
+      "visual_label": "Un sandwich supplémentaire apporté à un groupe",
+      "visual_keywords": [
+        "sandwich triangulaire",
+        "cagette",
+        "ajouter"
+      ],
+      "current_label": "Un sandwich supplémentaire apporté à un groupe",
+      "current_keywords": "sandwich triangulaire cagette ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-16-1-des-casques-de-velo-reunis-en-cagette.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2e031aef3032aa23e4b901ec31e7742fdd3f96c358595c72206ce279dd9ed9b0",
+      "visual_label": "Des casques de vélo réunis en cagette",
+      "visual_keywords": [
+        "casques de vélo",
+        "casques multicolores",
+        "caisse en bois",
+        "mains"
+      ],
+      "current_label": "Des casques de vélo réunis en cagette",
+      "current_keywords": "casques de vélo casques multicolores caisse en bois mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-16-2-des-casques-de-velo-distribues-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c90676b091f6040fd5cc646bfa6ad18bc6d12a27c26928ce8dea50ac9cd7f633",
+      "visual_label": "Des casques de vélo distribués en lots",
+      "visual_keywords": [
+        "casques de vélo",
+        "lots identiques",
+        "bacs",
+        "répartition"
+      ],
+      "current_label": "Des casques de vélo distribués en lots",
+      "current_keywords": "casques de vélo lots identiques bacs répartition"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-16-3-deux-casques-de-velo-ajoutes-a-une-part.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "861d80dc6e4cf49222e58119cd8a38546333b5c0d451213f8ebe0f1ff3a6ab2c",
+      "visual_label": "Deux casques de vélo ajoutés à une part",
+      "visual_keywords": [
+        "casques de vélo",
+        "casque bleu",
+        "casque jaune",
+        "cagette"
+      ],
+      "current_label": "Deux casques de vélo ajoutés à une part",
+      "current_keywords": "casques de vélo casque bleu casque jaune cagette"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-18-1-un-stock-de-carreaux-de-mosaique-reuni.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6ace34c016c5f600d5ff21f96352a87ea66693a92009aeabc2fd239f3e2e4242",
+      "visual_label": "Un stock de carreaux de mosaïque réuni",
+      "visual_keywords": [
+        "carreaux de mosaïque",
+        "carreaux rouges bleus et crème",
+        "caisse"
+      ],
+      "current_label": "Un stock de carreaux de mosaïque réuni",
+      "current_keywords": "carreaux de mosaïque carreaux rouges bleus et crème caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-18-2-des-carreaux-de-mosaique-repartis-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a86e63b91e8b36e357ec248e08dd16beabaf083149ac95921ef6e70479c07715",
+      "visual_label": "Des carreaux de mosaïque répartis en parts égales",
+      "visual_keywords": [
+        "carreaux de mosaïque",
+        "carreaux carrés",
+        "bacs en bois"
+      ],
+      "current_label": "Des carreaux de mosaïque répartis en parts égales",
+      "current_keywords": "carreaux de mosaïque carreaux carrés bacs en bois"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-18-3-des-carreaux-de-mosaique-ajoutes-dans-un-bac.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a08885ff1c0255169740eefef0087f97a17ba3a2784c4e4f7de2e6c4a0c79a56",
+      "visual_label": "Des carreaux de mosaïque ajoutés dans un bac",
+      "visual_keywords": [
+        "carreaux carrés",
+        "carreaux de mosaïque",
+        "surplus",
+        "bac"
+      ],
+      "current_label": "Des carreaux de mosaïque ajoutés dans un bac",
+      "current_keywords": "carreaux carrés carreaux de mosaïque surplus bac"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-20-1-des-muffins-reunis-dans-une-cagette.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "eb72d6654158adb2a0126ca615c2c527a80611a9de81c89fe0eb0f3e715db1a9",
+      "visual_label": "Des muffins réunis dans une cagette",
+      "visual_keywords": [
+        "muffins aux pépites",
+        "pâtisserie",
+        "cagette",
+        "mains"
+      ],
+      "current_label": "Des muffins réunis dans une cagette",
+      "current_keywords": "muffins aux pépites pâtisserie cagette mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-20-2-des-muffins-repartis-dans-trois-cagettes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "870deaa630a41a81352a41daae130cbfec5a31f08ab3c9d4fe04d5baf4b02168",
+      "visual_label": "Des muffins répartis dans trois cagettes",
+      "visual_keywords": [
+        "muffins",
+        "pépites",
+        "cagettes",
+        "partage"
+      ],
+      "current_label": "Des muffins répartis dans trois cagettes",
+      "current_keywords": "muffins pépites cagettes partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-20-3-deux-muffins-supplementaires-apportes-a-un-groupe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "449623f2e1141f25fe7461940e1d66df9572c2a8bbdb33f76d34d9c7364e3631",
+      "visual_label": "Deux muffins supplémentaires apportés à un groupe",
+      "visual_keywords": [
+        "muffins",
+        "pépites",
+        "cagette",
+        "ajouter"
+      ],
+      "current_label": "Deux muffins supplémentaires apportés à un groupe",
+      "current_keywords": "muffins pépites cagette ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-22-1-des-toupies-reunies-dans-une-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2aaacb6ffabbeaee91308a70b2793d3c3e22db0b07aa97fa0ce85de94d22e19d",
+      "visual_label": "Des toupies réunies dans une caisse",
+      "visual_keywords": [
+        "toupies en bois",
+        "jouets colorés",
+        "cagette",
+        "mains"
+      ],
+      "current_label": "Des toupies réunies dans une caisse",
+      "current_keywords": "toupies en bois jouets colorés cagette mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-22-2-des-toupies-colorees-reparties-entre-trois-bacs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b6e3962fa776b5f7748758045ac199f450d6bba71f93b834283852fb1e439f1a",
+      "visual_label": "Des toupies colorées réparties entre trois bacs",
+      "visual_keywords": [
+        "toupies en bois",
+        "jouets",
+        "trois bacs",
+        "partage"
+      ],
+      "current_label": "Des toupies colorées réparties entre trois bacs",
+      "current_keywords": "toupies en bois jouets trois bacs partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-22-3-des-toupies-supplementaires-ajoutees-dans-un-bac.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a673df593184769034ae21f38e821b55ed531a91f9b9967cd0a7c4c4eb0d332f",
+      "visual_label": "Des toupies supplémentaires ajoutées dans un bac",
+      "visual_keywords": [
+        "toupies en bois",
+        "jouets",
+        "caisse",
+        "ajouter"
+      ],
+      "current_label": "Des toupies supplémentaires ajoutées dans un bac",
+      "current_keywords": "toupies en bois jouets caisse ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-4-1-un-stock-de-lanternes-reuni-en-cagette.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "04ac53a4afb3eac0c57fdf812d90aaa57d1a9937ec2a99177774acb6ea8933c8",
+      "visual_label": "Un stock de lanternes réuni en cagette",
+      "visual_keywords": [
+        "lanternes allumées",
+        "métal noir",
+        "poignées",
+        "cagette",
+        "mains"
+      ],
+      "current_label": "Un stock de lanternes réuni en cagette",
+      "current_keywords": "lanternes allumées métal noir poignées cagette mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-4-2-des-lanternes-reparties-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "56e0b5fd19f645dfdcd8b444349edb18bb0701dce6fd70bd7ec84328874c8e9d",
+      "visual_label": "Des lanternes réparties en parts égales",
+      "visual_keywords": [
+        "lanternes allumées",
+        "trois cagettes",
+        "répartition",
+        "foulard lilas"
+      ],
+      "current_label": "Des lanternes réparties en parts égales",
+      "current_keywords": "lanternes allumées trois cagettes répartition foulard lilas"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-4-3-deux-lanternes-ajoutees-a-une-cagette.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "00d1325e18209b4138f66a7c9a6cf9e3bc71886ca3b70b66866b2a5596f5ae09",
+      "visual_label": "Deux lanternes ajoutées à une cagette",
+      "visual_keywords": [
+        "lanternes allumées",
+        "poignées",
+        "cagette en bois",
+        "supplément"
+      ],
+      "current_label": "Deux lanternes ajoutées à une cagette",
+      "current_keywords": "lanternes allumées poignées cagette en bois supplément"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-6-1-un-stock-de-balles-de-jonglage-regroupe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "86d2667f84b2303d3b48a3cb33a7b05b321754df30d839b617a7080d4c43ac9e",
+      "visual_label": "Un stock de balles de jonglage regroupé",
+      "visual_keywords": [
+        "balles en tissu",
+        "balles multicolores",
+        "jonglage",
+        "cagette"
+      ],
+      "current_label": "Un stock de balles de jonglage regroupé",
+      "current_keywords": "balles en tissu balles multicolores jonglage cagette"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-6-2-des-balles-de-jonglage-reparties-dans-trois-bacs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9a825990959a4136b0fef483fcf970581b48ebad5bf902a93a45d251edd01945",
+      "visual_label": "Des balles de jonglage réparties dans trois bacs",
+      "visual_keywords": [
+        "balles multicolores",
+        "jonglage",
+        "trois bacs",
+        "partage"
+      ],
+      "current_label": "Des balles de jonglage réparties dans trois bacs",
+      "current_keywords": "balles multicolores jonglage trois bacs partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-6-3-une-balle-de-jonglage-ajoutee-a-une-part.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "02da21bcf81df38f1ba17d92ae1fa11108e887c6467d9cd38b874d3846f653a2",
+      "visual_label": "Une balle de jonglage ajoutée à une part",
+      "visual_keywords": [
+        "balles multicolores",
+        "jonglage",
+        "bac en bois",
+        "supplément"
+      ],
+      "current_label": "Une balle de jonglage ajoutée à une part",
+      "current_keywords": "balles multicolores jonglage bac en bois supplément"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-8-1-des-ballons-gonfles-reunis-dans-une-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3e8113e409488510a9e438b90e74ecc0a959efe0510239ceb600f76c1c9ce170",
+      "visual_label": "Des ballons gonflés réunis dans une caisse",
+      "visual_keywords": [
+        "ballons gonflés",
+        "ballons de baudruche",
+        "caisse en bois",
+        "mains"
+      ],
+      "current_label": "Des ballons gonflés réunis dans une caisse",
+      "current_keywords": "ballons gonflés ballons de baudruche caisse en bois mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-8-2-des-ballons-repartis-entre-trois-bacs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "119401517fe183b89275161006a674121373613e77cf7dfa8861aecc43be3b41",
+      "visual_label": "Des ballons répartis entre trois bacs",
+      "visual_keywords": [
+        "ballons gonflés",
+        "ballons de baudruche",
+        "bacs en bois",
+        "répartition"
+      ],
+      "current_label": "Des ballons répartis entre trois bacs",
+      "current_keywords": "ballons gonflés ballons de baudruche bacs en bois répartition"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-da-8-3-des-ballons-supplementaires-remis-a-une-personne.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4ad2deaaa9cd3bff2fd0f5b18f750e3993ce12f1040004bbf18eba7ebd11f1e8",
+      "visual_label": "Des ballons supplémentaires remis à une personne",
+      "visual_keywords": [
+        "ballons gonflés",
+        "ballon jaune",
+        "ballon violet",
+        "bac",
+        "geste"
+      ],
+      "current_label": "Des ballons supplémentaires remis à une personne",
+      "current_keywords": "ballons gonflés ballon jaune ballon violet bac geste"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-11-1-des-lots-de-feuilles-illustrees-remis-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dee61a211b342180e741c79ba8d3986dfdca55aeb81c0df6062cb4982d2b8c66",
+      "visual_label": "Des lots de feuilles illustrées remis à une équipe",
+      "visual_keywords": [
+        "feuilles de papier illustrées",
+        "paysages",
+        "lots",
+        "plateau"
+      ],
+      "current_label": "Des lots de feuilles illustrées remis à une équipe",
+      "current_keywords": "feuilles de papier illustrées paysages lots plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-11-2-des-feuilles-illustrees-recuperees-en-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "86b77f5bd1146dd479e57afc9c60ef746c583d7315a24cbaade4228c7324d2c9",
+      "visual_label": "Des feuilles illustrées récupérées en réserve",
+      "visual_keywords": [
+        "feuilles illustrées",
+        "piles",
+        "paysages",
+        "caisse en bois"
+      ],
+      "current_label": "Des feuilles illustrées récupérées en réserve",
+      "current_keywords": "feuilles illustrées piles paysages caisse en bois"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-13-1-une-equipe-recoit-un-plateau-de-flechettes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fc3e7dcd265b6e3b1106d87c6acf9e84d099b39c58acdd7c7f1e2064cbcb4992",
+      "visual_label": "Une équipe reçoit un plateau de fléchettes",
+      "visual_keywords": [
+        "fléchettes",
+        "ailettes rouges et bleues",
+        "plateau",
+        "fauteuil roulant"
+      ],
+      "current_label": "Une équipe reçoit un plateau de fléchettes",
+      "current_keywords": "fléchettes ailettes rouges et bleues plateau fauteuil roulant"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-13-2-des-flechettes-supplementaires-sorties-de-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7341a8d0c4eeb61242da3b21160d0c02980b5e61f4ab203c2ac83ed479349d28",
+      "visual_label": "Des fléchettes supplémentaires sorties de la réserve",
+      "visual_keywords": [
+        "fléchettes",
+        "ailettes rouges et bleues",
+        "caisse",
+        "réserve"
+      ],
+      "current_label": "Des fléchettes supplémentaires sorties de la réserve",
+      "current_keywords": "fléchettes ailettes rouges et bleues caisse réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-15-1-un-plateau-de-jumelles-remis-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "28fc374ca1a41c50be55493767d9615c15446eb5b3f250835a132cc7730b582a",
+      "visual_label": "Un plateau de jumelles remis à une équipe",
+      "visual_keywords": [
+        "jumelles noires",
+        "plateau en bois",
+        "lots"
+      ],
+      "current_label": "Un plateau de jumelles remis à une équipe",
+      "current_keywords": "jumelles noires plateau en bois lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-15-2-des-jumelles-supplementaires-prises-en-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "15eee1bca125e44fa135529b79750bdf3893a1bdf8613da7b8ba5ff6deb67529",
+      "visual_label": "Des jumelles supplémentaires prises en réserve",
+      "visual_keywords": [
+        "jumelles",
+        "caisse en bois",
+        "réserve"
+      ],
+      "current_label": "Des jumelles supplémentaires prises en réserve",
+      "current_keywords": "jumelles caisse en bois réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-17-1-un-plateau-de-pains-remis-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b88522a444c7e86a0df1a9a1e37a5aa182b71d5e291e1ed619a8a7171e8c2558",
+      "visual_label": "Un plateau de pains remis à une équipe",
+      "visual_keywords": [
+        "pains ronds",
+        "pains farinés",
+        "plateau",
+        "lot"
+      ],
+      "current_label": "Un plateau de pains remis à une équipe",
+      "current_keywords": "pains ronds pains farinés plateau lot"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-17-2-des-pains-supplementaires-sortis-de-la-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "aaf6d9c7c0de7140a4271799103d67de5d75fb54e00b7f00998f462f6d1ac67d",
+      "visual_label": "Des pains supplémentaires sortis de la caisse",
+      "visual_keywords": [
+        "pains ronds",
+        "croûtes farinées",
+        "caisse en bois",
+        "réserve"
+      ],
+      "current_label": "Des pains supplémentaires sortis de la caisse",
+      "current_keywords": "pains ronds croûtes farinées caisse en bois réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-19-1-une-equipe-recoit-des-lots-denveloppes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c3bc8f6f719b73298897052a60efebfb5c195380ebeebafb22ada45ffa01d3f5",
+      "visual_label": "Une équipe reçoit des lots d’enveloppes",
+      "visual_keywords": [
+        "enveloppes blanches",
+        "piles",
+        "plateau",
+        "lots"
+      ],
+      "current_label": "Une équipe reçoit des lots d’enveloppes",
+      "current_keywords": "enveloppes blanches piles plateau lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-19-2-une-enveloppe-de-plus-prise-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b1556cccd917626d472a503cafd8b15f4b19bb6a9cc846132678d9f11c35f0d1",
+      "visual_label": "Une enveloppe de plus prise dans la réserve",
+      "visual_keywords": [
+        "enveloppes blanches",
+        "caisse en bois",
+        "réserve"
+      ],
+      "current_label": "Une enveloppe de plus prise dans la réserve",
+      "current_keywords": "enveloppes blanches caisse en bois réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-21-1-des-nichoirs-en-bois-recus-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d7886d8f3a95752c52c7ca2cb496ff2c1120cdd382a5979d01a80856874ff7d0",
+      "visual_label": "Des nichoirs en bois reçus en lots",
+      "visual_keywords": [
+        "nichoirs",
+        "cabanes à oiseaux",
+        "toits verts",
+        "plateau"
+      ],
+      "current_label": "Des nichoirs en bois reçus en lots",
+      "current_keywords": "nichoirs cabanes à oiseaux toits verts plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-21-2-un-nichoir-supplementaire-sorti-de-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2b548d61ab739fac2f6ccd2f075c5c82a0242027a5c228aaea4538f151f9ac5c",
+      "visual_label": "Un nichoir supplémentaire sorti de la réserve",
+      "visual_keywords": [
+        "nichoirs",
+        "cabane à oiseaux",
+        "toit vert",
+        "caisse en bois"
+      ],
+      "current_label": "Un nichoir supplémentaire sorti de la réserve",
+      "current_keywords": "nichoirs cabane à oiseaux toit vert caisse en bois"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-23-1-une-equipe-recoit-des-lots-de-petits-drapeaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "54263c8f69b4cde35e32a738d5d07166efd8ffa1059e4de5f5baf848d7daeec4",
+      "visual_label": "Une équipe reçoit des lots de petits drapeaux",
+      "visual_keywords": [
+        "drapeaux tricolores",
+        "drapeaux français",
+        "hampes",
+        "plateau"
+      ],
+      "current_label": "Une équipe reçoit des lots de petits drapeaux",
+      "current_keywords": "drapeaux tricolores drapeaux français hampes plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-23-2-des-petits-drapeaux-recuperes-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3836678517532cfdeabb4cbf22598ddfcb3b2c6efb29bd123ba0da96d8e2c648",
+      "visual_label": "Des petits drapeaux récupérés dans la réserve",
+      "visual_keywords": [
+        "drapeaux tricolores",
+        "hampes",
+        "caisse en bois"
+      ],
+      "current_label": "Des petits drapeaux récupérés dans la réserve",
+      "current_keywords": "drapeaux tricolores hampes caisse en bois"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-27-1-une-equipe-recoit-des-bonnets-de-laine-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8734ddf46c13ff43530af7e09c4bfabf6045b601bae8e083d6f7bf10cdad087e",
+      "visual_label": "Une équipe reçoit des bonnets de laine en lots",
+      "visual_keywords": [
+        "bonnets",
+        "tricot",
+        "laine",
+        "lots"
+      ],
+      "current_label": "Une équipe reçoit des bonnets de laine en lots",
+      "current_keywords": "bonnets tricot laine lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-27-2-un-bonnet-bleu-supplementaire-sorti-de-la-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dd1f7e758577a2e306e17ac265997ade531ddfdd55def5b804e3a95e08a79149",
+      "visual_label": "Un bonnet bleu supplémentaire sorti de la caisse",
+      "visual_keywords": [
+        "bonnets tricotés",
+        "laine",
+        "caisse de réserve"
+      ],
+      "current_label": "Un bonnet bleu supplémentaire sorti de la caisse",
+      "current_keywords": "bonnets tricotés laine caisse de réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-29-1-un-lot-de-pommes-rouges-remis-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ecca623726006b3fc24d203ea747e8e7093221df350b8eccb7c1d50de29b2f11",
+      "visual_label": "Un lot de pommes rouges remis à une équipe",
+      "visual_keywords": [
+        "pommes rouges",
+        "plateau",
+        "lots",
+        "fruits"
+      ],
+      "current_label": "Un lot de pommes rouges remis à une équipe",
+      "current_keywords": "pommes rouges plateau lots fruits"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-29-2-une-pomme-supplementaire-prise-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d9799bb495383e0a31bf15c4494a696a9f996a147991a22eb90af4bc5a30a160",
+      "visual_label": "Une pomme supplémentaire prise dans la réserve",
+      "visual_keywords": [
+        "pommes rouges",
+        "caisse en bois",
+        "réserve"
+      ],
+      "current_label": "Une pomme supplémentaire prise dans la réserve",
+      "current_keywords": "pommes rouges caisse en bois réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-33-1-un-plateau-de-lots-de-timbres-remis-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7b64ff4180ec3ec7582aed88e3773bcc595d6dfe729b5c13c9f6e38ae360791b",
+      "visual_label": "Un plateau de lots de timbres remis à une équipe",
+      "visual_keywords": [
+        "timbres",
+        "fleurs",
+        "petits lots",
+        "plateau"
+      ],
+      "current_label": "Un plateau de lots de timbres remis à une équipe",
+      "current_keywords": "timbres fleurs petits lots plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-33-2-un-timbre-fleuri-de-plus-pris-dans-la-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d652b0642f778c5613e7f128e3b425f641bd607a44c874f2d7c3f49da1fee13e",
+      "visual_label": "Un timbre fleuri de plus pris dans la caisse",
+      "visual_keywords": [
+        "timbres",
+        "fleurs roses",
+        "caisse en bois",
+        "réserve"
+      ],
+      "current_label": "Un timbre fleuri de plus pris dans la caisse",
+      "current_keywords": "timbres fleurs roses caisse en bois réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-35-1-une-equipe-recoit-des-planches-dautocollants.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0002506830da2c70576a46054144e6d7b5878ca0d009b4e9123855cd6c7df6a2",
+      "visual_label": "Une équipe reçoit des planches d’autocollants",
+      "visual_keywords": [
+        "autocollants",
+        "formes colorées",
+        "planches",
+        "plateau"
+      ],
+      "current_label": "Une équipe reçoit des planches d’autocollants",
+      "current_keywords": "autocollants formes colorées planches plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-35-2-une-planche-dautocollants-sortie-de-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dffb4bb934ce7bd49549fddf014371babbeb885f8d30f2026feaf9828af2ce2d",
+      "visual_label": "Une planche d’autocollants sortie de la réserve",
+      "visual_keywords": [
+        "autocollants",
+        "étoiles jaunes",
+        "planches",
+        "caisse en bois"
+      ],
+      "current_label": "Une planche d’autocollants sortie de la réserve",
+      "current_keywords": "autocollants étoiles jaunes planches caisse en bois"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-37-1-des-bouquets-de-roses-remis-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dd29b8ddc258640a92b9ba95a965ebb19972fc16882d4bc392685617724faddf",
+      "visual_label": "Des bouquets de roses remis en lots",
+      "visual_keywords": [
+        "roses roses",
+        "fleurs coupées",
+        "bouquets",
+        "plateau"
+      ],
+      "current_label": "Des bouquets de roses remis en lots",
+      "current_keywords": "roses roses fleurs coupées bouquets plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-37-2-un-bouquet-de-roses-supplementaire-sorti-de-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0bb4cefc9fa2ad337aa54b1a9b6e500d7b351e7d2595bf4442f5c5801d7531d4",
+      "visual_label": "Un bouquet de roses supplémentaire sorti de la réserve",
+      "visual_keywords": [
+        "roses roses",
+        "bouquet",
+        "tiges",
+        "caisse en bois"
+      ],
+      "current_label": "Un bouquet de roses supplémentaire sorti de la réserve",
+      "current_keywords": "roses roses bouquet tiges caisse en bois"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-39-1-une-equipe-recoit-des-lots-de-gants-clairs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "504b929565a599d3267116d404ce81c414c7cb8cbf8879d6475a62f5e30dfc8f",
+      "visual_label": "Une équipe reçoit des lots de gants clairs",
+      "visual_keywords": [
+        "gants beiges",
+        "tissu",
+        "paires",
+        "plateau"
+      ],
+      "current_label": "Une équipe reçoit des lots de gants clairs",
+      "current_keywords": "gants beiges tissu paires plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-39-2-des-gants-supplementaires-recuperes-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "01eb004c204babe5b5a8336592d9dc5364f52eed97c04b3c66d5de6c22f453f8",
+      "visual_label": "Des gants supplémentaires récupérés dans la réserve",
+      "visual_keywords": [
+        "gants beiges",
+        "paires",
+        "caisse en bois"
+      ],
+      "current_label": "Des gants supplémentaires récupérés dans la réserve",
+      "current_keywords": "gants beiges paires caisse en bois"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-41-1-un-plateau-de-verres-remis-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1d575f8b4bdebf43014fd561b6506149af50f4415d30955648ed0bee00009281",
+      "visual_label": "Un plateau de verres remis à une équipe",
+      "visual_keywords": [
+        "verres transparents",
+        "plateau en bois",
+        "lots"
+      ],
+      "current_label": "Un plateau de verres remis à une équipe",
+      "current_keywords": "verres transparents plateau en bois lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-41-2-un-verre-de-plus-pris-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9ca5f07af41da32ec4928b0823fae65495012784635da65bcb190551e6737c47",
+      "visual_label": "Un verre de plus pris dans la réserve",
+      "visual_keywords": [
+        "verres transparents",
+        "caisse en bois",
+        "réserve"
+      ],
+      "current_label": "Un verre de plus pris dans la réserve",
+      "current_keywords": "verres transparents caisse en bois réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-43-1-des-vis-reparties-en-bols-remises-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4b36d43d4737526de362847276bad076e88b1889ace79c1d0bc71e55a1c94194",
+      "visual_label": "Des vis réparties en bols remises à une équipe",
+      "visual_keywords": [
+        "vis en métal",
+        "bols transparents",
+        "plateau en bois"
+      ],
+      "current_label": "Des vis réparties en bols remises à une équipe",
+      "current_keywords": "vis en métal bols transparents plateau en bois"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-43-2-des-vis-supplementaires-prises-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "606b56903baab25f1ebcbf61210bec30b4c551770f6d25d0502da692684bc120",
+      "visual_label": "Des vis supplémentaires prises dans la réserve",
+      "visual_keywords": [
+        "vis en métal",
+        "bols transparents",
+        "caisse en bois"
+      ],
+      "current_label": "Des vis supplémentaires prises dans la réserve",
+      "current_keywords": "vis en métal bols transparents caisse en bois"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-45-1-une-equipe-recoit-plusieurs-bols-de-bonbons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ef61fc403e55c69b93fe2f9f57e9463df8fea3c1cb2a1d0e01c506cbfd344fb1",
+      "visual_label": "Une équipe reçoit plusieurs bols de bonbons",
+      "visual_keywords": [
+        "bonbons multicolores",
+        "bols transparents",
+        "plateau"
+      ],
+      "current_label": "Une équipe reçoit plusieurs bols de bonbons",
+      "current_keywords": "bonbons multicolores bols transparents plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-45-2-un-bol-de-bonbons-supplementaire-sorti-de-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8af41898f463438e87e065471cb59c01a6c48d6377a758d3c4735997e994d87f",
+      "visual_label": "Un bol de bonbons supplémentaire sorti de la réserve",
+      "visual_keywords": [
+        "bonbons colorés",
+        "bol en verre",
+        "caisse en bois"
+      ],
+      "current_label": "Un bol de bonbons supplémentaire sorti de la réserve",
+      "current_keywords": "bonbons colorés bol en verre caisse en bois"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-47-1-une-equipe-recoit-un-lot-dampoules.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "08a0be037f24dd320333b6d8f8058ceb04e4a706f593784d1327738f2866e597",
+      "visual_label": "Une équipe reçoit un lot d’ampoules",
+      "visual_keywords": [
+        "ampoules en verre",
+        "cartons",
+        "lot",
+        "fauteuil roulant"
+      ],
+      "current_label": "Une équipe reçoit un lot d’ampoules",
+      "current_keywords": "ampoules en verre cartons lot fauteuil roulant"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-47-2-des-ampoules-supplementaires-sorties-de-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "229bc37254deb56f02dbdc2d31d95a0a8bc369decbde8df6658350dcfa57e04c",
+      "visual_label": "Des ampoules supplémentaires sorties de la réserve",
+      "visual_keywords": [
+        "ampoules",
+        "caisse en bois",
+        "supplément",
+        "lunettes"
+      ],
+      "current_label": "Des ampoules supplémentaires sorties de la réserve",
+      "current_keywords": "ampoules caisse en bois supplément lunettes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-49-1-un-plateau-dufs-remis-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d760b5c59d0a7dd862d0639a3fc083457ce459d4eea34a7bb84cefbebe1def3b",
+      "visual_label": "Un plateau d’œufs remis à une équipe",
+      "visual_keywords": [
+        "œufs",
+        "plateaux à œufs",
+        "carton",
+        "livraison"
+      ],
+      "current_label": "Un plateau d’œufs remis à une équipe",
+      "current_keywords": "œufs plateaux à œufs carton livraison"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-49-2-des-ufs-recuperes-dans-la-caisse-de-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7a1d5afb9bea4b443d3308f27c4d7c35d61a9f4d6aef2df36ab2d90546de31d3",
+      "visual_label": "Des œufs récupérés dans la caisse de réserve",
+      "visual_keywords": [
+        "œufs bruns",
+        "caisse en bois",
+        "réserve",
+        "plateaux"
+      ],
+      "current_label": "Des œufs récupérés dans la caisse de réserve",
+      "current_keywords": "œufs bruns caisse en bois réserve plateaux"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-51-1-un-plateau-de-bocaux-remis-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "48518e9af862335beaf2cbcd4b82cc56c2827bb971d8fc502e1f4c5aece90f19",
+      "visual_label": "Un plateau de bocaux remis à une équipe",
+      "visual_keywords": [
+        "bocaux en verre",
+        "couvercles",
+        "lots",
+        "plateau"
+      ],
+      "current_label": "Un plateau de bocaux remis à une équipe",
+      "current_keywords": "bocaux en verre couvercles lots plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-51-2-des-bocaux-supplementaires-pris-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "122dcd4656d3949738f4884207d9beebe901e1698191aa0b06d23707e868d0ea",
+      "visual_label": "Des bocaux supplémentaires pris dans la réserve",
+      "visual_keywords": [
+        "bocaux en verre",
+        "caisse",
+        "couvercles",
+        "réserve"
+      ],
+      "current_label": "Des bocaux supplémentaires pris dans la réserve",
+      "current_keywords": "bocaux en verre caisse couvercles réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-53-1-une-pile-de-chaises-remise-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f94024a653bfd87f07837e049ce8308effae942593facabe662868804763ea4e",
+      "visual_label": "Une pile de chaises remise à une équipe",
+      "visual_keywords": [
+        "chaises jaunes",
+        "chaises empilables",
+        "piles",
+        "mobilier"
+      ],
+      "current_label": "Une pile de chaises remise à une équipe",
+      "current_keywords": "chaises jaunes chaises empilables piles mobilier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-53-2-des-chaises-supplementaires-recuperees-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bdbe2247285a288ae9a6ef5567c318184212e87aa92eb96d08697fe649104136",
+      "visual_label": "Des chaises supplémentaires récupérées dans la réserve",
+      "visual_keywords": [
+        "chaises empilées",
+        "caisse en bois",
+        "mobilier"
+      ],
+      "current_label": "Des chaises supplémentaires récupérées dans la réserve",
+      "current_keywords": "chaises empilées caisse en bois mobilier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-55-1-une-equipe-recoit-des-pots-de-peinture.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c1c900f09c7b32db772c3ccd9015608f2451b4394cae7103c69401a67697d5bc",
+      "visual_label": "Une équipe reçoit des pots de peinture",
+      "visual_keywords": [
+        "pots de peinture",
+        "anses",
+        "peinture rouge jaune et bleue",
+        "lots"
+      ],
+      "current_label": "Une équipe reçoit des pots de peinture",
+      "current_keywords": "pots de peinture anses peinture rouge jaune et bleue lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-55-2-des-pots-de-peinture-supplementaires-sortis-de-la-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "06f8ea4732c5672bcc39bc68660c6fcd457c53bc88c6357705bf2726e5d9fab1",
+      "visual_label": "Des pots de peinture supplémentaires sortis de la caisse",
+      "visual_keywords": [
+        "pots de peinture",
+        "caisse en bois",
+        "réserve",
+        "foulard"
+      ],
+      "current_label": "Des pots de peinture supplémentaires sortis de la caisse",
+      "current_keywords": "pots de peinture caisse en bois réserve foulard"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-57-1-une-cagette-doranges-remise-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b810a265d44e4cc56749ff5bf16ffeaf75416ae46e315c26f51da954d546cb2f",
+      "visual_label": "Une cagette d’oranges remise à une équipe",
+      "visual_keywords": [
+        "oranges",
+        "cagettes",
+        "remise en main",
+        "lots"
+      ],
+      "current_label": "Une cagette d’oranges remise à une équipe",
+      "current_keywords": "oranges cagettes remise en main lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-57-2-des-oranges-supplementaires-prises-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c238302cfb3e881a1948a30183b7f21647f2c8326c0355c138b5dd6aa352174b",
+      "visual_label": "Des oranges supplémentaires prises dans la réserve",
+      "visual_keywords": [
+        "oranges",
+        "caisse",
+        "cagettes",
+        "réserve"
+      ],
+      "current_label": "Des oranges supplémentaires prises dans la réserve",
+      "current_keywords": "oranges caisse cagettes réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-59-1-une-equipe-recoit-un-plateau-de-cubes-colores.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f374c70184078948540eff4e9a4cd4a5d25c852e37df9931984f9760234af576",
+      "visual_label": "Une équipe reçoit un plateau de cubes colorés",
+      "visual_keywords": [
+        "cubes de jeu",
+        "cubes multicolores",
+        "bois",
+        "lots"
+      ],
+      "current_label": "Une équipe reçoit un plateau de cubes colorés",
+      "current_keywords": "cubes de jeu cubes multicolores bois lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-59-2-des-cubes-supplementaires-sortis-de-la-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0efdd2f29143b40da8d48fb36d504492ee9b7047cc59e10a89d9d1351c839479",
+      "visual_label": "Des cubes supplémentaires sortis de la caisse",
+      "visual_keywords": [
+        "cubes de jeu colorés",
+        "caisse ouverte",
+        "réserve"
+      ],
+      "current_label": "Des cubes supplémentaires sortis de la caisse",
+      "current_keywords": "cubes de jeu colorés caisse ouverte réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-61-1-une-equipe-recoit-des-lots-de-perles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cbc5932cf2838e97798c49e773a48c6a900841f691dd78dee9dc2172066942e5",
+      "visual_label": "Une équipe reçoit des lots de perles",
+      "visual_keywords": [
+        "perles multicolores",
+        "petites perles",
+        "bols",
+        "plateau"
+      ],
+      "current_label": "Une équipe reçoit des lots de perles",
+      "current_keywords": "perles multicolores petites perles bols plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-61-2-des-perles-multicolores-prises-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0509ba9105ac9ac0b3430e56a37bbc71d900b221b956d02eab81c8584df289ab",
+      "visual_label": "Des perles multicolores prises dans la réserve",
+      "visual_keywords": [
+        "perles colorées",
+        "bols",
+        "caisse en bois",
+        "réserve"
+      ],
+      "current_label": "Des perles multicolores prises dans la réserve",
+      "current_keywords": "perles colorées bols caisse en bois réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-63-1-des-couvertures-pliees-remises-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "58da1f08e5cb45d8cc71e71ef3bcbf5f01dffb45f4deaf4423fad09e7f833afd",
+      "visual_label": "Des couvertures pliées remises en lots",
+      "visual_keywords": [
+        "couvertures à carreaux",
+        "tissu",
+        "plateau",
+        "remise"
+      ],
+      "current_label": "Des couvertures pliées remises en lots",
+      "current_keywords": "couvertures à carreaux tissu plateau remise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-63-2-des-couvertures-supplementaires-sorties-dune-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b552867481a54f70645aa75be5d18fe63736e318f116a69c9bca75a01606c6c1",
+      "visual_label": "Des couvertures supplémentaires sorties d’une caisse",
+      "visual_keywords": [
+        "couvertures pliées",
+        "carreaux",
+        "caisse en bois",
+        "réserve"
+      ],
+      "current_label": "Des couvertures supplémentaires sorties d’une caisse",
+      "current_keywords": "couvertures pliées carreaux caisse en bois réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-65-1-des-lots-de-billes-de-verre-remis-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "53ad2b01ea6ade407e7bd55d00ffdd5a58ea6fac8e245c03ea138ee351431044",
+      "visual_label": "Des lots de billes de verre remis à une équipe",
+      "visual_keywords": [
+        "billes de verre",
+        "billes colorées",
+        "bols",
+        "plateau"
+      ],
+      "current_label": "Des lots de billes de verre remis à une équipe",
+      "current_keywords": "billes de verre billes colorées bols plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-65-2-des-billes-colorees-recuperees-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "771f1df3a1c1b9660bc4859bf84afff46ee56e4ac5f2ccc2d444a30847407157",
+      "visual_label": "Des billes colorées récupérées dans la réserve",
+      "visual_keywords": [
+        "billes de verre",
+        "bols transparents",
+        "caisse en bois"
+      ],
+      "current_label": "Des billes colorées récupérées dans la réserve",
+      "current_keywords": "billes de verre bols transparents caisse en bois"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-67-1-une-equipe-recoit-un-plateau-de-boulons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b16601cf4c9f99ec00011406e1a8f0741257a9bdd021a10930c7d66a1f08cbaf",
+      "visual_label": "Une équipe reçoit un plateau de boulons",
+      "visual_keywords": [
+        "boulons métalliques",
+        "têtes hexagonales",
+        "lots",
+        "plateau"
+      ],
+      "current_label": "Une équipe reçoit un plateau de boulons",
+      "current_keywords": "boulons métalliques têtes hexagonales lots plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-67-2-des-boulons-supplementaires-pris-dans-la-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0c2f1bca219f7b81fe666dbfc4c8ac6c6d013212bd4a163e686cfec932ae1dfd",
+      "visual_label": "Des boulons supplémentaires pris dans la caisse",
+      "visual_keywords": [
+        "boulons métalliques",
+        "caisse",
+        "réserve"
+      ],
+      "current_label": "Des boulons supplémentaires pris dans la caisse",
+      "current_keywords": "boulons métalliques caisse réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-69-1-une-equipe-recoit-un-lot-de-maillots-bleus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1ede5ea83953e15838c8bd9a63e908af8a3c65deac2726e66187283a4ba5f543",
+      "visual_label": "Une équipe reçoit un lot de maillots bleus",
+      "visual_keywords": [
+        "maillots bleus",
+        "vêtements pliés",
+        "plateau",
+        "lots"
+      ],
+      "current_label": "Une équipe reçoit un lot de maillots bleus",
+      "current_keywords": "maillots bleus vêtements pliés plateau lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-obj-ma-69-2-un-maillot-bleu-supplementaire-sorti-de-la-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1fcba1ded341d34fdacf13734360df4594311f50573cad01a8bd682836d25845",
+      "visual_label": "Un maillot bleu supplémentaire sorti de la caisse",
+      "visual_keywords": [
+        "maillots bleus",
+        "vêtements pliés",
+        "caisse en bois",
+        "réserve"
+      ],
+      "current_label": "Un maillot bleu supplémentaire sorti de la caisse",
+      "current_keywords": "maillots bleus vêtements pliés caisse en bois réserve"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-t-aprem-1-une-seance-dapres-midi-ajoutee-au-planning-bleu.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3d5d5d865738a5e757dd8eb652f4edd0a84ad0650088da2e16aed3940dd49c75",
+      "visual_label": "Une séance d’après-midi ajoutée au planning bleu",
+      "visual_keywords": [
+        "planning",
+        "cartes bleues",
+        "soleil",
+        "ajouter",
+        "main"
+      ],
+      "current_label": "Une séance d’après-midi ajoutée au planning bleu",
+      "current_keywords": "planning cartes bleues soleil ajouter main"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-t-aprem-2-une-seance-dapres-midi-ajoutee-au-planning-vert.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d20f1ed9db87b9e648c0ae51af3405d79157854e4cc487e4418859197c2448fc",
+      "visual_label": "Une séance d’après-midi ajoutée au planning vert",
+      "visual_keywords": [
+        "planning",
+        "cartes vertes",
+        "carte jaune",
+        "soleil",
+        "main"
+      ],
+      "current_label": "Une séance d’après-midi ajoutée au planning vert",
+      "current_keywords": "planning cartes vertes carte jaune soleil main"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-t-aprem-3-une-seance-dapres-midi-ajoutee-au-planning-violet.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cecff65ad5acc9e12bcc96f6ebf5ceb755f057f3f252f0aa6fd18bc813354b45",
+      "visual_label": "Une séance d’après-midi ajoutée au planning violet",
+      "visual_keywords": [
+        "planning",
+        "cartes violettes",
+        "carte rose",
+        "soleil",
+        "main"
+      ],
+      "current_label": "Une séance d’après-midi ajoutée au planning violet",
+      "current_keywords": "planning cartes violettes carte rose soleil main"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-t-prolonger-1-un-creneau-prolonge-pres-dun-minuteur-bleu.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1e16de18ab9344106b30127d43b795520f203fbdc3453d760774c8c89074617b",
+      "visual_label": "Un créneau prolongé près d’un minuteur bleu",
+      "visual_keywords": [
+        "minuteur bleu",
+        "cartes bleues",
+        "main",
+        "durée"
+      ],
+      "current_label": "Un créneau prolongé près d’un minuteur bleu",
+      "current_keywords": "minuteur bleu cartes bleues main durée"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-t-prolonger-2-un-creneau-prolonge-pres-dun-minuteur-vert.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "26c404b0e47363482aafba52b2c5c2339558250e8440dcdc1ac9d7369d9e7112",
+      "visual_label": "Un créneau prolongé près d’un minuteur vert",
+      "visual_keywords": [
+        "minuteur vert",
+        "cartes vertes",
+        "main",
+        "durée"
+      ],
+      "current_label": "Un créneau prolongé près d’un minuteur vert",
+      "current_keywords": "minuteur vert cartes vertes main durée"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-t-prolonger-3-un-creneau-prolonge-pres-dun-minuteur-violet.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "32af1a9d42129a50939dc2a190216e408b146a3a0ca90364f36eb77b180370c2",
+      "visual_label": "Un créneau prolongé près d’un minuteur violet",
+      "visual_keywords": [
+        "minuteur violet",
+        "cartes violettes",
+        "main",
+        "durée"
+      ],
+      "current_label": "Un créneau prolongé près d’un minuteur violet",
+      "current_keywords": "minuteur violet cartes violettes main durée"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-t-supplement-1-une-carte-de-seance-bleue-remise-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3c8939da4817d842d9db401160c137b5de0011837877430158804c22928bd84b",
+      "visual_label": "Une carte de séance bleue remise en plus",
+      "visual_keywords": [
+        "caisse en bois",
+        "cartes bleues",
+        "minuteur",
+        "mains"
+      ],
+      "current_label": "Une carte de séance bleue remise en plus",
+      "current_keywords": "caisse en bois cartes bleues minuteur mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-t-supplement-2-une-carte-de-seance-jaune-remise-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "19851aace31b36b382db85fbb13596a3a7803dce4af98ba9f740de4a05d12505",
+      "visual_label": "Une carte de séance jaune remise en plus",
+      "visual_keywords": [
+        "caisse en bois",
+        "cartes vertes et jaunes",
+        "minuteur",
+        "mains"
+      ],
+      "current_label": "Une carte de séance jaune remise en plus",
+      "current_keywords": "caisse en bois cartes vertes et jaunes minuteur mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-t-supplement-3-une-carte-de-seance-rose-remise-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a1fc0e4e273fa6aded19b8682390d4c2207ed59d6144bb3a678a977a618d1950",
+      "visual_label": "Une carte de séance rose remise en plus",
+      "visual_keywords": [
+        "caisse en bois",
+        "cartes roses et violettes",
+        "minuteur",
+        "mains"
+      ],
+      "current_label": "Une carte de séance rose remise en plus",
+      "current_keywords": "caisse en bois cartes roses et violettes minuteur mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-10-des-tasses-vertes-disposees-sur-un-plateau.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b2231b10c1041bdd207f2415bacf5a1634ed5ddc3678d6e9666c63e0c6a279c3",
+      "visual_label": "Des tasses vertes disposées sur un plateau",
+      "visual_keywords": [
+        "tasses vertes",
+        "anses",
+        "plateau en bois",
+        "minuteur"
+      ],
+      "current_label": "Des tasses vertes disposées sur un plateau",
+      "current_keywords": "tasses vertes anses plateau en bois minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-100-des-tirages-photo-tries-a-deux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0947f1be7b9b6a7011ea32e2916d743fab99f6fe5771afcfdebba3b81cd83a2c",
+      "visual_label": "Des tirages photo triés à deux",
+      "visual_keywords": [
+        "photos imprimées",
+        "tirages",
+        "piles",
+        "minuteur"
+      ],
+      "current_label": "Des tirages photo triés à deux",
+      "current_keywords": "photos imprimées tirages piles minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-12-des-boutons-tries-par-couleur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d78c7f8dde92e9a558bca5d6ac248adae97643af68255321af60aca0757f9987",
+      "visual_label": "Des boutons triés par couleur",
+      "visual_keywords": [
+        "boutons de couture",
+        "bols de couleur",
+        "tri",
+        "minuteur"
+      ],
+      "current_label": "Des boutons triés par couleur",
+      "current_keywords": "boutons de couture bols de couleur tri minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-16-les-sangles-dun-casque-de-velo-verifiees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5b5571556d7e56b758bada2142928e3d20755d4dda7d167fcf2be2bc47aff06c",
+      "visual_label": "Les sangles d’un casque de vélo vérifiées",
+      "visual_keywords": [
+        "casque de vélo bleu",
+        "casque rouge",
+        "sangles",
+        "minuteur"
+      ],
+      "current_label": "Les sangles d’un casque de vélo vérifiées",
+      "current_keywords": "casque de vélo bleu casque rouge sangles minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-4-des-lanternes-accrochees-a-un-fil.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b08f377565351b6383a80b8c896da1579d9f0222ab73205225e8a5322aa690a5",
+      "visual_label": "Des lanternes accrochées à un fil",
+      "visual_keywords": [
+        "lanternes en papier",
+        "lampions",
+        "ficelle",
+        "minuteur"
+      ],
+      "current_label": "Des lanternes accrochées à un fil",
+      "current_keywords": "lanternes en papier lampions ficelle minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-46-une-chaussure-de-sport-verifiee.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "03f6b3d957f01ab51e57f2d05fd2df35e704f1436d714f485f829c318961a44c",
+      "visual_label": "Une chaussure de sport vérifiée",
+      "visual_keywords": [
+        "baskets blanches et bleues",
+        "lacets",
+        "minuteur"
+      ],
+      "current_label": "Une chaussure de sport vérifiée",
+      "current_keywords": "baskets blanches et bleues lacets minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-48-des-assiettes-empilees-sur-un-plateau.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a048086f3f82c705cd1842c8abb000dcec17f4a8f4a05a7b253d73a27eba243d",
+      "visual_label": "Des assiettes empilées sur un plateau",
+      "visual_keywords": [
+        "assiettes blanches",
+        "piles d’assiettes",
+        "minuteur"
+      ],
+      "current_label": "Des assiettes empilées sur un plateau",
+      "current_keywords": "assiettes blanches piles d’assiettes minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-56-des-cordes-de-gymnastique-enroulees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bfb52b57f6fe6f37b19f54398df8d103c17181ff4a85ed14b04de0b2cd1680f1",
+      "visual_label": "Des cordes de gymnastique enroulées",
+      "visual_keywords": [
+        "cordes bleues",
+        "rouges et jaunes",
+        "poignées",
+        "minuteur"
+      ],
+      "current_label": "Des cordes de gymnastique enroulées",
+      "current_keywords": "cordes bleues rouges et jaunes poignées minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-6-des-balles-de-jonglage-nettoyees-au-chiffon.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c06d3dd6bae173c3e98be608887992ccbf23ba337f8b4520d688ffa9bd9763bf",
+      "visual_label": "Des balles de jonglage nettoyées au chiffon",
+      "visual_keywords": [
+        "balles de jonglage",
+        "tissu",
+        "chiffon blanc",
+        "minuteur"
+      ],
+      "current_label": "Des balles de jonglage nettoyées au chiffon",
+      "current_keywords": "balles de jonglage tissu chiffon blanc minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-60-des-bouteilles-remplies-de-jus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c939221e631101f094915d3376466de26122d8b2b187c920bf05d759fa13814f",
+      "visual_label": "Des bouteilles remplies de jus",
+      "visual_keywords": [
+        "jus",
+        "bouteilles de verre",
+        "carafe",
+        "minuteur"
+      ],
+      "current_label": "Des bouteilles remplies de jus",
+      "current_keywords": "jus bouteilles de verre carafe minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-62-des-laitues-plantees-dans-un-bac.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "07a395790708f92126f35a09de0f8900995941c6b0baec520fcb6f78c2d347c0",
+      "visual_label": "Des laitues plantées dans un bac",
+      "visual_keywords": [
+        "salades vertes",
+        "terreau",
+        "gants",
+        "fauteuil roulant",
+        "minuteur"
+      ],
+      "current_label": "Des laitues plantées dans un bac",
+      "current_keywords": "salades vertes terreau gants fauteuil roulant minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-64-des-sacs-de-sport-ranges-ensemble.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "013d20a038798c07de1037a62d4f4ba09ad78462ae3ca3f6a924da8879350388",
+      "visual_label": "Des sacs de sport rangés ensemble",
+      "visual_keywords": [
+        "sacs de sport",
+        "fermeture éclair",
+        "anses",
+        "minuteur"
+      ],
+      "current_label": "Des sacs de sport rangés ensemble",
+      "current_keywords": "sacs de sport fermeture éclair anses minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-7-des-fleurs-plantees-dans-des-pots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4a8f2b42e7262c035341776f7df008b8e0c285328d6c4f2e87bd88628945eeb2",
+      "visual_label": "Des fleurs plantées dans des pots",
+      "visual_keywords": [
+        "fleurs jaunes et violettes",
+        "pots en terre",
+        "jardinage",
+        "gants"
+      ],
+      "current_label": "Des fleurs plantées dans des pots",
+      "current_keywords": "fleurs jaunes et violettes pots en terre jardinage gants"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-79-des-stylos-verifies-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d59f0c18736c4dd8bd3969de1a639bdf5b1d4cd2388737334e1d45666119a5a8",
+      "visual_label": "Des stylos vérifiés au comptoir",
+      "visual_keywords": [
+        "stylos bleus",
+        "boîte en bois",
+        "minuteur",
+        "fauteuil roulant"
+      ],
+      "current_label": "Des stylos vérifiés au comptoir",
+      "current_keywords": "stylos bleus boîte en bois minuteur fauteuil roulant"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-8-deux-personnes-gonflent-des-ballons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c61b1ed3ec2f629040a40107c0559964dbaed4d4d66c0569c43b5c947efc00cf",
+      "visual_label": "Deux personnes gonflent des ballons",
+      "visual_keywords": [
+        "ballons jaunes et violets",
+        "ballons de baudruche",
+        "minuteur"
+      ],
+      "current_label": "Deux personnes gonflent des ballons",
+      "current_keywords": "ballons jaunes et violets ballons de baudruche minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-93-des-buches-de-bois-de-chauffage-rangees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0df17416449e65e20a1e19856099d19090893c35107f0e504de94ab6f2cafcfd",
+      "visual_label": "Des bûches de bois de chauffage rangées",
+      "visual_keywords": [
+        "bûches fendues",
+        "bois",
+        "écorce",
+        "minuteur"
+      ],
+      "current_label": "Des bûches de bois de chauffage rangées",
+      "current_keywords": "bûches fendues bois écorce minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-94-des-pralines-disposees-dans-une-assiette.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e1b2c8ff603d0a5264e90ad984df9453c101a539d45607a1fd4014dc96d30edb",
+      "visual_label": "Des pralines disposées dans une assiette",
+      "visual_keywords": [
+        "pralines",
+        "chocolats",
+        "assiette",
+        "présentation",
+        "minuteur"
+      ],
+      "current_label": "Des pralines disposées dans une assiette",
+      "current_keywords": "pralines chocolats assiette présentation minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-95-des-grappes-de-raisin-preparees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1fa0980b9eddc6063c90868a90db637de23c57e65bdffca2f4f23c2bb6253e20",
+      "visual_label": "Des grappes de raisin préparées",
+      "visual_keywords": [
+        "raisin noir",
+        "grappes",
+        "saladier",
+        "minuteur"
+      ],
+      "current_label": "Des grappes de raisin préparées",
+      "current_keywords": "raisin noir grappes saladier minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/addcomb-temps-99-deux-personnes-verifient-un-appareil-photo.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e4379264b6e5a348c29145fb5a12a0eec7d40c075da364ad71dde64497846d9d",
+      "visual_label": "Deux personnes vérifient un appareil photo",
+      "visual_keywords": [
+        "appareils photo",
+        "objectifs",
+        "réglage",
+        "minuteur"
+      ],
+      "current_label": "Deux personnes vérifient un appareil photo",
+      "current_keywords": "appareils photo objectifs réglage minuteur"
     }
   ]
 }
