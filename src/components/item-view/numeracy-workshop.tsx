@@ -1,5 +1,5 @@
 import { Fragment, type CSSProperties } from 'react'
-import { beamConnections, classifyNumbers, extremeWorkshopNumber, FROG_COLORS, numberBounds, sortedWorkshopNumbers, type NumberWorkshop } from '@/math/numeracy-workshop'
+import { beamConnections, classifyNumbers, extremeWorkshopNumber, FROG_COLORS, numberBounds, sortedWorkshopNumbers, squareCollection, type NumberWorkshop } from '@/math/numeracy-workshop'
 import { COUNT_PICTURES } from '@/math/counting-collections'
 import { COMPARISON_ASSETS } from '@/math/comparison'
 import { scatterCountingObjects } from '@/math/counting-scatter'
@@ -18,13 +18,6 @@ import { EncadrementRow, NumberIntervalRow } from './compare'
 import './numeracy-workshop.css'
 
 const colors = ['#e9ad20','#d7635b','#329cba','#7aa843','#8877ac']
-const objects = {
-  moutons: '/lib/images/vocabulaire/animaux-ferme-compagnie/mouton.webp',
-  feuilles: '/lib/images/vocabulaire/plantes/feuille.webp',
-  billes: '/lib/images/vocabulaire/loisirs/bille.webp',
-  carres: '',
-}
-const labels = { moutons:'Les moutons', feuilles:'Les feuilles', billes:'Les billes', carres:'Les petits carrés' }
 const total = ([a,b,c]:readonly number[]) => a!*100+b!*10+c!
 const blank = (value:string|number, solved:boolean) => <span className="numeracy-blank">{solved?value:' '}</span>
 const flyPictures = [COUNT_PICTURES.fly, outlinedFly2, outlinedFly3, outlinedFly4, outlinedFly5]
@@ -335,23 +328,17 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
       </div>
     }
     case 'collection': {
-      const source=objects[data.subject]
-      const subject=data.subject
-      const count=data.number+(solved&&data.goal?data.goal-data.number:0)
-      return <div className="large-number-collection" data-subject={subject}>
-        <h3>{labels[subject]}</h3>
-        <p>{subject==='billes'?'Dessine les billes qui manquent pour en avoir 203. Organise-les pour les compter vite.':
-          subject==='carres'?'Compte les petits carrés. Fais des groupes de 100 et de 10. Utilise le moins de pièces possible.':
-          subject==='moutons'?'Combien de moutons vois-tu dans le pré ?':'Combien de feuilles vois-tu sur l’arbre ?'}</p>
-        <div className="large-number-objects">
-          {subject === 'feuilles' && <span className="number-tree" aria-hidden="true">
-            <b/><b/><b/><b/><b/><b/><b/>
-          </span>}
-          {Array.from({length:count},(_,i)=><i key={i} data-added={i>=data.number||undefined}
-            style={{'--jitter':(((i*37)%9)-4)+'deg'} as CSSProperties}>{source&&<img src={source} alt="" />}</i>)}
+      const { number, rows, columns } = squareCollection(data.number, data.rows, data.columns)
+      const gridStyle = { '--collection-rows': rows, '--collection-columns': columns } as CSSProperties
+      return <div className="large-number-collection">
+        <p>Combien de carrés comptes-tu ?</p>
+        <div className="large-number-squares" style={gridStyle} role="img" aria-label="Grille de carrés à compter">
+          {Array.from({ length: number }, (_, index) => {
+            const cell = Math.floor((index + .5) * rows * columns / number)
+            return <i key={cell} style={{ gridRow: Math.floor(cell / columns) + 1, gridColumn: cell % columns + 1 }} />
+          })}
         </div>
-        <p>{subject==='carres'?<>{blank(Math.floor(data.number/100),solved)} centaines · {blank(Math.floor(data.number/10)%10,solved)} dizaines · {blank(data.number%10,solved)} unités</>:
-          <>Nombre {subject==='billes'?'de billes ajoutées':subject==='moutons'?'de moutons':'de feuilles'} {blank(data.goal?data.goal-data.number:data.number,solved)}</>}</p>
+        <p>Nombre de carrés {blank(number, solved)}</p>
       </div>
     }
     case 'throws': {

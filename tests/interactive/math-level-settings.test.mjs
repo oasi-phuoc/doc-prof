@@ -10,7 +10,7 @@ const { normalizeLegacyArithmeticVariant, normalizeLegacySchoolColumn } = load(r
 const { normalizeLegacyOperationTable } = load(root + '/src/math/op-table.ts')
 const { worksheetBlockColumns } = load(root + '/src/math/worksheet-columns.ts')
 const { chocolateDivisionResult, normalizeLegacyMentalBlock, pictureMathTypes } = load(root + '/src/math/arithmetic-pictures.ts')
-const { NUMBER_SEQUENCE, numberWorkshopAnswer } = load(root + '/src/math/numeracy-workshop.ts')
+const { LARGE_COLLECTIONS, NUMBER_SEQUENCE, numberWorkshopAnswer, THROWING_GAME } = load(root + '/src/math/numeracy-workshop.ts')
 const { workshopValueEditor } = load(root + '/src/math/libre-workshop-values.ts')
 const { numberSequence } = load(root + '/src/components/generator/libre/number-sequence.ts')
 const { textExerciseEditor } = load(root + '/src/math/libre-text-exercises.ts')
@@ -39,6 +39,32 @@ const readNumbers = (text = '') => (text.match(/\d+(?:,\d+)?/g) ?? []).map(value
 const worksheet = (domain, exerciseType, difficulty, seed, extra = {}) => buildWorksheets([{
   domain, exerciseType, difficulty, topic: exerciseTypeById[exerciseType].topic, count: 5, columns: 1, ...extra,
 }], seed).flatMap(({ items }) => items)
+
+test('Compter en images has one editable square grid and reopens older collections', () => {
+  const ids = typesForTopic('nombres').map(type => type.id)
+  assert.equal(ids[ids.indexOf(THROWING_GAME) - 1], LARGE_COLLECTIONS)
+  assert.equal(exerciseTypeById[LARGE_COLLECTIONS].preferredCount, 1)
+  const build = extra => worksheet('algèbre', LARGE_COLLECTIONS, 'facile', 42, extra)
+  const generated = build({ count: 3 })
+  assert.equal(generated.length, 1)
+  assert.equal(generated[0].numberWorkshop.subject, 'carres')
+
+  const oldMarbles = { layout: 'text', answer: '28', numberWorkshop: { kind: 'collection', subject: 'billes', number: 175, goal: 203 } }
+  const oldSquares = { layout: 'text', answer: '34', numberWorkshop: { kind: 'collection', subject: 'carres', number: 34 } }
+  const reopened = build({ count: 3, libreItems: [oldMarbles, oldSquares] })
+  assert.equal(reopened.length, 1)
+  assert.equal(reopened[0].answer, '34')
+  const rows = workshopValueEditor(reopened[0], LARGE_COLLECTIONS).change(0, 3)
+  const columns = workshopValueEditor(rows, LARGE_COLLECTIONS).change(1, 5)
+  assert.equal(columns.answer, '15')
+  const edited = workshopValueEditor(columns, LARGE_COLLECTIONS).change(2, 11)
+  const [saved] = build({ libreItems: [edited] })
+  assert.deepEqual(saved.numberWorkshop, { kind: 'collection', subject: 'carres', rows: 3, columns: 5, number: 11 })
+  assert.equal(saved.answer, '11')
+  const [converted] = build({ libreItems: [oldMarbles] })
+  assert.equal(converted.numberWorkshop.subject, 'carres')
+  assert.equal(converted.answer, '175')
+})
 
 test('illustrated division shares pencils, ice cream and marbles with independently editable bounds', () => {
   const exerciseType = ILLUSTRATED_DIVISION

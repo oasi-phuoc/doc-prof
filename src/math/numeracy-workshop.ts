@@ -15,6 +15,7 @@ export const THROWING_GAME = 'nombres-jeu-de-lancers'
 export const THROWING_GAME_MAX_QUESTIONS = 4
 export const NUMBER_RIDDLES = 'nombres-qui-suis-je'
 export const LARGE_COLLECTIONS = 'nombres-compter-en-images'
+export const SQUARE_COLLECTION_MAX_SIDE = 20
 export const COMPARISON_WORKSHOP = 'nombres-atelier-comparaison'
 export const COLOR_BEAMS_MAX_DISCS = 4
 export const COLOR_BEAMS_MIN_NUMBERS = 8
@@ -81,7 +82,7 @@ export type NumberWorkshop =
   | { kind:'sequence'; step:number; values:number[]; clues:number[]; stepDisplay?: SequenceStepDisplay }
   | { kind:'axis'; variant:string; start:number; step:number; divisions:number; major:number; marks:number[] }
   | { kind:'base-ten'; amount:[number,number,number]; money:boolean; exchange:boolean }
-  | { kind:'collection'; subject:'moutons'|'carres'|'billes'|'feuilles'; number:number; goal?:number }
+  | { kind:'collection'; subject:'moutons'|'carres'|'billes'|'feuilles'; number:number; rows?:number; columns?:number }
   | { kind:'throws'; players:{ name:string; tokens:[number,number,number] }[] }
   | { kind:'tags'; number:number; options:Chip[] }
   | { kind: 'bounds'; step: 10 | 100; number: number; lower: number; upper: number }
@@ -90,6 +91,10 @@ export type NumberWorkshop =
   | { kind: 'sort'; numbers: readonly number[]; ascending: boolean; plainNumbers?: boolean }
   | { kind: 'extreme'; numbers: readonly number[]; greatest: boolean; color: string }
   | { kind:'group'; riddle?: true; riddleModel?: number; title?:string; prompt?:string; clues?:string[]; options:Chip[]; rows?:PromptRow[]; circle?:boolean; beamPalette?: readonly string[]; frogs?:boolean; consecutiveNumbers?: string[] }
+
+export function squareCollection(number: number, rows = 13, columns = 20) {
+  return { kind: 'collection', subject: 'carres', rows, columns, number: Math.min(number, rows * columns) } as const
+}
 
 export function isNumberWorkshop(type:string) {
   return isComparisonWorkshop(type) ||
@@ -256,7 +261,7 @@ export function numberWorkshopAnswer(data:NumberWorkshop):string {
     case 'sequence':return data.values.filter((_,i)=>!data.clues.includes(i)).map(fmt).join(' · ')
     case 'axis':return data.marks.join(' · ')
     case 'base-ten':return String(data.amount[0]*100+data.amount[1]*10+data.amount[2])
-    case 'collection':return String(data.goal!=null?data.goal-data.number:data.number)
+    case 'collection':return String(data.number)
     case 'throws': return data.players.map(({tokens:[a,b,c]})=>a*100+b*10+c).join(' · ')
     case 'tags': return data.options.filter(option => option.match).map(option => option.text).join(' · ')
     case 'bounds': return `${data.lower} < ${data.number} < ${data.upper}`
@@ -339,10 +344,7 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
           [start+int(rng,3,11)*step,start+int(rng,16,25)*step]
       return {kind:'axis',variant:selected,start,step,divisions,major:selected==='traits'?10:selected==='intervalles'?2:10,marks}
     }
-    if(type===LARGE_COLLECTIONS){
-      const subject=(['carres','billes','feuilles'] as const)[i%3]!
-      return {kind:'collection',subject,number:subject==='billes'?int(rng,165,192):int(rng,113,194),...(subject==='billes'?{goal:203}:{})}
-    }
+    if (type === LARGE_COLLECTIONS) return squareCollection(int(rng, 113, 194))
     if(type===BASE_TEN_EXCHANGES){
       const money = selected === 'argent' || selected === 'somme'
       const exchange = selected === 'argent'
@@ -385,7 +387,7 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
     : type===NUMBER_RIDDLES ? NUMBER_RIDDLE_INSTRUCTION : type===NUMBER_SEQUENCE?'Complète les suites.':type===NUMBER_LINE?
     selected==='intervalles'?'Colorie l’intervalle de chaque nombre avec sa couleur.':
       selected==='traits'?'Colorie la graduation de chaque nombre avec sa couleur.':'Écris les nombres indiqués par les flèches.':''
-  const maximum = beams ? COLOR_BEAMS_MAX_DISCS
+  const maximum = type === LARGE_COLLECTIONS ? 1 : beams ? COLOR_BEAMS_MAX_DISCS
     : type === THROWING_GAME ? THROWING_GAME_MAX_QUESTIONS
       : type === NUMBER_RIDDLES ? NUMBER_RIDDLE_MAX_QUESTIONS
         : selected === 'place' ? NUMBER_PLACEMENT_MAX_QUESTIONS : count

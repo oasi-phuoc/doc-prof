@@ -3,6 +3,7 @@ import { inlineOp } from './column-arith'
 import type { CountingCollectionQuantityField } from './counting-collections'
 import { spatialExerciseEditor } from './libre-spatial-exercises'
 import { textExerciseEditor } from './libre-text-exercises'
+import { squareCollection } from './numeracy-workshop'
 import { SUBTRACTION_IMAGE_MAX_TOTAL } from './subtraction-objects'
 import type { MathItem } from './types'
 
@@ -36,13 +37,13 @@ function editableQuantities(item: MathItem, index: number, exerciseType?: string
   }
 
   if (workshop?.kind === 'collection') {
-    const labels = { moutons: 'Moutons', carres: 'Carrés', billes: 'Billes déjà présentes', feuilles: 'Feuilles' }
+    const { number, rows, columns } = squareCollection(workshop.number, workshop.rows, workshop.columns)
     return {
-      fields: [field(workshop.subject, labels[workshop.subject], workshop.number, workshop.goal ?? 200, 1)],
-      update: ([number]) => ({
+      fields: [field('carres', 'Carrés', number, rows * columns, 1)],
+      update: ([count]) => ({
         ...item,
-        numberWorkshop: { ...workshop, number: number! },
-        answer: String(workshop.goal == null ? number : workshop.goal - number!),
+        numberWorkshop: squareCollection(count!, rows, columns),
+        answer: String(count),
       }),
     }
   }

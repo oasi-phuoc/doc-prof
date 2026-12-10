@@ -1,7 +1,7 @@
 import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
-import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, sequenceValues, type NumberWorkshop } from './numeracy-workshop'
+import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, sequenceValues, squareCollection, SQUARE_COLLECTION_MAX_SIDE, type NumberWorkshop } from './numeracy-workshop'
 import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasuredSegments, buildPointsAtDistance, buildSplitProducts, buildUnitStrip, SPLIT_PRODUCTS, splitProductSize, type MeasurementWorkshop } from './measurement-workshop'
 import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, buildSkiChart, chartExerciseTypes, type ReadingChart } from './reading-charts'
 import { numberRiddle } from './number-riddles'
@@ -113,12 +113,12 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
       })) }))
   }
   if (workshop?.kind === 'collection') {
-    const { number, goal } = workshop
+    const { number, rows, columns } = squareCollection(workshop.number, workshop.rows, workshop.columns)
     return model([
-      control('Objets représentés', number, 1, 250),
-      ...(goal === undefined ? [] : [control('Nombre à atteindre', goal, 1, 250)]),
-    ], ([count, target]) => target != null && target < count! ? 'Le nombre à atteindre doit couvrir la collection affichée.'
-      : updateWorkshop({ ...workshop, number: count!, goal: target }))
+      control('Nombre de lignes', rows, 1, SQUARE_COLLECTION_MAX_SIDE),
+      control('Nombre de colonnes', columns, 1, SQUARE_COLLECTION_MAX_SIDE),
+      control('Nombre de carrés', number, 1, rows * columns),
+    ], ([nextRows, nextColumns, count]) => updateWorkshop(squareCollection(count!, nextRows!, nextColumns!)))
   }
   if (workshop?.kind === 'tags') {
     return model([control('Nombre à représenter', workshop.number, 100, 999)], ([number]) => {

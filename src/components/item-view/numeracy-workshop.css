@@ -68,22 +68,24 @@
 .numeracy-tag-checkbox{text-align:center}
 .numeracy-tag-checkbox span{display:inline-grid;place-items:center;width:1em;height:1em;border:1px solid currentColor;line-height:1;vertical-align:middle}
 .numeracy-tag-table [data-solution]{color:var(--math-answer-color, #226b4a);background:var(--math-answer-fill, #e8f5ed)}
-.large-number-collection h3,.numeracy-group h3{margin:0 0 .2em;font-size:1em}
+.numeracy-group h3{margin:0 0 .2em;font-size:1em}
 .large-number-collection p,.numeracy-base-ten p,.numeracy-group p,.numeracy-throws p{margin:0 0 .2em}
-.large-number-objects{display:grid;grid-template-columns:repeat(15,1fr);align-items:center;gap:1px;padding:.25em;border-radius:.7em}
-[data-subject="moutons"] .large-number-objects{background:#ddecba}
-[data-subject="feuilles"] .large-number-objects{position:relative;padding:1% 14% 9%;border-radius:40% 40% 32% 32%;background:#f1f8e8}
-.number-tree{position:absolute;inset:9% 13% 2%;pointer-events:none}
-.number-tree::before{content:'';position:absolute;top:3%;bottom:0;left:49%;width:2.2%;border-radius:75% 3% 8% 9%;background:#967c67}
-.number-tree b{position:absolute;left:49%;width:47%;height:2%;background:#967c67;transform-origin:left;transform:rotate(-30deg);border-radius:100%;top:42%}
-.number-tree b:nth-child(2n){transform:rotate(207deg)}
-.number-tree b:nth-child(1),.number-tree b:nth-child(2){top:23%;width:32%}
-.number-tree b:nth-child(n+5){top:66%}
-.number-tree b:nth-child(7){top:83%;width:24%}
-.large-number-objects i{display:grid;place-items:center;height:4mm;transform:rotate(var(--jitter))}
-.large-number-objects img{width:100%;height:100%;object-fit:contain}
-[data-subject="carres"] .large-number-objects i{width:2.6mm;height:2.6mm;margin:auto;background:#d96470;border:1px solid #a34551}
-.large-number-objects [data-added]{outline:1px solid #289856;border-radius:50%}
+.large-number-collection { container-type: inline-size; }
+.large-number-squares {
+  --collection-cell: min(8mm, calc(100cqi / var(--collection-columns)), calc(var(--collection-max-height, 110mm) / var(--collection-rows)));
+  display: grid;
+  grid-template-columns: repeat(var(--collection-columns), var(--collection-cell));
+  grid-template-rows: repeat(var(--collection-rows), var(--collection-cell));
+  justify-content: center;
+  place-items: center;
+  margin-block: .45em;
+}
+.large-number-squares > i {
+  width: 65%;
+  aspect-ratio: 1;
+  background: #d96470;
+  border: 1px solid #a34551;
+}
 .numeracy-throw-boards{display:grid;grid-template-columns:repeat(2,1fr);gap:.45em;margin:.25em 0}
 .exercise-grid:has(> .exercise-item + .exercise-item) .numeracy-throw-boards{grid-template-columns:repeat(4,minmax(0,1fr))}
 .numeracy-throw-boards section{border:1px solid #6d9eb6;border-radius:.4em;padding:.25em;text-align:center;background:#edf8fa}
@@ -110,7 +112,7 @@
 .a5-half .numeracy-axis-arrow{font-size:.83em}
 .a5-half .numeracy-axis-line{margin:.15em 0;height:10mm}
 .a5-half .numeracy-axis[data-axis="fleches"] .numeracy-axis-line{height:17mm}
-.a5-half .large-number-objects i{height:2.7mm}
+.a5-half .large-number-squares { --collection-max-height: 70mm; }
 .a5-half .numeracy-prompt-row{font-size:.84em}
 .a5-half .exercise-item .number-beams{width:min(100%,55mm)}
 .a5-half .number-beams b{font-size:.74em;padding:.08em .16em}

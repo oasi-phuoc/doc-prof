@@ -2,7 +2,7 @@ import { COMPARISON_TOPIC } from './comparison'
 import { countingTypes } from './counting'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
-import { BASE_TEN_EXCHANGES, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
+import { BASE_TEN_EXCHANGES, LARGE_COLLECTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
@@ -31,7 +31,7 @@ function unit(id: string, lessons: readonly string[], exercises: readonly string
 export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan[]>> = {
   nombres: [
     unit('numeration', ['nombres'], [BASE_TEN_EXCHANGES, 'nombres-groupements', countingTypes.matching, 'nombres-position', countingTypes.write,
-      NUMBER_TAGS, THROWING_GAME, NUMBER_RIDDLES, 'nombres-decompose'],
+      NUMBER_TAGS, LARGE_COLLECTIONS, THROWING_GAME, NUMBER_RIDDLES, 'nombres-decompose'],
       'Un zéro peut tenir la place d’un groupe vide. Dans 406, il indique zéro dizaine.', 'Je repère la place de chaque chiffre avant de lire ou de décomposer le nombre.'),
     unit('compter', ['nombres-compter-formes'], ['nombres-compter-formes'],
       'Une forme que tu as déjà comptée garde sa place dans le total.', 'Je compte chaque objet une fois. Je peux faire des groupes pour m’aider.'),

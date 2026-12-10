@@ -2,7 +2,8 @@ import { BLOCK_SEED_STEP } from './rng'
 import { countingTypes } from './counting'
 import { CHOCOLATE_PORTION_MAX, normalizeLegacyDessertBlock, pictureMathTypes } from './arithmetic-pictures'
 import { CONNECT_NUMBERS, NUMBER_DRAWING_COUNT } from './number-reading'
-import type { ExerciseBlock, PageConfig } from './types'
+import { LARGE_COLLECTIONS, numberWorkshopAnswer, squareCollection } from './numeracy-workshop'
+import type { ExerciseBlock, MathItem, PageConfig } from './types'
 
 export function blockFromPage(page: PageConfig): ExerciseBlock {
   return {
@@ -228,11 +229,27 @@ function restoreNumberDrawing(block: ExerciseBlock): ExerciseBlock {
   }
 }
 
+function singleSquareCollection(items: MathItem[] | undefined): MathItem[] | undefined {
+  const item = items?.find(({ numberWorkshop }) => numberWorkshop?.kind === 'collection' && numberWorkshop.subject === 'carres')
+    ?? items?.find(({ numberWorkshop }) => numberWorkshop?.kind === 'collection')
+  const data = item?.numberWorkshop
+  if (!item || data?.kind !== 'collection') return
+  const numberWorkshop = squareCollection(data.number, data.rows, data.columns)
+  return [{ ...item, numberWorkshop, answer: numberWorkshopAnswer(numberWorkshop) }]
+}
+
 export function pageBlocks(page: PageConfig): ExerciseBlock[] {
   const blocks = [blockFromPage(page), ...(page.extraBlocks ?? [])]
   if (page.domain !== 'algèbre') return blocks
   return blocks.map(block => {
     if (block.exerciseType === countingTypes.dots) return restoreNumberDrawing(block)
+    if (block.exerciseType === LARGE_COLLECTIONS) {
+      const { a5RightLibre, libreItems } = block
+      const rightItems = singleSquareCollection(a5RightLibre?.items)
+      return { ...block, topic: 'nombres', count: 1, columns: 1,
+        libreItems: singleSquareCollection(libreItems),
+        a5RightLibre: a5RightLibre && rightItems ? { ...a5RightLibre, items: rightItems, count: 1 } : undefined }
+    }
     if (block.exerciseType === pictureMathTypes.chocolateDivision &&
       ((block.numberSecondMin ?? 0) > CHOCOLATE_PORTION_MAX || (block.numberSecondMax ?? 0) > CHOCOLATE_PORTION_MAX)) {
       return { ...block, numberMin: undefined, numberMax: undefined, numberSecondMin: undefined,
