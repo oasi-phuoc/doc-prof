@@ -1,4 +1,4 @@
-import { createRng, int, pick, shuffle, type Rng } from './rng'
+import { int, pick, shuffle, type Rng } from './rng'
 import { calcBound, MULTIPLICATION_TABLE_RANGE, noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { keyDoorAnswer, keyDoorPuzzle, type KeyDoorPuzzle, type KeyDoorSettings } from './key-doors'
 import { FISHING_DIVISION, FISHING_MULTIPLICATION, SUBTRACTION_TARGETS } from './illustrated-arithmetic'
@@ -297,12 +297,6 @@ export function normalizeLegacyDessertBlock(block: ExerciseBlock): ExerciseBlock
   const libreInstruction = obsoleteInstruction.test(block.libreInstruction ?? '') ? undefined : block.libreInstruction
   if (libreInstruction === block.libreInstruction && libreItems.every((item, i) => item === previousItems[i])) return block
   return { ...block, libreInstruction, libreItems }
-}
-
-export function dessertTrayRowsByColumn(rows: number, columns: number, seed: number): number[] {
-  const rng = createRng(seed)
-  const rowOrder = shuffle(rng, Array.from({ length: rows }, (_, row) => row))
-  return shuffle(rng, Array.from({ length: columns }, (_, column) => rowOrder[column % rows]!))
 }
 
 type Calculation = { text: string; result: number }

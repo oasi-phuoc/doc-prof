@@ -231,6 +231,12 @@ const ladybugArt = '/lib/images/maths/collections/coccinelles/'
 const ladybugCells = [14, 15, 20, 21]
 const leafCells = Array.from({ length: 36 }, (_, index) => index)
   .filter(index => !ladybugCells.includes(index) && index !== 13 && index !== 22)
+// Décalages du centre et largeur disponible, par rapport à la largeur de l’image.
+const leafTextAreas = [
+  [0, .085, .49], [0, .04, .34], [0, .085, .68], [-.02, .01, .45], [.01, .015, .68],
+  [0, .10, .53], [.025, 0, .72], [0, .015, .78], [-.06, -.055, .52], [-.015, -.02, .71],
+  [-.01, -.095, .61], [-.01, .09, .66], [0, 0, .72], [-.02, .105, .50], [-.01, .015, .44],
+] as const
 
 function ladybugCell(index: number, image: string): CSSProperties {
   return {
@@ -249,9 +255,16 @@ function LadybugBoard({ activity, show }: { activity: Extract<MentalPractice, { 
     {activity.leaves.map(({ dividend, divisor }, index) => {
       const remainder = dividend % divisor
       const target = activity.targets.indexOf(remainder)
+      const leaf = index % leafTextAreas.length
+      const [offsetX, offsetY, width] = leafTextAreas[leaf]!
+      const calculation = `${dividend} ÷ ${divisor}`
+      const calculationWidth = .60 * (String(dividend).length + String(divisor).length) + 1.3
       return <div className="ladybug-leaf" key={`${dividend}-${divisor}`}
-        style={{ ...ladybugCell(leafCells[index]!, `feuille-${index % 15 + 1}`), ...(show && markerStyle(target)) }}>
-        <span>{dividend} ÷ {divisor}{show && <small>Reste {remainder}</small>}</span>
+        style={{ ...ladybugCell(leafCells[index]!, `feuille-${leaf + 1}`), ...(show && markerStyle(target)),
+          '--leaf-text-x': offsetX, '--leaf-text-y': offsetY,
+          '--leaf-text-scale': width / calculationWidth,
+        } as CSSProperties}>
+        <span>{calculation}{show && <small>Reste {remainder}</small>}</span>
       </div>
     })}
   </div>

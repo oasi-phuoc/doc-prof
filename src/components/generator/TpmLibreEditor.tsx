@@ -256,7 +256,7 @@ function NumInput({
 
   useEffect(() => {
     if (!applyWhileTyping || document.activeElement !== inputRef.current) setDraft(value)
-  }, [applyWhileTyping, value])
+  }, [applyWhileTyping, transient?.value, value])
 
   const update = (raw: string, commit: boolean, finish = false) => {
     const entered = parseFrNumber(raw) ?? 1
@@ -970,6 +970,8 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
   model: MathEditorModel; item: MathItem; transient?: TransientArithmeticInputs
   onChange: (item: MathItem) => void; positions?: readonly number[]
 }) {
+  const drafts = model.useDrafts ? model.controls.map((_, index) => transientInput(transient, item, 'tracé-' + index)) : undefined
+  const values = drafts?.map(draft => draft?.value === undefined ? null : parseFrNumber(draft.value))
   return <div className="libre-inline-triple">
     {positions.map(position => {
       const { label, value, min, max, integer, options, step } = model.controls[position]!
@@ -984,14 +986,17 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
             min={min} max={max} step={step ?? (integer === false ? 0.01 : 1)}
             transient={transientInput(transient, item, 'tracé-' + position)}
             validate={number => {
-              const next = model.change(position, number)
+              const next = model.change(position, number, values)
               return typeof next === 'string' ? next : undefined
             }}
             onCommit={raw => {
               const number = parseFrNumber(raw)
               if (number == null) return
-              const next = model.change(position, number)
-              if (typeof next !== 'string') onChange(next)
+              const next = model.change(position, number, values)
+              if (typeof next !== 'string') {
+                drafts?.forEach(draft => { if (draft?.value !== undefined) draft.write(null) })
+                onChange(next)
+              }
             }} />
         )}
       </Field>

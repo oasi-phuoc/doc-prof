@@ -1,6 +1,6 @@
 import { Fragment, useState, type CSSProperties } from 'react'
 import { WorksheetImage } from '@/components/WorksheetImage'
-import { scatterCountingObjects, staggerCountingObjects } from '@/math/counting-scatter'
+import { scatterCountingObjects } from '@/math/counting-scatter'
 import { createRng } from '@/math/rng'
 import { bagSweets, BUBBLE_CHARACTERS, bubbleTarget, calculationChainColumns, fishingDecoys, fishingOrientations, matchingArithmeticTotal, type IllustratedArithmetic } from '@/math/illustrated-arithmetic'
 import type { MathItem, PreviewMode } from '@/math/types'
@@ -37,12 +37,13 @@ const birds: FishingAnimal[] = [
   { name: 'pic', mouth: [14.6, 13.8], center: [42, 44] },
   { name: 'sittelle', mouth: [2.9, 31], center: [41, 51] },
 ]
+// Les illustrations de la forêt regardent vers la droite.
 const forestAnimals: FishingAnimal[] = [
-  { name: 'cerf', mouth: [6, 64], center: [46, 55], label: 'Cerf' },
-  { name: 'sanglier', mouth: [6, 64], center: [46, 47], label: 'Sanglier' },
-  { name: 'chevreuil', mouth: [9, 60], center: [46, 50], label: 'Chevreuil' },
-  { name: 'renard', mouth: [5, 64], center: [52, 49], label: 'Renard' },
-  { name: 'lievre', mouth: [16, 72], center: [51, 64], label: 'Lièvre' },
+  { name: 'cerf', mouth: [78, 36], center: [46, 55], label: 'Cerf' },
+  { name: 'sanglier', mouth: [95, 47], center: [46, 47], label: 'Sanglier' },
+  { name: 'chevreuil', mouth: [82, 25], center: [46, 50], label: 'Chevreuil' },
+  { name: 'renard', mouth: [95, 34], center: [52, 49], label: 'Renard' },
+  { name: 'lievre', mouth: [75, 40], center: [51, 64], label: 'Lièvre' },
 ]
 
 export function BagArithmeticView({ item, mode }: { item: MathItem; mode: PreviewMode }) {
@@ -239,9 +240,7 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
       const rng = createRng(seed)
       const mirrored = exercise.mirroredFish ?? fishingOrientations(rng, exercise.totals.length)
       const totals = [...exercise.totals, ...fishingDecoys(exercise.totals, rng, exercise.decoyCount, multiplication)]
-      const { positions, columns, rows, symbolWidth } = hunting || multiplication
-        ? staggerCountingObjects(totals.length, Math.ceil(Math.sqrt(totals.length * .62)), rng)
-        : scatterCountingObjects(totals.length, .62, rng)
+      const { positions, columns, rows, symbolWidth } = scatterCountingObjects(totals.length, hunting || multiplication ? .42 : .62, rng)
       const animals = hunting ? forestAnimals : multiplication ? birds : fish
       const animalFolder = hunting ? 'grande-chasse' : multiplication ? 'chasse-oiseaux' : 'peche'
       const tool = hunting ? 'grande-chasse/fusil.webp' : multiplication ? 'chasse-oiseaux/filet.webp' : 'canne-a-peche.webp'
@@ -266,11 +265,13 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
             const { x, y } = positions[index]!
             const correct = solved && index < exercise.totals.length
             const { name, mouth, center, label } = animals[index % animals.length]!
+            const isMirrored = mirrored[index] ?? index % 2 === 0
             return <div className={`fishing-fish${hunting ? ' fishing-forest-animal' : multiplication ? ' fishing-bird' : ''}`}
-              data-correct={correct || undefined} data-mirrored={(mirrored[index] ?? index % 2 === 0) || undefined}
+              data-correct={correct || undefined} data-mirrored={isMirrored || undefined}
+              data-facing-right={(hunting !== isMirrored) || undefined}
               data-long-label={(multiplication && total >= 1000) || undefined}
               key={total} style={{ left: `calc(2mm + (100% - 4mm) * ${x / columns})`, top: `${100 * y / rows}%`,
-                '--fish-mouth-x': `${mouth[0]}%`, '--fish-mouth-y': `${mouth[1]}%`,
+                '--fish-mouth-x': `${isMirrored ? 100 - mouth[0] : mouth[0]}%`, '--fish-mouth-y': `${mouth[1]}%`,
                 ...(center && { '--animal-label-x': `${center[0]}%`, '--animal-label-y': `${center[1]}%` }),
               } as CSSProperties}>
               <img src={`${art}${animalFolder}/${name}.webp`} alt={label ?? ''} />

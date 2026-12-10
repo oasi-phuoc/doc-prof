@@ -99,13 +99,28 @@ test('editing ice cream scoops updates the platter and keeps the requested count
   assert.equal(saved.items[0].answer, '7 plateaux')
 })
 
+test('editing pencil box capacity uses a pending pencil count and updates the solution', () => {
+  const pictureMath = { kind: 'divide', form: 'crayons', total: 40, capacity: 4, illustration: 1, allowRemainder: false }
+  const item = { layout: 'picture-math', pictureMath, answer: '10 boîtes pleines' }
+  const editor = pictureMathEditor(item)
+  assert.match(editor.change(0, 35), /multiple de 4/)
+  const fivePlaces = editor.change(1, 5, [35])
+  assert.deepEqual([fivePlaces.pictureMath.total, fivePlaces.pictureMath.capacity, fivePlaces.answer], [35, 5, '7 boîtes pleines'])
+  const sixPlaces = pictureMathEditor(fivePlaces).change(1, 6)
+  assert.deepEqual([sixPlaces.pictureMath.total, sixPlaces.pictureMath.capacity, sixPlaces.answer], [36, 6, '6 boîtes pleines'])
+  const withRemainder = pictureMathEditor({ ...item, pictureMath: { ...pictureMath, allowRemainder: true } }).change(1, 6)
+  assert.deepEqual([withRemainder.pictureMath.total, withRemainder.pictureMath.capacity, withRemainder.answer],
+    [40, 6, '6 boîtes pleines et 4 crayons restants'])
+})
+
 test('the hunt and the chocolate bars precede line division and both have exact corrections', () => {
   const chocolate = pictureMathTypes.chocolateDivision
   const types = typesForTopic('division').map(type => type.id)
   const next = types.indexOf('division-ligne')
   const organised = 'division-quotients-organises'
-  assert.deepEqual(types.slice(next - 8, next), [ILLUSTRATED_DIVISION, FISHING_DIVISION, chocolate,
-    organised, ESTIMATE_QUOTIENTS_ON_TRACK, DIVISION_MOSAIC, CROSSED_DIVISIONS, 'division-coccinelles'])
+  assert.deepEqual(types.slice(next - 6, next), [ILLUSTRATED_DIVISION, FISHING_DIVISION, chocolate,
+    DIVISION_MOSAIC, CROSSED_DIVISIONS, 'division-coccinelles'])
+  assert.deepEqual(types.slice(-3), [organised, ESTIMATE_QUOTIENTS_ON_TRACK, 'math-glossaire-division'])
   assert.equal(exerciseTypeById[FISHING_DIVISION].label, 'La grande chasse')
 
   const [hunt] = worksheet('algèbre', FISHING_DIVISION, 'facile', 19, {

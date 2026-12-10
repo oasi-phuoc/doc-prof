@@ -291,7 +291,7 @@
   left: calc(var(--fish-mouth-x) - 1.1mm);
   transform: translate(-50%, -50%);
 }
-.fishing-fish[data-mirrored] .fishing-point { left: calc(100% - var(--fish-mouth-x) + 1.1mm); }
+.fishing-fish[data-facing-right] .fishing-point { left: calc(var(--fish-mouth-x) + 1.1mm); }
 .chain-value { color: var(--math-answer-color, #215d45); }
 .dice-question { display: grid; gap: .4em; width: 100%; margin: 0; }
 .dice-question figcaption { text-align: center; font-weight: 700; }

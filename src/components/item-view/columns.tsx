@@ -218,7 +218,7 @@ export function DivisionColumn({ item, mode, centered = false }: { item: MathIte
               <Fragment key={`work-${index}`}>
                 {isProduct ? (
                   <div className="column-line">
-                    <span className="column-line-sign">−</span>
+                    <span className="column-line-sign" aria-hidden />
                     <DigitRow digits={row} empty showAnswer={show} answerDigits={row} />
                   </div>
                 ) : (

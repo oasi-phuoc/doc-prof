@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react'
-import { beeColorTargets, BLACKJACK_OUTLINES, CHOCOLATE_BAR_MIN_SIDE, chocolateDivisionResult, dessertTrayRowsByColumn, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
+import { beeColorTargets, BLACKJACK_OUTLINES, CHOCOLATE_BAR_MIN_SIDE, chocolateDivisionResult, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
 import { PictureCalculationLines, PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
 import { DecomposeFormula, DecomposeFormulaExample } from './decompose'
 import { KeyDoorView } from './key-doors'
 import { COLLECTION_ART } from '@/math/counting-collections'
-import { divisionPictureResult, ICE_CREAM_SCOOP_VARIANTS, type DivisionPicture } from '@/math/illustrated-division'
+import { divisionPictureResult, type DivisionPicture } from '@/math/illustrated-division'
+import { createRng, shuffle } from '@/math/rng'
 
 const beeColors = ['#b8e8b1', '#ffe78d', '#aad8ef']
 type Maze = Extract<PictureMathActivity, { cells: unknown }>
@@ -136,13 +137,20 @@ function DessertTray({ chocolate, rows, columns, seed }: {
   chocolate: boolean; rows: number; columns: number; seed: number
 }) {
   const object = COLLECTION_ART + (chocolate ? 'morceau-de-chocolat.webp' : 'macaron-individuel.webp')
-  const rowsByColumn = dessertTrayRowsByColumn(rows, columns, seed)
+  const rng = createRng(seed)
+  const trayColumns = Math.min(columns, Math.ceil(Math.sqrt(2 * columns)))
+  const trayRows = Math.ceil(columns / trayColumns)
+  const cells = shuffle(rng, Array.from({ length: trayRows * trayColumns }, (_, index) => index)).slice(0, columns)
   const label = chocolate ? 'Boîte de chocolats' : 'Plateau de petits gâteaux'
-  return <div className="multiply-dessert-tray" role="img" aria-label={`${label}, grille de ${rows} × ${columns}`}
-    style={{ '--tray-rows': rows, '--tray-columns': columns } as CSSProperties}>
-    {Array.from({ length: rows * columns }, (_, cell) => <span key={cell}>
-      {rowsByColumn[cell % columns] === Math.floor(cell / columns) && <img src={object} alt="" />}
-    </span>)}
+  return <div className="multiply-dessert-example">
+    <div className="multiply-dessert-tray" role="img" aria-label={`${label}, ${columns} ${columns === 1 ? 'pièce visible' : 'pièces visibles'}`}
+      style={{ '--tray-rows': trayRows, '--tray-columns': trayColumns } as CSSProperties}>
+      {cells.map(cell => <img key={cell} src={object} alt="" style={{
+        gridColumn: cell % trayColumns + 1, gridRow: Math.floor(cell / trayColumns) + 1,
+        translate: `${(rng() - .5) * 8}px ${(rng() - .5) * 8}px`,
+      }} />)}
+    </div>
+    <span>{rows} {rows === 1 ? 'rangée' : 'rangées'} {chocolate ? 'dans la boîte pleine' : 'sur le plateau plein'}</span>
   </div>
 }
 
@@ -207,9 +215,12 @@ function Multiply({ activity, show, answer }: { activity: Multiplication; show: 
 
 const divisionArt = COLLECTION_ART + 'division/'
 const marbleLetterNames = ['A', 'B', 'C', 'D', 'E', 'F', 'H', 'I', 'L', 'O', 'T', 'U']
+const iceCreamScoopsByPot = [7, 1, 3, 4, 6, 5]
+const iceCreamRingCapacity = 10
 
 function IceCreamTray({ capacity, illustration }: { capacity: number; illustration: number }) {
-  const onRing = capacity > 1 ? Math.min(capacity, ICE_CREAM_SCOOP_VARIANTS) : 0
+  const onRing = capacity > 1 ? Math.min(capacity, iceCreamRingCapacity) : 0
+  const scoop = iceCreamScoopsByPot[illustration - 1] ?? iceCreamScoopsByPot[0]
   const radius = onRing <= 4 ? 21 : onRing <= 8 ? 27 : 31
   const positions = Array.from({ length: onRing }, (_, i) => {
     const angle = 2 * Math.PI * i / onRing - Math.PI / 2
@@ -222,7 +233,7 @@ function IceCreamTray({ capacity, illustration }: { capacity: number; illustrati
     aria-label={`Plateau de glace avec ${capacity} ${capacity === 1 ? 'boule' : 'boules'}`}>
     <img className="division-ice-plate" src={divisionArt + 'plateau-glace.webp'} alt="" />
     {positions.map(({ x, y }, index) => <img key={index} className="division-ice-scoop"
-      src={divisionArt + `boule-glace-${(illustration - 1 + index) % ICE_CREAM_SCOOP_VARIANTS + 1}.webp`}
+      src={divisionArt + `boule-glace-${scoop}.webp`}
       alt="" style={{ left: `${x}%`, top: `${y}%`, width: `${size}%` }} />)}
   </div>
 }
@@ -249,7 +260,8 @@ function DivisionPictureView({ activity, show }: { activity: DivisionPicture; sh
           <MarbleLetter size={capacity} pattern={illustration - 1} color={marbleColor}
             label={`Lettre ${symbol} formée avec ${capacity} billes`} />
         </div> : <img className="picture-division-box" src={divisionArt + `boite-crayons-${capacity}.webp`}
-          alt={`Boîte de crayons vide avec ${capacity} places`} />}
+          alt={`Boîte de crayons vide avec ${capacity} places`}
+          style={{ '--division-box-places': capacity } as CSSProperties} />}
     </div>
     <PictureCalculationLines calculation={show ? calculation : undefined} result={show ? answer : undefined} resultLabel="Résultat" />
   </div>

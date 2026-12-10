@@ -2,7 +2,7 @@ import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, LEGACY_ADDITION_COLUMN, SUBT
 import { ADDITION_TABLE, ADDITION_TABLE_VARIANTS, LEGACY_ADDITION_TABLES, SUBTRACTION_TABLE, LEGACY_SUBTRACTION_TABLES, operationTableVariants } from './op-table'
 import { NUMBER_RIDDLE_MAX_QUESTIONS } from './number-riddles'
 import { measurementWorkshopTypes } from './measurement-workshop'
-import { worksheetPracticeTypes } from './worksheet-practice'
+import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet-practice'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMPARISON_TOPIC, comparisonTypes } from './comparison'
@@ -744,7 +744,7 @@ export const exerciseTypes: ExerciseType[] = [
     'texte', { preferredColumns: 1, preferredCount: 5, maxCount: 25, supportsNumberRange: false }),
   ...countingPractices.filter(({ id }) => id !== countingTypes.french && id !== countingTypes.bubbles && id !== countingTypes.interval && id !== countingTypes.choice),
   ...measurementPractices,
-  ...worksheetPracticeTypes.filter(({ id }) => !archivedWorksheetPracticeIds.has(id)),
+  ...worksheetPracticeTypes.filter(({ id }) => id !== ESTIMATE_QUOTIENTS_ON_TRACK && !archivedWorksheetPracticeIds.has(id)),
   closestResultType(mentalTypes.closestProducts, 'multiplication', 'Calculs organisés et produits approchés', 'multiplication'),
   ...measurementWorkshopTypes,
   ...chartExerciseTypes,
@@ -779,12 +779,13 @@ export const exerciseTypes: ExerciseType[] = [
     fishingInstruction(undefined, '÷'), 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
   t(pictureMathTypes.chocolateDivision, 'division', 'Les plaques de chocolat', 'Trouver combien de fois on peut manger la même quantité de chocolat.',
     chocolateDivisionInstruction(), 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: DIVISION_PICTURE_MAX_QUESTIONS }),
-  closestResultType(mentalTypes.closestQuotients, 'division', 'Calcul organisé', 'division'),
   t(mentalTypes.ladybugs, 'division', 'Coccinelles et feuilles', 'Associer chaque division à son reste.',
     LADYBUG_INSTRUCTION, 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
   t('division-ligne', 'division', 'En ligne', 'Calculer 56 ÷ 7 = ?', 'Calculez chaque quotient.', 'ligne'),
   choiceNumberType('division'),
   t('division-colonne', 'division', 'En colonnes', 'Division posée en grille (dividende, étapes, quotient, reste).', 'Effectuez les divisions en colonnes. Écrivez les étapes, le quotient et le reste.', 'colonne', { preferredColumns: 2, preferredCount: 6 }),
+  closestResultType(mentalTypes.closestQuotients, 'division', 'Calcul organisé', 'division'),
+  worksheetPracticeTypes.find(({ id }) => id === ESTIMATE_QUOTIENTS_ON_TRACK)!,
 
   theoryType(`${MATH_THEORY_PREFIX}problemes`, 'problemes', 'Théorie'),
   ...falcProblemTypes,

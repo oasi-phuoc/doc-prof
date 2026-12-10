@@ -653,7 +653,14 @@
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
-.picture-division-box { display: block; width: auto; height: 27mm; max-width: 50%; object-fit: contain; }
+.picture-division-box {
+  --division-place-width: 2.35mm;
+  display: block;
+  width: calc(var(--division-box-places) * var(--division-place-width) + 1.4mm);
+  height: 27mm;
+  max-width: 50%;
+  object-fit: fill;
+}
 .picture-division-tray { position: relative; width: 38mm; max-width: 50%; aspect-ratio: 1; }
 .division-ice-plate { display: block; width: 100%; height: 100%; object-fit: contain; }
 .division-ice-scoop {
@@ -682,19 +689,22 @@
 .picture-division-letter { display: grid; place-items: center; width: 36mm; }
 .picture-division-letter .multiply-letter { max-width: 33mm; }
 .a5-half .picture-division-source { height: 23mm; flex-basis: 28mm; }
-.a5-half .picture-division-box { height: 23mm; }
+.a5-half .picture-division-box { --division-place-width: 2mm; height: 23mm; }
 .a5-half .picture-division-tray { width: 29mm; }
 .a5-half .picture-division-letter { width: 28mm; }
 .a5-half .picture-division-letter .multiply-letter { max-width: 22mm; }
+.multiply-dessert-example { display: grid; justify-items: center; gap: .25em; }
+.multiply-dessert-example > span { font-size: .9em; text-align: center; }
 .multiply-dessert-tray {
-  --tray-row-height: 5.5mm;
-  --tray-cell-border: #a8b1ba;
+  --dessert-piece-size: 11mm;
+  --dessert-slot-size: calc(var(--dessert-piece-size) + 1mm);
   display: grid;
-  grid-template: repeat(var(--tray-rows), var(--tray-row-height)) / repeat(var(--tray-columns), minmax(0, 1fr));
-  gap: .5mm;
+  grid-template: repeat(var(--tray-rows), var(--dessert-slot-size)) / repeat(var(--tray-columns), minmax(0, var(--dessert-slot-size)));
+  place-items: center;
   box-sizing: border-box;
-  width: 100%;
-  padding: 2mm;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px;
   border: 2px solid #878e97;
   border-radius: 3mm;
   background: #eef0f1;
@@ -702,21 +712,12 @@
   print-color-adjust: exact;
 }
 .picture-multiply.is-chocolates .multiply-dessert-tray {
-  --tray-cell-border: #bc9b7f;
   border-color: #8e5d42;
   background: #f8ebd9;
   box-shadow: inset 0 0 0 1px #d3b497;
 }
-.multiply-dessert-tray > span {
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  min-height: 0;
-  border: 1px solid var(--tray-cell-border);
-  border-radius: .7mm;
-}
-.multiply-dessert-tray img { width: min(80%, 5.5mm); height: 100%; min-height: 0; object-fit: contain; }
-:is(.a5-half, .a5-preview-half) .multiply-dessert-tray { --tray-row-height: 4.5mm; }
+.multiply-dessert-tray img { display: block; width: min(100%, var(--dessert-piece-size)); aspect-ratio: 1; object-fit: contain; }
+:is(.a5-half, .a5-preview-half) .multiply-dessert-tray { --dessert-piece-size: 10mm; }
 .picture-multiply:is(.is-grids, .is-patio) > .picture-multiply-grids {
   block-size: 37mm;
   justify-content: center;

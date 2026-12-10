@@ -7,7 +7,6 @@ export const ILLUSTRATED_DIVISION_VARIANTS = { crayons: 'Crayons', glaces: 'Glac
 export const DIVISION_PICTURE_MAX_TOTAL = 144
 export const DIVISION_PICTURE_DEFAULT_MIN = 4
 export const DIVISION_PICTURE_MAX_QUESTIONS = 6
-export const ICE_CREAM_SCOOP_VARIANTS = 10
 type DivisionPictureForm = keyof typeof ILLUSTRATED_DIVISION_VARIANTS
 type DivisionPictureStyle = { capacityMin: number; capacityMax: number; illustrationCount: number }
 const styles: Record<DivisionPictureForm, DivisionPictureStyle> = {

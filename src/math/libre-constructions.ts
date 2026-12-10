@@ -27,7 +27,8 @@ export type MathEditorControl = {
 export type MathEditorObjects = { label: string; title: string; groups: number[][] }
 export type MathEditorModel = {
   controls: MathEditorControl[]
-  change: (position: number, value: number) => MathItem | string
+  change: (position: number, value: number, drafts?: ReadonlyArray<number | null>) => MathItem | string
+  useDrafts?: boolean
   objects?: MathEditorObjects
 }
 

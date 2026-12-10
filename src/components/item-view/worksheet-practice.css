@@ -13,7 +13,8 @@
 .practice-number-track { max-width: none; margin-inline: 0; }
 .practice-track-entries { display: flex; flex-wrap: wrap; gap: 3px 8px; line-height: 1.2; }
 .practice-track-entries > span { border: 1px solid #8996a5; padding: 2px 6px; white-space: nowrap; }
-:is([data-exercise-type="nombres-placer-entiers"], [data-exercise-type="multiplication-placer-produits"]) .practice-track-entries > span {
+:is([data-exercise-type="nombres-placer-entiers"], [data-exercise-type="multiplication-placer-produits"],
+  [data-exercise-type="division-placer-quotients"]) .practice-track-entries > span {
   background-color: var(--track-entry-color);
   print-color-adjust: exact;
 }
@@ -33,6 +34,10 @@
 .practice-solution-mark, .practice-solution-mark path { stroke: var(--math-answer-color, #135b44); stroke-width: 1; fill: none; }
 .practice-solution-mark text { fill: var(--math-answer-color, #135b44); stroke: none; font-weight: 700; }
 .practice-crossed-frame {
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  min-height: calc(12.5em + 4mm);
   border: 1px solid var(--purple); border-radius: 2mm; padding: 2mm; break-inside: avoid;
 }
 .practice-crossed { max-width: 100%; border-spacing: 0 .18em; margin: 0 auto; text-align: center; color: #17645e; }

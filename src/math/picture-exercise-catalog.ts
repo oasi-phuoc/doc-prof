@@ -110,7 +110,7 @@ export const multiplicationPicturePractices = [
   practice(p.grids, 'multiplication', 'Quadrillages et pavés',
     'Compte les lignes et les colonnes. Écris la multiplication et le nombre total de cases, même si certaines sont cachées.', 4, MULTIPLICATION_PICTURE_QUESTION_LIMIT, 2),
   practice(p.dessertTrays, 'multiplication', 'Petits gâteaux',
-    'Imaginez les pièces réunies sur une seule ligne. Comptez les lignes et les pièces par ligne. Écrivez la multiplication et le nombre de pièces quand le plateau est plein.', 2, MULTIPLICATION_PICTURE_QUESTION_LIMIT),
+    'Les pièces visibles représentent une rangée. Comptez-les et multipliez par le nombre de rangées indiqué. Écrivez le calcul et le total.', 2, MULTIPLICATION_PICTURE_QUESTION_LIMIT),
   practice(p.chocolate, 'multiplication', 'Les plaques de chocolat', 'Compte les plaques. Calcule le nombre de carrés d’une plaque, puis le nombre total de carrés.',
     2, MULTIPLICATION_PICTURE_QUESTION_LIMIT),
   practice(p.productPyramid, 'multiplication', 'Les pyramides',

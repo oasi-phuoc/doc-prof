@@ -17,7 +17,7 @@ const field = (label: string, value: number, min = 0, max = 99) => control(label
 export function pictureMathEditor(item: MathItem) {
   const picture = item.pictureMath
   if (!picture) return
-  const model = numericQuestionModel(item)
+  const model = numericQuestionModel(item, picture.kind === 'divide' && picture.form === 'crayons')
   const result = (pictureMath: PictureMathActivity, answer: string) => ({ pictureMath, answer })
 
   switch (picture.kind) {
@@ -46,11 +46,13 @@ export function pictureMathEditor(item: MathItem) {
         let total = requestedTotal!
         let capacity = requestedCapacity!
         if (!picture.allowRemainder && total % capacity !== 0) {
-          if (!iceCream) return `Choisissez un total multiple de ${capacity} ou autorisez le reste.`
+          if (!iceCream && !(picture.form === 'crayons' && position === 1)) {
+            return `Choisissez un total multiple de ${capacity} ou autorisez le reste.`
+          }
           // La valeur saisie reste prioritaire quand la division doit être exacte.
           if (position === 1) {
-            const cups = Math.round(total / capacity)
-            total = capacity * Math.max(1, Math.min(cups, Math.floor(DIVISION_PICTURE_MAX_TOTAL / capacity)))
+            const groups = Math.round(total / capacity)
+            total = capacity * Math.max(1, Math.min(groups, Math.floor(DIVISION_PICTURE_MAX_TOTAL / capacity)))
           } else {
             const sizes = Array.from({ length: capacityMax }, (_, i) => i + 1)
             capacity = sizes.filter(size => total % size === 0).reduce((best, size) =>

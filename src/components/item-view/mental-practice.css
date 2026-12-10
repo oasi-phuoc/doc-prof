@@ -65,10 +65,30 @@
     radial-gradient(circle at 67% 71%, #23202a 0 5%, transparent 5.5%),
     linear-gradient(#23202a 25%, var(--marker-color) 25%);
 }
-.ladybug-leaf::before { background: var(--marker-color, var(--ink)); }
 .ladybug-board b, .ladybug-board span { position: relative; line-height: 1.1; }
 .ladybug-target b { margin-top: .36em; font-size: clamp(1em, 24cqi, 1.5em); }
-.ladybug-leaf span { text-align: center; white-space: nowrap; font-size: clamp(8px, 13cqi, 1em); font-weight: 600; }
+.ladybug-board > .ladybug-leaf { container-type: size; }
+.ladybug-board > .ladybug-leaf::before {
+  --leaf-stroke-inset: clamp(.10mm, .8cqi, .21mm);
+  background: var(--marker-color, var(--ink));
+  mask: var(--ladybug-image) left calc(50% - var(--leaf-stroke-inset)) top 50% / contain no-repeat,
+        var(--ladybug-image) left calc(50% + var(--leaf-stroke-inset)) top 50% / contain no-repeat,
+        var(--ladybug-image) left 50% top calc(50% - var(--leaf-stroke-inset)) / contain no-repeat,
+        var(--ladybug-image) left 50% top calc(50% + var(--leaf-stroke-inset)) / contain no-repeat;
+  mask-composite: intersect;
+}
+.ladybug-leaf span {
+  --leaf-image-width: min(100cqw, calc(100cqh * 200 / 184));
+  position: absolute;
+  left: calc(50% + var(--leaf-image-width) * var(--leaf-text-x));
+  top: calc(50% + var(--leaf-image-width) * var(--leaf-text-y));
+  translate: -50% -50%;
+  text-align: center;
+  white-space: nowrap;
+  font-size: min(.95em, calc(var(--leaf-image-width) * var(--leaf-text-scale)));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 .ladybug-leaf small { display: block; margin-top: .15em; font-size: .78em; color: var(--math-answer-color, var(--purple)); }
 .mental-color-key { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .mental-choice-row { grid-template-columns: repeat(auto-fit, minmax(16mm, 1fr)); }
