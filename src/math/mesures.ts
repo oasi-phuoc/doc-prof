@@ -28,7 +28,7 @@ function val(rng: Rng, difficulty: Difficulty, range?: NumberRange): number {
   if (range) {
     const n = pickInRange(rng, range)
     if (n > 0) return n
-    return range.decimals ? 0.1 : 1
+    return 10 ** -(range.decimals ? range.places ?? 1 : 0)
   }
   if (difficulty === 'facile') return int(rng, 1, 10)
   if (difficulty === 'moyen') return int(rng, 10, 1000)

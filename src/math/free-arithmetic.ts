@@ -1,4 +1,4 @@
-import { columnItem, divisionColumnItem, fmt, fmtOperand, inlineOp, isColumnMultiplication, padColumnMultiplication } from './column-arith'
+import { columnItem, divisionColumnItem, freeDivisionColumnItem, inlineOp, isColumnMultiplication, padColumnMultiplication } from './column-arith'
 import { boundedDifference, noWorksheetValues, type NumberRange } from './difficulty'
 import { int, pick, type Rng } from './rng'
 import type { ArithOp, MathItem } from './types'
@@ -74,12 +74,11 @@ export function tryGenerateFreeArithmetic(
   const limit = range.resultMax ?? Infinity
   const columnMultiplication = isColumnMultiplication(typeId)
   const twoDigits = typeId.includes('-2chiffres')
-  const oneDigitMultiplier = pb === 0 && columnMultiplication && !twoDigits
+  const multiplierLimit = columnMultiplication ? (twoDigits ? 100 : 10) * sb - 1 : Infinity
   const loA = Math.max(0, Math.ceil(range.min * sa - 1e-9))
   const loB = Math.max(twoDigits ? 10 * sb : op === '÷' ? 1 : 0, Math.ceil((range.secondMin ?? range.min) * sb - 1e-9))
   const hiA = Math.floor(Math.min(range.max, op === '+' ? limit - loB / sb : op === '×' && loB ? limit / (loB / sb) : Infinity) * sa + 1e-9)
-  const maxMultiplier = oneDigitMultiplier ? 9 : twoDigits ? 99 : Infinity
-  const hiB = Math.floor(Math.min(range.secondMax ?? range.max, maxMultiplier) * sb + 1e-9)
+  const hiB = Math.min(multiplierLimit, Math.floor((range.secondMax ?? range.max) * sb + 1e-9))
   const firstMin = op === '−' ? Math.max(loA, Math.ceil(loB * sa / sb)) : loA
   const empty = typeId.endsWith('-poser')
   const inColumns = typeId.includes('-colonne') || twoDigits
@@ -137,18 +136,8 @@ export function tryGenerateFreeArithmetic(
     const places: [number, number] = [pa, pb]
     let item: MathItem
     if (inColumns) {
-      if (op === '÷') {
-        const shiftedPlaces = Math.max(0, pa - pb)
-        const work = divisionColumnItem(aUnits / 10 ** shiftedPlaces * 10 ** Math.max(0, pb - pa), bUnits, empty, Math.max(shiftedPlaces, divisionPlaces))
-        const original = `${fmtOperand(a, pa)} ÷ ${fmtOperand(b, pb)}`
-        item = {
-          ...work, a, b, result, dividend: a, divisor: b,
-          prompt: pb > 0 ? `${original} → ${fmtOperand(a * sb, shiftedPlaces)} ÷ ${bUnits}` : original,
-          answer: fmt(result),
-        }
-      } else {
-        item = columnItem(op, a, b, result, empty, places, twoDigits)
-      }
+      item = op === '÷' ? freeDivisionColumnItem(a, b, empty, places, divisionPlaces)
+        : columnItem(op, a, b, result, empty, places, twoDigits)
     } else {
       const missing = typeId.endsWith('-trou') ? pick(rng, ['a', 'b'] as const) : 'result'
       item = inlineOp(op, a, b, result, missing, places)

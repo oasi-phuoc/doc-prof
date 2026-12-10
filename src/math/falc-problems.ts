@@ -1,3 +1,4 @@
+import { compileFixedProblem } from './fixed-problem-values'
 import { int, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
@@ -206,16 +207,27 @@ function writtenProblem([title, facts, question, calcAnswer, responseAnswer]: Pr
   }
 }
 
+const writtenProblems = Object.entries(banks).flatMap(([source, { rows }]) => rows.map((row, index) => {
+  const id = `${source}-${index + 1}`
+  const item = writtenProblem(row)
+  const model = compileFixedProblem(item, id)
+  return { source, id, label: row[0], item: model?.original ?? item, model }
+}))
+const byId = new Map(writtenProblems.map(entry => [entry.id, entry.model]))
+const byPrompt = new Map(writtenProblems.map(entry => [entry.item.prompt, entry.model]))
+
 export function listFalcProblems() {
-  return Object.entries(banks).flatMap(([source, { rows }]) => rows.map((row, index) => ({
-    id: `${source}-${index + 1}`, label: row[0], item: writtenProblem(row),
-  })))
+  return writtenProblems
+}
+
+export function fixedProblemModel(item: MathItem) {
+  return byId.get(item.problemTemplateId ?? '') ?? byPrompt.get(item.prompt)
 }
 
 export function falcProblemItems(type: string, count: number, difficulty: Difficulty, rng: Rng): MathItem[] | undefined {
   if (type === wordType) return operationWords(Math.min(count, 25), difficulty, rng)
   if (type === sayType) return sayCalculations(Math.min(count, 25), difficulty, rng)
   if (!Object.hasOwn(banks, type)) return undefined
-  const { rows } = banks[type as keyof typeof banks]
-  return shuffle(rng, rows).slice(0, count).map(writtenProblem)
+  const entries = writtenProblems.filter(entry => entry.source === type)
+  return shuffle(rng, entries).slice(0, count).map(({ item }) => item)
 }

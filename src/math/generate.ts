@@ -197,7 +197,7 @@ function buildSingleBlock(
   if (isGroupedProblem(config.exerciseType)) return {
     title: fallbackTitle, instruction: type?.instruction ?? '',
     items: groupedProblemItems(config.exerciseType, Math.max(config.count,
-      problemFamilyMinimumCount(config.exerciseType, config.problemSelection)), rng, difficulty, config.problemSelection),
+      problemFamilyMinimumCount(config.exerciseType, config.problemSelection)), rng, difficulty, config.problemSelection, values ? (values.decimals ? values.places : 0) : undefined),
   }
   if (config.exerciseType === countingTypes.write) {
     const variant = numberWritingVariant(config.numeracyVariant)

@@ -49,16 +49,16 @@ import { numberSequence } from './libre/number-sequence'
 import { withWorksheetPractice } from '@/math/libre-worksheet-practice'
 import { productCategory } from '@/math/product-mosaic'
 import { buildDecompose, decomposeAnswer, decomposeError } from '@/math/decompose'
-import { algebraProblemOptions, rebuildAlgebraProblem, rollAlgebraProblem } from '@/math/word-problems'
+import { algebraProblemOptions, rollAlgebraProblem } from '@/math/word-problems'
 import { groupedProblemItems, groupedProblemOptions, isGroupedProblem } from '@/math/grouped-problems'
-import { rebuildShortProblem } from '@/math/short-problems'
+import { problemNumberSource } from '@/math/problem-number-source'
 import { opTableAnswer, opTableCell, opTableError } from '@/math/op-table'
 import { mulAudioParts, numberAudioParts } from '@/tcm-cfr/audio-nombres'
 import { clampFracShapeCfr } from '@/math/fraction-shapes'
 import { schoolFigureChoices } from '@/math/figures-school'
 import { numericExerciseFields } from '@/math/libre-numeric-exercises'
 import { constructionEditor, type MathEditorModel } from '@/math/libre-constructions'
-import { textExerciseEditor } from '@/math/libre-text-exercises'
+import { problemNumberEditor, textExerciseEditor } from '@/math/libre-text-exercises'
 import { spatialExerciseEditor } from '@/math/libre-spatial-exercises'
 import { isSchoolAlgebraExercise, isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
 import { geometryImageChoices } from '@/math/geometry-practice'
@@ -625,6 +625,7 @@ export function TpmLibreEditor({
   items,
   givens,
   exerciseType,
+  problemDecimalPlaces,
   liveArithmetic = false,
   fixedTest = false,
   assessmentPoints,
@@ -639,6 +640,7 @@ export function TpmLibreEditor({
   items: MathItem[]
   givens?: AlgebraGiven[]
   exerciseType: string
+  problemDecimalPlaces?: number
   liveArithmetic?: boolean
   fixedTest?: boolean
   assessmentPoints?: number
@@ -673,7 +675,7 @@ export function TpmLibreEditor({
     }
     const seed = randomSeed()
     if (isGroupedProblem(exerciseType)) {
-      const [next] = groupedProblemItems(exerciseType, 1, createRng(seed), 'facile')
+      const [next] = groupedProblemItems(exerciseType, 1, createRng(seed), 'facile', undefined, problemDecimalPlaces)
       if (next) patch(index, { ...next, points: items[index]?.points })
       return
     }
@@ -907,7 +909,7 @@ export function TpmLibreEditor({
                   </Field>
                 ))}
                 <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={`Corrigé ${index + 1}`} /></Field>
-              </> : renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest, givens)}
+              </> : renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest, givens, problemDecimalPlaces)}
               {questionPoints(item, index)}
             </div>
           </li>
@@ -970,7 +972,7 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
 }) {
   return <div className="libre-inline-triple">
     {positions.map(position => {
-      const { label, value, min, max, integer, options } = model.controls[position]!
+      const { label, value, min, max, integer, options, step } = model.controls[position]!
       return <Field key={position} label={label}>
         {options ? <LineSelect value={String(value)} ariaLabel={label}
           options={options.map((label, index) => ({ label, value: String(index) }))}
@@ -979,7 +981,7 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
             if (typeof next !== 'string') onChange(next)
           }} /> : (
           <NumInput compact value={fmt(value)} ariaLabel={label} applyWhileTyping
-            min={min} max={max} step={integer === false ? 0.01 : 1}
+            min={min} max={max} step={step ?? (integer === false ? 0.01 : 1)}
             transient={transientInput(transient, item, 'tracé-' + position)}
             validate={number => {
               const next = model.change(position, number)
@@ -1008,6 +1010,7 @@ function renderFields(
   transient?: TransientArithmeticInputs,
   fixedTest = false,
   givens?: AlgebraGiven[],
+  problemDecimalPlaces?: number,
 ) {
   const notation = liveArithmetic ? numberQuestion(item, exerciseType) : undefined
   const numeric = liveArithmetic ? numericExerciseFields(item, exerciseType) : undefined
@@ -1038,7 +1041,9 @@ function renderFields(
     )
   }
   const series = liveArithmetic ? numberSequence(item, exerciseType, index) : undefined
-  const construction = liveArithmetic && !(exerciseType === 'nombres-suite' && series) ? mathValueEditor(item, exerciseType) : undefined
+  const problemNumbers = item.layout === 'text' ? problemNumberSource(item) : undefined
+  const construction = liveArithmetic && !problemNumbers && !(exerciseType === 'nombres-suite' && series)
+    ? mathValueEditor(item, exerciseType) : undefined
   const practice = liveArithmetic ? item.worksheetPractice : undefined
   if (practice) {
     const editRow = (indexRow: number, changes: { question?: string; answer?: string }) => patch(index,
@@ -2402,6 +2407,7 @@ function renderFields(
         return (
           <NumInput compact applyWhileTyping value={fmt(side === 'a' ? a : b)}
             ariaLabel={side === 'a' ? 'Premier nombre' : 'Second nombre'}
+            step={10 ** -(item.freeOperandPlaces?.[side === 'a' ? 0 : 1] ?? 0)}
             transient={transientInput(transient, item, side)}
             validate={(value) => {
               const candidate = update(value)
@@ -2693,6 +2699,7 @@ function renderFields(
   }
 
   if (item.layout === 'text') {
+    const numberEditor = problemNumbers && problemNumberEditor(item, problemNumbers, problemDecimalPlaces)
     const defs = item.problemVarDefs ?? []
     const part = item.problemPart ?? 0
     const editDefs = defs.filter((d) => d.editOn === 'both' || d.editOn === part)
@@ -2704,17 +2711,7 @@ function renderFields(
       const n = parseFrNumber(raw)
       if (n == null) return
       const nextVars = { ...vars, [key]: n }
-      if (item.shortProblem) {
-        const rebuilt = rebuildShortProblem(item.shortProblem, nextVars)
-        if (rebuilt) patch(index, { ...item, ...rebuilt })
-        return
-      }
       if (!item.problemTemplateId) return
-      if (item.problemTemplateId.startsWith('wp-')) {
-        const one = rebuildAlgebraProblem(item.problemTemplateId, nextVars)
-        if (one) patch(index, one)
-        return
-      }
       const rebuilt = rebuildProblemItems(item.problemTemplateId, nextVars)
       if (rebuilt) onChangeItems(rebuilt.map((part, i) => ({
         ...part, libreId: items[i]?.libreId, libreLocked: items[i]?.libreLocked,
@@ -2735,13 +2732,13 @@ function renderFields(
                 libreProblemRoll = (libreProblemRoll + 1) >>> 0
                 const rng = createRng((id.length * 997 + libreProblemRoll * 2654435761) >>> 0)
                 if (isGroupedProblem(exerciseType)) {
-                  const [one] = groupedProblemItems(exerciseType, 1, rng, 'facile', id)
+                  const [one] = groupedProblemItems(exerciseType, 1, rng, 'facile', id, problemDecimalPlaces)
                   if (one) patch(index, { ...one, points: item.points })
                   return
                 }
-                if (id.startsWith('wp-')) {
-                  const one = rollAlgebraProblem(id, rng)
-                  if (one) patch(index, one)
+                const one = rollAlgebraProblem(id, rng)
+                if (one) {
+                  patch(index, { ...one, points: item.points })
                   return
                 }
                 const rolled = rollProblemItems(id, rng)
@@ -2752,7 +2749,9 @@ function renderFields(
             />
           </Field>
         ) : null}
-        {editDefs.length > 0 ? (
+        {numberEditor
+          ? <MathValueFields model={numberEditor} item={item} transient={transient} onChange={next => patch(index, next)} />
+          : editDefs.length > 0 ? (
           <div className="libre-inline-triple is-op">
             {editDefs.map((d) => (
               <Field key={d.key} label={d.label}>
@@ -2772,9 +2771,9 @@ function renderFields(
             rows={3}
             value={item.prompt ?? ''}
             aria-label={`Problème ${index + 1}`}
-            readOnly={editDefs.length > 0}
+            readOnly={Boolean(numberEditor || editDefs.length)}
             onChange={(e) => {
-              if (editDefs.length > 0) return
+              if (numberEditor || editDefs.length) return
               patch(index, { ...item, prompt: e.target.value })
             }}
           />
@@ -2786,7 +2785,7 @@ function renderFields(
           <CorrigeBox value={item.responseAnswer ?? ''} ariaLabel={`Phrase ${index + 1}`} wide />
         </Field>}
         <Field label="Réponse">
-          {liveArithmetic && !editDefs.length && !item.problemTemplateId && !item.shortProblem ? (
+          {liveArithmetic && !numberEditor && !editDefs.length && !item.problemTemplateId && !item.shortProblem ? (
             <LineInput value={item.answer} wide ariaLabel={`Réponse ${index + 1}`}
               onChange={(answer) => patch(index, { ...item, answer })} />
           ) : <CorrigeBox value={item.answer ?? ''} ariaLabel={'Réponse ' + (index + 1)} />}

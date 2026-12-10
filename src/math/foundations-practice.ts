@@ -126,6 +126,12 @@ function menuProblem(rng: Rng, difficulty: Difficulty): MathItem {
   }))
   const total = order.reduce((sum, dish) => sum + dish.cents * dish.quantity, 0)
   const payment = difficulty === 'avance' ? (total < 2000 ? 2000 : 5000) : undefined
+  return menuProblemFromOrder(prices, order, payment)
+}
+
+export function menuProblemFromOrder(prices: NonNullable<MathItem['menuPrices']>,
+  order: Array<NonNullable<MathItem['menuPrices']>[number] & { quantity: number }>, payment?: number): MathItem {
+  const total = order.reduce((sum, dish) => sum + dish.cents * dish.quantity, 0)
   const amount = payment === undefined ? total : payment - total
   const calculation = order.map(({ cents, quantity }) =>
     quantity === 1 ? formatMenuPrice(cents) : `${quantity} × ${formatMenuPrice(cents)}`,
@@ -137,10 +143,10 @@ function menuProblem(rng: Rng, difficulty: Difficulty): MathItem {
     menuPrices: prices,
     prompt: payment === undefined
       ? `Commande de Camille : ${orderText}. Quel est le total à payer ?`
-      : `Commande de Camille : ${orderText}. Camille paie avec un billet de ${payment / 100} CHF. Combien faut-il lui rendre ?`,
-    calcAnswer: `${calculationWithPayment} = ${formatMenuPrice(amount)}`,
-    responseAnswer: `${formatMenuPrice(amount)} CHF`,
-    answer: `${formatMenuPrice(amount)} CHF`,
+      : `Commande de Camille : ${orderText}. Camille paie avec un billet de ${formatMenuPrice(payment)} CHF. ${amount < 0 ? 'Combien lui manque-t-il ?' : 'Combien faut-il lui rendre ?'}`,
+    calcAnswer: `${amount < 0 ? `(${calculation}) − ${formatMenuPrice(payment!)}` : calculationWithPayment} = ${formatMenuPrice(Math.abs(amount))}`,
+    responseAnswer: `${formatMenuPrice(Math.abs(amount))} CHF`,
+    answer: `${formatMenuPrice(Math.abs(amount))} CHF`,
   }
 }
 

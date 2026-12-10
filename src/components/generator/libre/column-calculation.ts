@@ -1,5 +1,6 @@
-import { COLUMN_MULTIPLICATION_GRID_DIGITS, columnItem, divisionColumnItem, isColumnMultiplication,
-  padColumnMultiplication, twoDigitMulItem } from '@/math/column-arith'
+import { COLUMN_MULTIPLICATION_GRID_DIGITS, columnItem, divisionColumnItem, freeDivisionColumnItem, isColumnMultiplication,
+  MAX_DECIMAL_COLUMN_DIGITS, normalizeColumnLayouts, normalizeDivisionLayouts, padColumnMultiplication, twoDigitMulItem } from '@/math/column-arith'
+import { roundToPlaces } from '@/math/difficulty'
 import type { MathItem } from '@/math/types'
 import { ADDITION_CARRY_TYPE, SUBTRACTION_EXCHANGE_TYPE, subtractionExchangeItem } from '@/math/guided-practice'
 import { recalcTpmLibreItem } from '@/tpm/libre-recalc'
@@ -32,6 +33,34 @@ export function updateColumnCalculation(item: MathItem, exerciseType: string, a:
   }
   const twoDigits = exerciseType.startsWith('multiplication-2chiffres')
   const test = isTestColumnType(exerciseType)
+  const empty = item.layout === 'column-empty' || Boolean(item.blankOperands)
+  const columnMultiplication = isColumnMultiplication(exerciseType)
+  const precision = item.freeOperandPlaces
+  if (!test && precision) {
+    const [pa, pb] = precision
+    if (!fitsDecimals(a, pa) || !fitsDecimals(b, pb)) {
+      return { error: `Saisissez au plus ${pa} décimale(s) pour le premier nombre et ${pb} pour le second.` }
+    }
+    if (columnMultiplication && (b >= (twoDigits ? 100 : 10) || twoDigits && b < 10)) {
+      return { error: twoDigits ? 'Saisissez un second facteur dont la partie entière a deux chiffres.'
+        : 'Saisissez un second facteur inférieur à 10.' }
+    }
+    const result = op === '+' ? a + b : op === '−' ? a - b : op === '×' ? a * b : a / b
+    const places = op === '×' ? pa + pb : Math.max(pa, pb)
+    const quotientPlaces = op === '÷'
+      ? Array.from({ length: 7 }, (_, i) => i).find(i => fitsDecimals(result, i)) : 0
+    if (quotientPlaces === undefined) return { error: 'Choisissez une division dont le quotient est exact avec au plus six décimales.' }
+    const resultPlaces = op === '÷' ? quotientPlaces : places
+    const width = pa || pb ? MAX_DECIMAL_COLUMN_DIGITS : COLUMN_MULTIPLICATION_GRID_DIGITS
+    if (![[a, pa], [b, pb], [result, resultPlaces]].every(([value, decimals]) => value! * 10 ** decimals! < 10 ** width)) {
+      return { error: `Le calcul dépasse la grille de ${width} chiffres.` }
+    }
+    const next = op === '÷' ? freeDivisionColumnItem(a, b, empty, precision, quotientPlaces)
+      : columnItem(op, a, b, roundToPlaces(result, places), empty, precision, twoDigits)
+    const [, built] = op === '÷' ? normalizeDivisionLayouts([item, next])
+      : normalizeColumnLayouts([item, columnMultiplication ? padColumnMultiplication(next) : next])
+    return { item: { ...item, ...built, libreError: undefined } }
+  }
   const decimalMultiplication = exerciseType === 'tpm-mul-mixte' && !Number.isInteger(item.b)
   const maxDigitsB = op === '×' && !twoDigits && !['tpm-mul-mixte', 'tcm-cfr-ex09', 'tcm-cfr-ex10'].includes(exerciseType) ? 9 : 99
   if ((op === '×' || op === '÷') && ((!Number.isInteger(b) && !decimalMultiplication) || b > maxDigitsB || (twoDigits && b < 10))) {
@@ -60,14 +89,8 @@ export function updateColumnCalculation(item: MathItem, exerciseType: string, a:
     const next = recalcTpmLibreItem({ ...item, a, b }, exerciseType)
     return next.libreError ? { error: next.libreError } : { item: next }
   }
-  const empty = item.layout === 'column-empty' || Boolean(item.blankOperands)
-  const columnMultiplication = isColumnMultiplication(exerciseType)
-  const precision: [number, number] | undefined = columnMultiplication ? [places, 0] : undefined
-  if (precision && item.freeOperandPlaces && fitsDecimals(a, item.freeOperandPlaces[0])) {
-    precision[0] = item.freeOperandPlaces[0]
-  }
   const built = op === '÷' ? divisionColumnItem(a, b, empty, decimal ? undefined : 0)
-    : precision ? columnItem('×', a, b, result, empty, precision, twoDigits)
+    : columnMultiplication ? columnItem('×', a, b, result, empty, [places, 0], twoDigits)
       : twoDigits ? twoDigitMulItem(a, b, empty)
       : columnItem(op, a, b, result, empty)
   if (Math.max(built.digitsA?.length ?? 0, built.digitsResult?.length ?? 0) > COLUMN_MULTIPLICATION_GRID_DIGITS) {

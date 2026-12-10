@@ -388,9 +388,11 @@ const BASE_SPECS: Spec[] = [
       const hens = v.b! * 2
       const horses = v.c! * 4
       const r = cows + hens + horses
+      const cowText = v.a === 0 ? 'aucune vache' : `${fmt(v.a!)} vache${v.a === 1 ? '' : 's'}`
+      const henText = v.b === 0 ? 'aucune poule' : `${fmt(v.b!)} poule${v.b === 1 ? '' : 's'}`
       const horseText = v.c === 0 ? 'aucun cheval' : v.c === 1 ? '1 cheval' : `${fmt(v.c!)} chevaux`
       return {
-        prompt: `Dans un pré, il y a ${fmt(v.a!)} vache${v.a === 1 ? '' : 's'}, ${fmt(v.b!)} poule${v.b === 1 ? '' : 's'} et ${horseText}. Une vache ou un cheval a 4 pattes, une poule en a 2. Combien de pattes y a-t-il en tout ?`,
+        prompt: `Dans un pré, il y a ${cowText}, ${henText} et ${horseText}. Une vache ou un cheval a 4 pattes, une poule en a 2. Combien de pattes y a-t-il en tout ?`,
         calc: `${fmt(v.a!)} × 4 + ${fmt(v.b!)} × 2 + ${fmt(v.c!)} × 4`,
         response: `Il y a ${fmt(r)} pattes.`,
         result: r,
@@ -800,8 +802,10 @@ export function algebraProblemOptions(exerciseType: string): { id: string; label
 
 export function rebuildAlgebraProblem(templateId: string, vars: Vars): MathItem | undefined {
   const spec = wordProblemSpecs.find((s) => s.id === templateId)
-  if (!spec) return undefined
-  return itemFrom(spec, vars)
+  if (!spec || spec.defs.some(({ key }) => !Number.isFinite(vars[key]) || vars[key]! < 0)) return undefined
+  const built = spec.build(vars)
+  if (!Number.isFinite(built.result) || /(?:NaN|Infinity)/.test(built.calc)) return undefined
+  return itemFrom(spec, vars, built)
 }
 
 export function rollAlgebraProblem(templateId: string, rng: Rng): MathItem | undefined {

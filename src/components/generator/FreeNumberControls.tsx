@@ -35,8 +35,8 @@ export function MathValuesSettings({ block, onApply }: {
     min: 1, max: collection ? COUNTING_COLLECTION_MAX : DIVISION_PICTURE_MAX_TOTAL, step: 1, inputMode: 'numeric' as const,
   }
     : { min: 0, step: 'any', inputMode: 'decimal' as const }
-  const separatePrecision = kind === 'operands'
-  const secondIntegers = !allowsDecimals || kind === 'column-multiplication'
+  const problem = kind === 'problem'
+  const separatePrecision = kind === 'operands' || kind === 'column-multiplication'
   const [edits, setEdits] = useState<WorksheetValueFields>({})
   const [feedback, setFeedback] = useState<ReturnType<ApplyMathValues>>()
   const fields = {
@@ -47,6 +47,7 @@ export function MathValuesSettings({ block, onApply }: {
     ...edits,
   }
   const error = worksheetValueError({ ...block, ...fields })
+  const secondIntegers = !fields.numberDecimals || freeDecimalPlaces(fields.numberSecondDecimalPlaces) === 0
   const change = (patch: WorksheetValueFields) => {
     setEdits(current => ({ ...current, ...patch }))
     setFeedback(undefined)
@@ -54,7 +55,7 @@ export function MathValuesSettings({ block, onApply }: {
   function apply(all: boolean) {
     if (error) return
     const { numberMin, numberMax, numberSecondMin, numberSecondMax, numberResultMax, numberDecimals, numberDecimalPlaces, numberSecondDecimalPlaces } = fields
-    const result = onApply({ numberMin, numberMax,
+    const result = onApply({ ...(!problem && { numberMin, numberMax }),
       ...(operation && { numberSecondMin, numberSecondMax }),
       ...(worksheetHasResultMax(kind) && { numberResultMax }),
       ...(allowsDecimals && { numberDecimals, numberDecimalPlaces }),
@@ -63,7 +64,9 @@ export function MathValuesSettings({ block, onApply }: {
     setFeedback(result)
     if (result.applied) setEdits({})
   }
-  const summary = `${display(range.min)} à ${display(range.max)}`
+  const summary = problem
+    ? !range.decimals || !range.places ? 'Sans décimales' : `${range.places} décimale${range.places === 1 ? '' : 's'} max.`
+    : `${display(range.min)} à ${display(range.max)}`
   return <details className="phrase-settings activity-math-values">
     <summary><span>Valeurs</span><small>{operation
       ? `(${summary}) ${operation} (${display(range.secondMin ?? range.min)} à ${display(range.secondMax ?? range.max)})` : summary}</small></summary>
@@ -72,7 +75,7 @@ export function MathValuesSettings({ block, onApply }: {
       apply(false)
     }}>
       <div className="number-libre-fields">
-        <div className="worksheet-value-bounds">
+        {!problem && <div className="worksheet-value-bounds">
           <label className="select-shell">
             <span>{operation ? `${operands[0]} min` : 'Min'}</span>
             <NumberEntry className="pill-input" {...inputBounds} value={fields.numberMin}
@@ -83,7 +86,7 @@ export function MathValuesSettings({ block, onApply }: {
             <NumberEntry className="pill-input" {...inputBounds} value={fields.numberMax}
               onChange={event => change({ numberMax: event.currentTarget.valueAsNumber })} />
           </label>
-        </div>
+        </div>}
         {operation && <div className="worksheet-value-bounds">
           <label className="select-shell">
             <span>{operands[1]} min</span>

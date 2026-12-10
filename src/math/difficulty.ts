@@ -109,8 +109,8 @@ export function distinctRangeValues(rng: Rng, count: number, min: number, max: n
 export function pickWithPlaces(rng: Rng, min: number, max: number, places: number): number {
   const p = Math.max(0, places)
   const factor = 10 ** p
-  let lo = Math.ceil(min * factor - 1e-9)
-  let hi = Math.floor(max * factor + 1e-9)
+  const lo = Math.ceil(min * factor - 1e-9)
+  const hi = Math.floor(max * factor + 1e-9)
   if (hi < lo) return roundToPlaces(min, p)
   if (p === 0) return int(rng, lo, hi)
   // Dernier chiffre non nul → exactement `p` décimales (évite 14,0 ou 1,50).
@@ -118,11 +118,7 @@ export function pickWithPlaces(rng: Rng, min: number, max: number, places: numbe
     const scaled = int(rng, lo, hi)
     if (scaled % 10 !== 0) return scaled / factor
   }
-  // Repli déterministe : force un dixième non nul.
-  const base = int(rng, lo, hi)
-  const forced = base - (base % 10) + int(rng, 1, 9)
-  const clamped = Math.min(hi, Math.max(lo, forced))
-  return (clamped % 10 === 0 ? clamped + 1 : clamped) / factor
+  return (lo % 10 === 0 && lo < hi ? lo + 1 : lo) / factor
 }
 
 export function pickInRange(rng: Rng, range: NumberRange): number {
@@ -289,7 +285,7 @@ export function columnAddPair(
 ): { a: number; b: number; result: number } {
   if (range) {
     if (range.decimals) {
-      const [pa, pb] = pickAddSubPlaces(rng)
+      const [pa, pb] = range.places === undefined ? pickAddSubPlaces(rng) : [range.places, range.secondPlaces ?? range.places]
       const a = pickWithPlaces(rng, range.min, range.max, pa)
       const b = pickWithPlaces(rng, range.min, range.max, pb)
       const places = Math.max(pa, pb)
@@ -315,6 +311,17 @@ export function columnSubPair(
 ): { a: number; b: number; result: number } {
   if (range) {
     if (range.decimals) {
+      if (range.places !== undefined) {
+        const pa = range.places
+        const pb = range.secondPlaces ?? pa
+        const precision = Math.max(pa, pb)
+        const scale = 10 ** precision
+        const pair = boundedDifference(rng,
+          [Math.ceil(range.min * scale - 1e-9), Math.floor(range.max * scale + 1e-9), 10 ** (precision - pa)],
+          [Math.ceil(range.min * scale - 1e-9), Math.floor(range.max * scale + 1e-9), 10 ** (precision - pb)],
+          Math.floor((range.resultMax ?? range.max) * scale))
+        if (pair) return { a: pair[0] / scale, b: pair[1] / scale, result: (pair[0] - pair[1]) / scale }
+      }
       const [pa, pb] = pickAddSubPlaces(rng)
       let a = pickWithPlaces(rng, range.min, range.max, pa)
       let b = pickWithPlaces(rng, range.min, range.max, pb)

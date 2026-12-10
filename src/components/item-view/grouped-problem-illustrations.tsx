@@ -24,11 +24,12 @@ const repeatLimit = 6
 export function GroupedProblemIllustrations({ item }: { item: MathItem }) {
   const choices = problemIllustrations(item)
   if (!choices.length) return null
-  return <div className="grouped-problem-illustrations" role="group" aria-label="Illustrations du problème">
-    {choices.map(({ image, label, count, clock }) => {
+  const scenes = choices.every(choice => choice.scene)
+  return <div className={`grouped-problem-illustrations${scenes ? ' has-scenes' : ''}`} role="group" aria-label="Illustrations du problème">
+    {choices.map(({ image, label, count, clock }, index) => {
       const repeat = count !== undefined && Number.isInteger(count) && count > 0 && count <= repeatLimit
       const absent = count === 0
-      return <figure key={`${image}:${label}:${count ?? ''}`} className={absent ? 'is-absent' : undefined}>
+      return <figure key={`${index}:${image}`} className={absent ? 'is-absent' : undefined}>
         <div className={`grouped-problem-pictures${repeat ? ' has-multiple' : ''}`} aria-hidden="true"
           style={clock ? { '--hour-hand': `${clock.hour * 30 + clock.minute * .5}deg`,
             '--minute-hand': `${clock.minute * 6}deg` } as CSSProperties : undefined}>

@@ -142,6 +142,7 @@ export function buildTopicWorksheetPages(
     for (const [id, type] of types) if (!ordered.has(id)) ordered.set(id, type)
   }
   const expandVariants = domain === 'algèbre' || domain === 'géométrie'
+  const problemPrecision = worksheetValueKind(block) === 'problem'
   const sourceOperation = block.numberSecondMin !== undefined || block.numberSecondMax !== undefined
     ? worksheetOperandOperation(block.exerciseType) : undefined
   return [...ordered.values()].flatMap(type => {
@@ -151,7 +152,7 @@ export function buildTopicWorksheetPages(
       const page = { ...config, ...variant }
       const kind = worksheetValueKind(page)
       const operation = worksheetOperandOperation(page.exerciseType)
-      if (!block.numberLibre || !kind || (sourceOperation && operation !== sourceOperation)) return page
+      if (!block.numberLibre || !kind || (kind === 'problem') !== problemPrecision || (sourceOperation && operation !== sourceOperation)) return page
       const withValues = { ...page, numberLibre: true, numberMin: block.numberMin, numberMax: block.numberMax,
         numberSecondMin: operation ? block.numberSecondMin : undefined,
         numberSecondMax: operation ? block.numberSecondMax : undefined,

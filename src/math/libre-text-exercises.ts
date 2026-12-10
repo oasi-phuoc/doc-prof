@@ -5,6 +5,7 @@ import type { MathItem } from './types'
 import { hasEditableWorkshop, workshopValueEditor } from './libre-workshop-values'
 import { control, numericQuestionModel } from './libre-question-values'
 import { parseFrNumber } from '@/tpm/libre-parse'
+import { changeProblemNumber, problemNumberSource } from './problem-number-source'
 import { isProblemStudyType } from './problem-study'
 import { isGroupedProblem } from './grouped-problems'
 
@@ -29,9 +30,27 @@ function updatedGuided(cfrGuided: CfrGuidedPractice): Partial<MathItem> {
   return { cfrGuided, prompt: cfrPrompt(cfrGuided), answer: cfrSolution(cfrGuided).join('\n') }
 }
 
+export function problemNumberEditor(item: MathItem, numbers: NonNullable<ReturnType<typeof problemNumberSource>>, decimalPlaces?: number) {
+  const source = decimalPlaces === undefined ? numbers
+    : { ...numbers, controls: numbers.controls.map(field => ({ ...field, places: Math.min(field.places, decimalPlaces) })) }
+  return numericQuestionModel(item)(
+    source.controls.map(({ key, label, places }) => ({
+      ...control(label, numbers.values[key]!, 0, Number.MAX_SAFE_INTEGER / 10 ** places, places === 0), step: 10 ** -places,
+    })),
+    (values, position) => {
+      const field = source.controls[position]!
+      return changeProblemNumber(item, source, field.key, values[position]!) ??
+        (field.places ? `Vérifiez les données du problème. Maximum ${field.places} décimale${field.places === 1 ? '' : 's'}.`
+          : 'Saisissez un entier compatible avec le problème.')
+    },
+  )
+}
+
 export function textExerciseEditor(item: MathItem, type: string): MathEditorModel | undefined {
   const workshop = workshopValueEditor(item, type)
   if (workshop) return workshop
+  const numbers = problemNumberSource(item)
+  if (numbers) return problemNumberEditor(item, numbers)
   const model = numericQuestionModel(item)
   if (item.baseTen) {
     const { hundreds, tens, ones } = item.baseTen
@@ -109,30 +128,6 @@ export function textExerciseEditor(item: MathItem, type: string): MathEditorMode
           ? b ? `Non. ${expression}. C’est une relation affine. Pour x = 0, y vaut ${b} CHF.`
             : `Oui. ${expression}. On multiplie toujours x par ${a}. La droite passe par (0 ; 0).`
           : expression,
-      }
-    })
-  }
-  if (item.menuPrices) {
-    const menu = item.menuPrices
-    const order = /: (.+) × (\d+) et (.+) × (\d+)\./.exec(item.prompt ?? '')
-    if (!order) return
-    const left = menu.findIndex(({ label }) => order[1] === label)
-    const right = menu.findIndex(({ label }) => order[3] === label)
-    if (left < 0 || right < 0) return
-    return model([...menu.map(({ label, cents }) => control(`${label} en CHF`, cents / 100, 0.05, 999, false)),
-      control(`Quantité de ${order[1]}`, Number(order[2]), 1, 20), control(`Quantité de ${order[3]}`, Number(order[4]), 1, 20)], (values) => {
-      const prices = menu.map((entry, i) => ({ ...entry, cents: Math.round(values[i]! * 100) }))
-      const a = values[prices.length]!
-      const b = values[prices.length + 1]!
-      const price1 = prices[left]!.cents / 100
-      const price2 = prices[right]!.cents / 100
-      const total = fmt(a * price1 + b * price2)
-      const from = (item.prompt ?? '').split(':')[0]
-      const answer = total + ' CHF'
-      return {
-        menuPrices: prices,
-        prompt: `${from} : ${order[1]} × ${a} et ${order[3]} × ${b}. Quel est le total à payer ?`,
-        calcAnswer: `${a} × ${fmt(price1)} + ${b} × ${fmt(price2)} = ${total}`, responseAnswer: answer, answer,
       }
     })
   }

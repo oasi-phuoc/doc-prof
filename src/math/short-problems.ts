@@ -1,5 +1,5 @@
 import { formatSwissFrancs } from './money-change'
-import { calcBound } from './difficulty'
+import { calcBound, roundToPlaces } from './difficulty'
 import { int, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
 
@@ -112,25 +112,28 @@ function prices({ variant }: ShortProblemContext, { first, second }: Values): Pr
 function distances({ difficulty, variant }: ShortProblemContext, { first, second, third, fourth }: Values): ProblemDetails | undefined {
   const compare = difficulty === 'avance'
   const mixed = difficulty === 'moyen'
-  if (!(compare ? [first, second, third, fourth] : [second]).every(value => Number.isInteger(value) && value! > 0 && value! <= 9999) ||
-      !(first! > 0 && (mixed ? first! <= 9 && Number.isInteger(first! * 1000) : Number.isInteger(first) && first! <= 9999))) return undefined
+  const validDistance = (value: number | undefined, max: number) =>
+    value != null && value > 0 && value <= max && Math.abs(value - roundToPlaces(value, 3)) < 1e-9
+  if (!(compare ? [second, third, fourth] : [second]).every(value => validDistance(value, 9999)) ||
+      !validDistance(first, mixed ? 9 : 9999)) return undefined
 
-  const firstMetres = mixed ? first! * 1000 : first!
+  const firstMetres = mixed ? Math.round(first! * 1000) : first!
   const firstLabel = `${String(first).replace('.', ',')} ${mixed ? 'km' : 'm'}`
-  const total = firstMetres + second!
-  const sum = `${firstMetres} m + ${second} m = ${total} m.`
+  const total = roundToPlaces(firstMetres + second!, 3)
+  const metres = (distance: number) => `${String(distance).replace('.', ',')} m`
+  const sum = `${metres(firstMetres)} + ${metres(second!)} = ${metres(total)}.`
   const route = routes[variant]!
   if (compare) {
-    const otherTotal = third! + fourth!
+    const otherTotal = roundToPlaces(third! + fourth!, 3)
     const shorter = total < otherTotal ? 'A' : 'B'
     const shortest = Math.min(total, otherTotal)
     return {
-      prompt: [`${route.start} → ${route.end}`, `Trajet A — ${firstLabel}, puis ${second} m.`, `Trajet B — ${third} m, puis ${fourth} m.`, 'Quel trajet est le plus court ?'],
-      calculation: `A — ${sum}\nB — ${third} m + ${fourth} m = ${otherTotal} m.`,
-      response: total === otherTotal ? `Les deux trajets mesurent ${total} m.` : `Le trajet ${shorter} est plus court avec ${shortest} m.`,
+      prompt: [`${route.start} → ${route.end}`, `Trajet A — ${firstLabel}, puis ${metres(second!)}.`, `Trajet B — ${metres(third!)}, puis ${metres(fourth!)}.`, 'Quel trajet est le plus court ?'],
+      calculation: `A — ${sum}\nB — ${metres(third!)} + ${metres(fourth!)} = ${metres(otherTotal)}.`,
+      response: total === otherTotal ? `Les deux trajets mesurent ${metres(total)}.` : `Le trajet ${shorter} est plus court avec ${metres(shortest)}.`,
       diagram: { connector: '→', rows: [
-        { label: 'Trajet A', facts: [{ label: '1ʳᵉ partie', value: firstLabel }, { label: '2ᵉ partie', value: `${second} m` }] },
-        { label: 'Trajet B', facts: [{ label: '1ʳᵉ partie', value: `${third} m` }, { label: '2ᵉ partie', value: `${fourth} m` }] },
+        { label: 'Trajet A', facts: [{ label: '1ʳᵉ partie', value: firstLabel }, { label: '2ᵉ partie', value: metres(second!) }] },
+        { label: 'Trajet B', facts: [{ label: '1ʳᵉ partie', value: metres(third!) }, { label: '2ᵉ partie', value: metres(fourth!) }] },
       ] },
       labels: { first: 'Début du trajet A en m', second: 'Fin du trajet A en m', third: 'Début du trajet B en m', fourth: 'Fin du trajet B en m' },
     }
@@ -138,10 +141,10 @@ function distances({ difficulty, variant }: ShortProblemContext, { first, second
   const firstLeg = `${route.start} → ${route.stop}`
   const lastLeg = `${route.stop} → ${route.end}`
   return {
-    prompt: [`${firstLeg} — ${firstLabel}.`, `${lastLeg} — ${second} m.`, 'Quelle est la distance totale en mètres ?'],
-    calculation: mixed ? `${firstLabel} = ${firstMetres} m.\n${sum}` : sum,
-    response: `Le trajet mesure ${total} m.`,
-    diagram: { connector: '→', rows: [{ facts: [{ label: firstLeg, value: firstLabel }, { label: lastLeg, value: `${second} m` }] }] },
+    prompt: [`${firstLeg} — ${firstLabel}.`, `${lastLeg} — ${metres(second!)}.`, 'Quelle est la distance totale en mètres ?'],
+    calculation: mixed ? `${firstLabel} = ${metres(firstMetres)}.\n${sum}` : sum,
+    response: `Le trajet mesure ${metres(total)}.`,
+    diagram: { connector: '→', rows: [{ facts: [{ label: firstLeg, value: firstLabel }, { label: lastLeg, value: metres(second!) }] }] },
     labels: { first: `Première distance en ${mixed ? 'km' : 'm'}`, second: 'Deuxième distance en m' },
   }
 }

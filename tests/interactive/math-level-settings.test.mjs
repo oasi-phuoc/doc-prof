@@ -940,3 +940,78 @@ test('more algebra activities use the editable operand bounds and result ceiling
     assert.equal(readNumbers(answer).at(-1), terms.reduce((sum, value) => sum + value, 0))
   }
 })
+
+test('problem numbers rebuild the statements, illustrations and corrections', () => {
+  const family = 'problemes-multiplications-divisions'
+  const [animals] = worksheet('algèbre', family, 'facile', 13, { count: 1, problemSelection: 'wp-pattes' })
+  const change = (item, position, value) => {
+    const next = textExerciseEditor(item, family).change(position, value)
+    assert.equal(typeof next, 'object')
+    return next
+  }
+  const updated = change(change(change(animals, 0, 3), 1, 2), 2, 0)
+  assert.match(updated.prompt, /3 vaches, 2 poules et aucun cheval/u)
+  assert.equal(updated.responseAnswer, 'Il y a 16 pattes.')
+  assert.deepEqual(problemIllustrations(updated).map(({ count }) => count), [3, 2, 0])
+  assert.equal(typeof textExerciseEditor(updated, family).change(0, 3.5), 'string')
+
+  const addition = 'problemes-additions-soustractions'
+  const sofiaId = groupedProblemOptions(addition).find(({ label }) => label === 'Deux séries de sauts').id
+  const [skipping] = worksheet('algèbre', addition, 'facile', 13, { count: 1, problemSelection: sofiaId })
+  assert.deepEqual(problemIllustrations(skipping).map(({ label }) => label), ['48 sauts', 'Pause sur le banc', '36 sauts'])
+  const edited = change(skipping, 0, 53)
+  assert.match(edited.prompt, /53 sauts/u)
+  assert.equal(edited.calcAnswer, '53 + 36 = 89')
+  assert.equal(edited.responseAnswer, 'Sofia fait 89 sauts.')
+  assert.equal(problemIllustrations(edited)[0].label, '53 sauts')
+  assert.equal(new Set(problemIllustrations(edited).map(({ image }) => image)).size, 3)
+
+  const suiteId = groupedProblemOptions(ALL_OPERATIONS_PROBLEMS).find(({ id }) => id.startsWith('wp2-')).id
+  const [suiteItem] = worksheet('algèbre', ALL_OPERATIONS_PROBLEMS, 'facile', 35, { count: 1, problemSelection: suiteId })
+  const suiteEditor = textExerciseEditor(suiteItem, ALL_OPERATIONS_PROBLEMS)
+  const value = suiteEditor.controls[0].value + 1
+  const revised = suiteEditor.change(0, value)
+  assert.equal(revised.problemTemplateId, suiteId)
+  assert.notEqual(revised.prompt, suiteItem.prompt)
+})
+
+test('decimal settings apply to problem prices and geometry measures', () => {
+  const prices = 'problemes-argent'
+  const selection = groupedProblemOptions(prices).find(({ label }) => label === 'Sandwich et jus').id
+  for (const places of [0, 1, 2]) {
+    const settings = { numberLibre: true, numberDecimals: places > 0, numberDecimalPlaces: places }
+    const items = worksheet('algèbre', prices, 'facile', 29, { ...settings, problemSelection: selection })
+    const scale = 10 ** places
+    assert.ok(items.every(item => Object.values(item.problemVars).every(value => Math.abs(value * scale - Math.round(value * scale)) < 1e-8)))
+    if (places) assert.ok(items.some(item => Object.values(item.problemVars).some(value => !Number.isInteger(value))))
+    const geometry = worksheet('géométrie', 'aires-carre', 'facile', 29, { ...settings, numberMin: 2, numberMax: 9 })
+    assert.ok(geometry.every(item => item.dims.side >= 2 && item.dims.side <= 9 &&
+      Math.abs(item.dims.side * scale - Math.round(item.dims.side * scale)) < 1e-8))
+  }
+})
+
+test('each operand in posed multiplication and division has its own decimal precision', () => {
+  const base = { numberLibre: true, numberDecimals: true, numberMin: 12.34, numberMax: 12.34,
+    numberSecondMin: 2.3, numberSecondMax: 2.3, numberDecimalPlaces: 2, numberSecondDecimalPlaces: 1 }
+  for (const variant of ['poses', 'a-poser']) {
+    const [product] = worksheet('algèbre', 'multiplication-colonne', 'facile', 42, { ...base, numeracyVariant: variant })
+    assert.deepEqual([product.a, product.b, product.result], [12.34, 2.3, 28.382])
+    assert.deepEqual(product.freeOperandPlaces, [2, 1])
+    const revised = updateColumnCalculation(product, 'multiplication-colonne', 18.25, 2.5).item
+    assert.equal(revised.result, 45.625)
+    assert.ok(revised.digitsA.length >= product.digitsA.length)
+    assert.ok(updateColumnCalculation(product, 'multiplication-colonne', 18.253, 2.5).error)
+    assert.ok(updateColumnCalculation(product, 'multiplication-colonne', 18.25, 2.55).error)
+
+    const [division] = worksheet('algèbre', 'division-colonne', 'facile', 42, {
+      ...base, numeracyVariant: variant,
+      numberMin: 10.35, numberMax: 10.35,
+    })
+    assert.deepEqual([division.dividend, division.divisor, division.quotient, division.remainder], [10.35, 2.3, 4.5, 0])
+    const edited = updateColumnCalculation(division, 'division-colonne', 10.35, 1.5).item
+    assert.equal(edited.quotient, 6.9)
+    assert.equal(edited.remainder, 0)
+    assert.match(edited.prompt, /10,35 ÷ 1,5/u)
+    assert.ok(updateColumnCalculation(division, 'division-colonne', 10.35, 1.55).error)
+  }
+})

@@ -124,6 +124,7 @@ export function usePageConfig({
   function applyMathValues(fields: WorksheetValueFields, all: boolean) {
     const operation = fields.numberSecondMin !== undefined || fields.numberSecondMax !== undefined
       ? worksheetOperandOperation(activeBlock.exerciseType) : undefined
+    const problemPrecision = worksheetValueKind(activeBlock) === 'problem'
     let applied = 0
     let skipped = 0
     let firstError: string | undefined
@@ -132,7 +133,7 @@ export function usePageConfig({
       let changed = false
       const blocks = pageBlocks(page).map((block, blockIndex) => {
         const kind = worksheetValueKind(block)
-        if (!kind || (operation && worksheetOperandOperation(block.exerciseType) !== operation)) return block
+        if (!kind || (kind === 'problem') !== problemPrecision || (operation && worksheetOperandOperation(block.exerciseType) !== operation)) return block
         const next: ExerciseBlock = { ...block, ...fields, numberLibre: true }
         const problem = worksheetValueError(next)
         if (problem) {

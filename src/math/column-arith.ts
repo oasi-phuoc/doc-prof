@@ -14,6 +14,7 @@ export const ADDITION_COLUMN_VARIANTS = {
 export const ADDITION_GRID_MIN = 2
 export const ADDITION_GRID_MAX = 12
 export const COLUMN_MULTIPLICATION_GRID_DIGITS = 9
+export const MAX_DECIMAL_COLUMN_DIGITS = 12
 export const COLUMN_DIVISION_GRID_DIGITS = 5
 export const isColumnMultiplication = (type: string) => /^multiplication-(?:colonne|2chiffres)(?:-poser)?$/.test(type)
 export const hasTwoDigitMultiplier = (type: string) => /^multiplication-2chiffres(?:-poser)?$/.test(type)
@@ -599,6 +600,20 @@ export function divisionColumnItem(dividend: number, divisor: number, empty: boo
         ? `${scaledQuotient} reste ${remainder}`
         : fmt(quotient),
   }
+}
+
+export function freeDivisionColumnItem(dividend: number, divisor: number, empty: boolean,
+  places: [number, number], quotientPlaces: number): MathItem {
+  const [pa, pb] = places
+  const shiftedPlaces = Math.max(0, pa - pb)
+  const shiftedDividend = roundToPlaces(dividend * 10 ** pb, shiftedPlaces)
+  const shiftedDivisor = scaleInt(divisor, pb)
+  const work = divisionColumnItem(shiftedDividend, shiftedDivisor, empty, Math.max(shiftedPlaces, quotientPlaces))
+  const original = `${fmtOperand(dividend, pa)} ÷ ${fmtOperand(divisor, pb)}`
+  const result = roundToPlaces(dividend / divisor, quotientPlaces)
+  return { ...work, a: dividend, b: divisor, result, dividend, divisor, freeOperandPlaces: places,
+    prompt: pb > 0 ? `${original} → ${fmtOperand(shiftedDividend, shiftedPlaces)} ÷ ${shiftedDivisor}` : original,
+    answer: fmt(result) }
 }
 
 /** Aligne les divisions posées d’une fiche (même largeur / même nb de lignes de travail). */

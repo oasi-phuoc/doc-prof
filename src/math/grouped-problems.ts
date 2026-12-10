@@ -1,5 +1,6 @@
 import { listFalcProblems, falcProblemTypes, isOperationWordProblem } from './falc-problems'
 import { tryGenerateMathFoundations } from './foundations-practice'
+import { withProblemDecimals } from './problem-number-source'
 import { createRng, shuffle, type Rng } from './rng'
 import { rollShortProblem, SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
 import type { Difficulty, MathItem } from './types'
@@ -105,14 +106,15 @@ export function groupedProblemOptions(type: string) {
   return entriesByFamily[type].map(({ id, label }) => ({ id, label }))
 }
 
-function buildEntry(entry: Entry, rng: Rng, difficulty: Difficulty): MathItem {
-  return { ...entry.draw(rng, difficulty), problemTemplateId: entry.id }
+function buildEntry(entry: Entry, rng: Rng, difficulty: Difficulty, places?: number): MathItem {
+  const item = { ...entry.draw(rng, difficulty), problemTemplateId: entry.id }
+  return places === undefined ? item : withProblemDecimals(item, places, rng)
 }
 
-export function groupedProblemItems(type: Family, count: number, rng: Rng, difficulty: Difficulty, selection?: string): MathItem[] {
+export function groupedProblemItems(type: Family, count: number, rng: Rng, difficulty: Difficulty, selection?: string, places?: number): MathItem[] {
   const available = entriesByFamily[type]
   const chosen = selection ? available.find(entry => entry.id === selection) : undefined
-  if (chosen) return Array.from({ length: count }, () => buildEntry(chosen, rng, difficulty))
+  if (chosen) return Array.from({ length: count }, () => buildEntry(chosen, rng, difficulty, places))
 
   const eligible = available.filter(entry => !entry.levels || entry.levels.includes(difficulty))
   if (type === ALL_OPERATIONS_PROBLEMS) {
@@ -124,9 +126,9 @@ export function groupedProblemItems(type: Family, count: number, rng: Rng, diffi
     })
     return Array.from({ length: count }, (_, index) => {
       const pool = byOperation[index % order.length]!
-      return buildEntry(pool[Math.floor(index / order.length) % pool.length]!, rng, difficulty)
+      return buildEntry(pool[Math.floor(index / order.length) % pool.length]!, rng, difficulty, places)
     })
   }
   const pool = shuffle(rng, eligible.length ? eligible : available)
-  return Array.from({ length: count }, (_, index) => buildEntry(pool[index % pool.length]!, rng, difficulty))
+  return Array.from({ length: count }, (_, index) => buildEntry(pool[index % pool.length]!, rng, difficulty, places))
 }

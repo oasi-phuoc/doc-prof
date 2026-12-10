@@ -11,6 +11,7 @@ type PictureCue = {
   image: string
   label: string
   count?: number
+  scene?: boolean
   clock?: { hour: number; minute: number }
 }
 
@@ -81,6 +82,24 @@ const measures = new RegExp(`(?<![\\p{L}\\d])(${number})\\s*(kilomètres?|centim
 const ordinals = /\b(\d+)(?:er|re|e)\b(?:\s+(étage|place))?/giu
 const implicitQuantity = new RegExp(`(?<!\\p{L})en (?:a|avait|achète|ajoute|apporte|compte|donne|mange|perd|prend|ramasse|reçoit|vend) (${countToken})(?![\\p{L}\\d])`, 'giu')
 
+function actionCue(file: string, label: string): PictureCue {
+  return { image: picture(`actions/${file}`), label, scene: true }
+}
+
+function jumpCount(count: number) {
+  return `${fmt(count)} saut${count > 1 ? 's' : ''}`
+}
+
+const actionByTitle: Readonly<Record<string, readonly [file: string, label: string]>> = {
+  'À la récréation': ['enfants-sautent-a-la-corde', 'Les enfants jouent à la corde.'],
+  'À la course': ['course-a-pied', 'Mila et Noé franchissent la ligne d’arrivée.'],
+  'Saut en longueur': ['saut-en-longueur', 'Omar et Emma s’entraînent au saut en longueur.'],
+  'Une partie de bowling': ['lancer-au-bowling', 'Yara et Alix jouent au bowling.'],
+  'La course cycliste': ['course-cycliste', 'Les cyclistes avancent sur le parcours.'],
+  'Des fléchettes': ['lancer-de-flechettes', 'Célia lance une fléchette vers la cible.'],
+  'Les sauts du kangourou': ['kangourou-en-plein-saut', 'Le kangourou avance en sautant.'],
+}
+
 function lastMention(text: string) {
   const mentions = nounPatterns.flatMap(({ image, mention }) => {
     const match = mention.exec(text)
@@ -91,6 +110,44 @@ function lastMention(text: string) {
 
 export function problemIllustrations(item: MathItem): PictureCue[] {
   const prompt = item.prompt ?? ''
+  const sofia = /^Deux séries de sauts\nSofia fait (\d+(?:[ \u00a0\u202f]\d{3})*) sauts?\.\nAprès la pause, elle en fait encore (\d+(?:[ \u00a0\u202f]\d{3})*)\./u.exec(prompt)
+  if (sofia) {
+    const before = item.problemVars?.a ?? readCount(sofia[1]!)
+    const after = item.problemVars?.b ?? readCount(sofia[2]!)
+    return [
+      actionCue('sofia-premiers-sauts', jumpCount(before)),
+      actionCue('sofia-boit-sur-le-banc', 'Pause sur le banc'),
+      actionCue('sofia-reprend-la-corde', jumpCount(after)),
+    ]
+  }
+  const title = prompt.split('\n', 1)[0]!
+  const scene = actionByTitle[title]
+  if (scene) return [actionCue(...scene)]
+  if (title === 'Un record à la corde') {
+    const counts = Array.from(prompt.matchAll(/(\d+) sauts?/gu), match => Number(match[1]))
+    if (counts.length >= 2) return [
+      actionCue('sofia-premiers-sauts', `Maya · ${jumpCount(counts[0]!)}`),
+      actionCue('garcon-saute-a-la-corde', `Noé · ${jumpCount(counts[1]!)}`),
+    ]
+  }
+  const vars = item.problemVars
+  if (item.problemTemplateId === 'wp-trois-sauts' && vars) {
+    return [
+      actionCue('sofia-premiers-sauts', jumpCount(vars.a!)),
+      actionCue('sofia-reprend-la-corde', jumpCount(vars.b!)),
+      actionCue('sofia-premiers-sauts', jumpCount(vars.c!)),
+    ]
+  }
+  if (item.problemTemplateId === 'wp-sauts-de-plus' && vars) {
+    return [
+      actionCue('sofia-premiers-sauts', `Selma · ${jumpCount(vars.a!)}`),
+      actionCue('sofia-reprend-la-corde', `Selma · ${jumpCount(vars.b!)}`),
+      actionCue('alsina-saute-a-la-corde', `Alsina · ${jumpCount(vars.c!)}`),
+    ]
+  }
+  if (title === 'Un match') {
+    return [{ image: `${collection}tir-au-but/joueur-3.webp`, label: 'Une joueuse tire au but.', scene: true }]
+  }
   if (item.problemTemplateId === 'wp-pattes' && item.problemVars) {
     const { a = 0, b = 0, c = 0 } = item.problemVars
     return [

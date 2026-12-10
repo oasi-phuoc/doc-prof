@@ -1180,8 +1180,9 @@ export function recalcTpmLibreItem(item: MathItem, exerciseType: string): MathIt
   if (csc) return csc
   let next = cleanAnswerFloat(item)
 
-  if (next.problemTemplateId?.startsWith('wp-') && next.problemVars) {
-    return rebuildAlgebraProblem(next.problemTemplateId, next.problemVars) ?? next
+  if (next.problemTemplateId && /^wp2?-/.test(next.problemTemplateId) && next.problemVars) {
+    const rebuilt = rebuildAlgebraProblem(next.problemTemplateId, next.problemVars)
+    if (rebuilt) return { ...next, ...rebuilt }
   }
 
   if (next.decompose) {

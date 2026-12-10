@@ -22,6 +22,7 @@ export type MathEditorControl = {
   min?: number
   max?: number
   integer?: boolean
+  step?: number
 }
 export type MathEditorObjects = { label: string; title: string; groups: number[][] }
 export type MathEditorModel = {
