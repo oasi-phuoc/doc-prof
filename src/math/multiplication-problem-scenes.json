@@ -1,7 +1,44 @@
 {
+  "illustration-graines-pour-les-jardinieres-suspendues": [
+    "accrocher-deux-jardinieres-remplies-de-terre",
+    "semer-dans-une-jardiniere-suspendue"
+  ],
+  "illustration-la-chaleur-dans-les-nichoirs": [
+    "assembler-un-nichoir-en-bois",
+    "fixer-une-vis-dans-le-nichoir"
+  ],
+  "illustration-le-sac-de-monnaie-pour-les-stands": [
+    "donner-un-sachet-de-pieces"
+  ],
   "illustration-les-brochettes-du-repas-commun": [
     "disposer-les-piques-a-brochettes",
     "enfiler-des-tomates-cerises-sur-une-pique"
+  ],
+  "illustration-les-casques-de-l-atelier-velo": [
+    "distribuer-des-casques-de-velo"
+  ],
+  "illustration-les-exemplaires-en-plusieurs-langues": [
+    "distribuer-une-brochure-a-l-accueil"
+  ],
+  "illustration-les-rubans-des-fanions-cousus": [
+    "couper-du-ruban-pour-des-fanions"
+  ],
+  "illustration-passages-du-tram-pendant-le-festival": [
+    "monter-dans-un-tram-rouge"
+  ],
+  "illustration-photos-pour-les-cartes-de-membre": [
+    "remettre-des-tirages-de-portrait"
+  ],
+  "problemes-falc-groupes-et-partages-3": [
+    "presenter-deux-tailles-de-maillot-bleu",
+    "comparer-les-couleurs-des-maillots"
+  ],
+  "problemes-falc-multiplication-11": [
+    "ouvrir-des-sachets-en-papier",
+    "mettre-des-biscuits-dans-les-sachets"
+  ],
+  "problemes-falc-multiplication-12": [
+    "garer-un-velo-dans-un-support"
   ],
   "problemes-falc-multiplication-15": [
     "placer-une-buche-dans-le-poele"
@@ -11,16 +48,96 @@
     "tourner-une-page-de-l-album-bleu",
     "ranger-une-photo-dans-l-album-vert"
   ],
+  "problemes-falc-multiplication-2": [
+    "acheter-des-cartes-a-autocollants-papillon",
+    "decoller-un-autocollant-en-forme-de-papillon"
+  ],
   "problemes-falc-multiplication-24": [
     "poser-les-pains-sur-une-plaque",
     "glisser-une-plaque-de-pains-dans-le-chariot"
+  ],
+  "problemes-falc-multiplication-26": [
+    "aligner-des-rangees-de-chaises-bleues"
+  ],
+  "problemes-falc-multiplication-28": [
+    "aider-une-personne-a-monter-dans-un-canoe",
+    "pagayer-a-trois-dans-chaque-canoe"
+  ],
+  "problemes-falc-multiplication-7": [
+    "recevoir-un-sachet-de-bonbons-a-la-confiserie",
+    "acheter-un-deuxieme-sachet-de-bonbons"
+  ],
+  "problemes-tennis-table-5": [
+    "apporter-des-raquettes-dans-un-sac",
+    "sortir-des-raquettes-d-une-caisse"
+  ],
+  "wp-argent-semaine": [
+    "recevoir-des-pieces-dans-la-main"
+  ],
+  "wp-double": [
+    "montrer-les-biscuits-du-petit-plateau",
+    "garnir-un-grand-plateau-de-biscuits"
   ],
   "wp-fois-plus": [
     "lancer-un-avion-en-papier-pres-de-soi",
     "lancer-plus-loin-un-avion-en-papier-a-bande-bleue"
   ],
+  "wp-paquets": [
+    "ouvrir-une-boite-de-crayons-de-couleur"
+  ],
+  "wp-quadrillage": [
+    "montrer-une-ligne-dans-un-cahier-quadrille"
+  ],
+  "wp2-bacs": [
+    "ranger-un-livre-dans-un-bac-bleu"
+  ],
+  "wp2-caches-par": [
+    "soulever-une-etiquette-sur-des-cases"
+  ],
+  "wp2-carrelage": [
+    "aligner-des-dalles-grises"
+  ],
+  "wp2-cartes-images": [
+    "examiner-des-cartes-illustrees-de-papillons"
+  ],
+  "wp2-distribution": [
+    "distribuer-des-crayons-a-une-eleve"
+  ],
+  "wp2-equipes": [
+    "repartir-les-joueurs-en-equipes"
+  ],
+  "wp2-feuilles-blocs": [
+    "feuilleter-un-bloc-de-papier-blanc"
+  ],
+  "wp2-feuilles-gommettes": [
+    "decoller-une-gommette-orange"
+  ],
   "wp2-immeuble": [
     "entrer-dans-un-immeuble-a-balcons"
+  ],
+  "wp2-lignes": [
+    "planter-des-choux-en-deux-rangees"
+  ],
+  "wp2-livraison": [
+    "receptionner-des-paquets-de-feuilles"
+  ],
+  "wp2-medailles": [
+    "remettre-une-medaille-a-une-sportive"
+  ],
+  "wp2-piles": [
+    "former-deux-piles-de-pieces-de-monnaie"
+  ],
+  "wp2-quadrillage": [
+    "tracer-des-carres-au-crayon-violet"
+  ],
+  "wp2-rangées": [
+    "guider-une-voiture-vers-une-place-de-parking"
+  ],
+  "wp2-rectangle-sol": [
+    "poser-un-carreau-dans-un-rectangle-multicolore"
+  ],
+  "wp2-somme-par-eleve": [
+    "remettre-des-pieces-a-l-enseignante"
   ],
   "wp2-tours": [
     "empiler-des-cubes-colores"
