@@ -1,0 +1,472 @@
+{
+  "additional": {
+    "objets-a": [
+      "<lieu>, l’équipe a {a} <objets>.\nElle en reçoit {b} de plus.\nCombien en a-t-elle maintenant ?",
+      "L’équipe en a {r}."
+    ],
+    "objets-t": [
+      "<lieu>, une équipe apporte {a} <objets> le matin.\nUne autre en apporte {b} l’après-midi.\nCombien en ont-elles apporté en tout ?",
+      "Elles en ont apporté {r}."
+    ],
+    "objets-d": [
+      "<lieu>, l’équipe a {a} <objets>.\nElle en utilise {b}.\nCombien lui en reste-t-il ?",
+      "Il lui en reste {r}."
+    ],
+    "objets-m": [
+      "<lieu>, l’équipe prépare {a} lots.\nChaque lot contient {b} <objets>.\nCombien en prépare-t-elle en tout ?",
+      "Elle en prépare {r}."
+    ],
+    "objets-q": [
+      "<lieu>, l’équipe a {a} <objets>.\nElle les répartit entre {b} groupes, à parts égales.\nCombien chaque groupe en reçoit-il ?",
+      "Chaque groupe en reçoit {r}."
+    ],
+    "objets-g": [
+      "<lieu>, l’équipe a {a} <objets>.\nElle en met {b} dans chaque lot.\nCombien de lots obtient-elle ?",
+      "Elle obtient {r} lots."
+    ],
+    "objets-as": [
+      "<lieu>, l’équipe a {a} <objets>.\nElle en reçoit {b}.\nElle en prête {c}.\nCombien lui en reste-t-il ?",
+      "Il lui en reste {r}."
+    ],
+    "objets-ma": [
+      "<lieu>, l’équipe reçoit {a} lots de {b} articles. Tous les articles sont des <objets>.\nElle en trouve encore {c} dans la réserve.\nCombien en réunit-elle ?",
+      "Elle en réunit {r}."
+    ],
+    "objets-am": [
+      "<lieu>, l’équipe a préparé {a} lots le matin.\nElle en prépare {b} autres l’après-midi.\nChaque lot contient {c} <objets>.\nCombien a-t-elle préparé d’articles ?",
+      "Elle en a préparé {r}."
+    ],
+    "objets-ad": [
+      "<lieu>, une équipe apporte {a} <objets>.\nUne autre équipe en apporte {b}.\nElles partagent le tout entre {c} groupes, à parts égales.\nCombien chaque groupe en reçoit-il ?",
+      "Chaque groupe en reçoit {r}."
+    ],
+    "objets-da": [
+      "<lieu>, l’équipe a {a} <objets>.\nElle les partage entre {b} groupes, à parts égales.\nUn des groupes en reçoit {c} de plus.\nCombien ce groupe en a-t-il maintenant ?",
+      "Ce groupe en a {r}."
+    ],
+    "objets-ms": [
+      "<lieu>, l’équipe reçoit {a} lots. Chaque lot contient {b} <objets>.\nElle en met {c} de côté pour un autre jour.\nCombien peut-elle en utiliser aujourd’hui ?",
+      "Elle peut en utiliser {r}."
+    ],
+    "objets-sm": [
+      "<lieu>, l’équipe prépare {a} lots.\nElle met {b} lots de côté.\nChaque lot restant contient {c} <objets>.\nCombien d’articles contient le reste ?",
+      "Le reste contient {r} articles."
+    ],
+    "objets-sd": [
+      "<lieu>, l’équipe réunit {a} <objets>.\nElle en garde {b} pour demain.\nElle répartit le reste entre {c} groupes, à parts égales.\nCombien chaque groupe en reçoit-il ?",
+      "Chaque groupe en reçoit {r}."
+    ],
+    "objets-ds": [
+      "<lieu>, l’équipe réunit {a} <objets>.\nElle les partage entre {b} groupes, à parts égales.\nUn groupe en met {c} en réserve.\nCombien ce groupe peut-il encore en utiliser ?",
+      "Il peut encore en utiliser {r}."
+    ],
+    "objets-md": [
+      "<lieu>, l’équipe reçoit {a} lots de {b} articles. Tous les articles sont des <objets>.\nElle répartit le tout entre {c} groupes, à parts égales.\nCombien chaque groupe en reçoit-il ?",
+      "Chaque groupe en reçoit {r}."
+    ],
+    "objets-dm": [
+      "<lieu>, une première commande de {b} lots contient {a} <objets>.\nTous les lots sont identiques.\nL’équipe commande {c} lots identiques.\nCombien d’articles y aura-t-il dans cette nouvelle commande ?",
+      "La nouvelle commande contient {r} articles."
+    ],
+    "objets-mas": [
+      "<lieu>, l’équipe reçoit {a} lots. Chaque lot contient {b} <objets>.\nOn lui en donne {c} de plus.\nElle en prête {d}.\nCombien lui en reste-t-il ?",
+      "Il lui en reste {r}."
+    ],
+    "objets-msd": [
+      "<lieu>, l’équipe reçoit {a} lots. Chaque lot contient {b} <objets>.\nElle en met {c} de côté.\nElle partage le reste entre {d} groupes, à parts égales.\nCombien chaque groupe en reçoit-il ?",
+      "Chaque groupe en reçoit {r}."
+    ],
+    "objets-masd": [
+      "<lieu>, l’équipe reçoit {a} lots. Chaque lot contient {b} <objets>.\nElle en trouve {c} de plus dans la réserve.\nElle en garde {d} pour demain.\nElle partage le reste entre {e} groupes, à parts égales.\nCombien chaque groupe en reçoit-il ?",
+      "Chaque groupe en reçoit {r}."
+    ],
+    "budget-a": [
+      "<lieu>, la caisse pour les <objets> contient {a} CHF.\nUne association ajoute {b} CHF.\nCombien contient la caisse maintenant ?",
+      "La caisse contient {r} CHF."
+    ],
+    "budget-d": [
+      "<lieu>, l’équipe a {a} CHF.\nElle dépense {b} CHF pour les <objets>.\nCombien d’argent lui reste-t-il ?",
+      "Il lui reste {r} CHF."
+    ],
+    "budget-m": [
+      "<lieu>, l’équipe achète {a} <objets>.\nChaque article coûte {b} CHF.\nCombien paie-t-elle ?",
+      "Elle paie {r} CHF."
+    ],
+    "budget-u": [
+      "<lieu>, l’équipe paie {a} CHF pour {b} <objets>.\nTous les articles ont le même prix.\nCombien coûte un article ?",
+      "Un article coûte {r} CHF."
+    ],
+    "budget-as": [
+      "<lieu>, l’équipe a {a} CHF en caisse.\nUne personne donne {b} CHF.\nL’équipe dépense {c} CHF pour les <objets>.\nCombien d’argent reste-t-il en caisse ?",
+      "Il reste {r} CHF."
+    ],
+    "budget-ma": [
+      "<lieu>, l’équipe commande {a} <objets> à {b} CHF pièce.\nLa livraison coûte {c} CHF.\nCombien paie l’équipe en tout ?",
+      "Elle paie {r} CHF."
+    ],
+    "budget-am": [
+      "<lieu>, un groupe commande {a} <objets>.\nUn autre en commande {b}.\nChaque article coûte {c} CHF.\nCombien les deux groupes paient-ils au total ?",
+      "Ils paient {r} CHF au total."
+    ],
+    "budget-ad": [
+      "<lieu>, les <objets> coûtent {a} CHF.\nLa livraison coûte {b} CHF.\n{c} personnes partagent la facture à parts égales.\nCombien paie chaque personne ?",
+      "Chaque personne paie {r} CHF."
+    ],
+    "budget-da": [
+      "<lieu>, les <objets> coûtent {a} CHF au total.\n{b} groupes se partagent la facture à parts égales.\nUn groupe paie aussi {c} CHF pour le transport.\nCombien paie ce groupe en tout ?",
+      "Ce groupe paie {r} CHF en tout."
+    ],
+    "budget-ms": [
+      "<lieu>, l’équipe commande {a} <objets> à {b} CHF pièce.\nElle obtient une remise de {c} CHF sur la facture.\nCombien paie-t-elle ?",
+      "Elle paie {r} CHF."
+    ],
+    "budget-sm": [
+      "<lieu>, l’équipe prend {a} <objets>.\nElle en rend {b} avant de payer.\nLe prix est de {c} CHF par article.\nCombien paie-t-elle pour ce qu’elle garde ?",
+      "Elle paie {r} CHF."
+    ],
+    "budget-sd": [
+      "<lieu>, les <objets> coûtent {a} CHF en tout.\nL’association verse {b} CHF.\n{c} personnes partagent le reste à parts égales.\nCombien paie chaque personne ?",
+      "Chaque personne paie {r} CHF."
+    ],
+    "budget-ds": [
+      "<lieu>, les <objets> coûtent {a} CHF.\n{b} personnes partagent la facture à parts égales.\nUne personne utilise un bon de {c} CHF sur sa part.\nCombien paie-t-elle après avoir utilisé son bon ?",
+      "Elle paie {r} CHF."
+    ],
+    "budget-md": [
+      "<lieu>, l’équipe achète {a} <objets> à {b} CHF pièce.\n{c} personnes partagent le prix à parts égales.\nCombien paie chaque personne ?",
+      "Chaque personne paie {r} CHF."
+    ],
+    "budget-dm": [
+      "<lieu>, le premier groupe paie {a} CHF pour {b} <objets>.\nLe deuxième groupe en achète {c} au même prix par article.\nCombien paie le deuxième groupe ?",
+      "Le deuxième groupe paie {r} CHF."
+    ],
+    "budget-mas": [
+      "<lieu>, l’équipe commande {a} <objets> à {b} CHF pièce.\nLa livraison coûte {c} CHF.\nLe magasin fait une remise de {d} CHF sur le total.\nCombien paie l’équipe ?",
+      "Elle paie {r} CHF."
+    ],
+    "budget-msd": [
+      "<lieu>, l’équipe achète {a} <objets> à {b} CHF pièce.\nLe magasin retire {c} CHF du total.\n{d} personnes partagent la facture à parts égales.\nCombien paie chaque personne ?",
+      "Chaque personne paie {r} CHF."
+    ],
+    "budget-masd": [
+      "<lieu>, l’équipe commande {a} <objets> à {b} CHF pièce.\nLa livraison coûte {c} CHF.\nLe magasin accorde une remise de {d} CHF sur la facture.\n{e} personnes partagent la facture à parts égales.\nCombien paie chaque personne ?",
+      "Chaque personne paie {r} CHF."
+    ],
+    "temps-a": [
+      "<lieu>, l’équipe travaille {a} minutes pour <tâche>.\nElle y consacre encore {b} minutes.\nCombien de temps a-t-elle travaillé ?",
+      "Elle a travaillé {r} minutes."
+    ],
+    "temps-d": [
+      "<lieu>, l’équipe a {a} minutes pour <tâche>.\nIl s’est déjà écoulé {b} minutes.\nCombien de minutes lui reste-t-il ?",
+      "Il lui reste {r} minutes."
+    ],
+    "temps-m": [
+      "<lieu>, l’équipe organise {a} passages pour <tâche>.\nUn passage dure {b} minutes.\nCombien de temps durent tous les passages ?",
+      "Ils durent {r} minutes."
+    ],
+    "temps-q": [
+      "<lieu>, l’équipe dispose de {a} minutes pour <tâche>.\nElle partage ce temps en {b} créneaux identiques.\nCombien de minutes dure un créneau ?",
+      "Un créneau dure {r} minutes."
+    ],
+    "temps-as": [
+      "<lieu>, l’équipe a {a} minutes pour <tâche>.\nOn lui accorde {b} minutes de plus.\nElle prend {c} minutes de pause sur ce temps.\nCombien de minutes peut-elle travailler ?",
+      "Elle peut travailler {r} minutes."
+    ],
+    "temps-ma": [
+      "<lieu>, l’équipe fait {a} passages de {b} minutes pour <tâche>.\nElle prend aussi une pause de {c} minutes.\nCombien dure le tout ?",
+      "Le tout dure {r} minutes."
+    ],
+    "temps-am": [
+      "<lieu>, l’équipe prévoit {a} séances le matin pour <tâche>.\nElle prévoit {b} autres séances l’après-midi.\nChaque séance dure {c} minutes.\nCombien de minutes durent toutes les séances ?",
+      "Elles durent {r} minutes."
+    ],
+    "temps-ad": [
+      "<lieu>, l’équipe dispose de {a} minutes le matin pour <tâche>.\nElle a droit à {b} minutes de plus l’après-midi.\nElle partage ce temps total en {c} séances égales.\nCombien dure une séance ?",
+      "Une séance dure {r} minutes."
+    ],
+    "temps-da": [
+      "<lieu>, on réserve {a} minutes pour <tâche>.\n{b} groupes se partagent ce temps à parts égales.\nUn des groupes reçoit {c} minutes de plus.\nCombien de minutes ce groupe a-t-il ?",
+      "Ce groupe a {r} minutes."
+    ],
+    "temps-ms": [
+      "<lieu>, l’équipe prévoit {a} séances de {b} minutes pour <tâche>.\nElle retire {c} minutes du temps total.\nCombien de minutes prévoit-elle désormais ?",
+      "Elle prévoit {r} minutes."
+    ],
+    "temps-sm": [
+      "<lieu>, l’équipe prévoit {a} séances pour <tâche>.\nElle annule {b} séances.\nChaque séance restante dure {c} minutes.\nCombien de minutes durent les séances restantes ?",
+      "Elles durent {r} minutes."
+    ],
+    "temps-sd": [
+      "<lieu>, l’équipe a {a} minutes pour <tâche>.\nElle fait d’abord une pause de {b} minutes.\nElle partage le temps restant en {c} périodes égales.\nCombien dure une période ?",
+      "Une période dure {r} minutes."
+    ],
+    "temps-ds": [
+      "<lieu>, on prévoit {a} minutes pour <tâche>.\n{b} groupes se partagent ce temps à parts égales.\nUn groupe prend {c} minutes de pause sur son temps.\nCombien de minutes ce groupe peut-il travailler ?",
+      "Il peut travailler {r} minutes."
+    ],
+    "temps-md": [
+      "<lieu>, l’équipe dispose de {a} créneaux de {b} minutes pour <tâche>.\nElle répartit ce temps total entre {c} personnes, à parts égales.\nCombien de minutes chaque personne aura-t-elle ?",
+      "Chaque personne aura {r} minutes."
+    ],
+    "temps-dm": [
+      "<lieu>, l’équipe a consacré {a} minutes à {b} séances identiques pour <tâche>.\nElle prévoit {c} nouvelles séances de même durée.\nCombien de minutes dureront les nouvelles séances ?",
+      "Elles dureront {r} minutes."
+    ],
+    "temps-mas": [
+      "<lieu>, l’équipe a {a} créneaux de {b} minutes pour <tâche>.\nOn lui accorde {c} minutes de plus.\nElle prend {d} minutes de pause sur ce temps.\nCombien de minutes peut-elle travailler ?",
+      "Elle peut travailler {r} minutes."
+    ],
+    "temps-msd": [
+      "<lieu>, l’équipe a {a} créneaux de {b} minutes pour <tâche>.\nElle enlève {c} minutes du temps total.\nElle répartit le temps restant en {d} périodes de même durée.\nCombien dure chaque période ?",
+      "Chaque période dure {r} minutes."
+    ],
+    "temps-masd": [
+      "<lieu>, l’équipe a {a} créneaux de {b} minutes pour <tâche>.\nOn lui accorde {c} minutes de plus.\nElle prend une pause de {d} minutes sur ce temps.\nElle partage le reste en {e} périodes de même durée.\nCombien dure chaque période ?",
+      "Chaque période dure {r} minutes."
+    ]
+  },
+  "original": {
+    "illustration-des-roses-pour-le-jardin-du-centre": [
+      "Des roses pour le jardin du centre\nIl y a # rosiers autour de la terrasse. L’équipe en plante # le long de la clôture.\nCombien de rosiers y a-t-il désormais ?",
+      "Il y a # rosiers."
+    ],
+    "illustration-cartes-postales-de-bienvenue": [
+      "Cartes postales de bienvenue\nL’équipe du centre prépare # cartes pour les personnes qui arrivent mardi et # pour celles de jeudi.\nCombien de cartes doit-elle préparer ?",
+      "L’équipe doit préparer # cartes."
+    ],
+    "illustration-les-dessins-a-la-vitrine": [
+      "Les dessins à la vitrine\nLa vitrine présente # dessins. L’équipe de l’atelier de dessin apporte # autres dessins pour la même vitrine.\nCombien de dessins vont y être présentés ?",
+      "La vitrine présentera # dessins."
+    ],
+    "illustration-la-reserve-de-craies-pour-la-rue": [
+      "La réserve de craies pour la rue\nIl reste # craies à l’équipe du festival. Une librairie lui offre # craies pour finir les dessins.\nCombien de craies l’équipe peut-elle utiliser ?",
+      "L’équipe peut utiliser # craies."
+    ],
+    "illustration-miel-pour-le-stand-du-marche": [
+      "Miel pour le stand du marché\nL’équipe dispose de # pots de miel. Parwana apporte # pots de son rucher.\nCombien de pots seront proposés au stand ?",
+      "Le stand proposera # pots."
+    ],
+    "illustration-la-preparation-des-paniers-solidaires": [
+      "La préparation des paniers solidaires\nL’équipe compose # paniers de petit-déjeuner et # paniers de goûter.\nCombien de paniers seront remis ?",
+      "# paniers seront remis."
+    ],
+    "illustration-les-pieces-du-jeu-en-bois": [
+      "Les pièces du jeu en bois\nAu chantier des jeux, l’équipe prépare # pièces carrées et # pièces rondes.\nCombien de pièces va-t-elle peindre ?",
+      "L’équipe peint # pièces."
+    ],
+    "illustration-le-papier-apres-le-tirage-des-menus": [
+      "Le papier après le tirage des menus\nIl y a # feuilles dans le tiroir. L’équipe utilise # feuilles pour imprimer les menus.\nCombien en reste-t-il ?",
+      "Il reste # feuilles."
+    ],
+    "illustration-la-derniere-livraison-de-pains": [
+      "La dernière livraison de pains\nAvant la distribution du soir, il y a # pains au stand. L’équipe en remet # au foyer voisin.\nCombien de pains reste-t-il ?",
+      "Il reste # pains."
+    ],
+    "illustration-boites-reservees-pour-un-atelier": [
+      "Boîtes réservées pour un atelier\nÀ la réception, # boîtes sont disponibles. L’équipe en met # de côté pour la semaine suivante.\nCombien peut-elle en distribuer aujourd’hui ?",
+      "Elle peut en distribuer #."
+    ],
+    "illustration-les-pinceaux-a-nettoyer": [
+      "Les pinceaux à nettoyer\nL’équipe a utilisé # pinceaux. Yuliia en lave # avant de partir.\nCombien de pinceaux restent à laver ?",
+      "# pinceaux restent à laver."
+    ],
+    "wp2-paquets-identiques": [
+      "L’équipe d’Akram divise la berge en # tronçons de même longueur. Un tronçon mesure # m. Sur combien de mètres l’équipe va-t-elle observer la rivière ?",
+      "L’équipe va observer # m de berge."
+    ],
+    "illustration-des-serviettes-dans-les-chambres": [
+      "Des serviettes dans les chambres\nÀ l’auberge, l’équipe prépare # chambres. Elle met # serviettes à disposition dans chaque chambre.\nCombien de serviettes faut-il sortir ?",
+      "Il faut sortir # serviettes."
+    ],
+    "illustration-les-exemplaires-en-plusieurs-langues": [
+      "Les exemplaires en plusieurs langues\nL’équipe tire la brochure en # langues et dépose # exemplaires de chaque version à l’accueil.\nCombien d’exemplaires y dépose-t-elle ?",
+      "L’équipe y dépose # exemplaires."
+    ],
+    "illustration-le-materiel-des-ateliers-de-peinture": [
+      "Le matériel des ateliers de peinture\nLe centre organise # ateliers. L’équipe met # pots de peinture à disposition dans chacun pour préparer les couleurs.\nCombien de pots de peinture sont nécessaires ?",
+      "Il faut # pots de peinture."
+    ],
+    "illustration-la-corde-restante-apres-les-poignees": [
+      "La corde restante après les poignées\nPour fabriquer des poignées, l’équipe coupe une corde de # centimètres en morceaux de # centimètres.\nQuelle longueur reste-t-il lorsqu’on ne peut plus couper un morceau complet ?",
+      "La corde restante mesure # cm."
+    ],
+    "illustration-corbeilles-pour-recuperer-des-fruits": [
+      "Corbeilles pour récupérer des fruits\nL’équipe a cueilli # pommes. Une corbeille peut contenir au plus # pommes.\nCombien de corbeilles sont nécessaires pour les transporter ?",
+      "Il faut au moins # corbeilles."
+    ],
+    "illustration-les-periodes-d-entretien-dans-un-creneau": [
+      "Les périodes d’entretien dans un créneau\nL’équipe de médiation a # minutes disponibles. Elle consacre # minutes à chaque entretien, sans pause.\nCombien de rendez-vous peut-elle fixer ?",
+      "Elle peut fixer # rendez-vous."
+    ],
+    "illustration-l-equipe-des-petites-affiches": [
+      "L’équipe des petites affiches\nMariam distribue # affiches à # membres d’un groupe de façon égale.\nCombien d’affiches chaque membre doit poser ?",
+      "Chaque membre doit poser # affiches."
+    ],
+    "illustration-pochettes-de-jeu-entre-les-classes": [
+      "Pochettes de jeu entre les classes\nL’équipe a préparé # pochettes de jeux. Elle les partage à parts égales entre # classes.\nCombien de pochettes chaque classe reçoit-elle ?",
+      "Chaque classe reçoit # pochettes."
+    ],
+    "illustration-le-dernier-presentoir-de-cartes": [
+      "Le dernier présentoir de cartes\nL’équipe pose # cartes de visite sur des présentoirs de # places. Elle remplit autant de présentoirs que possible.\nCombien de cartes restent hors des présentoirs complets ?",
+      "Il en reste #."
+    ],
+    "illustration-pain-partage-par-les-groupes-du-refuge": [
+      "Pain partagé par les groupes du refuge\nL’équipe apporte # pains au refuge. Il y a # groupes qui mangent sur place. Tous reçoivent autant de pains.\nCombien en reçoit chaque groupe ?",
+      "Chaque groupe reçoit # pains."
+    ],
+    "illustration-la-quantite-de-peinture-par-groupe": [
+      "La quantité de peinture par groupe\nL’équipe a # litres de peinture pour réaliser la fresque. À chaque groupe, l’équipe réserve la même quantité. Il y a # groupes.\nCombien de litres reçoit un groupe ?",
+      "Un groupe reçoit # litres."
+    ],
+    "illustration-les-plants-distribues-par-classe-puis-par-equipe": [
+      "Les plants distribués par classe puis par équipe\nOn répartit # plants entre # classes. Dans chaque classe, # équipes se partagent les plants également.\nCombien une équipe reçoit-elle de plants ?",
+      "Une équipe reçoit # plants."
+    ],
+    "illustration-chaises-du-cours-du-soir": [
+      "Chaises du cours du soir\nLa salle a # chaises. L’équipe retire # chaises abîmées. Roksolana en apporte # de la salle voisine.\nCombien de chaises peut-on utiliser ?",
+      "On peut utiliser # chaises."
+    ],
+    "illustration-les-pions-de-deux-parties": [
+      "Les pions de deux parties\nLe sachet contient # pions. Une autre équipe y remet # pions égarés. Le lendemain, le groupe emporte # pions pour jouer à l’extérieur.\nCombien restent dans le sachet ?",
+      "Il reste # pions."
+    ],
+    "illustration-les-verres-de-l-accueil-apres-le-nettoyage": [
+      "Les verres de l’accueil après le nettoyage\nIl y a # verres en rayon. L’équipe en remet # de retour du lavage. La salle de réunion reçoit alors # verres.\nCombien en reste-t-il en rayon ?",
+      "Il reste # verres en rayon."
+    ],
+    "illustration-le-choix-des-fleurs-de-la-cour": [
+      "Le choix des fleurs de la cour\nL’équipe a # bulbes. Elle en plante # au pied de la clôture et # devant le hall.\nCombien garde-t-elle pour le printemps ?",
+      "L’équipe garde # bulbes."
+    ],
+    "illustration-des-couvertures-pour-deux-equipes": [
+      "Des couvertures pour deux équipes\nL’accueil a # couvertures en réserve. Il en envoie # dans un dortoir et # dans un logement provisoire.\nCombien de couvertures garde-t-il ?",
+      "L’accueil garde # couvertures."
+    ],
+    "illustration-les-outils-de-coupe-a-rendre": [
+      "Les outils de coupe à rendre\nL’atelier a # ciseaux. Un groupe en emprunte #. Un autre rend # ciseaux d’un prêt de la veille.\nCombien de ciseaux l’atelier peut-il prêter maintenant ?",
+      "Il peut en prêter #."
+    ],
+    "problemes-falc-plusieurs-etapes-18": [
+      "Des livres pour deux classes\nUne classe commande # livres à # francs.\nUne autre commande # livres à # francs.\nCombien coûte la commande entière ?",
+      "La commande coûte # francs."
+    ],
+    "illustration-preparer-les-sachets-de-deux-groupes": [
+      "Préparer les sachets de deux groupes\nIl y a # élèves inscrits au premier créneau et # au second. L’équipe donne # bonbons à chaque élève.\nCombien faut-il de bonbons ?",
+      "Il faut # bonbons."
+    ],
+    "illustration-les-metres-de-ficelle-des-equipes-de-terrain": [
+      "Les mètres de ficelle des équipes de terrain\nLe centre récupère un rouleau de # mètres et un autre de # mètres. Il partage à parts égales cette ficelle entre # équipes.\nCombien de mètres obtient une équipe ?",
+      "Une équipe obtient # mètres."
+    ],
+    "illustration-tasses-reparties-pour-la-reunion": [
+      "Tasses réparties pour la réunion\nOn partage # tasses entre # tables. L’équipe pose # tasses de plus sur la table de l’accueil.\nCombien de tasses y a-t-il sur la table de l’accueil ?",
+      "Il y a # tasses sur cette table."
+    ],
+    "illustration-les-chaises-amenees-des-deux-depots": [
+      "Les chaises amenées des deux dépôts\nPour le repas, on emprunte # chaises à un dépôt et # dans une autre salle. On partage les chaises également entre # grandes tables.\nCombien de chaises l’équipe place-t-elle à chaque table ?",
+      "Il y a # chaises par table."
+    ],
+    "illustration-fruits-des-deux-stands-pour-le-gouter": [
+      "Fruits des deux stands pour le goûter\nDeux étals donnent # pommes et # pommes. Le foyer partage ces pommes à parts égales entre # équipes.\nCombien de pommes une équipe reçoit-elle ?",
+      "Une équipe reçoit # pommes."
+    ],
+    "illustration-la-cordee-reservee-a-une-equipe": [
+      "La cordée réservée à une équipe\nLe club partage # mètres de corde entre # équipes. L’équipe de Taras reçoit ensuite # mètres en plus de sa part.\nQuelle longueur a-t-elle ?",
+      "Cette équipe a # mètres."
+    ],
+    "illustration-les-balles-de-deux-boites-pour-les-equipes": [
+      "Les balles de deux boîtes pour les équipes\nUne boîte contient # balles et l’autre #. Pour l’exercice, # équipes reçoivent toutes autant de balles.\nCombien de balles reçoit chaque équipe ?",
+      "Une équipe reçoit # balles."
+    ],
+    "illustration-un-supplement-de-tissu-pour-l-equipe-decoration": [
+      "Un supplément de tissu pour l’équipe décoration\nL’équipe décoration a # mètres de tissu. # mètres de tissu sont partagés entre # équipes, dont celle de décoration.\nCombien de mètres cette équipe peut-elle utiliser ?",
+      "Elle peut utiliser # mètres."
+    ],
+    "illustration-pions-recus-avant-la-premiere-manche": [
+      "Pions reçus avant la première manche\nL’équipe distribue # pions équitablement entre # personnes. Farida en gagne # au jeu.\nCombien Farida en a-t-elle après cette manche ?",
+      "Elle a # pions."
+    ],
+    "illustration-livres-des-rayons-restes-ouverts": [
+      "Livres des rayons restés ouverts\nLa petite bibliothèque a # rayons. L’équipe en ferme # pour les réparer. Dans chaque rayon ouvert, il y a # livres.\nCombien de livres restent accessibles ?",
+      "# livres restent accessibles."
+    ],
+    "problemes-falc-plusieurs-etapes-27": [
+      "Deux équipes de jardinage\nL’équipe A plante # rangées de # plants.\nL’équipe B plante # rangées de # plants.\nCombien l’équipe A plante-t-elle de plants de plus ?",
+      "L’équipe A plante # plants de plus."
+    ],
+    "illustration-retirer-l-eau-pour-preparer-le-terrain": [
+      "Retirer l’eau pour préparer le terrain\nUne citerne contient # litres. L’équipe remplit # arrosoirs de # litres chacun.\nCombien de litres restent dans la citerne ?",
+      "Il reste # litres."
+    ],
+    "illustration-les-boulons-apres-montage-du-banc": [
+      "Les boulons après montage du banc\nLe centre sort # sachets de # boulons. L’équipe en utilise # pour son banc.\nCombien de boulons sont encore disponibles ?",
+      "# boulons sont encore disponibles."
+    ],
+    "illustration-les-noisettes-rangees-par-equipe": [
+      "Les noisettes rangées par équipe\nLe groupe répartit # noisettes entre # équipes pour le goûter. L’équipe d’Akram sert # noisettes et garde le reste.\nCombien en garde-t-elle ?",
+      "Elle garde # noisettes."
+    ],
+    "illustration-les-tours-libres-apres-l-entretien": [
+      "Les tours libres après l’entretien\nLe gymnase est réservé pendant # minutes. L’entretien prend # minutes. Le temps restant est partagé entre # équipes.\nCombien de minutes reçoit chaque équipe ?",
+      "Chaque équipe reçoit # minutes."
+    ],
+    "illustration-les-decorations-mises-sur-les-tables-du-hall": [
+      "Les décorations mises sur les tables du hall\nL’équipe a # décorations. Elle en réserve # pour l’entrée. Elle répartit les autres également entre # tables.\nCombien de décorations met-elle sur une table ?",
+      "Elle met # décorations par table."
+    ],
+    "illustration-la-semaine-apres-le-partage-des-heures": [
+      "La semaine après le partage des heures\nBahar peut travailler # heures cette semaine. Son équipe de # personnes se partage # heures de travail en parts égales.\nCombien d’heures lui restent-elles une fois sa part prise en compte ?",
+      "Il lui reste # heures."
+    ],
+    "illustration-les-cartons-de-tasses-conservees": [
+      "Les cartons de tasses conservées\nLe stock comprend # tasses. # tasses fêlées sont recyclées. L’équipe répartit les tasses intactes entre # cartons égaux.\nCombien en contient un carton ?",
+      "Un carton contient # tasses."
+    ],
+    "illustration-metres-de-marche-restant-pour-l-equipe": [
+      "Mètres de marche restant pour l’équipe\nUn sentier de # mètres est divisé en # étapes égales. Zohra est à # mètres du début de la première étape.\nCombien de mètres lui reste-t-il avant la fin de cette étape ?",
+      "Il lui reste # mètres."
+    ],
+    "illustration-distribution-de-plants-apres-plusieurs-recoltes": [
+      "Distribution de plants après plusieurs récoltes\nIl y a # cagettes de # plants chacune. Les # équipes du potager se partagent tous les plants.\nCombien une équipe reçoit-elle ?",
+      "Une équipe reçoit # plants."
+    ],
+    "illustration-la-vitesse-d-un-trajet-de-ravitaillement": [
+      "La vitesse d’un trajet de ravitaillement\nL’équipe parcourt # km pendant # heures avec une vitesse constante.\nQuelle distance parcourt-elle si elle roule # heures à la même vitesse ?",
+      "Elle parcourt # km."
+    ],
+    "illustration-remplir-les-gourdes-de-l-equipe": [
+      "Remplir les gourdes de l’équipe\nIl y a # bidons de # litres d’eau. On les verse à parts égales dans # grandes gourdes.\nCombien de litres contient chaque gourde ?",
+      "Chaque gourde contient # litres."
+    ],
+    "illustration-les-dessins-de-plusieurs-classes-a-exposer": [
+      "Les dessins de plusieurs classes à exposer\n# classes apportent # dessins chacune. L’équipe les répartit à parts égales sur # panneaux.\nCombien y a-t-il de dessins sur un panneau ?",
+      "Un panneau contient # dessins."
+    ],
+    "wp-prix-unitaire": [
+      "La buvette achète ses pains chez un boulanger. Sur la facture de la semaine dernière, # pains ont coûté # francs. Cette semaine, l’équipe en commande #. À combien s’élève la nouvelle facture si le prix d’un pain reste le même ?",
+      "# pains coûtent # francs."
+    ],
+    "illustration-une-fiche-de-chaque-atelier-pour-le-journal": [
+      "Une fiche de chaque atelier pour le journal\nDans chacun des # ateliers, le nombre de # fiches est réparti également entre # équipes. Le journal reçoit la part d’une équipe par atelier.\nCombien de fiches reçoit-il ?",
+      "Le journal reçoit # fiches."
+    ],
+    "illustration-les-metres-de-corde-attribues-a-deux-equipes": [
+      "Les mètres de corde attribués à deux équipes\nChaque équipe a droit à un paquet de # mètres à partager en # morceaux égaux. Farid prend un morceau dans chacun des # paquets.\nQuelle longueur a-t-il en tout ?",
+      "Farid a # mètres de corde."
+    ]
+  },
+  "previousTitles": {
+    "illustration-l-equipe-des-petites-affiches": "L’équipe des petites affiches",
+    "illustration-les-plants-distribues-par-classe-puis-par-equipe": "Les plants distribués par classe puis par équipe",
+    "illustration-des-couvertures-pour-deux-equipes": "Des couvertures pour deux équipes",
+    "illustration-les-metres-de-ficelle-des-equipes-de-terrain": "Les mètres de ficelle des équipes de terrain",
+    "illustration-la-cordee-reservee-a-une-equipe": "La cordée réservée à une équipe",
+    "illustration-les-balles-de-deux-boites-pour-les-equipes": "Les balles de deux boîtes pour les équipes",
+    "illustration-un-supplement-de-tissu-pour-l-equipe-decoration": "Un supplément de tissu pour l’équipe décoration",
+    "problemes-falc-plusieurs-etapes-27": "Deux équipes de jardinage",
+    "illustration-les-noisettes-rangees-par-equipe": "Les noisettes rangées par équipe",
+    "illustration-metres-de-marche-restant-pour-l-equipe": "Mètres de marche restant pour l’équipe",
+    "illustration-remplir-les-gourdes-de-l-equipe": "Remplir les gourdes de l’équipe",
+    "illustration-les-metres-de-corde-attribues-a-deux-equipes": "Les mètres de corde attribués à deux équipes"
+  }
+}

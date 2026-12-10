@@ -35,8 +35,8 @@ const material = [oneOperationProblems, multiplicationProblems, divisionProblems
   addDivideProblems, subtractMultiplyProblems, subtractDivideProblems, multiplyDivideProblems]
 
 const originalMaterial = material.flatMap(category => category.trim().split('\n').map(line => {
-  const [code, label, visual, prompt, answer] = line.split('|') as [keyof typeof problemPatterns, string, string, string, string]
-  const id = 'illustration-' + label.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
+  const [code, label, visual, prompt, answer, stableId] = line.split('|') as [keyof typeof problemPatterns, string, string, string, string, string?]
+  const id = stableId ?? 'illustration-' + label.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
   return { id, label, code, visual, prompt, answer }
 }))
 
@@ -133,7 +133,8 @@ export function additionalProblemSequence(item: MathItem) {
   return {
     question,
     scenes: statements.map((label, index) => ({
-      image: `${pictures}actions/nouveaux-problemes/${files[index]}.webp`, label, scene: true as const,
+      image: `${pictures}actions/${files[index]!.includes('/') ? files[index] : `nouveaux-problemes/${files[index]}`}.webp`,
+      label, scene: true as const,
     })),
   }
 }

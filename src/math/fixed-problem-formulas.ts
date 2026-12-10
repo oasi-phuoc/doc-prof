@@ -86,7 +86,7 @@ export const fixedProblemFormulas: Readonly<Record<string, string | undefined>> 
   'Répartir les places': 'ceil(a ÷ b)',
   'Les sauts du kangourou': 'a × b + c × d',
   'Commande pour la cantine': 'a + b × c − d',
-  'Deux équipes de jardinage': 'a × b − c × d',
+  'Deux groupes au jardin': 'a × b − c × d',
   'Peser des achats': 'a + b − c',
   'Sachets de balles': 'a × b',
   'Les points du match': 'a × b',

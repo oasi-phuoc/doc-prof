@@ -20,6 +20,7 @@ import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTop
 import { isMathProblemHelpType } from './problem-help'
 import { COMPLEX_PROBLEMS, complexProblemItems } from './complex-problems'
 import { groupedProblemItems, isGroupedProblem, problemFamilyMinimumCount } from './grouped-problems'
+import { reviseSavedProblemWording } from './problem-number-source'
 import { isShortProblemType } from './short-problems'
 import { comparisonOperations, isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
@@ -815,6 +816,7 @@ export function buildPage(
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
     const blockGenerationSeed = seed + index * BLOCK_SEED_STEP + local
     const items = rawItems.map<MathItem>((originalItem, index) => {
+      if (libre && isGroupedProblem(block.exerciseType)) originalItem = reviseSavedProblemWording(originalItem)
       if (block.exerciseType === SPLIT_PRODUCTS && originalItem.measurementWorkshop && !originalItem.measurementWorkshop.splitProducts) {
         const size = splitProductSize(originalItem.measurementWorkshop)
         if (size) {

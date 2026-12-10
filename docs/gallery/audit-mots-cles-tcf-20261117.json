@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 11807,
-    "visually_reviewed": 8265,
+    "total": 11996,
+    "visually_reviewed": 8454,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 1401,
+      "Identité visuelle": 1590,
       "Gattegno": 225,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -187286,42 +187286,40 @@
     },
     {
       "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/apporter-des-raquettes-dans-un-sac.webp",
-      "sha256": "726d94c227b94cf97660b97a31507447cf1f7dd343a059e7b1da5d2070d62b5e",
+      "sha256": "10c48d4f215325ca436364619fc4031f25be810c87124b149d2116efd2587274",
       "collection": "Identité visuelle",
       "status": "visually_reviewed",
       "previous_label": "",
       "previous_keywords": "",
-      "current_label": "Apporter des raquettes dans un sac",
-      "current_keywords": "tennis de table raquette ping-pong équipe sac apporter",
-      "visual_label": "Apporter des raquettes dans un sac",
+      "current_label": "Deux joueurs en bleu apportent des raquettes",
+      "current_keywords": "tennis de table raquettes rouges sac bleu filet équipe bleue",
+      "visual_label": "Deux joueurs en bleu apportent des raquettes",
       "visual_keywords": [
         "tennis de table",
-        "raquette",
-        "ping-pong",
-        "équipe",
-        "sac",
-        "apporter"
+        "raquettes rouges",
+        "sac bleu",
+        "filet",
+        "équipe bleue"
       ],
       "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
       "review_date": "2026-12-10"
     },
     {
       "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/sortir-des-raquettes-d-une-caisse.webp",
-      "sha256": "12c12c9fbb98aefce658543891ef5f2ef858fcffd92d83853402547c68f3962e",
+      "sha256": "d2852003e0e409ad5c6c38ee481df7c4316e8c0c7ebed95467a179281be1e659",
       "collection": "Identité visuelle",
       "status": "visually_reviewed",
       "previous_label": "",
       "previous_keywords": "",
-      "current_label": "Sortir des raquettes d’une caisse",
-      "current_keywords": "tennis de table raquette ping-pong équipe caisse sortir",
-      "visual_label": "Sortir des raquettes d’une caisse",
+      "current_label": "Deux joueurs en vert apportent des raquettes",
+      "current_keywords": "tennis de table raquettes rouges caisse filet équipe verte",
+      "visual_label": "Deux joueurs en vert apportent des raquettes",
       "visual_keywords": [
         "tennis de table",
-        "raquette",
-        "ping-pong",
-        "équipe",
+        "raquettes rouges",
         "caisse",
-        "sortir"
+        "filet",
+        "équipe verte"
       ],
       "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
       "review_date": "2026-12-10"
@@ -196781,31 +196779,31 @@
       "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/commande-de-livres-bleus-en-librairie-018-1.webp",
       "collection": "Identité visuelle",
       "status": "visually_reviewed",
-      "sha256": "79aa47540e70f278cad3508e4ae5e38a36521020c775af8eac2dab9c235302ca",
-      "visual_label": "Commande de livres bleus en librairie",
+      "sha256": "de749bae242ca13462c52df37ac2c429bf2aa17bed9e7ca859233f1d90382fde",
+      "visual_label": "Deux élèves passent une commande de livres bleus",
       "visual_keywords": [
-        "livres",
-        "bleu",
+        "livres bleus",
+        "libraire",
         "commande",
-        "librairie"
+        "deux élèves"
       ],
-      "current_label": "Commande de livres bleus en librairie",
-      "current_keywords": "livres bleu commande librairie"
+      "current_label": "Deux élèves passent une commande de livres bleus",
+      "current_keywords": "livres bleus libraire commande deux élèves"
     },
     {
       "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/commande-de-livres-verts-en-librairie-018-2.webp",
       "collection": "Identité visuelle",
       "status": "visually_reviewed",
-      "sha256": "315d816b81b1929534412c5fffa7d77a62297f3d3abceb988ec950ff0d6542b2",
-      "visual_label": "Commande de livres verts en librairie",
+      "sha256": "9dddb9a9d3dadd5a33e1c2f4ebe8e8cbabd39f01fb9a79ede8cf81eec344938b",
+      "visual_label": "Deux élèves passent une commande de livres verts",
       "visual_keywords": [
-        "livres",
-        "vert",
+        "livres verts",
+        "libraire",
         "commande",
-        "librairie"
+        "deux élèves"
       ],
-      "current_label": "Commande de livres verts en librairie",
-      "current_keywords": "livres vert commande librairie"
+      "current_label": "Deux élèves passent une commande de livres verts",
+      "current_keywords": "livres verts libraire commande deux élèves"
     },
     {
       "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/montage-de-supports-pour-des-lanternes-019-1.webp",
@@ -207399,6 +207397,3013 @@
       ],
       "current_label": "Des billes rangées dans des bols",
       "current_keywords": "minuteur billes de verre billes colorées bols"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-10-1-un-premier-groupe-commande-des-tasses.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7d714488b3e880be4d13382a8cdea143de2d0953eaf1be31df2892f7d0093d8a",
+      "visual_label": "Un premier groupe commande des tasses",
+      "visual_keywords": [
+        "tasses colorées",
+        "anses",
+        "paiement en pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des tasses",
+      "current_keywords": "tasses colorées anses paiement en pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-10-2-un-second-groupe-commande-des-tasses.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "baae590363255cb8c65562dbd788b2668b527f51742a63166ef8af8d0dcf61fe",
+      "visual_label": "Un second groupe commande des tasses",
+      "visual_keywords": [
+        "tasses colorées",
+        "anses",
+        "paiement en pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des tasses",
+      "current_keywords": "tasses colorées anses paiement en pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-12-1-un-premier-groupe-commande-des-boutons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9eb92525bb8688946c01dfea4e6195e95bec26c27dc779049163db9c277d876c",
+      "visual_label": "Un premier groupe commande des boutons",
+      "visual_keywords": [
+        "boutons de couture multicolores",
+        "trous",
+        "monnaie",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des boutons",
+      "current_keywords": "boutons de couture multicolores trous monnaie commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-12-2-un-second-groupe-commande-des-boutons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "49b1133f2ed186b36df37a7ca01436bca5663641f1fd30245d755521e57bc9f0",
+      "visual_label": "Un second groupe commande des boutons",
+      "visual_keywords": [
+        "boutons de couture multicolores",
+        "trous",
+        "monnaie",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des boutons",
+      "current_keywords": "boutons de couture multicolores trous monnaie commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-14-1-un-premier-groupe-commande-des-sandwichs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2e6389c63a797382ec276f9614cca30a3ec15f0db2b0237c668210e03aadd95d",
+      "visual_label": "Un premier groupe commande des sandwichs",
+      "visual_keywords": [
+        "sandwichs",
+        "pain garni",
+        "pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des sandwichs",
+      "current_keywords": "sandwichs pain garni pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-14-2-un-second-groupe-commande-des-sandwichs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e3d2ea1bbfd2da77bae9f85a61f03c9c6ae61d5b3a1fad9f9c628d141416d5ca",
+      "visual_label": "Un second groupe commande des sandwichs",
+      "visual_keywords": [
+        "sandwichs",
+        "pain garni",
+        "pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des sandwichs",
+      "current_keywords": "sandwichs pain garni pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-16-1-un-premier-groupe-commande-des-casques-de-velo.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b5c7d60ec34d4ff0f272e8499d2c8d42d8074b7f74a34a77cd91d0a75ce2b8e7",
+      "visual_label": "Un premier groupe commande des casques de vélo",
+      "visual_keywords": [
+        "casques de vélo",
+        "couleur blanche bleue et rouge",
+        "monnaie",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des casques de vélo",
+      "current_keywords": "casques de vélo couleur blanche bleue et rouge monnaie commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-16-2-un-second-groupe-commande-des-casques-de-velo.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6d2f41394d28fb9492a1b8092463486556b38e8aa0adcc5779ec363a3f96fdee",
+      "visual_label": "Un second groupe commande des casques de vélo",
+      "visual_keywords": [
+        "casques de vélo",
+        "couleur blanche bleue et rouge",
+        "monnaie",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des casques de vélo",
+      "current_keywords": "casques de vélo couleur blanche bleue et rouge monnaie commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-18-1-un-premier-groupe-commande-des-carreaux-de-mosaique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c8426b50e91092cc5ba4fbbc5a2fbb63fe89bc7df9f07518fbf61a6af7a3e33e",
+      "visual_label": "Un premier groupe commande des carreaux de mosaïque",
+      "visual_keywords": [
+        "carreaux de mosaïque multicolores",
+        "petits carrés",
+        "caisse",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des carreaux de mosaïque",
+      "current_keywords": "carreaux de mosaïque multicolores petits carrés caisse commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-18-2-un-second-groupe-commande-des-carreaux-de-mosaique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "69dc96471c0e99e6af55bf5614f8b58f3645e2fef931d8ba13b1d427ef29af9d",
+      "visual_label": "Un second groupe commande des carreaux de mosaïque",
+      "visual_keywords": [
+        "carreaux de mosaïque multicolores",
+        "petits carrés",
+        "caisse",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des carreaux de mosaïque",
+      "current_keywords": "carreaux de mosaïque multicolores petits carrés caisse commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-2-1-un-premier-groupe-commande-des-maillots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "248315871113b487b85975e36d98d284037c8709b7c9687bb2a3bb1f84cdfc9e",
+      "visual_label": "Un premier groupe commande des maillots",
+      "visual_keywords": [
+        "maillots blancs et bleus",
+        "vêtements de sport",
+        "pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des maillots",
+      "current_keywords": "maillots blancs et bleus vêtements de sport pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-2-2-un-second-groupe-commande-des-maillots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6371c669aa7071bd7bdff34f4cae6f5167c6327fde80f57e354cf5ffb25014d0",
+      "visual_label": "Un second groupe commande des maillots",
+      "visual_keywords": [
+        "maillots blancs et bleus",
+        "vêtements de sport",
+        "pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des maillots",
+      "current_keywords": "maillots blancs et bleus vêtements de sport pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-20-1-un-premier-groupe-commande-des-muffins.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1a8dd4364b9e17379085334a98f343eea8268192c5f7cf8b013b6ebe15d17d7c",
+      "visual_label": "Un premier groupe commande des muffins",
+      "visual_keywords": [
+        "muffins",
+        "pépites de chocolat",
+        "paiement",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des muffins",
+      "current_keywords": "muffins pépites de chocolat paiement commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-20-2-un-second-groupe-commande-des-muffins.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0abac1da44b81a0fb7c7d3233f2f1944d94c42531f05d8ad862a27a667450582",
+      "visual_label": "Un second groupe commande des muffins",
+      "visual_keywords": [
+        "muffins",
+        "pépites de chocolat",
+        "paiement",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des muffins",
+      "current_keywords": "muffins pépites de chocolat paiement commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-22-1-un-premier-groupe-commande-des-toupies.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "85ebd051e21f5b4a2e0b933a358f58a3db90942eb4098ae2ab25b049e37f9682",
+      "visual_label": "Un premier groupe commande des toupies",
+      "visual_keywords": [
+        "toupies en bois",
+        "jouets multicolores",
+        "monnaie",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des toupies",
+      "current_keywords": "toupies en bois jouets multicolores monnaie commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-22-2-un-second-groupe-commande-des-toupies.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b36f0c4411ca2c1b7df286c90d9a825f21c39cd01ea3186fc541ad447d0ce58a",
+      "visual_label": "Un second groupe commande des toupies",
+      "visual_keywords": [
+        "toupies en bois",
+        "jouets multicolores",
+        "monnaie",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des toupies",
+      "current_keywords": "toupies en bois jouets multicolores monnaie commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-24-1-un-premier-groupe-commande-des-gobelets-de-poterie.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "484ac16003af702870ac0857e832c74a0d725977174664e232466bd81e76d7da",
+      "visual_label": "Un premier groupe commande des gobelets de poterie",
+      "visual_keywords": [
+        "gobelets de céramique",
+        "poterie vernissée",
+        "achat",
+        "commande"
+      ],
+      "current_label": "Un premier groupe commande des gobelets de poterie",
+      "current_keywords": "gobelets de céramique poterie vernissée achat commande"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-24-2-un-second-groupe-commande-des-gobelets-de-poterie.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0076019700444738f0447a7cda4e11056eff0696db0c0657291f0e040987aa5b",
+      "visual_label": "Un second groupe commande des gobelets de poterie",
+      "visual_keywords": [
+        "gobelets de céramique",
+        "poterie vernissée",
+        "achat",
+        "commande"
+      ],
+      "current_label": "Un second groupe commande des gobelets de poterie",
+      "current_keywords": "gobelets de céramique poterie vernissée achat commande"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-26-1-un-premier-groupe-commande-des-cahiers.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bb322a79e2e7646e6922eb7c8a4b4f302cfc0632230d393a37b1a5b8b86a317d",
+      "visual_label": "Un premier groupe commande des cahiers",
+      "visual_keywords": [
+        "cahiers à spirale",
+        "feuilles",
+        "pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des cahiers",
+      "current_keywords": "cahiers à spirale feuilles pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-26-2-un-second-groupe-commande-des-cahiers.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d005f83efdcc4d7c4d5b462bff150c617d1afbac1effc13de79bf3a662b85e6e",
+      "visual_label": "Un second groupe commande des cahiers",
+      "visual_keywords": [
+        "cahiers à spirale",
+        "feuilles",
+        "pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des cahiers",
+      "current_keywords": "cahiers à spirale feuilles pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-28-1-un-premier-groupe-commande-des-raquettes-de-tennis.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5d1cf0ef0f754bf669dccc9b2e8e78cfec170e7d26b3e9c77ee082f7f32c3f83",
+      "visual_label": "Un premier groupe commande des raquettes de tennis",
+      "visual_keywords": [
+        "raquettes de tennis",
+        "tamis",
+        "achat",
+        "commande"
+      ],
+      "current_label": "Un premier groupe commande des raquettes de tennis",
+      "current_keywords": "raquettes de tennis tamis achat commande"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-28-2-un-second-groupe-commande-des-raquettes-de-tennis.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a8274ec5189839e04a97bf50e93f09413c062a0eb32bd82a91d99b97ff9b099a",
+      "visual_label": "Un second groupe commande des raquettes de tennis",
+      "visual_keywords": [
+        "raquettes de tennis",
+        "tamis",
+        "achat",
+        "commande"
+      ],
+      "current_label": "Un second groupe commande des raquettes de tennis",
+      "current_keywords": "raquettes de tennis tamis achat commande"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-30-1-un-premier-groupe-commande-des-batonnets-en-bois.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "99cbaea76e9b0f94440e3be62d15f90783a8720bb1d1e3e3427c69ed53c7ec2b",
+      "visual_label": "Un premier groupe commande des bâtonnets en bois",
+      "visual_keywords": [
+        "bâtonnets clairs",
+        "plateau",
+        "monnaie",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des bâtonnets en bois",
+      "current_keywords": "bâtonnets clairs plateau monnaie commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-30-2-un-second-groupe-commande-des-batonnets-en-bois.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "677f7c9f1ec01c471297b974e867be51f450c057185824393d16c7b1bcabc0d8",
+      "visual_label": "Un second groupe commande des bâtonnets en bois",
+      "visual_keywords": [
+        "bâtonnets clairs",
+        "plateau",
+        "monnaie",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des bâtonnets en bois",
+      "current_keywords": "bâtonnets clairs plateau monnaie commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-32-1-un-premier-groupe-commande-des-cartes-a-jouer.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "98b393fbc7a9a1fe62a3a5446d0ce078cc934275402fe20793a97a1759625d43",
+      "visual_label": "Un premier groupe commande des cartes à jouer",
+      "visual_keywords": [
+        "cartes à jouer",
+        "dos rouges",
+        "paquets",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des cartes à jouer",
+      "current_keywords": "cartes à jouer dos rouges paquets commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-32-2-un-second-groupe-commande-des-cartes-a-jouer.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "74c503ae871544641a2e9b9a9f38008b870f67b5620ad1f9d06883dc3481eab1",
+      "visual_label": "Un second groupe commande des cartes à jouer",
+      "visual_keywords": [
+        "cartes à jouer",
+        "dos rouges",
+        "paquets",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des cartes à jouer",
+      "current_keywords": "cartes à jouer dos rouges paquets commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-34-1-un-premier-groupe-commande-des-bouteilles-deau.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "42315f0628c861869cc0f7e600daba2d41e801cdcf27429b304c8ae6a2afe499",
+      "visual_label": "Un premier groupe commande des bouteilles d’eau",
+      "visual_keywords": [
+        "bouteilles d’eau",
+        "bouchons bleus",
+        "paiement",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des bouteilles d’eau",
+      "current_keywords": "bouteilles d’eau bouchons bleus paiement commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-34-2-un-second-groupe-commande-des-bouteilles-deau.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c2f9a2128afacbd3f6996e51dfdd0768e9fea0ad0c778eacd57a4b2e2afed7f3",
+      "visual_label": "Un second groupe commande des bouteilles d’eau",
+      "visual_keywords": [
+        "bouteilles d’eau",
+        "bouchons bleus",
+        "paiement",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des bouteilles d’eau",
+      "current_keywords": "bouteilles d’eau bouchons bleus paiement commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-36-1-un-premier-groupe-commande-des-bandes-dessinees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e320ae47b911b21739d0b8a87d525350a7d2661b9dd7d7312b5c2c2d907e8e0d",
+      "visual_label": "Un premier groupe commande des bandes dessinées",
+      "visual_keywords": [
+        "couvertures illustrées",
+        "bandes dessinées",
+        "livres",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des bandes dessinées",
+      "current_keywords": "couvertures illustrées bandes dessinées livres commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-36-2-un-second-groupe-commande-des-bandes-dessinees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d4151c00e7c336aff044107f5a7cdaa76e4b7053782aeecfda0955634a570e3c",
+      "visual_label": "Un second groupe commande des bandes dessinées",
+      "visual_keywords": [
+        "couvertures illustrées",
+        "bandes dessinées",
+        "livres",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des bandes dessinées",
+      "current_keywords": "couvertures illustrées bandes dessinées livres commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-38-1-un-premier-groupe-commande-des-planches-de-bois.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f0057e782e44a1969a947b83735d523865f8761298a186c38ed5316139cc61ef",
+      "visual_label": "Un premier groupe commande des planches de bois",
+      "visual_keywords": [
+        "planches en bois",
+        "bois clair",
+        "paiement en pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des planches de bois",
+      "current_keywords": "planches en bois bois clair paiement en pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-38-2-un-second-groupe-commande-des-planches-de-bois.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "92837eddfbf2b37ddc6a4274b441c1cc6756b72d8cae4b1989303ed17dd26505",
+      "visual_label": "Un second groupe commande des planches de bois",
+      "visual_keywords": [
+        "planches en bois",
+        "bois clair",
+        "paiement en pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des planches de bois",
+      "current_keywords": "planches en bois bois clair paiement en pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-4-1-un-premier-groupe-commande-des-lanternes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7d67b307f39240c079d9497775ef786715529cb44e18002fcb7c8408245d3f7f",
+      "visual_label": "Un premier groupe commande des lanternes",
+      "visual_keywords": [
+        "lanternes en papier",
+        "lanternes rouges et jaunes",
+        "pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des lanternes",
+      "current_keywords": "lanternes en papier lanternes rouges et jaunes pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-4-2-un-second-groupe-commande-des-lanternes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d03c45efef9d8972a8919b3fdafb03472b3979d9eca687caa91d90f08ddab554",
+      "visual_label": "Un second groupe commande des lanternes",
+      "visual_keywords": [
+        "lanternes en papier",
+        "lanternes rouges et jaunes",
+        "pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des lanternes",
+      "current_keywords": "lanternes en papier lanternes rouges et jaunes pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-40-1-un-premier-groupe-commande-des-medailles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dc2681e93ead8962901bd3e7920392994ab0a5d8a160ca47fa15ad13ec2f74ed",
+      "visual_label": "Un premier groupe commande des médailles",
+      "visual_keywords": [
+        "médailles dorées",
+        "rubans tricolores",
+        "paiement",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des médailles",
+      "current_keywords": "médailles dorées rubans tricolores paiement commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-40-2-un-second-groupe-commande-des-medailles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "01dbf33a74bc0f5da0bf3b31c81ed0ee02863831c7e57d39ecb8734c7634702b",
+      "visual_label": "Un second groupe commande des médailles",
+      "visual_keywords": [
+        "médailles dorées",
+        "rubans tricolores",
+        "paiement",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des médailles",
+      "current_keywords": "médailles dorées rubans tricolores paiement commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-42-1-un-premier-groupe-commande-des-quilles-de-bowling.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5ff72f35a84f54864b6b2c3e8394da165fe3009be6db43e8b3fe4d7fd32fef9b",
+      "visual_label": "Un premier groupe commande des quilles de bowling",
+      "visual_keywords": [
+        "quilles blanches",
+        "bandes rouges",
+        "pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des quilles de bowling",
+      "current_keywords": "quilles blanches bandes rouges pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-42-2-un-second-groupe-commande-des-quilles-de-bowling.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "983af385ce24a32d54edb48296d79e1e903f92a58905e7849131a6eaa87517e6",
+      "visual_label": "Un second groupe commande des quilles de bowling",
+      "visual_keywords": [
+        "quilles blanches",
+        "bandes rouges",
+        "pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des quilles de bowling",
+      "current_keywords": "quilles blanches bandes rouges pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-44-1-un-premier-groupe-commande-des-boites-en-carton.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7edbcf8326506f12d360f694746247bbb273109fd6c9d7ca626b27a3da9d33f4",
+      "visual_label": "Un premier groupe commande des boîtes en carton",
+      "visual_keywords": [
+        "cartons",
+        "boîtes à couvercle",
+        "paiement comptant",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des boîtes en carton",
+      "current_keywords": "cartons boîtes à couvercle paiement comptant commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-44-2-un-second-groupe-commande-des-boites-en-carton.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b55f42c9481390284906a96d6e703ecd1ed67abf835abe6b111bfeb8d2cf2269",
+      "visual_label": "Un second groupe commande des boîtes en carton",
+      "visual_keywords": [
+        "cartons",
+        "boîtes à couvercle",
+        "paiement comptant",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des boîtes en carton",
+      "current_keywords": "cartons boîtes à couvercle paiement comptant commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-46-1-un-premier-groupe-commande-des-chaussures-de-sport.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e42951e2fcfcb9f72f809026f40b9bc980a833aa32583b2aa8f28a4087ad8539",
+      "visual_label": "Un premier groupe commande des chaussures de sport",
+      "visual_keywords": [
+        "baskets blanches",
+        "lacets",
+        "paiement en pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des chaussures de sport",
+      "current_keywords": "baskets blanches lacets paiement en pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-46-2-un-second-groupe-commande-des-chaussures-de-sport.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3d1410cd6684db0e7f221b8224c3a5c4348d9b6271ba3975fef28d6309480f4a",
+      "visual_label": "Un second groupe commande des chaussures de sport",
+      "visual_keywords": [
+        "baskets blanches",
+        "lacets",
+        "paiement en pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des chaussures de sport",
+      "current_keywords": "baskets blanches lacets paiement en pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-48-1-un-premier-groupe-commande-des-assiettes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d06a55e641763787c5b49b3cfe3eb93bd0767dfff702a9d1e9166241982dcb74",
+      "visual_label": "Un premier groupe commande des assiettes",
+      "visual_keywords": [
+        "assiettes blanches",
+        "vaisselle",
+        "piles",
+        "paiement",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des assiettes",
+      "current_keywords": "assiettes blanches vaisselle piles paiement commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-48-2-un-second-groupe-commande-des-assiettes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8e271990eee73170e90e555c2516946a25bfaf3d7e83f1c9a34fd24e7accf74c",
+      "visual_label": "Un second groupe commande des assiettes",
+      "visual_keywords": [
+        "assiettes blanches",
+        "vaisselle",
+        "piles",
+        "paiement",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des assiettes",
+      "current_keywords": "assiettes blanches vaisselle piles paiement commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-6-1-un-premier-groupe-commande-des-balles-de-jonglage.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7b3ae60360976c50ab189be530e6afcc6e356e7340d73e1b9d39c3b3960861f7",
+      "visual_label": "Un premier groupe commande des balles de jonglage",
+      "visual_keywords": [
+        "balles multicolores",
+        "quartiers de tissu",
+        "pièce de monnaie",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des balles de jonglage",
+      "current_keywords": "balles multicolores quartiers de tissu pièce de monnaie commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-6-2-un-second-groupe-commande-des-balles-de-jonglage.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "125f1caf71f4e576b58e103a25ee0d34f90852135915a4a2d9ee135b7f416cab",
+      "visual_label": "Un second groupe commande des balles de jonglage",
+      "visual_keywords": [
+        "balles multicolores",
+        "quartiers de tissu",
+        "pièce de monnaie",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des balles de jonglage",
+      "current_keywords": "balles multicolores quartiers de tissu pièce de monnaie commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-8-1-un-premier-groupe-commande-des-ballons-de-baudruche.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "56897ded552146fd852e89eef03d95d8a2461970915af8b27621b6e80d8e544f",
+      "visual_label": "Un premier groupe commande des ballons de baudruche",
+      "visual_keywords": [
+        "ballons dégonflés",
+        "couleurs",
+        "caisse",
+        "paiement en pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un premier groupe commande des ballons de baudruche",
+      "current_keywords": "ballons dégonflés couleurs caisse paiement en pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-b-8-2-un-second-groupe-commande-des-ballons-de-baudruche.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3b24e7fad5b5b4c4688f3550ac3bd9821dc29ca1ca15017271dfe35bbb000d67",
+      "visual_label": "Un second groupe commande des ballons de baudruche",
+      "visual_keywords": [
+        "ballons dégonflés",
+        "couleurs",
+        "caisse",
+        "paiement en pièces",
+        "commande",
+        "achat"
+      ],
+      "current_label": "Un second groupe commande des ballons de baudruche",
+      "current_keywords": "ballons dégonflés couleurs caisse paiement en pièces commande achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/soustraction-multiplication/problemes-falc-plusieurs-etapes-27-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7092dfa97c00095759ad416ca0bb39ffce2217e3d977940c00182de015ae7113",
+      "visual_label": "Trois élèves en bleu repiquent des salades",
+      "visual_keywords": [
+        "salades",
+        "jeunes plants",
+        "jardinage",
+        "bac de terre",
+        "élèves"
+      ],
+      "current_label": "Trois élèves en bleu repiquent des salades",
+      "current_keywords": "salades jeunes plants jardinage bac de terre élèves"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/soustraction-multiplication/problemes-falc-plusieurs-etapes-27-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f20cbef2d55eb2ece9fb167286f1ab067f969b8ffe6ae8e1ab136ef3931e2eb7",
+      "visual_label": "Trois élèves en ocre et beige repiquent des salades",
+      "visual_keywords": [
+        "salades",
+        "jeunes plants",
+        "jardinage",
+        "bac de terre",
+        "élèves"
+      ],
+      "current_label": "Trois élèves en ocre et beige repiquent des salades",
+      "current_keywords": "salades jeunes plants jardinage bac de terre élèves"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-1-1-un-premier-groupe-apporte-des-croissants.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3d39f5ac8ef315bbd0d20cf47ff0acef4a6a14c901b5d6cb34e5d1ca29e2e2b1",
+      "visual_label": "Un premier groupe apporte des croissants",
+      "visual_keywords": [
+        "croissants",
+        "viennoiseries",
+        "caisse en bois",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des croissants",
+      "current_keywords": "croissants viennoiseries caisse en bois jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-1-2-un-second-groupe-apporte-des-croissants.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d24dec60f1a9c4ca12c23095be36297a54b8dd259195296a7a0a4cd1bc4f6b5c",
+      "visual_label": "Un second groupe apporte des croissants",
+      "visual_keywords": [
+        "croissants",
+        "viennoiseries",
+        "caisse en bois",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des croissants",
+      "current_keywords": "croissants viennoiseries caisse en bois jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-1-3-des-jeunes-partagent-des-croissants-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bbca509f1e65f4a3bbd3ceee36b198d6789d7dc0c0883afb6b28fabb0247c5dc",
+      "visual_label": "Des jeunes partagent des croissants en parts égales",
+      "visual_keywords": [
+        "croissants",
+        "viennoiseries",
+        "caisse en bois",
+        "jeunes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des croissants en parts égales",
+      "current_keywords": "croissants viennoiseries caisse en bois jeunes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-11-1-un-premier-groupe-apporte-des-feuilles-pour-affiches.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e3d45ad1ce5aa78e9270bc9e836d7ca582349b5dc277b42eaa0ef0ce09798da7",
+      "visual_label": "Un premier groupe apporte des feuilles pour affiches",
+      "visual_keywords": [
+        "feuilles de couleurs",
+        "piles d’affiches",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des feuilles pour affiches",
+      "current_keywords": "feuilles de couleurs piles d’affiches jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-11-2-un-second-groupe-apporte-des-feuilles-pour-affiches.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b9ab38db38793af6766c2658061dd92d779aab38e0125e6d33f13e8ca6b3b95d",
+      "visual_label": "Un second groupe apporte des feuilles pour affiches",
+      "visual_keywords": [
+        "feuilles de couleurs",
+        "piles d’affiches",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des feuilles pour affiches",
+      "current_keywords": "feuilles de couleurs piles d’affiches jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-11-3-des-jeunes-partagent-des-feuilles-pour-affiches-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0eedf0a36db55ab8eb5dc8f73be00895c71d0497bc6938b169e3cb09815b70ef",
+      "visual_label": "Des jeunes partagent des feuilles pour affiches en parts égales",
+      "visual_keywords": [
+        "feuilles de couleurs",
+        "piles d’affiches",
+        "jeunes filles",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des feuilles pour affiches en parts égales",
+      "current_keywords": "feuilles de couleurs piles d’affiches jeunes filles répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-13-1-un-premier-groupe-apporte-des-flechettes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8aa893e95e09b1ed942357077b2d92473925872565e2486f1bca2895735f926b",
+      "visual_label": "Un premier groupe apporte des fléchettes",
+      "visual_keywords": [
+        "fléchettes",
+        "ailettes rouges et bleues",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des fléchettes",
+      "current_keywords": "fléchettes ailettes rouges et bleues garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-13-2-un-second-groupe-apporte-des-flechettes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "569d0b86b67b61f9907415ec43851bc1d148250eb24ffd615948dcf066ac54ef",
+      "visual_label": "Un second groupe apporte des fléchettes",
+      "visual_keywords": [
+        "fléchettes",
+        "ailettes rouges et bleues",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des fléchettes",
+      "current_keywords": "fléchettes ailettes rouges et bleues garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-13-3-des-jeunes-partagent-des-flechettes-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "23d9d50d442c01e2c5ded2b7723a355f900cc9263e9c1eabcfcb61c179909f52",
+      "visual_label": "Des jeunes partagent des fléchettes en parts égales",
+      "visual_keywords": [
+        "fléchettes",
+        "ailettes rouges et bleues",
+        "garçons",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des fléchettes en parts égales",
+      "current_keywords": "fléchettes ailettes rouges et bleues garçons répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-15-1-un-premier-groupe-apporte-des-jumelles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ea2e29f8bfa0a7841843e0ca9174e6d65fbf4014fece56c1f0a7cf2fefde31b0",
+      "visual_label": "Un premier groupe apporte des jumelles",
+      "visual_keywords": [
+        "jumelles",
+        "étuis noirs ouverts",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des jumelles",
+      "current_keywords": "jumelles étuis noirs ouverts jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-15-2-un-second-groupe-apporte-des-jumelles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9ab8ca6c778073ce58013b8d23d95b37182ac891426f967bbcf0b3bddbe73e9a",
+      "visual_label": "Un second groupe apporte des jumelles",
+      "visual_keywords": [
+        "jumelles",
+        "étuis noirs ouverts",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des jumelles",
+      "current_keywords": "jumelles étuis noirs ouverts jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-15-3-des-jeunes-partagent-des-jumelles-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8217ec356799c5f83ef9aab2072df80182f6ea1a4c12eea6935d228e8b429506",
+      "visual_label": "Des jeunes partagent des jumelles en parts égales",
+      "visual_keywords": [
+        "jumelles",
+        "étuis noirs ouverts",
+        "jeunes filles",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des jumelles en parts égales",
+      "current_keywords": "jumelles étuis noirs ouverts jeunes filles répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-17-1-un-premier-groupe-apporte-des-pains-ronds.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "33da8d663fb48b83fce75b904c4930c8cb38dc442ca394758aeb8aaea3787057",
+      "visual_label": "Un premier groupe apporte des pains ronds",
+      "visual_keywords": [
+        "pains dorés",
+        "paniers",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des pains ronds",
+      "current_keywords": "pains dorés paniers jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-17-2-un-second-groupe-apporte-des-pains-ronds.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "39ba999b6e88cc54096ea73285b5f46490d7a2b23bb77a1dfd902f6ae1386331",
+      "visual_label": "Un second groupe apporte des pains ronds",
+      "visual_keywords": [
+        "pains dorés",
+        "paniers",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des pains ronds",
+      "current_keywords": "pains dorés paniers jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-17-3-des-jeunes-partagent-des-pains-ronds-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "53377e069633d7aaae58c6d1a4435cc50b3d3aff2b34ff0b962cc42b0cf6af0d",
+      "visual_label": "Des jeunes partagent des pains ronds en parts égales",
+      "visual_keywords": [
+        "pains dorés",
+        "paniers",
+        "jeunes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des pains ronds en parts égales",
+      "current_keywords": "pains dorés paniers jeunes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-19-1-un-premier-groupe-apporte-des-enveloppes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "53f774feca88f1085caa34f57ae87bfd88e54a4c712fb4f29c0baad2a77b6160",
+      "visual_label": "Un premier groupe apporte des enveloppes",
+      "visual_keywords": [
+        "enveloppes blanches",
+        "papier",
+        "bacs en bois",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des enveloppes",
+      "current_keywords": "enveloppes blanches papier bacs en bois apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-19-2-un-second-groupe-apporte-des-enveloppes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e1b348e6e343a0ec20d57935bfb0624370868cdfb18da38542f5d74ec80e229d",
+      "visual_label": "Un second groupe apporte des enveloppes",
+      "visual_keywords": [
+        "enveloppes blanches",
+        "papier",
+        "bacs en bois",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des enveloppes",
+      "current_keywords": "enveloppes blanches papier bacs en bois apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-19-3-des-jeunes-partagent-des-enveloppes-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7afac73acad888568f6496f687ac703a154bce78b46addf84304bf875235155d",
+      "visual_label": "Des jeunes partagent des enveloppes en parts égales",
+      "visual_keywords": [
+        "enveloppes blanches",
+        "papier",
+        "bacs en bois",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des enveloppes en parts égales",
+      "current_keywords": "enveloppes blanches papier bacs en bois répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-21-1-un-premier-groupe-apporte-des-nichoirs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "db8ac12f320d29a3505194838aa54d6680e9d3d92a7f085ab17e2a20e363b586",
+      "visual_label": "Un premier groupe apporte des nichoirs",
+      "visual_keywords": [
+        "nichoirs en bois",
+        "cabanes à oiseaux",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des nichoirs",
+      "current_keywords": "nichoirs en bois cabanes à oiseaux jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-21-2-un-second-groupe-apporte-des-nichoirs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9c09374b1385040fc66028ad9d2382a3c1faee5204bfee4d73d3c160ee29797f",
+      "visual_label": "Un second groupe apporte des nichoirs",
+      "visual_keywords": [
+        "nichoirs en bois",
+        "cabanes à oiseaux",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des nichoirs",
+      "current_keywords": "nichoirs en bois cabanes à oiseaux jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-21-3-des-jeunes-partagent-des-nichoirs-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d4fc23ff86527c19f089b6d10229507909e3f28e4b11bab572a181b7fe8fa7fb",
+      "visual_label": "Des jeunes partagent des nichoirs en parts égales",
+      "visual_keywords": [
+        "nichoirs en bois",
+        "cabanes à oiseaux",
+        "jeunes filles",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des nichoirs en parts égales",
+      "current_keywords": "nichoirs en bois cabanes à oiseaux jeunes filles répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-23-1-un-premier-groupe-apporte-des-drapeaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "adb943919b822e9764cfbdc3850fe17fe6dea4fd95bcb88def023ea8ed60024b",
+      "visual_label": "Un premier groupe apporte des drapeaux",
+      "visual_keywords": [
+        "petits drapeaux rouges jaunes et bleus",
+        "hampes",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des drapeaux",
+      "current_keywords": "petits drapeaux rouges jaunes et bleus hampes garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-23-2-un-second-groupe-apporte-des-drapeaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "34ef162427e8ecf1eb7b927758d40e0b34ef006123e2ab867377c4fb5f830d58",
+      "visual_label": "Un second groupe apporte des drapeaux",
+      "visual_keywords": [
+        "petits drapeaux rouges jaunes et bleus",
+        "hampes",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des drapeaux",
+      "current_keywords": "petits drapeaux rouges jaunes et bleus hampes garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-23-3-des-jeunes-partagent-des-drapeaux-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "02ea1fb0b7d7ac49da6b160c1f31238ace0e7366bf8d3a7e0a4cd7ab86f23c59",
+      "visual_label": "Des jeunes partagent des drapeaux en parts égales",
+      "visual_keywords": [
+        "petits drapeaux rouges jaunes et bleus",
+        "hampes",
+        "garçons",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des drapeaux en parts égales",
+      "current_keywords": "petits drapeaux rouges jaunes et bleus hampes garçons répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-25-1-un-premier-groupe-apporte-des-carottes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "94f4feff7bb7007f285ea7b71973beea816cdfed45dce30d19c77f3b7765a51e",
+      "visual_label": "Un premier groupe apporte des carottes",
+      "visual_keywords": [
+        "carottes orange",
+        "fanes",
+        "jeunes",
+        "cagettes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des carottes",
+      "current_keywords": "carottes orange fanes jeunes cagettes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-25-2-un-second-groupe-apporte-des-carottes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d49c3773fee5896f4ddb495f2b7a14c17a6e091c58da80034b0311168a3e7b73",
+      "visual_label": "Un second groupe apporte des carottes",
+      "visual_keywords": [
+        "carottes orange",
+        "fanes",
+        "jeunes",
+        "cagettes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des carottes",
+      "current_keywords": "carottes orange fanes jeunes cagettes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-25-3-des-jeunes-partagent-des-carottes-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d13d2a3f21bf68b472c4541d2125935569db251d5d22a338f0b44e331aaf3bc5",
+      "visual_label": "Des jeunes partagent des carottes en parts égales",
+      "visual_keywords": [
+        "carottes orange",
+        "fanes",
+        "jeunes",
+        "cagettes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des carottes en parts égales",
+      "current_keywords": "carottes orange fanes jeunes cagettes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-27-1-un-premier-groupe-apporte-des-bonnets.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9721f6e8388e336920d0258dc00022c316575f60110f95fedb7f26d0cde12120",
+      "visual_label": "Un premier groupe apporte des bonnets",
+      "visual_keywords": [
+        "bonnets de laine",
+        "tricots colorés",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des bonnets",
+      "current_keywords": "bonnets de laine tricots colorés garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-27-2-un-second-groupe-apporte-des-bonnets.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b7d988e4edd9ea77abd75ceec459e1ce3c4f82a938767ed06dce9d4cebec7451",
+      "visual_label": "Un second groupe apporte des bonnets",
+      "visual_keywords": [
+        "bonnets de laine",
+        "tricots colorés",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des bonnets",
+      "current_keywords": "bonnets de laine tricots colorés garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-27-3-des-jeunes-partagent-des-bonnets-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3739c0b22f09901083e4ed62cfd61f6ab3dd62b0d16180b054f537dc1a6499af",
+      "visual_label": "Des jeunes partagent des bonnets en parts égales",
+      "visual_keywords": [
+        "bonnets de laine",
+        "tricots colorés",
+        "garçons",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des bonnets en parts égales",
+      "current_keywords": "bonnets de laine tricots colorés garçons répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-29-1-un-premier-groupe-apporte-des-pommes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f6baf83abe5f0369cd903b76eac3f175a0fd017f63fe663919b608a73d79eb93",
+      "visual_label": "Un premier groupe apporte des pommes",
+      "visual_keywords": [
+        "pommes rouges et vertes",
+        "fruits",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des pommes",
+      "current_keywords": "pommes rouges et vertes fruits jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-29-2-un-second-groupe-apporte-des-pommes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9e16ea1f298e102cc9f75bb94dd6fddb47e790ed0665b9cc9ac5ac4bc2cccc06",
+      "visual_label": "Un second groupe apporte des pommes",
+      "visual_keywords": [
+        "pommes rouges et vertes",
+        "fruits",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des pommes",
+      "current_keywords": "pommes rouges et vertes fruits jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-29-3-des-jeunes-partagent-des-pommes-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7004f2f031de7853f26c71de81b82db73e8a725a69a10465e03d657636574654",
+      "visual_label": "Des jeunes partagent des pommes en parts égales",
+      "visual_keywords": [
+        "pommes rouges et vertes",
+        "fruits",
+        "jeunes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des pommes en parts égales",
+      "current_keywords": "pommes rouges et vertes fruits jeunes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-3-1-un-premier-groupe-apporte-des-livres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cbfacc188cda419eab110b235b748ff74db4669ad77cf9bcd292a7576adb9816",
+      "visual_label": "Un premier groupe apporte des livres",
+      "visual_keywords": [
+        "livres à couvertures colorées",
+        "caisse en bois",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des livres",
+      "current_keywords": "livres à couvertures colorées caisse en bois jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-3-2-un-second-groupe-apporte-des-livres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e1e9fe9be8b060a197d817b3030b07c0843d143eee51ebe0126702cd87b57614",
+      "visual_label": "Un second groupe apporte des livres",
+      "visual_keywords": [
+        "livres à couvertures colorées",
+        "caisse en bois",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des livres",
+      "current_keywords": "livres à couvertures colorées caisse en bois jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-3-3-des-jeunes-partagent-des-livres-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3ee94546569329f319d303e8f87b580562ea44e2f9ecf048ca3ddf9bbed8bf7a",
+      "visual_label": "Des jeunes partagent des livres en parts égales",
+      "visual_keywords": [
+        "livres à couvertures colorées",
+        "caisse en bois",
+        "jeunes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des livres en parts égales",
+      "current_keywords": "livres à couvertures colorées caisse en bois jeunes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-31-1-un-premier-groupe-apporte-des-tablettes-de-chocolat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "72eb18ee5c027e5849486c2efc620bdbe3c29b3ed1cb627801b499db503c1968",
+      "visual_label": "Un premier groupe apporte des tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "chocolat en carrés",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat chocolat en carrés jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-31-2-un-second-groupe-apporte-des-tablettes-de-chocolat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "158bf74cd55dc7eb74c6562227749261dca04708d1133e14791379b213c4a7bc",
+      "visual_label": "Un second groupe apporte des tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "chocolat en carrés",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat chocolat en carrés jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-31-3-des-jeunes-partagent-des-tablettes-de-chocolat-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "38f6be028e473d9fef4bd8912dc38d49deedceee2cbc0297ff8be12c6ccab62e",
+      "visual_label": "Des jeunes partagent des tablettes de chocolat en parts égales",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "chocolat en carrés",
+        "jeunes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des tablettes de chocolat en parts égales",
+      "current_keywords": "tablettes de chocolat chocolat en carrés jeunes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-33-1-un-premier-groupe-apporte-des-planches-de-timbres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "339e72a990fb266ed3edc7df7fe6695579ca798e2befdfc799165d3a719a3beb",
+      "visual_label": "Un premier groupe apporte des planches de timbres",
+      "visual_keywords": [
+        "timbres illustrés",
+        "planches",
+        "bacs de bois",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des planches de timbres",
+      "current_keywords": "timbres illustrés planches bacs de bois apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-33-2-un-second-groupe-apporte-des-planches-de-timbres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "896e3fb11a3e96da286815778da714160a4dbda55658af6bf56464a48976f457",
+      "visual_label": "Un second groupe apporte des planches de timbres",
+      "visual_keywords": [
+        "timbres illustrés",
+        "planches",
+        "bacs de bois",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des planches de timbres",
+      "current_keywords": "timbres illustrés planches bacs de bois apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-33-3-des-jeunes-partagent-des-planches-de-timbres-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "edea4dc29213e3efe5ab6e89165869b9b6313f0c27f8a51447718cb517182d98",
+      "visual_label": "Des jeunes partagent des planches de timbres en parts égales",
+      "visual_keywords": [
+        "timbres illustrés",
+        "planches",
+        "bacs de bois",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des planches de timbres en parts égales",
+      "current_keywords": "timbres illustrés planches bacs de bois répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-35-1-un-premier-groupe-apporte-des-autocollants.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "abb07e86ac9803dec5107b4af924c2da86f2a867db8c0bb68d0419296842d78c",
+      "visual_label": "Un premier groupe apporte des autocollants",
+      "visual_keywords": [
+        "autocollants",
+        "formes et couleurs",
+        "planches",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des autocollants",
+      "current_keywords": "autocollants formes et couleurs planches jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-35-2-un-second-groupe-apporte-des-autocollants.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "56cd0b1bb21ee4f954487cf95250fb8f3a8d83f73ac5e7d8eee02e15944cda00",
+      "visual_label": "Un second groupe apporte des autocollants",
+      "visual_keywords": [
+        "autocollants",
+        "formes et couleurs",
+        "planches",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des autocollants",
+      "current_keywords": "autocollants formes et couleurs planches jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-35-3-des-jeunes-partagent-des-autocollants-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ed0fd3bf0d4163f1f80cb71d8bf42fbbd46224cd5b2aa1f039f94ccb1abed9d1",
+      "visual_label": "Des jeunes partagent des autocollants en parts égales",
+      "visual_keywords": [
+        "autocollants",
+        "formes et couleurs",
+        "planches",
+        "jeunes filles",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des autocollants en parts égales",
+      "current_keywords": "autocollants formes et couleurs planches jeunes filles répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-37-1-un-premier-groupe-apporte-des-roses-coupees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "90f8e97f55de855abc61402ade7d8ce0661532aa103f348e5eed003ba4e38791",
+      "visual_label": "Un premier groupe apporte des roses coupées",
+      "visual_keywords": [
+        "roses roses",
+        "fleurs coupées",
+        "cagettes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des roses coupées",
+      "current_keywords": "roses roses fleurs coupées cagettes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-37-2-un-second-groupe-apporte-des-roses-coupees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bc1667e298f240b848a692e404c6c98aec36f77603cec38e4262cfde9ea6b727",
+      "visual_label": "Un second groupe apporte des roses coupées",
+      "visual_keywords": [
+        "roses roses",
+        "fleurs coupées",
+        "cagettes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des roses coupées",
+      "current_keywords": "roses roses fleurs coupées cagettes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-37-3-des-jeunes-partagent-des-roses-coupees-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e856d681a6178c978dce69bdd1e673710ff90e084133d5c961b6055b28432ddc",
+      "visual_label": "Des jeunes partagent des roses coupées en parts égales",
+      "visual_keywords": [
+        "roses roses",
+        "fleurs coupées",
+        "cagettes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des roses coupées en parts égales",
+      "current_keywords": "roses roses fleurs coupées cagettes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-39-1-un-premier-groupe-apporte-des-gants.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "097dd7909018f02f76094ac5e93c9cb6142ed5e817a702e38ac5537c56d58837",
+      "visual_label": "Un premier groupe apporte des gants",
+      "visual_keywords": [
+        "gants bleus et blancs",
+        "paires",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des gants",
+      "current_keywords": "gants bleus et blancs paires jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-39-2-un-second-groupe-apporte-des-gants.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c828e05c47a12c868403301561a4c8094ad7173b75d8bfeaa15d8c42f3372d63",
+      "visual_label": "Un second groupe apporte des gants",
+      "visual_keywords": [
+        "gants bleus et blancs",
+        "paires",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des gants",
+      "current_keywords": "gants bleus et blancs paires jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-39-3-des-jeunes-partagent-des-gants-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "69fd4703eddcd4558fd81c007c0a6f76c623d74ea1cb1ffadefc8e6cf579e667",
+      "visual_label": "Des jeunes partagent des gants en parts égales",
+      "visual_keywords": [
+        "gants bleus et blancs",
+        "paires",
+        "jeunes filles",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des gants en parts égales",
+      "current_keywords": "gants bleus et blancs paires jeunes filles répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-41-1-un-premier-groupe-apporte-des-verres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c4855efbb4e6093b80b58fe94f9770de3af07c466b679098a370284bc9ce71a1",
+      "visual_label": "Un premier groupe apporte des verres",
+      "visual_keywords": [
+        "verres transparents",
+        "caisses en bois",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des verres",
+      "current_keywords": "verres transparents caisses en bois jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-41-2-un-second-groupe-apporte-des-verres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d4ed4f494bbffb06e83d22d9979f96cd56a4387d7b5dc39c243d200318347d1c",
+      "visual_label": "Un second groupe apporte des verres",
+      "visual_keywords": [
+        "verres transparents",
+        "caisses en bois",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des verres",
+      "current_keywords": "verres transparents caisses en bois jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-41-3-des-jeunes-partagent-des-verres-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "676f4b28e74ceed914785b085dbd03a37fb6eb6bd0ca762c08d4912577c190db",
+      "visual_label": "Des jeunes partagent des verres en parts égales",
+      "visual_keywords": [
+        "verres transparents",
+        "caisses en bois",
+        "jeunes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des verres en parts égales",
+      "current_keywords": "verres transparents caisses en bois jeunes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-43-1-un-premier-groupe-apporte-des-vis.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a7a105bc2bfd21f1e1e49e935196892ef57f8bcee14e29b55c4f47bf63ce6219",
+      "visual_label": "Un premier groupe apporte des vis",
+      "visual_keywords": [
+        "vis métalliques",
+        "bacs gris",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des vis",
+      "current_keywords": "vis métalliques bacs gris garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-43-2-un-second-groupe-apporte-des-vis.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b9a3ebf59683522cef0004530218b940ce253084c8403bd44f36946ccd90bed0",
+      "visual_label": "Un second groupe apporte des vis",
+      "visual_keywords": [
+        "vis métalliques",
+        "bacs gris",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des vis",
+      "current_keywords": "vis métalliques bacs gris garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-43-3-des-jeunes-partagent-des-vis-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9e817127c8e07c9b9f8dbbe79b9a9bcaa849803d46317973d6d180e129076528",
+      "visual_label": "Des jeunes partagent des vis en parts égales",
+      "visual_keywords": [
+        "vis métalliques",
+        "bacs gris",
+        "garçons",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des vis en parts égales",
+      "current_keywords": "vis métalliques bacs gris garçons répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-45-1-un-premier-groupe-apporte-des-bonbons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ff1a2c785f8477a7a5b61e9e74be151068148b61545bd5d6d4fbe9c37997e1fa",
+      "visual_label": "Un premier groupe apporte des bonbons",
+      "visual_keywords": [
+        "bonbons emballés multicolores",
+        "bacs gris",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des bonbons",
+      "current_keywords": "bonbons emballés multicolores bacs gris jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-45-2-un-second-groupe-apporte-des-bonbons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "55c29ae67922d26c40640f5e0830d9c61548fcc417ff6fb6fe9964bf57adc790",
+      "visual_label": "Un second groupe apporte des bonbons",
+      "visual_keywords": [
+        "bonbons emballés multicolores",
+        "bacs gris",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des bonbons",
+      "current_keywords": "bonbons emballés multicolores bacs gris jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-45-3-des-jeunes-partagent-des-bonbons-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "decdc7d178bbcaccfd70003d43c9334363949ce416e2c7e3b7dff11e33912b12",
+      "visual_label": "Des jeunes partagent des bonbons en parts égales",
+      "visual_keywords": [
+        "bonbons emballés multicolores",
+        "bacs gris",
+        "jeunes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des bonbons en parts égales",
+      "current_keywords": "bonbons emballés multicolores bacs gris jeunes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-47-1-un-premier-groupe-apporte-des-ampoules.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "eeea7f42acdf8c1333f7198cbb97960b97908019578276df74adef332f2fba89",
+      "visual_label": "Un premier groupe apporte des ampoules",
+      "visual_keywords": [
+        "ampoules transparentes",
+        "culots",
+        "bacs gris",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des ampoules",
+      "current_keywords": "ampoules transparentes culots bacs gris garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-47-2-un-second-groupe-apporte-des-ampoules.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cadf71651a5a044af634ee0a0cab56e4f86f7ea0fdf6392762a61b3493e653bb",
+      "visual_label": "Un second groupe apporte des ampoules",
+      "visual_keywords": [
+        "ampoules transparentes",
+        "culots",
+        "bacs gris",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des ampoules",
+      "current_keywords": "ampoules transparentes culots bacs gris garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-47-3-des-jeunes-partagent-des-ampoules-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5e5311bffb5d8f52ec976a56633ebda25b83605dbdbb03c0531d4e3b90533267",
+      "visual_label": "Des jeunes partagent des ampoules en parts égales",
+      "visual_keywords": [
+        "ampoules transparentes",
+        "culots",
+        "bacs gris",
+        "garçons",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des ampoules en parts égales",
+      "current_keywords": "ampoules transparentes culots bacs gris garçons répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-49-1-un-premier-groupe-apporte-des-ufs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "867294f0e71788274e0580d1832f5c97cebbcd11d18f176d4533f6146bb6dd5c",
+      "visual_label": "Un premier groupe apporte des œufs",
+      "visual_keywords": [
+        "œufs bruns",
+        "boîtes à œufs",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des œufs",
+      "current_keywords": "œufs bruns boîtes à œufs garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-49-2-un-second-groupe-apporte-des-ufs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "97b3d72d61cd8c3a50e08c22c24121d781580a3f5951b5d9208908235eae2efc",
+      "visual_label": "Un second groupe apporte des œufs",
+      "visual_keywords": [
+        "œufs bruns",
+        "boîtes à œufs",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des œufs",
+      "current_keywords": "œufs bruns boîtes à œufs garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-49-3-des-jeunes-partagent-des-ufs-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "50d1d63b53a75256594dcfe759bd4432492a66364e07ef5a77a1c798ea2c80d8",
+      "visual_label": "Des jeunes partagent des œufs en parts égales",
+      "visual_keywords": [
+        "œufs bruns",
+        "boîtes à œufs",
+        "garçons",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des œufs en parts égales",
+      "current_keywords": "œufs bruns boîtes à œufs garçons répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-5-1-un-premier-groupe-apporte-des-poires.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "40769beb8b8545df1a8d2c7214c63c4b8f0a9781c72b59ae429c88d0207890a1",
+      "visual_label": "Un premier groupe apporte des poires",
+      "visual_keywords": [
+        "poires vertes",
+        "cagettes de fruits",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des poires",
+      "current_keywords": "poires vertes cagettes de fruits jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-5-2-un-second-groupe-apporte-des-poires.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "58b857ddb85ebb7809a190d9c7c77bbc07ae5e04941e7f991e07e8d80a0f4f57",
+      "visual_label": "Un second groupe apporte des poires",
+      "visual_keywords": [
+        "poires vertes",
+        "cagettes de fruits",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des poires",
+      "current_keywords": "poires vertes cagettes de fruits jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-5-3-des-jeunes-partagent-des-poires-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9417eea9eaf377560773f5447472de065bc47a49322212b6e33d51a3f428cb1c",
+      "visual_label": "Des jeunes partagent des poires en parts égales",
+      "visual_keywords": [
+        "poires vertes",
+        "cagettes de fruits",
+        "jeunes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des poires en parts égales",
+      "current_keywords": "poires vertes cagettes de fruits jeunes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-51-1-un-premier-groupe-apporte-des-bocaux-de-graines.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0beec560bd534a6cce1c9f16467f0de800434c96ad42ea5056919804647610c1",
+      "visual_label": "Un premier groupe apporte des bocaux de graines",
+      "visual_keywords": [
+        "bocaux en verre à couvercle",
+        "graines",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des bocaux de graines",
+      "current_keywords": "bocaux en verre à couvercle graines jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-51-2-un-second-groupe-apporte-des-bocaux-de-graines.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d403b3762701790b67b12d80e3e18d41c614367f07aaeefbdb131e8e0e567047",
+      "visual_label": "Un second groupe apporte des bocaux de graines",
+      "visual_keywords": [
+        "bocaux en verre à couvercle",
+        "graines",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des bocaux de graines",
+      "current_keywords": "bocaux en verre à couvercle graines jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-51-3-des-jeunes-partagent-des-bocaux-de-graines-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cec2bf2edbbb3c02b99c67d1199a2fce48b17def6de3aa015b90f97377ab39ea",
+      "visual_label": "Des jeunes partagent des bocaux de graines en parts égales",
+      "visual_keywords": [
+        "bocaux en verre à couvercle",
+        "graines",
+        "jeunes filles",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des bocaux de graines en parts égales",
+      "current_keywords": "bocaux en verre à couvercle graines jeunes filles répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-53-1-un-premier-groupe-apporte-des-chaises.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "787c578439aeff2696dd3551a70e8aaad3a3448d3a25cc5607aca8b8619a7cce",
+      "visual_label": "Un premier groupe apporte des chaises",
+      "visual_keywords": [
+        "chaises jaunes",
+        "chaises empilables",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des chaises",
+      "current_keywords": "chaises jaunes chaises empilables jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-53-2-un-second-groupe-apporte-des-chaises.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "85960b27ec6ac608db5b217a55bdfb95dfbc924f8b6cc7e03213ee168b578334",
+      "visual_label": "Un second groupe apporte des chaises",
+      "visual_keywords": [
+        "chaises jaunes",
+        "chaises empilables",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des chaises",
+      "current_keywords": "chaises jaunes chaises empilables jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-53-3-des-jeunes-partagent-des-chaises-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c6eac32f1c632e752bd37e1b79fd7075b949b801b504d856bbfc60b7da724a9e",
+      "visual_label": "Des jeunes partagent des chaises en parts égales",
+      "visual_keywords": [
+        "chaises jaunes",
+        "chaises empilables",
+        "jeunes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des chaises en parts égales",
+      "current_keywords": "chaises jaunes chaises empilables jeunes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-55-1-un-premier-groupe-apporte-des-pots-de-peinture.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "69e5e80fc742c19ed7251ea6d0626068662189451a5dadbf34410ffc751e0c4f",
+      "visual_label": "Un premier groupe apporte des pots de peinture",
+      "visual_keywords": [
+        "pots de peinture colorée",
+        "anses",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des pots de peinture",
+      "current_keywords": "pots de peinture colorée anses garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-55-2-un-second-groupe-apporte-des-pots-de-peinture.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "93af2dbbceb849d1cd340ef36f2510bb1efee6dd17d5e8178699a94d09cac78c",
+      "visual_label": "Un second groupe apporte des pots de peinture",
+      "visual_keywords": [
+        "pots de peinture colorée",
+        "anses",
+        "garçons",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des pots de peinture",
+      "current_keywords": "pots de peinture colorée anses garçons apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-55-3-des-jeunes-partagent-des-pots-de-peinture-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9bf0fdfeb8d6b597ce8d4673c99ec6d9dae9885ca6e404297e146a4d9dc92fb9",
+      "visual_label": "Des jeunes partagent des pots de peinture en parts égales",
+      "visual_keywords": [
+        "pots de peinture colorée",
+        "anses",
+        "garçons",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des pots de peinture en parts égales",
+      "current_keywords": "pots de peinture colorée anses garçons répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-57-1-un-premier-groupe-apporte-des-oranges.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6048c3c622d0d830ba66137418f4b5493329260ed0c1045badb4b995681106f5",
+      "visual_label": "Un premier groupe apporte des oranges",
+      "visual_keywords": [
+        "oranges",
+        "cagettes en bois",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des oranges",
+      "current_keywords": "oranges cagettes en bois jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-57-2-un-second-groupe-apporte-des-oranges.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d5c0b87b24a5a39fa72e3f3a7fca3908c13f6cea93f8257c8bc94562d1e93ded",
+      "visual_label": "Un second groupe apporte des oranges",
+      "visual_keywords": [
+        "oranges",
+        "cagettes en bois",
+        "jeunes filles",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des oranges",
+      "current_keywords": "oranges cagettes en bois jeunes filles apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-57-3-des-jeunes-partagent-des-oranges-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f5c6cf61392cfea8511cd167d6d3c32a3413c8a0b4a2dd4e3b0a176cc50d44fd",
+      "visual_label": "Des jeunes partagent des oranges en parts égales",
+      "visual_keywords": [
+        "oranges",
+        "cagettes en bois",
+        "jeunes filles",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des oranges en parts égales",
+      "current_keywords": "oranges cagettes en bois jeunes filles répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-59-1-un-premier-groupe-apporte-des-cubes-de-jeu.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a2a78f84bc4c1d626cce06917fef06c534588294f47f3161200e67059a2db19b",
+      "visual_label": "Un premier groupe apporte des cubes de jeu",
+      "visual_keywords": [
+        "cubes multicolores",
+        "jouets",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des cubes de jeu",
+      "current_keywords": "cubes multicolores jouets jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-59-2-un-second-groupe-apporte-des-cubes-de-jeu.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4d4fed6872e466a08e5fa790121d11602bfde1d74c9216798e3227d3ccea1a1f",
+      "visual_label": "Un second groupe apporte des cubes de jeu",
+      "visual_keywords": [
+        "cubes multicolores",
+        "jouets",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des cubes de jeu",
+      "current_keywords": "cubes multicolores jouets jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-59-3-des-jeunes-partagent-des-cubes-de-jeu-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "59e375fa79421ac88f353e2c9727c08993e1227d5ab6264eb52ab9f5b648263e",
+      "visual_label": "Des jeunes partagent des cubes de jeu en parts égales",
+      "visual_keywords": [
+        "cubes multicolores",
+        "jouets",
+        "jeunes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des cubes de jeu en parts égales",
+      "current_keywords": "cubes multicolores jouets jeunes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-61-1-un-premier-groupe-apporte-des-perles-colorees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "deb57a3e1203469832bb525dda57a2b17b7e70f2621f4ff15e6a773f5750bbd7",
+      "visual_label": "Un premier groupe apporte des perles colorées",
+      "visual_keywords": [
+        "petites perles multicolores",
+        "bacs en bois",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des perles colorées",
+      "current_keywords": "petites perles multicolores bacs en bois jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-61-2-un-second-groupe-apporte-des-perles-colorees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "af3ec631720c582a046f5938fccd88aab4a8c6d535abe7ec62066feaa48a1e32",
+      "visual_label": "Un second groupe apporte des perles colorées",
+      "visual_keywords": [
+        "petites perles multicolores",
+        "bacs en bois",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des perles colorées",
+      "current_keywords": "petites perles multicolores bacs en bois jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-61-3-des-jeunes-partagent-des-perles-colorees-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c7ad910a9bd7d176806ec4b7ead5091e098dc5ff6c4b46aefada92b07905e869",
+      "visual_label": "Des jeunes partagent des perles colorées en parts égales",
+      "visual_keywords": [
+        "petites perles multicolores",
+        "bacs en bois",
+        "jeunes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des perles colorées en parts égales",
+      "current_keywords": "petites perles multicolores bacs en bois jeunes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-7-1-un-premier-groupe-apporte-des-fleurs-en-pots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9af5591278968bd04ef481d97b64d5f707194f12e6cc8e1e0f5e6270978e7069",
+      "visual_label": "Un premier groupe apporte des fleurs en pots",
+      "visual_keywords": [
+        "fleurs colorées",
+        "pots",
+        "garçons",
+        "caissettes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des fleurs en pots",
+      "current_keywords": "fleurs colorées pots garçons caissettes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-7-2-un-second-groupe-apporte-des-fleurs-en-pots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d6d1a902ffb1c3f9c17d669eff7f85e755cd55220dcae0f03478a31fd1f607c3",
+      "visual_label": "Un second groupe apporte des fleurs en pots",
+      "visual_keywords": [
+        "fleurs colorées",
+        "pots",
+        "garçons",
+        "caissettes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des fleurs en pots",
+      "current_keywords": "fleurs colorées pots garçons caissettes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-7-3-des-jeunes-partagent-des-fleurs-en-pots-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7b4bf050c8ee52cd57e18dc043ab3d08b9b957d0b1bd01ff9b56ff44c65319b5",
+      "visual_label": "Des jeunes partagent des fleurs en pots en parts égales",
+      "visual_keywords": [
+        "fleurs colorées",
+        "pots",
+        "garçons",
+        "caissettes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des fleurs en pots en parts égales",
+      "current_keywords": "fleurs colorées pots garçons caissettes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-9-1-un-premier-groupe-apporte-des-crayons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "11bc30a40412250c5a6a2a5b9692ff09b0045679caf7c6473797ffc11c525cf1",
+      "visual_label": "Un premier groupe apporte des crayons",
+      "visual_keywords": [
+        "crayons de couleur",
+        "pots à crayons",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des crayons",
+      "current_keywords": "crayons de couleur pots à crayons jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-9-2-un-second-groupe-apporte-des-crayons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "687a3bf2dc2df69c2b86e793657d943f07b5e4eb082465e9daec2b8e5d727718",
+      "visual_label": "Un second groupe apporte des crayons",
+      "visual_keywords": [
+        "crayons de couleur",
+        "pots à crayons",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des crayons",
+      "current_keywords": "crayons de couleur pots à crayons jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-ad-9-3-des-jeunes-partagent-des-crayons-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2886d9243c879a286e9a0bb22d7268b85c25fb1d3ea9c97f571947d45518d461",
+      "visual_label": "Des jeunes partagent des crayons en parts égales",
+      "visual_keywords": [
+        "crayons de couleur",
+        "pots à crayons",
+        "jeunes",
+        "répartition",
+        "partage"
+      ],
+      "current_label": "Des jeunes partagent des crayons en parts égales",
+      "current_keywords": "crayons de couleur pots à crayons jeunes répartition partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-10-1-un-premier-groupe-apporte-des-tasses.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cc813f933b218fe04c9768a087a0606afebfd486a4daef7ae71716a230358262",
+      "visual_label": "Un premier groupe apporte des tasses",
+      "visual_keywords": [
+        "tasses en céramique",
+        "anses",
+        "caisse",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des tasses",
+      "current_keywords": "tasses en céramique anses caisse jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-10-2-un-second-groupe-apporte-des-tasses.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "72ddab8d90381695c0bc77613bcc0958d4dd82430d6ce30683342b8ef19d1133",
+      "visual_label": "Un second groupe apporte des tasses",
+      "visual_keywords": [
+        "tasses en céramique",
+        "anses",
+        "caisse",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des tasses",
+      "current_keywords": "tasses en céramique anses caisse jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-12-1-un-premier-groupe-apporte-des-boutons-de-couture.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f6d8da74fedb45b7562aaa2986a978e7681a61eda5ab140e302c06232db0e4dd",
+      "visual_label": "Un premier groupe apporte des boutons de couture",
+      "visual_keywords": [
+        "boutons multicolores",
+        "trous",
+        "jeunes filles",
+        "caisse de bois",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des boutons de couture",
+      "current_keywords": "boutons multicolores trous jeunes filles caisse de bois apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-12-2-un-second-groupe-apporte-des-boutons-de-couture.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "74fae549da60b0b028908af09f726855b96670be0b53a2f2009f1dfef5253f3c",
+      "visual_label": "Un second groupe apporte des boutons de couture",
+      "visual_keywords": [
+        "boutons multicolores",
+        "trous",
+        "jeunes filles",
+        "caisse de bois",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des boutons de couture",
+      "current_keywords": "boutons multicolores trous jeunes filles caisse de bois apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-14-1-un-premier-groupe-apporte-des-sandwichs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "241b1c70e89c30656d8f00f7a723be420421b13bc80f43625d7aa408e3b34934",
+      "visual_label": "Un premier groupe apporte des sandwichs",
+      "visual_keywords": [
+        "sandwichs",
+        "pain garni",
+        "salade",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des sandwichs",
+      "current_keywords": "sandwichs pain garni salade jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-14-2-un-second-groupe-apporte-des-sandwichs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bc90a4c29ad4322865e61640c1bc1ed5627764116f8167df9f85608ef9b92a1c",
+      "visual_label": "Un second groupe apporte des sandwichs",
+      "visual_keywords": [
+        "sandwichs",
+        "pain garni",
+        "salade",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des sandwichs",
+      "current_keywords": "sandwichs pain garni salade jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-16-1-un-premier-groupe-apporte-des-casques-de-velo.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0c6e96cfa1e3461cd0262213e29639e39f081d86ec357f272a4dff9e0ef2476a",
+      "visual_label": "Un premier groupe apporte des casques de vélo",
+      "visual_keywords": [
+        "casques de vélo colorés",
+        "garçons",
+        "plateau",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des casques de vélo",
+      "current_keywords": "casques de vélo colorés garçons plateau apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-16-2-un-second-groupe-apporte-des-casques-de-velo.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "57184744e1bb2d0e1f40b52623abebb10b5869411d55e3e0d8f0eced3f6c575e",
+      "visual_label": "Un second groupe apporte des casques de vélo",
+      "visual_keywords": [
+        "casques de vélo colorés",
+        "garçons",
+        "plateau",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des casques de vélo",
+      "current_keywords": "casques de vélo colorés garçons plateau apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-18-1-un-premier-groupe-apporte-des-carreaux-de-mosaique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ee61457d975390bd4754ce77b8a49048a5d820082bd288659c5a776aa839cdb2",
+      "visual_label": "Un premier groupe apporte des carreaux de mosaïque",
+      "visual_keywords": [
+        "petits carreaux colorés",
+        "mosaïque",
+        "bacs",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des carreaux de mosaïque",
+      "current_keywords": "petits carreaux colorés mosaïque bacs apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-18-2-un-second-groupe-apporte-des-carreaux-de-mosaique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dc7f3846894057416befcc806ecd1ef5d2caac11465e95c54c8f1bd0e82d6038",
+      "visual_label": "Un second groupe apporte des carreaux de mosaïque",
+      "visual_keywords": [
+        "petits carreaux colorés",
+        "mosaïque",
+        "bacs",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des carreaux de mosaïque",
+      "current_keywords": "petits carreaux colorés mosaïque bacs apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-2-1-un-premier-groupe-apporte-des-maillots-de-sport.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2b5c52190ff6ba6b82dff74f35cea5f86b0e716a922d790e0813ed4b06a10d14",
+      "visual_label": "Un premier groupe apporte des maillots de sport",
+      "visual_keywords": [
+        "maillots jaunes et bleus",
+        "jeunes garçons",
+        "caisse en bois",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des maillots de sport",
+      "current_keywords": "maillots jaunes et bleus jeunes garçons caisse en bois apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-2-2-un-second-groupe-apporte-des-maillots-de-sport.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e304e4b6ccb5742507b70b7fc7adcf9cbfaf07f838003de841793d31785c907f",
+      "visual_label": "Un second groupe apporte des maillots de sport",
+      "visual_keywords": [
+        "maillots jaunes et bleus",
+        "jeunes garçons",
+        "caisse en bois",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des maillots de sport",
+      "current_keywords": "maillots jaunes et bleus jeunes garçons caisse en bois apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-4-1-un-premier-groupe-apporte-des-lanternes-colorees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "095ee6ceb9e22189c6684699fe0219220ec70c47a5f1ca6e5c985ba8e07aa5bc",
+      "visual_label": "Un premier groupe apporte des lanternes colorées",
+      "visual_keywords": [
+        "lanternes rouges et jaunes",
+        "caisse",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des lanternes colorées",
+      "current_keywords": "lanternes rouges et jaunes caisse jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-4-2-un-second-groupe-apporte-des-lanternes-colorees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "65f18492a6fd29adaa6f6fd27f9ce8df3cc32dcc06325690a17f502ca50ae8d5",
+      "visual_label": "Un second groupe apporte des lanternes colorées",
+      "visual_keywords": [
+        "lanternes rouges et jaunes",
+        "caisse",
+        "jeunes",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des lanternes colorées",
+      "current_keywords": "lanternes rouges et jaunes caisse jeunes apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-6-1-un-premier-groupe-apporte-des-balles-de-jonglage.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6e3978d5a9e60bf0c6c1c7de433192bad998f890e1c417353c4aa8e62e0037f4",
+      "visual_label": "Un premier groupe apporte des balles de jonglage",
+      "visual_keywords": [
+        "balles de jonglage",
+        "balles en tissu multicolore",
+        "jeunes filles",
+        "cagette",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des balles de jonglage",
+      "current_keywords": "balles de jonglage balles en tissu multicolore jeunes filles cagette apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-6-2-un-second-groupe-apporte-des-balles-de-jonglage.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6d446fcadc1646e6f8aa765e45b7479c9fc1c5ba4042605c400173ce4b9f0560",
+      "visual_label": "Un second groupe apporte des balles de jonglage",
+      "visual_keywords": [
+        "balles de jonglage",
+        "balles en tissu multicolore",
+        "jeunes filles",
+        "cagette",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des balles de jonglage",
+      "current_keywords": "balles de jonglage balles en tissu multicolore jeunes filles cagette apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-8-1-un-premier-groupe-apporte-des-ballons-de-baudruche.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "249405e0df529b39eb85b201160edf559524b13a11af0e601ee78aefad26dc65",
+      "visual_label": "Un premier groupe apporte des ballons de baudruche",
+      "visual_keywords": [
+        "ballons dégonflés",
+        "couleurs",
+        "jeunes filles",
+        "caisse",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un premier groupe apporte des ballons de baudruche",
+      "current_keywords": "ballons dégonflés couleurs jeunes filles caisse apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/classe-o-t-8-2-un-second-groupe-apporte-des-ballons-de-baudruche.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2a495e8ea3609eca8519471baa2571bb3aa2bb5a06d539f8935226f1c57ed7ee",
+      "visual_label": "Un second groupe apporte des ballons de baudruche",
+      "visual_keywords": [
+        "ballons dégonflés",
+        "couleurs",
+        "jeunes filles",
+        "caisse",
+        "apporter",
+        "réception"
+      ],
+      "current_label": "Un second groupe apporte des ballons de baudruche",
+      "current_keywords": "ballons dégonflés couleurs jeunes filles caisse apporter réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition-soustraction/illustration-les-pions-de-deux-parties-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c9d4f5c9cdadd382a02feeb5f343f20b52eaee7b3e35a289ccac2619bff1557a",
+      "visual_label": "Deux élèves remettent des pions dans un sachet",
+      "visual_keywords": [
+        "pions ronds",
+        "jetons de jeu",
+        "sachet bleu",
+        "deux jeunes filles"
+      ],
+      "current_label": "Deux élèves remettent des pions dans un sachet",
+      "current_keywords": "pions ronds jetons de jeu sachet bleu deux jeunes filles"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition-soustraction/illustration-les-pions-de-deux-parties-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0c153c0931e03393a89756dbf3c4d6f783ee0f33f814152f86aa0262579df8b0",
+      "visual_label": "Deux autres élèves prennent des pions dans le sachet",
+      "visual_keywords": [
+        "pions ronds",
+        "couleurs",
+        "sachet bleu",
+        "deux élèves"
+      ],
+      "current_label": "Deux autres élèves prennent des pions dans le sachet",
+      "current_keywords": "pions ronds couleurs sachet bleu deux élèves"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-cones-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "534b2dd58595f010cf0dc6bdc3c727723155e9f7947e389176eb8c1e1f079fe3",
+      "visual_label": "Des cônes orange au comptoir",
+      "visual_keywords": [
+        "cônes de sport",
+        "cônes orange",
+        "cagettes",
+        "comptoir"
+      ],
+      "current_label": "Des cônes orange au comptoir",
+      "current_keywords": "cônes de sport cônes orange cagettes comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-cones-deuxieme-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2ebcdbda5e9388d6f23c1b7c7f882e7d5a943882e281688a6315f685d3f2eb36",
+      "visual_label": "Un autre groupe commande des cônes orange",
+      "visual_keywords": [
+        "cônes de sport",
+        "cônes orange",
+        "cagettes",
+        "comptoir"
+      ],
+      "current_label": "Un autre groupe commande des cônes orange",
+      "current_keywords": "cônes de sport cônes orange cagettes comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-carnets-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4f7b3f80da7226a44752dbd8ff30a934e006684c014b2abb370e357dd7eda458",
+      "visual_label": "Un autre groupe commande des carnets",
+      "visual_keywords": [
+        "carnets à spirale",
+        "couvertures colorées",
+        "comptoir"
+      ],
+      "current_label": "Un autre groupe commande des carnets",
+      "current_keywords": "carnets à spirale couvertures colorées comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-genouilleres-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4f2ed321776b88de1a3808197bc32ae452d6cd9b49532271a246433f3b9b83ab",
+      "visual_label": "Des genouillères au comptoir",
+      "visual_keywords": [
+        "genouillères noires",
+        "protections",
+        "bacs",
+        "comptoir"
+      ],
+      "current_label": "Des genouillères au comptoir",
+      "current_keywords": "genouillères noires protections bacs comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-genouilleres-deuxieme-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d87b852fd2e28b851e2f9c89e3cee057802b001618b80e03c3a7b71311e913e3",
+      "visual_label": "Un autre groupe commande des genouillères",
+      "visual_keywords": [
+        "genouillères noires",
+        "protections",
+        "bacs",
+        "comptoir"
+      ],
+      "current_label": "Un autre groupe commande des genouillères",
+      "current_keywords": "genouillères noires protections bacs comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd01-cordes-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "533798d8d571d390824d6b67c21eaa107a014546cfd8e75dba401076cf362aa5",
+      "visual_label": "Des cordes de gymnastique au comptoir",
+      "visual_keywords": [
+        "cordes rouges enroulées",
+        "poignées",
+        "comptoir"
+      ],
+      "current_label": "Des cordes de gymnastique au comptoir",
+      "current_keywords": "cordes rouges enroulées poignées comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd01-cordes-deuxieme-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1a1b4b1adbec4e35352bd1898357fed0ac72ca903ceec91fb8c1e4b92e262aa8",
+      "visual_label": "Un autre groupe commande des cordes de gymnastique",
+      "visual_keywords": [
+        "cordes rouges enroulées",
+        "poignées",
+        "comptoir"
+      ],
+      "current_label": "Un autre groupe commande des cordes de gymnastique",
+      "current_keywords": "cordes rouges enroulées poignées comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/lot12-braderie-peluches-acheter.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e57970b2a70194acfc333b084958b93d6838b5c7a3807f6154f3fbd2f1a1bac5",
+      "visual_label": "Un autre groupe commande des ours en peluche",
+      "visual_keywords": [
+        "peluches",
+        "ours en peluche",
+        "présentoir",
+        "acheteurs"
+      ],
+      "current_label": "Un autre groupe commande des ours en peluche",
+      "current_keywords": "peluches ours en peluche présentoir acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd01-jus-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d873b463e4a7c42dbc2c6b2461e96133668c28309dac3bf8c8117bb2d3c409f4",
+      "visual_label": "Des bouteilles de jus au comptoir",
+      "visual_keywords": [
+        "jus",
+        "bouteilles en verre",
+        "casiers",
+        "comptoir"
+      ],
+      "current_label": "Des bouteilles de jus au comptoir",
+      "current_keywords": "jus bouteilles en verre casiers comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd01-jus-deuxieme-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3cb3e93f8cf8e137681c2ff7140ac3183c841bdf315ca21dc77235cec14e0668",
+      "visual_label": "Un autre groupe commande des bouteilles de jus",
+      "visual_keywords": [
+        "jus",
+        "bouteilles en verre",
+        "casiers",
+        "comptoir"
+      ],
+      "current_label": "Un autre groupe commande des bouteilles de jus",
+      "current_keywords": "jus bouteilles en verre casiers comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd01-salades-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bae8c4a55c681c6db4a045ea123e64114d2482ddbbdb8648d641920e0fbbfe95",
+      "visual_label": "Des laitues au comptoir",
+      "visual_keywords": [
+        "laitues vertes",
+        "cagettes",
+        "acheteurs"
+      ],
+      "current_label": "Des laitues au comptoir",
+      "current_keywords": "laitues vertes cagettes acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd01-salades-deuxieme-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "63a2edef8e87f130d2876a172679dd4b360085c25db4188b3a9feda1686b3690",
+      "visual_label": "Un autre groupe commande des laitues",
+      "visual_keywords": [
+        "laitues vertes",
+        "cagettes",
+        "acheteurs"
+      ],
+      "current_label": "Un autre groupe commande des laitues",
+      "current_keywords": "laitues vertes cagettes acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd01-sacs-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8039b36fecabea9543675e6a5d8fa7d6a9576645f0cd134e11ef234996ed768f",
+      "visual_label": "Des sacs de sport au comptoir",
+      "visual_keywords": [
+        "sacs de sport",
+        "anses",
+        "comptoir",
+        "acheteurs"
+      ],
+      "current_label": "Des sacs de sport au comptoir",
+      "current_keywords": "sacs de sport anses comptoir acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd01-sacs-deuxieme-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4038825bc722fd0de3a6f2b0334ef04a95bd75fa2eaeb22bef92f4ecb89b8e72",
+      "visual_label": "Un autre groupe commande des sacs de sport",
+      "visual_keywords": [
+        "sacs de sport",
+        "anses",
+        "comptoir",
+        "acheteurs"
+      ],
+      "current_label": "Un autre groupe commande des sacs de sport",
+      "current_keywords": "sacs de sport anses comptoir acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-briques-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bb5825bcfa01ce04a4223abd3d9f0643a86007f22c60698f869fee35e383115f",
+      "visual_label": "Des briques de construction au comptoir",
+      "visual_keywords": [
+        "briques rouges en terre cuite",
+        "cagettes",
+        "acheteurs"
+      ],
+      "current_label": "Des briques de construction au comptoir",
+      "current_keywords": "briques rouges en terre cuite cagettes acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-briques-deuxieme-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7264c5c8aeb8610878662d73af86962e45f6ee08c0641fd056cff7f4bfaf2e77",
+      "visual_label": "Un autre groupe commande des briques de construction",
+      "visual_keywords": [
+        "briques rouges en terre cuite",
+        "cagettes",
+        "acheteurs"
+      ],
+      "current_label": "Un autre groupe commande des briques de construction",
+      "current_keywords": "briques rouges en terre cuite cagettes acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd03-bouquets-deuxieme-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "60da38a9e21d8073ee519b4c66174718534ec0620bccf4b23923714b1fef6b74",
+      "visual_label": "Un autre groupe commande des fleurs coupées",
+      "visual_keywords": [
+        "bouquets de fleurs",
+        "acheteurs",
+        "comptoir"
+      ],
+      "current_label": "Un autre groupe commande des fleurs coupées",
+      "current_keywords": "bouquets de fleurs acheteurs comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-cartes-ville-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "734c068d1cc71638e329b663126f6c9513d8332b5ae570210a22d36ed22ac73c",
+      "visual_label": "Des plans de ville au comptoir",
+      "visual_keywords": [
+        "plans de ville imprimés",
+        "cartes de ville",
+        "comptoir"
+      ],
+      "current_label": "Des plans de ville au comptoir",
+      "current_keywords": "plans de ville imprimés cartes de ville comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-cartes-ville-deuxieme-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "69630b72477f6ddcac096a29b4936c0e21c4c8921bb08795b3ab089bde2a7636",
+      "visual_label": "Un autre groupe commande des plans de ville",
+      "visual_keywords": [
+        "plans de ville imprimés",
+        "cartes de ville",
+        "comptoir"
+      ],
+      "current_label": "Un autre groupe commande des plans de ville",
+      "current_keywords": "plans de ville imprimés cartes de ville comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-paniers-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "213f9716878f968d4b705537deefba597fdce13704a3a3320bc8ef7e53f2383a",
+      "visual_label": "Des paniers en osier au comptoir",
+      "visual_keywords": [
+        "paniers en osier à anses",
+        "comptoir",
+        "acheteurs"
+      ],
+      "current_label": "Des paniers en osier au comptoir",
+      "current_keywords": "paniers en osier à anses comptoir acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-paniers-deuxieme-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e58429a2653e84d75d97256d87c603082a11acee983c5fddb12152d3c2f82b00",
+      "visual_label": "Un autre groupe commande des paniers en osier",
+      "visual_keywords": [
+        "paniers en osier à anses",
+        "comptoir",
+        "acheteurs"
+      ],
+      "current_label": "Un autre groupe commande des paniers en osier",
+      "current_keywords": "paniers en osier à anses comptoir acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd03-papier-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2232b2a4e7ea9dfff589e539d813b71c348b4d90812f7cbf3cab03fb96d80933",
+      "visual_label": "Des feuilles de papier au comptoir",
+      "visual_keywords": [
+        "feuilles de papier en piles",
+        "présentoir",
+        "acheteurs"
+      ],
+      "current_label": "Des feuilles de papier au comptoir",
+      "current_keywords": "feuilles de papier en piles présentoir acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd03-papier-deuxieme-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2f1b37d95fa6e7844ae9c9d768f1e2248528b43f7d9dc103ffb9fb735509dfda",
+      "visual_label": "Un autre groupe commande des feuilles de papier",
+      "visual_keywords": [
+        "feuilles de papier en piles",
+        "présentoir",
+        "acheteurs"
+      ],
+      "current_label": "Un autre groupe commande des feuilles de papier",
+      "current_keywords": "feuilles de papier en piles présentoir acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-pions-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "580cda8a65a4f9e253aa461919560af079a7bcb21d230f346088448e7ea48f8f",
+      "visual_label": "Des pions de jeu au comptoir",
+      "visual_keywords": [
+        "pions colorés",
+        "jeux",
+        "bacs",
+        "acheteurs"
+      ],
+      "current_label": "Des pions de jeu au comptoir",
+      "current_keywords": "pions colorés jeux bacs acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd02-pions-deuxieme-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "00d50d59846117e31a0acf4d103e78de8b08666b9718547b05b5c425ec24ae40",
+      "visual_label": "Un autre groupe commande des pions de jeu",
+      "visual_keywords": [
+        "pions colorés",
+        "jeux",
+        "bacs",
+        "acheteurs"
+      ],
+      "current_label": "Un autre groupe commande des pions de jeu",
+      "current_keywords": "pions colorés jeux bacs acheteurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/finmd03-bouquets-premier-achat.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b8003fba8201b6451199a991dc053ffce41f2452b9a14333ce93b9f899b97482",
+      "visual_label": "Des bouquets de fleurs au comptoir",
+      "visual_keywords": [
+        "bouquets",
+        "fleurs coupées",
+        "emballages en papier",
+        "acheteurs"
+      ],
+      "current_label": "Des bouquets de fleurs au comptoir",
+      "current_keywords": "bouquets fleurs coupées emballages en papier acheteurs"
     }
   ]
 }

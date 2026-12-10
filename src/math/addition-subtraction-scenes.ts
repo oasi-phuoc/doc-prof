@@ -57,7 +57,7 @@ const combinedActions = new Map<string, readonly [index: number, pattern: RegExp
   ['illustration-des-couvertures-pour-deux-equipes', [1, /^(.+) et (.+)\.$/u, '$1.', 'L’accueil en envoie $2.']],
   ['illustration-la-recolte-reservee-a-deux-repas', [1, /^(.+) et (.+)\.$/u, '$1.', 'L’atelier en garde $2.']],
   ['illustration-le-budget-de-deux-fournitures', [1, /^(.+) et (du papier .+)\.$/u, '$1.', 'Yaroslava achète $2.']],
-  ['illustration-le-choix-des-fleurs-de-la-cour', [1, /^(.+) et (.+)\.$/u, '$1.', 'L’équipe en plante $2.']],
+  ['illustration-le-choix-des-fleurs-de-la-cour', [1, /^(.+) et (.+)\.$/u, '$1.', 'La classe en plante $2.']],
   ['illustration-le-stock-de-papier-d-une-fete', [1, /^(.+) et (.+)\.$/u, '$1.', 'L’atelier en prend $2.']],
   ['illustration-le-temps-libre-avant-le-train', [1, /^(.+) et patienter (.+)\.$/u, '$1.', 'Laila doit patienter $2.']],
   ['illustration-les-chutes-de-tissu-triees-dans-deux-sacs', [1, /^(.+) et (.+)\.$/u, '$1.', 'Le groupe en range $2.']],

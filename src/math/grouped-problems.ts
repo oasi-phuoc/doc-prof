@@ -4,6 +4,7 @@ import { groupedProblemFamilies, isGroupedProblem, type GroupedProblemFamily as 
 import { additionalProblemBank, illustratedProblemBank } from './illustrated-problems'
 import { tryGenerateMathFoundations } from './foundations-practice'
 import { withProblemValues, type ProblemValueBounds } from './problem-number-source'
+import { previousProblemLabel } from './problem-wording'
 import { createRng, shuffle, type Rng } from './rng'
 import { rollShortProblem, SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
 import type { Difficulty, MathItem } from './types'
@@ -134,7 +135,7 @@ function completeProblemBank(existing: Entry[], additions: Entry[]) {
 function entriesForFamily(family: string) {
   const matchesFamily = (entry: Entry) => family === ALL_OPERATIONS_PROBLEMS || entry.family === family
   return completeProblemBank(entries.filter(matchesFamily), additionalProblemBank.filter(matchesFamily))
-    .sort((a, b) => labels.compare(a.label, b.label))
+    .sort((a, b) => labels.compare(previousProblemLabel(a.id, a.label), previousProblemLabel(b.id, b.label)))
 }
 
 const entriesByFamily = Object.fromEntries(Object.keys(groupedProblemFamilies).map(family => [family, entriesForFamily(family)])) as Record<Family, Entry[]>

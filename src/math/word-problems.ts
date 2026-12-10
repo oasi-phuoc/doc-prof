@@ -564,7 +564,7 @@ const BASE_SPECS: Spec[] = [
       const unit = v.b! / v.a!
       const r = unit * v.c!
       return {
-        prompt: `La buvette achète ses pains chez un boulanger. Sur la facture de la semaine dernière, ${fmt(v.a!)} pains ont coûté ${fmt(v.b!)} francs. Cette semaine, l’équipe en commande ${fmt(v.c!)}. À combien s’élève la nouvelle facture si le prix d’un pain reste le même ?`,
+        prompt: `La buvette achète ses pains chez un boulanger. Sur la facture de la semaine dernière, ${fmt(v.a!)} pains ont coûté ${fmt(v.b!)} francs. Cette semaine, la buvette en commande ${fmt(v.c!)}. À combien s’élève la nouvelle facture si le prix d’un pain reste le même ?`,
         calc: `${fmt(v.b!)} ÷ ${fmt(v.a!)} = ${fmt(unit)} ; ${fmt(v.c!)} × ${fmt(unit)}`,
         response: `${fmt(v.c!)} pains coûtent ${fmt(r)} francs.`,
         result: r,

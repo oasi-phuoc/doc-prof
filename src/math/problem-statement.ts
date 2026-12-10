@@ -21,7 +21,7 @@ const contextsByProblem: Readonly<Partial<Record<string, ReadingContext>>> = {
     detail: 'Le chariot porte le numéro 7.',
   },
   'illustration-miel-pour-le-stand-du-marche': {
-    introduction: 'Avant l’ouverture du marché, l’équipe organise son stand et prépare les pots que les visiteurs pourront acheter.',
+    introduction: 'Avant l’ouverture du marché, les personnes au stand préparent les pots que les visiteurs pourront acheter.',
     detail: 'Le stand se trouve à côté du boulanger.',
   },
   'illustration-les-croissants-du-petit-dejeuner-partage': {
@@ -35,12 +35,12 @@ const readingContexts: readonly [context: RegExp, introduction: string, detail?:
   [/train|navette|voiture|fourgon|camion|véhicule|gare|car\b|bus\b|trajet|sentier|parcours|distance|étages|ascenseur/iu, 'Pour préparer le déplacement, les personnes concernées comparent les renseignements dont elles disposent.', 'Le point de rendez-vous est indiqué sur une petite affiche verte.'],
   [/banque|prix|coût|franc|chf|commande|ticket de caisse|achat|budget|monnaie|caisse|achèt|reçu/iu, 'Au moment de vérifier les dépenses, les personnes concernées consultent les indications qu’elles ont notées.', 'Le ticket est glissé dans une enveloppe bleue.'],
   [/livre|lecture|brochure|cahier|album|pages?|bandes dessinées|dictionnaire|bibliothèque|affiches?|vignettes?/iu, 'Pendant la préparation de l’activité, le matériel a été rassemblé et les informations utiles ont été relevées.', 'Les documents de suivi sont gardés dans une chemise bleue.'],
-  [/pain|biscuits?|pât|cantine|croissant|repas|collation|gâteau|chocolat|praline|confiture|cuisine|jus|tomates?|salade|pommes?|poires?|sandwich|buvette/iu, 'Avant le service ou la distribution, l’équipe s’organise et vérifie ce qu’elle a à disposition.', 'Les serviettes sont déjà déposées au bout de la table.'],
+  [/pain|biscuits?|pât|cantine|croissant|repas|collation|gâteau|chocolat|praline|confiture|cuisine|jus|tomates?|salade|pommes?|poires?|sandwich|buvette/iu, 'Avant le service ou la distribution, les participants vérifient ce qu’ils ont à disposition.', 'Les serviettes sont déjà déposées au bout de la table.'],
   [/graines?|terreau|jardin|serre|fleurs?|tulipes?|plant|récolte|arbre|arrosage|tuyau/iu, 'Le groupe prépare le matériel nécessaire et consigne ses observations pour pouvoir organiser la suite du travail.', 'Les outils sont rangés près du point d’eau.'],
   [/ficelle|corde|ruban|tissu|foulards?|laine|perles?|bracelets?|colliers?|couture|fresque|peinture|mosaïque|carreaux|cadres?|cubes?|planches?|clochettes?|potier/iu, 'Pour avancer dans le travail, les personnes qui participent observent le matériel préparé et relèvent les données de la situation.', 'Le matériel de réserve est laissé sur une autre table.'],
   [/classe|écol|élèves?|ateliers?|crayons?|feutres?|craies|papier|gommettes?|feuilles?|pupitres?|cartes?/iu, 'Avant de poursuivre l’activité, le groupe rassemble ses informations sur une fiche commune.', 'Cette fiche est rangée dans une pochette jaune.'],
   [/entraînement|séquences? de danse|jeux?|sport|course|saut|fléchettes?|piste|joueurs?|ballons?|partie|score|équipe|tournoi/iu, 'Au cours de l’activité, les participants prennent le temps de faire le point sur leur progression.', 'Le matériel de rechange reste près du banc.'],
-  [/carton|boîte|casiers?|sacs?|sachets?|coffret|colis|paniers?|réserves?|emballage|caisses?|stocks?/iu, 'Pendant la préparation, l’équipe vérifie le contenu du matériel avant de poursuivre le rangement ou la distribution.', 'La caisse de réserve est posée sur une étagère.'],
+  [/carton|boîte|casiers?|sacs?|sachets?|coffret|colis|paniers?|réserves?|emballage|caisses?|stocks?/iu, 'Pendant la préparation, les participants vérifient les quantités de matériel avant de poursuivre le rangement ou la distribution.', 'La caisse de réserve est posée sur une étagère.'],
   [/robinet|bouteilles?|bacs?|fontaine|verres?|eau|liquide|bidon/iu, 'Les personnes qui s’occupent du matériel observent la situation et vérifient les quantités dont elles disposent.', 'Le matériel de nettoyage a déjà été rangé.'],
   [/présentoir|guichet|stand|vitrine|rayon|boutique|magasin/iu, 'Pour que la préparation se déroule correctement, les personnes concernées font le point sur le matériel et les quantités.', 'Le matériel de réserve est laissé dans l’arrière-boutique.'],
   [/entretien|réunion|bénévolat|horaire|personnes?|groupe|places?|salle|table|centre|accueil/iu, 'Pour organiser cette activité, les participants examinent ensemble les renseignements qu’ils ont recueillis.', 'Une personne a préparé une feuille de suivi.'],

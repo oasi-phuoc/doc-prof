@@ -1441,9 +1441,9 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `L’équipe d’Akram divise la berge en ${f(v.a!)} tronçons de même longueur. Un tronçon mesure ${f(v.b!)} m. Sur combien de mètres l’équipe va-t-elle observer la rivière ?`,
+        prompt: `Akram et ses camarades divisent la berge en ${f(v.a!)} tronçons de même longueur. Un tronçon mesure ${f(v.b!)} m. Sur combien de mètres vont-ils observer la rivière ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
-        response: `L’équipe va observer ${f(r)} m de berge.`,
+        response: `Akram et ses camarades vont observer ${f(r)} m de berge.`,
         result: r,
       }
     },

@@ -2,6 +2,7 @@ import { illustratedProblemNumberSource } from './illustrated-problems'
 import { fixedProblemModel } from './falc-problems'
 import { validProblemNumber, type ProblemNumber } from './fixed-problem-values'
 import { menuProblemFromOrder } from './foundations-practice'
+import { matchesProblemWording, previousProblemWording, sameProblemQuantities } from './problem-wording'
 import { int, type Rng } from './rng'
 import { rebuildShortProblem, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
 import type { MathItem } from './types'
@@ -75,6 +76,22 @@ export function problemNumberSource(item: MathItem): ProblemNumbers | undefined 
     values,
     build: next => rebuildAlgebraProblem(id, next),
   }
+}
+
+// Reopen old generated problems using the new wording without touching authored edits or values.
+export function reviseSavedProblemWording(item: MathItem): MathItem {
+  const { problemTemplateId: id, prompt } = item
+  if (!id || !prompt) return item
+  const previous = previousProblemWording(id, prompt.split('\n', 1)[0] ?? '')
+  if (!previous || !matchesProblemWording(prompt, previous.prompt)) return item
+  const source = problemNumberSource(item)
+  const question = source?.build(source.values)
+  if (!question?.prompt || question.prompt === prompt || !sameProblemQuantities(prompt, question.prompt)) return item
+
+  const response = item.responseAnswer ?? item.answer
+  const updated = question.responseAnswer ?? question.answer
+  const oldResponse = matchesProblemWording(response, previous.response) && sameProblemQuantities(response, updated)
+  return { ...item, prompt: question.prompt, ...(oldResponse ? { responseAnswer: updated, answer: updated } : {}) }
 }
 
 export function changeProblemNumber(item: MathItem, source: ProblemNumbers, key: string, value: number): MathItem | undefined {

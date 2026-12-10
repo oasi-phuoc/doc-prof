@@ -1,5 +1,6 @@
 import { compileFixedProblem } from './fixed-problem-values'
 import { additionalProblemTitles, illustratedProblemBank } from './illustrated-problems'
+import { previousAdditionalTitlePrefix, previousProblemTitles } from './problem-wording'
 import { int, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
@@ -89,7 +90,7 @@ const steps: Problem[] = [
   ['En montagne', 'Un groupe part à 890 m d’altitude. Il monte de 480 m, puis redescend de 125 m.', 'À quelle altitude le groupe arrive-t-il ?', '890 + 480 − 125 = 1 245', 'Le groupe arrive à 1 245 m.'],
   ['La course cycliste', 'Le parcours mesure 148 km. Les cyclistes parcourent 57 km, puis 39 km.', 'Combien de kilomètres leur reste-t-il ?', '148 − 57 − 39 = 52', 'Il leur reste 52 km.'],
   ['Au spectacle', 'Une salle a 18 rangées de 14 places. Pour le spectacle, 197 places sont déjà vendues.', 'Combien de places peut-on encore vendre ?', '18 × 14 − 197 = 55', 'On peut vendre encore 55 places.'],
-  ['Des livres pour deux classes', 'Une classe commande 28 livres à 11 francs. Une autre commande 22 livres à 15 francs.', 'Combien coûte la commande entière ?', '28 × 11 + 22 × 15 = 638', 'La commande coûte 638 francs.'],
+  ['Des livres pour deux classes', 'Une classe commande 28 livres à 11 francs. Une autre classe commande 22 livres à 15 francs.', 'Combien coûte la commande entière ?', '28 × 11 + 22 × 15 = 638', 'La commande coûte 638 francs.'],
   ['Un album presque plein', 'Un album a 10 pages de 5 rangées. Chaque rangée contient 8 cases. Antonio a déjà rangé 232 timbres.', 'Combien de timbres manque-t-il ?', '10 × 5 × 8 − 232 = 168', 'Il manque 168 timbres.'],
   ['Des pommes pour la pause', 'Il y a 126 élèves. L’école reçoit 12 caisses de 14 pommes.', 'Si chaque élève prend une pomme, combien en reste-t-il ?', '12 × 14 − 126 = 42', 'Il reste 42 pommes.'],
   ['Table et chaises', 'Une table coûte 189 francs. Six chaises coûtent 36 francs chacune.', 'Quel est le prix de l’ensemble ?', '189 + 6 × 36 = 405', 'L’ensemble coûte 405 francs.'],
@@ -98,7 +99,7 @@ const steps: Problem[] = [
   ['Répartir les places', 'Pour une sortie, 94 personnes montent dans des minibus. Chaque minibus peut prendre 12 personnes.', 'Combien faut-il de minibus au minimum ?', '7 × 12 = 84. 8 × 12 = 96.', 'Il faut 8 minibus au minimum.'],
   ['Les sauts du kangourou', 'Le kangourou fait 7 sauts de 3,5 m et 4 sauts de 2 m.', 'Quelle distance parcourt-il ?', '7 × 3,5 + 4 × 2 = 32,5', 'Il parcourt 32,5 m.'],
   ['Commande pour la cantine', 'La cantine a 210 bols. Elle commande 8 cartons de 24 bols. Ensuite, elle donne 35 bols.', 'Combien de bols reste-t-il ?', '210 + 8 × 24 − 35 = 367', 'Il reste 367 bols.'],
-  ['Deux équipes de jardinage', 'L’équipe A plante 7 rangées de 18 plants. L’équipe B plante 6 rangées de 19 plants.', 'Combien l’équipe A plante-t-elle de plants de plus ?', '7 × 18 − 6 × 19 = 12', 'L’équipe A plante 12 plants de plus.'],
+  ['Deux groupes au jardin', 'Le groupe A plante 7 rangées de 18 plants. Le groupe B plante 6 rangées de 19 plants.', 'Combien de plants le groupe A plante-t-il de plus ?', '7 × 18 − 6 × 19 = 12', 'Le groupe A plante 12 plants de plus.'],
   ['Peser des achats', 'Un sac contient 2,45 kg de pommes. On ajoute 1,75 kg de poires et on retire 0,6 kg de pommes.', 'Quelle masse le sac contient-il à la fin ?', '2,45 + 1,75 − 0,6 = 3,6', 'Le sac contient 3,6 kg de fruits.'],
 ]
 
@@ -220,12 +221,15 @@ const writtenProblemTitles = new Set([
   ...writtenProblems.map(entry => entry.label),
   ...illustratedProblemBank.map(entry => entry.label),
   ...additionalProblemTitles,
+  ...previousProblemTitles,
   'Sachets de ballons', 'Paquets de pailles',
 ])
 
 export function withoutWrittenProblemTitle(prompt: string) {
   const end = prompt.indexOf('\n')
-  return end >= 0 && writtenProblemTitles.has(prompt.slice(0, end).trim()) ? prompt.slice(end + 1) : prompt
+  if (end < 0) return prompt
+  const title = prompt.slice(0, end).trim()
+  return writtenProblemTitles.has(title) || title.startsWith(previousAdditionalTitlePrefix) ? prompt.slice(end + 1) : prompt
 }
 
 export function listFalcProblems() {

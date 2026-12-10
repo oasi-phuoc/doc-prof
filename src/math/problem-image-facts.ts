@@ -1,7 +1,7 @@
 type FactSplit = readonly [index: number, pattern: RegExp, first: string, second: string]
 
 const factSplits = new Map<string, FactSplit>([
-  ['illustration-cartes-postales-de-bienvenue', [0, /^(.+) et (.+) pour celles de jeudi\.$/u, '$1.', 'L’équipe prépare $2 cartes pour les personnes qui arrivent jeudi.']],
+  ['illustration-cartes-postales-de-bienvenue', [0, /^(.+) et (.+) pour celles de jeudi\.$/u, '$1.', 'Les élèves préparent $2 cartes pour les personnes qui arrivent jeudi.']],
   ['illustration-des-coquillages-pour-le-presentoir', [0, /^(.+) et (.+)\.$/u, '$1.', 'Ils déposent aussi $2.']],
   ['illustration-deux-cartons-a-porter', [0, /^(.+) et un carton de cahiers (.+)\.$/u, '$1.', 'Un carton de cahiers $2.']],
   ['illustration-deux-couleurs-pour-les-costumes', [0, /^(.+) et (.+)\.$/u, '$1.', 'Le groupe utilise aussi $2.']],
@@ -11,7 +11,7 @@ const factSplits = new Map<string, FactSplit>([
   ['illustration-l-inventaire-du-refuge-pour-oiseaux', [0, /^(.+) et (.+) dans la volière\.$/u, '$1.', 'On compte $2 oiseaux dans la volière.']],
   ['illustration-la-longueur-des-deux-guirlandes', [0, /^Pour traverser la salle, Nour relie une guirlande de (.+) à une autre de (.+)\.$/u, 'Nour a une guirlande de $1.', 'Elle la relie à une autre guirlande de $2.']],
   ['illustration-la-peinture-murale-en-couleurs', [0, /^Pour peindre la fresque, le groupe mélange (.+) et (.+)\.$/u, 'Pour peindre la fresque, le groupe verse $1.', 'Le groupe y ajoute $2.']],
-  ['illustration-la-preparation-des-paniers-solidaires', [0, /^(.+) et (.+)\.$/u, '$1.', 'L’équipe prépare aussi $2.']],
+  ['illustration-la-preparation-des-paniers-solidaires', [0, /^(.+) et (.+)\.$/u, '$1.', 'Les bénévoles préparent aussi $2.']],
   ['illustration-le-fil-des-deux-fanions', [0, /^(.+) et (.+) pour celui de l’arrivée\.$/u, '$1.', 'Ihor utilise $2 de ficelle pour le fanion de l’arrivée.']],
   ['illustration-le-parcours-audio-du-musee', [0, /^(.+) et (.+)\.$/u, '$1.', 'La visite comprend aussi $2.']],
   ['illustration-les-bandes-dessinees-pretees-et-lues-sur-place', [0, /^(.+) et (.+)\.$/u, '$1.', '$2.']],
@@ -21,7 +21,7 @@ const factSplits = new Map<string, FactSplit>([
   ['illustration-les-files-au-guichet-municipal', [0, /^(.+) et (.+) qui viennent (.+)\.$/u, '$1.', 'Il y a aussi $2 personnes qui viennent $3.']],
   ['illustration-les-jeux-et-leurs-regles-imprimees', [0, /^(.+) et (.+)\.$/u, '$1.', 'L’atelier imprime aussi $2.']],
   ['illustration-les-pages-du-carnet-de-terrain', [0, /^(.+) et (.+) sur la forêt\.$/u, '$1.', 'Andriy rédige aussi $2 pages d’observations sur la forêt.']],
-  ['illustration-les-pieces-du-jeu-en-bois', [0, /^(.+) et (.+)\.$/u, '$1.', 'L’équipe prépare aussi $2.']],
+  ['illustration-les-pieces-du-jeu-en-bois', [0, /^(.+) et (.+)\.$/u, '$1.', 'Les élèves préparent aussi $2.']],
   ['illustration-les-radios-du-bivouac', [0, /^(.+) et (.+) pour (.+)\.$/u, '$1.', 'Le groupe utilise $2 radios pour $3.']],
   ['illustration-partage-de-partitions', [0, /^(.+) et (.+)\.$/u, '$1.', 'L’association reçoit aussi $2.']],
   ['illustration-photos-pour-le-jeu-des-differences', [0, /^Pour le jeu, Samir rassemble (.+) et (.+) du quartier\.$/u, 'Samir rassemble $1 du quartier pour le jeu.', 'Samir rassemble aussi $2 du quartier.']],

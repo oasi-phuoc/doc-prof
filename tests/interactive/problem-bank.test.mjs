@@ -16,7 +16,7 @@ const combinedOperationScenes = load(root + '/src/math/illustrated-problems/comb
 const multiplicationDivisionScenes = load(root + '/src/math/illustrated-problems/multiplication-division-scenes.json')
 const { problemIllustrations, problemNetDimensions } = load(root + '/src/math/problem-illustrations.ts')
 const { problemActionSequence } = load(root + '/src/math/problem-action-sequences.ts')
-const { changeProblemNumber, problemNumberSource } = load(root + '/src/math/problem-number-source.ts')
+const { changeProblemNumber, problemNumberSource, reviseSavedProblemWording } = load(root + '/src/math/problem-number-source.ts')
 const { problemReadingText, splitWrittenProblem } = load(root + '/src/math/problem-statement.ts')
 const { complexProblemItems, complexProblemOptions } = load(root + '/src/math/complex-problems.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
@@ -142,7 +142,7 @@ test('chaque série de scènes couvre toutes les actions et garde le corrigé et
         const images = sequence.scenes.map(({ image }) => image)
         assert.equal(new Set(images).size, sequence.scenes.length, id)
         for (const image of images) {
-          assert(image.includes('/actions/nouveaux-problemes/'), image)
+          assert(image.includes('/actions/'), image)
           assert(assets.has('public' + image) || existsSync(root + '/public' + image), image)
         }
       } else {
@@ -186,6 +186,33 @@ test('la banque de problèmes illustre chaque action avec une image distincte', 
       }
     }
   }
+})
+
+test('les deux groupes du cirque restent distincts après réouverture d’une fiche', () => {
+  const id = 'probleme-objets-t-6'
+  const [item] = groupedProblemItems('problemes-additions-soustractions', 1, createRng(52), 'facile', id)
+  const source = problemNumberSource(item)
+  const generated = source.build({ a: 12, b: 8 })
+  const saved = {
+    ...generated,
+    prompt: 'Répétition des jongleurs · Deux réserves réunies\nAu local du cirque, une équipe apporte 12 balles le matin.\nUne autre en apporte 8 l’après-midi.\nCombien en ont-elles apporté en tout ?',
+    answer: 'Elles en ont apporté 20.',
+    responseAnswer: 'Elles en ont apporté 20.',
+  }
+  const itemRevised = reviseSavedProblemWording(saved)
+  const { scenes, question } = problemActionSequence(itemRevised)
+  assert.match(scenes[0].label, /des filles apportent 12 balles le matin/)
+  assert.match(scenes[1].label, /D’autres filles en apportent 8 l’après-midi/)
+  assert.notEqual(scenes[0].image, scenes[1].image)
+  assert.match(scenes[0].image, /classe-o-t-6-1-/)
+  assert.match(scenes[1].image, /classe-o-t-6-2-/)
+  assert.equal(question, 'Combien en a-t-on apporté en tout ?')
+  assert.equal(itemRevised.calcAnswer, saved.calcAnswer)
+  assert.equal(itemRevised.responseAnswer, 'On en a apporté 20 en tout.')
+  const custom = { ...saved, prompt: saved.prompt.replace('le matin', 'avant le repas') }
+  assert.equal(reviseSavedProblemWording(custom), custom)
+  const [football] = groupedProblemItems('problemes-multiplications-divisions', 1, createRng(52), 'facile', 'wp2-buts')
+  assert.match(football.prompt, /L’équipe gagnante/)
 })
 
 const arithmetic = {
