@@ -55,7 +55,8 @@ function statementWithoutNumbers(statement) {
 test('les énoncés sont distincts sans les valeurs numériques et chaque modèle a un visuel', () => {
   const assets = new Set(execFileSync('git', ['ls-files', '-z', 'public/lib/images/maths/collections', 'public/lib/images/vocabulaire'], { cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }).split('\0'))
   const statements = new Map()
-  for (const { id, label } of options) {
+  const subtractionImages = new Set()
+  for (const { id, label, operations } of options) {
     const item = once(id)
     const prompt = withoutWrittenProblemTitle(item.prompt)
     const prefix = `${label}\n`
@@ -65,6 +66,15 @@ test('les énoncés sont distincts sans les valeurs numériques et chaque modèl
     statements.set(statement, id)
     const figures = problemIllustrations(item)
     assert(figures.length || problemNetDimensions(item.prompt), `Illustration absente pour ${id}`)
+    if (operations.length === 1 && operations[0] === '−') {
+      assert(problemActionSequence(item), id)
+      assert(figures.length && figures.every(figure => figure.scene), id)
+      for (const { image } of figures) {
+        assert(image.includes('/actions/soustraction/'), id)
+        assert(!subtractionImages.has(image), image)
+        subtractionImages.add(image)
+      }
+    }
     for (const { image } of figures) {
       const asset = 'public' + image
       assert(assets.has(asset) || existsSync(root + '/' + asset), `${id} référence une image absente : ${image}`)
@@ -100,7 +110,8 @@ function checkCorrection(item) {
 
 test('les nouveaux problèmes recalculent leur réponse et leurs illustrations après édition', () => {
   assert.equal(illustratedProblemBank.length, 432)
-  for (const { id } of illustratedProblemBank) {
+  for (const { id, operations } of illustratedProblemBank) {
+    const subtraction = operations.length === 1 && operations[0] === '−'
     let changed = false
     for (const seed of [1, 23, 42, 90, 177, 655]) {
       const item = once(id, seed)
@@ -109,9 +120,11 @@ test('les nouveaux problèmes recalculent leur réponse et leurs illustrations a
       checkCorrection(item)
       const sequence = problemActionSequence(item)
       const figures = problemIllustrations(item).filter(figure => !figure.scene)
+      if (subtraction) assert.equal(sequence?.scenes.length, source.controls.length, id)
       if (!sequence) assert.equal(figures.length, source.controls.length, id)
       source.controls.forEach(({ key, label }, index) => {
         const value = source.values[key]
+        if (subtraction) assert(sequence.scenes[index].label.includes(fmt(value)), id)
         if (!sequence) assert(figures[index].label.startsWith(`${label} · ${fmt(value)}`), id)
         if (changed) return
         for (const offset of [1, 2, 3, 4, 5, 6, 12, 24, 36]) {
@@ -123,8 +136,12 @@ test('les nouveaux problèmes recalculent leur réponse et leurs illustrations a
             const editedSequence = problemActionSequence(edited)
             assert(editedSequence, id)
             assert.deepEqual(editedSequence.scenes.map(scene => scene.image), sequence.scenes.map(scene => scene.image), id)
-            const illustratedPrompt = [...editedSequence.scenes.map(scene => scene.label), editedSequence.question].join(' ')
-            assert.equal(illustratedPrompt, withoutWrittenProblemTitle(edited.prompt).replaceAll(/\s+/gu, ' ').trim(), id)
+            if (subtraction) {
+              assert(editedSequence.scenes[index].label.includes(fmt(value + offset)), id)
+            } else {
+              const illustratedPrompt = [...editedSequence.scenes.map(scene => scene.label), editedSequence.question].join(' ')
+              assert.equal(illustratedPrompt, withoutWrittenProblemTitle(edited.prompt).replaceAll(/\s+/gu, ' ').trim(), id)
+            }
           } else {
             const editedFigures = problemIllustrations(edited).filter(figure => !figure.scene)
             assert(editedFigures[index].label.startsWith(`${label} · ${fmt(value + offset)}`), id)
