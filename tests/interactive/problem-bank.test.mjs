@@ -177,3 +177,24 @@ test('les nouveaux problèmes recalculent leur réponse et leurs illustrations a
     assert(changed, `Aucune modification vérifiée pour ${id}`)
   }
 })
+
+test('les divisions illustrées présentent une scène différente par phrase de l’énoncé', () => {
+  const divisions = load(root + '/src/math/division-problem-scenes.json')
+  const ids = new Set(groupedProblemOptions(family, '÷').map(({ id }) => id))
+  const images = new Set()
+  for (const [id, files] of Object.entries(divisions)) {
+    assert(ids.has(id), id)
+    const item = once(id)
+    const sequence = problemActionSequence(item)
+    assert(sequence, id)
+    assert.equal(sequence.scenes.length, files.length, id)
+    const illustratedPrompt = [...sequence.scenes.map(scene => scene.label), sequence.question].join(' ')
+    assert.equal(illustratedPrompt, withoutWrittenProblemTitle(item.prompt).replaceAll(/\s+/gu, ' ').trim(), id)
+    assert.equal(problemIllustrations(item).length, files.length, id)
+    for (const { image } of sequence.scenes) {
+      assert(image.includes('/actions/division/'), image)
+      assert(!images.has(image), image)
+      images.add(image)
+    }
+  }
+})
