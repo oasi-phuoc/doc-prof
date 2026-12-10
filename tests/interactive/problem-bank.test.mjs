@@ -6,7 +6,8 @@ import test from 'node:test'
 
 const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-loader.cjs')
 const {
-  ALL_OPERATIONS_PROBLEMS, groupedProblemItems, groupedProblemOperations, groupedProblemOptions, problemSelectionForOperations,
+  ALL_OPERATIONS_PROBLEMS, groupedProblemFamilies, groupedProblemItems, groupedProblemOperations, groupedProblemOptions,
+  groupedProblemQuestionLimit, problemSelectionForOperations,
 } = load(root + '/src/math/grouped-problems.ts')
 const { withoutWrittenProblemTitle } = load(root + '/src/math/falc-problems.ts')
 const { illustratedProblemBank } = load(root + '/src/math/illustrated-problems/index.ts')
@@ -27,16 +28,24 @@ test('la banque atteint les quotas et les tirages par opération ne répètent a
   ]))
   assert.equal(options.length, 708)
   assert.equal(new Set(options.map(({ id }) => id)).size, options.length)
+  for (const type of Object.keys(groupedProblemFamilies)) {
+    const available = new Set(groupedProblemOptions(type).map(({ id }) => id))
+    assert.equal(groupedProblemQuestionLimit(type), available.size)
+    const items = groupedProblemItems(type, available.size + 1, createRng(85), 'facile')
+    assert.equal(items.length, available.size, type)
+    assert.deepEqual(new Set(items.map(({ problemTemplateId }) => problemTemplateId)), available, type)
+  }
   for (const [key, count] of groups) {
     const allowed = new Set(groupedProblemOptions(family, key).map(({ id }) => id))
-    const items = groupedProblemItems(family, count, createRng(85), 'facile', problemSelectionForOperations(key))
+    const selection = problemSelectionForOperations(key)
+    assert.equal(groupedProblemQuestionLimit(family, selection), count)
+    const items = groupedProblemItems(family, count + 1, createRng(85), 'facile', selection)
     assert.equal(items.length, count, key)
     assert.deepEqual(new Set(items.map(({ problemTemplateId }) => problemTemplateId)), allowed, key)
   }
 })
 
-function statementWithoutNumbers(prompt, title) {
-  const statement = prompt.startsWith(title + '\n') ? prompt.slice(title.length + 1) : withoutWrittenProblemTitle(prompt)
+function statementWithoutNumbers(statement) {
   return statement.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
     .replace(/\d+(?:[,.\u00a0\u202f ]\d+)*/gu, '#')
     .replace(/[^\p{L}#]+/gu, ' ').trim()
@@ -47,7 +56,10 @@ test('les énoncés sont distincts sans les valeurs numériques et chaque modèl
   const statements = new Map()
   for (const { id, label } of options) {
     const item = once(id)
-    const statement = statementWithoutNumbers(item.prompt, label)
+    const prompt = withoutWrittenProblemTitle(item.prompt)
+    const prefix = `${label}\n`
+    assert.equal(prompt, item.prompt.startsWith(prefix) ? item.prompt.slice(prefix.length) : item.prompt, id)
+    const statement = statementWithoutNumbers(prompt)
     assert(!statements.has(statement), `${id} répète ${statements.get(statement)}`)
     statements.set(statement, id)
     const figures = problemIllustrations(item)

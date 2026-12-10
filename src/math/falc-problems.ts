@@ -1,4 +1,5 @@
 import { compileFixedProblem } from './fixed-problem-values'
+import { illustratedProblemBank } from './illustrated-problems'
 import { int, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
@@ -215,7 +216,11 @@ const writtenProblems = Object.entries(banks).flatMap(([source, { rows }]) => ro
 }))
 const byId = new Map(writtenProblems.map(entry => [entry.id, entry.model]))
 const byPrompt = new Map(writtenProblems.map(entry => [entry.item.prompt, entry.model]))
-const writtenProblemTitles = new Set(writtenProblems.map(entry => entry.label))
+const writtenProblemTitles = new Set([
+  ...writtenProblems.map(entry => entry.label),
+  ...illustratedProblemBank.map(entry => entry.label),
+  'Sachets de ballons', 'Paquets de pailles',
+])
 
 export function withoutWrittenProblemTitle(prompt: string) {
   const end = prompt.indexOf('\n')

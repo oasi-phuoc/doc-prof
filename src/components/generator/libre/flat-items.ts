@@ -7,7 +7,7 @@ import { isCfrProblemExercise } from '@/tcm-cfr/problems'
 import { hasTcfLockedQuestions } from '@/tcf/libre-questions'
 import { buildPage } from '@/math/generate'
 import { countingTypes, nextFrenchCountingCase } from '@/math/counting'
-import { ALL_OPERATIONS_PROBLEMS, singleProblemOperation } from '@/math/grouped-problems'
+import { ALL_OPERATIONS_PROBLEMS, isGroupedProblem, singleProblemOperation } from '@/math/grouped-problems'
 import { createRng } from '@/math/rng'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import type { ExerciseBlock, MathItem, PageConfig } from '@/math/types'
@@ -141,9 +141,11 @@ export function rerollFlatActivity(
   const guided = isGuidedColumnType(block.exerciseType)
   const mixedOperations = ['tpm-operations', 'tpm-quatre-ops'].includes(block.exerciseType)
   const mixedProblems = block.exerciseType === ALL_OPERATIONS_PROBLEMS && !block.problemSelection
+  const problemTemplates = isGroupedProblem(block.exerciseType) ? new Set(items.map(({ problemTemplateId }) => problemTemplateId)) : undefined
   const mixedConversions = block.exerciseType === 'tpm-conversions-mixte'
   const mixedProportions = block.exerciseType === 'tpm-proportion-kg'
   const matchingExercise = (item: MathItem, candidate: MathItem) => {
+    if (candidate.problemTemplateId !== item.problemTemplateId && problemTemplates?.has(candidate.problemTemplateId)) return false
     const clues = item.worksheetPractice?.priority?.printed
     if (clues) return candidate.worksheetPractice?.priority?.printed.join(',') !== clues.join(',')
     const mosaic = item.worksheetPractice?.mosaic
@@ -174,6 +176,7 @@ export function rerollFlatActivity(
     if (!replacement || alreadyPresent(replacement)) return item
     signatures.add(signature(replacement))
     if (replacement.logistiqueSource) sources.add(replacement.logistiqueSource.id)
+    problemTemplates?.add(replacement.problemTemplateId)
     return {
       ...replacement,
       points: item.points,

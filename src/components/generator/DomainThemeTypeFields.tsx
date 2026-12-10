@@ -15,7 +15,7 @@ import { isMathReferenceType, mathTheoryTopic, mathTheoryUnitForType } from '@/m
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isMathProblemHelpType } from '@/math/problem-help'
-import { groupedProblemOperationFilter, groupedProblemOperations, groupedProblemOptions, isGroupedProblemSource,
+import { groupedProblemOperationFilter, groupedProblemOperations, groupedProblemOptions, groupedProblemQuestionLimit, isGroupedProblemSource,
   problemFamilyDefaultCount, problemSelectionForOperations } from '@/math/grouped-problems'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, countingCollectionTemplateFor } from '@/math/counting-collections'
@@ -199,11 +199,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const problemOperations = groupedProblemOperations(activeBlock.exerciseType)
   const selectedProblem = problemOptions?.some(({ id }) => id === activeBlock.problemSelection)
     ? activeBlock.problemSelection : ''
-  const selectProblemOperations = (operation: string) => updatePage({
-    ...clearLibreContentFreeze(),
-    problemSelection: problemSelectionForOperations(operation),
-    count: problemFamilyDefaultCount(activeBlock.exerciseType),
-  })
+  const selectProblem = (problemSelection?: string) => {
+    const type = activeBlock.exerciseType
+    const count = problemFamilyDefaultCount(type)
+    const limit = groupedProblemQuestionLimit(type, problemSelection) ?? count
+    updatePage({ ...clearLibreContentFreeze(), problemSelection, count: Math.min(count, limit) })
+  }
   const sequenceMax = activeBlock.exerciseType === NUMBER_SEQUENCE ? sequenceStepLimit(activeBlock.difficulty ?? 'moyen',
     math ? worksheetValueRange(activeBlock) : undefined) : 0
   const readingQuestionCount = isGrammaireDomain && activeBlock.grammarPresentation === 'document-set'
@@ -1016,17 +1017,13 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
               {problemOptions ? <>
                 {problemOperations.length > 1 && <SelectBox label="Opération du problème" value={problemOperation}
-                  onChange={selectProblemOperations}>
+                  onChange={operation => selectProblem(problemSelectionForOperations(operation))}>
                   <option value="">Toutes</option>
                   {problemOperations.map(({ key, label, count }) =>
                     <option key={key} value={key}>{`${label} · ${count}`}</option>)}
                 </SelectBox>}
                 <SelectBox label="Problème" value={selectedProblem ?? ''}
-                  onChange={selection => updatePage({
-                    ...clearLibreContentFreeze(),
-                    problemSelection: selection || problemSelectionForOperations(problemOperation),
-                    count: selection ? 1 : problemFamilyDefaultCount(activeBlock.exerciseType),
-                  })}>
+                  onChange={selection => selectProblem(selection || problemSelectionForOperations(problemOperation))}>
                   <option value="">Aléatoire</option>
                   {problemOptions.map(({ id, label }) =>
                     <option key={id} value={id}>{label}</option>)}

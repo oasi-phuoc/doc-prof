@@ -51,6 +51,7 @@ import { productCategory } from '@/math/product-mosaic'
 import { buildDecompose, decomposeAnswer, decomposeError } from '@/math/decompose'
 import { algebraProblemOptions, rollAlgebraProblem } from '@/math/word-problems'
 import { groupedProblemItems, groupedProblemOptions, isGroupedProblem } from '@/math/grouped-problems'
+import { withoutWrittenProblemTitle } from '@/math/falc-problems'
 import { problemNumberSource } from '@/math/problem-number-source'
 import { opTableAnswer, opTableCell, opTableError } from '@/math/op-table'
 import { mulAudioParts, numberAudioParts } from '@/tcm-cfr/audio-nombres'
@@ -2774,7 +2775,7 @@ function renderFields(
           <textarea
             className="libre-line-input is-textarea"
             rows={3}
-            value={item.prompt ?? ''}
+            value={exerciseType.startsWith('problemes-') ? withoutWrittenProblemTitle(item.prompt ?? '') : item.prompt ?? ''}
             aria-label={`Problème ${index + 1}`}
             readOnly={Boolean(numberEditor || editDefs.length)}
             onChange={(e) => {

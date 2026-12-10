@@ -50,6 +50,7 @@ import {
   transformationPoints,
 } from '@/math/coord-transformations'
 import { buildPage } from '@/math/generate'
+import { groupedProblemQuestionLimit } from '@/math/grouped-problems'
 import { mathGlossaryBank } from '@/math/glossary-banks'
 import { BLOCK_SEED_STEP, createRng } from '@/math/rng'
 import { parseAlphaType } from '@/alphabetisation/kinds'
@@ -442,7 +443,9 @@ export function usePageConfig({
       patch = { ...patch, libreItems: undefined }
     }
     const resizePictureComparison = isPortraitComparison(activeBlock.exerciseType) || activeBlock.exerciseType === comparisonTypes.parcels
-    const resizesAppliedItems = santeQuestionItems || glossaryBank || resizePictureComparison || inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
+    const problemLimit = groupedProblemQuestionLimit(activeBlock.exerciseType, activeBlock.problemSelection)
+    const resizesAppliedItems = santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
+      inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
       isAlphaWordGridProfile(editorProfile) || editorProfile === 'logique-visuelle' || editorProfile === 'mots-dans-l-ordre' ||
       editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno' || editorProfile === 'vocabulaire-illustre' ||
       resizeMathAssessment && activeBlock.libreItems?.length === activeBlock.count
@@ -539,6 +542,10 @@ export function usePageConfig({
                 const sourceIds = new Set(kept.map(({ grammarWordVocab }) => grammarWordVocab?.id))
                 const cards = illustratedVocabCandidates(fixed.exerciseType, baseSeed + localSeed, Boolean(fixed.grammarVocabRecall))
                 kept.push(...cards.filter(({ grammarWordVocab }) => !sourceIds.has(grammarWordVocab?.id)).slice(0, fixed.count - kept.length))
+              } else if (problemLimit !== undefined) {
+                const sourceIds = new Set(kept.map(({ problemTemplateId }) => problemTemplateId))
+                const generated = buildPage({ ...config, count: problemLimit }, baseSeed + localSeed, 1, seed).items
+                kept.push(...generated.filter(({ problemTemplateId }) => !sourceIds.has(problemTemplateId)).slice(0, fixed.count - kept.length))
               } else {
                 const generated = buildPage(config, baseSeed + localSeed, 1, seed).items
                 if (santeQuestionItems) {
@@ -557,7 +564,10 @@ export function usePageConfig({
           }
           const right = fixed.a5RightLibre
           if (doubleA5 && right?.items.length) {
-            fixed = { ...fixed, a5RightLibre: { ...right, items: resize(right.items, fixed.contentSeedTwin ?? fixed.contentSeed ?? 0, right.id) } }
+            fixed = { ...fixed, a5RightLibre: { ...right,
+              ...(problemLimit !== undefined && { count: fixed.count }),
+              items: resize(right.items, fixed.contentSeedTwin ?? fixed.contentSeed ?? 0, right.id),
+            } }
           }
         }
         return setPageBlock(merged, safeBlockIndex, fixed)

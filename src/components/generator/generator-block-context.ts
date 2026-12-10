@@ -6,6 +6,7 @@ import { grammarEligibleCount } from '@/grammaire/curriculum/generate'
 import { maxQuestionsFor } from '@/components/generator/generator-derived'
 import { APPLE_TREE_LETTERS, CONFETTI_BOWL_LETTERS, COUNT_COLLECTIONS, COUNT_COLLECTION_SUPPORT_MAX, COUNT_TEN_GROUP_MAX, countingCollectionQuestionLimit, isCountingCollectionSupportTemplate } from '@/math/counting-collections'
 import { cscQuestionLimit } from '@/tcm-csc/catalog'
+import { groupedProblemQuestionLimit } from '@/math/grouped-problems'
 import {
   defaultCalliPhraseCount,
   defaultCalliWordCount,
@@ -299,6 +300,7 @@ const maxQuestions = (logisticsCap === undefined ? undefined : Math.max(1, logis
   ?? (activeBlock.exerciseType === COUNT_COLLECTIONS ? countingCollectionQuestionLimit(activeBlock.countingCollectionTemplate) : undefined)
   ?? (colorBeamsVariant(activeBlock.exerciseType, activeBlock.numeracyVariant) ? COLOR_BEAMS_MAX_DISCS : undefined)
   ?? (comparisonWorkshopVariant(activeBlock.exerciseType, activeBlock.numeracyVariant) === 'place' ? NUMBER_PLACEMENT_MAX_QUESTIONS : undefined)
+  ?? groupedProblemQuestionLimit(activeBlock.exerciseType, activeBlock.problemSelection)
   ?? exerciseTypeById[activeBlock.exerciseType]?.maxCount
   ?? cscQuestionLimit(activeBlock.exerciseType)
   ?? audioSeriesCap

@@ -1,4 +1,5 @@
 import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_MAX, validActivityGap } from '../math/activity-spacing.ts'
+import { isGroupedProblem } from '../math/grouped-problem-families.ts'
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '../logistique/domains.ts'
 
 export const LIBRE_IMAGE_MAX_CHARS = 120_000
@@ -159,10 +160,11 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
     }
     if (block.a5RightLibre !== undefined) {
       const right = block.a5RightLibre
+      const rightLimit = typeof block.exerciseType === 'string' && isGroupedProblem(block.exerciseType) ? Infinity : 100
       if (!record(right) || !registerActivity(right.id) || !Array.isArray(right.items) ||
-        (!allowEmptyRight && !right.items.length) || right.items.length > 100 ||
+        (!allowEmptyRight && !right.items.length) || right.items.length > rightLimit ||
         (right.count !== undefined && (typeof right.count !== 'number' || !Number.isSafeInteger(right.count) ||
-          right.count < 1 || right.count > 100)) ||
+          right.count < 1 || right.count > rightLimit)) ||
         (right.instruction !== undefined && typeof right.instruction !== 'string') || !validItems(right.items, right.id)) return false
     }
     const items = block.libreItems

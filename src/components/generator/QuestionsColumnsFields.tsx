@@ -3,7 +3,7 @@ import { countingTypes, matchingPairCount } from '@/math/counting'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isMultiplicationPicturePractice } from '@/math/picture-exercise-catalog'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
-import { problemFamilyMinimumCount } from '@/math/grouped-problems'
+import { isGroupedProblem, problemFamilyMinimumCount } from '@/math/grouped-problems'
 import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, isBlackjackType, isPicturePyramid, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount, SUBTRACTION_PATH_COLUMNS, SUBTRACTION_PATH_ROWS, subtractionPathSize } from '@/math/arithmetic-pictures'
 import { bubbleCount, bubbleTarget, CALCULATION_CHAIN, chainLoopCount, DEFAULT_TARGET_COUNT, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingDecoyCount, fishingRodCount, isFishingPractice, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_CHAIN_LOOPS, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_CHAIN_LOOPS, MIN_FISHING_COUNT, PICTURE_ADDITIONS, SUBTRACTION_TARGETS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { keyDoorCounts, MAX_DECOY_DOORS, MAX_KEYS, MIN_KEYS } from '@/math/key-doors'
@@ -561,7 +561,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     : countsPairs ? matchingPairCount(activeBlock.count) : santeReading ? Math.min(activeBlock.tcfExercise?.questions.length ?? activeBlock.count, maxQuestions)
                     : countsBowls ? countingCollectionBowlCount(activeBlock.count)
                     : countsAppleTrees ? countingCollectionAppleTreeCount(activeBlock.count, activeBlock.countingCollectionQuantities)
-                      : countsDiscs || countsGroups || countsSupports || limitsCollectionQuestions || limitsPlacementQuestions || isMultiplicationPicturePractice(activeBlock.exerciseType) ||
+                      : countsDiscs || countsGroups || countsSupports || limitsCollectionQuestions || limitsPlacementQuestions ||
+                        isMultiplicationPicturePractice(activeBlock.exerciseType) || isGroupedProblem(activeBlock.exerciseType) ||
                         [THROWING_GAME, NUMBER_RIDDLES].includes(activeBlock.exerciseType)
                         ? Math.min(maxQuestions, Math.max(questionMin, activeBlock.count)) : Math.max(questionMin, activeBlock.count)}
                   onChange={(event) => {
