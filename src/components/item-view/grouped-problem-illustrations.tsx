@@ -37,7 +37,7 @@ export function GroupedProblemActionSequence({ sequence }: {
       style={{ '--problem-action-columns': scenes.length } as CSSProperties}>
       {scenes.map(({ image, label }) => <figure key={image}>
         <img src={image} alt="" width={480} height={360} />
-        <figcaption>{renderMathInstructionWords(label)}</figcaption>
+        <figcaption>{label}</figcaption>
       </figure>)}
     </div>
     <p className="problem-prompt"><strong className="problem-question">{renderMathInstructionWords(question)}</strong></p>
