@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 10945,
-    "visually_reviewed": 7403,
+    "total": 11176,
+    "visually_reviewed": 7634,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 539,
+      "Identité visuelle": 770,
       "Gattegno": 225,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -194324,6 +194324,3481 @@
       ],
       "current_label": "Rangées de chocolat détachées",
       "current_keywords": "chocolat rangées carrés casser"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/bonnets-bleus-alignes-006-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "36d196cddee532ea9b251fb7c2de7779c70f433cbfe1ad664c5ba27eafc50384",
+      "visual_label": "Bonnets bleus alignés",
+      "visual_keywords": [
+        "bonnets",
+        "laine",
+        "bleu",
+        "aligner"
+      ],
+      "current_label": "Bonnets bleus alignés",
+      "current_keywords": "bonnets laine bleu aligner"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/bonnets-verts-poses-pres-des-bleus-006-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7df9888347d0059b15caa9be5990f975a376eaa4db8c17604782da85d83c595d",
+      "visual_label": "Bonnets verts posés près des bleus",
+      "visual_keywords": [
+        "bonnets",
+        "laine",
+        "vert",
+        "bleu"
+      ],
+      "current_label": "Bonnets verts posés près des bleus",
+      "current_keywords": "bonnets laine vert bleu"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/comparaison-de-piles-de-bonnets-006-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e94c31ebbf1cb39524247f73aff265e7bb43a5dcb241761e72ff5b6cbfb1338e",
+      "visual_label": "Comparaison de piles de bonnets",
+      "visual_keywords": [
+        "bonnets",
+        "laine",
+        "jaune",
+        "vert",
+        "comparer"
+      ],
+      "current_label": "Comparaison de piles de bonnets",
+      "current_keywords": "bonnets laine jaune vert comparer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/tricot-dun-bonnet-rouge-006-4.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5e4609edde51814bbf105315280bfe1b01a707ecba8549fd013fee22785a9405",
+      "visual_label": "Tricot d’un bonnet rouge",
+      "visual_keywords": [
+        "bonnets",
+        "laine",
+        "rouge",
+        "tricoter"
+      ],
+      "current_label": "Tricot d’un bonnet rouge",
+      "current_keywords": "bonnets laine rouge tricoter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/piles-de-bols-a-la-cantine-013-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8f1b1894d24e4113972c75102552e2408644ce929a6d15cc5364463d81d78656",
+      "visual_label": "Piles de bols à la cantine",
+      "visual_keywords": [
+        "bols",
+        "vaisselle",
+        "piles",
+        "cantine"
+      ],
+      "current_label": "Piles de bols à la cantine",
+      "current_keywords": "bols vaisselle piles cantine"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/cartons-de-bols-livres-013-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a425c0ee2f0146fa0a2c45cb7b9848cbe243f2dc79ec5a055176d46480ce8364",
+      "visual_label": "Cartons de bols livrés",
+      "visual_keywords": [
+        "bols",
+        "cartons",
+        "livraison",
+        "vaisselle"
+      ],
+      "current_label": "Cartons de bols livrés",
+      "current_keywords": "bols cartons livraison vaisselle"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/remise-dune-pile-de-bols-013-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "49dfc0399fb1d8e2484246ddb131211cc08204732de0e33b4f28c68ea13a6f9c",
+      "visual_label": "Remise d’une pile de bols",
+      "visual_keywords": [
+        "bols",
+        "vaisselle",
+        "pile",
+        "remise"
+      ],
+      "current_label": "Remise d’une pile de bols",
+      "current_keywords": "bols vaisselle pile remise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/comptage-du-budget-de-sortie-021-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "64e0d60698d38ff127b6f6136db5770333f2e40d8d0003ef51d668bf2b0ff311",
+      "visual_label": "Comptage du budget de sortie",
+      "visual_keywords": [
+        "billets",
+        "pièces",
+        "comptage",
+        "élèves"
+      ],
+      "current_label": "Comptage du budget de sortie",
+      "current_keywords": "billets pièces comptage élèves"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/montee-dans-lautocar-021-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ed59a42977afabcc8a80046c5ea78c73f22e5030a404fd7bc2d0a15369c58d94",
+      "visual_label": "Montée dans l’autocar",
+      "visual_keywords": [
+        "autocar",
+        "bus",
+        "élèves",
+        "embarquement"
+      ],
+      "current_label": "Montée dans l’autocar",
+      "current_keywords": "autocar bus élèves embarquement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/tickets-au-guichet-de-la-piscine-021-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "435ee9ec3f50a1503771eded79d93bf23c2df491f40f9822a871d88918bf8f8a",
+      "visual_label": "Tickets au guichet de la piscine",
+      "visual_keywords": [
+        "piscine",
+        "panneau",
+        "tickets",
+        "guichet"
+      ],
+      "current_label": "Tickets au guichet de la piscine",
+      "current_keywords": "piscine panneau tickets guichet"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-famille-au-guichet-du-zoo-023-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fe3f525bbdc53eccc95a4849be7564e25a198b83a1fb23733413aeec9dfbc836",
+      "visual_label": "Une famille au guichet du zoo",
+      "visual_keywords": [
+        "zoo",
+        "famille",
+        "guichet",
+        "billet"
+      ],
+      "current_label": "Une famille au guichet du zoo",
+      "current_keywords": "zoo famille guichet billet"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/billets-de-deux-couleurs-au-guichet-023-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1ceb516aed9fcac20ec3223b23224778d523040240c87d5fcaec9b8f3fae1f62",
+      "visual_label": "Billets de deux couleurs au guichet",
+      "visual_keywords": [
+        "tickets",
+        "billets",
+        "guichet",
+        "couleurs"
+      ],
+      "current_label": "Billets de deux couleurs au guichet",
+      "current_keywords": "tickets billets guichet couleurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/repas-en-famille-023-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ee3e67016678e62b9e3526aa69b74636288cd6d6fd668c4fc49801ed0299f05e",
+      "visual_label": "Repas en famille",
+      "visual_keywords": [
+        "repas",
+        "famille",
+        "table"
+      ],
+      "current_label": "Repas en famille",
+      "current_keywords": "repas famille table"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/roue-de-velo-montree-par-la-mecanicienne-034-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9fe7d9c9c72904ac47efbc40465a56278ce3b9f4306e225d40d0d3b81b152ded",
+      "visual_label": "Roue de vélo montrée par la mécanicienne",
+      "visual_keywords": [
+        "roue",
+        "vélo",
+        "réparation",
+        "mécanicienne"
+      ],
+      "current_label": "Roue de vélo montrée par la mécanicienne",
+      "current_keywords": "roue vélo réparation mécanicienne"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/examen-dun-frein-de-velo-034-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "641db7c4875a8f87796159b7e40955cdb371ddb5dcfd2b65c2c20778081028b3",
+      "visual_label": "Examen d’un frein de vélo",
+      "visual_keywords": [
+        "frein",
+        "vélo",
+        "réparation",
+        "mécanique"
+      ],
+      "current_label": "Examen d’un frein de vélo",
+      "current_keywords": "frein vélo réparation mécanique"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/reglage-dun-frein-de-velo-034-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "affb2a188f4b225c9016a0d5f3ac82ca7c109563ce93c9f491fdacf4d0a10cbb",
+      "visual_label": "Réglage d’un frein de vélo",
+      "visual_keywords": [
+        "frein",
+        "vélo",
+        "clé",
+        "réparer"
+      ],
+      "current_label": "Réglage d’un frein de vélo",
+      "current_keywords": "frein vélo clé réparer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/paiement-de-la-mecanicienne-034-4.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "643059bef5537b1bd1ebe72fbff24af97aab2825732357e16f9bd9b6ee5328b8",
+      "visual_label": "Paiement de la mécanicienne",
+      "visual_keywords": [
+        "billets",
+        "argent",
+        "paiement",
+        "mécanique"
+      ],
+      "current_label": "Paiement de la mécanicienne",
+      "current_keywords": "billets argent paiement mécanique"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/paiement-dune-rame-de-papier-001-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dd2bb32976d5a4974dd3b81caf3041d680b42e2d64f63454e7c10638da006220",
+      "visual_label": "Paiement d’une rame de papier",
+      "visual_keywords": [
+        "papier",
+        "rame",
+        "terminal",
+        "carte",
+        "achat"
+      ],
+      "current_label": "Paiement d’une rame de papier",
+      "current_keywords": "papier rame terminal carte achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/choix-de-crayons-de-couleur-001-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bee0181c6269157d4cadf16175b868e4659d11b916951157f068da97488d814b",
+      "visual_label": "Choix de crayons de couleur",
+      "visual_keywords": [
+        "crayons",
+        "pots",
+        "papeterie",
+        "choix"
+      ],
+      "current_label": "Choix de crayons de couleur",
+      "current_keywords": "crayons pots papeterie choix"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/cubes-rouges-bleus-et-jaunes-tries-005-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dffb3c57a93b0d66da20d179737243d9831c9422f49ff7ee47acc34c5b15d337",
+      "visual_label": "Cubes rouges, bleus et jaunes triés",
+      "visual_keywords": [
+        "cubes",
+        "jaune",
+        "bleu",
+        "rouge",
+        "tri"
+      ],
+      "current_label": "Cubes rouges, bleus et jaunes triés",
+      "current_keywords": "cubes jaune bleu rouge tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/cubes-ranges-dans-des-boites-005-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cc8c48f3bee137dd5e50598e10218d4b13246565ca7523bb00efec7491809f2d",
+      "visual_label": "Cubes rangés dans des boîtes",
+      "visual_keywords": [
+        "cubes",
+        "boîtes",
+        "couleur",
+        "rangement"
+      ],
+      "current_label": "Cubes rangés dans des boîtes",
+      "current_keywords": "cubes boîtes couleur rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/boutons-repartis-dans-des-pochettes-007-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "07c8474c34305b15770a2a6ade593709da8ebe32acae04a56f976e3172d347e2",
+      "visual_label": "Boutons répartis dans des pochettes",
+      "visual_keywords": [
+        "boutons",
+        "pochettes",
+        "couture",
+        "partager"
+      ],
+      "current_label": "Boutons répartis dans des pochettes",
+      "current_keywords": "boutons pochettes couture partager"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/bouton-ajoute-dans-une-pochette-007-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d5766bcc08907357289fb778000498927805b0c20692a327cb8e446d97ad605e",
+      "visual_label": "Bouton ajouté dans une pochette",
+      "visual_keywords": [
+        "boutons",
+        "pochette",
+        "bocal",
+        "ajouter"
+      ],
+      "current_label": "Bouton ajouté dans une pochette",
+      "current_keywords": "boutons pochette bocal ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/caissettes-en-bois-posees-sur-des-tables-008-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7bd11f1cb7d30c687897400bdab054e2b931bc36a0db1afe62085b1f39b4f2e8",
+      "visual_label": "Caissettes en bois posées sur des tables",
+      "visual_keywords": [
+        "caissettes",
+        "bois",
+        "jardinage",
+        "tables"
+      ],
+      "current_label": "Caissettes en bois posées sur des tables",
+      "current_keywords": "caissettes bois jardinage tables"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/plantation-dans-des-caissettes-008-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6df0a2b30260cc51191e1d6cd074e6d022a6969e95ef6598f317cd378bc82126",
+      "visual_label": "Plantation dans des caissettes",
+      "visual_keywords": [
+        "plants",
+        "caissettes",
+        "jardinage",
+        "plantation"
+      ],
+      "current_label": "Plantation dans des caissettes",
+      "current_keywords": "plants caissettes jardinage plantation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/joueur-avec-des-cartes-en-main-009-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8fed6ef58d6d9f6c795efc4d2981656abfa47d534f64df3f27424cbbf2c95c41",
+      "visual_label": "Joueur avec des cartes en main",
+      "visual_keywords": [
+        "cartes",
+        "jeu de cartes",
+        "joueur",
+        "main"
+      ],
+      "current_label": "Joueur avec des cartes en main",
+      "current_keywords": "cartes jeu de cartes joueur main"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/partage-des-cartes-de-la-pioche-009-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "25a04741a5702b3cc4f01b8ee90a28885ac7c01316b45df0be8bbdc699838bf2",
+      "visual_label": "Partage des cartes de la pioche",
+      "visual_keywords": [
+        "cartes",
+        "jeu de cartes",
+        "pioche",
+        "distribuer"
+      ],
+      "current_label": "Partage des cartes de la pioche",
+      "current_keywords": "cartes jeu de cartes pioche distribuer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/reservation-des-places-dune-classe-010-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a06b5e63fb3a7a78cc9806aae16e72f4fd2c36eabe5fc4eeb3bc5bc800f563e3",
+      "visual_label": "Réservation des places d’une classe",
+      "visual_keywords": [
+        "billets",
+        "guichet",
+        "réservation",
+        "élèves"
+      ],
+      "current_label": "Réservation des places d’une classe",
+      "current_keywords": "billets guichet réservation élèves"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/billets-supplementaires-au-comptoir-010-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "20772968a43a28fe9cf7ee31df8d1a3c0cea1d3f2eab7ed3dc9bb929ed61379e",
+      "visual_label": "Billets supplémentaires au comptoir",
+      "visual_keywords": [
+        "billets",
+        "guichet",
+        "réservation"
+      ],
+      "current_label": "Billets supplémentaires au comptoir",
+      "current_keywords": "billets guichet réservation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/cubes-de-jeu-ranges-dans-des-coffrets-011-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4c32918944d7e981099104690c974b37194e0ac89e5db67e74bfdba6ea8122e2",
+      "visual_label": "Cubes de jeu rangés dans des coffrets",
+      "visual_keywords": [
+        "cubes",
+        "jeu",
+        "coffrets",
+        "ranger"
+      ],
+      "current_label": "Cubes de jeu rangés dans des coffrets",
+      "current_keywords": "cubes jeu coffrets ranger"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/cubes-ajoutes-sur-la-table-011-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bb99bbf37937d56ed10feabf18f26b4d4073af09576d46c573d375a97cd14b46",
+      "visual_label": "Cubes ajoutés sur la table",
+      "visual_keywords": [
+        "cubes",
+        "jeu",
+        "coffret",
+        "ajouter"
+      ],
+      "current_label": "Cubes ajoutés sur la table",
+      "current_keywords": "cubes jeu coffret ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/achat-dune-pile-de-livres-violets-012-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5ca53249abe346446888638f27512ad21bd3cd6a4c42f4e4ceb563f62eaef081",
+      "visual_label": "Achat d’une pile de livres violets",
+      "visual_keywords": [
+        "livres",
+        "achat",
+        "caisse",
+        "violet"
+      ],
+      "current_label": "Achat d’une pile de livres violets",
+      "current_keywords": "livres achat caisse violet"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/preparation-dune-pile-de-livres-orange-012-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3af55eb245d7bc3e7c4f4b450d1d14ffccfd6dd0a22415236d9c24bd1ae7234c",
+      "visual_label": "Préparation d’une pile de livres orange",
+      "visual_keywords": [
+        "livres",
+        "pile",
+        "orange",
+        "préparer"
+      ],
+      "current_label": "Préparation d’une pile de livres orange",
+      "current_keywords": "livres pile orange préparer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/bidon-et-pichets-de-jus-039-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2e21bdbb2c95a13b1a0b5e6890541ace370059474025b0c3aa1dbdb4ed3e79bf",
+      "visual_label": "Bidon et pichets de jus",
+      "visual_keywords": [
+        "jus",
+        "bidon",
+        "pichets",
+        "boissons"
+      ],
+      "current_label": "Bidon et pichets de jus",
+      "current_keywords": "jus bidon pichets boissons"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/partage-de-pichets-de-jus-039-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9205ab1fd3c8e0b3456143d0b3b297afe0c63c3ead8087bd4ea5779ced14572c",
+      "visual_label": "Partage de pichets de jus",
+      "visual_keywords": [
+        "jus",
+        "pichets",
+        "partage",
+        "boissons"
+      ],
+      "current_label": "Partage de pichets de jus",
+      "current_keywords": "jus pichets partage boissons"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/billets-partages-entre-des-voyageurs-040-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "31e919b96608187f80e7a91ec2c8c8318b0f289d76da67c7709233d2eba94ae5",
+      "visual_label": "Billets partagés entre des voyageurs",
+      "visual_keywords": [
+        "billets",
+        "argent",
+        "partage",
+        "remboursement"
+      ],
+      "current_label": "Billets partagés entre des voyageurs",
+      "current_keywords": "billets argent partage remboursement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/remise-dargent-et-dun-ticket-040-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "58aeba0178a61c244ddd4eb70dc12f55c1694970e7eb3b29ce6389f4f9632dfd",
+      "visual_label": "Remise d’argent et d’un ticket",
+      "visual_keywords": [
+        "billets",
+        "ticket",
+        "remboursement",
+        "argent"
+      ],
+      "current_label": "Remise d’argent et d’un ticket",
+      "current_keywords": "billets ticket remboursement argent"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/bonbons-repartis-dans-des-paniers-041-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0b912158c092f7f4ad49bec9753a67853ee697b209502f006a7e5fc64061446a",
+      "visual_label": "Bonbons répartis dans des paniers",
+      "visual_keywords": [
+        "bonbons",
+        "paniers",
+        "bonbon",
+        "partage"
+      ],
+      "current_label": "Bonbons répartis dans des paniers",
+      "current_keywords": "bonbons paniers bonbon partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/bonbons-ajoutes-dans-un-panier-041-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b4e0edf0f2cdeb81cbf87d3727635817f7fa622bb38ec8a8a217ab1c23703f05",
+      "visual_label": "Bonbons ajoutés dans un panier",
+      "visual_keywords": [
+        "bonbons",
+        "panier",
+        "bol",
+        "verser"
+      ],
+      "current_label": "Bonbons ajoutés dans un panier",
+      "current_keywords": "bonbons panier bol verser"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/paiement-a-laccueil-dun-atelier-042-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "57c61c464822297cf9e55c15a27b84f77dae1e0a8806c01a08ab552db0c733e7",
+      "visual_label": "Paiement à l’accueil d’un atelier",
+      "visual_keywords": [
+        "billets",
+        "comptoir",
+        "atelier",
+        "paiement"
+      ],
+      "current_label": "Paiement à l’accueil d’un atelier",
+      "current_keywords": "billets comptoir atelier paiement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/examen-dune-facture-de-nettoyage-042-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "44cee92ecd87d875f689efe0ddee2b3478736c50d41ad06d0eac3574401f1b21",
+      "visual_label": "Examen d’une facture de nettoyage",
+      "visual_keywords": [
+        "nettoyage",
+        "facture",
+        "balai",
+        "seau",
+        "équipe"
+      ],
+      "current_label": "Examen d’une facture de nettoyage",
+      "current_keywords": "nettoyage facture balai seau équipe"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/preparation-de-notes-avec-un-minuteur-043-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e87befe9f53a647928d96e5cd945fe6e5cdee1d2b8e0214dfa0c1db1c722e9be",
+      "visual_label": "Préparation de notes avec un minuteur",
+      "visual_keywords": [
+        "minuteur",
+        "notes",
+        "stylo",
+        "écrire"
+      ],
+      "current_label": "Préparation de notes avec un minuteur",
+      "current_keywords": "minuteur notes stylo écrire"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/prise-de-parole-au-micro-043-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f05a2619c43180aad53e197e0da204a5b9bf5533bf32e02a5032eba533c20c24",
+      "visual_label": "Prise de parole au micro",
+      "visual_keywords": [
+        "micro",
+        "parler",
+        "intervenant",
+        "discussion"
+      ],
+      "current_label": "Prise de parole au micro",
+      "current_keywords": "micro parler intervenant discussion"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/paiement-au-comptoir-de-latelier-044-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9f3253c6204a7a996a5945c9f76c893217c12ffd5015a4c0da58406f0acc8364",
+      "visual_label": "Paiement au comptoir de l’atelier",
+      "visual_keywords": [
+        "billets",
+        "achat",
+        "comptoir",
+        "atelier"
+      ],
+      "current_label": "Paiement au comptoir de l’atelier",
+      "current_keywords": "billets achat comptoir atelier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/choix-de-plaques-de-gravure-044-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dabd5fe01649f68f878a62ceb5c1c1ad99967952a2a7666f45b32ccef618c308",
+      "visual_label": "Choix de plaques de gravure",
+      "visual_keywords": [
+        "gravure",
+        "plaques",
+        "gouge",
+        "atelier"
+      ],
+      "current_label": "Choix de plaques de gravure",
+      "current_keywords": "gravure plaques gouge atelier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/remise-de-deux-rouleaux-de-ficelle-071-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3b03e7d296c749a54ef378f2271446ef86b9d51739c103ecadecfcee69fd1050",
+      "visual_label": "Remise de deux rouleaux de ficelle",
+      "visual_keywords": [
+        "ficelle",
+        "rouleaux",
+        "remise",
+        "coton"
+      ],
+      "current_label": "Remise de deux rouleaux de ficelle",
+      "current_keywords": "ficelle rouleaux remise coton"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/decoupe-et-repartition-de-la-ficelle-071-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f6191cf218686479d66533be2b9d095d1951a6eeef12934cb97231b6a1fe24bc",
+      "visual_label": "Découpe et répartition de la ficelle",
+      "visual_keywords": [
+        "ficelle",
+        "ciseaux",
+        "couper",
+        "distribuer"
+      ],
+      "current_label": "Découpe et répartition de la ficelle",
+      "current_keywords": "ficelle ciseaux couper distribuer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/verification-dun-chronometre-072-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "41da59030345435aa4bc98b43ff16ef9354ad83878d2bf7f12d74691c12cd7b9",
+      "visual_label": "Vérification d’un chronomètre",
+      "visual_keywords": [
+        "chronomètre",
+        "casque",
+        "temps",
+        "régie"
+      ],
+      "current_label": "Vérification d’un chronomètre",
+      "current_keywords": "chronomètre casque temps régie"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/remise-de-fiches-a-plusieurs-groupes-072-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ebd8eadca1cc38d8dce51f09c3f92b43b518b6a6f2043dc8e2c8df16eaf5b612",
+      "visual_label": "Remise de fiches à plusieurs groupes",
+      "visual_keywords": [
+        "fiches",
+        "personnes",
+        "répartir",
+        "régie"
+      ],
+      "current_label": "Remise de fiches à plusieurs groupes",
+      "current_keywords": "fiches personnes répartir régie"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/choix-dune-armoire-en-bois-081-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bd0a0716c9a5f34b3fbede55bd669eb9210da1bd4f870a47ef49378a3bf43fcf",
+      "visual_label": "Choix d’une armoire en bois",
+      "visual_keywords": [
+        "armoire",
+        "bois",
+        "mobilier",
+        "achat"
+      ],
+      "current_label": "Choix d’une armoire en bois",
+      "current_keywords": "armoire bois mobilier achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/essai-dune-chaise-pres-dun-bureau-081-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bc4be4af77d722f36d8c7b578e1dd4d7a06eaaa7e9001c0c53f40b920e8cd346",
+      "visual_label": "Essai d’une chaise près d’un bureau",
+      "visual_keywords": [
+        "chaise",
+        "bureau",
+        "mobilier",
+        "achat"
+      ],
+      "current_label": "Essai d’une chaise près d’un bureau",
+      "current_keywords": "chaise bureau mobilier achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/billet-remis-a-la-caisse-081-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "64999b5011c0c0d99edf24c55fa59e4e4a33116e2ea19d717409fa858217c973",
+      "visual_label": "Billet remis à la caisse",
+      "visual_keywords": [
+        "billet",
+        "caisse",
+        "monnaie",
+        "paiement"
+      ],
+      "current_label": "Billet remis à la caisse",
+      "current_keywords": "billet caisse monnaie paiement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/choix-dun-pantalon-beige-104-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2c4105ac453352a283d9a8cf2bb1f1f3d858076574434a6ef63229a691a84168",
+      "visual_label": "Choix d’un pantalon beige",
+      "visual_keywords": [
+        "pantalon",
+        "vêtements",
+        "courses",
+        "panier"
+      ],
+      "current_label": "Choix d’un pantalon beige",
+      "current_keywords": "pantalon vêtements courses panier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/achat-dun-jouet-emballe-104-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d9ab037eb0262959c3f48f98af76b1d3c769cf296f25032d7cc5ec3d637c75a9",
+      "visual_label": "Achat d’un jouet emballé",
+      "visual_keywords": [
+        "jouet",
+        "boîte",
+        "achat",
+        "comptoir"
+      ],
+      "current_label": "Achat d’un jouet emballé",
+      "current_keywords": "jouet boîte achat comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/achat-de-peluches-et-dun-livre-104-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3b326dbf9d203568994acb93381e230a28d3ea71e8e7860a05ffcb91a6d5c30c",
+      "visual_label": "Achat de peluches et d’un livre",
+      "visual_keywords": [
+        "peluches",
+        "livre",
+        "caisse",
+        "achat"
+      ],
+      "current_label": "Achat de peluches et d’un livre",
+      "current_keywords": "peluches livre caisse achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-lectrice-lit-son-livre-seule-073-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b3469c6498ad02967d4c8f4540f6d1361a61ae675c520092fd0de616becffdf0",
+      "visual_label": "Une lectrice lit son livre seule",
+      "visual_keywords": [
+        "lecture",
+        "livre",
+        "lectrice"
+      ],
+      "current_label": "Une lectrice lit son livre seule",
+      "current_keywords": "lecture livre lectrice"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/jeunes-qui-lisent-ensemble-073-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e4568c6c1b69e17926b84c1ad17628e108fd6a06596ac259eec57b7121691009",
+      "visual_label": "Jeunes qui lisent ensemble",
+      "visual_keywords": [
+        "lecture",
+        "livre",
+        "jeunes",
+        "partager"
+      ],
+      "current_label": "Jeunes qui lisent ensemble",
+      "current_keywords": "lecture livre jeunes partager"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-femme-recoit-des-paquets-074-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c5be813f097520600f15f67a8d5d0e9a99cd7d3ac8fdef680ca910650edeb4ea",
+      "visual_label": "Une femme reçoit des paquets",
+      "visual_keywords": [
+        "paquets",
+        "colis",
+        "livraison",
+        "recevoir"
+      ],
+      "current_label": "Une femme reçoit des paquets",
+      "current_keywords": "paquets colis livraison recevoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/colis-repartis-entre-plusieurs-personnes-074-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ef7054d651ccf2124b206796376c090871208dfcfb0decb1a0a4eda91d680961",
+      "visual_label": "Colis répartis entre plusieurs personnes",
+      "visual_keywords": [
+        "paquets",
+        "colis",
+        "partager",
+        "distribution"
+      ],
+      "current_label": "Colis répartis entre plusieurs personnes",
+      "current_keywords": "paquets colis partager distribution"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/assemblage-de-grandes-fleurs-en-papier-075-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f8c2b6a2eadc23f810d194cb0ce9cede7bb229fd20d0d59e2b7475c1ed8a7471",
+      "visual_label": "Assemblage de grandes fleurs en papier",
+      "visual_keywords": [
+        "fleurs",
+        "papier",
+        "pétales",
+        "assemblage"
+      ],
+      "current_label": "Assemblage de grandes fleurs en papier",
+      "current_keywords": "fleurs papier pétales assemblage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/decoupe-de-petales-en-papier-075-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7921e2c9f2ac69ad6d1e1930e5040b54cdb463a1890c209bcd04ff428ac8af78",
+      "visual_label": "Découpe de pétales en papier",
+      "visual_keywords": [
+        "pétales",
+        "papier",
+        "ciseaux",
+        "découper"
+      ],
+      "current_label": "Découpe de pétales en papier",
+      "current_keywords": "pétales papier ciseaux découper"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/des-jeunes-transportent-des-chaises-empilees-076-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4ff0eb3094428781b3d646bce527d641a2560ccb80a261530349762d47a9c18b",
+      "visual_label": "Des jeunes transportent des chaises empilées",
+      "visual_keywords": [
+        "chaises",
+        "piles",
+        "déplacer",
+        "porter"
+      ],
+      "current_label": "Des jeunes transportent des chaises empilées",
+      "current_keywords": "chaises piles déplacer porter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/des-jeunes-disposent-les-chaises-076-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "49f4292bc2ddea14798309ee33df5cb5689829c737dc9d3647de19b2568b171f",
+      "visual_label": "Des jeunes disposent les chaises",
+      "visual_keywords": [
+        "chaises",
+        "sièges",
+        "rangement",
+        "distribuer"
+      ],
+      "current_label": "Des jeunes disposent les chaises",
+      "current_keywords": "chaises sièges rangement distribuer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/verification-de-rangees-de-fauteuils-de-theatre-077-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "489a19bdb4c805cb4186df9be184333c63cbbf726b24fd375108571f88bd3df6",
+      "visual_label": "Vérification de rangées de fauteuils de théâtre",
+      "visual_keywords": [
+        "fauteuils",
+        "sièges",
+        "théâtre",
+        "rangées"
+      ],
+      "current_label": "Vérification de rangées de fauteuils de théâtre",
+      "current_keywords": "fauteuils sièges théâtre rangées"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/louvreur-montre-les-sieges-du-premier-rang-077-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "11a57a1df841d896004950ff1cbcf15628cb760743431bb095bde27f0537eb55",
+      "visual_label": "L’ouvreur montre les sièges du premier rang",
+      "visual_keywords": [
+        "fauteuils",
+        "sièges",
+        "premier rang",
+        "théâtre"
+      ],
+      "current_label": "L’ouvreur montre les sièges du premier rang",
+      "current_keywords": "fauteuils sièges premier rang théâtre"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/roses-reparties-dans-des-vases-078-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d291058ba21abcf3fa87422f51a6ec561beede74c6a9be6de5d2fddaa07bae9d",
+      "visual_label": "Roses réparties dans des vases",
+      "visual_keywords": [
+        "roses",
+        "fleurs",
+        "vases",
+        "répartir"
+      ],
+      "current_label": "Roses réparties dans des vases",
+      "current_keywords": "roses fleurs vases répartir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/roses-ajoutees-a-un-vase-078-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8b89d21ff05874bab75c3ac90f9a7bffcabd373f51f3f1c3727e4998bc40feed",
+      "visual_label": "Roses ajoutées à un vase",
+      "visual_keywords": [
+        "roses",
+        "fleurs",
+        "vase",
+        "bouquet"
+      ],
+      "current_label": "Roses ajoutées à un vase",
+      "current_keywords": "roses fleurs vase bouquet"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/kangourou-en-grand-saut-079-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bac12b78c3114e1505a0e965a496b2c10c7588a4cda3f23766d23f6a59ac0142",
+      "visual_label": "Kangourou en grand saut",
+      "visual_keywords": [
+        "kangourou",
+        "animal",
+        "marsupial",
+        "bond",
+        "saut"
+      ],
+      "current_label": "Kangourou en grand saut",
+      "current_keywords": "kangourou animal marsupial bond saut"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/kangourou-en-saut-plus-court-079-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "18d34b7dafd6b77cbbca62f76c363c85b491620e7836f99522642927ad2f7fbf",
+      "visual_label": "Kangourou en saut plus court",
+      "visual_keywords": [
+        "kangourou",
+        "animal",
+        "marsupial",
+        "bond",
+        "saut"
+      ],
+      "current_label": "Kangourou en saut plus court",
+      "current_keywords": "kangourou animal marsupial bond saut"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/preparation-de-deux-films-080-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d804fe324cc51564cc89b43a6203699d43c90733e9fe89946766ada86b5ce391",
+      "visual_label": "Préparation de deux films",
+      "visual_keywords": [
+        "film",
+        "pochettes",
+        "bateau",
+        "montagne"
+      ],
+      "current_label": "Préparation de deux films",
+      "current_keywords": "film pochettes bateau montagne"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/tickets-de-projection-distribues-a-des-enfants-080-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "81b769825fc27767ab67d7e3a8ddadcfa7bb1ad0d0f00bbd8e7eb17a0eb61093",
+      "visual_label": "Tickets de projection distribués à des enfants",
+      "visual_keywords": [
+        "projection",
+        "film",
+        "écran",
+        "tickets",
+        "enfants"
+      ],
+      "current_label": "Tickets de projection distribués à des enfants",
+      "current_keywords": "projection film écran tickets enfants"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/accueil-des-premiers-participants-002-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c83fe483260fbe16358db887081ccd0df489daa2e0f0acf7383e0c1adec20fc8",
+      "visual_label": "Accueil des premiers participants",
+      "visual_keywords": [
+        "accueil",
+        "table",
+        "registre",
+        "participants"
+      ],
+      "current_label": "Accueil des premiers participants",
+      "current_keywords": "accueil table registre participants"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/accueil-dun-second-groupe-002-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4dcf1fe1ef4ea8bf349458a0e60959e62c27e4eca0e9b4226cc7d3dd6b844d14",
+      "visual_label": "Accueil d’un second groupe",
+      "visual_keywords": [
+        "accueil",
+        "table",
+        "registre",
+        "participants"
+      ],
+      "current_label": "Accueil d’un second groupe",
+      "current_keywords": "accueil table registre participants"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/distribution-de-carnets-002-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3df7cb5248dbbaad003f8ea17c06c04a2541e41e657d497c4b4ecd420712e062",
+      "visual_label": "Distribution de carnets",
+      "visual_keywords": [
+        "carnets",
+        "distribution",
+        "atelier",
+        "participants"
+      ],
+      "current_label": "Distribution de carnets",
+      "current_keywords": "carnets distribution atelier participants"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/salade-servie-a-table-003-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7a57b0ddefbb89abec126d663c3bd93c164a82ad315fe4d54e600792f75d6fbf",
+      "visual_label": "Salade servie à table",
+      "visual_keywords": [
+        "salade",
+        "restaurant",
+        "assiette",
+        "service"
+      ],
+      "current_label": "Salade servie à table",
+      "current_keywords": "salade restaurant assiette service"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/deux-cafes-apportes-sur-un-plateau-003-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6fb75e6bd9d916de83f48ede89d61dc3bb0fe80190c26e3fc90b7457905328f5",
+      "visual_label": "Deux cafés apportés sur un plateau",
+      "visual_keywords": [
+        "café",
+        "tasses",
+        "plateau",
+        "service"
+      ],
+      "current_label": "Deux cafés apportés sur un plateau",
+      "current_keywords": "café tasses plateau service"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/plat-chaud-servi-a-table-003-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a498d744e147760b1eaabe1b730293ea1d8a647d286cdf8f0e9127ec057417e4",
+      "visual_label": "Plat chaud servi à table",
+      "visual_keywords": [
+        "plat",
+        "repas",
+        "service",
+        "restaurant"
+      ],
+      "current_label": "Plat chaud servi à table",
+      "current_keywords": "plat repas service restaurant"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/remise-dune-enveloppe-a-une-enseignante-004-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b6299522b59b8619d6cac3a9535aa630193b668f9fc71280b9e84c91dbf95c4c",
+      "visual_label": "Remise d’une enveloppe à une enseignante",
+      "visual_keywords": [
+        "enveloppe",
+        "élèves",
+        "enseignante",
+        "remise"
+      ],
+      "current_label": "Remise d’une enveloppe à une enseignante",
+      "current_keywords": "enveloppe élèves enseignante remise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/montee-des-eleves-dans-le-bus-004-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "507c0d3f61410b96b7e5dcd2b88967f7062cb32c75861daae72a94d44252ca1c",
+      "visual_label": "Montée des élèves dans le bus",
+      "visual_keywords": [
+        "bus",
+        "autocars",
+        "élèves",
+        "embarquement"
+      ],
+      "current_label": "Montée des élèves dans le bus",
+      "current_keywords": "bus autocars élèves embarquement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/retrait-des-tickets-au-guichet-004-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bcb6a3bd816f91bee1d83fa348e3a655b11a0143ebd6c1930d48482fb511ed4e",
+      "visual_label": "Retrait des tickets au guichet",
+      "visual_keywords": [
+        "tickets",
+        "billets",
+        "guichet",
+        "élèves"
+      ],
+      "current_label": "Retrait des tickets au guichet",
+      "current_keywords": "tickets billets guichet élèves"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/des-eleves-chez-le-marchand-de-glaces-004-4.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "edd5f87269594c7a49bbdbe477cca08f6af49be2e1313c989002039d1c453d1d",
+      "visual_label": "Des élèves chez le marchand de glaces",
+      "visual_keywords": [
+        "glaces",
+        "cornets",
+        "élèves",
+        "vitrine"
+      ],
+      "current_label": "Des élèves chez le marchand de glaces",
+      "current_keywords": "glaces cornets élèves vitrine"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/premier-groupe-deleves-avec-des-piles-de-livres-061-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9d7549c3c83e78fc890d67d3f5ad99d68625244c70a18002c959a91875c83cbe",
+      "visual_label": "Premier groupe d’élèves avec des piles de livres",
+      "visual_keywords": [
+        "livres",
+        "élèves",
+        "piles",
+        "collecte"
+      ],
+      "current_label": "Premier groupe d’élèves avec des piles de livres",
+      "current_keywords": "livres élèves piles collecte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/deuxieme-groupe-deleves-avec-des-livres-061-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4eafdc4e3f594d3c6f5370b17906c8bd2f48ff72a1239fd7bcbfe013e7de68d6",
+      "visual_label": "Deuxième groupe d’élèves avec des livres",
+      "visual_keywords": [
+        "livres",
+        "élèves",
+        "piles",
+        "collecte"
+      ],
+      "current_label": "Deuxième groupe d’élèves avec des livres",
+      "current_keywords": "livres élèves piles collecte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/remise-de-livres-aux-eleves-061-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8431e9e202b47fedb6a7ef38731a13d40f4b5e6abd752cc9765f98a90d180173",
+      "visual_label": "Remise de livres aux élèves",
+      "visual_keywords": [
+        "livres",
+        "école",
+        "distribuer",
+        "élèves"
+      ],
+      "current_label": "Remise de livres aux élèves",
+      "current_keywords": "livres école distribuer élèves"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/accueil-de-jeunes-avec-un-skate-066-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "78e9cdaf3f2e8b4540ab6c157ac892cb5b8a3c8cf6b0ce7c2d2c38eae4dffcd9",
+      "visual_label": "Accueil de jeunes avec un skate",
+      "visual_keywords": [
+        "skate",
+        "skateboard",
+        "accueil",
+        "jeunes"
+      ],
+      "current_label": "Accueil de jeunes avec un skate",
+      "current_keywords": "skate skateboard accueil jeunes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/accueil-dun-deuxieme-groupe-de-skateurs-066-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4f56559f429bc73a2780ea167aa2e3005a3e0aed2db14019b58f310eb5e20a04",
+      "visual_label": "Accueil d’un deuxième groupe de skateurs",
+      "visual_keywords": [
+        "skate",
+        "skateboard",
+        "accueil",
+        "jeunes"
+      ],
+      "current_label": "Accueil d’un deuxième groupe de skateurs",
+      "current_keywords": "skate skateboard accueil jeunes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/distribution-de-protections-de-skate-066-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ab3816f1bb13a1507d66408ec57e8e56d2451f29b67a97f42b2d8a8889b44ef2",
+      "visual_label": "Distribution de protections de skate",
+      "visual_keywords": [
+        "casque",
+        "skate",
+        "protections",
+        "genouillères"
+      ],
+      "current_label": "Distribution de protections de skate",
+      "current_keywords": "casque skate protections genouillères"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/photos-classees-dans-un-album-037-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1235789f9c34e4c5f2212d5ed92ce9bd50c367614ea17a9d8409b2e4ad04f4ba",
+      "visual_label": "Photos classées dans un album",
+      "visual_keywords": [
+        "album",
+        "photo",
+        "photographies",
+        "classer"
+      ],
+      "current_label": "Photos classées dans un album",
+      "current_keywords": "album photo photographies classer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/photos-reparties-en-piles-037-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6e70a8e7de371c7df382c8188550fb1a24b53b06bff4435227e67dccb37eb2e0",
+      "visual_label": "Photos réparties en piles",
+      "visual_keywords": [
+        "photo",
+        "photographies",
+        "piles",
+        "partage"
+      ],
+      "current_label": "Photos réparties en piles",
+      "current_keywords": "photo photographies piles partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/paiement-dune-reservation-de-patinoire-038-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d97656fae81c026066b0e89e79e7e6d956de6f0f8fd810a775f3493f88a569c8",
+      "visual_label": "Paiement d’une réservation de patinoire",
+      "visual_keywords": [
+        "paiement",
+        "carte",
+        "guichet",
+        "patinoire"
+      ],
+      "current_label": "Paiement d’une réservation de patinoire",
+      "current_keywords": "paiement carte guichet patinoire"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/remise-de-patins-a-glace-038-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "45946a775d94212898e5c5bc0034b194bed91af7f60fc481264912e0c266de91",
+      "visual_label": "Remise de patins à glace",
+      "visual_keywords": [
+        "patins",
+        "location",
+        "patinoire",
+        "remise"
+      ],
+      "current_label": "Remise de patins à glace",
+      "current_keywords": "patins location patinoire remise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/sacs-de-pommes-de-terre-livres-051-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "09c8dd11a63728d88a6c4c9a0eaa5292a39a0414dc00d2bccf0f95dd80314f49",
+      "visual_label": "Sacs de pommes de terre livrés",
+      "visual_keywords": [
+        "pommes de terre",
+        "légumes",
+        "sacs",
+        "livraison"
+      ],
+      "current_label": "Sacs de pommes de terre livrés",
+      "current_keywords": "pommes de terre légumes sacs livraison"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/pommes-de-terre-pesees-et-reparties-051-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f9c1d5e17b15d3e9c87dbca9950f4e26727af6d97f4fee9a5341264a71e2f74e",
+      "visual_label": "Pommes de terre pesées et réparties",
+      "visual_keywords": [
+        "pommes de terre",
+        "légumes",
+        "balance",
+        "cagettes"
+      ],
+      "current_label": "Pommes de terre pesées et réparties",
+      "current_keywords": "pommes de terre légumes balance cagettes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/deux-cartons-ouverts-remplis-de-balles-052-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3b48ae5a02b7dc941b4bb31879e6a83326e911725c67cc27e4cbdd82aa781174",
+      "visual_label": "Deux cartons ouverts remplis de balles",
+      "visual_keywords": [
+        "balles",
+        "cartons",
+        "sport",
+        "équipement"
+      ],
+      "current_label": "Deux cartons ouverts remplis de balles",
+      "current_keywords": "balles cartons sport équipement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/balles-distribuees-dans-des-paniers-052-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "be6949792fcd39e0bfa587f27db3f5122af4c257cf082d12e8b2eeba24e1b2eb",
+      "visual_label": "Balles distribuées dans des paniers",
+      "visual_keywords": [
+        "balles",
+        "paniers",
+        "sport",
+        "partager"
+      ],
+      "current_label": "Balles distribuées dans des paniers",
+      "current_keywords": "balles paniers sport partager"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/ballons-de-football-remis-aux-jeunes-053-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5a89abbab75bdb632635bd56fc1fa084249bf0dac199ed02250c0fcd73f9db88",
+      "visual_label": "Ballons de football remis aux jeunes",
+      "visual_keywords": [
+        "ballons",
+        "football",
+        "groupe",
+        "distribution"
+      ],
+      "current_label": "Ballons de football remis aux jeunes",
+      "current_keywords": "ballons football groupe distribution"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/ballon-de-football-sorti-dun-sac-053-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ea3d9ad458a6d53d5bbb276ea6603872062919523482d49b32fa00ca0c40b6c3",
+      "visual_label": "Ballon de football sorti d’un sac",
+      "visual_keywords": [
+        "ballon",
+        "football",
+        "panier",
+        "sac de sport"
+      ],
+      "current_label": "Ballon de football sorti d’un sac",
+      "current_keywords": "ballon football panier sac de sport"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/billets-partages-au-guichet-054-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "863004971ae8b60531d68ed77cb2004c2325b0587414550ffb3009bb11167c2f",
+      "visual_label": "Billets partagés au guichet",
+      "visual_keywords": [
+        "tickets",
+        "billets",
+        "guichet",
+        "partager"
+      ],
+      "current_label": "Billets partagés au guichet",
+      "current_keywords": "tickets billets guichet partager"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/demande-de-billets-supplementaires-054-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "daa0ac9bfd2b161a5202aa64ece6515563885f4147f3accdb974110c19223a67",
+      "visual_label": "Demande de billets supplémentaires",
+      "visual_keywords": [
+        "tickets",
+        "billets",
+        "guichet",
+        "réservation"
+      ],
+      "current_label": "Demande de billets supplémentaires",
+      "current_keywords": "tickets billets guichet réservation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/bocaux-en-verre-remis-au-cuisinier-055-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "91a4254ff88bb3223910bf27f396eee0903cde32be75b1c71d7930ec375cdad8",
+      "visual_label": "Bocaux en verre remis au cuisinier",
+      "visual_keywords": [
+        "bocaux",
+        "pots",
+        "caisse",
+        "cuisine"
+      ],
+      "current_label": "Bocaux en verre remis au cuisinier",
+      "current_keywords": "bocaux pots caisse cuisine"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/bocaux-repartis-dans-des-cartons-055-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6a1f8183b112a7fac8a6228ad5ac3f125a5ead179e2fe490c1c759ad03e7282b",
+      "visual_label": "Bocaux répartis dans des cartons",
+      "visual_keywords": [
+        "bocaux",
+        "pots",
+        "cartons",
+        "rangement"
+      ],
+      "current_label": "Bocaux répartis dans des cartons",
+      "current_keywords": "bocaux pots cartons rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/batonnets-repartis-dans-des-boites-056-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f61f1f00c6f37e94aee1617fc80005174794ac5758ebb164b1b5d05540a93b9c",
+      "visual_label": "Bâtonnets répartis dans des boîtes",
+      "visual_keywords": [
+        "bâtonnets",
+        "bois",
+        "boîtes",
+        "tri"
+      ],
+      "current_label": "Bâtonnets répartis dans des boîtes",
+      "current_keywords": "bâtonnets bois boîtes tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/batonnets-ajoutes-a-une-boite-056-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5854b73fec6fe6b0c5aa18d58fb6264a87d6e2e8589b68ce7f0ce93311b66067",
+      "visual_label": "Bâtonnets ajoutés à une boîte",
+      "visual_keywords": [
+        "bâtonnets",
+        "bois",
+        "cartons",
+        "ajouter"
+      ],
+      "current_label": "Bâtonnets ajoutés à une boîte",
+      "current_keywords": "bâtonnets bois cartons ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/accueil-de-deux-groupes-deleves-094-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "23f13940959ac35eef6c4a19fc8b23dfec65c658c26bc6824920249f9815abf7",
+      "visual_label": "Accueil de deux groupes d’élèves",
+      "visual_keywords": [
+        "élèves",
+        "groupes",
+        "accueil",
+        "enfants"
+      ],
+      "current_label": "Accueil de deux groupes d’élèves",
+      "current_keywords": "élèves groupes accueil enfants"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/sachets-de-bonbons-distribues-aux-eleves-094-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "38e5b3e6fdc84cb9430847ec2dae22106dedf866ee2af0be1ae6f1ed2a3731c4",
+      "visual_label": "Sachets de bonbons distribués aux élèves",
+      "visual_keywords": [
+        "bonbons",
+        "sachets",
+        "enfants",
+        "distribution"
+      ],
+      "current_label": "Sachets de bonbons distribués aux élèves",
+      "current_keywords": "bonbons sachets enfants distribution"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/remise-de-blocs-en-bois-a-un-client-095-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4edcdd8fda439f657e9408eb4a70babbc3f8e7161cb569237d9fdf57341e9b7d",
+      "visual_label": "Remise de blocs en bois à un client",
+      "visual_keywords": [
+        "blocs",
+        "bois",
+        "jouets",
+        "achat"
+      ],
+      "current_label": "Remise de blocs en bois à un client",
+      "current_keywords": "blocs bois jouets achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/blocs-en-bois-remis-a-une-cliente-095-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "588ad8f89d14aa8e873880f22c16a037b5b0ee7f8ee71311999ff83dd552f933",
+      "visual_label": "Blocs en bois remis à une cliente",
+      "visual_keywords": [
+        "blocs",
+        "bois",
+        "jouets",
+        "achat"
+      ],
+      "current_label": "Blocs en bois remis à une cliente",
+      "current_keywords": "blocs bois jouets achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/presentation-darmoires-a-casiers-096-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9810922527eadabd53ca64503960a41bfaf1f067cf196fca469714cc3844c359",
+      "visual_label": "Présentation d’armoires à casiers",
+      "visual_keywords": [
+        "armoires",
+        "casiers",
+        "rouge",
+        "bleu"
+      ],
+      "current_label": "Présentation d’armoires à casiers",
+      "current_keywords": "armoires casiers rouge bleu"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/preparation-detiquettes-rondes-096-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4945f7cb83166c79d191b12f236c5f73231eda983b4f272e98903bee0be6662c",
+      "visual_label": "Préparation d’étiquettes rondes",
+      "visual_keywords": [
+        "étiquettes",
+        "autocollants",
+        "ronds",
+        "rangement"
+      ],
+      "current_label": "Préparation d’étiquettes rondes",
+      "current_keywords": "étiquettes autocollants ronds rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/observation-de-nichoirs-sur-des-branches-097-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ee0bc2803c27e2ea6184f6c3846911fae9e2aabb8442c17a140e8396f884320c",
+      "visual_label": "Observation de nichoirs sur des branches",
+      "visual_keywords": [
+        "nichoirs",
+        "arbres",
+        "branches",
+        "enfants"
+      ],
+      "current_label": "Observation de nichoirs sur des branches",
+      "current_keywords": "nichoirs arbres branches enfants"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/nichoirs-sur-une-structure-en-bois-097-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6566eef1f8710aa1575ba87a6530f4b075b34ba5fe30a8431fb4777f4dff2c37",
+      "visual_label": "Nichoirs sur une structure en bois",
+      "visual_keywords": [
+        "nichoirs",
+        "bois",
+        "structure",
+        "enfants"
+      ],
+      "current_label": "Nichoirs sur une structure en bois",
+      "current_keywords": "nichoirs bois structure enfants"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/figurines-disposees-sur-des-socles-098-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b1d00284bc0f130d35c15d01685545caa87e0aa57f10e77df977cb40a4284b1f",
+      "visual_label": "Figurines disposées sur des socles",
+      "visual_keywords": [
+        "figurines",
+        "socles",
+        "sculpture",
+        "exposition"
+      ],
+      "current_label": "Figurines disposées sur des socles",
+      "current_keywords": "figurines socles sculpture exposition"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/figurines-installees-dans-une-vitrine-098-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0801c1d49fea95fc06ac91f95b9ecd4e0f9eeeb2470e40e153a635202cdaf648",
+      "visual_label": "Figurines installées dans une vitrine",
+      "visual_keywords": [
+        "figurines",
+        "vitrine",
+        "sculpture",
+        "exposition"
+      ],
+      "current_label": "Figurines installées dans une vitrine",
+      "current_keywords": "figurines vitrine sculpture exposition"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/presentation-dune-table-en-bois-099-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "881c607b19e0fb44818d4fcf086595f0f13223278230693e45133c8bdf0da782",
+      "visual_label": "Présentation d’une table en bois",
+      "visual_keywords": [
+        "table",
+        "bois",
+        "mobilier",
+        "achat"
+      ],
+      "current_label": "Présentation d’une table en bois",
+      "current_keywords": "table bois mobilier achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/chaises-assorties-a-la-table-099-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e57c8873c97f568db6accc1514bf48b0d325f5a8333d7ecc45d721979772f721",
+      "visual_label": "Chaises assorties à la table",
+      "visual_keywords": [
+        "table",
+        "chaises",
+        "bois",
+        "mobilier"
+      ],
+      "current_label": "Chaises assorties à la table",
+      "current_keywords": "table chaises bois mobilier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/argent-reuni-depuis-des-enveloppes-020-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6143c8167536b92d088334459b1e662b31e7b1858c2351434ef3147f4930ff77",
+      "visual_label": "Argent réuni depuis des enveloppes",
+      "visual_keywords": [
+        "argent",
+        "enveloppes",
+        "billets",
+        "rassembler"
+      ],
+      "current_label": "Argent réuni depuis des enveloppes",
+      "current_keywords": "argent enveloppes billets rassembler"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/echange-de-billets-au-guichet-020-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "aab2601a90dccd7505c38ceffa0f99fa32b5f55e4db82eaaa2b115c98919c92c",
+      "visual_label": "Échange de billets au guichet",
+      "visual_keywords": [
+        "argent",
+        "billets",
+        "guichet",
+        "échange"
+      ],
+      "current_label": "Échange de billets au guichet",
+      "current_keywords": "argent billets guichet échange"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/biscuits-ranges-dans-des-sachets-022-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ad1e6980777a8339d32a28e950cf27c1ea1ea5760b9e640ddda55f10bb92840d",
+      "visual_label": "Biscuits rangés dans des sachets",
+      "visual_keywords": [
+        "biscuits",
+        "sachets",
+        "enfants",
+        "préparation"
+      ],
+      "current_label": "Biscuits rangés dans des sachets",
+      "current_keywords": "biscuits sachets enfants préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/biscuits-restants-mis-sur-une-assiette-022-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "645e5ba3aee177fbc8faeb05aea3e32460a5ffb997a8beb5299c5d6875c53bfd",
+      "visual_label": "Biscuits restants mis sur une assiette",
+      "visual_keywords": [
+        "biscuits",
+        "assiette",
+        "sachets",
+        "reste"
+      ],
+      "current_label": "Biscuits restants mis sur une assiette",
+      "current_keywords": "biscuits assiette sachets reste"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/arbres-en-pots-decharges-dun-fourgon-024-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6e0d2cead30f3415e819037083026bde5d81ba8fadfbf6397acc2cd544d27d76",
+      "visual_label": "Arbres en pots déchargés d’un fourgon",
+      "visual_keywords": [
+        "arbres",
+        "pots",
+        "plantes",
+        "fourgon",
+        "livraison"
+      ],
+      "current_label": "Arbres en pots déchargés d’un fourgon",
+      "current_keywords": "arbres pots plantes fourgon livraison"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/choix-de-jeunes-arbres-en-pots-024-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e710b3481cc3182f6a90b01a6d44d76cc1628907678e708cc13b570907e656f6",
+      "visual_label": "Choix de jeunes arbres en pots",
+      "visual_keywords": [
+        "arbres",
+        "pots",
+        "plantes",
+        "achat"
+      ],
+      "current_label": "Choix de jeunes arbres en pots",
+      "current_keywords": "arbres pots plantes achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-enfant-tient-des-pieces-de-monnaie-025-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a5beb3cfce02a7401d799799131971e77e660cc7136d2cccdb8a4f64d2e1770c",
+      "visual_label": "Une enfant tient des pièces de monnaie",
+      "visual_keywords": [
+        "pièces",
+        "monnaie",
+        "enfant",
+        "main"
+      ],
+      "current_label": "Une enfant tient des pièces de monnaie",
+      "current_keywords": "pièces monnaie enfant main"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/remise-de-pieces-a-une-enfant-025-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "003184d7f23d154b9da3cf771cf7d804d8835ff473fda0b2155ddfd3f459e8e2",
+      "visual_label": "Remise de pièces à une enfant",
+      "visual_keywords": [
+        "pièces",
+        "monnaie",
+        "rendre",
+        "ajouter"
+      ],
+      "current_label": "Remise de pièces à une enfant",
+      "current_keywords": "pièces monnaie rendre ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/caisses-de-pommes-remises-a-un-benevole-026-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d2a953a87e222ef89777d7381e0962abd1988bb2e4ed084aa7d963dc255e6f46",
+      "visual_label": "Caisses de pommes remises à un bénévole",
+      "visual_keywords": [
+        "pommes",
+        "fruits",
+        "caisses",
+        "remise"
+      ],
+      "current_label": "Caisses de pommes remises à un bénévole",
+      "current_keywords": "pommes fruits caisses remise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/pommes-reparties-dans-des-paniers-026-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5c8ac0d563f67907a53cbfd64d19158557feba881e6cce3eb98d8e15e55b35ee",
+      "visual_label": "Pommes réparties dans des paniers",
+      "visual_keywords": [
+        "pommes",
+        "fruits",
+        "paniers",
+        "partage"
+      ],
+      "current_label": "Pommes réparties dans des paniers",
+      "current_keywords": "pommes fruits paniers partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/autocollants-repartis-dans-des-pochettes-027-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "183ae7ff4f6c474500a52571015eceaeb2ffb37d998cd7727cd3abd84eec5695",
+      "visual_label": "Autocollants répartis dans des pochettes",
+      "visual_keywords": [
+        "autocollants",
+        "pochettes",
+        "planches",
+        "tri"
+      ],
+      "current_label": "Autocollants répartis dans des pochettes",
+      "current_keywords": "autocollants pochettes planches tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/autocollants-ajoutes-dans-une-pochette-027-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2952bb781409725b7e5e594bc30048e5100b830e69abf23299b12dc08fdef16b",
+      "visual_label": "Autocollants ajoutés dans une pochette",
+      "visual_keywords": [
+        "autocollants",
+        "pochettes",
+        "planches",
+        "ajouter"
+      ],
+      "current_label": "Autocollants ajoutés dans une pochette",
+      "current_keywords": "autocollants pochettes planches ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/cartons-partages-au-guichet-057-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6e170c179b9907f066e12ed64b63740e4a9e7c7f5195d81b2bcbf2c5a13a60b7",
+      "visual_label": "Cartons partagés au guichet",
+      "visual_keywords": [
+        "cartons",
+        "colis",
+        "partager",
+        "remise"
+      ],
+      "current_label": "Cartons partagés au guichet",
+      "current_keywords": "cartons colis partager remise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/cartons-supplementaires-pour-un-benevole-057-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ad33619464f44a52ddc3311f3a4e808ed36df1cdb8ed0a1bf6a24135233245ac",
+      "visual_label": "Cartons supplémentaires pour un bénévole",
+      "visual_keywords": [
+        "cartons",
+        "colis",
+        "don",
+        "remise"
+      ],
+      "current_label": "Cartons supplémentaires pour un bénévole",
+      "current_keywords": "cartons colis don remise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/livres-ranges-dans-le-bibliobus-058-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "80f0224d256953e16aa09168c198530c3b2fdaebc2f620a5b2270c16a96e6826",
+      "visual_label": "Livres rangés dans le bibliobus",
+      "visual_keywords": [
+        "livres",
+        "bibliobus",
+        "étagères",
+        "ranger"
+      ],
+      "current_label": "Livres rangés dans le bibliobus",
+      "current_keywords": "livres bibliobus étagères ranger"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/livres-places-sur-un-presentoir-058-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "77cb2ee6e5a30377d427dd96a2096013cc9c7435c2e972f2b73fe8df867eda6a",
+      "visual_label": "Livres placés sur un présentoir",
+      "visual_keywords": [
+        "livres",
+        "bibliothèque",
+        "présentoir",
+        "ranger"
+      ],
+      "current_label": "Livres placés sur un présentoir",
+      "current_keywords": "livres bibliothèque présentoir ranger"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/deux-personnes-portent-des-chaises-empilees-059-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "acb2d0f751cff5b8344c932d7d43c8a785afe1930eab7f83ecf1f3e9f7f64ec4",
+      "visual_label": "Deux personnes portent des chaises empilées",
+      "visual_keywords": [
+        "chaises",
+        "piles",
+        "porter",
+        "déménager"
+      ],
+      "current_label": "Deux personnes portent des chaises empilées",
+      "current_keywords": "chaises piles porter déménager"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/chaises-placees-autour-de-la-table-059-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0e41e2a1229e23296cfeccdfd70aae2589ab5c85ac8351679c5243f9013a939e",
+      "visual_label": "Chaises placées autour de la table",
+      "visual_keywords": [
+        "chaises",
+        "table",
+        "répartir",
+        "repas"
+      ],
+      "current_label": "Chaises placées autour de la table",
+      "current_keywords": "chaises table répartir repas"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/pots-vides-apportes-pour-un-atelier-060-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8ca96b4fed00b2e7137e9bc6398dc7a17edb0b9599b53924b1f41fbe84fb26b1",
+      "visual_label": "Pots vides apportés pour un atelier",
+      "visual_keywords": [
+        "pots",
+        "bocaux",
+        "matériel",
+        "transporter"
+      ],
+      "current_label": "Pots vides apportés pour un atelier",
+      "current_keywords": "pots bocaux matériel transporter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/crayons-ranges-dans-des-pots-060-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "775cfbbff1217e4936eab813b9d522ff1c653b43ebc34a9efa416134538d5d4e",
+      "visual_label": "Crayons rangés dans des pots",
+      "visual_keywords": [
+        "crayons",
+        "pots",
+        "couleurs",
+        "ranger"
+      ],
+      "current_label": "Crayons rangés dans des pots",
+      "current_keywords": "crayons pots couleurs ranger"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/un-panier-de-tulipes-livre-a-un-fleuriste-062-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2a699f58b302803c743e450795b195e63b5b87dabdc259907fd0d37de295bc4c",
+      "visual_label": "Un panier de tulipes livré à un fleuriste",
+      "visual_keywords": [
+        "tulipes",
+        "fleurs",
+        "panier",
+        "livraison"
+      ],
+      "current_label": "Un panier de tulipes livré à un fleuriste",
+      "current_keywords": "tulipes fleurs panier livraison"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/deux-paniers-de-tulipes-livres-062-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "638d3a547756d994e91b73473c4e120c68f90fd99da48f5fecc2fa1aab969143",
+      "visual_label": "Deux paniers de tulipes livrés",
+      "visual_keywords": [
+        "tulipes",
+        "fleurs",
+        "paniers",
+        "livraison"
+      ],
+      "current_label": "Deux paniers de tulipes livrés",
+      "current_keywords": "tulipes fleurs paniers livraison"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/des-enveloppes-de-couleur-apportees-063-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "09edceb16c6b4b219d7be880b8f03b967e67e6e9968e0fd71710cf9d972c3467",
+      "visual_label": "Des enveloppes de couleur apportées",
+      "visual_keywords": [
+        "enveloppes",
+        "papier",
+        "couleurs",
+        "transporter"
+      ],
+      "current_label": "Des enveloppes de couleur apportées",
+      "current_keywords": "enveloppes papier couleurs transporter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/partage-des-enveloppes-au-service-courrier-063-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "69fe5dcf82fc1336bbf0229b16014c04440b820d030de2c8a99ca7ddbf7864fa",
+      "visual_label": "Partage des enveloppes au service courrier",
+      "visual_keywords": [
+        "enveloppes",
+        "courrier",
+        "partage",
+        "tri"
+      ],
+      "current_label": "Partage des enveloppes au service courrier",
+      "current_keywords": "enveloppes courrier partage tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/perles-bleues-enfilees-sur-un-fil-088-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8448f17ae273f6210dfe9e9963711cfafd2746ff8cc7da3d7aa056224d48e581",
+      "visual_label": "Perles bleues enfilées sur un fil",
+      "visual_keywords": [
+        "perles",
+        "bleu",
+        "collier",
+        "fil",
+        "enfiler"
+      ],
+      "current_label": "Perles bleues enfilées sur un fil",
+      "current_keywords": "perles bleu collier fil enfiler"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/collier-complete-avec-des-perles-bleues-et-blanches-088-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bbf7586c71fc62638ea5380dde1887fdfebef3e93b66ce5f8b65ae0bdd638026",
+      "visual_label": "Collier complété avec des perles bleues et blanches",
+      "visual_keywords": [
+        "perles",
+        "collier",
+        "blanc",
+        "bleu",
+        "enfiler"
+      ],
+      "current_label": "Collier complété avec des perles bleues et blanches",
+      "current_keywords": "perles collier blanc bleu enfiler"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/ouverture-dune-boite-de-pieces-089-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9e51706c2f366e674b4af10c75af83682a9e5058d132f0493cbeca07bd254a71",
+      "visual_label": "Ouverture d’une boîte de pièces",
+      "visual_keywords": [
+        "pièces",
+        "monnaie",
+        "boîte",
+        "ouvrir"
+      ],
+      "current_label": "Ouverture d’une boîte de pièces",
+      "current_keywords": "pièces monnaie boîte ouvrir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/pieces-triees-en-piles-089-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5b9f609191d5d679d274afa2682b27127d92d112055f7409f5f8cbed8efced0b",
+      "visual_label": "Pièces triées en piles",
+      "visual_keywords": [
+        "pièces",
+        "monnaie",
+        "piles",
+        "tri"
+      ],
+      "current_label": "Pièces triées en piles",
+      "current_keywords": "pièces monnaie piles tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/un-garcon-compte-ses-grandes-pieces-090-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d25913e56130a661c14cb1a18c484028a64cc53c374d6ef8ba522fd790030136",
+      "visual_label": "Un garçon compte ses grandes pièces",
+      "visual_keywords": [
+        "pièces",
+        "monnaie",
+        "argent",
+        "compter"
+      ],
+      "current_label": "Un garçon compte ses grandes pièces",
+      "current_keywords": "pièces monnaie argent compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/pieces-de-trois-tailles-triees-090-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dd2a86726a029ee4f6e990f6ff9fe55e7764c42bd71149025b44d70e866df32f",
+      "visual_label": "Pièces de trois tailles triées",
+      "visual_keywords": [
+        "pièces",
+        "monnaie",
+        "coupelles",
+        "tri"
+      ],
+      "current_label": "Pièces de trois tailles triées",
+      "current_keywords": "pièces monnaie coupelles tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/pions-distribues-aux-joueurs-091-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b3c8a5b1e504bf6d1df8ad528f274189a71210e06bc80536cdf6c1e381d36fbb",
+      "visual_label": "Pions distribués aux joueurs",
+      "visual_keywords": [
+        "pions",
+        "joueurs",
+        "jeu",
+        "partager"
+      ],
+      "current_label": "Pions distribués aux joueurs",
+      "current_keywords": "pions joueurs jeu partager"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/deux-pions-remis-a-une-joueuse-091-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0816640865d7021b933e81cd5ec8634b31490e626bc8a531ee68a3192fb0375b",
+      "visual_label": "Deux pions remis à une joueuse",
+      "visual_keywords": [
+        "pions",
+        "jeu",
+        "joueuse",
+        "remise"
+      ],
+      "current_label": "Deux pions remis à une joueuse",
+      "current_keywords": "pions jeu joueuse remise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/premiere-flechette-lancee-vers-une-cible-092-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8e61e40bebe6a7fb2bb556a1ad0680f5ac27958fee21ebcbcb59ae79b36c9be1",
+      "visual_label": "Première fléchette lancée vers une cible",
+      "visual_keywords": [
+        "fléchettes",
+        "cible",
+        "lancer",
+        "sport"
+      ],
+      "current_label": "Première fléchette lancée vers une cible",
+      "current_keywords": "fléchettes cible lancer sport"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/joueur-qui-vise-une-autre-zone-de-la-cible-092-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b9cc52f81552737015cdcfc9ca9f67c98f082c68fd3b1bc07183f4c7bd9635c3",
+      "visual_label": "Joueur qui vise une autre zone de la cible",
+      "visual_keywords": [
+        "fléchettes",
+        "cible",
+        "viser",
+        "sport"
+      ],
+      "current_label": "Joueur qui vise une autre zone de la cible",
+      "current_keywords": "fléchettes cible viser sport"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/des-chariots-verts-et-bleus-au-vestiaire-093-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "faa7a5c085186280a6bad536a03df3726fe6b6e5dafd5456b6740790555db2c7",
+      "visual_label": "Des chariots verts et bleus au vestiaire",
+      "visual_keywords": [
+        "chariots",
+        "vestiaire",
+        "bleu",
+        "vert"
+      ],
+      "current_label": "Des chariots verts et bleus au vestiaire",
+      "current_keywords": "chariots vestiaire bleu vert"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/maillots-plies-ranges-dans-des-chariots-093-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4c90b9e113a65a9dcf4986d7afc2ff6b4f1d8c6bc95f60802b0c5e5a4829bb79",
+      "visual_label": "Maillots pliés rangés dans des chariots",
+      "visual_keywords": [
+        "maillots",
+        "chariots",
+        "vestiaire",
+        "rangement"
+      ],
+      "current_label": "Maillots pliés rangés dans des chariots",
+      "current_keywords": "maillots chariots vestiaire rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/paiement-dun-velo-doccasion-107-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4ec93347be0f40bdab628498095020cab35bcffdedf757d83fc41c7d9049877f",
+      "visual_label": "Paiement d’un vélo d’occasion",
+      "visual_keywords": [
+        "vélo",
+        "cycle",
+        "paiement",
+        "achat"
+      ],
+      "current_label": "Paiement d’un vélo d’occasion",
+      "current_keywords": "vélo cycle paiement achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/choix-declairages-de-velo-107-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fea2fde3ca02882b6a921c137647b8bc965c3a6387d2037223bdc9e3f5a3c95c",
+      "visual_label": "Choix d’éclairages de vélo",
+      "visual_keywords": [
+        "éclairage",
+        "lampe",
+        "vélo",
+        "achat"
+      ],
+      "current_label": "Choix d’éclairages de vélo",
+      "current_keywords": "éclairage lampe vélo achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/choix-dun-rouleau-de-moquette-108-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a6bd4591b7f60ebe7d8dacc1633f3a155f46d6a58fc251a33fac01f3eb2043b9",
+      "visual_label": "Choix d’un rouleau de moquette",
+      "visual_keywords": [
+        "moquette",
+        "tapis",
+        "rouleau",
+        "choix"
+      ],
+      "current_label": "Choix d’un rouleau de moquette",
+      "current_keywords": "moquette tapis rouleau choix"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/tapis-antiderapants-remis-a-un-client-108-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d0b5f2ca250d86feaf1a82675135269fcf18914d76417b5ebe1289cf88ab64fb",
+      "visual_label": "Tapis antidérapants remis à un client",
+      "visual_keywords": [
+        "tapis",
+        "antidérapant",
+        "rouleaux",
+        "achat"
+      ],
+      "current_label": "Tapis antidérapants remis à un client",
+      "current_keywords": "tapis antidérapant rouleaux achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/cookies-ranges-dans-des-boites-014-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3f90e9b713f07281f1df4cf0ee63393e84397486a4f1c272f397c85da2236554",
+      "visual_label": "Cookies rangés dans des boîtes",
+      "visual_keywords": [
+        "cookies",
+        "biscuits",
+        "boîtes",
+        "fournil"
+      ],
+      "current_label": "Cookies rangés dans des boîtes",
+      "current_keywords": "cookies biscuits boîtes fournil"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/cookies-deposes-sur-une-assiette-014-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d3ca9a9b048d6e301323a0f075db8fc71c1461d26a9d339aa9aa5703bdac1908",
+      "visual_label": "Cookies déposés sur une assiette",
+      "visual_keywords": [
+        "cookies",
+        "biscuits",
+        "assiette",
+        "dégustation"
+      ],
+      "current_label": "Cookies déposés sur une assiette",
+      "current_keywords": "cookies biscuits assiette dégustation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/croissants-repartis-sur-des-plateaux-015-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9c91bf77826664dd99079b8aca79af8b68fa83850937fa6a3b42d84f5a12e9d3",
+      "visual_label": "Croissants répartis sur des plateaux",
+      "visual_keywords": [
+        "croissants",
+        "plateaux",
+        "boulangerie",
+        "partager"
+      ],
+      "current_label": "Croissants répartis sur des plateaux",
+      "current_keywords": "croissants plateaux boulangerie partager"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/croissants-supplementaires-apportes-015-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "95de9075c5e75540c2b50fa17cd89af39e39e64b4bb7ae4b109067e56bf1fefb",
+      "visual_label": "Croissants supplémentaires apportés",
+      "visual_keywords": [
+        "croissants",
+        "panier",
+        "plateau",
+        "ajouter"
+      ],
+      "current_label": "Croissants supplémentaires apportés",
+      "current_keywords": "croissants panier plateau ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/billets-reserves-pour-une-classe-016-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "596dce72ad095434fb0cd65554b97fbf0e2bb6c0cd28924b194523f5e1aef4da",
+      "visual_label": "Billets réservés pour une classe",
+      "visual_keywords": [
+        "billets",
+        "élèves",
+        "enseignante",
+        "réservation"
+      ],
+      "current_label": "Billets réservés pour une classe",
+      "current_keywords": "billets élèves enseignante réservation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/billets-prepares-par-un-guichetier-016-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "34faf0f473f128734048a962a5e6d787abc3a4c79516d5e24863bb0c92c16aaf",
+      "visual_label": "Billets préparés par un guichetier",
+      "visual_keywords": [
+        "billets",
+        "guichet",
+        "comptage",
+        "préparer"
+      ],
+      "current_label": "Billets préparés par un guichetier",
+      "current_keywords": "billets guichet comptage préparer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-joueuse-lance-une-flechette-017-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d3916a7713552b95cec5c3514ea400d218f28f4c163fde4df36d18a599fad709",
+      "visual_label": "Une joueuse lance une fléchette",
+      "visual_keywords": [
+        "fléchettes",
+        "cible",
+        "lancer",
+        "sport"
+      ],
+      "current_label": "Une joueuse lance une fléchette",
+      "current_keywords": "fléchettes cible lancer sport"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-joueuse-vise-une-autre-zone-017-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7b2061095c738f317ab5477386c1be20a9bc82e921d1197542d74e19176ac632",
+      "visual_label": "Une joueuse vise une autre zone",
+      "visual_keywords": [
+        "fléchettes",
+        "cible",
+        "viser",
+        "sport"
+      ],
+      "current_label": "Une joueuse vise une autre zone",
+      "current_keywords": "fléchettes cible viser sport"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/commande-de-livres-bleus-en-librairie-018-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "79aa47540e70f278cad3508e4ae5e38a36521020c775af8eac2dab9c235302ca",
+      "visual_label": "Commande de livres bleus en librairie",
+      "visual_keywords": [
+        "livres",
+        "bleu",
+        "commande",
+        "librairie"
+      ],
+      "current_label": "Commande de livres bleus en librairie",
+      "current_keywords": "livres bleu commande librairie"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/commande-de-livres-verts-en-librairie-018-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "315d816b81b1929534412c5fffa7d77a62297f3d3abceb988ec950ff0d6542b2",
+      "visual_label": "Commande de livres verts en librairie",
+      "visual_keywords": [
+        "livres",
+        "vert",
+        "commande",
+        "librairie"
+      ],
+      "current_label": "Commande de livres verts en librairie",
+      "current_keywords": "livres vert commande librairie"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/montage-de-supports-pour-des-lanternes-019-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8d7d36b12e5542609be3b99a3c0c9d89b1da6216170c5aa4133ad599160034e5",
+      "visual_label": "Montage de supports pour des lanternes",
+      "visual_keywords": [
+        "supports",
+        "montants",
+        "installation",
+        "lanternes"
+      ],
+      "current_label": "Montage de supports pour des lanternes",
+      "current_keywords": "supports montants installation lanternes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/lanternes-suspendues-aux-supports-019-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dc76f3293b97d2140dd1292b1ff5538a15c2c5ade1525d51eac2f7753296bff1",
+      "visual_label": "Lanternes suspendues aux supports",
+      "visual_keywords": [
+        "lanternes",
+        "lampions",
+        "supports",
+        "accrocher"
+      ],
+      "current_label": "Lanternes suspendues aux supports",
+      "current_keywords": "lanternes lampions supports accrocher"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/randonneurs-avec-un-panneau-fleche-045-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4ef0758d03fac58580bc317efb2bc2e7bcc0d31a82ab4085661ffcd5edbd06c6",
+      "visual_label": "Randonneurs avec un panneau fléché",
+      "visual_keywords": [
+        "randonnée",
+        "marche",
+        "panneau",
+        "sacs à dos"
+      ],
+      "current_label": "Randonneurs avec un panneau fléché",
+      "current_keywords": "randonnée marche panneau sacs à dos"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/des-randonneurs-observent-leur-circuit-045-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3592ced73bbf7498415c709a2f83d9b66e85cc7002579eb8a92764466db8fc8c",
+      "visual_label": "Des randonneurs observent leur circuit",
+      "visual_keywords": [
+        "randonnée",
+        "circuit",
+        "carte",
+        "itinéraire"
+      ],
+      "current_label": "Des randonneurs observent leur circuit",
+      "current_keywords": "randonnée circuit carte itinéraire"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/eau-repartie-dans-des-bacs-046-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "64c9bf5498fe048bd5292053ec65504de093c175e3bc584976933425c2708e06",
+      "visual_label": "Eau répartie dans des bacs",
+      "visual_keywords": [
+        "eau",
+        "pichet",
+        "bacs",
+        "répartir"
+      ],
+      "current_label": "Eau répartie dans des bacs",
+      "current_keywords": "eau pichet bacs répartir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/eau-ajoutee-au-bac-de-plantes-046-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e16747a9fba4e1cc07e2ed717c2d6d85d3caf1d8edef4b013f5b23eabe93460a",
+      "visual_label": "Eau ajoutée au bac de plantes",
+      "visual_keywords": [
+        "eau",
+        "arrosoir",
+        "plantes",
+        "bac"
+      ],
+      "current_label": "Eau ajoutée au bac de plantes",
+      "current_keywords": "eau arrosoir plantes bac"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/plan-des-stands-dune-foire-047-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "76e75f7c9b442629bb39c959a92f33d09dd60094940f22627151737c1e5a9a3c",
+      "visual_label": "Plan des stands d’une foire",
+      "visual_keywords": [
+        "plan",
+        "stands",
+        "foire",
+        "emplacement"
+      ],
+      "current_label": "Plan des stands d’une foire",
+      "current_keywords": "plan stands foire emplacement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/affiches-de-la-foire-imprimees-047-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3d50448ac49b569789967667cb0c7b1bdb6a3d3361b7bcdf1eded7f89cf3e4f1",
+      "visual_label": "Affiches de la foire imprimées",
+      "visual_keywords": [
+        "affiches",
+        "imprimante",
+        "stands",
+        "impression"
+      ],
+      "current_label": "Affiches de la foire imprimées",
+      "current_keywords": "affiches imprimante stands impression"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/piles-dassiettes-remises-a-une-organisatrice-048-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "85d58d50263aee408f49051ce56834a8dc301f06fb9186c764a3772f9bb858a5",
+      "visual_label": "Piles d’assiettes remises à une organisatrice",
+      "visual_keywords": [
+        "assiettes",
+        "vaisselle",
+        "piles",
+        "remise"
+      ],
+      "current_label": "Piles d’assiettes remises à une organisatrice",
+      "current_keywords": "assiettes vaisselle piles remise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/assiettes-reparties-sur-des-tables-048-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fe2687d29217ecbe658f4d34947f5d0917e74905091e75c5ba2cb0807d384bf1",
+      "visual_label": "Assiettes réparties sur des tables",
+      "visual_keywords": [
+        "assiettes",
+        "vaisselle",
+        "tables",
+        "répartition"
+      ],
+      "current_label": "Assiettes réparties sur des tables",
+      "current_keywords": "assiettes vaisselle tables répartition"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/autocollants-colles-dans-un-album-049-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2787948d2a00abf82407c8eccc2efa7dcf1aba8faaebf6a22f9c6c6e371f2ad6",
+      "visual_label": "Autocollants collés dans un album",
+      "visual_keywords": [
+        "autocollants",
+        "album",
+        "coller",
+        "collection"
+      ],
+      "current_label": "Autocollants collés dans un album",
+      "current_keywords": "autocollants album coller collection"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/autocollants-partages-entre-des-jeunes-049-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0d024129a90fb12546cce71a3cf6c2f8f26eba341e6867d25cca8fcb447d1cab",
+      "visual_label": "Autocollants partagés entre des jeunes",
+      "visual_keywords": [
+        "autocollants",
+        "jeunes",
+        "planches",
+        "partager"
+      ],
+      "current_label": "Autocollants partagés entre des jeunes",
+      "current_keywords": "autocollants jeunes planches partager"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/deux-sachets-de-graines-apportes-050-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4dcd6ceed275a307b02096626c7df5b13c802b2a8634fc862490ea5b79eca841",
+      "visual_label": "Deux sachets de graines apportés",
+      "visual_keywords": [
+        "graines",
+        "sachets",
+        "jardinage",
+        "plantes"
+      ],
+      "current_label": "Deux sachets de graines apportés",
+      "current_keywords": "graines sachets jardinage plantes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/graines-semees-dans-des-bacs-050-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2d2bc8d1bceb48829f00ea3c5d483e90a631cfbf861e082dc4c943881dd9bf76",
+      "visual_label": "Graines semées dans des bacs",
+      "visual_keywords": [
+        "graines",
+        "semer",
+        "bacs",
+        "terre"
+      ],
+      "current_label": "Graines semées dans des bacs",
+      "current_keywords": "graines semer bacs terre"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/fiches-sorties-de-deux-imprimantes-064-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "003815b3d37868802af0bc16a8b9bf19eede8a7f46cdda6070741bbec7df0a1d",
+      "visual_label": "Fiches sorties de deux imprimantes",
+      "visual_keywords": [
+        "imprimantes",
+        "impression",
+        "papier",
+        "fiches"
+      ],
+      "current_label": "Fiches sorties de deux imprimantes",
+      "current_keywords": "imprimantes impression papier fiches"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/fiches-reunies-en-piles-064-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "698598ca4e9baffec363548ffeffa8a6e44f9255ebb8963c8f2fa6f267cfda5a",
+      "visual_label": "Fiches réunies en piles",
+      "visual_keywords": [
+        "fiches",
+        "piles",
+        "papier",
+        "répartition"
+      ],
+      "current_label": "Fiches réunies en piles",
+      "current_keywords": "fiches piles papier répartition"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/fiches-rangees-dans-les-tiroirs-065-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1e91f2058bb14ff650af43e6d7bf085895575bbac5a650a4c63b6e8010994d5b",
+      "visual_label": "Fiches rangées dans les tiroirs",
+      "visual_keywords": [
+        "fiches",
+        "rangement",
+        "tiroirs",
+        "armoire"
+      ],
+      "current_label": "Fiches rangées dans les tiroirs",
+      "current_keywords": "fiches rangement tiroirs armoire"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/fiches-posees-sur-larmoire-065-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f77f3f9419feb1d295cabd4d929183b0acf9fdbeab735093bad05a77c0009cc3",
+      "visual_label": "Fiches posées sur l’armoire",
+      "visual_keywords": [
+        "fiches",
+        "armoire",
+        "pose",
+        "ranger"
+      ],
+      "current_label": "Fiches posées sur l’armoire",
+      "current_keywords": "fiches armoire pose ranger"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/deux-sachets-de-graines-verses-dans-un-bol-067-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8b7cba9b09065ce5531ee5fcdb19b2b5c5f98b00880601192f966618055a8044",
+      "visual_label": "Deux sachets de graines versés dans un bol",
+      "visual_keywords": [
+        "graines",
+        "sachets",
+        "bol",
+        "mélanger"
+      ],
+      "current_label": "Deux sachets de graines versés dans un bol",
+      "current_keywords": "graines sachets bol mélanger"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/melange-de-graines-reparti-dans-des-sachets-067-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "65341399bf4352cad470e7c11e8de126a637a1c0479630364d1d71dc12c65d5d",
+      "visual_label": "Mélange de graines réparti dans des sachets",
+      "visual_keywords": [
+        "graines",
+        "sachets",
+        "prendre",
+        "partager"
+      ],
+      "current_label": "Mélange de graines réparti dans des sachets",
+      "current_keywords": "graines sachets prendre partager"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-benevole-verifie-sa-montre-068-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "aeb6b7bb33bf123760202c6798519ed365fc7fb59494a9a2bcfda354bfa8f165",
+      "visual_label": "Une bénévole vérifie sa montre",
+      "visual_keywords": [
+        "bénévolat",
+        "montre",
+        "matériel",
+        "temps"
+      ],
+      "current_label": "Une bénévole vérifie sa montre",
+      "current_keywords": "bénévolat montre matériel temps"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/des-benevoles-repartissent-leurs-creneaux-068-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e4b2434da45d9c0b7c946229595d08640252209cb1f05929899266bf3dbfb8a3",
+      "visual_label": "Des bénévoles répartissent leurs créneaux",
+      "visual_keywords": [
+        "bénévolat",
+        "fiches",
+        "planning",
+        "partager"
+      ],
+      "current_label": "Des bénévoles répartissent leurs créneaux",
+      "current_keywords": "bénévolat fiches planning partager"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/accueil-de-personnes-dans-un-refuge-069-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4b8809015ae992974d0f59f1f57fecd9e4e136f67f2785028951645ec705bb33",
+      "visual_label": "Accueil de personnes dans un refuge",
+      "visual_keywords": [
+        "refuge",
+        "lits",
+        "personnes",
+        "accueil"
+      ],
+      "current_label": "Accueil de personnes dans un refuge",
+      "current_keywords": "refuge lits personnes accueil"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/preparation-de-lits-dappoint-069-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3b0826c8af25f0d6ff26c886d35833a74396b03427940af42b022ef13c7523ae",
+      "visual_label": "Préparation de lits d’appoint",
+      "visual_keywords": [
+        "lits",
+        "couvertures",
+        "refuge",
+        "installer"
+      ],
+      "current_label": "Préparation de lits d’appoint",
+      "current_keywords": "lits couvertures refuge installer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/planches-detiquettes-sorties-de-limprimante-070-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "75381afee6014543a3d653924f0da34072edf112a1e016e55c049207f4561297",
+      "visual_label": "Planches d’étiquettes sorties de l’imprimante",
+      "visual_keywords": [
+        "étiquettes",
+        "planches",
+        "impression",
+        "imprimante"
+      ],
+      "current_label": "Planches d’étiquettes sorties de l’imprimante",
+      "current_keywords": "étiquettes planches impression imprimante"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-feuille-dessai-a-cote-des-etiquettes-070-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "284796e16711cd34667820e1c1aafd1273f8c3c27902838d663f74c67b8a3ffb",
+      "visual_label": "Une feuille d’essai à côté des étiquettes",
+      "visual_keywords": [
+        "étiquettes",
+        "feuilles",
+        "essai",
+        "préparer"
+      ],
+      "current_label": "Une feuille d’essai à côté des étiquettes",
+      "current_keywords": "étiquettes feuilles essai préparer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/des-personnes-rapportent-leurs-tasses-a-levier-100-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a922edddd732af66f746163814985fdab311783fe0e6ba8108599041aec21728",
+      "visual_label": "Des personnes rapportent leurs tasses à l’évier",
+      "visual_keywords": [
+        "tasses",
+        "évier",
+        "personnes",
+        "vaisselle"
+      ],
+      "current_label": "Des personnes rapportent leurs tasses à l’évier",
+      "current_keywords": "tasses évier personnes vaisselle"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/des-tasses-lavees-et-mises-a-egoutter-100-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9aa6ad0fc0f94d5fb6d210ee3e42128d6fd36a96f04e51a7d082ad92e3dc5c7c",
+      "visual_label": "Des tasses lavées et mises à égoutter",
+      "visual_keywords": [
+        "tasses",
+        "vaisselle",
+        "évier",
+        "laver"
+      ],
+      "current_label": "Des tasses lavées et mises à égoutter",
+      "current_keywords": "tasses vaisselle évier laver"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/tasses-placees-sur-plusieurs-tables-101-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f7cc169ce172b91320b9bff89422b65a7e2f95053b20ad6e47fd30556160b710",
+      "visual_label": "Tasses placées sur plusieurs tables",
+      "visual_keywords": [
+        "tasses",
+        "tables",
+        "disposition",
+        "répartir"
+      ],
+      "current_label": "Tasses placées sur plusieurs tables",
+      "current_keywords": "tasses tables disposition répartir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/tasses-ajoutees-a-un-comptoir-101-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "687cd296fe4b152d61b5ccfcbb4edd5cc86f29f8bed0a5be9038a96176e99e17",
+      "visual_label": "Tasses ajoutées à un comptoir",
+      "visual_keywords": [
+        "tasses",
+        "comptoir",
+        "accueil",
+        "ajouter"
+      ],
+      "current_label": "Tasses ajoutées à un comptoir",
+      "current_keywords": "tasses comptoir accueil ajouter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-animatrice-lance-une-pause-avec-un-minuteur-102-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2dd81f3c04344517368e9865dd88fed97e3557e70ceb72db7c7bc68b4eff3e7c",
+      "visual_label": "Une animatrice lance une pause avec un minuteur",
+      "visual_keywords": [
+        "minuteur",
+        "pause",
+        "boire",
+        "temps"
+      ],
+      "current_label": "Une animatrice lance une pause avec un minuteur",
+      "current_keywords": "minuteur pause boire temps"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/des-adultes-preparent-des-creneaux-de-pause-102-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "514ad956fa24b4fe70b1ca2bfbe7e7642856ec747ef64f0a2527917e645e76a3",
+      "visual_label": "Des adultes préparent des créneaux de pause",
+      "visual_keywords": [
+        "pause",
+        "fiches",
+        "planning",
+        "table"
+      ],
+      "current_label": "Des adultes préparent des créneaux de pause",
+      "current_keywords": "pause fiches planning table"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-voiture-sur-un-circuit-103-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "898bdf58bb22b7680cd26cbc5b9c0b1b5c4e311c0af6d1f5b26f439121cf7ad3",
+      "visual_label": "Une voiture sur un circuit",
+      "visual_keywords": [
+        "voiture",
+        "circuit",
+        "conduite",
+        "panneau"
+      ],
+      "current_label": "Une voiture sur un circuit",
+      "current_keywords": "voiture circuit conduite panneau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-voiture-garee-au-parking-103-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1d9e31acf386e93721d7e980545e504ae6000f2a58a563d6e12d88f8ae48afd2",
+      "visual_label": "Une voiture garée au parking",
+      "visual_keywords": [
+        "voiture",
+        "parking",
+        "stationnement",
+        "conducteur"
+      ],
+      "current_label": "Une voiture garée au parking",
+      "current_keywords": "voiture parking stationnement conducteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/perles-bleues-et-jaunes-enfilees-105-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c509053ede8e004c0cc907c29fb3248940084c71755969b14ef10ef98753bfa9",
+      "visual_label": "Perles bleues et jaunes enfilées",
+      "visual_keywords": [
+        "perles",
+        "jaune",
+        "bleu",
+        "enfiler"
+      ],
+      "current_label": "Perles bleues et jaunes enfilées",
+      "current_keywords": "perles jaune bleu enfiler"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/motif-de-couleurs-repete-sur-un-collier-105-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c8ea0aac7e4453b14c2edec2610a62eac59c5865f8b1e6a743fd7d60b541dce5",
+      "visual_label": "Motif de couleurs répété sur un collier",
+      "visual_keywords": [
+        "perles",
+        "jaune",
+        "bleu",
+        "collier",
+        "motif"
+      ],
+      "current_label": "Motif de couleurs répété sur un collier",
+      "current_keywords": "perles jaune bleu collier motif"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/morceau-de-tissu-bleu-etale-106-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0491d41fda2efa7841f0ff1ac65b7f4fad4fef56a38b8865f261ba73cd8df76e",
+      "visual_label": "Morceau de tissu bleu étalé",
+      "visual_keywords": [
+        "tissu",
+        "bleu",
+        "table",
+        "couture"
+      ],
+      "current_label": "Morceau de tissu bleu étalé",
+      "current_keywords": "tissu bleu table couture"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/tissu-bleu-reparti-en-plusieurs-morceaux-106-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7b2329b0d14b146c871df0e266cd013cb6b2b0ff854964a6de9140afe6793cec",
+      "visual_label": "Tissu bleu réparti en plusieurs morceaux",
+      "visual_keywords": [
+        "tissu",
+        "bleu",
+        "rouleau",
+        "partage"
+      ],
+      "current_label": "Tissu bleu réparti en plusieurs morceaux",
+      "current_keywords": "tissu bleu rouleau partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-femme-rassemble-des-billets-et-des-pieces-028-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9b1ac481b489eccd02ae0cef6b71320f78f13dc42f93cc8a682d0deed5e9721c",
+      "visual_label": "Une femme rassemble des billets et des pièces",
+      "visual_keywords": [
+        "argent",
+        "pièces",
+        "billets",
+        "décoration"
+      ],
+      "current_label": "Une femme rassemble des billets et des pièces",
+      "current_keywords": "argent pièces billets décoration"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/partage-de-pieces-a-une-table-028-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b06772737b1dd5f58ac8e4b1f73f7c9002f0e69fd0db0aaf30dc48be17b86bfc",
+      "visual_label": "Partage de pièces à une table",
+      "visual_keywords": [
+        "pièces",
+        "argent",
+        "partage",
+        "équipe"
+      ],
+      "current_label": "Partage de pièces à une table",
+      "current_keywords": "pièces argent partage équipe"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/deux-bidons-deau-de-couleurs-differentes-029-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b979972a1c7b44d3f103f77991df6b52ebca890b43bdca33e0bf3fc377f0be03",
+      "visual_label": "Deux bidons d’eau de couleurs différentes",
+      "visual_keywords": [
+        "bidons",
+        "bleu",
+        "rouge",
+        "eau"
+      ],
+      "current_label": "Deux bidons d’eau de couleurs différentes",
+      "current_keywords": "bidons bleu rouge eau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/eau-versee-depuis-deux-bidons-029-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "817f3da94132a1e070524980935e86aa2e2f94fe593a8882024d939116f32004",
+      "visual_label": "Eau versée depuis deux bidons",
+      "visual_keywords": [
+        "bidons",
+        "eau",
+        "récipients",
+        "verser"
+      ],
+      "current_label": "Eau versée depuis deux bidons",
+      "current_keywords": "bidons eau récipients verser"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/choix-dun-lot-de-vis-030-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2b7c9768e037e8f159ab6459d5971febf19a05b5b7da344b7e1df52b0565fafa",
+      "visual_label": "Choix d’un lot de vis",
+      "visual_keywords": [
+        "vis",
+        "boîte",
+        "compartiments",
+        "achat"
+      ],
+      "current_label": "Choix d’un lot de vis",
+      "current_keywords": "vis boîte compartiments achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/cadres-en-bois-poses-sur-le-comptoir-030-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "026988834e32ef89c24ff59295946ede8a8ebb25c96845c4d71dc181d90220ca",
+      "visual_label": "Cadres en bois posés sur le comptoir",
+      "visual_keywords": [
+        "bois",
+        "cadres",
+        "vis",
+        "commande"
+      ],
+      "current_label": "Cadres en bois posés sur le comptoir",
+      "current_keywords": "bois cadres vis commande"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/mesure-de-morceaux-de-corde-031-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d6c8bb55105427723246e5dc88381c7cfb3dcbedfef9adaa824ae619cda43792",
+      "visual_label": "Mesure de morceaux de corde",
+      "visual_keywords": [
+        "corde",
+        "mètre ruban",
+        "mesure",
+        "longueur"
+      ],
+      "current_label": "Mesure de morceaux de corde",
+      "current_keywords": "corde mètre ruban mesure longueur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/remise-dun-autre-morceau-de-corde-031-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9fd8dc4ac685764839d04e9749b791902a055e19a7bf4cbe2bdc7367b1ca20ad",
+      "visual_label": "Remise d’un autre morceau de corde",
+      "visual_keywords": [
+        "corde",
+        "morceau",
+        "remise",
+        "partage"
+      ],
+      "current_label": "Remise d’un autre morceau de corde",
+      "current_keywords": "corde morceau remise partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/deux-marcheurs-devant-un-panneau-fleche-032-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3a02a409376dd38e675862e5a042271fb13eb496d0634dfc72242c755e95b073",
+      "visual_label": "Deux marcheurs devant un panneau fléché",
+      "visual_keywords": [
+        "randonnée",
+        "panneau",
+        "sacs à dos",
+        "marcher"
+      ],
+      "current_label": "Deux marcheurs devant un panneau fléché",
+      "current_keywords": "randonnée panneau sacs à dos marcher"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/deux-marcheurs-lisent-leur-plan-032-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "620723bd1aad582b01461a7f0515f1374c01e9ac3c21cfa6272e6eb113cfb27e",
+      "visual_label": "Deux marcheurs lisent leur plan",
+      "visual_keywords": [
+        "randonnée",
+        "itinéraire",
+        "plan",
+        "carte"
+      ],
+      "current_label": "Deux marcheurs lisent leur plan",
+      "current_keywords": "randonnée itinéraire plan carte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/vaisselle-preparee-par-un-restaurateur-033-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6c00d1ec9e316d313f85c0244e3a25659da790ec3c0207f42c1bde0158008c7c",
+      "visual_label": "Vaisselle préparée par un restaurateur",
+      "visual_keywords": [
+        "assiettes",
+        "vaisselle",
+        "bols",
+        "verres"
+      ],
+      "current_label": "Vaisselle préparée par un restaurateur",
+      "current_keywords": "assiettes vaisselle bols verres"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/repas-servis-a-plusieurs-convives-033-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3106d0e2c89117b1614fe399b56da43233f6d763e27d6a7d69c09bf107ca530f",
+      "visual_label": "Repas servis à plusieurs convives",
+      "visual_keywords": [
+        "repas",
+        "servir",
+        "convives",
+        "table"
+      ],
+      "current_label": "Repas servis à plusieurs convives",
+      "current_keywords": "repas servir convives table"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/achat-dun-ballon-de-football-035-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3125e01b6c62ad0e8b81f8d86e017f7188b18480fa7e4904e9949d9ebbcc3564",
+      "visual_label": "Achat d’un ballon de football",
+      "visual_keywords": [
+        "ballon",
+        "football",
+        "achat",
+        "paiement"
+      ],
+      "current_label": "Achat d’un ballon de football",
+      "current_keywords": "ballon football achat paiement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/remise-de-cones-de-sport-035-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dfdcf2967d381a8d66f89d166182f99f39b44500551fc7b67b5dd39197fe0e80",
+      "visual_label": "Remise de cônes de sport",
+      "visual_keywords": [
+        "cônes",
+        "sport",
+        "équipe",
+        "remise"
+      ],
+      "current_label": "Remise de cônes de sport",
+      "current_keywords": "cônes sport équipe remise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/paiement-dune-place-de-marche-036-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7ab7b3054e8ce27b5d9e88ad4c464c24585295aab5e5cf33219526e98c21fe3e",
+      "visual_label": "Paiement d’une place de marché",
+      "visual_keywords": [
+        "marché",
+        "caisse",
+        "billets",
+        "paiement"
+      ],
+      "current_label": "Paiement d’une place de marché",
+      "current_keywords": "marché caisse billets paiement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/paniers-en-osier-remis-a-une-vendeuse-036-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "08008c30c14f22780c1cf120e1918208e46267929568d111af344ac630d3e773",
+      "visual_label": "Paniers en osier remis à une vendeuse",
+      "visual_keywords": [
+        "paniers",
+        "osier",
+        "location",
+        "marché"
+      ],
+      "current_label": "Paniers en osier remis à une vendeuse",
+      "current_keywords": "paniers osier location marché"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-enseignante-collecte-largent-de-la-sortie-082-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "837780041389d75dc2223f03780e746326f097c2a6a4542450db81161896c181",
+      "visual_label": "Une enseignante collecte l’argent de la sortie",
+      "visual_keywords": [
+        "billets",
+        "groupe",
+        "élèves",
+        "paiement"
+      ],
+      "current_label": "Une enseignante collecte l’argent de la sortie",
+      "current_keywords": "billets groupe élèves paiement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/commande-de-cornets-de-glace-082-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9a6247b2135f9c81b2753c2249d8c9b28f8511a9e5c89b8c65f59b1fb1393d31",
+      "visual_label": "Commande de cornets de glace",
+      "visual_keywords": [
+        "glaces",
+        "cornets",
+        "élèves",
+        "commander"
+      ],
+      "current_label": "Commande de cornets de glace",
+      "current_keywords": "glaces cornets élèves commander"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/deux-plateaux-de-muffins-differents-083-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "78d2995aecc62f5e4c6010f9d633b5f41d56c96b0260526ba8ec1c491c85511a",
+      "visual_label": "Deux plateaux de muffins différents",
+      "visual_keywords": [
+        "muffins",
+        "chocolat",
+        "pommes",
+        "plateaux"
+      ],
+      "current_label": "Deux plateaux de muffins différents",
+      "current_keywords": "muffins chocolat pommes plateaux"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/muffins-repartis-dans-des-paniers-083-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4ea1bd338f39162e7098ca35f8589a9796141d87a7838e8025ff5492fb98b1ae",
+      "visual_label": "Muffins répartis dans des paniers",
+      "visual_keywords": [
+        "muffins",
+        "paniers",
+        "répartition",
+        "goûter"
+      ],
+      "current_label": "Muffins répartis dans des paniers",
+      "current_keywords": "muffins paniers répartition goûter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/fiches-de-cours-distribuees-aux-eleves-084-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "14f408c3caf69465dab2dce8a70f1b58f9f9e6ec5917fd9bd94cefe60bb3f7b0",
+      "visual_label": "Fiches de cours distribuées aux élèves",
+      "visual_keywords": [
+        "fiches",
+        "élèves",
+        "papier",
+        "distribuer"
+      ],
+      "current_label": "Fiches de cours distribuées aux élèves",
+      "current_keywords": "fiches élèves papier distribuer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/fiches-supplementaires-imprimees-084-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c9df7a4e5f4a211766078985fadf0d560807da0ed117239e8a83b11bf4771575",
+      "visual_label": "Fiches supplémentaires imprimées",
+      "visual_keywords": [
+        "fiches",
+        "imprimante",
+        "imprimer",
+        "papier"
+      ],
+      "current_label": "Fiches supplémentaires imprimées",
+      "current_keywords": "fiches imprimante imprimer papier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/paiement-dune-reparation-de-velo-085-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cae40a9ae04866b869f5cc59f0d3c7c46fe57777d20a5a0c81cff78a6dd642a6",
+      "visual_label": "Paiement d’une réparation de vélo",
+      "visual_keywords": [
+        "vélo",
+        "réparation",
+        "paiement",
+        "comptoir"
+      ],
+      "current_label": "Paiement d’une réparation de vélo",
+      "current_keywords": "vélo réparation paiement comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/clients-et-facture-du-transport-du-velo-085-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "18f21c69f03473e152b2127517e9d39d8c0f95b0dd0a6e9bf9300bd266c09bd3",
+      "visual_label": "Clients et facture du transport du vélo",
+      "visual_keywords": [
+        "vélo",
+        "clients",
+        "facture",
+        "livraison"
+      ],
+      "current_label": "Clients et facture du transport du vélo",
+      "current_keywords": "vélo clients facture livraison"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/inscription-dequipes-a-des-jeux-sportifs-086-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5c0a076575c2b0beafd7a3507c5af573c5e8706dd910750f79bbe457a726af2b",
+      "visual_label": "Inscription d’équipes à des jeux sportifs",
+      "visual_keywords": [
+        "équipes",
+        "jeunes",
+        "sport",
+        "inscription"
+      ],
+      "current_label": "Inscription d’équipes à des jeux sportifs",
+      "current_keywords": "équipes jeunes sport inscription"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/benevoles-preparant-le-materiel-du-gymnase-086-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "725c057811b7a62b6a2f29b756065b3e961c7d47236c02435707d53959accb4c",
+      "visual_label": "Bénévoles préparant le matériel du gymnase",
+      "visual_keywords": [
+        "bénévoles",
+        "sport",
+        "ballons",
+        "cônes",
+        "cerceaux"
+      ],
+      "current_label": "Bénévoles préparant le matériel du gymnase",
+      "current_keywords": "bénévoles sport ballons cônes cerceaux"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/une-fermiere-observe-une-vache-et-des-poules-087-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d5a2b29e3f6d53e2b5efd253de6da6f546a0ebdf6e7f8dc3098723ccaadb6aef",
+      "visual_label": "Une fermière observe une vache et des poules",
+      "visual_keywords": [
+        "vache",
+        "poules",
+        "animaux",
+        "ferme"
+      ],
+      "current_label": "Une fermière observe une vache et des poules",
+      "current_keywords": "vache poules animaux ferme"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/operations-combinees/observation-des-pattes-dune-vache-et-dune-poule-087-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "86a1b742e750e2fe1a91d84dd73862d650e1a0e0db113909ff9b333584fc81e9",
+      "visual_label": "Observation des pattes d’une vache et d’une poule",
+      "visual_keywords": [
+        "vache",
+        "poule",
+        "animaux",
+        "pattes",
+        "compter"
+      ],
+      "current_label": "Observation des pattes d’une vache et d’une poule",
+      "current_keywords": "vache poule animaux pattes compter"
     }
   ]
 }

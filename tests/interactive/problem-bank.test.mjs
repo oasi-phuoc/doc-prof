@@ -12,6 +12,7 @@ const {
 const { withoutWrittenProblemTitle } = load(root + '/src/math/falc-problems.ts')
 const { additionalProblemBank, illustratedProblemBank } = load(root + '/src/math/illustrated-problems/index.ts')
 const additionScenes = load(root + '/src/math/illustrated-problems/addition-scenes.json')
+const combinedOperationScenes = load(root + '/src/math/illustrated-problems/combined-operation-scenes.json')
 const multiplicationDivisionScenes = load(root + '/src/math/illustrated-problems/multiplication-division-scenes.json')
 const { problemIllustrations, problemNetDimensions } = load(root + '/src/math/problem-illustrations.ts')
 const { problemActionSequence } = load(root + '/src/math/problem-action-sequences.ts')
@@ -175,6 +176,29 @@ const arithmetic = {
 const numberTokens = text => text.match(/\d+(?:[’'\u202f\u00a0]\d{3})*(?:[,.]\d+)?/gu) ?? []
 const parse = text => Number(text.replace(',', '.'))
 
+test('les problèmes combinés repris ont chacun des scènes indépendantes et toutes leurs données', () => {
+  const operations = ['+×', '+÷', 'multiple']
+  const oldModels = operations.flatMap(operation => groupedProblemOptions(family, operation))
+    .map(({ id }) => id).filter(id => !addedIds.has(id))
+  assert.deepEqual(new Set(Object.keys(combinedOperationScenes)), new Set(oldModels))
+
+  const images = new Set()
+  for (const id of oldModels) {
+    const item = once(id)
+    const sequence = problemActionSequence(item)
+    assert(sequence, id)
+    assert(sequence.scenes.length >= 2, id)
+    for (const { image } of sequence.scenes) {
+      assert(image.includes('/actions/operations-combinees/'), image)
+      assert(existsSync(root + '/public' + image), image)
+      assert(!images.has(image), image)
+      images.add(image)
+    }
+    const text = [...sequence.scenes.map(({ label }) => label), sequence.statement, sequence.question].filter(Boolean).join(' ')
+    assert.deepEqual(numberTokens(text), numberTokens(withoutWrittenProblemTitle(item.prompt)), id)
+  }
+})
+
 function checkCorrection(item) {
   let last
   let remainder
@@ -290,7 +314,7 @@ test('le format A2 enrichit la lecture et conserve les données et les questions
   const { renderToStaticMarkup } = createRequire(import.meta.url)('react-dom/server')
   const { GroupedProblemPrompt } = load(root + '/src/components/item-view/grouped-problem-illustrations.tsx')
   const a2 = problemReadingText(cartons, 'a2')
-  assert(!renderToStaticMarkup(createElement(GroupedProblemPrompt, { ...a2, inline: true })).includes('<br'), captions.join(' '))
+  assert(!renderToStaticMarkup(createElement(GroupedProblemPrompt, { ...a2, paragraph: true })).includes('<br'), captions.join(' '))
 })
 
 test('les problèmes complexes ont chacun leurs données, une question et un corrigé', () => {
