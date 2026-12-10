@@ -170,6 +170,25 @@ test('chaque série de scènes couvre toutes les actions et garde le corrigé et
   assert.deepEqual(checked, new Set(Object.keys(additionalScenes)))
 })
 
+test('les problèmes de soustraction combinée ont une image distincte par action', () => {
+  for (const type of Object.keys(groupedProblemFamilies)) {
+    for (const { key, count } of groupedProblemOperations(type)) {
+      if (key !== '−×' && key !== '−÷') continue
+      const selection = problemSelectionForOperations(key)
+      const items = groupedProblemItems(type, count, createRng(52), 'facile', selection)
+      assert.equal(items.length, count, `${type} ${key}`)
+      for (const item of items) {
+        const { problemTemplateId: id } = item
+        const sequence = problemActionSequence(item)
+        assert(sequence?.scenes.length >= 2, id)
+        const images = sequence.scenes.map(({ image }) => image)
+        assert.equal(new Set(images).size, images.length, id)
+        assert.deepEqual(problemIllustrations(item).map(({ image }) => image), images, id)
+      }
+    }
+  }
+})
+
 const arithmetic = {
   '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b,
 }

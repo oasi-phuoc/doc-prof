@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 11176,
-    "visually_reviewed": 7634,
+    "total": 11358,
+    "visually_reviewed": 7816,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 770,
+      "Identité visuelle": 952,
       "Gattegno": 225,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -197799,6 +197799,2688 @@
       ],
       "current_label": "Observation des pattes d’une vache et d’une poule",
       "current_keywords": "vache poule animaux pattes compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-14-des-sandwichs-achetes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "10595ada66a192e7410cdd44f30916d6f54a30a735f3bfb63a5e55726dc081a2",
+      "visual_label": "Des sandwichs achetés au comptoir",
+      "visual_keywords": [
+        "sandwichs",
+        "pièces de monnaie",
+        "salade",
+        "comptoir"
+      ],
+      "current_label": "Des sandwichs achetés au comptoir",
+      "current_keywords": "sandwichs pièces de monnaie salade comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-18-achat-de-carreaux-de-mosaique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "777c6582d6a9620bfb971c26f355bef0f3e1a96be5bed863fb0bf92629b1583c",
+      "visual_label": "Achat de carreaux de mosaïque",
+      "visual_keywords": [
+        "carreaux de mosaïque bleus",
+        "carreaux décorés",
+        "paiement en pièces"
+      ],
+      "current_label": "Achat de carreaux de mosaïque",
+      "current_keywords": "carreaux de mosaïque bleus carreaux décorés paiement en pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-19-achat-denveloppes-blanches.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "de5430f04588b203ee76ad88dfc99cfc20cb5a11aec4a19513f033a6cfaeeb6e",
+      "visual_label": "Achat d’enveloppes blanches",
+      "visual_keywords": [
+        "enveloppes blanches",
+        "paiement en pièces",
+        "foulard"
+      ],
+      "current_label": "Achat d’enveloppes blanches",
+      "current_keywords": "enveloppes blanches paiement en pièces foulard"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-20-achat-de-muffins-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "572e3590a77a4f2eca3177bc74737ae0f59ac1eb460c5b8d68e989a6707cd145",
+      "visual_label": "Achat de muffins au comptoir",
+      "visual_keywords": [
+        "muffins",
+        "pépites",
+        "paiement en espèces"
+      ],
+      "current_label": "Achat de muffins au comptoir",
+      "current_keywords": "muffins pépites paiement en espèces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-21-achat-de-nichoirs-en-bois.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "94d77bf4dfa42447eb9eb1b145f9bd59859c23d5add79d135bc44f31f892532d",
+      "visual_label": "Achat de nichoirs en bois",
+      "visual_keywords": [
+        "nichoirs",
+        "cabanes à oiseaux",
+        "toits multicolores",
+        "pièce"
+      ],
+      "current_label": "Achat de nichoirs en bois",
+      "current_keywords": "nichoirs cabanes à oiseaux toits multicolores pièce"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-22-des-toupies-achetees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "49facda52e4168059b35bd23b15e72a9623f4333360cdbe80388f3fa09e54290",
+      "visual_label": "Des toupies achetées au comptoir",
+      "visual_keywords": [
+        "toupies en bois",
+        "jouets colorés",
+        "achat en pièces"
+      ],
+      "current_label": "Des toupies achetées au comptoir",
+      "current_keywords": "toupies en bois jouets colorés achat en pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-23-achat-de-drapeaux-de-couleur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "52af2b6be07772088ca6f02b05aea0ce4466dae2f130dec1f55a5d59a081bdc5",
+      "visual_label": "Achat de drapeaux de couleur",
+      "visual_keywords": [
+        "drapeaux",
+        "fanions",
+        "hampes en bois",
+        "achat en pièces"
+      ],
+      "current_label": "Achat de drapeaux de couleur",
+      "current_keywords": "drapeaux fanions hampes en bois achat en pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-24-des-gobelets-de-couleur-achetes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "623d191acd65d48a5b80b045595194e7dd73d123f46c22e3011a2dc054addc4d",
+      "visual_label": "Des gobelets de couleur achetés",
+      "visual_keywords": [
+        "gobelets",
+        "gobelets colorés",
+        "paiement",
+        "comptoir"
+      ],
+      "current_label": "Des gobelets de couleur achetés",
+      "current_keywords": "gobelets gobelets colorés paiement comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-26-des-cahiers-achetes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "85fdcfea7dfb47aba944ebde03a26acc056ecae2629136edd469b94bef31d985",
+      "visual_label": "Des cahiers achetés au comptoir",
+      "visual_keywords": [
+        "cahiers colorés",
+        "spirales",
+        "pièce de monnaie"
+      ],
+      "current_label": "Des cahiers achetés au comptoir",
+      "current_keywords": "cahiers colorés spirales pièce de monnaie"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-28-des-raquettes-de-tennis-achetees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c3d2ca3cd816ec36afc693c10ad0f9840ae7113d079e194ba1958dd2e5d385e8",
+      "visual_label": "Des raquettes de tennis achetées",
+      "visual_keywords": [
+        "raquettes de tennis",
+        "manches",
+        "comptoir",
+        "paiement"
+      ],
+      "current_label": "Des raquettes de tennis achetées",
+      "current_keywords": "raquettes de tennis manches comptoir paiement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-30-achat-de-batonnets-en-bois.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "148b8ff9b5e484485650c2f6dacda43816a7f09ab0fb848bdd12328065f1acdf",
+      "visual_label": "Achat de bâtonnets en bois",
+      "visual_keywords": [
+        "bâtonnets en bois",
+        "comptoir",
+        "main",
+        "pièce"
+      ],
+      "current_label": "Achat de bâtonnets en bois",
+      "current_keywords": "bâtonnets en bois comptoir main pièce"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-32-des-cartes-de-jeu-achetees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "255db54c0ace0ec0b567345181c307fc29d00afbf4b4ff4e8978a7df6f2ade60",
+      "visual_label": "Des cartes de jeu achetées",
+      "visual_keywords": [
+        "cartes de jeu",
+        "dos colorés",
+        "comptoir",
+        "pièce"
+      ],
+      "current_label": "Des cartes de jeu achetées",
+      "current_keywords": "cartes de jeu dos colorés comptoir pièce"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-34-des-bouteilles-deau-achetees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9df24452fc5a23c2219032ccfcee4ceac646c7348758f901d75dd31702991c55",
+      "visual_label": "Des bouteilles d’eau achetées au comptoir",
+      "visual_keywords": [
+        "bouteilles en plastique",
+        "bouchons bleus",
+        "pièce de monnaie"
+      ],
+      "current_label": "Des bouteilles d’eau achetées au comptoir",
+      "current_keywords": "bouteilles en plastique bouchons bleus pièce de monnaie"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-36-des-bandes-dessinees-achetees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7ca655633bcaefd9737876929362af13d01f92b0a02b1e25bd08435b8350c6d4",
+      "visual_label": "Des bandes dessinées achetées au comptoir",
+      "visual_keywords": [
+        "bandes dessinées",
+        "couvertures illustrées",
+        "paiement en pièces"
+      ],
+      "current_label": "Des bandes dessinées achetées au comptoir",
+      "current_keywords": "bandes dessinées couvertures illustrées paiement en pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-38-des-planches-de-bois-achetees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e62c827c6a6c3ebbc4e47ee23dda3dc8c80c01d450abcfef11c6d45ff72536cf",
+      "visual_label": "Des planches de bois achetées",
+      "visual_keywords": [
+        "planches de bois",
+        "comptoir",
+        "paiement en pièces"
+      ],
+      "current_label": "Des planches de bois achetées",
+      "current_keywords": "planches de bois comptoir paiement en pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-40-des-medailles-achetees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cc63dc293d2ef12d3cebd044b2c95cef3aacd7dde0f259c2798b2e2b69cad0c7",
+      "visual_label": "Des médailles achetées au comptoir",
+      "visual_keywords": [
+        "médailles dorées",
+        "rubans tricolores",
+        "pièce de monnaie"
+      ],
+      "current_label": "Des médailles achetées au comptoir",
+      "current_keywords": "médailles dorées rubans tricolores pièce de monnaie"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-42-des-quilles-de-bowling-achetees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9beb1c35b1f5ee5ed5dcb4ad8af991e22503627670822447bef1249cb9939b02",
+      "visual_label": "Des quilles de bowling achetées",
+      "visual_keywords": [
+        "quilles blanches",
+        "bandes rouges",
+        "paiement en pièces"
+      ],
+      "current_label": "Des quilles de bowling achetées",
+      "current_keywords": "quilles blanches bandes rouges paiement en pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-44-choix-de-boites-a-couvercle-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "407f1bad8fa0262db2116f938fa4779e9f2af77dcb2d450124c56575057ea394",
+      "visual_label": "Choix de boîtes à couvercle au comptoir",
+      "visual_keywords": [
+        "boîtes en carton",
+        "couvercles",
+        "comptoir"
+      ],
+      "current_label": "Choix de boîtes à couvercle au comptoir",
+      "current_keywords": "boîtes en carton couvercles comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-50-choix-de-cones-orange-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7a2d1f34ea34c57d7e9f81774284f98aa2de5dc18f089726f4756deb9159be6d",
+      "visual_label": "Choix de cônes orange au comptoir",
+      "visual_keywords": [
+        "cônes orange",
+        "bandes blanches",
+        "comptoir"
+      ],
+      "current_label": "Choix de cônes orange au comptoir",
+      "current_keywords": "cônes orange bandes blanches comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-52-choix-de-carnets-a-spirale-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "178539101c12845977afd96316664c24fd0cd03cbf068e65ff64d2f019960722",
+      "visual_label": "Choix de carnets à spirale au comptoir",
+      "visual_keywords": [
+        "carnets",
+        "spirales",
+        "couvertures colorées",
+        "comptoir"
+      ],
+      "current_label": "Choix de carnets à spirale au comptoir",
+      "current_keywords": "carnets spirales couvertures colorées comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-54-choix-de-genouilleres-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e54e561d4c953e9746ef8831699ea2ed2968fcb34dc4a02dc3f4930f5e16e41e",
+      "visual_label": "Choix de genouillères au comptoir",
+      "visual_keywords": [
+        "genouillères",
+        "noires",
+        "protection",
+        "matériel de sport"
+      ],
+      "current_label": "Choix de genouillères au comptoir",
+      "current_keywords": "genouillères noires protection matériel de sport"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-58-achat-de-peluches-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b641f391bf7c130e6a22885d3333df408a676de2473fe9c1db13127da5c35257",
+      "visual_label": "Achat de peluches au comptoir",
+      "visual_keywords": [
+        "ours en peluche",
+        "trois peluches",
+        "paiement par carte"
+      ],
+      "current_label": "Achat de peluches au comptoir",
+      "current_keywords": "ours en peluche trois peluches paiement par carte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-66-achat-de-paquets-ficeles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "64e77ce2b874feb7cf13ca9447a644b0049328b7d0e56219248954c532479411",
+      "visual_label": "Achat de paquets ficelés",
+      "visual_keywords": [
+        "paquets",
+        "papier kraft",
+        "ficelle",
+        "achat par carte"
+      ],
+      "current_label": "Achat de paquets ficelés",
+      "current_keywords": "paquets papier kraft ficelle achat par carte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-67-des-boulons-achetes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4abea2736a45aedafc3a4d58f42eb4575720d7c5ddf405099d24b20de7788c95",
+      "visual_label": "Des boulons achetés au comptoir",
+      "visual_keywords": [
+        "boulons métalliques",
+        "têtes hexagonales",
+        "terminal de paiement"
+      ],
+      "current_label": "Des boulons achetés au comptoir",
+      "current_keywords": "boulons métalliques têtes hexagonales terminal de paiement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-68-des-briques-rouges-payees-par-carte.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bec7378aa1083a0475ff7a38a72c9541822d26c3f5ab91813673e07c37cf2365",
+      "visual_label": "Des briques rouges payées par carte",
+      "visual_keywords": [
+        "briques de construction",
+        "terre cuite",
+        "terminal"
+      ],
+      "current_label": "Des briques rouges payées par carte",
+      "current_keywords": "briques de construction terre cuite terminal"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-69-achat-de-maillots-de-sport.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4982d2ddc36e99c346e192caf20f3a3fc7859ce7da246c3a84a9fb604ddedbce",
+      "visual_label": "Achat de maillots de sport",
+      "visual_keywords": [
+        "maillots",
+        "vêtements pliés",
+        "paiement par carte",
+        "foulard"
+      ],
+      "current_label": "Achat de maillots de sport",
+      "current_keywords": "maillots vêtements pliés paiement par carte foulard"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-70-des-fleurs-coupees-achetees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a92e41c37bbae0e954432f56508240e02d3f0a1b009e30330195cc64810dea0d",
+      "visual_label": "Des fleurs coupées achetées",
+      "visual_keywords": [
+        "bouquets",
+        "fleurs coupées",
+        "paiement par carte",
+        "terminal"
+      ],
+      "current_label": "Des fleurs coupées achetées",
+      "current_keywords": "bouquets fleurs coupées paiement par carte terminal"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-71-achat-de-pailles-de-couleur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "292c0d42d2681599ede446442560aeab82f06ea6e695c9902b8d30aa4c1f5bef",
+      "visual_label": "Achat de pailles de couleur",
+      "visual_keywords": [
+        "pailles rayées",
+        "gobelets",
+        "carte bancaire",
+        "fauteuil roulant"
+      ],
+      "current_label": "Achat de pailles de couleur",
+      "current_keywords": "pailles rayées gobelets carte bancaire fauteuil roulant"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-72-des-plans-de-ville-achetes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "eadd51ce8cdea552340f8cb5f3051a95123efaa2d232c22350de3e0f3e1e1156",
+      "visual_label": "Des plans de ville achetés au comptoir",
+      "visual_keywords": [
+        "plans de ville",
+        "présentoir",
+        "paiement par carte"
+      ],
+      "current_label": "Des plans de ville achetés au comptoir",
+      "current_keywords": "plans de ville présentoir paiement par carte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-73-des-craies-de-couleur-achetees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b39436249f5e8fd5af3cf17c1b1aec117ddfdf3c4c4d9d4ea85d41cc0a5caf81",
+      "visual_label": "Des craies de couleur achetées",
+      "visual_keywords": [
+        "craies",
+        "boîte ouverte",
+        "achat par carte"
+      ],
+      "current_label": "Des craies de couleur achetées",
+      "current_keywords": "craies boîte ouverte achat par carte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-74-des-livres-achetes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "80a82132c2da0173b1f3d23f20527e19e55d6892db29751b8121904682302772",
+      "visual_label": "Des livres achetés au comptoir",
+      "visual_keywords": [
+        "livres",
+        "reliures colorées",
+        "paiement par carte",
+        "terminal"
+      ],
+      "current_label": "Des livres achetés au comptoir",
+      "current_keywords": "livres reliures colorées paiement par carte terminal"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-75-des-bananes-achetees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7cdfc236ec3b4dbdd642c108dce119f88cd298e571450cab90205a9eaff3f43e",
+      "visual_label": "Des bananes achetées au comptoir",
+      "visual_keywords": [
+        "régimes de bananes",
+        "paiement par carte",
+        "terminal"
+      ],
+      "current_label": "Des bananes achetées au comptoir",
+      "current_keywords": "régimes de bananes paiement par carte terminal"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-76-achat-de-plusieurs-puzzles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "57397d9dda8b3bad0bc299b0e1d7770cd4c1b1a459f75ca97d5c6e090abe2a39",
+      "visual_label": "Achat de plusieurs puzzles",
+      "visual_keywords": [
+        "boîtes de puzzle",
+        "carte bancaire",
+        "terminal"
+      ],
+      "current_label": "Achat de plusieurs puzzles",
+      "current_keywords": "boîtes de puzzle carte bancaire terminal"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-77-des-tomates-payees-par-carte.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fdb88568f02d22fff1044899980e13c490eeb015dfcc15caaac33be9354bd938",
+      "visual_label": "Des tomates payées par carte",
+      "visual_keywords": [
+        "tomates rouges",
+        "cagette en bois",
+        "terminal"
+      ],
+      "current_label": "Des tomates payées par carte",
+      "current_keywords": "tomates rouges cagette en bois terminal"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-78-des-paniers-en-osier-achetes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ca6e31a425ee8eec6e28d61cf1c684e5982570ec8f0b214fe5acbf239d36d75f",
+      "visual_label": "Des paniers en osier achetés",
+      "visual_keywords": [
+        "paniers en osier",
+        "anses",
+        "terminal de paiement"
+      ],
+      "current_label": "Des paniers en osier achetés",
+      "current_keywords": "paniers en osier anses terminal de paiement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-80-des-tickets-achetes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "032a9ca637a07637eb542b328cddd751337f7416dbf6984a70ce9a2c015bc2ff",
+      "visual_label": "Des tickets achetés au comptoir",
+      "visual_keywords": [
+        "tickets de couleur",
+        "caisse",
+        "paiement",
+        "comptoir"
+      ],
+      "current_label": "Des tickets achetés au comptoir",
+      "current_keywords": "tickets de couleur caisse paiement comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-81-achat-de-broches-sur-un-presentoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c84adedaacfac930b502bd091a4c8cdb0e2bf748604b1e1b0b8d56004c09f4f4",
+      "visual_label": "Achat de broches sur un présentoir",
+      "visual_keywords": [
+        "broches dorées",
+        "bijoux",
+        "présentoir",
+        "carte bancaire"
+      ],
+      "current_label": "Achat de broches sur un présentoir",
+      "current_keywords": "broches dorées bijoux présentoir carte bancaire"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-82-des-feuilles-de-papier-payees-par-carte.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e67e4b46228431019ae732f315f9ccb0fbdd9f2e1745facdd4db601fbc369a5c",
+      "visual_label": "Des feuilles de papier payées par carte",
+      "visual_keywords": [
+        "feuilles blanches",
+        "piles de papier",
+        "terminal"
+      ],
+      "current_label": "Des feuilles de papier payées par carte",
+      "current_keywords": "feuilles blanches piles de papier terminal"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-83-des-petites-tables-achetees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1d574b9f7548c1c41e555137e2fb122c992cbfd54dce8360dd2af6e3a020f762",
+      "visual_label": "Des petites tables achetées",
+      "visual_keywords": [
+        "tables en bois",
+        "mobilier",
+        "terminal de paiement"
+      ],
+      "current_label": "Des petites tables achetées",
+      "current_keywords": "tables en bois mobilier terminal de paiement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-84-des-pions-de-jeu-achetes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5e8b7c9c45a9f8b5fcabc77d4608f3b4064c28a5054839e81e0cc471289f2987",
+      "visual_label": "Des pions de jeu achetés",
+      "visual_keywords": [
+        "pions rouges bleus jaunes et verts",
+        "terminal"
+      ],
+      "current_label": "Des pions de jeu achetés",
+      "current_keywords": "pions rouges bleus jaunes et verts terminal"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-85-des-choux-verts-achetes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6cd31845f648deb4b38fba3b9f0f335a60e62bc4614723ff221f4cdf6c2d8131",
+      "visual_label": "Des choux verts achetés au comptoir",
+      "visual_keywords": [
+        "choux verts",
+        "légumes",
+        "carte bancaire",
+        "terminal"
+      ],
+      "current_label": "Des choux verts achetés au comptoir",
+      "current_keywords": "choux verts légumes carte bancaire terminal"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-86-achat-de-bouquets-de-fleurs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "49e8e28b3198360cb0411e2bd8b112c68d05b53b4e2511970f21745174e141bf",
+      "visual_label": "Achat de bouquets de fleurs",
+      "visual_keywords": [
+        "bouquets",
+        "tournesols",
+        "roses et lys",
+        "terminal"
+      ],
+      "current_label": "Achat de bouquets de fleurs",
+      "current_keywords": "bouquets tournesols roses et lys terminal"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-87-achat-de-ballons-gonflables.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "329b32242a786a204f318f27d854e090e4b564b6d0490a17b15c4a3737d7c8ef",
+      "visual_label": "Achat de ballons gonflables",
+      "visual_keywords": [
+        "ballons de baudruche",
+        "ballons colorés",
+        "paiement par carte",
+        "terminal"
+      ],
+      "current_label": "Achat de ballons gonflables",
+      "current_keywords": "ballons de baudruche ballons colorés paiement par carte terminal"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-88-des-boites-en-carton-achetees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1a450bdeff11574a63c411ed3a088a94b26b4e2b3a07904c0122a38eb3e37171",
+      "visual_label": "Des boîtes en carton achetées au comptoir",
+      "visual_keywords": [
+        "boîtes en carton",
+        "couvercles",
+        "paiement par carte"
+      ],
+      "current_label": "Des boîtes en carton achetées au comptoir",
+      "current_keywords": "boîtes en carton couvercles paiement par carte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-89-des-gommes-payees-par-carte.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8763e76080e98a22f310e5ce72666faa4f132b7f81b2fe217abd5f3b1b640751",
+      "visual_label": "Des gommes payées par carte",
+      "visual_keywords": [
+        "gommes roses et blanches",
+        "carte bancaire",
+        "terminal"
+      ],
+      "current_label": "Des gommes payées par carte",
+      "current_keywords": "gommes roses et blanches carte bancaire terminal"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-90-achat-de-regles-transparentes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "133d6c8fc142985f94bf629ab5dd442febbd5929b00833df6a7f6996a6db4814",
+      "visual_label": "Achat de règles transparentes",
+      "visual_keywords": [
+        "règles",
+        "règles graduées",
+        "paiement par carte",
+        "lunettes"
+      ],
+      "current_label": "Achat de règles transparentes",
+      "current_keywords": "règles règles graduées paiement par carte lunettes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-91-une-cliente-achete-des-citrons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c231901a949b5177b853e4a8b5e53da7cea5e868e43a4eb6860ee40b75d27f26",
+      "visual_label": "Une cliente achète des citrons",
+      "visual_keywords": [
+        "citrons",
+        "paiement par carte",
+        "terminal",
+        "fauteuil roulant"
+      ],
+      "current_label": "Une cliente achète des citrons",
+      "current_keywords": "citrons paiement par carte terminal fauteuil roulant"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-92-des-biscuits-payes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9c33097563ffdac59575e4b68d53a65c35dd1d7067b361da94fd93c4efaaff6c",
+      "visual_label": "Des biscuits payés au comptoir",
+      "visual_keywords": [
+        "biscuits aux pépites",
+        "assiette",
+        "terminal",
+        "carte bancaire"
+      ],
+      "current_label": "Des biscuits payés au comptoir",
+      "current_keywords": "biscuits aux pépites assiette terminal carte bancaire"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-93-du-bois-de-chauffage-achete-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3b2cbc6c91fb2bf2b6ec1b73e8531b523fb69fa1ac3a9349ad9a0adeb14b0b70",
+      "visual_label": "Du bois de chauffage acheté au comptoir",
+      "visual_keywords": [
+        "bûches de bois",
+        "écorce",
+        "pièces de monnaie",
+        "comptoir"
+      ],
+      "current_label": "Du bois de chauffage acheté au comptoir",
+      "current_keywords": "bûches de bois écorce pièces de monnaie comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-94-des-pralines-achetees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9a3c0b35377a9a0e7067b30dd94324724f4ffac01c64a3c7bc5fa86e5d1f31c5",
+      "visual_label": "Des pralines achetées au comptoir",
+      "visual_keywords": [
+        "pralines",
+        "chocolats",
+        "assiette",
+        "paiement par carte"
+      ],
+      "current_label": "Des pralines achetées au comptoir",
+      "current_keywords": "pralines chocolats assiette paiement par carte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-achat-95-achat-de-grappes-de-raisin.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d115934a782c0dd8d26e01443f2f7da7f43ef3a1c55d8dfee2a19d16977af402",
+      "visual_label": "Achat de grappes de raisin",
+      "visual_keywords": [
+        "raisin noir",
+        "raisin vert",
+        "terminal",
+        "paiement par carte"
+      ],
+      "current_label": "Achat de grappes de raisin",
+      "current_keywords": "raisin noir raisin vert terminal paiement par carte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-acompte-2-versement-dun-acompte-en-pieces.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5bc2e38b31fdabdf2d4bbfc3f4c4f6e0d0989e3ceec6fb553d6898680687d1a7",
+      "visual_label": "Versement d’un acompte en pièces",
+      "visual_keywords": [
+        "pièces de monnaie",
+        "enveloppe verte",
+        "document",
+        "mains"
+      ],
+      "current_label": "Versement d’un acompte en pièces",
+      "current_keywords": "pièces de monnaie enveloppe verte document mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-annuler-1-une-seance-retiree-du-tableau.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "01f35cec2e0d6bbf4c7cef51570a6bc520c55d04014712c4e600c8faa8bf943a",
+      "visual_label": "Une séance retirée du tableau",
+      "visual_keywords": [
+        "cartes de planning",
+        "carte barrée",
+        "flèche",
+        "mains"
+      ],
+      "current_label": "Une séance retirée du tableau",
+      "current_keywords": "cartes de planning carte barrée flèche mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-bon-1-un-bon-de-reduction-jaune-presente-au-paiement.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "77ebdb5378c58a89d284faccc435f0bd1a5342c081288ea21a50581ebfe6f27d",
+      "visual_label": "Un bon de réduction jaune présenté au paiement",
+      "visual_keywords": [
+        "bon de réduction",
+        "ticket",
+        "pièces",
+        "facture",
+        "mains"
+      ],
+      "current_label": "Un bon de réduction jaune présenté au paiement",
+      "current_keywords": "bon de réduction ticket pièces facture mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-duree-1-declenchement-dun-minuteur-bleu.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e9070ec81ebedec3eb7fc3bc2872246eeae1a2672025ac34515015c04bb96858",
+      "visual_label": "Déclenchement d’un minuteur bleu",
+      "visual_keywords": [
+        "minuteur bleu",
+        "doigt",
+        "bouton",
+        "carte verte"
+      ],
+      "current_label": "Déclenchement d’un minuteur bleu",
+      "current_keywords": "minuteur bleu doigt bouton carte verte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-partage-1-des-pieces-reparties-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "28099a3ae661c499ae945490c50cccb0ea96b5ead417dbfc1063a517aa534bb5",
+      "visual_label": "Des pièces réparties en parts égales",
+      "visual_keywords": [
+        "pièces de monnaie",
+        "trois parts",
+        "facture",
+        "mains"
+      ],
+      "current_label": "Des pièces réparties en parts égales",
+      "current_keywords": "pièces de monnaie trois parts facture mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-partage-2-des-pieces-et-des-billets-repartis-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9fc33008b3ba9e6c5c3673bf562fdb352539b0765b0db5e2458c8a30e1705e3e",
+      "visual_label": "Des pièces et des billets répartis en parts égales",
+      "visual_keywords": [
+        "argent",
+        "pièces",
+        "billets",
+        "reçu",
+        "mains",
+        "partage"
+      ],
+      "current_label": "Des pièces et des billets répartis en parts égales",
+      "current_keywords": "argent pièces billets reçu mains partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-pause-1-un-verre-deau-pendant-une-pause.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bafd8de18f72192aed4f20b357ced168ce73f5ddfb198ceff7cb34e41b0cdd96",
+      "visual_label": "Un verre d’eau pendant une pause",
+      "visual_keywords": [
+        "verre d’eau",
+        "minuteur bleu",
+        "symbole de pause",
+        "main"
+      ],
+      "current_label": "Un verre d’eau pendant une pause",
+      "current_keywords": "verre d’eau minuteur bleu symbole de pause main"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-pause-2-une-pause-avec-un-verre-deau.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "30847bee3955a952b5a4a27b631371bc20c7a1f0f4313ab0f4aa8a3d2c1f4426",
+      "visual_label": "Une pause avec un verre d’eau",
+      "visual_keywords": [
+        "verre d’eau",
+        "minuteur",
+        "main",
+        "pause"
+      ],
+      "current_label": "Une pause avec un verre d’eau",
+      "current_keywords": "verre d’eau minuteur main pause"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-periodes-1-des-cartes-de-duree-regroupees-par-periode.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cb317748e39ceb8f468c5a15838c06ace1e5d353b6aa8bd34fd646fc36b649f6",
+      "visual_label": "Des cartes de durée regroupées par période",
+      "visual_keywords": [
+        "cartes de couleur",
+        "planning",
+        "trois rangées",
+        "mains"
+      ],
+      "current_label": "Des cartes de durée regroupées par période",
+      "current_keywords": "cartes de couleur planning trois rangées mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-periodes-2-des-creneaux-ranges-par-periodes-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8c063a1d5bbbd4f2b1b59b30f50d93ef9db32a0c041fea8589b9569306c0b1a0",
+      "visual_label": "Des créneaux rangés par périodes égales",
+      "visual_keywords": [
+        "créneaux",
+        "cartes colorées",
+        "compartiments",
+        "mains"
+      ],
+      "current_label": "Des créneaux rangés par périodes égales",
+      "current_keywords": "créneaux cartes colorées compartiments mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-prix-1-un-doigt-designe-une-etiquette-de-prix.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "556fb474af5f15a09ae2ba767a930aeb2c92bc851c813b7fdae2daf668b874d5",
+      "visual_label": "Un doigt désigne une étiquette de prix",
+      "visual_keywords": [
+        "étiquette vierge",
+        "stylo bleu",
+        "reçu",
+        "mains"
+      ],
+      "current_label": "Un doigt désigne une étiquette de prix",
+      "current_keywords": "étiquette vierge stylo bleu reçu mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-raccourcir-2-un-creneau-raccourci-au-minuteur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e0d58415aa0354a1ff335b5b328091240fcb8418d1f222a7b5a6db3485c3fa11",
+      "visual_label": "Un créneau raccourci au minuteur",
+      "visual_keywords": [
+        "minuteur",
+        "cadran",
+        "main",
+        "planning",
+        "créneau"
+      ],
+      "current_label": "Un créneau raccourci au minuteur",
+      "current_keywords": "minuteur cadran main planning créneau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-remise-2-une-remise-appliquee-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5c6e4ac152963a53aeecb1124daf38bf1120e5ae48c85c37dfc3d502e3f3a1f6",
+      "visual_label": "Une remise appliquée au comptoir",
+      "visual_keywords": [
+        "pièce de monnaie",
+        "ticket",
+        "pastille",
+        "mains",
+        "plateau vert"
+      ],
+      "current_label": "Une remise appliquée au comptoir",
+      "current_keywords": "pièce de monnaie ticket pastille mains plateau vert"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-10-des-tasses-bleues-rendues-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5516992c485f5d2b77c920fcc52bc6f10046c348fba9171ad6297a6ce02ba018",
+      "visual_label": "Des tasses bleues rendues au comptoir",
+      "visual_keywords": [
+        "tasses bleues",
+        "poignées",
+        "caisse",
+        "mains"
+      ],
+      "current_label": "Des tasses bleues rendues au comptoir",
+      "current_keywords": "tasses bleues poignées caisse mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-12-des-boutons-de-couleur-rendus-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a6488e2d07b1f5d286b8a04c37f2fdafadf3f5f710858f87ab62603a81584f4c",
+      "visual_label": "Des boutons de couleur rendus au comptoir",
+      "visual_keywords": [
+        "boutons de couture",
+        "boutons colorés",
+        "caisse",
+        "mains"
+      ],
+      "current_label": "Des boutons de couleur rendus au comptoir",
+      "current_keywords": "boutons de couture boutons colorés caisse mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-14-des-sandwichs-rapportes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "212555b1430b9d25eed3b3fb22887c524d8cd440f52c2c5bb34d7e79b33e58f1",
+      "visual_label": "Des sandwichs rapportés au comptoir",
+      "visual_keywords": [
+        "sandwichs triangulaires",
+        "boîte en carton",
+        "mains"
+      ],
+      "current_label": "Des sandwichs rapportés au comptoir",
+      "current_keywords": "sandwichs triangulaires boîte en carton mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-16-des-casques-de-velo-retournes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ec0625ad6986d25033ab15d62faf782638be36a6b4ba8da577d64ea949205333",
+      "visual_label": "Des casques de vélo retournés",
+      "visual_keywords": [
+        "casques de vélo",
+        "caisse en carton",
+        "mains"
+      ],
+      "current_label": "Des casques de vélo retournés",
+      "current_keywords": "casques de vélo caisse en carton mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-18-des-carreaux-de-ceramique-retournes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2f1b268565b2da2f65c8524fc35c5ddd77897086c4426c755a31968498b687ad",
+      "visual_label": "Des carreaux de céramique retournés",
+      "visual_keywords": [
+        "carreaux de céramique",
+        "carreaux beiges",
+        "caisse",
+        "mains"
+      ],
+      "current_label": "Des carreaux de céramique retournés",
+      "current_keywords": "carreaux de céramique carreaux beiges caisse mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-2-des-maillots-de-sport-rapportes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2ef36258f8bcd547b546e539d4705a10bd70f3fd8b508333e1b24f188b7d6c1f",
+      "visual_label": "Des maillots de sport rapportés",
+      "visual_keywords": [
+        "maillots colorés",
+        "vêtements pliés",
+        "carton",
+        "mains"
+      ],
+      "current_label": "Des maillots de sport rapportés",
+      "current_keywords": "maillots colorés vêtements pliés carton mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-20-des-muffins-rendus-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "398a723a648383bb4a87d223e569d92a627175948ac1c8e62667fa07b0033be2",
+      "visual_label": "Des muffins rendus au vendeur",
+      "visual_keywords": [
+        "muffins",
+        "pépites de chocolat",
+        "boîte en carton",
+        "mains"
+      ],
+      "current_label": "Des muffins rendus au vendeur",
+      "current_keywords": "muffins pépites de chocolat boîte en carton mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-22-des-toupies-rendues-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b2756b9a8b860ba96fdca37fb3bf20d8d50f0570768abae764667238b8e8aa10",
+      "visual_label": "Des toupies rendues au comptoir",
+      "visual_keywords": [
+        "toupies en bois",
+        "jouets colorés",
+        "mains",
+        "caisse"
+      ],
+      "current_label": "Des toupies rendues au comptoir",
+      "current_keywords": "toupies en bois jouets colorés mains caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-24-des-gobelets-rendus-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a31b902a1653d241e3eee3c69b9f6d0bbf94c35799e3ac136c84433a298faae1",
+      "visual_label": "Des gobelets rendus au comptoir",
+      "visual_keywords": [
+        "gobelets colorés",
+        "gobelets empilés",
+        "mains"
+      ],
+      "current_label": "Des gobelets rendus au comptoir",
+      "current_keywords": "gobelets colorés gobelets empilés mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-26-des-cahiers-a-spirale-rapportes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0cd4156f777dbe48bbc4771d04b521965e1a363828aedb223d5e04c3ac6a5ec6",
+      "visual_label": "Des cahiers à spirale rapportés",
+      "visual_keywords": [
+        "cahiers colorés",
+        "reliures à spirale",
+        "mains"
+      ],
+      "current_label": "Des cahiers à spirale rapportés",
+      "current_keywords": "cahiers colorés reliures à spirale mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-28-des-raquettes-rendues-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a6a52f554c396acfd34c8dc7c8cfb8a751d2f05a5843bd9d4e54885fbd87cc05",
+      "visual_label": "Des raquettes rendues au comptoir",
+      "visual_keywords": [
+        "raquettes de tennis",
+        "poignées",
+        "caisse en bois",
+        "mains"
+      ],
+      "current_label": "Des raquettes rendues au comptoir",
+      "current_keywords": "raquettes de tennis poignées caisse en bois mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-30-des-batonnets-en-bois-retournes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ce8ea1b6c27281bb4db82b4ab504063763afa0a960b69d4008adcd5ad0cdef06",
+      "visual_label": "Des bâtonnets en bois retournés au comptoir",
+      "visual_keywords": [
+        "bâtonnets en bois",
+        "casier",
+        "comptoir",
+        "mains"
+      ],
+      "current_label": "Des bâtonnets en bois retournés au comptoir",
+      "current_keywords": "bâtonnets en bois casier comptoir mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-32-des-cartes-a-jouer-rendues-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "335055cda9594e3f04f27be8a02741c52c6046ef7605b02012aaf1b23f032ca6",
+      "visual_label": "Des cartes à jouer rendues au vendeur",
+      "visual_keywords": [
+        "cartes à jouer",
+        "dos rouges et bleus",
+        "caisse",
+        "mains"
+      ],
+      "current_label": "Des cartes à jouer rendues au vendeur",
+      "current_keywords": "cartes à jouer dos rouges et bleus caisse mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-34-des-bouteilles-deau-rapportees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dea34b68393440ddb3d44167b1a4328801267d68d1595bdfb3f5990a48dd9a1f",
+      "visual_label": "Des bouteilles d’eau rapportées au comptoir",
+      "visual_keywords": [
+        "bouteilles en plastique",
+        "bouchons bleus",
+        "boîte",
+        "mains"
+      ],
+      "current_label": "Des bouteilles d’eau rapportées au comptoir",
+      "current_keywords": "bouteilles en plastique bouchons bleus boîte mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-36-des-bandes-dessinees-rendues-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "09ed2b302781e149beffc730cfb3297b376e2cfa5ebfa999028a2ce1ae580dfb",
+      "visual_label": "Des bandes dessinées rendues au vendeur",
+      "visual_keywords": [
+        "bandes dessinées",
+        "magazines illustrés",
+        "carton",
+        "mains"
+      ],
+      "current_label": "Des bandes dessinées rendues au vendeur",
+      "current_keywords": "bandes dessinées magazines illustrés carton mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-38-des-planches-de-bois-rendues.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "85d004c591325c62dd081c9ac99314bb041357aaa2877a7339388170c8ad4614",
+      "visual_label": "Des planches de bois rendues",
+      "visual_keywords": [
+        "planches",
+        "bois",
+        "caisse en bois",
+        "mains"
+      ],
+      "current_label": "Des planches de bois rendues",
+      "current_keywords": "planches bois caisse en bois mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-4-des-lanternes-retournees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "478a7c223d61024cbf6359fcd88a5b0b2f36645d2cdaf21d25f870968185b20c",
+      "visual_label": "Des lanternes retournées au comptoir",
+      "visual_keywords": [
+        "lanternes colorées",
+        "poignées",
+        "caisse",
+        "mains"
+      ],
+      "current_label": "Des lanternes retournées au comptoir",
+      "current_keywords": "lanternes colorées poignées caisse mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-40-des-medailles-rapportees-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9dd250334545d248000dd51970337ab9b6465d7c9034c67ecdce879ea8eaf1c7",
+      "visual_label": "Des médailles rapportées au vendeur",
+      "visual_keywords": [
+        "médailles",
+        "rubans tricolores",
+        "caisse",
+        "mains"
+      ],
+      "current_label": "Des médailles rapportées au vendeur",
+      "current_keywords": "médailles rubans tricolores caisse mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-42-des-quilles-blanches-rendues-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2c96f08a8050a152cda1756bad8b451a3d6a6d1ce9bf1058823306bc22fc6bf8",
+      "visual_label": "Des quilles blanches rendues au vendeur",
+      "visual_keywords": [
+        "quilles de bowling",
+        "bandes rouges",
+        "carton",
+        "mains"
+      ],
+      "current_label": "Des quilles blanches rendues au vendeur",
+      "current_keywords": "quilles de bowling bandes rouges carton mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-44-des-boites-a-couvercle-rendues.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "52a7dbaf3d4449168708f7dd2f06997c0f58d7b99365bfa4c60bdd264401b570",
+      "visual_label": "Des boîtes à couvercle rendues",
+      "visual_keywords": [
+        "boîtes en carton",
+        "couvercles",
+        "mains"
+      ],
+      "current_label": "Des boîtes à couvercle rendues",
+      "current_keywords": "boîtes en carton couvercles mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-46-des-chaussures-rendues-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "36fc95be716005efe5a30905fafed5b92ea30fe9423d5ad98ac08bbdaa3c3bf6",
+      "visual_label": "Des chaussures rendues au vendeur",
+      "visual_keywords": [
+        "baskets claires",
+        "lacets",
+        "paires de chaussures",
+        "mains"
+      ],
+      "current_label": "Des chaussures rendues au vendeur",
+      "current_keywords": "baskets claires lacets paires de chaussures mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-48-des-assiettes-rendues-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "68ecbab7afe0e4d6a5376682442c67503a0fe8334d7b81261cabf547d2553405",
+      "visual_label": "Des assiettes rendues au vendeur",
+      "visual_keywords": [
+        "assiettes blanches",
+        "porcelaine",
+        "caisse",
+        "mains"
+      ],
+      "current_label": "Des assiettes rendues au vendeur",
+      "current_keywords": "assiettes blanches porcelaine caisse mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-50-des-cones-orange-rapportes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "75a90fa7ed98d75867267a8b474ae0a1532982af3f76d095e72027da0d52b258",
+      "visual_label": "Des cônes orange rapportés",
+      "visual_keywords": [
+        "cônes de sport",
+        "boîte transparente",
+        "mains"
+      ],
+      "current_label": "Des cônes orange rapportés",
+      "current_keywords": "cônes de sport boîte transparente mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-52-des-carnets-a-spirale-retournes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6c70f7cda46bfb8b699fa9e813a61660b2d52233410301bcaa3915e129d23641",
+      "visual_label": "Des carnets à spirale retournés",
+      "visual_keywords": [
+        "carnets",
+        "couvertures colorées",
+        "spirales",
+        "mains"
+      ],
+      "current_label": "Des carnets à spirale retournés",
+      "current_keywords": "carnets couvertures colorées spirales mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-54-des-genouilleres-rendues-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dee25183b76810d29b6d0b7a1812e32521e7dbe143209d7351faa3ba2e2c7035",
+      "visual_label": "Des genouillères rendues au comptoir",
+      "visual_keywords": [
+        "genouillères noires",
+        "protection",
+        "boîte en carton",
+        "mains"
+      ],
+      "current_label": "Des genouillères rendues au comptoir",
+      "current_keywords": "genouillères noires protection boîte en carton mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-56-des-cordes-enroulees-rapportees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b271689d2dcaab6255aa580b8aeb69514be88eb2ce7693498afba12061cd57ec",
+      "visual_label": "Des cordes enroulées rapportées",
+      "visual_keywords": [
+        "cordes beiges",
+        "rouleaux de corde",
+        "mains",
+        "caisse"
+      ],
+      "current_label": "Des cordes enroulées rapportées",
+      "current_keywords": "cordes beiges rouleaux de corde mains caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-58-des-peluches-rendues-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e229a2926957a292c074a34997a8cfa75a2866d0598f6737c36b892f5b96dd49",
+      "visual_label": "Des peluches rendues au comptoir",
+      "visual_keywords": [
+        "ours en peluche",
+        "lapin",
+        "panda",
+        "renard",
+        "mains"
+      ],
+      "current_label": "Des peluches rendues au comptoir",
+      "current_keywords": "ours en peluche lapin panda renard mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-6-des-balles-jaunes-rapportees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "57219b89c38d8fec78c9e4f79ad3b6f84376875da025587969ec65559a88f302",
+      "visual_label": "Des balles jaunes rapportées au comptoir",
+      "visual_keywords": [
+        "balles jaunes",
+        "caisse",
+        "mains"
+      ],
+      "current_label": "Des balles jaunes rapportées au comptoir",
+      "current_keywords": "balles jaunes caisse mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-60-des-bouteilles-de-jus-rapportees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c2a497674bea7b897f3c0442bbdd93dfab5f911abda208c6424905bf1d9be78d",
+      "visual_label": "Des bouteilles de jus rapportées",
+      "visual_keywords": [
+        "jus",
+        "bouteilles de verre",
+        "bouchons verts",
+        "mains"
+      ],
+      "current_label": "Des bouteilles de jus rapportées",
+      "current_keywords": "jus bouteilles de verre bouchons verts mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-62-des-salades-rapportees-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d4429e844a97e740200133b2b2e0d5e0c38be6b7567f6617ebc87edeca5d0060",
+      "visual_label": "Des salades rapportées au vendeur",
+      "visual_keywords": [
+        "salades vertes",
+        "laitues",
+        "caisse",
+        "mains"
+      ],
+      "current_label": "Des salades rapportées au vendeur",
+      "current_keywords": "salades vertes laitues caisse mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-64-des-sacs-en-toile-rendus-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7d6e71a3f351398465bb3ed574d0ca3bdf4d6c0538053aa37e6bdadc2408dbd8",
+      "visual_label": "Des sacs en toile rendus au comptoir",
+      "visual_keywords": [
+        "sacs en toile",
+        "anses",
+        "caisse",
+        "mains"
+      ],
+      "current_label": "Des sacs en toile rendus au comptoir",
+      "current_keywords": "sacs en toile anses caisse mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-66-des-paquets-ficeles-retournes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2ac5c466f7653b29c8780228ebf42dcf693a8765fccb4679ff203cf4dddf11ae",
+      "visual_label": "Des paquets ficelés retournés au comptoir",
+      "visual_keywords": [
+        "paquets",
+        "papier kraft",
+        "ficelle",
+        "mains"
+      ],
+      "current_label": "Des paquets ficelés retournés au comptoir",
+      "current_keywords": "paquets papier kraft ficelle mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-68-des-briques-en-terre-cuite-rendues-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c4f1b1a121790aa6de7f020bebff314593909ffb298b8072e9a86a5d756189df",
+      "visual_label": "Des briques en terre cuite rendues au comptoir",
+      "visual_keywords": [
+        "briques rouges",
+        "matériau de construction",
+        "caisse en bois",
+        "mains"
+      ],
+      "current_label": "Des briques en terre cuite rendues au comptoir",
+      "current_keywords": "briques rouges matériau de construction caisse en bois mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-70-des-fleurs-rapportees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "384e77131ac3357868bdec2948d84594a95705b37a4582ca3d13a8aafa06faa5",
+      "visual_label": "Des fleurs rapportées au comptoir",
+      "visual_keywords": [
+        "fleurs coupées",
+        "lys roses",
+        "marguerites",
+        "mains"
+      ],
+      "current_label": "Des fleurs rapportées au comptoir",
+      "current_keywords": "fleurs coupées lys roses marguerites mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-72-des-plans-de-ville-rendus-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f8fbe94b958b51014578acd6fc5cff9806e6fb34a66ddfba44e69e92b25700c2",
+      "visual_label": "Des plans de ville rendus au comptoir",
+      "visual_keywords": [
+        "plans de ville",
+        "cartes en papier",
+        "boîte",
+        "mains"
+      ],
+      "current_label": "Des plans de ville rendus au comptoir",
+      "current_keywords": "plans de ville cartes en papier boîte mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-74-des-livres-rapportes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5a68da3462cff416477b16915004c8135a56df3a3f3aeea06565aa5277d880e7",
+      "visual_label": "Des livres rapportés au comptoir",
+      "visual_keywords": [
+        "livres colorés",
+        "piles de livres",
+        "mains"
+      ],
+      "current_label": "Des livres rapportés au comptoir",
+      "current_keywords": "livres colorés piles de livres mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-76-des-puzzles-rendus-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4593cceecc81c685a32d8bb1c7c66bcdb136aea190af840ec54d8cb553c85c33",
+      "visual_label": "Des puzzles rendus au vendeur",
+      "visual_keywords": [
+        "boîtes de puzzle",
+        "paysages",
+        "mains",
+        "comptoir"
+      ],
+      "current_label": "Des puzzles rendus au vendeur",
+      "current_keywords": "boîtes de puzzle paysages mains comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-78-des-paniers-en-osier-rapportes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2a9525ab4cb82ec600ea68d1dad375566fe721eccb4d8bd544c169be1f910d44",
+      "visual_label": "Des paniers en osier rapportés",
+      "visual_keywords": [
+        "paniers en osier",
+        "anses",
+        "caisse",
+        "mains"
+      ],
+      "current_label": "Des paniers en osier rapportés",
+      "current_keywords": "paniers en osier anses caisse mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-8-des-ballons-degonfles-rapportes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6cea296cc320334d9d4282f8790fcb7ddf736b5ba2447507643cbc081eeb845d",
+      "visual_label": "Des ballons dégonflés rapportés",
+      "visual_keywords": [
+        "ballons de baudruche",
+        "boîte transparente",
+        "mains"
+      ],
+      "current_label": "Des ballons dégonflés rapportés",
+      "current_keywords": "ballons de baudruche boîte transparente mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-80-des-tickets-retournes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1f1070ada9c512cacb9ceea46a4948434c5d80949a5e0b8e59c1014f5cd055f0",
+      "visual_label": "Des tickets retournés au comptoir",
+      "visual_keywords": [
+        "tickets jaunes et roses",
+        "papier",
+        "plateau",
+        "mains"
+      ],
+      "current_label": "Des tickets retournés au comptoir",
+      "current_keywords": "tickets jaunes et roses papier plateau mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-82-des-feuilles-blanches-rendues-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1fd36d5da85ce6ff50dc4efb05d7f6db4b8034745882172b3ceed1ef395729f4",
+      "visual_label": "Des feuilles blanches rendues au comptoir",
+      "visual_keywords": [
+        "feuilles blanches",
+        "papier",
+        "caisse en bois",
+        "mains"
+      ],
+      "current_label": "Des feuilles blanches rendues au comptoir",
+      "current_keywords": "feuilles blanches papier caisse en bois mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-84-des-pions-de-jeu-rendus-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1b1ac336acef53ddf90125c55be7b1f0d8382de1a1530c29dc4151d2d436c433",
+      "visual_label": "Des pions de jeu rendus au vendeur",
+      "visual_keywords": [
+        "pions colorés",
+        "boîte transparente",
+        "mains"
+      ],
+      "current_label": "Des pions de jeu rendus au vendeur",
+      "current_keywords": "pions colorés boîte transparente mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-86-des-bouquets-rapportes-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "95cb276e01fb92ab5230348e8e312d11da2585dc6684376b2c9e9c594a4f9b65",
+      "visual_label": "Des bouquets rapportés au vendeur",
+      "visual_keywords": [
+        "bouquets",
+        "fleurs roses et jaunes",
+        "papier kraft",
+        "mains"
+      ],
+      "current_label": "Des bouquets rapportés au vendeur",
+      "current_keywords": "bouquets fleurs roses et jaunes papier kraft mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-88-des-boites-rendues-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "82b12f0f746f6b4281638a46b636fa692e8432e0ffe0c9890126ea55a5a56ffe",
+      "visual_label": "Des boîtes rendues au comptoir",
+      "visual_keywords": [
+        "boîtes à couvercle",
+        "carton coloré",
+        "mains"
+      ],
+      "current_label": "Des boîtes rendues au comptoir",
+      "current_keywords": "boîtes à couvercle carton coloré mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-90-des-regles-graduees-rendues-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "36ea806cf0adf620d5d9a641dc74897851f8eb2e2ce3e4960a642f48dd80b0a1",
+      "visual_label": "Des règles graduées rendues au vendeur",
+      "visual_keywords": [
+        "règles en bois",
+        "traits de graduation",
+        "mains"
+      ],
+      "current_label": "Des règles graduées rendues au vendeur",
+      "current_keywords": "règles en bois traits de graduation mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-retour-92-des-biscuits-rapportes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "647a57124fd3bc67bdb9060105c26960fbe39ca99d1d5841baf5d2a655c0ee5c",
+      "visual_label": "Des biscuits rapportés au comptoir",
+      "visual_keywords": [
+        "biscuits ronds",
+        "pépites de chocolat",
+        "boîte",
+        "mains"
+      ],
+      "current_label": "Des biscuits rapportés au comptoir",
+      "current_keywords": "biscuits ronds pépites de chocolat boîte mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-11-des-feuilles-de-couleur-preparees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dc9cb47552a89f57858572583127c27f07eccbee7000a7a46fd4e0bc90e02e95",
+      "visual_label": "Des feuilles de couleur préparées",
+      "visual_keywords": [
+        "papier coloré",
+        "feuilles empilées",
+        "minuteur"
+      ],
+      "current_label": "Des feuilles de couleur préparées",
+      "current_keywords": "papier coloré feuilles empilées minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-13-des-flechettes-preparees-une-a-une.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fb76f48a2b385b3ccc4b953967a61277a68e0ccb6fc13cdaf585c1a2e3b601c8",
+      "visual_label": "Des fléchettes préparées une à une",
+      "visual_keywords": [
+        "minuteur",
+        "fléchettes rouges",
+        "ailettes",
+        "tresses"
+      ],
+      "current_label": "Des fléchettes préparées une à une",
+      "current_keywords": "minuteur fléchettes rouges ailettes tresses"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-14-des-sandwichs-assembles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c7c07f6293c6561f6726c3683251cc5d7ac4aaa6cbcc0e1535a310478472aa9d",
+      "visual_label": "Des sandwichs assemblés",
+      "visual_keywords": [
+        "sandwichs",
+        "pain",
+        "salade",
+        "minuteur"
+      ],
+      "current_label": "Des sandwichs assemblés",
+      "current_keywords": "sandwichs pain salade minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-15-verification-dune-paire-de-jumelles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fe8062069faa85c5c93c90b3e1cf9a7fbbb037aa61154860b57337b8da019ee3",
+      "visual_label": "Vérification d’une paire de jumelles",
+      "visual_keywords": [
+        "minuteur",
+        "jumelles",
+        "chiffon blanc",
+        "lunettes"
+      ],
+      "current_label": "Vérification d’une paire de jumelles",
+      "current_keywords": "minuteur jumelles chiffon blanc lunettes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-17-des-petits-pains-ranges-dans-un-panier.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e5cb1f56ba96a95fbc448fbbad19aadabac6030d87662d19210934b5f0827c3d",
+      "visual_label": "Des petits pains rangés dans un panier",
+      "visual_keywords": [
+        "pains farinés",
+        "panier en osier",
+        "minuteur"
+      ],
+      "current_label": "Des petits pains rangés dans un panier",
+      "current_keywords": "pains farinés panier en osier minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-18-des-carreaux-de-mosaique-tries-par-couleur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6d01a933a81628d57df0ad74408550304f7bde704850a4c6527b2a5569793d5e",
+      "visual_label": "Des carreaux de mosaïque triés par couleur",
+      "visual_keywords": [
+        "carreaux rouges bleus jaunes",
+        "mosaïque",
+        "minuteur"
+      ],
+      "current_label": "Des carreaux de mosaïque triés par couleur",
+      "current_keywords": "carreaux rouges bleus jaunes mosaïque minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-19-des-enveloppes-preparees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3b9081ca6511637b53d4650cef6c7b5cafe02e9f29c43a7b31531a1e8556038a",
+      "visual_label": "Des enveloppes préparées",
+      "visual_keywords": [
+        "enveloppes blanches",
+        "piles",
+        "minuteur",
+        "foulard lilas"
+      ],
+      "current_label": "Des enveloppes préparées",
+      "current_keywords": "enveloppes blanches piles minuteur foulard lilas"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-20-des-muffins-prepares-sur-une-plaque.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "aee241762fe2e5aed42765e15b0dd5dad076094260dc68b72cedce0dd8aaf83f",
+      "visual_label": "Des muffins préparés sur une plaque",
+      "visual_keywords": [
+        "muffins",
+        "plaque de cuisson",
+        "tablier",
+        "minuteur"
+      ],
+      "current_label": "Des muffins préparés sur une plaque",
+      "current_keywords": "muffins plaque de cuisson tablier minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-21-des-nichoirs-en-bois-assembles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2fa45ab87dd1d38fd7df870e2ababeddc1b3493128327e9e779f4c446cfbb896",
+      "visual_label": "Des nichoirs en bois assemblés",
+      "visual_keywords": [
+        "nichoirs",
+        "cabanes à oiseaux",
+        "bois",
+        "minuteur"
+      ],
+      "current_label": "Des nichoirs en bois assemblés",
+      "current_keywords": "nichoirs cabanes à oiseaux bois minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-22-des-toupies-preparees-sur-une-table.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c1a9065227c9484aa01d29ec755a73c5dce9c8006c88c10d77edcb9106025347",
+      "visual_label": "Des toupies préparées sur une table",
+      "visual_keywords": [
+        "toupies de bois",
+        "jouets",
+        "minuteur"
+      ],
+      "current_label": "Des toupies préparées sur une table",
+      "current_keywords": "toupies de bois jouets minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-23-une-guirlande-de-fanions-preparee.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1183835ddd85c2dea3fb4dc5ce80312f3a496b90f77dc595e58e05002dccc703",
+      "visual_label": "Une guirlande de fanions préparée",
+      "visual_keywords": [
+        "fanions colorés",
+        "guirlande",
+        "cordon",
+        "minuteur"
+      ],
+      "current_label": "Une guirlande de fanions préparée",
+      "current_keywords": "fanions colorés guirlande cordon minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-24-des-gobelets-rassembles-en-piles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1476eb8e869da728ca05973a57b5779b02adbf0c9b21da5646a1972beeae8c7f",
+      "visual_label": "Des gobelets rassemblés en piles",
+      "visual_keywords": [
+        "gobelets",
+        "piles",
+        "minuteur"
+      ],
+      "current_label": "Des gobelets rassemblés en piles",
+      "current_keywords": "gobelets piles minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-25-des-carottes-lavees-dans-de-leau.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "55343585f7c27eb333d5847812ca511d5dc14012c12184af9d8f90e6e4303072",
+      "visual_label": "Des carottes lavées dans de l’eau",
+      "visual_keywords": [
+        "carottes",
+        "fanes",
+        "saladier",
+        "minuteur"
+      ],
+      "current_label": "Des carottes lavées dans de l’eau",
+      "current_keywords": "carottes fanes saladier minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-26-des-cahiers-prepares-en-pile.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3582fb166a6b960ac2dbe5c7b03d3eb31e784fafc7510d448afe0e0f56ddee3d",
+      "visual_label": "Des cahiers préparés en pile",
+      "visual_keywords": [
+        "cahiers à spirale",
+        "piles",
+        "minuteur"
+      ],
+      "current_label": "Des cahiers préparés en pile",
+      "current_keywords": "cahiers à spirale piles minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-27-des-bonnets-de-laine-ranges.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "aff8f357912f513a4a301e9f8b841e09a9ddf0216056ad85848845355576610f",
+      "visual_label": "Des bonnets de laine rangés",
+      "visual_keywords": [
+        "bonnets tricotés",
+        "laine",
+        "minuteur"
+      ],
+      "current_label": "Des bonnets de laine rangés",
+      "current_keywords": "bonnets tricotés laine minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-28-des-raquettes-rangees-dans-une-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "73242afc974f53710568662f79f37b1c5b64a6c945e6ba81e86bb2cfae588d62",
+      "visual_label": "Des raquettes rangées dans une caisse",
+      "visual_keywords": [
+        "raquettes de tennis",
+        "cagette en bois",
+        "minuteur"
+      ],
+      "current_label": "Des raquettes rangées dans une caisse",
+      "current_keywords": "raquettes de tennis cagette en bois minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-29-des-pommes-triees-dans-un-panier.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "25195259109f26dcc41c8df93cb677d4a4c2dda02ee8a8b3b83d862807d1e3dc",
+      "visual_label": "Des pommes triées dans un panier",
+      "visual_keywords": [
+        "pommes rouges",
+        "panier en osier",
+        "minuteur"
+      ],
+      "current_label": "Des pommes triées dans un panier",
+      "current_keywords": "pommes rouges panier en osier minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-30-des-batonnets-alignes-en-petits-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f51fd6e647da98e9ab62559dcb9a42e1333098ca018f04f85e5dc9549d6c94bb",
+      "visual_label": "Des bâtonnets alignés en petits lots",
+      "visual_keywords": [
+        "bâtonnets en bois",
+        "lots",
+        "minuteur"
+      ],
+      "current_label": "Des bâtonnets alignés en petits lots",
+      "current_keywords": "bâtonnets en bois lots minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-31-des-plaques-de-chocolat-emballees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e0f51261dea14021133ffc34af9e79bc7b618c5ac7e56c586298067fb7b2fe64",
+      "visual_label": "Des plaques de chocolat emballées",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "papier aluminium",
+        "minuteur"
+      ],
+      "current_label": "Des plaques de chocolat emballées",
+      "current_keywords": "tablettes de chocolat papier aluminium minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-32-des-cartes-a-jouer-preparees-en-paquets.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dd7cd4bc7e521f53a9e8cb913265aec85e05bdc96ba68918330c4ad116740a57",
+      "visual_label": "Des cartes à jouer préparées en paquets",
+      "visual_keywords": [
+        "cartes à jouer",
+        "paquets bleus",
+        "minuteur"
+      ],
+      "current_label": "Des cartes à jouer préparées en paquets",
+      "current_keywords": "cartes à jouer paquets bleus minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-33-des-timbres-classes-dans-un-album.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "483c7556d3f85941f923606d52615a1641bce9666a11e2d780c3cbe3192b013d",
+      "visual_label": "Des timbres classés dans un album",
+      "visual_keywords": [
+        "timbres",
+        "album",
+        "pinces",
+        "minuteur"
+      ],
+      "current_label": "Des timbres classés dans un album",
+      "current_keywords": "timbres album pinces minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-34-des-bouteilles-remplies-deau.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5273dd94e1018c3ed04d4773f2b38d2bc672ed960fdde0da5c504b2a68d7df4c",
+      "visual_label": "Des bouteilles remplies d’eau",
+      "visual_keywords": [
+        "bouteilles d’eau",
+        "carafe",
+        "minuteur"
+      ],
+      "current_label": "Des bouteilles remplies d’eau",
+      "current_keywords": "bouteilles d’eau carafe minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-35-des-autocollants-tries-par-motif.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "08cf6a3811cea500e01ba4b8636a762d18483087471f42ccc2c7fa5c4807f996",
+      "visual_label": "Des autocollants triés par motif",
+      "visual_keywords": [
+        "autocollants",
+        "planches",
+        "formes géométriques",
+        "minuteur"
+      ],
+      "current_label": "Des autocollants triés par motif",
+      "current_keywords": "autocollants planches formes géométriques minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-36-des-bandes-dessinees-rangees-dans-une-boite.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "aea15a76ac12183f53c899ca1f801e84e01e6240d9ec2498a8d6a6aaa04666c3",
+      "visual_label": "Des bandes dessinées rangées dans une boîte",
+      "visual_keywords": [
+        "bandes dessinées",
+        "couvertures colorées",
+        "caisse",
+        "minuteur"
+      ],
+      "current_label": "Des bandes dessinées rangées dans une boîte",
+      "current_keywords": "bandes dessinées couvertures colorées caisse minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-38-des-planches-mesurees-avec-un-metre-ruban.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3522be0c296fcaa38fb35d81a6562d4aa192891f2874f85872368a57a8958636",
+      "visual_label": "Des planches mesurées avec un mètre ruban",
+      "visual_keywords": [
+        "planches de bois",
+        "mètre ruban",
+        "minuteur"
+      ],
+      "current_label": "Des planches mesurées avec un mètre ruban",
+      "current_keywords": "planches de bois mètre ruban minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-39-des-paires-de-gants-triees-par-couleur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "51feb27a8196cc7c635337fdd6115d70b1b78ba3611f92afbb2512c6dd9bf384",
+      "visual_label": "Des paires de gants triées par couleur",
+      "visual_keywords": [
+        "minuteur",
+        "gants jaunes et gris",
+        "tri"
+      ],
+      "current_label": "Des paires de gants triées par couleur",
+      "current_keywords": "minuteur gants jaunes et gris tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-40-des-medailles-preparees-pour-la-remise.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b635020ede83b175012ff11678f9f05c1dab072e7b6f7344a0f4a04f5ab587ec",
+      "visual_label": "Des médailles préparées pour la remise",
+      "visual_keywords": [
+        "médailles",
+        "rubans tricolores",
+        "minuteur"
+      ],
+      "current_label": "Des médailles préparées pour la remise",
+      "current_keywords": "médailles rubans tricolores minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-41-un-homme-lave-des-verres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f491da5a27ea690f387ce3f64a4913dac066af22e605ac240580109c9bfdf7b9",
+      "visual_label": "Un homme lave des verres",
+      "visual_keywords": [
+        "minuteur",
+        "verres",
+        "éponge",
+        "saladier",
+        "mousse"
+      ],
+      "current_label": "Un homme lave des verres",
+      "current_keywords": "minuteur verres éponge saladier mousse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-42-des-quilles-de-bowling-mises-en-place.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "681a779fe85db78b4292f30296c2bc48cdc714725f57cbd6e11adf3e55d01c36",
+      "visual_label": "Des quilles de bowling mises en place",
+      "visual_keywords": [
+        "quilles blanches",
+        "bandes rouges",
+        "minuteur"
+      ],
+      "current_label": "Des quilles de bowling mises en place",
+      "current_keywords": "quilles blanches bandes rouges minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-44-des-boites-rangees-avec-leur-couvercle.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2501105d005c7e06fc37b753df6dfef7bf7d8f14605d837985ef1cd6d39e32f7",
+      "visual_label": "Des boîtes rangées avec leur couvercle",
+      "visual_keywords": [
+        "minuteur",
+        "boîtes en carton",
+        "couvercles",
+        "rangement"
+      ],
+      "current_label": "Des boîtes rangées avec leur couvercle",
+      "current_keywords": "minuteur boîtes en carton couvercles rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-45-des-bonbons-repartis-dans-des-bols.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5ff53b254f3fe423a4021b816be10f89ba84de36e140f3d42e329780191e6394",
+      "visual_label": "Des bonbons répartis dans des bols",
+      "visual_keywords": [
+        "minuteur",
+        "bonbons colorés",
+        "bols en verre",
+        "tri"
+      ],
+      "current_label": "Des bonbons répartis dans des bols",
+      "current_keywords": "minuteur bonbons colorés bols en verre tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-47-verification-dune-ampoule-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d424dfd10af4c1ddb9ee4311eacd833389e84b274cf7a2b180887c1aaf723d9a",
+      "visual_label": "Vérification d’une ampoule au comptoir",
+      "visual_keywords": [
+        "minuteur",
+        "ampoules blanches",
+        "carton",
+        "homme en pull rouge"
+      ],
+      "current_label": "Vérification d’une ampoule au comptoir",
+      "current_keywords": "minuteur ampoules blanches carton homme en pull rouge"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-5-une-poire-pesee-sur-une-balance.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e5d96e375943f8206a82cb0d5e053daff9ba5ef3e16e2f4c35edb13f94224d2a",
+      "visual_label": "Une poire pesée sur une balance",
+      "visual_keywords": [
+        "poires vertes",
+        "balance de cuisine",
+        "minuteur"
+      ],
+      "current_label": "Une poire pesée sur une balance",
+      "current_keywords": "poires vertes balance de cuisine minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-50-des-cones-empiles-un-par-un.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "129d34e3e0919c1537dd9e98595462c27b4765f5222249771ddc4f11530bdc79",
+      "visual_label": "Des cônes empilés un par un",
+      "visual_keywords": [
+        "minuteur",
+        "cônes orange",
+        "matériel de sport",
+        "rangement"
+      ],
+      "current_label": "Des cônes empilés un par un",
+      "current_keywords": "minuteur cônes orange matériel de sport rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-51-des-graines-versees-dans-des-bocaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "597131d113441665046b1014532b3cdeb2ab84ddbf6050f0b903951ac6c1e4fd",
+      "visual_label": "Des graines versées dans des bocaux",
+      "visual_keywords": [
+        "minuteur",
+        "bocaux en verre",
+        "graines",
+        "cuillère",
+        "fauteuil roulant"
+      ],
+      "current_label": "Des graines versées dans des bocaux",
+      "current_keywords": "minuteur bocaux en verre graines cuillère fauteuil roulant"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-52-des-carnets-disposes-en-piles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "38e391f46e974dd691665a623897b3c4c79f2e03a395aa078bd27d6c75d05af1",
+      "visual_label": "Des carnets disposés en piles",
+      "visual_keywords": [
+        "minuteur",
+        "carnets",
+        "reliures",
+        "piles"
+      ],
+      "current_label": "Des carnets disposés en piles",
+      "current_keywords": "minuteur carnets reliures piles"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-54-reglage-dune-genouillere-noire.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "40627864247bdedade9f1cef3b285cdf9e7797ad66830ebc1afbf8312a7faae4",
+      "visual_label": "Réglage d’une genouillère noire",
+      "visual_keywords": [
+        "minuteur",
+        "genouillères",
+        "sangles",
+        "équipement de sport"
+      ],
+      "current_label": "Réglage d’une genouillère noire",
+      "current_keywords": "minuteur genouillères sangles équipement de sport"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-55-un-homme-peint-le-bord-dun-pot.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a9f813c6531d4f6b740501b5c7a4c37c7b1f12e30284938267fe671cbbd87fdd",
+      "visual_label": "Un homme peint le bord d’un pot",
+      "visual_keywords": [
+        "minuteur",
+        "peinture bleue",
+        "pinceau",
+        "pots en terre"
+      ],
+      "current_label": "Un homme peint le bord d’un pot",
+      "current_keywords": "minuteur peinture bleue pinceau pots en terre"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-57-des-oranges-triees-dans-une-cagette.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "60c398db1a140a470d1672862f9210bd282eb9eab14700886fd2f35e2244711f",
+      "visual_label": "Des oranges triées dans une cagette",
+      "visual_keywords": [
+        "minuteur",
+        "oranges",
+        "cagette en bois",
+        "panier"
+      ],
+      "current_label": "Des oranges triées dans une cagette",
+      "current_keywords": "minuteur oranges cagette en bois panier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-58-des-peluches-preparees-pour-etre-presentees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4d4e4142c9d57cf962ebf279d21bdb435b3b081d3e35e47dca7865f8072e696c",
+      "visual_label": "Des peluches préparées pour être présentées",
+      "visual_keywords": [
+        "minuteur",
+        "ours en peluche",
+        "lapin",
+        "panda",
+        "homme aux cheveux roux"
+      ],
+      "current_label": "Des peluches préparées pour être présentées",
+      "current_keywords": "minuteur ours en peluche lapin panda homme aux cheveux roux"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-59-des-cubes-de-couleur-ranges-en-piles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d4cf6638b52c21d8a5d8343f41ce79c26c6ddfa832efff47e8b553dd25311159",
+      "visual_label": "Des cubes de couleur rangés en piles",
+      "visual_keywords": [
+        "minuteur",
+        "cubes colorés",
+        "cubes de jeu",
+        "tresses"
+      ],
+      "current_label": "Des cubes de couleur rangés en piles",
+      "current_keywords": "minuteur cubes colorés cubes de jeu tresses"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-61-des-perles-triees-par-couleur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3cf22dbe71ae64c6da47b7c480f31f03f0d2f6d0a79abb90791d7b6d16c4d90b",
+      "visual_label": "Des perles triées par couleur",
+      "visual_keywords": [
+        "minuteur",
+        "perles colorées",
+        "boîte à compartiments",
+        "bol"
+      ],
+      "current_label": "Des perles triées par couleur",
+      "current_keywords": "minuteur perles colorées boîte à compartiments bol"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-66-des-paquets-en-carton-ficeles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "19cf1b9d6f914d33e1db3d1102ae59b23f387a6332900debe4760bc0aa08844c",
+      "visual_label": "Des paquets en carton ficelés",
+      "visual_keywords": [
+        "minuteur",
+        "paquets",
+        "papier kraft",
+        "ficelle"
+      ],
+      "current_label": "Des paquets en carton ficelés",
+      "current_keywords": "minuteur paquets papier kraft ficelle"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-67-un-homme-verifie-un-boulon.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c966379dfe95666da3dcadda0ba91fd9caf8447e93844e8818dac2776186f4cd",
+      "visual_label": "Un homme vérifie un boulon",
+      "visual_keywords": [
+        "minuteur",
+        "boulons métalliques",
+        "boîte compartimentée"
+      ],
+      "current_label": "Un homme vérifie un boulon",
+      "current_keywords": "minuteur boulons métalliques boîte compartimentée"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-68-des-briques-rouges-superposees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0cf3d970269ddea498e75007e956b1f4dade5ea3645340c27f50deff7467f029",
+      "visual_label": "Des briques rouges superposées",
+      "visual_keywords": [
+        "minuteur",
+        "briques rouges",
+        "empilage"
+      ],
+      "current_label": "Des briques rouges superposées",
+      "current_keywords": "minuteur briques rouges empilage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-69-des-maillots-bleus-prepares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3272b97cd106afd1a7bcd6a7beed8512aa94e0689da0f5336208f29bd22519c1",
+      "visual_label": "Des maillots bleus préparés",
+      "visual_keywords": [
+        "minuteur",
+        "maillots bleus",
+        "vêtements pliés",
+        "foulard lilas"
+      ],
+      "current_label": "Des maillots bleus préparés",
+      "current_keywords": "minuteur maillots bleus vêtements pliés foulard lilas"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-70-des-fleurs-arrangees-dans-un-vase.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4ce13b7c782ea81223d5a3f51b7a2b831851fce025688c9ad5d23d545680e535",
+      "visual_label": "Des fleurs arrangées dans un vase",
+      "visual_keywords": [
+        "minuteur",
+        "fleurs roses",
+        "vase en verre",
+        "bouquet"
+      ],
+      "current_label": "Des fleurs arrangées dans un vase",
+      "current_keywords": "minuteur fleurs roses vase en verre bouquet"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-71-des-pailles-reparties-dans-des-verres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1f3611194dd4cc9f4ebe6d0fa9132ea132f68d56d29079cc14a2a57c7ede28f6",
+      "visual_label": "Des pailles réparties dans des verres",
+      "visual_keywords": [
+        "minuteur",
+        "pailles rayées",
+        "verres",
+        "fauteuil roulant"
+      ],
+      "current_label": "Des pailles réparties dans des verres",
+      "current_keywords": "minuteur pailles rayées verres fauteuil roulant"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-72-une-carte-de-ville-pliee-a-la-main.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2245bf67837f42c988717f48f54d7f4fd3fdc1aa736173f0987b17034c41ccb7",
+      "visual_label": "Une carte de ville pliée à la main",
+      "visual_keywords": [
+        "minuteur",
+        "plan de ville",
+        "cartes en papier",
+        "pliage"
+      ],
+      "current_label": "Une carte de ville pliée à la main",
+      "current_keywords": "minuteur plan de ville cartes en papier pliage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-73-des-craies-reparties-dans-des-gobelets.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5b7d62ecb7a9e1736e6e016724fec929c54f47636ac0e7309a8d2cb8c1748ded",
+      "visual_label": "Des craies réparties dans des gobelets",
+      "visual_keywords": [
+        "minuteur",
+        "craies colorées",
+        "gobelets",
+        "boîte"
+      ],
+      "current_label": "Des craies réparties dans des gobelets",
+      "current_keywords": "minuteur craies colorées gobelets boîte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-74-des-livres-ranges-sur-une-etagere.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "71c61e07183c639059b47fbdda3944b28391199cc5a61b5e0d0988fa0a82e85c",
+      "visual_label": "Des livres rangés sur une étagère",
+      "visual_keywords": [
+        "minuteur",
+        "livres",
+        "étagère en bois",
+        "bibliothèque"
+      ],
+      "current_label": "Des livres rangés sur une étagère",
+      "current_keywords": "minuteur livres étagère en bois bibliothèque"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-75-un-homme-prepare-des-bananes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "eb0093da6a21421ee90b5bca3f21b61b370727ab5390707f452b15ff272d6c97",
+      "visual_label": "Un homme prépare des bananes",
+      "visual_keywords": [
+        "minuteur",
+        "bananes",
+        "rondelles",
+        "saladier en verre"
+      ],
+      "current_label": "Un homme prépare des bananes",
+      "current_keywords": "minuteur bananes rondelles saladier en verre"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-76-des-pieces-de-puzzle-mises-en-sachet.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1b3c34dc8616a94667f7e251133c79e2900d8d3c95fc8738b50ce7a379776a00",
+      "visual_label": "Des pièces de puzzle mises en sachet",
+      "visual_keywords": [
+        "minuteur",
+        "pièces de puzzle",
+        "sachet transparent",
+        "boîtes"
+      ],
+      "current_label": "Des pièces de puzzle mises en sachet",
+      "current_keywords": "minuteur pièces de puzzle sachet transparent boîtes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-77-des-tomates-pesees-sur-une-balance.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "30c74210accb53a2279714efc96b1ad8eee372b72515cdd7c586322556efc633",
+      "visual_label": "Des tomates pesées sur une balance",
+      "visual_keywords": [
+        "minuteur",
+        "tomates",
+        "balance de cuisine",
+        "panier en osier"
+      ],
+      "current_label": "Des tomates pesées sur une balance",
+      "current_keywords": "minuteur tomates balance de cuisine panier en osier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-78-des-paniers-en-osier-prepares.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "57b516a23164e5559d20a805f97b64c717d936722454bbf88392997fef7c29a2",
+      "visual_label": "Des paniers en osier préparés",
+      "visual_keywords": [
+        "minuteur",
+        "paniers en osier",
+        "tissu à carreaux",
+        "homme roux"
+      ],
+      "current_label": "Des paniers en osier préparés",
+      "current_keywords": "minuteur paniers en osier tissu à carreaux homme roux"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-80-des-tickets-detaches-dun-rouleau.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3e22bfea7593b56e5708350435056da0f654db55a0279a7b052cb3e51fd00b1b",
+      "visual_label": "Des tickets détachés d’un rouleau",
+      "visual_keywords": [
+        "minuteur",
+        "billets roses",
+        "rouleau de tickets",
+        "liasses"
+      ],
+      "current_label": "Des tickets détachés d’un rouleau",
+      "current_keywords": "minuteur billets roses rouleau de tickets liasses"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-81-des-broches-disposees-dans-un-presentoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ddd49ea860f34ec945e2d7c77874fc108a3f8b498ae41640bdb4f50bc3ee744a",
+      "visual_label": "Des broches disposées dans un présentoir",
+      "visual_keywords": [
+        "minuteur",
+        "broches dorées",
+        "cadre en bois",
+        "bijoux"
+      ],
+      "current_label": "Des broches disposées dans un présentoir",
+      "current_keywords": "minuteur broches dorées cadre en bois bijoux"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-82-des-feuilles-vertes-decoupees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "658ef1a91d6b49ab7ce6c2d70fa72c07aa81f5915c1fded4d9a48fb254ca9c07",
+      "visual_label": "Des feuilles vertes découpées",
+      "visual_keywords": [
+        "minuteur",
+        "feuilles vertes",
+        "ciseaux",
+        "découpage"
+      ],
+      "current_label": "Des feuilles vertes découpées",
+      "current_keywords": "minuteur feuilles vertes ciseaux découpage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-83-un-homme-deplie-une-nappe-sur-une-table.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0a4d831dcaca398f9d0837734c920c6ac5f43c637cc50cf150c91f9aa9dc9a64",
+      "visual_label": "Un homme déplie une nappe sur une table",
+      "visual_keywords": [
+        "minuteur",
+        "nappe blanche",
+        "table",
+        "homme aux cheveux roux"
+      ],
+      "current_label": "Un homme déplie une nappe sur une table",
+      "current_keywords": "minuteur nappe blanche table homme aux cheveux roux"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-84-des-pions-tries-par-couleur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "374a69e5a03e4dc3ad10ba16a7db18610f527632f31fe508a2f9bf346001acdd",
+      "visual_label": "Des pions triés par couleur",
+      "visual_keywords": [
+        "minuteur",
+        "pions rouges bleus jaunes",
+        "bols en verre",
+        "jeu"
+      ],
+      "current_label": "Des pions triés par couleur",
+      "current_keywords": "minuteur pions rouges bleus jaunes bols en verre jeu"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-85-des-choux-verts-laves-a-leau.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "17a163194bf6d843f5bfada9369bca96064fc178c007f3394e4338405dbaf3aa",
+      "visual_label": "Des choux verts lavés à l’eau",
+      "visual_keywords": [
+        "minuteur",
+        "choux verts",
+        "eau",
+        "saladier en verre"
+      ],
+      "current_label": "Des choux verts lavés à l’eau",
+      "current_keywords": "minuteur choux verts eau saladier en verre"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-86-une-fleuriste-dispose-des-bouquets.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "890b6de6b5c280556f5f1d9f6a9c8ee33ba7909a6f05fcb16bd00bdf58985d7b",
+      "visual_label": "Une fleuriste dispose des bouquets",
+      "visual_keywords": [
+        "fleurs roses",
+        "bouquet",
+        "vase en verre",
+        "sécateur",
+        "minuteur"
+      ],
+      "current_label": "Une fleuriste dispose des bouquets",
+      "current_keywords": "fleurs roses bouquet vase en verre sécateur minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-87-verification-de-ballons-gonflables.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a964032b6beaa6442118dc323045bc108d46ae03aca777ce9c5a62ae6e5edd49",
+      "visual_label": "Vérification de ballons gonflables",
+      "visual_keywords": [
+        "ballons colorés",
+        "ballon jaune",
+        "minuteur",
+        "homme en pull rouge"
+      ],
+      "current_label": "Vérification de ballons gonflables",
+      "current_keywords": "ballons colorés ballon jaune minuteur homme en pull rouge"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-88-decoration-de-boites-cadeaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "45ef02bcbebeaa3f25ed6cc09c25b8873dffde84b92e575abd38ce76e8372af4",
+      "visual_label": "Décoration de boîtes cadeaux",
+      "visual_keywords": [
+        "boîtes en carton",
+        "rubans",
+        "minuteur",
+        "emballage cadeau"
+      ],
+      "current_label": "Décoration de boîtes cadeaux",
+      "current_keywords": "boîtes en carton rubans minuteur emballage cadeau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-89-des-gommes-reparties-dans-des-boites.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a88776d99ed263e931fccfd071b2c38761101aa312aa6c06bd3bee40777fe009",
+      "visual_label": "Des gommes réparties dans des boîtes",
+      "visual_keywords": [
+        "gommes roses et bleues",
+        "boîtes compartimentées",
+        "minuteur"
+      ],
+      "current_label": "Des gommes réparties dans des boîtes",
+      "current_keywords": "gommes roses et bleues boîtes compartimentées minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-9-une-femme-taille-des-crayons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1712b1141904c92c258796e477359cda249212948099511bf08ace0f70242eab",
+      "visual_label": "Une femme taille des crayons",
+      "visual_keywords": [
+        "minuteur",
+        "crayons jaunes",
+        "taille-crayon",
+        "copeaux",
+        "foulard"
+      ],
+      "current_label": "Une femme taille des crayons",
+      "current_keywords": "minuteur crayons jaunes taille-crayon copeaux foulard"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-90-un-homme-verifie-des-regles-graduees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "72dc375eff6fd7b19401ecb00344e64abddc7409f5add2826ded0ac974170b12",
+      "visual_label": "Un homme vérifie des règles graduées",
+      "visual_keywords": [
+        "règles transparentes",
+        "minuteur",
+        "lunettes",
+        "cheveux blancs"
+      ],
+      "current_label": "Un homme vérifie des règles graduées",
+      "current_keywords": "règles transparentes minuteur lunettes cheveux blancs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-91-tri-des-citrons-dans-des-saladiers.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "34de43bd37b10d1e9603ec361f7086ede0c3bf9247ea39988005b88425c91ffd",
+      "visual_label": "Tri des citrons dans des saladiers",
+      "visual_keywords": [
+        "citrons",
+        "saladiers en verre",
+        "fauteuil roulant",
+        "minuteur"
+      ],
+      "current_label": "Tri des citrons dans des saladiers",
+      "current_keywords": "citrons saladiers en verre fauteuil roulant minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-92-des-biscuits-disposes-sur-une-plaque.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d16a0cbb0c0c9bae7af1787ba8cc3515f9b63f9c769a735c9a24c135e1c868dc",
+      "visual_label": "Des biscuits disposés sur une plaque",
+      "visual_keywords": [
+        "biscuits ronds",
+        "plaque",
+        "grille",
+        "pâte",
+        "minuteur"
+      ],
+      "current_label": "Des biscuits disposés sur une plaque",
+      "current_keywords": "biscuits ronds plaque grille pâte minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-96-des-ciseaux-ranges-dans-une-boite-en-bois.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6f647d8a4dc8b4c5334c35319f54021495f3ff809fc881e4a551cdf6429b6a3f",
+      "visual_label": "Des ciseaux rangés dans une boîte en bois",
+      "visual_keywords": [
+        "ciseaux",
+        "boîte à compartiments",
+        "minuteur",
+        "rangement"
+      ],
+      "current_label": "Des ciseaux rangés dans une boîte en bois",
+      "current_keywords": "ciseaux boîte à compartiments minuteur rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-97-une-valise-remplie-de-vetements.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b09de7772b583d56ff155ed32ddb3e7143962be925d2d4a6fbe0caba53b78bf0",
+      "visual_label": "Une valise remplie de vêtements",
+      "visual_keywords": [
+        "valises",
+        "vêtements pliés",
+        "minuteur",
+        "tablier rouge"
+      ],
+      "current_label": "Une valise remplie de vêtements",
+      "current_keywords": "valises vêtements pliés minuteur tablier rouge"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/subcomb-temps-98-des-pierres-triees-dans-des-bols.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7cb0ef3103994592c1de96d28edf1c927928a7b96f01b288bf70f60df53cd483",
+      "visual_label": "Des pierres triées dans des bols",
+      "visual_keywords": [
+        "pierres",
+        "bols en verre",
+        "lunettes",
+        "minuteur"
+      ],
+      "current_label": "Des pierres triées dans des bols",
+      "current_keywords": "pierres bols en verre lunettes minuteur"
     }
   ]
 }
