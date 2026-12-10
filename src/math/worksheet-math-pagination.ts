@@ -2,6 +2,7 @@ import { CHOCOLATE_BAR_MIN_SIDE, dessertTrayLayout, isPicturePyramid } from './a
 import { headingForSlice } from './page-break-heading'
 import { worksheetBlockColumns } from './worksheet-columns'
 import { problemIllustrations, problemNetDimensions } from './problem-illustrations'
+import { problemActionSequence } from './problem-action-sequences'
 import { isWrittenProblem } from './problem-help'
 import { isGroupedProblem } from './grouped-problems'
 import { calculationChainColumns } from './illustrated-arithmetic'
@@ -69,6 +70,13 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.pictureMath || item.countingCase || item.mentalPractice) return a5 ? 205 : 265
   if (item.baseTen) return 220
   if (isGroupedProblem(block.exerciseType)) {
+    const sequence = block.problemHelp && problemActionSequence(item)
+    if (sequence) {
+      const captionWidth = Math.floor((a5 ? 54 : 81) / sequence.scenes.length)
+      const captionLines = Math.max(...sequence.scenes.map(({ label }) => Math.ceil(label.length / captionWidth)))
+      const questionLines = Math.ceil(sequence.question.length / (a5 ? 56 : 82))
+      return 127 + (a5 ? 99 : 141) + captionLines * 19 + questionLines * 22
+    }
     const prompts = (item.prompt ?? '').split('\n').reduce((lines, paragraph) => lines + Math.max(1, Math.ceil(paragraph.length / (a5 ? 56 : 82))), 0)
     const pictureHeight = !block.problemHelp ? 0 : problemNetDimensions(item.prompt) ? 118
       : problemIllustrations(item).some(cue => cue.scene) ? (a5 ? 100 : 128) : 84

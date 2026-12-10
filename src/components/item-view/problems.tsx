@@ -24,7 +24,8 @@ import {
 import { problemAid } from '@/math/problem-help'
 import { withoutWrittenProblemTitle } from '@/math/falc-problems'
 import { ShortProblemDiagram } from './short-problems'
-import { GroupedProblemIllustrations, GroupedProblemPrompt } from './grouped-problem-illustrations'
+import { GroupedProblemActionSequence, GroupedProblemIllustrations, GroupedProblemPrompt } from './grouped-problem-illustrations'
+import { problemActionSequence } from '@/math/problem-action-sequences'
 import { MoneyChangeBoard } from './money-change'
 import { LogistiqueTableView } from './logistique-table'
 import { LogistiqueVisualExerciseView } from './logistique-visual'
@@ -1175,18 +1176,19 @@ export function ProblemBlock({
     : prompt !== originalPrompt.trim() ? prompt.lastIndexOf('\n') + 1 : prompt.length
   const statement = prompt.slice(0, questionOffset).trimEnd()
   const question = prompt.slice(questionOffset)
+  const sequence = grouped && showHelp ? problemActionSequence(item) : undefined
   return (
     <div className={`problem-block${item.logistiqueTable ? ' has-logistique-table' : ''}${item.shortProblem ? ' short-problem' : ''}`}
       data-math-problem={mathInstructions || undefined}>
       <LogistiqueIllustratedPrompt item={item} mode={mode}>
-        <p className="problem-prompt">
+        {sequence ? <GroupedProblemActionSequence sequence={sequence} /> : <p className="problem-prompt">
           {grouped && showHelp ? <GroupedProblemPrompt text={statement} question={question} />
             : mathInstructions ? <>
               {statement && renderMathInstruction(statement)}
               {statement && question && <br />}
               {question && <strong className="problem-question">{renderMathInstruction(question)}</strong>}
             </> : parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
-        </p>
+        </p>}
       </LogistiqueIllustratedPrompt>
       {item.logistiqueTable ? <LogistiqueTableView table={item.logistiqueTable} mode={mode} /> : null}
       {!grouped && item.shortProblem?.guided && (
@@ -1194,7 +1196,7 @@ export function ProblemBlock({
           <ShortProblemDiagram diagram={item.shortProblem.diagram} />
         </aside>
       )}
-      {showHelp && (grouped ? <GroupedProblemIllustrations item={item} /> : <ProblemHelp item={item} />)}
+      {showHelp && !sequence && (grouped ? <GroupedProblemIllustrations item={item} /> : <ProblemHelp item={item} />)}
       {!grouped && showHelp && item.labels?.includes('sketch-change') ? (
         <MoneyChangeBoard parts={item.changeParts ?? []} mode={mode} />
       ) : null}

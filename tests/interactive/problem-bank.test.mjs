@@ -12,6 +12,7 @@ const {
 const { withoutWrittenProblemTitle } = load(root + '/src/math/falc-problems.ts')
 const { illustratedProblemBank } = load(root + '/src/math/illustrated-problems/index.ts')
 const { problemIllustrations, problemNetDimensions } = load(root + '/src/math/problem-illustrations.ts')
+const { problemActionSequence } = load(root + '/src/math/problem-action-sequences.ts')
 const { changeProblemNumber, problemNumberSource } = load(root + '/src/math/problem-number-source.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { fmt } = load(root + '/src/math/column-arith.ts')
@@ -106,19 +107,28 @@ test('les nouveaux problèmes recalculent leur réponse et leurs illustrations a
       const source = problemNumberSource(item)
       assert(source, id)
       checkCorrection(item)
+      const sequence = problemActionSequence(item)
       const figures = problemIllustrations(item).filter(figure => !figure.scene)
-      assert.equal(figures.length, source.controls.length, id)
+      if (!sequence) assert.equal(figures.length, source.controls.length, id)
       source.controls.forEach(({ key, label }, index) => {
         const value = source.values[key]
-        assert(figures[index].label.startsWith(`${label} · ${fmt(value)}`), id)
+        if (!sequence) assert(figures[index].label.startsWith(`${label} · ${fmt(value)}`), id)
         if (changed) return
         for (const offset of [1, 2, 3, 4, 5, 6, 12, 24, 36]) {
           const edited = changeProblemNumber(item, source, key, value + offset)
           if (!edited || edited.responseAnswer === item.responseAnswer) continue
           assert.notEqual(edited.prompt, item.prompt, id)
           checkCorrection(edited)
-          const editedFigures = problemIllustrations(edited).filter(figure => !figure.scene)
-          assert(editedFigures[index].label.startsWith(`${label} · ${fmt(value + offset)}`), id)
+          if (sequence) {
+            const editedSequence = problemActionSequence(edited)
+            assert(editedSequence, id)
+            assert.deepEqual(editedSequence.scenes.map(scene => scene.image), sequence.scenes.map(scene => scene.image), id)
+            const illustratedPrompt = [...editedSequence.scenes.map(scene => scene.label), editedSequence.question].join(' ')
+            assert.equal(illustratedPrompt, withoutWrittenProblemTitle(edited.prompt).replaceAll(/\s+/gu, ' ').trim(), id)
+          } else {
+            const editedFigures = problemIllustrations(edited).filter(figure => !figure.scene)
+            assert(editedFigures[index].label.startsWith(`${label} · ${fmt(value + offset)}`), id)
+          }
           changed = true
           break
         }

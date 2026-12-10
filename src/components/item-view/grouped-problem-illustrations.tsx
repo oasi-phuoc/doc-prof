@@ -2,6 +2,7 @@ import { Fragment, useId, type CSSProperties } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
 import { animalLegPicture, problemIllustrations, problemNetDimensions } from '@/math/problem-illustrations'
 import { fmt } from '@/math/column-arith'
+import type { problemActionSequence } from '@/math/problem-action-sequences'
 import type { MathItem } from '@/math/types'
 import { renderMathInstructionWords } from '@/components/sheet-copy'
 import './grouped-problem-illustrations.css'
@@ -26,6 +27,22 @@ export function GroupedProblemPrompt({ text, question }: { text: string; questio
 }
 
 const repeatLimit = 6
+
+export function GroupedProblemActionSequence({ sequence }: {
+  sequence: NonNullable<ReturnType<typeof problemActionSequence>>
+}) {
+  const { scenes, question } = sequence
+  return <>
+    <div className="problem-action-sequence" role="group" aria-label="Étapes du problème"
+      style={{ '--problem-action-columns': scenes.length } as CSSProperties}>
+      {scenes.map(({ image, label }) => <figure key={image}>
+        <img src={image} alt="" width={480} height={360} />
+        <figcaption>{renderMathInstructionWords(label)}</figcaption>
+      </figure>)}
+    </div>
+    <p className="problem-prompt"><strong className="problem-question">{renderMathInstructionWords(question)}</strong></p>
+  </>
+}
 
 function NetDiagram({ rows, columns }: { rows: number; columns: number }) {
   const pattern = useId()

@@ -1,6 +1,7 @@
 import { authoredProblemIllustrations } from './illustrated-problems'
 import { fmt } from './column-arith'
 import { listFalcProblems, withoutWrittenProblemTitle } from './falc-problems'
+import { problemActionSequence } from './problem-action-sequences'
 import type { MathItem } from './types'
 
 const collection = '/lib/images/maths/collections/'
@@ -144,6 +145,8 @@ function lastMention(text: string) {
 }
 
 export function problemIllustrations(item: MathItem): PictureCue[] {
+  const sequence = problemActionSequence(item)
+  if (sequence) return sequence.scenes
   const authored = authoredProblemIllustrations(item)
   if (authored) return authored
   const prompt = item.prompt ?? ''
