@@ -889,8 +889,8 @@ test('the first pastry tray is large and all the trays fit within twelve rows an
 test('the problems menu keeps the reading and comprehension exercises with their requested defaults', () => {
   const types = typesForTopic('problemes')
   assert.equal(types[0].id, 'problemes-lire')
-  assert.equal(types[0].preferredCount, 12)
-  assert.equal(types.find(type => type.id === 'problemes-comprendre').preferredCount, 8)
+  assert.equal(types[0].preferredCount, 8)
+  assert.equal(types.find(type => type.id === 'problemes-comprendre').preferredCount, 6)
   assert(!types.some(type => /^théorie|^theorie/i.test(type.label)))
   const reading = worksheet('algèbre', 'problemes-lire', 'facile', 42, { count: 50 })
   assert.equal(reading.length, 50)

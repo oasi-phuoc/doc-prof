@@ -36,6 +36,7 @@ import { randomSeed } from '@/math/rng'
 import { worksheetOperandOperation, worksheetValueError, worksheetValueKind } from '@/math/worksheet-values'
 import { isColumnMultiplication } from '@/math/column-arith'
 import { CROSSED_NUMBERS } from '@/math/worksheet-practice'
+import { isProblemStudyType } from '@/math/problem-study'
 import { isPicturePyramid } from '@/math/arithmetic-pictures'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import {
@@ -283,7 +284,7 @@ export function usePageNavigation({
     const enteringIllustratedDivision = nextType.id === ILLUSTRATED_DIVISION && activeBlock.exerciseType !== nextType.id
     const isSoutienNext = nextType.topic.startsWith('soutien-')
     const count = isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || ['nombres-pair', 'nombres-comparer', CROSSED_NUMBERS].includes(nextType.id) ||
-      isPicturePyramid(nextType.id) || isColumnMultiplication(nextType.id)
+      isPicturePyramid(nextType.id) || isColumnMultiplication(nextType.id) || isProblemStudyType(nextType.id)
       ? (fields.count ?? nextType.preferredCount ?? 6)
       : Math.min(fields.count ?? 4, 4)
     return {
