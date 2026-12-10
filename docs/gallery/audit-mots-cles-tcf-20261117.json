@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 11609,
-    "visually_reviewed": 8067,
+    "total": 11807,
+    "visually_reviewed": 8265,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 1203,
+      "Identité visuelle": 1401,
       "Gattegno": 225,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -204202,6 +204202,3203 @@
       ],
       "current_label": "Deux personnes vérifient un appareil photo",
       "current_keywords": "appareils photo objectifs réglage minuteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-achat-1-des-croissants-achetes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3d5de5842ab2d1ddb71ebd74cece3a9e1aa7be881d0c9751f1a342eaaa275cfa",
+      "visual_label": "Des croissants achetés au comptoir",
+      "visual_keywords": [
+        "croissants",
+        "viennoiseries",
+        "panier en osier",
+        "achat en pièces"
+      ],
+      "current_label": "Des croissants achetés au comptoir",
+      "current_keywords": "croissants viennoiseries panier en osier achat en pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-achat-5-des-poires-achetees-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3912fce10e905ff2789c0906d53da54fe4c955473416747caf8c9190fa22f462",
+      "visual_label": "Des poires achetées au comptoir",
+      "visual_keywords": [
+        "poires vertes",
+        "panier en osier",
+        "achat",
+        "pièce de monnaie"
+      ],
+      "current_label": "Des poires achetées au comptoir",
+      "current_keywords": "poires vertes panier en osier achat pièce de monnaie"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-achat-9-des-crayons-de-couleur-achetes-au-comptoir.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9664696f568d6963a1ae182bf7361cad2fff8e62a7b9895cb2dbcbeedb485ea4",
+      "visual_label": "Des crayons de couleur achetés au comptoir",
+      "visual_keywords": [
+        "crayons de couleur",
+        "pot à crayons",
+        "achat",
+        "pièce de monnaie"
+      ],
+      "current_label": "Des crayons de couleur achetés au comptoir",
+      "current_keywords": "crayons de couleur pot à crayons achat pièce de monnaie"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-1-la-monnaie-comptee-a-cote-de-croissants.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7129299eedfe24ad6dc94e0adfb405eda5de42f4f7f1444a13fa7a75f0f84910",
+      "visual_label": "La monnaie comptée à côté de croissants",
+      "visual_keywords": [
+        "croissants",
+        "viennoiseries",
+        "caisse de monnaie",
+        "compter"
+      ],
+      "current_label": "La monnaie comptée à côté de croissants",
+      "current_keywords": "croissants viennoiseries caisse de monnaie compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-5-la-recette-des-poires-comptee-dans-la-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "47aaed1e6b4dfa6aa1b607cd8189064f496218cdbd40368b1f64167253b4456b",
+      "visual_label": "La recette des poires comptée dans la caisse",
+      "visual_keywords": [
+        "poires vertes",
+        "caisse de monnaie",
+        "pièces",
+        "compter"
+      ],
+      "current_label": "La recette des poires comptée dans la caisse",
+      "current_keywords": "poires vertes caisse de monnaie pièces compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-67-la-caisse-verifiee-pres-de-boulons-metalliques.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3f0426becb6c507ab35f4827f91994b74daf93c08e5e76d7e2252c68d0470419",
+      "visual_label": "La caisse vérifiée près de boulons métalliques",
+      "visual_keywords": [
+        "boulons métalliques",
+        "caisse de monnaie",
+        "pièces"
+      ],
+      "current_label": "La caisse vérifiée près de boulons métalliques",
+      "current_keywords": "boulons métalliques caisse de monnaie pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-75-une-personne-compte-la-monnaie-pres-de-bananes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "74c64f9476cc98ffc3afb2bd80441294c9002e0a84de5d7c1ca6ab17bca1b325",
+      "visual_label": "Une personne compte la monnaie près de bananes",
+      "visual_keywords": [
+        "bananes",
+        "caisse bleue",
+        "pièces",
+        "comptage"
+      ],
+      "current_label": "Une personne compte la monnaie près de bananes",
+      "current_keywords": "bananes caisse bleue pièces comptage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-76-la-caisse-des-puzzles-verifiee.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9548fc20f497add6379ab53e3fa0787173a08e8bac10e2380efc8232586502ba",
+      "visual_label": "La caisse des puzzles vérifiée",
+      "visual_keywords": [
+        "boîtes de puzzle",
+        "boîte à monnaie",
+        "compter"
+      ],
+      "current_label": "La caisse des puzzles vérifiée",
+      "current_keywords": "boîtes de puzzle boîte à monnaie compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-78-largent-des-paniers-compte-dans-une-caisse-verte.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9e645afbace39be7b9c6c0778185e30a58ed6b26ea27c50f393042ff223874c9",
+      "visual_label": "L’argent des paniers compté dans une caisse verte",
+      "visual_keywords": [
+        "paniers en osier",
+        "anses",
+        "caisse de monnaie",
+        "pièces"
+      ],
+      "current_label": "L’argent des paniers compté dans une caisse verte",
+      "current_keywords": "paniers en osier anses caisse de monnaie pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-79-la-caisse-verifiee-pres-de-stylos.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c2bad5fc63735fa450b0c19b6a7011c1a8863fb8d126a4703a69d5d49eb3fcfb",
+      "visual_label": "La caisse vérifiée près de stylos",
+      "visual_keywords": [
+        "stylos de couleur",
+        "caisse bleue",
+        "pièces",
+        "compter"
+      ],
+      "current_label": "La caisse vérifiée près de stylos",
+      "current_keywords": "stylos de couleur caisse bleue pièces compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-81-de-la-monnaie-comptee-pres-de-broches.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9cdd1105cbb2f9fab17343a0cd01e5a40447110b12a3af3442ec6301c8bbeb3e",
+      "visual_label": "De la monnaie comptée près de broches",
+      "visual_keywords": [
+        "broches dorées",
+        "bijoux",
+        "caisse de monnaie",
+        "compter"
+      ],
+      "current_label": "De la monnaie comptée près de broches",
+      "current_keywords": "broches dorées bijoux caisse de monnaie compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-82-la-caisse-comptee-a-cote-de-feuilles-blanches.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "df9b00d89b2949187c4cd9746fd51f425b03505e2a9e19ade72338315d347f9d",
+      "visual_label": "La caisse comptée à côté de feuilles blanches",
+      "visual_keywords": [
+        "feuilles de papier",
+        "caisse en métal",
+        "pièces",
+        "compter"
+      ],
+      "current_label": "La caisse comptée à côté de feuilles blanches",
+      "current_keywords": "feuilles de papier caisse en métal pièces compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-83-la-caisse-verifiee-a-cote-de-modeles-de-tables.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "55e03a4f6485ce899926ca30f508ad5c117b1598ec640e26c7ce49900bf8c0da",
+      "visual_label": "La caisse vérifiée à côté de modèles de tables",
+      "visual_keywords": [
+        "tables en bois",
+        "modèles réduits",
+        "caisse de monnaie",
+        "pièces"
+      ],
+      "current_label": "La caisse vérifiée à côté de modèles de tables",
+      "current_keywords": "tables en bois modèles réduits caisse de monnaie pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-84-la-caisse-verifiee-pres-de-pions-de-jeu.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cb026edb37f0f7f16c573bda3586a3d47035e22168d773f13569be465a03dc6f",
+      "visual_label": "La caisse vérifiée près de pions de jeu",
+      "visual_keywords": [
+        "pions colorés",
+        "jeu de société",
+        "caisse de monnaie",
+        "compter"
+      ],
+      "current_label": "La caisse vérifiée près de pions de jeu",
+      "current_keywords": "pions colorés jeu de société caisse de monnaie compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-85-une-personne-compte-largent-pres-de-choux-verts.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "18167fb9025d1bebc6540b968f089e08f6b21011b3654f0feb43054f64e7bb5f",
+      "visual_label": "Une personne compte l’argent près de choux verts",
+      "visual_keywords": [
+        "choux verts",
+        "caisse de monnaie",
+        "pièces",
+        "foulard"
+      ],
+      "current_label": "Une personne compte l’argent près de choux verts",
+      "current_keywords": "choux verts caisse de monnaie pièces foulard"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-86-une-personne-compte-largent-pres-de-bouquets.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d22ff7a5128e30173d17f4781c6406d1e2c49e9ef6f322a3cc3987acc66f3344",
+      "visual_label": "Une personne compte l’argent près de bouquets",
+      "visual_keywords": [
+        "bouquets",
+        "fleurs coupées",
+        "caisse bleue",
+        "pièces"
+      ],
+      "current_label": "Une personne compte l’argent près de bouquets",
+      "current_keywords": "bouquets fleurs coupées caisse bleue pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-87-la-caisse-verifiee-pres-de-ballons-de-sport.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "00467e402c462bd85257ff60724341c6d429080ce911d7e499207d88e8448747",
+      "visual_label": "La caisse vérifiée près de ballons de sport",
+      "visual_keywords": [
+        "ballons de football",
+        "de volley et de basket",
+        "caisse",
+        "pièces"
+      ],
+      "current_label": "La caisse vérifiée près de ballons de sport",
+      "current_keywords": "ballons de football de volley et de basket caisse pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-88-une-personne-compte-des-pieces-pres-de-boites-en-carton.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "04d97103808189f994861e6c3bc024f632e514653104416377d068769f109f0b",
+      "visual_label": "Une personne compte des pièces près de boîtes en carton",
+      "visual_keywords": [
+        "boîtes en carton",
+        "couvercles",
+        "caisse",
+        "pièces"
+      ],
+      "current_label": "Une personne compte des pièces près de boîtes en carton",
+      "current_keywords": "boîtes en carton couvercles caisse pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-89-la-caisse-verifiee-a-cote-de-gommes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a241294a1a28cb01955e6c7a0ef6ad35cffa6e81724d4db677f8d14b7ef8b99b",
+      "visual_label": "La caisse vérifiée à côté de gommes",
+      "visual_keywords": [
+        "gommes roses et blanches",
+        "caisse",
+        "pièces",
+        "compter"
+      ],
+      "current_label": "La caisse vérifiée à côté de gommes",
+      "current_keywords": "gommes roses et blanches caisse pièces compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-9-la-monnaie-comptee-a-cote-de-crayons-de-couleur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "371e50abd5dfe8a8ec5b062c529ca7c3f64380d6c4afdf1378ccc64f90e9d90c",
+      "visual_label": "La monnaie comptée à côté de crayons de couleur",
+      "visual_keywords": [
+        "crayons de couleur",
+        "boîte à monnaie",
+        "compter"
+      ],
+      "current_label": "La monnaie comptée à côté de crayons de couleur",
+      "current_keywords": "crayons de couleur boîte à monnaie compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-90-la-caisse-verifiee-a-cote-de-regles-graduees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fe4180a6660f7c2032eff849597cedd2b130b454ff54e565950b6e6b1f9bb63f",
+      "visual_label": "La caisse vérifiée à côté de règles graduées",
+      "visual_keywords": [
+        "règles transparentes",
+        "règles graduées",
+        "caisse",
+        "compter"
+      ],
+      "current_label": "La caisse vérifiée à côté de règles graduées",
+      "current_keywords": "règles transparentes règles graduées caisse compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-91-une-personne-compte-la-recette-pres-de-citrons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "22f111e601215373f11c3a81cda81ef9eaadc01431619f0a1d09fc8fa3cbed4c",
+      "visual_label": "Une personne compte la recette près de citrons",
+      "visual_keywords": [
+        "citrons jaunes",
+        "caisse",
+        "pièces",
+        "compter"
+      ],
+      "current_label": "Une personne compte la recette près de citrons",
+      "current_keywords": "citrons jaunes caisse pièces compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-92-largent-du-stand-de-biscuits-compte-dans-la-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "00739455fb8246fc25656de8a0d1416558a8439e5477066a48b81347cab76fba",
+      "visual_label": "L’argent du stand de biscuits compté dans la caisse",
+      "visual_keywords": [
+        "biscuits aux pépites",
+        "caisse de monnaie",
+        "pièces",
+        "comptage"
+      ],
+      "current_label": "L’argent du stand de biscuits compté dans la caisse",
+      "current_keywords": "biscuits aux pépites caisse de monnaie pièces comptage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-caisse-93-une-personne-compte-la-recette-pres-de-buches.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7b695a2afc867f60e2d61fa51233ff876dbf47f425fbc871121ee54576a216a4",
+      "visual_label": "Une personne compte la recette près de bûches",
+      "visual_keywords": [
+        "bûches de bois",
+        "bois de chauffage",
+        "caisse",
+        "pièces"
+      ],
+      "current_label": "Une personne compte la recette près de bûches",
+      "current_keywords": "bûches de bois bois de chauffage caisse pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-don-1-des-pieces-donnees-dans-une-caisse-bleue.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8ab63dc7d8dc0f8014d005bea8bab794498b8fa10796a15bedd316658b8d2012",
+      "visual_label": "Des pièces données dans une caisse bleue",
+      "visual_keywords": [
+        "don",
+        "pièces",
+        "boîte à monnaie bleue et beige",
+        "mains"
+      ],
+      "current_label": "Des pièces données dans une caisse bleue",
+      "current_keywords": "don pièces boîte à monnaie bleue et beige mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-don-2-des-pieces-donnees-dans-une-caisse-verte.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "214e734e03ca187c172ac7c9bd096507c1d1370ec76e8151d8694c96735dea3d",
+      "visual_label": "Des pièces données dans une caisse verte",
+      "visual_keywords": [
+        "don",
+        "pièces",
+        "boîte à monnaie verte",
+        "mains"
+      ],
+      "current_label": "Des pièces données dans une caisse verte",
+      "current_keywords": "don pièces boîte à monnaie verte mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-don-3-des-pieces-donnees-dans-une-caisse-couleur-brique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "68e1b67da7554c44fd8772761a07777252ad2c45b98fc1ccc0e14b07ae8f0ed6",
+      "visual_label": "Des pièces données dans une caisse couleur brique",
+      "visual_keywords": [
+        "don",
+        "pièces",
+        "boîte à monnaie rouille",
+        "mains"
+      ],
+      "current_label": "Des pièces données dans une caisse couleur brique",
+      "current_keywords": "don pièces boîte à monnaie rouille mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-ecoule-1-une-main-arrete-un-chronometre-bleu.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "81b53f750a97f22ad486028ed98999c579d5173597f965e86fb03d997b3c0421",
+      "visual_label": "Une main arrête un chronomètre bleu",
+      "visual_keywords": [
+        "chronomètre bleu",
+        "temps écoulé",
+        "bouton",
+        "main",
+        "cadran"
+      ],
+      "current_label": "Une main arrête un chronomètre bleu",
+      "current_keywords": "chronomètre bleu temps écoulé bouton main cadran"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-ecoule-2-une-main-arrete-un-chronometre-vert.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d0281c26ecc41d5c162760c8c84af9b99d5ce852c7e4b04f30bc92b0a602da14",
+      "visual_label": "Une main arrête un chronomètre vert",
+      "visual_keywords": [
+        "chronomètre vert",
+        "temps écoulé",
+        "bouton",
+        "main",
+        "cadran"
+      ],
+      "current_label": "Une main arrête un chronomètre vert",
+      "current_keywords": "chronomètre vert temps écoulé bouton main cadran"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-ecoule-3-une-main-arrete-un-chronometre-violet.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "56ec97d066aa8e8ac979af5bf63008d2b5c9d72723513c1f906518460b93056b",
+      "visual_label": "Une main arrête un chronomètre violet",
+      "visual_keywords": [
+        "chronomètre violet",
+        "temps écoulé",
+        "bouton",
+        "main",
+        "cadran"
+      ],
+      "current_label": "Une main arrête un chronomètre violet",
+      "current_keywords": "chronomètre violet temps écoulé bouton main cadran"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-67-1-reception-de-lots-de-boulons-metalliques.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b4cf32ca5ff638ebddd5c8209206fc75cd338b06dea2378969fd5dd0515023a4",
+      "visual_label": "Réception de lots de boulons métalliques",
+      "visual_keywords": [
+        "boulons métalliques",
+        "têtes hexagonales",
+        "plateaux",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de boulons métalliques",
+      "current_keywords": "boulons métalliques têtes hexagonales plateaux réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-67-2-un-supplement-de-boulons-metalliques-remis-a-lequipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2a6b7861ab696d6f0751f2c5ef91ecde4adfad6785bdb6f199667d1b46dbe6eb",
+      "visual_label": "Un supplément de boulons métalliques remis à l’équipe",
+      "visual_keywords": [
+        "boulons métalliques",
+        "têtes hexagonales",
+        "supplément",
+        "remettre",
+        "mains"
+      ],
+      "current_label": "Un supplément de boulons métalliques remis à l’équipe",
+      "current_keywords": "boulons métalliques têtes hexagonales supplément remettre mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-67-3-pret-de-boulons-metalliques-a-une-autre-personne.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3bcbd9325be242fd6e1a642f269a5c5d7114adb90935c6a5f037cb9b8f7e5124",
+      "visual_label": "Prêt de boulons métalliques à une autre personne",
+      "visual_keywords": [
+        "boulons métalliques",
+        "têtes hexagonales",
+        "prêt",
+        "remettre",
+        "mains"
+      ],
+      "current_label": "Prêt de boulons métalliques à une autre personne",
+      "current_keywords": "boulons métalliques têtes hexagonales prêt remettre mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-76-1-reception-de-lots-de-puzzles-en-boite.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1c6e58f52e605ba0ce275424bf2a4d66ce993cea614830f3497b0533f41e09fd",
+      "visual_label": "Réception de lots de puzzles en boîte",
+      "visual_keywords": [
+        "boîtes de puzzle",
+        "motifs de paysage",
+        "plateaux",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de puzzles en boîte",
+      "current_keywords": "boîtes de puzzle motifs de paysage plateaux réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-76-2-un-supplement-de-puzzles-en-boite-remis-a-lequipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "081b26f28770fa8b82061ecee6ddae876314cae95036de3959f613b711cbd690",
+      "visual_label": "Un supplément de puzzles en boîte remis à l’équipe",
+      "visual_keywords": [
+        "boîtes de puzzle",
+        "motifs de paysage",
+        "supplément",
+        "remettre",
+        "mains"
+      ],
+      "current_label": "Un supplément de puzzles en boîte remis à l’équipe",
+      "current_keywords": "boîtes de puzzle motifs de paysage supplément remettre mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-76-3-pret-de-puzzles-en-boite-a-une-autre-personne.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6d400eac194b3a1a65784bf3dedd2cc7addd4d1bc461f8d801e7e55de6485ab9",
+      "visual_label": "Prêt de puzzles en boîte à une autre personne",
+      "visual_keywords": [
+        "boîtes de puzzle",
+        "motifs de paysage",
+        "prêt",
+        "remettre",
+        "mains"
+      ],
+      "current_label": "Prêt de puzzles en boîte à une autre personne",
+      "current_keywords": "boîtes de puzzle motifs de paysage prêt remettre mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-79-1-reception-de-lots-de-stylos-de-couleur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "58b5e0867ea6eee112965537de39927342861fb17d72e58c0a7d7a0b52feaafc",
+      "visual_label": "Réception de lots de stylos de couleur",
+      "visual_keywords": [
+        "stylos multicolores",
+        "fournitures d’écriture",
+        "plateaux",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de stylos de couleur",
+      "current_keywords": "stylos multicolores fournitures d’écriture plateaux réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-79-2-un-supplement-de-stylos-de-couleur-remis-a-lequipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "60dab709db73fe540be492cba11d5fd9ca4857ffd18676831c403bfc15984d4b",
+      "visual_label": "Un supplément de stylos de couleur remis à l’équipe",
+      "visual_keywords": [
+        "stylos multicolores",
+        "fournitures d’écriture",
+        "supplément",
+        "remettre",
+        "mains"
+      ],
+      "current_label": "Un supplément de stylos de couleur remis à l’équipe",
+      "current_keywords": "stylos multicolores fournitures d’écriture supplément remettre mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-79-3-pret-de-stylos-de-couleur-a-une-autre-personne.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d31277aee007ec78868c84d775727ff18b3118e911c2ac51e54f77ffed7963bd",
+      "visual_label": "Prêt de stylos de couleur à une autre personne",
+      "visual_keywords": [
+        "stylos multicolores",
+        "fournitures d’écriture",
+        "prêt",
+        "remettre",
+        "mains"
+      ],
+      "current_label": "Prêt de stylos de couleur à une autre personne",
+      "current_keywords": "stylos multicolores fournitures d’écriture prêt remettre mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-82-1-reception-de-lots-de-feuilles-de-papier.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "69cfc174b446cefe81167b168bdb4e4254a091cc8823dbbd481d87ff9bbe622b",
+      "visual_label": "Réception de lots de feuilles de papier",
+      "visual_keywords": [
+        "feuilles blanches",
+        "piles de papier",
+        "fournitures",
+        "plateaux",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de feuilles de papier",
+      "current_keywords": "feuilles blanches piles de papier fournitures plateaux réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-82-2-un-supplement-de-feuilles-de-papier-remis-a-lequipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b044e07e72dd15d799e330c4448c8e88ae10a8cf8b183709db2d6a6bd9c1c9ab",
+      "visual_label": "Un supplément de feuilles de papier remis à l’équipe",
+      "visual_keywords": [
+        "feuilles blanches",
+        "piles de papier",
+        "fournitures",
+        "supplément",
+        "remettre",
+        "mains"
+      ],
+      "current_label": "Un supplément de feuilles de papier remis à l’équipe",
+      "current_keywords": "feuilles blanches piles de papier fournitures supplément remettre mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-82-3-pret-de-feuilles-de-papier-a-une-autre-personne.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "deefa1ca9c0926c626bbf23a57d36c00bb7a3fbf6226778f71e3644a1e9bb33b",
+      "visual_label": "Prêt de feuilles de papier à une autre personne",
+      "visual_keywords": [
+        "feuilles blanches",
+        "piles de papier",
+        "fournitures",
+        "prêt",
+        "remettre",
+        "mains"
+      ],
+      "current_label": "Prêt de feuilles de papier à une autre personne",
+      "current_keywords": "feuilles blanches piles de papier fournitures prêt remettre mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-85-1-reception-de-lots-de-choux-verts.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c44d928f466f832f55a5f87c40693c216653ff88b3deeeb6138e8567aea7a266",
+      "visual_label": "Réception de lots de choux verts",
+      "visual_keywords": [
+        "choux verts",
+        "légumes",
+        "tête de chou",
+        "plateaux",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de choux verts",
+      "current_keywords": "choux verts légumes tête de chou plateaux réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-85-2-un-supplement-de-choux-verts-remis-a-lequipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a2819e76f52381149637d0ac5a1871b05b32b980e02f71b272224d842379b2a9",
+      "visual_label": "Un supplément de choux verts remis à l’équipe",
+      "visual_keywords": [
+        "choux verts",
+        "légumes",
+        "tête de chou",
+        "supplément",
+        "remettre",
+        "mains"
+      ],
+      "current_label": "Un supplément de choux verts remis à l’équipe",
+      "current_keywords": "choux verts légumes tête de chou supplément remettre mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-85-3-pret-de-choux-verts-a-une-autre-personne.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "805106c7c770f82141e3c1747091d5018f4ca1539186facc20ab2a85a5e64db3",
+      "visual_label": "Prêt de choux verts à une autre personne",
+      "visual_keywords": [
+        "choux verts",
+        "légumes",
+        "tête de chou",
+        "prêt",
+        "remettre",
+        "mains"
+      ],
+      "current_label": "Prêt de choux verts à une autre personne",
+      "current_keywords": "choux verts légumes tête de chou prêt remettre mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-88-1-reception-de-lots-de-boites-en-carton.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0bfca16c2680b341a05382122660167974cd1e08f7ee1f26723daa888833ddc0",
+      "visual_label": "Réception de lots de boîtes en carton",
+      "visual_keywords": [
+        "cartons",
+        "boîtes à couvercle",
+        "boîtes beiges",
+        "plateaux",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de boîtes en carton",
+      "current_keywords": "cartons boîtes à couvercle boîtes beiges plateaux réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-88-2-un-supplement-de-boites-en-carton-remis-a-lequipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b72d3625b77b3686f147166e79998e8f6a8df6efd8ff8f5db131d1402bc02f08",
+      "visual_label": "Un supplément de boîtes en carton remis à l’équipe",
+      "visual_keywords": [
+        "cartons",
+        "boîtes à couvercle",
+        "boîtes beiges",
+        "supplément",
+        "remettre",
+        "mains"
+      ],
+      "current_label": "Un supplément de boîtes en carton remis à l’équipe",
+      "current_keywords": "cartons boîtes à couvercle boîtes beiges supplément remettre mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-88-3-pret-de-boites-en-carton-a-une-autre-personne.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "31df23922ca8646d6c7026a0a37a5b8e4f55a1317568ad84ae8b2f013ac527e9",
+      "visual_label": "Prêt de boîtes en carton à une autre personne",
+      "visual_keywords": [
+        "cartons",
+        "boîtes à couvercle",
+        "boîtes beiges",
+        "prêt",
+        "remettre",
+        "mains"
+      ],
+      "current_label": "Prêt de boîtes en carton à une autre personne",
+      "current_keywords": "cartons boîtes à couvercle boîtes beiges prêt remettre mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-91-1-une-equipe-recoit-une-cagette-de-citrons.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c248769625085e08e7b528b0a0242fb48495f5cfb84d47630329f11aa40dccda",
+      "visual_label": "Une équipe reçoit une cagette de citrons",
+      "visual_keywords": [
+        "citrons jaunes",
+        "cagettes en bois",
+        "lots",
+        "remise"
+      ],
+      "current_label": "Une équipe reçoit une cagette de citrons",
+      "current_keywords": "citrons jaunes cagettes en bois lots remise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-91-2-des-citrons-ajoutes-par-une-autre-personne.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "71e65d003a2fbb7815fa17bb471af92ca9c791140c02f7b33c4814e685213d40",
+      "visual_label": "Des citrons ajoutés par une autre personne",
+      "visual_keywords": [
+        "citrons jaunes",
+        "cagettes",
+        "supplément",
+        "mains"
+      ],
+      "current_label": "Des citrons ajoutés par une autre personne",
+      "current_keywords": "citrons jaunes cagettes supplément mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-91-3-des-citrons-pretes-a-une-autre-personne.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2abd14ff6c473a9322af49a2626161b620750a4a5defa7d8edffbd939b822574",
+      "visual_label": "Des citrons prêtés à une autre personne",
+      "visual_keywords": [
+        "citrons",
+        "cagettes",
+        "donner",
+        "deux personnes"
+      ],
+      "current_label": "Des citrons prêtés à une autre personne",
+      "current_keywords": "citrons cagettes donner deux personnes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-94-1-un-plateau-de-pralines-remis-a-une-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e6167026a39ea1d8d87ecdd5ed60f2200a6375a2d1b95f067c5596a9ad8bce93",
+      "visual_label": "Un plateau de pralines remis à une équipe",
+      "visual_keywords": [
+        "pralines",
+        "chocolats",
+        "plateau en bois",
+        "lots"
+      ],
+      "current_label": "Un plateau de pralines remis à une équipe",
+      "current_keywords": "pralines chocolats plateau en bois lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-94-2-des-pralines-ajoutees-aux-chocolats-deja-recus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "375eaaf772676b3aaa80004ef7a8bfafd2eae2301b1fe88f129dbbfb3d6ef79d",
+      "visual_label": "Des pralines ajoutées aux chocolats déjà reçus",
+      "visual_keywords": [
+        "pralines",
+        "chocolat",
+        "plateau",
+        "supplément"
+      ],
+      "current_label": "Des pralines ajoutées aux chocolats déjà reçus",
+      "current_keywords": "pralines chocolat plateau supplément"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-94-3-une-personne-prete-quelques-pralines.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bd965eee0128850f07a01f328f885509fd054d07179536101adcf84c2530965a",
+      "visual_label": "Une personne prête quelques pralines",
+      "visual_keywords": [
+        "pralines",
+        "chocolat",
+        "plateaux",
+        "remettre"
+      ],
+      "current_label": "Une personne prête quelques pralines",
+      "current_keywords": "pralines chocolat plateaux remettre"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-97-1-une-equipe-recoit-des-valises-en-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a1bf556abaa7d048037920468a766b501298569a0a747235e6397f3a33ef0848",
+      "visual_label": "Une équipe reçoit des valises en lots",
+      "visual_keywords": [
+        "valises à roulettes",
+        "poignées",
+        "valises bleues et rouges",
+        "plateau"
+      ],
+      "current_label": "Une équipe reçoit des valises en lots",
+      "current_keywords": "valises à roulettes poignées valises bleues et rouges plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-97-2-une-valise-bleue-supplementaire-apportee.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4efe35c3ae474e0a49b3711eca6d61503bb5d90ec47487ca0f301450984d95fa",
+      "visual_label": "Une valise bleue supplémentaire apportée",
+      "visual_keywords": [
+        "valises à roulettes",
+        "valise bleue",
+        "poignées",
+        "supplément"
+      ],
+      "current_label": "Une valise bleue supplémentaire apportée",
+      "current_keywords": "valises à roulettes valise bleue poignées supplément"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-mas-97-3-une-valise-rouge-pretee-a-un-autre-voyageur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "61789590243b1e63bdce615207ad301971590bc0523df7aed186dcccdb7f6f1b",
+      "visual_label": "Une valise rouge prêtée à un autre voyageur",
+      "visual_keywords": [
+        "valise rouge",
+        "valises à roulettes",
+        "poignée",
+        "remise"
+      ],
+      "current_label": "Une valise rouge prêtée à un autre voyageur",
+      "current_keywords": "valise rouge valises à roulettes poignée remise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-12-1-reception-de-lots-de-boutons-de-couture.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4ebea220746b09d70b6c9c195f26f78100aa84c70e3160401a2ddbe9a07892c1",
+      "visual_label": "Réception de lots de boutons de couture",
+      "visual_keywords": [
+        "boutons colorés",
+        "trous",
+        "bacs en bois",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de boutons de couture",
+      "current_keywords": "boutons colorés trous bacs en bois réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-12-2-des-boutons-de-couture-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "91717d50e40d543db87bab3b9c65bd7e3372fcf5b1bdda4b71f3a713063b7434",
+      "visual_label": "Des boutons de couture de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "boutons colorés",
+        "trous",
+        "bacs en bois",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des boutons de couture de la réserve rejoignent le stock",
+      "current_keywords": "boutons colorés trous bacs en bois réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-12-3-mise-de-cote-de-boutons-de-couture.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d0a7f30c6c49f550e0ac9ef2f370346a1d81f733351a72591c214d34af5b27c2",
+      "visual_label": "Mise de côté de boutons de couture",
+      "visual_keywords": [
+        "boutons colorés",
+        "trous",
+        "bacs en bois",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de boutons de couture",
+      "current_keywords": "boutons colorés trous bacs en bois mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-12-4-partage-de-boutons-de-couture-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "12bc23dfa2c485d3a29069aa37ff39126c43324cd732da2ac9edc0191242ac7d",
+      "visual_label": "Partage de boutons de couture en lots égaux",
+      "visual_keywords": [
+        "boutons colorés",
+        "trous",
+        "bacs en bois",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de boutons de couture en lots égaux",
+      "current_keywords": "boutons colorés trous bacs en bois distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-15-1-reception-de-lots-de-jumelles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "026b35b1c4f9951f0fbd98ea6b2608b6f19830f1ab3175e339f0a3728c10b03c",
+      "visual_label": "Réception de lots de jumelles",
+      "visual_keywords": [
+        "jumelles noires",
+        "étuis ouverts",
+        "plateaux en bois",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de jumelles",
+      "current_keywords": "jumelles noires étuis ouverts plateaux en bois réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-15-2-des-jumelles-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0eb9597d9f1d9374cedab8e15787d08653ef50d33c38cfafd735ec3b7d588250",
+      "visual_label": "Des jumelles de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "jumelles noires",
+        "étuis ouverts",
+        "plateaux en bois",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des jumelles de la réserve rejoignent le stock",
+      "current_keywords": "jumelles noires étuis ouverts plateaux en bois réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-15-3-mise-de-cote-de-jumelles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8da5c734757552f1c9f24dbf7f5eaf5d50cb97cf186b278899f08f15a0e0cc21",
+      "visual_label": "Mise de côté de jumelles",
+      "visual_keywords": [
+        "jumelles noires",
+        "étuis ouverts",
+        "plateaux en bois",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de jumelles",
+      "current_keywords": "jumelles noires étuis ouverts plateaux en bois mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-15-4-partage-de-jumelles-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5c03f459e3918e3a8f82e35302d50b832f0fc32e4aeaf435afac033f5f13008b",
+      "visual_label": "Partage de jumelles en lots égaux",
+      "visual_keywords": [
+        "jumelles noires",
+        "étuis ouverts",
+        "plateaux en bois",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de jumelles en lots égaux",
+      "current_keywords": "jumelles noires étuis ouverts plateaux en bois distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-18-1-reception-de-lots-de-carreaux-de-mosaique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2390700791cfc03cb4633ac485f778b98528765ef1a6e171d4568930d74dd682",
+      "visual_label": "Réception de lots de carreaux de mosaïque",
+      "visual_keywords": [
+        "carreaux carrés",
+        "mosaïque",
+        "carreaux multicolores",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de carreaux de mosaïque",
+      "current_keywords": "carreaux carrés mosaïque carreaux multicolores réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-18-2-des-carreaux-de-mosaique-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ff12adbdfd47d0a81d941639a8f3054e50104a75e8cf9365581155b2d0c4197f",
+      "visual_label": "Des carreaux de mosaïque de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "carreaux carrés",
+        "mosaïque",
+        "carreaux multicolores",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des carreaux de mosaïque de la réserve rejoignent le stock",
+      "current_keywords": "carreaux carrés mosaïque carreaux multicolores réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-18-3-mise-de-cote-de-carreaux-de-mosaique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "018d01c38f62f9a5943f51a2e0504afd7263b113e4918b4e7c9ad5077f0bb6c6",
+      "visual_label": "Mise de côté de carreaux de mosaïque",
+      "visual_keywords": [
+        "carreaux carrés",
+        "mosaïque",
+        "carreaux multicolores",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de carreaux de mosaïque",
+      "current_keywords": "carreaux carrés mosaïque carreaux multicolores mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-18-4-partage-de-carreaux-de-mosaique-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fd773ebda2f165b6defe958b65247715b0315cef4f6b5fe8f447ec9097787fd5",
+      "visual_label": "Partage de carreaux de mosaïque en lots égaux",
+      "visual_keywords": [
+        "carreaux carrés",
+        "mosaïque",
+        "carreaux multicolores",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de carreaux de mosaïque en lots égaux",
+      "current_keywords": "carreaux carrés mosaïque carreaux multicolores distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-21-1-reception-de-lots-de-nichoirs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "00f699bd166ffb82d3fdac2bb1340e6a218df69283b95ad1504e04ffdce50a6e",
+      "visual_label": "Réception de lots de nichoirs",
+      "visual_keywords": [
+        "nichoirs en bois",
+        "cabanes à oiseaux",
+        "trous circulaires",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de nichoirs",
+      "current_keywords": "nichoirs en bois cabanes à oiseaux trous circulaires réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-21-2-des-nichoirs-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "95fe3e1537d248ea787a8f8bac3afc99cbb3b70aeecfe31d2debc6309952aac0",
+      "visual_label": "Des nichoirs de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "nichoirs en bois",
+        "cabanes à oiseaux",
+        "trous circulaires",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des nichoirs de la réserve rejoignent le stock",
+      "current_keywords": "nichoirs en bois cabanes à oiseaux trous circulaires réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-21-3-mise-de-cote-de-nichoirs.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6f4624ca160bbc43e19a40f516363322225b9f356a89ee66e07f3ce708d72040",
+      "visual_label": "Mise de côté de nichoirs",
+      "visual_keywords": [
+        "nichoirs en bois",
+        "cabanes à oiseaux",
+        "trous circulaires",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de nichoirs",
+      "current_keywords": "nichoirs en bois cabanes à oiseaux trous circulaires mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-21-4-partage-de-nichoirs-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "85b7cb3ba0fe6fae58c38b929a0c20025206597b300fc2553bc6c680c04627b1",
+      "visual_label": "Partage de nichoirs en lots égaux",
+      "visual_keywords": [
+        "nichoirs en bois",
+        "cabanes à oiseaux",
+        "trous circulaires",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de nichoirs en lots égaux",
+      "current_keywords": "nichoirs en bois cabanes à oiseaux trous circulaires distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-27-1-reception-de-lots-de-bonnets-en-laine.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "238dbd7b994ea047f86eb0c211f6417b108cdb03bdd0d62c4c4f3d2f319d6418",
+      "visual_label": "Réception de lots de bonnets en laine",
+      "visual_keywords": [
+        "bonnets",
+        "laine tricotée",
+        "bonnets rouges bleus et crème",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de bonnets en laine",
+      "current_keywords": "bonnets laine tricotée bonnets rouges bleus et crème réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-27-2-des-bonnets-en-laine-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ea62a637d1f0b81d4df9e0e2cb2ae1e701f79976f45b85fefd9176240d3bb9ed",
+      "visual_label": "Des bonnets en laine de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "bonnets",
+        "laine tricotée",
+        "bonnets rouges bleus et crème",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des bonnets en laine de la réserve rejoignent le stock",
+      "current_keywords": "bonnets laine tricotée bonnets rouges bleus et crème réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-27-3-mise-de-cote-de-bonnets-en-laine.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1368fc28de3780b2dec1b2b8ae172900548305ba31df05401813cdf13a9adf33",
+      "visual_label": "Mise de côté de bonnets en laine",
+      "visual_keywords": [
+        "bonnets",
+        "laine tricotée",
+        "bonnets rouges bleus et crème",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de bonnets en laine",
+      "current_keywords": "bonnets laine tricotée bonnets rouges bleus et crème mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-27-4-partage-de-bonnets-en-laine-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "32f10f162186cdf1a2e18b0c22e95e6b1797ff6a20b7cb8893eadaf7cec02905",
+      "visual_label": "Partage de bonnets en laine en lots égaux",
+      "visual_keywords": [
+        "bonnets",
+        "laine tricotée",
+        "bonnets rouges bleus et crème",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de bonnets en laine en lots égaux",
+      "current_keywords": "bonnets laine tricotée bonnets rouges bleus et crème distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-30-1-reception-de-lots-de-batonnets-de-bois.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1bc5813bb62161a892d648785f2c62bf8c4e18f1e88e2f175326873ceecfa103",
+      "visual_label": "Réception de lots de bâtonnets de bois",
+      "visual_keywords": [
+        "bâtonnets de bois",
+        "petites bottes",
+        "cagettes",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de bâtonnets de bois",
+      "current_keywords": "bâtonnets de bois petites bottes cagettes réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-30-2-des-batonnets-de-bois-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0b5a1c035f9717bd2e0851584bd30b17cca05a474cdec01f665ea508da43b173",
+      "visual_label": "Des bâtonnets de bois de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "bâtonnets de bois",
+        "petites bottes",
+        "cagettes",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des bâtonnets de bois de la réserve rejoignent le stock",
+      "current_keywords": "bâtonnets de bois petites bottes cagettes réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-30-3-mise-de-cote-de-batonnets-de-bois.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b3708ba7ea6342eb2062bd23580716d0ac5dd55f97c7c89430589365ce5c64ea",
+      "visual_label": "Mise de côté de bâtonnets de bois",
+      "visual_keywords": [
+        "bâtonnets de bois",
+        "petites bottes",
+        "cagettes",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de bâtonnets de bois",
+      "current_keywords": "bâtonnets de bois petites bottes cagettes mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-30-4-partage-de-batonnets-de-bois-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "76922d7534d08b5aebe9bcc67cc568886f20462eb0ad1f81cb6b73adb75ac2a0",
+      "visual_label": "Partage de bâtonnets de bois en lots égaux",
+      "visual_keywords": [
+        "bâtonnets de bois",
+        "petites bottes",
+        "cagettes",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de bâtonnets de bois en lots égaux",
+      "current_keywords": "bâtonnets de bois petites bottes cagettes distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-33-1-reception-de-lots-de-planchettes-de-timbres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "80d1dc4cc4656fcb22a6ed042ed8e9c371a948ec598661d7e773405b383fbee2",
+      "visual_label": "Réception de lots de planchettes de timbres",
+      "visual_keywords": [
+        "timbres",
+        "planches de timbres",
+        "illustrations bleues et vertes",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de planchettes de timbres",
+      "current_keywords": "timbres planches de timbres illustrations bleues et vertes réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-33-2-des-planchettes-de-timbres-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "777099cad037799026933b260f38b6af3768f262c446b8b8e3c5163e475b0a74",
+      "visual_label": "Des planchettes de timbres de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "timbres",
+        "planches de timbres",
+        "illustrations bleues et vertes",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des planchettes de timbres de la réserve rejoignent le stock",
+      "current_keywords": "timbres planches de timbres illustrations bleues et vertes réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-33-3-mise-de-cote-de-planchettes-de-timbres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "533932ad40f3c3aa3821144e38b30f79c95b3b904e9044c51c890db15ecc8b5f",
+      "visual_label": "Mise de côté de planchettes de timbres",
+      "visual_keywords": [
+        "timbres",
+        "planches de timbres",
+        "illustrations bleues et vertes",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de planchettes de timbres",
+      "current_keywords": "timbres planches de timbres illustrations bleues et vertes mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-33-4-partage-de-planchettes-de-timbres-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "99564155142fdfdc96a3675ad75c496a8672b726c495288fdbff732a712e7b19",
+      "visual_label": "Partage de planchettes de timbres en lots égaux",
+      "visual_keywords": [
+        "timbres",
+        "planches de timbres",
+        "illustrations bleues et vertes",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de planchettes de timbres en lots égaux",
+      "current_keywords": "timbres planches de timbres illustrations bleues et vertes distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-36-1-reception-de-lots-de-bandes-dessinees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b6b741e3fa4246f3a47ec5f696abc1d59c711d632afce66da4fb9f3346604cca",
+      "visual_label": "Réception de lots de bandes dessinées",
+      "visual_keywords": [
+        "bandes dessinées",
+        "couvertures illustrées",
+        "albums",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de bandes dessinées",
+      "current_keywords": "bandes dessinées couvertures illustrées albums réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-36-2-des-bandes-dessinees-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "37fda5fd429b9a60a74920451ca6c46e669e7bc918cca5cff942c9413bb5e98b",
+      "visual_label": "Des bandes dessinées de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "bandes dessinées",
+        "couvertures illustrées",
+        "albums",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des bandes dessinées de la réserve rejoignent le stock",
+      "current_keywords": "bandes dessinées couvertures illustrées albums réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-36-3-mise-de-cote-de-bandes-dessinees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c9a7dcfcc5799f94cb940cfd55ef3f78df98a4d1f69330570b3e53b2310325c4",
+      "visual_label": "Mise de côté de bandes dessinées",
+      "visual_keywords": [
+        "bandes dessinées",
+        "couvertures illustrées",
+        "albums",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de bandes dessinées",
+      "current_keywords": "bandes dessinées couvertures illustrées albums mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-36-4-partage-de-bandes-dessinees-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2e6c76ca9b5492744f0d14df6e3b43bd960e121634f1f2838baf85a95a6404b2",
+      "visual_label": "Partage de bandes dessinées en lots égaux",
+      "visual_keywords": [
+        "bandes dessinées",
+        "couvertures illustrées",
+        "albums",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de bandes dessinées en lots égaux",
+      "current_keywords": "bandes dessinées couvertures illustrées albums distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-39-1-reception-de-lots-de-paires-de-gants.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "24a8bac16328277389bab7e4aff8d9c6e9e3c8bf8bced4c5c7491fab89f582d4",
+      "visual_label": "Réception de lots de paires de gants",
+      "visual_keywords": [
+        "gants bleus et blancs",
+        "paires",
+        "gants de randonnée",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de paires de gants",
+      "current_keywords": "gants bleus et blancs paires gants de randonnée réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-39-2-des-paires-de-gants-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "49e3e818c8e12cc2c1be14831b015a15753ca1d805e69fedb6d2590471e92073",
+      "visual_label": "Des paires de gants de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "gants bleus et blancs",
+        "paires",
+        "gants de randonnée",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des paires de gants de la réserve rejoignent le stock",
+      "current_keywords": "gants bleus et blancs paires gants de randonnée réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-39-3-mise-de-cote-de-paires-de-gants.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2bbcca6075956dadf8d5856db4eeb4435d6d3cd1f325a038b3413378019ff273",
+      "visual_label": "Mise de côté de paires de gants",
+      "visual_keywords": [
+        "gants bleus et blancs",
+        "paires",
+        "gants de randonnée",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de paires de gants",
+      "current_keywords": "gants bleus et blancs paires gants de randonnée mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-39-4-partage-de-paires-de-gants-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0581f7bdc0b392948e1b2ad0d903e937d4aaa6da4502adda0422bd5425ad0aa1",
+      "visual_label": "Partage de paires de gants en lots égaux",
+      "visual_keywords": [
+        "gants bleus et blancs",
+        "paires",
+        "gants de randonnée",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de paires de gants en lots égaux",
+      "current_keywords": "gants bleus et blancs paires gants de randonnée distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-42-1-reception-de-lots-de-quilles-de-bowling.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b7556d7d134dca048b727d1a7cd5cd5598e5d5154992b4c5ef15fb81ed3c7601",
+      "visual_label": "Réception de lots de quilles de bowling",
+      "visual_keywords": [
+        "quilles de bowling",
+        "quilles blanches",
+        "bandes rouges",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de quilles de bowling",
+      "current_keywords": "quilles de bowling quilles blanches bandes rouges réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-42-2-des-quilles-de-bowling-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1a374e3a6854bf8d90be5e7ae6f444b4c0d8b67bd6bcdb96acb556241bf54c02",
+      "visual_label": "Des quilles de bowling de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "quilles de bowling",
+        "quilles blanches",
+        "bandes rouges",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des quilles de bowling de la réserve rejoignent le stock",
+      "current_keywords": "quilles de bowling quilles blanches bandes rouges réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-42-3-mise-de-cote-de-quilles-de-bowling.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0418c90d5e10afae34125af6c24da011adaac132a6e2fe5f0ad64807ee826ebe",
+      "visual_label": "Mise de côté de quilles de bowling",
+      "visual_keywords": [
+        "quilles de bowling",
+        "quilles blanches",
+        "bandes rouges",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de quilles de bowling",
+      "current_keywords": "quilles de bowling quilles blanches bandes rouges mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-42-4-partage-de-quilles-de-bowling-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fdb804eaab853298b5ffb8c62b016ea96ebd9627b1c01a6028d222d1ed4c5609",
+      "visual_label": "Partage de quilles de bowling en lots égaux",
+      "visual_keywords": [
+        "quilles de bowling",
+        "quilles blanches",
+        "bandes rouges",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de quilles de bowling en lots égaux",
+      "current_keywords": "quilles de bowling quilles blanches bandes rouges distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-45-1-reception-de-lots-de-bonbons-emballes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d91823c9527dfa996adea4d8dc9200f61b52793956ba9960ae9cc871b21eb7b5",
+      "visual_label": "Réception de lots de bonbons emballés",
+      "visual_keywords": [
+        "bonbons emballés",
+        "papillotes colorées",
+        "cagettes",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de bonbons emballés",
+      "current_keywords": "bonbons emballés papillotes colorées cagettes réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-45-2-des-bonbons-emballes-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6b3de408692d4d447d3b4d0884d76df5f07c19f15b00f4429aebbbe949240e07",
+      "visual_label": "Des bonbons emballés de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "bonbons emballés",
+        "papillotes colorées",
+        "cagettes",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des bonbons emballés de la réserve rejoignent le stock",
+      "current_keywords": "bonbons emballés papillotes colorées cagettes réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-45-3-mise-de-cote-de-bonbons-emballes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6a872fa4c9e7625c4c4f1e8d2a44ea8fc2d9e3665ad39c3f9b368e3babaa3d40",
+      "visual_label": "Mise de côté de bonbons emballés",
+      "visual_keywords": [
+        "bonbons emballés",
+        "papillotes colorées",
+        "cagettes",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de bonbons emballés",
+      "current_keywords": "bonbons emballés papillotes colorées cagettes mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-45-4-partage-de-bonbons-emballes-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "da10e58853efff88ac34d3154d098ab1574f6ed3b83e355fc7427da979775a35",
+      "visual_label": "Partage de bonbons emballés en lots égaux",
+      "visual_keywords": [
+        "bonbons emballés",
+        "papillotes colorées",
+        "cagettes",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de bonbons emballés en lots égaux",
+      "current_keywords": "bonbons emballés papillotes colorées cagettes distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-48-1-reception-de-lots-de-assiettes-blanches.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "678b7aacfb5d3a9237830964cd5aefc01d97b4d9ae58028dd905e7f67a353740",
+      "visual_label": "Réception de lots de assiettes blanches",
+      "visual_keywords": [
+        "assiettes de porcelaine",
+        "assiettes blanches",
+        "piles de vaisselle",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de assiettes blanches",
+      "current_keywords": "assiettes de porcelaine assiettes blanches piles de vaisselle réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-48-2-des-assiettes-blanches-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ac34e6401ae8c7511ab7665e36feafe55ae8a3ddc21705527a77a7d9648539f2",
+      "visual_label": "Des assiettes blanches de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "assiettes de porcelaine",
+        "assiettes blanches",
+        "piles de vaisselle",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des assiettes blanches de la réserve rejoignent le stock",
+      "current_keywords": "assiettes de porcelaine assiettes blanches piles de vaisselle réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-48-3-mise-de-cote-de-assiettes-blanches.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "57fde001e31a220fc94ec00414c51dc9d4fb29261c8d7b7dea57c0b1ea78e845",
+      "visual_label": "Mise de côté de assiettes blanches",
+      "visual_keywords": [
+        "assiettes de porcelaine",
+        "assiettes blanches",
+        "piles de vaisselle",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de assiettes blanches",
+      "current_keywords": "assiettes de porcelaine assiettes blanches piles de vaisselle mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-48-4-partage-de-assiettes-blanches-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c2bc838540d27061e3983916e48baa7f9eb0e751423cb7bff8115f4865b7f6ca",
+      "visual_label": "Partage de assiettes blanches en lots égaux",
+      "visual_keywords": [
+        "assiettes de porcelaine",
+        "assiettes blanches",
+        "piles de vaisselle",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de assiettes blanches en lots égaux",
+      "current_keywords": "assiettes de porcelaine assiettes blanches piles de vaisselle distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-51-1-reception-de-lots-de-bocaux-de-graines.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "98a85c4eb6144bc4e315bd8eb56df1d8faae37697e8a88d1ca5479cdd5d6b986",
+      "visual_label": "Réception de lots de bocaux de graines",
+      "visual_keywords": [
+        "bocaux en verre",
+        "graines",
+        "couvercles dorés",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de bocaux de graines",
+      "current_keywords": "bocaux en verre graines couvercles dorés réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-51-2-des-bocaux-de-graines-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a4b0bdf4fec7541f79233e541e4bfcbe7c797706c842549ac2135fe972fe1d2d",
+      "visual_label": "Des bocaux de graines de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "bocaux en verre",
+        "graines",
+        "couvercles dorés",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des bocaux de graines de la réserve rejoignent le stock",
+      "current_keywords": "bocaux en verre graines couvercles dorés réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-51-3-mise-de-cote-de-bocaux-de-graines.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "562406befacca1eaff98180967923c37cb9c7d56b06dc77b2490930611e782a9",
+      "visual_label": "Mise de côté de bocaux de graines",
+      "visual_keywords": [
+        "bocaux en verre",
+        "graines",
+        "couvercles dorés",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de bocaux de graines",
+      "current_keywords": "bocaux en verre graines couvercles dorés mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-51-4-partage-de-bocaux-de-graines-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2def92f3419dad89fca39d7f8a64d291fb8535b27755f8d0cc1b2399d6bb72c2",
+      "visual_label": "Partage de bocaux de graines en lots égaux",
+      "visual_keywords": [
+        "bocaux en verre",
+        "graines",
+        "couvercles dorés",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de bocaux de graines en lots égaux",
+      "current_keywords": "bocaux en verre graines couvercles dorés distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-54-1-reception-de-lots-de-paires-de-genouilleres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d98ab2ccf153ead84d09aa2d09b1015525a5beb5078d2ba779e1ddb89a227ff6",
+      "visual_label": "Réception de lots de paires de genouillères",
+      "visual_keywords": [
+        "genouillères noires",
+        "protections",
+        "paires",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de paires de genouillères",
+      "current_keywords": "genouillères noires protections paires réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-54-2-des-paires-de-genouilleres-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d7c0d657e0715a0b8fcc2aa5fb272a752a8bd1950c618b18fb7a9e99718281a4",
+      "visual_label": "Des paires de genouillères de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "genouillères noires",
+        "protections",
+        "paires",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des paires de genouillères de la réserve rejoignent le stock",
+      "current_keywords": "genouillères noires protections paires réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-54-3-mise-de-cote-de-paires-de-genouilleres.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "163d18defdfe29ec0b4186b4af6f691652f6342d07b703ef12233212f5ca39a4",
+      "visual_label": "Mise de côté de paires de genouillères",
+      "visual_keywords": [
+        "genouillères noires",
+        "protections",
+        "paires",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de paires de genouillères",
+      "current_keywords": "genouillères noires protections paires mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-54-4-partage-de-paires-de-genouilleres-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6bc26b3c66beec79b0ea38aaf6d72b41afc050d03e26180eb235a63225827a7d",
+      "visual_label": "Partage de paires de genouillères en lots égaux",
+      "visual_keywords": [
+        "genouillères noires",
+        "protections",
+        "paires",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de paires de genouillères en lots égaux",
+      "current_keywords": "genouillères noires protections paires distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-57-1-reception-de-lots-de-oranges.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c494cf3cc05aa2fc633fdba7c967af0436058b75d9674aa13af0ea251c743b07",
+      "visual_label": "Réception de lots de oranges",
+      "visual_keywords": [
+        "oranges",
+        "fruits",
+        "cagettes en bois",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de oranges",
+      "current_keywords": "oranges fruits cagettes en bois réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-57-2-des-oranges-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bbd56cf649e3cca190524342d840511f10cb63d1463367572143a73269002d60",
+      "visual_label": "Des oranges de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "oranges",
+        "fruits",
+        "cagettes en bois",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des oranges de la réserve rejoignent le stock",
+      "current_keywords": "oranges fruits cagettes en bois réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-57-3-mise-de-cote-de-oranges.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3f15804cda1b303f06077701e60d97b52398f6ea5256639f7419f0fe01526830",
+      "visual_label": "Mise de côté de oranges",
+      "visual_keywords": [
+        "oranges",
+        "fruits",
+        "cagettes en bois",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de oranges",
+      "current_keywords": "oranges fruits cagettes en bois mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-57-4-partage-de-oranges-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1922c09120294bf110b903370188d5813a452123b911ca708a18484631ac24e1",
+      "visual_label": "Partage de oranges en lots égaux",
+      "visual_keywords": [
+        "oranges",
+        "fruits",
+        "cagettes en bois",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de oranges en lots égaux",
+      "current_keywords": "oranges fruits cagettes en bois distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-6-1-reception-de-lots-de-balles-de-jonglage.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f70059ee99557ae1ade4b5cd38402590f146eebcbe4c8188fe64d441df6b227d",
+      "visual_label": "Réception de lots de balles de jonglage",
+      "visual_keywords": [
+        "balles de jonglage",
+        "balles en tissu",
+        "quartiers multicolores",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de balles de jonglage",
+      "current_keywords": "balles de jonglage balles en tissu quartiers multicolores réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-6-2-des-balles-de-jonglage-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "17a099d5d242d2c9270bfa39d04c4b14eb0aeb2fcef60a6300080ddfcf551f3f",
+      "visual_label": "Des balles de jonglage de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "balles de jonglage",
+        "balles en tissu",
+        "quartiers multicolores",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des balles de jonglage de la réserve rejoignent le stock",
+      "current_keywords": "balles de jonglage balles en tissu quartiers multicolores réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-6-3-mise-de-cote-de-balles-de-jonglage.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0db7d8b6f6b9e50014eda45b1a714fdfe9a2d4856288f06a71a5cea58859a27b",
+      "visual_label": "Mise de côté de balles de jonglage",
+      "visual_keywords": [
+        "balles de jonglage",
+        "balles en tissu",
+        "quartiers multicolores",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de balles de jonglage",
+      "current_keywords": "balles de jonglage balles en tissu quartiers multicolores mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-6-4-partage-de-balles-de-jonglage-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cb0005f924bf85e65269d4d0f36265f7ed05754980c7a1e05fd01a6c66c3060f",
+      "visual_label": "Partage de balles de jonglage en lots égaux",
+      "visual_keywords": [
+        "balles de jonglage",
+        "balles en tissu",
+        "quartiers multicolores",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de balles de jonglage en lots égaux",
+      "current_keywords": "balles de jonglage balles en tissu quartiers multicolores distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-60-1-reception-de-lots-de-bouteilles-de-jus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "962dc3d2c4395bbb4f32fe05b72aa6f2734c77798d7b7c0b5c091f1192501572",
+      "visual_label": "Réception de lots de bouteilles de jus",
+      "visual_keywords": [
+        "bouteilles en verre",
+        "jus",
+        "bouchons verts",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de bouteilles de jus",
+      "current_keywords": "bouteilles en verre jus bouchons verts réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-60-2-des-bouteilles-de-jus-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7c28ab49390160f7077568d6f7aaf4d356960f6640d439cc387dd8dd05cf21fd",
+      "visual_label": "Des bouteilles de jus de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "bouteilles en verre",
+        "jus",
+        "bouchons verts",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des bouteilles de jus de la réserve rejoignent le stock",
+      "current_keywords": "bouteilles en verre jus bouchons verts réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-60-3-mise-de-cote-de-bouteilles-de-jus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "32eefef0e8ece1bf66e1e66d8ac6cae1bb32c1b1a1d597de4d76f609af3b3bdc",
+      "visual_label": "Mise de côté de bouteilles de jus",
+      "visual_keywords": [
+        "bouteilles en verre",
+        "jus",
+        "bouchons verts",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de bouteilles de jus",
+      "current_keywords": "bouteilles en verre jus bouchons verts mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-60-4-partage-de-bouteilles-de-jus-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1fc5a5c34f33d3e69c01ce96d194f7ca4b54a9b58d4c83d1a7ad34e57fcc201f",
+      "visual_label": "Partage de bouteilles de jus en lots égaux",
+      "visual_keywords": [
+        "bouteilles en verre",
+        "jus",
+        "bouchons verts",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de bouteilles de jus en lots égaux",
+      "current_keywords": "bouteilles en verre jus bouchons verts distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-63-1-reception-de-lots-de-couvertures-de-camping.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "033b080b4f1ebc67113885dc02e45cd94547f473d651c82e48a67bd2607face6",
+      "visual_label": "Réception de lots de couvertures de camping",
+      "visual_keywords": [
+        "couvertures roulées",
+        "tissu à carreaux",
+        "sangles",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de couvertures de camping",
+      "current_keywords": "couvertures roulées tissu à carreaux sangles réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-63-2-des-couvertures-de-camping-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d93804cae657cfc76686b784ca807d3c1ab32459e3c9a905c452f30347b0d06f",
+      "visual_label": "Des couvertures de camping de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "couvertures roulées",
+        "tissu à carreaux",
+        "sangles",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des couvertures de camping de la réserve rejoignent le stock",
+      "current_keywords": "couvertures roulées tissu à carreaux sangles réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-63-3-mise-de-cote-de-couvertures-de-camping.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c0aaf9265a3a112aa7293e12161e625fecc2801b99f1425e9a556df7b9b1f028",
+      "visual_label": "Mise de côté de couvertures de camping",
+      "visual_keywords": [
+        "couvertures roulées",
+        "tissu à carreaux",
+        "sangles",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de couvertures de camping",
+      "current_keywords": "couvertures roulées tissu à carreaux sangles mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-63-4-partage-de-couvertures-de-camping-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4df9012362e354ca99a943d9dcbc6c52660d989fb3596bc5facdb05579b1824f",
+      "visual_label": "Partage de couvertures de camping en lots égaux",
+      "visual_keywords": [
+        "couvertures roulées",
+        "tissu à carreaux",
+        "sangles",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de couvertures de camping en lots égaux",
+      "current_keywords": "couvertures roulées tissu à carreaux sangles distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-66-1-reception-de-lots-de-colis-ficeles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "59e97f371c57e7921789e7ff06b56c1597c31ddd690433d5365a067b1c9b705f",
+      "visual_label": "Réception de lots de colis ficelés",
+      "visual_keywords": [
+        "colis postaux",
+        "papier kraft",
+        "ficelle",
+        "cartons",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de colis ficelés",
+      "current_keywords": "colis postaux papier kraft ficelle cartons réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-66-2-des-colis-ficeles-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e45feb9e2ef0e90c14b0b2a91b5a62e1496ca1c8183fe36b018ef6343cd052a4",
+      "visual_label": "Des colis ficelés de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "colis postaux",
+        "papier kraft",
+        "ficelle",
+        "cartons",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des colis ficelés de la réserve rejoignent le stock",
+      "current_keywords": "colis postaux papier kraft ficelle cartons réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-66-3-mise-de-cote-de-colis-ficeles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "35be41f727486f9447d1b0b99a6f3025c593b7d2d09e1bea6e98b110184fe7cf",
+      "visual_label": "Mise de côté de colis ficelés",
+      "visual_keywords": [
+        "colis postaux",
+        "papier kraft",
+        "ficelle",
+        "cartons",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de colis ficelés",
+      "current_keywords": "colis postaux papier kraft ficelle cartons mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-66-4-partage-de-colis-ficeles-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e5db3f28ae4398f273497275494c5c9aa54a25ca69c1abd1a728c3a28ced3b15",
+      "visual_label": "Partage de colis ficelés en lots égaux",
+      "visual_keywords": [
+        "colis postaux",
+        "papier kraft",
+        "ficelle",
+        "cartons",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de colis ficelés en lots égaux",
+      "current_keywords": "colis postaux papier kraft ficelle cartons distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-69-1-reception-de-lots-de-maillots-de-sport.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a4bf0f2096d4f673787b0edebe3ea091202855c909784e7f4e4490ffa81d18d6",
+      "visual_label": "Réception de lots de maillots de sport",
+      "visual_keywords": [
+        "maillots pliés",
+        "maillots bleus et rouges",
+        "vêtements de sport",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de maillots de sport",
+      "current_keywords": "maillots pliés maillots bleus et rouges vêtements de sport réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-69-2-des-maillots-de-sport-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a037fbbf087298459bf2c717118c5bc1909c117fef6f80f7ef4cc63ccc408766",
+      "visual_label": "Des maillots de sport de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "maillots pliés",
+        "maillots bleus et rouges",
+        "vêtements de sport",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des maillots de sport de la réserve rejoignent le stock",
+      "current_keywords": "maillots pliés maillots bleus et rouges vêtements de sport réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-69-3-mise-de-cote-de-maillots-de-sport.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ac2bfecdd2686157ee708c5c2bcf14d74b5d76c890bb6149219424d9689393c8",
+      "visual_label": "Mise de côté de maillots de sport",
+      "visual_keywords": [
+        "maillots pliés",
+        "maillots bleus et rouges",
+        "vêtements de sport",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de maillots de sport",
+      "current_keywords": "maillots pliés maillots bleus et rouges vêtements de sport mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-69-4-partage-de-maillots-de-sport-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "62c7603c04495abeec9020f73c98d63b64041171e90078e4069f4fbfe51798df",
+      "visual_label": "Partage de maillots de sport en lots égaux",
+      "visual_keywords": [
+        "maillots pliés",
+        "maillots bleus et rouges",
+        "vêtements de sport",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de maillots de sport en lots égaux",
+      "current_keywords": "maillots pliés maillots bleus et rouges vêtements de sport distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-72-1-reception-de-lots-de-plans-de-ville.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c411a5ebc85c362baa9a5fe875b2c5e8f168e5861308860826cc22194f86961e",
+      "visual_label": "Réception de lots de plans de ville",
+      "visual_keywords": [
+        "plans de ville",
+        "cartes imprimées",
+        "plateaux",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de plans de ville",
+      "current_keywords": "plans de ville cartes imprimées plateaux réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-72-2-des-plans-de-ville-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d26024bd775f28f8c13aead510ace904fe4f02d26eaf08f882fc083b474c5e61",
+      "visual_label": "Des plans de ville de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "plans de ville",
+        "cartes imprimées",
+        "plateaux",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des plans de ville de la réserve rejoignent le stock",
+      "current_keywords": "plans de ville cartes imprimées plateaux réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-72-3-mise-de-cote-de-plans-de-ville.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "be461128098394b089d2c784db30c903010df0cf41b4b5faede27931e9492ff9",
+      "visual_label": "Mise de côté de plans de ville",
+      "visual_keywords": [
+        "plans de ville",
+        "cartes imprimées",
+        "plateaux",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de plans de ville",
+      "current_keywords": "plans de ville cartes imprimées plateaux mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-72-4-partage-de-plans-de-ville-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "154b24b9f1e9ec3088160af03db0f6cf24579e96b70f9e4fe67bc16b4102f624",
+      "visual_label": "Partage de plans de ville en lots égaux",
+      "visual_keywords": [
+        "plans de ville",
+        "cartes imprimées",
+        "plateaux",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de plans de ville en lots égaux",
+      "current_keywords": "plans de ville cartes imprimées plateaux distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-75-1-reception-de-lots-de-regimes-de-bananes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "01cd6421f0129ec01c017c95bc3eb23212bab22f07bcbabef1295f4684661396",
+      "visual_label": "Réception de lots de régimes de bananes",
+      "visual_keywords": [
+        "bananes jaunes",
+        "régimes",
+        "caissettes",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de régimes de bananes",
+      "current_keywords": "bananes jaunes régimes caissettes réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-75-2-des-regimes-de-bananes-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f0b5e13db3cd3f43d0fa6859f9bc26e2d0f7b53855e93b44a9b2c2d6414319af",
+      "visual_label": "Des régimes de bananes de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "bananes jaunes",
+        "régimes",
+        "caissettes",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des régimes de bananes de la réserve rejoignent le stock",
+      "current_keywords": "bananes jaunes régimes caissettes réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-75-3-mise-de-cote-de-regimes-de-bananes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ebad6e4214aeab5e07ed1d9772c593e8a9d92297a8b728995235250707a661ce",
+      "visual_label": "Mise de côté de régimes de bananes",
+      "visual_keywords": [
+        "bananes jaunes",
+        "régimes",
+        "caissettes",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de régimes de bananes",
+      "current_keywords": "bananes jaunes régimes caissettes mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-75-4-partage-de-regimes-de-bananes-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "452a02d403cf9240aebe7b17410ce1dcc6c93e4c057f51656b3826cb786fd4e4",
+      "visual_label": "Partage de régimes de bananes en lots égaux",
+      "visual_keywords": [
+        "bananes jaunes",
+        "régimes",
+        "caissettes",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de régimes de bananes en lots égaux",
+      "current_keywords": "bananes jaunes régimes caissettes distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-78-1-reception-de-lots-de-paniers-en-osier.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2de35271084211fc29eabb6994ebafd4d39b5ab8d66e3d852dca30c37a915418",
+      "visual_label": "Réception de lots de paniers en osier",
+      "visual_keywords": [
+        "paniers en osier",
+        "anses",
+        "vannerie",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de paniers en osier",
+      "current_keywords": "paniers en osier anses vannerie réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-78-2-des-paniers-en-osier-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "561bda4c0bdcc06e6340861aacb81f0613a95d30c907989d13105bb1e533786e",
+      "visual_label": "Des paniers en osier de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "paniers en osier",
+        "anses",
+        "vannerie",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des paniers en osier de la réserve rejoignent le stock",
+      "current_keywords": "paniers en osier anses vannerie réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-78-3-mise-de-cote-de-paniers-en-osier.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "36b6f4aeb7d7aa1d3a7247cf096ca077ffeafcfc017c6c159cfbae468e820335",
+      "visual_label": "Mise de côté de paniers en osier",
+      "visual_keywords": [
+        "paniers en osier",
+        "anses",
+        "vannerie",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de paniers en osier",
+      "current_keywords": "paniers en osier anses vannerie mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-78-4-partage-de-paniers-en-osier-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8fc1baf5bde271330a839ee0c4a052aa0d015cb2eba59565c5e0597b03173831",
+      "visual_label": "Partage de paniers en osier en lots égaux",
+      "visual_keywords": [
+        "paniers en osier",
+        "anses",
+        "vannerie",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de paniers en osier en lots égaux",
+      "current_keywords": "paniers en osier anses vannerie distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-81-1-reception-de-lots-de-broches-decoratives.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6fe9b2e6ed7f72bd0896a1a3709d1bddf005e71ea46271ed599fa86b51cb58c5",
+      "visual_label": "Réception de lots de broches décoratives",
+      "visual_keywords": [
+        "broches",
+        "bijoux",
+        "motifs de fleurs",
+        "plateaux",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de broches décoratives",
+      "current_keywords": "broches bijoux motifs de fleurs plateaux réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-81-2-des-broches-decoratives-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "42fbd96c86941ca9815a8984beb33d0210003d7686c508c4a5b4b3ae29c76ae7",
+      "visual_label": "Des broches décoratives de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "broches",
+        "bijoux",
+        "motifs de fleurs",
+        "plateaux",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des broches décoratives de la réserve rejoignent le stock",
+      "current_keywords": "broches bijoux motifs de fleurs plateaux réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-81-3-mise-de-cote-de-broches-decoratives.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "492a080cc2e7351ff5dfd3122dc089baa0270ecffcf7c440959f8ccc3faad304",
+      "visual_label": "Mise de côté de broches décoratives",
+      "visual_keywords": [
+        "broches",
+        "bijoux",
+        "motifs de fleurs",
+        "plateaux",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de broches décoratives",
+      "current_keywords": "broches bijoux motifs de fleurs plateaux mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-81-4-partage-de-broches-decoratives-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "72599289263f25e592cad8d6016c28b56ca9bacfa6f2285ddfdba094606e21c8",
+      "visual_label": "Partage de broches décoratives en lots égaux",
+      "visual_keywords": [
+        "broches",
+        "bijoux",
+        "motifs de fleurs",
+        "plateaux",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de broches décoratives en lots égaux",
+      "current_keywords": "broches bijoux motifs de fleurs plateaux distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-84-1-reception-de-lots-de-pions-colores.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "80fdb0ae4f503a213d2a70b0e771c4babb5d9a8c4af18f5afae3e0f37c1d893e",
+      "visual_label": "Réception de lots de pions colorés",
+      "visual_keywords": [
+        "pions de jeu",
+        "couleurs primaires",
+        "plateaux bois",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de pions colorés",
+      "current_keywords": "pions de jeu couleurs primaires plateaux bois réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-84-2-des-pions-colores-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e8cf4e35999330c93329f3875231bea0c6606204778622e226997cb41c468331",
+      "visual_label": "Des pions colorés de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "pions de jeu",
+        "couleurs primaires",
+        "plateaux bois",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des pions colorés de la réserve rejoignent le stock",
+      "current_keywords": "pions de jeu couleurs primaires plateaux bois réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-84-3-mise-de-cote-de-pions-colores.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2e819d2dcea8024dd239f84ad023009011283a9afe8dacf021d55b011bbf82f3",
+      "visual_label": "Mise de côté de pions colorés",
+      "visual_keywords": [
+        "pions de jeu",
+        "couleurs primaires",
+        "plateaux bois",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de pions colorés",
+      "current_keywords": "pions de jeu couleurs primaires plateaux bois mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-84-4-partage-de-pions-colores-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "18e4aefe51e1c92fa0887f1e6a236624c15e7df9ac3848fb66b53e91f91373a9",
+      "visual_label": "Partage de pions colorés en lots égaux",
+      "visual_keywords": [
+        "pions de jeu",
+        "couleurs primaires",
+        "plateaux bois",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de pions colorés en lots égaux",
+      "current_keywords": "pions de jeu couleurs primaires plateaux bois distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-87-1-reception-de-lots-de-ballons-de-sport.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "98cb814b33264812d3b1735b272ce599c5ca97e68b2634555a7706d3a35f7810",
+      "visual_label": "Réception de lots de ballons de sport",
+      "visual_keywords": [
+        "ballons de football",
+        "ballons de basket",
+        "ballons de volley",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de ballons de sport",
+      "current_keywords": "ballons de football ballons de basket ballons de volley réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-87-2-des-ballons-de-sport-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "546e665e69100a3ef29002e93eb02e7807c01aec88a0e1e2e5167cc8cb717ac1",
+      "visual_label": "Des ballons de sport de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "ballons de football",
+        "ballons de basket",
+        "ballons de volley",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des ballons de sport de la réserve rejoignent le stock",
+      "current_keywords": "ballons de football ballons de basket ballons de volley réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-87-3-mise-de-cote-de-ballons-de-sport.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2480ab839308ec95334f2f0d264cdee13f4dce7f0262644225a03359f65ebe61",
+      "visual_label": "Mise de côté de ballons de sport",
+      "visual_keywords": [
+        "ballons de football",
+        "ballons de basket",
+        "ballons de volley",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de ballons de sport",
+      "current_keywords": "ballons de football ballons de basket ballons de volley mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-87-4-partage-de-ballons-de-sport-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "08cf73eed3cf33cc94d024e15ce18fc6f0600792313c871d8307e3393d79ab6d",
+      "visual_label": "Partage de ballons de sport en lots égaux",
+      "visual_keywords": [
+        "ballons de football",
+        "ballons de basket",
+        "ballons de volley",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de ballons de sport en lots égaux",
+      "current_keywords": "ballons de football ballons de basket ballons de volley distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-90-1-reception-de-lots-de-regles-graduees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ed7c59c238a0db97c215e98b13d249a18724a4953209066dbad2da13238fbd95",
+      "visual_label": "Réception de lots de règles graduées",
+      "visual_keywords": [
+        "règles graduées",
+        "règles transparentes",
+        "règles en lots",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de règles graduées",
+      "current_keywords": "règles graduées règles transparentes règles en lots réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-90-2-des-regles-graduees-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "589b5bda2515eae41627e3e0e7ecbc970526c96b1fb97f315ad400124a97cd70",
+      "visual_label": "Des règles graduées de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "règles graduées",
+        "règles transparentes",
+        "règles en lots",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des règles graduées de la réserve rejoignent le stock",
+      "current_keywords": "règles graduées règles transparentes règles en lots réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-90-3-mise-de-cote-de-regles-graduees.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b35f953521afe0b58ff8dc9020f177b4da52e264c36cdca39beb5596087b456e",
+      "visual_label": "Mise de côté de règles graduées",
+      "visual_keywords": [
+        "règles graduées",
+        "règles transparentes",
+        "règles en lots",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de règles graduées",
+      "current_keywords": "règles graduées règles transparentes règles en lots mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-90-4-partage-de-regles-graduees-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ef54d78782849b8181a9b9ca595b3eac0208f4dcd00dd8cf9e4f9c1909e056c6",
+      "visual_label": "Partage de règles graduées en lots égaux",
+      "visual_keywords": [
+        "règles graduées",
+        "règles transparentes",
+        "règles en lots",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de règles graduées en lots égaux",
+      "current_keywords": "règles graduées règles transparentes règles en lots distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-93-1-reception-de-lots-de-buches-de-bois.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "51bbfa0605d6418a91b83a0bf4377d3d11f82e963be623e82d870b08491be5a3",
+      "visual_label": "Réception de lots de bûches de bois",
+      "visual_keywords": [
+        "bûches fendues",
+        "écorce",
+        "bois de chauffage",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de bûches de bois",
+      "current_keywords": "bûches fendues écorce bois de chauffage réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-93-2-des-buches-de-bois-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1b7ede4d8288b1db8daa65f76715e3797d87d98af590feccfa2a970b9f90f672",
+      "visual_label": "Des bûches de bois de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "bûches fendues",
+        "écorce",
+        "bois de chauffage",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des bûches de bois de la réserve rejoignent le stock",
+      "current_keywords": "bûches fendues écorce bois de chauffage réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-93-3-mise-de-cote-de-buches-de-bois.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ea87cc43c56979a9f2af27a30037a0887a54cdc59898e6c2512f5c2e03903b8e",
+      "visual_label": "Mise de côté de bûches de bois",
+      "visual_keywords": [
+        "bûches fendues",
+        "écorce",
+        "bois de chauffage",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de bûches de bois",
+      "current_keywords": "bûches fendues écorce bois de chauffage mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-93-4-partage-de-buches-de-bois-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "970c4112be09bcafd0961e1d5c0cc5b42ad38f12a64aec1b31d2e9dd33a3022e",
+      "visual_label": "Partage de bûches de bois en lots égaux",
+      "visual_keywords": [
+        "bûches fendues",
+        "écorce",
+        "bois de chauffage",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de bûches de bois en lots égaux",
+      "current_keywords": "bûches fendues écorce bois de chauffage distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-96-1-reception-de-lots-de-paires-de-ciseaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8470700ccb30c514c64ad952671d6c9194e7ea9b355ba2567e2eaa02d921d4ea",
+      "visual_label": "Réception de lots de paires de ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "anneaux rouges jaunes et bleus",
+        "matériel de bricolage",
+        "réception",
+        "plateaux",
+        "lots"
+      ],
+      "current_label": "Réception de lots de paires de ciseaux",
+      "current_keywords": "ciseaux anneaux rouges jaunes et bleus matériel de bricolage réception plateaux lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-96-2-des-paires-de-ciseaux-de-la-reserve-rejoignent-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6a8e85a00b876b8114438557644ba4f53474f0ee042f5944acbb608eb2a1667a",
+      "visual_label": "Des paires de ciseaux de la réserve rejoignent le stock",
+      "visual_keywords": [
+        "ciseaux",
+        "anneaux rouges jaunes et bleus",
+        "matériel de bricolage",
+        "réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Des paires de ciseaux de la réserve rejoignent le stock",
+      "current_keywords": "ciseaux anneaux rouges jaunes et bleus matériel de bricolage réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-96-3-mise-de-cote-de-paires-de-ciseaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c53b4d5cbd8f5db5e7202c5d5f8d7d013c16d42aade16d8629042f9b9673e44a",
+      "visual_label": "Mise de côté de paires de ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "anneaux rouges jaunes et bleus",
+        "matériel de bricolage",
+        "mise en réserve",
+        "caisse ouverte"
+      ],
+      "current_label": "Mise de côté de paires de ciseaux",
+      "current_keywords": "ciseaux anneaux rouges jaunes et bleus matériel de bricolage mise en réserve caisse ouverte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-masd-96-4-partage-de-paires-de-ciseaux-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e8305eed0ec3d4e56b63eeed77e3c05ebc4a4aa198caae8e54b5f70811385767",
+      "visual_label": "Partage de paires de ciseaux en lots égaux",
+      "visual_keywords": [
+        "ciseaux",
+        "anneaux rouges jaunes et bleus",
+        "matériel de bricolage",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de paires de ciseaux en lots égaux",
+      "current_keywords": "ciseaux anneaux rouges jaunes et bleus matériel de bricolage distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-83-1-deux-personnes-receptionnent-des-tables-en-bois.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "09d32a2fcad1ff9f6286ad91b262f53387e2494ad840946ee7c9eabcbc96a2f0",
+      "visual_label": "Deux personnes réceptionnent des tables en bois",
+      "visual_keywords": [
+        "petites tables carrées",
+        "tables en bois",
+        "réception",
+        "mobilier"
+      ],
+      "current_label": "Deux personnes réceptionnent des tables en bois",
+      "current_keywords": "petites tables carrées tables en bois réception mobilier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-83-2-deux-personnes-mettent-une-table-de-cote.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "eac3a2e268f2465734c1a367f40c90f5b69cccd7c6cf480a2c4594d14004861b",
+      "visual_label": "Deux personnes mettent une table de côté",
+      "visual_keywords": [
+        "table en bois",
+        "meuble déplacé",
+        "deux personnes",
+        "mettre de côté"
+      ],
+      "current_label": "Deux personnes mettent une table de côté",
+      "current_keywords": "table en bois meuble déplacé deux personnes mettre de côté"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-83-3-des-tables-identiques-reparties-en-groupes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fa549b4b378fef1cc7cad42bb6f3af3e6a10487e6b30f8ee73001741ac5e0072",
+      "visual_label": "Des tables identiques réparties en groupes",
+      "visual_keywords": [
+        "tables en bois",
+        "tables carrées",
+        "rangement",
+        "partage"
+      ],
+      "current_label": "Des tables identiques réparties en groupes",
+      "current_keywords": "tables en bois tables carrées rangement partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-86-1-reception-de-lots-de-bouquets.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fbf9c7b2471f8fbf3351d4113814b262b6e194eaa3fcb23047e962e401cebc27",
+      "visual_label": "Réception de lots de bouquets",
+      "visual_keywords": [
+        "fleurs coupées",
+        "bouquets roses et jaunes",
+        "tiges",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de bouquets",
+      "current_keywords": "fleurs coupées bouquets roses et jaunes tiges réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-86-2-mise-de-cote-de-bouquets.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e390d0edacf6766c64cbc453410f13a52880c129a5831bff8159d7e14451aba5",
+      "visual_label": "Mise de côté de bouquets",
+      "visual_keywords": [
+        "fleurs coupées",
+        "bouquets roses et jaunes",
+        "tiges",
+        "mise en réserve",
+        "caisse"
+      ],
+      "current_label": "Mise de côté de bouquets",
+      "current_keywords": "fleurs coupées bouquets roses et jaunes tiges mise en réserve caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-86-3-partage-de-bouquets-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f8c9bfd2732de213a5c36016e0e84ced8e71ba0c9fdb43be7480c5e8fe0b2141",
+      "visual_label": "Partage de bouquets en lots égaux",
+      "visual_keywords": [
+        "fleurs coupées",
+        "bouquets roses et jaunes",
+        "tiges",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de bouquets en lots égaux",
+      "current_keywords": "fleurs coupées bouquets roses et jaunes tiges distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-89-1-reception-de-lots-de-gommes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "655df6012ee21a0abeb671555557aa5e771a8721f74533a5a77e046e1290abbb",
+      "visual_label": "Réception de lots de gommes",
+      "visual_keywords": [
+        "gommes roses et blanches",
+        "gommes à effacer",
+        "bacs",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de gommes",
+      "current_keywords": "gommes roses et blanches gommes à effacer bacs réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-89-2-mise-de-cote-de-gommes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "267a2d5f37974097fff0ac210cabb75293b33390fe78e138546f53846463a57c",
+      "visual_label": "Mise de côté de gommes",
+      "visual_keywords": [
+        "gommes roses et blanches",
+        "gommes à effacer",
+        "bacs",
+        "mise en réserve",
+        "caisse"
+      ],
+      "current_label": "Mise de côté de gommes",
+      "current_keywords": "gommes roses et blanches gommes à effacer bacs mise en réserve caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-89-3-partage-de-gommes-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4399b156ddec77b8943f7bd715e65906b801c46f783fee2ab9cabbea6ab4dd3d",
+      "visual_label": "Partage de gommes en lots égaux",
+      "visual_keywords": [
+        "gommes roses et blanches",
+        "gommes à effacer",
+        "bacs",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de gommes en lots égaux",
+      "current_keywords": "gommes roses et blanches gommes à effacer bacs distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-92-1-reception-de-lots-de-biscuits-aux-pepites.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "92499d73265aa6ce631e34e88b2682fa01ed5223d5841a3ae8096a2d2702234c",
+      "visual_label": "Réception de lots de biscuits aux pépites",
+      "visual_keywords": [
+        "biscuits ronds",
+        "pépites de chocolat",
+        "plaques",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de biscuits aux pépites",
+      "current_keywords": "biscuits ronds pépites de chocolat plaques réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-92-2-mise-de-cote-de-biscuits-aux-pepites.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3fb5f4760f9acc2cfd5acad6172c1d226aae77286620553d93b550a4cb949a90",
+      "visual_label": "Mise de côté de biscuits aux pépites",
+      "visual_keywords": [
+        "biscuits ronds",
+        "pépites de chocolat",
+        "plaques",
+        "mise en réserve",
+        "caisse"
+      ],
+      "current_label": "Mise de côté de biscuits aux pépites",
+      "current_keywords": "biscuits ronds pépites de chocolat plaques mise en réserve caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-92-3-partage-de-biscuits-aux-pepites-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "107bc8cc4ea06ca15d0697a21539f139589cfdd206f9a1c35d68b03ad84b0c66",
+      "visual_label": "Partage de biscuits aux pépites en lots égaux",
+      "visual_keywords": [
+        "biscuits ronds",
+        "pépites de chocolat",
+        "plaques",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de biscuits aux pépites en lots égaux",
+      "current_keywords": "biscuits ronds pépites de chocolat plaques distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-95-1-reception-de-lots-de-grappes-de-raisin-vert.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "798ec695de16622ab8cbbd5e27684629ea8937d6c5e3631524414a049f1f63b9",
+      "visual_label": "Réception de lots de grappes de raisin vert",
+      "visual_keywords": [
+        "raisins verts",
+        "grappes de raisin",
+        "cagettes",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de grappes de raisin vert",
+      "current_keywords": "raisins verts grappes de raisin cagettes réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-95-2-mise-de-cote-de-grappes-de-raisin-vert.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "85b0f50fa26c18aeb6e8fb6299add676c7d0715c6f69d5c6d208e0281b115fa6",
+      "visual_label": "Mise de côté de grappes de raisin vert",
+      "visual_keywords": [
+        "raisins verts",
+        "grappes de raisin",
+        "cagettes",
+        "mise en réserve",
+        "caisse"
+      ],
+      "current_label": "Mise de côté de grappes de raisin vert",
+      "current_keywords": "raisins verts grappes de raisin cagettes mise en réserve caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-95-3-partage-de-grappes-de-raisin-vert-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7b71342e7f3d2553079c9fdcf4e55b2c593208cba645a239cd7d384c45570f61",
+      "visual_label": "Partage de grappes de raisin vert en lots égaux",
+      "visual_keywords": [
+        "raisins verts",
+        "grappes de raisin",
+        "cagettes",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de grappes de raisin vert en lots égaux",
+      "current_keywords": "raisins verts grappes de raisin cagettes distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-98-1-reception-de-lots-de-galets.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "16a256f2095335b3197ecd09cac4b195d1014f1deb7111c04b114967b440512d",
+      "visual_label": "Réception de lots de galets",
+      "visual_keywords": [
+        "pierres rondes",
+        "galets gris",
+        "plateaux",
+        "réception",
+        "lots"
+      ],
+      "current_label": "Réception de lots de galets",
+      "current_keywords": "pierres rondes galets gris plateaux réception lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-98-2-mise-de-cote-de-galets.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3c521faafa9ef7ed84b868c0f0830e152cf4b2f74c8d70ebfa1db4b6a994d426",
+      "visual_label": "Mise de côté de galets",
+      "visual_keywords": [
+        "pierres rondes",
+        "galets gris",
+        "plateaux",
+        "mise en réserve",
+        "caisse"
+      ],
+      "current_label": "Mise de côté de galets",
+      "current_keywords": "pierres rondes galets gris plateaux mise en réserve caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-obj-msd-98-3-partage-de-galets-en-lots-egaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "aac47c19b9f0be3d6fd024cc5e3ba5fcb4cf269895d8067fe7221f14ce768eeb",
+      "visual_label": "Partage de galets en lots égaux",
+      "visual_keywords": [
+        "pierres rondes",
+        "galets gris",
+        "plateaux",
+        "distribution",
+        "partage",
+        "lots"
+      ],
+      "current_label": "Partage de galets en lots égaux",
+      "current_keywords": "pierres rondes galets gris plateaux distribution partage lots"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-prix-identique-1-des-etiquettes-bleues-indiquent-un-prix-identique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "161174f02a361ced3d13fe23c5768c3234cbfeb16a594b35dc1225b271a35eef",
+      "visual_label": "Des étiquettes bleues indiquent un prix identique",
+      "visual_keywords": [
+        "étiquettes bleues",
+        "pièces",
+        "prix identiques",
+        "mains"
+      ],
+      "current_label": "Des étiquettes bleues indiquent un prix identique",
+      "current_keywords": "étiquettes bleues pièces prix identiques mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-prix-identique-2-des-etiquettes-vertes-indiquent-un-prix-identique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f1d7e964d0931b16f69546c115f98adc265e6d07da0d85591892d6d8dddf6f3a",
+      "visual_label": "Des étiquettes vertes indiquent un prix identique",
+      "visual_keywords": [
+        "étiquettes vertes",
+        "pièces",
+        "prix identiques",
+        "mains"
+      ],
+      "current_label": "Des étiquettes vertes indiquent un prix identique",
+      "current_keywords": "étiquettes vertes pièces prix identiques mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-prix-identique-3-des-etiquettes-violettes-indiquent-un-prix-identique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5f6fc63891bc77673de5e194a0a9f58b66542bba0d3ee446b4b91d46bed036c1",
+      "visual_label": "Des étiquettes violettes indiquent un prix identique",
+      "visual_keywords": [
+        "étiquettes violettes",
+        "pièces",
+        "prix identiques",
+        "mains"
+      ],
+      "current_label": "Des étiquettes violettes indiquent un prix identique",
+      "current_keywords": "étiquettes violettes pièces prix identiques mains"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-temps-100-des-tablettes-de-chocolat-preparees-pres-dun-minuteur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "10a57d069603665da7a8ecc07c871467c6f7b15216b4569bacb9618e989e3d97",
+      "visual_label": "Des tablettes de chocolat préparées près d’un minuteur",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "carrés de chocolat",
+        "minuteur",
+        "tablier"
+      ],
+      "current_label": "Des tablettes de chocolat préparées près d’un minuteur",
+      "current_keywords": "tablettes de chocolat carrés de chocolat minuteur tablier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-temps-53-deux-personnes-alignent-des-chaises.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "12b2e300e5e4f8077c2400c9afaa39160944902649cc12465ff6d65ab4b9bd4c",
+      "visual_label": "Deux personnes alignent des chaises",
+      "visual_keywords": [
+        "minuteur",
+        "chaises",
+        "fauteuil roulant",
+        "mise en place"
+      ],
+      "current_label": "Deux personnes alignent des chaises",
+      "current_keywords": "minuteur chaises fauteuil roulant mise en place"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-temps-63-des-couvertures-pliees-pres-dun-minuteur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a9239eb101ad9e0a2af16206957af100faeb2d22450bd6d7b135e1ce32ae63a1",
+      "visual_label": "Des couvertures pliées près d’un minuteur",
+      "visual_keywords": [
+        "minuteur",
+        "couvertures pliées",
+        "tissu",
+        "deux personnes"
+      ],
+      "current_label": "Des couvertures pliées près d’un minuteur",
+      "current_keywords": "minuteur couvertures pliées tissu deux personnes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/multi-temps-65-des-billes-rangees-dans-des-bols.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a321ae2aa3f17c6b1fa40e9d7a51739cdeb8e99e0d8b567370a700dc6edc20e0",
+      "visual_label": "Des billes rangées dans des bols",
+      "visual_keywords": [
+        "minuteur",
+        "billes de verre",
+        "billes colorées",
+        "bols"
+      ],
+      "current_label": "Des billes rangées dans des bols",
+      "current_keywords": "minuteur billes de verre billes colorées bols"
     }
   ]
 }

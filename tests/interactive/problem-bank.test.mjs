@@ -170,17 +170,16 @@ test('chaque série de scènes couvre toutes les actions et garde le corrigé et
   assert.deepEqual(checked, new Set(Object.keys(additionalScenes)))
 })
 
-test('les additions et soustractions combinées ont une image distincte par action', () => {
+test('la banque de problèmes illustre chaque action avec une image distincte', () => {
   for (const type of Object.keys(groupedProblemFamilies)) {
     for (const { key, count } of groupedProblemOperations(type)) {
-      if (!['+×', '+÷', '−×', '−÷'].includes(key)) continue
       const selection = problemSelectionForOperations(key)
       const items = groupedProblemItems(type, count, createRng(52), 'facile', selection)
       assert.equal(items.length, count, `${type} ${key}`)
       for (const item of items) {
         const { problemTemplateId: id } = item
         const sequence = problemActionSequence(item)
-        assert(sequence?.scenes.length >= 2, id)
+        assert(sequence?.scenes.length >= (key.length > 1 ? 2 : 1), id)
         const images = sequence.scenes.map(({ image }) => image)
         assert.equal(new Set(images).size, images.length, id)
         assert.deepEqual(problemIllustrations(item).map(({ image }) => image), images, id)
