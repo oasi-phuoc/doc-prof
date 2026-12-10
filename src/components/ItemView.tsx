@@ -465,7 +465,7 @@ export function ItemView({
         {item.geometryWorkshop && <GeometryWorkshopView workshop={item.geometryWorkshop} mode={mode} part={geometryWorkshopPart} answerColor={mathAnswerColor} />}
         {item.gridFrieze && <GridFriezeView patterns={item.gridFrieze} mode={mode} />}
         {item.figureConstruction && <FigureConstructionView item={item} exercise={item.figureConstruction} mode={mode} />}
-        {item.numberDrawing && <ConnectNumberDrawing drawing={item.numberDrawing} mode={mode} />}
+        {item.numberDrawing && <ConnectNumberDrawing drawing={item.numberDrawing} mode={mode} themeColor={mathAnswerColor} />}
         {item.countingCase && <CountingCollectionsView exercise={item.countingCase} mode={mode} compact={compactMathStudy} />}
         {item.bagObject && <BagArithmeticView item={item} mode={mode} />}
         {item.illustratedArithmetic && <IllustratedArithmeticView item={item} exercise={item.illustratedArithmetic} mode={mode} number={index + 1} />}

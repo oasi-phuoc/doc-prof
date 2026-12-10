@@ -96,7 +96,7 @@ function legacyDrawingPoints(drawing: NumberDrawing): Point[] {
     })))
 }
 
-function numberDrawingImage(drawing: NumberDrawing, solved: boolean) {
+function numberDrawingImage(drawing: NumberDrawing, solved: boolean, themeColor: string) {
   if (typeof document === 'undefined') return undefined
   const template = numberDrawingTemplates.find(({ id }) => id === drawing.id)
   const height = template ? Math.round(WIDTH * template.height / template.width) : HEIGHT
@@ -125,7 +125,7 @@ function numberDrawingImage(drawing: NumberDrawing, solved: boolean) {
   context.font = `bold ${labelHeight}px Arial, sans-serif`
   context.textAlign = 'center'
   context.textBaseline = 'middle'
-  context.fillStyle = '#22242a'
+  context.fillStyle = themeColor
   context.lineWidth = 3
   context.lineJoin = 'round'
   context.strokeStyle = '#fff'
@@ -153,9 +153,11 @@ function numberDrawingImage(drawing: NumberDrawing, solved: boolean) {
   return { src: canvas.toDataURL(), start: points[0]!, height, art: template && `${artDirectory}${template.id}.webp` }
 }
 
-export function ConnectNumberDrawing({ drawing, mode }: { drawing: NumberDrawing; mode: PreviewMode }) {
+export function ConnectNumberDrawing({ drawing, mode, themeColor = '#22242a' }: {
+  drawing: NumberDrawing; mode: PreviewMode; themeColor?: string
+}) {
   const solved = mode === 'answers'
-  const image = useMemo(() => numberDrawingImage(drawing, solved), [drawing, solved])
+  const image = useMemo(() => numberDrawingImage(drawing, solved, themeColor), [drawing, solved, themeColor])
   return (
     <figure className="connect-number-drawing" style={image ? { '--connect-number-ratio': WIDTH / image.height } as CSSProperties : undefined}>
       {solved && <figcaption>{drawing.name}</figcaption>}
