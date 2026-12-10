@@ -2,6 +2,7 @@ import { authoredProblemIllustrations } from './illustrated-problems'
 import { fmt } from './column-arith'
 import { listFalcProblems, withoutWrittenProblemTitle } from './falc-problems'
 import additionScenes from './illustrated-problems/addition-scenes.json'
+import multiplicationDivisionScenes from './illustrated-problems/multiplication-division-scenes.json'
 import { problemActionSequence } from './problem-action-sequences'
 import type { MathItem } from './types'
 
@@ -96,7 +97,11 @@ function actionCue(file: string, label: string): PictureCue {
   return { image: picture(`actions/${file}`), label, scene: true }
 }
 
-const additionSequences: Readonly<Record<string, ReadonlyArray<{ file: string; caption: string }>>> = additionScenes
+type ActionBank = Readonly<Record<string, ReadonlyArray<{ file: string; caption: string }>>>
+const actionBanks: ReadonlyArray<readonly [string, ActionBank]> = [
+  ['addition', additionScenes],
+  ['multiplication-division', multiplicationDivisionScenes],
+]
 
 function jumpCount(count: number) {
   return `${fmt(count)} saut${count > 1 ? 's' : ''}`
@@ -151,8 +156,12 @@ export function problemIllustrations(item: MathItem): PictureCue[] {
   const sequence = problemActionSequence(item)
   if (sequence) return sequence.scenes
   const templateId = item.problemTemplateId
-  if (templateId && Object.hasOwn(additionSequences, templateId)) {
-    return additionSequences[templateId].map(({ file, caption }) => actionCue(`addition/${file}`, caption))
+  if (templateId) {
+    for (const [folder, bank] of actionBanks) {
+      if (Object.hasOwn(bank, templateId)) {
+        return bank[templateId].map(({ file, caption }) => actionCue(`${folder}/${file}`, caption))
+      }
+    }
   }
   const authored = authoredProblemIllustrations(item)
   if (authored) return authored

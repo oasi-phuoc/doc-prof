@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 10844,
-    "visually_reviewed": 7302,
+    "total": 10945,
+    "visually_reviewed": 7403,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 438,
+      "Identité visuelle": 539,
       "Gattegno": 225,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -192776,6 +192776,1554 @@
       ],
       "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
       "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/tasses-en-ceramique-en-lot-001-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f99bcb37e75dd2040fbd829d5343968ab7f7636f1eb83e04d19b76cecf25432c",
+      "visual_label": "Tasses en céramique en lot",
+      "visual_keywords": [
+        "tasses",
+        "céramique",
+        "lot",
+        "boîte",
+        "cliente"
+      ],
+      "current_label": "Tasses en céramique en lot",
+      "current_keywords": "tasses céramique lot boîte cliente"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/achat-de-tasses-a-la-piece-001-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0340e8a80a40872ca2cb8fe196169c16444f62284840731cfe68e7c8b0e558e9",
+      "visual_label": "Achat de tasses à la pièce",
+      "visual_keywords": [
+        "tasses",
+        "céramique",
+        "achat",
+        "caisse",
+        "cliente"
+      ],
+      "current_label": "Achat de tasses à la pièce",
+      "current_keywords": "tasses céramique achat caisse cliente"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/achat-dune-pile-de-bandes-dessinees-002-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b6f00d9d03bbd6873eb1cc215525e7a8ae1c6a6c5ae72b988e8e0210de74ac50",
+      "visual_label": "Achat d’une pile de bandes dessinées",
+      "visual_keywords": [
+        "bande dessinée",
+        "BD",
+        "livres",
+        "pile",
+        "achat",
+        "caisse"
+      ],
+      "current_label": "Achat d’une pile de bandes dessinées",
+      "current_keywords": "bande dessinée BD livres pile achat caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/selection-dautres-bandes-dessinees-002-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4b2992008bb2bd5f4e25ad63e7edb4fe454623394e1c504573979daa7d0578c9",
+      "visual_label": "Sélection d’autres bandes dessinées",
+      "visual_keywords": [
+        "bande dessinée",
+        "BD",
+        "livres",
+        "pile",
+        "choix"
+      ],
+      "current_label": "Sélection d’autres bandes dessinées",
+      "current_keywords": "bande dessinée BD livres pile choix"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/plateau-de-cafes-a-emporter-003-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8544700496b17df7c2cf6dfb575619747f6fd7be9996ab0c69eea06f0cb5f65a",
+      "visual_label": "Plateau de cafés à emporter",
+      "visual_keywords": [
+        "café",
+        "gobelets",
+        "couvercle",
+        "plateau",
+        "paiement"
+      ],
+      "current_label": "Plateau de cafés à emporter",
+      "current_keywords": "café gobelets couvercle plateau paiement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/deuxieme-commande-de-cafes-003-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6d992c6cc5456e27ab70cd46373df28b4973dedfc70ab6ca42dd569d9db87ef1",
+      "visual_label": "Deuxième commande de cafés",
+      "visual_keywords": [
+        "café",
+        "gobelets",
+        "couvercle",
+        "commande",
+        "barista"
+      ],
+      "current_label": "Deuxième commande de cafés",
+      "current_keywords": "café gobelets couvercle commande barista"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/pains-de-campagne-a-la-vente-004-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7f4ba9d272fb85ed6ca3bbf2ecd09cd40658a8a2d27bd2979ea1ee630bb76905",
+      "visual_label": "Pains de campagne à la vente",
+      "visual_keywords": [
+        "pains",
+        "boulangerie",
+        "sac",
+        "achat"
+      ],
+      "current_label": "Pains de campagne à la vente",
+      "current_keywords": "pains boulangerie sac achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/cliente-avec-des-billets-chez-le-boulanger-004-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d8d91fcf785ce2e2bf911ff6eab1283585efe4897bbab3249d496c5b8949f1bb",
+      "visual_label": "Cliente avec des billets chez le boulanger",
+      "visual_keywords": [
+        "pains",
+        "boulangerie",
+        "billets",
+        "achat"
+      ],
+      "current_label": "Cliente avec des billets chez le boulanger",
+      "current_keywords": "pains boulangerie billets achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/achat-de-bulbes-a-planter-005-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "13064580545d2186f5e5b07dc9dce52b8d5c879d8f91758341a14aedb87f1ef7",
+      "visual_label": "Achat de bulbes à planter",
+      "visual_keywords": [
+        "bulbes",
+        "racines",
+        "achat",
+        "jardinage"
+      ],
+      "current_label": "Achat de bulbes à planter",
+      "current_keywords": "bulbes racines achat jardinage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/bulbes-de-fleurs-mis-en-sachet-005-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "940028b3123bc0d53de361c326877b69b2457e4d88323906ba997bf925dc8649",
+      "visual_label": "Bulbes de fleurs mis en sachet",
+      "visual_keywords": [
+        "bulbes",
+        "racines",
+        "sachet",
+        "jardinage"
+      ],
+      "current_label": "Bulbes de fleurs mis en sachet",
+      "current_keywords": "bulbes racines sachet jardinage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/billes-jaunes-et-vertes-dans-une-coupelle-006-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c9e0eee4181407a687b90cbea00953885eda6019e76d1616148b8cbc3ec1eabe",
+      "visual_label": "Billes jaunes et vertes dans une coupelle",
+      "visual_keywords": [
+        "billes",
+        "jaune",
+        "vert",
+        "coupelle",
+        "verser"
+      ],
+      "current_label": "Billes jaunes et vertes dans une coupelle",
+      "current_keywords": "billes jaune vert coupelle verser"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/tri-des-billes-par-couleur-006-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "82ec656ed37b3b8ea15c0c2406c5fd3989b6d6702f28a02c54d2e1f2024c36a5",
+      "visual_label": "Tri des billes par couleur",
+      "visual_keywords": [
+        "billes",
+        "jaune",
+        "vert",
+        "sachets",
+        "tri"
+      ],
+      "current_label": "Tri des billes par couleur",
+      "current_keywords": "billes jaune vert sachets tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/cagettes-de-jeunes-plants-en-pots-007-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8b9e97dd2273a1e94a6b3ab14fa89d0be7815ebe58d85a4d358328f209210ffa",
+      "visual_label": "Cagettes de jeunes plants en pots",
+      "visual_keywords": [
+        "cagettes",
+        "semis",
+        "pots",
+        "plants",
+        "jardinage"
+      ],
+      "current_label": "Cagettes de jeunes plants en pots",
+      "current_keywords": "cagettes semis pots plants jardinage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/remise-dune-cagette-de-jeunes-plants-007-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a9dd9ae9dbb11d00da2e02f7c662eb112c48335e9366189f89db99e6a773099a",
+      "visual_label": "Remise d’une cagette de jeunes plants",
+      "visual_keywords": [
+        "cagette",
+        "semis",
+        "pots",
+        "plants",
+        "partage"
+      ],
+      "current_label": "Remise d’une cagette de jeunes plants",
+      "current_keywords": "cagette semis pots plants partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/feuilles-detiquettes-bleues-008-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "26c60865daf77c81d6c822218f7c78bb9487596907c2ddaef2dc433b6b218517",
+      "visual_label": "Feuilles d’étiquettes bleues",
+      "visual_keywords": [
+        "étiquettes",
+        "bleu",
+        "rangées",
+        "feuilles",
+        "papier"
+      ],
+      "current_label": "Feuilles d’étiquettes bleues",
+      "current_keywords": "étiquettes bleu rangées feuilles papier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/decoupe-dune-bande-detiquettes-bleues-008-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5d80cf345ed18209bea0306cf712b5c2cd3b9e0e447afba529db1968258ff8d7",
+      "visual_label": "Découpe d’une bande d’étiquettes bleues",
+      "visual_keywords": [
+        "étiquettes",
+        "bleu",
+        "rangée",
+        "ciseaux",
+        "découpe"
+      ],
+      "current_label": "Découpe d’une bande d’étiquettes bleues",
+      "current_keywords": "étiquettes bleu rangée ciseaux découpe"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/remise-dargent-aux-premiers-benevoles-009-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ac4f955b80e24c7bc5ac60d91d6703e40cc0ddce2c5a1797410fd55a17dd948c",
+      "visual_label": "Remise d’argent aux premiers bénévoles",
+      "visual_keywords": [
+        "billets",
+        "argent",
+        "remise",
+        "bénévoles"
+      ],
+      "current_label": "Remise d’argent aux premiers bénévoles",
+      "current_keywords": "billets argent remise bénévoles"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/preparation-de-plusieurs-parts-dargent-009-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0930174a76e0e1082f5b17b0e41b017226da6962fb72fea98bfc8ce2c8de0b05",
+      "visual_label": "Préparation de plusieurs parts d’argent",
+      "visual_keywords": [
+        "billets",
+        "argent",
+        "piles",
+        "partage",
+        "bénévoles"
+      ],
+      "current_label": "Préparation de plusieurs parts d’argent",
+      "current_keywords": "billets argent piles partage bénévoles"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/petit-pack-de-bouteilles-deau-010-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b4893523084e703526672ca9e8558ebcc4681709e2c9e0e45559272e09438f1b",
+      "visual_label": "Petit pack de bouteilles d’eau",
+      "visual_keywords": [
+        "bouteilles",
+        "eau",
+        "pack",
+        "emballage",
+        "client"
+      ],
+      "current_label": "Petit pack de bouteilles d’eau",
+      "current_keywords": "bouteilles eau pack emballage client"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/packs-de-quatre-et-six-bouteilles-010-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "067f456faa04dcc5ca877484fdec853995cf1d2c427ea77b2898cdebdf6fb442",
+      "visual_label": "Packs de quatre et six bouteilles",
+      "visual_keywords": [
+        "bouteilles",
+        "eau",
+        "quatre bouteilles",
+        "six bouteilles",
+        "packs",
+        "emballages"
+      ],
+      "current_label": "Packs de quatre et six bouteilles",
+      "current_keywords": "bouteilles eau quatre bouteilles six bouteilles packs emballages"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/premieres-affiches-a-la-sortie-de-limprimante-011-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3fa40ca21621f5d483dad27177aaea7e19e3d63257d9dafad025b20cd5c35709",
+      "visual_label": "Premières affiches à la sortie de l’imprimante",
+      "visual_keywords": [
+        "imprimante",
+        "affiches",
+        "impression",
+        "feuilles"
+      ],
+      "current_label": "Premières affiches à la sortie de l’imprimante",
+      "current_keywords": "imprimante affiches impression feuilles"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/affiches-recuperees-apres-limpression-011-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "50f15014b79d24f9c9d8974d29359e602c58b92f84cd7322b38f563d7d2abdac",
+      "visual_label": "Affiches récupérées après l’impression",
+      "visual_keywords": [
+        "imprimante",
+        "affiches",
+        "impression",
+        "feuilles"
+      ],
+      "current_label": "Affiches récupérées après l’impression",
+      "current_keywords": "imprimante affiches impression feuilles"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/boutons-de-couture-sortis-de-sachets-012-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "528ddc108bd232ce0e00647dd50f17890047e8996cee86be912879dce45eac35",
+      "visual_label": "Boutons de couture sortis de sachets",
+      "visual_keywords": [
+        "boutons",
+        "couture",
+        "sachets",
+        "plateau",
+        "verser"
+      ],
+      "current_label": "Boutons de couture sortis de sachets",
+      "current_keywords": "boutons couture sachets plateau verser"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/partage-de-boutons-de-couture-012-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "826cb6aaacae30981eb0548729a11a9ceea149a167be6fa7e2d54fad41c70fb7",
+      "visual_label": "Partage de boutons de couture",
+      "visual_keywords": [
+        "boutons",
+        "couture",
+        "coupelles",
+        "partage"
+      ],
+      "current_label": "Partage de boutons de couture",
+      "current_keywords": "boutons couture coupelles partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/mesure-de-la-longueur-de-panneaux-en-bois-013-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7b20bb6f5a28dde186d5b89dd5a161f451dc2e21ac024cc2e96668fad67b7695",
+      "visual_label": "Mesure de la longueur de panneaux en bois",
+      "visual_keywords": [
+        "panneaux",
+        "bois",
+        "mètre ruban",
+        "mesurer"
+      ],
+      "current_label": "Mesure de la longueur de panneaux en bois",
+      "current_keywords": "panneaux bois mètre ruban mesurer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/montage-de-panneaux-dexposition-en-bois-013-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ec96bd3fe9d159e574dbd104507d58d3f9627340984f203457e45ab49f599ef6",
+      "visual_label": "Montage de panneaux d’exposition en bois",
+      "visual_keywords": [
+        "panneaux",
+        "bois",
+        "atelier",
+        "monter"
+      ],
+      "current_label": "Montage de panneaux d’exposition en bois",
+      "current_keywords": "panneaux bois atelier monter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/mesure-de-tissu-bleu-pour-des-rideaux-014-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "269bd168f260f9683f5af4a404d87d0329fb6ff75ba1a5d06c1d70493cffbf18",
+      "visual_label": "Mesure de tissu bleu pour des rideaux",
+      "visual_keywords": [
+        "rideaux",
+        "tissu",
+        "bleu",
+        "mètre ruban",
+        "couture"
+      ],
+      "current_label": "Mesure de tissu bleu pour des rideaux",
+      "current_keywords": "rideaux tissu bleu mètre ruban couture"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/decoupe-de-tissu-bleu-pour-des-rideaux-014-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fb8bd141b1364cb9d7b363520826c41037a8ea3a13358dc4ead54edb5d87f6be",
+      "visual_label": "Découpe de tissu bleu pour des rideaux",
+      "visual_keywords": [
+        "rideaux",
+        "tissu",
+        "bleu",
+        "ciseaux",
+        "couture"
+      ],
+      "current_label": "Découpe de tissu bleu pour des rideaux",
+      "current_keywords": "rideaux tissu bleu ciseaux couture"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/sacs-de-farine-pour-la-boulangerie-015-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "11fcd88fab2fc3105420c29dbe28fc48db17392f09800f8a18a6544523860215",
+      "visual_label": "Sacs de farine pour la boulangerie",
+      "visual_keywords": [
+        "farine",
+        "sacs",
+        "papier",
+        "cuisine"
+      ],
+      "current_label": "Sacs de farine pour la boulangerie",
+      "current_keywords": "farine sacs papier cuisine"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/pesee-dune-portion-de-farine-015-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2a20302574108cbb66f35f19f518b20fc0ae380576de08fd1df987789f840c16",
+      "visual_label": "Pesée d’une portion de farine",
+      "visual_keywords": [
+        "farine",
+        "balance",
+        "bol",
+        "peser"
+      ],
+      "current_label": "Pesée d’une portion de farine",
+      "current_keywords": "farine balance bol peser"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/remplissage-de-bacs-avec-du-terreau-016-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cba4c5ecec7c772b934d11345ebb02a0bc0844e8529edae294b5be351cc5c40f",
+      "visual_label": "Remplissage de bacs avec du terreau",
+      "visual_keywords": [
+        "bacs",
+        "terre",
+        "terreau",
+        "pelle",
+        "jardinage"
+      ],
+      "current_label": "Remplissage de bacs avec du terreau",
+      "current_keywords": "bacs terre terreau pelle jardinage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/terreau-ajoute-dans-de-nouveaux-bacs-016-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "61c00477ff6f5be976258c52bf3847281c01ab01b41c98d93a869aaadc90ffa0",
+      "visual_label": "Terreau ajouté dans de nouveaux bacs",
+      "visual_keywords": [
+        "bacs",
+        "terreau",
+        "pelle",
+        "jardinage",
+        "remplir"
+      ],
+      "current_label": "Terreau ajouté dans de nouveaux bacs",
+      "current_keywords": "bacs terreau pelle jardinage remplir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/rangees-de-cadres-sur-un-presentoir-017-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "97c021044905d2d86d4ccf6a452054cc431272c849cb247fdd1b4694b4b95729",
+      "visual_label": "Rangées de cadres sur un présentoir",
+      "visual_keywords": [
+        "cadres",
+        "présentoir",
+        "rangées",
+        "exposition"
+      ],
+      "current_label": "Rangées de cadres sur un présentoir",
+      "current_keywords": "cadres présentoir rangées exposition"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/des-cadres-retires-du-presentoir-017-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3deb9209e41d2a45485080819f95960702d7d6396bf3e9bbd410e91b0cea34d0",
+      "visual_label": "Des cadres retirés du présentoir",
+      "visual_keywords": [
+        "cadres",
+        "présentoir",
+        "retirer",
+        "ranger"
+      ],
+      "current_label": "Des cadres retirés du présentoir",
+      "current_keywords": "cadres présentoir retirer ranger"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/fourgon-de-ravitaillement-en-trajet-018-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dca7cbe2e544f1d2511c546a2117f993bbe05e1773adb70c35e504ec7af37ed3",
+      "visual_label": "Fourgon de ravitaillement en trajet",
+      "visual_keywords": [
+        "fourgon",
+        "camionnette",
+        "chauffeur",
+        "transport"
+      ],
+      "current_label": "Fourgon de ravitaillement en trajet",
+      "current_keywords": "fourgon camionnette chauffeur transport"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/conducteur-qui-verifie-sa-montre-018-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7a7d7bd55808027bec5dc01e24c5bd772945593df0121035d299ffe8e5559181",
+      "visual_label": "Conducteur qui vérifie sa montre",
+      "visual_keywords": [
+        "fourgon",
+        "chauffeur",
+        "montre",
+        "caisses"
+      ],
+      "current_label": "Conducteur qui vérifie sa montre",
+      "current_keywords": "fourgon chauffeur montre caisses"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/tickets-comptes-au-guichet-019-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "32bea0cb4f78bd66c10ae1926215330de97dd80f02b68ca91066df0ebbe8ea79",
+      "visual_label": "Tickets comptés au guichet",
+      "visual_keywords": [
+        "tickets",
+        "billets",
+        "guichet",
+        "compter"
+      ],
+      "current_label": "Tickets comptés au guichet",
+      "current_keywords": "tickets billets guichet compter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/achat-de-tickets-au-guichet-019-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "556cdf95ba4e4dd8b5b438166679013f766df70521b30be613b719e52435478c",
+      "visual_label": "Achat de tickets au guichet",
+      "visual_keywords": [
+        "tickets",
+        "billets",
+        "paiement",
+        "guichet"
+      ],
+      "current_label": "Achat de tickets au guichet",
+      "current_keywords": "tickets billets paiement guichet"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/perles-rangees-par-couleur-020-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9eed269b11b98c7cafed75473d38a354a05b860ea2d2178f666cafd138d05760",
+      "visual_label": "Perles rangées par couleur",
+      "visual_keywords": [
+        "perles",
+        "couleurs",
+        "tri",
+        "atelier",
+        "coupelles"
+      ],
+      "current_label": "Perles rangées par couleur",
+      "current_keywords": "perles couleurs tri atelier coupelles"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/perles-partagees-entre-les-enfants-020-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f888066a174a8a321d78bca0ac5904d9040df203a9f395c0bf66daa1d1d8cd71",
+      "visual_label": "Perles partagées entre les enfants",
+      "visual_keywords": [
+        "perles",
+        "couleurs",
+        "enfants",
+        "partage",
+        "coupelles"
+      ],
+      "current_label": "Perles partagées entre les enfants",
+      "current_keywords": "perles couleurs enfants partage coupelles"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/lot-de-planches-a-la-caisse-021-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ce747afc792984a94fbd399770b1e243ff2abb31a3f79a1a3baa61bfb932dc70",
+      "visual_label": "Lot de planches à la caisse",
+      "visual_keywords": [
+        "planches",
+        "bois",
+        "achat",
+        "caisse"
+      ],
+      "current_label": "Lot de planches à la caisse",
+      "current_keywords": "planches bois achat caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/commande-dun-deuxieme-lot-de-planches-021-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "80fcd4db0e70276e872c9fa72afe2142a814a2a88064064a4c2dd9d678405541",
+      "visual_label": "Commande d’un deuxième lot de planches",
+      "visual_keywords": [
+        "planches",
+        "bois",
+        "achat",
+        "commande"
+      ],
+      "current_label": "Commande d’un deuxième lot de planches",
+      "current_keywords": "planches bois achat commande"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/petits-pains-disposes-a-la-vente-022-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "79a502c13f436609a010aac28e595bd26f412d94fe6f169715d891c2a3f6d786",
+      "visual_label": "Petits pains disposés à la vente",
+      "visual_keywords": [
+        "boulangerie",
+        "petits pains",
+        "plateau",
+        "achat"
+      ],
+      "current_label": "Petits pains disposés à la vente",
+      "current_keywords": "boulangerie petits pains plateau achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/achat-de-petits-pains-en-sachet-022-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "941cfb48521b7008c3499a63985475aba41f25fb43f391ef2ae6417ab0634b69",
+      "visual_label": "Achat de petits pains en sachet",
+      "visual_keywords": [
+        "boulangerie",
+        "petits pains",
+        "sachet",
+        "achat"
+      ],
+      "current_label": "Achat de petits pains en sachet",
+      "current_keywords": "boulangerie petits pains sachet achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/cartons-remplis-de-balles-023-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3c410d94391bcfbd2b5974f2ced674f92fc94e462378c4c74a8de048d57e08d2",
+      "visual_label": "Cartons remplis de balles",
+      "visual_keywords": [
+        "cartons",
+        "balles",
+        "équipement",
+        "sport"
+      ],
+      "current_label": "Cartons remplis de balles",
+      "current_keywords": "cartons balles équipement sport"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/des-balles-mises-dans-des-sacs-de-sport-023-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a673d5015ac6024c371c81a6603f3adc4a862bbaee5f638654e06369c4c38e8d",
+      "visual_label": "Des balles mises dans des sacs de sport",
+      "visual_keywords": [
+        "balles",
+        "sacs de sport",
+        "répartition",
+        "entraîneurs"
+      ],
+      "current_label": "Des balles mises dans des sacs de sport",
+      "current_keywords": "balles sacs de sport répartition entraîneurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/dechargement-de-colis-024-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5e6846d57ac7d249bf829b90826aae3d5303f20c410a820142367473afc3517e",
+      "visual_label": "Déchargement de colis",
+      "visual_keywords": [
+        "colis",
+        "livraison",
+        "camionnette",
+        "manutention"
+      ],
+      "current_label": "Déchargement de colis",
+      "current_keywords": "colis livraison camionnette manutention"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/colis-repartis-en-plusieurs-piles-024-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "816b17f6224927c2d5cc772ac05d6f75f451978346ee92ac748cdfd436f1b151",
+      "visual_label": "Colis répartis en plusieurs piles",
+      "visual_keywords": [
+        "colis",
+        "cartons",
+        "tri",
+        "piles",
+        "répartition"
+      ],
+      "current_label": "Colis répartis en plusieurs piles",
+      "current_keywords": "colis cartons tri piles répartition"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/paquets-de-fiches-a-distribuer-025-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "31f93f7fccdbb70645e24eb4091819857fb1f25a8f2c7f046a0fa3e30cf79fa4",
+      "visual_label": "Paquets de fiches à distribuer",
+      "visual_keywords": [
+        "fiches",
+        "papier",
+        "feuilles",
+        "paquets"
+      ],
+      "current_label": "Paquets de fiches à distribuer",
+      "current_keywords": "fiches papier feuilles paquets"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/distribution-de-fiches-aux-eleves-025-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e059e8f700776ad0b625119d7b3566665736f7c3d8172cc24525cc52ea2e01ff",
+      "visual_label": "Distribution de fiches aux élèves",
+      "visual_keywords": [
+        "fiches",
+        "papier",
+        "élèves",
+        "distribution"
+      ],
+      "current_label": "Distribution de fiches aux élèves",
+      "current_keywords": "fiches papier élèves distribution"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/des-eleves-apportent-des-dessins-026-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e89865d40c85d96bd5b6cddaa37de42a51ea20d0a1033ccf80434af10c49d629",
+      "visual_label": "Des élèves apportent des dessins",
+      "visual_keywords": [
+        "dessins",
+        "élèves",
+        "papier",
+        "présentation"
+      ],
+      "current_label": "Des élèves apportent des dessins",
+      "current_keywords": "dessins élèves papier présentation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/accrochage-de-dessins-sur-des-panneaux-026-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9831eb2225bb35da78e952dd43635a69fc9aa71532b4aeba1f7b40e306f7e7a4",
+      "visual_label": "Accrochage de dessins sur des panneaux",
+      "visual_keywords": [
+        "dessins",
+        "panneaux",
+        "exposition",
+        "accrocher"
+      ],
+      "current_label": "Accrochage de dessins sur des panneaux",
+      "current_keywords": "dessins panneaux exposition accrocher"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/bouteilles-deau-sorties-des-casiers-027-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a76e95a19cb8c6299d3205d285e2646303db3978d45f49eebc9a8959e787bf1d",
+      "visual_label": "Bouteilles d’eau sorties des casiers",
+      "visual_keywords": [
+        "bouteilles",
+        "casiers",
+        "caisses",
+        "eau"
+      ],
+      "current_label": "Bouteilles d’eau sorties des casiers",
+      "current_keywords": "bouteilles casiers caisses eau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/bouteilles-deau-disposees-sur-les-tables-027-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1870d624c1fb847c0cc40da459167fd8d87ce589d6fe48ca831354fac83b98ce",
+      "visual_label": "Bouteilles d’eau disposées sur les tables",
+      "visual_keywords": [
+        "bouteilles",
+        "eau",
+        "tables",
+        "répartir"
+      ],
+      "current_label": "Bouteilles d’eau disposées sur les tables",
+      "current_keywords": "bouteilles eau tables répartir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/recolte-de-carottes-028-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "420a3fccdd926d5ad61697db8a3b7279e8a3cd92fad23dedb3a94ec1ba6f0a5b",
+      "visual_label": "Récolte de carottes",
+      "visual_keywords": [
+        "carottes",
+        "légumes",
+        "récolte",
+        "jardinage"
+      ],
+      "current_label": "Récolte de carottes",
+      "current_keywords": "carottes légumes récolte jardinage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/repartition-des-carottes-dans-des-cagettes-028-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e766754e76207983308e28ef60e2647c44a2ee38aa1000b3e3bb14292b305fa9",
+      "visual_label": "Répartition des carottes dans des cagettes",
+      "visual_keywords": [
+        "carottes",
+        "légumes",
+        "cagettes",
+        "répartir"
+      ],
+      "current_label": "Répartition des carottes dans des cagettes",
+      "current_keywords": "carottes légumes cagettes répartir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/des-pochettes-de-feuilles-dans-un-classeur-029-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1787abf4a40a1de838834bcb366e616b26d4ed9b828bc0c7f45d5c2a04db6c0d",
+      "visual_label": "Des pochettes de feuilles dans un classeur",
+      "visual_keywords": [
+        "classeurs",
+        "pochettes",
+        "feuilles",
+        "rangement"
+      ],
+      "current_label": "Des pochettes de feuilles dans un classeur",
+      "current_keywords": "classeurs pochettes feuilles rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/une-pochette-de-feuilles-sortie-du-classeur-029-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5f83958e98c4a238219aad1af462783d7aa47aefea96ca4c9c76f72212a99df9",
+      "visual_label": "Une pochette de feuilles sortie du classeur",
+      "visual_keywords": [
+        "classeurs",
+        "pochettes",
+        "feuilles",
+        "retirer"
+      ],
+      "current_label": "Une pochette de feuilles sortie du classeur",
+      "current_keywords": "classeurs pochettes feuilles retirer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/groupes-de-jeunes-avec-leurs-sacs-030-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e9e56ba87a8bf728e7c1f8ebbd564063974375f220b9c93350d7fe390bc1e958",
+      "visual_label": "Groupes de jeunes avec leurs sacs",
+      "visual_keywords": [
+        "jeunes",
+        "groupe",
+        "sacs à dos",
+        "rassemblement"
+      ],
+      "current_label": "Groupes de jeunes avec leurs sacs",
+      "current_keywords": "jeunes groupe sacs à dos rassemblement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/embarquement-dun-groupe-dans-un-bus-030-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "094987c2ba3a2176f9608028c60b22c40b4c4fa2dd4c587b95aa164124ef5ec2",
+      "visual_label": "Embarquement d’un groupe dans un bus",
+      "visual_keywords": [
+        "bus",
+        "minibus",
+        "jeunes",
+        "sacs à dos",
+        "embarquer"
+      ],
+      "current_label": "Embarquement d’un groupe dans un bus",
+      "current_keywords": "bus minibus jeunes sacs à dos embarquer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/corde-decoupee-en-morceaux-031-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bbbddd1b3288d801610a0e7a0196e531cf4653fdd38733f314ac38e5ac2def4e",
+      "visual_label": "Corde découpée en morceaux",
+      "visual_keywords": [
+        "corde",
+        "ciseaux",
+        "découpe",
+        "mètre ruban"
+      ],
+      "current_label": "Corde découpée en morceaux",
+      "current_keywords": "corde ciseaux découpe mètre ruban"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/morceaux-de-corde-reunis-en-un-lot-031-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b1436b0d9e0d550f005b39fc8bf1b32f1517c94133fc003308fcec45bca11520",
+      "visual_label": "Morceaux de corde réunis en un lot",
+      "visual_keywords": [
+        "corde",
+        "brins",
+        "lot",
+        "réunir"
+      ],
+      "current_label": "Morceaux de corde réunis en un lot",
+      "current_keywords": "corde brins lot réunir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/enveloppes-rangees-dans-un-petit-meuble-032-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3590c9fe97e3a3d046e2104bd0b48afccb5ae45210d2bdc3dd52152777d33ff2",
+      "visual_label": "Enveloppes rangées dans un petit meuble",
+      "visual_keywords": [
+        "enveloppes",
+        "tiroirs",
+        "armoire",
+        "rangement"
+      ],
+      "current_label": "Enveloppes rangées dans un petit meuble",
+      "current_keywords": "enveloppes tiroirs armoire rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/enveloppes-sorties-des-petits-tiroirs-032-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bdf0a3ed707241ef81bd72c31c6135681e2333162cd387f669c285bfdd6f67c2",
+      "visual_label": "Enveloppes sorties des petits tiroirs",
+      "visual_keywords": [
+        "enveloppes",
+        "tiroirs",
+        "armoire",
+        "retirer"
+      ],
+      "current_label": "Enveloppes sorties des petits tiroirs",
+      "current_keywords": "enveloppes tiroirs armoire retirer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/pots-de-miel-ranges-dans-des-caisses-033-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3859d351af6ac18086be8a8d2da3dde3a1eccb23b5dbe4d0c83e1abf87ab1809",
+      "visual_label": "Pots de miel rangés dans des caisses",
+      "visual_keywords": [
+        "miel",
+        "pots",
+        "caisses",
+        "apiculture",
+        "rangement"
+      ],
+      "current_label": "Pots de miel rangés dans des caisses",
+      "current_keywords": "miel pots caisses apiculture rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/remise-de-caisses-de-pots-de-miel-033-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "284324d5c4fd2c9c4d1aaea6a2eeb0290910650f56f307c105a344e9cb00a909",
+      "visual_label": "Remise de caisses de pots de miel",
+      "visual_keywords": [
+        "miel",
+        "pots",
+        "caisses",
+        "distribution"
+      ],
+      "current_label": "Remise de caisses de pots de miel",
+      "current_keywords": "miel pots caisses distribution"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/plan-des-emplacements-de-vente-034-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "153bab41a482429f363e2bb93b4c420025a8fb710c59ecab163b6b5a8e4060f2",
+      "visual_label": "Plan des emplacements de vente",
+      "visual_keywords": [
+        "plan",
+        "tablette",
+        "emplacements",
+        "marché"
+      ],
+      "current_label": "Plan des emplacements de vente",
+      "current_keywords": "plan tablette emplacements marché"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/paiement-dun-emplacement-034-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a82e77b43efa5c251e334a8f7233213e927c1b1d465461db1784a8a610ddc716",
+      "visual_label": "Paiement d’un emplacement",
+      "visual_keywords": [
+        "paiement",
+        "comptoir",
+        "organisatrice",
+        "reçu"
+      ],
+      "current_label": "Paiement d’un emplacement",
+      "current_keywords": "paiement comptoir organisatrice reçu"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/places-reservees-au-theatre-035-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1d51b7bd56d3fa98625c0c93c7f74deb5c502992d5be08885bfb9fc1dd780d3c",
+      "visual_label": "Places réservées au théâtre",
+      "visual_keywords": [
+        "théâtre",
+        "sièges",
+        "rangées",
+        "tickets"
+      ],
+      "current_label": "Places réservées au théâtre",
+      "current_keywords": "théâtre sièges rangées tickets"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/distribution-de-billets-de-theatre-035-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fad231f6ad01808a83fdc9129e626636500d93ea2005bc21fa90ae55539176c7",
+      "visual_label": "Distribution de billets de théâtre",
+      "visual_keywords": [
+        "théâtre",
+        "billets",
+        "familles",
+        "distribution"
+      ],
+      "current_label": "Distribution de billets de théâtre",
+      "current_keywords": "théâtre billets familles distribution"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/premieres-briques-sur-une-balance-036-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fb9cc490880808898a1b796fafd95da91f47a1170b7dc756ee4032c590298e1e",
+      "visual_label": "Premières briques sur une balance",
+      "visual_keywords": [
+        "briques",
+        "balance",
+        "poids",
+        "peser"
+      ],
+      "current_label": "Premières briques sur une balance",
+      "current_keywords": "briques balance poids peser"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/autre-pile-de-briques-pesee-036-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0f74a3990533746889e208efb7e6d26b3ec95db6d4abdf13d5fcceb1a85d9e83",
+      "visual_label": "Autre pile de briques pesée",
+      "visual_keywords": [
+        "briques",
+        "balance",
+        "piles",
+        "peser"
+      ],
+      "current_label": "Autre pile de briques pesée",
+      "current_keywords": "briques balance piles peser"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/des-decors-prepares-avec-du-ruban-rouge-037-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8620f9e483292e5e4048060448ec50410d4368ecba115f4a556743138bff3cbd",
+      "visual_label": "Des décors préparés avec du ruban rouge",
+      "visual_keywords": [
+        "ruban",
+        "rouge",
+        "décorations",
+        "attaches",
+        "pliage"
+      ],
+      "current_label": "Des décors préparés avec du ruban rouge",
+      "current_keywords": "ruban rouge décorations attaches pliage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/decoupe-de-ruban-rouge-pour-dautres-decors-037-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d8f7aea5406e771ba2710efac6791dd5734e96d027aa480d229131c3dce1e506",
+      "visual_label": "Découpe de ruban rouge pour d’autres décors",
+      "visual_keywords": [
+        "ruban",
+        "rouge",
+        "décoration",
+        "ciseaux",
+        "découpe"
+      ],
+      "current_label": "Découpe de ruban rouge pour d’autres décors",
+      "current_keywords": "ruban rouge décoration ciseaux découpe"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/des-biscuits-repartis-dans-les-paniers-038-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d5ecd2dc3650e503ab14ac1f5f7eeccb392c3b4c1b11bdd988cb1a9af8bf85ce",
+      "visual_label": "Des biscuits répartis dans les paniers",
+      "visual_keywords": [
+        "biscuits",
+        "paniers",
+        "cuisine",
+        "distribution"
+      ],
+      "current_label": "Des biscuits répartis dans les paniers",
+      "current_keywords": "biscuits paniers cuisine distribution"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/preparation-de-nouveaux-paniers-de-biscuits-038-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e3c23a9a53b28b9adcb92f390788fc3e5a8501075bf52e8d7eadf57c7eb2b989",
+      "visual_label": "Préparation de nouveaux paniers de biscuits",
+      "visual_keywords": [
+        "biscuits",
+        "paniers",
+        "cuisine",
+        "préparation"
+      ],
+      "current_label": "Préparation de nouveaux paniers de biscuits",
+      "current_keywords": "biscuits paniers cuisine préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/achat-de-feutres-identiques-039-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d4a9891eaa2752e0ed57b9e7e05037eaeababc200246d676457c00014a9a6d16",
+      "visual_label": "Achat de feutres identiques",
+      "visual_keywords": [
+        "feutres",
+        "stylos",
+        "achat",
+        "caisse"
+      ],
+      "current_label": "Achat de feutres identiques",
+      "current_keywords": "feutres stylos achat caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/feutres-prepares-pour-un-autre-achat-039-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "45373a868375d2be4994827ccf50ef152eb8a28a335f4f122ebc3eddca0e66f7",
+      "visual_label": "Feutres préparés pour un autre achat",
+      "visual_keywords": [
+        "feutres",
+        "stylos",
+        "papier",
+        "achat"
+      ],
+      "current_label": "Feutres préparés pour un autre achat",
+      "current_keywords": "feutres stylos papier achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/achat-de-pains-chez-la-boulangere-040-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9e6fbc6f5ca4dd65cad1cf916329b0b671fc90edbb4dda387453d9601c9f6e83",
+      "visual_label": "Achat de pains chez la boulangère",
+      "visual_keywords": [
+        "boulangère",
+        "pains",
+        "commande",
+        "reçu"
+      ],
+      "current_label": "Achat de pains chez la boulangère",
+      "current_keywords": "boulangère pains commande reçu"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/nouvelle-commande-de-pains-040-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0d62640d9244299b248c5352210b1805a3229534afc2e79da3bfdac882d7d849",
+      "visual_label": "Nouvelle commande de pains",
+      "visual_keywords": [
+        "boulangère",
+        "pains",
+        "sac",
+        "commande"
+      ],
+      "current_label": "Nouvelle commande de pains",
+      "current_keywords": "boulangère pains sac commande"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/des-bidons-deau-portes-041-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "47c08c1f38b96d31368c02501aa03dda1e1b277a10fd7c55443f2e79657b72aa",
+      "visual_label": "Des bidons d’eau portés",
+      "visual_keywords": [
+        "bidons",
+        "eau",
+        "équipe",
+        "transport"
+      ],
+      "current_label": "Des bidons d’eau portés",
+      "current_keywords": "bidons eau équipe transport"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/remplissage-de-grandes-gourdes-041-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "238197278985744d2f326ddf07f351269e9c7c21c0c4bb97d38563cd8da08a8f",
+      "visual_label": "Remplissage de grandes gourdes",
+      "visual_keywords": [
+        "eau",
+        "gourdes",
+        "bidon",
+        "verser"
+      ],
+      "current_label": "Remplissage de grandes gourdes",
+      "current_keywords": "eau gourdes bidon verser"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/casques-jaunes-ranges-dans-une-armoire-042-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9c6e621b2cda4ac281bc5e54f01b3417ea58abc6e3777747dd86f1a686acc02c",
+      "visual_label": "Casques jaunes rangés dans une armoire",
+      "visual_keywords": [
+        "casques",
+        "armoire",
+        "cyclisme",
+        "équipement"
+      ],
+      "current_label": "Casques jaunes rangés dans une armoire",
+      "current_keywords": "casques armoire cyclisme équipement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/distribution-de-casques-jaunes-042-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0a616958b6f71bd6293166baf71a3dbf82ed4e2a8f70396ebcee43a2a224de65",
+      "visual_label": "Distribution de casques jaunes",
+      "visual_keywords": [
+        "casques",
+        "cyclisme",
+        "équipement",
+        "répartition"
+      ],
+      "current_label": "Distribution de casques jaunes",
+      "current_keywords": "casques cyclisme équipement répartition"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/premier-bouquet-de-tulipes-roses-043-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f1009f47a8f8756387d9bd46d40633e41defdd452bde4929c28580fa68fa70ed",
+      "visual_label": "Premier bouquet de tulipes roses",
+      "visual_keywords": [
+        "fleuriste",
+        "bouquet",
+        "tulipes",
+        "rose",
+        "fleurs"
+      ],
+      "current_label": "Premier bouquet de tulipes roses",
+      "current_keywords": "fleuriste bouquet tulipes rose fleurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/grand-bouquet-de-tulipes-roses-043-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5f82e175db76b07af0acd56e84a3138dbed331e512c0a9263200358e7f39a6f1",
+      "visual_label": "Grand bouquet de tulipes roses",
+      "visual_keywords": [
+        "fleuriste",
+        "bouquet",
+        "tulipes",
+        "rose",
+        "fleurs"
+      ],
+      "current_label": "Grand bouquet de tulipes roses",
+      "current_keywords": "fleuriste bouquet tulipes rose fleurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/boites-compartimentees-pleines-de-vis-044-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c900effbf03baf6b49693533451a52a00a02a43bb9c4203f66ff9d2cd13d37f3",
+      "visual_label": "Boîtes compartimentées pleines de vis",
+      "visual_keywords": [
+        "vis",
+        "boîtes",
+        "compartiments",
+        "rangement"
+      ],
+      "current_label": "Boîtes compartimentées pleines de vis",
+      "current_keywords": "vis boîtes compartiments rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/vis-sorties-dun-compartiment-044-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "94b27e146389461558887faa225937c5857b38b087fa9ca1daa9b540726c595d",
+      "visual_label": "Vis sorties d’un compartiment",
+      "visual_keywords": [
+        "vis",
+        "compartiment",
+        "bol",
+        "verser"
+      ],
+      "current_label": "Vis sorties d’un compartiment",
+      "current_keywords": "vis compartiment bol verser"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/des-rangees-de-petites-cartes-illustrees-045-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e325a010729d99273e4d756ef61ac1f6fcb281eae44c15fd269b94ece8ce0878",
+      "visual_label": "Des rangées de petites cartes illustrées",
+      "visual_keywords": [
+        "cartes",
+        "planches",
+        "motifs",
+        "rangées",
+        "papier"
+      ],
+      "current_label": "Des rangées de petites cartes illustrées",
+      "current_keywords": "cartes planches motifs rangées papier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/decoupe-dune-rangee-de-cartes-illustrees-045-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cf22e71d5e14c6e3999d48bee90b1be812428e8db257457e4b822a97d5a622f5",
+      "visual_label": "Découpe d’une rangée de cartes illustrées",
+      "visual_keywords": [
+        "cartes",
+        "rangées",
+        "ciseaux",
+        "découper"
+      ],
+      "current_label": "Découpe d’une rangée de cartes illustrées",
+      "current_keywords": "cartes rangées ciseaux découper"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/ballons-partages-en-groupes-046-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6757c4d5f82679d19590425ae19aea261686baf491cfa49162038b3a766f6280",
+      "visual_label": "Ballons partagés en groupes",
+      "visual_keywords": [
+        "ballons",
+        "football",
+        "équipes",
+        "partage"
+      ],
+      "current_label": "Ballons partagés en groupes",
+      "current_keywords": "ballons football équipes partage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/ballons-rassembles-dans-un-panier-046-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "aaaacc4774eaad43abc42db27ca8db37195f70d6a5d0d3fd1fa6c280f5a51373",
+      "visual_label": "Ballons rassemblés dans un panier",
+      "visual_keywords": [
+        "ballons",
+        "football",
+        "panier",
+        "rassembler"
+      ],
+      "current_label": "Ballons rassemblés dans un panier",
+      "current_keywords": "ballons football panier rassembler"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/fiches-reparties-en-paquets-047-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b57b1b1a73079849d0586f3caed79423e00f00529416d88f4996da13d698a4d3",
+      "visual_label": "Fiches réparties en paquets",
+      "visual_keywords": [
+        "fiches",
+        "paquets",
+        "papier",
+        "atelier"
+      ],
+      "current_label": "Fiches réparties en paquets",
+      "current_keywords": "fiches paquets papier atelier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/fiches-rassemblees-pour-le-journal-047-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cfcec50ab255f3a7c0d4f56ebe177e5da502ff8ec422b3f2b484dc92e3c628f0",
+      "visual_label": "Fiches rassemblées pour le journal",
+      "visual_keywords": [
+        "fiches",
+        "feuilles",
+        "journal",
+        "rassembler"
+      ],
+      "current_label": "Fiches rassemblées pour le journal",
+      "current_keywords": "fiches feuilles journal rassembler"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/des-timbres-ranges-dans-des-carnets-048-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5d73ec3f0e2a764a0dd01e2edd55a59d84900fd07e0903b4d7c70e1dce1e3f75",
+      "visual_label": "Des timbres rangés dans des carnets",
+      "visual_keywords": [
+        "timbres",
+        "carnets",
+        "albums",
+        "rangement"
+      ],
+      "current_label": "Des timbres rangés dans des carnets",
+      "current_keywords": "timbres carnets albums rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/carnets-de-timbres-rassembles-048-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c899f3157cbf4ba9482268545a611df6bff96c696f41863b89698dc2dacb063c",
+      "visual_label": "Carnets de timbres rassemblés",
+      "visual_keywords": [
+        "timbres",
+        "carnets",
+        "albums",
+        "réception"
+      ],
+      "current_label": "Carnets de timbres rassemblés",
+      "current_keywords": "timbres carnets albums réception"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/rouleaux-de-ficelle-pour-un-travail-manuel-049-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "671399912efd3afc8ba3140b2f0ffdb5d89b996911481de9cd5b9a6094f4a99c",
+      "visual_label": "Rouleaux de ficelle pour un travail manuel",
+      "visual_keywords": [
+        "ficelle",
+        "rouleaux",
+        "atelier",
+        "préparation"
+      ],
+      "current_label": "Rouleaux de ficelle pour un travail manuel",
+      "current_keywords": "ficelle rouleaux atelier préparation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/decoupe-de-la-ficelle-mesuree-049-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "55284823dfa518ccdbc64639d9a4afc37ec6246889672643cb1bafaecf91dc0d",
+      "visual_label": "Découpe de la ficelle mesurée",
+      "visual_keywords": [
+        "ficelle",
+        "ciseaux",
+        "mesurer",
+        "découpe"
+      ],
+      "current_label": "Découpe de la ficelle mesurée",
+      "current_keywords": "ficelle ciseaux mesurer découpe"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/des-brins-de-ficelle-rassembles-049-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "80cbb8a1ff545f818f2b2dfe5e39b335bf37147536ac66e4a56089851c280eb7",
+      "visual_label": "Des brins de ficelle rassemblés",
+      "visual_keywords": [
+        "ficelle",
+        "brins",
+        "rouleaux",
+        "lot",
+        "rassembler"
+      ],
+      "current_label": "Des brins de ficelle rassemblés",
+      "current_keywords": "ficelle brins rouleaux lot rassembler"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/plaques-de-chocolat-quadrillees-050-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "143ab6ce172a0710afc8b55eae0ed9b9fa6a3260a96df161e2e6b2f5e4e9ba01",
+      "visual_label": "Plaques de chocolat quadrillées",
+      "visual_keywords": [
+        "chocolat",
+        "plaques",
+        "carrés",
+        "emballage"
+      ],
+      "current_label": "Plaques de chocolat quadrillées",
+      "current_keywords": "chocolat plaques carrés emballage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication-division/rangees-de-chocolat-detachees-050-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "22a99b30cf2c9a96e08ed3fa5581e7dd40572ba61c0724a31f5aa7016bba5747",
+      "visual_label": "Rangées de chocolat détachées",
+      "visual_keywords": [
+        "chocolat",
+        "rangées",
+        "carrés",
+        "casser"
+      ],
+      "current_label": "Rangées de chocolat détachées",
+      "current_keywords": "chocolat rangées carrés casser"
     }
   ]
 }
