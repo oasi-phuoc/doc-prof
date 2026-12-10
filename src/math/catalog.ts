@@ -259,7 +259,8 @@ const archivedMathPractices = [
     'Compte les lignes et les colonnes. Combien de chocolats y avait-il dans chaque boîte pleine ?',
     'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 8, supportsNumberRange: false }),
   ...comparisonWorkshopPractices.filter(({ id }) => id === SORT_NUMBERS),
-  ...countingPractices.filter(({ id }) => id === countingTypes.bubbles || id === countingTypes.interval || id === countingTypes.choice),
+  ...countingPractices.filter(({ id }) => id === countingTypes.bubbles || id === countingTypes.interval ||
+    id === countingTypes.choice || id === countingTypes.dots),
   ...['compter', 'denombrement'].map(topic => {
     const id = MATH_TOPIC_GLOSSARY_PREFIX + topic
     const count = mathGlossaryBank(id)!.length
@@ -312,8 +313,6 @@ const archivedMathPractices = [
   t(LEGACY_FIGURES_GLOSSARY, 'figures', 'Glossaire', 'Notions des anciennes fiches du thème Formes.', '', 'texte',
     { preferredColumns: 1, preferredCount: mathGlossaryBank(LEGACY_FIGURES_GLOSSARY)!.length,
       maxCount: mathGlossaryBank(LEGACY_FIGURES_GLOSSARY)!.length, supportsNumberRange: false }),
-  t(CONNECT_NUMBERS, 'nombres', 'Compter jusqu’à 100', 'Relier les nombres dans l’ordre pour faire apparaître un dessin.',
-    CONNECT_INSTRUCTION, 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: NUMBER_DRAWING_COUNT, supportsNumberRange: false }),
   t('reperage-grille-carree', 'reperage', 'Se repérer sur un quadrillage carré', 'Lire des cases et dessiner des symboles sur une grille carrée.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-rectangulaire', 'reperage', 'Se repérer sur un quadrillage rectangulaire', 'Lire des cases sur une grille plus large que haute.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(PLACE_VALUE_PRACTICE, 'nombres', 'Lire les groupements', 'Lire des centaines, dizaines et unités, avec un zéro si une colonne est vide.', 'Écrivez chaque nombre.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
@@ -635,6 +634,8 @@ export const exerciseTypes: ExerciseType[] = [
     { preferredColumns: 1 },
   ),
   countingPractices.find(({ id }) => id === countingTypes.french)!,
+  t(CONNECT_NUMBERS, 'nombres', 'Compter jusqu’à 100', 'Relier les nombres dans l’ordre pour faire apparaître un dessin.',
+    CONNECT_INSTRUCTION, 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: NUMBER_DRAWING_COUNT, supportsNumberRange: false }),
   t(COUNT_COLLECTIONS, 'nombres', 'Dénombrer des collections', 'Compter, dessiner, entourer et comparer des collections illustrées.',
     '', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: COUNTING_CASES.length, supportsNumberRange: false }),
   geometryWorkshopType(LARGE_COLLECTIONS, 'nombres', 'Compter en images', 'Dénombrer des petits carrés, des billes et des feuilles.', 3, 24),
@@ -742,7 +743,8 @@ export const exerciseTypes: ExerciseType[] = [
   t(mentalTypes.sums, COMPARISON_TOPIC, 'Estimer des sommes · Vrai ou faux', 'Comparer et estimer des sommes.',
     'Coche Vrai ou Faux pour chaque phrase. Fais-le sans poser les calculs.',
     'texte', { preferredColumns: 1, preferredCount: 5, maxCount: 25, supportsNumberRange: false }),
-  ...countingPractices.filter(({ id }) => id !== countingTypes.french && id !== countingTypes.bubbles && id !== countingTypes.interval && id !== countingTypes.choice),
+  ...countingPractices.filter(({ id }) => id !== countingTypes.french && id !== countingTypes.bubbles &&
+    id !== countingTypes.interval && id !== countingTypes.choice && id !== countingTypes.dots),
   ...measurementPractices,
   ...worksheetPracticeTypes.filter(({ id }) => id !== ESTIMATE_QUOTIENTS_ON_TRACK && !archivedWorksheetPracticeIds.has(id)),
   closestResultType(mentalTypes.closestProducts, 'multiplication', 'Calculs organisés et produits approchés', 'multiplication'),

@@ -28,6 +28,8 @@ const { worksheetPracticeValueEditor } = load(root + '/src/math/libre-worksheet-
 const { updateColumnCalculation } = load(root + '/src/components/generator/libre/column-calculation.ts')
 const { rerollFlatActivity } = load(root + '/src/components/generator/libre/flat-items.ts')
 const { mathTopicVariants } = load(root + '/src/components/generator/math-topic-variants.ts')
+const { CONNECT_NUMBERS, FRENCH_NUMBER_THEORY } = load(root + '/src/math/number-reading.ts')
+const { pageBlocks, setPageBlock } = load(root + '/src/math/page-model.ts')
 const { ILLUSTRATED_DIVISION, divisionPictureResult } = load(root + '/src/math/illustrated-division.ts')
 const { ALL_OPERATIONS_PROBLEMS, groupedProblemFamilies, groupedProblemOptions, isGroupedProblemSource, singleProblemOperation } = load(root + '/src/math/grouped-problems.ts')
 const { problemIllustrations, problemNetDimensions } = load(root + '/src/math/problem-illustrations.ts')
@@ -617,7 +619,6 @@ test('editing algebra questions updates the numbers used by their printed exerci
     ['nombres-atelier-comparaison-entre', 0, 5, item => item.numberWorkshop.lower, 5],
     ['multiplication-images-oeufs', 0, 3, item => item.pictureMath.groups, 3],
     ['multiplication-rectangle-decoupe', 0, 2, item => item.measurementWorkshop.questions[0].solution.startsWith('2 × '), true],
-    ['compter-points-a-relier', 0, 40, item => item.counting.start, 40],
     ['multiplication-boite-chocolats', 0, 4, item => item.mentalPractice.rows, 4],
   ]
   for (const [type, field, value, read, expected] of edits) {
@@ -627,6 +628,39 @@ test('editing algebra questions updates the numbers used by their printed exerci
     const edited = model.change(field, value)
     assert.equal(typeof edited, 'object', type)
     assert.deepEqual(read(edited), expected, type)
+  }
+})
+
+test('the original drawings follow Theory I and replace saved generic dot scenes', () => {
+  const legacyType = 'compter-points-a-relier'
+  const types = typesForTopic('nombres').map(({ id }) => id)
+  assert.deepEqual(types.slice(0, 2), [FRENCH_NUMBER_THEORY, CONNECT_NUMBERS])
+  assert(!types.includes(legacyType))
+
+  const legacy = { domain: 'algèbre', topic: 'compter', exerciseType: legacyType, count: 1, columns: 1,
+    libreItems: [{ layout: 'picture-math', answer: 'Fusée', counting: { kind: 'dots', scene: 2 } }] }
+  assert.equal(pageBlocks(legacy)[0].exerciseType, CONNECT_NUMBERS)
+  const drawings = ['cerf-volant', 'elephant', 'poney', 'renard-foret', 'vache']
+  assert.deepEqual(mathTopicVariants(CONNECT_NUMBERS).map(variant => variant.numberDrawingTemplateId).sort(), drawings)
+  for (const numberDrawingTemplateId of drawings) {
+    for (const numberDrawingMode of ['consecutive', 'gaps']) {
+      const config = setPageBlock(legacy, 0, { numberDrawingTemplateId, numberDrawingMode })
+      assert.equal(config.exerciseType, CONNECT_NUMBERS)
+      const [page] = buildWorksheets([config], 42)
+      const { numberDrawing, counting } = page.items[0]
+      assert.equal(page.blocks[0].exerciseType, CONNECT_NUMBERS)
+      assert.equal(counting, undefined)
+      assert.equal(numberDrawing.id, numberDrawingTemplateId)
+      assert(numberDrawing.first >= 1 && numberDrawing.last <= 100)
+      if (numberDrawingMode === 'gaps') {
+        assert.equal(numberDrawing.numbers.length, numberDrawing.outline.length)
+        assert(numberDrawing.numbers.every((value, i, numbers) => i === 0 || value > numbers[i - 1]))
+        assert(numberDrawing.numbers.some((value, i, numbers) => i > 0 && value - numbers[i - 1] > 1))
+      } else {
+        assert.equal(numberDrawing.numbers, undefined)
+        assert.equal(numberDrawing.last - numberDrawing.first + 1, numberDrawing.outline.length)
+      }
+    }
   }
 })
 

@@ -1,7 +1,7 @@
 import { COMPARISON_THEORY, COMPARISON_TOPIC } from './comparison'
 import { CHART_TOPIC, type ReadingChart } from './reading-charts'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
-import { FRENCH_NUMBER_THEORY } from './number-reading'
+import { CONNECT_NUMBERS, FRENCH_NUMBER_THEORY } from './number-reading'
 import { COUNT_COLLECTIONS } from './counting-collections'
 import { countingTypes } from './counting'
 import { mathGlossaryBank } from './glossary-banks'
@@ -795,7 +795,7 @@ mathTheoryUnitsByTopic.nombres?.unshift({
   id: FRENCH_NUMBER_THEORY,
   topic: 'nombres',
   label: 'Nombre en français',
-  exercises: [countingTypes.french, COUNT_COLLECTIONS, 'nombres-chiffres', 'nombres-lettres'],
+  exercises: [CONNECT_NUMBERS, countingTypes.french, COUNT_COLLECTIONS, 'nombres-chiffres', 'nombres-lettres'],
   parts: [
     { title: 'Nombre en français', goal: '', words: [], steps: [], example: '', visualAlt: '', numberWords: 'discovery' },
     {

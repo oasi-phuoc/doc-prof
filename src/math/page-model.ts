@@ -1,6 +1,7 @@
 import { BLOCK_SEED_STEP } from './rng'
 import { countingTypes } from './counting'
 import { CHOCOLATE_PORTION_MAX, normalizeLegacyDessertBlock, pictureMathTypes } from './arithmetic-pictures'
+import { CONNECT_NUMBERS, NUMBER_DRAWING_COUNT } from './number-reading'
 import type { ExerciseBlock, PageConfig } from './types'
 
 export function blockFromPage(page: PageConfig): ExerciseBlock {
@@ -219,10 +220,19 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
   }
 }
 
+function restoreNumberDrawing(block: ExerciseBlock): ExerciseBlock {
+  return {
+    ...block, topic: 'nombres', exerciseType: CONNECT_NUMBERS, columns: 1,
+    count: Math.min(block.count, NUMBER_DRAWING_COUNT),
+    libreItems: undefined, libreInstruction: undefined, a5RightLibre: undefined,
+  }
+}
+
 export function pageBlocks(page: PageConfig): ExerciseBlock[] {
   const blocks = [blockFromPage(page), ...(page.extraBlocks ?? [])]
   if (page.domain !== 'algèbre') return blocks
   return blocks.map(block => {
+    if (block.exerciseType === countingTypes.dots) return restoreNumberDrawing(block)
     if (block.exerciseType === pictureMathTypes.chocolateDivision &&
       ((block.numberSecondMin ?? 0) > CHOCOLATE_PORTION_MAX || (block.numberSecondMax ?? 0) > CHOCOLATE_PORTION_MAX)) {
       return { ...block, numberMin: undefined, numberMax: undefined, numberSecondMin: undefined,
@@ -270,17 +280,16 @@ export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig
 
 export function setPageBlock(page: PageConfig, blockIndex: number, patch: Partial<ExerciseBlock>): PageConfig {
   if (blockIndex <= 0) {
-    const next = { ...page, ...patch }
-    if (patch.topic != null || patch.exerciseType != null) {
-      return next
-    }
-    return next
+    const current = page.domain === 'algèbre' && page.exerciseType === countingTypes.dots
+      ? { ...page, ...restoreNumberDrawing(blockFromPage(page)) } : page
+    return { ...current, ...patch }
   }
   const extra = [...(page.extraBlocks ?? [])]
   const index = blockIndex - 1
   const current = extra[index]
   if (!current) return page
-  extra[index] = { ...current, ...patch }
+  const block = page.domain === 'algèbre' && current.exerciseType === countingTypes.dots ? restoreNumberDrawing(current) : current
+  extra[index] = { ...block, ...patch }
   return { ...page, extraBlocks: extra }
 }
 
