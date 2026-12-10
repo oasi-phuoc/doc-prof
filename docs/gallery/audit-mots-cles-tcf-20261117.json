@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 10533,
-    "visually_reviewed": 6991,
+    "total": 10735,
+    "visually_reviewed": 7193,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 127,
+      "Identité visuelle": 329,
       "Gattegno": 225,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -124180,7 +124180,7 @@
       "previous_label": "beurre",
       "previous_keywords": "beurre",
       "current_label": "beurre",
-      "current_keywords": "beurre Beurre",
+      "current_keywords": "beurre Du beurre Le beurre Beurre",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -124323,7 +124323,7 @@
       "previous_label": "farine",
       "previous_keywords": "farine",
       "current_label": "farine",
-      "current_keywords": "farine Farine",
+      "current_keywords": "farine La farine Farine",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -124362,7 +124362,7 @@
       "previous_label": "fromage",
       "previous_keywords": "fromage",
       "current_label": "fromage",
-      "current_keywords": "fromage Fromage",
+      "current_keywords": "fromage Du fromage Fromage",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -124492,7 +124492,7 @@
       "previous_label": "miel",
       "previous_keywords": "miel",
       "current_label": "miel",
-      "current_keywords": "miel Miel",
+      "current_keywords": "miel Du miel Miel",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -124817,7 +124817,7 @@
       "previous_label": "sucre",
       "previous_keywords": "sucre",
       "current_label": "sucre",
-      "current_keywords": "sucre Sucre",
+      "current_keywords": "sucre Le sucre Sucre",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -124934,7 +124934,7 @@
       "previous_label": "œuf",
       "previous_keywords": "œuf",
       "current_label": "œuf",
-      "current_keywords": "œuf Œuf",
+      "current_keywords": "œuf Des œufs Œuf",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -127157,7 +127157,7 @@
       "previous_label": "café",
       "previous_keywords": "café",
       "current_label": "café",
-      "current_keywords": "café Café",
+      "current_keywords": "café Un café Du café Café",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -127261,7 +127261,7 @@
       "previous_label": "eau",
       "previous_keywords": "eau",
       "current_label": "eau",
-      "current_keywords": "eau Eau",
+      "current_keywords": "eau De l’eau Eau",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -127313,7 +127313,7 @@
       "previous_label": "lait",
       "previous_keywords": "lait",
       "current_label": "lait",
-      "current_keywords": "lait Lait",
+      "current_keywords": "lait Le lait Du lait Lait",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -128977,7 +128977,7 @@
       "previous_label": "chocolat",
       "previous_keywords": "chocolat",
       "current_label": "chocolat",
-      "current_keywords": "chocolat Chocolat",
+      "current_keywords": "chocolat Le chocolat Chocolat",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -129562,7 +129562,7 @@
       "previous_label": "feuille de papier",
       "previous_keywords": "feuille de papier",
       "current_label": "feuille de papier",
-      "current_keywords": "feuille de papier Feuille de papier",
+      "current_keywords": "feuille de papier Une feuille blanche. Feuille de papier",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -136153,7 +136153,7 @@
       "previous_label": "serviette",
       "previous_keywords": "serviette",
       "current_label": "serviette",
-      "current_keywords": "serviette Serviette",
+      "current_keywords": "serviette Une serviette Serviette",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -136608,7 +136608,7 @@
       "previous_label": "chou fleur",
       "previous_keywords": "chou fleur",
       "current_label": "chou fleur",
-      "current_keywords": "chou fleur Chou fleur",
+      "current_keywords": "chou fleur Du chou-fleur Chou fleur",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -136647,7 +136647,7 @@
       "previous_label": "concombre",
       "previous_keywords": "concombre",
       "current_label": "concombre",
-      "current_keywords": "concombre Concombre",
+      "current_keywords": "concombre Du concombre Concombre",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -136764,7 +136764,7 @@
       "previous_label": "maïs",
       "previous_keywords": "maïs",
       "current_label": "maïs",
-      "current_keywords": "maïs Maïs",
+      "current_keywords": "maïs Du maïs Maïs",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -137856,7 +137856,7 @@
       "previous_label": "chaise",
       "previous_keywords": "chaise",
       "current_label": "chaise",
-      "current_keywords": "chaise Chaise",
+      "current_keywords": "chaise Une chaise Chaise",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -138155,7 +138155,7 @@
       "previous_label": "lit",
       "previous_keywords": "lit",
       "current_label": "lit",
-      "current_keywords": "lit Lit",
+      "current_keywords": "lit Un lit Lit",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -138428,7 +138428,7 @@
       "previous_label": "tapis",
       "previous_keywords": "tapis",
       "current_label": "tapis",
-      "current_keywords": "tapis Tapis",
+      "current_keywords": "tapis Un tapis Tapis",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -140281,7 +140281,7 @@
       "previous_label": "harpe",
       "previous_keywords": "harpe",
       "current_label": "harpe",
-      "current_keywords": "harpe Harpe",
+      "current_keywords": "harpe La harpe Harpe",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -140476,7 +140476,7 @@
       "previous_label": "violon",
       "previous_keywords": "violon",
       "current_label": "violon",
-      "current_keywords": "violon Violon",
+      "current_keywords": "violon Le violon Son instrument. Violon",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -147444,7 +147444,7 @@
       "previous_label": "skateboard",
       "previous_keywords": "skateboard",
       "current_label": "skateboard",
-      "current_keywords": "skateboard Skateboard",
+      "current_keywords": "skateboard La planche à roulettes. Skateboard",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -148692,7 +148692,7 @@
       "previous_label": "avion",
       "previous_keywords": "avion",
       "current_label": "avion",
-      "current_keywords": "avion Avion",
+      "current_keywords": "avion L’avion Avion",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -149134,7 +149134,7 @@
       "previous_label": "train",
       "previous_keywords": "train",
       "current_label": "train",
-      "current_keywords": "train Train",
+      "current_keywords": "train Le train Train",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -149290,7 +149290,7 @@
       "previous_label": "voiture",
       "previous_keywords": "voiture",
       "current_label": "voiture",
-      "current_keywords": "voiture Voiture",
+      "current_keywords": "voiture Une voiture Une voiture. Voiture",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -149368,7 +149368,7 @@
       "previous_label": "baskets",
       "previous_keywords": "baskets",
       "current_label": "baskets",
-      "current_keywords": "baskets Baskets",
+      "current_keywords": "baskets Ses chaussures de sport. Baskets",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -150070,7 +150070,7 @@
       "previous_label": "tablier",
       "previous_keywords": "tablier",
       "current_label": "tablier",
-      "current_keywords": "tablier Tablier",
+      "current_keywords": "tablier Son tablier de cuisine. Tablier",
       "visual_label": null,
       "visual_keywords": [],
       "review_note": ""
@@ -187517,6 +187517,3048 @@
       ],
       "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
       "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lequipe-installe-les-premiers-pots-de-miel-sur-le-stand-077-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9ee1fc3560794cae87b221b25543f3be08629ae009c9dd0dc197fa3f914ab042",
+      "visual_label": "L’équipe installe les premiers pots de miel sur le stand.",
+      "visual_keywords": [
+        "marché",
+        "stand",
+        "miel",
+        "pots",
+        "couvercles bleus",
+        "tabliers"
+      ],
+      "current_label": "L’équipe installe les premiers pots de miel sur le stand.",
+      "current_keywords": "marché stand miel pots couvercles bleus tabliers"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/parwana-ajoute-ses-pots-de-miel-a-cote-de-ceux-de-lequipe-077-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7f4c81918f6955d38b10a96a4e8a879da31f84979d4b9d3c824eaa86da238699",
+      "visual_label": "Parwana ajoute ses pots de miel à côté de ceux de l’équipe.",
+      "visual_keywords": [
+        "marché",
+        "stand",
+        "miel",
+        "pots",
+        "couvercles rouges",
+        "cagette"
+      ],
+      "current_label": "Parwana ajoute ses pots de miel à côté de ceux de l’équipe.",
+      "current_keywords": "marché stand miel pots couvercles rouges cagette"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/la-cuisine-depose-un-plateau-de-croissants-a-laccueil-045-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c9eee4c0ec92c12df2ac35acacd5d5fde3624de8a2ecf176ce51b53d67c59a99",
+      "visual_label": "Une boulangère apporte un plateau de croissants",
+      "visual_keywords": [
+        "croissants",
+        "plateau",
+        "comptoir",
+        "accueil",
+        "boulangère"
+      ],
+      "current_label": "Une boulangère apporte un plateau de croissants",
+      "current_keywords": "croissants plateau comptoir accueil boulangère"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/yazdan-apporte-un-deuxieme-plateau-de-croissants-045-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8629ef6b1ccbece7d1924630780941969b7efdece1198f8dc4a5e6c14dfeeeb7",
+      "visual_label": "Yazdan apporte un deuxième plateau de croissants",
+      "visual_keywords": [
+        "croissants",
+        "plateaux",
+        "comptoir",
+        "accueil"
+      ],
+      "current_label": "Yazdan apporte un deuxième plateau de croissants",
+      "current_keywords": "croissants plateaux comptoir accueil"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lentraineur-range-les-ballons-du-vestiaire-058-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "edf04108e1b9ff5bbbf4ab373a37df061fb54f786db9aeb03a268b5740cf2d61",
+      "visual_label": "L’entraîneur range les ballons du vestiaire.",
+      "visual_keywords": [
+        "ballons de football",
+        "panier",
+        "vestiaire",
+        "entraîneur"
+      ],
+      "current_label": "L’entraîneur range les ballons du vestiaire.",
+      "current_keywords": "ballons de football panier vestiaire entraîneur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/une-autre-equipe-prete-un-sac-de-ballons-058-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "486fe1a806dc4f523b62a0f634dfcd4f05462724a03ca047127b3412688fba6e",
+      "visual_label": "Une autre équipe prête un sac de ballons.",
+      "visual_keywords": [
+        "ballons de football",
+        "filet",
+        "vestiaire",
+        "entraîneurs"
+      ],
+      "current_label": "Une autre équipe prête un sac de ballons.",
+      "current_keywords": "ballons de football filet vestiaire entraîneurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lequipe-dessine-avec-ses-craies-sur-le-sol-049-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "56cbb22497b886362e3b4e8fbed2e52c8669eb47f0631ca710858bcab187e3e8",
+      "visual_label": "Une enfant dessine à la craie",
+      "visual_keywords": [
+        "craies",
+        "dessin",
+        "enfant",
+        "sol"
+      ],
+      "current_label": "Une enfant dessine à la craie",
+      "current_keywords": "craies dessin enfant sol"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-libraire-apporte-dautres-craies-au-festival-049-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a74f76948ebd057d9c43264d86acf94f168d12f0112a2c990b3d029ec7e8d6db",
+      "visual_label": "Une femme apporte une boîte de craies",
+      "visual_keywords": [
+        "craies",
+        "boîte",
+        "enfant",
+        "dessin"
+      ],
+      "current_label": "Une femme apporte une boîte de craies",
+      "current_keywords": "craies boîte enfant dessin"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/zahra-met-des-balles-dans-sa-boite-060-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f4a8833e8fe3ddb30691b2a74feada92c5ef686fa82e9894ef5458ffc14c6837",
+      "visual_label": "Zahra met des balles dans sa boîte.",
+      "visual_keywords": [
+        "balles",
+        "cour",
+        "boîte",
+        "panier de basket"
+      ],
+      "current_label": "Zahra met des balles dans sa boîte.",
+      "current_keywords": "balles cour boîte panier de basket"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/zahra-retrouve-dautres-balles-derriere-le-banc-060-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "aea902fa425a466abf0af046d5832b002f6e801e43ebf744420bbfb4b81f1849",
+      "visual_label": "Zahra retrouve d’autres balles derrière le banc.",
+      "visual_keywords": [
+        "balles",
+        "banc",
+        "cour",
+        "panier de basket",
+        "boîte"
+      ],
+      "current_label": "Zahra retrouve d’autres balles derrière le banc.",
+      "current_keywords": "balles banc cour panier de basket boîte"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/un-membre-de-latelier-accroche-ses-dessins-a-la-vitrine-062-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f31a69d13866c5f25e7518d65d847e8752da5bed9cf481b12730a866f1f764e1",
+      "visual_label": "Un membre de l’atelier accroche ses dessins à la vitrine.",
+      "visual_keywords": [
+        "dessins",
+        "vitrine",
+        "pinces",
+        "atelier"
+      ],
+      "current_label": "Un membre de l’atelier accroche ses dessins à la vitrine.",
+      "current_keywords": "dessins vitrine pinces atelier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/une-autre-personne-apporte-un-dessin-pour-la-meme-vitrine-062-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2d977674d1fa1fd83a1db6cb019131060261b8134006b52902d92dc20f74044a",
+      "visual_label": "Une autre personne apporte un dessin pour la même vitrine.",
+      "visual_keywords": [
+        "dessins",
+        "vitrine",
+        "atelier"
+      ],
+      "current_label": "Une autre personne apporte un dessin pour la même vitrine.",
+      "current_keywords": "dessins vitrine atelier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-refuge-range-les-photos-dans-un-album-069-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1c1445fef277656e741eacbaa369f8e6e21cd92cc804c0c9a4ac296acbbb78d2",
+      "visual_label": "Le refuge range les photos dans un album.",
+      "visual_keywords": [
+        "refuge",
+        "album",
+        "photos",
+        "animaux",
+        "chien"
+      ],
+      "current_label": "Le refuge range les photos dans un album.",
+      "current_keywords": "refuge album photos animaux chien"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/olena-prend-de-nouvelles-photos-au-refuge-069-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9ab0f0aead041f1e2d26693a70cc34fde256e856c6295ed3cc05489dc2edf0af",
+      "visual_label": "Olena prend de nouvelles photos au refuge.",
+      "visual_keywords": [
+        "refuge",
+        "appareil photo",
+        "chat",
+        "album"
+      ],
+      "current_label": "Olena prend de nouvelles photos au refuge.",
+      "current_keywords": "refuge appareil photo chat album"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lina-met-ses-billes-dans-la-coupelle-005-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4ecaf9460d68007955207a3a9479f11e5c289b54080d31c4cdae27938ebc96de",
+      "visual_label": "Lina met ses billes dans la coupelle.",
+      "visual_keywords": [
+        "billes",
+        "Lina",
+        "coupelle",
+        "cour",
+        "récréation"
+      ],
+      "current_label": "Lina met ses billes dans la coupelle.",
+      "current_keywords": "billes Lina coupelle cour récréation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/amir-lui-donne-dautres-billes-005-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0149a1642f11d391f88852de416ab5ce796df57d1e4f031f356dea112c3a1c5f",
+      "visual_label": "Amir lui donne d’autres billes.",
+      "visual_keywords": [
+        "billes",
+        "Amir",
+        "Lina",
+        "coupelle",
+        "cour"
+      ],
+      "current_label": "Amir lui donne d’autres billes.",
+      "current_keywords": "billes Amir Lina coupelle cour"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/nora-regarde-ses-autocollants-004-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "11b3269c3a98e8195258639cfcbd8e64f46da80d32e47699ca0d75b7ba00f30d",
+      "visual_label": "Nora regarde ses autocollants.",
+      "visual_keywords": [
+        "Nora",
+        "planche",
+        "autocollants",
+        "étoiles",
+        "cœurs"
+      ],
+      "current_label": "Nora regarde ses autocollants.",
+      "current_keywords": "Nora planche autocollants étoiles cœurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/sami-lui-tend-une-planche-dautocollants-004-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1f70c82b0a19421c3b8ab7b7891bb75c6bdd676c0072101697fde3ff63736968",
+      "visual_label": "Sami lui tend une planche d’autocollants.",
+      "visual_keywords": [
+        "Nora",
+        "Sami",
+        "autocollants",
+        "planches"
+      ],
+      "current_label": "Sami lui tend une planche d’autocollants.",
+      "current_keywords": "Nora Sami autocollants planches"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/iris-aligne-ses-voitures-rouges-082-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2b4a21d5c978bff68e262ee617c531521383224e786683a49e79cf7c74c382c7",
+      "visual_label": "Iris aligne ses voitures rouges.",
+      "visual_keywords": [
+        "Iris",
+        "voitures miniatures",
+        "jouets",
+        "rouge"
+      ],
+      "current_label": "Iris aligne ses voitures rouges.",
+      "current_keywords": "Iris voitures miniatures jouets rouge"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/iris-place-les-voitures-bleues-a-cote-des-rouges-082-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e016ead07c3189fa12c2262d3cb42cba39d1baf2bafa9149402e3e99662c4033",
+      "visual_label": "Iris place les voitures bleues à côté des rouges.",
+      "visual_keywords": [
+        "Iris",
+        "voitures miniatures",
+        "jouets",
+        "rouge",
+        "bleu"
+      ],
+      "current_label": "Iris place les voitures bleues à côté des rouges.",
+      "current_keywords": "Iris voitures miniatures jouets rouge bleu"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/jonas-sort-ses-crayons-de-la-trousse-031-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6a83d09f2f095efc38fbf1ab093576c9471890b1f8917f3186f2a0a247570461",
+      "visual_label": "Jonas sort ses crayons de la trousse.",
+      "visual_keywords": [
+        "Jonas",
+        "crayons de couleur",
+        "trousse"
+      ],
+      "current_label": "Jonas sort ses crayons de la trousse.",
+      "current_keywords": "Jonas crayons de couleur trousse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lea-montre-sa-rangee-de-crayons-a-jonas-031-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "36a57e8bfe48c7300b0fd18cc6d5e58092e1946247faa68f905aa1238b2bbf57",
+      "visual_label": "Léa montre sa rangée de crayons à Jonas.",
+      "visual_keywords": [
+        "Jonas",
+        "Léa",
+        "crayons de couleur",
+        "deux rangées"
+      ],
+      "current_label": "Léa montre sa rangée de crayons à Jonas.",
+      "current_keywords": "Jonas Léa crayons de couleur deux rangées"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/farid-compte-les-billes-dans-son-bol-011-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "223c0484e6d207d8cbc6796de1f5ec2127e875aa99c6d1a608b3bec894ecead9",
+      "visual_label": "Farid compte les billes dans son bol.",
+      "visual_keywords": [
+        "Farid",
+        "billes",
+        "petit bol"
+      ],
+      "current_label": "Farid compte les billes dans son bol.",
+      "current_keywords": "Farid billes petit bol"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/reza-montre-son-bol-avec-davantage-de-billes-011-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bcd962b72180524bc722468ca9759c8ea453393f86287e4dd9ba1704c770ffd6",
+      "visual_label": "Reza montre son bol avec davantage de billes.",
+      "visual_keywords": [
+        "Farid",
+        "Reza",
+        "billes",
+        "bols"
+      ],
+      "current_label": "Reza montre son bol avec davantage de billes.",
+      "current_keywords": "Farid Reza billes bols"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lequipe-pese-un-seau-depluchures-028-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b83076f2929b8d57d2fb290f8dd75088d083572d6f31974d77c2b23d6e7757eb",
+      "visual_label": "L’équipe pèse un seau d’épluchures.",
+      "visual_keywords": [
+        "compost",
+        "épluchures",
+        "seau",
+        "peson"
+      ],
+      "current_label": "L’équipe pèse un seau d’épluchures.",
+      "current_keywords": "compost épluchures seau peson"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-pese-ensuite-un-seau-de-feuilles-seches-028-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b4ff6248919bb9133debc2b4908fe508d00d5f4cf8f7742088bd1327c7fea83e",
+      "visual_label": "Elle pèse ensuite un seau de feuilles sèches.",
+      "visual_keywords": [
+        "compost",
+        "feuilles sèches",
+        "seau",
+        "peson"
+      ],
+      "current_label": "Elle pèse ensuite un seau de feuilles sèches.",
+      "current_keywords": "compost feuilles sèches seau peson"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-groupe-verse-la-peinture-claire-dans-un-seau-046-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "56f6fb389d4a5d1f7d8a0a4011166d1b508aa203e7d3cd71b03e6318f55173a6",
+      "visual_label": "Le groupe verse la peinture claire dans un seau.",
+      "visual_keywords": [
+        "fresque",
+        "peinture claire",
+        "seau",
+        "atelier"
+      ],
+      "current_label": "Le groupe verse la peinture claire dans un seau.",
+      "current_keywords": "fresque peinture claire seau atelier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-groupe-ajoute-la-peinture-bleue-046-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2cf9abc668330308dda63f75a138eb8b12bd5109bc1908d3e2bcca3645b67160",
+      "visual_label": "Le groupe ajoute la peinture bleue.",
+      "visual_keywords": [
+        "fresque",
+        "peinture bleue",
+        "seau",
+        "mélange"
+      ],
+      "current_label": "Le groupe ajoute la peinture bleue.",
+      "current_keywords": "fresque peinture bleue seau mélange"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lequipe-garnit-les-paniers-de-petit-dejeuner-047-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "82747ec49c4db792fcd2806239f47e249fa00dd32092d5e8440a74a98f247103",
+      "visual_label": "L’équipe garnit les paniers de petit-déjeuner.",
+      "visual_keywords": [
+        "bénévoles",
+        "paniers",
+        "petit-déjeuner",
+        "fruits",
+        "bouteilles"
+      ],
+      "current_label": "L’équipe garnit les paniers de petit-déjeuner.",
+      "current_keywords": "bénévoles paniers petit-déjeuner fruits bouteilles"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-prepare-aussi-les-paniers-de-gouter-047-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "50d564220089b7154938af44292376469caaab4131003f1600e7bf96877df230",
+      "visual_label": "Elle prépare aussi les paniers de goûter.",
+      "visual_keywords": [
+        "bénévoles",
+        "paniers solidaires",
+        "sachets",
+        "goûter"
+      ],
+      "current_label": "Elle prépare aussi les paniers de goûter.",
+      "current_keywords": "bénévoles paniers solidaires sachets goûter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-club-dispose-les-premiers-coquillages-sur-le-presentoir-016-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0c95ab64f555a9d327b72dad7b0d49608fb1aacdfe0507b13fac8c62813aaa3b",
+      "visual_label": "Le club dispose les premiers coquillages sur le présentoir.",
+      "visual_keywords": [
+        "club",
+        "coquillages",
+        "présentoir",
+        "bord de mer"
+      ],
+      "current_label": "Le club dispose les premiers coquillages sur le présentoir.",
+      "current_keywords": "club coquillages présentoir bord de mer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/dautres-coquillages-rejoignent-le-presentoir-016-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9511b47677ddc5fcc913b52f29f64155845bd6be2f114486a5281f878287f2ac",
+      "visual_label": "D’autres coquillages rejoignent le présentoir.",
+      "visual_keywords": [
+        "coquillages",
+        "boîte",
+        "présentoir",
+        "bord de mer"
+      ],
+      "current_label": "D’autres coquillages rejoignent le présentoir.",
+      "current_keywords": "coquillages boîte présentoir bord de mer"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-bureau-verifie-les-gommes-deja-en-reserve-036-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "98f6dbd231a9d2e11628a0dc1c3fa8211d509f9ecc895ceeb6977e40445bf26b",
+      "visual_label": "Le bureau vérifie les gommes déjà en réserve.",
+      "visual_keywords": [
+        "bureau",
+        "petites gommes",
+        "réserve",
+        "carton"
+      ],
+      "current_label": "Le bureau vérifie les gommes déjà en réserve.",
+      "current_keywords": "bureau petites gommes réserve carton"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/nazar-ouvre-un-autre-carton-de-gommes-036-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7b05c60ee1b0771b6f878a36f6079321c1c146a0a7274897e761079008d2bf6c",
+      "visual_label": "Nazar ouvre un autre carton de gommes.",
+      "visual_keywords": [
+        "bureau",
+        "petites gommes",
+        "cartons",
+        "inventaire"
+      ],
+      "current_label": "Nazar ouvre un autre carton de gommes.",
+      "current_keywords": "bureau petites gommes cartons inventaire"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lequipe-empile-les-premieres-planches-a-vernir-098-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ba13747f0e42561ab60f3666b27d53a25ca6d617161afa8c097267a39688fc71",
+      "visual_label": "L’équipe empile les premières planches à vernir.",
+      "visual_keywords": [
+        "atelier",
+        "bois",
+        "pile",
+        "planches",
+        "établi"
+      ],
+      "current_label": "L’équipe empile les premières planches à vernir.",
+      "current_keywords": "atelier bois pile planches établi"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-ajoute-les-planches-qui-viennent-detre-poncees-098-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7285e09362883d81729dd7f932f60620d3cfbacd421e9086ee3845a1f9b9bd85",
+      "visual_label": "Elle ajoute les planches qui viennent d’être poncées.",
+      "visual_keywords": [
+        "atelier",
+        "bois",
+        "planches",
+        "établi",
+        "pile"
+      ],
+      "current_label": "Elle ajoute les planches qui viennent d’être poncées.",
+      "current_keywords": "atelier bois planches établi pile"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-premier-enfant-compte-les-billes-de-son-bocal-001-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e04301dc562d68d644ad788e957f20fb190588807360adca44c3159725828c8f",
+      "visual_label": "Le premier enfant compte les billes de son bocal.",
+      "visual_keywords": [
+        "billes",
+        "bocal",
+        "enfants",
+        "table"
+      ],
+      "current_label": "Le premier enfant compte les billes de son bocal.",
+      "current_keywords": "billes bocal enfants table"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-enfants-comparent-le-bocal-bien-rempli-au-petit-bol-001-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "336640f71f95229d207e14ffe4fef2d9c00463cd475524e845f2657d489e3978",
+      "visual_label": "Les enfants comparent le bocal bien rempli au petit bol.",
+      "visual_keywords": [
+        "billes",
+        "bocal",
+        "bol",
+        "enfants"
+      ],
+      "current_label": "Les enfants comparent le bocal bien rempli au petit bol.",
+      "current_keywords": "billes bocal bol enfants"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/mila-regarde-sa-montre-apres-larrivee-002-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a841601e5e47d24232127ab81c525a795720fdf77ca3e343cef18b6af12a9945",
+      "visual_label": "Mila regarde sa montre après l’arrivée.",
+      "visual_keywords": [
+        "course",
+        "Mila",
+        "montre",
+        "piste",
+        "dossard"
+      ],
+      "current_label": "Mila regarde sa montre après l’arrivée.",
+      "current_keywords": "course Mila montre piste dossard"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/noe-arrive-apres-mila-002-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d4099473514ed30b5b24d93045b1d7f1add333004cb3262efca370975628d636",
+      "visual_label": "Noé arrive après Mila.",
+      "visual_keywords": [
+        "course",
+        "Mila",
+        "Noé",
+        "dossards",
+        "piste"
+      ],
+      "current_label": "Noé arrive après Mila.",
+      "current_keywords": "course Mila Noé dossards piste"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/la-bibliothecaire-deballe-les-livres-recus-003-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2665ad17ec34491eb9b72b431c755b408543636da0280613a070b56ac0380c0d",
+      "visual_label": "La bibliothécaire déballe les livres reçus.",
+      "visual_keywords": [
+        "bibliothèque",
+        "carton",
+        "livres",
+        "commande"
+      ],
+      "current_label": "La bibliothécaire déballe les livres reçus.",
+      "current_keywords": "bibliothèque carton livres commande"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-verifie-les-albums-les-bandes-dessinees-et-les-autres-articl-003-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a5768e11626df7799f554fd631618f5e0be8f23d0ea44af8cf6e2ed1934eed12",
+      "visual_label": "Elle vérifie les albums, les bandes dessinées et les autres articles.",
+      "visual_keywords": [
+        "bibliothèque",
+        "albums",
+        "livres",
+        "panier",
+        "inventaire"
+      ],
+      "current_label": "Elle vérifie les albums, les bandes dessinées et les autres articles.",
+      "current_keywords": "bibliothèque albums livres panier inventaire"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/samira-choisit-un-cahier-a-la-papeterie-007-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "56eb6e371ebb286eb2419d275b651999edcbc9d61ff996a3a32d21676376a95b",
+      "visual_label": "Samira choisit un cahier à la papeterie.",
+      "visual_keywords": [
+        "Samira",
+        "magasin",
+        "caisse",
+        "cahier bleu"
+      ],
+      "current_label": "Samira choisit un cahier à la papeterie.",
+      "current_keywords": "Samira magasin caisse cahier bleu"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-ajoute-un-stylo-a-son-achat-007-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3e50d2a7e97a444e44d3757c304a863ba816c03a93db2f84fe074cf4df445ad2",
+      "visual_label": "Elle ajoute un stylo à son achat.",
+      "visual_keywords": [
+        "Samira",
+        "papeterie",
+        "cahier",
+        "stylo"
+      ],
+      "current_label": "Elle ajoute un stylo à son achat.",
+      "current_keywords": "Samira papeterie cahier stylo"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-jeune-met-de-cote-ses-premieres-economies-009-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b825e30b44a940cbeede80678f47f06dc99aa9c6670e958334b39c62920e7617",
+      "visual_label": "Le jeune met de côté ses premières économies.",
+      "visual_keywords": [
+        "tirelire",
+        "bocal",
+        "pièces",
+        "économies"
+      ],
+      "current_label": "Le jeune met de côté ses premières économies.",
+      "current_keywords": "tirelire bocal pièces économies"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/il-ajoute-des-billets-a-ses-economies-009-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cb7f952f8a8fff4b13e1707138ef8fbbd8ffa326f77a7dcf8a06cef2087d0d40",
+      "visual_label": "Il ajoute des billets à ses économies.",
+      "visual_keywords": [
+        "économies",
+        "bocal",
+        "tirelire",
+        "billets",
+        "pièces"
+      ],
+      "current_label": "Il ajoute des billets à ses économies.",
+      "current_keywords": "économies bocal tirelire billets pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/la-classe-traverse-le-parc-depuis-lecole-012-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "eda605c8a28840ecfc4895a1bd3d68fca431db85a5d03a2d6ec133ba5815b7bc",
+      "visual_label": "Trois camarades marchent avec leur sac à dos",
+      "visual_keywords": [
+        "élèves",
+        "sacs à dos",
+        "marche",
+        "camarades"
+      ],
+      "current_label": "Trois camarades marchent avec leur sac à dos",
+      "current_keywords": "élèves sacs à dos marche camarades"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-eleves-rejoignent-la-piscine-012-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ebbd33e804bdafc7dd12c1172e037719973e5f16aba5453ae910e1a6bf80e60b",
+      "visual_label": "Des élèves passent l’entrée de la piscine",
+      "visual_keywords": [
+        "élèves",
+        "piscine",
+        "entrée",
+        "sacs à dos"
+      ],
+      "current_label": "Des élèves passent l’entrée de la piscine",
+      "current_keywords": "élèves piscine entrée sacs à dos"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/farid-quitte-la-gare-a-pied-013-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "64b0cd9e8021ab2c95c6ef7538062adf1fdbbaa2ef74b5207e23e3a240ad086a",
+      "visual_label": "Un garçon quitte son train",
+      "visual_keywords": [
+        "train",
+        "porte",
+        "garçon",
+        "sac à dos"
+      ],
+      "current_label": "Un garçon quitte son train",
+      "current_keywords": "train porte garçon sac à dos"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/farid-traverse-le-pont-en-direction-du-stade-013-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "de1a6a9acf02a48d77c1ec7643bf1741e6f9dd5268e70cea2ea521fa3a14bef4",
+      "visual_label": "Un garçon traverse un pont près du stade",
+      "visual_keywords": [
+        "pont",
+        "rambarde",
+        "panneau",
+        "ballon",
+        "sac à dos"
+      ],
+      "current_label": "Un garçon traverse un pont près du stade",
+      "current_keywords": "pont rambarde panneau ballon sac à dos"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/olena-part-de-chez-elle-avec-son-sac-014-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3d52fc9cf29eeabc6bd1d310613a7d68f55fdb027b9054cb36c8da5fd685df5b",
+      "visual_label": "Une jeune fille quitte sa maison",
+      "visual_keywords": [
+        "porte",
+        "sac à dos",
+        "départ",
+        "jeune fille"
+      ],
+      "current_label": "Une jeune fille quitte sa maison",
+      "current_keywords": "porte sac à dos départ jeune fille"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-retrouve-son-amie-sur-la-place-avant-de-rejoindre-lecole-014-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "308bff3a574de5ff72fd7093b1b13045e753119eaea3654a84a5b0692cfa1d7e",
+      "visual_label": "Deux camarades marchent en direction de l’école",
+      "visual_keywords": [
+        "école",
+        "panneau",
+        "sacs à dos",
+        "camarades"
+      ],
+      "current_label": "Deux camarades marchent en direction de l’école",
+      "current_keywords": "école panneau sacs à dos camarades"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/un-premier-groupe-monte-dans-la-navette-015-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fb0a8dc1dd0a6f4c2f6715b3ad8ec9b7ad1fc40838cd67fc3f1bebce6bda2eec",
+      "visual_label": "Un premier groupe monte dans la navette.",
+      "visual_keywords": [
+        "navette",
+        "bus",
+        "passagers",
+        "départ"
+      ],
+      "current_label": "Un premier groupe monte dans la navette.",
+      "current_keywords": "navette bus passagers départ"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/dautres-voyageurs-montent-dans-la-deuxieme-navette-015-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1b4940b3123b2f768e4d60b292ab62682c35f05e56e2b15a10333564b73f3e31",
+      "visual_label": "D’autres voyageurs montent dans la deuxième navette.",
+      "visual_keywords": [
+        "navettes",
+        "bus",
+        "passagers",
+        "départ"
+      ],
+      "current_label": "D’autres voyageurs montent dans la deuxième navette.",
+      "current_keywords": "navettes bus passagers départ"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/olena-mesure-lantenne-la-plus-courte-sur-le-toit-018-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b81d10876f3fbabfcda39c639827838c49319b1f53c92cd1e753fc298b0ab788",
+      "visual_label": "Olena mesure l’antenne la plus courte sur le toit.",
+      "visual_keywords": [
+        "Olena",
+        "toit",
+        "antennes",
+        "ruban",
+        "mesure"
+      ],
+      "current_label": "Olena mesure l’antenne la plus courte sur le toit.",
+      "current_keywords": "Olena toit antennes ruban mesure"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-compare-le-haut-de-la-grande-antenne-a-celui-de-la-petite-018-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0c3048901f8f89ace8598957e68922206970e49a5b05290366be426a4e18ad22",
+      "visual_label": "Elle compare le haut de la grande antenne à celui de la petite.",
+      "visual_keywords": [
+        "Olena",
+        "toit",
+        "antennes",
+        "différence de hauteur"
+      ],
+      "current_label": "Elle compare le haut de la grande antenne à celui de la petite.",
+      "current_keywords": "Olena toit antennes différence de hauteur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-premier-carton-de-brochures-est-pose-sur-le-chariot-019-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3a3247c345a1164caf7b3b1e0d5f4f9909ed6aca2fdd6829bd3e76a6e8464431",
+      "visual_label": "Le premier carton de brochures est posé sur le chariot.",
+      "visual_keywords": [
+        "chariot",
+        "carton",
+        "brochures",
+        "rangement"
+      ],
+      "current_label": "Le premier carton de brochures est posé sur le chariot.",
+      "current_keywords": "chariot carton brochures rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-carton-de-cahiers-est-pose-a-cote-des-brochures-019-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ab4345b0a9add30540f051904a25cf7d5c8a900429a94f2c90494e3dc3906560",
+      "visual_label": "Le carton de cahiers est posé à côté des brochures.",
+      "visual_keywords": [
+        "chariot",
+        "cartons",
+        "cahiers",
+        "brochures"
+      ],
+      "current_label": "Le carton de cahiers est posé à côté des brochures.",
+      "current_keywords": "chariot cartons cahiers brochures"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-vestes-sont-garnies-de-boutons-dores-020-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a48e358573eb983bebc4ad6c5e3bdbdcd0864b3bd0c8710af749c1077af16f24",
+      "visual_label": "Les vestes sont garnies de boutons dorés.",
+      "visual_keywords": [
+        "costumes",
+        "vestes",
+        "boutons dorés",
+        "couture"
+      ],
+      "current_label": "Les vestes sont garnies de boutons dorés.",
+      "current_keywords": "costumes vestes boutons dorés couture"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-capes-recoivent-des-boutons-en-bois-020-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "624aa683439f9f7510fc391f6ae790b13d516dee42269462a8dcc99b5be5fa27",
+      "visual_label": "Les capes reçoivent des boutons en bois.",
+      "visual_keywords": [
+        "costumes",
+        "capes",
+        "boutons en bois",
+        "couture"
+      ],
+      "current_label": "Les capes reçoivent des boutons en bois.",
+      "current_keywords": "costumes capes boutons en bois couture"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/la-caissiere-compte-les-premiers-billets-reserves-006-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7ccb5dc9f9ade7ac2297bc170b8a936ef04097c559711068121a88296ee596ae",
+      "visual_label": "La caissière compte les premiers billets réservés.",
+      "visual_keywords": [
+        "caissière",
+        "billets",
+        "comptoir",
+        "caisse"
+      ],
+      "current_label": "La caissière compte les premiers billets réservés.",
+      "current_keywords": "caissière billets comptoir caisse"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/un-nouveau-groupe-reserve-des-billets-au-meme-comptoir-006-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8477263a1d37d0ffef39b3875fa31d2cbddbe05f3bdfb064e37dc2fea5fd5081",
+      "visual_label": "Un nouveau groupe réserve des billets au même comptoir.",
+      "visual_keywords": [
+        "billets",
+        "visiteurs",
+        "caisse",
+        "comptoir"
+      ],
+      "current_label": "Un nouveau groupe réserve des billets au même comptoir.",
+      "current_keywords": "billets visiteurs caisse comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lequipe-range-les-velos-deja-recus-010-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d28d0f5d34154c84568ce378d54d1bd13d435b9d50995934d420a0362db40777",
+      "visual_label": "L’équipe range les vélos déjà reçus.",
+      "visual_keywords": [
+        "vélos",
+        "atelier",
+        "réparatrice",
+        "groupe"
+      ],
+      "current_label": "L’équipe range les vélos déjà reçus.",
+      "current_keywords": "vélos atelier réparatrice groupe"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-livreur-decharge-dautres-velos-de-la-camionnette-010-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "69ec218fd1c5b7a6913b253b9ffcc49b02290d2e25b6b6904ef25fcb604ceec3",
+      "visual_label": "Le livreur décharge d’autres vélos de la camionnette.",
+      "visual_keywords": [
+        "vélos",
+        "camionnette",
+        "collecte",
+        "rampe"
+      ],
+      "current_label": "Le livreur décharge d’autres vélos de la camionnette.",
+      "current_keywords": "vélos camionnette collecte rampe"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/des-livres-sont-deja-sur-la-table-079-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3fa7ee925377c7035574bc3eb3b538ed8002bd5eb8d5c58b55393881c8870867",
+      "visual_label": "Des livres sont déjà sur la table.",
+      "visual_keywords": [
+        "livres",
+        "lectrices",
+        "pile",
+        "table"
+      ],
+      "current_label": "Des livres sont déjà sur la table.",
+      "current_keywords": "livres lectrices pile table"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/une-personne-apporte-une-deuxieme-pile-de-livres-079-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "29ce48b877c2b5bbd561bd88de51248dc4b3ed9b63aef37641a7ce8a3ffb2526",
+      "visual_label": "Une personne apporte une deuxième pile de livres.",
+      "visual_keywords": [
+        "livres",
+        "lectrices",
+        "pile",
+        "table"
+      ],
+      "current_label": "Une personne apporte une deuxième pile de livres.",
+      "current_keywords": "livres lectrices pile table"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lequipe-soccupe-des-rosiers-deja-plantes-017-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "91a4187cd0efccfb9e3b1c5fd3a67f2ac35daa17c57b4f1605bbb858c129f801",
+      "visual_label": "Deux jardinières arrosent et taillent des roses",
+      "visual_keywords": [
+        "rosiers",
+        "arrosoir",
+        "sécateur",
+        "jardinage"
+      ],
+      "current_label": "Deux jardinières arrosent et taillent des roses",
+      "current_keywords": "rosiers arrosoir sécateur jardinage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/une-jardiniere-plante-un-nouveau-rosier-017-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "96207ca0169148015e6cc3b3180548e11d0bacf0092e2496306ae4674c249680",
+      "visual_label": "Une jardinière plante un rosier",
+      "visual_keywords": [
+        "rosier",
+        "terre",
+        "outils",
+        "gants",
+        "plantation"
+      ],
+      "current_label": "Une jardinière plante un rosier",
+      "current_keywords": "rosier terre outils gants plantation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-premiers-lampions-sont-suspendus-051-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "654de3318c029025f140879a7ec0fc1f66c96e8dcfdca3711d6f239426f1721a",
+      "visual_label": "Les premiers lampions sont suspendus.",
+      "visual_keywords": [
+        "lampions",
+        "montage",
+        "guirlande",
+        "corde"
+      ],
+      "current_label": "Les premiers lampions sont suspendus.",
+      "current_keywords": "lampions montage guirlande corde"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/andrii-accroche-dautres-lampions-sur-la-meme-guirlande-051-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8e5144ab614a2fa14617dc5a5a67befea780e6382bf1fb5a79358a32faaaa8af",
+      "visual_label": "Andrii accroche d’autres lampions sur la même guirlande.",
+      "visual_keywords": [
+        "lampions",
+        "Andrii",
+        "montage",
+        "corde"
+      ],
+      "current_label": "Andrii accroche d’autres lampions sur la même guirlande.",
+      "current_keywords": "lampions Andrii montage corde"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-premieres-casquettes-sont-deja-sur-le-presentoir-057-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "72fd32a7ca9c310353696d50cc995f31c5659f7d8b51aed3e8cdd6679c9543ec",
+      "visual_label": "Les premières casquettes sont déjà sur le présentoir.",
+      "visual_keywords": [
+        "casquettes",
+        "présentoir",
+        "rangement"
+      ],
+      "current_label": "Les premières casquettes sont déjà sur le présentoir.",
+      "current_keywords": "casquettes présentoir rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/amin-ouvre-le-carton-et-ajoute-des-casquettes-057-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "323609931bbb0d75ea161106dba9457278941ccde4867af055f937a9aeff94eb",
+      "visual_label": "Amin ouvre le carton et ajoute des casquettes.",
+      "visual_keywords": [
+        "casquettes",
+        "Amin",
+        "présentoir",
+        "carton"
+      ],
+      "current_label": "Amin ouvre le carton et ajoute des casquettes.",
+      "current_keywords": "casquettes Amin présentoir carton"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lequipe-depose-les-cartes-pour-les-arrivees-du-mardi-008-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8afe33ce5532aa461d40ef73f0800f14f4b8e0f459815ec6d5a68b683b331118",
+      "visual_label": "Un bénévole pose une pile de cartes postales",
+      "visual_keywords": [
+        "cartes postales",
+        "pile",
+        "plateau",
+        "tabliers",
+        "bénévoles"
+      ],
+      "current_label": "Un bénévole pose une pile de cartes postales",
+      "current_keywords": "cartes postales pile plateau tabliers bénévoles"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lequipe-depose-les-cartes-pour-le-jeudi-a-cote-de-la-premiere-pil-008-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "01a8d8d9142f9566776a186eec31564b3cbdba9b785c854bfff2786ef4b241ec",
+      "visual_label": "Une bénévole pose une pile à côté de l’autre",
+      "visual_keywords": [
+        "cartes postales",
+        "deux piles",
+        "plateau",
+        "tabliers",
+        "bénévoles"
+      ],
+      "current_label": "Une bénévole pose une pile à côté de l’autre",
+      "current_keywords": "cartes postales deux piles plateau tabliers bénévoles"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/un-premier-groupe-reserve-ses-billets-pour-visiter-le-moulin-021-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0154a011f8bebac6598cfc0b327cc953d6ccfde8ecc33464e8e325cd08414544",
+      "visual_label": "Une famille reçoit ses billets",
+      "visual_keywords": [
+        "billets",
+        "réservation",
+        "famille",
+        "guichet"
+      ],
+      "current_label": "Une famille reçoit ses billets",
+      "current_keywords": "billets réservation famille guichet"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/dautres-visiteurs-reservent-le-deuxieme-creneau-021-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "80f2811c098c596ca0cd09425f55e1ac03f1ee4b58106da5135061df5da66aa6",
+      "visual_label": "Deux autres visiteuses prennent des billets",
+      "visual_keywords": [
+        "billets",
+        "réservation",
+        "visiteuses",
+        "guichet"
+      ],
+      "current_label": "Deux autres visiteuses prennent des billets",
+      "current_keywords": "billets réservation visiteuses guichet"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-voyageur-achete-son-materiel-022-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fa839845c4c8b1b9abfe74859dc5cca3c7fbc5ba50bea728e708d59b90643701",
+      "visual_label": "Un homme choisit un appareil photo",
+      "visual_keywords": [
+        "appareil photo",
+        "équipement",
+        "trépied",
+        "achat"
+      ],
+      "current_label": "Un homme choisit un appareil photo",
+      "current_keywords": "appareil photo équipement trépied achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-voyageur-paie-son-hotel-022-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "695acd07e3257664c8625e747021faab81f28f0d874afa2d89e2101e5bea5e32",
+      "visual_label": "Un client paie à la réception d’un hôtel",
+      "visual_keywords": [
+        "hôtel",
+        "réception",
+        "carte bancaire",
+        "valise"
+      ],
+      "current_label": "Un client paie à la réception d’un hôtel",
+      "current_keywords": "hôtel réception carte bancaire valise"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/sima-montre-les-diapositives-sur-la-suisse-023-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b705e42320ff2ae8006f1f63db594fe4c693d0a470c832215a3488d11413ff15",
+      "visual_label": "Sima montre les diapositives sur la Suisse.",
+      "visual_keywords": [
+        "ordinateur",
+        "présentation",
+        "Suisse",
+        "diapositives"
+      ],
+      "current_label": "Sima montre les diapositives sur la Suisse.",
+      "current_keywords": "ordinateur présentation Suisse diapositives"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-montre-les-diapositives-sur-les-langues-du-quartier-023-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "571fc04b0c687726aa78401bbfd7e52c9a43db26584fa4f65a822fdc01fb1f9b",
+      "visual_label": "Elle montre les diapositives sur les langues du quartier.",
+      "visual_keywords": [
+        "ordinateur",
+        "présentation",
+        "langues",
+        "diapositives"
+      ],
+      "current_label": "Elle montre les diapositives sur les langues du quartier.",
+      "current_keywords": "ordinateur présentation langues diapositives"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/ines-dispose-les-voitures-rouges-024-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "723e09d3c23e867078a1e544a68033ee4cae4c1402a88c7fc5c87798f6c56d96",
+      "visual_label": "Inès dispose les voitures rouges.",
+      "visual_keywords": [
+        "petites voitures",
+        "rouge",
+        "jouets"
+      ],
+      "current_label": "Inès dispose les voitures rouges.",
+      "current_keywords": "petites voitures rouge jouets"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/ines-ajoute-les-voitures-bleues-au-jeu-024-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8910cfca7ce53fc025cf9156f0027fe92600104e06c1694f55622be314aacd48",
+      "visual_label": "Inès ajoute les voitures bleues au jeu.",
+      "visual_keywords": [
+        "petites voitures",
+        "rouge",
+        "bleu",
+        "jouets"
+      ],
+      "current_label": "Inès ajoute les voitures bleues au jeu.",
+      "current_keywords": "petites voitures rouge bleu jouets"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lou-arrive-a-sa-page-et-sarrete-025-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "be496be2285cb0bbdc8066ea6448c90d7e9f06448e6eed9114ec6a12432f0853",
+      "visual_label": "Lou lit un livre bleu",
+      "visual_keywords": [
+        "lecture",
+        "livre",
+        "Lou"
+      ],
+      "current_label": "Lou lit un livre bleu",
+      "current_keywords": "lecture livre Lou"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/yanis-sarrete-plus-loin-dans-le-meme-livre-025-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a078e3955de001e31c0f7caea022185d9994e83633c1fc17b23d945645aee298",
+      "visual_label": "Yanis lit le livre bleu",
+      "visual_keywords": [
+        "lecture",
+        "livre",
+        "Yanis"
+      ],
+      "current_label": "Yanis lit le livre bleu",
+      "current_keywords": "lecture livre Yanis"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/sofia-fait-une-premiere-serie-de-sauts-026-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7f1cf86224db2f64ae960bfcd9e2db3ff434009847ce56bd85816e0a9ef6f13f",
+      "visual_label": "Sofia fait une première série de sauts.",
+      "visual_keywords": [
+        "Sofia",
+        "corde à sauter",
+        "sport",
+        "sauts"
+      ],
+      "current_label": "Sofia fait une première série de sauts.",
+      "current_keywords": "Sofia corde à sauter sport sauts"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/sofia-fait-une-pause-et-boit-sur-le-banc-026-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "72ddc9e333827b59b475fe8830155238b6b3391dd091375dc6ca4fdcde1a5c71",
+      "visual_label": "Sofia fait une pause et boit sur le banc.",
+      "visual_keywords": [
+        "Sofia",
+        "pause",
+        "banc",
+        "gourde",
+        "corde à sauter"
+      ],
+      "current_label": "Sofia fait une pause et boit sur le banc.",
+      "current_keywords": "Sofia pause banc gourde corde à sauter"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/apres-la-pause-sofia-saute-de-nouveau-026-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e93e0f7858fa0aa259fec535364016b0ef293494e5e044befb6d86b99ffe34c8",
+      "visual_label": "Après la pause, Sofia saute de nouveau.",
+      "visual_keywords": [
+        "Sofia",
+        "corde à sauter",
+        "sport",
+        "sauts"
+      ],
+      "current_label": "Après la pause, Sofia saute de nouveau.",
+      "current_keywords": "Sofia corde à sauter sport sauts"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/la-marchande-sert-les-glaces-a-la-fraise-027-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "82a40318d9bac16560b70c96960aca1c617eacd93fabd0e41407bc8e89dc85c6",
+      "visual_label": "La marchande sert les glaces à la fraise.",
+      "visual_keywords": [
+        "glace",
+        "fraise",
+        "cornet",
+        "marchande"
+      ],
+      "current_label": "La marchande sert les glaces à la fraise.",
+      "current_keywords": "glace fraise cornet marchande"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-sert-les-glaces-a-la-vanille-027-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f692a0d44fbcd39169c749e3bce296922be7c4acde321b028ae665a806e46f24",
+      "visual_label": "Elle sert les glaces à la vanille.",
+      "visual_keywords": [
+        "glace",
+        "vanille",
+        "cornet",
+        "marchande"
+      ],
+      "current_label": "Elle sert les glaces à la vanille.",
+      "current_keywords": "glace vanille cornet marchande"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-rassemble-les-drapeaux-rouges-et-verts-029-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "81ed751e7321b0438cfbbf5b43554c0ed135c466dfa8841500a954ebff93ce87",
+      "visual_label": "On rassemble les drapeaux rouges et verts.",
+      "visual_keywords": [
+        "drapeaux",
+        "rouge",
+        "vert",
+        "tri"
+      ],
+      "current_label": "On rassemble les drapeaux rouges et verts.",
+      "current_keywords": "drapeaux rouge vert tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-rassemble-les-autres-drapeaux-rouges-et-jaunes-029-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5006a464e8c8304d8048b6041d2e6755dd2f6ee84ead2f7aa9f0f967c3e7a588",
+      "visual_label": "On rassemble les autres drapeaux, rouges et jaunes.",
+      "visual_keywords": [
+        "drapeaux",
+        "rouge",
+        "jaune",
+        "tri"
+      ],
+      "current_label": "On rassemble les autres drapeaux, rouges et jaunes.",
+      "current_keywords": "drapeaux rouge jaune tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/au-verger-on-presse-les-pommes-pour-faire-du-jus-030-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6c3d5bad3d2fb528c8145da6f5ae02a87985e73963617c5549cbb95e60bf6ff5",
+      "visual_label": "Au verger, on presse les pommes pour faire du jus.",
+      "visual_keywords": [
+        "pressoir",
+        "pommes",
+        "jus",
+        "pichet"
+      ],
+      "current_label": "Au verger, on presse les pommes pour faire du jus.",
+      "current_keywords": "pressoir pommes jus pichet"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/a-la-ferme-voisine-on-remplit-les-pichets-du-deuxieme-pressoir-030-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9783269b7a0a7c1029ad6c57b05f49d35e5fcf32837cec13b46d9a31533545a8",
+      "visual_label": "À la ferme voisine, on remplit les pichets du deuxième pressoir.",
+      "visual_keywords": [
+        "pressoir",
+        "pommes",
+        "jus",
+        "pichets"
+      ],
+      "current_label": "À la ferme voisine, on remplit les pichets du deuxième pressoir.",
+      "current_keywords": "pressoir pommes jus pichets"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lenfant-plante-les-jonquilles-032-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c4425a35d0d3d36f8ce4e650bcae420ab9c7e113cdfa89f962d57d6b5a59f8dd",
+      "visual_label": "Un enfant plante des jonquilles",
+      "visual_keywords": [
+        "jonquilles",
+        "terre",
+        "plantation",
+        "fleurs"
+      ],
+      "current_label": "Un enfant plante des jonquilles",
+      "current_keywords": "jonquilles terre plantation fleurs"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lenfant-plante-ensuite-ses-tulipes-032-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "16d719a274cdbe3e0b09a7d68321013a5f823ec02d1f9990a849ea9c6bac7352",
+      "visual_label": "L’enfant plante ensuite ses tulipes.",
+      "visual_keywords": [
+        "enfant",
+        "tulipes",
+        "plantation",
+        "jonquilles",
+        "jardinage"
+      ],
+      "current_label": "L’enfant plante ensuite ses tulipes.",
+      "current_keywords": "enfant tulipes plantation jonquilles jardinage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/ladulte-plante-sa-serie-de-tulipes-032-3.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c689969e392089e0bfc20bec0ea778c3ae9b0465cb6f7430ff5491ddd36e962a",
+      "visual_label": "Une femme plante des tulipes roses",
+      "visual_keywords": [
+        "tulipes",
+        "roses",
+        "fleurs",
+        "terre",
+        "plantation"
+      ],
+      "current_label": "Une femme plante des tulipes roses",
+      "current_keywords": "tulipes roses fleurs terre plantation"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-regarde-lheure-avant-le-depart-du-bus-033-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6c1e0fcfad13a9a689cb20ba4e10e959c1078add81b98b3e2a1ae1dfb2d9ea65",
+      "visual_label": "Une conductrice de bus vérifie sa montre",
+      "visual_keywords": [
+        "conductrice",
+        "volant",
+        "montre",
+        "bus"
+      ],
+      "current_label": "Une conductrice de bus vérifie sa montre",
+      "current_keywords": "conductrice volant montre bus"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-bus-effectue-son-trajet-jusquau-terminus-033-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a85fe547a1f61d42f6848f10b41eeed674dbc1f1baa3edfdbf820ee5a14a7e11",
+      "visual_label": "Une conductrice tient le volant",
+      "visual_keywords": [
+        "conductrice",
+        "volant",
+        "bus",
+        "conduite"
+      ],
+      "current_label": "Une conductrice tient le volant",
+      "current_keywords": "conductrice volant bus conduite"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-train-de-livraison-quitte-la-gare-034-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "561726ffeacbd0e73db4ee8671741282c7cbda08f5bd431f3e20f8f74486589a",
+      "visual_label": "Un agent observe un train de fret",
+      "visual_keywords": [
+        "train de fret",
+        "gilet",
+        "agent",
+        "carnet"
+      ],
+      "current_label": "Un agent observe un train de fret",
+      "current_keywords": "train de fret gilet agent carnet"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-train-poursuit-son-trajet-sans-arret-034-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "22bd5f4f1455df55b221c77be5a0cb2c3ff92d9a15077d9b71465c40e3f32e38",
+      "visual_label": "Un agent regarde passer un train de fret",
+      "visual_keywords": [
+        "train de fret",
+        "wagons",
+        "gilet",
+        "agent"
+      ],
+      "current_label": "Un agent regarde passer un train de fret",
+      "current_keywords": "train de fret wagons gilet agent"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-tram-est-pret-a-partir-035-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "64ed826761d39e4a3c73c678765700aac37139c84afaef7e8ec4c000e8048f43",
+      "visual_label": "Un jeune regarde sa montre devant un tram",
+      "visual_keywords": [
+        "tram",
+        "montre",
+        "voyageur",
+        "départ"
+      ],
+      "current_label": "Un jeune regarde sa montre devant un tram",
+      "current_keywords": "tram montre voyageur départ"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-tram-continue-sur-son-itineraire-035-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "229c67038170c4c4fec12fdeff4dbcaf4aedb1b5c2e745699305f29f26c8a814",
+      "visual_label": "Un voyageur regarde un arrêt de tram",
+      "visual_keywords": [
+        "tram",
+        "voies",
+        "arrêt",
+        "panneau",
+        "voyageur"
+      ],
+      "current_label": "Un voyageur regarde un arrêt de tram",
+      "current_keywords": "tram voies arrêt panneau voyageur"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-responsable-montre-les-places-disponibles-037-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "599e8ffada4455e99b1023e6ce20366d47edb6e3318764654ddff8914bdfab12",
+      "visual_label": "Un responsable montre une rangée de sièges",
+      "visual_keywords": [
+        "sièges",
+        "chaises",
+        "places",
+        "responsable"
+      ],
+      "current_label": "Un responsable montre une rangée de sièges",
+      "current_keywords": "sièges chaises places responsable"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-ouvriers-retirent-les-sieges-pendant-les-travaux-037-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3d78226462a0c3bc3f7899eeb70d4918fe423334463e6be6e2f521e16c8274ae",
+      "visual_label": "Deux personnes retirent des sièges",
+      "visual_keywords": [
+        "sièges",
+        "chariot",
+        "manutention",
+        "travaux"
+      ],
+      "current_label": "Deux personnes retirent des sièges",
+      "current_keywords": "sièges chariot manutention travaux"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/yllia-regle-son-achat-038-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "db6ab71093f08ae2a6890a8f7b44f2f7dd6257960599d8c6a6210e4d6ca09d1f",
+      "visual_label": "Yllia règle son achat.",
+      "visual_keywords": [
+        "dépense",
+        "carte bancaire",
+        "terminal",
+        "achat"
+      ],
+      "current_label": "Yllia règle son achat.",
+      "current_keywords": "dépense carte bancaire terminal achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lautre-personne-montre-le-recu-de-sa-depense-038-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d6876748251e104a1e7d2f73938521bf6500d6ca1881a0b1dabd7423d043c903",
+      "visual_label": "L’autre personne montre le reçu de sa dépense.",
+      "visual_keywords": [
+        "dépense",
+        "reçu",
+        "achat"
+      ],
+      "current_label": "L’autre personne montre le reçu de sa dépense.",
+      "current_keywords": "dépense reçu achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/monique-met-ses-economies-de-cote-039-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bc87fee0846911aca74b5ead7f23951d926871cd705dd0ef12ffed9d7b532f3c",
+      "visual_label": "Monique met ses économies de côté.",
+      "visual_keywords": [
+        "économies",
+        "pièces",
+        "bocal",
+        "Monique"
+      ],
+      "current_label": "Monique met ses économies de côté.",
+      "current_keywords": "économies pièces bocal Monique"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/didier-montre-le-bocal-de-ses-economies-039-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a717edbea47a35815baf733114226f7ffce18a3f87d3cf752a5370237afaafb8",
+      "visual_label": "Didier montre le bocal de ses économies.",
+      "visual_keywords": [
+        "économies",
+        "pièces",
+        "deux bocaux",
+        "Didier"
+      ],
+      "current_label": "Didier montre le bocal de ses économies.",
+      "current_keywords": "économies pièces deux bocaux Didier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/des-billets-sont-vendus-au-premier-musee-040-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a4e055f3467f32765e81fbfabd0c4c5147bed73da79742324190e70e8952a103",
+      "visual_label": "Des billets sont vendus au premier musée.",
+      "visual_keywords": [
+        "musée",
+        "billet",
+        "vente",
+        "comptoir"
+      ],
+      "current_label": "Des billets sont vendus au premier musée.",
+      "current_keywords": "musée billet vente comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-compare-les-billets-vendus-avec-ceux-de-lautre-musee-040-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "336f9a6c9cc34be36651da1442a56783c5c0908777703df6ad5b2e12b83207bd",
+      "visual_label": "On compare les billets vendus avec ceux de l’autre musée.",
+      "visual_keywords": [
+        "musée",
+        "billets",
+        "vente",
+        "comparaison"
+      ],
+      "current_label": "On compare les billets vendus avec ceux de l’autre musée.",
+      "current_keywords": "musée billets vente comparaison"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/la-soigneuse-soccupe-des-oiseaux-de-lespace-de-soin-041-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8f4263092db0b9cc191ea87812033481926c10bf2bce25325edf9e2500389a07",
+      "visual_label": "La soigneuse s’occupe des oiseaux de l’espace de soin.",
+      "visual_keywords": [
+        "refuge",
+        "oiseaux",
+        "gants",
+        "soin"
+      ],
+      "current_label": "La soigneuse s’occupe des oiseaux de l’espace de soin.",
+      "current_keywords": "refuge oiseaux gants soin"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-compte-les-oiseaux-dans-la-voliere-041-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e353cab604ddc42e04e5c2ef84f56a4187d84ae4c0b4ad82f85187112f5d7623",
+      "visual_label": "Elle compte les oiseaux dans la volière.",
+      "visual_keywords": [
+        "refuge",
+        "volière",
+        "oiseau",
+        "carnet"
+      ],
+      "current_label": "Elle compte les oiseaux dans la volière.",
+      "current_keywords": "refuge volière oiseau carnet"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/des-spectateurs-sont-deja-assis-au-debut-de-la-seance-042-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "62f0ffc782aca9907b61c4489ba72f52a8be36c4a486b4042030a89759891e7b",
+      "visual_label": "Des spectateurs assis dans des fauteuils rouges",
+      "visual_keywords": [
+        "public",
+        "fauteuils",
+        "spectateurs",
+        "théâtre"
+      ],
+      "current_label": "Des spectateurs assis dans des fauteuils rouges",
+      "current_keywords": "public fauteuils spectateurs théâtre"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-retardataires-rejoignent-les-sieges-encore-libres-042-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fcf84465bfd15681125af95005c36b17a69f6e35e18c6a1309e25b68d7911aad",
+      "visual_label": "Des spectateurs rejoignent la rangée",
+      "visual_keywords": [
+        "public",
+        "fauteuils",
+        "spectateurs",
+        "théâtre"
+      ],
+      "current_label": "Des spectateurs rejoignent la rangée",
+      "current_keywords": "public fauteuils spectateurs théâtre"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/nour-prepare-la-premiere-guirlande-043-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a45d923e4947d84624c7efebf6516891f36be8031790cf24bcf4fb61e7d8f1a6",
+      "visual_label": "Nour prépare la première guirlande.",
+      "visual_keywords": [
+        "guirlande",
+        "fanions",
+        "Nour"
+      ],
+      "current_label": "Nour prépare la première guirlande.",
+      "current_keywords": "guirlande fanions Nour"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/nour-relie-les-deux-guirlandes-043-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "234345de041f9ba37af335c5bc2619ee994bb473fc877baf2c88f7b2d856d444",
+      "visual_label": "Nour relie les deux guirlandes.",
+      "visual_keywords": [
+        "guirlandes",
+        "fanions",
+        "corde",
+        "Nour"
+      ],
+      "current_label": "Nour relie les deux guirlandes.",
+      "current_keywords": "guirlandes fanions corde Nour"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/rohan-franchit-un-obstacle-sur-son-parcours-044-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "24b81af8f7f415b5b4046464a5a5f373f2e5b7cb444b03fa2b1098f10c2b3ab4",
+      "visual_label": "Rohan franchit un obstacle sur son parcours.",
+      "visual_keywords": [
+        "Rohan",
+        "sport",
+        "parcours",
+        "obstacle"
+      ],
+      "current_label": "Rohan franchit un obstacle sur son parcours.",
+      "current_keywords": "Rohan sport parcours obstacle"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/rohan-sarrete-pour-boire-avant-de-finir-le-parcours-044-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8438dd5214b3be51fe21f9848ece5cf15525dce2d3086ac52c60f0895a9dac0b",
+      "visual_label": "Rohan s’arrête pour boire avant de finir le parcours.",
+      "visual_keywords": [
+        "Rohan",
+        "sport",
+        "gourde",
+        "pause"
+      ],
+      "current_label": "Rohan s’arrête pour boire avant de finir le parcours.",
+      "current_keywords": "Rohan sport gourde pause"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-clients-paient-a-la-buvette-le-matin-048-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0ed0e1cdc992be7f69948bf8b27bc38640138ffdb5d2b05fd6e360d970ee7556",
+      "visual_label": "Un jeune client paie à la caisse",
+      "visual_keywords": [
+        "achat",
+        "caisse",
+        "vente",
+        "client"
+      ],
+      "current_label": "Un jeune client paie à la caisse",
+      "current_keywords": "achat caisse vente client"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/dautres-clients-viennent-a-la-buvette-lapres-midi-048-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2bf8bff5782d12bb17f31f0e6b8c0c1231f9e3255bb8bee0f40b01058bd2d618",
+      "visual_label": "Une commerçante encaisse un autre client",
+      "visual_keywords": [
+        "achat",
+        "caisse",
+        "vente",
+        "client"
+      ],
+      "current_label": "Une commerçante encaisse un autre client",
+      "current_keywords": "achat caisse vente client"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-vehicule-dassistance-fait-sa-premiere-ronde-050-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8bc6d6dd9c27cb251ded7d8d74b679fa201f21781a1054a02db9fa3ab90dbabc",
+      "visual_label": "Le véhicule d’assistance fait sa première ronde.",
+      "visual_keywords": [
+        "véhicule",
+        "vélo",
+        "assistance",
+        "conduite"
+      ],
+      "current_label": "Le véhicule d’assistance fait sa première ronde.",
+      "current_keywords": "véhicule vélo assistance conduite"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-vehicule-repart-pour-sa-deuxieme-ronde-050-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ddc39a93b72a7492352670a7468da121259c64d77be8a97cbc9043c14144b9d8",
+      "visual_label": "Le véhicule repart pour sa deuxième ronde.",
+      "visual_keywords": [
+        "véhicule",
+        "vélo",
+        "assistance",
+        "conduite"
+      ],
+      "current_label": "Le véhicule repart pour sa deuxième ronde.",
+      "current_keywords": "véhicule vélo assistance conduite"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/kateryna-relit-son-carnet-de-mots-052-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d0efbe5d9b2b8249cbdf6ec3e5ae4d3b5af3b2bf633ff9281a677a30d4ce0d03",
+      "visual_label": "Kateryna relit un carnet",
+      "visual_keywords": [
+        "Kateryna",
+        "carnet",
+        "lecture",
+        "lunettes"
+      ],
+      "current_label": "Kateryna relit un carnet",
+      "current_keywords": "Kateryna carnet lecture lunettes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-ecrit-de-nouveaux-mots-apres-le-cours-052-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0885211e6b5bd47ee7f3afbdfe5353142044f2f2d6fabe195a9a25cc8d702820",
+      "visual_label": "Kateryna écrit dans son carnet",
+      "visual_keywords": [
+        "Kateryna",
+        "carnet",
+        "écriture",
+        "stylo"
+      ],
+      "current_label": "Kateryna écrit dans son carnet",
+      "current_keywords": "Kateryna carnet écriture stylo"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-gobelets-sont-ranges-dans-larmoire-du-hall-053-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "890b4b1d21319395c4d9ba0c498e7940df03e0122c3e3679ef192dd41368a365",
+      "visual_label": "Une femme range des gobelets bleus",
+      "visual_keywords": [
+        "gobelets",
+        "armoire",
+        "rangement"
+      ],
+      "current_label": "Une femme range des gobelets bleus",
+      "current_keywords": "gobelets armoire rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/dautres-gobelets-sont-ranges-pres-de-la-cuisine-053-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "55dc68f3ab81e3a2ad18b70113178fb9fb1408ebee9d02e9b304a21bf8680c98",
+      "visual_label": "Un homme range des gobelets dans une armoire",
+      "visual_keywords": [
+        "gobelets",
+        "armoire",
+        "rangement"
+      ],
+      "current_label": "Un homme range des gobelets dans une armoire",
+      "current_keywords": "gobelets armoire rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/ihor-prepare-la-ficelle-pour-le-fanion-de-depart-054-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f29483014990b9df29ae9992db0ef677dc26263ee8331219a6839b2a29f8e7b8",
+      "visual_label": "Ihor prépare la ficelle pour le fanion de départ.",
+      "visual_keywords": [
+        "ficelle",
+        "fanion",
+        "départ",
+        "Ihor"
+      ],
+      "current_label": "Ihor prépare la ficelle pour le fanion de départ.",
+      "current_keywords": "ficelle fanion départ Ihor"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/il-attache-aussi-le-fanion-darrivee-054-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "82473c021dcf76f62b13400218a5869acd0b36f635914a1e38aab0185a59a731",
+      "visual_label": "Il attache aussi le fanion d’arrivée.",
+      "visual_keywords": [
+        "ficelle",
+        "fanion",
+        "arrivée",
+        "Ihor"
+      ],
+      "current_label": "Il attache aussi le fanion d’arrivée.",
+      "current_keywords": "ficelle fanion arrivée Ihor"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-premiers-messages-sont-fixes-au-mur-055-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9a9b04c8398d4409b6e1d833fb9d5b58730811bb3a59bcc05551045cf3c5be61",
+      "visual_label": "Une femme fixe un message sur un panneau",
+      "visual_keywords": [
+        "messages",
+        "post-it",
+        "panneau",
+        "affichage"
+      ],
+      "current_label": "Une femme fixe un message sur un panneau",
+      "current_keywords": "messages post-it panneau affichage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/un-visiteur-ajoute-un-message-055-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9fd44f1414dce6d16c707a08e8cf85e205c8df957d1bf3bcdeefbf226d629d37",
+      "visual_label": "Une visiteuse ajoute un message sur le panneau",
+      "visual_keywords": [
+        "messages",
+        "post-it",
+        "panneau",
+        "affichage"
+      ],
+      "current_label": "Une visiteuse ajoute un message sur le panneau",
+      "current_keywords": "messages post-it panneau affichage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/la-visiteuse-ecoute-les-commentaires-du-musee-056-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d246cdfcf19e503ae21b21023aeb776c373d939f415012a0ead846ceaa8da092",
+      "visual_label": "La visiteuse écoute les commentaires du musée.",
+      "visual_keywords": [
+        "musée",
+        "écoute",
+        "casque",
+        "audioguide"
+      ],
+      "current_label": "La visiteuse écoute les commentaires du musée.",
+      "current_keywords": "musée écoute casque audioguide"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-sarrete-pour-regarder-une-uvre-056-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "21826d40e47eb57a94a832f638d64ec153c05a17eb8ff23bda560f89875a5d11",
+      "visual_label": "Elle s’arrête pour regarder une œuvre.",
+      "visual_keywords": [
+        "musée",
+        "sculpture",
+        "visite",
+        "pause"
+      ],
+      "current_label": "Elle s’arrête pour regarder une œuvre.",
+      "current_keywords": "musée sculpture visite pause"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/svitlana-consulte-sa-carte-en-partant-de-lauberge-059-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7f54433fd885123d7f6ed1130a3c2842ac4e086819b7a7b9c559ea72a6af276c",
+      "visual_label": "Svitlana consulte sa carte devant un panneau",
+      "visual_keywords": [
+        "Svitlana",
+        "carte",
+        "randonnée",
+        "panneau"
+      ],
+      "current_label": "Svitlana consulte sa carte devant un panneau",
+      "current_keywords": "Svitlana carte randonnée panneau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/a-la-fontaine-elle-repere-le-chemin-vers-le-refuge-059-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "581925303c80b78711b00a710e5cc24fb67fd02922792d041409dda2eb596504",
+      "visual_label": "Svitlana regarde l’eau couler à la fontaine",
+      "visual_keywords": [
+        "Svitlana",
+        "fontaine",
+        "eau",
+        "randonnée"
+      ],
+      "current_label": "Svitlana regarde l’eau couler à la fontaine",
+      "current_keywords": "Svitlana fontaine eau randonnée"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-emprunte-des-bandes-dessinees-au-comptoir-061-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "225f1c4e467020a369b1fc7ce8134cd839eeea7bf2f42dbb4d42ede6d796f48f",
+      "visual_label": "Un lecteur emprunte des bandes dessinées",
+      "visual_keywords": [
+        "bandes dessinées",
+        "bibliothèque",
+        "prêt",
+        "comptoir"
+      ],
+      "current_label": "Un lecteur emprunte des bandes dessinées",
+      "current_keywords": "bandes dessinées bibliothèque prêt comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/dautres-bandes-dessinees-sont-lues-sur-place-061-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0380744ee2343012bf24ff3f2742d24186bc998145f77bc221aafd6a5018a378",
+      "visual_label": "Un jeune lit une bande dessinée",
+      "visual_keywords": [
+        "bandes dessinées",
+        "lecture",
+        "fauteuil"
+      ],
+      "current_label": "Un jeune lit une bande dessinée",
+      "current_keywords": "bandes dessinées lecture fauteuil"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/hanna-traduit-les-mots-des-panneaux-063-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1f93ff02d0d9026618403b5d9b87945888ad4a834a3418d8b8ae32fdd9b7f682",
+      "visual_label": "Hanna traduit les mots des panneaux.",
+      "visual_keywords": [
+        "Hanna",
+        "traduction",
+        "panneaux",
+        "écriture"
+      ],
+      "current_label": "Hanna traduit les mots des panneaux.",
+      "current_keywords": "Hanna traduction panneaux écriture"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/hanna-traduit-ensuite-les-mots-sur-le-plan-063-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6432f70089d48baaba51ea1af041495bd5b332c21a6be4261d20f1e3d49b0c33",
+      "visual_label": "Hanna traduit ensuite les mots sur le plan.",
+      "visual_keywords": [
+        "Hanna",
+        "traduction",
+        "plan",
+        "écriture"
+      ],
+      "current_label": "Hanna traduit ensuite les mots sur le plan.",
+      "current_keywords": "Hanna traduction plan écriture"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-pose-des-carreaux-sur-la-mosaique-de-lentree-064-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5adf144c961af10956484926bf19fa4c3fa5d01340fc34b785cd7ab5a1eb57bf",
+      "visual_label": "On pose des carreaux sur la mosaïque de l’entrée.",
+      "visual_keywords": [
+        "mosaïque",
+        "entrée",
+        "carreaux",
+        "atelier"
+      ],
+      "current_label": "On pose des carreaux sur la mosaïque de l’entrée.",
+      "current_keywords": "mosaïque entrée carreaux atelier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-prepare-aussi-la-mosaique-de-la-cour-064-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a552b72319460693056ec3254fe76a4ab48cd8f71b9f43b97f92c0bc02fee435",
+      "visual_label": "On prépare aussi la mosaïque de la cour.",
+      "visual_keywords": [
+        "mosaïque",
+        "cour",
+        "carreaux",
+        "atelier"
+      ],
+      "current_label": "On prépare aussi la mosaïque de la cour.",
+      "current_keywords": "mosaïque cour carreaux atelier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/farid-enregistre-un-entretien-065-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "872e8397f1e75a4828bc8cac76bfbcbbc62b98fc26aa7f70a2f04de1626f1d5d",
+      "visual_label": "Farid enregistre un entretien.",
+      "visual_keywords": [
+        "Farid",
+        "micro",
+        "casque",
+        "entretien"
+      ],
+      "current_label": "Farid enregistre un entretien.",
+      "current_keywords": "Farid micro casque entretien"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/il-enregistre-ensuite-un-reportage-065-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5186f06174acccd506c62042e9e0c9ae76af003d827b322770ec3a27874587ac",
+      "visual_label": "Il enregistre ensuite un reportage.",
+      "visual_keywords": [
+        "Farid",
+        "micro",
+        "caméra",
+        "reportage"
+      ],
+      "current_label": "Il enregistre ensuite un reportage.",
+      "current_keywords": "Farid micro caméra reportage"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-personnes-avec-rendez-vous-attendent-au-guichet-066-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "934e9c2ddee7567ccbe0e71c586da20cad8a4277121e9d02e13d429df08a95dc",
+      "visual_label": "Des personnes attendent devant le guichet",
+      "visual_keywords": [
+        "guichet",
+        "file",
+        "personnes",
+        "accueil"
+      ],
+      "current_label": "Des personnes attendent devant le guichet",
+      "current_keywords": "guichet file personnes accueil"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/une-autre-file-attend-pour-deposer-des-formulaires-066-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "db7c17901c1b85bbbfdb4b87898e7be5b6ccfb92b910d029aa3e86cb7b71b76b",
+      "visual_label": "Une personne attend avec un formulaire",
+      "visual_keywords": [
+        "guichet",
+        "file",
+        "formulaire",
+        "accueil"
+      ],
+      "current_label": "Une personne attend avec un formulaire",
+      "current_keywords": "guichet file formulaire accueil"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/latelier-imprime-les-affiches-de-regles-067-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9c277bcc9c1dacb25a36b03b11cc4dacab1d5ee46de669281b200f3a40da0c9a",
+      "visual_label": "L’atelier imprime les affiches de règles.",
+      "visual_keywords": [
+        "atelier",
+        "imprimante",
+        "affiches",
+        "papier"
+      ],
+      "current_label": "L’atelier imprime les affiches de règles.",
+      "current_keywords": "atelier imprimante affiches papier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/il-imprime-aussi-les-fiches-individuelles-067-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cf83ba239676c6442dc3d3246c0b4fd77655f0d9f7cfd7d4f4c2312c2b0106b7",
+      "visual_label": "Il imprime aussi les fiches individuelles.",
+      "visual_keywords": [
+        "atelier",
+        "imprimante",
+        "fiches",
+        "papier"
+      ],
+      "current_label": "Il imprime aussi les fiches individuelles.",
+      "current_keywords": "atelier imprimante fiches papier"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/andriy-note-ses-observations-sur-la-riviere-068-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ee95434633cdea1a390ef2e4459da8bd8f14be04073a2867745a53f7028c1677",
+      "visual_label": "Andriy dessine et tient un galet",
+      "visual_keywords": [
+        "Andriy",
+        "carnet",
+        "dessin",
+        "galet"
+      ],
+      "current_label": "Andriy dessine et tient un galet",
+      "current_keywords": "Andriy carnet dessin galet"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/il-ecrit-ensuite-ses-observations-sur-la-foret-068-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4e8aa684fc71db69c3ef0c85e7c15cd23941e86756dc7a54cd10f615f2cdffb6",
+      "visual_label": "Andriy dessine des arbres dans son carnet",
+      "visual_keywords": [
+        "Andriy",
+        "carnet",
+        "dessin",
+        "branche"
+      ],
+      "current_label": "Andriy dessine des arbres dans son carnet",
+      "current_keywords": "Andriy carnet dessin branche"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lequipe-prepare-les-pieces-de-bois-carrees-070-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d5023187c0b96047c4cbc0ad8cdac2f02162c4c5e825c4b5c0cf5c054dc89e5b",
+      "visual_label": "L’équipe prépare les pièces de bois carrées.",
+      "visual_keywords": [
+        "atelier",
+        "jeux",
+        "bois",
+        "carrés",
+        "pièces"
+      ],
+      "current_label": "L’équipe prépare les pièces de bois carrées.",
+      "current_keywords": "atelier jeux bois carrés pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-prepare-aussi-les-pieces-rondes-070-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6f1a014be43449ef7296372123f3c21341fc5e5aff0cafd75e0c59296d4f8b02",
+      "visual_label": "Elle prépare aussi les pièces rondes.",
+      "visual_keywords": [
+        "atelier",
+        "jeux",
+        "bois",
+        "disques",
+        "pièces"
+      ],
+      "current_label": "Elle prépare aussi les pièces rondes.",
+      "current_keywords": "atelier jeux bois disques pièces"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/la-responsable-montre-les-sieges-de-la-salle-a-071-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "869c9ebc2e50c3a7bf98ab9812a40a4a8a0ec52d1c0de2f978ab06f3a632a190",
+      "visual_label": "Une responsable montre les fauteuils rouges",
+      "visual_keywords": [
+        "cinéma",
+        "fauteuils",
+        "rouge",
+        "rangée"
+      ],
+      "current_label": "Une responsable montre les fauteuils rouges",
+      "current_keywords": "cinéma fauteuils rouge rangée"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-montre-ceux-de-la-salle-b-071-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1a1b4c0d27f0eaa1bef9455040b2e376370fd0ebeec00c5ccfd1bbd0ffca3f39",
+      "visual_label": "La responsable montre les fauteuils bleus",
+      "visual_keywords": [
+        "cinéma",
+        "fauteuils",
+        "bleu",
+        "rangée"
+      ],
+      "current_label": "La responsable montre les fauteuils bleus",
+      "current_keywords": "cinéma fauteuils bleu rangée"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/iryna-regarde-les-premieres-pousses-de-haricots-072-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "477709babb98bf7f15176a6ba59b8a56d8ece5ba783b7705ef49157eb5ec654d",
+      "visual_label": "Iryna inspecte une graine de haricot",
+      "visual_keywords": [
+        "Iryna",
+        "haricots",
+        "graine",
+        "bac"
+      ],
+      "current_label": "Iryna inspecte une graine de haricot",
+      "current_keywords": "Iryna haricots graine bac"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-lendemain-dautres-pousses-sont-sorties-072-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8f4689ac33ec0ef8dfa4bd2bd399aa877a3f1a1733d375f28fdf9925562e93f4",
+      "visual_label": "Iryna montre des germes de haricot",
+      "visual_keywords": [
+        "Iryna",
+        "pousses",
+        "haricots",
+        "bac"
+      ],
+      "current_label": "Iryna montre des germes de haricot",
+      "current_keywords": "Iryna pousses haricots bac"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-groupe-verifie-les-radios-pres-des-tentes-073-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1bd6e7f0af6d66a6c0142f1373bd927d714e6907e47533dbc7c84208bff3f4a5",
+      "visual_label": "Un campeur vérifie un talkie-walkie",
+      "visual_keywords": [
+        "talkie-walkie",
+        "radios",
+        "chargeur",
+        "matériel"
+      ],
+      "current_label": "Un campeur vérifie un talkie-walkie",
+      "current_keywords": "talkie-walkie radios chargeur matériel"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-radios-du-sentier-sont-mises-au-meme-endroit-073-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "07070fe269ae7d2c1d3c7bc4bfac15ae4e433e1d5275ce4c3c89b95325e2bf2a",
+      "visual_label": "Le campeur range des talkies-walkies",
+      "visual_keywords": [
+        "talkie-walkie",
+        "radios",
+        "caisse",
+        "rangement"
+      ],
+      "current_label": "Le campeur range des talkies-walkies",
+      "current_keywords": "talkie-walkie radios caisse rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/les-masques-sont-ranges-dans-le-coffre-074-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "314f0d368f7b5e57dca968652fba5b3037fcd9cc53572418122596c8dda0192f",
+      "visual_label": "Les masques sont rangés dans le coffre.",
+      "visual_keywords": [
+        "masques",
+        "coffre",
+        "théâtre",
+        "rangement"
+      ],
+      "current_label": "Les masques sont rangés dans le coffre.",
+      "current_keywords": "masques coffre théâtre rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/dautres-masques-sont-ranges-sur-une-etagere-074-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "35ec3f86b3d6166a213d6174e99b7f9384096a2948c7ee48b5a2780069ca8b4d",
+      "visual_label": "D’autres masques sont rangés sur une étagère.",
+      "visual_keywords": [
+        "masques",
+        "étagère",
+        "théâtre",
+        "rangement"
+      ],
+      "current_label": "D’autres masques sont rangés sur une étagère.",
+      "current_keywords": "masques étagère théâtre rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/bahar-verifie-les-sacs-de-farine-disponibles-075-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4f6dbb054759fea4bb228d6e945fb0ef1b31877ef86b4a2b1a37d8a88bc9a2e9",
+      "visual_label": "Bahar prélève de la farine dans un sac",
+      "visual_keywords": [
+        "farine",
+        "sac",
+        "Bahar",
+        "pelle"
+      ],
+      "current_label": "Bahar prélève de la farine dans un sac",
+      "current_keywords": "farine sac Bahar pelle"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/bahar-recoit-dautres-sacs-de-farine-075-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9598e571a7407fb5359c422081548c4b7d847a16c8a1eb2ac4eabb06b94a8518",
+      "visual_label": "Un livreur remet un sac de farine à Bahar",
+      "visual_keywords": [
+        "farine",
+        "sac",
+        "Bahar",
+        "livraison"
+      ],
+      "current_label": "Un livreur remet un sac de farine à Bahar",
+      "current_keywords": "farine sac Bahar livraison"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/amina-regarde-son-livre-076-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7b9c36adb6b6217790ab0dc190154283592b097f32f0879424fcf033221ce9e6",
+      "visual_label": "Amina ouvre le livre rouge",
+      "visual_keywords": [
+        "livre",
+        "Amina",
+        "lecture",
+        "père"
+      ],
+      "current_label": "Amina ouvre le livre rouge",
+      "current_keywords": "livre Amina lecture père"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/son-pere-lui-montre-son-roman-plus-long-076-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9da5b737f43564d060ad11e8359d4db723e120d681d36c8270131cc447ec9083",
+      "visual_label": "Le père d’Amina montre un livre ouvert",
+      "visual_keywords": [
+        "livres",
+        "Amina",
+        "lecture",
+        "père"
+      ],
+      "current_label": "Le père d’Amina montre un livre ouvert",
+      "current_keywords": "livres Amina lecture père"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-range-les-broches-deja-disponibles-078-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "64a16c8ee3ad8938c05a20baf1ec8434904a3dc9ab3c2dc86417d22e9ee3eec6",
+      "visual_label": "Une femme range des broches sur un présentoir",
+      "visual_keywords": [
+        "broches",
+        "bijoux",
+        "présentoir"
+      ],
+      "current_label": "Une femme range des broches sur un présentoir",
+      "current_keywords": "broches bijoux présentoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/une-autre-personne-apporte-de-nouvelles-broches-078-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8471be0b3f0c248426ce581b43e06ba8c174dd942ac3b3c022994ad00b934c44",
+      "visual_label": "Une personne apporte une boîte à la vendeuse",
+      "visual_keywords": [
+        "écrin",
+        "broches",
+        "bijoux",
+        "boîte",
+        "présentoir"
+      ],
+      "current_label": "Une personne apporte une boîte à la vendeuse",
+      "current_keywords": "écrin broches bijoux boîte présentoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-lecteur-avance-dans-son-livre-le-premier-jour-080-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d37322091b0ffa4987f55f546823a103068a61e93f0816de12baac0d1e2afa12",
+      "visual_label": "Un adolescent lit un livre au début",
+      "visual_keywords": [
+        "livre",
+        "pages",
+        "lecture"
+      ],
+      "current_label": "Un adolescent lit un livre au début",
+      "current_keywords": "livre pages lecture"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-lendemain-il-continue-sa-lecture-080-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e6568e1c303ed294eb50466c90b81ee7eeba2851a8c128979293a3338cb33824",
+      "visual_label": "Un adolescent a avancé dans sa lecture",
+      "visual_keywords": [
+        "livre",
+        "pages",
+        "lecture"
+      ],
+      "current_label": "Un adolescent a avancé dans sa lecture",
+      "current_keywords": "livre pages lecture"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-recoit-une-pile-de-partitions-manuscrites-081-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "03efb61d03b929d25b4efc3289638aeb7798353f80b2ebecb3f48979204fdff8",
+      "visual_label": "On reçoit une pile de partitions manuscrites.",
+      "visual_keywords": [
+        "partitions",
+        "manuscrites",
+        "musique",
+        "archives"
+      ],
+      "current_label": "On reçoit une pile de partitions manuscrites.",
+      "current_keywords": "partitions manuscrites musique archives"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/une-pile-de-partitions-imprimees-complete-les-archives-081-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cb4bb655f912d3742f4083b9c879f5a79d73d78aa68dbb0ba772098aba909d9c",
+      "visual_label": "Une pile de partitions imprimées complète les archives.",
+      "visual_keywords": [
+        "partitions",
+        "imprimées",
+        "musique",
+        "archives"
+      ],
+      "current_label": "Une pile de partitions imprimées complète les archives.",
+      "current_keywords": "partitions imprimées musique archives"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/samir-rassemble-les-anciennes-photos-du-quartier-083-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fcf411e2ef2efa6c378cf016ffd15492060f1f02ff4319c9112c71b050ea0594",
+      "visual_label": "Samir rassemble les anciennes photos du quartier.",
+      "visual_keywords": [
+        "Samir",
+        "photos anciennes",
+        "quartier",
+        "tri"
+      ],
+      "current_label": "Samir rassemble les anciennes photos du quartier.",
+      "current_keywords": "Samir photos anciennes quartier tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/il-ajoute-les-photos-recentes-du-meme-quartier-083-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "345004ae09ab249ffc431715e0b8883847a98a62d86d2516d87bfb4d6f9213c6",
+      "visual_label": "Il ajoute les photos récentes du même quartier.",
+      "visual_keywords": [
+        "Samir",
+        "photos récentes",
+        "quartier",
+        "tri"
+      ],
+      "current_label": "Il ajoute les photos récentes du même quartier.",
+      "current_keywords": "Samir photos récentes quartier tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/ines-place-ses-pieces-de-cinq-francs-084-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9e1a66ace64820b653d0c0ef493172cdea208ee02b887f84a273bd6bedfe3ebf",
+      "visual_label": "Inès place ses pièces de cinq francs.",
+      "visual_keywords": [
+        "Inès",
+        "pièces",
+        "francs",
+        "tri"
+      ],
+      "current_label": "Inès place ses pièces de cinq francs.",
+      "current_keywords": "Inès pièces francs tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/ines-ajoute-separement-ses-pieces-de-deux-francs-084-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "77cfe52381843cf9f7609e15684ed098962ba8da1a534ab5d197bb6d1b4f9e44",
+      "visual_label": "Inès ajoute séparément ses pièces de deux francs.",
+      "visual_keywords": [
+        "Inès",
+        "pièces",
+        "francs",
+        "tri"
+      ],
+      "current_label": "Inès ajoute séparément ses pièces de deux francs.",
+      "current_keywords": "Inès pièces francs tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/danylo-apporte-les-pommes-pour-le-pique-nique-085-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c2d98964b0159f81027bb66ba1f8f784936d35ed1852e6dcab86d5a9684faa80",
+      "visual_label": "Danylo apporte des pommes pour un panier",
+      "visual_keywords": [
+        "Danylo",
+        "pommes",
+        "panier",
+        "fruits"
+      ],
+      "current_label": "Danylo apporte des pommes pour un panier",
+      "current_keywords": "Danylo pommes panier fruits"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/samira-ajoute-les-poires-pour-le-pique-nique-085-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "aa4e6a16e192d4b3e3bbdaecdb08b1a6d9179b213afdd28c8600dbc66d6f028a",
+      "visual_label": "Samira apporte des poires pour le même panier",
+      "visual_keywords": [
+        "Samira",
+        "poires",
+        "pommes",
+        "panier",
+        "fruits"
+      ],
+      "current_label": "Samira apporte des poires pour le même panier",
+      "current_keywords": "Samira poires pommes panier fruits"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/lequipe-ramasse-les-salades-le-lundi-086-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "506a3b30c8f8ecefbb0032ccbf7fd09f995f19d09339c4ec78356808b2715324",
+      "visual_label": "Une maraîchère ramasse des salades",
+      "visual_keywords": [
+        "salades",
+        "récolte",
+        "cagette"
+      ],
+      "current_label": "Une maraîchère ramasse des salades",
+      "current_keywords": "salades récolte cagette"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/le-mardi-dautres-salades-remplissent-les-cagettes-086-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7d1ed5105e6e694546fa2812e87d3a97eb0e630453ab2cd50a0f2ae91126c6a6",
+      "visual_label": "Un maraîcher dépose des salades dans une cagette",
+      "visual_keywords": [
+        "salades",
+        "récolte",
+        "cagettes"
+      ],
+      "current_label": "Un maraîcher dépose des salades dans une cagette",
+      "current_keywords": "salades récolte cagettes"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/camille-choisit-un-sandwich-087-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "146af96da15c55c7107e667a1f700cd15649b55668fb8ccd24f2b224aec8c6bb",
+      "visual_label": "Camille choisit un sandwich.",
+      "visual_keywords": [
+        "Camille",
+        "sandwich",
+        "buvette",
+        "commande"
+      ],
+      "current_label": "Camille choisit un sandwich.",
+      "current_keywords": "Camille sandwich buvette commande"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/camille-ajoute-un-jus-a-sa-commande-087-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7f68f19d58f7ae80af9a50537fd2dd714049442e8dd696e2fc616d3e07711fc7",
+      "visual_label": "Camille ajoute un jus à sa commande.",
+      "visual_keywords": [
+        "Camille",
+        "jus",
+        "sandwich",
+        "commande"
+      ],
+      "current_label": "Camille ajoute un jus à sa commande.",
+      "current_keywords": "Camille jus sandwich commande"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/omar-saute-en-longueur-088-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "647e7605e22fe3b2c082bca84092877a2a8adb04adac13987a621a1043e3c260",
+      "visual_label": "Omar effectue son saut",
+      "visual_keywords": [
+        "Omar",
+        "saut",
+        "longueur",
+        "athlétisme"
+      ],
+      "current_label": "Omar effectue son saut",
+      "current_keywords": "Omar saut longueur athlétisme"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/emma-saute-plus-loin-quomar-088-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4ab7da0de840543ecf899565afb7b958b9dc61855d7a8bed094474fd90c3c8b4",
+      "visual_label": "Emma effectue son saut",
+      "visual_keywords": [
+        "Emma",
+        "saut",
+        "longueur",
+        "athlétisme"
+      ],
+      "current_label": "Emma effectue son saut",
+      "current_keywords": "Emma saut longueur athlétisme"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-regarde-les-photos-de-montagnes-et-de-forets-089-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "35b1eb873cb2aac43deeae3b125b2b494569c966844dcc58ba3f9cca13279559",
+      "visual_label": "Une adolescente montre une photo de montagne",
+      "visual_keywords": [
+        "photographies",
+        "montagne",
+        "paysage",
+        "tri"
+      ],
+      "current_label": "Une adolescente montre une photo de montagne",
+      "current_keywords": "photographies montagne paysage tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-rassemble-les-photos-de-chevaux-et-de-souris-089-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "45e533b9247fab0c872a6a36dd12d335a0f134ade7b5df0846038e2025e49e5b",
+      "visual_label": "Elle trie des photos de chevaux et de souris",
+      "visual_keywords": [
+        "photographies",
+        "cheval",
+        "souris",
+        "tri"
+      ],
+      "current_label": "Elle trie des photos de chevaux et de souris",
+      "current_keywords": "photographies cheval souris tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/amir-ouvre-les-enveloppes-090-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5a1d190d9e5612d988f0d9438fef068ad32b08f332f55c8954c798415a7434f1",
+      "visual_label": "Amir ouvre les enveloppes.",
+      "visual_keywords": [
+        "Amir",
+        "enveloppes",
+        "argent",
+        "billets"
+      ],
+      "current_label": "Amir ouvre les enveloppes.",
+      "current_keywords": "Amir enveloppes argent billets"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/amir-rassemble-largent-des-enveloppes-090-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d399191b71e9a8dd8048da8952077396add67a7b75879a9c93a71f58a00f5f7d",
+      "visual_label": "Amir rassemble l’argent des enveloppes.",
+      "visual_keywords": [
+        "Amir",
+        "enveloppes",
+        "argent",
+        "billets"
+      ],
+      "current_label": "Amir rassemble l’argent des enveloppes.",
+      "current_keywords": "Amir enveloppes argent billets"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/noe-prend-un-bol-de-soupe-au-marche-091-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dac0842e5f751103aedac9d1f7841e2fc4ea23ddbeca791ff70dccdd88d1071d",
+      "visual_label": "Noé prend un bol de soupe au marché.",
+      "visual_keywords": [
+        "Noé",
+        "soupe",
+        "bol",
+        "marché"
+      ],
+      "current_label": "Noé prend un bol de soupe au marché.",
+      "current_keywords": "Noé soupe bol marché"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/noe-ajoute-un-dessert-a-son-repas-091-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "562e054ef61eaa9239844c26986ab4489f5930ab4e4ca0d9a39b76fc31325554",
+      "visual_label": "Noé ajoute un dessert à son repas.",
+      "visual_keywords": [
+        "Noé",
+        "dessert",
+        "soupe",
+        "marché"
+      ],
+      "current_label": "Noé ajoute un dessert à son repas.",
+      "current_keywords": "Noé dessert soupe marché"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/laila-sort-les-premieres-tasses-de-larmoire-092-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7b49c267af095496dca5364b0cd82e3acc7af95a375826ffedab9c3f23b0ad54",
+      "visual_label": "Laila met une tasse sur le plateau",
+      "visual_keywords": [
+        "Laila",
+        "tasses",
+        "plateau"
+      ],
+      "current_label": "Laila met une tasse sur le plateau",
+      "current_keywords": "Laila tasses plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/laila-apporte-un-autre-plateau-de-tasses-092-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "22ef9897b19a3f5a9b6cacfcf99354a4f8470fbe70136a6cd646d40abfd85f86",
+      "visual_label": "Laila porte un plateau de tasses",
+      "visual_keywords": [
+        "Laila",
+        "tasses",
+        "plateau"
+      ],
+      "current_label": "Laila porte un plateau de tasses",
+      "current_keywords": "Laila tasses plateau"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-trie-les-pieces-de-la-boite-093-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a4ff867307f06848f5f08bd8e314754a45db654ebfa804f8b53f7e8c51574337",
+      "visual_label": "On trie les pièces de la boîte.",
+      "visual_keywords": [
+        "pièces",
+        "monnaie",
+        "boîte",
+        "tri"
+      ],
+      "current_label": "On trie les pièces de la boîte.",
+      "current_keywords": "pièces monnaie boîte tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-rassemble-ensuite-les-pieces-093-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "72c191fa06bdf394657f96ff022571d5726b059f2f6ed46d7a4c246f27568d2f",
+      "visual_label": "On rassemble ensuite les pièces.",
+      "visual_keywords": [
+        "pièces",
+        "monnaie",
+        "récipient"
+      ],
+      "current_label": "On rassemble ensuite les pièces.",
+      "current_keywords": "pièces monnaie récipient"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/la-nageuse-fait-ses-premieres-traversees-094-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "45ca51083b3533ad4509ca62934465b618e7de815a229841d4e773303b2d8e28",
+      "visual_label": "Une nageuse avance dans l’eau",
+      "visual_keywords": [
+        "natation",
+        "nageuse",
+        "eau",
+        "mouvement"
+      ],
+      "current_label": "Une nageuse avance dans l’eau",
+      "current_keywords": "natation nageuse eau mouvement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-nage-de-nouveau-a-la-deuxieme-seance-094-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2784bc73b21fb8db2461bb867bbc089365dfd5fce281142d9d66386750f9270c",
+      "visual_label": "La nageuse lève le bras dans l’eau",
+      "visual_keywords": [
+        "natation",
+        "nageuse",
+        "eau",
+        "bras"
+      ],
+      "current_label": "La nageuse lève le bras dans l’eau",
+      "current_keywords": "natation nageuse eau bras"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-commence-a-trier-les-bonbons-rouges-095-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "78f49d93d843fc68d4719fabeccf080221095c4b653c57a9c1705c89e6384f61",
+      "visual_label": "On commence à trier les bonbons rouges.",
+      "visual_keywords": [
+        "bonbons",
+        "rouge",
+        "bol",
+        "tri"
+      ],
+      "current_label": "On commence à trier les bonbons rouges.",
+      "current_keywords": "bonbons rouge bol tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/on-rassemble-les-bonbons-des-trois-couleurs-095-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2d38988799bd151bfe6ed50d87f60d2eb40ef328321003f5d48530de00b90790",
+      "visual_label": "On rassemble les bonbons des trois couleurs.",
+      "visual_keywords": [
+        "bonbons",
+        "rouge",
+        "vert",
+        "jaune",
+        "tri"
+      ],
+      "current_label": "On rassemble les bonbons des trois couleurs.",
+      "current_keywords": "bonbons rouge vert jaune tri"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/nora-releve-son-defi-a-la-corde-096-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8e510fcfc3eca461a71a3ac1292a835decdedf5ccd628e883b50d173324ce026",
+      "visual_label": "Nora relève son défi à la corde.",
+      "visual_keywords": [
+        "Nora",
+        "saut",
+        "corde à sauter",
+        "défi"
+      ],
+      "current_label": "Nora relève son défi à la corde.",
+      "current_keywords": "Nora saut corde à sauter défi"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/nora-note-ses-sauts-dans-un-carnet-096-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2547b3c598d25e397e65890d1b1b1639e702a84f6fc0610c77febbac2f9c6e23",
+      "visual_label": "Nora note ses sauts dans un carnet.",
+      "visual_keywords": [
+        "Nora",
+        "corde à sauter",
+        "carnet",
+        "défi"
+      ],
+      "current_label": "Nora note ses sauts dans un carnet.",
+      "current_keywords": "Nora corde à sauter carnet défi"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/maryam-achete-une-lampe-097-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9643e8e13ad0bc9f580ce02a0d4455977be2f9f7c27e28235666d663c146073e",
+      "visual_label": "Maryam achète une lampe.",
+      "visual_keywords": [
+        "Maryam",
+        "lampe",
+        "caisse",
+        "achat"
+      ],
+      "current_label": "Maryam achète une lampe.",
+      "current_keywords": "Maryam lampe caisse achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/elle-ajoute-le-crochet-pour-la-fixer-097-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0f0ee272a0f5286cbc8a4d54b146abb7e266bba2c1130cda06b0285556ddb194",
+      "visual_label": "Elle ajoute le crochet pour la fixer.",
+      "visual_keywords": [
+        "Maryam",
+        "lampe",
+        "crochet",
+        "achat"
+      ],
+      "current_label": "Elle ajoute le crochet pour la fixer.",
+      "current_keywords": "Maryam lampe crochet achat"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/maksym-rassemble-les-chaises-de-la-salle-099-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7bbc4a88fd478a2f28ad9e0b244a1461554773cb67b6ed7dcce74d3caf7aae5c",
+      "visual_label": "Maksym rassemble les chaises de la salle.",
+      "visual_keywords": [
+        "Maksym",
+        "chaises",
+        "sièges",
+        "rangement"
+      ],
+      "current_label": "Maksym rassemble les chaises de la salle.",
+      "current_keywords": "Maksym chaises sièges rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/il-recupere-les-tabourets-de-la-reserve-099-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f857104df130f3ae711ac4b484596bc8dd1b1d6e7a65734b80d72eeee3c81cef",
+      "visual_label": "Il récupère les tabourets de la réserve.",
+      "visual_keywords": [
+        "Maksym",
+        "tabourets",
+        "sièges",
+        "rangement"
+      ],
+      "current_label": "Il récupère les tabourets de la réserve.",
+      "current_keywords": "Maksym tabourets sièges rangement"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/camille-commande-un-sandwich-100-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "22f0374961afffc038a260c741c7c473be223b86fda9352878af11897b6a9805",
+      "visual_label": "Camille commande un sandwich.",
+      "visual_keywords": [
+        "Camille",
+        "sandwich",
+        "commande",
+        "comptoir"
+      ],
+      "current_label": "Camille commande un sandwich.",
+      "current_keywords": "Camille sandwich commande comptoir"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/addition/camille-ajoute-un-chocolat-chaud-a-sa-commande-100-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2ada375d33830180afc050f5fbf6675ce602400efa4516a558a7d9cfc9dc62b5",
+      "visual_label": "Camille ajoute un chocolat chaud à sa commande.",
+      "visual_keywords": [
+        "Camille",
+        "sandwich",
+        "chocolat chaud",
+        "commande"
+      ],
+      "current_label": "Camille ajoute un chocolat chaud à sa commande.",
+      "current_keywords": "Camille sandwich chocolat chaud commande"
     }
   ]
 }

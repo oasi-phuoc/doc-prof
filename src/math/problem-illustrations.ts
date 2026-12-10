@@ -1,6 +1,7 @@
 import { authoredProblemIllustrations } from './illustrated-problems'
 import { fmt } from './column-arith'
 import { listFalcProblems, withoutWrittenProblemTitle } from './falc-problems'
+import additionScenes from './illustrated-problems/addition-scenes.json'
 import { problemActionSequence } from './problem-action-sequences'
 import type { MathItem } from './types'
 
@@ -95,6 +96,8 @@ function actionCue(file: string, label: string): PictureCue {
   return { image: picture(`actions/${file}`), label, scene: true }
 }
 
+const additionSequences: Readonly<Record<string, ReadonlyArray<{ file: string; caption: string }>>> = additionScenes
+
 function jumpCount(count: number) {
   return `${fmt(count)} saut${count > 1 ? 's' : ''}`
 }
@@ -147,6 +150,10 @@ function lastMention(text: string) {
 export function problemIllustrations(item: MathItem): PictureCue[] {
   const sequence = problemActionSequence(item)
   if (sequence) return sequence.scenes
+  const templateId = item.problemTemplateId
+  if (templateId && Object.hasOwn(additionSequences, templateId)) {
+    return additionSequences[templateId].map(({ file, caption }) => actionCue(`addition/${file}`, caption))
+  }
   const authored = authoredProblemIllustrations(item)
   if (authored) return authored
   const prompt = item.prompt ?? ''

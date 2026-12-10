@@ -11,6 +11,7 @@ const {
 } = load(root + '/src/math/grouped-problems.ts')
 const { withoutWrittenProblemTitle } = load(root + '/src/math/falc-problems.ts')
 const { illustratedProblemBank } = load(root + '/src/math/illustrated-problems/index.ts')
+const additionScenes = load(root + '/src/math/illustrated-problems/addition-scenes.json')
 const { problemIllustrations, problemNetDimensions } = load(root + '/src/math/problem-illustrations.ts')
 const { problemActionSequence } = load(root + '/src/math/problem-action-sequences.ts')
 const { changeProblemNumber, problemNumberSource } = load(root + '/src/math/problem-number-source.ts')
@@ -20,6 +21,22 @@ const { fmt } = load(root + '/src/math/column-arith.ts')
 const family = ALL_OPERATIONS_PROBLEMS
 const options = groupedProblemOptions(family)
 const once = (id, seed = 52) => groupedProblemItems(family, 1, createRng(seed), 'facile', id)[0]
+
+test('chaque action de la banque d’addition a sa propre image', () => {
+  const additionIds = new Set(groupedProblemOptions(family, '+').map(({ id }) => id))
+  assert.deepEqual(new Set(Object.keys(additionScenes)), additionIds)
+  const images = new Set()
+  for (const [id, scenes] of Object.entries(additionScenes)) {
+    assert(scenes.length >= 2, id)
+    const figures = problemIllustrations(once(id))
+    assert.equal(figures.length, scenes.length, id)
+    for (const { image, label, scene, count } of figures) {
+      assert(scene && label && count === undefined, id)
+      assert(!images.has(image), image)
+      images.add(image)
+    }
+  }
+})
 
 test('la banque atteint les quotas et les tirages par opération ne répètent aucun modèle', () => {
   const groups = new Map(groupedProblemOperations(family).map(({ key, count }) => [key, count]))
@@ -119,13 +136,15 @@ test('les nouveaux problèmes recalculent leur réponse et leurs illustrations a
       assert(source, id)
       checkCorrection(item)
       const sequence = problemActionSequence(item)
-      const figures = problemIllustrations(item).filter(figure => !figure.scene)
+      const usesAdditionScenes = Object.hasOwn(additionScenes, id)
+      const illustrations = problemIllustrations(item)
+      const figures = illustrations.filter(figure => !figure.scene)
       if (subtraction) assert.equal(sequence?.scenes.length, source.controls.length, id)
-      if (!sequence) assert.equal(figures.length, source.controls.length, id)
+      if (!sequence && !usesAdditionScenes) assert.equal(figures.length, source.controls.length, id)
       source.controls.forEach(({ key, label }, index) => {
         const value = source.values[key]
         if (subtraction) assert(sequence.scenes[index].label.includes(fmt(value)), id)
-        if (!sequence) assert(figures[index].label.startsWith(`${label} · ${fmt(value)}`), id)
+        if (!sequence && !usesAdditionScenes) assert(figures[index].label.startsWith(`${label} · ${fmt(value)}`), id)
         if (changed) return
         for (const offset of [1, 2, 3, 4, 5, 6, 12, 24, 36]) {
           const edited = changeProblemNumber(item, source, key, value + offset)
@@ -142,6 +161,8 @@ test('les nouveaux problèmes recalculent leur réponse et leurs illustrations a
               const illustratedPrompt = [...editedSequence.scenes.map(scene => scene.label), editedSequence.question].join(' ')
               assert.equal(illustratedPrompt, withoutWrittenProblemTitle(edited.prompt).replaceAll(/\s+/gu, ' ').trim(), id)
             }
+          } else if (usesAdditionScenes) {
+            assert.deepEqual(problemIllustrations(edited), illustrations, id)
           } else {
             const editedFigures = problemIllustrations(edited).filter(figure => !figure.scene)
             assert(editedFigures[index].label.startsWith(`${label} · ${fmt(value + offset)}`), id)
