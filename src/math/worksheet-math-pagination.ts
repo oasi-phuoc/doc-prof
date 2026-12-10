@@ -91,7 +91,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
     }
     const level = block.problemHelp ? 'a1' : block.problemTextLevel ?? 'a1'
     const reading = problemReadingText(item, level)
-    const paragraphs = [reading.text, reading.question].filter(Boolean).join(level === 'a2' ? ' ' : '\n').split('\n')
+    const paragraphs = [reading.text, reading.question].filter(Boolean).join('\n').split('\n')
     const prompts = paragraphs.reduce((lines, paragraph) => lines + Math.max(1, Math.ceil(paragraph.length / lineWidth)), 0)
     const pictureHeight = !block.problemHelp ? 0 : problemNetDimensions(item.prompt) ? 118
       : problemIllustrations(item).some(cue => cue.scene) ? (a5 ? 100 : 128) : 84

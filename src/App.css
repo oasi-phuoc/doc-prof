@@ -1447,7 +1447,8 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
 .problem-question{font-weight:700;color:var(--purple)}
 .problem-presentation-options{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px}
 .problem-block .problem-prompt[data-problem-presentation]{text-align:left;hyphens:none}
-.problem-block .problem-prompt[data-problem-presentation="a2"]{white-space:normal}
+.problem-block .problem-prompt[data-problem-presentation="a2"]{white-space:normal;text-align:justify}
+.problem-prompt[data-problem-presentation="a2"] > .problem-question{display:block;text-align:start}
 .problem-prompt [data-instruction-color]{color:inherit;background:none;font-weight:inherit}
 .draft-grid-chip{
   margin:0;padding:3px 7px;border:1px solid var(--line);border-radius:999px;

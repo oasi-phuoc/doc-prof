@@ -1230,8 +1230,8 @@ export function ProblemBlock({
   const statement = prompt.slice(0, questionOffset).trimEnd()
   const question = prompt.slice(questionOffset)
   const sequence = grouped && showHelp ? problemActionSequence(item) : undefined
-  const inline = !showHelp && textLevel === 'a2'
-  const reading = grouped && !sequence ? problemReadingText(item, inline ? 'a2' : 'a1') : undefined
+  const paragraph = !showHelp && textLevel === 'a2'
+  const reading = grouped && !sequence ? problemReadingText(item, paragraph ? 'a2' : 'a1') : undefined
   return (
     <div className={`problem-block${item.logistiqueTable ? ' has-logistique-table' : ''}${item.shortProblem ? ' short-problem' : ''}`}
       data-math-problem={mathInstructions || undefined}>
@@ -1239,7 +1239,7 @@ export function ProblemBlock({
       <LogistiqueIllustratedPrompt item={item} mode={mode}>
         {sequence ? <GroupedProblemActionSequence sequence={sequence} /> : <p className="problem-prompt"
           data-problem-presentation={grouped ? (showHelp ? 'images' : textLevel) : undefined}>
-          {reading ? <GroupedProblemPrompt {...reading} inline={inline} illustrated={showHelp} />
+          {reading ? <GroupedProblemPrompt {...reading} paragraph={paragraph} illustrated={showHelp} />
             : mathInstructions ? <>
               {statement && renderMathInstruction(statement)}
               {statement && question && <br />}

@@ -7,16 +7,16 @@ import type { MathItem } from '@/math/types'
 import { renderMathInstructionWords } from '@/components/sheet-copy'
 import './grouped-problem-illustrations.css'
 
-export function GroupedProblemPrompt({ text, question, inline = false, illustrated = false }: {
+export function GroupedProblemPrompt({ text, question, paragraph = false, illustrated = false }: {
   text: string
   question?: string
-  inline?: boolean
+  paragraph?: boolean
   illustrated?: boolean
 }) {
   let legShown = false
   const render = (content: string) => {
     const lines = mathInstructionLines(content)
-    if (inline) return renderMathInstructionWords(lines.join(' '))
+    if (paragraph) return renderMathInstructionWords(lines.join(' '))
     return lines.map((line, index) => <Fragment key={index}>
       {index > 0 && <br />}
       {line.split(/(\bpattes?\b)/giu).map((part, partIndex) => {
@@ -30,7 +30,7 @@ export function GroupedProblemPrompt({ text, question, inline = false, illustrat
   }
   return <>
     {text && render(text)}
-    {text && question && (inline ? ' ' : <br />)}
+    {text && question && !paragraph && <br />}
     {question && <strong className="problem-question">{render(question)}</strong>}
   </>
 }
