@@ -17,8 +17,6 @@
   line-height: 1.3;
 }
 .problem-block .problem-prompt.problem-action-statement[data-problem-presentation] { text-align: center; }
-.problem-action-objects { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; gap: 1mm; }
-.problem-action-objects img { object-position: center bottom; padding: 1mm; }
 .a5-half .problem-action-sequence { gap: 2mm; }
 .a5-half .problem-action-sequence img { height: 27mm; }
 

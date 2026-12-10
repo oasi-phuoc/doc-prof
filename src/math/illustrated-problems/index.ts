@@ -3,6 +3,7 @@ import { calculateProblemFormula, validProblemNumber, type ProblemNumber } from 
 import { int, type Rng } from '../rng'
 import type { MathItem } from '../types'
 import { additionalProblemMaterial } from './additional-problems'
+import additionalScenes from './additional-scenes.json'
 import { divisionProblems } from './division'
 import { oneOperationProblems, multiplicationProblems } from './one-operation'
 import { problemPatterns, type ProblemPattern } from './patterns'
@@ -15,7 +16,8 @@ const pictures = `${root}problemes-illustres/`
 const signs = ['+', '−', '×', '÷'] as const
 const slots = ['a', 'b', 'c', 'd', 'e'] as const
 type Values = Record<string, number>
-type AdditionalProblem = (typeof additionalProblemMaterial)[number]
+type ProblemContent = Omit<(typeof originalMaterial)[number], 'visual'> & { visual?: string }
+const additionalSceneFiles: Readonly<Record<string, readonly string[]>> = additionalScenes
 
 function picture(asset: string) {
   if (asset.startsWith('o/')) return `${pictures}objets/${asset.slice(2)}.webp`
@@ -38,25 +40,25 @@ const originalMaterial = material.flatMap(category => category.trim().split('\n'
   return { id, label, code, visual, prompt, answer }
 }))
 
-function problemModel({ id, label, code, visual, prompt, answer }: (typeof originalMaterial)[number], scene?: AdditionalProblem['scene']) {
+function problemModel({ id, label, code, visual, prompt, answer }: ProblemContent, additional = false) {
   const rule: ProblemPattern = problemPatterns[code]
-  const assets = visual.split(',')
+  const assets = visual?.split(',') ?? []
   const inputs = rule.labels.map((label, index) => {
     const key = slots[index]!
-    const asset = assets[index] ?? assets[0]!
+    const asset = assets[index] ?? assets[0]
     const unitPattern = new RegExp(`\\{${key}\\} (km|kg|litres?|mètres?|[cd]m|centimètres?|décilitres?|minutes?|heures?|CHF|secondes?)(?![\\p{L}])`, 'u')
     const unit = unitPattern.exec(prompt)?.[1] ?? ''
     const moneyValue = unit === 'CHF'
     const places = rule.integerDivision ? 0 : moneyValue ? 2
       : unit && !/^(?:minutes?|heures?|secondes?)$/u.test(unit) ? 3 : 0
-    return { key, label: scene && unit ? `${label} (${unit})` : label, asset, unit, places }
+    return { key, label: additional && unit ? `${label} (${unit})` : label, asset, unit, places }
   })
   const operations = signs.filter(sign => rule.steps.some(step => step.includes(sign)))
-  return { id, label, code, rule, inputs, prompt, answer, operations, scene }
+  return { id, label, code, rule, inputs, prompt, answer, operations, additional }
 }
 
 const bank = originalMaterial.map(row => problemModel(row))
-const additionalModels = additionalProblemMaterial.map(row => ({ ...problemModel(row, row.scene), family: row.family }))
+const additionalModels = additionalProblemMaterial.map(row => ({ ...problemModel(row, true), family: row.family }))
 type Model = ReturnType<typeof problemModel>
 const byId = new Map([...bank, ...additionalModels].map(model => [model.id, model]))
 export const additionalProblemTitles = new Set(additionalModels.map(({ label }) => label))
@@ -115,18 +117,23 @@ function problemEntry(model: Model) {
 export const illustratedProblemBank = bank.map(problemEntry)
 export const additionalProblemBank = additionalModels.map(model => ({ ...problemEntry(model), family: model.family }))
 
+export function isAdditionalProblem(id?: string) {
+  return id != null && byId.get(id)?.additional === true
+}
+
 export function additionalProblemSequence(item: MathItem) {
   const model = byId.get(item.problemTemplateId ?? '')
-  if (!model?.scene || !item.problemVars) return
-  const { object, setting, accessories } = model.scene
+  if (!model?.additional || !item.problemVars || !Object.hasOwn(additionalSceneFiles, model.id)) return
+  const files = additionalSceneFiles[model.id]!
   const body = substitute(model.prompt, item.problemVars)
   if (item.prompt !== `${model.label}\n${body}`) return
   const statements = body.split('\n')
   const question = statements.pop()!
+  if (files.length !== statements.length) return
   return {
     question,
     scenes: statements.map((label, index) => ({
-      image: picture(object), accessory: picture(index === 0 && setting ? setting : accessories[index]!), label, scene: true as const,
+      image: `${pictures}actions/nouveaux-problemes/${files[index]}.webp`, label, scene: true as const,
     })),
   }
 }
@@ -140,11 +147,11 @@ export function illustratedProblemNumberSource(item: MathItem) {
 
 export function authoredProblemIllustrations(item: MathItem) {
   const model = byId.get(item.problemTemplateId ?? '')
-  if (!model || model.scene || !item.problemVars) return
+  if (!model || model.additional || !item.problemVars) return
   const values = item.problemVars
-  const figures = model.inputs.map(({ key, label, asset, unit }) => ({
+  const figures = model.inputs.flatMap(({ key, label, asset, unit }) => asset ? [{
     image: picture(asset), label: `${label} · ${fmt(values[key]!)}${unit ? ` ${unit}` : ''}`,
-  }))
+  }] : [])
   const scene = problemScenes[model.label]
   return scene && Object.hasOwn(problemScenes, model.label)
     ? [{ image: `${pictures}actions/${scene[0]}.webp`, label: scene[1], scene: true }, ...figures]

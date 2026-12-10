@@ -25,6 +25,7 @@ const family = ALL_OPERATIONS_PROBLEMS
 const options = groupedProblemOptions(family)
 const once = (id, seed = 52) => groupedProblemItems(family, 1, createRng(seed), 'facile', id)[0]
 const addedIds = new Set(additionalProblemBank.map(({ id }) => id))
+const additionalScenes = load(root + '/src/math/illustrated-problems/additional-scenes.json')
 
 for (const [operation, folder, bank] of [
   ['+', 'addition', additionScenes],
@@ -82,7 +83,7 @@ function statementWithoutNumbers(statement) {
     .replace(/[^\p{L}#]+/gu, ' ').trim()
 }
 
-test('les énoncés sont distincts sans les valeurs numériques et chaque modèle a un visuel', () => {
+test('les énoncés sont distincts sans les valeurs numériques et les visuels référencés existent', () => {
   const assets = new Set(execFileSync('git', ['ls-files', '-z', 'public/lib/images/maths/collections', 'public/lib/images/vocabulaire'], { cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }).split('\0'))
   const statements = new Map()
   const actionImages = new Set()
@@ -99,7 +100,7 @@ test('les énoncés sont distincts sans les valeurs numériques et chaque modèl
     assert(!statements.has(statement), `${id} répète ${statements.get(statement)}`)
     statements.set(statement, id)
     const figures = problemIllustrations(item)
-    assert(figures.length || problemNetDimensions(item.prompt), `Illustration absente pour ${id}`)
+    if (!addedIds.has(id)) assert(figures.length || problemNetDimensions(item.prompt), `Illustration absente pour ${id}`)
     const actionFolder = illustratedOperationFolders.get(operations.join(''))
     if (actionFolder && !addedIds.has(id)) {
       assert(problemActionSequence(item), id)
@@ -117,11 +118,12 @@ test('les énoncés sont distincts sans les valeurs numériques et chaque modèl
   }
 })
 
-test('les nouveaux problèmes de chaque rubrique ont des données illustrées et un corrigé exact', () => {
+test('chaque série de scènes couvre toutes les actions et garde le corrigé et les légendes synchronisés', () => {
   const assets = new Set(execFileSync('git', ['ls-files', '-z', 'public/lib/images'], {
     cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
   }).split('\0'))
   const statements = new Set()
+  const checked = new Set()
   for (const type of Object.keys(groupedProblemFamilies).filter(type => type !== family)) {
     const items = groupedProblemItems(type, groupedProblemQuestionLimit(type), createRng(52), 'facile')
     for (const item of items.filter(({ problemTemplateId }) => addedIds.has(problemTemplateId))) {
@@ -131,11 +133,20 @@ test('les nouveaux problèmes de chaque rubrique ont des données illustrées et
       assert(!statements.has(statement), id)
       statements.add(statement)
       const sequence = problemActionSequence(item)
-      assert(sequence?.scenes.length >= 2, id)
-      assert.equal([...sequence.scenes.map(({ label }) => label), sequence.question].join('\n'), facts, id)
-      for (const { image, accessory } of sequence.scenes) {
-        assert(assets.has('public' + image), image)
-        assert(assets.has('public' + accessory), accessory)
+      const registered = Object.hasOwn(additionalScenes, id)
+      if (registered) {
+        assert(sequence, id)
+        checked.add(id)
+        assert.equal([...sequence.scenes.map(({ label }) => label), sequence.question].join('\n'), facts, id)
+        const images = sequence.scenes.map(({ image }) => image)
+        assert.equal(new Set(images).size, sequence.scenes.length, id)
+        for (const image of images) {
+          assert(image.includes('/actions/nouveaux-problemes/'), image)
+          assert(assets.has('public' + image) || existsSync(root + '/public' + image), image)
+        }
+      } else {
+        assert.equal(sequence, undefined, id)
+        assert.deepEqual(problemIllustrations(item), [], id)
       }
       checkCorrection(item)
       const source = problemNumberSource(item)
@@ -146,9 +157,16 @@ test('les nouveaux problèmes de chaque rubrique ont des données illustrées et
       assert(edited, id)
       assert.notEqual(edited.responseAnswer, item.responseAnswer, id)
       const updated = problemActionSequence(edited)
-      assert.equal([...updated.scenes.map(({ label }) => label), updated.question].join('\n'), withoutWrittenProblemTitle(edited.prompt), id)
+      if (sequence) {
+        assert(updated, id)
+        assert.equal([...updated.scenes.map(({ label }) => label), updated.question].join('\n'), withoutWrittenProblemTitle(edited.prompt), id)
+        assert.deepEqual(updated.scenes.map(({ image }) => image), sequence.scenes.map(({ image }) => image), id)
+      } else {
+        assert.equal(updated, undefined, id)
+      }
     }
   }
+  assert.deepEqual(checked, new Set(Object.keys(additionalScenes)))
 })
 
 const arithmetic = {

@@ -44,11 +44,8 @@ export function GroupedProblemActionSequence({ sequence }: {
   return <>
     <div className="problem-action-sequence" role="group" aria-label="Étapes du problème"
       style={{ '--problem-action-columns': scenes.length } as CSSProperties}>
-      {scenes.map(({ image, label, accessory }, index) => <figure key={`${index}:${image}`}>
-        {accessory && accessory !== image ? <div className="problem-action-objects" aria-hidden="true">
-          <img src={image} alt="" />
-          <img src={accessory} alt="" />
-        </div> : <img src={image} alt="" width={480} height={360} />}
+      {scenes.map(({ image, label }) => <figure key={image}>
+        <img src={image} alt="" width={480} height={360} />
         {label && <figcaption>{label}</figcaption>}
       </figure>)}
     </div>

@@ -24,7 +24,7 @@ const numberedSceneFolders: ReadonlyArray<readonly [string, ReadonlyMap<string, 
 ]
 
 export type ProblemActionSequence = {
-  scenes: { image: string; label: string; scene: true; accessory?: string }[]
+  scenes: { image: string; label: string; scene: true }[]
   statement?: string
   question: string
 }
