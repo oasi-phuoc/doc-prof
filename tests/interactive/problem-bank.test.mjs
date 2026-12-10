@@ -188,6 +188,7 @@ test('les nouveaux problèmes recalculent leur réponse et leurs illustrations a
 test('les divisions illustrées présentent une scène différente par phrase de l’énoncé', () => {
   const divisions = load(root + '/src/math/division-problem-scenes.json')
   const ids = new Set(groupedProblemOptions(family, '÷').map(({ id }) => id))
+  assert.deepEqual(new Set(Object.keys(divisions)), ids)
   const images = new Set()
   for (const [id, files] of Object.entries(divisions)) {
     assert(ids.has(id), id)
