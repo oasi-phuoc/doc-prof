@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import test from 'node:test'
+
+const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-loader.cjs')
+const {
+  ALL_OPERATIONS_PROBLEMS, groupedProblemItems, groupedProblemOperations, groupedProblemOptions, problemSelectionForOperations,
+} = load(root + '/src/math/grouped-problems.ts')
+const { withoutWrittenProblemTitle } = load(root + '/src/math/falc-problems.ts')
+const { illustratedProblemBank } = load(root + '/src/math/illustrated-problems/index.ts')
+const { problemIllustrations, problemNetDimensions } = load(root + '/src/math/problem-illustrations.ts')
+const { changeProblemNumber, problemNumberSource } = load(root + '/src/math/problem-number-source.ts')
+const { createRng } = load(root + '/src/math/rng.ts')
+const { fmt } = load(root + '/src/math/column-arith.ts')
+
+const family = ALL_OPERATIONS_PROBLEMS
+const options = groupedProblemOptions(family)
+const once = (id, seed = 52) => groupedProblemItems(family, 1, createRng(seed), 'facile', id)[0]
+
+test('la banque atteint les quotas et les tirages par opération ne répètent aucun modèle', () => {
+  const groups = new Map(groupedProblemOperations(family).map(({ key, count }) => [key, count]))
+  assert.deepEqual(groups, new Map([
+    ['+', 100], ['−', 100], ['×', 100], ['÷', 100],
+    ['+−', 50], ['+×', 50], ['+÷', 50], ['−×', 50], ['−÷', 50], ['×÷', 50], ['multiple', 8],
+  ]))
+  assert.equal(options.length, 708)
+  assert.equal(new Set(options.map(({ id }) => id)).size, options.length)
+  for (const [key, count] of groups) {
+    const allowed = new Set(groupedProblemOptions(family, key).map(({ id }) => id))
+    const items = groupedProblemItems(family, count, createRng(85), 'facile', problemSelectionForOperations(key))
+    assert.equal(items.length, count, key)
+    assert.deepEqual(new Set(items.map(({ problemTemplateId }) => problemTemplateId)), allowed, key)
+  }
+})
+
+function statementWithoutNumbers(prompt, title) {
+  const statement = prompt.startsWith(title + '\n') ? prompt.slice(title.length + 1) : withoutWrittenProblemTitle(prompt)
+  return statement.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+    .replace(/\d+(?:[,.\u00a0\u202f ]\d+)*/gu, '#')
+    .replace(/[^\p{L}#]+/gu, ' ').trim()
+}
+
+test('les énoncés sont distincts sans les valeurs numériques et chaque modèle a un visuel', () => {
+  const assets = new Set(execFileSync('git', ['ls-files', '-z', 'public/lib/images/maths/collections', 'public/lib/images/vocabulaire'], { cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }).split('\0'))
+  const statements = new Map()
+  for (const { id, label } of options) {
+    const item = once(id)
+    const statement = statementWithoutNumbers(item.prompt, label)
+    assert(!statements.has(statement), `${id} répète ${statements.get(statement)}`)
+    statements.set(statement, id)
+    const figures = problemIllustrations(item)
+    assert(figures.length || problemNetDimensions(item.prompt), `Illustration absente pour ${id}`)
+    for (const { image } of figures) {
+      const asset = 'public' + image
+      assert(assets.has(asset) || existsSync(root + '/' + asset), `${id} référence une image absente : ${image}`)
+    }
+  }
+})
+
+const arithmetic = {
+  '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b,
+}
+const parse = text => Number(text.replace(',', '.'))
+
+function checkCorrection(item) {
+  let last
+  let remainder
+  for (const line of item.calcAnswer.split('\n')) {
+    const match = /^(\S+) ([+−×÷]) (\S+) = (\S+)(?: reste (\S+))?$/u.exec(line)
+    assert(match, line)
+    const [, left, sign, right, result, rest] = match
+    const a = parse(left)
+    const b = parse(right)
+    last = parse(result)
+    if (rest === undefined) {
+      assert(Math.abs(arithmetic[sign](a, b) - last) < 1e-7, line)
+    } else {
+      remainder = parse(rest)
+      assert(sign === '÷' && last * b + remainder === a && remainder >= 0 && remainder < b, line)
+    }
+  }
+  const shown = parse(item.responseAnswer.match(/\d+(?:,\d+)?/u)?.[0] ?? '')
+  assert(shown === last || shown === remainder, item.responseAnswer)
+}
+
+test('les nouveaux problèmes recalculent leur réponse et leurs illustrations après édition', () => {
+  assert.equal(illustratedProblemBank.length, 432)
+  for (const { id } of illustratedProblemBank) {
+    let changed = false
+    for (const seed of [1, 23, 42, 90, 177, 655]) {
+      const item = once(id, seed)
+      const source = problemNumberSource(item)
+      assert(source, id)
+      checkCorrection(item)
+      const figures = problemIllustrations(item).filter(figure => !figure.scene)
+      assert.equal(figures.length, source.controls.length, id)
+      source.controls.forEach(({ key, label }, index) => {
+        const value = source.values[key]
+        assert(figures[index].label.startsWith(`${label} · ${fmt(value)}`), id)
+        if (changed) return
+        for (const offset of [1, 2, 3, 4, 5, 6, 12, 24, 36]) {
+          const edited = changeProblemNumber(item, source, key, value + offset)
+          if (!edited || edited.responseAnswer === item.responseAnswer) continue
+          assert.notEqual(edited.prompt, item.prompt, id)
+          checkCorrection(edited)
+          const editedFigures = problemIllustrations(edited).filter(figure => !figure.scene)
+          assert(editedFigures[index].label.startsWith(`${label} · ${fmt(value + offset)}`), id)
+          changed = true
+          break
+        }
+      })
+    }
+    assert(changed, `Aucune modification vérifiée pour ${id}`)
+  }
+})

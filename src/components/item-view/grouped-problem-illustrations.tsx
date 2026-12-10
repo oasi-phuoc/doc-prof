@@ -53,8 +53,9 @@ export function GroupedProblemIllustrations({ item }: { item: MathItem }) {
   if (net) return <NetDiagram {...net} />
   const choices = problemIllustrations(item)
   if (!choices.length) return null
-  const scenes = choices.some(choice => choice.scene)
-  return <div className={`grouped-problem-illustrations${scenes ? ' has-scenes' : ''}`} role="group" aria-label="Illustrations du problème"
+  const scenes = choices.every(choice => choice.scene)
+  const mixedScenes = !scenes && choices.some(choice => choice.scene)
+  return <div className={`grouped-problem-illustrations${scenes ? ' has-scenes' : mixedScenes ? ' has-mixed-scenes' : ''}`} role="group" aria-label="Illustrations du problème"
     style={scenes ? { '--problem-scene-columns': Math.min(choices.length, 3) } as CSSProperties : undefined}>
     {choices.map(({ image, label, count, clock, group, scene }, index) => {
       const repeat = !group && count !== undefined && Number.isInteger(count) && count > 0 && count <= repeatLimit

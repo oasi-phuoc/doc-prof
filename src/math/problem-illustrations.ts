@@ -1,3 +1,4 @@
+import { authoredProblemIllustrations } from './illustrated-problems'
 import { fmt } from './column-arith'
 import { listFalcProblems, withoutWrittenProblemTitle } from './falc-problems'
 import type { MathItem } from './types'
@@ -50,6 +51,8 @@ const nouns = [
   ['arbres?|sapins?|érables?|plants?', picture('arbre')], ['fleurs?|tulipes?', counting('tulipe')], ['roses?', picture('rose')],
   ['bouquets?', picture('bouquet')], ['bûches?', picture('buche')], ['cailloux?|pierres?', picture('pierre')],
   ['briques?', picture('brique')], ['blocs?|cubes?', counting('cube')], ['photos?|photographies?', picture('appareil-photo')],
+  ['graines?', picture('arbre')], ['places?', picture('chaise')],
+  ['craies?', picture('objets/craie')], ['tennis de table|points? du match', picture('raquette')],
   ['carreaux|carrés?|tesselles?|mosaïques?', picture('carreau')], ['bâtonnets?', picture('batonnet')],
   ['fossiles?', picture('fossile')], ['montagnes?|glaciers?', picture('montagne')], ['barrières?', picture('barriere')],
   ['drapeaux?', picture('drapeau')], ['broches?', picture('broche')], ['peluches?', picture('peluche')],
@@ -141,6 +144,8 @@ function lastMention(text: string) {
 }
 
 export function problemIllustrations(item: MathItem): PictureCue[] {
+  const authored = authoredProblemIllustrations(item)
+  if (authored) return authored
   const prompt = item.prompt ?? ''
   const sofia = /^Deux séries de sauts\nSofia fait (\d+(?:[ \u00a0\u202f]\d{3})*) sauts?\.\nAprès la pause, elle en fait encore (\d+(?:[ \u00a0\u202f]\d{3})*)\./u.exec(prompt)
   if (sofia) {
@@ -254,5 +259,9 @@ export function problemIllustrations(item: MathItem): PictureCue[] {
   })) ?? []
   const ordered: PictureCue[] = [...clocks, ...durations, ...prices, ...menu, ...[...cues, ...linked].sort((a, b) => a.at - b.at), ...lengths, ...positions,
     ...mentions.filter(mention => !cues.some(cue => cue.image === mention.image))]
+  if (!ordered.length && title !== statement) {
+    const context = lastMention(title)
+    if (context) return [{ image: context.image, label: context.label }]
+  }
   return [...new Map(ordered.map(cue => [`${cue.image}:${cue.label}:${cue.count ?? ''}`, cue])).values()].slice(0, 4)
 }

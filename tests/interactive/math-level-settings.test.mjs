@@ -912,7 +912,7 @@ test('problem families keep selectable sources and cover four operations in each
     [[2, 'vaches'], [2, 'poules'], [0, 'cheval']])
 
   assert(groupedProblemOptions('problemes-argent').some(({ id }) => id === 'wp-billets'))
-  assert.equal(groupedProblemOptions('problemes-horaires').length, 9)
+  assert.equal(groupedProblemOptions('problemes-horaires').filter(({ id }) => id.startsWith('problemes-courts-horaires-')).length, 9)
 })
 
 test('birds match unique net products and butterfly targets keep the selected flower counts', () => {

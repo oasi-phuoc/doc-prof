@@ -1,0 +1,15 @@
+export const problemScenes: Readonly<Record<string, readonly [file: string, caption: string]>> = {
+  'Les plants du balcon partagé': ['iryna-balcon', 'Iryna s’occupe des jeunes plants de haricots.'],
+  'Numéros peints sur les casiers': ['farid-casiers', 'Farid range les fournitures dans les casiers.'],
+  'Une lampe et de quoi la fixer': ['maryam-lampe', 'Maryam tient le crochet près de la lampe.'],
+  'Les affiches retirées de la vitrine': ['iryna-affiches', 'Iryna décroche une affiche.'],
+  'La réserve d’autocollants de l’accueil': ['maia-badges', 'Mila tend les autocollants à Maia.'],
+  'Chaises du cours du soir': ['roksolana-chaises', 'Roksolana remplace les chaises abîmées.'],
+  'Pique-nique sans emballage': ['danylo-pique-nique', 'Danylo et Samira apportent des fruits.'],
+  'Les brochettes du repas commun': ['leila-brochettes', 'Leïla prépare les brochettes.'],
+  'Un vélo avec ses éclairages': ['svitlana-velo', 'Svitlana choisit des éclairages pour le vélo.'],
+  'Fruits des deux stands pour le goûter': ['partage-pommes-gouter', 'Les pommes des deux étals sont réparties.'],
+  'Le tissu pour des doublures': ['soraya-doublures', 'Soraya découpe le tissu pour les vestes.'],
+  'Les pains pour la tournée de quartier': ['farid-pain-partage', 'Farid prépare le partage du pain.'],
+  'Une portion de chaque rouleau de ficelle': ['kateryna-ficelle', 'Kateryna assemble une longueur de chaque rouleau.'],
+}

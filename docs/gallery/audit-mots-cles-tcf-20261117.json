@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 10445,
-    "visually_reviewed": 6903,
+    "total": 10476,
+    "visually_reviewed": 6934,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 39,
+      "Identité visuelle": 70,
       "Gattegno": 225,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -185658,6 +185658,632 @@
         "haut bleu"
       ],
       "review_note": "Le garçon se tient debout et tient les bretelles de son sac.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/farid-casiers.webp",
+      "sha256": "732d490ec0ea815dcbdf2e36f80f409bf05a7b83c7eb54265e331935f078ecd7",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Ranger des fournitures dans des casiers",
+      "current_keywords": "adolescent casier atelier fournitures cahier rangement",
+      "visual_label": "Ranger des fournitures dans des casiers",
+      "visual_keywords": [
+        "adolescent",
+        "casier",
+        "atelier",
+        "fournitures",
+        "cahier",
+        "rangement"
+      ],
+      "review_note": "Un adolescent range des cahiers colorés dans des compartiments en bois.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/danylo-pique-nique.webp",
+      "sha256": "0492b713c78c9e8c63f8d9c3a6e463df74dbc9eaa399b5f2e9d99c43ab6440cc",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Apporter des fruits au pique-nique",
+      "current_keywords": "adolescent panier pomme poire partager pique-nique",
+      "visual_label": "Apporter des fruits au pique-nique",
+      "visual_keywords": [
+        "adolescent",
+        "panier",
+        "pomme",
+        "poire",
+        "partager",
+        "pique-nique"
+      ],
+      "review_note": "Deux jeunes se passent un fruit près d’un panier.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/iryna-balcon.webp",
+      "sha256": "a9903bdf1d8d647d06497cfd65c6efcd7df53150a88a40df3dcaac1fa365f91e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Planter dans une jardinière",
+      "current_keywords": "jardinière semis terre planter adolescente jardin",
+      "visual_label": "Planter dans une jardinière",
+      "visual_keywords": [
+        "jardinière",
+        "semis",
+        "terre",
+        "planter",
+        "adolescente",
+        "jardin"
+      ],
+      "review_note": "Une adolescente accroupie place de jeunes pousses dans une jardinière.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/roksolana-chaises.webp",
+      "sha256": "b760b2d61c9e8e4246c43352253bd4afc4b157de9419b5716d522d09e5de1e3b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Remplacer des chaises abîmées",
+      "current_keywords": "chaise bois porter ranger adolescente abîmé",
+      "visual_label": "Remplacer des chaises abîmées",
+      "visual_keywords": [
+        "chaise",
+        "bois",
+        "porter",
+        "ranger",
+        "adolescente",
+        "abîmé"
+      ],
+      "review_note": "Une jeune personne porte une chaise à côté de deux autres.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/maia-badges.webp",
+      "sha256": "81a10d7f3510903d6bf5839cc66559767e039bb33a9d3138e5770766b46df128",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Préparer des badges avec des autocollants",
+      "current_keywords": "badge autocollant table bricolage adolescentes",
+      "visual_label": "Préparer des badges avec des autocollants",
+      "visual_keywords": [
+        "badge",
+        "autocollant",
+        "table",
+        "bricolage",
+        "adolescentes"
+      ],
+      "review_note": "Deux adolescentes assises bricolent, avec des autocollants et des badges.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/maryam-lampe.webp",
+      "sha256": "521c9280c69939bf134d1ab516f6c5d48b237186661016ecec0976461bec734f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Choisir une lampe de seconde main",
+      "current_keywords": "lampe crochet comptoir magasin femme",
+      "visual_label": "Choisir une lampe de seconde main",
+      "visual_keywords": [
+        "lampe",
+        "crochet",
+        "comptoir",
+        "magasin",
+        "femme"
+      ],
+      "review_note": "Une jeune femme tient un crochet près d’une lampe sur un comptoir.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/leila-brochettes.webp",
+      "sha256": "bfc6f350a74f77e0cfb53b380aae5df91bbfdc0698a91618a782459780fe0c14",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Préparer des brochettes de tomates",
+      "current_keywords": "tomate brochette préparer cuisiner tablier",
+      "visual_label": "Préparer des brochettes de tomates",
+      "visual_keywords": [
+        "tomate",
+        "brochette",
+        "préparer",
+        "cuisiner",
+        "tablier"
+      ],
+      "review_note": "Une jeune femme fait glisser des tomates sur une pique.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/svitlana-velo.webp",
+      "sha256": "f6d9170b1b20b52c3b93c8bd40603559e88447df16ee2b1f039aa9238ab5621e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Choisir des éclairages pour un vélo",
+      "current_keywords": "vélo lampe éclairage comptoir cyclisme",
+      "visual_label": "Choisir des éclairages pour un vélo",
+      "visual_keywords": [
+        "vélo",
+        "lampe",
+        "éclairage",
+        "comptoir",
+        "cyclisme"
+      ],
+      "review_note": "Une jeune femme examine le guidon d’un vélo à côté d’éclairages.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/partage-pommes-gouter.webp",
+      "sha256": "9dc3f5ddf24e21764774c876c1a0f150505f543c5fb75ed4004897cb03bd8bf5",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Répartir les pommes du goûter",
+      "current_keywords": "pommes répartition panier caisse fruit goûter",
+      "visual_label": "Répartir les pommes du goûter",
+      "visual_keywords": [
+        "pommes",
+        "répartition",
+        "panier",
+        "caisse",
+        "fruit",
+        "goûter"
+      ],
+      "review_note": "Deux jeunes mettent des pommes dans des paniers côte à côte.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/farid-pain-partage.webp",
+      "sha256": "186e87d783fb6220bbb6a792e88248ed7b6d06ee8b09ddfa8e71c84fb60845eb",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Mettre des pains en sachet",
+      "current_keywords": "pain baguette sac partage adolescent",
+      "visual_label": "Mettre des pains en sachet",
+      "visual_keywords": [
+        "pain",
+        "baguette",
+        "sac",
+        "partage",
+        "adolescent"
+      ],
+      "review_note": "Un adolescent glisse du pain dans un sachet à côté d’un panier.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/iryna-affiches.webp",
+      "sha256": "49a6c8ba6b6ff0868ecdf42e85e817bb00942a96d5e0ef55a6e4f5e36da812f6",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Retirer une affiche",
+      "current_keywords": "adolescente affiche panneau papier retirer",
+      "visual_label": "Retirer une affiche",
+      "visual_keywords": [
+        "adolescente",
+        "affiche",
+        "panneau",
+        "papier",
+        "retirer"
+      ],
+      "review_note": "La même adolescente que dans la scène des plants retire une feuille du panneau.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/kateryna-ficelle.webp",
+      "sha256": "fe23a371a7e0cd6fb00717e8ceb26573c40693896ef64c4285679d3b7b1cd433",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Mesurer et couper de la ficelle",
+      "current_keywords": "ficelle bobine cordon mesure atelier",
+      "visual_label": "Mesurer et couper de la ficelle",
+      "visual_keywords": [
+        "ficelle",
+        "bobine",
+        "cordon",
+        "mesure",
+        "atelier"
+      ],
+      "review_note": "Une adolescente dispose des morceaux de ficelle orange devant une bobine.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/soraya-doublures.webp",
+      "sha256": "0222653a7cfa0c40fca0d0fc17fedd9fc8e0b4f99b7a0a8d87c84ccd6d387cec",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Découper le tissu d’une doublure",
+      "current_keywords": "tissu couture ciseaux doublure veste atelier",
+      "visual_label": "Découper le tissu d’une doublure",
+      "visual_keywords": [
+        "tissu",
+        "couture",
+        "ciseaux",
+        "doublure",
+        "veste",
+        "atelier"
+      ],
+      "review_note": "Une femme avec un foulard vert découpe du tissu bleu près d’une veste.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/ampoule.webp",
+      "sha256": "36d3dc2b50acc6c3f5258f8e22656c296b8d83bcfe47a8e5238f095a6513fb4d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Ampoule à vis",
+      "current_keywords": "ampoule lumière éclairage verre culot",
+      "visual_label": "Ampoule à vis",
+      "visual_keywords": [
+        "ampoule",
+        "lumière",
+        "éclairage",
+        "verre",
+        "culot"
+      ],
+      "review_note": "Ampoule en verre avec un culot à vis.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/assiette.webp",
+      "sha256": "174e694cf975a836efb731a4e4bf94539535ce0a5297bb1308e5b3e040c7b9ed",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Assiette ronde",
+      "current_keywords": "assiette vaisselle table céramique beige",
+      "visual_label": "Assiette ronde",
+      "visual_keywords": [
+        "assiette",
+        "vaisselle",
+        "table",
+        "céramique",
+        "beige"
+      ],
+      "review_note": "Assiette beige vue légèrement du dessus.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/bocal.webp",
+      "sha256": "43b2e6cdec345a2ff0b75404bb16e5ca3707b7026849711bc2feb1468bcf4a7d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Bocal en verre",
+      "current_keywords": "bocal verre pot couvercle rangement",
+      "visual_label": "Bocal en verre",
+      "visual_keywords": [
+        "bocal",
+        "verre",
+        "pot",
+        "couvercle",
+        "rangement"
+      ],
+      "review_note": "Bocal transparent fermé par un couvercle rouge.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/boulon.webp",
+      "sha256": "72bed19274e2d40473c05fc15d77ca946ce162ce4c4a0942fd817d91ef8c8674",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Boulon et écrou",
+      "current_keywords": "boulon écrou acier filetage bricolage",
+      "visual_label": "Boulon et écrou",
+      "visual_keywords": [
+        "boulon",
+        "écrou",
+        "acier",
+        "filetage",
+        "bricolage"
+      ],
+      "review_note": "Boulon métallique avec un écrou.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/carnet-croquis.webp",
+      "sha256": "100bbeda52289179eebb7428198242a0385ebd91aec374508bbbec1608a4ad02",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Carnet de croquis à spirale",
+      "current_keywords": "carnet dessin papier croquis spirale",
+      "visual_label": "Carnet de croquis à spirale",
+      "visual_keywords": [
+        "carnet",
+        "dessin",
+        "papier",
+        "croquis",
+        "spirale"
+      ],
+      "review_note": "Carnet ouvert sur des pages vierges.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/casque-velo.webp",
+      "sha256": "5f65f9aedbb910a294dcaa26630d7a4a54f035ae747e8ef60cf16dd3e78c80b8",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Casque de vélo bleu",
+      "current_keywords": "casque vélo cyclisme sécurité protection",
+      "visual_label": "Casque de vélo bleu",
+      "visual_keywords": [
+        "casque",
+        "vélo",
+        "cyclisme",
+        "sécurité",
+        "protection"
+      ],
+      "review_note": "Casque bleu avec une sangle noire.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/ciseaux.webp",
+      "sha256": "a68e605e8133fa11c3fe6688fec59054a326ba5243cb6c72670e92d5007a25e1",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Paire de ciseaux orange",
+      "current_keywords": "ciseaux découpage métal couture atelier",
+      "visual_label": "Paire de ciseaux orange",
+      "visual_keywords": [
+        "ciseaux",
+        "découpage",
+        "métal",
+        "couture",
+        "atelier"
+      ],
+      "review_note": "Ciseaux à poignées orange et lames ouvertes.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/cone.webp",
+      "sha256": "0708215aaeb95b5e06d4ce1987876a432411cb52013c6e8c7c9dab22680998fa",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Cône de balisage orange",
+      "current_keywords": "cône signalisation balisage orange parcours",
+      "visual_label": "Cône de balisage orange",
+      "visual_keywords": [
+        "cône",
+        "signalisation",
+        "balisage",
+        "orange",
+        "parcours"
+      ],
+      "review_note": "Cône orange avec une bande blanche.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/couverture.webp",
+      "sha256": "8e7f5921dc8b4442a8e83584f4dd99d6b01f6650d11d1e379c36603a4d1458e2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Couverture pliée",
+      "current_keywords": "couverture tissu rangement bleu plier",
+      "visual_label": "Couverture pliée",
+      "visual_keywords": [
+        "couverture",
+        "tissu",
+        "rangement",
+        "bleu",
+        "plier"
+      ],
+      "review_note": "Couverture bleu-vert repliée sur elle-même.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/craie.webp",
+      "sha256": "d143180600846340bb1ee3fc0e97f0983f3de7fd8258312d812d6e2f31ffc2b8",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Bâton de craie blanche",
+      "current_keywords": "craie tableau dessiner école blanc",
+      "visual_label": "Bâton de craie blanche",
+      "visual_keywords": [
+        "craie",
+        "tableau",
+        "dessiner",
+        "école",
+        "blanc"
+      ],
+      "review_note": "Bâton de craie blanc sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/gant.webp",
+      "sha256": "9e1137059f5d2c2ce99530d810cea492cf00165c66ab1247f8de31557fcc4d71",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Gant de jardinage",
+      "current_keywords": "gant jardinage protection main jaune",
+      "visual_label": "Gant de jardinage",
+      "visual_keywords": [
+        "gant",
+        "jardinage",
+        "protection",
+        "main",
+        "jaune"
+      ],
+      "review_note": "Un seul gant jaune au poignet vert.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/genouilleres.webp",
+      "sha256": "572acc92848275938fcd635d7b049d54cc69e4d770af6fdc4a8b629a861a7679",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Paire de genouillères bleues",
+      "current_keywords": "genouillères protection sport sangle bleu",
+      "visual_label": "Paire de genouillères bleues",
+      "visual_keywords": [
+        "genouillères",
+        "protection",
+        "sport",
+        "sangle",
+        "bleu"
+      ],
+      "review_note": "Deux genouillères bleues avec des sangles noires.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/lanterne.webp",
+      "sha256": "51f653e05baa4a410939128db6c1fef6377fb80b0d706ccb114426eb85e667ce",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Lanterne en papier jaune",
+      "current_keywords": "lanterne papier éclairage fête jaune",
+      "visual_label": "Lanterne en papier jaune",
+      "visual_keywords": [
+        "lanterne",
+        "papier",
+        "éclairage",
+        "fête",
+        "jaune"
+      ],
+      "review_note": "Lanterne ronde en papier avec une cordelette.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/nichoir.webp",
+      "sha256": "9a3e80911f94a004df30c8e0b992cedc1f01fa079219336547c7fedd734a6849",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Nichoir au toit bleu",
+      "current_keywords": "nichoir bois oiseau jardin toit",
+      "visual_label": "Nichoir au toit bleu",
+      "visual_keywords": [
+        "nichoir",
+        "bois",
+        "oiseau",
+        "jardin",
+        "toit"
+      ],
+      "review_note": "Nichoir en bois avec un perchoir et un toit bleu.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/planche.webp",
+      "sha256": "3a304149d4b30aabeb3b6031afa557c703bf7ce93b91ee06736376cc846010b0",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Planche de bois",
+      "current_keywords": "planche bois menuiserie bricolage atelier",
+      "visual_label": "Planche de bois",
+      "visual_keywords": [
+        "planche",
+        "bois",
+        "menuiserie",
+        "bricolage",
+        "atelier"
+      ],
+      "review_note": "Fine planche de bois vue en biais.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/pot-peinture.webp",
+      "sha256": "f6ad42b6db05bea478f19fa9aed9cc84fee62327d3c6fded16812acc12c6ac4d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Pot de peinture ouvert",
+      "current_keywords": "peinture pot bricolage bleu atelier",
+      "visual_label": "Pot de peinture ouvert",
+      "visual_keywords": [
+        "peinture",
+        "pot",
+        "bricolage",
+        "bleu",
+        "atelier"
+      ],
+      "review_note": "Pot métallique ouvert avec une anse.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/quille.webp",
+      "sha256": "ded6395e86b0820e0cecd69b062932a722f1f8d5dc49d17fca174bbc80dec57d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Quille de jeu en bois",
+      "current_keywords": "quille jeu bois rouge sport",
+      "visual_label": "Quille de jeu en bois",
+      "visual_keywords": [
+        "quille",
+        "jeu",
+        "bois",
+        "rouge",
+        "sport"
+      ],
+      "review_note": "Quille en bois avec deux bandes rouges.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/objets/vis.webp",
+      "sha256": "dddee13cf3fb24b89a5794054e2830fc83e6bca8193d3650fe0cf7cea79c011f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Vis à bois",
+      "current_keywords": "vis métal filetage bricolage fixation",
+      "visual_label": "Vis à bois",
+      "visual_keywords": [
+        "vis",
+        "métal",
+        "filetage",
+        "bricolage",
+        "fixation"
+      ],
+      "review_note": "Vis métallique à pointe et empreinte cruciforme.",
       "review_date": "2026-12-10"
     }
   ]

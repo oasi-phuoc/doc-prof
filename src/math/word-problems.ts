@@ -103,7 +103,7 @@ const BASE_SPECS: Spec[] = [
     build: (v) => {
       const r = v.a! + v.b! + v.c!
       return {
-        prompt: `Nora fait d’abord ${fmt(v.a!)} sauts, puis ${fmt(v.b!)} sauts, puis encore ${fmt(v.c!)} sauts. Combien de sauts a-t-elle faits en tout ?`,
+        prompt: `Nora relève un défi à la corde sur trois jours. Elle note ${fmt(v.a!)} sauts le premier jour, ${fmt(v.b!)} le deuxième et ${fmt(v.c!)} le troisième. Quel total peut-elle inscrire à la fin du défi ?`,
         calc: `${fmt(v.a!)} + ${fmt(v.b!)} + ${fmt(v.c!)}`,
         response: `Nora a fait ${fmt(r)} sauts.`,
         result: r,
@@ -157,7 +157,7 @@ const BASE_SPECS: Spec[] = [
     kinds: ['soustraction', 'melange'],
     levels: ['facile', 'moyen'],
     defs: [
-      { key: 'a', label: 'Nombre de Jonas' },
+      { key: 'a', label: 'Pommes au stand' },
       { key: 'b', label: 'De moins' },
     ],
     roll: (rng) => {
@@ -167,9 +167,9 @@ const BASE_SPECS: Spec[] = [
     build: (v) => {
       const r = v.a! - v.b!
       return {
-        prompt: `Jonas a ${fmt(v.a!)} crayons. Léa en a ${fmt(v.b!)} de moins. Combien de crayons Léa a-t-elle ?`,
+        prompt: `Au marché, Homa dispose ${fmt(v.a!)} pommes sur le grand étal. Elle prévoit ${fmt(v.b!)} pommes de moins pour le petit étal. Combien va-t-elle en mettre sur le petit étal ?`,
         calc: `${fmt(v.a!)} − ${fmt(v.b!)}`,
-        response: `Léa a ${fmt(r)} crayons.`,
+        response: `Homa met ${fmt(r)} pommes sur le petit étal.`,
         result: r,
       }
     },
@@ -308,7 +308,7 @@ const BASE_SPECS: Spec[] = [
     build: (v) => {
       const r = round2(v.b! - v.a!)
       return {
-        prompt: `Le repas coûte ${v.a!.toFixed(2).replace('.', ',')} francs. On paie avec un billet de ${fmt(v.b!)} francs. Quels billets et quelles pièces rend-on ?`,
+        prompt: `Au marché des livres d’occasion, Anisa choisit un album à ${v.a!.toFixed(2).replace('.', ',')} francs. Elle donne un billet de ${fmt(v.b!)} francs. Quelle monnaie lui rend la personne qui tient le stand ?`,
         calc: `${fmt(v.b!)} − ${v.a!.toFixed(2).replace('.', ',')}`,
         response: r < 0 ? 'Le billet ne suffit pas pour payer.' : `On rend ${fmt(r)} francs.`,
         result: r,
@@ -320,14 +320,14 @@ const BASE_SPECS: Spec[] = [
     label: 'Le double',
     kinds: ['multiplication', 'melange'],
     levels: ['facile'],
-    defs: [{ key: 'a', label: 'Nombre de Jonas' }],
+    defs: [{ key: 'a', label: 'Biscuits sur un plateau' }],
     roll: (rng) => ({ a: int(rng, 3, 24) }),
     build: (v) => {
       const r = v.a! * 2
       return {
-        prompt: `Jonas a ${fmt(v.a!)} crayons. Léa en a le double. Combien de crayons Léa a-t-elle ?`,
+        prompt: `Fahima compte ${fmt(v.a!)} biscuits sur le plateau qu’elle a préparé. Elle enseigne à son groupe comment garnir un grand plateau qui peut en accueillir le double. Combien peut-on en mettre sur le grand plateau ?`,
         calc: `${fmt(v.a!)} × 2`,
-        response: `Léa a ${fmt(r)} crayons.`,
+        response: `On peut mettre ${fmt(r)} biscuits sur le grand plateau.`,
         result: r,
       }
     },
@@ -338,23 +338,23 @@ const BASE_SPECS: Spec[] = [
     kinds: ['multiplication', 'melange'],
     levels: ['facile', 'moyen'],
     defs: [
-      { key: 'a', label: 'Nombre de départ' },
+      { key: 'a', label: 'Distance de l’essai en mètres' },
       { key: 'b', label: 'Combien de fois' },
     ],
     roll: (rng) => ({ a: int(rng, 3, 18), b: int(rng, 2, 6) }),
     build: (v) => {
       const r = v.a! * v.b!
       return {
-        prompt: `Jonas a ${fmt(v.a!)} crayons. Léa en a ${fmt(v.b!)} fois plus. Combien de crayons Léa a-t-elle ?`,
+        prompt: `Un premier avion en papier vole sur ${fmt(v.a!)} mètres. Celui que Danylo a amélioré parcourt ${fmt(v.b!)} fois cette distance. Combien de mètres parcourt son avion ?`,
         calc: `${fmt(v.a!)} × ${fmt(v.b!)}`,
-        response: `Léa a ${fmt(r)} crayons.`,
+        response: `L’avion de Danylo parcourt ${fmt(r)} mètres.`,
         result: r,
       }
     },
   },
   {
     id: 'wp-fois-moins-inverse',
-    label: 'C’est fois moins',
+    label: 'Remplir la grande boîte de craies',
     kinds: ['multiplication', 'melange'],
     levels: ['facile', 'moyen'],
     defs: [
@@ -365,9 +365,9 @@ const BASE_SPECS: Spec[] = [
     build: (v) => {
       const r = v.a! * v.b!
       return {
-        prompt: `Malik a ${fmt(v.a!)} billes. C’est ${fmt(v.b!)} fois moins que Chloé. Combien de billes Chloé a-t-elle ?`,
+        prompt: `Une petite boîte de craies en contient ${fmt(v.a!)}. Il faut verser le contenu de la petite boîte ${fmt(v.b!)} fois pour remplir la grande. Combien de craies contient la grande boîte ?`,
         calc: `${fmt(v.a!)} × ${fmt(v.b!)}`,
-        response: `Chloé a ${fmt(r)} billes.`,
+        response: `La grande boîte contient ${fmt(r)} craies.`,
         result: r,
       }
     },
@@ -464,14 +464,14 @@ const BASE_SPECS: Spec[] = [
     label: 'La moitié',
     kinds: ['division', 'melange'],
     levels: ['facile'],
-    defs: [{ key: 'a', label: 'Nombre de Jonas' }],
+    defs: [{ key: 'a', label: 'Longueur de corde en mètres' }],
     roll: (rng) => ({ a: int(rng, 2, 16) * 2 }),
     build: (v) => {
       const r = v.a! / 2
       return {
-        prompt: `Jonas a ${fmt(v.a!)} crayons. Léa en a la moitié. Combien de crayons Léa a-t-elle ?`,
+        prompt: `Au refuge, Oksana dispose d’un rouleau de ${fmt(v.a!)} mètres de corde. Le balisage du sentier demande la moitié du rouleau. Combien de mètres Oksana coupe-t-elle ?`,
         calc: `${fmt(v.a!)} ÷ 2`,
-        response: `Léa a ${fmt(r)} crayons.`,
+        response: `Oksana coupe ${fmt(r)} mètres de corde.`,
         result: r,
       }
     },
@@ -547,7 +547,7 @@ const BASE_SPECS: Spec[] = [
   },
   {
     id: 'wp-prix-unitaire',
-    label: 'Prix pour plusieurs, puis un autre nombre',
+    label: 'Prix des pains pour la buvette',
     kinds: ['division', 'multiplication', 'melange'],
     levels: ['avance'],
     defs: [
@@ -564,7 +564,7 @@ const BASE_SPECS: Spec[] = [
       const unit = v.b! / v.a!
       const r = unit * v.c!
       return {
-        prompt: `${fmt(v.a!)} pains coûtent ${fmt(v.b!)} francs. Tous les pains ont le même prix. Combien coûtent ${fmt(v.c!)} pains ?`,
+        prompt: `La buvette achète ses pains chez un boulanger. Sur la facture de la semaine dernière, ${fmt(v.a!)} pains ont coûté ${fmt(v.b!)} francs. Cette semaine, l’équipe en commande ${fmt(v.c!)}. À combien s’élève la nouvelle facture si le prix d’un pain reste le même ?`,
         calc: `${fmt(v.b!)} ÷ ${fmt(v.a!)} = ${fmt(unit)} ; ${fmt(v.c!)} × ${fmt(unit)}`,
         response: `${fmt(v.c!)} pains coûtent ${fmt(r)} francs.`,
         result: r,
@@ -676,20 +676,20 @@ const BASE_SPECS: Spec[] = [
   },
   {
     id: 'wp-puzzle-manque',
-    label: 'Il en manque, donc on ajoute',
+    label: 'La longueur du parcours',
     kinds: ['addition', 'melange'],
     levels: ['facile', 'moyen'],
     defs: [
-      { key: 'a', label: 'Pièces du plus petit' },
-      { key: 'b', label: 'Pièces en moins' },
+      { key: 'a', label: 'Distance déjà parcourue (m)' },
+      { key: 'b', label: 'Distance restante (m)' },
     ],
     roll: (rng) => ({ a: int(rng, 20, 80), b: int(rng, 8, 40) }),
     build: (v) => {
       const r = v.a! + v.b!
       return {
-        prompt: `Le puzzle de Rohan a ${fmt(v.a!)} pièces. C’est ${fmt(v.b!)} pièces de moins que celui de Sirine. Combien de pièces a le puzzle de Sirine ?`,
+        prompt: `Au parc, Rohan suit un parcours avec des obstacles. Après ${fmt(v.a!)} mètres, il s’arrête pour boire. Il reste ${fmt(v.b!)} mètres jusqu’à la sortie. Quelle est la longueur du parcours ?`,
         calc: `${fmt(v.a!)} + ${fmt(v.b!)}`,
-        response: `Le puzzle de Sirine a ${fmt(r)} pièces.`,
+        response: `Le parcours mesure ${fmt(r)} mètres.`,
         result: r,
       }
     },

@@ -21,7 +21,7 @@ const numeric = (text: string) => {
 
 export type ProblemNumber = { key: string; label: string; places: number }
 
-function calculate(formula: string, values: Record<string, number>): number {
+export function calculateProblemFormula(formula: string, values: Record<string, number>): number {
   const tokens = formula.match(/r\d+|[a-z]+|[+−×÷(),]/gu) ?? []
   let position = 0
   const atom = (): number => {
@@ -65,7 +65,7 @@ function calculate(formula: string, values: Record<string, number>): number {
 function solve(formulas: string[], givens: Record<string, number>) {
   const values = { ...givens }
   const outcomes = formulas.map((formula, i) => {
-    const result = calculate(formula, values)
+    const result = calculateProblemFormula(formula, values)
     values[`r${i + 1}`] = result
     return result
   })

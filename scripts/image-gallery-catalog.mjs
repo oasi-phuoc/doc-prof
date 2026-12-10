@@ -182,6 +182,7 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
     if (/logo|favicon|icons?\.|react.svg|vite.svg/.test(file)) types = ['Illustration']
     else if (/\/logique\/|\/formes\/|\/couleurs\/|\/nombres-mesures\//.test(file)) types = ['Forme et symbole']
     else if (/\/actions\//.test(file)) types = ['Action']
+    else if (/\/problemes-illustres\/objets\//.test(file)) types.push('Objet')
     else if (/\/po\/|\/scenes\/|\/communication\/|\/sante\/anatomie\/texte\//.test(file)) types.push('Scénario')
     else if (/ce-art|ce-documents/.test(file)) types.push('Document')
     else if (/\/bg\//.test(file)) types.push('Lieu et décor')

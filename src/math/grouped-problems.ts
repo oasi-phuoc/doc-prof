@@ -1,4 +1,6 @@
 import { listFalcProblems, falcProblemTypes, isOperationWordProblem } from './falc-problems'
+import { fixedProblemFormulas } from './fixed-problem-formulas'
+import { illustratedProblemBank } from './illustrated-problems'
 import { tryGenerateMathFoundations } from './foundations-practice'
 import { withProblemDecimals } from './problem-number-source'
 import { createRng, shuffle, type Rng } from './rng'
@@ -44,8 +46,16 @@ export const isGroupedProblemSource = (type: string) => groupedSources.has(type)
 const currency = /\b(?:CHF|francs?|centimes?|euros?)\b/i
 const timeUnit = /\b(?:h(?:eures?)?|minutes?|min|secondes?)\b/i
 
+const illustratedOperations = new Map(illustratedProblemBank.map(({ id, operations }) => [id, operations]))
+const divisionWithRemainderTitles = new Set(['Répartir les places', 'Trier les vignettes'])
+
 function problemOperations(item: MathItem) {
-  return operations.filter(operation => item.calcAnswer?.includes(operation))
+  const authored = illustratedOperations.get(item.problemTemplateId ?? '')
+  if (authored) return authored
+  const title = item.prompt?.split('\n', 1)[0] ?? ''
+  if (divisionWithRemainderTitles.has(title)) return ['÷'] as const
+  const formula = Object.hasOwn(fixedProblemFormulas, title) ? fixedProblemFormulas[title] : item.calcAnswer
+  return operations.filter(operation => formula?.includes(operation))
 }
 
 export function singleProblemOperation(item: MathItem): Operation | undefined {
@@ -77,6 +87,9 @@ const entries: Entry[] = [
   ...listFalcProblems().map(({ id, label, item }) => ({
     id, label, draw: () => ({ ...item }), ...classify(item),
   })),
+  ...illustratedProblemBank.map(({ id, label, operations, draw }) => ({
+    id, label, draw, family: classify(draw(createRng(42))).family, operations,
+  })),
   ...([
     [SHORT_PROBLEM_PRICES, 'problemes-argent', ['Sandwich et jus', 'Cahier et stylo', 'Soupe et dessert']],
     [SHORT_PROBLEM_DISTANCES, 'problemes-additions-soustractions', ['De l’école à la piscine', 'De la gare au stade', 'De la maison à l’école']],
@@ -101,9 +114,34 @@ const entriesByFamily = Object.fromEntries(Object.keys(groupedProblemFamilies).m
   .filter(entry => family === ALL_OPERATIONS_PROBLEMS || entry.family === family)
   .toSorted((a, b) => labels.compare(a.label, b.label))])) as Record<Family, Entry[]>
 
-export function groupedProblemOptions(type: string) {
+const operationLabels: ReadonlyArray<readonly [string, string]> = [
+  ['+', 'Addition'], ['−', 'Soustraction'], ['×', 'Multiplication'], ['÷', 'Division'],
+  ['+−', '+ et −'], ['+×', '+ et ×'], ['+÷', '+ et ÷'], ['−×', '− et ×'], ['−÷', '− et ÷'], ['×÷', '× et ÷'],
+  ['multiple', 'Trois opérations ou plus'],
+]
+const filterPrefix = 'operations:'
+const operationKey = (entry: Entry) => entry.operations.length > 2 ? 'multiple' : entry.operations.join('')
+export const problemSelectionForOperations = (key: string) => key ? filterPrefix + key : undefined
+
+export function groupedProblemOperationFilter(type: string, selection?: string): string {
+  if (!selection || !isGroupedProblem(type)) return ''
+  if (selection.startsWith(filterPrefix)) return selection.slice(filterPrefix.length)
+  const entry = entriesByFamily[type].find(({ id }) => id === selection)
+  return entry ? operationKey(entry) : ''
+}
+
+export function groupedProblemOperations(type: string) {
+  if (!isGroupedProblem(type)) return []
+  return operationLabels.flatMap(([key, label]) => {
+    const count = entriesByFamily[type].filter(entry => operationKey(entry) === key).length
+    return count ? [{ key, label, count }] : []
+  })
+}
+
+export function groupedProblemOptions(type: string, filter = '') {
   if (!isGroupedProblem(type)) return undefined
-  return entriesByFamily[type].map(({ id, label }) => ({ id, label }))
+  return entriesByFamily[type].filter(entry => !filter || operationKey(entry) === filter)
+    .map(({ id, label, operations }) => ({ id, label, operations }))
 }
 
 function buildEntry(entry: Entry, rng: Rng, difficulty: Difficulty, places?: number): MathItem {
@@ -116,8 +154,11 @@ export function groupedProblemItems(type: Family, count: number, rng: Rng, diffi
   const chosen = selection ? available.find(entry => entry.id === selection) : undefined
   if (chosen) return Array.from({ length: count }, () => buildEntry(chosen, rng, difficulty, places))
 
-  const eligible = available.filter(entry => !entry.levels || entry.levels.includes(difficulty))
-  if (type === ALL_OPERATIONS_PROBLEMS) {
+  const operationFilter = selection?.startsWith(filterPrefix) ? selection.slice(filterPrefix.length) : ''
+  const matching = operationFilter ? available.filter(entry => operationKey(entry) === operationFilter) : available
+  const candidates = matching.length ? matching : available
+  const eligible = candidates.filter(entry => !entry.levels || entry.levels.includes(difficulty))
+  if (type === ALL_OPERATIONS_PROBLEMS && !operationFilter) {
     const order = shuffle(rng, operations)
     const byOperation = order.map(operation => {
       const matches = (entry: Entry) => arithmeticFamilies.includes(entry.family) && entry.operations.length === 1 && entry.operations[0] === operation
@@ -129,6 +170,7 @@ export function groupedProblemItems(type: Family, count: number, rng: Rng, diffi
       return buildEntry(pool[Math.floor(index / order.length) % pool.length]!, rng, difficulty, places)
     })
   }
-  const pool = shuffle(rng, eligible.length ? eligible : available)
-  return Array.from({ length: count }, (_, index) => buildEntry(pool[index % pool.length]!, rng, difficulty, places))
+  const pool = shuffle(rng, operationFilter || !eligible.length ? candidates : eligible)
+  const length = operationFilter ? Math.min(count, pool.length) : count
+  return Array.from({ length }, (_, index) => buildEntry(pool[index % pool.length]!, rng, difficulty, places))
 }

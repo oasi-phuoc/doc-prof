@@ -1,3 +1,4 @@
+import { illustratedProblemNumberSource } from './illustrated-problems'
 import { fixedProblemModel } from './falc-problems'
 import { validProblemNumber, type ProblemNumber } from './fixed-problem-values'
 import { menuProblemFromOrder } from './foundations-practice'
@@ -45,6 +46,8 @@ function menuNumbers(item: MathItem): ProblemNumbers | undefined {
 }
 
 export function problemNumberSource(item: MathItem): ProblemNumbers | undefined {
+  const illustrated = illustratedProblemNumberSource(item)
+  if (illustrated) return illustrated
   const fixed = fixedProblemModel(item)
   if (fixed) return { controls: fixed.controls, values: item.problemVars ?? fixed.original.problemVars!, build: fixed.build }
   if (item.menuPrices) return menuNumbers(item)

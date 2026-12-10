@@ -40,16 +40,44 @@ export function isShortProblemType(type: string): type is ShortProblemType {
   return type === SHORT_PROBLEM_HOURS || type === SHORT_PROBLEM_PRICES || type === SHORT_PROBLEM_DISTANCES
 }
 
-const vehicles = ['Le bus', 'Le train', 'Le tram'] as const
+const hourPrompts = [
+  {
+    duration: (start: string, end: string) => [`Pour une sortie scolaire, le bus part du foyer à ${start}.`,
+      `Il dépose la classe au musée à ${end}.`, 'Combien de minutes les élèves passent-ils dans le bus ?'],
+    arrival: (start: string, length: string) => [`Le dernier bus part de la gare à ${start}.`,
+      `Il met ${length} à rejoindre le terminus.`, 'À quelle heure retrouve-t-on le bus au terminus ?'],
+    departure: (end: string, length: string) => [`Le bus de la bibliothèque mobile s’installe sur la place à ${end}.`,
+      `La route depuis le dépôt lui prend ${length}.`, 'À quelle heure quitte-t-il le dépôt ?'],
+  },
+  {
+    duration: (start: string, end: string) => [`Iryna monte dans le train qui part à ${start}.`,
+      `Elle descend à la gare suivante à ${end}.`, 'Combien de minutes Iryna voyage-t-elle dans le train ?'],
+    arrival: (start: string, length: string) => [`Le train de livraison quitte la première gare à ${start}.`,
+      `Il roule pendant ${length} sans arrêt.`, 'Quelle heure peut-on annoncer pour la réception à la gare suivante ?'],
+    departure: (end: string, length: string) => [`Le train que prend Farid entre à quai à ${end}.`,
+      `Le panneau indique un trajet de ${length} entre les deux gares.`, 'Quelle heure de départ figurait sur son billet ?'],
+  },
+  {
+    duration: (start: string, end: string) => [`Le tram quitte le parc à ${start} et arrive au stade à ${end}.`,
+      'Pour écrire une information aux visiteurs du stade, calculez le temps passé dans le tram. Combien de minutes indiquez-vous ?'],
+    arrival: (start: string, length: string) => [`Le tram emprunte une déviation après son départ à ${start}.`,
+      `Sur ce trajet, il met ${length} pour atteindre l’arrêt de la piscine.`, 'À quelle heure dessert-il la piscine ?'],
+    departure: (end: string, length: string) => [`À ${end}, le tram arrive près de la patinoire avec le public du match.`,
+      `Le trajet a pris ${length} depuis le centre-ville.`, 'À quelle heure le tram est-il parti du centre-ville ?'],
+  },
+]
 const purchases = [
-  { name: 'Camille', first: 'Un sandwich', second: 'Un jus' },
-  { name: 'Samira', first: 'Un cahier', second: 'Un stylo' },
-  { name: 'Noé', first: 'Une soupe', second: 'Un dessert' },
+  { name: 'Camille', first: 'Un sandwich', second: 'Un jus',
+    prompt: (first: string, second: string) => [`À la buvette, Camille choisit un sandwich à ${first} et un jus à ${second}.`, 'Combien faut-il préparer pour payer sa commande ?'] },
+  { name: 'Samira', first: 'Un cahier', second: 'Un stylo',
+    prompt: (first: string, second: string) => [`Pour son premier cours, Samira achète un cahier qui coûte ${first}.`, `Elle ajoute un stylo à ${second}.`, 'Quel total inscrit-elle dans son carnet de dépenses ?'] },
+  { name: 'Noé', first: 'Une soupe', second: 'Un dessert',
+    prompt: (first: string, second: string) => [`Au marché, la soupe est vendue à ${first} et le dessert à ${second}.`, 'Noé prend un bol de soupe et un dessert pour son repas. Combien devra-t-il payer ?'] },
 ] as const
 const routes = [
-  { start: 'École', stop: 'Parc', end: 'Piscine' },
-  { start: 'Gare', stop: 'Pont', end: 'Stade' },
-  { start: 'Maison', stop: 'Place', end: 'École' },
+  { start: 'École', stop: 'Parc', end: 'Piscine', context: 'La classe traverse le parc pour aller nager.', question: 'Combien de mètres les élèves parcourent-ils pour arriver à la piscine ?' },
+  { start: 'Gare', stop: 'Pont', end: 'Stade', context: 'Farid vient en train au match. Il rejoint le stade à pied en passant par le pont.', question: 'Quelle distance Farid parcourt-il à pied en mètres ?' },
+  { start: 'Maison', stop: 'Place', end: 'École', context: 'Olena veut connaître la longueur de son trajet quotidien. Elle passe par la place pour retrouver une amie.', question: 'Quelle est la longueur de son trajet jusqu’à l’école, en mètres ?' },
 ] as const
 
 function clock(minutes: number): string {
@@ -62,7 +90,7 @@ function hours({ variant, hourQuestion = 'duration' }: ShortProblemContext, { ho
   if (!Number.isInteger(hour) || hour! < 0 || hour! > 23 || !Number.isInteger(minute) || minute! < 0 || minute! > 59 ||
       !Number.isInteger(duration) || duration! < 1 || duration! >= 60 || arrival >= 1440) return undefined
 
-  const vehicle = vehicles[variant]!
+  const journey = hourPrompts[variant]!
   const start = clock(departure)
   const end = clock(arrival)
   const beforeHour = 60 - minute!
@@ -78,8 +106,7 @@ function hours({ variant, hourQuestion = 'duration' }: ShortProblemContext, { ho
     const findArrival = hourQuestion === 'arrival'
     const durationFact = { label: 'Durée', value: `${duration} min` }
     return {
-      prompt: [findArrival ? `${vehicle} part à ${start}.` : `${vehicle} arrive à ${end}.`, `Le trajet dure ${duration} min.`,
-        findArrival ? 'À quelle heure arrive-t-il ?' : 'À quelle heure est-il parti ?'],
+      prompt: findArrival ? journey.arrival(start, durationFact.value) : journey.departure(end, durationFact.value),
       calculation: findArrival ? `${start} + ${duration} min = ${end}.` : `${end} − ${duration} min = ${start}.`,
       response: findArrival ? `Il arrive à ${end}.` : `Il est parti à ${start}.`,
       diagram: { connector: '→', rows: [{ facts: findArrival ? [startFact, durationFact] : [durationFact, endFact] }] },
@@ -87,7 +114,7 @@ function hours({ variant, hourQuestion = 'duration' }: ShortProblemContext, { ho
     }
   }
   return {
-    prompt: [`${vehicle} part à ${start}.`, `Il arrive à ${end}.`, 'Combien de minutes dure le trajet ?'],
+    prompt: journey.duration(start, end),
     calculation, response: `Le trajet dure ${duration} min.`,
     diagram: { connector: '→', rows: [{ facts: [startFact, endFact] }] },
     exampleDiagram: afterHour > 0 ? { connector: '→', rows: [{ facts: [startFact, { label: 'Heure suivante', value: nextHour }, endFact] }] } : undefined,
@@ -102,7 +129,7 @@ function prices({ variant }: ShortProblemContext, { first, second }: Values): Pr
   const secondPrice = `${formatSwissFrancs(second!)} CHF`
   const total = `${formatSwissFrancs((Math.round(first! * 100) + Math.round(second! * 100)) / 100)} CHF`
   return {
-    prompt: [`${purchase.first} coûte ${firstPrice}.`, `${purchase.second} coûte ${secondPrice}.`, `Combien paie ${purchase.name} pour les deux ?`],
+    prompt: purchase.prompt(firstPrice, secondPrice),
     calculation: `${firstPrice} + ${secondPrice} = ${total}.`, response: `${purchase.name} paie ${total}.`,
     diagram: { connector: '+', rows: [{ facts: [{ label: purchase.first, value: firstPrice }, { label: purchase.second, value: secondPrice }] }] },
     labels: { first: 'Premier prix en CHF', second: 'Deuxième prix en CHF' },
@@ -141,7 +168,7 @@ function distances({ difficulty, variant }: ShortProblemContext, { first, second
   const firstLeg = `${route.start} → ${route.stop}`
   const lastLeg = `${route.stop} → ${route.end}`
   return {
-    prompt: [`${firstLeg} — ${firstLabel}.`, `${lastLeg} — ${metres(second!)}.`, 'Quelle est la distance totale en mètres ?'],
+    prompt: [route.context, `${firstLeg} — ${firstLabel}.`, `${lastLeg} — ${metres(second!)}.`, route.question],
     calculation: mixed ? `${firstLabel} = ${metres(firstMetres)}.\n${sum}` : sum,
     response: `Le trajet mesure ${metres(total)}.`,
     diagram: { connector: '→', rows: [{ facts: [{ label: firstLeg, value: firstLabel }, { label: lastLeg, value: metres(second!) }] }] },
@@ -185,9 +212,9 @@ function generateValues(type: ShortProblemType, difficulty: Difficulty, rng: Rng
 
 export function tryGenerateShortProblems(type: string, rng: Rng, count: number, difficulty: Difficulty): MathItem[] | undefined {
   if (!isShortProblemType(type)) return undefined
-  const firstVariant = int(rng, 0, vehicles.length - 1)
+  const firstVariant = int(rng, 0, hourPrompts.length - 1)
   return Array.from({ length: count }, (_, index) => rebuildShortProblem({
-    type, difficulty, variant: (firstVariant + index) % vehicles.length, guided: index === 0,
+    type, difficulty, variant: (firstVariant + index) % hourPrompts.length, guided: index === 0,
   }, generateValues(type, difficulty, rng))!)
 }
 

@@ -400,13 +400,13 @@ export const SUITE_SPECS: Spec[] = [
   }),
   story({
     id: 'wp2-pains-lot',
-    label: 'Même prix, un plus grand lot',
+    label: 'Indemnités des bénévoles',
     kinds: ['multiplication', 'division', 'melange'],
     levels: moyen,
     defs: [
-      { key: 'a', label: 'Pains du petit lot' },
-      { key: 'b', label: 'Prix du petit lot (fr.)' },
-      { key: 'c', label: 'Pains demandés' },
+      { key: 'a', label: 'Premier groupe' },
+      { key: 'b', label: 'Remboursement total (fr.)' },
+      { key: 'c', label: 'Second groupe' },
     ],
     roll: (rng) => {
       const a = int(rng, 2, 6)
@@ -417,9 +417,9 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = (v.b! / v.a!) * v.c!
       return {
-        prompt: `${f(v.a!)} pains coûtent ${f(v.b!)} francs. Tous les pains ont le même prix. Combien coûtent ${f(v.c!)} pains ?`,
+        prompt: `Le centre rembourse ${f(v.b!)} francs au total à ${f(v.a!)} bénévoles avec des parts égales. Il veut verser la même part à chaque personne d’un second groupe de ${f(v.c!)} bénévoles. Quel montant doit-il prévoir ?`,
         calc: `(${f(v.b!)} ÷ ${f(v.a!)}) × ${f(v.c!)}`,
-        response: `${f(v.c!)} pains coûtent ${f(r)} francs.`,
+        response: `Le centre doit prévoir ${f(r)} francs.`,
         result: r,
       }
     },
@@ -452,13 +452,13 @@ export const SUITE_SPECS: Spec[] = [
   }),
   story({
     id: 'wp2-bouquet',
-    label: 'Bouquet au même prix la fleur',
+    label: 'Préparer le ruban pour une cérémonie',
     kinds: ['multiplication', 'division', 'melange'],
     levels: moyen,
     defs: [
-      { key: 'a', label: 'Fleurs du bouquet connu' },
-      { key: 'b', label: 'Prix de ce bouquet (fr.)' },
-      { key: 'c', label: 'Fleurs demandées' },
+      { key: 'a', label: 'Décors déjà préparés' },
+      { key: 'b', label: 'Ruban déjà utilisé (m)' },
+      { key: 'c', label: 'Décors à préparer' },
     ],
     roll: (rng) => {
       const unit = int(rng, 1, 4)
@@ -469,9 +469,9 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = (v.b! / v.a!) * v.c!
       return {
-        prompt: `Un bouquet de ${f(v.a!)} fleurs coûte ${f(v.b!)} francs. Chaque fleur a le même prix. Combien coûte un bouquet de ${f(v.c!)} fleurs ?`,
+        prompt: `Soraya a utilisé ${f(v.b!)} m de ruban pour préparer ${f(v.a!)} décors identiques. Elle doit encore préparer ${f(v.c!)} décors comme ceux-là. Quelle longueur de ruban doit-elle prévoir ?`,
         calc: `(${f(v.b!)} ÷ ${f(v.a!)}) × ${f(v.c!)}`,
-        response: `Il coûte ${f(r)} francs.`,
+        response: `Soraya doit prévoir ${f(r)} m de ruban.`,
         result: r,
       }
     },
@@ -775,20 +775,20 @@ export const SUITE_SPECS: Spec[] = [
   }),
   story({
     id: 'wp2-de-plus-dans',
-    label: 'Combien de plus dans l’autre lieu',
+    label: 'Les deux réservoirs',
     kinds: ['soustraction', 'melange'],
     levels: avance,
     defs: [
-      { key: 'a', label: 'Plus grand nombre' },
-      { key: 'b', label: 'Plus petit nombre' },
+      { key: 'a', label: 'Grand réservoir (litres)' },
+      { key: 'b', label: 'Petit réservoir (litres)' },
     ],
     roll: (rng) => subPair(rng, 50, 5000),
     build: (v): Built => {
       const r = v.a! - v.b!
       return {
-        prompt: `Une école a ${f(v.a!)} élèves, l’autre ${f(v.b!)}. Combien d’élèves de plus y a-t-il dans la première ?`,
+        prompt: `Pour arroser le parc, le service des jardins utilise deux réservoirs. Le grand contient ${f(v.a!)} litres. Le petit ne contient que ${f(v.b!)} litres. Quel est l’écart entre les deux réserves ?`,
         calc: `${f(v.a!)} − ${f(v.b!)}`,
-        response: `Il y en a ${f(r)} de plus.`,
+        response: `L’écart est de ${f(r)} litres.`,
         result: r,
       }
     },
@@ -815,20 +815,20 @@ export const SUITE_SPECS: Spec[] = [
   }),
   story({
     id: 'wp2-taille',
-    label: 'Taille à partir d’un écart',
+    label: 'Deux antennes sur le toit',
     kinds: ['addition', 'melange'],
     levels: avance,
     defs: [
-      { key: 'a', label: 'Taille connue (cm)' },
+      { key: 'a', label: 'Petite antenne (cm)' },
       { key: 'b', label: 'Écart (cm)' },
     ],
     roll: (rng) => ({ a: int(rng, 120, 170), b: int(rng, 5, 30) }),
     build: (v): Built => {
       const r = v.a! + v.b!
       return {
-        prompt: `Olivia mesure ${f(v.a!)} cm. Elle mesure ${f(v.b!)} cm de moins que l’autre. Quelle est la taille de l’autre ?`,
+        prompt: `Sur le toit, Olena mesure la plus courte des deux antennes. Elle fait ${f(v.a!)} cm. Il lui manque ${f(v.b!)} cm pour atteindre la hauteur de l’autre. Quelle est la hauteur de la grande antenne ?`,
         calc: `${f(v.a!)} + ${f(v.b!)}`,
-        response: `L’autre mesure ${f(r)} cm.`,
+        response: `La grande antenne mesure ${f(r)} cm.`,
         result: r,
       }
     },
@@ -1367,12 +1367,12 @@ export const SUITE_SPECS: Spec[] = [
   }),
   story({
     id: 'wp2-par-eleve',
-    label: 'Part de chaque élève',
+    label: 'Préparer des plateaux pour une expérience',
     kinds: ['division', 'melange'],
     levels: avance,
     defs: [
-      { key: 'a', label: 'Feuilles' },
-      { key: 'b', label: 'Élèves' },
+      { key: 'a', label: 'Graines' },
+      { key: 'b', label: 'Plateaux' },
     ],
     roll: (rng) => {
       const b = int(rng, 10, 30)
@@ -1381,9 +1381,9 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! / v.b!
       return {
-        prompt: `On partage ${f(v.a!)} feuilles entre ${f(v.b!)} élèves, en parts égales. Combien de feuilles reçoit chaque élève ?`,
+        prompt: `Un jardin botanique prépare une expérience avec ${f(v.a!)} graines. Pour comparer la germination, le personnel utilise ${f(v.b!)} plateaux avec le même nombre de graines dans chacun. Combien de graines met-il par plateau ?`,
         calc: `${f(v.a!)} ÷ ${f(v.b!)}`,
-        response: `Chaque élève reçoit ${f(r)} feuilles.`,
+        response: `Le personnel met ${f(r)} graines par plateau.`,
         result: r,
       }
     },
@@ -1430,20 +1430,20 @@ export const SUITE_SPECS: Spec[] = [
   }),
   story({
     id: 'wp2-paquets-identiques',
-    label: 'Contenu de paquets identiques',
+    label: 'Mesurer le bord d’une rivière',
     kinds: ['multiplication', 'melange'],
     levels: avance,
     defs: [
-      { key: 'a', label: 'Paquets' },
-      { key: 'b', label: 'Objets par paquet' },
+      { key: 'a', label: 'Nombre de tronçons' },
+      { key: 'b', label: 'Longueur d’un tronçon (m)' },
     ],
     roll: (rng) => ({ a: int(rng, 8, 40), b: int(rng, 10, 100) }),
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `Il y a ${f(v.a!)} paquets de ${f(v.b!)} pailles. Combien de pailles en tout ?`,
+        prompt: `L’équipe d’Akram divise la berge en ${f(v.a!)} tronçons de même longueur. Un tronçon mesure ${f(v.b!)} m. Sur combien de mètres l’équipe va-t-elle observer la rivière ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
-        response: `Il y a ${f(r)} pailles.`,
+        response: `L’équipe va observer ${f(r)} m de berge.`,
         result: r,
       }
     },
@@ -1571,20 +1571,20 @@ export const SUITE_SPECS: Spec[] = [
   }),
   story({
     id: 'wp2-hier-plus',
-    label: 'Il y en avait plus hier',
+    label: 'Jauge de la salle avant les travaux',
     kinds: ['addition', 'melange'],
     levels: avance,
     defs: [
-      { key: 'a', label: 'Nombre d’aujourd’hui' },
-      { key: 'b', label: 'De plus hier' },
+      { key: 'a', label: 'Capacité actuelle' },
+      { key: 'b', label: 'Places retirées' },
     ],
     roll: (rng) => ({ a: int(rng, 20, 200), b: int(rng, 10, 120) }),
     build: (v): Built => {
       const r = v.a! + v.b!
       return {
-        prompt: `Ce matin, il y a ${f(v.a!)} vélos. Hier, il y en avait ${f(v.b!)} de plus. Combien y en avait-il hier ?`,
+        prompt: `Après les travaux, la salle peut accueillir ${f(v.a!)} personnes. Les travaux ont supprimé ${f(v.b!)} places. Combien de personnes la salle pouvait-elle accueillir avant les travaux ?`,
         calc: `${f(v.a!)} + ${f(v.b!)}`,
-        response: `Il y en avait ${f(r)}.`,
+        response: `La salle pouvait accueillir ${f(r)} personnes.`,
         result: r,
       }
     },
@@ -1727,14 +1727,14 @@ export const SUITE_SPECS: Spec[] = [
   }),
   story({
     id: 'wp2-album-max',
-    label: 'Album le plus rempli',
+    label: 'Quel chœur occupe le plus de sièges ?',
     kinds: ['multiplication', 'melange'],
     levels: avance,
     defs: [
-      { key: 'a', label: 'Pages du 1er album' },
-      { key: 'b', label: 'Photos par page (1er)' },
-      { key: 'c', label: 'Pages du 2e album' },
-      { key: 'd', label: 'Photos par page (2e)' },
+      { key: 'a', label: 'Rangs du premier chœur' },
+      { key: 'b', label: 'Places par rang du premier chœur' },
+      { key: 'c', label: 'Rangs du second chœur' },
+      { key: 'd', label: 'Places par rang du second chœur' },
     ],
     roll: (rng) => ({
       a: int(rng, 6, 20),
@@ -1747,9 +1747,9 @@ export const SUITE_SPECS: Spec[] = [
       const y = v.c! * v.d!
       const r = Math.max(x, y)
       return {
-        prompt: `Un album a ${f(v.a!)} pages de ${f(v.b!)} photos. Un autre a ${f(v.c!)} pages de ${f(v.d!)} photos. Combien de photos a l’album le plus rempli ?`,
+        prompt: `Pour le concert, le premier chœur remplit ${f(v.a!)} rangs de ${f(v.b!)} places. Le second remplit ${f(v.c!)} rangs de ${f(v.d!)} places. Combien de places occupe le plus grand chœur ?`,
         calc: `${f(v.a!)} × ${f(v.b!)} et ${f(v.c!)} × ${f(v.d!)}`,
-        response: `L’album le plus rempli a ${f(r)} photos.`,
+        response: `Le plus grand chœur occupe ${f(r)} places.`,
         result: r,
       }
     },
@@ -1828,7 +1828,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = r2(v.a! * v.b! + v.c! * v.d!)
       return {
-        prompt: `${f(v.a!)} élèves paient ${f(v.b!)} francs et ${f(v.c!)} adultes paient ${f(v.d!)} francs. Combien le groupe paie-t-il ?`,
+        prompt: `La classe réserve des places de cinéma. Le tarif par élève est de ${f(v.b!)} francs pour ${f(v.a!)} places. Au tarif adulte de ${f(v.d!)} francs, le groupe réserve ${f(v.c!)} places. Quel montant apparaît sur la réservation ?`,
         calc: `${f(v.a!)} × ${f(v.b!)} + ${f(v.c!)} × ${f(v.d!)}`,
         response: `Le groupe paie ${f(r)} francs.`,
         result: r,
@@ -1837,15 +1837,15 @@ export const SUITE_SPECS: Spec[] = [
   }),
   story({
     id: 'wp2-sortie-glaces',
-    label: 'Sortie, puis les glaces',
+    label: 'Budget pour rénover des vélos',
     kinds: ['multiplication', 'soustraction', 'melange'],
     levels: avance,
     defs: [
-      { key: 'a', label: 'Élèves' },
-      { key: 'b', label: 'Reçu par élève (fr.)' },
-      { key: 'c', label: 'Bus (fr.)' },
-      { key: 'd', label: 'Entrée par élève (fr.)' },
-      { key: 'e', label: 'Glace (fr.)' },
+      { key: 'a', label: 'Vélos' },
+      { key: 'b', label: 'Aide par vélo (fr.)' },
+      { key: 'c', label: 'Location des outils (fr.)' },
+      { key: 'd', label: 'Câble par vélo (fr.)' },
+      { key: 'e', label: 'Sonnette par vélo (fr.)' },
     ],
     roll: (rng) => {
       const a = int(rng, 12, 24)
@@ -1858,7 +1858,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = r2(v.a! * v.b! - v.c! - v.a! * v.d! - v.a! * v.e!)
       return {
-        prompt: `On reçoit ${f(v.b!)} francs pour chacun des ${f(v.a!)} élèves. Le bus coûte ${f(v.c!)} francs, l’entrée ${f(v.d!)} francs par élève et la glace ${f(v.e!)} francs par élève. Combien reste-t-il ?`,
+        prompt: `Une association reçoit ${f(v.b!)} francs pour remettre en état chacun des ${f(v.a!)} vélos du quartier. La location des outils revient à ${f(v.c!)} francs. Chaque vélo a besoin d’un câble à ${f(v.d!)} francs et d’une sonnette à ${f(v.e!)} francs. Quel budget reste après les achats et la location ?`,
         calc: `${f(v.a!)} × ${f(v.b!)} − ${f(v.c!)} − ${f(v.a!)} × ${f(v.d!)} − ${f(v.a!)} × ${f(v.e!)}`,
         response: r < 0 ? `Il manque ${f(-r)} francs.` : `Il reste ${f(r)} francs.`,
         result: r,
@@ -2517,20 +2517,20 @@ export const SUITE_SPECS: Spec[] = [
   }),
   story({
     id: 'wp2-quartier',
-    label: 'Appartements du quartier',
+    label: 'Replay des messages météo',
     kinds: ['multiplication', 'melange'],
     levels: avance,
     defs: [
-      { key: 'a', label: 'Immeubles' },
-      { key: 'b', label: 'Appartements par immeuble' },
+      { key: 'a', label: 'Nombre de messages' },
+      { key: 'b', label: 'Durée d’un message (s)' },
     ],
     roll: (rng) => ({ a: int(rng, 6, 24), b: int(rng, 12, 40) }),
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `Le quartier compte ${f(v.a!)} immeubles de ${f(v.b!)} appartements. Combien d’appartements ?`,
+        prompt: `La radio a archivé ${f(v.a!)} messages d’alerte météo. Chaque message dure exactement ${f(v.b!)} secondes. Combien de secondes faut-il pour tout réécouter ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
-        response: `Il y a ${f(r)} appartements.`,
+        response: `Il faut ${f(r)} secondes pour réécouter les messages.`,
         result: r,
       }
     },

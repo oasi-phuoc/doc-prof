@@ -15,7 +15,8 @@ import { isMathReferenceType, mathTheoryTopic, mathTheoryUnitForType } from '@/m
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isMathProblemHelpType } from '@/math/problem-help'
-import { groupedProblemOptions, isGroupedProblemSource, problemFamilyDefaultCount } from '@/math/grouped-problems'
+import { groupedProblemOperationFilter, groupedProblemOperations, groupedProblemOptions, isGroupedProblemSource,
+  problemFamilyDefaultCount, problemSelectionForOperations } from '@/math/grouped-problems'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, countingCollectionTemplateFor } from '@/math/counting-collections'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
@@ -193,7 +194,16 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     quadPool,
   } = p
   const math = activePage.domain === 'algèbre' || activePage.domain === 'géométrie'
-  const problemOptions = groupedProblemOptions(activeBlock.exerciseType)
+  const problemOperation = groupedProblemOperationFilter(activeBlock.exerciseType, activeBlock.problemSelection)
+  const problemOptions = groupedProblemOptions(activeBlock.exerciseType, problemOperation)
+  const problemOperations = groupedProblemOperations(activeBlock.exerciseType)
+  const selectedProblem = problemOptions?.some(({ id }) => id === activeBlock.problemSelection)
+    ? activeBlock.problemSelection : ''
+  const selectProblemOperations = (operation: string) => updatePage({
+    ...clearLibreContentFreeze(),
+    problemSelection: problemSelectionForOperations(operation),
+    count: problemFamilyDefaultCount(activeBlock.exerciseType),
+  })
   const sequenceMax = activeBlock.exerciseType === NUMBER_SEQUENCE ? sequenceStepLimit(activeBlock.difficulty ?? 'moyen',
     math ? worksheetValueRange(activeBlock) : undefined) : 0
   const readingQuestionCount = isGrammaireDomain && activeBlock.grammarPresentation === 'document-set'
@@ -1005,10 +1015,16 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {problemOptions ? <>
-                <SelectBox label="Problème" value={activeBlock.problemSelection ?? ''}
+                {problemOperations.length > 1 && <SelectBox label="Opération du problème" value={problemOperation}
+                  onChange={selectProblemOperations}>
+                  <option value="">Toutes</option>
+                  {problemOperations.map(({ key, label, count }) =>
+                    <option key={key} value={key}>{`${label} · ${count}`}</option>)}
+                </SelectBox>}
+                <SelectBox label="Problème" value={selectedProblem ?? ''}
                   onChange={selection => updatePage({
                     ...clearLibreContentFreeze(),
-                    problemSelection: selection || undefined,
+                    problemSelection: selection || problemSelectionForOperations(problemOperation),
                     count: selection ? 1 : problemFamilyDefaultCount(activeBlock.exerciseType),
                   })}>
                   <option value="">Aléatoire</option>
