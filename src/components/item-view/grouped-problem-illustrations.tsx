@@ -26,8 +26,8 @@ export function GroupedProblemIllustrations({ item }: { item: MathItem }) {
   if (!choices.length) return null
   const scenes = choices.every(choice => choice.scene)
   return <div className={`grouped-problem-illustrations${scenes ? ' has-scenes' : ''}`} role="group" aria-label="Illustrations du problème">
-    {choices.map(({ image, label, count, clock }, index) => {
-      const repeat = count !== undefined && Number.isInteger(count) && count > 0 && count <= repeatLimit
+    {choices.map(({ image, label, count, clock, group }, index) => {
+      const repeat = !group && count !== undefined && Number.isInteger(count) && count > 0 && count <= repeatLimit
       const absent = count === 0
       return <figure key={`${index}:${image}`} className={absent ? 'is-absent' : undefined}>
         <div className={`grouped-problem-pictures${repeat ? ' has-multiple' : ''}`} aria-hidden="true"

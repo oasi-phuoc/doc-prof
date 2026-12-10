@@ -12,6 +12,7 @@ type PictureCue = {
   label: string
   count?: number
   scene?: boolean
+  group?: boolean
   clock?: { hour: number; minute: number }
 }
 
@@ -41,7 +42,10 @@ const nouns = [
   ['timbres?', picture('timbre')], ['boîtes?|cartons?', picture('boite')], ['paquets?|sachets?', picture('paquet')],
   ['paniers?', picture('panier')], ['chaises?|sièges?', picture('chaise')], ['tables?', picture('table')],
   ['ascenseurs?|étages?', picture('ascenseur')], ['immeubles?|appartements?|villages?|habitants?', picture('immeuble')],
-  ['élèves?|enfants?|garçons?|filles?|personnes?', picture('enfant')],
+  ['filles?', picture('personnages/fille')], ['garçons?', picture('personnages/garcon')],
+  ['élèves|enfants', picture('personnages/enfants'), true], ['élève|enfant', picture('personnages/garcon')],
+  ['adultes|personnes', picture('personnages/adultes'), true],
+  ['adulte|personne|enseignante|maîtresse', picture('personnages/adulte')],
   ['arbres?|sapins?|érables?|plants?', picture('arbre')], ['fleurs?|tulipes?', counting('tulipe')], ['roses?', picture('rose')],
   ['bouquets?', picture('bouquet')], ['bûches?', picture('buche')], ['cailloux?|pierres?', picture('pierre')],
   ['briques?', picture('brique')], ['blocs?|cubes?', counting('cube')], ['photos?|photographies?', picture('appareil-photo')],
@@ -64,8 +68,8 @@ const words: Readonly<Record<string, number>> = {
 }
 const number = String.raw`\d{1,3}(?:[\u00a0\u202f ]\d{3})*(?:[,.]\d+)?|\d+(?:[,.]\d+)?`
 const countToken = `${number}|${Object.keys(words).join('|')}`
-const nounPatterns = nouns.map(([noun, image]) => ({
-  image,
+const nounPatterns = nouns.map(([noun, image, group]) => ({
+  image, group,
   quantified: new RegExp(`(?<![\\p{L}\\d])(${countToken})[ \\u00a0\\u202f]+(${noun})(?!\\p{L})`, 'giu'),
   order: new RegExp(`(?<!\\p{L})(${noun})\\s*×\\s*(${number})`, 'giu'),
   mention: new RegExp(`(?<!\\p{L})(${noun})(?!\\p{L})`, 'iu'),
@@ -90,14 +94,26 @@ function jumpCount(count: number) {
   return `${fmt(count)} saut${count > 1 ? 's' : ''}`
 }
 
-const actionByTitle: Readonly<Record<string, readonly [file: string, label: string]>> = {
-  'À la récréation': ['enfants-sautent-a-la-corde', 'Les enfants jouent à la corde.'],
-  'À la course': ['course-a-pied', 'Mila et Noé franchissent la ligne d’arrivée.'],
-  'Saut en longueur': ['saut-en-longueur', 'Omar et Emma s’entraînent au saut en longueur.'],
-  'Une partie de bowling': ['lancer-au-bowling', 'Yara et Alix jouent au bowling.'],
-  'La course cycliste': ['course-cycliste', 'Les cyclistes avancent sur le parcours.'],
-  'Des fléchettes': ['lancer-de-flechettes', 'Célia lance une fléchette vers la cible.'],
-  'Les sauts du kangourou': ['kangourou-en-plein-saut', 'Le kangourou avance en sautant.'],
+const actionByTitle: Readonly<Record<string, readonly PictureCue[]>> = {
+  'À la récréation': [actionCue('enfants-sautent-a-la-corde', 'Les enfants jouent à la corde.')],
+  'À la course': [actionCue('mila-et-noe-course', 'Mila franchit la ligne avant Noé.')],
+  'Billes à la pause': [actionCue('lina-et-amir-des-billes', 'Amir donne des billes à Lina.')],
+  'Deux lecteurs': [actionCue('deux-lecteurs-lou-et-yanis', 'Lou et Yanis lisent le même livre.')],
+  'Deux commandes de bonbons': [actionCue('lea-et-max-confiserie', 'Léa et Max achètent des bonbons.')],
+  'Saut en longueur': [actionCue('saut-en-longueur', 'Emma saute. Omar la regarde.')],
+  'Une partie de bowling': [actionCue('lancer-au-bowling', 'Yara lance la boule. Alix attend son tour.')],
+  'La course cycliste': [actionCue('course-cycliste', 'Les cyclistes avancent sur le parcours.')],
+  'Des fléchettes': [actionCue('lancer-de-flechettes', 'Célia lance une fléchette vers la cible.')],
+  'Les sauts du kangourou': [actionCue('kangourou-en-plein-saut', 'Le kangourou avance en sautant.')],
+  'Un match': [actionCue('match-jaunes-et-verts', 'Les équipes jaune et verte jouent au football.')],
+  'Un livre parmi les achats': [
+    actionCue('sofia-choisit-un-livre', 'Sofia choisit un livre.'),
+    actionCue('sofia-paie-ses-achats', 'Sofia paie ses achats.'),
+  ],
+  'De page en page': [
+    actionCue('romy-lit-lundi', 'Lundi, Romy lit son livre.'),
+    actionCue('romy-lit-mardi', 'Mardi, Romy continue sa lecture.'),
+  ],
 }
 
 function lastMention(text: string) {
@@ -121,8 +137,7 @@ export function problemIllustrations(item: MathItem): PictureCue[] {
     ]
   }
   const title = prompt.split('\n', 1)[0]!
-  const scene = actionByTitle[title]
-  if (scene) return [actionCue(...scene)]
+  if (Object.hasOwn(actionByTitle, title)) return [...actionByTitle[title]!]
   if (title === 'Un record à la corde') {
     const counts = Array.from(prompt.matchAll(/(\d+) sauts?/gu), match => Number(match[1]))
     if (counts.length >= 2) return [
@@ -131,6 +146,13 @@ export function problemIllustrations(item: MathItem): PictureCue[] {
     ]
   }
   const vars = item.problemVars
+  if (title === 'La toise') {
+    const readings = Array.from(prompt.matchAll(/À (\d+) ans, (?:Mia|elle) mesur(?:ait|e) (\d+(?:,\d+)?) cm/gu))
+    if (readings[0]?.[1] === '4' && readings[1]?.[1] === '9') return [
+      actionCue('mia-toise-4-ans', `Mia à 4 ans · ${readings[0][2]} cm`),
+      actionCue('mia-toise-9-ans', `Mia à 9 ans · ${readings[1][2]} cm`),
+    ]
+  }
   if (item.problemTemplateId === 'wp-trois-sauts' && vars) {
     return [
       actionCue('nora-premiers-sauts', jumpCount(vars.a!)),
@@ -145,9 +167,6 @@ export function problemIllustrations(item: MathItem): PictureCue[] {
       actionCue('alsina-saute-a-la-corde', `Alsina · ${jumpCount(vars.c!)}`),
     ]
   }
-  if (title === 'Un match') {
-    return [{ image: `${collection}tir-au-but/joueur-3.webp`, label: 'Une joueuse tire au but.', scene: true }]
-  }
   if (item.problemTemplateId === 'wp-pattes' && item.problemVars) {
     const { a = 0, b = 0, c = 0 } = item.problemVars
     return [
@@ -157,11 +176,11 @@ export function problemIllustrations(item: MathItem): PictureCue[] {
     ]
   }
   const facts = prompt.replace(/(?:^|(?<=[.!?])\s+|\n)[^.!?\n]*\?\s*$/u, '') || prompt
-  const cues = nounPatterns.flatMap(({ image, quantified, order }): Array<PictureCue & { at: number }> => [
+  const cues = nounPatterns.flatMap(({ image, group, quantified, order }): Array<PictureCue & { at: number }> => [
     ...Array.from(facts.matchAll(quantified), match =>
-      ({ image, at: match.index, count: readCount(match[1]!), label: match[2]!.toLowerCase() })),
+      ({ image, group, at: match.index, count: readCount(match[1]!), label: match[2]!.toLowerCase() })),
     ...Array.from(facts.matchAll(order), match =>
-      ({ image, at: match.index, count: readCount(match[2]!), label: match[1]!.toLowerCase() })),
+      ({ image, group, at: match.index, count: readCount(match[2]!), label: match[1]!.toLowerCase() })),
   ]).sort((a, b) => a.at - b.at)
   const linked = Array.from(facts.matchAll(implicitQuantity)).flatMap((match): Array<PictureCue & { at: number }> => {
     const antecedent = cues.findLast(cue => cue.at < match.index)
