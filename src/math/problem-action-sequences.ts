@@ -1,25 +1,34 @@
+import { additionSubtractionCaptions, additionSubtractionSceneCounts } from './addition-subtraction-scenes'
 import { withoutWrittenProblemTitle } from './falc-problems'
 import multiplicationScenes from './multiplication-problem-scenes.json'
 import { subtractionActionSequence } from './subtraction-illustrations'
 import type { MathItem } from './types'
 
-const imageFolder = '/lib/images/maths/collections/problemes-illustres/actions/multiplication/'
+const actionImages = '/lib/images/maths/collections/problemes-illustres/actions/'
 const scenesByProblem: Readonly<Record<string, readonly string[]>> = multiplicationScenes
 
 export function problemActionSequence(item: MathItem) {
   const subtraction = subtractionActionSequence(item)
   if (subtraction) return subtraction
   const id = item.problemTemplateId
-  if (!id || !item.prompt || !Object.hasOwn(scenesByProblem, id)) return
-  const files = scenesByProblem[id]!
+  if (!id || !item.prompt) return
+  const combinedCount = additionSubtractionSceneCounts.get(id)
+  const multiplicationFiles = Object.hasOwn(scenesByProblem, id) ? scenesByProblem[id] : undefined
+  if (combinedCount === undefined && !multiplicationFiles) return
+
   const sentences = withoutWrittenProblemTitle(item.prompt).trim().split(/(?<=[.!?])\s+|\n+/u)
   const questionStart = sentences.findIndex(sentence => sentence.endsWith('?'))
-  if (questionStart !== files.length) return
+  if (questionStart < 1) return
+  const facts = sentences.slice(0, questionStart)
+  const folder = combinedCount === undefined ? 'multiplication' : 'addition-soustraction'
+  const captions = combinedCount === undefined ? facts : additionSubtractionCaptions(id, facts)
+  const files = combinedCount === undefined ? multiplicationFiles! : Array.from({ length: combinedCount }, (_, index) => `${id}-${index + 1}`)
+  if (captions.length !== files.length) return
 
   return {
     scenes: files.map((file, index) => ({
-      image: imageFolder + file + '.webp',
-      label: sentences[index]!,
+      image: `${actionImages}${folder}/${file}.webp`,
+      label: captions[index]!,
       scene: true as const,
     })),
     question: sentences.slice(questionStart).join(' '),
