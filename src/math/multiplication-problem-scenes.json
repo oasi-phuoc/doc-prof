@@ -1,11 +1,31 @@
 {
+  "illustration-des-places-autour-des-tables-de-jeux": [
+    "installer-des-jeux-sur-deux-tables",
+    "deplacer-un-pion-en-jouant-a-table"
+  ],
+  "illustration-des-serviettes-dans-les-chambres": [
+    "preparer-un-lit-avec-un-drap-blanc",
+    "poser-des-serviettes-pliees-sur-le-lit"
+  ],
+  "illustration-fabrication-de-pochettes-recyclees": [
+    "plier-du-papier-pour-former-une-pochette",
+    "preparer-du-papier-pour-une-autre-pochette"
+  ],
   "illustration-graines-pour-les-jardinieres-suspendues": [
     "accrocher-deux-jardinieres-remplies-de-terre",
     "semer-dans-une-jardiniere-suspendue"
   ],
+  "illustration-l-emplacement-des-puzzles-termines": [
+    "liberer-une-etagere-pour-exposer-des-puzzles",
+    "exposer-des-puzzles-termines-sur-une-etagere"
+  ],
   "illustration-la-chaleur-dans-les-nichoirs": [
     "assembler-un-nichoir-en-bois",
     "fixer-une-vis-dans-le-nichoir"
+  ],
+  "illustration-le-materiel-des-ateliers-de-peinture": [
+    "preparer-une-table-de-peinture",
+    "disposer-des-pots-de-peinture"
   ],
   "illustration-le-sac-de-monnaie-pour-les-stands": [
     "donner-un-sachet-de-pieces"
@@ -20,8 +40,18 @@
   "illustration-les-exemplaires-en-plusieurs-langues": [
     "distribuer-une-brochure-a-l-accueil"
   ],
+  "illustration-les-postes-de-secours-du-parcours": [
+    "distribuer-de-l-eau-a-un-poste-de-secours"
+  ],
+  "illustration-les-repas-prepares-pendant-le-stage": [
+    "disposer-des-sandwichs-sur-un-plateau"
+  ],
   "illustration-les-rubans-des-fanions-cousus": [
     "couper-du-ruban-pour-des-fanions"
+  ],
+  "illustration-numeros-peints-sur-les-casiers": [
+    "mettre-en-place-des-casiers-en-bois",
+    "peindre-un-emplacement-sur-un-casier"
   ],
   "illustration-passages-du-tram-pendant-le-festival": [
     "monter-dans-un-tram-rouge"
@@ -29,9 +59,17 @@
   "illustration-photos-pour-les-cartes-de-membre": [
     "remettre-des-tirages-de-portrait"
   ],
+  "illustration-quantite-de-toile-pour-les-cabas": [
+    "choisir-une-toile-pour-des-cabas",
+    "mesurer-de-la-toile-avant-de-coudre"
+  ],
   "problemes-falc-groupes-et-partages-3": [
     "presenter-deux-tailles-de-maillot-bleu",
     "comparer-les-couleurs-des-maillots"
+  ],
+  "problemes-falc-multiplication-10": [
+    "montrer-un-rayon-de-bandes-dessinees",
+    "ranger-une-bande-dessinee-sur-une-etagere"
   ],
   "problemes-falc-multiplication-11": [
     "ouvrir-des-sachets-en-papier",
@@ -48,9 +86,16 @@
     "tourner-une-page-de-l-album-bleu",
     "ranger-une-photo-dans-l-album-vert"
   ],
+  "problemes-falc-multiplication-19": [
+    "empiler-des-pieces-de-monnaie-sur-la-table",
+    "observer-une-piece-entre-deux-doigts"
+  ],
   "problemes-falc-multiplication-2": [
     "acheter-des-cartes-a-autocollants-papillon",
     "decoller-un-autocollant-en-forme-de-papillon"
+  ],
+  "problemes-falc-multiplication-21": [
+    "planter-un-arbre-parmi-d-autres-arbres-fruitiers"
   ],
   "problemes-falc-multiplication-24": [
     "poser-les-pains-sur-une-plaque",
@@ -59,13 +104,45 @@
   "problemes-falc-multiplication-26": [
     "aligner-des-rangees-de-chaises-bleues"
   ],
+  "problemes-falc-multiplication-27": [
+    "montrer-un-formulaire-de-cours-de-natation",
+    "signer-une-inscription-au-cours-de-natation"
+  ],
   "problemes-falc-multiplication-28": [
     "aider-une-personne-a-monter-dans-un-canoe",
     "pagayer-a-trois-dans-chaque-canoe"
   ],
+  "problemes-falc-multiplication-29": [
+    "peser-de-la-farine-pour-un-gateau",
+    "verser-de-la-pate-dans-un-moule-a-gateau"
+  ],
+  "problemes-falc-multiplication-30": [
+    "empiler-des-cartons-sur-une-palette",
+    "examiner-une-piece-dans-un-carton-ouvert"
+  ],
+  "problemes-falc-multiplication-5": [
+    "tirer-une-paille-d-un-paquet",
+    "prendre-un-paquet-de-pailles-dans-une-caisse"
+  ],
   "problemes-falc-multiplication-7": [
     "recevoir-un-sachet-de-bonbons-a-la-confiserie",
     "acheter-un-deuxieme-sachet-de-bonbons"
+  ],
+  "problemes-falc-multiplication-9": [
+    "tracer-des-rangees-au-jardin-avec-un-cordeau",
+    "planter-de-jeunes-choux-dans-une-rangee"
+  ],
+  "problemes-gouter-anniversaire-1": [
+    "disposer-des-rangees-de-cookies",
+    "poser-un-cookie-pres-du-linge"
+  ],
+  "problemes-gouter-anniversaire-2": [
+    "ouvrir-un-sachet-cadeau-violet",
+    "mettre-un-bonbon-dans-un-sachet-cadeau"
+  ],
+  "problemes-tennis-table-3": [
+    "choisir-des-raquettes-de-tennis-de-table",
+    "payer-des-raquettes-par-carte"
   ],
   "problemes-tennis-table-5": [
     "apporter-des-raquettes-dans-un-sac",
@@ -91,8 +168,18 @@
   "wp2-bacs": [
     "ranger-un-livre-dans-un-bac-bleu"
   ],
+  "wp2-bouquets-roses": [
+    "ajouter-une-rose-a-un-bouquet-rose"
+  ],
+  "wp2-buts": [
+    "tirer-au-but-avec-le-maillot-rouge",
+    "tirer-au-but-avec-le-maillot-bleu"
+  ],
   "wp2-caches-par": [
     "soulever-une-etiquette-sur-des-cases"
+  ],
+  "wp2-cailloux": [
+    "poser-un-petit-caillou-pendant-une-marche"
   ],
   "wp2-carrelage": [
     "aligner-des-dalles-grises"
@@ -112,6 +199,14 @@
   "wp2-feuilles-gommettes": [
     "decoller-une-gommette-orange"
   ],
+  "wp2-fois-collection": [
+    "presenter-une-petite-collection-de-bandes-dessinees",
+    "presenter-une-grande-collection-de-bandes-dessinees"
+  ],
+  "wp2-fois-plus-maintenant": [
+    "observer-des-velos-dans-un-support",
+    "ajouter-un-velo-aux-rangees-de-velos"
+  ],
   "wp2-immeuble": [
     "entrer-dans-un-immeuble-a-balcons"
   ],
@@ -123,6 +218,18 @@
   ],
   "wp2-medailles": [
     "remettre-une-medaille-a-une-sportive"
+  ],
+  "wp2-milliers": [
+    "ranger-les-crayons-dans-une-pochette",
+    "glisser-les-pochettes-de-crayons-dans-un-carton",
+    "deposer-les-cartons-dans-une-caisse-en-bois"
+  ],
+  "wp2-paquets-identiques": [
+    "planter-un-repere-pour-mesurer-une-longueur",
+    "tendre-un-metre-ruban-entre-deux-reperes"
+  ],
+  "wp2-par-an": [
+    "ramasser-des-ufs-pres-des-poules"
   ],
   "wp2-piles": [
     "former-deux-piles-de-pieces-de-monnaie"

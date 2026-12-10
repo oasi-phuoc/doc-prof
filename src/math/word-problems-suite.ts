@@ -1622,9 +1622,9 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `Les ${f(v.b!)} joueurs des ${f(v.a!)} meilleures équipes reçoivent une médaille. Combien de médailles ?`,
+        prompt: `Dans chacune des ${f(v.a!)} meilleures équipes, les ${f(v.b!)} membres reçoivent une médaille. Combien de médailles faut-il ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
-        response: `${f(r)} enfants reçoivent une médaille.`,
+        response: `Il faut ${f(r)} médailles.`,
         result: r,
       }
     },

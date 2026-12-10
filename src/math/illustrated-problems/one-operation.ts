@@ -99,7 +99,7 @@ M|Des serviettes dans les chambres|feuilles|À l’auberge, l’équipe prépare
 M|Des places autour des tables de jeux|chaise|Le foyer a {a} tables pour les jeux de société. Chaque table accueille {b} personnes. Combien de personnes peuvent jouer en même temps ?|{r} personnes peuvent jouer.
 M|Les lampes des cages d’escalier|o/ampoule|Le bâtiment comporte {a} cages d’escalier. Chacune utilise {b} ampoules. Combien d’ampoules le bâtiment utilise-t-il pour ces escaliers ?|Il utilise {r} ampoules.
 M|Fabrication de pochettes recyclées|feuilles|Amina veut fabriquer {a} pochettes. Il faut {b} feuilles recyclées pour construire une pochette. Combien de feuilles faut-il préparer ?|Il faut {r} feuilles.
-M|Le matériel des ateliers de peinture|o/pot-peinture|Le centre organise {a} ateliers. L’équipe met {b} pots de peinture à disposition dans chacun pour préparer les couleurs. Combien d’pots de peinture sont nécessaires ?|Il faut {r} pots de peinture.
+M|Le matériel des ateliers de peinture|o/pot-peinture|Le centre organise {a} ateliers. L’équipe met {b} pots de peinture à disposition dans chacun pour préparer les couleurs. Combien de pots de peinture sont nécessaires ?|Il faut {r} pots de peinture.
 M|Les postes de secours du parcours|q/bouteille-deau|Sur le parcours, {a} postes de secours ont chacun {b} bouteilles d’eau. Combien y a-t-il de bouteilles en tout ?|Il y a {r} bouteilles.
 M|L’emplacement des puzzles terminés|puzzle|Il y a {a} étagères d’exposition. Chacune peut présenter {b} puzzles terminés. Combien de puzzles peut-on exposer à la fois ?|On peut exposer {r} puzzles.
 M|Photos pour les cartes de membre|appareil-photo|Komila photographie {a} personnes et fait {b} tirages par personne. Combien de tirages fait-elle ?|Komila fait {r} tirages.
