@@ -4,7 +4,7 @@ import type { FicheRecipe } from '@/fiches/recipe'
 export type LibreRevision = Required<Pick<FicheRecipe,
   'pages' | 'seed' | 'institutional' | 'evalMode' | 'pointsPerQuestion' |
   'libreSnapshot' | 'sheetFormat' | 'sheetFont' | 'hideChrome' | 'printCorrections' | 'imageOverrides'
->>
+>> & Pick<FicheRecipe, 'tcfObjectBackground'>
 
 type History<T> = {
   past: T[]

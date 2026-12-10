@@ -5,6 +5,7 @@ import { RangeSetting } from './RangeSetting'
 import { SheetFontSelect } from './SheetFontSelect'
 import type { SheetFontId } from '@/typography/font-families'
 import {
+  TCF_OBJECT_BACKGROUNDS,
   THEME_COLORS,
   THEME_TONES,
   contrastOnTheme,
@@ -402,6 +403,8 @@ export function SheetChromeSettings({
 export type SheetSettingsProps = {
   themeColor: string
   onThemeColor: (color: string) => void
+  tcfObjectBackground: string
+  onTcfObjectBackgroundChange: (color: string) => void
   fontSize: number
   onFontSizeChange: (size: number) => void
   sheetFont: SheetFontId
@@ -424,6 +427,8 @@ export type SheetSettingsProps = {
 export function SheetSettings({
   themeColor,
   onThemeColor,
+  tcfObjectBackground,
+  onTcfObjectBackgroundChange,
   fontSize,
   onFontSizeChange,
   sheetFont,
@@ -447,6 +452,17 @@ export function SheetSettings({
     <>
       <FontSizeSection fontSize={fontSize} onChange={onFontSizeChange} sheetFont={sheetFont} onSheetFontChange={onSheetFontChange} />
       <ColorSection themeColor={themeColor} onChange={onThemeColor} />
+      <div className="settings-section" role="group" aria-label="Fond des objets TCF">
+        <p className="settings-section-title">Fond des objets TCF</p>
+        <div className="theme-color-choices is-compact tcf-background-choices">
+          {TCF_OBJECT_BACKGROUNDS.map(({ color, label }) => (
+            <button key={color} type="button" aria-pressed={color === tcfObjectBackground}
+              aria-label={label} title={label}
+              className={`theme-color-swatch${color === tcfObjectBackground ? ' active' : ''}`}
+              style={{ background: color }} onClick={() => onTcfObjectBackgroundChange(color)} />
+          ))}
+        </div>
+      </div>
       <FormatSection sheetFormat={sheetFormat} onChange={onSheetFormatChange} portraitOnly={portraitOnly} />
       <PageBorderSection pageBorder={pageBorder} onChange={onPageBorderChange} />
       <MarginSection sheetMargin={sheetMargin} onChange={onSheetMarginChange} />

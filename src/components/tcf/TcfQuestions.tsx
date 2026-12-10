@@ -15,7 +15,7 @@ import type {
 } from '@/tcf/types'
 import { TcfFormMarginIcons } from './TcfFormIcons'
 import { QuestionPageBreak } from './QuestionPageBreak'
-import { TcfImage } from './TexteSupport'
+import { TcfImage } from './TcfImage'
 import { PlayerAudio } from './PlayerAudio'
 import { WorksheetSettings } from '@/components/generator/WorksheetSettings'
 import { AudioQr } from '@/components/item-view/AudioQr'
@@ -592,7 +592,7 @@ export function AssociationSituations({
         <li key={`${s.lettre}-${i}`} className="tcf-question is-audio-frame tcf-situation-frame">
           <AudioFrameHead label={`Situation ${s.lettre}`} audioSrc={show && s.dialogue != null ? s.audioSrc : undefined} />
           <div className="tcf-situation-body">
-            <TcfImage src={s.image} alt={`Scène ${s.lettre}`} />
+            <TcfImage src={s.image} kind="scene" alt={`Scène ${s.lettre}`} />
             <span className="tcf-situation-foot">
               <span className="tcf-dialogue-label">Audio n°&nbsp;:</span>
               <span className="answer-line-field tcf-situation-num">
@@ -651,7 +651,7 @@ export function ImagesACocher({
           <li key={img.id} className="tcf-question is-audio-frame tcf-objet-frame">
             <AudioFrameHead label={`Objet ${OBJET_LETTRES[i] ?? i + 1}`} />
             <div className="tcf-objet-body">
-              <TcfImage src={img.image} alt={`Objet ${OBJET_LETTRES[i] ?? i + 1}`} />
+              <TcfImage src={img.image} kind="object" alt={`Objet ${OBJET_LETTRES[i] ?? i + 1}`} />
               <div className="tcf-yn" aria-label={show ? (img.correct ? 'Oui' : 'Non') : undefined}>
                 <span className="tcf-yn-option">
                   <span className="tcf-yn-label">Oui</span>

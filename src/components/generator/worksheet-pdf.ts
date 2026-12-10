@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf'
 import { waitForGrammarPrintImages } from '@/components/grammar/print-media'
+import { waitForTcfPrintImages } from '@/tcf/object-transparency'
 import { waitForWorksheetDiagrams } from '@/components/math/diagram-print'
 import { createWorksheetRasterizer } from '@/livres/raster-sheet'
 import { usesMathAutoPagination } from '@/math/worksheet-math-pagination'
@@ -45,7 +46,7 @@ export async function createWorksheetPdfs(
   signal: AbortSignal,
   onProgress: (page: number, total: number) => void,
 ) {
-  await Promise.all([document.fonts.ready, waitForGrammarPrintImages(root), waitForWorksheetDiagrams(root)])
+  await Promise.all([document.fonts.ready, waitForGrammarPrintImages(root), waitForWorksheetDiagrams(root), waitForTcfPrintImages(root)])
   signal.throwIfAborted()
   const pages = Array.from(root.querySelectorAll<HTMLElement>(':scope > .worksheet-sheet'))
   if (studentPageCount < 1 || pages.length < studentPageCount) throw new Error('Les pages de la fiche sont indisponibles.')

@@ -1,12 +1,12 @@
 import { SheetCopy } from '@/components/sheet-copy'
-import { WorksheetImage } from '@/components/WorksheetImage'
+import { TcfImage } from './TcfImage'
 import type { PreviewMode } from '@/math/types'
 import { REGLEMENT_IMAGE_CHOICES, type ReglementPair } from '@/tcf/ce-reglement'
 import type { TcfSheetItem } from '@/tcf/types'
 
 function ReglementImage({ entry }: { entry: ReglementPair }) {
   return <span className="tcf-reglement-illustration">
-    <WorksheetImage className="tcf-reglement-sign" src={entry.src} alt={entry.text} imageChoices={REGLEMENT_IMAGE_CHOICES} />
+    <TcfImage className="tcf-reglement-sign" src={entry.src} alt={entry.text} kind="object" imageChoices={REGLEMENT_IMAGE_CHOICES} />
   </span>
 }
 

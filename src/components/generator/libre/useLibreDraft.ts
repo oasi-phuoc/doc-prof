@@ -47,7 +47,7 @@ function usableSnapshot(draft: LibreDraft, owner: string | undefined, allowed: r
     return {
       ...snapshot,
       sheetLocation,
-      revision: { ...snapshot.revision, pages: recipe.pages, libreSnapshot: recipe.libreSnapshot, imageOverrides: recipe.imageOverrides ?? {} },
+      revision: { ...snapshot.revision, pages: recipe.pages, libreSnapshot: recipe.libreSnapshot, imageOverrides: recipe.imageOverrides ?? {}, tcfObjectBackground: recipe.tcfObjectBackground },
     }
   } catch {
     return

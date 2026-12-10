@@ -4,7 +4,7 @@ import type { TcfChampFormulaire, TcfMotImage, TcfNbMots, TcfReplique } from '@/
 import { countInlineBlanks } from '@/tcf/inline-blank'
 import { LignesReponse, renderEnonceText } from './TcfQuestions'
 import { SheetCopy } from '@/components/sheet-copy'
-import { TcfImage } from './TexteSupport'
+import { TcfImage } from './TcfImage'
 
 function nbMotsLabel({ min = 0, max = 0 }: TcfNbMots): string {
   if (min > 0 && max > 0) return `entre ${min} et ${max} mots`

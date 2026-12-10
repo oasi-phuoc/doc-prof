@@ -3,8 +3,9 @@ import { ceFalcTextFor } from '@/tcf/ce-falc'
 import { cfrMatchingFor, cfrNumberedDocuments, cfrPreparedMatching, cfrReadingPair } from '@/tcf/cfr-ce-documents'
 import { textFontFamily, type CeTextFontId } from '@/typography/font-families'
 import { CePoster } from './CePoster'
-import { useWorksheetImageSource, useWorksheetImageSources, WorksheetImage } from '@/components/WorksheetImage'
-import { useState, type ReactNode } from 'react'
+import { useWorksheetImageSources } from '@/components/WorksheetImage'
+import { TcfImage } from './TcfImage'
+import type { ReactNode } from 'react'
 import { SheetCopy } from '@/components/sheet-copy'
 import type { PreviewMode } from '@/math/types'
 import {
@@ -63,61 +64,6 @@ function EmailBox({ de, a, objet, texte }: { de: string; a?: string; objet: stri
         <Paragraphs text={texte} />
       </div>
     </div>
-  )
-}
-
-/** Nom de fichier lisible pour un placeholder (image absente / erreur de chargement). */
-function tcfImageFileLabel(src: string | null | undefined): string {
-  const raw = (src ?? '').trim()
-  if (!raw) return 'Image manquante'
-  try {
-    const path = raw.includes('://') ? new URL(raw).pathname : raw
-    const base = path.split('/').pop() ?? path
-    return decodeURIComponent(base) || 'Image manquante'
-  } catch {
-    return raw.split('/').pop() || 'Image manquante'
-  }
-}
-
-function TcfImage({
-  src,
-  alt,
-  className = 'tcf-image',
-  /** Affiche un cadre avec le nom du fichier si l’image est absente ou en erreur (défaut : oui). */
-  placeholder = true,
-  editable = true,
-}: {
-  src: string
-  alt: string
-  className?: string
-  placeholder?: boolean
-  editable?: boolean
-}) {
-  const resolved = tcfImageSrc(src)
-  const displayed = useWorksheetImageSource(resolved)
-  const [failedSource, setFailedSource] = useState<string>()
-  const label = tcfImageFileLabel(src)
-  if (!displayed || failedSource === displayed) {
-    if (!placeholder) return null
-    return (
-      <span
-        className={`${className} is-placeholder`}
-        role="img"
-        aria-label={alt || label}
-        title={resolved || src || label}
-      >
-        <span className="tcf-image-placeholder-name">{label}</span>
-      </span>
-    )
-  }
-  return (
-    <WorksheetImage
-      className={className}
-      src={resolved}
-      alt={alt}
-      editable={editable}
-      onError={() => setFailedSource(displayed)}
-    />
   )
 }
 

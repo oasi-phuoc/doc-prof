@@ -32,7 +32,7 @@ import { LibreActivityEditor } from '@/components/generator/LibreActivityEditor'
 import { LibrePanelHeader, SettingsPanel, WorksheetActions, type ActivityOptionsMenu } from '@/components/generator/SettingsPanel'
 import { ResultPanel } from '@/components/generator/ResultPanel'
 import { FormesPalette } from '@/components/generator/FormesPalette'
-import { contrastOnTheme, readThemeColor, theorySectionColors } from '@/components/generator/theme'
+import { contrastOnTheme, DEFAULT_TCF_OBJECT_BACKGROUND, readThemeColor, theorySectionColors } from '@/components/generator/theme'
 import { applyBaseFontSize, DEFAULT_BASE_FONT_SIZE, readBaseFontSize } from '@/components/generator/typography'
 import {
   applySheetChrome,
@@ -162,6 +162,7 @@ export function GeneratorPage({
   const [seed, setSeed] = useState(() => openedFiche?.recipe.seed ?? randomSeed())
   const [selectedCoordShape, setSelectedCoordShape] = useState<CoordShape | null>('triangle')
   const [themeColor, setThemeColor] = useState(readThemeColor)
+  const [tcfObjectBackground, setTcfObjectBackground] = useState<string>(() => openedFiche?.recipe.tcfObjectBackground ?? DEFAULT_TCF_OBJECT_BACKGROUND)
   const [fontSizes, setFontSizes] = useState(() => ({default:readBaseFontSize(),csc:readBaseFontSize('tcm-csc'),cfr:readBaseFontSize('tcm-cfr')}))
   const [sheetFont, setSheetFont] = useState(() => openedFiche?.recipe.sheetFont ?? readSheetFont())
   useEffect(() => { applySheetFont(sheetFont, false) }, [sheetFont])
@@ -306,10 +307,10 @@ export function GeneratorPage({
   )
   const revision = useMemo<LibreRevision>(() => ({
     pages, seed, institutional, evalMode, pointsPerQuestion, libreSnapshot,
-    sheetFormat, sheetFont, hideChrome, printCorrections, imageOverrides,
+    sheetFormat, sheetFont, hideChrome, printCorrections, imageOverrides, tcfObjectBackground,
   }), [
     pages, seed, institutional, evalMode, pointsPerQuestion, libreSnapshot,
-    sheetFormat, sheetFont, hideChrome, printCorrections, imageOverrides,
+    sheetFormat, sheetFont, hideChrome, printCorrections, imageOverrides, tcfObjectBackground,
   ])
   function restoreRevision(previous: LibreRevision) {
     setPages(previous.pages)
@@ -320,6 +321,7 @@ export function GeneratorPage({
     setLibreSnapshot(previous.libreSnapshot)
     if (previous.sheetFormat) setSheetFormat(previous.sheetFormat)
     if (previous.sheetFont) setSheetFont(previous.sheetFont)
+    setTcfObjectBackground(previous.tcfObjectBackground ?? DEFAULT_TCF_OBJECT_BACKGROUND)
     setHideChrome(previous.hideChrome ?? false)
     setPrintCorrections(previous.printCorrections ?? true)
     setImageOverrides(previous.imageOverrides ?? {})
@@ -823,6 +825,7 @@ export function GeneratorPage({
       libreSnapshot,
       sheetFormat,
       sheetFont,
+      tcfObjectBackground,
       hideChrome,
       printCorrections,
       imageOverrides,
@@ -1001,6 +1004,8 @@ export function GeneratorPage({
   const sheetSettings: SheetSettingsProps = {
     themeColor,
     onThemeColor: applyThemeColor,
+    tcfObjectBackground,
+    onTcfObjectBackgroundChange: setTcfObjectBackground,
     fontSize,
     onFontSizeChange: changeFontSize,
     sheetFont,
@@ -1137,6 +1142,7 @@ export function GeneratorPage({
           '--purple': themeColor,
           '--lavender': `color-mix(in srgb, ${themeColor} 14%, #fff)`,
           '--theme-on': contrastOnTheme(themeColor),
+          '--tcf-object-background': tcfObjectBackground,
           '--theory-regarder': theoryColors.regarder,
           '--theory-expliquer': theoryColors.expliquer,
           '--theory-retenir': theoryColors.retenir,

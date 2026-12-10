@@ -1,7 +1,9 @@
 import { DocumentFooter, SheetBody } from '@/components/math/PrintDocumentChrome'
 import { oralRoleInformation, roleLabel, type InteractionTurn, type OralCorrectionExercise } from '@/tcf/interaction-lines'
 import type { TcfRepliqueLocuteur } from '@/tcf/types'
+import { isTpfFamilyDomain } from '@/tcf/catalog'
 import { OralDescriptionPanel } from './TexteSupport'
+import { TcfImageFrames } from './TcfImage'
 
 type OralCorrectionSheetProps = {
   exercise: OralCorrectionExercise
@@ -18,7 +20,9 @@ export function OralDescriptionCorrigeSheet({ exercise, domain, pageNumber, tota
       data-worksheet-domain={domain}>
       <SheetBody>
         <p className="tcf-oral-description-scene">{exercise.scene || exercise.theme || 'Production orale'}</p>
-        <OralDescriptionPanel exercise={exercise} />
+        <TcfImageFrames.Provider value={isTpfFamilyDomain(domain)}>
+          <OralDescriptionPanel exercise={exercise} />
+        </TcfImageFrames.Provider>
       </SheetBody>
       {!hideChrome && <DocumentFooter pageNumber={pageNumber} total={totalPages} reference={reference} />}
     </article>

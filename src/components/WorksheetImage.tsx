@@ -93,13 +93,13 @@ export function WorksheetImageProvider({ enabled, overrides, onChange, children 
 }
 
 /** Même balise img et mêmes dimensions : seule sa source change. */
-export function WorksheetImage({ editable = true, applyOverrides = true, imageChoices, src, alt, onClick, onKeyDown, className, ...props }:
-  ImgHTMLAttributes<HTMLImageElement> & { editable?: boolean; applyOverrides?: boolean; imageChoices?: readonly ImagePickerChoice[] }) {
+export function WorksheetImage({ editable = true, applyOverrides = true, imageChoices, src, renderedSrc, alt, onClick, onKeyDown, className, ...props }:
+  ImgHTMLAttributes<HTMLImageElement> & { editable?: boolean; applyOverrides?: boolean; imageChoices?: readonly ImagePickerChoice[]; renderedSrc?: string }) {
   const editor = useContext(ImageContext)
   const canEdit = editor.enabled && editable && Boolean(src) && !/^Audio\b/i.test(alt ?? '') && !/qr|game-card-border/.test(className ?? '')
   const overrideKey = src && applyOverrides ? imageOverrideKey(src, editor.replacements) : src
   const imageSource = overrideKey && applyOverrides ? editor.replacements[overrideKey] ?? overrideKey : src
-  return <><img {...props} src={imageSource && logistiqueRasterImagePath(tcfRedirectImageSrc(imageSource))} alt={alt}
+  return <><img {...props} src={renderedSrc ?? (imageSource && logistiqueRasterImagePath(tcfRedirectImageSrc(imageSource)))} alt={alt}
     className={`${className ?? ''}${canEdit ? ' is-editable-word-image' : ''}`.trim() || undefined}
     tabIndex={canEdit ? 0 : props.tabIndex} role={canEdit ? 'button' : props.role}
     aria-label={canEdit ? `Modifier l’image${alt ? ` : ${alt}` : ''}` : props['aria-label']}

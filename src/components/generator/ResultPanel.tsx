@@ -3,6 +3,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type C
 import { createPortal, flushSync } from 'react-dom'
 import { useWorksheetImageSources, WorksheetPrintImages } from '@/components/WorksheetImage'
 import { waitForGrammarPrintImages } from '@/components/grammar/print-media'
+import { waitForTcfPrintImages } from '@/tcf/object-transparency'
 import { waitForWorksheetDiagrams } from '@/components/math/diagram-print'
 import { PeEvaluationSheet } from '@/components/tcf/PeEvaluationSheet'
 import { peEvaluationsOf, type PeEvaluation } from '@/tcf/pe-evaluation'
@@ -487,6 +488,7 @@ export function ResultPanel({
     const computed = getComputedStyle((hasThematicStudy ? printRoot.current : null) ?? document.documentElement)
     const style = Object.fromEntries(Array.from(computed).filter((name) => name.startsWith('--')).map((name) =>
       [name, computed.getPropertyValue(name)]))
+    if (printRoot.current) style['--tcf-object-background'] = getComputedStyle(printRoot.current).getPropertyValue('--tcf-object-background')
     flushSync(() => {
       setPdfDownloads([])
       setPdfProgress('preparing')
@@ -510,7 +512,7 @@ export function ResultPanel({
       if (!pdf) {
         const root = capture()
         setPdfProgress('browser-print')
-        await Promise.all([document.fonts.ready, waitForGrammarPrintImages(root), waitForWorksheetDiagrams(root)])
+        await Promise.all([document.fonts.ready, waitForGrammarPrintImages(root), waitForWorksheetDiagrams(root), waitForTcfPrintImages(root)])
         task.signal.throwIfAborted()
         window.print()
         return

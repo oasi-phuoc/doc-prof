@@ -74,6 +74,7 @@ import { parseGramExerciseType } from '@/grammaire/exercises/subthemes'
 import { clampInlineBlankPx } from '@/tcf/inline-blank'
 import { tcfPeSlotDefaults } from '@/tcf/pe-defaults'
 import { isTcfConsignesType, isTpfFamilyDomain } from '@/tcf/catalog'
+import { TcfImageFrames } from '@/components/tcf/TcfImage'
 
 const CSC_BOLD = ['Écrivez', 'Entourez', 'Complétez', 'Rangez', 'Comparez', 'Décomposez', 'Calculez', 'calculez', 'Posez', 'Reproduisez', 'reliez', 'Cochez', 'Dessinez', 'Résolvez', 'Coloriez', 'Nommez', 'Mesurez', 'Convertissez', 'Répondez', 'Lisez', 'milliers', 'centaines', 'dizaines', 'unités']
 function markCscInstruction(text: string): string {
@@ -353,7 +354,7 @@ export function WorksheetSheet({
   const rootClass = asHalf
     ? `a5-half is-${asHalf}${isJeuxSheet ? ' is-jeux' : ''}${isSoutienFr ? ' is-soutien-fr' : ''}${isAlphabetisation ? ' is-alphabetisation' : ''}${evalMode ? ' is-eval' : ''}`
     : `worksheet-sheet ${parity}${isJeuxSheet ? ' is-jeux' : ''}${isSoutienFr ? ' is-soutien-fr' : ''}${isAlphabetisation ? ' is-alphabetisation' : ''}${evalMode ? ' is-eval' : ''}`
-  return (
+  const sheet = (
     <Root
       data-math-correction={mode === 'answers' && (page.domain === 'algèbre' || page.domain === 'géométrie') || undefined}
       data-worksheet-domain={page.domain}
@@ -877,6 +878,7 @@ export function WorksheetSheet({
       ) : null}
     </Root>
   )
+  return <TcfImageFrames.Provider value={isTpfFamilyDomain(page.domain)}>{sheet}</TcfImageFrames.Provider>
 }
 
 /** Feuille A4 paysage coupée en deux mini-fiches A5 (même exercice, graines indépendantes). */

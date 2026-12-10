@@ -1,5 +1,15 @@
 export const THEME_STORAGE_KEY = 'clairfle-theme-color'
 export const HEX_COLOR = /^#[0-9a-fA-F]{6}$/
+export const TCF_OBJECT_BACKGROUNDS = [
+  { color: '#fff8eb', label: 'Ivoire' },
+  { color: '#ffffff', label: 'Blanc' },
+  { color: '#f6eee4', label: 'Sable clair' },
+  { color: '#fceef0', label: 'Rose pâle' },
+  { color: '#edf5ed', label: 'Vert sauge clair' },
+  { color: '#edf4fa', label: 'Bleu pâle' },
+  { color: '#f3effa', label: 'Lilas pâle' },
+] as const
+export const DEFAULT_TCF_OBJECT_BACKGROUND = TCF_OBJECT_BACKGROUNDS[0].color
 /** Arc-en-ciel — tokens `:root` (`--red` … `--purple`). */
 export const THEME_COLORS = [
   { id: 'rouge', color: '#b42318', label: 'Rouge' },

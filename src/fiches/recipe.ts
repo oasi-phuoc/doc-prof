@@ -9,6 +9,7 @@ import {hasRetiredGrammarRecipe} from '@/grammaire/curriculum/retirement'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { isSheetFontId, type SheetFontId } from '@/typography/font-ids'
 import type { SheetFormat } from '@/components/generator/sheet-format'
+import { HEX_COLOR } from '@/components/generator/theme'
 import { normalizeLegacyArithmeticVariant } from '@/math/column-arith'
 import { normalizeLegacyOperationTable } from '@/math/op-table'
 import { normalizeLegacyMentalBlock, normalizeLegacyPyramidBlock } from '@/math/arithmetic-pictures'
@@ -39,6 +40,7 @@ export type FicheRecipe = {
   /** Format de feuille (portrait A4 ou paysage double A5). */
   sheetFormat?: SheetFormat
   sheetFont?: SheetFontId
+  tcfObjectBackground?: string
   /** Masque en-tête et pied : exercices seulement. */
   hideChrome?: boolean
   /** Inclut le corrigé à l’impression ; activé par défaut pour les anciennes fiches. */
@@ -188,6 +190,8 @@ export function parseFicheRecipe(value: unknown): FicheRecipe | null {
     bookKind: value.bookKind === 'alpha' || value.bookKind === 'soutien' ? value.bookKind : undefined,
     sheetFormat,
     sheetFont: isSheetFontId(value.sheetFont) ? value.sheetFont : undefined,
+    tcfObjectBackground: typeof value.tcfObjectBackground === 'string' && HEX_COLOR.test(value.tcfObjectBackground)
+      ? value.tcfObjectBackground.toLowerCase() : undefined,
     hideChrome,
     printCorrections: value.printCorrections !== false,
     imageOverrides: isRecord(value.imageOverrides)
@@ -229,6 +233,7 @@ export function buildFicheRecipe(input: {
   bookKind?: 'alpha' | 'soutien'
   sheetFormat?: SheetFormat
   sheetFont?: SheetFontId
+  tcfObjectBackground?: string
   hideChrome?: boolean
   printCorrections?: boolean
   /** Remplacements de banque et images raster préparées pour la fiche. */
