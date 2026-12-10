@@ -29,5 +29,25 @@
   ],
   "illustration-la-cadence-du-tourneur": [
     "tourneur-1"
+  ],
+  "illustration-le-tarif-horaire-de-la-salle-commune": [
+    "salle-tarif-1"
+  ],
+  "illustration-l-eau-qui-sort-du-robinet": [
+    "robinet-1"
+  ],
+  "illustration-rouleaux-de-ficelle-utilisables": [
+    "ficelle-parcours-1",
+    "ficelle-parcours-2"
+  ],
+  "illustration-la-distance-a-chaque-tour-de-piste": [
+    "tour-piste-1"
+  ],
+  "illustration-le-forfait-de-terrain-par-seance": [
+    "forfait-terrain-1"
+  ],
+  "illustration-le-bois-fourni-aux-bancs-a-reparer": [
+    "bancs-menuiserie-1",
+    "bancs-menuiserie-2"
   ]
 }
