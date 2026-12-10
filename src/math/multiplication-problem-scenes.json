@@ -1,4 +1,8 @@
 {
+  "illustration-des-affiches-a-chaque-intersection": [
+    "oleh-installe-les-panneaux-fleches",
+    "oleh-colle-un-autocollant-reflechissant"
+  ],
   "illustration-des-places-autour-des-tables-de-jeux": [
     "installer-des-jeux-sur-deux-tables",
     "deplacer-un-pion-en-jouant-a-table"
@@ -40,6 +44,14 @@
   "illustration-les-exemplaires-en-plusieurs-langues": [
     "distribuer-une-brochure-a-l-accueil"
   ],
+  "illustration-les-gants-a-distribuer-par-sachet": [
+    "les-sachets-de-gants-sont-prepares",
+    "elle-glisse-un-gant-de-jardinage-dans-un-sachet"
+  ],
+  "illustration-les-lampes-des-cages-d-escalier": [
+    "la-technicienne-inspecte-la-cage-d-escalier",
+    "la-technicienne-pose-une-ampoule-dans-l-escalier"
+  ],
   "illustration-les-postes-de-secours-du-parcours": [
     "distribuer-de-l-eau-a-un-poste-de-secours"
   ],
@@ -48,6 +60,10 @@
   ],
   "illustration-les-rubans-des-fanions-cousus": [
     "couper-du-ruban-pour-des-fanions"
+  ],
+  "illustration-les-tables-de-multiplication-en-cartes": [
+    "la-classe-choisit-ses-tables-de-multiplication",
+    "la-classe-fabrique-des-cartes-de-calcul"
   ],
   "illustration-numeros-peints-sur-les-casiers": [
     "mettre-en-place-des-casiers-en-bois",
@@ -63,20 +79,44 @@
     "choisir-une-toile-pour-des-cabas",
     "mesurer-de-la-toile-avant-de-coudre"
   ],
+  "illustration-representations-de-la-meme-piece": [
+    "les-deux-comediens-jouent-la-piece",
+    "les-spectateurs-suivent-la-piece-depuis-le-balcon"
+  ],
+  "illustration-touches-du-clavier-musical": [
+    "l-eleve-decouvre-le-clavier-musical",
+    "la-professeure-indique-les-touches-du-clavier"
+  ],
+  "illustration-une-balise-pour-chaque-etape": [
+    "deux-jeunes-posent-une-balise-pour-le-parcours",
+    "ils-ajoutent-les-fanions-de-couleur-a-la-balise"
+  ],
   "problemes-falc-groupes-et-partages-3": [
     "presenter-deux-tailles-de-maillot-bleu",
     "comparer-les-couleurs-des-maillots"
+  ],
+  "problemes-falc-groupes-et-partages-8": [
+    "on-accueille-le-public-du-theatre",
+    "le-public-ecoute-le-concert"
+  ],
+  "problemes-falc-multiplication-1": [
+    "les-eleves-se-retrouvent-en-classe",
+    "l-enseignante-distribue-les-crayons"
   ],
   "problemes-falc-multiplication-10": [
     "montrer-un-rayon-de-bandes-dessinees",
     "ranger-une-bande-dessinee-sur-une-etagere"
   ],
   "problemes-falc-multiplication-11": [
-    "ouvrir-des-sachets-en-papier",
-    "mettre-des-biscuits-dans-les-sachets"
+    "la-fleuriste-noue-les-bouquets-de-roses",
+    "la-fleuriste-ajoute-une-rose-rouge-au-bouquet"
   ],
   "problemes-falc-multiplication-12": [
     "garer-un-velo-dans-un-support"
+  ],
+  "problemes-falc-multiplication-13": [
+    "les-equipes-de-handball-se-retrouvent",
+    "l-entraineuse-reunit-les-joueuses-et-joueurs-en-vert"
   ],
   "problemes-falc-multiplication-15": [
     "placer-une-buche-dans-le-poele"
@@ -85,6 +125,10 @@
     "glisser-une-photo-dans-l-album-rouge",
     "tourner-une-page-de-l-album-bleu",
     "ranger-une-photo-dans-l-album-vert"
+  ],
+  "problemes-falc-multiplication-17": [
+    "il-ouvre-l-album-de-timbres",
+    "il-glisse-un-timbre-dans-une-rangee-de-l-album"
   ],
   "problemes-falc-multiplication-19": [
     "empiler-des-pieces-de-monnaie-sur-la-table",
@@ -97,9 +141,21 @@
   "problemes-falc-multiplication-21": [
     "planter-un-arbre-parmi-d-autres-arbres-fruitiers"
   ],
+  "problemes-falc-multiplication-22": [
+    "yara-regarde-les-hauts-et-les-pantalons",
+    "yara-assemble-un-haut-et-un-pantalon"
+  ],
+  "problemes-falc-multiplication-23": [
+    "la-classe-prepare-les-fleurs-en-papier",
+    "les-eleves-posent-les-petales-en-papier"
+  ],
   "problemes-falc-multiplication-24": [
     "poser-les-pains-sur-une-plaque",
     "glisser-une-plaque-de-pains-dans-le-chariot"
+  ],
+  "problemes-falc-multiplication-25": [
+    "ouvrir-des-sachets-en-papier",
+    "mettre-des-biscuits-dans-les-sachets"
   ],
   "problemes-falc-multiplication-26": [
     "aligner-des-rangees-de-chaises-bleues"
@@ -116,17 +172,33 @@
     "peser-de-la-farine-pour-un-gateau",
     "verser-de-la-pate-dans-un-moule-a-gateau"
   ],
+  "problemes-falc-multiplication-3": [
+    "la-classe-se-prepare-a-partir-en-sortie",
+    "la-classe-recoit-les-enveloppes-pour-la-sortie"
+  ],
   "problemes-falc-multiplication-30": [
     "empiler-des-cartons-sur-une-palette",
     "examiner-une-piece-dans-un-carton-ouvert"
+  ],
+  "problemes-falc-multiplication-4": [
+    "une-jeune-femme-ouvre-les-sachets-de-ballons",
+    "elle-range-les-ballons-dans-les-sachets"
   ],
   "problemes-falc-multiplication-5": [
     "tirer-une-paille-d-un-paquet",
     "prendre-un-paquet-de-pailles-dans-une-caisse"
   ],
+  "problemes-falc-multiplication-6": [
+    "la-fermiere-compte-une-douzaine-d-ufs",
+    "la-fermiere-ferme-les-boites-d-ufs"
+  ],
   "problemes-falc-multiplication-7": [
     "recevoir-un-sachet-de-bonbons-a-la-confiserie",
     "acheter-un-deuxieme-sachet-de-bonbons"
+  ],
+  "problemes-falc-multiplication-8": [
+    "une-place-est-achetee-au-cinema",
+    "la-caissiere-distribue-les-billets-du-cinema"
   ],
   "problemes-falc-multiplication-9": [
     "tracer-des-rangees-au-jardin-avec-un-cordeau",
@@ -140,13 +212,33 @@
     "ouvrir-un-sachet-cadeau-violet",
     "mettre-un-bonbon-dans-un-sachet-cadeau"
   ],
+  "problemes-gouter-anniversaire-3": [
+    "les-invites-s-installent-pour-le-gouter",
+    "les-verres-sont-poses-sur-les-tables-du-gouter"
+  ],
+  "problemes-tennis-table-1": [
+    "dina-achete-des-sachets-de-balles",
+    "dina-ouvre-un-sachet-de-balles-blanches"
+  ],
+  "problemes-tennis-table-2": [
+    "colette-attaque-au-tennis-de-table",
+    "rachel-renvoie-la-balle-a-colette"
+  ],
   "problemes-tennis-table-3": [
     "choisir-des-raquettes-de-tennis-de-table",
     "payer-des-raquettes-par-carte"
   ],
+  "problemes-tennis-table-4": [
+    "le-coach-indique-les-rangees-du-filet",
+    "l-entraineur-suit-du-doigt-les-trous-d-une-rangee"
+  ],
   "problemes-tennis-table-5": [
     "apporter-des-raquettes-dans-un-sac",
     "sortir-des-raquettes-d-une-caisse"
+  ],
+  "problemes-tennis-table-6": [
+    "les-equipes-arrivent-au-tournoi-de-tennis-de-table",
+    "les-joueurs-se-regroupent-pres-de-la-table"
   ],
   "wp-argent-semaine": [
     "recevoir-des-pieces-dans-la-main"
@@ -154,6 +246,10 @@
   "wp-double": [
     "montrer-les-biscuits-du-petit-plateau",
     "garnir-un-grand-plateau-de-biscuits"
+  ],
+  "wp-fois-moins-inverse": [
+    "un-eleve-ouvre-une-petite-boite-de-craies",
+    "l-eleve-verse-les-craies-dans-la-grande-boite"
   ],
   "wp-fois-plus": [
     "lancer-un-avion-en-papier-pres-de-soi",
@@ -165,8 +261,20 @@
   "wp-quadrillage": [
     "montrer-une-ligne-dans-un-cahier-quadrille"
   ],
+  "wp2-album-max": [
+    "le-premier-ch-ur-s-installe-pour-le-concert",
+    "le-second-ch-ur-prend-place-a-son-tour"
+  ],
+  "wp2-avant": [
+    "il-compte-les-pieces-qui-lui-restent-apres-les-achats",
+    "avant-les-achats-il-range-ses-piles-de-pieces"
+  ],
   "wp2-bacs": [
     "ranger-un-livre-dans-un-bac-bleu"
+  ],
+  "wp2-billets-vendus": [
+    "la-cliente-achete-une-place-au-theatre",
+    "le-guichetier-vend-des-billets-a-la-file"
   ],
   "wp2-bouquets-roses": [
     "ajouter-une-rose-a-un-bouquet-rose"
@@ -203,6 +311,10 @@
     "presenter-une-petite-collection-de-bandes-dessinees",
     "presenter-une-grande-collection-de-bandes-dessinees"
   ],
+  "wp2-fois-peuple": [
+    "un-agent-recense-les-habitants-du-premier-village",
+    "l-agent-rencontre-les-habitants-du-village-plus-peuple"
+  ],
   "wp2-fois-plus-maintenant": [
     "observer-des-velos-dans-un-support",
     "ajouter-un-velo-aux-rangees-de-velos"
@@ -236,6 +348,10 @@
   ],
   "wp2-quadrillage": [
     "tracer-des-carres-au-crayon-violet"
+  ],
+  "wp2-quartier": [
+    "l-animatrice-enregistre-une-alerte-meteo",
+    "l-animatrice-reecoute-son-message-meteo"
   ],
   "wp2-rangées": [
     "guider-une-voiture-vers-une-place-de-parking"

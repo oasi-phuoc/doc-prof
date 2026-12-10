@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 10786,
-    "visually_reviewed": 7244,
+    "total": 10844,
+    "visually_reviewed": 7302,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 380,
+      "Identité visuelle": 438,
       "Gattegno": 225,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -191629,6 +191629,1150 @@
         "plier",
         "poser",
         "empiler"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/les-eleves-se-retrouvent-en-classe.webp",
+      "sha256": "5fcda0ac055a036fc3e5bab1e5c95b1fb1b9241ff7d9df50093a32ede19f362f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Les élèves se retrouvent en classe",
+      "current_keywords": "élève crayon classe enseignante table",
+      "visual_label": "Les élèves se retrouvent en classe",
+      "visual_keywords": [
+        "élève",
+        "crayon",
+        "classe",
+        "enseignante",
+        "table"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/l-enseignante-distribue-les-crayons.webp",
+      "sha256": "c0b9212f1e6791e4c5924661a1ab9172d37dda0624696de2a5386fa7501c86b6",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "L’enseignante distribue les crayons",
+      "current_keywords": "distribuer crayon couleurs enseignante élève",
+      "visual_label": "L’enseignante distribue les crayons",
+      "visual_keywords": [
+        "distribuer",
+        "crayon",
+        "couleurs",
+        "enseignante",
+        "élève"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/oleh-installe-les-panneaux-fleches.webp",
+      "sha256": "8f176ae3e790f9ea9bf30465f0a1e46c2f141e8bab16ebedc9e57746f27d3d8b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Oleh installe les panneaux fléchés",
+      "current_keywords": "panneau flèche orientation marche",
+      "visual_label": "Oleh installe les panneaux fléchés",
+      "visual_keywords": [
+        "panneau",
+        "flèche",
+        "orientation",
+        "marche"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/oleh-colle-un-autocollant-reflechissant.webp",
+      "sha256": "316dc5df651d9edcb871be2722f7b03957c5d6c83358b1220a0222272d6276f0",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Oleh colle un autocollant réfléchissant",
+      "current_keywords": "coller autocollant panneau flèche",
+      "visual_label": "Oleh colle un autocollant réfléchissant",
+      "visual_keywords": [
+        "coller",
+        "autocollant",
+        "panneau",
+        "flèche"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-classe-prepare-les-fleurs-en-papier.webp",
+      "sha256": "ad9ec077e0147f2e4615dd15bef374df14e773eb21e80905f83b12b2142e461f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La classe prépare les fleurs en papier",
+      "current_keywords": "préparer élève atelier fleur papier table",
+      "visual_label": "La classe prépare les fleurs en papier",
+      "visual_keywords": [
+        "préparer",
+        "élève",
+        "atelier",
+        "fleur",
+        "papier",
+        "table"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/les-eleves-posent-les-petales-en-papier.webp",
+      "sha256": "e76c381090034474ebbf1850716e3b8041c17e4681efbfcb38896b28579bcdde",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Les élèves posent les pétales en papier",
+      "current_keywords": "poser papier pétale fleur élève",
+      "visual_label": "Les élèves posent les pétales en papier",
+      "visual_keywords": [
+        "poser",
+        "papier",
+        "pétale",
+        "fleur",
+        "élève"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/on-accueille-le-public-du-theatre.webp",
+      "sha256": "015967acba66b43c4b9386f8d49ed31e63eb6dde415d6608e0c759510383a84d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "On accueille le public du théâtre",
+      "current_keywords": "accueillir théâtre place siège billet porte",
+      "visual_label": "On accueille le public du théâtre",
+      "visual_keywords": [
+        "accueillir",
+        "théâtre",
+        "place",
+        "siège",
+        "billet",
+        "porte"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/le-public-ecoute-le-concert.webp",
+      "sha256": "2f24ff022185659eb169d4c21a8c1b08a86b522215be3876770906f1f4135406",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Le public écoute le concert",
+      "current_keywords": "théâtre public concert violon violoncelle",
+      "visual_label": "Le public écoute le concert",
+      "visual_keywords": [
+        "théâtre",
+        "public",
+        "concert",
+        "violon",
+        "violoncelle"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/les-invites-s-installent-pour-le-gouter.webp",
+      "sha256": "283eb0fcd115179d31b0a3bcfa249907c8a5dab7eee5c57677041f2c6a53d8c1",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Les invités s’installent pour le goûter",
+      "current_keywords": "goûter invité table chaise",
+      "visual_label": "Les invités s’installent pour le goûter",
+      "visual_keywords": [
+        "goûter",
+        "invité",
+        "table",
+        "chaise"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/les-verres-sont-poses-sur-les-tables-du-gouter.webp",
+      "sha256": "d9b6d7b7a34dc41430f5d167496c5ff344612ebc2498d6430d90457400dcb020",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Les verres sont posés sur les tables du goûter",
+      "current_keywords": "poser verre plateau table goûter",
+      "visual_label": "Les verres sont posés sur les tables du goûter",
+      "visual_keywords": [
+        "poser",
+        "verre",
+        "plateau",
+        "table",
+        "goûter"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-fleuriste-noue-les-bouquets-de-roses.webp",
+      "sha256": "97ab91dacf67b75beeb2e59a019cea684703515b6ce3b672535377b3abfda9df",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La fleuriste noue les bouquets de roses",
+      "current_keywords": "fleuriste nouer bouquet rose ficelle",
+      "visual_label": "La fleuriste noue les bouquets de roses",
+      "visual_keywords": [
+        "fleuriste",
+        "nouer",
+        "bouquet",
+        "rose",
+        "ficelle"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-fleuriste-ajoute-une-rose-rouge-au-bouquet.webp",
+      "sha256": "10f8096d9d9c57cdd73b092547ced9c920c1add6eef9dd96b98ca1d18eca4ed7",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La fleuriste ajoute une rose rouge au bouquet",
+      "current_keywords": "fleuriste rose bouquet ajouter",
+      "visual_label": "La fleuriste ajoute une rose rouge au bouquet",
+      "visual_keywords": [
+        "fleuriste",
+        "rose",
+        "bouquet",
+        "ajouter"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/yara-regarde-les-hauts-et-les-pantalons.webp",
+      "sha256": "185ad0923e759559c165c3849d1ca92f25961869bbc72fc90af9d32541224ad3",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Yara regarde les hauts et les pantalons",
+      "current_keywords": "vêtement haut pantalon cintre portant",
+      "visual_label": "Yara regarde les hauts et les pantalons",
+      "visual_keywords": [
+        "vêtement",
+        "haut",
+        "pantalon",
+        "cintre",
+        "portant"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/yara-assemble-un-haut-et-un-pantalon.webp",
+      "sha256": "1faacdf375587ac22aac1e51344e95b25bd838fa806ad12245cfcc21d3a3c932",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Yara assemble un haut et un pantalon",
+      "current_keywords": "associer haut pantalon tenue cintre",
+      "visual_label": "Yara assemble un haut et un pantalon",
+      "visual_keywords": [
+        "associer",
+        "haut",
+        "pantalon",
+        "tenue",
+        "cintre"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/une-jeune-femme-ouvre-les-sachets-de-ballons.webp",
+      "sha256": "08a289a52dccdfae1e20392c8c10c3b07431ada0879b1eac1c7f56263cb7f898",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une jeune femme ouvre les sachets de ballons",
+      "current_keywords": "sachet ballon ouvrir table",
+      "visual_label": "Une jeune femme ouvre les sachets de ballons",
+      "visual_keywords": [
+        "sachet",
+        "ballon",
+        "ouvrir",
+        "table"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/elle-range-les-ballons-dans-les-sachets.webp",
+      "sha256": "92f33606dbea4b90fbc96a4872bee0a6e218cec4c69f677ccab6c1caa4c7fe95",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Elle range les ballons dans les sachets",
+      "current_keywords": "ranger sachet ballon table",
+      "visual_label": "Elle range les ballons dans les sachets",
+      "visual_keywords": [
+        "ranger",
+        "sachet",
+        "ballon",
+        "table"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/les-equipes-de-handball-se-retrouvent.webp",
+      "sha256": "490a1d19b6b4e348df38ba915f1eeaf57afa0e22efa98e4aa5df9aabc0f6a05c",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Les équipes de handball se retrouvent",
+      "current_keywords": "handball équipe match ballon entraîneuse",
+      "visual_label": "Les équipes de handball se retrouvent",
+      "visual_keywords": [
+        "handball",
+        "équipe",
+        "match",
+        "ballon",
+        "entraîneuse"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/l-entraineuse-reunit-les-joueuses-et-joueurs-en-vert.webp",
+      "sha256": "959cc5d8e92ac3986a1cded35e1d94d06f8f4658a4dc1d6fad031ca6271fc28d",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "L’entraîneuse réunit les joueuses et joueurs en vert",
+      "current_keywords": "équipe handball entraîneuse joueur ballon",
+      "visual_label": "L’entraîneuse réunit les joueuses et joueurs en vert",
+      "visual_keywords": [
+        "équipe",
+        "handball",
+        "entraîneuse",
+        "joueur",
+        "ballon"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/les-sachets-de-gants-sont-prepares.webp",
+      "sha256": "3acc3cb96bbd430274877145197cd8387d451c9096ee54b458d1db7b766e1686",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Les sachets de gants sont préparés",
+      "current_keywords": "sachet gant jardinage préparer table",
+      "visual_label": "Les sachets de gants sont préparés",
+      "visual_keywords": [
+        "sachet",
+        "gant",
+        "jardinage",
+        "préparer",
+        "table"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/elle-glisse-un-gant-de-jardinage-dans-un-sachet.webp",
+      "sha256": "0e9f503e0f87e3d3c44fd9267d49f1ca607b47e3b872cb8d9ada0d3bba22349e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Elle glisse un gant de jardinage dans un sachet",
+      "current_keywords": "gant sachet jardinage distribuer",
+      "visual_label": "Elle glisse un gant de jardinage dans un sachet",
+      "visual_keywords": [
+        "gant",
+        "sachet",
+        "jardinage",
+        "distribuer"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/les-equipes-arrivent-au-tournoi-de-tennis-de-table.webp",
+      "sha256": "14efed3d325e0b36c7de1a2f991884263e2f643b2ec3b4e0e86245de0089da8a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Les équipes arrivent au tournoi de tennis de table",
+      "current_keywords": "tennis de table tournoi équipe raquette",
+      "visual_label": "Les équipes arrivent au tournoi de tennis de table",
+      "visual_keywords": [
+        "tennis de table",
+        "tournoi",
+        "équipe",
+        "raquette"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/les-joueurs-se-regroupent-pres-de-la-table.webp",
+      "sha256": "5df7f1d8f4a15da27fde3789001aada12103a3332b2e57d620af420ec250384a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Les joueurs se regroupent près de la table",
+      "current_keywords": "joueur tennis de table table tournoi équipe",
+      "visual_label": "Les joueurs se regroupent près de la table",
+      "visual_keywords": [
+        "joueur",
+        "tennis de table",
+        "table",
+        "tournoi",
+        "équipe"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-technicienne-inspecte-la-cage-d-escalier.webp",
+      "sha256": "f0ec7a08e21baf868fe9d7415f2f9eda122ef2fbfca4ebe61b311c3cd1e75c88",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La technicienne inspecte la cage d’escalier",
+      "current_keywords": "escalier technicienne lampe entretien",
+      "visual_label": "La technicienne inspecte la cage d’escalier",
+      "visual_keywords": [
+        "escalier",
+        "technicienne",
+        "lampe",
+        "entretien"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-technicienne-pose-une-ampoule-dans-l-escalier.webp",
+      "sha256": "0d168e517f3d79c9c15c00f84983df7d1c68c04c212b01bb4e9239bdbf4ae43f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La technicienne pose une ampoule dans l’escalier",
+      "current_keywords": "ampoule lampe escalier technicienne",
+      "visual_label": "La technicienne pose une ampoule dans l’escalier",
+      "visual_keywords": [
+        "ampoule",
+        "lampe",
+        "escalier",
+        "technicienne"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/colette-attaque-au-tennis-de-table.webp",
+      "sha256": "dc24f891d39ffefff9d4a88d9a0caea49c2e8bec700b545f68ed2d8db391d7e8",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Colette attaque au tennis de table",
+      "current_keywords": "tennis de table raquette balle match",
+      "visual_label": "Colette attaque au tennis de table",
+      "visual_keywords": [
+        "tennis de table",
+        "raquette",
+        "balle",
+        "match"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/rachel-renvoie-la-balle-a-colette.webp",
+      "sha256": "819317d3eb683af0834dc909d7840078d3a40ffd1f9dae6b829d66ef82ae5a0e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Rachel renvoie la balle à Colette",
+      "current_keywords": "tennis de table raquette balle match",
+      "visual_label": "Rachel renvoie la balle à Colette",
+      "visual_keywords": [
+        "tennis de table",
+        "raquette",
+        "balle",
+        "match"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-classe-choisit-ses-tables-de-multiplication.webp",
+      "sha256": "0ac598370a7404ad4da5a2dfe40c233344ab6682c39dae0684a56b4412e89fcf",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La classe choisit ses tables de multiplication",
+      "current_keywords": "multiplication classe enseignant carte élève",
+      "visual_label": "La classe choisit ses tables de multiplication",
+      "visual_keywords": [
+        "multiplication",
+        "classe",
+        "enseignant",
+        "carte",
+        "élève"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-classe-fabrique-des-cartes-de-calcul.webp",
+      "sha256": "7042e707730f1997a881f77b6c98eb8a8782691bcc1ebbde9b885bb890111ed3",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La classe fabrique des cartes de calcul",
+      "current_keywords": "carte calcul multiplication enseignant élève",
+      "visual_label": "La classe fabrique des cartes de calcul",
+      "visual_keywords": [
+        "carte",
+        "calcul",
+        "multiplication",
+        "enseignant",
+        "élève"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/le-coach-indique-les-rangees-du-filet.webp",
+      "sha256": "ae24396d0ec40b92c7e0c546079519b9e5dc164c40396b5c9fb6e1d57c14d0b2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Le coach indique les rangées du filet",
+      "current_keywords": "filet tennis de table rangée entraîneur",
+      "visual_label": "Le coach indique les rangées du filet",
+      "visual_keywords": [
+        "filet",
+        "tennis de table",
+        "rangée",
+        "entraîneur"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/l-entraineur-suit-du-doigt-les-trous-d-une-rangee.webp",
+      "sha256": "65b032e1efc8c2483cc98ec8815be7e12683e906c58541f366bcbf3d52692f2b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "L’entraîneur suit du doigt les trous d’une rangée",
+      "current_keywords": "filet tennis de table trou montrer",
+      "visual_label": "L’entraîneur suit du doigt les trous d’une rangée",
+      "visual_keywords": [
+        "filet",
+        "tennis de table",
+        "trou",
+        "montrer"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/un-agent-recense-les-habitants-du-premier-village.webp",
+      "sha256": "c75b19ffb0d418af888f4145419758497ad315ddeb15417c8a5b81c5023ddac2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un agent recense les habitants du premier village",
+      "current_keywords": "recensement village habitant formulaire",
+      "visual_label": "Un agent recense les habitants du premier village",
+      "visual_keywords": [
+        "recensement",
+        "village",
+        "habitant",
+        "formulaire"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/l-agent-rencontre-les-habitants-du-village-plus-peuple.webp",
+      "sha256": "056480c429c84ff0f2a14b7f66c93aaf6eb480e1c1f5c4fcf26c4dbd87d88228",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "L’agent rencontre les habitants du village plus peuplé",
+      "current_keywords": "recensement village habitant formulaire groupe",
+      "visual_label": "L’agent rencontre les habitants du village plus peuplé",
+      "visual_keywords": [
+        "recensement",
+        "village",
+        "habitant",
+        "formulaire",
+        "groupe"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/le-premier-ch-ur-s-installe-pour-le-concert.webp",
+      "sha256": "db8ebfb29f09855c908d31ad57d78cb631b1daa7795ad32680108930c1e7b0d4",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Le premier chœur s’installe pour le concert",
+      "current_keywords": "chœur concert siège rangée chorale",
+      "visual_label": "Le premier chœur s’installe pour le concert",
+      "visual_keywords": [
+        "chœur",
+        "concert",
+        "siège",
+        "rangée",
+        "chorale"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/le-second-ch-ur-prend-place-a-son-tour.webp",
+      "sha256": "ddd15fa182c1cde550afbe380e45d1c8dd3495686de980442c93a60b7c76bb42",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Le second chœur prend place à son tour",
+      "current_keywords": "chœur concert siège rangée chorale",
+      "visual_label": "Le second chœur prend place à son tour",
+      "visual_keywords": [
+        "chœur",
+        "concert",
+        "siège",
+        "rangée",
+        "chorale"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-cliente-achete-une-place-au-theatre.webp",
+      "sha256": "9510af3147a7e318bd63e9bb7bec7c622d535ba32617bcf1bef453c6a02b9a32",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La cliente achète une place au théâtre",
+      "current_keywords": "théâtre place billet guichet paiement",
+      "visual_label": "La cliente achète une place au théâtre",
+      "visual_keywords": [
+        "théâtre",
+        "place",
+        "billet",
+        "guichet",
+        "paiement"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/le-guichetier-vend-des-billets-a-la-file.webp",
+      "sha256": "fb020f6d3b550cbae13a133a83890adadc9ada684ccf09982d0a0e1b734d48fe",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Le guichetier vend des billets à la file",
+      "current_keywords": "guichet billet théâtre file achat",
+      "visual_label": "Le guichetier vend des billets à la file",
+      "visual_keywords": [
+        "guichet",
+        "billet",
+        "théâtre",
+        "file",
+        "achat"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/un-eleve-ouvre-une-petite-boite-de-craies.webp",
+      "sha256": "1de5e074685816773d2f5664026fdb4e277e311aa32af41c0560dc35f2af7bf6",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un élève ouvre une petite boîte de craies",
+      "current_keywords": "boîte craie élève école",
+      "visual_label": "Un élève ouvre une petite boîte de craies",
+      "visual_keywords": [
+        "boîte",
+        "craie",
+        "élève",
+        "école"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/l-eleve-verse-les-craies-dans-la-grande-boite.webp",
+      "sha256": "bf0f6fb18c8c0cc025f44ce20918afb8452c208a41ab5f0140fdd20e20fe92f2",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "L’élève verse les craies dans la grande boîte",
+      "current_keywords": "boîte craie verser élève",
+      "visual_label": "L’élève verse les craies dans la grande boîte",
+      "visual_keywords": [
+        "boîte",
+        "craie",
+        "verser",
+        "élève"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/l-animatrice-enregistre-une-alerte-meteo.webp",
+      "sha256": "16e80d59e1fcf90b67f68fc0081652375f5506281201fa7bedbfc2708a484f7c",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "L’animatrice enregistre une alerte météo",
+      "current_keywords": "radio météo microphone message casque",
+      "visual_label": "L’animatrice enregistre une alerte météo",
+      "visual_keywords": [
+        "radio",
+        "météo",
+        "microphone",
+        "message",
+        "casque"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/l-animatrice-reecoute-son-message-meteo.webp",
+      "sha256": "de2176bcee539ed66ff816a446764d132596dce268e55da64709ee7c1604da36",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "L’animatrice réécoute son message météo",
+      "current_keywords": "radio écouter météo casque enregistrement",
+      "visual_label": "L’animatrice réécoute son message météo",
+      "visual_keywords": [
+        "radio",
+        "écouter",
+        "météo",
+        "casque",
+        "enregistrement"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/les-deux-comediens-jouent-la-piece.webp",
+      "sha256": "4b8f2b0934c0c62b618a684bf972fd20f426c0e4dc8ad332b11621945a8fba7e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Les deux comédiens jouent la pièce",
+      "current_keywords": "théâtre comédien pièce représentation costume",
+      "visual_label": "Les deux comédiens jouent la pièce",
+      "visual_keywords": [
+        "théâtre",
+        "comédien",
+        "pièce",
+        "représentation",
+        "costume"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/les-spectateurs-suivent-la-piece-depuis-le-balcon.webp",
+      "sha256": "1ea44fb1d3dea4670690e8898ac931e2b9c3587e4f81cc93bc02a2b40200b3d4",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Les spectateurs suivent la pièce depuis le balcon",
+      "current_keywords": "balcon théâtre spectateur pièce fauteuil",
+      "visual_label": "Les spectateurs suivent la pièce depuis le balcon",
+      "visual_keywords": [
+        "balcon",
+        "théâtre",
+        "spectateur",
+        "pièce",
+        "fauteuil"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/dina-achete-des-sachets-de-balles.webp",
+      "sha256": "b9b44d542b1c5b238fe04df471c27ca1bd5904a5692fe032d7e7c70aeec4a99f",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Dina achète des sachets de balles",
+      "current_keywords": "achat tennis de table sachet balle magasin",
+      "visual_label": "Dina achète des sachets de balles",
+      "visual_keywords": [
+        "achat",
+        "tennis de table",
+        "sachet",
+        "balle",
+        "magasin"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/dina-ouvre-un-sachet-de-balles-blanches.webp",
+      "sha256": "c6aeef334d0cfa683d73d1673bf0b4e5e9effde9294b57ea033e697f3665bd25",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Dina ouvre un sachet de balles blanches",
+      "current_keywords": "ouvrir sachet balle tennis de table magasin",
+      "visual_label": "Dina ouvre un sachet de balles blanches",
+      "visual_keywords": [
+        "ouvrir",
+        "sachet",
+        "balle",
+        "tennis de table",
+        "magasin"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/il-compte-les-pieces-qui-lui-restent-apres-les-achats.webp",
+      "sha256": "72edce8171ecc2d4453f49fb27261123a2971ea13af92a32c17c9318e7393e74",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Il compte les pièces qui lui restent après les achats",
+      "current_keywords": "compter pièce monnaie porte-monnaie achat",
+      "visual_label": "Il compte les pièces qui lui restent après les achats",
+      "visual_keywords": [
+        "compter",
+        "pièce",
+        "monnaie",
+        "porte-monnaie",
+        "achat"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/avant-les-achats-il-range-ses-piles-de-pieces.webp",
+      "sha256": "14df7161f48386522975452d26fe949333f0be640bc6f9050a67ab8d1dce3d19",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Avant les achats il range ses piles de pièces",
+      "current_keywords": "compter pièce pile monnaie porte-monnaie",
+      "visual_label": "Avant les achats il range ses piles de pièces",
+      "visual_keywords": [
+        "compter",
+        "pièce",
+        "pile",
+        "monnaie",
+        "porte-monnaie"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/il-ouvre-l-album-de-timbres.webp",
+      "sha256": "afc75a266dd746e4a00f9d096c1934a0f248f9d0eae144da316450e0ec89c13c",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Il ouvre l’album de timbres",
+      "current_keywords": "album timbre collection page",
+      "visual_label": "Il ouvre l’album de timbres",
+      "visual_keywords": [
+        "album",
+        "timbre",
+        "collection",
+        "page"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/il-glisse-un-timbre-dans-une-rangee-de-l-album.webp",
+      "sha256": "664f1b57a124ff86f7e71ce3b02746d3f22179db4a107ea1d6901b34925bd201",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Il glisse un timbre dans une rangée de l’album",
+      "current_keywords": "timbre album collection rangée ranger",
+      "visual_label": "Il glisse un timbre dans une rangée de l’album",
+      "visual_keywords": [
+        "timbre",
+        "album",
+        "collection",
+        "rangée",
+        "ranger"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/l-eleve-decouvre-le-clavier-musical.webp",
+      "sha256": "e843632767fe7e62dd0468f1a0e544b03be674159e5764ab1d0906dbcd76a2ce",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "L’élève découvre le clavier musical",
+      "current_keywords": "clavier musique élève touche piano",
+      "visual_label": "L’élève découvre le clavier musical",
+      "visual_keywords": [
+        "clavier",
+        "musique",
+        "élève",
+        "touche",
+        "piano"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-professeure-indique-les-touches-du-clavier.webp",
+      "sha256": "a9fe6f3b8045a48a14d97c3f55c56f0aaa43806f716d230d4ed43a47cdba6d7c",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La professeure indique les touches du clavier",
+      "current_keywords": "clavier musique professeure touche octave",
+      "visual_label": "La professeure indique les touches du clavier",
+      "visual_keywords": [
+        "clavier",
+        "musique",
+        "professeure",
+        "touche",
+        "octave"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/une-place-est-achetee-au-cinema.webp",
+      "sha256": "6f464d30090ded038f88dba0f43d110f3b201c43e3962d573d3cc7262ffd4d2e",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une place est achetée au cinéma",
+      "current_keywords": "cinéma place billet guichet acheter",
+      "visual_label": "Une place est achetée au cinéma",
+      "visual_keywords": [
+        "cinéma",
+        "place",
+        "billet",
+        "guichet",
+        "acheter"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-caissiere-distribue-les-billets-du-cinema.webp",
+      "sha256": "11da3affd94d3bf8b9a53bed935ad3905f8f6edb76d228a150ac6965709af3c6",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La caissière distribue les billets du cinéma",
+      "current_keywords": "cinéma billet guichet caissière file",
+      "visual_label": "La caissière distribue les billets du cinéma",
+      "visual_keywords": [
+        "cinéma",
+        "billet",
+        "guichet",
+        "caissière",
+        "file"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/deux-jeunes-posent-une-balise-pour-le-parcours.webp",
+      "sha256": "a45b445f0e87937bd9eb430b5ba549b7e35ed37dd895c0de5cb401fdedaf0148",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Deux jeunes posent une balise pour le parcours",
+      "current_keywords": "parcours balise drapeau jeu installer",
+      "visual_label": "Deux jeunes posent une balise pour le parcours",
+      "visual_keywords": [
+        "parcours",
+        "balise",
+        "drapeau",
+        "jeu",
+        "installer"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/ils-ajoutent-les-fanions-de-couleur-a-la-balise.webp",
+      "sha256": "a855ce337d3871f5d364978c04e7ab7b1388344201ef05d48802cca03fc586ec",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Ils ajoutent les fanions de couleur à la balise",
+      "current_keywords": "parcours balise drapeau couleur installer",
+      "visual_label": "Ils ajoutent les fanions de couleur à la balise",
+      "visual_keywords": [
+        "parcours",
+        "balise",
+        "drapeau",
+        "couleur",
+        "installer"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-fermiere-compte-une-douzaine-d-ufs.webp",
+      "sha256": "2228abd0ad4f17764cde628c35a426590ea894cac1ca6819b99d3dac8224f4db",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La fermière compte une douzaine d’œufs",
+      "current_keywords": "ferme œuf douzaine boîte compter",
+      "visual_label": "La fermière compte une douzaine d’œufs",
+      "visual_keywords": [
+        "ferme",
+        "œuf",
+        "douzaine",
+        "boîte",
+        "compter"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-fermiere-ferme-les-boites-d-ufs.webp",
+      "sha256": "0fe7cf35388893db0ff15ed8b7ea0634832322264ad73e5ff0dc3eb5ad3cf46a",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La fermière ferme les boîtes d’œufs",
+      "current_keywords": "ferme œuf boîte douzaine préparer",
+      "visual_label": "La fermière ferme les boîtes d’œufs",
+      "visual_keywords": [
+        "ferme",
+        "œuf",
+        "boîte",
+        "douzaine",
+        "préparer"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-classe-se-prepare-a-partir-en-sortie.webp",
+      "sha256": "4aaf96822028ed8a2fa1b4b1773b35cfa34d0aefcaed09bf485190a51ed1d447",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La classe se prépare à partir en sortie",
+      "current_keywords": "élève enseignante classe sortie sac à dos",
+      "visual_label": "La classe se prépare à partir en sortie",
+      "visual_keywords": [
+        "élève",
+        "enseignante",
+        "classe",
+        "sortie",
+        "sac à dos"
+      ],
+      "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/multiplication/la-classe-recoit-les-enveloppes-pour-la-sortie.webp",
+      "sha256": "a019353615aa9a31e10b4b91856b7e723be74e1b76c99a5810194441b4abe1cf",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La classe reçoit les enveloppes pour la sortie",
+      "current_keywords": "élève enseignante classe sortie enveloppe",
+      "visual_label": "La classe reçoit les enveloppes pour la sortie",
+      "visual_keywords": [
+        "élève",
+        "enseignante",
+        "classe",
+        "sortie",
+        "enveloppe"
       ],
       "review_note": "Action vérifiée dans l’image individuelle sur fond transparent.",
       "review_date": "2026-12-10"
