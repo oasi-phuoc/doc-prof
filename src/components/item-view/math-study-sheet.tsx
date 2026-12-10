@@ -19,7 +19,7 @@ function wordRole(word: string, role: MathTheoryRole | undefined) {
 }
 
 function isCalculation(sentence: string) {
-  const math = sentence.replace(/\b(?:CHF|cm|dm|mm|km|kg|mL|min|PGCD|PPCM)\b/gu, '')
+  const math = sentence.replace(/\b(?:CHF|cm|dm|mm|km|kg|mL|min|PGDC|PPMC|PGCD|PPCM)\b/gu, '')
   return /[=≈×÷<>]/u.test(math) && !/\p{L}{3,}/u.test(math)
 }
 

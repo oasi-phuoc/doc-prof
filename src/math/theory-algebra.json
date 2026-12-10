@@ -611,36 +611,6 @@
           "3 × 4 = 12"
         ]
       ]
-    },
-    {
-      "id": "multiples-commun",
-      "title": "Trouver le PGCD et le PPCM",
-      "question": "Quel nombre apparaît dans les deux listes ?",
-      "goal": "Je choisis la bonne liste pour ce que je cherche.",
-      "word": [
-        "Commun",
-        "Présent dans les deux listes."
-      ],
-      "steps": [
-        "Pour le PGCD de 6 et de 8, je liste leurs diviseurs.",
-        "Les diviseurs communs sont 1 et 2. Le plus grand est 2.",
-        "Pour le PPCM, je prends le premier multiple commun positif."
-      ],
-      "answer": "PGCD de 6 et 8 = 2. PPCM de 6 et 8 = 24.",
-      "diagram": [
-        [
-          "Diviseurs communs",
-          "1 · 2  →  PGCD = 2"
-        ],
-        [
-          "Multiples de 6",
-          "6 · 12 · 18 · 24"
-        ],
-        [
-          "Multiples de 8",
-          "8 · 16 · 24  →  PPCM = 24"
-        ]
-      ]
     }
   ],
   "fractions": [

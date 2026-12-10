@@ -3,12 +3,13 @@ import { roundToPlaces } from './difficulty'
 import { BAG_MAX_MOVED, BAG_MAX_START, isBagArithmetic } from './illustrated-arithmetic'
 import { lineArithmeticItem } from './line-arithmetic'
 import { REPEATED_ADDITION, REPEATED_ADDITION_MAX_CARDS } from './number-representations'
+import { COMMON_MULTIPLE_MAX_BOXES, COMMON_NUMBER_LISTS, COMMON_NUMBER_MAX, commonNumberListItem, multipleBoxCount, recognizeMultipleItem } from './common-number-lists'
 import type { MathItem } from './types'
 import { parseFrNumber } from '@/tpm/libre-parse'
 
 const TYPES = new Set([
   'estimation-dizaine', 'estimation-centaine', 'estimation-somme', 'estimation-difference',
-  REPEATED_ADDITION, 'multiples-reconnaitre', 'multiples-pgcd', 'multiples-ppcm',
+  REPEATED_ADDITION, COMMON_NUMBER_LISTS, 'multiples-reconnaitre', 'multiples-pgcd', 'multiples-ppcm',
   'fractions-identifier', 'fractions-vers-decimal', 'fractions-equivalentes', 'fractions-simplifier',
   'fractions-add', 'fractions-mul', 'fractions-div', 'decimaux-mul-ligne', 'decimaux-div-ligne',
   'proportion-notion', 'proportion-de', 'proportion-var', 'relatifs-add', 'relatifs-mul',
@@ -107,14 +108,24 @@ export function numericExerciseFields(item: MathItem, type: string): ExerciseFie
           return withCode(`${Array.from({ length: count! }, () => term).join(' + ')} =`, `${count} × ${term} = ${rendered(count! * value!)}`)
         })
     }
-    case 'multiples-reconnaitre':
-      return editor([field('Nombre', a!), field('Diviseur', b!, 1)], ([x, y]) =>
-        withCode(`${x} est-il un multiple de ${y} ?`, x! % y! === 0 ? 'oui' : 'non'))
+    case COMMON_NUMBER_LISTS: {
+      const { commonNumberLists, a: first, b: second } = item
+      if (!commonNumberLists || first == null || second == null) return
+      return editor([field('Premier nombre', first, 1, COMMON_NUMBER_MAX), field('Second nombre', second, 1, COMMON_NUMBER_MAX)],
+        ([x, y]) => commonNumberLists === 'multiples' && multipleBoxCount(x!, y!) > COMMON_MULTIPLE_MAX_BOXES
+          ? `Le PPMC doit apparaître dans les ${COMMON_MULTIPLE_MAX_BOXES} premiers multiples de chaque nombre.`
+          : commonNumberListItem(commonNumberLists, x!, y!))
+    }
+    case 'multiples-reconnaitre': {
+      const divisorFirst = prompt.includes('un diviseur de')
+      return editor([field('Nombre', (divisorFirst ? b : a)!), field('Diviseur', (divisorFirst ? a : b)!, 1)], ([x, y]) =>
+        recognizeMultipleItem(x!, y!, divisorFirst ? 'diviseurs' : 'multiples'))
+    }
     case 'multiples-pgcd':
     case 'multiples-ppcm': {
       const pgcd = type === 'multiples-pgcd'
       return editor([field('Premier entier', a!, 1), field('Second entier', b!, 1)], ([x, y]) =>
-        withCode(`${pgcd ? 'PGCD' : 'PPCM'}(${x} ; ${y}) =`, String(pgcd ? gcd(x!, y!) : lcm(x!, y!))))
+        withCode(`${pgcd ? 'PGDC' : 'PPMC'}(${x} ; ${y}) =`, String(pgcd ? gcd(x!, y!) : lcm(x!, y!))))
     }
     case 'fractions-identifier':
     case 'fractions-simplifier':

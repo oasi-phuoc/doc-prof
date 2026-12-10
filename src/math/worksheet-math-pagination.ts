@@ -6,6 +6,7 @@ import { problemActionSequence } from './problem-action-sequences'
 import { problemReadingText } from './problem-statement'
 import { isWrittenProblem } from './problem-help'
 import { isGroupedProblem } from './grouped-problems'
+import { commonNumberRows } from './common-number-lists'
 import { calculationChainColumns } from './illustrated-arithmetic'
 import { comparisonSelectionLayout, COMPARISON_PORTRAIT_LIMIT, isPortraitComparison } from './comparison'
 import { isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from './worksheet-practice'
@@ -24,6 +25,12 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
+  if (item.commonNumberLists && item.a != null && item.b != null) {
+    const perRow = Math.max(2, Math.floor((a5 ? 6 : 12) / (block.columns || 1)))
+    const rows = commonNumberRows(item.commonNumberLists, item.a, item.b)
+      .reduce((height, values) => height + Math.ceil(values.length / perRow), 0)
+    return 48 + rows * (a5 ? 29 : 34)
+  }
   if (item.worksheetPractice?.compactTrack) return a5 ? 63 : 82
   if (item.worksheetPractice?.arithmeticGrid) return 84 + item.worksheetPractice.arithmeticGrid.values.length * 40
   if (item.illustratedArithmetic?.kind === 'chain') {

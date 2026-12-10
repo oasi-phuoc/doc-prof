@@ -5,6 +5,7 @@ import { measurementWorkshopTypes } from './measurement-workshop'
 import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet-practice'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
+import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { COMPARISON_TOPIC, comparisonTypes } from './comparison'
 import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, chocolateDivisionInstruction, LEGACY_HEXAGON_ADDITION, pictureMathTypes, SUBTRACTION_MENTAL } from './arithmetic-pictures'
 import { BUTTERFLY_INSTRUCTION, LADYBUG_INSTRUCTION, MAX_CLOSEST_QUESTIONS, mentalTypes, MIN_CLOSEST_QUESTIONS, squirrelInstruction, TRAIL_MAX_COUNT } from './mental-practice'
@@ -13,7 +14,7 @@ import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyMultiplicationPicturePractices, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
+import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED_DIVISION } from './illustrated-division'
@@ -94,7 +95,7 @@ export const topics: Topic[] = [
   { id: 'multiplication', label: 'Multiplications', domain: 'algèbre' },
   { id: 'division', label: 'Divisions', domain: 'algèbre' },
   { id: 'problemes', label: 'Problèmes', domain: 'algèbre' },
-  { id: 'multiples', label: 'Multiples, PGCD et PPCM', domain: 'algèbre' },
+  { id: 'multiples', label: 'Multiples, PPMC et PGDC', domain: 'algèbre' },
   { id: 'fractions', label: 'Fractions', domain: 'algèbre' },
   { id: 'decimaux', label: 'Nombres décimaux', domain: 'algèbre' },
   { id: 'proportionnalite', label: 'Pourcentages et proportions', domain: 'algèbre' },
@@ -299,6 +300,8 @@ const archivedMathPractices = [
   geometryWorkshopType(COMPARISON_WORKSHOP, COMPARISON_TOPIC, 'Comparer et classer', 'Comparer par écarts, place, intervalles ou ordre.', COLOR_BEAMS_MAX_DISCS, 24),
   geometryWorkshopType(comparisonWorkshopExercise('encadrer'), COMPARISON_TOPIC, 'Encadrer par 10 ou 100', 'Encadrer entre deux graduations.', 6, 24),
   theoryType(ARCHIVED_WRITE_NUMBERS_THEORY, 'nombres', mathTheoryUnitForType(ARCHIVED_WRITE_NUMBERS_THEORY)!.label),
+  theoryType(ARCHIVED_MULTIPLES_COMMON_THEORY, 'multiples', mathTheoryUnitForType(ARCHIVED_MULTIPLES_COMMON_THEORY)!.label),
+  t('multiples-diviseurs', 'multiples', 'Lister les diviseurs', 'Trouver tous les diviseurs d’un nombre.', 'Écrivez tous les diviseurs, du plus petit au plus grand.', 'texte'),
   theoryType(ARCHIVED_COUNT_SHAPES_THEORY, 'nombres', mathTheoryUnitForType(ARCHIVED_COUNT_SHAPES_THEORY)!.label),
   theoryType(ARCHIVED_NUMBER_COMPARISON_THEORY, COMPARISON_TOPIC, mathTheoryUnitForType(ARCHIVED_NUMBER_COMPARISON_THEORY)!.label),
   t(
@@ -816,10 +819,11 @@ export const exerciseTypes: ExerciseType[] = [
   t(SHORT_PROBLEM_PRICES, 'problemes', 'Calculer un prix total', 'Additionner deux prix en francs suisses.', 'Écrivez votre calcul. Répondez par une phrase.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(SHORT_PROBLEM_DISTANCES, 'problemes', 'Calculer une distance', 'Additionner les distances d’un trajet et comparer deux trajets.', 'Écrivez votre calcul. Répondez par une phrase.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
 
-  t('multiples-reconnaitre', 'multiples', 'Reconnaître un multiple', 'Dire si un nombre est multiple d’un autre.', 'Répondez par oui ou non.', 'ligne'),
-  t('multiples-diviseurs', 'multiples', 'Lister les diviseurs', 'Trouver tous les diviseurs d’un nombre.', 'Écrivez tous les diviseurs, du plus petit au plus grand.', 'texte'),
-  t('multiples-pgcd', 'multiples', 'PGCD', 'Plus grand commun diviseur de deux nombres.', 'Calculez le PGCD.', 'ligne'),
-  t('multiples-ppcm', 'multiples', 'PPCM', 'Plus petit commun multiple de deux nombres.', 'Calculez le PPCM.', 'ligne'),
+  t(COMMON_NUMBER_LISTS, 'multiples', 'Compléter les listes', 'Trouver le PPMC ou le PGDC à partir de deux listes.',
+    'Complétez les deux listes dans l’ordre croissant. Écrivez le résultat sur la ligne.', 'texte', { preferredCount: 4, preferredColumns: 1 }),
+  t('multiples-reconnaitre', 'multiples', 'Reconnaître un multiple', 'Reconnaître un multiple ou un diviseur.', 'Entourez « Oui » ou « Non ».', 'ligne', { preferredCount: 8 }),
+  t('multiples-pgcd', 'multiples', 'PGDC', 'Plus grand diviseur commun de deux nombres.', 'Calculez le PGDC.', 'ligne'),
+  t('multiples-ppcm', 'multiples', 'PPMC', 'Plus petit multiple commun positif de deux nombres.', 'Calculez le PPMC.', 'ligne'),
 
   t('fractions-identifier', 'fractions', 'Lire une fraction', 'Donner le numérateur ou le dénominateur.', 'Complétez.', 'ligne'),
   t('fractions-colorier', 'fractions', 'Colorier une fraction', 'Représenter une fraction en coloriant des parts égales.', 'Coloriez la fraction indiquée.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),

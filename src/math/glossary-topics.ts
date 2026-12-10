@@ -85,8 +85,8 @@ export const MATH_GLOSSARY_TOPICS = {
     ["multiple", "Multiple", "Nombre obtenu en multipliant un autre nombre par un entier. Par exemple 12 est un multiple de 3.", "Les multiples de 3 sont repérés sur une ligne."],
     ["diviseur", "Diviseur d’un entier", "Nombre qui divise cet entier avec un reste égal à zéro.", "Douze est divisible par trois : quatre groupes de trois et aucun reste."],
     ["premier", "Nombre premier", "Entier supérieur à 1 qui a exactement deux diviseurs positifs : 1 et lui-même.", "Les seuls diviseurs positifs de 7 sont 1 et 7."],
-    ["pgcd", "PGCD", "Plus grand nombre qui divise exactement les deux nombres. Le PGCD de 12 et 18 est 6.", "Six est le plus grand diviseur présent dans les deux listes."],
-    ["ppcm", "PPCM", "Plus petit multiple commun strictement positif. Le PPCM de 4 et 6 est 12.", "Douze est le premier nombre positif commun aux deux listes."],
+    ["pgcd", "PGDC", "Plus grand nombre qui divise exactement les deux nombres. Le PGDC de 12 et 18 est 6.", "Six est le plus grand diviseur présent dans les deux listes."],
+    ["ppcm", "PPMC", "Plus petit multiple commun strictement positif. Le PPMC de 4 et 6 est 12.", "Douze est le premier nombre positif commun aux deux listes."],
   ],
   fractions: [
     ["fraction", "Fraction", "Écriture qui exprime un partage en parts égales ou un quotient.", "Deux cases sur trois sont colorées : deux tiers."],

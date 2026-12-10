@@ -1,0 +1,36 @@
+.common-number-lists { display: grid; gap: .65em; width: 100%; }
+
+.common-number-list-rows {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .35em .7em;
+  align-items: start;
+}
+
+.common-number-list-rows > span { padding-top: .27em; }
+
+.common-number-list-boxes { display: flex; flex-wrap: wrap; gap: .3em; }
+
+.common-number-list-box {
+  display: grid;
+  place-items: center;
+  width: 4ch;
+  height: 1.75em;
+  box-sizing: border-box;
+  border: 1px solid var(--purple);
+  border-radius: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.common-number-list-box.is-result {
+  color: var(--purple);
+  background: var(--lavender);
+  font-weight: 700;
+}
+
+.common-number-list-answer {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: .55em;
+}

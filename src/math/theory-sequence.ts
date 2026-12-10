@@ -13,6 +13,7 @@ import { mentalTypes } from './mental-practice'
 import { SPLIT_PRODUCTS } from './measurement-workshop'
 import { CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK } from './worksheet-practice'
 import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
+import { COMMON_NUMBER_LISTS } from './common-number-lists'
 
 type TheoryUnitPlan = {
   id: string
@@ -94,10 +95,9 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Transforme les longueurs dans la même unité avant de les comparer.', 'J’additionne les longueurs de chaque trajet séparément.'),
   ],
   multiples: [
-    unit('diviseurs', ['multiples', 'multiples-lister'], ['multiples-reconnaitre', 'multiples-diviseurs'],
-      'Pour vérifier un diviseur, regarde si le reste de la division vaut zéro.', 'Si 12 = 3 × 4, alors 12 est un multiple de 3 et 3 est un diviseur de 12.'),
-    unit('communs', ['multiples-commun'], ['multiples-pgcd', 'multiples-ppcm'],
-      'PGCD parle de diviseurs. PPCM parle de multiples.', 'Je cherche le plus grand diviseur commun ou le plus petit multiple commun positif.'),
+    unit('diviseurs', ['multiples', 'multiples-lister'], [COMMON_NUMBER_LISTS, 'multiples-reconnaitre', 'multiples-pgcd', 'multiples-ppcm'],
+      'PGDC parle de diviseurs. PPMC parle de multiples. Pour vérifier un diviseur, regarde si le reste de la division vaut zéro.',
+      'Si 12 = 3 × 4, alors 12 est un multiple de 3 et 3 est un diviseur de 12. Je cherche le plus grand diviseur commun ou le plus petit multiple commun positif.'),
   ],
   fractions: [
     unit('lecture', ['fractions'], ['fractions-identifier', 'fractions-colorier', 'fractions-lire-figure'],

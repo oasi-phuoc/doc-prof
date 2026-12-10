@@ -127,6 +127,7 @@ import type {
   WorksheetPage,
 } from './types'
 import { generateItems } from './generate-items'
+import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { headingForSlice } from './page-break-heading'
 import { appendMathExercisePages, usesMathAutoPagination, type AlgebraPageMetrics } from './worksheet-math-pagination'
 
@@ -581,7 +582,11 @@ function buildSingleBlock(
   const compareOperations = comparisonOperations(config.exerciseType)
   const compareLine = compareOperations ? config.numeracyVariant !== 'pastilles' : config.exerciseType === 'nombres-comparer' &&
     (config.domain === 'tpm' || config.domain === 'algèbre' && config.numeracyVariant !== 'pastilles')
-  const arithmeticInstruction = config.exerciseType === pictureMathTypes.chocolateDivision
+  const arithmeticInstruction = config.exerciseType === COMMON_NUMBER_LISTS
+    ? config.numeracyVariant === 'diviseurs'
+      ? 'Écrivez les diviseurs de chaque nombre dans l’ordre croissant, puis indiquez le PGDC.'
+      : 'Écrivez les premiers multiples positifs de chaque nombre dans l’ordre croissant, puis indiquez le PPMC.'
+    : config.exerciseType === pictureMathTypes.chocolateDivision
     ? chocolateDivisionInstruction(config.divisionWithRemainder)
     : isOperationTable(config.exerciseType)
     ? operationTableVariants(config.exerciseType)[additionTableVariant(config.additionTableVariant)].instruction

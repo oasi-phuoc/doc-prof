@@ -76,6 +76,7 @@ export const ARCHIVED_COUNT_SHAPES_THEORY = `${MATH_THEORY_PREFIX}nombres-compte
 export const ARCHIVED_NUMBER_COMPARISON_THEORY = `${MATH_THEORY_PREFIX}nombres-comparer`
 export const ARCHIVED_TURNED_SHAPES_THEORY = `${MATH_THEORY_PREFIX}figures-formes-tournees`
 export const ARCHIVED_ROUNDING_HUNDRED_THEORY = `${MATH_THEORY_PREFIX}estimation-centaine`
+export const ARCHIVED_MULTIPLES_COMMON_THEORY = `${MATH_THEORY_PREFIX}multiples-communs`
 
 export const ADDITION_THEORY = {
   introduction: { id: `${MATH_THEORY_PREFIX}addition`, content: additionIntroduction },
@@ -248,11 +249,21 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
   multiples: {
     title: 'Multiples et diviseurs',
     heading: 'Quels nombres sont dans les deux listes ?',
-    goal: 'Je peux trouver un nombre commun à deux listes.',
-    words: [['Multiple', 'Le résultat d’une multiplication par un entier.', 'given'], ['PPCM', 'Le premier multiple positif des deux listes.', 'result'], ['PGCD', 'Le plus grand diviseur des deux nombres.', 'step']],
-    steps: ['J’écris les multiples de 4 et de 6.', 'Le premier multiple positif commun est 12.', 'Le plus grand diviseur commun est 2.'],
-    example: 'Le PPCM de 4 et 6 est 12. Le PGCD de 4 et 6 est 2.',
-    visualAlt: 'Les listes de multiples 4, 8, 12 et 6, 12 ont 12 en commun. Les diviseurs communs sont 1 et 2.',
+    goal: 'Je choisis la bonne liste pour ce que je cherche.\nJe peux trouver un nombre commun à deux listes.',
+    words: [
+      ['Multiple', 'Le résultat d’une multiplication par un entier.', 'given'],
+      ['Commun', 'Présent dans les deux listes.', 'step'],
+      ['PPMC', 'Le plus petit multiple commun positif.', 'result'],
+      ['PGDC', 'Le plus grand diviseur commun.', 'step'],
+    ],
+    steps: [
+      'J’écris les multiples de 4 et de 6.',
+      'Je choisis le plus petit multiple commun positif, 12. C’est le PPMC.',
+      'J’écris les diviseurs de 4 et de 6. Je repère 1 et 2 dans les deux listes.',
+      'Je choisis le plus grand diviseur commun, 2. C’est le PGDC.',
+    ],
+    example: 'Le PPMC de 4 et de 6 est 12. Le PGDC de 4 et de 6 est 2.',
+    visualAlt: 'Les multiples de 4 sont 4, 8, 12, 16 et ainsi de suite. Ceux de 6 sont 6, 12, 18, 24 et ainsi de suite. Le PPMC est 12. Les diviseurs de 4 sont 1, 2 et 4. Ceux de 6 sont 1, 2, 3 et 6. Le PGDC est 2.',
     illustration: 'multiples',
   },
   fractions: {
@@ -823,6 +834,7 @@ mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] = [
 const mathTheoryUnitById = new Map(
   [...Object.values(mathTheoryUnitsByTopic).flat(), ...mentalStrategyTheories, ...archivedTheoryUnits].map(unit => [unit.id, unit]),
 )
+mathTheoryUnitById.set(ARCHIVED_MULTIPLES_COMMON_THEORY, mathTheoryUnitsByTopic.multiples[0]!)
 
 export function mathTheoryUnitForType(typeId: string) {
   return mathTheoryUnitById.get(typeId)

@@ -2,6 +2,7 @@ import { measurementPictures } from './measurement-pictures'
 import { isMentalArithmetic, mentalArithmeticSettings, SUBTRACTION_MENTAL, pictureMathItems, type PictureMathSettings } from './arithmetic-pictures'
 import { countingItems } from './counting'
 import { comparisonItems } from './comparison'
+import { COMMON_NUMBER_LISTS, commonNumberListItems, positiveDivisors, recognizeMultipleItem } from './common-number-lists'
 /** Tirage des items maths purs (nombres, opérations, fractions…) — extrait de generate.ts. */
 import { SUBTRACTION_IMAGES, subtractionObjectItems } from './subtraction-objects'
 import {
@@ -132,6 +133,7 @@ export function generateItems(
   const typeId = isSchoolColumn(configuredType) && coordOptions?.additionColumnVariant === 'a-poser'
     ? configuredType === ADDITION_COLUMN ? LEGACY_ADDITION_COLUMN : LEGACY_SUBTRACTION_COLUMN
     : configuredType
+  if (typeId === COMMON_NUMBER_LISTS) return commonNumberListItems(coordOptions?.numeracyVariant, count, rng, range)
   if (isOperationTable(typeId)) {
     const op = typeId === SUBTRACTION_TABLE ? '−' : '+'
     const variant = additionTableVariant(coordOptions?.additionTableVariant)
@@ -212,7 +214,7 @@ export function generateItems(
   }
   const items: MathItem[] = []
   for (let i = 0; i < count; i++) {
-    items.push(generateOne(typeId, rng, i, difficulty, range, shapes))
+    items.push(generateOne(typeId, rng, i, difficulty, range, shapes, coordOptions?.numeracyVariant))
   }
   return normalizeDivisionLayouts(normalizeColumnLayouts(items))
 }
@@ -224,6 +226,7 @@ function generateOne(
   difficulty: Difficulty,
   range?: NumberRange,
   shapes?: Figure[],
+  variant?: string,
 ): MathItem {
   const routed =
     tryGenerateFigure(typeId, index) ??
@@ -550,16 +553,14 @@ function generateOne(
         : yes
           ? base * int(rng, 2, 12)
           : base * int(rng, 2, 12) + int(rng, 1, base - 1)
-      return { layout: 'inline', prompt: `${n} est-il un multiple de ${base} ?`, answer: n % base === 0 ? 'oui' : 'non' }
+      return recognizeMultipleItem(n, base, variant)
     }
     case 'multiples-diviseurs': {
       const min = range ? Math.max(1, Math.ceil(range.min)) : 1
       const max = range ? Math.floor(Math.min(range.max, range.resultMax ?? Infinity, 999_999)) : 48
       if (max < min) return noWorksheetValues()
       const n = range ? int(rng, min, max) : pick(rng, [12, 18, 20, 24, 30, 36, 42, 48])
-      const list = new Set<number>()
-      for (let d = 1; d * d <= n; d++) if (n % d === 0) { list.add(d); list.add(n / d) }
-      return { layout: 'text', prompt: `Quels sont les diviseurs de ${n} ?`, answer: [...list].sort((a, b) => a - b).join(' ; ') }
+      return { layout: 'text', prompt: `Quels sont les diviseurs de ${n} ?`, answer: positiveDivisors(n).join(' ; ') }
     }
     case 'multiples-ppcm':
     case 'multiples-pgcd': {
@@ -573,7 +574,7 @@ function generateOne(
           const b = attempt === 95 ? min : int(rng, min, max)
           const result = divisor ? gcd(a, b) : lcm(a, b)
           if (valuesInRange(range, [a, b], [result])) return { layout: 'inline',
-            prompt: `${divisor ? 'PGCD' : 'PPCM'}(${a} ; ${b}) =`, answer: String(result) }
+            prompt: `${divisor ? 'PGDC' : 'PPMC'}(${a} ; ${b}) =`, answer: String(result) }
         }
         return noWorksheetValues()
       }
@@ -584,7 +585,7 @@ function generateOne(
         const upper = Math.floor(calcBound(difficulty) / lcm(k1, k2))
         const g = int(rng, Math.min(difficulty === 'facile' ? 1 : difficulty === 'moyen' ? 2 : 4, upper),
           Math.min(difficulty === 'facile' ? 4 : difficulty === 'moyen' ? 12 : 24, upper))
-        return { layout: 'inline', prompt: `PPCM(${g * k1} ; ${g * k2}) =`, answer: String(lcm(g * k1, g * k2)) }
+        return { layout: 'inline', prompt: `PPMC(${g * k1} ; ${g * k2}) =`, answer: String(lcm(g * k1, g * k2)) }
       }
       const gMin = difficulty === 'facile' ? 2 : difficulty === 'moyen' ? 4 : 8
       const gMax = difficulty === 'facile' ? 8 : difficulty === 'moyen' ? 24 : 48
@@ -597,7 +598,7 @@ function generateOne(
       const g = int(rng, Math.min(gMin, upper), Math.min(gMax, upper))
       const a = g * k1
       const b = g * k2
-      return { layout: 'inline', prompt: `PGCD(${a} ; ${b}) =`, answer: String(gcd(a, b)) }
+      return { layout: 'inline', prompt: `PGDC(${a} ; ${b}) =`, answer: String(gcd(a, b)) }
     }
     case 'fractions-identifier': {
       const n = int(rng, 1, 9)

@@ -8,6 +8,7 @@ import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
 import { MULTIPLICATION_DESSERT_VARIANTS, MULTIPLICATION_GRID_VARIANTS, MULTIPLICATION_IMAGE_VARIANTS, pictureMathTypes } from './arithmetic-pictures'
 import { ILLUSTRATED_DIVISION, ILLUSTRATED_DIVISION_VARIANTS } from './illustrated-division'
+import { COMMON_NUMBER_LISTS } from './common-number-lists'
 
 export const BASE_TEN_EXCHANGES = 'nombres-echanges-base-dix'
 export const NUMBER_TAGS = 'nombres-associer-ecritures'
@@ -58,6 +59,8 @@ export const NUMERACY_VARIANTS = {
   'multiplication-colonne': ARITHMETIC_COLUMN_VARIANTS,
   'multiplication-2chiffres': ARITHMETIC_COLUMN_VARIANTS,
   'division-colonne': ARITHMETIC_COLUMN_VARIANTS,
+  [COMMON_NUMBER_LISTS]: { multiples: 'PPMC · Multiples', diviseurs: 'PGDC · Diviseurs' },
+  'multiples-reconnaitre': { multiples: 'Reconnaître un multiple', diviseurs: 'Reconnaître un diviseur' },
   [BASE_TEN_EXCHANGES]: { blocs: 'Compter les pièces', argent: 'Échanger des billets et des pièces', somme: 'Somme des billets et des pièces' },
   [NUMBER_DECOMPOSITION]: { guidee: 'Aide sous les nombres', ligne: 'Exemple puis un seul trait' },
   [NUMBER_LINE]: { bulles: 'Complète les bulles', ecart: 'L’écart entre les graduations', fleches: 'Lire les flèches',

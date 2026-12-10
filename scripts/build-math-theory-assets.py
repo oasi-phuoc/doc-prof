@@ -28,8 +28,8 @@ def font(size):
 
 
 class Diagram:
-    def __init__(self, transparent=False):
-        self.image = Image.new('RGBA' if transparent else 'RGB', (920, 258), (0, 0, 0, 0) if transparent else 'white')
+    def __init__(self, transparent=False, size=(920, 258)):
+        self.image = Image.new('RGBA' if transparent else 'RGB', size, (0, 0, 0, 0) if transparent else 'white')
         self.draw = ImageDraw.Draw(self.image)
 
     def text(self, x, y, text, size=36, color=INK, anchor='mm'):
@@ -240,19 +240,21 @@ def problems():
 
 
 def multiples():
-    d = Diagram()
-    for y, title, values in [(58, 'Multiples de 4', (4, 8, 12, 16)),
-                             (132, 'Multiples de 6', (6, 12, 18, 24))]:
-        d.text(28, y, title, 38, GIVEN, 'lm')
-        for x, number in zip((352, 493, 633, 772), values):
-            if number == 12:
-                d.tag(x, y, '12', RESULT, size=43, fill=GREEN_FILL)
-            else:
-                d.text(x, y, number, 43)
-    d.line((80, 176), (840, 176), color=GRID)
-    d.text(248, 218, 'PPCM : 12', 45, RESULT)
-    d.text(647, 207, 'Diviseurs communs : 1 et 2', 33, STEP)
-    d.text(647, 236, 'PGCD : 2', 32, STEP)
+    d = Diagram(size=(920, 374))
+    tables = [
+        (0, 'Multiples', (4, 8, 12, 16), (6, 12, 18, 24), (12,), 'PPMC : 12', RESULT, GREEN_FILL),
+        (191, 'Diviseurs', (1, 2, 4), (1, 2, 3, 6), (1, 2), 'PGDC : 2', STEP, BLUE_FILL),
+    ]
+    for top, title, first, second, common, answer, color, fill in tables:
+        for y, number, values in [(top + 33, 4, first), (top + 94, 6, second)]:
+            d.text(28, y, f'{title} de {number}', 38, GIVEN, 'lm')
+            for x, value in zip((352, 493, 633, 772), values):
+                if value in common:
+                    d.tag(x, y, str(value), color, size=43, fill=fill)
+                else:
+                    d.text(x, y, value, 43)
+        d.line((28, top + 127), (840, top + 127), color=GRID)
+        d.text(434, top + 154, answer, 42, color)
     d.save('multiples')
 
 

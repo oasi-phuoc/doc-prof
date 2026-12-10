@@ -555,6 +555,7 @@ export type MathItem = {
   figureAppearance?: import('./figures-school').FigureAppearance
   lineOperands?: number[]
   repeatedAdditionCards?: true
+  commonNumberLists?: import('./common-number-lists').CommonNumberListKind
   additionObject?: import('./addition-theory-content').AdditionObject
   missing?: MissingPos
   digitsA?: string[]

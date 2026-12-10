@@ -15,6 +15,7 @@ import { FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, HUNT_DIVIDE
 import { mentalTypes } from './mental-practice'
 import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
 import { REPEATED_ADDITION } from './number-representations'
+import { COMMON_NUMBER_LISTS, COMMON_NUMBER_MAX } from './common-number-lists'
 import type { ExerciseBlock } from './types'
 
 const integerTypes = new Set<string>([
@@ -46,6 +47,7 @@ const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>
   'problemes-add-sub': [0, 100], 'problemes-multiplication': [0, 100],
   'problemes-division': [0, 100], 'problemes-melange': [0, 100],
   'multiples-diviseurs': [1, 50],
+  [COMMON_NUMBER_LISTS]: [1, COMMON_NUMBER_MAX],
   'multiples-pgcd': [2, 100], 'multiples-ppcm': [2, 100],
   'proportion-problemes': [1, 120], 'proportion-de': [1, 120], 'proportion-var': [1, 120],
   'puissances-calcul': [2, 9], 'puissances-10': [1, 4], 'puissances-racine': [4, 144], 'puissances-priorite': [2, 6],

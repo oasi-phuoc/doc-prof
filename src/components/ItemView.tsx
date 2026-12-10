@@ -6,6 +6,7 @@ import { ReadingChartView } from './item-view/reading-chart'
 import { MentalPracticeView } from './item-view/mental-practice'
 import { ComparisonActivityView } from './item-view/comparison-activities'
 import { CountingActivityView } from './item-view/counting-activities'
+import { CommonNumberLists } from './item-view/common-number-lists'
 import { ArithmeticPictureView } from './item-view/picture-arithmetic'
 import { MeasurementPictureView } from './item-view/measurement-pictures'
 import { AcmActivityView } from '@/acm/AcmActivityView'
@@ -253,7 +254,7 @@ export function ItemView({
   /** Inline (ex. substitution) : brouillon seulement si le chip grille est branché. */
   const isInlineDraft = item.layout === 'inline' && Boolean(onToggleDraftGrid)
   const isDraftPad = isProblem || isEquation || isGeoCalc || isAlgebraDraft || isInlineDraft
-  const isStackedText = item.layout === 'text' && !item.aliciaVoca && !item.problemStudy && !item.numberDrawing && !item.countingCase && !item.figureConstruction && !item.geometryWorkshop && !item.numberWorkshop && !item.trail && !item.snackTable && !item.illustratedArithmetic && !isProblem && !item.rectangleMeasures && !item.translationPractice && !item.sionMap && !item.cfrGuided
+  const isStackedText = item.layout === 'text' && !item.aliciaVoca && !item.problemStudy && !item.numberDrawing && !item.countingCase && !item.figureConstruction && !item.geometryWorkshop && !item.numberWorkshop && !item.trail && !item.snackTable && !item.illustratedArithmetic && !isProblem && !item.rectangleMeasures && !item.translationPractice && !item.sionMap && !item.cfrGuided && !item.commonNumberLists
   const isOralSelect = item.layout === 'select' && item.selectVariant === 'oral'
   const resolvedOralMode = oralAnswerMode ?? item.answerMode ?? 'qcm'
   const oralItem = isOralSelect ? { ...item, answerMode: resolvedOralMode } : item
@@ -617,6 +618,8 @@ export function ItemView({
         {item.translationPractice && <TranslationPractice practice={item.translationPractice} mode={mode} />}
         {item.sionMap && <><RealMapFigure data={item.sionMap} mode={mode} /><RealMapQuestions data={item.sionMap} mode={mode} /></>}
         {item.numberLine && <NumberLinePractice line={item.numberLine} />}
+        {item.commonNumberLists && item.a != null && item.b != null &&
+          <CommonNumberLists kind={item.commonNumberLists} a={item.a} b={item.b} answer={item.answer} mode={mode} />}
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}
         {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} />}
         {isStackedText && !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab && <StackedPrompt mathInstructions={mathInstructions} item={item} mode={mode} showHelp={problemHelp} />}
