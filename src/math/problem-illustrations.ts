@@ -126,22 +126,22 @@ export function problemIllustrations(item: MathItem): PictureCue[] {
   if (title === 'Un record à la corde') {
     const counts = Array.from(prompt.matchAll(/(\d+) sauts?/gu), match => Number(match[1]))
     if (counts.length >= 2) return [
-      actionCue('sofia-premiers-sauts', `Maya · ${jumpCount(counts[0]!)}`),
+      actionCue('maya-saute-a-la-corde', `Maya · ${jumpCount(counts[0]!)}`),
       actionCue('garcon-saute-a-la-corde', `Noé · ${jumpCount(counts[1]!)}`),
     ]
   }
   const vars = item.problemVars
   if (item.problemTemplateId === 'wp-trois-sauts' && vars) {
     return [
-      actionCue('sofia-premiers-sauts', jumpCount(vars.a!)),
-      actionCue('sofia-reprend-la-corde', jumpCount(vars.b!)),
-      actionCue('sofia-premiers-sauts', jumpCount(vars.c!)),
+      actionCue('nora-premiers-sauts', jumpCount(vars.a!)),
+      actionCue('nora-saute-de-nouveau', jumpCount(vars.b!)),
+      actionCue('nora-premiers-sauts', jumpCount(vars.c!)),
     ]
   }
   if (item.problemTemplateId === 'wp-sauts-de-plus' && vars) {
     return [
-      actionCue('sofia-premiers-sauts', `Selma · ${jumpCount(vars.a!)}`),
-      actionCue('sofia-reprend-la-corde', `Selma · ${jumpCount(vars.b!)}`),
+      actionCue('selma-premiers-sauts', `Selma · ${jumpCount(vars.a!)}`),
+      actionCue('selma-reprend-la-corde', `Selma · ${jumpCount(vars.b!)}`),
       actionCue('alsina-saute-a-la-corde', `Alsina · ${jumpCount(vars.c!)}`),
     ]
   }

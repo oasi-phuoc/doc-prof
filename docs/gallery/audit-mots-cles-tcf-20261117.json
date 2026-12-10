@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 10419,
-    "visually_reviewed": 6877,
+    "total": 10427,
+    "visually_reviewed": 6885,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 13,
+      "Identité visuelle": 21,
       "Gattegno": 225,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -185088,6 +185088,187 @@
       ],
       "review_note": "ImageGen, rangée 1, colonne 1 de exec-31c66dd8-1f86-42e8-ab5a-5595b6c37f0b.png. Contenu contrôlé pour le choix de réponse.",
       "source_sha256": "ec114d5a9b00e25a7ced3c17f7386836532d491b76a6d19e7fc0ef1808bc69e8"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/sofia-premiers-sauts.webp",
+      "sha256": "949de178d2bf5160a245b69f3c32a889341abbff5b7e985abe75ba8e757daae6",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sofia premiers sauts",
+      "previous_keywords": "Sofia premiers sauts",
+      "current_label": "Sofia saute à la corde orange",
+      "current_keywords": "Sofia adolescente sauter corde à sauter corde orange queue de cheval blonde tee-shirt bleu canard bracelet bleu et jaune",
+      "visual_label": "Sofia saute à la corde orange",
+      "visual_keywords": [
+        "Sofia",
+        "adolescente",
+        "sauter",
+        "corde à sauter",
+        "corde orange",
+        "queue de cheval blonde",
+        "tee-shirt bleu canard",
+        "bracelet bleu et jaune"
+      ],
+      "review_note": "La corde passe au-dessus de Sofia. Son bracelet bleu et jaune et sa queue de cheval blonde sont visibles.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/sofia-boit-sur-le-banc.webp",
+      "sha256": "61a349416043e41d3fabbe35f506c863a2ab760bb738e00295c12eba9714f1bd",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sofia boit sur le banc",
+      "previous_keywords": "Sofia boit sur le banc",
+      "current_label": "Sofia boit de l’eau sur un banc",
+      "current_keywords": "Sofia adolescente boire eau gourde bleue banc en bois assise corde à sauter orange bracelet bleu et jaune",
+      "visual_label": "Sofia boit de l’eau sur un banc",
+      "visual_keywords": [
+        "Sofia",
+        "adolescente",
+        "boire",
+        "eau",
+        "gourde bleue",
+        "banc en bois",
+        "assise",
+        "corde à sauter orange",
+        "bracelet bleu et jaune"
+      ],
+      "review_note": "Sofia tient une gourde contre ses lèvres. La corde orange est posée sur le banc à côté d’elle.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/sofia-reprend-la-corde.webp",
+      "sha256": "1fd1f01958508647deb9abb15551825c6246177fa938f45ea57303d625fea12b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Sofia reprend la corde",
+      "previous_keywords": "Sofia reprend la corde",
+      "current_label": "Sofia saute par-dessus sa corde orange",
+      "current_keywords": "Sofia adolescente sauter corde à sauter corde orange genoux pliés queue de cheval blonde bracelet bleu et jaune",
+      "visual_label": "Sofia saute par-dessus sa corde orange",
+      "visual_keywords": [
+        "Sofia",
+        "adolescente",
+        "sauter",
+        "corde à sauter",
+        "corde orange",
+        "genoux pliés",
+        "queue de cheval blonde",
+        "bracelet bleu et jaune"
+      ],
+      "review_note": "Les deux pieds de Sofia sont en l’air. La corde orange forme une courbe sous ses chaussures.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/maya-saute-a-la-corde.webp",
+      "sha256": "6e7ae864a428fe4d552ed22930af0383230a4746feb84fb139e776ed295b8e8b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Maya saute à la corde verte",
+      "current_keywords": "Maya adolescente sauter corde à sauter corde verte tresses noires tee-shirt violet",
+      "visual_label": "Maya saute à la corde verte",
+      "visual_keywords": [
+        "Maya",
+        "adolescente",
+        "sauter",
+        "corde à sauter",
+        "corde verte",
+        "tresses noires",
+        "tee-shirt violet"
+      ],
+      "review_note": "Maya tient les poignées de la corde verte qui passe au-dessus de sa tête. Elle porte deux tresses et un haut violet.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nora-premiers-sauts.webp",
+      "sha256": "8f7ba03ee36f1ad466e53af0520969469801aa8bbd97e679ca34811aab72b245",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Nora saute à la corde bleue",
+      "current_keywords": "Nora adolescente sauter corde à sauter corde bleue tresse auburn tee-shirt rouge",
+      "visual_label": "Nora saute à la corde bleue",
+      "visual_keywords": [
+        "Nora",
+        "adolescente",
+        "sauter",
+        "corde à sauter",
+        "corde bleue",
+        "tresse auburn",
+        "tee-shirt rouge"
+      ],
+      "review_note": "Nora tient les deux poignées de la corde bleue. Ses chaussures grises sont en l’air.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nora-saute-de-nouveau.webp",
+      "sha256": "2fdf09c6addc3445e3968518419f8dd6d11d63e99cf71b4d97bf3cba060adb47",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Nora saute par-dessus sa corde bleue",
+      "current_keywords": "Nora adolescente sauter corde à sauter corde bleue genoux pliés tresse auburn tee-shirt rouge",
+      "visual_label": "Nora saute par-dessus sa corde bleue",
+      "visual_keywords": [
+        "Nora",
+        "adolescente",
+        "sauter",
+        "corde à sauter",
+        "corde bleue",
+        "genoux pliés",
+        "tresse auburn",
+        "tee-shirt rouge"
+      ],
+      "review_note": "Nora plie les genoux pendant que la corde bleue passe sous ses pieds.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/selma-premiers-sauts.webp",
+      "sha256": "9180adeb2c96bd67836ce49fbce40415666a4cd949eac0c047ca4357487e7c13",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Selma fait passer sa corde au-dessus d’elle",
+      "current_keywords": "Selma adolescente sauter corde à sauter corde orange queue de cheval bouclée tee-shirt bleu canard",
+      "visual_label": "Selma fait passer sa corde au-dessus d’elle",
+      "visual_keywords": [
+        "Selma",
+        "adolescente",
+        "sauter",
+        "corde à sauter",
+        "corde orange",
+        "queue de cheval bouclée",
+        "tee-shirt bleu canard"
+      ],
+      "review_note": "La corde orange forme un arc au-dessus de Selma. Ses cheveux bouclés sont attachés.",
+      "review_date": "2026-12-10"
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/selma-reprend-la-corde.webp",
+      "sha256": "bd4afdddce29a3e160821700482d8b84f722715e466e47c01388086f1c99da7b",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Selma saute par-dessus sa corde orange",
+      "current_keywords": "Selma adolescente sauter corde à sauter corde orange genoux pliés queue de cheval bouclée",
+      "visual_label": "Selma saute par-dessus sa corde orange",
+      "visual_keywords": [
+        "Selma",
+        "adolescente",
+        "sauter",
+        "corde à sauter",
+        "corde orange",
+        "genoux pliés",
+        "queue de cheval bouclée"
+      ],
+      "review_note": "Selma saute avec les genoux pliés. La corde orange dessine une courbe sous ses pieds.",
+      "review_date": "2026-12-10"
     }
   ]
 }
