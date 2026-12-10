@@ -1,4 +1,5 @@
 import { fmt } from './column-arith'
+import { listFalcProblems, withoutWrittenProblemTitle } from './falc-problems'
 import type { MathItem } from './types'
 
 const collection = '/lib/images/maths/collections/'
@@ -116,6 +117,21 @@ const actionByTitle: Readonly<Record<string, readonly PictureCue[]>> = {
   ],
 }
 
+const actionText = (prompt: string) => prompt.replaceAll(/\d+(?:[\u00a0\u202f ]\d{3})*(?:[,.]\d+)?/gu, '#').replaceAll(/\s+/gu, ' ').trim()
+const actionPrompts = new Map(listFalcProblems().filter(({ label }) => Object.hasOwn(actionByTitle, label))
+  .map(({ label, item }) => [label, actionText(item.prompt ?? '')]))
+const partyScene = new RegExp(`^Une fête\\s+Il y a (${number}) personnes dans la salle\\.\\s+Puis (${number}) personnes sortent\\.`, 'u')
+const bouquetScene = new RegExp(`^Deux bouquets\\s+La fleuriste prépare (${number}) bouquets?\\.\\s+Elle met (${number}) roses? dans chaque bouquet\\.`, 'u')
+const netDescription = new RegExp(`Le filet a (${number}) rangées?\\.\\s+Chaque rangée contient (${number}) trous?\\.`, 'u')
+
+export function problemNetDimensions(prompt?: string) {
+  const net = netDescription.exec(prompt ?? '')
+  if (!net) return undefined
+  const rows = readCount(net[1]!)
+  const columns = readCount(net[2]!)
+  if (Number.isSafeInteger(rows) && Number.isSafeInteger(columns) && rows > 0 && columns > 0) return { rows, columns }
+}
+
 function lastMention(text: string) {
   const mentions = nounPatterns.flatMap(({ image, mention }) => {
     const match = mention.exec(text)
@@ -137,12 +153,28 @@ export function problemIllustrations(item: MathItem): PictureCue[] {
     ]
   }
   const title = prompt.split('\n', 1)[0]!
-  if (Object.hasOwn(actionByTitle, title)) return [...actionByTitle[title]!]
+  const party = partyScene.exec(prompt)
+  if (party) return [
+    actionCue('fete-dans-la-salle', `${fmt(readCount(party[1]!))} personnes dans la salle`),
+    actionCue('personnes-sortent-de-la-salle', `${fmt(readCount(party[2]!))} personnes sortent`),
+  ]
+  const bouquets = bouquetScene.exec(prompt)
+  if (bouquets) {
+    const count = readCount(bouquets[1]!)
+    const roses = readCount(bouquets[2]!)
+    return [
+      { image: picture('bouquet'), label: count === 1 ? 'bouquet' : 'bouquets', count, group: true },
+      roses === 5 ? actionCue('fleuriste-ajoute-une-rose', '5 roses par bouquet')
+        : { image: picture('rose'), label: roses === 1 ? 'rose par bouquet' : 'roses par bouquet', count: roses },
+    ]
+  }
+  if (problemNetDimensions(prompt)) return []
+  if (actionPrompts.get(title) === actionText(prompt)) return [...actionByTitle[title]!]
   if (title === 'Un record à la corde') {
-    const counts = Array.from(prompt.matchAll(/(\d+) sauts?/gu), match => Number(match[1]))
-    if (counts.length >= 2) return [
-      actionCue('maya-saute-a-la-corde', `Maya · ${jumpCount(counts[0]!)}`),
-      actionCue('garcon-saute-a-la-corde', `Noé · ${jumpCount(counts[1]!)}`),
+    const jumps = /Maya fait (\d+) sauts?\.\s+Noé fait (\d+) sauts?\./u.exec(prompt)
+    if (jumps) return [
+      actionCue('maya-saute-a-la-corde', `Maya · ${jumpCount(Number(jumps[1]))}`),
+      actionCue('garcon-saute-a-la-corde', `Noé · ${jumpCount(Number(jumps[2]))}`),
     ]
   }
   const vars = item.problemVars
@@ -175,7 +207,8 @@ export function problemIllustrations(item: MathItem): PictureCue[] {
       { image: picture('cheval'), label: c > 1 ? 'chevaux' : 'cheval', count: c },
     ]
   }
-  const facts = prompt.replace(/(?:^|(?<=[.!?])\s+|\n)[^.!?\n]*\?\s*$/u, '') || prompt
+  const statement = withoutWrittenProblemTitle(prompt)
+  const facts = statement.replace(/(?:^|(?<=[.!?])\s+|\n)[^.!?\n]*\?\s*$/u, '')
   const cues = nounPatterns.flatMap(({ image, group, quantified, order }): Array<PictureCue & { at: number }> => [
     ...Array.from(facts.matchAll(quantified), match =>
       ({ image, group, at: match.index, count: readCount(match[1]!), label: match[2]!.toLowerCase() })),
@@ -221,10 +254,5 @@ export function problemIllustrations(item: MathItem): PictureCue[] {
   })) ?? []
   const ordered: PictureCue[] = [...clocks, ...durations, ...prices, ...menu, ...[...cues, ...linked].sort((a, b) => a.at - b.at), ...lengths, ...positions,
     ...mentions.filter(mention => !cues.some(cue => cue.image === mention.image))]
-  const unique = [...new Map(ordered.map(cue => [`${cue.image}:${cue.label}:${cue.count ?? ''}`, cue])).values()]
-  if (unique.length) return unique.slice(0, 4)
-
-  // Quand la situation emploie un objet peu courant, reprendre la donnée telle qu’elle est écrite.
-  return Array.from(new Set(facts.match(new RegExp(`(?:${number})[ \\u00a0\\u202f]+[\\p{L}]+(?:[ -][\\p{L}]+)?`, 'gu'))))
-    .slice(0, 4).map(label => ({ image: picture('feuilles'), label }))
+  return [...new Map(ordered.map(cue => [`${cue.image}:${cue.label}:${cue.count ?? ''}`, cue])).values()].slice(0, 4)
 }

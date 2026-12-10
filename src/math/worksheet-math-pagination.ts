@@ -1,7 +1,7 @@
-import { CHOCOLATE_BAR_MIN_SIDE, isPicturePyramid } from './arithmetic-pictures'
+import { CHOCOLATE_BAR_MIN_SIDE, dessertTrayLayout, isPicturePyramid } from './arithmetic-pictures'
 import { headingForSlice } from './page-break-heading'
 import { worksheetBlockColumns } from './worksheet-columns'
-import { problemIllustrations } from './problem-illustrations'
+import { problemIllustrations, problemNetDimensions } from './problem-illustrations'
 import { isWrittenProblem } from './problem-help'
 import { isGroupedProblem } from './grouped-problems'
 import { calculationChainColumns } from './illustrated-arithmetic'
@@ -43,7 +43,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
       const cellSize = rows >= CHOCOLATE_BAR_MIN_SIDE && columns >= CHOCOLATE_BAR_MIN_SIDE ? 4.5 : 1.9
       return answerLines + (rows * cellSize + 14) * 96 / 25.4
     }
-    if (form === 'pastries' || form === 'chocolates') return answerLines + 20 + rows * (a5 ? 19 : 23)
+    if (form === 'pastries' || form === 'chocolates') return answerLines + 28 + dessertTrayLayout(columns).rows * (a5 ? 42 : 46)
     if (form === 'eggs') return answerLines + Math.ceil(groups / 4) * (a5 ? 65 : 85)
     if (form === 'counters') return answerLines + Math.ceil(groups / 4) * (a5 ? 85 : 132)
     return answerLines + Math.ceil(groups / 4) * 78
@@ -70,7 +70,8 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.baseTen) return 220
   if (isGroupedProblem(block.exerciseType)) {
     const prompts = (item.prompt ?? '').split('\n').reduce((lines, paragraph) => lines + Math.max(1, Math.ceil(paragraph.length / (a5 ? 56 : 82))), 0)
-    const pictureHeight = block.problemHelp ? (problemIllustrations(item).some(cue => cue.scene) ? (a5 ? 100 : 128) : 84) : 0
+    const pictureHeight = !block.problemHelp ? 0 : problemNetDimensions(item.prompt) ? 118
+      : problemIllustrations(item).some(cue => cue.scene) ? (a5 ? 100 : 128) : 84
     return 127 + prompts * 22 + (item.menuPrices ? 144 : 0) + pictureHeight
   }
   if (item.problemStudy || block.problemHelp || isWrittenProblem(item)) return 235
@@ -82,7 +83,10 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
       item.numberLine || item.graphPractice || item.areaFigures || item.rectangleMeasures) return 215
   if (item.layout === 'op-table') return a5 ? 216 : 246
   if (item.layout === 'geo' || item.layout === 'fraction-shape') return 145
-  if (item.layout === 'column' || item.layout === 'column-empty') return 117 + Math.max(0, (item.digitsPartials?.length ?? 0) - 2) * 28
+  if (item.layout === 'column' || item.layout === 'column-empty') {
+    const partials = item.digitsPartials?.length ?? 0
+    return 117 + (partials ? 10 + partials * 28 : 0) + (item.prompt ? 24 : 0)
+  }
   if (item.layout === 'division-column') return Math.max(175, 55 + (item.digitsPartials?.length ?? 0) * 30)
   if (item.layout === 'equation') return 265
   if (item.layout === 'algebra' || block.problemDraftGrids?.length) return 180

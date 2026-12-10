@@ -1443,6 +1443,9 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
   font-size:calc(13px * var(--app-font-scale, 1));font-weight:500;line-height:1.45;white-space:pre-line;
   text-align:justify;hyphens:auto
 }
+.problem-block[data-math-problem] .problem-prompt{font-size:calc(13pt * var(--app-font-scale, 1));font-weight:400}
+.problem-question{font-weight:700;color:var(--purple)}
+.problem-prompt [data-instruction-color]{color:inherit;background:none;font-weight:inherit}
 .draft-grid-chip{
   margin:0;padding:3px 7px;border:1px solid var(--line);border-radius:999px;
   background:#fff;color:var(--muted);font-size:calc(8px * var(--app-font-scale, 1));font-weight:700;text-transform:uppercase;

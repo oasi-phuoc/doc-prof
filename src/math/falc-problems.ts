@@ -215,6 +215,12 @@ const writtenProblems = Object.entries(banks).flatMap(([source, { rows }]) => ro
 }))
 const byId = new Map(writtenProblems.map(entry => [entry.id, entry.model]))
 const byPrompt = new Map(writtenProblems.map(entry => [entry.item.prompt, entry.model]))
+const writtenProblemTitles = new Set(writtenProblems.map(entry => entry.label))
+
+export function withoutWrittenProblemTitle(prompt: string) {
+  const end = prompt.indexOf('\n')
+  return end >= 0 && writtenProblemTitles.has(prompt.slice(0, end).trim()) ? prompt.slice(end + 1) : prompt
+}
 
 export function listFalcProblems() {
   return writtenProblems

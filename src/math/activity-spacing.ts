@@ -4,6 +4,7 @@ export const QUESTION_GAP_PX_MIN = 5
 export const QUESTION_GAP_PX_MAX = 50
 export const QUESTION_GAP_PX_DEFAULT = 12
 export const COLUMN_GAP_PX_MAX = 32
+export const COLUMN_GRID_GAP = 50
 export const ANSWER_LINE_HEIGHT_PX_MIN = 16
 export const ANSWER_LINE_HEIGHT_PX_MAX = 48
 

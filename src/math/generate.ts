@@ -35,7 +35,8 @@ import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticSettings, 
   beeMazeInstruction, blackjackInstruction, chocolateDivisionInstruction, chocolateDivisionResult, completePirateScrolls, feederDecoyCount, feederInstruction, fillsPictureActivityPage, isFeederDefaultInstruction, isPicturePyramid, normalizeChocolateDivision, pictureMathTypes, pyramidRows, resizeKeyDoorPuzzle, resizeSubtractionPaths } from './arithmetic-pictures'
 import { keyDoorCounts, keyDoorInstruction } from './key-doors'
 import { BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, isBagArithmetic, isFishingPractice, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagArithmetic, normalizeBubbles, normalizeFishingPractice, resizeCalculationChain, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
-import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
+import { isProblemStudyType, READ_PROBLEM, readProblemPrompt, UNDERSTAND_PROBLEM } from './problem-study'
+import { COLUMN_GRID_GAP } from './activity-spacing'
 import { GENEVA_MAP_ID } from './real-map-catalog'
 import { REAL_MAP_TYPE } from './guided-practice'
 import { mapPracticeItem } from './real-map-practice'
@@ -111,8 +112,8 @@ import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { studyColumnWidths } from '@/francais/study-lesson'
 import { mathStudyWords } from './study-words'
 import { mathStudySummaryOnThirdPage } from './study-pagination'
-import { arithmeticVariantExerciseType, COLUMN_DIVISION_GRID_DIGITS, isColumnDivision, isColumnMultiplication, isSchoolColumn, isSchoolColumnLayout, normalizeDivisionLayouts, padColumnMultiplication, schoolColumnVariants,
-  resizeSchoolColumns, sanitizeItemNumberNoise } from './column-arith'
+import { arithmeticVariantExerciseType, COLUMN_DIVISION_GRID_DIGITS, hasAdjustableColumnGrid, isColumnDivision, isSchoolColumn, normalizeDivisionLayouts, schoolColumnVariants,
+  resizeColumnGrids, sanitizeItemNumberNoise } from './column-arith'
 import { isOperationTable, additionTableVariant, operationTableVariants } from './op-table'
 import { BLOCK_SEED_STEP, createRng, shuffle } from './rng'
 import type {
@@ -757,9 +758,8 @@ export function buildPage(
       !selectedItems.some(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.example)
     const integerTrack = isIntegerTrackPractice(block.exerciseType)
     const multiplicationPictures = isMultiplicationPicturePractice(block.exerciseType)
-    const rawItems = isSchoolColumnLayout(block.exerciseType)
-      ? resizeSchoolColumns(selectedItems, block.additionColumnDigits)
-      : isColumnMultiplication(block.exerciseType) ? selectedItems.map(padColumnMultiplication)
+    const columnGrid = hasAdjustableColumnGrid(block.exerciseType)
+    const rawItems = columnGrid ? resizeColumnGrids(selectedItems, block.additionColumnDigits)
       : isColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(selectedItems, COLUMN_DIVISION_GRID_DIGITS)
       : block.exerciseType === mentalTypes.butterfly ? selectedItems.slice(0, 1).map(item => {
         const practice = item.mentalPractice
@@ -827,6 +827,9 @@ export function buildPage(
       const sanitized = item.logistiqueWording
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      if (block.exerciseType === READ_PROBLEM && sanitized.problemStudy?.kind === 'recognise') {
+        return { ...sanitized, prompt: readProblemPrompt(sanitized.prompt), problemStudy: { kind: 'recognise' } }
+      }
       if (libre && sanitized.pictureMath?.kind === 'divide' && sanitized.pictureMath.form === 'glaces') {
         return { ...sanitized, answer: divisionPictureResult(sanitized.pictureMath).answer }
       }
@@ -1043,9 +1046,9 @@ export function buildPage(
         ? 1 : isPicturePyramid(block.exerciseType)
           ? block.pyramidColumns ?? (items.every(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.rows.length === 3) ? 3 : 1)
           : block.columns,
-      questionGapPx: block.questionGapPx ?? (multiplicationPictures ||
+      questionGapPx: columnGrid ? COLUMN_GRID_GAP + (block.questionGapPx ?? 0) : block.questionGapPx ?? (multiplicationPictures ||
         block.exerciseType === ILLUSTRATED_DIVISION || block.exerciseType === pictureMathTypes.chocolateDivision ? 25 : undefined),
-      columnGapPx: block.columnGapPx,
+      columnGapPx: columnGrid ? COLUMN_GRID_GAP + (block.columnGapPx ?? 0) : block.columnGapPx,
       exerciseType: block.exerciseType,
       soutienSourceWords,
       pointsPerQuestion: block.pointsPerQuestion,

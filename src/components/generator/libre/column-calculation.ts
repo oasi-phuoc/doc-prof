@@ -1,5 +1,5 @@
 import { COLUMN_MULTIPLICATION_GRID_DIGITS, columnItem, divisionColumnItem, freeDivisionColumnItem, isColumnMultiplication,
-  MAX_DECIMAL_COLUMN_DIGITS, normalizeColumnLayouts, normalizeDivisionLayouts, padColumnMultiplication, twoDigitMulItem } from '@/math/column-arith'
+  MAX_DECIMAL_COLUMN_DIGITS, normalizeColumnLayouts, normalizeDivisionLayouts, resizeColumnGrids, twoDigitMulItem } from '@/math/column-arith'
 import { roundToPlaces } from '@/math/difficulty'
 import type { MathItem } from '@/math/types'
 import { ADDITION_CARRY_TYPE, SUBTRACTION_EXCHANGE_TYPE, subtractionExchangeItem } from '@/math/guided-practice'
@@ -57,8 +57,8 @@ export function updateColumnCalculation(item: MathItem, exerciseType: string, a:
     }
     const next = op === '÷' ? freeDivisionColumnItem(a, b, empty, precision, quotientPlaces)
       : columnItem(op, a, b, roundToPlaces(result, places), empty, precision, twoDigits)
-    const [, built] = op === '÷' ? normalizeDivisionLayouts([item, next])
-      : normalizeColumnLayouts([item, columnMultiplication ? padColumnMultiplication(next) : next])
+    const built = columnMultiplication ? resizeColumnGrids([next], item.digitsA?.length)[0]
+      : (op === '÷' ? normalizeDivisionLayouts([item, next]) : normalizeColumnLayouts([item, next]))[1]
     return { item: { ...item, ...built, libreError: undefined } }
   }
   const decimalMultiplication = exerciseType === 'tpm-mul-mixte' && !Number.isInteger(item.b)
@@ -96,5 +96,6 @@ export function updateColumnCalculation(item: MathItem, exerciseType: string, a:
   if (Math.max(built.digitsA?.length ?? 0, built.digitsResult?.length ?? 0) > COLUMN_MULTIPLICATION_GRID_DIGITS) {
     return { error: 'Le calcul dépasse les neuf colonnes de la grille.' }
   }
-  return { item: { ...item, ...(columnMultiplication ? padColumnMultiplication(built) : built), libreError: undefined } }
+  const resultGrid = columnMultiplication ? resizeColumnGrids([built], item.digitsA?.length)[0] : built
+  return { item: { ...item, ...resultGrid, libreError: undefined } }
 }

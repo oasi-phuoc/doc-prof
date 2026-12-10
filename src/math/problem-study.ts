@@ -9,7 +9,6 @@ export function isProblemStudyType(type: string): boolean {
 }
 
 export type ProblemChoiceFormat = 'texte' | 'images'
-type Picture = { src: string; alt: string }
 type QuantityPicture = { src: string; singular: string; plural: string }
 
 export function problemObjectImage(src: string) {
@@ -17,7 +16,7 @@ export function problemObjectImage(src: string) {
 }
 
 export type ProblemStudy =
-  | { kind: 'recognise'; picture?: Picture }
+  | { kind: 'recognise' }
   | { kind: 'choose'; picture: QuantityPicture; quantities: [number, number] }
 
 const problemTexts = [
@@ -48,11 +47,20 @@ const problemTexts = [
   'À la pause, il y a 5 pains pour 8 personnes. Chacun veut un pain. Combien de pains manquent ?',
 ]
 
-const otherTexts: { prompt: string; picture?: Picture }[] = [
+const robePrompt = 'Jeanne porte une robe rouge. De quelle couleur est sa robe ?'
+const applePrompt = 'Écris le mot « pomme » en lettres majuscules.'
+
+export function readProblemPrompt(prompt?: string) {
+  if (prompt === 'Observe cette robe. De quelle couleur est-elle ?') return robePrompt
+  if (prompt === 'Écris le mot « pomme » à côté de l’image.') return applePrompt
+  return prompt
+}
+
+const otherTexts = [
   { prompt: 'Julie se promène dans la forêt. Elle voit 4 oiseaux. Où se promène Julie ?' },
   { prompt: 'Ali entre dans un café. Il y voit 2 amis. Est-il content de les voir ?' },
   { prompt: 'Noé prépare 3 sandwichs. Il les met dans un sac.' },
-  { prompt: 'Observe cette robe. De quelle couleur est-elle ?', picture: { src: '/lib/images/vocabulaire/vetements/robe.webp', alt: 'Une robe.' } },
+  { prompt: robePrompt },
   { prompt: 'Anna rentre de l’école à 16 heures. De quel endroit revient-elle ?' },
   { prompt: 'Nora a 3 chats. Comment s’appellent ses chats ?' },
   { prompt: 'Pour ton dessin, prends une feuille et 2 crayons de couleur.' },
@@ -66,7 +74,7 @@ const otherTexts: { prompt: string; picture?: Picture }[] = [
   { prompt: 'Camille est plus grande que Tom. Qui est le plus grand ?' },
   { prompt: 'Sur la table, il y a 5 pommes et 3 bananes. Quels fruits sont sur la table ?' },
   { prompt: 'Lina a 2 chemises et 4 pulls. Quel vêtement porte-t-elle aujourd’hui ?' },
-  { prompt: 'Écris le mot « pomme » à côté de l’image.', picture: { src: '/lib/images/vocabulaire/fruits/pomme.webp', alt: 'Une pomme.' } },
+  { prompt: applePrompt },
   { prompt: 'Maya trouve 6 coquillages à la plage. Où a-t-elle trouvé les coquillages ?' },
   { prompt: 'Jules mange son goûter à 4 heures. Que mange-t-il ?' },
   { prompt: 'Dans la boîte, il y a 3 crayons rouges. De quelle couleur sont les crayons ?' },
@@ -158,8 +166,8 @@ export function problemStudyItems(type: string, count: number, rng: Rng): MathIt
     const problems = shuffle(rng, problemTexts).slice(0, problemCount).map((prompt): MathItem => ({
       layout: 'text', prompt, answer: 'Problème mathématique', problemStudy: { kind: 'recognise' },
     }))
-    const others = shuffle(rng, otherTexts).slice(0, size - problemCount).map(({ prompt, picture }): MathItem => ({
-      layout: 'text', prompt, answer: 'Autre texte', problemStudy: { kind: 'recognise', picture },
+    const others = shuffle(rng, otherTexts).slice(0, size - problemCount).map(({ prompt }): MathItem => ({
+      layout: 'text', prompt, answer: 'Autre texte', problemStudy: { kind: 'recognise' },
     }))
     return shuffle(rng, [...problems, ...others])
   }

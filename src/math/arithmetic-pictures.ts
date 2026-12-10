@@ -54,6 +54,10 @@ export const MULTIPLICATION_BAG_STYLES = 10
 const MULTIPLICATION_MARBLE_LETTERS = 12
 export const DESSERT_TRAY_MAX_ROWS = 12
 export const DESSERT_TRAY_MAX_COLUMNS = 12
+export function dessertTrayLayout(pieces: number) {
+  const columns = Math.min(pieces, Math.ceil(Math.sqrt(2 * pieces)))
+  return { columns, rows: Math.ceil(pieces / columns) }
+}
 export const CHOCOLATE_BAR_MIN_SIDE = 6
 export const CHOCOLATE_BAR_MAX_STACK = 10
 export const CHOCOLATE_DIVISION_PORTRAITS = 10

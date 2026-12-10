@@ -20,7 +20,6 @@
 .problem-study-card { padding: 2.1mm; min-height: 29mm; display: flex; flex-direction: column; justify-content: space-between; }
 .problem-study-card p, .problem-study-row p { margin: 0; }
 .problem-study-card-footer { display: flex; align-items: end; gap: 2mm; margin-top: 1.6mm; }
-.problem-study-card-footer img { display: block; height: 17mm; max-width: 25mm; object-fit: contain; margin-inline-start: auto; }
 .problem-study-box {
   display: inline-grid; place-items: center; flex: 0 0 auto;
   width: 4.5mm; height: 4.5mm; border: 1px solid #515257;
@@ -38,7 +37,6 @@
 .a5-half .exercise-item[data-problem-study] { gap: 1.5mm; }
 .a5-half .exercise-item[data-problem-study] > .item-content { font-size: calc(9.6pt * var(--app-font-scale, 1)); line-height: 1.24; }
 .a5-half .problem-study-card { padding: 1.5mm; min-height: 23mm; }
-.a5-half .problem-study-card-footer img { height: 13mm; max-width: 19mm; }
 .a5-half .problem-study-row > :is(p, div) { padding: 1.25mm; }
 .a5-half .problem-study-row { min-block-size: max(19mm, calc(4.96em + 2.5mm + 2px)); }
 .a5-half .problem-study-option { gap: .85mm; }

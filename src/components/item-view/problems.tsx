@@ -22,6 +22,7 @@ import {
   theoryTableColumns,
 } from './theory-marks'
 import { problemAid } from '@/math/problem-help'
+import { withoutWrittenProblemTitle } from '@/math/falc-problems'
 import { ShortProblemDiagram } from './short-problems'
 import { GroupedProblemIllustrations, GroupedProblemPrompt } from './grouped-problem-illustrations'
 import { MoneyChangeBoard } from './money-change'
@@ -1167,14 +1168,24 @@ export function ProblemBlock({
   mathInstructions?: boolean
 }) {
   const show = mode === 'answers'
-  const prompt = item.prompt ?? ''
+  const originalPrompt = item.prompt ?? ''
+  const prompt = mathInstructions ? withoutWrittenProblemTitle(originalPrompt).trim() : originalPrompt
   const parts = /^(.*[.!?]\s+)([^.!?]+\?)$/s.exec(prompt.trim())
+  const questionOffset = prompt.endsWith('?') ? /^(.*(?:\n|[.!]\s+))\S.*\?$/s.exec(prompt)?.[1]?.length ?? 0
+    : prompt !== originalPrompt.trim() ? prompt.lastIndexOf('\n') + 1 : prompt.length
+  const statement = prompt.slice(0, questionOffset).trimEnd()
+  const question = prompt.slice(questionOffset)
   return (
-    <div className={`problem-block${item.logistiqueTable ? ' has-logistique-table' : ''}${item.shortProblem ? ' short-problem' : ''}`}>
+    <div className={`problem-block${item.logistiqueTable ? ' has-logistique-table' : ''}${item.shortProblem ? ' short-problem' : ''}`}
+      data-math-problem={mathInstructions || undefined}>
       <LogistiqueIllustratedPrompt item={item} mode={mode}>
         <p className="problem-prompt">
-          {grouped && showHelp ? <GroupedProblemPrompt text={prompt} />
-            : mathInstructions ? renderMathInstruction(prompt) : parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
+          {grouped && showHelp ? <GroupedProblemPrompt text={statement} question={question} />
+            : mathInstructions ? <>
+              {statement && renderMathInstruction(statement)}
+              {statement && question && <br />}
+              {question && <strong className="problem-question">{renderMathInstruction(question)}</strong>}
+            </> : parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
         </p>
       </LogistiqueIllustratedPrompt>
       {item.logistiqueTable ? <LogistiqueTableView table={item.logistiqueTable} mode={mode} /> : null}

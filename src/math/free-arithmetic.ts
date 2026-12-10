@@ -1,4 +1,4 @@
-import { columnItem, divisionColumnItem, freeDivisionColumnItem, inlineOp, isColumnMultiplication, padColumnMultiplication } from './column-arith'
+import { columnItem, divisionColumnItem, freeDivisionColumnItem, inlineOp, isColumnMultiplication } from './column-arith'
 import { boundedDifference, noWorksheetValues, type NumberRange } from './difficulty'
 import { int, pick, type Rng } from './rng'
 import type { ArithOp, MathItem } from './types'
@@ -142,7 +142,7 @@ export function tryGenerateFreeArithmetic(
       const missing = typeId.endsWith('-trou') ? pick(rng, ['a', 'b'] as const) : 'result'
       item = inlineOp(op, a, b, result, missing, places)
     }
-    items.push({ ...(columnMultiplication ? padColumnMultiplication(item) : item), freeOperandPlaces: places })
+    items.push({ ...item, freeOperandPlaces: places })
   }
   return items
 }

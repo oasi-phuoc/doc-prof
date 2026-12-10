@@ -1,13 +1,14 @@
-import { Fragment, type CSSProperties } from 'react'
+import { Fragment, useId, type CSSProperties } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
-import { animalLegPicture, problemIllustrations } from '@/math/problem-illustrations'
+import { animalLegPicture, problemIllustrations, problemNetDimensions } from '@/math/problem-illustrations'
+import { fmt } from '@/math/column-arith'
 import type { MathItem } from '@/math/types'
 import { renderMathInstructionWords } from '@/components/sheet-copy'
 import './grouped-problem-illustrations.css'
 
-export function GroupedProblemPrompt({ text }: { text: string }) {
+export function GroupedProblemPrompt({ text, question }: { text: string; question?: string }) {
   let legShown = false
-  return mathInstructionLines(text).map((line, index) => <Fragment key={index}>
+  const render = (content: string) => mathInstructionLines(content).map((line, index) => <Fragment key={index}>
     {index > 0 && <br />}
     {line.split(/(\bpattes?\b)/giu).map((part, partIndex) => {
       if (legShown || !/^pattes?$/iu.test(part)) return <Fragment key={partIndex}>{renderMathInstructionWords(part)}</Fragment>
@@ -17,19 +18,48 @@ export function GroupedProblemPrompt({ text }: { text: string }) {
       </span>
     })}
   </Fragment>)
+  return <>
+    {text && render(text)}
+    {text && question && <br />}
+    {question && <strong className="problem-question">{render(question)}</strong>}
+  </>
 }
 
 const repeatLimit = 6
 
+function NetDiagram({ rows, columns }: { rows: number; columns: number }) {
+  const pattern = useId()
+  const holes = `${fmt(columns)} ${columns === 1 ? 'trou' : 'trous'} par rangée`
+  const lines = `${fmt(rows)} ${rows === 1 ? 'rangée' : 'rangées'}`
+  const cellWidth = 316 / columns
+  const cellHeight = 70 / rows
+  return <svg className="problem-net-diagram" viewBox="0 0 436 112" role="img" aria-label={`Filet avec ${lines} et ${holes}`}>
+    <defs><pattern id={pattern} x={110} y={34} width={cellWidth} height={cellHeight} patternUnits="userSpaceOnUse">
+      <path d={`M ${cellWidth} 0 H 0 V ${cellHeight}`} fill="none" stroke="var(--ink)"
+        strokeWidth={Math.min(1.7, cellWidth * .4, cellHeight * .4)} />
+    </pattern></defs>
+    <rect x="110" y="34" width="316" height="70" fill={`url(#${pattern})`} stroke="var(--ink)" strokeWidth="2" />
+    <g fill="none" stroke="var(--purple)" strokeWidth="1.5">
+      <path d="M110 24H426 M116 20l-6 4 6 4 M420 20l6 4-6 4" />
+      <path d="M100 34V104 M96 40l4-6 4 6 M96 98l4 6 4-6" />
+    </g>
+    <text textAnchor="middle" x="268" y="16">{holes}</text>
+    <text textAnchor="end" x="90" y="74">{lines}</text>
+  </svg>
+}
+
 export function GroupedProblemIllustrations({ item }: { item: MathItem }) {
+  const net = problemNetDimensions(item.prompt)
+  if (net) return <NetDiagram {...net} />
   const choices = problemIllustrations(item)
   if (!choices.length) return null
-  const scenes = choices.every(choice => choice.scene)
-  return <div className={`grouped-problem-illustrations${scenes ? ' has-scenes' : ''}`} role="group" aria-label="Illustrations du problème">
-    {choices.map(({ image, label, count, clock, group }, index) => {
+  const scenes = choices.some(choice => choice.scene)
+  return <div className={`grouped-problem-illustrations${scenes ? ' has-scenes' : ''}`} role="group" aria-label="Illustrations du problème"
+    style={scenes ? { '--problem-scene-columns': Math.min(choices.length, 3) } as CSSProperties : undefined}>
+    {choices.map(({ image, label, count, clock, group, scene }, index) => {
       const repeat = !group && count !== undefined && Number.isInteger(count) && count > 0 && count <= repeatLimit
       const absent = count === 0
-      return <figure key={`${index}:${image}`} className={absent ? 'is-absent' : undefined}>
+      return <figure key={`${index}:${image}`} className={absent ? 'is-absent' : undefined} data-scene={scene || undefined}>
         <div className={`grouped-problem-pictures${repeat ? ' has-multiple' : ''}`} aria-hidden="true"
           style={clock ? { '--hour-hand': `${clock.hour * 30 + clock.minute * .5}deg`,
             '--minute-hand': `${clock.minute * 6}deg` } as CSSProperties : undefined}>

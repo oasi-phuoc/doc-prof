@@ -30,7 +30,7 @@ const { rerollFlatActivity } = load(root + '/src/components/generator/libre/flat
 const { mathTopicVariants } = load(root + '/src/components/generator/math-topic-variants.ts')
 const { ILLUSTRATED_DIVISION, divisionPictureResult } = load(root + '/src/math/illustrated-division.ts')
 const { ALL_OPERATIONS_PROBLEMS, groupedProblemFamilies, groupedProblemOptions, isGroupedProblemSource, singleProblemOperation } = load(root + '/src/math/grouped-problems.ts')
-const { problemIllustrations } = load(root + '/src/math/problem-illustrations.ts')
+const { problemIllustrations, problemNetDimensions } = load(root + '/src/math/problem-illustrations.ts')
 const { rebuildAlgebraProblem } = load(root + '/src/math/word-problems.ts')
 
 const readNumbers = (text = '') => (text.match(/\d+(?:,\d+)?/g) ?? []).map(value => Number(value.replace(',', '.')))
@@ -453,6 +453,7 @@ test('column multiplication keeps independent factor bounds and a full grid afte
         assert.ok(item.a >= 120 && item.a <= 130 && item.b >= secondMin && item.b <= secondMin + 1, type)
         assert.equal(item.result, item.a * item.b)
         assert(item.result <= 125 * (secondMin + 1))
+        assert.equal(item.digitsA.length, 5)
         assert.equal(item.digitsPartials?.length ?? 0, twoDigits ? 2 : 0)
         const edited = updateColumnCalculation(item, type, 11, secondMin).item
         assert.equal(edited.result, 11 * secondMin)
@@ -461,6 +462,19 @@ test('column multiplication keeps independent factor bounds and a full grid afte
         assert(edited.digitsPartials.every(row => row.length === item.digitsA.length))
       }
     }
+  }
+})
+
+test('posed operations share the setting for grid width and keep a minimum gap in both directions', () => {
+  for (const [topic, exerciseType] of [['addition', 'addition-colonne'], ['soustraction', 'soustraction-colonne'],
+    ['multiplication', 'multiplication-colonne']]) {
+    const config = { domain: 'algèbre', topic, exerciseType, count: 6, columns: 3, difficulty: 'facile' }
+    const worksheets = buildWorksheets([{ ...config, additionColumnDigits: 8, questionGapPx: 6, columnGapPx: 4 }], 42)
+    assert(worksheets.every(({ blocks }) => blocks.every(block => block.questionGapPx === 56 && block.columnGapPx === 54)))
+    const items = worksheets.flatMap(sheet => sheet.items)
+    assert(items.every(item => item.digitsA.length === 8 && item.digitsResult.length === 8))
+    const restored = buildWorksheets([{ ...config, libreItems: items }], 42).flatMap(sheet => sheet.items)
+    assert(restored.every((item, index) => item.digitsA.length === 5 && item.answer === items[index].answer))
   }
 })
 
@@ -844,12 +858,28 @@ test('the problems menu keeps the reading and comprehension exercises with their
   assert.equal(types[0].preferredCount, 12)
   assert.equal(types.find(type => type.id === 'problemes-comprendre').preferredCount, 8)
   assert(!types.some(type => /^théorie|^theorie/i.test(type.label)))
+  const reading = worksheet('algèbre', 'problemes-lire', 'facile', 42, { count: 50 })
+  assert.equal(reading.length, 50)
+  assert(reading.every(({ problemStudy }) => problemStudy.kind === 'recognise' && !problemStudy.picture))
   const items = worksheet('algèbre', 'problemes-comprendre', 'facile', 42, { count: 8 })
   assert.equal(items.length, 8)
   for (const { problemStudy } of items) {
     assert.match(problemStudy.picture.src, /\/comprendre-probleme\/.*\.webp$/u)
     assert.equal(problemStudy.quantities.length, 2)
   }
+})
+
+test('contextual problem illustrations use the facts and current quantities', () => {
+  const cues = prompt => problemIllustrations({ prompt })
+  const party = cues('Une fête\nIl y a 128 personnes dans la salle.\nPuis 67 personnes sortent.\nCombien reste-t-il de personnes ?')
+  assert.deepEqual(party.map(({ label }) => label), ['128 personnes dans la salle', '67 personnes sortent'])
+  assert.equal(new Set(party.map(({ image }) => image)).size, 2)
+  const bouquets = cues('Deux bouquets\nLa fleuriste prépare 26 bouquets.\nElle met 5 roses dans chaque bouquet.\nCombien de roses utilise-t-elle ?')
+  assert.deepEqual(bouquets.map(({ label, count }) => [label, count]), [['bouquets', 26], ['5 roses par bouquet', undefined]])
+  assert.equal(bouquets[0].group, true)
+  assert.deepEqual(problemNetDimensions('Les trous du filet\nLe filet a 6 rangées.\nChaque rangée contient 28 trous.'),
+    { rows: 6, columns: 28 })
+  assert.deepEqual(cues('Le filet a 6 rangées. Chaque rangée contient 28 trous.'), [])
 })
 
 test('problem families keep selectable sources and cover four operations in each random mixed draw', () => {

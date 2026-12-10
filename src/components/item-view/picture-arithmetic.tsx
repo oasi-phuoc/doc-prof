@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { beeColorTargets, BLACKJACK_OUTLINES, CHOCOLATE_BAR_MIN_SIDE, chocolateDivisionResult, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
+import { beeColorTargets, BLACKJACK_OUTLINES, CHOCOLATE_BAR_MIN_SIDE, chocolateDivisionResult, dessertTrayLayout, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
 import { PictureCalculationLines, PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
 import { DecomposeFormula, DecomposeFormulaExample } from './decompose'
 import { KeyDoorView } from './key-doors'
@@ -138,8 +138,7 @@ function DessertTray({ chocolate, rows, columns, seed }: {
 }) {
   const object = COLLECTION_ART + (chocolate ? 'morceau-de-chocolat.webp' : 'macaron-individuel.webp')
   const rng = createRng(seed)
-  const trayColumns = Math.min(columns, Math.ceil(Math.sqrt(2 * columns)))
-  const trayRows = Math.ceil(columns / trayColumns)
+  const { columns: trayColumns, rows: trayRows } = dessertTrayLayout(columns)
   const cells = shuffle(rng, Array.from({ length: trayRows * trayColumns }, (_, index) => index)).slice(0, columns)
   const label = chocolate ? 'Boîte de chocolats' : 'Plateau de petits gâteaux'
   return <div className="multiply-dessert-example">

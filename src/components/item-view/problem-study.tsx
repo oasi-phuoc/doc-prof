@@ -1,4 +1,3 @@
-import { WorksheetImage } from '@/components/WorksheetImage'
 import { problemObjectImage, type ProblemChoiceFormat, type ProblemStudy } from '@/math/problem-study'
 import type { MathItem, PreviewMode } from '@/math/types'
 import './problem-study.css'
@@ -21,7 +20,6 @@ export function ProblemStudyView({ item, study, mode, format = 'images' }: {
         <div className="problem-study-card-footer">
           <ChoiceBox checked={checked} />
           {mode === 'answers' && <strong>{item.answer}</strong>}
-          {study.picture && <WorksheetImage {...study.picture} />}
         </div>
       </div>
     )

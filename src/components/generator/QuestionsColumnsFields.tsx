@@ -1,6 +1,5 @@
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { countingTypes, matchingPairCount } from '@/math/counting'
-import { isSchoolColumn, ADDITION_GRID_MIN, ADDITION_GRID_MAX, additionGridColumns } from '@/math/column-arith'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isMultiplicationPicturePractice } from '@/math/picture-exercise-catalog'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
@@ -83,7 +82,7 @@ const beamNumberCounts = Array.from(
   (_, index) => COLOR_BEAMS_MIN_NUMBERS + index,
 )
 
-function ColumnsToggle({ label, value, choices, onChange }: {
+export function ColumnsToggle({ label, value, choices, onChange }: {
   label: string; value: number; choices: readonly number[]; onChange: (value: number) => void
 }) {
   return <div className="mode-toggle-block activity-columns-field">
@@ -695,11 +694,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   {BEE_ROWS.map(rows => <option key={rows} value={rows}>{rows}</option>)}
                 </SelectBox>
               </>}
-              {isSchoolColumn(activeBlock.exerciseType) &&
-                <ColumnsToggle label="Colonnes de la grille" value={additionGridColumns(activeBlock.additionColumnDigits)}
-                  choices={Array.from({ length: ADDITION_GRID_MAX - ADDITION_GRID_MIN + 1 }, (_, i) => i + ADDITION_GRID_MIN)}
-                  onChange={additionColumnDigits => updatePage({ additionColumnDigits })} />
-              }
               {isBlackjackType(activeBlock.exerciseType) && <>
                 <SelectBox label="Variante" value={String(activeBlock.blackjackCards ?? 2)}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), blackjackCards: value === '4' ? 4 : 2 })}>

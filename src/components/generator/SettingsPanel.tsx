@@ -24,7 +24,8 @@ import { StudyTheoryTableSettings, studyTheoryTables } from './StudyTheoryTableS
 import { ETRE_THEORY_TYPE } from '@/grammaire/theory/etre-layout'
 import { RefreshIcon } from './WorksheetSheet'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
-import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, COLUMN_GAP_PX_MAX, minimumColumnGap, QUESTION_GAP_PX_DEFAULT, QUESTION_GAP_PX_MAX, QUESTION_GAP_PX_MIN } from '@/math/activity-spacing'
+import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, COLUMN_GAP_PX_MAX, COLUMN_GRID_GAP, minimumColumnGap, QUESTION_GAP_PX_DEFAULT, QUESTION_GAP_PX_MAX, QUESTION_GAP_PX_MIN } from '@/math/activity-spacing'
+import { hasAdjustableColumnGrid } from '@/math/column-arith'
 import { INLINE_BLANK_PX_DEFAULT, INLINE_BLANK_PX_MAX, INLINE_BLANK_PX_MIN } from '@/tcf/inline-blank'
 import type { CoordTool } from '@/components/generator/useCoordEditing'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
@@ -252,7 +253,8 @@ export function SettingsPanel({
           </div>
           {valueKind && <MathValuesSettings
             key={activeBlock.exerciseType === ILLUSTRATED_DIVISION ? `${questionScope}:${activeBlock.numeracyVariant ?? ''}` : questionScope}
-            block={activeBlock} onApply={settings.applyMathValues} />}
+            block={activeBlock} onApply={settings.applyMathValues}
+            onGridColumnsChange={additionColumnDigits => updatePage({ additionColumnDigits })} />}
           <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions }}>
             {children}
           </ActivityQuestionsContext.Provider>
@@ -494,7 +496,9 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
     .flatMap((sheet) => sheet.blocks.filter(isActiveBlock))[0]
   const items = rendered?.items ?? []
   const columns = rendered ? worksheetBlockColumns(rendered) : 1
-  const columnGapMinimum = minimumColumnGap(columns, items)
+  const columnGrid = hasAdjustableColumnGrid(p.activeBlock.exerciseType)
+  const gridGap = columnGrid ? COLUMN_GRID_GAP : 0
+  const columnGapMinimum = gridGap || minimumColumnGap(columns, items)
   const hasRowSpacing = items.length > columns || items.some(({ layout }) => layout !== 'inline')
   const hasColumnSpacing = columns > 1 && items.length > 1
   const standard = p.mathAssessment === 'standard' || p.frenchAssessment === 'standard'
@@ -567,9 +571,9 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
                   onReset={p.activeBlock.answerLineHeightPx == null ? undefined : () => p.updatePage({ answerLineHeightPx: undefined })} />
               </div>}
               {hasRowSpacing && <div className="settings-section">
-                <RangeSetting label="Entre les lignes de questions" min={QUESTION_GAP_PX_MIN} max={QUESTION_GAP_PX_MAX}
-                  value={p.activeBlock.questionGapPx ?? QUESTION_GAP_PX_DEFAULT}
-                  onChange={updateQuestionGap}
+                <RangeSetting label="Entre les lignes de questions" min={gridGap || QUESTION_GAP_PX_MIN} max={QUESTION_GAP_PX_MAX + gridGap}
+                  value={gridGap + (p.activeBlock.questionGapPx ?? (columnGrid ? 0 : QUESTION_GAP_PX_DEFAULT))}
+                  onChange={value => updateQuestionGap(value - gridGap)}
                   onReset={p.activeBlock.questionGapPx == null ? undefined : () => updateQuestionGap(undefined)} />
               </div>}
               {hasColumnSpacing && <SpacingField name="Entre les colonnes" value={p.activeBlock.columnGapPx} minimum={columnGapMinimum}

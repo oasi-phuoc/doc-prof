@@ -11,8 +11,9 @@ export const ADDITION_COLUMN_VARIANTS = {
   poses: { label: 'Nombres posés', instruction: 'Effectuez les additions en colonnes. Écrivez le résultat et les retenues.' },
   'a-poser': { label: 'À poser', instruction: 'Posez les nombres dans le tableau, puis calculez.' },
 } as const
-export const ADDITION_GRID_MIN = 2
-export const ADDITION_GRID_MAX = 12
+export const COLUMN_GRID_MIN = 2
+export const COLUMN_GRID_MAX = 12
+export const COLUMN_GRID_DEFAULT = 5
 export const COLUMN_MULTIPLICATION_GRID_DIGITS = 9
 export const MAX_DECIMAL_COLUMN_DIGITS = 12
 export const COLUMN_DIVISION_GRID_DIGITS = 5
@@ -31,11 +32,12 @@ const SUBTRACTION_COLUMN_VARIANTS = {
 export const isSchoolColumn = (type: string) => type === ADDITION_COLUMN || type === SUBTRACTION_COLUMN
 export const isSchoolColumnLayout = (type: string) =>
   isSchoolColumn(type) || type === LEGACY_ADDITION_COLUMN || type === LEGACY_SUBTRACTION_COLUMN
+export const hasAdjustableColumnGrid = (type: string) => isSchoolColumnLayout(type) || isColumnMultiplication(type)
 export const schoolColumnVariants = (type: string) =>
   type === SUBTRACTION_COLUMN ? SUBTRACTION_COLUMN_VARIANTS : ADDITION_COLUMN_VARIANTS
 
-export function additionGridColumns(value = 7) {
-  return Number.isFinite(value) ? Math.max(ADDITION_GRID_MIN, Math.min(ADDITION_GRID_MAX, Math.trunc(value))) : 7
+export function columnGridColumns(value = COLUMN_GRID_DEFAULT) {
+  return Number.isFinite(value) ? Math.max(COLUMN_GRID_MIN, Math.min(COLUMN_GRID_MAX, Math.trunc(value))) : COLUMN_GRID_DEFAULT
 }
 
 export function normalizeLegacySchoolColumn<T extends ExerciseBlock>(block: T): T {
@@ -413,35 +415,21 @@ function padDigitRow(row: string[] | undefined, width: number): string[] {
   return [...Array.from({ length: width - src.length }, () => ''), ...src]
 }
 
-export function padColumnMultiplication(item: MathItem): MathItem {
-  if (item.layout !== 'column' && item.layout !== 'column-empty') return item
-  const width = Math.max(COLUMN_MULTIPLICATION_GRID_DIGITS,
-    item.digitsA?.length ?? 0, item.digitsB?.length ?? 0, item.digitsResult?.length ?? 0,
-    ...(item.digitsPartials?.map(row => row.length) ?? []))
-  return {
-    ...item,
-    digitsA: padDigitRow(item.digitsA, width),
-    digitsB: padDigitRow(item.digitsB, width),
-    digitsResult: padDigitRow(item.digitsResult, width),
-    carries: padDigitRow(item.carries, width),
-    digitsPartials: item.digitsPartials?.map(row => padDigitRow(row, width)),
-  }
-}
-
-export function resizeSchoolColumns(items: MathItem[], columns?: number): MathItem[] {
+export function resizeColumnGrids(items: MathItem[], columns?: number): MathItem[] {
   const rows = (item: MathItem) => [item.digitsA, item.digitsB, item.digitsResult, item.carries]
-  let width = additionGridColumns(columns)
+  let width = columnGridColumns(columns)
   for (const item of items) {
     width = Math.max(width, (item.decimalPlaces ?? 0) + 1)
-    for (const row of rows(item)) {
+    for (const row of [...rows(item), ...(item.digitsPartials ?? [])]) {
       const first = row?.findIndex(digit => digit.trim() !== '') ?? -1
       if (row && first >= 0) width = Math.max(width, row.length - first)
     }
   }
   return items.map(item => {
     if (item.layout !== 'column' && item.layout !== 'column-empty') return item
-    const [digitsA, digitsB, digitsResult, carries] = rows(item).map(row => padDigitRow(row?.slice(-width), width))
-    return { ...item, digitsA, digitsB, digitsResult, carries }
+    const fit = (row: string[] | undefined) => padDigitRow(row?.slice(-width), width)
+    const [digitsA, digitsB, digitsResult, carries] = rows(item).map(fit)
+    return { ...item, digitsA, digitsB, digitsResult, carries, digitsPartials: item.digitsPartials?.map(fit) }
   })
 }
 

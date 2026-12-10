@@ -43,11 +43,13 @@
 
 .grouped-problem-illustrations.has-scenes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--problem-scene-columns), minmax(0, 1fr));
   gap: 2mm;
   max-width: 140mm;
 }
 .grouped-problem-illustrations.has-scenes figure { min-width: 0; max-width: none; }
 .grouped-problem-illustrations.has-scenes .grouped-problem-pictures { width: 100%; }
-.grouped-problem-illustrations.has-scenes img { width: 100%; height: 26mm; }
-.a5-half .grouped-problem-illustrations.has-scenes img { height: 20mm; }
+.grouped-problem-illustrations.has-scenes [data-scene] img { width: 100%; height: 29mm; }
+.grouped-problem-illustrations.has-scenes figure:not([data-scene]) img { height: 20mm; width: 20mm; }
+.a5-half .grouped-problem-illustrations.has-scenes [data-scene] img { height: 20mm; }
+.problem-net-diagram { width: min(100%, 125mm); display: block; margin-block: 1.2mm 2mm; font-size: 14px; font-weight: 700; fill: var(--ink); }

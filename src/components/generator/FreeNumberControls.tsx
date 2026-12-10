@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { NumberEntry } from './NumberEntry'
 import { SelectBox } from './SelectBox'
+import { ColumnsToggle } from './QuestionsColumnsFields'
 import { freeDecimalPlaces, MAX_FREE_DECIMAL_PLACES } from '@/math/difficulty'
 import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX } from '@/math/counting-collections'
 import { CHOCOLATE_PORTION_MAX, pictureMathTypes } from '@/math/arithmetic-pictures'
+import { columnGridColumns, COLUMN_GRID_MAX, COLUMN_GRID_MIN, hasAdjustableColumnGrid } from '@/math/column-arith'
 import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureForm, divisionPictureStyle, ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import type { ExerciseBlock } from '@/math/types'
 import { worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, worksheetValueKind, worksheetValueRange, type WorksheetValueFields } from '@/math/worksheet-values'
@@ -11,11 +13,13 @@ import { worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, 
 export type ApplyMathValues = (fields: WorksheetValueFields, all: boolean) => { applied: number; message: string }
 
 const decimalPlaceOptions = Array.from({ length: MAX_FREE_DECIMAL_PLACES + 1 }, (_, i) => <option key={i} value={i}>{i}</option>)
+const columnGridChoices = Array.from({ length: COLUMN_GRID_MAX - COLUMN_GRID_MIN + 1 }, (_, i) => i + COLUMN_GRID_MIN)
 const display = (value: number) => value.toLocaleString('fr-CH', { maximumFractionDigits: MAX_FREE_DECIMAL_PLACES })
 
-export function MathValuesSettings({ block, onApply }: {
+export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   block: ExerciseBlock
   onApply: ApplyMathValues
+  onGridColumnsChange: (columns: number) => void
 }) {
   const range = worksheetValueRange(block)!
   const kind = worksheetValueKind(block)
@@ -110,6 +114,8 @@ export function MathValuesSettings({ block, onApply }: {
             value={fields.numberResultMax ?? ''}
             onChange={event => change({ numberResultMax: event.currentTarget.value === '' ? undefined : event.currentTarget.valueAsNumber })} />
         </label>}
+        {hasAdjustableColumnGrid(block.exerciseType) && <ColumnsToggle label="Colonnes de la grille"
+          value={columnGridColumns(block.additionColumnDigits)} choices={columnGridChoices} onChange={onGridColumnsChange} />}
         <div className="worksheet-value-toolbar">
           {allowsDecimals && <div className="mode-toggle-block">
             <b>Décimales</b>
