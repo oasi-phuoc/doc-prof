@@ -11,6 +11,8 @@
 .problem-action-sequence figure { min-width: 0; margin: 0; text-align: center; }
 .problem-action-sequence img { display: block; width: 100%; height: 34mm; object-fit: contain; }
 .problem-action-sequence figcaption { margin-top: 1.2mm; font-size: .9em; font-weight: 400; line-height: 1.25; }
+.problem-action-objects { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; gap: 1mm; }
+.problem-action-objects img { object-position: center bottom; padding: 1mm; }
 .a5-half .problem-action-sequence { gap: 2mm; }
 .a5-half .problem-action-sequence img { height: 23mm; }
 

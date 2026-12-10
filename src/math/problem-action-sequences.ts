@@ -1,6 +1,7 @@
 import { additionSubtractionCaptions, additionSubtractionSceneCounts } from './addition-subtraction-scenes'
 import divisionScenes from './division-problem-scenes.json'
 import { withoutWrittenProblemTitle } from './falc-problems'
+import { additionalProblemSequence } from './illustrated-problems'
 import mixedSubtractionScenes from './mixed-subtraction-problem-scenes.json'
 import multiplicationScenes from './multiplication-problem-scenes.json'
 import { subtractionActionSequence } from './subtraction-illustrations'
@@ -15,7 +16,11 @@ const numberedSceneFolders: ReadonlyArray<readonly [string, ReadonlyMap<string, 
   ['soustraction-division', new Map(Object.entries(mixedSubtractionScenes['soustraction-division']))],
 ]
 
-export function problemActionSequence(item: MathItem) {
+type ProblemActionScene = { image: string; label: string; scene: true; accessory?: string }
+
+export function problemActionSequence(item: MathItem): { question: string; scenes: ProblemActionScene[] } | undefined {
+  const additional = additionalProblemSequence(item)
+  if (additional) return additional
   const subtraction = subtractionActionSequence(item)
   if (subtraction) return subtraction
   const id = item.problemTemplateId

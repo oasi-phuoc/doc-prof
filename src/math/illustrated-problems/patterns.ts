@@ -1,6 +1,6 @@
-type Draw = (x: number, y: number, z: number) => number[]
+type Draw = (x: number, y: number, z: number, w: number) => number[]
 
-type Rule = {
+export type ProblemPattern = {
   steps: string[]
   labels: string[]
   draw: Draw
@@ -45,4 +45,9 @@ export const problemPatterns = {
   MD: { steps: ['a × b', 'r1 ÷ c'], labels: ['Nombre de groupes', 'Par groupe', 'Nombre ou taille des parts'], draw: (x, y, z) => [x, y * z, z] },
   DM: { steps: ['a ÷ b', 'r1 × c'], labels: ['Valeur totale', 'Nombre initial', 'Nouveau nombre'], draw: (x, y, z) => [x * y, y, z] },
   MDp: { steps: ['b ÷ c', 'a × r1'], labels: ['Nombre de groupes', 'Quantité par groupe', 'Parts dans un groupe'], draw: (x, y, z) => [x, y * z, z] },
-} satisfies Record<string, Rule>
+  MAS: { steps: ['a × b', 'r1 + c', 'r2 − d'], labels: ['Nombre de groupes', 'Par groupe', 'Ajout', 'Retrait'], draw: (x, y, z, w) => [x, y, z, w] },
+  MSD: { steps: ['a × b', 'r1 − c', 'r2 ÷ d'], labels: ['Nombre de groupes', 'Par groupe', 'Retrait', 'Nombre de parts'],
+    draw: (x, y, _z, w) => [x, y, x * y % w || w, w] },
+  MASD: { steps: ['a × b', 'r1 + c', 'r2 − d', 'r3 ÷ e'], labels: ['Nombre de groupes', 'Par groupe', 'Ajout', 'Retrait', 'Nombre de parts'],
+    draw: (x, y, z, w) => [x, y, z, (x * y + z) % w || w, w] },
+} satisfies Record<string, ProblemPattern>

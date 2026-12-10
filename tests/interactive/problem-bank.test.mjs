@@ -10,7 +10,7 @@ const {
   groupedProblemQuestionLimit, problemSelectionForOperations,
 } = load(root + '/src/math/grouped-problems.ts')
 const { withoutWrittenProblemTitle } = load(root + '/src/math/falc-problems.ts')
-const { illustratedProblemBank } = load(root + '/src/math/illustrated-problems/index.ts')
+const { additionalProblemBank, illustratedProblemBank } = load(root + '/src/math/illustrated-problems/index.ts')
 const additionScenes = load(root + '/src/math/illustrated-problems/addition-scenes.json')
 const multiplicationDivisionScenes = load(root + '/src/math/illustrated-problems/multiplication-division-scenes.json')
 const { problemIllustrations, problemNetDimensions } = load(root + '/src/math/problem-illustrations.ts')
@@ -22,13 +22,14 @@ const { fmt } = load(root + '/src/math/column-arith.ts')
 const family = ALL_OPERATIONS_PROBLEMS
 const options = groupedProblemOptions(family)
 const once = (id, seed = 52) => groupedProblemItems(family, 1, createRng(seed), 'facile', id)[0]
+const addedIds = new Set(additionalProblemBank.map(({ id }) => id))
 
 for (const [operation, folder, bank] of [
   ['+', 'addition', additionScenes],
   ['×÷', 'multiplication-division', multiplicationDivisionScenes],
 ]) {
   test(`chaque action de la banque ${operation} a sa propre image`, () => {
-    const ids = new Set(groupedProblemOptions(family, operation).map(({ id }) => id))
+    const ids = new Set(groupedProblemOptions(family, operation).map(({ id }) => id).filter(id => !addedIds.has(id)))
     assert.deepEqual(new Set(Object.keys(bank)), ids)
     const images = new Set()
     for (const [id, scenes] of Object.entries(bank)) {
@@ -46,27 +47,28 @@ for (const [operation, folder, bank] of [
 }
 
 test('la banque atteint les quotas et les tirages par opération ne répètent aucun modèle', () => {
-  const groups = new Map(groupedProblemOperations(family).map(({ key, count }) => [key, count]))
-  assert.deepEqual(groups, new Map([
-    ['+', 100], ['−', 100], ['×', 100], ['÷', 100],
-    ['+−', 50], ['+×', 50], ['+÷', 50], ['−×', 50], ['−÷', 50], ['×÷', 50], ['multiple', 8],
-  ]))
-  assert.equal(options.length, 708)
+  const allKeys = ['+', '−', '×', '÷', '+−', '+×', '+÷', '−×', '−÷', '×÷', 'multiple']
+  assert.equal(options.length, 1100)
   assert.equal(new Set(options.map(({ id }) => id)).size, options.length)
   for (const type of Object.keys(groupedProblemFamilies)) {
+    const keys = type === 'problemes-additions-soustractions' ? ['+', '−', '+−']
+      : type === 'problemes-multiplications-divisions' ? ['×', '÷', '+×', '+÷', '−×', '−÷', '×÷', 'multiple'] : allKeys
+    const groups = groupedProblemOperations(type)
+    assert.deepEqual(groups.map(({ key, count }) => [key, count]), keys.map(key => [key, 100]), type)
     const available = new Set(groupedProblemOptions(type).map(({ id }) => id))
     assert.equal(groupedProblemQuestionLimit(type), available.size)
     const items = groupedProblemItems(type, available.size + 1, createRng(85), 'facile')
     assert.equal(items.length, available.size, type)
     assert.deepEqual(new Set(items.map(({ problemTemplateId }) => problemTemplateId)), available, type)
-  }
-  for (const [key, count] of groups) {
-    const allowed = new Set(groupedProblemOptions(family, key).map(({ id }) => id))
-    const selection = problemSelectionForOperations(key)
-    assert.equal(groupedProblemQuestionLimit(family, selection), count)
-    const items = groupedProblemItems(family, count + 1, createRng(85), 'facile', selection)
-    assert.equal(items.length, count, key)
-    assert.deepEqual(new Set(items.map(({ problemTemplateId }) => problemTemplateId)), allowed, key)
+    for (const { key, count } of groups) {
+      const allowed = new Set(groupedProblemOptions(type, key).map(({ id }) => id))
+      const selection = problemSelectionForOperations(key)
+      assert.equal(groupedProblemQuestionLimit(type, selection), count)
+      const selected = groupedProblemItems(type, count + 1, createRng(85), 'facile', selection)
+      assert.equal(selected.length, count, key)
+      assert.deepEqual(new Set(selected.map(({ problemTemplateId }) => problemTemplateId)), allowed, key)
+      if (key === 'multiple') assert(selected.some(item => item.calcAnswer.split('\n').length >= 4), type)
+    }
   }
 })
 
@@ -95,7 +97,7 @@ test('les énoncés sont distincts sans les valeurs numériques et chaque modèl
     const figures = problemIllustrations(item)
     assert(figures.length || problemNetDimensions(item.prompt), `Illustration absente pour ${id}`)
     const actionFolder = illustratedOperationFolders.get(operations.join(''))
-    if (actionFolder) {
+    if (actionFolder && !addedIds.has(id)) {
       assert(problemActionSequence(item), id)
       assert(figures.length && figures.every(figure => figure.scene), id)
       for (const { image } of figures) {
@@ -107,6 +109,40 @@ test('les énoncés sont distincts sans les valeurs numériques et chaque modèl
     for (const { image } of figures) {
       const asset = 'public' + image
       assert(assets.has(asset) || existsSync(root + '/' + asset), `${id} référence une image absente : ${image}`)
+    }
+  }
+})
+
+test('les nouveaux problèmes de chaque rubrique ont des données illustrées et un corrigé exact', () => {
+  const assets = new Set(execFileSync('git', ['ls-files', '-z', 'public/lib/images'], {
+    cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
+  }).split('\0'))
+  const statements = new Set()
+  for (const type of Object.keys(groupedProblemFamilies).filter(type => type !== family)) {
+    const items = groupedProblemItems(type, groupedProblemQuestionLimit(type), createRng(52), 'facile')
+    for (const item of items.filter(({ problemTemplateId }) => addedIds.has(problemTemplateId))) {
+      const { problemTemplateId: id, prompt } = item
+      const facts = withoutWrittenProblemTitle(prompt)
+      const statement = statementWithoutNumbers(facts)
+      assert(!statements.has(statement), id)
+      statements.add(statement)
+      const sequence = problemActionSequence(item)
+      assert(sequence?.scenes.length >= 2, id)
+      assert.equal([...sequence.scenes.map(({ label }) => label), sequence.question].join('\n'), facts, id)
+      for (const { image, accessory } of sequence.scenes) {
+        assert(assets.has('public' + image), image)
+        assert(assets.has('public' + accessory), accessory)
+      }
+      checkCorrection(item)
+      const source = problemNumberSource(item)
+      assert(source, id)
+      const first = source.controls[0].key
+      const value = source.values[first]
+      const edited = [1, 6, 12, 60].map(delta => changeProblemNumber(item, source, first, value + delta)).find(Boolean)
+      assert(edited, id)
+      assert.notEqual(edited.responseAnswer, item.responseAnswer, id)
+      const updated = problemActionSequence(edited)
+      assert.equal([...updated.scenes.map(({ label }) => label), updated.question].join('\n'), withoutWrittenProblemTitle(edited.prompt), id)
     }
   }
 })

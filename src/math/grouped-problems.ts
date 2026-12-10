@@ -1,7 +1,7 @@
 import { listFalcProblems, falcProblemTypes, isOperationWordProblem } from './falc-problems'
 import { fixedProblemFormulas } from './fixed-problem-formulas'
 import { groupedProblemFamilies, isGroupedProblem, type GroupedProblemFamily as Family } from './grouped-problem-families'
-import { illustratedProblemBank } from './illustrated-problems'
+import { additionalProblemBank, illustratedProblemBank } from './illustrated-problems'
 import { tryGenerateMathFoundations } from './foundations-practice'
 import { withProblemDecimals } from './problem-number-source'
 import { createRng, shuffle, type Rng } from './rng'
@@ -39,7 +39,7 @@ export const isGroupedProblemSource = (type: string) => groupedSources.has(type)
 const currency = /\b(?:CHF|francs?|centimes?|euros?)\b/i
 const timeUnit = /\b(?:h(?:eures?)?|minutes?|min|secondes?)\b/i
 
-const illustratedOperations = new Map(illustratedProblemBank.map(({ id, operations }) => [id, operations]))
+const illustratedOperations = new Map([...illustratedProblemBank, ...additionalProblemBank].map(({ id, operations }) => [id, operations]))
 const divisionWithRemainderTitles = new Set(['Répartir les places', 'Trier les vignettes'])
 
 function problemOperations(item: MathItem) {
@@ -102,11 +102,6 @@ const entries: Entry[] = [
   },
 ]
 
-const labels = new Intl.Collator('fr-CH', { sensitivity: 'base', numeric: true })
-const entriesByFamily = Object.fromEntries(Object.keys(groupedProblemFamilies).map(family => [family, entries
-  .filter(entry => family === ALL_OPERATIONS_PROBLEMS || entry.family === family)
-  .toSorted((a, b) => labels.compare(a.label, b.label))])) as Record<Family, Entry[]>
-
 const operationLabels: ReadonlyArray<readonly [string, string]> = [
   ['+', 'Addition'], ['−', 'Soustraction'], ['×', 'Multiplication'], ['÷', 'Division'],
   ['+−', '+ et −'], ['+×', '+ et ×'], ['+÷', '+ et ÷'], ['−×', '− et ×'], ['−÷', '− et ÷'], ['×÷', '× et ÷'],
@@ -115,6 +110,34 @@ const operationLabels: ReadonlyArray<readonly [string, string]> = [
 const filterPrefix = 'operations:'
 const operationKey = (entry: Entry) => entry.operations.length > 2 ? 'multiple' : entry.operations.join('')
 export const problemSelectionForOperations = (key: string) => key ? filterPrefix + key : undefined
+
+const operationBankSize = 100
+const labels = new Intl.Collator('fr-CH', { sensitivity: 'base', numeric: true })
+
+function completeProblemBank(existing: Entry[], additions: Entry[]) {
+  const counts = new Map<string, number>()
+  for (const entry of existing) {
+    const key = operationKey(entry)
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
+  const selected = [...existing]
+  for (const entry of additions) {
+    const key = operationKey(entry)
+    const count = counts.get(key) ?? 0
+    if (count >= operationBankSize) continue
+    selected.push(entry)
+    counts.set(key, count + 1)
+  }
+  return selected
+}
+
+function entriesForFamily(family: string) {
+  const matchesFamily = (entry: Entry) => family === ALL_OPERATIONS_PROBLEMS || entry.family === family
+  return completeProblemBank(entries.filter(matchesFamily), additionalProblemBank.filter(matchesFamily))
+    .sort((a, b) => labels.compare(a.label, b.label))
+}
+
+const entriesByFamily = Object.fromEntries(Object.keys(groupedProblemFamilies).map(family => [family, entriesForFamily(family)])) as Record<Family, Entry[]>
 
 export function groupedProblemOperationFilter(type: string, selection?: string): string {
   if (!selection || !isGroupedProblem(type)) return ''

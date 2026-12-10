@@ -1,5 +1,5 @@
 import { compileFixedProblem } from './fixed-problem-values'
-import { illustratedProblemBank } from './illustrated-problems'
+import { additionalProblemTitles, illustratedProblemBank } from './illustrated-problems'
 import { int, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
@@ -219,6 +219,7 @@ const byPrompt = new Map(writtenProblems.map(entry => [entry.item.prompt, entry.
 const writtenProblemTitles = new Set([
   ...writtenProblems.map(entry => entry.label),
   ...illustratedProblemBank.map(entry => entry.label),
+  ...additionalProblemTitles,
   'Sachets de ballons', 'Paquets de pailles',
 ])
 

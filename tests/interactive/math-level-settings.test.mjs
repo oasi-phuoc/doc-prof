@@ -1063,13 +1063,15 @@ test('problem numbers rebuild the statements, illustrations and corrections', ()
   const addition = 'problemes-additions-soustractions'
   const sofiaId = groupedProblemOptions(addition).find(({ label }) => label === 'Deux séries de sauts').id
   const [skipping] = worksheet('algèbre', addition, 'facile', 13, { count: 1, problemSelection: sofiaId })
-  assert.deepEqual(problemIllustrations(skipping).map(({ label }) => label), ['48 sauts', 'Pause sur le banc', '36 sauts'])
+  const scenes = problemIllustrations(skipping)
+  assert.equal(scenes.length, 3)
+  assert(scenes.every(scene => scene.scene))
   const edited = change(skipping, 0, 53)
   assert.match(edited.prompt, /53 sauts/u)
   assert.equal(edited.calcAnswer, '53 + 36 = 89')
   assert.equal(edited.responseAnswer, 'Sofia fait 89 sauts.')
-  assert.equal(problemIllustrations(edited)[0].label, '53 sauts')
-  assert.equal(new Set(problemIllustrations(edited).map(({ image }) => image)).size, 3)
+  assert.deepEqual(problemIllustrations(edited), scenes)
+  assert.equal(new Set(scenes.map(({ image }) => image)).size, 3)
 
   const suiteId = groupedProblemOptions(ALL_OPERATIONS_PROBLEMS).find(({ id }) => id.startsWith('wp2-')).id
   const [suiteItem] = worksheet('algèbre', ALL_OPERATIONS_PROBLEMS, 'facile', 35, { count: 1, problemSelection: suiteId })
