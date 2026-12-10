@@ -620,6 +620,9 @@ export function LibreActivityEditor({
           exerciseType={activeBlock.exerciseType}
           problemDecimalPlaces={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType)
             ? activeBlock.numberDecimals ? freeDecimalPlaces(activeBlock.numberDecimalPlaces ?? 2) : 0 : undefined}
+          problemBounds={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType) &&
+            (activeBlock.numberMin != null || activeBlock.numberMax != null)
+            ? { min: activeBlock.numberMin, max: activeBlock.numberMax } : undefined}
           instruction={isNumberLibreDomain && !activeBlock.libreInstruction ? mathInstructionLines(arithmeticInstruction).join('\n') : arithmeticInstruction}
           items={arithmeticItems}
           givens={renderedBlock?.givens}

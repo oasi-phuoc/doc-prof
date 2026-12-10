@@ -64,6 +64,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     phraseInstruction: page.phraseInstruction,
     problemDraftGrids: page.problemDraftGrids,
     problemHelp: page.problemHelp,
+    problemTextLevel: page.problemTextLevel,
     problemSelection: page.problemSelection,
     numeracyVariant: page.numeracyVariant,
     divisionWithRemainder: page.divisionWithRemainder,

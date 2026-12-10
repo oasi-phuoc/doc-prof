@@ -287,6 +287,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     columns: type.preferredColumns ?? 2,
     problemSelection: prev?.exerciseType === type.id ? prev.problemSelection : undefined,
     problemHelp: prev?.exerciseType === type.id ? prev.problemHelp : undefined,
+    problemTextLevel: prev?.exerciseType === type.id ? prev.problemTextLevel : undefined,
     ...(type.id === ILLUSTRATED_DIVISION && prev?.exerciseType !== type.id && {
       numberLibre: undefined, numberMin: undefined, numberMax: undefined, numberResultMax: undefined,
     }),

@@ -123,7 +123,7 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   if (!kind) return undefined
   if (kind === 'problem') {
     if (!includeActivityDefaults && !config.numberLibre) return undefined
-    return { min: 0, max: 100, decimals: config.numberDecimals ?? true, places: freeDecimalPlaces(config.numberDecimalPlaces ?? 2) }
+    return { min: config.numberMin ?? 0, max: config.numberMax ?? 100, decimals: config.numberDecimals ?? true, places: freeDecimalPlaces(config.numberDecimalPlaces ?? 2) }
   }
   if (kind === 'column-multiplication') return columnMultiplicationRange(config)
   const type = config.exerciseType
@@ -170,7 +170,19 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
 
 export function worksheetValueError(config: ValueConfig): string | undefined {
   const kind = worksheetValueKind(config)
-  if (!kind || kind === 'problem') return undefined
+  if (!kind) return undefined
+  if (kind === 'problem') {
+    const { numberMin = 0, numberMax = Number.MAX_SAFE_INTEGER / 1000 } = config
+    if (!Number.isFinite(numberMin) || !Number.isFinite(numberMax) || numberMin < 0 || numberMax < numberMin) {
+      return 'Choisissez des bornes positives ou nulles, avec un minimum inférieur ou égal au maximum.'
+    }
+    const count = config.numberDecimals === false ? 0 : freeDecimalPlaces(config.numberDecimalPlaces ?? 2)
+    const scale = count && config.exerciseType === 'problemes-argent' ? 20 : 10 ** count
+    const first = Math.ceil(numberMin * scale - 1e-9)
+    const last = Math.floor(numberMax * scale + 1e-9)
+    if (!Number.isSafeInteger(last) || first > last) return 'La plage ne contient aucune valeur utilisable avec cette précision.'
+    return undefined
+  }
   if (config.exerciseType === pictureMathTypes.chocolateDivision) {
     const low = config.numberSecondMin ?? 1
     const high = config.numberSecondMax ?? CHOCOLATE_PORTION_MAX

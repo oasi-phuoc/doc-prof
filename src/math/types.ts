@@ -58,6 +58,8 @@ export type PhraseToken = {
 export type PhraseImageClue = {category:PhraseCategory;label:string;imageSrc?:string}
 
 export type PreviewMode = 'student' | 'answers'
+export type ProblemTextLevel = 'a1' | 'a2'
+
 export type Difficulty = 'facile' | 'moyen' | 'avance'
 export type Figure =
   | 'rectangle'
@@ -498,6 +500,7 @@ export type MathItem = {
   worksheetPractice?: import('./worksheet-practice').WorksheetPractice
   readingChart?: import('./reading-charts').ReadingChart
   mentalPractice?: import('./mental-practice').MentalPractice
+  complexProblem?: import('./complex-problems').ComplexProblem
   measurement?: import('./measurement-pictures').MeasurementPicture
   santePractice?: import('@/sante/pratique-types').SantePracticeItem
   societeSupport?: import('@/societe/types').SocieteSupport
@@ -1143,6 +1146,7 @@ export type ExerciseBlock = {
    */
   problemDraftGrids?: boolean[]
   problemHelp?: boolean
+  problemTextLevel?: ProblemTextLevel
   problemSelection?: string
   numeracyVariant?: string
   divisionWithRemainder?: boolean
@@ -1527,6 +1531,7 @@ export type WorksheetBlock = {
   document?: WorksheetDocument
   problemDraftGrids?: boolean[]
   problemHelp?: boolean
+  problemTextLevel?: ProblemTextLevel
   additionMentalVariant?: import('./arithmetic-pictures').AdditionMentalVariant
   problemChoiceFormat?: import('./problem-study').ProblemChoiceFormat
   frisePalette?: import('@/logique/frise').FrisePalette

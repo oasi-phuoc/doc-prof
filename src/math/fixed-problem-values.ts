@@ -19,7 +19,7 @@ const numeric = (text: string) => {
   return word >= 0 ? word : Number(text.replace(/\s/gu, '').replace(',', '.'))
 }
 
-export type ProblemNumber = { key: string; label: string; places: number }
+export type ProblemNumber = { key: string; label: string; places: number; money?: boolean }
 
 export function calculateProblemFormula(formula: string, values: Record<string, number>): number {
   const tokens = formula.match(/r\d+|[a-z]+|[+−×÷(),]/gu) ?? []
@@ -121,9 +121,10 @@ export function compileFixedProblem(item: MathItem, id: string) {
     const suffix = /^\s*([\p{L}’ -]+)/u.exec(after)?.[1]?.trim() ?? ''
     const description = title === 'Deux séries de sauts' ? (key === 'a' ? 'Sauts avant la pause' : 'Sauts après la pause')
       : suffix.split(/\s+/u).slice(0, 3).join(' ')
-    const places = moneyUnit.test(suffix) || title === 'Comparer des ordinateurs' ? 2
+    const money = moneyUnit.test(suffix) || title === 'Comparer des ordinateurs'
+    const places = money ? 2
       : decimalUnit.test(suffix) || !Number.isInteger(initial[key]) ? 3 : 0
-    controls.push({ key, label: title === 'Deux séries de sauts' ? description : `Donnée ${controls.length + 1}${description ? ` · ${description}` : ''}`, places })
+    controls.push({ key, label: title === 'Deux séries de sauts' ? description : `Donnée ${controls.length + 1}${description ? ` · ${description}` : ''}`, places, money })
   })
   if (!controls.length) return
   const baseline = solve(formulas, initial).outcomes

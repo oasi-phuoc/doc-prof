@@ -866,7 +866,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! + v.b!
       return {
-        prompt: `Hier, ${f(v.a!)} pages ont été lues. Aujourd’hui, ${f(v.b!)} pages. Combien de pages en tout ?`,
+        prompt: `Hier, ${f(v.a!)} pages ont été lues. Aujourd’hui, ${f(v.b!)} pages. Combien de pages ont été lues en tout ?`,
         calc: `${f(v.a!)} + ${f(v.b!)}`,
         response: `${f(r)} pages ont été lues.`,
         result: r,
@@ -1026,7 +1026,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `Un caillou est posé tous les ${f(v.b!)} pas. Combien de pas pour ${f(v.a!)} cailloux ?`,
+        prompt: `Un caillou est posé tous les ${f(v.b!)} pas. Combien de pas faut-il faire pour poser ${f(v.a!)} cailloux ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
         response: `Cela fait ${f(r)} pas.`,
         result: r,
@@ -1047,7 +1047,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! + v.b! + v.c!
       return {
-        prompt: `Il y a ${f(v.a!)} bonbons rouges, ${f(v.b!)} verts et ${f(v.c!)} jaunes. Combien de bonbons en tout ?`,
+        prompt: `Il y a ${f(v.a!)} bonbons rouges, ${f(v.b!)} verts et ${f(v.c!)} jaunes. Combien y a-t-il de bonbons en tout ?`,
         calc: `${f(v.a!)} + ${f(v.b!)} + ${f(v.c!)}`,
         response: `Il y a ${f(r)} bonbons.`,
         result: r,
@@ -1111,7 +1111,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `Chaque bac contient ${f(v.b!)} livres. Combien de livres dans ${f(v.a!)} bacs ?`,
+        prompt: `Chaque bac contient ${f(v.b!)} livres. Combien y a-t-il de livres dans ${f(v.a!)} bacs ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
         response: `Il y a ${f(r)} livres.`,
         result: r,
@@ -1231,7 +1231,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `${f(v.a!)} cartes contiennent chacune ${f(v.b!)} papillons. Combien de papillons en tout ?`,
+        prompt: `${f(v.a!)} cartes contiennent chacune ${f(v.b!)} papillons. Combien y a-t-il de papillons en tout ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
         response: `Il y a ${f(r)} papillons.`,
         result: r,
@@ -1331,7 +1331,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `Chaque bloc contient ${f(v.b!)} feuilles. Combien de feuilles dans ${f(v.a!)} blocs ?`,
+        prompt: `Chaque bloc contient ${f(v.b!)} feuilles. Combien y a-t-il de feuilles dans ${f(v.a!)} blocs ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
         response: `Il y a ${f(r)} feuilles.`,
         result: r,
@@ -1542,7 +1542,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b! * 12
       return {
-        prompt: `${f(v.a!)} poules pondent chacune ${f(v.b!)} œufs par mois. Combien d’œufs en une année ?`,
+        prompt: `${f(v.a!)} poules pondent chacune ${f(v.b!)} œufs par mois. Combien d’œufs ces poules pondent-elles en une année ?`,
         calc: `${f(v.a!)} × ${f(v.b!)} × 12`,
         response: `Cela fait ${f(r)} œufs.`,
         result: r,
@@ -1562,7 +1562,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `Le parking a ${f(v.a!)} rangées de ${f(v.b!)} places. Combien de places en tout ?`,
+        prompt: `Le parking a ${f(v.a!)} rangées de ${f(v.b!)} places. Combien y a-t-il de places en tout ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
         response: `Il y a ${f(r)} places.`,
         result: r,
@@ -1669,7 +1669,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b! + v.c! * v.d!
       return {
-        prompt: `${f(v.a!)} fléchettes valent ${f(v.b!)} points chacune et ${f(v.c!)} fléchettes valent ${f(v.d!)} points chacune. Combien de points en tout ?`,
+        prompt: `${f(v.a!)} fléchettes valent ${f(v.b!)} points chacune et ${f(v.c!)} fléchettes valent ${f(v.d!)} points chacune. Combien de points a-t-on marqués en tout ?`,
         calc: `${f(v.a!)} × ${f(v.b!)} + ${f(v.c!)} × ${f(v.d!)}`,
         response: `Il y a ${f(r)} points.`,
         result: r,
@@ -1939,7 +1939,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! + v.b! + v.c! + v.d!
       return {
-        prompt: `La bibliothèque achète ${f(v.a!)} livres, ${f(v.b!)} albums, ${f(v.c!)} bandes dessinées et ${f(v.d!)} autres articles. Combien d’articles en tout ?`,
+        prompt: `La bibliothèque achète ${f(v.a!)} livres, ${f(v.b!)} albums, ${f(v.c!)} bandes dessinées et ${f(v.d!)} autres articles. Combien d’articles ont été achetés en tout ?`,
         calc: `${f(v.a!)} + ${f(v.b!)} + ${f(v.c!)} + ${f(v.d!)}`,
         response: `Elle achète ${f(r)} articles.`,
         result: r,
@@ -1989,7 +1989,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = (v.a! + v.b!) / 2
       return {
-        prompt: `${f(v.a!)} perles bleues sont déjà enfilées. On ajoute autant de perles bleues que de perles blanches. Le collier fini a ${f(v.b!)} perles. Combien de perles bleues en tout ?`,
+        prompt: `${f(v.a!)} perles bleues sont déjà enfilées. On ajoute autant de perles bleues que de perles blanches. Le collier fini a ${f(v.b!)} perles. Combien y a-t-il de perles bleues en tout ?`,
         calc: `(${f(v.a!)} + ${f(v.b!)}) ÷ 2`,
         response: `Il y a ${f(r)} perles bleues.`,
         result: r,
@@ -2044,7 +2044,7 @@ export const SUITE_SPECS: Spec[] = [
       const red = green - v.c!
       const r = v.a! + green + red + green
       return {
-        prompt: `Il y a ${f(v.a!)} bonnets bleus, ${f(v.b!)} bonnets verts de plus que de bleus, et autant de jaunes que de verts. Il y a ${f(v.c!)} bonnets rouges de moins que de verts. Chaque élève a fait un bonnet. Combien d’élèves ?`,
+        prompt: `Il y a ${f(v.a!)} bonnets bleus. Il y a ${f(v.b!)} bonnets verts de plus que de bonnets bleus. Il y a autant de bonnets jaunes que de bonnets verts. Il y a ${f(v.c!)} bonnets rouges de moins que de bonnets verts. Chaque élève a fait un bonnet. Combien y a-t-il d’élèves ?`,
         calc: `${f(v.a!)} + 2 × (${f(v.a!)} + ${f(v.b!)}) + (${f(v.a!)} + ${f(v.b!)} − ${f(v.c!)})`,
         response: `Il y a ${f(r)} élèves.`,
         result: r,
@@ -2071,7 +2071,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.c! + v.d!
       return {
-        prompt: `Il y a ${f(v.a!)} photos de montagnes, ${f(v.b!)} de forêts, ${f(v.c!)} de chevaux et ${f(v.d!)} de souris. Combien de photos d’animaux ?`,
+        prompt: `Il y a ${f(v.a!)} photos de montagnes, ${f(v.b!)} de forêts, ${f(v.c!)} de chevaux et ${f(v.d!)} de souris. Combien y a-t-il de photos d’animaux ?`,
         calc: `${f(v.c!)} + ${f(v.d!)}`,
         response: `Il y a ${f(r)} photos d’animaux.`,
         result: r,
@@ -2119,7 +2119,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! + v.a! + v.b!
       return {
-        prompt: `Lundi, on ramasse ${f(v.a!)} salades. Mardi, on en ramasse ${f(v.b!)} de plus. Combien de salades sur ces deux jours ?`,
+        prompt: `Lundi, on ramasse ${f(v.a!)} salades. Mardi, on en ramasse ${f(v.b!)} de plus. Combien de salades a-t-on ramassées pendant ces deux jours ?`,
         calc: `${f(v.a!)} + ${f(v.a!)} + ${f(v.b!)}`,
         response: `On en ramasse ${f(r)}.`,
         result: r,
@@ -2173,7 +2173,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! - v.b! - v.c! - v.d!
       return {
-        prompt: `La mosaïque utilise ${f(v.a!)} tesselles : ${f(v.b!)} rouges, ${f(v.c!)} bleues, ${f(v.d!)} blanches et des jaunes. Combien de tesselles jaunes ?`,
+        prompt: `La mosaïque utilise ${f(v.a!)} tesselles : ${f(v.b!)} rouges, ${f(v.c!)} bleues, ${f(v.d!)} blanches et des jaunes. Combien y a-t-il de tesselles jaunes ?`,
         calc: `${f(v.a!)} − ${f(v.b!)} − ${f(v.c!)} − ${f(v.d!)}`,
         response: `Il y a ${f(r)} tesselles jaunes.`,
         result: r,
@@ -2279,7 +2279,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `Le couloir est couvert de ${f(v.a!)} carrés de long et ${f(v.b!)} de large. Combien de carrés en tout ?`,
+        prompt: `Le couloir est couvert de ${f(v.a!)} carrés de long et ${f(v.b!)} de large. Combien y a-t-il de carrés en tout ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
         response: `Il y a ${f(r)} carrés.`,
         result: r,
@@ -2322,7 +2322,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `${f(v.a!)} feuilles contiennent chacune ${f(v.b!)} gommettes. Combien de gommettes en tout ?`,
+        prompt: `${f(v.a!)} feuilles contiennent chacune ${f(v.b!)} gommettes. Combien y a-t-il de gommettes en tout ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
         response: `Il y a ${f(r)} gommettes.`,
         result: r,
@@ -2342,7 +2342,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! + v.a! + v.b!
       return {
-        prompt: `La première fois, ${f(v.a!)} traversées. La deuxième fois, ${f(v.b!)} de plus. Combien de traversées en tout ?`,
+        prompt: `La première fois, ${f(v.a!)} traversées. La deuxième fois, ${f(v.b!)} de plus. Combien de traversées ont été effectuées en tout ?`,
         calc: `${f(v.a!)} + ${f(v.a!)} + ${f(v.b!)}`,
         response: `Il y a eu ${f(r)} traversées.`,
         result: r,
@@ -2439,7 +2439,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `L’immeuble a ${f(v.a!)} étages de ${f(v.b!)} appartements. Combien d’appartements ?`,
+        prompt: `L’immeuble a ${f(v.a!)} étages de ${f(v.b!)} appartements. Combien y a-t-il d’appartements en tout ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
         response: `Il y a ${f(r)} appartements.`,
         result: r,
@@ -2609,7 +2609,7 @@ export const SUITE_SPECS: Spec[] = [
     build: (v): Built => {
       const r = v.a! * v.b!
       return {
-        prompt: `Le sol fait ${f(v.a!)} carreaux de long et ${f(v.b!)} de large. Combien de carreaux une fois terminé ?`,
+        prompt: `Le sol fait ${f(v.a!)} carreaux de long et ${f(v.b!)} de large. Combien de carreaux faut-il pour couvrir tout le sol ?`,
         calc: `${f(v.a!)} × ${f(v.b!)}`,
         response: `Il y aura ${f(r)} carreaux.`,
         result: r,

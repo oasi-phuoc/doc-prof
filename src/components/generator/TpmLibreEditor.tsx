@@ -50,6 +50,7 @@ import { withWorksheetPractice } from '@/math/libre-worksheet-practice'
 import { productCategory } from '@/math/product-mosaic'
 import { buildDecompose, decomposeAnswer, decomposeError } from '@/math/decompose'
 import { algebraProblemOptions, rollAlgebraProblem } from '@/math/word-problems'
+import type { ProblemValueBounds } from '@/math/problem-number-source'
 import { groupedProblemItems, groupedProblemOptions, isGroupedProblem } from '@/math/grouped-problems'
 import { withoutWrittenProblemTitle } from '@/math/falc-problems'
 import { problemNumberSource } from '@/math/problem-number-source'
@@ -627,6 +628,7 @@ export function TpmLibreEditor({
   givens,
   exerciseType,
   problemDecimalPlaces,
+  problemBounds,
   liveArithmetic = false,
   fixedTest = false,
   assessmentPoints,
@@ -642,6 +644,7 @@ export function TpmLibreEditor({
   givens?: AlgebraGiven[]
   exerciseType: string
   problemDecimalPlaces?: number
+  problemBounds?: ProblemValueBounds
   liveArithmetic?: boolean
   fixedTest?: boolean
   assessmentPoints?: number
@@ -676,7 +679,7 @@ export function TpmLibreEditor({
     }
     const seed = randomSeed()
     if (isGroupedProblem(exerciseType)) {
-      const [next] = groupedProblemItems(exerciseType, 1, createRng(seed), 'facile', undefined, problemDecimalPlaces)
+      const [next] = groupedProblemItems(exerciseType, 1, createRng(seed), 'facile', undefined, problemDecimalPlaces, problemBounds)
       if (next) patch(index, { ...next, points: items[index]?.points })
       return
     }
@@ -910,7 +913,7 @@ export function TpmLibreEditor({
                   </Field>
                 ))}
                 <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={`Corrigé ${index + 1}`} /></Field>
-              </> : renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest, givens, problemDecimalPlaces)}
+              </> : renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest, givens, problemDecimalPlaces, problemBounds)}
               {questionPoints(item, index)}
             </div>
           </li>
@@ -1017,6 +1020,7 @@ function renderFields(
   fixedTest = false,
   givens?: AlgebraGiven[],
   problemDecimalPlaces?: number,
+  problemBounds?: ProblemValueBounds,
 ) {
   const notation = liveArithmetic ? numberQuestion(item, exerciseType) : undefined
   const numeric = liveArithmetic ? numericExerciseFields(item, exerciseType) : undefined
@@ -2738,7 +2742,7 @@ function renderFields(
                 libreProblemRoll = (libreProblemRoll + 1) >>> 0
                 const rng = createRng((id.length * 997 + libreProblemRoll * 2654435761) >>> 0)
                 if (isGroupedProblem(exerciseType)) {
-                  const [one] = groupedProblemItems(exerciseType, 1, rng, 'facile', id, problemDecimalPlaces)
+                  const [one] = groupedProblemItems(exerciseType, 1, rng, 'facile', id, problemDecimalPlaces, problemBounds)
                   if (one) patch(index, { ...one, points: item.points })
                   return
                 }

@@ -40,11 +40,12 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   }
     : { min: 0, step: 'any', inputMode: 'decimal' as const }
   const problem = kind === 'problem'
+  const swissMoney = block.exerciseType === 'problemes-argent'
   const separatePrecision = kind === 'operands' || kind === 'column-multiplication'
   const [edits, setEdits] = useState<WorksheetValueFields>({})
   const [feedback, setFeedback] = useState<ReturnType<ApplyMathValues>>()
   const fields = {
-    numberMin: range.min, numberMax: range.max,
+    numberMin: problem ? block.numberMin : range.min, numberMax: problem ? block.numberMax : range.max,
     numberSecondMin: range.secondMin ?? range.min, numberSecondMax: range.secondMax ?? range.max,
     numberResultMax: block.numberResultMax ?? (kind !== 'column-multiplication' && !block.numberLibre && range.resultMax !== range.max ? range.resultMax : undefined),
     numberDecimals: range.decimals, numberDecimalPlaces: range.places, numberSecondDecimalPlaces: range.secondPlaces,
@@ -59,17 +60,24 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   function apply(all: boolean) {
     if (error) return
     const { numberMin, numberMax, numberSecondMin, numberSecondMax, numberResultMax, numberDecimals, numberDecimalPlaces, numberSecondDecimalPlaces } = fields
-    const result = onApply({ ...(!problem && { numberMin, numberMax }),
+    const result = onApply({ numberMin, numberMax,
       ...(operation && { numberSecondMin, numberSecondMax }),
       ...(worksheetHasResultMax(kind) && { numberResultMax }),
-      ...(allowsDecimals && { numberDecimals, numberDecimalPlaces }),
+      ...(allowsDecimals && { numberDecimals, numberDecimalPlaces: swissMoney ? 2 : numberDecimalPlaces }),
       ...(separatePrecision && { numberSecondDecimalPlaces }),
     }, all)
     setFeedback(result)
     if (result.applied) setEdits({})
   }
+  const hasProblemBounds = problem && (block.numberMin != null || block.numberMax != null)
+  const boundSummary = hasProblemBounds
+    ? block.numberMin == null ? `≤ ${display(range.max)}`
+      : block.numberMax == null ? `≥ ${display(range.min)}` : `${display(range.min)} à ${display(range.max)}`
+    : undefined
+  const precisionSummary = !range.decimals || !range.places ? 'Sans décimales'
+    : swissMoney ? 'Pas de 0,05 CHF' : `${range.places} décimale${range.places === 1 ? '' : 's'} max.`
   const summary = problem
-    ? !range.decimals || !range.places ? 'Sans décimales' : `${range.places} décimale${range.places === 1 ? '' : 's'} max.`
+    ? [boundSummary, precisionSummary].filter(Boolean).join(' · ')
     : `${display(range.min)} à ${display(range.max)}`
   return <details className="phrase-settings activity-math-values">
     <summary><span>Valeurs</span><small>{operation
@@ -79,7 +87,20 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
       apply(false)
     }}>
       <div className="number-libre-fields">
-        {!problem && <div className="worksheet-value-bounds">
+        {problem ? <div className="worksheet-value-bounds">
+          <label className="select-shell">
+            <span>Min</span>
+            <input className="pill-input" type="number" min={0} step="any" inputMode="decimal" placeholder="Selon le problème"
+              value={fields.numberMin ?? ''}
+              onChange={event => change({ numberMin: event.currentTarget.value === '' ? undefined : event.currentTarget.valueAsNumber })} />
+          </label>
+          <label className="select-shell">
+            <span>Max</span>
+            <input className="pill-input" type="number" min={0} step="any" inputMode="decimal" placeholder="Selon le problème"
+              value={fields.numberMax ?? ''}
+              onChange={event => change({ numberMax: event.currentTarget.value === '' ? undefined : event.currentTarget.valueAsNumber })} />
+          </label>
+        </div> : <div className="worksheet-value-bounds">
           <label className="select-shell">
             <span>{operation ? `${operands[0]} min` : 'Min'}</span>
             <NumberEntry className="pill-input" {...inputBounds} value={fields.numberMin}
@@ -141,7 +162,8 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
             </button>
           </div>
         </div>
-        {allowsDecimals && fields.numberDecimals && <>
+        {swissMoney && fields.numberDecimals && <small>Montants par pas de 0,05 CHF</small>}
+        {allowsDecimals && fields.numberDecimals && !swissMoney && <>
           <SelectBox label={operation ? `${operands[0]} · décimales` : separatePrecision ? 'Décimales du 1er nombre' : 'Chiffres après la virgule'}
             value={String(freeDecimalPlaces(fields.numberDecimalPlaces))}
             onChange={value => change({ numberDecimalPlaces: Number(value) })}>

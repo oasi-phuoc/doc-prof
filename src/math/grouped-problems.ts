@@ -3,7 +3,7 @@ import { fixedProblemFormulas } from './fixed-problem-formulas'
 import { groupedProblemFamilies, isGroupedProblem, type GroupedProblemFamily as Family } from './grouped-problem-families'
 import { additionalProblemBank, illustratedProblemBank } from './illustrated-problems'
 import { tryGenerateMathFoundations } from './foundations-practice'
-import { withProblemDecimals } from './problem-number-source'
+import { withProblemValues, type ProblemValueBounds } from './problem-number-source'
 import { createRng, shuffle, type Rng } from './rng'
 import { rollShortProblem, SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
 import type { Difficulty, MathItem } from './types'
@@ -173,12 +173,17 @@ export function groupedProblemQuestionLimit(type: string, selection?: string): n
   if (isGroupedProblem(type)) return problemCandidates(type, selection).length
 }
 
-function buildEntry(entry: Entry, rng: Rng, difficulty: Difficulty, places?: number): MathItem {
-  const item = { ...entry.draw(rng, difficulty), problemTemplateId: entry.id }
-  return places === undefined ? item : withProblemDecimals(item, places, rng)
+function buildEntry(entry: Entry, rng: Rng, difficulty: Difficulty, places?: number, bounds?: ProblemValueBounds): MathItem | undefined {
+  const tries = bounds ? 4 : 1
+  for (let i = 0; i < tries; i++) {
+    const item = { ...entry.draw(rng, difficulty), problemTemplateId: entry.id }
+    if (places === undefined && !bounds) return item
+    const adjusted = withProblemValues(item, places, rng, bounds)
+    if (adjusted) return adjusted
+  }
 }
 
-export function groupedProblemItems(type: Family, count: number, rng: Rng, difficulty: Difficulty, selection?: string, places?: number): MathItem[] {
+export function groupedProblemItems(type: Family, count: number, rng: Rng, difficulty: Difficulty, selection?: string, places?: number, bounds?: ProblemValueBounds): MathItem[] {
   const candidates = problemCandidates(type, selection)
   const operationFilter = selection?.startsWith(filterPrefix)
   const eligible = candidates.filter(entry => !entry.levels || entry.levels.includes(difficulty))
@@ -199,5 +204,11 @@ export function groupedProblemItems(type: Family, count: number, rng: Rng, diffi
     const used = new Set(pool)
     pool.push(...shuffle(rng, candidates.filter(entry => !used.has(entry))))
   }
-  return pool.slice(0, count).map(entry => buildEntry(entry, rng, difficulty, places))
+  const items: MathItem[] = []
+  for (const entry of pool) {
+    if (items.length === count) break
+    const item = buildEntry(entry, rng, difficulty, places, bounds)
+    if (item) items.push(item)
+  }
+  return items
 }

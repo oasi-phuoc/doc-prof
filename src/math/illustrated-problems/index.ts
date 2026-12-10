@@ -46,7 +46,7 @@ function problemModel({ id, label, code, visual, prompt, answer }: (typeof origi
     const asset = assets[index] ?? assets[0]!
     const unitPattern = new RegExp(`\\{${key}\\} (km|kg|litres?|mètres?|[cd]m|centimètres?|décilitres?|minutes?|heures?|CHF|secondes?)(?![\\p{L}])`, 'u')
     const unit = unitPattern.exec(prompt)?.[1] ?? ''
-    const moneyValue = scene ? unit === 'CHF' : asset === 'franc'
+    const moneyValue = unit === 'CHF'
     const places = rule.integerDivision ? 0 : moneyValue ? 2
       : unit && !/^(?:minutes?|heures?|secondes?)$/u.test(unit) ? 3 : 0
     return { key, label: scene && unit ? `${label} (${unit})` : label, asset, unit, places }
@@ -134,7 +134,7 @@ export function additionalProblemSequence(item: MathItem) {
 export function illustratedProblemNumberSource(item: MathItem) {
   const model = byId.get(item.problemTemplateId ?? '')
   if (!model || !item.problemVars) return
-  const controls: ProblemNumber[] = model.inputs.map(({ key, label, places }) => ({ key, label, places }))
+  const controls: ProblemNumber[] = model.inputs.map(({ key, label, places, unit }) => ({ key, label, places, money: unit === 'CHF' }))
   return { controls, values: item.problemVars, build: (values: Values) => build(model, values) }
 }
 

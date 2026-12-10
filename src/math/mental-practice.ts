@@ -379,7 +379,7 @@ export function optimalTrips(weights: number[], limit: number): number[][] {
   return weights.map((_, index) => [index])
 }
 
-function moving(difficulty: Difficulty, rng: Rng): MathItem {
+export function moving(difficulty: Difficulty, rng: Rng): MathItem {
   const limit = difficulty === 'facile' ? 100 : difficulty === 'avance' ? 250 : 200
   const weights = Array.from({ length: 7 }, () => int(rng, Math.round(limit * .16), Math.round(limit * .5)))
   const trips = optimalTrips(weights, limit)

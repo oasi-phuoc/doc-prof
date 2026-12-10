@@ -2,26 +2,35 @@ import { Fragment, useId, type CSSProperties } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
 import { animalLegPicture, problemIllustrations, problemNetDimensions } from '@/math/problem-illustrations'
 import { fmt } from '@/math/column-arith'
-import type { problemActionSequence } from '@/math/problem-action-sequences'
+import type { ProblemActionSequence } from '@/math/problem-action-sequences'
 import type { MathItem } from '@/math/types'
 import { renderMathInstructionWords } from '@/components/sheet-copy'
 import './grouped-problem-illustrations.css'
 
-export function GroupedProblemPrompt({ text, question }: { text: string; question?: string }) {
+export function GroupedProblemPrompt({ text, question, inline = false, illustrated = false }: {
+  text: string
+  question?: string
+  inline?: boolean
+  illustrated?: boolean
+}) {
   let legShown = false
-  const render = (content: string) => mathInstructionLines(content).map((line, index) => <Fragment key={index}>
-    {index > 0 && <br />}
-    {line.split(/(\bpattes?\b)/giu).map((part, partIndex) => {
-      if (legShown || !/^pattes?$/iu.test(part)) return <Fragment key={partIndex}>{renderMathInstructionWords(part)}</Fragment>
-      legShown = true
-      return <span className="problem-word-picture" key={partIndex}>
-        {part}<img src={animalLegPicture} alt="" />
-      </span>
-    })}
-  </Fragment>)
+  const render = (content: string) => {
+    const lines = mathInstructionLines(content)
+    if (inline) return renderMathInstructionWords(lines.join(' '))
+    return lines.map((line, index) => <Fragment key={index}>
+      {index > 0 && <br />}
+      {line.split(/(\bpattes?\b)/giu).map((part, partIndex) => {
+        if (!illustrated || legShown || !/^pattes?$/iu.test(part)) return <Fragment key={partIndex}>{renderMathInstructionWords(part)}</Fragment>
+        legShown = true
+        return <span className="problem-word-picture" key={partIndex}>
+          {part}<img src={animalLegPicture} alt="" />
+        </span>
+      })}
+    </Fragment>)
+  }
   return <>
     {text && render(text)}
-    {text && question && <br />}
+    {text && question && (inline ? ' ' : <br />)}
     {question && <strong className="problem-question">{render(question)}</strong>}
   </>
 }
@@ -29,9 +38,9 @@ export function GroupedProblemPrompt({ text, question }: { text: string; questio
 const repeatLimit = 6
 
 export function GroupedProblemActionSequence({ sequence }: {
-  sequence: NonNullable<ReturnType<typeof problemActionSequence>>
+  sequence: ProblemActionSequence
 }) {
-  const { scenes, question } = sequence
+  const { scenes, statement, question } = sequence
   return <>
     <div className="problem-action-sequence" role="group" aria-label="Étapes du problème"
       style={{ '--problem-action-columns': scenes.length } as CSSProperties}>
@@ -40,10 +49,13 @@ export function GroupedProblemActionSequence({ sequence }: {
           <img src={image} alt="" />
           <img src={accessory} alt="" />
         </div> : <img src={image} alt="" width={480} height={360} />}
-        <figcaption>{label}</figcaption>
+        {label && <figcaption>{label}</figcaption>}
       </figure>)}
     </div>
-    <p className="problem-prompt"><strong className="problem-question">{renderMathInstructionWords(question)}</strong></p>
+    {statement && <p className="problem-prompt problem-action-statement" data-problem-presentation="images">{renderMathInstructionWords(statement)}</p>}
+    <p className="problem-prompt problem-action-question" data-problem-presentation="images">
+      <strong className="problem-question">{renderMathInstructionWords(question)}</strong>
+    </p>
   </>
 }
 
@@ -77,7 +89,7 @@ export function GroupedProblemIllustrations({ item }: { item: MathItem }) {
   const mixedScenes = !scenes && choices.some(choice => choice.scene)
   return <div className={`grouped-problem-illustrations${scenes ? ' has-scenes' : mixedScenes ? ' has-mixed-scenes' : ''}`} role="group" aria-label="Illustrations du problème"
     style={scenes ? { '--problem-scene-columns': Math.min(choices.length, 3) } as CSSProperties : undefined}>
-    {choices.map(({ image, label, count, clock, group, scene }, index) => {
+    {choices.map(({ image, count, clock, group, scene }, index) => {
       const repeat = !group && count !== undefined && Number.isInteger(count) && count > 0 && count <= repeatLimit
       const absent = count === 0
       return <figure key={`${index}:${image}`} className={absent ? 'is-absent' : undefined} data-scene={scene || undefined}>
@@ -88,7 +100,6 @@ export function GroupedProblemIllustrations({ item }: { item: MathItem }) {
           {absent && <span className="grouped-problem-absence">×</span>}
           {clock && <span className="grouped-problem-clock-hands" />}
         </div>
-        <figcaption>{count === undefined ? label : `${count} ${label}`}</figcaption>
       </figure>
     })}
   </div>

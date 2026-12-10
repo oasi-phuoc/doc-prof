@@ -174,6 +174,7 @@ export function fallbackBlocks(page: WorksheetPage): WorksheetBlock[] {
       givens: page.givens,
       problemDraftGrids: page.problemDraftGrids,
       problemHelp: page.problemHelp,
+      problemTextLevel: page.problemTextLevel,
       formulaireLetterGrid: page.formulaireLetterGrid,
       inlineBlankPx: page.inlineBlankPx,
       questionGapPx: page.questionGapPx,
@@ -789,6 +790,7 @@ export function WorksheetSheet({
                       algebraPadLeft={padLeft}
                       draftGrid={draftGrid}
                       problemHelp={block.problemHelp ?? false}
+                      problemTextLevel={block.problemTextLevel}
                       groupedProblem={groupedProblem}
                       problemChoiceFormat={block.problemChoiceFormat}
                       geometryWorkshopPart={block.geometryWorkshopPart}

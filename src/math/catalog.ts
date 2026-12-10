@@ -23,6 +23,7 @@ import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOS
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
 import { BAG_ADD, BAG_MAX_MOVED, BAG_MAX_START, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUBTRACTION_TARGETS, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, PROBLEM_CHOICE_COUNT, PROBLEM_READING_COUNT, READ_PROBLEM, READ_PROBLEM_INSTRUCTION, UNDERSTAND_PROBLEM, UNDERSTAND_PROBLEM_INSTRUCTION } from './problem-study'
+import { COMPLEX_PROBLEMS, complexProblemOptions } from './complex-problems'
 import { groupedProblemFamilies, isGroupedProblemSource, problemFamilyDefaultCount } from './grouped-problems'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, SUBTRACTION_IMAGE_MAX_TOTAL } from './subtraction-objects'
 import { subtractionTheories } from './subtraction-theory'
@@ -791,6 +792,8 @@ export const exerciseTypes: ExerciseType[] = [
 
   theoryType(`${MATH_THEORY_PREFIX}problemes`, 'problemes', 'Théorie'),
   ...falcProblemTypes,
+  t(COMPLEX_PROBLEMS, 'problemes', 'Problèmes complexes', 'Combiner plusieurs données et justifier une solution.',
+    '', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: complexProblemOptions.length, supportsNumberRange: false }),
   t(mentalTypes.move, 'problemes', 'Déménagement · Le moins de trajets', 'Répartir les caisses en respectant une charge maximale.', '', 'texte',
     { preferredColumns: 1, preferredCount: 1, maxCount: 25, supportsNumberRange: false }),
   t(READ_PROBLEM, 'problemes', 'Lire un problème', 'Reconnaître les textes qui demandent un calcul.', READ_PROBLEM_INSTRUCTION, 'texte',
@@ -1323,10 +1326,11 @@ export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[
       id !== FORMES_VOCABULARY && !id.startsWith(MATH_THEORY_PREFIX))]
   }
   if (topic === 'problemes') {
-    const study = new Set([READ_PROBLEM, UNDERSTAND_PROBLEM])
-    const others = topicChoices.filter(({ id }) => !id.startsWith(MATH_THEORY_PREFIX) && !isGroupedProblemSource(id) && !study.has(id))
+    const hidden = new Set([READ_PROBLEM, UNDERSTAND_PROBLEM, COMPLEX_PROBLEMS, mentalTypes.move, 'problemes-donnees-utiles',
+      'problemes-mots-pour-calculer', 'problemes-mots-pour-le-dire'])
+    const others = topicChoices.filter(({ id }) => !id.startsWith(MATH_THEORY_PREFIX) && !isGroupedProblemSource(id) && !hidden.has(id))
     return [exerciseTypeById[READ_PROBLEM]!, exerciseTypeById[UNDERSTAND_PROBLEM]!,
-      ...Object.keys(groupedProblemFamilies).map(id => exerciseTypeById[id]!),
+      ...Object.keys(groupedProblemFamilies).map(id => exerciseTypeById[id]!), exerciseTypeById[COMPLEX_PROBLEMS]!,
       ...others.filter(({ id }) => !Object.hasOwn(groupedProblemFamilies, id))]
   }
   return topicChoices

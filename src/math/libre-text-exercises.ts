@@ -5,7 +5,7 @@ import type { MathItem } from './types'
 import { hasEditableWorkshop, workshopValueEditor } from './libre-workshop-values'
 import { control, numericQuestionModel } from './libre-question-values'
 import { parseFrNumber } from '@/tpm/libre-parse'
-import { changeProblemNumber, problemNumberSource } from './problem-number-source'
+import { changeProblemNumber, problemNumberSource, problemNumberStep } from './problem-number-source'
 import { isProblemStudyType } from './problem-study'
 import { isGroupedProblem } from './grouped-problems'
 
@@ -32,15 +32,16 @@ function updatedGuided(cfrGuided: CfrGuidedPractice): Partial<MathItem> {
 
 export function problemNumberEditor(item: MathItem, numbers: NonNullable<ReturnType<typeof problemNumberSource>>, decimalPlaces?: number) {
   const source = decimalPlaces === undefined ? numbers
-    : { ...numbers, controls: numbers.controls.map(field => ({ ...field, places: Math.min(field.places, decimalPlaces) })) }
+    : { ...numbers, controls: numbers.controls.map(field => ({ ...field, places: field.money && decimalPlaces > 0 ? field.places : Math.min(field.places, decimalPlaces) })) }
   return numericQuestionModel(item)(
-    source.controls.map(({ key, label, places }) => ({
-      ...control(label, numbers.values[key]!, 0, Number.MAX_SAFE_INTEGER / 10 ** places, places === 0), step: 10 ** -places,
+    source.controls.map(field => ({
+      ...control(field.label, numbers.values[field.key]!, 0, Number.MAX_SAFE_INTEGER / 10 ** field.places, field.places === 0),
+      step: problemNumberStep(field, field.places),
     })),
     (values, position) => {
       const field = source.controls[position]!
       return changeProblemNumber(item, source, field.key, values[position]!) ??
-        (field.places ? `Vérifiez les données du problème. Maximum ${field.places} décimale${field.places === 1 ? '' : 's'}.`
+        (field.money && field.places ? 'Saisissez un montant par pas de 0,05 CHF compatible avec le problème.' : field.places ? `Vérifiez les données du problème. Maximum ${field.places} décimale${field.places === 1 ? '' : 's'}.`
           : 'Saisissez un entier compatible avec le problème.')
     },
   )

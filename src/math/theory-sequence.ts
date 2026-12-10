@@ -78,7 +78,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Une place vide au milieu du quotient peut demander un zéro.', 'Je divise, je multiplie, je soustrais, puis je descends le chiffre suivant.'),
   ],
   problemes: [
-    unit('lire', ['problemes', 'problemes-choisir-operation'], [READ_PROBLEM, UNDERSTAND_PROBLEM, 'problemes-donnees-utiles', 'problemes-melange'],
+    unit('lire', ['problemes', 'problemes-choisir-operation'], [READ_PROBLEM, UNDERSTAND_PROBLEM, 'problemes-melange'],
       'Un nombre peut figurer dans le texte sans servir au calcul.', 'Je lis la question, je choisis les données utiles, puis j’écris une réponse avec son unité.'),
     unit('plus', ['problemes-de-plus'], ['problemes-addition'],
       'Vérifie à quelle quantité tu ajoutes les objets.', 'Quand je cherche le total de deux quantités, je les additionne.'),

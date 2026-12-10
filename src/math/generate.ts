@@ -18,6 +18,7 @@ import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
 import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
+import { COMPLEX_PROBLEMS, complexProblemItems } from './complex-problems'
 import { groupedProblemItems, isGroupedProblem, problemFamilyMinimumCount } from './grouped-problems'
 import { isShortProblemType } from './short-problems'
 import { comparisonOperations, isConfigurableArithmeticLine } from './line-arithmetic'
@@ -195,10 +196,21 @@ function buildSingleBlock(
   const values = math ? worksheetValueRange(config, false) : undefined
   const range = values ?? numberRangeFrom(config)
   const fallbackTitle = type?.label ?? topic?.label ?? 'Exercices'
-  if (isGroupedProblem(config.exerciseType)) return {
+  if (config.exerciseType === COMPLEX_PROBLEMS) return {
     title: fallbackTitle, instruction: type?.instruction ?? '',
-    items: groupedProblemItems(config.exerciseType, Math.max(config.count,
-      problemFamilyMinimumCount(config.exerciseType, config.problemSelection)), rng, difficulty, config.problemSelection, values ? (values.decimals ? values.places : 0) : undefined),
+    items: complexProblemItems(config.count, difficulty, rng, config.problemSelection),
+  }
+  if (isGroupedProblem(config.exerciseType)) {
+    if (values && worksheetValueError(config)) return { title: fallbackTitle, instruction: '', items: [noWorksheetValues()] }
+    const bounds = values && (config.numberMin != null || config.numberMax != null)
+      ? { min: config.numberMin, max: config.numberMax } : undefined
+    const count = Math.max(config.count, problemFamilyMinimumCount(config.exerciseType, config.problemSelection))
+    const places = values ? values.decimals ? values.places : 0 : undefined
+    const items = groupedProblemItems(config.exerciseType, count, rng, difficulty, config.problemSelection, places, bounds)
+    return {
+      title: fallbackTitle, instruction: type?.instruction ?? '',
+      items: items.length ? items : [noWorksheetValues()],
+    }
   }
   if (config.exerciseType === countingTypes.write) {
     const variant = numberWritingVariant(config.numeracyVariant)
@@ -1056,6 +1068,7 @@ export function buildPage(
       document: result.document,
       problemDraftGrids: block.problemDraftGrids,
       problemHelp: isMathProblemHelpType(block.exerciseType) ? block.problemHelp : undefined,
+      problemTextLevel: isGroupedProblem(block.exerciseType) ? block.problemTextLevel : undefined,
       additionMentalVariant: isMentalArithmetic(block.exerciseType) ? mentalArithmeticVariant(block.additionMentalVariant) : undefined,
       problemChoiceFormat: block.exerciseType === UNDERSTAND_PROBLEM ? block.problemChoiceFormat : undefined,
       frisePalette: block.exerciseType === FRISE_TYPE ? block.frisePalette ?? frisePaletteFor(seed + index * BLOCK_SEED_STEP + local) : undefined,

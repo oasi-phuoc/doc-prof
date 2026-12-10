@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { MathItem } from '@/math/types'
 import { butterflyFlowerProducts, closestResultGroups, ORGANISED_CALCULATION_EXTRA_GAP, type MentalPractice } from '@/math/mental-practice'
+import { ProblemResponseFields } from './problems'
 import { PictureCalculationLines } from './picture-elements'
 import './mental-practice.css'
 
@@ -13,10 +14,6 @@ function markerStyle(index: number) {
 
 function Illustration({ name, alt = '' }: { name: string; alt?: string }) {
   return <img src={`${directory}${name}.webp`} alt={alt} draggable={false} />
-}
-
-function AnswerLine({ value }: { value?: string | number }) {
-  return <span className="answer-line-field">{value == null ? '' : <b className="mental-correction">{value}</b>}</span>
 }
 
 export function MentalTable({ items, offset, show, evaluation, organisedCalculation }: {
@@ -112,25 +109,25 @@ function TrailView({ activity, show }: { activity: Extract<MentalPractice, { tra
 
 function MovingView({ activity, show }: { activity: Extract<MentalPractice, { kind: 'move' }>; show: boolean }) {
   const lowerBound = Math.ceil(activity.total / activity.limit)
-  return <div className="mental-move">
+  const answer = 'Il faut au minimum ' + activity.trips.length + ' trajets.'
+  const calcAnswer = [
+    'Les caisses pèsent ' + activity.total + ' kg au total. Il faut au moins ' + lowerBound + ' trajets.',
+    ...(activity.trips.length > lowerBound ? ['La limite empêche une répartition en ' + lowerBound + ' trajets.'] : []),
+    ...activity.trips.map(trip => trip.map(index => markers[index]).join(' + ') + ' · ' +
+      trip.map(index => activity.weights[index]).join(' + ') + ' = ' + trip.reduce((sum, index) => sum + activity.weights[index]!, 0) + ' kg'),
+  ].join('\n')
+  return <div className="problem-block complex-problem" data-math-problem>
     <div className="mental-move-intro">
       <Illustration name="voiture" alt="Une voiture au coffre ouvert" />
-      <p>Inès et Sami doivent transporter ces 7 caisses.<br />La voiture peut porter au maximum <b>{activity.limit} kg</b> par trajet.</p>
+      <p>Inès et Sami doivent transporter ces {activity.weights.length} caisses.<br />La voiture peut porter au maximum <b>{activity.limit} kg</b> par trajet.</p>
     </div>
     <div className="mental-crates">
-      {activity.weights.map((weight, index) => <span key={index}>
-        <Illustration name="caisse" /><b>{weight} kg</b><small>{markers[index]}</small>
-      </span>)}
+      {activity.weights.map((weight, index) => <figure className="mental-crate" key={index}>
+        <Illustration name="caisse" /><figcaption><strong>{markers[index]}</strong> · {weight} kg</figcaption>
+      </figure>)}
     </div>
-    <p>Combien de trajets faut-il au minimum ? Montre la répartition des caisses.</p>
-    {show ? <div className="mental-correction">
-      <p>Les caisses pèsent {activity.total} kg au total. Il faut au moins {lowerBound} trajets.</p>
-      {activity.trips.length > lowerBound && <p>Une répartition en {lowerBound} trajets ne respecte pas la limite.</p>}
-      <ol>{activity.trips.map((trip, i) => <li key={i}>
-        {trip.map(index => markers[index]).join(' + ')} · {trip.map(index => activity.weights[index]).join(' + ')} = {trip.reduce((sum, index) => sum + activity.weights[index]!, 0)} kg
-      </li>)}</ol>
-      <b>Il faut au minimum {activity.trips.length} trajets.</b>
-    </div> : <><AnswerLine /><AnswerLine /></>}
+    <p className="problem-prompt"><strong className="problem-question">Combien de trajets faut-il au minimum ? Montrez la répartition des caisses.</strong></p>
+    <ProblemResponseFields item={{ answer, calcAnswer }} show={show} />
   </div>
 }
 

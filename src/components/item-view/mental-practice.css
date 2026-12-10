@@ -163,10 +163,45 @@
   line-height: 1.25; font-size: .75em;
 }
 .mental-crates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2mm; margin-block: 1mm 3mm; }
-.mental-crates > span { position: relative; display: grid; place-items: center; }
-.mental-crates img { width: 100%; height: 26mm; object-fit: contain; }
-.mental-crates b { position: absolute; top: 55%; left: 57%; translate: -50% -50%; background: #fff9e8; padding: .15em .35em; white-space: nowrap; }
-.mental-crates small { justify-self: center; font-weight: 700; }
+.mental-crate {
+  position: relative;
+  width: min(100%, 34mm);
+  aspect-ratio: 1.28;
+  margin: 0 auto;
+}
+.mental-crates img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.mental-crate figcaption {
+  position: absolute;
+  top: 60%;
+  left: 44%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  font-size: .88em;
+}
+.complex-problem-intro { display: flex; gap: 4mm; align-items: center; }
+.complex-problem-intro img { width: 26mm; height: 19mm; object-fit: contain; flex-shrink: 0; }
+.complex-problem-intro b { display: block; margin-bottom: .6mm; }
+.complex-problem-data {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2mm;
+  margin-block: 1.5mm;
+}
+.complex-problem-card {
+  display: grid;
+  align-content: start;
+  gap: .7mm;
+  border: 1px solid var(--line);
+  border-radius: 2mm;
+  padding: 2mm;
+  line-height: 1.25;
+}
+.complex-problem-card strong { color: var(--purple); }
+.complex-problem .draft-pad { --grid-rows: 8; }
+.complex-problem .draft-pad-answer { white-space: pre-line; text-align: left; }
+.a5-half .mental-crate { width: min(100%, 24mm); font-size: .88em; }
+.a5-half .complex-problem-intro img { width: 20mm; height: 15mm; }
+.a5-half .complex-problem-card { padding: 1.5mm; }
 .mental-correction { color: var(--purple); }
 .mental-marbles { display: grid; gap: var(--question-gap, 2.5mm); }
 .mental-marble-row {
@@ -223,5 +258,4 @@
 .a5-half .mental-trail-grid { --trail-cell-height: 14mm; }
 .a5-half .mental-trail.is-pond .mental-trail-grid { --trail-cell-height: 10mm; }
 .a5-half .mental-trail-guide .mental-example-tree img { width: 9mm; height: 8mm; }
-.a5-half .mental-crates img { height: 19mm; }
 .a5-half .mental-marble-groups { column-gap: 2mm; }

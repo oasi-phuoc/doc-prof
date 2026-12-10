@@ -26,6 +26,7 @@ import { withoutWrittenProblemTitle } from '@/math/falc-problems'
 import { ShortProblemDiagram } from './short-problems'
 import { GroupedProblemActionSequence, GroupedProblemIllustrations, GroupedProblemPrompt } from './grouped-problem-illustrations'
 import { problemActionSequence } from '@/math/problem-action-sequences'
+import { problemReadingText } from '@/math/problem-statement'
 import { MoneyChangeBoard } from './money-change'
 import { LogistiqueTableView } from './logistique-table'
 import { LogistiqueVisualExerciseView } from './logistique-visual'
@@ -1153,53 +1154,12 @@ function ProblemHelp({ item }: { item: MathItem }) {
   )
 }
 
-export function ProblemBlock({
-  item,
-  mode,
-  draftGrid = true,
-  showHelp = false,
-  grouped = false,
-  mathInstructions = false,
-}: {
-  item: MathItem
-  mode: PreviewMode
+export function ProblemResponseFields({ item, show, draftGrid = true }: {
+  item: Pick<MathItem, 'calcAnswer' | 'responseAnswer' | 'answer' | 'shortProblem'>
+  show: boolean
   draftGrid?: boolean
-  showHelp?: boolean
-  grouped?: boolean
-  mathInstructions?: boolean
 }) {
-  const show = mode === 'answers'
-  const originalPrompt = item.prompt ?? ''
-  const prompt = mathInstructions ? withoutWrittenProblemTitle(originalPrompt).trim() : originalPrompt
-  const parts = /^(.*[.!?]\s+)([^.!?]+\?)$/s.exec(prompt.trim())
-  const questionOffset = prompt.endsWith('?') ? /^(.*(?:\n|[.!]\s+))\S.*\?$/s.exec(prompt)?.[1]?.length ?? 0
-    : prompt !== originalPrompt.trim() ? prompt.lastIndexOf('\n') + 1 : prompt.length
-  const statement = prompt.slice(0, questionOffset).trimEnd()
-  const question = prompt.slice(questionOffset)
-  const sequence = grouped && showHelp ? problemActionSequence(item) : undefined
-  return (
-    <div className={`problem-block${item.logistiqueTable ? ' has-logistique-table' : ''}${item.shortProblem ? ' short-problem' : ''}`}
-      data-math-problem={mathInstructions || undefined}>
-      <LogistiqueIllustratedPrompt item={item} mode={mode}>
-        {sequence ? <GroupedProblemActionSequence sequence={sequence} /> : <p className="problem-prompt">
-          {grouped && showHelp ? <GroupedProblemPrompt text={statement} question={question} />
-            : mathInstructions ? <>
-              {statement && renderMathInstruction(statement)}
-              {statement && question && <br />}
-              {question && <strong className="problem-question">{renderMathInstruction(question)}</strong>}
-            </> : parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
-        </p>}
-      </LogistiqueIllustratedPrompt>
-      {item.logistiqueTable ? <LogistiqueTableView table={item.logistiqueTable} mode={mode} /> : null}
-      {!grouped && item.shortProblem?.guided && (
-        <aside className="short-problem-guide" aria-label="Données utiles">
-          <ShortProblemDiagram diagram={item.shortProblem.diagram} />
-        </aside>
-      )}
-      {showHelp && !sequence && (grouped ? <GroupedProblemIllustrations item={item} /> : <ProblemHelp item={item} />)}
-      {!grouped && showHelp && item.labels?.includes('sketch-change') ? (
-        <MoneyChangeBoard parts={item.changeParts ?? []} mode={mode} />
-      ) : null}
+  return <>
       <div className="problem-field">
         <span className="field-label">Calcul</span>
         <div className={`draft-pad ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">
@@ -1216,6 +1176,88 @@ export function ProblemBlock({
           <span className="answer-line-field">{'\u00a0'}</span>
         )}
       </div>
+  </>
+}
+
+export function ProblemBlock({
+  item,
+  mode,
+  draftGrid = true,
+  showHelp = false,
+  grouped = false,
+  mathInstructions = false,
+  textLevel = 'a1',
+}: {
+  item: MathItem
+  mode: PreviewMode
+  draftGrid?: boolean
+  showHelp?: boolean
+  grouped?: boolean
+  mathInstructions?: boolean
+  textLevel?: import('@/math/types').ProblemTextLevel
+}) {
+  const show = mode === 'answers'
+  if (item.complexProblem) {
+    const { title, image, cards, question, crateLabels } = item.complexProblem
+    return <div className="problem-block complex-problem" data-math-problem>
+      <div className="complex-problem-intro">
+        <img src={image} alt="" />
+        <div>
+          <b>{title}</b>
+          <p className="problem-prompt">{item.prompt}</p>
+        </div>
+      </div>
+      <div className={crateLabels ? 'mental-crates' : 'complex-problem-data'}>
+        {cards.map(({ label, lines }) => crateLabels
+          ? <figure className="mental-crate" key={label}>
+            <img src="/lib/images/maths/parcours/caisse.webp" alt="" />
+            <figcaption><strong>{label}</strong> · {lines[0]}</figcaption>
+          </figure>
+          : <div key={label} className="complex-problem-card">
+            <strong>{label}</strong>
+            {lines.map((line, index) => <span key={index}>{line}</span>)}
+          </div>)}
+      </div>
+      <p className="problem-prompt"><strong className="problem-question">{question}</strong></p>
+      <ProblemResponseFields item={item} show={show} draftGrid={draftGrid} />
+    </div>
+  }
+  const originalPrompt = item.prompt ?? ''
+  const prompt = mathInstructions ? withoutWrittenProblemTitle(originalPrompt).trim() : originalPrompt
+  const parts = /^(.*[.!?]\s+)([^.!?]+\?)$/s.exec(prompt.trim())
+  const questionOffset = prompt.endsWith('?') ? /^(.*(?:\n|[.!]\s+))\S.*\?$/s.exec(prompt)?.[1]?.length ?? 0
+    : prompt !== originalPrompt.trim() ? prompt.lastIndexOf('\n') + 1 : prompt.length
+  const statement = prompt.slice(0, questionOffset).trimEnd()
+  const question = prompt.slice(questionOffset)
+  const sequence = grouped && showHelp ? problemActionSequence(item) : undefined
+  const inline = !showHelp && textLevel === 'a2'
+  const reading = grouped && !sequence ? problemReadingText(item, inline ? 'a2' : 'a1') : undefined
+  return (
+    <div className={`problem-block${item.logistiqueTable ? ' has-logistique-table' : ''}${item.shortProblem ? ' short-problem' : ''}`}
+      data-math-problem={mathInstructions || undefined}>
+      {grouped && showHelp && !sequence && <GroupedProblemIllustrations item={item} />}
+      <LogistiqueIllustratedPrompt item={item} mode={mode}>
+        {sequence ? <GroupedProblemActionSequence sequence={sequence} /> : <p className="problem-prompt"
+          data-problem-presentation={grouped ? (showHelp ? 'images' : textLevel) : undefined}>
+          {reading ? <GroupedProblemPrompt {...reading} inline={inline} illustrated={showHelp} />
+            : mathInstructions ? <>
+              {statement && renderMathInstruction(statement)}
+              {statement && question && <br />}
+              {question && <strong className="problem-question">{renderMathInstruction(question)}</strong>}
+            </> : parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
+        </p>}
+      </LogistiqueIllustratedPrompt>
+      {item.logistiqueTable ? <LogistiqueTableView table={item.logistiqueTable} mode={mode} /> : null}
+      {!grouped && item.shortProblem?.guided && (
+        <aside className="short-problem-guide" aria-label="Données utiles">
+          <ShortProblemDiagram diagram={item.shortProblem.diagram} />
+        </aside>
+      )}
+      {showHelp && !grouped && <ProblemHelp item={item} />}
+      {!grouped && showHelp && item.labels?.includes('sketch-change') ? (
+        <MoneyChangeBoard parts={item.changeParts ?? []} mode={mode} />
+      ) : null}
+      <ProblemResponseFields item={item} show={show} draftGrid={draftGrid} />
     </div>
   )
 }

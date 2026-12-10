@@ -949,6 +949,10 @@ test('problem families keep selectable sources and cover four operations in each
     assert(groupedProblemOptions(id).length > 0, label)
   }
   assert(!visible.some(isGroupedProblemSource))
+  assert(visible.includes('problemes-complexes'))
+  for (const id of ['problemes-demenagement', 'problemes-donnees-utiles', 'problemes-mots-pour-calculer', 'problemes-mots-pour-le-dire']) {
+    assert(!visible.includes(id), id)
+  }
   const page = { domain: 'algèbre', topic: 'problemes', exerciseType: ALL_OPERATIONS_PROBLEMS, count: 4, columns: 1 }
   const symbols = new Set(['+', '−', '×', '÷'])
   assert.equal(buildWorksheets([{ ...page, count: 2 }], 42).flatMap(({ items }) => items).length, 4)
@@ -1070,7 +1074,7 @@ test('problem numbers rebuild the statements, illustrations and corrections', ()
   assert.match(edited.prompt, /53 sauts/u)
   assert.equal(edited.calcAnswer, '53 + 36 = 89')
   assert.equal(edited.responseAnswer, 'Sofia fait 89 sauts.')
-  assert.deepEqual(problemIllustrations(edited), scenes)
+  assert.deepEqual(problemIllustrations(edited).map(({ image }) => image), scenes.map(({ image }) => image))
   assert.equal(new Set(scenes.map(({ image }) => image)).size, 3)
 
   const suiteId = groupedProblemOptions(ALL_OPERATIONS_PROBLEMS).find(({ id }) => id.startsWith('wp2-')).id
@@ -1087,9 +1091,13 @@ test('decimal settings apply to problem prices and geometry measures', () => {
   const selection = groupedProblemOptions(prices).find(({ label }) => label === 'Sandwich et jus').id
   for (const places of [0, 1, 2]) {
     const settings = { numberLibre: true, numberDecimals: places > 0, numberDecimalPlaces: places }
-    const items = worksheet('algèbre', prices, 'facile', 29, { ...settings, problemSelection: selection })
+    const moneyScale = places ? 20 : 1
+    const items = worksheet('algèbre', prices, 'facile', 29, {
+      ...settings, problemSelection: selection, numberMin: 2.05, numberMax: 6.87,
+    })
     const scale = 10 ** places
-    assert.ok(items.every(item => Object.values(item.problemVars).every(value => Math.abs(value * scale - Math.round(value * scale)) < 1e-8)))
+    assert.ok(items.length && items.every(item => Object.values(item.problemVars).every(value => value >= 2.05 && value <= 6.87 &&
+      Math.abs(value * moneyScale - Math.round(value * moneyScale)) < 1e-8)))
     if (places) assert.ok(items.some(item => Object.values(item.problemVars).some(value => !Number.isInteger(value))))
     const geometry = worksheet('géométrie', 'aires-carre', 'facile', 29, { ...settings, numberMin: 2, numberMax: 9 })
     assert.ok(geometry.every(item => item.dims.side >= 2 && item.dims.side <= 9 &&

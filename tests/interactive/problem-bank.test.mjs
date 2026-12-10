@@ -16,6 +16,8 @@ const multiplicationDivisionScenes = load(root + '/src/math/illustrated-problems
 const { problemIllustrations, problemNetDimensions } = load(root + '/src/math/problem-illustrations.ts')
 const { problemActionSequence } = load(root + '/src/math/problem-action-sequences.ts')
 const { changeProblemNumber, problemNumberSource } = load(root + '/src/math/problem-number-source.ts')
+const { problemReadingText, splitWrittenProblem } = load(root + '/src/math/problem-statement.ts')
+const { complexProblemItems, complexProblemOptions } = load(root + '/src/math/complex-problems.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { fmt } = load(root + '/src/math/column-arith.ts')
 
@@ -34,10 +36,12 @@ for (const [operation, folder, bank] of [
     const images = new Set()
     for (const [id, scenes] of Object.entries(bank)) {
       assert(scenes.length >= 2, id)
-      const figures = problemIllustrations(once(id))
+      const item = once(id)
+      const sequence = problemActionSequence(item)
+      const figures = problemIllustrations(item)
       assert.equal(figures.length, scenes.length, id)
       for (const { image, label, scene, count } of figures) {
-        assert(scene && label && count === undefined, id)
+        assert(scene && (label || sequence?.statement) && count === undefined, id)
         assert(image.includes(`/actions/${folder}/`), image)
         assert(!images.has(image), image)
         images.add(image)
@@ -150,6 +154,7 @@ test('les nouveaux problèmes de chaque rubrique ont des données illustrées et
 const arithmetic = {
   '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b,
 }
+const numberTokens = text => text.match(/\d+(?:[’'\u202f\u00a0]\d{3})*(?:[,.]\d+)?/gu) ?? []
 const parse = text => Number(text.replace(',', '.'))
 
 function checkCorrection(item) {
@@ -206,8 +211,10 @@ test('les nouveaux problèmes recalculent leur réponse et leurs illustrations a
             if (hasOneScenePerValue) {
               assert(editedSequence.scenes[index].label.includes(fmt(value + offset)), id)
             } else {
-              const illustratedPrompt = [...editedSequence.scenes.map(scene => scene.label), editedSequence.question].join(' ')
-              assert.equal(illustratedPrompt, withoutWrittenProblemTitle(edited.prompt).replaceAll(/\s+/gu, ' ').trim(), id)
+              const illustratedPrompt = [...editedSequence.scenes.map(scene => scene.label), editedSequence.statement, editedSequence.question]
+                .filter(Boolean).join(' ')
+              assert.deepEqual(numberTokens(illustratedPrompt), numberTokens(withoutWrittenProblemTitle(edited.prompt)), id)
+              assert.equal(editedSequence.question, splitWrittenProblem(edited.prompt).questions.join(' '), id)
             }
           } else if (usesContextualScenes) {
             assert.deepEqual(problemIllustrations(edited), illustrations, id)
@@ -242,6 +249,50 @@ test('les divisions illustrées présentent une scène différente par phrase de
       assert(image.includes('/actions/division/'), image)
       assert(!images.has(image), image)
       images.add(image)
+    }
+  }
+})
+
+test('le format A2 enrichit la lecture et conserve les données et les questions', () => {
+  for (const { id } of options) {
+    const item = once(id)
+    const a1 = problemReadingText(item, 'a1')
+    const a2 = problemReadingText(item, 'a2')
+    assert.equal(a2.question, a1.question.replaceAll('\n', ' '), id)
+    assert(!a2.text.includes('\n'), id)
+    if (a1.text) assert(a2.text.length > a1.text.length && a2.text.includes(a1.text.replaceAll('\n', ' ')), id)
+  }
+  const cartons = once('illustration-deux-cartons-a-porter')
+  const captions = problemActionSequence(cartons).scenes.map(scene => scene.label)
+  assert.deepEqual(captions, [
+    'Un carton de brochures pèse ' + fmt(cartons.problemVars.a) + ' kg.',
+    'Un carton de cahiers pèse ' + fmt(cartons.problemVars.b) + ' kg.',
+  ])
+  const { createElement } = createRequire(import.meta.url)('react')
+  const { renderToStaticMarkup } = createRequire(import.meta.url)('react-dom/server')
+  const { GroupedProblemPrompt } = load(root + '/src/components/item-view/grouped-problem-illustrations.tsx')
+  const a2 = problemReadingText(cartons, 'a2')
+  assert(!renderToStaticMarkup(createElement(GroupedProblemPrompt, { ...a2, inline: true })).includes('<br'), captions.join(' '))
+})
+
+test('les problèmes complexes ont chacun leurs données, une question et un corrigé', () => {
+  const items = complexProblemItems(51, 'facile', createRng(52))
+  assert.equal(complexProblemOptions.length, 51)
+  assert.equal(new Set(items.map(({ problemTemplateId }) => problemTemplateId)).size, 51)
+  for (const item of items) {
+    const { title, image, question, cards, crateLabels } = item.complexProblem
+    assert(title && image && question.includes('?') && cards.length >= 3 && item.responseAnswer && item.calcAnswer)
+    if (!crateLabels) continue
+    const capacity = Number(item.prompt.match(/au maximum (\d+) kg/u)[1])
+    const weights = new Map(cards.map(({ label, lines }) => [label, Number.parseInt(lines[0])]))
+    const loads = item.calcAnswer.split('\n').filter(line => /^[A-G](?: \+ [A-G])* · /u.test(line))
+    assert.deepEqual(loads.flatMap(line => line.split(' · ')[0].split(' + ')).sort(), [...weights.keys()])
+    for (const load of loads) {
+      const crates = load.split(' · ')[0].split(' + ')
+      const total = crates.reduce((sum, letter) => sum + weights.get(letter), 0)
+      assert(total <= capacity)
+      assert(load.endsWith('= ' + total + ' kg'))
+      if (item.problemTemplateId !== 'demenagement') assert.equal(crates.includes('A'), crates.includes('B'))
     }
   }
 })

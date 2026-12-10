@@ -15,6 +15,7 @@ import { isMathReferenceType, mathTheoryTopic, mathTheoryUnitForType } from '@/m
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isMathProblemHelpType } from '@/math/problem-help'
+import { COMPLEX_PROBLEMS, complexProblemOptions } from '@/math/complex-problems'
 import { groupedProblemOperationFilter, groupedProblemOperations, groupedProblemOptions, groupedProblemQuestionLimit, isGroupedProblemSource,
   problemFamilyDefaultCount, problemSelectionForOperations } from '@/math/grouped-problems'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
@@ -1015,6 +1016,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {Object.entries(FRISE_PALETTES).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
+              {activeBlock.exerciseType === COMPLEX_PROBLEMS && <SelectBox label="Problème"
+                value={complexProblemOptions.some(({ id }) => id === activeBlock.problemSelection) ? activeBlock.problemSelection ?? '' : ''}
+                onChange={selection => updatePage({ ...clearLibreContentFreeze(), problemSelection: selection || undefined, count: 1 })}>
+                <option value="">Aléatoire</option>
+                {complexProblemOptions.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+              </SelectBox>}
               {problemOptions ? <>
                 {problemOperations.length > 1 && <SelectBox label="Opération du problème" value={problemOperation}
                   onChange={operation => selectProblem(problemSelectionForOperations(operation))}>
@@ -1028,14 +1035,28 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {problemOptions.map(({ id, label }) =>
                     <option key={id} value={id}>{label}</option>)}
                 </SelectBox>
-                <div className="mode-toggle-block">
-                  <b>Présentation</b>
-                  <div className="mode-toggle" role="group" aria-label="Présentation du problème">
-                    <button type="button" className={!activeBlock.problemHelp ? 'active' : ''}
-                      aria-pressed={!activeBlock.problemHelp} onClick={() => updatePage({ problemHelp: false })}>Texte</button>
-                    <button type="button" className={activeBlock.problemHelp ? 'active' : ''}
-                      aria-pressed={Boolean(activeBlock.problemHelp)} onClick={() => updatePage({ problemHelp: true })}>Images</button>
+                <div className="problem-presentation-options">
+                  <div className="mode-toggle-block">
+                    <b>Présentation</b>
+                    <div className="mode-toggle" role="group" aria-label="Présentation du problème">
+                      <button type="button" className={!activeBlock.problemHelp ? 'active' : ''}
+                        aria-pressed={!activeBlock.problemHelp} onClick={() => updatePage({ problemHelp: false })}>Texte</button>
+                      <button type="button" className={activeBlock.problemHelp ? 'active' : ''}
+                        aria-pressed={Boolean(activeBlock.problemHelp)} onClick={() => updatePage({ problemHelp: true })}>Images</button>
+                    </div>
                   </div>
+                  {!activeBlock.problemHelp && (
+                    <div className="mode-toggle-block">
+                      <b>Niveau du texte</b>
+                      <div className="mode-toggle" role="group" aria-label="Niveau du texte">
+                        {(['a1', 'a2'] as const).map(level => {
+                          const active = (activeBlock.problemTextLevel ?? 'a1') === level
+                          return <button key={level} type="button" className={active ? 'active' : ''}
+                            aria-pressed={active} onClick={() => updatePage({ problemTextLevel: level })}>{level.toUpperCase()}</button>
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </> : isNumberLibreDomain && isMathProblemHelpType(activeBlock.exerciseType) && (
                 <button

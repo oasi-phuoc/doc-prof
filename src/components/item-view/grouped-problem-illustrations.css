@@ -4,17 +4,23 @@
 .problem-action-sequence {
   display: grid;
   grid-template-columns: repeat(var(--problem-action-columns), minmax(0, 1fr));
-  gap: 3mm;
-  margin: 0 0 2mm;
-  max-width: 155mm;
+  gap: min(4mm, 3%);
+  width: 100%;
+  margin: 0 0 1mm;
 }
 .problem-action-sequence figure { min-width: 0; margin: 0; text-align: center; }
-.problem-action-sequence img { display: block; width: 100%; height: 34mm; object-fit: contain; }
-.problem-action-sequence figcaption { margin-top: 1.2mm; font-size: .9em; font-weight: 400; line-height: 1.25; }
+.problem-action-sequence img { display: block; width: 100%; height: 43mm; object-fit: contain; }
+.problem-action-sequence figcaption {
+  margin-top: 1.8mm;
+  font-size: calc(13pt * var(--app-font-scale, 1));
+  font-weight: 400;
+  line-height: 1.3;
+}
+.problem-block .problem-prompt.problem-action-statement[data-problem-presentation] { text-align: center; }
 .problem-action-objects { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; gap: 1mm; }
 .problem-action-objects img { object-position: center bottom; padding: 1mm; }
 .a5-half .problem-action-sequence { gap: 2mm; }
-.a5-half .problem-action-sequence img { height: 23mm; }
+.a5-half .problem-action-sequence img { height: 27mm; }
 
 .grouped-problem-illustrations {
   display: flex;
@@ -35,7 +41,6 @@
 .grouped-problem-pictures img { display: block; width: 13mm; height: 13mm; object-fit: contain; }
 .grouped-problem-pictures.has-multiple { grid-template-columns: repeat(3, minmax(0, max-content)); }
 .grouped-problem-pictures.has-multiple img { width: 8mm; height: 6.4mm; }
-.grouped-problem-illustrations figcaption { font-size: .78em; font-weight: 400; line-height: 1.2; text-align: center; }
 .grouped-problem-illustrations .is-absent img { opacity: .28; filter: grayscale(1); }
 .grouped-problem-absence { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); font-size: 1.3em; font-weight: 700; }
 .grouped-problem-clock-hands { position: absolute; inset: 0; }
