@@ -280,7 +280,8 @@ test('les exercices déplacés sont accessibles dans leur nouveau thème', () =>
   const position = natural.indexOf('nombres-position')
   assert.equal(natural[position - 1], countingTypes.matching)
   assert.equal(natural[position + 1], countingTypes.write)
-  assert(natural.includes(countingTypes.tiles))
+  assert(!natural.includes(countingTypes.tiles))
+  assert.equal(exerciseTypeById[countingTypes.tiles].label, 'Les carrelages')
   assert(natural.includes('math-glossaire-nombres'))
   assert(!topics.some(({ id }) => id === 'compter' || id === 'denombrement'))
   const previous = { domain: 'algèbre', topic: 'compter', exerciseType: countingTypes.bubbles, extraBlocks: [

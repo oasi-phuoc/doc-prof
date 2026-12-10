@@ -228,6 +228,8 @@ const archivedWorksheetPracticeIds = new Set([
 ])
 const archivedComparisonIds = new Set<string>([comparisonTypes.symbol, comparisonTypes.boys,
   comparisonTypes.ascending, comparisonTypes.descending, comparisonTypes.tickets, 'comparaison-balancoires'])
+const archivedCountingIds = new Set<string>([countingTypes.bubbles, countingTypes.interval,
+  countingTypes.choice, countingTypes.dots, countingTypes.tiles])
 
 const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES).map(([variant, label]) => {
   const bounds = variant === 'encadrer-10' || variant === 'encadrer-100'
@@ -259,8 +261,7 @@ const archivedMathPractices = [
     'Compte les lignes et les colonnes. Combien de chocolats y avait-il dans chaque boîte pleine ?',
     'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 8, supportsNumberRange: false }),
   ...comparisonWorkshopPractices.filter(({ id }) => id === SORT_NUMBERS),
-  ...countingPractices.filter(({ id }) => id === countingTypes.bubbles || id === countingTypes.interval ||
-    id === countingTypes.choice || id === countingTypes.dots),
+  ...countingPractices.filter(({ id }) => archivedCountingIds.has(id)),
   ...['compter', 'denombrement'].map(topic => {
     const id = MATH_TOPIC_GLOSSARY_PREFIX + topic
     const count = mathGlossaryBank(id)!.length
@@ -743,8 +744,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(mentalTypes.sums, COMPARISON_TOPIC, 'Estimer des sommes · Vrai ou faux', 'Comparer et estimer des sommes.',
     'Coche Vrai ou Faux pour chaque phrase. Fais-le sans poser les calculs.',
     'texte', { preferredColumns: 1, preferredCount: 5, maxCount: 25, supportsNumberRange: false }),
-  ...countingPractices.filter(({ id }) => id !== countingTypes.french && id !== countingTypes.bubbles &&
-    id !== countingTypes.interval && id !== countingTypes.choice && id !== countingTypes.dots),
+  ...countingPractices.filter(({ id }) => id !== countingTypes.french && !archivedCountingIds.has(id)),
   ...measurementPractices,
   ...worksheetPracticeTypes.filter(({ id }) => id !== ESTIMATE_QUOTIENTS_ON_TRACK && !archivedWorksheetPracticeIds.has(id)),
   closestResultType(mentalTypes.closestProducts, 'multiplication', 'Calculs organisés et produits approchés', 'multiplication'),
