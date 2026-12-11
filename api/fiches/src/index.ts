@@ -345,7 +345,7 @@ async function listFicheRows(env: Env, account: Account, ownerId: string | undef
     ).bind(...bindings).all<FicheListRow>()
     return results ?? []
   }
-  if (account === 'full') {
+  if (account === 'full' && !ownerId) {
     try {
       return await list(`${filter} OR shared_with_full = 1`, `shared_with_full,
         CASE WHEN shared_with_full = 1 THEN ${FICHE_RECIPE_DOMAINS} ELSE '[]' END AS recipe_domains`)

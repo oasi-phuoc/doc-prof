@@ -1,6 +1,15 @@
-import { hasAccessCookie } from '@/access'
+import { hasAccessCookie, readAccessAccount } from '@/access'
+import { readAccessPassword } from '@/fiches/password'
 
 export type AppRoute = 'accounts' | 'landing' | 'access' | 'generator' | 'fiches' | 'interactive' | 'images' | 'audios'
+
+export function ficheLoginHref(returnTo: 'generateur' | 'fiches'): string {
+  const token = readAccessPassword()
+  const account = readAccessAccount()
+  const mode = token?.startsWith('cfl_') || account === 'log' ? 'logistique'
+    : token?.startsWith('cfu_') || !account ? 'login' : 'legacy'
+  return `/acces?reconnexion=${mode}&retour=${returnTo}`
+}
 
 export function pathFromLocation(): AppRoute {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
@@ -29,7 +38,8 @@ export function resolveRoute(): AppRoute {
     }
     return 'access'
   }
-  if (initial === 'access' && !new URLSearchParams(window.location.search).has('verification') && hasAccessCookie()) {
+  const params = new URLSearchParams(window.location.search)
+  if (initial === 'access' && !params.has('verification') && !params.has('reconnexion') && hasAccessCookie()) {
     if (typeof window !== 'undefined') {
       window.history.replaceState({}, '', '/generateur')
     }

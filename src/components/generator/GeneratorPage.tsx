@@ -90,7 +90,7 @@ import { isSocieteCoType } from '@/societe/types'
 import { phraseSelection } from '@/francais/phrase-options'
 import { isPhraseThemeId } from '@/francais/phrase-themes'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
-import { createFiche, storeFicheSyncPassword, updateFiche } from '@/fiches/api'
+import { createFiche, updateFiche } from '@/fiches/api'
 import { readSessionUser } from '@/fiches/session'
 import { buildFicheRecipe, readStagedFiche, rememberFicheOnHistory, stageFicheNavigation } from '@/fiches/recipe'
 import { markMathAssessmentCopy, mathAssessmentBlockGroups, mathAssessmentFormat, moveAssessmentPages, moveMathAssessmentBlock, moveMathAssessmentPage } from '@/tpm/assessment'
@@ -812,8 +812,7 @@ export function GeneratorPage({
     return includesCorrections && !correctionsToReview
   }
 
-  async function persistFiche(input: { name: string; savedBy: string; asNew: boolean; password: string }) {
-    if (input.password) storeFicheSyncPassword(input.password)
+  async function persistFiche(input: { name: string; savedBy: string; asNew: boolean }) {
     const recipe = buildFicheRecipe({
       savedBy: input.savedBy,
       pages,
@@ -1366,6 +1365,7 @@ export function GeneratorPage({
           canUpdate={ficheRef != null}
           onClose={() => setSaveOpen(false)}
           onSubmit={persistFiche}
+          onReconnect={(href) => { void libreDraft.flush().finally(() => window.location.assign(href)) }}
         />
       ) : null}
       <BookStudio request={bookRequest} onClose={() => setBookRequest(null)} />

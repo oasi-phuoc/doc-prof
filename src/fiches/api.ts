@@ -3,6 +3,7 @@ import { clearAccessPassword, readAccessPassword, rememberAccessPassword } from 
 import { migrateDomainToken, parseFicheRecipe, type FicheRecipe, type SavedFiche } from '@/fiches/recipe'
 import type { Domain } from '@/math/types'
 import { readAccessAccount, resolveAccountFromPassword } from '@/access'
+import { readSessionUser } from '@/fiches/session'
 import { canAccessLogistiquePq, isLogistiquePqDomain } from '@/logistique/domains'
 import { ficheUsesLogistiquePq } from '@/logistique-pq/access'
 import { ALICIA_DOMAIN, ficheUsesAlicia } from '@/alicia/access'
@@ -17,6 +18,10 @@ export class FichesApiError extends Error {
     super(message)
     this.code = code
   }
+}
+
+export function isFicheSessionError(error: unknown): boolean {
+  return error instanceof FichesApiError && ['password', 'unauthorized', 'logistique-session'].includes(error.code)
 }
 
 function apiBase(): string {
@@ -55,7 +60,7 @@ function parseSaved(value: unknown): SavedFiche | null {
   }
 }
 
-export function readFicheSyncPassword(): string | null {
+function readFicheSyncPassword(): string | null {
   const password = readAccessPassword()
   if (password && readAccessAccount() === 'full' && !password.startsWith('cfu_') &&
       resolveAccountFromPassword(password) !== 'full') return null
@@ -75,7 +80,7 @@ export async function request(path: string, init?: RequestInit): Promise<unknown
   if (!password) {
     throw new FichesApiError(
       'password',
-      'Saisissez votre mot de passe pour synchroniser les fiches.',
+      isFicheRequest ? 'Reconnectez-vous pour accéder aux fiches enregistrées.' : 'Saisissez votre mot de passe pour synchroniser les fiches.',
     )
   }
   let response: Response
@@ -104,7 +109,8 @@ export async function request(path: string, init?: RequestInit): Promise<unknown
     }
     throw new FichesApiError(
       'unauthorized',
-      'Le mot de passe n’est pas reconnu par la synchronisation. Saisissez-le à nouveau.',
+      isFicheRequest ? 'Votre session a expiré. Reconnectez-vous pour accéder aux fiches enregistrées.'
+        : 'Le mot de passe n’est pas reconnu par la synchronisation. Saisissez-le à nouveau.',
     )
   }
   if (response.status === 403) {
@@ -137,9 +143,12 @@ export async function request(path: string, init?: RequestInit): Promise<unknown
 }
 
 export async function listFiches(): Promise<SavedFiche[]> {
+  const personal = Boolean(readSessionUser())
   const body = await request('/fiches')
   if (!isRecord(body) || !Array.isArray(body.fiches)) return []
-  return body.fiches.map(parseSaved).filter((fiche): fiche is SavedFiche => fiche !== null)
+  return body.fiches.map(parseSaved)
+    // Les anciennes versions de l’API peuvent ajouter les fiches en lecture partagée à un compte individuel Full.
+    .filter((fiche): fiche is SavedFiche => fiche !== null && (!personal || !fiche.readOnly))
 }
 
 export type FicheAccess = {
@@ -217,12 +226,5 @@ export async function deleteFiche(id: string): Promise<void> {
 }
 
 export function storeSyncPassword(password: string) {
-  rememberAccessPassword(password)
-}
-
-export function storeFicheSyncPassword(password: string) {
-  if (readAccessAccount() === 'full' && resolveAccountFromPassword(password) !== 'full') {
-    throw new FichesApiError('password', 'Saisissez le code utilisé pour vous connecter au compte Full.')
-  }
   rememberAccessPassword(password)
 }

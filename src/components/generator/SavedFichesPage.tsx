@@ -1,19 +1,17 @@
 import { openInteractive } from '@/interactive/navigation'
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
-import { ACCESS_DOMAIN_OPTIONS, readAccessAccount } from '@/access'
+import { useEffect, useMemo, useState } from 'react'
+import { ACCESS_DOMAIN_OPTIONS } from '@/access'
 import { Header } from '@/components/generator/Header'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { DEFAULT_INSTITUTIONAL } from '@/components/math/PrintDocumentChrome'
 import { BookStudio, type BookRequest } from '@/livres/BookStudio'
 import {
   deleteFiche,
-  FichesApiError,
   fichesApiConfigured,
+  isFicheSessionError,
   listFiches,
-  readFicheSyncPassword,
-  storeFicheSyncPassword,
 } from '@/fiches/api'
-import { readSessionUser } from '@/fiches/session'
+import { ficheLoginHref } from './routing'
 import { stageFicheNavigation, type SavedFiche } from '@/fiches/recipe'
 import { canReuseLogistiqueEvaluation, reuseLogistiqueEvaluation } from '@/logistique/model'
 import { randomSeed } from '@/math/rng'
@@ -67,9 +65,6 @@ export function SavedFichesPage({
   onOpenGenerator: () => void
   onLogout: () => void
 }) {
-  const isFullAccess = readAccessAccount() === 'full' && !readSessionUser()
-  const [password, setPassword] = useState('')
-  const [unlocked, setUnlocked] = useState(() => Boolean(readFicheSyncPassword()))
   const [configured] = useState(fichesApiConfigured)
   const [fiches, setFiches] = useState<SavedFiche[]>([])
   const [query, setQuery] = useState('')
@@ -77,64 +72,34 @@ export function SavedFichesPage({
   const [sort, setSort] = useState<'domaine' | 'nom' | 'date'>('domaine')
   const [library, setLibrary] = useState<Library>('fiches')
   const [bookRequest, setBookRequest] = useState<BookRequest | null>(null)
-  const [loading, setLoading] = useState(unlocked && configured)
+  const [loading, setLoading] = useState(configured)
+  const [listRevision, setListRevision] = useState(0)
   const [error, setError] = useState<string | null>(null)
   const [pendingDelete, setPendingDelete] = useState<string | null>(null)
   const [modelError, setModelError] = useState<{ id: string; message: string } | null>(null)
-  const [unlockError, setUnlockError] = useState<string | null>(null)
-  const [needsLogistiqueLogin, setNeedsLogistiqueLogin] = useState(false)
-
-  const load = async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const rows = await listFiches()
-      setFiches(rows)
-      setUnlocked(true)
-    } catch (caught) {
-      if (caught instanceof FichesApiError && caught.code === 'logistique-session') {
-        setNeedsLogistiqueLogin(true)
-      } else if (caught instanceof FichesApiError && (caught.code === 'password' || caught.code === 'unauthorized')) {
-        setUnlocked(false)
-        setUnlockError(caught.message)
-        setError(null)
-      } else {
-        setError(caught instanceof Error ? caught.message : 'La liste n’a pas pu être chargée.')
-      }
-    } finally {
-      setLoading(false)
-    }
-  }
+  const [loginHref, setLoginHref] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!unlocked || !configured) return
+    if (!configured) return
+    const reconnect = ficheLoginHref('fiches')
     let cancelled = false
-    void (async () => {
-      setLoading(true)
-      setError(null)
-      try {
-        const rows = await listFiches()
+    setLoading(true)
+    setError(null)
+    void listFiches()
+      .then(rows => {
+        if (!cancelled) setFiches(rows)
+      })
+      .catch(caught => {
         if (cancelled) return
-        setFiches(rows)
-      } catch (caught) {
-        if (cancelled) return
-        if (caught instanceof FichesApiError && caught.code === 'logistique-session') {
-          setNeedsLogistiqueLogin(true)
-        } else if (caught instanceof FichesApiError && (caught.code === 'password' || caught.code === 'unauthorized')) {
-          setUnlocked(false)
-          setUnlockError(caught.message)
-          setError(null)
-        } else {
-          setError(caught instanceof Error ? caught.message : 'La liste n’a pas pu être chargée.')
+        if (isFicheSessionError(caught)) {
+          setFiches([])
+          setLoginHref(reconnect)
         }
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    })()
-    return () => {
-      cancelled = true
-    }
-  }, [configured, unlocked])
+        setError(caught instanceof Error ? caught.message : 'La liste n’a pas pu être chargée.')
+      })
+      .finally(() => { if (!cancelled) setLoading(false) })
+    return () => { cancelled = true }
+  }, [configured, listRevision])
 
   const domainOptions = useMemo(() => {
     const present = new Set<Domain>()
@@ -175,20 +140,6 @@ export function SavedFichesPage({
     setDomainFilter('tous')
   }
 
-  const unlock = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    try {
-      storeFicheSyncPassword(password)
-    } catch (caught) {
-      setUnlockError(caught instanceof Error ? caught.message : 'La connexion n’a pas abouti.')
-      return
-    }
-    setUnlockError(null)
-    setError(null)
-    setUnlocked(true)
-    setPassword('')
-  }
-
   const openFiche = (fiche: SavedFiche) => {
     stageFicheNavigation({
       id: fiche.readOnly ? null : fiche.id,
@@ -211,12 +162,17 @@ export function SavedFichesPage({
   }
 
   const confirmDelete = async (fiche: SavedFiche) => {
+    const reconnect = ficheLoginHref('fiches')
     setError(null)
     try {
       await deleteFiche(fiche.id)
       setFiches((current) => current.filter((item) => item.id !== fiche.id))
       setPendingDelete(null)
     } catch (caught) {
+      if (isFicheSessionError(caught)) {
+        setFiches([])
+        setLoginHref(reconnect)
+      }
       setError(caught instanceof Error ? caught.message : 'La suppression n’a pas abouti.')
     }
   }
@@ -239,36 +195,12 @@ export function SavedFichesPage({
               enregistrées et retrouvées dès qu’elle le sera.
             </p>
           </section>
-        ) : needsLogistiqueLogin ? (
+        ) : loginHref ? (
           <section className="access-card fiches-card">
-            <h1>Votre session Logistique a expiré</h1>
-            <a className="text-link" href="/acces?logistique">Se reconnecter à Logistique</a>
+            <h1>Fiches enregistrées</h1>
+            <p className="access-error" role="alert">{error}</p>
+            <a className="text-link" href={loginHref}>Se reconnecter</a>
           </section>
-        ) : !unlocked ? (
-          <form className="access-card fiches-card" onSubmit={unlock}>
-            <p className="eyebrow">Fiches enregistrées</p>
-            <h1>Synchroniser les fiches</h1>
-            <p className="access-lead">{isFullAccess ? 'Saisissez le code utilisé pour vous connecter au compte Full.' : 'Saisissez votre mot de passe pour afficher les fiches enregistrées.'}</p>
-            <label className="access-field">
-              <span>{isFullAccess ? 'Code du compte Full' : 'Mot de passe'}</span>
-              <input
-                type="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                required
-                autoFocus
-              />
-            </label>
-            {unlockError ? (
-              <p className="access-error" role="alert">
-                {unlockError}
-              </p>
-            ) : null}
-            <button className="button full" type="submit">
-              Afficher les fiches
-            </button>
-          </form>
         ) : (
           <section className="fiches-panel">
             <header className="fiches-intro">
@@ -332,7 +264,7 @@ export function SavedFichesPage({
             {error ? (
               <p className="access-error" role="alert">
                 {error}{' '}
-                <button className="text-link" type="button" onClick={() => void load()}>
+                <button className="text-link" type="button" onClick={() => setListRevision(current => current + 1)}>
                   Réessayer
                 </button>
               </p>

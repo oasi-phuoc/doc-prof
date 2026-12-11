@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type FormEvent } from 'react'
-import { readAccessAccount } from '@/access'
-import { FichesApiError, readFicheSyncPassword } from '@/fiches/api'
+import { isFicheSessionError } from '@/fiches/api'
+import { ficheLoginHref } from './routing'
 import { readSessionUser } from '@/fiches/session'
 import { normalizeFicheAuthor, readFicheAuthor, rememberFicheAuthor } from '@/fiches/author'
 
@@ -9,20 +9,19 @@ export function SaveFicheDialog({
   canUpdate,
   onClose,
   onSubmit,
+  onReconnect,
 }: {
   initialName: string
   canUpdate: boolean
   onClose: () => void
-  onSubmit: (input: { name: string; savedBy: string; asNew: boolean; password: string }) => Promise<void>
+  onSubmit: (input: { name: string; savedBy: string; asNew: boolean }) => Promise<void>
+  onReconnect: (href: string) => void
 }) {
   const titleId = useId()
   const sessionUser = readSessionUser()
-  const isFullAccess = !sessionUser && readAccessAccount() === 'full'
   const [name, setName] = useState(initialName)
   const [savedBy, setSavedBy] = useState(() => sessionUser ? `${sessionUser.givenName} ${sessionUser.familyName}` : readFicheAuthor())
-  const [password, setPassword] = useState('')
-  const [needsPassword, setNeedsPassword] = useState(() => !readFicheSyncPassword())
-  const [needsLogistiqueLogin, setNeedsLogistiqueLogin] = useState(false)
+  const [loginHref, setLoginHref] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -45,21 +44,17 @@ export function SaveFicheDialog({
       setError('Saisissez le nom de la personne qui enregistre la fiche.')
       return
     }
-    if (needsPassword && !password.trim()) {
-      setError(isFullAccess ? 'Saisissez le code utilisé pour vous connecter au compte Full.' : 'Saisissez votre mot de passe pour synchroniser les fiches.')
-      return
-    }
+    const reconnect = ficheLoginHref('generateur')
     setBusy(true)
     setError(null)
     try {
-      await onSubmit({ name: trimmed, savedBy: author, asNew, password: needsPassword ? password.trim() : '' })
+      await onSubmit({ name: trimmed, savedBy: author, asNew })
       rememberFicheAuthor(author)
       onClose()
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : 'L’enregistrement n’a pas abouti. Réessayez.'
       setError(message)
-      if (caught instanceof FichesApiError && caught.code === 'logistique-session') setNeedsLogistiqueLogin(true)
-      else setNeedsPassword(!readFicheSyncPassword())
+      if (isFicheSessionError(caught)) setLoginHref(reconnect)
     } finally {
       setBusy(false)
     }
@@ -67,7 +62,7 @@ export function SaveFicheDialog({
 
   const onFormSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    void submit(!canUpdate)
+    if (!loginHref && !busy) void submit(!canUpdate)
   }
 
   return (
@@ -119,34 +114,25 @@ export function SaveFicheDialog({
             onChange={(event) => { setSavedBy(event.target.value); if (error) setError(null) }}
             maxLength={160} required readOnly={Boolean(sessionUser)} placeholder={readFicheAuthor() || 'Votre prénom et votre nom'} />
         </label>
-        {needsLogistiqueLogin ? (
-          <a className="text-link" href="/acces?logistique">Se reconnecter à Logistique</a>
-        ) : needsPassword ? (
-          <label className="access-field">
-            <span>{isFullAccess ? 'Code du compte Full' : 'Mot de passe'}</span>
-            <input
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-          </label>
-        ) : null}
         {error ? (
           <p className="access-error" role="alert">
             {error}
           </p>
         ) : null}
         <div className="save-fiche-actions">
-          {canUpdate ? (
-            <button className="button full" type="button" disabled={busy || needsLogistiqueLogin} onClick={() => void submit(false)}>
+          {loginHref ? (
+            <button className="button full" type="button" onClick={() => onReconnect(loginHref)}>
+              Se reconnecter
+            </button>
+          ) : canUpdate ? (
+            <button className="button full" type="button" disabled={busy} onClick={() => void submit(false)}>
               Mettre à jour
             </button>
           ) : (
             <button
               className="topbar-icon-btn save-fiche-save"
               type="submit"
-              disabled={busy || needsLogistiqueLogin}
+              disabled={busy}
               aria-label="Enregistrer"
               title="Enregistrer"
             >
@@ -158,8 +144,8 @@ export function SaveFicheDialog({
               </svg>
             </button>
           )}
-          {canUpdate ? (
-            <button className="button secondary full" type="button" disabled={busy || needsLogistiqueLogin} onClick={() => void submit(true)}>
+          {canUpdate && !loginHref ? (
+            <button className="button secondary full" type="button" disabled={busy} onClick={() => void submit(true)}>
               Enregistrer une nouvelle fiche
             </button>
           ) : null}

@@ -16,6 +16,11 @@ const vite = await createServer({
   server: { middlewareMode: true, hmr: false, ws: false },
   appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] },
+  define: {
+    'import.meta.env.VITE_ACCESS_ADMIN': JSON.stringify('admin-fixture'),
+    'import.meta.env.VITE_ACCESS_FULL': JSON.stringify('full-fixture'),
+    'import.meta.env.VITE_FICHES_API_URL': JSON.stringify('https://fiches.example'),
+  },
 })
 
 async function clientAccess(domains) {
@@ -49,7 +54,7 @@ try {
         }
       },
     } }
-    return { close: () => db.close(), async request(method, path = '/fiches', body, role = 'full') {
+    return { db, close: () => db.close(), async request(method, path = '/fiches', body, role = 'full') {
       const token = role?.startsWith('cfu_') ? role : role ? `${role}-fixture` : ''
       const headers = { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }
       const response = await worker.fetch(new Request(`https://fiches.example${path}`, { method, headers, ...(body ? { body: JSON.stringify(body) } : {}) }), env)
@@ -58,12 +63,13 @@ try {
   }
   const data = (...domains) => ({ name: 'Fiche de vérification', recipe: { ...template, libreMode: false, libreSnapshot: null, pages: domains.map(domain => ({ ...template.pages[0], domain })) } })
 
-  async function activateOwner(h, domains) {
-    const credentials = { email: 'fiche-access@admin.vs.ch', password: 'Temoin-2026!' }
+  async function activateOwner(h, domains, { email = 'fiche-access@admin.vs.ch', account = 'partial' } = {}) {
+    const credentials = { email, password: 'Temoin-2026!' }
     const owner = await h.request('POST', '/users', {
       ...credentials, givenName: 'Camille', familyName: 'Exemple', domains,
     }, 'admin')
     assert.equal(owner.status, 201)
+    if (account !== 'partial') h.db.prepare('UPDATE users SET account = ? WHERE email = ?').run(account, email)
     const login = await h.request('POST', '/auth/login', credentials, null)
     assert.equal(login.status, 200)
     return login.body.token
@@ -107,18 +113,6 @@ try {
   }
 
   await test('la synchronisation Full utilise son propre code et conserve la fiche si le serveur le refuse', async () => {
-    const server = await createServer({
-      configFile: false,
-      resolve: { alias: { '@': resolve('src') } },
-      server: { middlewareMode: true, hmr: false, ws: false },
-      appType: 'custom',
-      optimizeDeps: { noDiscovery: true, include: [] },
-      define: {
-        'import.meta.env.VITE_ACCESS_ADMIN': JSON.stringify('admin-fixture'),
-        'import.meta.env.VITE_ACCESS_FULL': JSON.stringify('full-fixture'),
-        'import.meta.env.VITE_FICHES_API_URL': JSON.stringify('https://fiches.example'),
-      },
-    })
     const h = harness()
     const originalFetch = globalThis.fetch
     const originalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
@@ -131,7 +125,7 @@ try {
     let acceptFull = true
     const credentials = []
     try {
-      const { createFiche, readFicheSyncPassword, storeFicheSyncPassword, updateFiche } = await server.ssrLoadModule('/src/fiches/api.ts')
+      const { createFiche, updateFiche } = await vite.ssrLoadModule('/src/fiches/api.ts')
       Object.defineProperty(globalThis, 'localStorage', { value: localStorage, configurable: true })
       globalThis.window = { localStorage }
       globalThis.document = { cookie: 'clairfle-fiche-access=full' }
@@ -144,15 +138,14 @@ try {
         return Response.json(result.body, { status: result.status })
       }
       const worksheet = data('algèbre')
-      assert.equal(readFicheSyncPassword(), null)
       await assert.rejects(createFiche(worksheet.name, worksheet.recipe), { code: 'password' })
-      assert.throws(() => storeFicheSyncPassword('admin-fixture'), { code: 'password' })
       assert.equal(credentials.length, 0)
-      storeFicheSyncPassword('full-fixture')
+      const { rememberAccessPassword } = await vite.ssrLoadModule('/src/fiches/password.ts')
+      rememberAccessPassword('full-fixture')
       const saved = await createFiche(worksheet.name, worksheet.recipe)
       acceptFull = false
       await assert.rejects(updateFiche(saved.id, 'Mise à jour', worksheet.recipe), { code: 'config' })
-      assert.equal(readFicheSyncPassword(), 'full-fixture')
+      assert.equal(storage.get('clairfle-fiche-sync'), 'full-fixture')
       acceptFull = true
       const updated = await updateFiche(saved.id, 'Mise à jour', worksheet.recipe)
       assert.equal(updated.id, saved.id)
@@ -164,7 +157,6 @@ try {
       delete globalThis.window
       delete globalThis.document
       h.close()
-      await server.close()
     }
   })
 
@@ -238,6 +230,32 @@ try {
       }, 'full')
       assert.equal(updated.status, 200)
       assert.equal(updated.body.fiche.name, 'Fiche historique modifiée')
+    } finally { h.close() }
+  })
+
+  await test('les comptes individuels voient leurs fiches et les accès partagés voient les fiches mises à disposition', async () => {
+    const h = harness('algèbre')
+    try {
+      const first = await activateOwner(h, ['algèbre'])
+      const second = await activateOwner(h, ['algèbre'], { email: 'fiche-access-full@admin.vs.ch', account: 'full' })
+      const worksheet = data('algèbre')
+      const common = await h.request('POST', '/fiches', worksheet, 'full')
+      const shared = await h.request('POST', '/fiches', worksheet, first)
+      const personal = await h.request('POST', '/fiches', worksheet, second)
+      for (const result of [common, shared, personal]) assert.equal(result.status, 201)
+      const commonId = common.body.fiche.id
+      const sharedId = shared.body.fiche.id
+      const personalId = personal.body.fiche.id
+      assert.equal((await h.request('PUT', `/fiche-access/${sharedId}`, { sharedWithFull: true }, 'admin')).status, 200)
+
+      const list = async role => (await h.request('GET', '/fiches', undefined, role)).body.fiches
+      assert.deepEqual((await list(first)).map(fiche => fiche.id), [sharedId])
+      assert.deepEqual((await list(second)).map(fiche => fiche.id), [personalId])
+      assert.deepEqual(new Set((await list('full')).map(fiche => fiche.id)), new Set([commonId, sharedId]))
+      assert.equal((await list('full')).find(fiche => fiche.id === sharedId).readOnly, true)
+      assert.deepEqual(new Set((await list('admin')).map(fiche => fiche.id)), new Set([commonId, sharedId, personalId]))
+      assert.equal((await h.request('PUT', `/fiches/${sharedId}`, worksheet, second)).status, 404)
+      assert.equal((await h.request('PUT', `/fiches/${personalId}`, worksheet, second)).status, 200)
     } finally { h.close() }
   })
 

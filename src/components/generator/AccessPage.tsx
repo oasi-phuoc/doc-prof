@@ -5,7 +5,11 @@ import { clearSessionUser, loginLogistique, loginPersonal } from '@/fiches/sessi
 import { Header } from '@/components/generator/Header'
 
 export function AccessPage({ onSuccess }: { onSuccess: (account: AccessAccount) => void }) {
- const [tab, setTab] = useState<'login' | 'legacy' | 'logistique'>(() => new URLSearchParams(window.location.search).has('logistique') ? 'logistique' : 'login')
+ const [tab, setTab] = useState<'login' | 'legacy' | 'logistique'>(() => {
+  const params = new URLSearchParams(window.location.search)
+  const reconnect = params.get('reconnexion')
+  return params.has('logistique') || reconnect === 'logistique' ? 'logistique' : reconnect === 'legacy' ? 'legacy' : 'login'
+ })
  const [email, setEmail] = useState(''), [password, setPassword] = useState('')
  const [error, setError] = useState<string | null>(null), [busy, setBusy] = useState(false)
  const submit = async (event: FormEvent<HTMLFormElement>) => {

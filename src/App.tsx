@@ -43,8 +43,13 @@ export default function App() {
     setRoute('access')
   }
 
-  const openGenerator = (account: AccessAccount) => {
+  const openAuthenticatedRoute = (account: AccessAccount) => {
     writeAccessAccount(account)
+    if (new URLSearchParams(window.location.search).get('retour') === 'fiches') {
+      navigateTo('/fiches')
+      setRoute('fiches')
+      return
+    }
     navigateTo('/generateur')
     setRoute('generator')
   }
@@ -83,6 +88,6 @@ export default function App() {
     }
     return <Suspense fallback={<LoadingScreen title="Ouverture du créateur de fiches" description="Votre espace de création arrive…" />}><GeneratorPage key={navigationRevision} onLogout={logout} /></Suspense>
   }
-  if (route === 'access') return <AccessPage onSuccess={openGenerator} />
+  if (route === 'access') return <AccessPage onSuccess={openAuthenticatedRoute} />
   return <Landing onCreate={goAccess} />
 }
