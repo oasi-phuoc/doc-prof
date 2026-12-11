@@ -17,7 +17,7 @@ export type SubtractionTheoryDetails = {
   context: string
   objects?: SubtractionObjectGroup
   column?: readonly [number, number]
-  examples: readonly [SubtractionTheoryExample, SubtractionTheoryExample]
+  examples: readonly SubtractionTheoryExample[]
   warning: string
   takeaway: string
 }
