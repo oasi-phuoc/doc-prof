@@ -824,7 +824,7 @@ export function buildPage(
     const blockGenerationSeed = seed + index * BLOCK_SEED_STEP + local
     const items = rawItems.map<MathItem>((originalItem, index) => {
       if (originalItem.cscTask?.kind === 'connect-points') {
-        originalItem = { ...originalItem, answer: cscConnectAnswer(originalItem.cscTask.points.length / 2) }
+        originalItem = { ...originalItem, answer: cscConnectAnswer(originalItem.cscTask.points) }
       }
       if (libre && isGroupedProblem(block.exerciseType)) originalItem = reviseSavedProblemWording(originalItem)
       if (block.exerciseType === SPLIT_PRODUCTS && originalItem.measurementWorkshop && !originalItem.measurementWorkshop.splitProducts) {

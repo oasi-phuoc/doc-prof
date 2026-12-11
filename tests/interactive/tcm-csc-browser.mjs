@@ -247,12 +247,22 @@ try {
   assert.ok(measured.every(line=>Math.abs(line.length-line.mm)<.6),'Measurable segments keep their exact physical lengths')
   const segmentColors=await exercise(14).first().locator('.tcm-cfr-segment-line line').evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).stroke))
   assert.equal(new Set(segmentColors).size,3)
-  assert.equal(await exercise(15).locator('ol').count(),0)
-  const pointZones=await exercise(15).locator('.csc-connect').evaluateAll(nodes=>nodes.map(node=>({border:parseFloat(getComputedStyle(node).borderWidth),width:node.getBoundingClientRect().width,parent:node.parentElement.getBoundingClientRect().width})))
-  assert.ok(pointZones.every(zone=>zone.border===0&&Math.abs(zone.width-zone.parent*.9)<1))
-  const frames=await exercise(16).locator('.csc-logic-series').evaluateAll(nodes=>nodes.map(node=>({border:parseFloat(getComputedStyle(node).borderWidth),padding:parseFloat(getComputedStyle(node.querySelector('.tcf-audio-frame-body')).paddingTop)})))
-  assert.equal(frames.length,copiesCount*2);assert.ok(frames.every(frame=>frame.border>0&&frame.padding>=9),JSON.stringify(frames))
-  assert.deepEqual(await exercise(16).first().locator('.tcf-audio-frame-head').allTextContents(),['Série 1','Série 2'])
+  for (const diagram of await exercise(15).locator('.csc-connect').all()) {
+    const labels = await diagram.locator('.csc-connect-letter').allTextContents()
+    assert.equal(labels.length, 4)
+    assert.equal(new Set(labels).size, 4)
+    assert.deepEqual(await diagram.locator('.csc-connect-point').allTextContents(), labels)
+  }
+  const frames = await exercise(16).locator('.csc-logic-series').evaluateAll(nodes => nodes.map(node => {
+    const head = node.querySelector('.tcf-audio-frame-head').getBoundingClientRect()
+    const body = node.querySelector('.tcf-audio-frame-body')
+    const content = body.getBoundingClientRect()
+    return { border: parseFloat(getComputedStyle(node).borderWidth), padding: parseFloat(getComputedStyle(body).paddingTop),
+      labelOnLeft: head.right <= content.left + 1 && Math.abs(head.top - content.top) < 1 }
+  }))
+  assert.equal(frames.length, copiesCount * 2)
+  assert.ok(frames.every(frame => frame.border > 0 && frame.padding >= 9 && frame.labelOnLeft), JSON.stringify(frames))
+  assert.deepEqual(await exercise(16).first().locator('.tcf-audio-frame-head').allTextContents(), ['1', '2'])
   assert.equal(await exercise(16).locator('.item-number').count(),0)
   for(const block of await exercise(17).locator('.csc-shape-names').all()){assert.equal(await block.evaluate(node=>getComputedStyle(node).flexDirection),'column');assert.equal(await block.locator('.answer-line-field').count(),4);assert.deepEqual(await block.locator('.csc-shape-num').allTextContents(),['1.','2.','3.','4.'])}
   assert.equal(await exercise(17).first().locator('.tcf-audio-frame-head').count(),0)

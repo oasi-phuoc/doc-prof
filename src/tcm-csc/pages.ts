@@ -1,12 +1,12 @@
 import type { ExerciseBlock, PageConfig } from '@/math/types'
 import { exerciseTypeById } from '@/math/catalog'
 import { cscSheetNumber, TCM_CSC_DOMAIN, TCM_CSC_PAGE_GROUPS } from './catalog'
-import { CSC_PROBLEM_POINTS } from './test'
+import { CSC_ORDER_POINTS, CSC_PROBLEM_POINTS, CSC_SEQUENCE_POINTS } from './test'
 
 export const TCM_CSC_STEPS = [
   { number: 3, count: 6 }, { number: 1, count: 5 }, { number: 2, count: 5, points: 1.5 },
-  { number: 18, count: 1 }, { number: 12, count: 1, points: 3 }, { number: 13, count: 1, points: 3 },
-  { number: 4, count: 4 }, { number: 5, count: 4 }, { number: 6, count: 1 }, { number: 25, count: 1 },
+  { number: 18, count: 1, points: 1.5 }, { number: 12, count: 1, points: 3 }, { number: 13, count: 1, points: 3 },
+  { number: 4, count: 4, points: CSC_SEQUENCE_POINTS }, { number: 5, count: 4, points: CSC_SEQUENCE_POINTS }, { number: 6, count: 1, points: CSC_ORDER_POINTS }, { number: 25, count: 1, points: CSC_ORDER_POINTS },
   { number: 7, count: 10, columns: 2, points: 0.5 }, { number: 8, count: 4 }, { number: 9, count: 3 },
   { number: 16, count: 2 },
   { number: 10, count: 8, columns: 2 }, { number: 11, count: 4, columns: 2, points: 1.5 },

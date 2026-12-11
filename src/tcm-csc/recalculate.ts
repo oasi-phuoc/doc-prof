@@ -61,8 +61,14 @@ export function recalculateCsc(item: MathItem, typeId: string): MathItem | null 
     if (task?.kind === 'connect-points') {
       const pairs = task.points.length / 2
       const frame = task.frame ?? cscConnectFrame(pairs)
-      if (pairs < 1 || pairs > 5 || !Number.isInteger(pairs) || task.points.some((p, i) => p.label !== String.fromCharCode(65 + i) || !integers([p.x], 8, frame.width - 8) || !integers([p.y], 8, frame.height - 8)) || new Set(task.points.map((p) => `${p.x}:${p.y}`)).size !== task.points.length) throw new Error('Placez de une à cinq paires de points distincts dans le cadre.')
-      return { ...item, answer: cscConnectAnswer(pairs), libreError: undefined }
+      if (pairs < 1 || pairs > 5 || !Number.isInteger(pairs) ||
+          new Set(task.points.map(({ label }) => label)).size !== task.points.length ||
+          new Set(task.points.map(({ x, y }) => `${x}:${y}`)).size !== task.points.length ||
+          task.points.some(({ label, x, y }) => !/^[A-Z]$/.test(label) ||
+            !integers([x], 8, frame.width - 8) || !integers([y], 8, frame.height - 8))) {
+        throw new Error('Placez de une à cinq paires de points distincts et donnez une lettre différente à chaque point.')
+      }
+      return { ...item, answer: cscConnectAnswer(task.points), libreError: undefined }
     }
     if ((typeId.endsWith('ex04') || typeId.endsWith('ex05')) && item.layout === 'sequence') {
       const values = (item.sequence ?? []).map(Number), step = values[1]! - values[0]!

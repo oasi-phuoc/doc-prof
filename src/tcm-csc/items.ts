@@ -127,19 +127,17 @@ export function cscConnectFrame(pairs: number): { width: number; height: number 
   return { width: 160, height: n <= 2 ? 80 : 48 + n * 22 }
 }
 
-export function cscConnectAnswer(pairs: number): string {
-  return CSC_CONNECT_COLORS.slice(0, pairs).map(({ name }, index) => {
-    const from = String.fromCharCode(65 + index * 2)
-    const to = String.fromCharCode(66 + index * 2)
-    return `${from} à ${to} en ${name}`
-  }).join(' ; ')
+export function cscConnectAnswer(points: readonly { label: string }[]): string {
+  return CSC_CONNECT_COLORS.slice(0, Math.floor(points.length / 2)).map(({ name }, index) =>
+    `${points[index * 2]!.label} à ${points[index * 2 + 1]!.label} en ${name}`,
+  ).join(' ; ')
 }
 
 function connectingPoints(rng: Rng, pairs: number): MathItem {
   const n = Math.max(1, Math.min(5, pairs))
   const frame = cscConnectFrame(n)
   const minDist = n >= 5 ? 12 : 16
-  const points: { label: string; x: number; y: number }[] = []
+  const points: { x: number; y: number }[] = []
   for (let index = 0; index < n * 2; index++) {
     let x = 8, y = 8, guard = 0
     do {
@@ -147,10 +145,12 @@ function connectingPoints(rng: Rng, pairs: number): MathItem {
       y = int(rng, 8, frame.height - 12)
       guard += 1
     } while (guard < 80 && points.some((point) => Math.hypot(point.x - x, point.y - y) < minDist))
-    points.push({ label: '', x, y })
+    points.push({ x, y })
   }
-  const labeled = shuffle(rng, points).map((point, index) => ({ ...point, label: String.fromCharCode(65 + index) }))
-  return { layout: 'csc-task', answer: cscConnectAnswer(n), cscTask: { kind: 'connect-points', points: labeled, frame } }
+  const shuffledPoints = shuffle(rng, points)
+  const letters = shuffle(rng, [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'])
+  const labeled = shuffledPoints.map((point, index) => ({ ...point, label: letters[index]! }))
+  return { layout: 'csc-task', answer: cscConnectAnswer(labeled), cscTask: { kind: 'connect-points', points: labeled, frame } }
 }
 
 function countIconSplit(rng: Rng, total: number): { targetCount: number; distractorACount: number; distractorBCount: number; exact: true } {

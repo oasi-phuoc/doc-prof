@@ -475,7 +475,8 @@ export function WorksheetSheet({
             ? sumPointWeights(block.pointsWeights, perQ)
             : blockPointsTotal(block.items, perQ)
           const pointsBadge = formatPointsLabel(blockPts)
-          const tcmMarking = mode === 'answers' && showBlockTitle && blockPts > 0 &&
+          const markingInDraft = page.domain === 'tcm-csc' && /^tcm-csc-ex2[234]$/.test(block.exerciseType)
+          const tcmMarking = mode === 'answers' && (showBlockTitle || markingInDraft) && blockPts > 0 &&
             (page.domain === 'tcm-csc' || page.domain === 'tcm-cfr')
             ? cscCorrectionRule(block.exerciseType, perQ) ?? `${formatPointsLabel(perQ)} par question`
             : null
@@ -538,7 +539,7 @@ export function WorksheetSheet({
                 <div className="exercise-heading-main">
                   <div className="exercise-heading-title-row">
                     {showBlockTitle ? <h3>{blockHeading}</h3> : null}
-                    {tcmMarking && <span className="tcm-marking-rule">{tcmMarking}</span>}
+                    {tcmMarking && !markingInDraft && <span className="tcm-marking-rule">{tcmMarking}</span>}
                     {refresh}
                     <WorksheetSettings label="Toute l’activité">
                     {dualForm &&
@@ -753,7 +754,8 @@ export function WorksheetSheet({
                       showSolidDrawingExample={!evalMode && sourceIndex === 0}
                       centerColumnCalculation={page.domain === 'algèbre'}
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
-                      seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
+                      seriesNumber={/^tcm-(?:csc|cfr)-ex16$/.test(block.exerciseType) ? index + itemOffset + 1 : undefined}
+                      numberedSeries={block.exerciseType === 'tcm-csc-ex16'}
                       hideNumber={block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||
                         item.illustratedArithmetic?.kind === 'fishing' || item.illustratedArithmetic?.kind === 'bubbles' || item.illustratedArithmetic?.kind === 'dice' || item.illustratedArithmetic?.kind === 'chain' ||
                         item.pictureMath?.kind === 'bee' || item.pictureMath?.kind === 'thirty' || item.pictureMath?.kind === 'pyramid' || item.pictureMath?.kind === 'birds' ||
@@ -763,6 +765,7 @@ export function WorksheetSheet({
                         page.domain === 'santé' || page.domain === 'algèbre' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
                       algebraPadLeft={padLeft}
                       draftGrid={draftGrid}
+                      cscProblemMarking={markingInDraft ? tcmMarking ?? undefined : undefined}
                       problemHelp={block.problemHelp ?? false}
                       problemTextLevel={block.problemTextLevel}
                       groupedProblem={groupedProblem}

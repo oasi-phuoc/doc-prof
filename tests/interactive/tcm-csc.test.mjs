@@ -5,7 +5,7 @@ import { createServer } from 'vite'
 
 const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' })
 try {
-  const { TCM_CSC_MAX_SCORE } = await server.ssrLoadModule('/src/tcm-csc/test.ts')
+  const { TCM_CSC_MAX_SCORE, cscCorrectionRule } = await server.ssrLoadModule('/src/tcm-csc/test.ts')
   const { TCM_CSC_STEPS, buildTcmCscTestPages } = await server.ssrLoadModule('/src/tcm-csc/pages.ts')
   const { generateCscExercise, CSC_PLUS_AUDIO, CSC_MINUS_AUDIO } = await server.ssrLoadModule('/src/tcm-csc/items.ts')
   const { CSC_PROBLEM_BANK, CSC_DEFAULT_PROBLEMS, buildCscProblem, rollCscProblem } = await server.ssrLoadModule('/src/tcm-csc/problems.ts')
@@ -25,8 +25,24 @@ try {
     assert.deepEqual(blocks.slice(1).map((block) => block.exerciseNo), Array.from({ length: 24 }, (_, i) => i + 1))
     assert.equal(blocks.filter((block) => block.exerciseNo === 21).length, 1)
     assert.equal(blocks.slice(1).reduce((sum, block) => sum + (block.exerciseType === 'tcm-csc-ex14' ? block.pointsPerQuestion : block.count * block.pointsPerQuestion), 0), TCM_CSC_MAX_SCORE)
-    assert.equal(TCM_CSC_MAX_SCORE,92.5)
+    assert.equal(TCM_CSC_MAX_SCORE, 99)
     const sheets=buildWorksheets(pages,77)
+    const renderedBlocks = sheets.flatMap(sheet => sheet.blocks)
+    for (const [number, points] of [[4, 1.5], [10, 2], [11, 2]]) {
+      const block = renderedBlocks.find(block => block.exerciseIndex === number)
+      assert.equal(block.items.length, 1)
+      assert.equal(block.items[0].points ?? block.pointsPerQuestion, points)
+      if (number !== 4) assert.match(cscCorrectionRule(block.exerciseType, points), /^2 points\./)
+    }
+    for (const number of [8, 9]) {
+      const block = renderedBlocks.find(block => block.exerciseIndex === number)
+      assert.equal(block.items.length, 4)
+      assert.equal(block.pointsPerQuestion, 1.5)
+      assert.equal(cscCorrectionRule(block.exerciseType, 1.5), '1,5 pt par ligne · −0,5 pt par erreur')
+    }
+    assert.equal(cscCorrectionRule('tcm-csc-ex14', 5), '1 pt par réponse. Marge d’erreur de ± 1 mm.')
+    const problemLines = ['1 point pour le calcul', '0,5 point pour le résultat', '0,5 point pour la réponse']
+    for (const number of [22, 23, 24]) assert.deepEqual(cscCorrectionRule(`tcm-csc-ex${number}`, 2).split('\n'), problemLines)
     assert.deepEqual(sheets.slice(1).map(sheet => sheet.blocks.map(block => Number(block.exerciseType.slice(-2)))), [
       [3], [1, 2], [18, 8], [12, 13], [4, 5], [6, 25, 7], [9, 16],
       [10], [11], [14, 15], [17], [19], [20], [22, 23], [24],
@@ -237,15 +253,44 @@ try {
     assert.deepEqual(small.labels,['dizaines','unités']);assert.deepEqual(small.placeParts,['50','7']);assert.equal(small.libreError,undefined)
     assert.ok(recalculateCsc({...item,prompt:'4,5'},'tcm-csc-ex08').libreError)
   })
-  await test('each connecting point can appear in all four quadrants and remains separated from the other labels', () => {
-    for (const label of ['A','B','C','D']) {
-      const quadrants = new Set()
-      for (const sample of samples) {
-        const points = sample.get(15)[0].cscTask.points, point = points.find(p=>p.label===label)
-        quadrants.add(`${point.x<80}:${point.y<40}`)
-        for (const other of points.filter(p=>p!==point)) assert.ok(Math.hypot(point.x-other.x,point.y-other.y)>=16)
-      }
-      assert.equal(quadrants.size,4,label)
+  await test('connecting points use unique random letters and retain matching colored pairs in saved sheets', () => {
+    const quadrants = Array.from({ length: 4 }, () => new Set())
+    const pairings = new Set()
+    let nonConsecutive = 0
+    for (const sample of samples) {
+      const item = sample.get(15)[0]
+      const points = item.cscTask.points
+      assert.equal(new Set(points.map(point => point.label)).size, points.length)
+      assert(points.every(point => /^[A-Z]$/.test(point.label)))
+      points.forEach((point, index) => {
+        quadrants[index].add(`${point.x < 80}:${point.y < 40}`)
+        for (const other of points.slice(index + 1)) {
+          assert(Math.hypot(point.x - other.x, point.y - other.y) >= 16)
+        }
+      })
+      const [a, b, c, d] = points.map(point => point.label)
+      if (Math.abs(a.charCodeAt(0) - b.charCodeAt(0)) > 1 &&
+          Math.abs(c.charCodeAt(0) - d.charCodeAt(0)) > 1) nonConsecutive++
+      assert.equal(item.answer, `${a} à ${b} en vert ; ${c} à ${d} en rouge`)
+      pairings.add(item.answer)
+      assert.equal(recalculateCsc(item, 'tcm-csc-ex15').libreError, undefined)
+    }
+    assert(quadrants.every(positions => positions.size === 4))
+    assert(pairings.size > 90)
+    assert(nonConsecutive > 70)
+
+    const original = samples[0].get(15)[0]
+    for (const labels of [['A', 'T', 'U', 'C'], ['A', 'B', 'C', 'D']]) {
+      const item = { ...original, answer: '', cscTask: {
+        ...original.cscTask, points: original.cscTask.points.map((point, i) => ({ ...point, label: labels[i] })),
+      } }
+      const answer = `${labels[0]} à ${labels[1]} en vert ; ${labels[2]} à ${labels[3]} en rouge`
+      assert.equal(recalculateCsc(item, 'tcm-csc-ex15').answer, answer)
+      const page = buildTcmCscTestPages().find(page => page.extraBlocks?.some(block => block.exerciseNo === 18))
+      page.extraBlocks[0].libreItems = [item]
+      const block = buildWorksheets([page], 77).flatMap(sheet => sheet.blocks).find(block => block.exerciseIndex === 18)
+      assert.equal(block.items[0].answer, answer)
+      assert.deepEqual(block.items[0].cscTask.points, item.cscTask.points)
     }
   })
   await test('large CSC column grids split across pages without losing questions, ordering, source offsets or operands', () => {
@@ -260,13 +305,13 @@ try {
     assert.deepEqual(extra.map(block=>block.itemOffset),[0,8]);assert.ok(extra.every(block=>block.items.length===8))
     for (const page of pages) for (const block of [page,...(page.extraBlocks??[])]) if (/ex(?:22|23|24)$/.test(block.exerciseType)) assert.deepEqual(block.problemDraftGrids,[true])
   })
-  await test('screen audio uses five whole prompts per exercise, without a result clip or a silence player',()=>{
+  await test('screen audio exposes complete prompts without a result clip or a silence player',()=>{
     for(const sample of samples){
       const calculations=cscAudioPrompts('tcm-csc-ex02',sample.get(2))
       assert.equal(calculations.length,5)
       calculations.forEach((parts,index)=>assert.deepEqual(parts,sample.get(2)[index].audioParts))
       const numbers=cscAudioPrompts('tcm-csc-ex03',sample.get(3))
-      assert.equal(numbers.length,5)
+      assert.equal(numbers.length,6)
       assert.deepEqual(numbers,sample.get(3)[0].cscTask.heard.map(n=>[`/lib/audio/nombre/${n}.mp3`]))
       assert.ok(numbers.every(parts=>parts.length===1&&!parts[0].includes('silence')))
     }

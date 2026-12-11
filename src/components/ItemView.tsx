@@ -129,6 +129,8 @@ export function ItemView({
   assessmentPoints,
   itemLabel,
   seriesNumber,
+  cscProblemMarking,
+  numberedSeries = false,
   centerColumnCalculation = false,
   hideNumber: hideNumberOverride = false,
   grammarTheory = false,
@@ -184,6 +186,8 @@ export function ItemView({
   itemLabel?: string
   /** Bandeau de série pour le rangement et la logique du TCM CSC. */
   seriesNumber?: number
+  cscProblemMarking?: string
+  numberedSeries?: boolean
   centerColumnCalculation?: boolean
   hideNumber?: boolean
   grammarTheory?: boolean
@@ -506,7 +510,7 @@ export function ItemView({
           <GeoBlock item={item} mode={mode} draftGrid={draftGrid} stack={stackGeo} showFigure={showGeoFigure} readableGeo={readableGeo} mathInstructions={mathInstructions} />
         ))}
         {item.layout === 'coord' && <CoordBlock item={item} mode={mode} coordEdit={coordEdit} />}
-        {item.layout === 'algebra' && item.cscTask?.kind === 'problem' && <CscProblemBlock item={item} mode={mode} draftGrid={draftGrid} />}
+        {item.layout === 'algebra' && item.cscTask?.kind === 'problem' && <CscProblemBlock item={item} mode={mode} draftGrid={draftGrid} marking={cscProblemMarking} />}
         {item.layout === 'algebra' && item.cscTask?.kind !== 'problem' && (
           <AlgebraRow item={item} mode={mode} padLeft={algebraPadLeft} draftGrid={draftGrid} />
         )}
@@ -579,7 +583,7 @@ export function ItemView({
             hideMotsBanque={hideMotsBanque}
           />
         )}
-        {item.layout === 'logique' && (seriesNumber===undefined ? <LogiqueBlock item={item} mode={mode} /> : <ExerciseFrame title={`Série ${seriesNumber}`} className="csc-logic-series"><LogiqueBlock item={item} mode={mode}/></ExerciseFrame>)}
+        {item.layout === 'logique' && (seriesNumber===undefined ? <LogiqueBlock item={item} mode={mode} /> : <ExerciseFrame title={numberedSeries ? String(seriesNumber) : `Série ${seriesNumber}`} className="csc-logic-series"><LogiqueBlock item={item} mode={mode}/></ExerciseFrame>)}
         {item.societeSupport && <SocieteSupportView support={item.societeSupport} mode={mode} />}
         {item.layout === 'audio-dictation' && <AudioDictationBlock item={item} mode={mode} />}
         {item.layout === 'symmetry-grid' && <SymmetryGridBlock item={item} mode={mode} />}
