@@ -298,18 +298,21 @@ try {
     assert(parts.every(({ additionSheet }) => additionSheet === undefined))
   })
 
-  await test('written arithmetic follows the introductory lesson and has its own explanations', async () => {
-    const parts = (id) => {
-      const config = configs.find(({ topic }) => topic === id)
-      return openings(buildWorksheets([config], 41)).map((sheet) => sheet.items[0].mathTheory)
-    }
+  await test('written subtraction theory numbers its lessons I to IV', async () => {
     const { subtractionTheoryForType } = await server.ssrLoadModule('/src/math/subtraction-theory.ts')
     const subtraction = typesForTopic('soustraction').filter(({ id }) => subtractionTheoryForType(id))
     const sheets = buildWorksheets(subtraction.map(({ id }) => ({
       ...defaultPage('algèbre'), topic: 'soustraction', exerciseType: id, count: 1, columns: 1,
     })), 41)
-    assert.deepEqual(openings(sheets).map(({ items }) => items[0].mathTheory.subtraction.numeral), ['I', 'II', 'IV', 'V'])
+    assert.deepEqual(openings(sheets).map(({ items }) => items[0].mathTheory.subtraction.numeral), ['I', 'II', 'III', 'IV'])
     assert.deepEqual(sheets.map(({ blocks }) => blocks[0].mathStudyPage), [1, 2, 1, 2, 1, 2, 1, 2])
+  })
+
+  await test('written arithmetic follows the introductory lesson and has its own explanations', () => {
+    const parts = (id) => {
+      const config = configs.find(({ topic }) => topic === id)
+      return openings(buildWorksheets([config], 41)).map((sheet) => sheet.items[0].mathTheory)
+    }
     assert.deepEqual(parts('multiplication').map(({ illustration, title }) => illustration ?? title),
       ['multiplication-en-ligne', 'Tables de multiplication de 1 à 12', 'multiplication-a-trou', 'multiplication-colonne', 'multiplication-deux-chiffres'])
     assert.deepEqual(parts('division').slice(0, 5).map(({ illustration }) => illustration), ['division-en-ligne', 'division-a-trou', 'division', 'division-posee', 'division-zero-quotient'])
