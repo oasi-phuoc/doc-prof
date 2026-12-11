@@ -111,6 +111,8 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.layout === 'count-icons') return 350
   if (item.coordScene || item.layout === 'coord' || item.spatialReasoning) return 320
   if (item.layout === 'geo' && (item.calcAnswer || item.responseAnswer)) return 310
+  if (item.relativeTemperature) return 216
+  if (item.numberLine?.signed) return 104
   if (item.layout === 'segment-measure' || item.solidViews || item.translationPractice || item.exerciseImage ||
       item.measureScale || item.layout === 'symmetry-grid' || item.figureConstruction || item.geometryWorkshop ||
       item.numberLine || item.graphPractice || item.areaFigures || item.rectangleMeasures) return 215

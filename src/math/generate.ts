@@ -60,6 +60,7 @@ import { tpfPlacementTask } from '@/tcf/tpf-placement'
  */
 import { tryGenerateAlgebraBatch } from './algebra'
 import { exerciseTypeById, topicById } from './catalog'
+import { normalizeSavedRelativeItem } from './relative-practice'
 import { noWorksheetValues, numberRangeFrom } from './difficulty'
 import { worksheetValueError, worksheetValueRange } from './worksheet-values'
 import { REPEATED_ADDITION } from './number-representations'
@@ -841,6 +842,7 @@ export function buildPage(
         originalItem = { ...originalItem, answer: cscConnectAnswer(originalItem.cscTask.points) }
       }
       if (libre && isGroupedProblem(block.exerciseType)) originalItem = reviseSavedProblemWording(originalItem)
+      if (libre && block.exerciseType.startsWith('relatifs-')) originalItem = normalizeSavedRelativeItem(originalItem, block.exerciseType)
       if (block.exerciseType === SPLIT_PRODUCTS && originalItem.measurementWorkshop && !originalItem.measurementWorkshop.splitProducts) {
         const size = splitProductSize(originalItem.measurementWorkshop)
         if (size) {

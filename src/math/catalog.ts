@@ -15,7 +15,7 @@ import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyMultiplicationPicturePractices, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
+import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED_DIVISION } from './illustrated-division'
@@ -305,6 +305,7 @@ const archivedMathPractices = [
   geometryWorkshopType(comparisonWorkshopExercise('encadrer'), COMPARISON_TOPIC, 'Encadrer par 10 ou 100', 'Encadrer entre deux graduations.', 6, 24),
   theoryType(ARCHIVED_WRITE_NUMBERS_THEORY, 'nombres', mathTheoryUnitForType(ARCHIVED_WRITE_NUMBERS_THEORY)!.label),
   theoryType(ARCHIVED_MULTIPLES_COMMON_THEORY, 'multiples', mathTheoryUnitForType(ARCHIVED_MULTIPLES_COMMON_THEORY)!.label),
+  theoryType(ARCHIVED_RELATIVE_OPERATIONS_THEORY, 'relatifs', mathTheoryUnitForType(ARCHIVED_RELATIVE_OPERATIONS_THEORY)!.label),
   t('multiples-diviseurs', 'multiples', 'Lister les diviseurs', 'Trouver tous les diviseurs d’un nombre.', 'Écrivez tous les diviseurs, du plus petit au plus grand.', 'texte'),
   theoryType(ARCHIVED_COUNT_SHAPES_THEORY, 'nombres', mathTheoryUnitForType(ARCHIVED_COUNT_SHAPES_THEORY)!.label),
   theoryType(ARCHIVED_NUMBER_COMPARISON_THEORY, COMPARISON_TOPIC, mathTheoryUnitForType(ARCHIVED_NUMBER_COMPARISON_THEORY)!.label),
@@ -860,9 +861,17 @@ export const exerciseTypes: ExerciseType[] = [
   t('proportion-var', 'proportionnalite', 'Augmentation et réduction', 'Augmenter ou diminuer d’un pourcentage.', 'Calculez le nouveau montant.', 'ligne'),
   t('proportion-problemes', 'proportionnalite', 'Problèmes', 'Situations de proportionnalité.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
 
-  t('relatifs-comparer', 'relatifs', 'Comparer', 'Comparer −7 et −3.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
-  t('relatifs-add', 'relatifs', 'Addition et soustraction', 'Calculer (−8) + 5.', 'Calculez.', 'ligne'),
-  t('relatifs-mul', 'relatifs', 'Multiplication et division', 'Calculer (−6) × 3.', 'Calculez.', 'ligne'),
+  t('relatifs-droite', 'relatifs', 'Lire sur une droite graduée', 'Trouver le nombre indiqué par une flèche.', 'Écrivez le nombre indiqué par chaque flèche.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
+  t('relatifs-temperature', 'relatifs', 'Lire un thermomètre', 'Lire des températures au-dessus et en dessous de zéro.', 'Lisez chaque thermomètre. Écrivez la température en degrés Celsius.', 'texte', { preferredColumns: 2, preferredCount: 4 }),
+  t('relatifs-comparer', 'relatifs', 'Comparer', 'Comparer (−7) et (−3).', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
+  t('relatifs-oppose', 'relatifs', 'Trouver l’opposé', 'Trouver le nombre à la même distance de zéro de l’autre côté.', 'Écrivez l’opposé de chaque nombre.', 'ligne', { preferredColumns: 2, preferredCount: 8 }),
+  t('relatifs-deplacements', 'relatifs', 'Additionner sur une droite graduée', 'Suivre le déplacement indiqué sur la droite.', 'Repérez le départ. Suivez le déplacement pour trouver la somme.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
+  t('relatifs-addition', 'relatifs', 'Additionner', 'Calculer (−8) + (+5).', 'Calculez les sommes.', 'ligne'),
+  t('relatifs-soustraction', 'relatifs', 'Soustraire', 'Calculer (+3) − (−2).', 'Calculez les différences.', 'ligne'),
+  t('relatifs-variation-temperature', 'relatifs', 'Calculer une variation de température', 'Soustraire la température du matin à celle de l’après-midi.', 'Lisez les deux thermomètres. Soustrayez la température du matin à celle de l’après-midi. Écrivez le calcul et la variation en degrés Celsius.', 'texte', { preferredColumns: 2, preferredCount: 4 }),
+  t('relatifs-terme-manquant', 'relatifs', 'Trouver le nombre manquant', 'Compléter une addition ou une soustraction de nombres relatifs.', 'Écrivez le nombre qui complète chaque égalité.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
+  t('relatifs-add', 'relatifs', 'Additions et soustractions mélangées', 'Réviser les deux opérations avec des nombres relatifs.', 'Calculez.', 'ligne'),
+  t('relatifs-mul', 'relatifs', 'Multiplication et division', 'Calculer (−6) × (+3).', 'Calculez.', 'ligne'),
 
   t('puissances-calcul', 'puissances', 'Calculer une puissance', 'Calculer 3², 2⁴.', 'Calculez.', 'ligne'),
   t('puissances-10', 'puissances', 'Puissances de 10', 'Écrire 10³ ou 0,01.', 'Écrivez le nombre demandé.', 'ligne'),

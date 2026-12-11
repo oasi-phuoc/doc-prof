@@ -111,6 +111,7 @@ import { SocieteSupportView } from '@/societe/SupportView'
 import { LengthUnitComparison, MenuPriceTable } from './item-view/foundations-practice'
 import { BaseTenCollection, MixedBaseTenCollection } from './item-view/base-ten'
 import { FunctionValueTable, NumberLinePractice } from './item-view/number-representations'
+import { RelativeTemperature } from './item-view/relative-practice'
 
 const exerciseImages = import.meta.glob<string>(['../math/media/angles/*.png', '../math/media/cube-nets/*.png'], {
   eager: true,
@@ -617,6 +618,7 @@ export function ItemView({
         {item.translationPractice && <TranslationPractice practice={item.translationPractice} mode={mode} />}
         {item.sionMap && <><RealMapFigure data={item.sionMap} mode={mode} /><RealMapQuestions data={item.sionMap} mode={mode} /></>}
         {item.numberLine && <NumberLinePractice line={item.numberLine} />}
+        {item.relativeTemperature && <RelativeTemperature temperatures={item.relativeTemperature} />}
         {item.commonNumberLists && item.a != null && item.b != null &&
           <CommonNumberLists kind={item.commonNumberLists} a={item.a} b={item.b} answer={item.answer} mode={mode} />}
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}

@@ -86,6 +86,7 @@ export const ARCHIVED_NUMBER_COMPARISON_THEORY = `${MATH_THEORY_PREFIX}nombres-c
 export const ARCHIVED_TURNED_SHAPES_THEORY = `${MATH_THEORY_PREFIX}figures-formes-tournees`
 export const ARCHIVED_ROUNDING_HUNDRED_THEORY = `${MATH_THEORY_PREFIX}estimation-centaine`
 export const ARCHIVED_MULTIPLES_COMMON_THEORY = `${MATH_THEORY_PREFIX}multiples-communs`
+export const ARCHIVED_RELATIVE_OPERATIONS_THEORY = `${MATH_THEORY_PREFIX}relatifs-deplacements`
 
 export const ADDITION_THEORY = {
   introduction: { id: `${MATH_THEORY_PREFIX}addition`, content: additionIntroduction },
@@ -343,12 +344,15 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     }],
   },
   relatifs: {
-    title: 'Lire les nombres négatifs',
-    heading: 'Où se trouvent-ils par rapport à zéro ?',
+    title: 'Lire et comparer des nombres relatifs',
+    heading: 'Où se trouvent les nombres par rapport à zéro ?',
     goal: 'Sur la droite, un nombre est plus petit quand il est plus à gauche.',
     words: [['Zéro', 'Le nombre qui sépare positifs et négatifs.', 'given'], ['Négatif', 'Un nombre plus petit que zéro.', 'step'], ['Positif', 'Un nombre plus grand que zéro.', 'result']],
-    steps: ['Je repère le zéro.', 'Je place −3 et −1 à gauche de zéro.', 'Je vois que −3 est plus à gauche que −1.'],
-    example: '−3 < −1.',
+    steps: ['Je repère le zéro. J’écris 0, sans signe.',
+      'Je lis un nombre négatif entre parenthèses, par exemple (−3). Il se trouve à gauche de 0.',
+      'Je lis un nombre positif entre parenthèses, par exemple (+3). Il se trouve à droite de 0.',
+      'Je vois que (−3) est plus à gauche que (−1). Donc (−3) est plus petit que (−1).'],
+    example: '(−3) < (−1) < 0 < (+3).',
     visualAlt: 'Sur une droite de moins 4 à 4, moins 3 est à gauche de moins 1. Les nombres positifs sont à droite de zéro.',
     illustration: 'relatifs',
   },
@@ -871,6 +875,13 @@ const mathTheoryUnitById = new Map(
   [...Object.values(mathTheoryUnitsByTopic).flat(), ...mentalStrategyTheories, ...archivedTheoryUnits].map(unit => [unit.id, unit]),
 )
 mathTheoryUnitById.set(ARCHIVED_MULTIPLES_COMMON_THEORY, mathTheoryUnitsByTopic.multiples[0]!)
+const relativeAdditionTheory = mathTheoryUnitById.get(`${MATH_THEORY_PREFIX}relatifs-addition`)!
+const relativeSubtractionTheory = mathTheoryUnitById.get(`${MATH_THEORY_PREFIX}relatifs-soustraction`)!
+mathTheoryUnitById.set(ARCHIVED_RELATIVE_OPERATIONS_THEORY, {
+  id: ARCHIVED_RELATIVE_OPERATIONS_THEORY, topic: 'relatifs', label: 'Additionner et soustraire des nombres relatifs',
+  exercises: ['relatifs-add'],
+  parts: [...relativeAdditionTheory.parts, ...relativeSubtractionTheory.parts],
+})
 
 export function mathTheoryUnitForType(typeId: string) {
   return mathTheoryUnitById.get(typeId)

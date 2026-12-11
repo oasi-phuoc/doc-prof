@@ -1,5 +1,7 @@
 import { Fragment } from 'react'
 import type { MathItem, PreviewMode } from '@/math/types'
+import { formatRelative } from '@/math/relative-practice'
+import { parseRelatifNumber } from '@/tpm/libre-parse'
 import { renderMathText } from '../math/FractionView'
 import { formatOperand } from './algebra'
 import { ExerciseFrame } from '../math/ExerciseFrame'
@@ -29,19 +31,21 @@ export function NumberIntervalRow({ values, mode, missingMiddle = false, sign = 
 
 export function CompareRow({ item, mode }: { item: MathItem; mode: PreviewMode }) {
   const symbols = ['<', '=', '>'] as const
+  const left = formatSide(item.left, item.relativeComparison)
+  const right = formatSide(item.right, item.relativeComparison)
   if (item.cscTask?.kind === 'compare-line') {
     const show = mode === 'answers'
     return (
       <div className="compare-row school is-line" aria-label="Comparer">
-        <span className="compare-side left">{renderMathText(item.left ?? '')}</span>
+        <span className="compare-side left">{renderMathText(left)}</span>
         <span className={`answer-line-field compare-write${show ? ' filled csc-symbol' : ''}`}>{show ? item.answer : '\u00a0'}</span>
-        <span className="compare-side right">{renderMathText(item.right ?? '')}</span>
+        <span className="compare-side right">{renderMathText(right)}</span>
       </div>
     )
   }
   return (
     <div className="compare-row school" aria-label="Comparer">
-      <span className="compare-side left">{renderMathText(item.left ?? '')}</span>
+      <span className="compare-side left">{renderMathText(left)}</span>
       <div className="compare-choices" role="group" aria-label="Choisissez le symbole correct">
         {symbols.map((sym) => {
           const selected = mode === 'answers' && item.answer === sym
@@ -56,9 +60,14 @@ export function CompareRow({ item, mode }: { item: MathItem; mode: PreviewMode }
           )
         })}
       </div>
-      <span className="compare-side right">{renderMathText(item.right ?? '')}</span>
+      <span className="compare-side right">{renderMathText(right)}</span>
     </div>
   )
+}
+
+function formatSide(raw = '', relative?: true): string {
+  const value = relative ? parseRelatifNumber(raw) : null
+  return value == null ? raw : formatRelative(value)
 }
 
 export function OrderRow({ item, mode, series, letterOrder = false }: {

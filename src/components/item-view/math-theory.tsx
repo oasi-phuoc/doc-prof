@@ -16,6 +16,8 @@ import { MathIllustratedSteps } from './math-illustrated-steps'
 import { TheoryBlockView } from './problems'
 import { AdditionTheoryView } from './addition-theory'
 import { ReadingChartView } from './reading-chart'
+import { NumberLinePractice } from './number-representations'
+import { relativeDisplacement } from '@/math/relative-practice'
 import './worksheet-practice.css'
 
 const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../../math/media/theory/falc/*.png'], {
@@ -23,6 +25,12 @@ const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../.
   import: 'default',
   query: '?url',
 })
+
+const relativeTheoryLines: Record<string, MathItem['numberLine']> = {
+  relatifs: { start: -4, step: 1, intervals: 8, target: 0, labelAt: 8, signed: true },
+  'relatifs-addition-theorie': relativeDisplacement(-2, 5).numberLine,
+  'relatifs-soustraction-theorie': relativeDisplacement(3, 2).numberLine,
+}
 
 export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
   lesson: NonNullable<MathItem['mathTheory']>
@@ -63,9 +71,12 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
   const stepsKey = archivedShape ? `propriete-${archivedShape.id}`
     : lesson.topic === SHAPE_PROPERTIES_TOPIC && lesson.illustration === 'figures-familles' ? 'proprietes-comparer'
       : geometryTopics.some(({ id }) => id === lesson.topic) ? lesson.illustration : undefined
-  const showVisual = !lesson.hideVisual && Boolean(image)
+  const relativeLine = lesson.visualSrc ? undefined : relativeTheoryLines[lesson.illustration ?? '']
+  const showVisual = !lesson.hideVisual && Boolean(image) &&
+    (Boolean(lesson.visualSrc) || lesson.illustration !== 'relatifs-signes-theorie')
   if (lesson.topic.startsWith('sante-')) return <HealthTheorySheet lesson={lesson} image={showVisual ? image : undefined} page={page} />
-  if (studyLayout || lesson.guide || lesson.subtraction || lesson.studyExplanationTables?.length) return <MathStudySheet lesson={lesson} image={showVisual ? image : undefined} page={studyPage}
+  if (studyLayout || lesson.guide || lesson.subtraction || lesson.studyExplanationTables?.length || relativeLine) return <MathStudySheet lesson={lesson} image={showVisual ? image : undefined} page={studyPage}
+    visual={relativeLine && <NumberLinePractice line={relativeLine} reference />}
     stepsKey={stepsKey} stepsOnSecondPage={Boolean(studyPage && (compact || !lesson.subtraction))}
     separateSummary={mathStudySummaryOnThirdPage(lesson, Boolean(compact))} />
   const { title, heading } = lesson

@@ -6,14 +6,17 @@ import { lineArithmeticItem } from './line-arithmetic'
 import { REPEATED_ADDITION, REPEATED_ADDITION_MAX_CARDS } from './number-representations'
 import { COMMON_MULTIPLE_MAX_BOXES, COMMON_NUMBER_LISTS, COMMON_NUMBER_MAX, commonNumberListItem, multipleBoxCount, recognizeMultipleItem } from './common-number-lists'
 import type { MathItem } from './types'
-import { parseFrNumber } from '@/tpm/libre-parse'
+import { parseFrNumber, parseRelatifPrompt } from '@/tpm/libre-parse'
+import { readTemperature, relativeCalculation, relativeDisplacement, relativeMissingTerm, relativeOpposite, temperatureChange } from './relative-practice'
 
 const TYPES = new Set([
   'estimation-dizaine', 'estimation-centaine', 'estimation-somme', 'estimation-difference',
   REPEATED_ADDITION, COMMON_NUMBER_LISTS, 'multiples-reconnaitre', 'multiples-pgcd', 'multiples-ppcm',
   'fractions-identifier', 'fractions-vers-decimal', 'fractions-equivalentes', 'fractions-simplifier',
   'fractions-add', 'fractions-sub', 'fractions-mul', 'fractions-div', 'decimaux-mul-ligne', 'decimaux-div-ligne',
-  'proportion-notion', 'proportion-de', 'proportion-var', 'relatifs-add', 'relatifs-mul',
+  'proportion-notion', 'proportion-de', 'proportion-var',
+  'relatifs-add', 'relatifs-addition', 'relatifs-soustraction', 'relatifs-mul', 'relatifs-oppose',
+  'relatifs-deplacements', 'relatifs-temperature', 'relatifs-variation-temperature', 'relatifs-terme-manquant',
   'puissances-calcul', 'puissances-10', 'puissances-racine', 'puissances-priorite',
   'addition-comparer', 'soustraction-comparer', 'fractions-comparer', 'mesures-comparer-grandeurs',
   'tcm-cfr-ex21',
@@ -161,18 +164,46 @@ export function numericExerciseFields(item: MathItem, type: string): ExerciseFie
         return withCode(result.prompt!, result.answer)
       })
     }
-    case 'decimaux-mul-ligne':
-    case 'decimaux-div-ligne':
     case 'relatifs-add':
+    case 'relatifs-addition':
+    case 'relatifs-soustraction':
     case 'relatifs-mul': {
-      const isRelative = type.startsWith('relatifs')
+      const operation = parseRelatifPrompt(prompt)
+      if (!operation) return
+      const { op, a, b } = operation
+      return editor([signed('Premier nombre', a), signed('Second nombre', b)], ([x, y]) => {
+        if (op === '÷' && !y) return 'Le diviseur doit être différent de zéro.'
+        const result = op === '÷' ? x! / y! : op === '×' ? x! * y! : op === '−' ? x! - y! : x! + y!
+        const rounded = roundToPlaces(result, 6)
+        if (Math.abs(rounded - result) > 1e-9) return 'Choisissez des nombres dont le résultat est exact en six décimales.'
+        return relativeCalculation(op, x!, y!, rounded)
+      })
+    }
+    case 'relatifs-oppose':
+      return editor([signed('Nombre', item.a!)], ([value]) => relativeOpposite(value!))
+    case 'relatifs-terme-manquant':
+      return editor([signed('Premier nombre', item.a!), signed('Résultat donné', item.b!)],
+        ([first, result]) => relativeMissingTerm(item.op === '−' ? '−' : '+', first!, result!))
+    case 'relatifs-deplacements':
+      return editor([field('Départ', item.a!, -5, 5), field('Déplacement', item.b!, -5, 5)],
+        ([start, move]) => relativeDisplacement(start!, move!))
+    case 'relatifs-temperature':
+    case 'relatifs-variation-temperature': {
+      const readings = item.relativeTemperature
+      if (!readings) return
+      return readings.end == null
+        ? editor([field('Température', readings.start, -20, 20)], ([value]) => readTemperature(value!))
+        : editor([field('Température du matin', readings.start, -20, 20), field('Température de l’après-midi', readings.end, -20, 20)],
+          ([start, end]) => temperatureChange(start!, end!))
+    }
+    case 'decimaux-mul-ligne':
+    case 'decimaux-div-ligne': {
       const op = divide ? '÷' : subtract ? '−' : prompt.includes(' × ') ? '×' : '+'
       return editor([signed('Premier nombre', a!), signed('Second nombre', b!)], ([x, y]) => {
         if (divide && !y) return 'Le diviseur doit être différent de zéro.'
         const result = op === '÷' ? x! / y! : op === '×' ? x! * y! : op === '−' ? x! - y! : x! + y!
         if (Math.abs(roundToPlaces(result, 6) - result) > 1e-9) return 'Choisissez des nombres dont le résultat est exact en six décimales.'
-        const term = (v: number) => isRelative ? `(${fmt(v)})` : fmt(v)
-        return withCode(`${term(x!)} ${op} ${term(y!)} =`, rendered(result))
+        return withCode(`${fmt(x!)} ${op} ${fmt(y!)} =`, rendered(result))
       })
     }
     case 'proportion-notion':

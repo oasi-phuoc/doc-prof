@@ -51,7 +51,7 @@ const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>
   'multiples-pgcd': [2, 100], 'multiples-ppcm': [2, 100],
   'proportion-problemes': [1, 120], 'proportion-de': [1, 120], 'proportion-var': [1, 120],
   'puissances-calcul': [2, 9], 'puissances-10': [1, 4], 'puissances-racine': [4, 144], 'puissances-priorite': [2, 6],
-  'relatifs-add': [0, 15], 'relatifs-mul': [1, 9],
+  'relatifs-add': [0, 15], 'relatifs-addition': [0, 15], 'relatifs-soustraction': [0, 15], 'relatifs-mul': [1, 9],
   'expressions-substituer': [0, 20], 'expressions-evaluer-2var': [0, 20], 'expressions-evaluer-3var': [0, 20],
   'expressions-evaluer-avances': [0, 100], 'expressions-produits': [0, 20], 'expressions-reduire': [0, 20],
   'expressions-developper': [0, 20], 'expressions-factoriser': [0, 100],

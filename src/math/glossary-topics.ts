@@ -120,11 +120,11 @@ export const MATH_GLOSSARY_TOPICS = {
     ["echelle", "Échelle", "Rapport entre une distance sur un plan et la distance réelle, mesurées dans la même unité.", "À l’échelle 1 : 1 000, 1 cm sur le plan représente 10 m en réalité."],
   ],
   relatifs: [
-    ["positif", "Nombre strictement positif", "Nombre plus grand que zéro. Il se trouve à droite de zéro sur une droite graduée.", "Plus trois est situé trois graduations à droite de zéro."],
-    ["negatif", "Nombre strictement négatif", "Nombre plus petit que zéro. Il se trouve à gauche de zéro sur une droite graduée.", "Moins trois est situé trois graduations à gauche de zéro."],
-    ["oppose", "Nombres opposés", "Nombres à la même distance de zéro, de part et d’autre de celui-ci. L’opposé de zéro est zéro.", "Moins deux et plus deux sont à égale distance de zéro."],
-    ["distance-zero", "Distance à zéro", "Nombre de graduations qui séparent un nombre de zéro, sans tenir compte du côté.", "Quatre graduations séparent −4 et zéro."],
-    ["signe", "Signe du nombre", "Le signe + indique un nombre positif, le signe − un nombre négatif. Zéro n’est ni strictement positif ni strictement négatif.", "Les deux signes de −2 et +2 sont repérés."],
+    ["positif", "Nombre strictement positif", "Nombre plus grand que zéro. Il se trouve à droite de zéro sur une droite graduée.", "(+3) est à trois unités à droite de 0."],
+    ["negatif", "Nombre strictement négatif", "Nombre plus petit que zéro. Il se trouve à gauche de zéro sur une droite graduée.", "(−3) est à trois unités à gauche de 0."],
+    ["oppose", "Nombres opposés", "Nombres à la même distance de zéro, de part et d’autre de celui-ci. L’opposé de zéro est zéro.", "(−2) et (+2) sont à deux unités de 0."],
+    ["distance-zero", "Distance à zéro", "Nombre d’unités qui séparent un nombre de zéro, de chaque côté de la droite.", "Quatre unités séparent (−4) et 0."],
+    ["signe", "Signe du nombre", "Le signe + indique un nombre positif, le signe − un nombre négatif. Zéro n’est ni strictement positif ni strictement négatif.", "Dans (−2) et (+2), les signes sont écrits à l’intérieur des parenthèses."],
   ],
   puissances: [
     ["puissance", "Puissance", "Écriture courte d’un produit de facteurs identiques. Par exemple 2³ vaut 2 × 2 × 2.", "Deux à la puissance trois donne huit."],

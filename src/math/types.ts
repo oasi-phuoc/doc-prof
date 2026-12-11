@@ -752,7 +752,9 @@ export type MathItem = {
   }
   gridRotation?: 'clockwise' | 'counterclockwise'
   exerciseImage?: { kind: 'angles' | 'cube-nets'; id: string }
-  numberLine?: { start: number; step: number; intervals: number; target: number; labelAt: number }
+  numberLine?: { start: number; step: number; intervals: number; target: number; labelAt: number; signed?: boolean; from?: number }
+  relativeComparison?: true
+  relativeTemperature?: { start: number; end?: number }
   baseTen?: { hundreds: number; tens: number; ones: number; scatterSeed?: number }
   shapePractice?: { kind: 'triangle' | 'carre' | 'rectangle'; angle: number }
   lengthPractice?: { cm: number; mm: number }

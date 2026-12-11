@@ -865,65 +865,65 @@
   "relatifs": [
     {
       "id": "relatifs-addition-theorie",
-      "title": "Additionner sur la droite des nombres",
-      "question": "Dans quel sens avancer ?",
-      "goal": "Vers la droite, les nombres augmentent.",
+      "title": "Additionner des nombres relatifs",
+      "question": "Comment calculer (−2) + (+5) ?",
+      "goal": "Le signe du deuxième nombre indique dans quel sens je me déplace.",
       "word": [
         "Nombre négatif",
         "Un nombre plus petit que zéro."
       ],
       "steps": [
-        "Je me place sur −2.",
-        "J’ajoute +5. Je fais 5 pas vers la droite.",
-        "J’arrive sur +3. Avec −5, je ferais 5 pas à gauche.",
+        "Je repère le premier nombre (−2). C’est mon point de départ.",
+        "J’ajoute (+5). Je fais 5 pas vers la droite et j’arrive en (+3).",
+        "Si j’ajoute (−5), je fais 5 pas vers la gauche et j’arrive en (−7).",
         "Si les signes sont les mêmes, j’ajoute les distances à 0. Je garde le signe commun.",
         "Si les signes sont différents, j’enlève la petite distance de la grande. Je garde le signe du nombre le plus loin de 0.",
         "Si les deux nombres sont opposés, leur somme est 0."
       ],
-      "answer": "−2 + 5 = 3. (−6) + (−3) = −9. (−4) + 4 = 0.",
+      "answer": "(−2) + (+5) = (+3). (−6) + (−3) = (−9). (−4) + (+4) = 0.",
       "diagram": [
         [
           "Départ",
-          "−2"
+          "(−2)"
         ],
         [
           "Avancer de 5",
-          "−2 → −1 → 0 → 1 → 2 → 3"
+          "(−2) → (−1) → 0 → (+1) → (+2) → (+3)"
         ],
         [
           "Arrivée",
-          "3"
+          "(+3)"
         ]
       ]
     },
     {
       "id": "relatifs-soustraction-theorie",
-      "title": "Soustraire un nombre négatif",
-      "question": "Que faire dans 3 − (−2) ?",
-      "goal": "Je peux ajouter le nombre opposé.",
+      "title": "Soustraire des nombres relatifs",
+      "question": "Comment calculer (+3) − (−2) ?",
+      "goal": "Soustraire un nombre revient à ajouter son opposé.",
       "word": [
         "Opposé",
         "Même distance de zéro, de l’autre côté."
       ],
       "steps": [
-        "Je garde le premier nombre 3.",
-        "Je cherche l’opposé du deuxième nombre. L’opposé de −2 est +2.",
-        "Je remplace la soustraction par une addition. Je fais 3 + 2.",
-        "Quand je retire +2, j’ajoute son opposé −2."
+        "Je garde le premier nombre (+3).",
+        "Je cherche l’opposé de (−2). C’est (+2).",
+        "Je remplace l’opération − par +. Je calcule (+3) + (+2).",
+        "Si je soustrais (+2), j’ajoute son opposé (−2). Je recule de 2 pas."
       ],
-      "answer": "3 − (−2) = 3 + 2 = 5. 3 − (+2) = 3 + (−2) = 1.",
+      "answer": "(+3) − (−2) = (+3) + (+2) = (+5). (+3) − (+2) = (+3) + (−2) = (+1).",
       "diagram": [
         [
           "Nombre retiré",
-          "−2"
+          "(−2)"
         ],
         [
           "Son opposé",
-          "+2"
+          "(+2)"
         ],
         [
           "Résultat",
-          "3 + 2 = 5"
+          "(+3) + (+2) = (+5)"
         ]
       ]
     },
@@ -933,28 +933,39 @@
       "question": "Quel signe écrire devant le résultat ?",
       "goal": "Je regarde les deux signes avant de calculer.",
       "word": [
-        "Même signe",
-        "Deux plus ou deux moins. Le résultat est positif."
+        "Quotient",
+        "Résultat d’une division."
       ],
       "steps": [
-        "Je lis les deux signes. Deux signes identiques donnent un résultat positif.",
+        "Pour deux nombres non nuls, deux signes identiques donnent un résultat positif.",
         "Deux signes différents donnent un résultat négatif.",
         "Je calcule avec les nombres sans leurs signes.",
-        "J’écris le signe devant le résultat. Si le résultat vaut 0, j’écris 0."
+        "J’écris le résultat avec son signe entre parenthèses. Si le résultat vaut zéro, j’écris 0.",
+        "Je peux diviser 0 par un nombre non nul. Je ne peux pas diviser par 0."
       ],
-      "answer": "(−3) × (−4) = 12. (−3) × 4 = −12. (−12) ÷ (−3) = 4. (−12) ÷ 3 = −4.",
+      "answer": "(−3) × (−4) = (+12). (−3) × (+4) = (−12). (−12) ÷ (−3) = (+4). (−12) ÷ (+3) = (−4).",
+      "explanationTables": [
+        {
+          "introduction": "La multiplication et la division suivent les mêmes règles de signes.",
+          "headers": ["Signes des nombres", "Multiplication", "Division"],
+          "rows": [
+            ["Mêmes signes", "(−3) × (−4) = (+12)", "(−12) ÷ (−3) = (+4)"],
+            ["Signes différents", "(−3) × (+4) = (−12)", "(−12) ÷ (+3) = (−4)"]
+          ]
+        }
+      ],
       "diagram": [
         [
           "Mêmes signes",
-          "(−3) × (−4) = 12"
+          "(−3) × (−4) = (+12)"
         ],
         [
           "Signes différents",
-          "(−3) × 4 = −12"
+          "(−3) × (+4) = (−12)"
         ],
         [
           "Même règle en division",
-          "(−12) ÷ (−3) = 4"
+          "(−12) ÷ (−3) = (+4)"
         ]
       ]
     }

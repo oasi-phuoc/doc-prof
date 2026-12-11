@@ -10,13 +10,14 @@ import { isProblemStudyType } from './problem-study'
 import { isGroupedProblem } from './grouped-problems'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
 import { INSERT_NUMBER, insertNumberItem, normalizeIntervalItems } from './number-intervals'
+import { formatRelative } from './relative-practice'
 
 const TYPES = new Set([
   'nombres-groupements', 'nombres-intercaler', 'nombres-groupements-guide', 'nombres-droite-graduee',
   'problemes-addition', 'problemes-soustraction', 'problemes-add-sub', 'problemes-multiplication', 'problemes-division',
   'problemes-melange', 'problemes-donnees-utiles', 'problemes-lire-menu', 'problemes-courts-horaires',
   'problemes-courts-prix', 'problemes-courts-distances', 'multiples-diviseurs', 'fractions-quantite-guidee',
-  'decimaux-droite-guide', 'proportion-problemes', 'fonctions-regle', 'fonctions-graphe-tableau',
+  'decimaux-droite-guide', 'relatifs-droite', 'proportion-problemes', 'fonctions-regle', 'fonctions-graphe-tableau',
   'fonctions-proportion-affine', 'fonctions-lire-graphique-guide', 'equations-isoler-guide',
   'figures-nommer-guide', 'figures-angles', 'figures-patrons-cube',
 ])
@@ -69,7 +70,7 @@ export function textExerciseEditor(item: MathItem, type: string): MathEditorMode
   }
   if (item.numberLine) {
     const line = item.numberLine
-    const scale = LINE_DECIMAL_SCALE
+    const scale = line.signed ? 1 : LINE_DECIMAL_SCALE
     const valueAt = (index: number) => Math.round((line.start + index * line.step) * scale) / scale
     return numericQuestionModel(item, true)([
       ...lineFields(valueAt(0), valueAt(line.intervals), line.step, scale),
@@ -81,13 +82,15 @@ export function textExerciseEditor(item: MathItem, type: string): MathEditorMode
       const { start, step, intervals, targets: [wanted, reference] } = axis
       const target = (wanted! - start) / step
       const labelAt = (reference! - start) / step
+      if (line.signed && intervals > 12) return 'Gardez au maximum 12 intervalles pour que la droite reste lisible.'
       if (target === labelAt || !Number.isInteger(target) || !Number.isInteger(labelAt) ||
           target <= 0 || target >= intervals || labelAt <= 0 || labelAt > intervals) {
         return 'Choisissez deux graduations distinctes sur la droite.'
       }
       const result = fmt(wanted! / scale)
-      return { numberLine: { start: start / scale, step: step / scale, intervals, target, labelAt },
-        answer: type === 'decimaux-droite-guide' ? `${result}. Un pas vaut ${fmt(step / scale)}.` : result }
+      return { numberLine: { ...line, start: start / scale, step: step / scale, intervals, target, labelAt },
+        answer: line.signed ? formatRelative(wanted! / scale)
+          : type === 'decimaux-droite-guide' ? `${result}. Un pas vaut ${fmt(step / scale)}.` : result }
     })
   }
   if (item.cfrGuided) {

@@ -6592,6 +6592,51 @@ textarea.pill-input,
 .math-number-tick-pointer{line-height:1.2em;font-weight:700}
 .math-number-tick-mark{height:8px;border-left:1px solid currentColor}
 .math-number-tick-label{line-height:1.4;white-space:nowrap}
+.math-number-line-signed { position: relative; }
+.math-number-line-signed .math-number-tick-label { font-size: .85em; }
+.math-relative-move {
+  position: absolute;
+  top: .6em;
+  height: .6em;
+  border-top: 2px solid currentColor;
+}
+.math-relative-move::before, .math-relative-move::after {
+  content: "";
+  position: absolute;
+}
+.math-relative-move::before {
+  top: -4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.math-relative-move::after {
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+}
+.math-relative-move[data-direction="right"]::before { left: -3px; }
+.math-relative-move[data-direction="left"]::before { right: -3px; }
+.math-relative-move[data-direction="right"]::after { right: 0; transform: rotate(45deg); }
+.math-relative-move[data-direction="left"]::after { left: 0; transform: rotate(-135deg); }
+.math-number-tick-mark[data-arrival] { border-left-width: 3px; }
+.math-relative-thermometer {
+  display: block;
+  width: min(100%, 150px);
+  margin: 0 auto var(--ex-prompt-gap);
+  font-size: 11px;
+}
+.math-relative-temperature-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25em;
+  text-align: center;
+}
+.math-relative-temperature-pair figure { margin: 0; min-width: 0; }
+.math-relative-temperature-pair figcaption { font-size: .85em; }
 .math-function-values{width:100%;border-collapse:collapse;margin-bottom:var(--ex-prompt-gap);text-align:center}
 .math-function-values :is(th,td){border:1px solid var(--line);padding:2px}
 .tcm-cfr-symmetry{width:100%}

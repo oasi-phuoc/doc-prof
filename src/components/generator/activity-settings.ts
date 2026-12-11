@@ -32,7 +32,7 @@ const fixedDifficultyTypes = new Set([
   'decimaux-comparer', 'decimaux-add-colonne', 'decimaux-add-colonne-poser',
   'decimaux-sub-colonne', 'decimaux-sub-colonne-poser', 'decimaux-mul-colonne', 'decimaux-mul-colonne-poser',
   'proportion-notion', 'proportion-de', 'proportion-var', 'proportion-problemes',
-  'relatifs-comparer', 'relatifs-add', 'relatifs-mul',
+  'relatifs-comparer', 'relatifs-add', 'relatifs-addition', 'relatifs-soustraction', 'relatifs-mul',
   'puissances-calcul', 'puissances-10', 'puissances-racine', 'puissances-priorite',
   'expressions-substituer', 'expressions-evaluer-2var', 'expressions-evaluer-avances',
   'expressions-produits', 'expressions-reduire', 'expressions-developper', 'expressions-factoriser',

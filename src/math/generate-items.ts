@@ -61,6 +61,7 @@ import { tryGenerateGuidedPractice } from './guided-practice'
 import { tryGenerateFundamentalPractice } from './fundamental-practice'
 import { tryGenerateMathFoundations } from './foundations-practice'
 import { tryGenerateNumberRepresentations } from './number-representations'
+import { relativeCalculation, relativePractice } from './relative-practice'
 import { availableDigitPlaces, digitPositionItem } from './digit-positions'
 import { generateCountIcons } from '@/math/count-icons'
 import { int, pick, shuffle, type Rng } from './rng'
@@ -234,6 +235,7 @@ function generateOne(
   variant?: string,
 ): MathItem {
   const routed =
+    relativePractice(typeId, rng, index, difficulty) ??
     tryGenerateFigure(typeId, index) ??
     tryGenerateConversion(typeId, rng, difficulty, range) ??
     tryGenerateMesure(typeId, rng, difficulty, range, shapes)
@@ -709,18 +711,21 @@ function generateOne(
       const a = signed()
       let b = signed()
       if (index % 5 === 0) b = a
-      return { layout: 'compare', left: fmt(a), right: fmt(b), answer: a < b ? '<' : a > b ? '>' : '=' }
+      return { layout: 'compare', relativeComparison: true, left: fmt(a), right: fmt(b), answer: a < b ? '<' : a > b ? '>' : '=' }
     }
-    case 'relatifs-add': {
-      const signed = () => (range ? pickInRange(rng, range) * (rng() < 0.5 ? -1 : 1) : int(rng, -15, 15))
+    case 'relatifs-add':
+    case 'relatifs-addition':
+    case 'relatifs-soustraction': {
+      const limit = typeId === 'relatifs-add' || difficulty === 'facile' ? 15 : difficulty === 'moyen' ? 30 : 60
+      const signed = () => (range ? pickInRange(rng, range) * (rng() < 0.5 ? -1 : 1) : int(rng, -limit, limit))
       for (let attempt = 0; attempt < 48; attempt++) {
         const a = signed()
-        const b = attempt === 47 ? a : signed()
-        const op = attempt !== 47 && rng() < 0.5 ? '+' : '−'
+        const last = attempt === 47
+        const drawn = last ? a : signed()
+        const op = typeId === 'relatifs-addition' || typeId === 'relatifs-add' && !last && rng() < 0.5 ? '+' : '−'
+        const b = last && op === '+' ? -a : drawn
         const result = roundToPlaces(op === '+' ? a + b : a - b, 4)
-        if (valuesInRange(range, [Math.abs(a), Math.abs(b)], [Math.abs(result)])) return {
-          layout: 'inline', prompt: `(${fmt(a)}) ${op} (${fmt(b)}) =`, answer: fmt(result),
-        }
+        if (valuesInRange(range, [Math.abs(a), Math.abs(b)], [Math.abs(result)])) return relativeCalculation(op, a, b, result)
       }
       return noWorksheetValues()
     }
@@ -731,11 +736,9 @@ function generateOne(
           const b = (attempt === 95 ? Math.ceil(range.min) : pickInRange(rng, range)) * (rng() < 0.5 ? -1 : 1)
           const prod = a * b
           if (attempt !== 95 && rng() > .6 && b !== 0 && valuesInRange(range, [Math.abs(prod), Math.abs(b)], [Math.abs(a)])) {
-            return { layout: 'inline', prompt: `(${fmt(prod)}) ÷ (${fmt(b)}) =`, answer: fmt(a) }
+            return relativeCalculation('÷', prod, b, a)
           }
-          if (valuesInRange(range, [Math.abs(a), Math.abs(b)], [Math.abs(prod)])) return {
-            layout: 'inline', prompt: `(${fmt(a)}) × (${fmt(b)}) =`, answer: fmt(prod),
-          }
+          if (valuesInRange(range, [Math.abs(a), Math.abs(b)], [Math.abs(prod)])) return relativeCalculation('×', a, b, prod)
         }
         return noWorksheetValues()
       }
@@ -746,9 +749,9 @@ function generateOne(
       if (!mul && a % b !== 0) {
         const bb = pick(rng, [-4, -3, -2, 2, 3, 4])
         const aa = bb * int(rng, -6, 6) || bb * 2
-        return { layout: 'inline', prompt: `(${aa}) ÷ (${bb}) =`, answer: fmt(aa / bb) }
+        return relativeCalculation('÷', aa, bb, aa / bb)
       }
-      return { layout: 'inline', prompt: mul ? `(${a}) × (${b}) =` : `(${a}) ÷ (${b}) =`, answer: fmt(result) }
+      return relativeCalculation(mul ? '×' : '÷', a, b, result)
     }
     case 'puissances-calcul': {
       const exponents = [2, 3].filter(p => range?.resultMax == null || Math.ceil(range.min) ** p <= range.resultMax)
