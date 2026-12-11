@@ -1,5 +1,6 @@
 import type { PreviewMode } from '@/math/types'
-import { PlayerAudio } from '@/components/tcf/PlayerAudio'
+import { AudioQr } from '@/components/item-view/AudioQr'
+import { tcfAudioSrc } from '@/tcf/media'
 import type { SocieteImage, SocieteSupport } from './types'
 import './support.css'
 
@@ -27,7 +28,7 @@ export function SocieteSupportView({ support, mode }: { support: SocieteSupport;
     return (
       <div className="societe-support societe-with-context">
         {support.image && <Illustration image={support.image} />}
-        <PlayerAudio src={support.audioSrc} label="Écouter le document" />
+        <AudioQr src={tcfAudioSrc(support.audioSrc)} className="tcf-audio-qr" placeholder="tcf-audio-qr is-empty" label="QR code du document audio" />
         {corrigé && <>
           <strong>Transcription</strong>
           <p>{support.transcription}</p>

@@ -1,4 +1,5 @@
 import { ActivityQuestions, type QuestionActions } from '@/components/generator/ActivityQuestions'
+import { tcfExerciseAudioRefs } from './download-audios'
 import { createRng, randomSeed } from '@/math/rng'
 import { drawTpfPlacementExercise, tpfPlacementExercises } from './tpf-content'
 import { tpfPlacementTask } from './tpf-placement'
@@ -443,6 +444,10 @@ function SupportEditor({
       return (
         <div className="tcf-six-courts-audios">
           <ActivityQuestions as="div" items={questions}
+            audio={(question, index) => {
+              const source = ex.support.audios[(question.audio ?? index + 1) - 1]
+              return source ? [source] : []
+            }}
             question={(question, index) => ({
               id: question.libreId,
               locked: question.libreLocked,
@@ -1580,6 +1585,11 @@ export function TcfExerciseEditor({
           {!hideQuestions && usesQuestions && (live || !isCeBankPicker) && !isSixCourts ? (
             <>
               <ActivityQuestions as="div" items={exercise.questions}
+                audio={(q) => {
+                  const sources = tcfExerciseAudioRefs(exercise)
+                  const source = sources[(q.audio ?? 1) - 1]
+                  return source ? [source] : []
+                }}
                 question={(q, index) => ({
                   id: q.libreId,
                   locked: q.libreLocked,

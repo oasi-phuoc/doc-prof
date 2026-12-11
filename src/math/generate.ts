@@ -110,6 +110,7 @@ import { isVieScolaireTheoryType } from '@/vie-scolaire/types'
 import { isTcmCfrConsignesType, TCM_CFR_MAX_SCORE } from '@/tcm-cfr/test'
 import { tryGenerateTcmCscBlock } from '@/tcm-csc/generate'
 import { isTcmCscConsignesType, TCM_CSC_MAX_SCORE } from '@/tcm-csc/test'
+import { cscConnectAnswer } from '@/tcm-csc/items'
 import { tryGenerateVocabulaireBlock } from '@/vocabulaire/generate'
 import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { studyColumnWidths } from '@/francais/study-lesson'
@@ -131,6 +132,7 @@ import type {
 import { generateItems } from './generate-items'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { headingForSlice } from './page-break-heading'
+import { normalizeIntervalItems } from './number-intervals'
 import { appendMathExercisePages, usesMathAutoPagination, type AlgebraPageMetrics } from './worksheet-math-pagination'
 
 /** CE instructions multi-docs → un bloc Exercice par document. */
@@ -776,7 +778,7 @@ export function buildPage(
               })),
             }
             return { ...frozen, hideItemNumber: true, numberWorkshop }
-          }) : libre?.items ?? result.items
+          }) : normalizeIntervalItems(block.exerciseType, libre?.items ?? result.items)
     const needsPyramidExample = isPicturePyramid(block.exerciseType) &&
       !selectedItems.some(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.example)
     const integerTrack = isIntegerTrackPractice(block.exerciseType)
@@ -821,6 +823,9 @@ export function buildPage(
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
     const blockGenerationSeed = seed + index * BLOCK_SEED_STEP + local
     const items = rawItems.map<MathItem>((originalItem, index) => {
+      if (originalItem.cscTask?.kind === 'connect-points') {
+        originalItem = { ...originalItem, answer: cscConnectAnswer(originalItem.cscTask.points.length / 2) }
+      }
       if (libre && isGroupedProblem(block.exerciseType)) originalItem = reviseSavedProblemWording(originalItem)
       if (block.exerciseType === SPLIT_PRODUCTS && originalItem.measurementWorkshop && !originalItem.measurementWorkshop.splitProducts) {
         const size = splitProductSize(originalItem.measurementWorkshop)

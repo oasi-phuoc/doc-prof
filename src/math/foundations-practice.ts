@@ -1,5 +1,5 @@
-import { fmt } from './column-arith'
 import type { NumberRange } from './difficulty'
+import { insertNumberItem } from './number-intervals'
 import { formatSwissFrancs } from './money-change'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
@@ -46,13 +46,7 @@ function numbersBetween(rng: Rng, count: number, difficulty: Difficulty, range?:
     const left = int(rng, min, max - width)
     const right = left + width
     const sample = left + int(rng, 1, width - 1)
-    const bounds = `${fmt(left / scale)} et ${fmt(right / scale)}`
-    const step = scale === 10 ? 'Utilisez au plus une décimale.' : 'Écrivez un entier.'
-    return {
-      layout: 'text',
-      prompt: `Entre ${bounds}. ${step}`,
-      answer: `${fmt(sample / scale)}${width > 2 ? ' (exemple)' : ''}`,
-    }
+    return insertNumberItem(left / scale, right / scale, sample / scale)
   })
 }
 

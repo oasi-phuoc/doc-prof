@@ -11,16 +11,12 @@ import { recalculateCsc } from '@/tcm-csc/recalculate'
 function NumberField({ label, value, min = 0, max = 100, change }: { label: string; value: number; min?: number; max?: number; change: (value: number) => void }) {
   const [draft, setDraft] = useState(String(value))
   return <label>{label}<NumberEntry className="pill-input" aria-label={label} min={min} max={max} step="1" value={draft}
-    onChange={event => setDraft(String(Math.min(max, Math.trunc(event.currentTarget.valueAsNumber))))} onBlur={event => {
+    onChange={event => setDraft(event.currentTarget.value)} onBlur={event => {
       const number = event.currentTarget.valueAsNumber
-      const next = Number.isFinite(number) ? Math.max(min, Math.min(max, Math.trunc(number))) : value
+      const next = Number.isFinite(number) ? Math.max(min, Math.min(max, Math.trunc(number))) : min
       setDraft(String(next))
       if (next !== value) change(next)
     }} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }} /></label>
-}
-function NumberList({ label, values, change }: { label: string; values: number[]; change: (values: number[]) => void }) {
-  const [draft, setDraft] = useState(values.join(' '))
-  return <label>{label}<textarea aria-label={label} rows={3} value={draft} onChange={(e) => setDraft(e.target.value)} onBlur={() => change(draft.trim().split(/[\s,;]+/).filter(Boolean).map(Number))} /></label>
 }
 export function TcmCscFields({ item, typeId, live = false, change: onChange }: {
   item: MathItem; typeId: string; live?: boolean; change: (item: MathItem) => void
@@ -49,7 +45,12 @@ export function TcmCscFields({ item, typeId, live = false, change: onChange }: {
   } else if (item.layout === 'place-value' && typeId === 'tcm-csc-ex08') {
     fields = number('Nombre à décomposer', Number((item.prompt ?? '').replace(/['’\s]/g,'')), value=>change({...item,prompt:String(value)}),11,9999)
   } else if (task?.kind === 'number-grid') {
-    fields = <><p>La grille affiche les nombres de 1 à 100, dans l’ordre.</p><NumberList key={`heard:${task.heard.join()}`} label="Les cinq nombres à entendre" values={task.heard} change={(heard) => change({ ...item, cscTask: { ...task, heard } })} /></>
+    fields = <div className="csc-free-columns">
+      {task.heard.map((value, index) => number(`Nombre ${index + 1}`, value, (next) => {
+        const heard = task.heard.map((previous, position) => position === index ? next : previous)
+        change({ ...item, cscTask: { ...task, heard } })
+      }, 1))}
+    </div>
   } else if (task?.kind === 'shape-names') {
     fields = task.figures.map((figure, i) => <label key={i}>Forme {i + 1}<select aria-label={`Forme ${i + 1}`} value={figure} onChange={(e) => change({ ...item, cscTask: { ...task, figures: task.figures.map((f, j) => j === i ? e.target.value as Figure : f) } })}>{CSC_FIGURES.map((entry) => <option key={entry.value} value={entry.value}>{entry.label}</option>)}</select></label>)
   } else if (task?.kind === 'copy') {

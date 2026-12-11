@@ -25,10 +25,10 @@ try {
     assert.deepEqual(blocks.slice(1).map((block) => block.exerciseNo), Array.from({ length: 24 }, (_, i) => i + 1))
     assert.equal(blocks.filter((block) => block.exerciseNo === 21).length, 1)
     assert.equal(blocks.slice(1).reduce((sum, block) => sum + (block.exerciseType === 'tcm-csc-ex14' ? block.pointsPerQuestion : block.count * block.pointsPerQuestion), 0), TCM_CSC_MAX_SCORE)
-    assert.equal(TCM_CSC_MAX_SCORE,82)
+    assert.equal(TCM_CSC_MAX_SCORE,89.5)
     const sheets=buildWorksheets(pages,77)
     assert.deepEqual(sheets.slice(1).map(sheet => sheet.blocks.map(block => Number(block.exerciseType.slice(-2)))), [
-      [3], [1, 2], [18], [12, 13], [4, 5], [6, 25, 7], [8, 9], [16],
+      [3], [1, 2], [18, 8], [12, 13], [4, 5], [6, 25, 7], [9, 16],
       [10], [11], [14, 15], [17], [19], [20], [22, 23], [24],
     ])
     assert.equal(sheets[4].blocks[1].instruction, 'Reproduisez la figure sur le grand quadrillage de droite.')
@@ -72,12 +72,12 @@ try {
     assert.equal(seen.size, 20)
     for (const src of assets) await access(`public${src}`)
   })
-  await test('the listening grid keeps one to one hundred in order and five audible targets', () => {
+  await test('the listening grid keeps one to one hundred in order and six audible targets', () => {
     for (const sample of samples) {
       const item = sample.get(3)[0], { numbers, heard } = item.cscTask
       assert.deepEqual(numbers, Array.from({ length: 100 }, (_, i) => i + 1))
-      assert.equal(new Set(heard).size, 5); assert.ok(heard.every((n) => numbers.includes(n)))
-      assert.equal(item.audioParts.filter((src) => src.endsWith('silence-6s.mp3')).length, 4)
+      assert.equal(new Set(heard).size, 6); assert.ok(heard.every((n) => numbers.includes(n)))
+      assert.equal(item.audioParts.filter((src) => src.endsWith('silence-6s.mp3')).length, 5)
     }
     const item = structuredClone(samples[0].get(3)[0]); item.cscTask.heard = [1, 2, 3, 4, 5]
     const edited = recalculateCsc(item, 'tcm-csc-ex03')
@@ -210,7 +210,7 @@ try {
     assert.equal(new Set(blocks.filter(block=>block.exerciseIndex>0).map(block=>block.exerciseIndex)).size,24)
     assert.ok(blocks.some((block) => block.exerciseIndex === 21))
     assert.deepEqual(cscAudioGroups(first).map((g) => [g.number, g.type, g.parts.length, g.name]), [
-      [1, 3, 5, 'TCM-CSC_EXERCICE-01_ENTOURER.wav'],
+      [1, 3, 6, 'TCM-CSC_EXERCICE-01_ENTOURER.wav'],
       [2, 1, 5, 'TCM-CSC_EXERCICE-02_NOMBRES.wav'],
       [3, 2, 5, 'TCM-CSC_EXERCICE-03_CALCULS.wav'],
     ])

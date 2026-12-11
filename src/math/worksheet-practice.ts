@@ -179,17 +179,6 @@ function decimalPlace(rng: Rng, difficulty: Difficulty): WorksheetPractice {
   ] }
 }
 
-function decimalBounds(rng: Rng, difficulty: Difficulty): WorksheetPractice {
-  return { rows: shuffle(rng, [11, 20, 27, 49, 65, 80, 91, 99]).map((tail, i) => {
-    const n = 100 * int(rng, 1, calcBound(difficulty) - 1) + tail
-    const step = difficulty === 'facile' || i < 4 ? 100 : 10
-    const lower = (Math.ceil(n / step) - 1) * step
-    const upper = (Math.floor(n / step) + 1) * step
-    const rule = step === 100 ? 'à l’unité' : 'au dixième'
-    return row(`Encadre ${decimal(n)} ${rule}.   … < ${decimal(n)} < …`, `${decimal(lower)} < ${decimal(n)} < ${decimal(upper)}`)
-  }) }
-}
-
 function decimalConversions(rng: Rng): WorksheetPractice {
   return { rows: Array.from({ length: 8 }, (_, index) => {
     const amount = int(rng, 2, 469)
@@ -681,7 +670,6 @@ const definitions = {
   'decimaux-surfaces-addition': ['decimaux', 'Additionner avec des carrés unités', 'Un carré vaut 1. Chaque petite case vaut 0,01. Utilise deux couleurs puis place l’arrivée sur la droite.', (rng, level) => decimalCalculation(rng, level, false)],
   'decimaux-surfaces-soustraction': ['decimaux', 'Soustraire avec des carrés unités', 'Barre les petites cases pour vérifier ton calcul puis place l’arrivée sur la droite.', (rng, level) => decimalCalculation(rng, level, true)],
   [DECIMAL_PLACE_VALUE]: ['decimaux', 'La position des chiffres', 'Observez la place des chiffres de chaque côté de la virgule.', decimalPlace],
-  'decimaux-encadrer': ['decimaux', 'Encadrer à l’unité ou au dixième', 'Écris le nombre le plus proche de chaque côté. Les deux signes < sont stricts.', decimalBounds],
   'decimaux-correspondances': ['decimaux', 'Dixièmes et centièmes', 'Passe d’une écriture à l’autre.', decimalConversions],
   'decimaux-placer-droite': ['decimaux', 'Placer les décimaux sur une droite', 'Trouve la valeur d’un petit intervalle avant de placer les lettres.', placeDecimalsOnTrack],
   'decimaux-monnaie-rendue': ['decimaux', 'Rendre la monnaie', 'Calcule de tête. Écris la somme à rendre en francs.', money],

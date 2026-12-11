@@ -546,6 +546,7 @@ export type MathItem = {
   b?: number
   c?: number
   result?: number
+  intervalMissingMiddle?: boolean
   numberWorkshop?: import('./numeracy-workshop').NumberWorkshop
   trail?: import('./reperage-games').Trail
   snackTable?: import('./reperage-games').SnackTable

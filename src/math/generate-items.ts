@@ -68,6 +68,7 @@ import { tryGenerateNumberRepresentations } from './number-representations'
 import { availableDigitPlaces, digitPositionItem } from './digit-positions'
 import { generateCountIcons } from '@/math/count-icons'
 import { int, pick, shuffle, type Rng } from './rng'
+import { boundsItem, DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import type {
   Difficulty,
   ExerciseBlock,
@@ -335,14 +336,14 @@ function generateOne(
       let n = int(rng, min, hi)
       for (let guard = 0; guard < 40 && n % unit === 0; guard++) n = int(rng, min, hi)
       if (n % unit === 0) n += n < hi ? 1 : -1
-      const lo = Math.floor(n / unit) * unit
-      return {
-        layout: 'encadrement',
-        prompt: String(n),
-        a: lo,
-        b: lo + unit,
-        answer: `${lo} < ${n} < ${lo + unit}`,
-      }
+      return boundsItem(n, unit)
+    }
+    case DECIMAL_UNIT_BOUNDS:
+    case DECIMAL_TENTH_BOUNDS: {
+      const whole = int(rng, 0, calcBound(difficulty) - 1)
+      const tenths = int(rng, 0, 9)
+      const hundredths = int(rng, typeId === DECIMAL_TENTH_BOUNDS || tenths === 0 ? 1 : 0, 9)
+      return boundsItem(whole + (tenths * 10 + hundredths) / 100, typeId === DECIMAL_UNIT_BOUNDS ? 1 : 0.1)
     }
     case 'nombres-pair': {
       const n = range ? rangeInt(rng, range, 0, 999_999) : int(rng, 0, max)

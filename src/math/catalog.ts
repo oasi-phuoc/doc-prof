@@ -654,7 +654,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('nombres-chiffres', 'nombres', 'Écrire en chiffres', 'Le nombre est écrit en lettres, on l’écrit en chiffres.', 'Écrivez chaque nombre en chiffres.', 'texte', { preferredColumns: 1 }),
   t('nombres-lettres', 'nombres', 'Écrire en lettres', 'Le nombre est écrit en chiffres, on l’écrit en lettres (Suisse romande).', 'Écrivez chaque nombre en lettres.', 'texte', { preferredColumns: 1 }),
   t('nombres-groupements', 'nombres', 'Compter par groupements', 'Lire une collection de plaques, barres et unités mélangées.', 'Écris le total d’unités et le nombre de dizaines complètes.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 12, supportsNumberRange: false }),
-  t('nombres-intercaler', NUMBER_SEQUENCES_TOPIC, 'Intercaler un nombre', 'Trouver un nombre strictement compris entre deux bornes.', 'Écrivez un nombre strictement compris entre les deux bornes.', 'texte', { preferredColumns: 2, preferredCount: 6, maxCount: 10 }),
+  t('nombres-intercaler', NUMBER_SEQUENCES_TOPIC, 'Intercaler un nombre', 'Trouver un nombre strictement compris entre deux bornes.', 'Écrivez un nombre strictement compris entre les deux bornes.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 10 }),
   t('nombres-position', 'nombres', 'Valeur positionnelle', 'Retrouver le chiffre des unités, dizaines, centaines…', 'Écrivez les chiffres demandés.', 'texte', { preferredColumns: 1 }),
   t('nombres-decompose', 'nombres', 'Décomposer', 'Écrire un nombre en sommes de puissances de 10 (milliers… unités).', 'Décomposez chaque nombre.', 'ligne', { preferredColumns: 1 }),
   t('nombres-comparer', COMPARISON_TOPIC, 'Comparer', 'Choisir le symbole correct : <, = ou >.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 3, preferredCount: 15 }),
@@ -840,6 +840,8 @@ export const exerciseTypes: ExerciseType[] = [
   t('fractions-div', 'fractions', 'Diviser', 'Division de deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
 
   t('decimaux-comparer', 'decimaux', 'Comparer', 'Comparer 3,8 et 3,75.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
+  t('decimaux-encadrer', 'decimaux', 'Encadrer à l’unité', 'Encadrer un nombre décimal entre deux entiers consécutifs.', 'Écrivez les deux entiers consécutifs qui encadrent chaque nombre.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
+  t('decimaux-encadrer-dixieme', 'decimaux', 'Encadrer au dixième', 'Encadrer un nombre décimal entre deux dixièmes consécutifs.', 'Écrivez les deux dixièmes consécutifs qui encadrent chaque nombre.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
   t(DECIMAL_NUMBER_LINE, 'decimaux', 'Lire une droite graduée', 'Détermine la valeur d’une graduation à partir des repères décimaux.', 'Écris les nombres indiqués par les flèches.', 'ligne', { preferredColumns: 1, preferredCount: 7, maxCount: 12, supportsNumberRange: false }),
   t('decimaux-add-colonne', 'decimaux', 'Addition en colonne (nombres posés)', 'Additions de décimaux déjà alignés.', 'Calculez les additions en colonnes.', 'colonne', { preferredColumns: 2 }),
   t('decimaux-add-colonne-poser', 'decimaux', 'Addition en colonne à poser', 'Poser puis additionner des décimaux.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),

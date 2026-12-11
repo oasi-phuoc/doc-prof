@@ -1,7 +1,10 @@
 import { createContext, Fragment, useContext, useEffect, useId, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { RefreshIcon } from './WorksheetSheet'
-import type { MathItem } from '@/math/types'
+import type { MathItem, WorksheetBlock } from '@/math/types'
+import { hasMathAudioPrompts } from '@/math/audio-prompts'
+import { MathExerciseAudio } from '@/components/math/MathExerciseAudio'
+import { ActivityRecordings, itemRecordings } from './ActivityRecordings'
 
 const ACTIONS = [
   { key: 'previous', label: 'Monter', path: 'M14 6l-6 6 6 6M8 12h11' },
@@ -53,13 +56,14 @@ export function UnlockedQuestionsRefresh({ onClick, label = 'Régénérer les qu
 
 export const ActivityQuestionsContext = createContext<{
   target: HTMLElement | null
+  block?: WorksheetBlock
   selected: ReadonlySet<string>
   toggle: (key: string) => void
   open: (key: string) => void
   keepQuestions: (group: string, keys: readonly string[]) => void
 } | null>(null)
 
-export function ActivityQuestions<T>({ items, question, children, as: List = 'ul', className, numbered = true, selectionActions, vocabulary, objects }: {
+export function ActivityQuestions<T>({ items, question, children, as: List = 'ul', className, numbered = true, selectionActions, vocabulary, objects, audio }: {
   items: readonly T[]
   question: (item: T, index: number) => {
     id?: string | number
@@ -75,6 +79,7 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
   selectionActions?: (selected: readonly T[]) => ReactNode
   vocabulary?: { add?: () => string }
   objects?: { label: string; title: string }
+  audio?: (item: T, index: number) => readonly string[]
 }) {
   const context = useContext(ActivityQuestionsContext)
   const group = `${useId()}/`
@@ -98,10 +103,11 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
   if (!rows.length) return null
 
   const selected = rows.filter(({ key }) => context.selected.has(key))
+  const audioBlock = context.block && hasMathAudioPrompts(context.block.exerciseType) ? context.block : undefined
   return (
     <>
       <div className="activity-question-buttons" role="group" aria-label={groupLabel}>
-        {rows.map(({ key, number, locked, toggleLock, actions }) => (
+        {rows.map(({ key, number, locked, toggleLock, actions, item, index }) => (
           <div key={key} className="activity-question-control">
             <div className="activity-question-button" data-selected={context.selected.has(key)}>
               <button type="button" className="activity-question-number" aria-label={`${itemLabel} ${number}`}
@@ -115,6 +121,11 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
                 </button>
               )}
             </div>
+            {audioBlock ? <details className="activity-recordings">
+              <summary>Audio</summary>
+              <MathExerciseAudio block={audioBlock} questionIndex={index} />
+            </details> : <ActivityRecordings sources={audio?.(item, index) ??
+              (item && typeof item === 'object' && 'layout' in item && 'answer' in item ? itemRecordings(item as MathItem) : [])} />}
             {actions && <div className="activity-question-actions">
               {ACTIONS.map(({ key: action, label, path }) => {
                 const name = `${label} la question ${number}`

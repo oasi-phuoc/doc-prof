@@ -1,5 +1,6 @@
 import { CHOCOLATE_BAR_MIN_SIDE, dessertTrayLayout, isPicturePyramid } from './arithmetic-pictures'
 import { headingForSlice } from './page-break-heading'
+import { boundsSteps, INSERT_NUMBER } from './number-intervals'
 import { worksheetBlockColumns } from './worksheet-columns'
 import { problemIllustrations, problemNetDimensions } from './problem-illustrations'
 import { problemActionSequence } from './problem-action-sequences'
@@ -73,7 +74,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (isPortraitComparison(block.exerciseType)) return a5 ? 96 : 108
   if (item.numberWorkshop?.kind === 'base-ten') return a5 ? 153 : 180
   if (item.numberWorkshop?.kind === 'sequence') return 38
-  if (item.numberWorkshop?.kind === 'bounds' || item.numberWorkshop?.kind === 'between') return 46
+  if (item.layout === 'encadrement' || item.numberWorkshop?.kind === 'bounds' || item.numberWorkshop?.kind === 'between') return 46
   if (item.numberWorkshop?.kind === 'classification') return 175
   if (item.numberWorkshop?.kind === 'sort') return 100
   if (item.numberWorkshop?.kind === 'extreme') return 62
@@ -159,7 +160,8 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
     while (start < block.items.length) {
       let end = start
       const workshop = block.items[0]?.numberWorkshop
-      const exampleHeight = workshop?.kind === 'bounds' || workshop?.kind === 'between' ? 150
+      const exampleHeight = workshop?.kind === 'bounds' || workshop?.kind === 'between' ||
+        boundsSteps[block.exerciseType] || block.exerciseType === INSERT_NUMBER ? 164 * Math.max(1, paper.fontScale)
         : workshop?.kind === 'group' && workshop.consecutiveNumbers ? 36 * Math.max(1, paper.fontScale) : 0
       let sliceHeight = start === 0 ? metrics?.first ?? headingHeight + exampleHeight : metrics?.continued ?? 16
       while (end < block.items.length) {

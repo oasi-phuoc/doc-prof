@@ -587,11 +587,6 @@ export function ItemView({
         {item.layout === 'metro-map' && <MetroMapBlock item={item} mode={mode} />}
         {item.menuPrices && <MenuPriceTable prices={item.menuPrices} />}
         {isProblem && <ProblemBlock mathInstructions={mathInstructions} item={item} mode={mode} draftGrid={draftGrid} showHelp={problemHelp} grouped={groupedProblem} textLevel={problemTextLevel} />}
-        {item.audioSrc && item.layout !== 'audio-dictation' && item.layout !== 'societe-support' ? (
-          <audio className="oral-audio" controls preload="none" src={item.audioSrc}>
-            Écoutez l’enregistrement.
-          </audio>
-        ) : null}
         {item.exerciseImage && (
           <img
             className="math-exercise-image"

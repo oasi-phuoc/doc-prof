@@ -115,11 +115,11 @@ function coordinates(rng: Rng, place: boolean, count: number): MathItem[] {
 }
 
 export const CSC_CONNECT_COLORS = [
-  { name: 'rouge', ink: '#c02030' },
-  { name: 'bleu', ink: '#174eae' },
   { name: 'vert', ink: '#23723b' },
+  { name: 'rouge', ink: '#c02030' },
   { name: 'orange', ink: '#c05612' },
   { name: 'violet', ink: '#6d28d9' },
+  { name: 'brun', ink: '#7c3920' },
 ] as const
 
 export function cscConnectFrame(pairs: number): { width: number; height: number } {
@@ -128,10 +128,10 @@ export function cscConnectFrame(pairs: number): { width: number; height: number 
 }
 
 export function cscConnectAnswer(pairs: number): string {
-  return Array.from({ length: pairs }, (_, index) => {
+  return CSC_CONNECT_COLORS.slice(0, pairs).map(({ name }, index) => {
     const from = String.fromCharCode(65 + index * 2)
     const to = String.fromCharCode(66 + index * 2)
-    return `${from} à ${to} en ${CSC_CONNECT_COLORS[index]!.name}`
+    return `${from} à ${to} en ${name}`
   }).join(' ; ')
 }
 

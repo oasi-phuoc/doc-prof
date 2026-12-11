@@ -25,7 +25,8 @@ export function CscTaskBlock({ item, mode }: { item: MathItem; mode: PreviewMode
           const from = task.points[index * 2]?.label ?? String.fromCharCode(65 + index * 2)
           const to = task.points[index * 2 + 1]?.label ?? String.fromCharCode(66 + index * 2)
           const letter = (label: string) => <span className="csc-connect-letter">{label}</span>
-          return <li key={from} className="csc-connect-line"><span>{letter(from)} à {letter(to)}</span><span>en {CSC_CONNECT_COLORS[index]?.name ?? 'noir'}</span></li>
+          const color = CSC_CONNECT_COLORS[index]
+          return <li key={from} className="csc-connect-line"><span>{letter(from)} à {letter(to)}</span>{color && <span>en {color.name}</span>}</li>
         })}
       </ol>
       <RasterDiagram viewBox={`0 0 ${frame.width} ${frame.height}`} role="img" aria-label="Points à relier avec la règle">

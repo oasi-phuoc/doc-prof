@@ -55,7 +55,7 @@ const CONVERSION_TYPES = new Set([
 const NUMERIC_ORDER_TYPES = new Set(['nombres-comparer', 'nombres-ranger', 'decimaux-comparer', 'relatifs-comparer'])
 const NUMBER_NOTATION_TYPES = new Set([
   'nombres-chiffres', 'nombres-lettres', 'nombres-position', 'nombres-decompose',
-  'nombres-encadrer-10', 'nombres-encadrer-100', 'nombres-pair',
+  'nombres-encadrer-10', 'nombres-encadrer-100', 'decimaux-encadrer', 'decimaux-encadrer-dixieme', 'nombres-pair',
 ])
 const TPM_COLUMN_TYPES = new Set([
   'tpm-add-sub-col-3', 'tpm-add-sub-col-4', 'tpm-mul-div-col', 'tpm-dec-add-sub', 'tpm-mul-mixte', 'tpm-div-mixte',

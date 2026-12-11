@@ -16,7 +16,6 @@ import type {
 import { TcfFormMarginIcons } from './TcfFormIcons'
 import { QuestionPageBreak } from './QuestionPageBreak'
 import { TcfImage } from './TcfImage'
-import { PlayerAudio } from './PlayerAudio'
 import { WorksheetSettings } from '@/components/generator/WorksheetSettings'
 import { AudioQr } from '@/components/item-view/AudioQr'
 
@@ -170,15 +169,10 @@ function Enonce({
   )
 }
 
-function AudioFrameHead({ label, audioSrc, withQr, qrSrc }: { label: string; audioSrc?: string; withQr?: boolean; qrSrc?: string }) {
+function AudioFrameHead({ label, qrSrc }: { label: string; qrSrc?: string }) {
   return (
-    <div className={`tcf-audio-frame-head${audioSrc ? ' has-player' : ''}`}>
+    <div className="tcf-audio-frame-head">
       <span className={`tcf-audio-frame-label${label.startsWith('Audio ') ? ' is-audio' : ''}`}>{label}</span>
-      {audioSrc && withQr ? <PlayerAudio src={audioSrc} /> : audioSrc ? (
-        <audio className="tcf-audio-frame-player no-print" aria-label={`Enregistrement — ${label}`} controls preload="none" src={audioSrc}>
-          Écoutez l’enregistrement.
-        </audio>
-      ) : null}
       {qrSrc && <AudioQr src={qrSrc} className="tcf-audio-frame-qr" placeholder="tcf-audio-frame-qr" label={`QR code · ${label}`} />}
     </div>
   )
@@ -192,7 +186,6 @@ function QuestionShell({
   enonceSlot,
   audioLabel,
   audioFrame,
-  audioSrc,
   children,
 }: {
   image?: string
@@ -209,7 +202,7 @@ function QuestionShell({
     .map((src) => src.trim())
     .filter(Boolean)
   const framed = Boolean(audioFrame)
-  const head = framed && audioLabel ? <AudioFrameHead label={audioLabel} audioSrc={audioSrc} /> : null
+  const head = framed && audioLabel ? <AudioFrameHead label={audioLabel} /> : null
   const answers = pics.length ? (
     <div className="tcf-q-beside">
       <div className={`tcf-q-beside-images${pics.length > 1 ? ' is-multi' : ''}`}>
@@ -440,8 +433,7 @@ export function AudioCadre({
   }
   return (
     <div className={`tcf-question is-audio-frame is-audio-cadre${shortQuestions ? ' is-short-listening' : ''}`}>
-      <AudioFrameHead label={audioLabel} audioSrc={mode === 'answers' || showAudioInStudent ? audioSrc : undefined}
-        withQr={showAudioInStudent} qrSrc={qrInHeader ? audioSrc : undefined} />
+      <AudioFrameHead label={audioLabel} qrSrc={qrInHeader || showAudioInStudent ? audioSrc : undefined} />
       <div className="tcf-audio-frame-body tcf-audio-cadre-body">
         {children}
         {questions.map((q, questionIndex) => {
@@ -590,7 +582,7 @@ export function AssociationSituations({
     <ul className={`tcf-situations${n > 6 ? ' is-many' : ''}`}>
       {situations.map((s, i) => (
         <li key={`${s.lettre}-${i}`} className="tcf-question is-audio-frame tcf-situation-frame">
-          <AudioFrameHead label={`Situation ${s.lettre}`} audioSrc={show && s.dialogue != null ? s.audioSrc : undefined} />
+          <AudioFrameHead label={`Situation ${s.lettre}`} />
           <div className="tcf-situation-body">
             <TcfImage src={s.image} kind="scene" alt={`Scène ${s.lettre}`} />
             <span className="tcf-situation-foot">

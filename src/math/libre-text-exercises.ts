@@ -9,6 +9,7 @@ import { changeProblemNumber, problemNumberSource, problemNumberStep } from './p
 import { isProblemStudyType } from './problem-study'
 import { isGroupedProblem } from './grouped-problems'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
+import { INSERT_NUMBER, insertNumberItem, normalizeIntervalItems } from './number-intervals'
 
 const TYPES = new Set([
   'nombres-groupements', 'nombres-intercaler', 'nombres-groupements-guide', 'nombres-droite-graduee',
@@ -143,13 +144,17 @@ export function textExerciseEditor(item: MathItem, type: string): MathEditorMode
       }
     })
   }
-  if (type === 'nombres-intercaler') {
-    const match = /Entre (\d+) et (\d+)/.exec(item.prompt ?? '')
-    if (!match) return
-    return model([control('Borne inférieure', Number(match[1])), control('Borne supérieure', Number(match[2]))], ([a, b]) => {
-      if (b! - a! < 2) return 'Laissez au moins un entier entre les deux bornes.'
-      return { prompt: `Entre ${a} et ${b}. Écrivez un entier.`,
-        answer: `${a! + 1}${b! - a! > 2 ? ' (exemple)' : ''}` }
+  if (type === INSERT_NUMBER) {
+    const [interval] = normalizeIntervalItems(type, [item])
+    if (interval?.a == null || interval.b == null) return
+    const scale = Number.isInteger(interval.a) && Number.isInteger(interval.b) ? 1 : 10
+    return numericQuestionModel(item, true)([
+      control('Borne inférieure', interval.a, 0, 999_999, scale === 1),
+      control('Borne supérieure', interval.b, 0, 999_999, scale === 1),
+    ], ([a, b]) => {
+      const next = (Math.floor(a! * scale) + 1) / scale
+      if (next >= b!) return scale === 1 ? 'Laissez au moins un entier entre les deux bornes.' : 'Laissez au moins un dixième entre les deux bornes.'
+      return insertNumberItem(a!, b!, next)
     })
   }
   if (type === 'multiples-diviseurs') {

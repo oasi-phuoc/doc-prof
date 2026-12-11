@@ -9,7 +9,7 @@ export const TCM_CSC_TOPICS: Topic[] = [
 
 /** Les identifiants des types restent stables dans les fiches enregistrées. */
 export const TCM_CSC_PAGE_GROUPS = [
-  [3], [1, 2], [18], [12, 13], [4, 5], [6, 25, 7], [8, 9], [16],
+  [3], [1, 2], [18, 8], [12, 13], [4, 5], [6, 25, 7], [9, 16],
   [10], [11], [14, 15], [17], [19], [20], [22, 23], [24],
 ] as const
 
@@ -47,6 +47,7 @@ export const TCM_CSC_EXERCISE_TYPES: ExerciseType[] = [
   exercise(1, 'Nombres entendus', 'Écrivez le nombre que vous entendez.'),
   exercise(2, 'Calculs entendus', 'Écrivez le calcul et son résultat.'),
   exercise(18, 'Compter les formes', ''),
+  exercise(8, 'Décomposer les nombres', 'Décomposez les nombres en centaines, dizaines et unités.\nExemple : 243 = 200 + 40 + 3'),
   exercise(12, 'Reproduire une figure', 'Reproduisez la même figure sur le quadrillage de droite.'),
   exercise(13, 'Agrandir une figure', 'Reproduisez la figure sur le grand quadrillage de droite.'),
   exercise(4, 'Suites avec indication', 'Complétez les suites de nombres.'),
@@ -54,7 +55,6 @@ export const TCM_CSC_EXERCISE_TYPES: ExerciseType[] = [
   exercise(6, 'Ranger du plus petit au plus grand', 'Écrivez les nombres du plus petit au plus grand.'),
   exercise(25, 'Ranger du plus grand au plus petit', 'Écrivez les nombres du plus grand au plus petit.'),
   exercise(7, 'Comparer de 0 à 100', 'Comparez les nombres et écrivez <, > ou =.', 2),
-  exercise(8, 'Décomposer les nombres', 'Décomposez les nombres en centaines, dizaines et unités.\nExemple : 243 = 200 + 40 + 3'),
   exercise(9, 'Nommer les signes', 'Écrivez le nom de chaque signe.'),
   exercise(16, 'Suites graphiques', 'Cochez la forme qui continue la suite.'),
   exercise(10, 'Additions et soustractions posées', 'Calculez les additions et les soustractions.', 2),

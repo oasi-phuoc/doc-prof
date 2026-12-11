@@ -82,7 +82,7 @@ import { TCF_B1_DOMAIN, tcfMenuLabel, tcfSlotShownInMenu } from '@/tcf/catalog'
 import { tcfTaggedSlotKind } from '@/tcf/tagged-picker'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import type { TcfNiveau } from '@/tcf/types'
-import { Fragment, type Dispatch, type SetStateAction } from 'react'
+import { type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import type {
   Difficulty,
   Domain,
@@ -148,6 +148,7 @@ export type DomainThemeTypeFieldsProps = {
   isNumberLibreDomain: boolean
   isQuadType: boolean
   quadPool: Figure[]
+  children?: ReactNode
 }
 
 export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
@@ -232,7 +233,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const hasVariant = Boolean(mentalArithmetic || schoolColumn || operationTable || isCountingCollection || fractionDenominatorLabel || numeracyVariants || comparisonFormat || workshopVariants ||
     [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, COMPLETE_FIGURES, SHAPE_REASONS,
       DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
-  const TypeFields = hasVariant ? 'div' : Fragment
   const currentProblemSource = isGroupedProblemSource(activeBlock.exerciseType) ? exerciseTypeById[activeBlock.exerciseType] : undefined
   const visibleTypeChoices = activePage.domain === 'santé'
     ? santeTypeMenuChoices(typeChoices, activeBlock.exerciseType, santeMenuLevel)
@@ -374,33 +374,22 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
 
               <div className="activity-route-fields">
-              {allowedDomains.length > 1 && <SelectBox label="Domaine" value={activePage.domain} onChange={(value) => changeDomain(value as Domain)}>
+              <div className="activity-settings-pair">
+              <SelectBox label="Domaine" disabled={allowedDomains.length <= 1} value={activePage.domain} onChange={(value) => changeDomain(value as Domain)}>
                 {(activePage.domain === 'vocabulaire' ? ACCESS_DOMAIN_OPTIONS : ACTIVE_DOMAIN_OPTIONS)
-                  .filter((domain) => allowedDomains.includes(domain.id)).map(
+                  .filter((domain) => allowedDomains.includes(domain.id) || domain.id === activePage.domain).map(
                   (domain) => (
                     <option value={domain.id} key={domain.id} disabled={domain.id === 'vocabulaire'}>
                       {domain.label}
                     </option>
                   ),
                 )}
-              </SelectBox>}
-              {grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
-              {grammarScenario && <SelectBox label="Parcours" value={grammarScenario.type.id} onChange={(id) => {
-                const next = grammarScenarioFor(id)
-                if (next && canReplaceActivitySupport(activeBlock)) updatePage(applyType(next.type, activeBlock))
-              }}>
-                {grammarScenarios.map(({ type }) => <option key={type.id} value={type.id}>{type.label}</option>)}
-              </SelectBox>}
-              {dedicatedEvaluation && <SelectBox label="Diplôme" value={logisticsType?.diploma ?? 'AFP'}
-                onChange={(value) => changeDomain(LOGISTIQUE_EVALUATION_DOMAIN, value as LogistiqueDiploma)}>
-                {LOGISTIQUE_BANKS.map(({ diploma }) => <option key={diploma} value={diploma}>{diploma}</option>)}
-              </SelectBox>}
-              {mixedActivity ? (
-                <LogistiqueEvaluationFields key={logisticsType.id} type={logisticsType}
-                  themes={available} activeBlock={activeBlock} updatePage={updatePage} defaultPoints={pointsPerQuestion}
-                  applyQuestionIncrease={applyQuestionIncrease}
-                  items={blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items ?? []} />
-              ) : isTpmLike || frenchAssessment || (available.length < 2 && !interview && activePage.domain !== ALICIA_DOMAIN) ? null : (
+              </SelectBox>
+              {mixedActivity || isTpmLike || frenchAssessment || (available.length < 2 && !interview && activePage.domain !== ALICIA_DOMAIN) ? (
+                <SelectBox label={isTcf ? 'Compétence' : 'Thème'} disabled value={activeBlock.topic} onChange={changeTopic}>
+                  <option value={activeBlock.topic}>{available.find(({ id }) => id === activeBlock.topic)?.label ?? activeBlock.topic}</option>
+                </SelectBox>
+              ) : (
                 <SelectBox
                   label={isTcf ? 'Compétence' : 'Thème'}
                   value={soutienSelection?.theme.id ?? activeBlock.topic}
@@ -413,92 +402,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   })}
                 </SelectBox>
               )}
-              {(isSoutienFr || isAlphabetisation) && soutienSelection && soutienSelection.theme.letters.length > 1 ? (
-                <SelectBox
-                  label={
-                    isAlphabetisation && activePage.topic === 'alpha-phrases'
-                      ? 'Histoire'
-                      : isAlphabetisation && activePage.topic === 'alpha-mots'
-                        ? 'Leçon'
-                        : 'Lettre'
-                  }
-                  value={soutienSelection.letter.id}
-                  onChange={changeSoutienLetter}
-                >
-                  {soutienSelection.theme.letters.map((letter) => (
-                    <option value={letter.id} key={letter.id}>
-                      {isAlphabetisation ? letter.label : letter.letterUpper}
-                    </option>
-                  ))}
-                </SelectBox>
-              ) : null}
-              {!mixedActivity && (isGrammaireDomain || logisticsDomain) && subthemes.length > 1 ? (
-                <SelectBox
-                  label="Sous-thème"
-                  value={subthemeId ?? subthemes[0]!.id}
-                  onChange={changeSubtheme}
-                >
-                  {subthemes.map((sub) => (
-                    <option value={sub.id} key={sub.id}>
-                      {sub.label}
-                    </option>
-                  ))}
-                </SelectBox>
-              ) : null}
-              {(isSoutienFr || isAlphabetisation) &&
-              soutienSelection &&
-              soutienSelection.letter.sounds.length > 1 ? (
-                <div className="mode-toggle-block">
-                  <b>Son</b>
-                  <div
-                    className={`mode-toggle is-${Math.min(4, soutienSelection.letter.sounds.length)}`}
-                    role="group"
-                    aria-label="Son de la lettre"
-                  >
-                    {soutienSelection.letter.sounds.map((sound) => (
-                      <button
-                        key={sound.id}
-                        type="button"
-                        className={soutienSelection.sound.id === sound.id ? 'active' : ''}
-                        onClick={() => changeSoutienSound(sound.id)}
-                      >
-                        {sound.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-              {isPhraseDomain&&activeBlock.exerciseType.endsWith('-images')&&<PhraseImageLabelControls labels={activeBlock.phraseImageLabels} shown={activeBlock.phraseImageShownCategories} onLabels={phraseImageLabels=>updatePage({phraseImageLabels})} onShown={phraseImageShownCategories=>updatePage({phraseImageShownCategories})}/>}
-              {santeLevels.length > 1 ? (
-                <div className="mode-toggle-block">
-                  <b>Niveau</b>
-                  <div className={`mode-toggle is-${santeLevels.length}`} role="group" aria-label="Niveau">
-                    {santeLevels.map((level) => (
-                      <button key={level} type="button" aria-pressed={santeLevel === level}
-                        className={santeLevel === level ? 'active' : ''}
-                        onClick={() => {
-                          if (santeLevel === level) return
-                          const family = activeBlock.exerciseType.replace(/-(?:a1|a2|b1)$/, '')
-                          const matching = typeChoices.filter((type) => santeActivityLevel(type.id) === level)
-                          const next = matching.find((type) => type.id.replace(/-(?:a1|a2|b1)$/, '') === family) ?? matching[0]
-                          const type = next && exerciseTypeById[next.id]
-                          if (type) updatePage(applyType(type, activeBlock))
-                        }}>{level}</button>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-              {interview && (
-                <SelectBox label="Poste de travail" value={interviewPost?.id ?? logistiquePqMethod.id} onChange={(value) => {
-                  const subjectId = logistiquePqPosts.find(({ id }) => id === value)?.subjects[0]?.id ?? logistiquePqMethod.id
-                  const type = exerciseTypeById[subjectId]
-                  if (type && type.id !== activeBlock.exerciseType) updatePage(applyType(type, activeBlock))
-                }}>
-                  <option value={logistiquePqMethod.id}>{logistiquePqMethod.label}</option>
-                  {logistiquePqPosts.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
-                </SelectBox>
-              )}
-              <TypeFields {...(hasVariant ? { className: 'exercise-type-variant-fields' } : {})}>
+              </div>
+              <div className="activity-settings-pair">
               {activePage.domain === 'acm' ? (
                 <AcmActivityPicker
                   key={`${pageIndex}:${safeBlockIndex}:${activeBlock.topic}`}
@@ -509,7 +414,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     if (type && value !== activeBlock.exerciseType) updatePage(applyType(type, activeBlock))
                   }}
                 />
-              ) : isTpmLike || frenchAssessment || (interview && !interviewPost) || visibleTypeChoices.length <= 1 && !grammarSkill ? null : (
+              ) : isTpmLike || frenchAssessment || (interview && !interviewPost) || visibleTypeChoices.length <= 1 && !grammarSkill ? (
+                <SelectBox label={isTcf ? 'Exercice' : 'Type d’exercice'} disabled value={activeBlock.exerciseType}>
+                  <option value={activeBlock.exerciseType}>{tcfMenuLabel(activeBlock.exerciseType, tcfNiveau) ?? exerciseTypeById[activeBlock.exerciseType]?.label ?? activeBlock.exerciseType}</option>
+                </SelectBox>
+              ) : (
               <SelectBox
                 label={interview ? 'Sujet de l’entretien' : isTcf ? 'Exercice' : 'Type d’exercice'}
                 value={grammarSkill?.menuType.id ?? activeBlock.exerciseType}
@@ -583,33 +492,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   })}
               </SelectBox>
               )}
-              {isTcf && !isReglement && (showTcfBank || onChooseAssessmentActivity) && <TcfActivityPicker
-                typeId={activeBlock.exerciseType} niveau={tcfNiveau} sameLevel={activePage.domain === TCF_B1_DOMAIN}
-                placement={Boolean(placementTask)} bankId={activeBlock.tcfBankId}
-                firstAudio={activeBlock.tcfAudioSlots?.[0]} exercise={shownTcf}
-                domain={activePage.domain} hideQuestionCount={isCfrMatching}
-                normalSettings={!libreMode && showTcfBank && !placementTask ? {
-                  scenario: activeBlock.tcfScenario,
-                  questionCount: activeBlock.tcfQuestionCount,
-                  filterThemes: tcfAudioSlotCount == null && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) == null &&
-                    (shownTcf?.competence === 'PE' || shownTcf?.competence === 'PO'),
-                  onQuestionCount: (count) => {
-                    if (canReplaceActivitySupport(activeBlock)) updatePage({ tcfQuestionCount: count, tcfExercise: undefined })
-                  },
-                } : undefined}
-                onChange={changeTcfSource}
-              />}
-              {isReglement ? <>
-                <SelectBox label="Nombre d’images" value={String(reglementCount(activeBlock.tcfReglementCount))}
-                  onChange={value => updatePage({ tcfReglementCount: Number(value) })}>
-                  {Array.from({ length: MAX_REGLEMENT_COUNT }, (_, index) => <option key={index + 1}>{index + 1}</option>)}
-                </SelectBox>
-                <SelectBox label="Position des images" value={activeBlock.tcfReglementReversed ? 'droite' : 'gauche'}
-                  onChange={value => updatePage({ tcfReglementReversed: value === 'droite' })}>
-                  <option value="gauche">Images à gauche</option>
-                  <option value="droite">Images à droite</option>
-                </SelectBox>
-              </> : null}
               {isCountingCollection && (
                 <SelectBox label="Variante" value={collectionTemplate?.id ?? ''}
                   onChange={value => {
@@ -635,18 +517,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     ...(activeBlock.exerciseType === ILLUSTRATED_DIVISION && { numberSecondMin: undefined, numberSecondMax: undefined }),
                   })}>
                   {Object.entries(numeracyVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                </SelectBox>
-              )}
-              {(activeBlock.exerciseType === ILLUSTRATED_DIVISION || activeBlock.exerciseType === pictureMathTypes.chocolateDivision) && <SelectBox label="Reste"
-                value={activeBlock.divisionWithRemainder ? 'possible' : 'sans'}
-                onChange={value => updatePage({ ...clearLibreContentFreeze(), divisionWithRemainder: value === 'possible' })}>
-                <option value="sans">Sans reste</option>
-                <option value="possible">Reste possible</option>
-              </SelectBox>}
-              {activeBlock.exerciseType === countingTypes.write && activeBlock.numeracyVariant === 'entourer' && (
-                <SelectBox label="Nombres proposés" value={String(countingChoices(activeBlock.countingChoiceCount))}
-                  onChange={value => updatePage({ countingChoiceCount: Number(value) })}>
-                  {NUMBER_CHOICE_COUNTS.map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
               )}
               {mentalArithmetic && <SelectBox label="Variante" value={mentalArithmeticVariant(activeBlock.additionMentalVariant)}
@@ -742,7 +612,154 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {Array.from({ length: FRENCH_COUNTING_CASES }, (_, i) => <option key={i} value={i}>Grille {i + 1}</option>)}
                 </SelectBox>
               )}
-              </TypeFields>
+              {!hasVariant && <SelectBox label="Variante" disabled>
+                <option value="">Aucune variante</option>
+              </SelectBox>}
+              </div>
+              </div>
+              {p.children}
+              <div className="activity-route-fields">
+              {grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
+              {grammarScenario && <SelectBox label="Parcours" value={grammarScenario.type.id} onChange={(id) => {
+                const next = grammarScenarioFor(id)
+                if (next && canReplaceActivitySupport(activeBlock)) updatePage(applyType(next.type, activeBlock))
+              }}>
+                {grammarScenarios.map(({ type }) => <option key={type.id} value={type.id}>{type.label}</option>)}
+              </SelectBox>}
+              {dedicatedEvaluation && <SelectBox label="Diplôme" value={logisticsType?.diploma ?? 'AFP'}
+                onChange={(value) => changeDomain(LOGISTIQUE_EVALUATION_DOMAIN, value as LogistiqueDiploma)}>
+                {LOGISTIQUE_BANKS.map(({ diploma }) => <option key={diploma} value={diploma}>{diploma}</option>)}
+              </SelectBox>}
+              {mixedActivity ? (
+                <LogistiqueEvaluationFields key={logisticsType.id} type={logisticsType}
+                  themes={available} activeBlock={activeBlock} updatePage={updatePage} defaultPoints={pointsPerQuestion}
+                  applyQuestionIncrease={applyQuestionIncrease}
+                  items={blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items ?? []} />
+              ) : null}
+              {(isSoutienFr || isAlphabetisation) && soutienSelection && soutienSelection.theme.letters.length > 1 ? (
+                <SelectBox
+                  label={
+                    isAlphabetisation && activePage.topic === 'alpha-phrases'
+                      ? 'Histoire'
+                      : isAlphabetisation && activePage.topic === 'alpha-mots'
+                        ? 'Leçon'
+                        : 'Lettre'
+                  }
+                  value={soutienSelection.letter.id}
+                  onChange={changeSoutienLetter}
+                >
+                  {soutienSelection.theme.letters.map((letter) => (
+                    <option value={letter.id} key={letter.id}>
+                      {isAlphabetisation ? letter.label : letter.letterUpper}
+                    </option>
+                  ))}
+                </SelectBox>
+              ) : null}
+              {!mixedActivity && (isGrammaireDomain || logisticsDomain) && subthemes.length > 1 ? (
+                <SelectBox
+                  label="Sous-thème"
+                  value={subthemeId ?? subthemes[0]!.id}
+                  onChange={changeSubtheme}
+                >
+                  {subthemes.map((sub) => (
+                    <option value={sub.id} key={sub.id}>
+                      {sub.label}
+                    </option>
+                  ))}
+                </SelectBox>
+              ) : null}
+              {(isSoutienFr || isAlphabetisation) &&
+              soutienSelection &&
+              soutienSelection.letter.sounds.length > 1 ? (
+                <div className="mode-toggle-block">
+                  <b>Son</b>
+                  <div
+                    className={`mode-toggle is-${Math.min(4, soutienSelection.letter.sounds.length)}`}
+                    role="group"
+                    aria-label="Son de la lettre"
+                  >
+                    {soutienSelection.letter.sounds.map((sound) => (
+                      <button
+                        key={sound.id}
+                        type="button"
+                        className={soutienSelection.sound.id === sound.id ? 'active' : ''}
+                        onClick={() => changeSoutienSound(sound.id)}
+                      >
+                        {sound.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+              {isPhraseDomain&&activeBlock.exerciseType.endsWith('-images')&&<PhraseImageLabelControls labels={activeBlock.phraseImageLabels} shown={activeBlock.phraseImageShownCategories} onLabels={phraseImageLabels=>updatePage({phraseImageLabels})} onShown={phraseImageShownCategories=>updatePage({phraseImageShownCategories})}/>}
+              {santeLevels.length > 1 ? (
+                <div className="mode-toggle-block">
+                  <b>Niveau</b>
+                  <div className={`mode-toggle is-${santeLevels.length}`} role="group" aria-label="Niveau">
+                    {santeLevels.map((level) => (
+                      <button key={level} type="button" aria-pressed={santeLevel === level}
+                        className={santeLevel === level ? 'active' : ''}
+                        onClick={() => {
+                          if (santeLevel === level) return
+                          const family = activeBlock.exerciseType.replace(/-(?:a1|a2|b1)$/, '')
+                          const matching = typeChoices.filter((type) => santeActivityLevel(type.id) === level)
+                          const next = matching.find((type) => type.id.replace(/-(?:a1|a2|b1)$/, '') === family) ?? matching[0]
+                          const type = next && exerciseTypeById[next.id]
+                          if (type) updatePage(applyType(type, activeBlock))
+                        }}>{level}</button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+              {interview && (
+                <SelectBox label="Poste de travail" value={interviewPost?.id ?? logistiquePqMethod.id} onChange={(value) => {
+                  const subjectId = logistiquePqPosts.find(({ id }) => id === value)?.subjects[0]?.id ?? logistiquePqMethod.id
+                  const type = exerciseTypeById[subjectId]
+                  if (type && type.id !== activeBlock.exerciseType) updatePage(applyType(type, activeBlock))
+                }}>
+                  <option value={logistiquePqMethod.id}>{logistiquePqMethod.label}</option>
+                  {logistiquePqPosts.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+                </SelectBox>
+              )}
+              {isTcf && !isReglement && (showTcfBank || onChooseAssessmentActivity) && <TcfActivityPicker
+                typeId={activeBlock.exerciseType} niveau={tcfNiveau} sameLevel={activePage.domain === TCF_B1_DOMAIN}
+                placement={Boolean(placementTask)} bankId={activeBlock.tcfBankId}
+                firstAudio={activeBlock.tcfAudioSlots?.[0]} exercise={shownTcf}
+                domain={activePage.domain} hideQuestionCount={isCfrMatching}
+                normalSettings={!libreMode && showTcfBank && !placementTask ? {
+                  scenario: activeBlock.tcfScenario,
+                  questionCount: activeBlock.tcfQuestionCount,
+                  filterThemes: tcfAudioSlotCount == null && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) == null &&
+                    (shownTcf?.competence === 'PE' || shownTcf?.competence === 'PO'),
+                  onQuestionCount: (count) => {
+                    if (canReplaceActivitySupport(activeBlock)) updatePage({ tcfQuestionCount: count, tcfExercise: undefined })
+                  },
+                } : undefined}
+                onChange={changeTcfSource}
+              />}
+              {isReglement ? <>
+                <SelectBox label="Nombre d’images" value={String(reglementCount(activeBlock.tcfReglementCount))}
+                  onChange={value => updatePage({ tcfReglementCount: Number(value) })}>
+                  {Array.from({ length: MAX_REGLEMENT_COUNT }, (_, index) => <option key={index + 1}>{index + 1}</option>)}
+                </SelectBox>
+                <SelectBox label="Position des images" value={activeBlock.tcfReglementReversed ? 'droite' : 'gauche'}
+                  onChange={value => updatePage({ tcfReglementReversed: value === 'droite' })}>
+                  <option value="gauche">Images à gauche</option>
+                  <option value="droite">Images à droite</option>
+                </SelectBox>
+              </> : null}
+              {(activeBlock.exerciseType === ILLUSTRATED_DIVISION || activeBlock.exerciseType === pictureMathTypes.chocolateDivision) && <SelectBox label="Reste"
+                value={activeBlock.divisionWithRemainder ? 'possible' : 'sans'}
+                onChange={value => updatePage({ ...clearLibreContentFreeze(), divisionWithRemainder: value === 'possible' })}>
+                <option value="sans">Sans reste</option>
+                <option value="possible">Reste possible</option>
+              </SelectBox>}
+              {activeBlock.exerciseType === countingTypes.write && activeBlock.numeracyVariant === 'entourer' && (
+                <SelectBox label="Nombres proposés" value={String(countingChoices(activeBlock.countingChoiceCount))}
+                  onChange={value => updatePage({ countingChoiceCount: Number(value) })}>
+                  {NUMBER_CHOICE_COUNTS.map(count => <option key={count} value={count}>{count}</option>)}
+                </SelectBox>
+              )}
               {(activePage.domain === 'santé' || activePage.domain === 'vie-scolaire' || activePage.domain === 'société') && (
                 <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
               )}

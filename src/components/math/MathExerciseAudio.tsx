@@ -45,7 +45,7 @@ function lettered(type: string, parts: string[], index: number) {
   return [`/lib/audio/tcm-csc/denise/lettre-${String.fromCharCode(97 + index)}.mp3`, ...parts]
 }
 
-export function MathExerciseAudio({block}:{block:WorksheetBlock}) {
+export function MathExerciseAudio({block, questionIndex, fullOnly = false}:{block:WorksheetBlock; questionIndex?: number; fullOnly?: boolean}) {
   let prompts:string[][]|undefined
   try{prompts=mathAudioPrompts(block)}catch{return <p className="no-print" role="alert">Validez les données de l’exercice pour préparer ses audios.</p>}
   const calculation=block.exerciseType.endsWith('02')
@@ -54,5 +54,9 @@ export function MathExerciseAudio({block}:{block:WorksheetBlock}) {
   const rate: DeniseRate = block.deniseRate === '-35%' || block.deniseRate === '-50%' ? block.deniseRate : '-25%'
   const sequence=/^tcm-csc-ex0[123]$/.test(block.exerciseType)&&prompts?.length&&prompts.length<=12 ? planCscDeniseAudio(Number(block.exerciseType.slice(-2)),prompts,rate) : undefined
   const consigne = kind ? <PromptAudio parts={[cscConsigneSrc(kind, rate, true), CSC_TCF_BEEP]} label="Consigne" /> : null
-  return <div className="math-exercise-audios no-print" role="group" aria-label={`Audios de l’exercice ${block.exerciseIndex}`}>{sequence?<PromptAudio parts={sequence.flatMap(segment=>segment.kind==='clip'?[segment.src]:[])} sequence={sequence} label="Exercice complet : consigne et deux écoutes"/>:consigne}{prompts?.map((parts,index)=><PromptAudio key={index} parts={lettered(block.exerciseType, parts.map(src => cscRatedSrc(src, rate)), index)} label={`${calculation?'Calcul':'Nombre'} ${marked?String.fromCharCode(65+index):index+1}`}/>)}</div>
+  return <div className="math-exercise-audios no-print" role="group" aria-label={`Audios de l’exercice ${block.exerciseIndex}`}>
+    {questionIndex === undefined && (sequence ? <PromptAudio parts={sequence.flatMap(segment=>segment.kind==='clip'?[segment.src]:[])} sequence={sequence} label="Exercice complet : consigne et deux écoutes" /> : consigne)}
+    {!fullOnly && prompts?.map((parts,index) => (questionIndex == null || block.exerciseType === 'tcm-csc-ex03' || index === questionIndex) &&
+      <PromptAudio key={index} parts={lettered(block.exerciseType, parts.map(src => cscRatedSrc(src, rate)), index)} label={`${calculation?'Calcul':'Nombre'} ${marked?String.fromCharCode(65+index):index+1}`} />)}
+  </div>
 }

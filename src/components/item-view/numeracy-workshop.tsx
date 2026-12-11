@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties } from 'react'
-import { beamConnections, classifyNumbers, extremeWorkshopNumber, FROG_COLORS, numberBounds, sortedWorkshopNumbers, squareCollection, type NumberWorkshop } from '@/math/numeracy-workshop'
+import { beamConnections, classifyNumbers, extremeWorkshopNumber, FROG_COLORS, sortedWorkshopNumbers, squareCollection, type NumberWorkshop } from '@/math/numeracy-workshop'
+import { boundsItem } from '@/math/number-intervals'
 import { COUNT_PICTURES } from '@/math/counting-collections'
 import { COMPARISON_ASSETS } from '@/math/comparison'
 import { scatterCountingObjects } from '@/math/counting-scatter'
@@ -69,18 +70,25 @@ function Axis({ data, solved }: { data:Extract<NumberWorkshop,{kind:'axis'}>; so
   </div>
 }
 
-export function NumberBoundsExample({ step }: { step: 10 | 100 }) {
-  return <NumberIntervalExample {...numberBounds(step === 10 ? 47 : 243, step)} />
+export function NumberBoundsExample({ step }: { step: number }) {
+  const number = step === 100 ? 243 : step === 10 ? 48 : 74.15
+  const { a, b } = boundsItem(number, step)
+  const unit = step === 100 ? 'centaines consécutives' : step === 10 ? 'dizaines consécutives'
+    : step === 1 ? 'entiers consécutifs' : 'dixièmes consécutifs'
+  return <NumberIntervalExample number={number} lower={a!} upper={b!}
+    explanation={`${fmt(a!)} et ${fmt(b!)} sont deux ${unit} qui encadrent ${fmt(number)}.`} />
 }
 
 export function NumberBetweenExample() {
-  return <NumberIntervalExample lower={124} upper={131} number={128} chooseMiddle />
+  return <NumberIntervalExample lower={74} upper={77} number={75} chooseMiddle
+    explanation="75 est plus grand que 74 et plus petit que 77. Vous pouvez aussi choisir 76." />
 }
 
-function NumberIntervalExample({ number, lower, upper, chooseMiddle = false }: {
+function NumberIntervalExample({ number, lower, upper, explanation, chooseMiddle = false }: {
   number: number
   lower: number
   upper: number
+  explanation: string
   chooseMiddle?: boolean
 }) {
   const step = upper - lower
@@ -90,24 +98,23 @@ function NumberIntervalExample({ number, lower, upper, chooseMiddle = false }: {
   return (
     <figure className="numeracy-bounds-example">
       <figcaption>Exemple</figcaption>
-      <div className="numeracy-axis-line" role="img" aria-label={chooseMiddle
-        ? `${number} est un nombre possible entre ${lower} et ${upper}.`
-        : `Sur la droite graduée de ${step} en ${step}, ${number} se trouve entre ${lower} et ${upper}.`}>
+      <div className="numeracy-axis-line" aria-hidden="true">
         <div className="numeracy-axis-rail" />
         <span className="numeracy-axis-band" style={{ left: `${left}%`, width: `${right - left}%` }} />
         {[lower - step, lower, upper, upper + step].map((value, i) =>
           <span className="numeracy-axis-tick" data-major
             data-bound={value === lower || value === upper || undefined} style={{ left: `${8 + i * 28}%` }} key={value}>
-            <span>{value}</span>
+            <span>{fmt(value)}</span>
           </span>)}
-        <strong className="numeracy-bounds-marker" style={{ left: `${position}%` }}>{number}</strong>
+        <strong className="numeracy-bounds-marker" style={{ left: `${position}%` }}>{fmt(number)}</strong>
       </div>
       <div className="numeracy-bounds-key">
-        <span>Borne inférieure <strong>{lower}</strong></span>
-        <span>{chooseMiddle ? 'Nombre choisi' : 'Nombre'} <strong>{number}</strong></span>
-        <span>Borne supérieure <strong>{upper}</strong></span>
+        <span>Borne inférieure <strong>{fmt(lower)}</strong></span>
+        <span>{chooseMiddle ? 'Nombre choisi' : 'Nombre'} <strong>{fmt(number)}</strong></span>
+        <span>Borne supérieure <strong>{fmt(upper)}</strong></span>
       </div>
-      <strong className="numeracy-bounds-inequality">{lower} &lt; {number} &lt; {upper}</strong>
+      <strong className="numeracy-bounds-inequality">{fmt(lower)} &lt; {fmt(number)} &lt; {fmt(upper)}</strong>
+      <p className="numeracy-bounds-explanation">{explanation}</p>
     </figure>
   )
 }

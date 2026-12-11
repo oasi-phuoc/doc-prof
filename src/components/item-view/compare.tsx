@@ -5,7 +5,7 @@ import { formatOperand } from './algebra'
 import { ExerciseFrame } from '../math/ExerciseFrame'
 
 export function EncadrementRow({ item, mode }: { item: MathItem; mode: PreviewMode }) {
-  return <NumberIntervalRow values={[formatOperand(item.a), item.prompt, formatOperand(item.b)]} mode={mode} />
+  return <NumberIntervalRow values={[formatOperand(item.a), item.prompt, formatOperand(item.b)]} mode={mode} missingMiddle={item.intervalMissingMiddle} />
 }
 
 export function NumberIntervalRow({ values, mode, missingMiddle = false, sign = '<' }: {

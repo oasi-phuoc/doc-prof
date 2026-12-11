@@ -5,6 +5,9 @@ import { PhraseSettings } from './PhraseSettings'
 import type { LogistiqueDiploma } from '@/logistique/catalog'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
 import { ActivityQuestionsContext } from './ActivityQuestions'
+import { ActivityRecordings, itemRecordings } from './ActivityRecordings'
+import { MathExerciseAudio } from '@/components/math/MathExerciseAudio'
+import { hasMathAudioPrompts } from '@/math/audio-prompts'
 import { GeneratorActionsMenu } from './GeneratorMobileToolbar'
 import { PageStructureTabs } from '@/components/generator/PageStructureTabs'
 import {
@@ -16,7 +19,7 @@ import { SoutienVocabFields } from '@/components/generator/SoutienVocabFields'
 import { QuestionsColumnsFields } from '@/components/generator/QuestionsColumnsFields'
 import { CoordLibreSettings } from '@/components/generator/CoordLibreSettings'
 import { DraftGridControls } from '@/components/generator/DraftGridControls'
-import { worksheetBlockColumns } from '@/components/generator/sheet-items'
+import { blockItemsForConfig, worksheetBlockColumns } from '@/components/generator/sheet-items'
 import { rememberSpacingPreferences, rememberSpacingSection, spacingSectionOpen } from '@/components/generator/libre/preferences'
 import { RangeSetting } from './RangeSetting'
 import { EtreTheorySettings } from './EtreTheorySettings'
@@ -229,6 +232,15 @@ export function SettingsPanel({
   }
 
   const { activeBlock, activeAsPage, updatePage } = settings
+  const currentBlock = settings.activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === settings.safeBlockIndex)
+  const audioItems = currentBlock && blockItemsForConfig(settings.worksheets, settings.pageIndex, settings.safeBlockIndex)?.items
+  const mathAudioBlock = currentBlock && audioItems && hasMathAudioPrompts(currentBlock.exerciseType)
+    ? { ...currentBlock, items: audioItems } : undefined
+  const activityRecordings = currentBlock && !mathAudioBlock ? [...new Set([
+    ...(currentBlock.corrigeAudios ?? []),
+    ...(currentBlock.document?.audioSrc ? [currentBlock.document.audioSrc] : []),
+    ...(audioItems ?? currentBlock.items).flatMap(itemRecordings),
+  ])] : []
   const math = activeAsPage.domain === 'algèbre' || activeAsPage.domain === 'géométrie'
   const valueKind = math ? worksheetValueKind(activeBlock) : undefined
 
@@ -255,9 +267,13 @@ export function SettingsPanel({
             key={activeBlock.exerciseType === ILLUSTRATED_DIVISION ? `${questionScope}:${activeBlock.numeracyVariant ?? ''}` : questionScope}
             block={activeBlock} onApply={settings.applyMathValues}
             onGridColumnsChange={additionColumnDigits => updatePage({ additionColumnDigits })} />}
-          <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions }}>
+          <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions, block: mathAudioBlock }}>
             {children}
           </ActivityQuestionsContext.Provider>
+          {mathAudioBlock ? <details className="activity-recordings">
+            <summary>Audio de l’exercice complet</summary>
+            <MathExerciseAudio block={mathAudioBlock} fullOnly />
+          </details> : <ActivityRecordings sources={activityRecordings} label="Audios de l’activité" />}
           {math && !/(?:theorie|glossaire)/.test(activeBlock.exerciseType) &&
             <details className="phrase-settings activity-math-content-settings">
               <summary>Présentation de la consigne</summary>
@@ -357,7 +373,57 @@ function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode;
           isNumberLibreDomain={p.isNumberLibreDomain}
           isQuadType={p.isQuadType}
           quadPool={p.quadPool}
-        />
+        >
+          <QuestionsColumnsFields
+            libreMode={p.libreMode}
+            activeBlock={p.activeBlock}
+            updatePage={p.updatePage}
+            isTransform={p.isTransform}
+            isReperage={p.isReperage}
+            isSoutienLignes={p.isSoutienLignes}
+            isSoutienMotsCount={p.isSoutienMotsCount}
+            isSoutienRelier={p.isSoutienRelier}
+            isSoutienCompleter={p.isSoutienCompleter}
+            isSoutienCols123={p.isSoutienCols123}
+            isSoutienCols345={p.isSoutienCols345}
+            isAlphaMotsCols={p.isAlphaMotsCols}
+            isAlphaSyllabeTableCols={p.isAlphaSyllabeTableCols}
+            isAlphaPrononcerCols={p.isAlphaPrononcerCols}
+            hideColumnsOption={p.hideColumnsOption}
+            isAlphabetisation={p.isAlphabetisation}
+            soutienKind={p.soutienKind}
+            questionsInputOverflow={p.questionsInputOverflow}
+            bankOverflow={p.bankOverflow}
+            bankQuestionCap={p.bankQuestionCap}
+            questionsOverflow={p.questionsOverflow}
+            changeQuestionCount={p.changeQuestionCount}
+            questionCountAtLimit={p.questionCountAtLimit}
+            maxQuestions={p.maxQuestions}
+            isPhraseDomain={p.isPhraseDomain}
+            isPhraseChart={p.isPhraseChart}
+            isVocabLearn={p.isVocabLearn}
+            isVocabPool={p.isVocabPool}
+            isGramTheory={p.isGramTheory}
+            isGrammaireDomain={p.isGrammaireDomain}
+            isGrammaireExercise={p.isGrammaireExercise}
+            isLogique={p.isLogique}
+            isJeuxDomain={p.isJeuxDomain}
+            isCalliDomain={p.isCalliDomain}
+            isSoutienFr={p.isSoutienFr}
+            isTcf={p.isTcf}
+            isTpmInfoPage={p.isTpmInfoPage}
+            isSoutienMots={p.isSoutienMots}
+            isSoutienMotsMeles={p.isSoutienMotsMeles}
+            isTpmLike={p.isTpmLike}
+            mathAssessment={p.mathAssessment}
+            frenchAssessment={Boolean(p.frenchAssessment)}
+            evalMode={p.evalMode}
+            activeSheet={p.activeSheet}
+            safeBlockIndex={p.safeBlockIndex}
+            firstExerciseNo={p.firstExerciseNo}
+            sheetTotalPoints={p.sheetTotalPoints}
+          />
+        </DomainThemeTypeFields>
         <CalliSettingsPanel
           isCalliDomain={p.isCalliDomain}
           libreMode={p.libreMode}
@@ -381,55 +447,6 @@ function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode;
           vocabLearnWords={p.vocabLearnWords}
           vocabSelectedIds={p.vocabSelectedIds}
           vocabCustomWords={p.vocabCustomWords}
-        />
-        <QuestionsColumnsFields
-          libreMode={p.libreMode}
-          activeBlock={p.activeBlock}
-          updatePage={p.updatePage}
-          isTransform={p.isTransform}
-          isReperage={p.isReperage}
-          isSoutienLignes={p.isSoutienLignes}
-          isSoutienMotsCount={p.isSoutienMotsCount}
-          isSoutienRelier={p.isSoutienRelier}
-          isSoutienCompleter={p.isSoutienCompleter}
-          isSoutienCols123={p.isSoutienCols123}
-          isSoutienCols345={p.isSoutienCols345}
-          isAlphaMotsCols={p.isAlphaMotsCols}
-          isAlphaSyllabeTableCols={p.isAlphaSyllabeTableCols}
-          isAlphaPrononcerCols={p.isAlphaPrononcerCols}
-          hideColumnsOption={p.hideColumnsOption}
-          isAlphabetisation={p.isAlphabetisation}
-          soutienKind={p.soutienKind}
-          questionsInputOverflow={p.questionsInputOverflow}
-          bankOverflow={p.bankOverflow}
-          bankQuestionCap={p.bankQuestionCap}
-          questionsOverflow={p.questionsOverflow}
-          changeQuestionCount={p.changeQuestionCount}
-          questionCountAtLimit={p.questionCountAtLimit}
-          maxQuestions={p.maxQuestions}
-          isPhraseDomain={p.isPhraseDomain}
-          isPhraseChart={p.isPhraseChart}
-          isVocabLearn={p.isVocabLearn}
-          isVocabPool={p.isVocabPool}
-          isGramTheory={p.isGramTheory}
-          isGrammaireDomain={p.isGrammaireDomain}
-          isGrammaireExercise={p.isGrammaireExercise}
-          isLogique={p.isLogique}
-          isJeuxDomain={p.isJeuxDomain}
-          isCalliDomain={p.isCalliDomain}
-          isSoutienFr={p.isSoutienFr}
-          isTcf={p.isTcf}
-          isTpmInfoPage={p.isTpmInfoPage}
-          isSoutienMots={p.isSoutienMots}
-          isSoutienMotsMeles={p.isSoutienMotsMeles}
-          isTpmLike={p.isTpmLike}
-          mathAssessment={p.mathAssessment}
-          frenchAssessment={Boolean(p.frenchAssessment)}
-          evalMode={p.evalMode}
-          activeSheet={p.activeSheet}
-          safeBlockIndex={p.safeBlockIndex}
-          firstExerciseNo={p.firstExerciseNo}
-          sheetTotalPoints={p.sheetTotalPoints}
         />
         <PhraseSettings activeBlock={p.activeBlock} updatePage={p.updatePage} isPhraseDomain={p.isPhraseDomain}
           isPhraseChart={p.isPhraseChart} isSoutienFr={p.isSoutienFr} isGrammaireDomain={p.isGrammaireDomain}

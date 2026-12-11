@@ -1,6 +1,7 @@
 import { numberToFrench } from '@/francais/french-numbers'
 import { digitPositionItem, normalizeDigitPositionItem, type DigitPlace } from '@/math/digit-positions'
 import type { MathItem } from '@/math/types'
+import { boundsItem, boundsSteps, DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from '@/math/number-intervals'
 import { parseFrNumber } from '@/tpm/libre-parse'
 import { recalcTpmLibreItem } from '@/tpm/libre-recalc'
 
@@ -60,18 +61,21 @@ export function numberQuestion(item: MathItem, type: string): NumberQuestion | u
         apply: (number) => recalcTpmLibreItem({ ...item, prompt: String(number) }, type),
       }
     }
+    case DECIMAL_UNIT_BOUNDS:
+    case DECIMAL_TENTH_BOUNDS:
     case 'nombres-encadrer-10':
     case 'nombres-encadrer-100': {
-      const step = type === 'nombres-encadrer-10' ? 10 : 100
-      const validate = integerRange(step + 1, 999_999)
+      const step = boundsSteps[type]!
+      const validate = step > 1 ? integerRange(0, 999_999) : (number: number) =>
+        Math.abs(number) > 999_999 || Number(number.toFixed(6)) !== number ? 'Saisissez un nombre décimal de six décimales au maximum.' : undefined
       return {
         value: item.prompt ?? '',
-        validate: (number) => validate(number) ?? (number % step === 0 ? `Saisissez un nombre entre deux multiples de ${step}.` : undefined),
-        apply: (number) => {
-          const a = Math.floor(number / step) * step
-          const b = a + step
-          return { ...item, prompt: String(number), a, b, answer: `${a} < ${number} < ${b}` }
+        validate: (number) => {
+          const { a, b } = boundsItem(number, step)
+          return validate(number) ?? (Math.abs(b! - a! - step) < 1e-8 ? undefined
+            : 'Saisissez un nombre strictement compris entre deux bornes consécutives.')
         },
+        apply: (number) => ({ ...item, ...boundsItem(number, step) }),
       }
     }
     default:

@@ -7,7 +7,7 @@ import { tcfAudioSequence, tcfAudioSrc } from '@/tcf/media'
  * Le lecteur est masqué à l’impression. Une combinaison de nombres (`nombre/100-12`)
  * enchaîne les fichiers ; elle n’a pas de QR (pas de fichier unique à ouvrir).
  */
-export function PlayerAudio({ src, label }: { src: string; label?: string }) {
+export function PlayerAudio({ src, label, showQr = true }: { src: string; label?: string; showQr?: boolean }) {
   const sequence = tcfAudioSequence(src)
   const path = sequence ? '' : tcfAudioSrc(src)
   const seqKey = sequence?.join('|') ?? ''
@@ -36,7 +36,7 @@ export function PlayerAudio({ src, label }: { src: string; label?: string }) {
 
   return (
     <div className="tcf-audio">
-      <AudioQr src={path} className="tcf-audio-qr" placeholder="tcf-audio-qr is-empty" label={`QR code ${label ?? 'audio'}`} />
+      {showQr && <AudioQr src={path} className="tcf-audio-qr" placeholder="tcf-audio-qr is-empty" label={`QR code ${label ?? 'audio'}`} />}
       <div className="tcf-audio-side">
         {label ? <b className="tcf-audio-label">{label}</b> : null}
         {current ? (

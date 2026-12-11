@@ -128,8 +128,7 @@ export function SantePracticeView({ task, mode, number }: {
                 </td>)}
               </tr></tbody>
             </table>
-            {show && <><audio className="sante-listening-player no-print" controls preload="none" src={audio} aria-label={`Écouter la piste ${rowNumber}`} />
-              <small>{transcript}</small></>}
+            {show && <small>{transcript}</small>}
           </div>
         })}
       </div>
@@ -233,14 +232,11 @@ export function SantePracticeView({ task, mode, number }: {
               </td>)}
             </tr></tbody>
           </table>
-          {show && <audio className="sante-listening-player no-print" controls preload="none" src={task.audio}
-            aria-label={`Écouter la piste ${number}`} />}
+
         </div>
       }
       return <div className="sante-choice-question">
         {task.audio && <div className="sante-listen">
-          {(show || task.display == null || task.transcript) &&
-            <audio className="no-print" aria-label="Écouter la question" controls preload="none" src={task.audio} />}
           <AudioQr src={task.audio} label="QR de la question audio" placeholder="sante-audio-empty" />
         </div>}
         {(task.passage || (show && task.transcript)) &&

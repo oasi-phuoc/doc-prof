@@ -40,6 +40,7 @@ function focusOption(option: HTMLButtonElement | undefined, menu: HTMLUListEleme
 export function SelectBox({
   label,
   value,
+  disabled = false,
   description,
   multipleValues,
   children,
@@ -47,10 +48,11 @@ export function SelectBox({
 }: {
   label: string
   value?: string
+  disabled?: boolean
   description?: string
   multipleValues?: readonly string[]
   children: ReactNode
-  onChange: (value: string) => void
+  onChange?: (value: string) => void
 }) {
   const options = useMemo(() => optionsFromChildren(children), [children])
   const [open, setOpen] = useState(false)
@@ -114,6 +116,7 @@ export function SelectBox({
   }
 
   function navigate(event: KeyboardEvent<HTMLDivElement>) {
+    if (disabled) return
     const { key } = event
     if (!open) {
       if (key === 'ArrowDown' || key === 'ArrowUp') {
@@ -151,6 +154,7 @@ export function SelectBox({
         <button
           ref={trigger}
           type="button"
+          disabled={disabled}
           className="select-control"
           aria-haspopup="listbox"
           aria-expanded={open}
@@ -160,7 +164,7 @@ export function SelectBox({
           onClick={() => { openAt.current = 'first'; setOpen((current) => !current) }}
         >
           <span className="select-control-value">{displayValue}</span>
-          <span className="select-caret" aria-hidden />
+          {!disabled && <span className="select-caret" aria-hidden />}
         </button>
         {open && createPortal(
           <ul ref={menu} className="select-menu no-print" role="listbox" id={listId} aria-labelledby={`${listId}-label`}
@@ -178,7 +182,7 @@ export function SelectBox({
                     disabled={option.disabled}
                     onClick={() => {
                       if (option.disabled) return
-                      onChange(option.value)
+                      onChange?.(option.value)
                       if (!multipleValues) closeMenu()
                     }}
                   >

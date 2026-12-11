@@ -72,6 +72,7 @@ body { font-size: 16px; }
   font-size:calc(14px * var(--app-font-scale, 1));font-weight:500;cursor:pointer;box-shadow:none;position:relative
 }
 .select-control:hover{border-color:#c5ccd8}
+.select-control:disabled{background:var(--panel,#f7f6f8);color:var(--muted);padding-right:18px;cursor:default}
 .select-control:focus,.select-box.open .select-control{border-color:#8b93a3;box-shadow:0 0 0 3px #8b93a322}
 select.select-control{text-overflow:ellipsis}
 .select-control-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:4px}
@@ -2446,6 +2447,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 }
 .exercise-heading-title-row:has(h3){border-bottom:.5pt solid var(--purple);padding-bottom:2px}
 .exercise-heading-title-row h3{min-width:0;overflow-wrap:anywhere}
+.tcm-marking-rule{font-size:.85em;color:var(--ink)}
 .print-only-sheets .exercise-heading-title-row h3{flex-grow:1;max-width:100%;overflow-wrap:break-word}
 .exercise-heading-audio{
   width:min(260px,100%);height:32px;margin:0 0 1px;flex:1 1 180px;max-width:280px
@@ -5861,6 +5863,11 @@ textarea.pill-input,
 .generator-workspace .activity-options-panel[hidden]{display:none}
 .activity-question-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-block:6px}
 .activity-question-control{display:grid;align-content:start;gap:4px}
+.activity-recordings{min-width:0;margin-block:4px;color:var(--muted);font-size:.85rem}
+.activity-recordings>summary{cursor:pointer;font-weight:600}
+.activity-recordings audio{display:block;width:100%;min-width:0}
+.activity-question-control>.activity-recordings{margin:0}
+.activity-question-control:has(>.activity-recordings[open]){width:min(240px,100%)}
 .activity-question-actions{display:flex;gap:2px}
 .activity-question-actions button{
   display:grid;place-items:center;width:24px;height:24px;padding:0;border:1px solid var(--line);
@@ -5928,8 +5935,11 @@ textarea.pill-input,
 .vocab-occurrence-image{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .libre-mobile-switch.mode-toggle{display:none}
 .activity-route-fields,.page-navigation-controls{display:contents}
-.exercise-type-variant-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-.exercise-type-variant-fields>.select-shell{min-width:0}
+.activity-settings-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column:1 / -1;gap:12px;align-items:start}
+.activity-settings-pair:empty{display:none}
+.activity-settings-pair>*{min-width:0}
+.activity-quantity-fields>.activity-columns-field{grid-column:2}
+.activity-quantity-fields .pill-input{max-width:12rem}
 .side-tool-panel.is-libre .activity-settings{
   min-width:0;gap:12px;border-bottom:1px solid var(--line)
 }
@@ -5941,13 +5951,6 @@ textarea.pill-input,
 .side-tool-panel.is-libre .activity-settings>.field-group,
 .side-tool-panel.is-libre .activity-route-fields{
   display:grid;grid-template-columns:var(--libre-field-columns,minmax(0,1fr));gap:12px;align-items:start
-}
-.side-tool-panel.is-libre .activity-route-fields:has(> .exercise-type-variant-fields){
-  grid-template-columns:repeat(2,minmax(0,1fr))
-}
-@container libre (width < 350px){
-  .generator-workspace .side-tool-panel.is-libre .activity-route-fields:has(> .exercise-type-variant-fields),
-  .generator-workspace .exercise-type-variant-fields{grid-template-columns:minmax(0,1fr)}
 }
 .side-tool-panel.is-libre .activity-settings>.field-group{padding:0}
 .side-tool-panel.is-libre :is(.activity-settings>.field-group,.activity-route-fields)>*{grid-column:1 / -1;min-width:0}

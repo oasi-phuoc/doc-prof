@@ -26,6 +26,7 @@ import { ExerciseFrame } from '@/components/math/ExerciseFrame'
 import { renderMathInstruction, renderSheetCopy } from '@/components/sheet-copy'
 import { FRACTION_CHOICE_TRACK, isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from '@/math/worksheet-practice'
 import { minimumColumnGap } from '@/math/activity-spacing'
+import { boundsSteps, INSERT_NUMBER } from '@/math/number-intervals'
 import { ItemView, tokenizeAlgebra } from '@/components/ItemView'
 import { WorksheetSettings, WorksheetSettingsScope } from './WorksheetSettings'
 import {
@@ -52,6 +53,7 @@ import { isGuidedColumnType, isSingleColumnPractice } from '@/math/guided-practi
 import { isFundamentalPractice } from '@/math/fundamental-practice'
 import { worksheetBlockColumns } from './sheet-items'
 import { blockPointsTotal, formatPointsLabel, sumPointWeights } from '@/tpm/test'
+import { cscCorrectionRule } from '@/tcm-csc/test'
 import { isReperageConstruire } from '@/math/coord-reperage'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { CONFETTI_INSTRUCTION, COUNT_COLLECTIONS, isCountingCollectionCardTemplate } from '@/math/counting-collections'
@@ -64,9 +66,6 @@ import type {
   WorksheetPage,
 } from '@/math/types'
 import type { TcfTypeReponse } from '@/tcf/types'
-import { collectCorrigeAudioSrcs } from '@/tcf/download-audios'
-import { hasMathAudioPrompts } from '@/math/audio-prompts'
-import { MathExerciseAudio } from '@/components/math/MathExerciseAudio'
 import { TcfFormMarginIcons } from '@/components/tcf/TcfFormIcons'
 import {
   isGramDualFormExercise,
@@ -98,28 +97,6 @@ function cscSheetCopy(type: string, instruction: string): { text: string; exampl
     text: markCscInstruction(lines.filter((_, line) => line !== index).join('\n')),
     example: lines[index]!.replace(/^Exemple\s*:\s*/, ''),
   }
-}
-
-/** Audios du corrigé : figés sur le bloc, sinon recalculés depuis les items. */
-function blockCorrigeAudios(block: WorksheetBlock): string[] {
-  if (block.corrigeAudios?.length) return block.corrigeAudios
-  return collectCorrigeAudioSrcs(block.items, block.document?.audioSrc)
-}
-
-/** CO à bandeaux Audio N : le lecteur du corrigé est dans le bandeau, pas à côté du titre. */
-function coAudioInBanner(block: WorksheetBlock): boolean {
-  return block.items.some((item) => {
-    const tcf = item.tcf
-    if (!tcf) return false
-    if (tcf.kind === 'audio_cadre') return true
-    if (tcf.kind === 'association' && tcf.situations.some((situation) => situation.audioSrc)) return true
-    if ((tcf.kind === 'qcm' || tcf.kind === 'lignes') && tcf.audioFrame) return true
-    if (tcf.kind === 'support' && tcf.exercise.competence === 'CO') {
-      const type = tcf.exercise.type_exercice
-      return type === 'six_courts' || type === 'trois_moyens' || type === 'complet'
-    }
-    return false
-  })
 }
 
 function wrapLogistiqueFigures(figures: WorksheetBlock['logistiqueWrappedFigures'], items: ReactElement[]): ReactElement[] {
@@ -468,6 +445,7 @@ export function WorksheetSheet({
           const cscCopy = sideProblemInstruction == null && block.instruction && (/^tcm-c(?:sc|fr)-/.test(block.exerciseType) || block.exerciseType.startsWith('tpm-decompose')) ? cscSheetCopy(block.exerciseType, block.instruction) : null
           const collection = block.items[0]?.countingCase
           const numberWorkshop = block.items[0]?.numberWorkshop
+          const intervalStep = numberWorkshop?.kind === 'bounds' ? numberWorkshop.step : boundsSteps[block.exerciseType]
           const collectionGrid = isCountingCollectionCardTemplate(collection?.id) && block.items.every(({ countingCase }) =>
               countingCase?.id === collection?.id && countingCase?.panels.length === 1)
           const groupQuestion = collectionGrid && collection?.id === 'groupes-de-dix'
@@ -497,6 +475,10 @@ export function WorksheetSheet({
             ? sumPointWeights(block.pointsWeights, perQ)
             : blockPointsTotal(block.items, perQ)
           const pointsBadge = formatPointsLabel(blockPts)
+          const tcmMarking = mode === 'answers' && showBlockTitle && blockPts > 0 &&
+            (page.domain === 'tcm-csc' || page.domain === 'tcm-cfr')
+            ? cscCorrectionRule(block.exerciseType, perQ) ?? `${formatPointsLabel(perQ)} par question`
+            : null
           const isGrammarScenario = Boolean(grammarScenarioFor(block.exerciseType))
           const firstTableRange = block.logistiqueTheorySlices?.[0]?.subquestionRange
           const continuedSlice = !interview && ((block.itemOffset ?? 0) > 0 || Boolean(firstTableRange?.start || firstTableRange?.hideSupport)) && !isGrammarScenario &&
@@ -556,19 +538,7 @@ export function WorksheetSheet({
                 <div className="exercise-heading-main">
                   <div className="exercise-heading-title-row">
                     {showBlockTitle ? <h3>{blockHeading}</h3> : null}
-                    {mode === 'answers' && !coAudioInBanner(block) && !hasMathAudioPrompts(block.exerciseType)
-                      ? blockCorrigeAudios(block).map((src) => (
-                          <audio
-                            key={src}
-                            className="oral-audio exercise-heading-audio no-print"
-                            controls
-                            preload="none"
-                            src={src}
-                          >
-                            Écoutez l’enregistrement.
-                          </audio>
-                        ))
-                      : null}
+                    {tcmMarking && <span className="tcm-marking-rule">{tcmMarking}</span>}
                     {refresh}
                     <WorksheetSettings label="Toute l’activité">
                     {dualForm &&
@@ -608,7 +578,6 @@ export function WorksheetSheet({
                       <span className="instruction-points">/ {pointsBadge}</span>
                     ) : null}
                   </div>
-                  {mode==='answers' && hasMathAudioPrompts(block.exerciseType) && <MathExerciseAudio block={block}/>}
                   {sharedCollectionInstructions || (instructionText && numberWorkshop?.kind === 'group' && numberWorkshop.frogs ? (
                     <IllustratedCountingInstructions math={mathInstruction} lines={[instructionText]} />
                   ) : instructionText ? (
@@ -637,11 +606,6 @@ export function WorksheetSheet({
               {block.document ? (
                 <div className={`exercise-document is-${block.document.kind}`}>
                   {block.document.title ? <p className="exercise-document-title">{block.document.title}</p> : null}
-                  {block.document.audioSrc ? (
-                    <audio className="oral-audio" controls preload="none" src={block.document.audioSrc}>
-                      Écoutez l’enregistrement.
-                    </audio>
-                  ) : null}
                   {block.document.kind === 'written' || mode === 'answers' ? (
                     <p className="exercise-document-text">{renderSheetCopy(block.document.text)}</p>
                   ) : (
@@ -654,8 +618,8 @@ export function WorksheetSheet({
               {!evalMode && <MathGeometryExample exerciseType={block.exerciseType} />}
               {!evalMode && !continuedSlice && <FundamentalExample exerciseType={block.exerciseType} />}
               {!evalMode && !block.itemOffset && shortProblem && <ShortProblemExample problem={shortProblem} />}
-              {!continuedSlice && numberWorkshop?.kind === 'bounds' && <NumberBoundsExample step={numberWorkshop.step} />}
-              {!continuedSlice && numberWorkshop?.kind === 'between' && <NumberBetweenExample />}
+              {!continuedSlice && intervalStep && <NumberBoundsExample step={intervalStep} />}
+              {!continuedSlice && (numberWorkshop?.kind === 'between' || block.exerciseType === INSERT_NUMBER) && <NumberBetweenExample />}
               {!continuedSlice && numberWorkshop?.kind === 'group' && numberWorkshop.consecutiveNumbers && <NumberCombinationExample />}
               {block.exerciseType === 'multiples-reconnaitre' && block.items.every(item => item.prompt && (item.answer === 'Vrai' || item.answer === 'Faux'))
                 ? <GrammarCoTrueFalse mode={mode} heading="Énoncé" offset={block.itemOffset}

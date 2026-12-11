@@ -40,6 +40,7 @@
 .numeracy-bounds-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4em;text-align:center;font-size:.86em}
 .numeracy-bounds-key strong{white-space:nowrap}
 .numeracy-bounds-inequality{display:block;margin-top:.25em;text-align:center;font-size:1.3em}
+.numeracy-bounds-explanation{margin:.2em 0 0;text-align:center;font-size:.9em;color:var(--ink)}
 .numeracy-pieces{display:grid;grid-template-columns:1.2fr 1.1fr 1fr;gap:1mm;margin:.25em 0}
 .numeracy-pieces strong{font-size:.83em}
 .numeracy-pieces-group{display:flex;gap:1mm;flex-wrap:wrap;align-items:start}
