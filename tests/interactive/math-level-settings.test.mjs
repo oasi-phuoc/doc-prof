@@ -156,15 +156,15 @@ test('the decimal exercise menu places the comparison with surfaces right before
   assert.equal(types[compare - 1], 'decimaux-surfaces-comparer')
 })
 
-test('all decimal surface variants default to eight squares with varied, stable fill colors', () => {
+test('all decimal surface variants default to six squares with varied, stable fill colors', () => {
   const count = exerciseTypeById[DECIMAL_SURFACES].preferredCount
-  assert.equal(count, 8)
+  assert.equal(count, 6)
   for (const numeracyVariant of ['lire', 'fraction', 'decimal']) {
     const items = worksheet('algèbre', DECIMAL_SURFACES, 'facile', 42, { count, numeracyVariant, columns: 2 })
     assert.equal(items.length, count)
     const grids = items.map(item => item.worksheetPractice.grids[0])
     assert.equal(new Set(grids.map(grid => grid.color)).size, 6)
-    assert.equal(grids.filter(grid => grid.parts === 10).length, 4)
+    assert.equal(grids.filter(grid => grid.parts === 10).length, 3)
     assert(grids.every(grid => Boolean(grid.given) === (numeracyVariant === 'lire')))
     const edited = worksheetPracticeValueEditor(items[0], DECIMAL_SURFACES).change(1, 2)
     assert.equal(edited.worksheetPractice.grids[0].color, grids[0].color)

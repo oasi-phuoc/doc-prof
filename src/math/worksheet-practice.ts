@@ -745,7 +745,7 @@ export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions
     : id === DECIMAL_PLACE_VALUE ? DECIMAL_PLACE_PAGE_CAPACITY
     : id === DECIMAL_EQUAL_RESULTS ? 6
     : isDecimalSurfaceCalculation(id) ? DECIMAL_SURFACE_CALCULATION_CAPACITY
-    : id === DECIMAL_SURFACES ? 8 : id === FRACTION_STRIPS ? 6 : id === FRACTION_PARTITION ? 7 : id === 'decimaux-placer-droite' ? 2 : isCrossedNumbers(id) || isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
+    : id === DECIMAL_SURFACES || id === FRACTION_STRIPS ? 6 : id === FRACTION_PARTITION ? 7 : id === 'decimaux-placer-droite' ? 2 : isCrossedNumbers(id) || isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
   maxCount: id === DECIMAL_SURFACES ? DECIMAL_SURFACE_MAX
     : id === DIVISION_MOSAIC ? DIVISION_MOSAIC_COUNT : id === PRODUCT_MOSAIC ? 15 : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX : 12,
 }))

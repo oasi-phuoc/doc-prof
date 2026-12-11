@@ -245,18 +245,24 @@ function FractionStripView({ strip, show }: { strip: NonNullable<WorksheetPracti
 
 function CommaPlacement({ integer, decimal, show }: { integer: string; decimal: string; show: boolean }) {
   const digits = [...(integer + decimal)]
+  const withZeros = ['0', ...digits, '0']
   const beforeLabel = digits.join(' ')
-  const afterLabel = show ? `${integer} virgule ${decimal}` : `${beforeLabel}, virgule à placer`
+  const afterLabel = show ? `0 ${integer} virgule ${decimal} 0` : `0 ${beforeLabel} 0, virgule à placer`
   return <div className="practice-comma-placement">
     {[false, true].map(after => <Fragment key={after ? 'après' : 'avant'}>
       <b>{after ? 'Après' : 'Avant'}</b>
       <span className="practice-comma-digits" role="img" aria-label={after ? afterLabel : beforeLabel}>
-        {[...digits, ''].map((digit, index) => <Fragment key={index}>
-          <span className="practice-comma-slot" data-write={after || undefined} aria-hidden="true">
-            {after && show && index === integer.length ? ',' : null}
-          </span>
-          {digit && <span className="practice-comma-digit" aria-hidden="true">{digit}</span>}
-        </Fragment>)}
+        {withZeros.map((digit, index) => {
+          const spacer = !after && (index === 0 || index === withZeros.length - 1)
+          return <Fragment key={index}>
+            {index > 0 && <span className="practice-comma-slot" data-write={after || undefined} aria-hidden="true">
+              {after && show && index === integer.length + 1 ? ',' : null}
+            </span>}
+            <span className="practice-comma-digit" data-spacer={spacer || undefined} aria-hidden="true">
+              {spacer ? null : digit}
+            </span>
+          </Fragment>
+        })}
       </span>
     </Fragment>)}
   </div>
@@ -350,7 +356,7 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
         {show ? <FractionView value={answer} /> : <FractionAnswerBlank />}
       </div>
       const comma = response === 'decimal-comma' ? decimalCommaParts(answer) : undefined
-      if (comma) return <div className="practice-row" key={index}>
+      if (comma) return <div className="practice-row practice-comma-response" key={index}>
         <p>{renderMathInstruction(question)}</p>
         <CommaPlacement {...comma} show={show} />
       </div>

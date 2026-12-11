@@ -29,6 +29,7 @@
   column-gap: 10px;
 }
 .practice-fraction-response .fraction-stack { margin-inline: 0; }
+.practice-comma-response, .practice-comma-response + .practice-row { padding-block-start: 10px; }
 .practice-comma-placement {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -47,6 +48,7 @@
   border: 1px solid var(--ink);
   font-variant-numeric: tabular-nums;
 }
+.practice-comma-digit[data-spacer] { visibility: hidden; }
 .practice-comma-slot { width: .85em; font-weight: 700; color: var(--purple); }
 .practice-comma-slot[data-write] { border: 1px dashed var(--purple); }
 .practice-equal-results {
@@ -89,6 +91,9 @@
   border-radius: 6px;
 }
 .practice-decimal-surface .practice-unit-grid svg { width: min(100%, 124px); height: auto; }
+.a5-half [data-exercise-type="decimaux-surfaces"] .practice-decimal-surface {
+  grid-template-columns: minmax(0, 114px) minmax(3em, 1fr);
+}
 .practice-decimal-surface-answers { display: grid; justify-items: center; }
 .practice-decimal-surface-line { grid-column: 1 / -1; display: flex; gap: .5em; align-items: baseline; }
 .practice-decimal-surface-line .practice-answer { flex: 1; }
