@@ -3,6 +3,7 @@ import { countingTypes } from './counting'
 import { CHOCOLATE_PORTION_MAX, normalizeLegacyDessertBlock, pictureMathTypes } from './arithmetic-pictures'
 import { CONNECT_NUMBERS, NUMBER_DRAWING_COUNT } from './number-reading'
 import { LARGE_COLLECTIONS, numberWorkshopAnswer, squareCollection } from './numeracy-workshop'
+import { decimalColumnDefaults, isDecimalColumnDivision } from './column-arith'
 import type { ExerciseBlock, MathItem, PageConfig } from './types'
 
 export function blockFromPage(page: PageConfig): ExerciseBlock {
@@ -169,7 +170,9 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     numberSecondMax: page.numberSecondMax,
     numberResultMax: page.numberResultMax,
     numberDecimals: page.numberDecimals,
+    numberDecimalPlacesMin: page.numberDecimalPlacesMin,
     numberDecimalPlaces: page.numberDecimalPlaces,
+    numberSecondDecimalPlacesMin: page.numberSecondDecimalPlacesMin,
     numberSecondDecimalPlaces: page.numberSecondDecimalPlaces,
     quadLibre: page.quadLibre,
     quadShapes: page.quadShapes,
@@ -282,6 +285,14 @@ export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig
     numberDrawingTemplateId: block.numberDrawingTemplateId,
     etreTheoryLayout: block.etreTheoryLayout,
     studyTableWidths: block.studyTableWidths,
+    ...((decimalColumnDefaults(block.exerciseType) || isDecimalColumnDivision(block.exerciseType)) && {
+      numberLibre: block.numberLibre, numberDecimals: block.numberDecimals,
+      numberMin: block.numberMin, numberMax: block.numberMax, numberResultMax: block.numberResultMax,
+      numberSecondMin: block.numberSecondMin, numberSecondMax: block.numberSecondMax,
+      numberDecimalPlacesMin: block.numberDecimalPlacesMin, numberDecimalPlaces: block.numberDecimalPlaces,
+      numberSecondDecimalPlacesMin: block.numberSecondDecimalPlacesMin, numberSecondDecimalPlaces: block.numberSecondDecimalPlaces,
+      additionColumnDigits: block.additionColumnDigits,
+    }),
     ...(page.domain === 'grammaire' ? {
       tcfExercise: block.tcfExercise,
       tcfFormModes: block.tcfFormModes,

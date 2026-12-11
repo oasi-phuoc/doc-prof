@@ -199,7 +199,8 @@ export function usePageConfig({
     const next = { ...activeBlock, ...patch }
     const rangeChanged = next.numberLibre &&
       (['numberLibre', 'numberMin', 'numberMax', 'numberSecondMin', 'numberSecondMax',
-        'numberResultMax', 'numberDecimals', 'numberDecimalPlaces', 'numberSecondDecimalPlaces'] as const)
+        'numberResultMax', 'numberDecimals', 'numberDecimalPlacesMin', 'numberDecimalPlaces',
+        'numberSecondDecimalPlacesMin', 'numberSecondDecimalPlaces'] as const)
         .some(key => Object.hasOwn(patch, key)) && !worksheetValueError(next)
     const feederSizeChanged = patch.feederBagCount !== undefined || patch.feederDecoyCount !== undefined
     if ((rangeChanged || feederSizeChanged) && activeSheet &&

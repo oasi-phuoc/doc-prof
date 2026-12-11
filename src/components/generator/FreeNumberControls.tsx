@@ -5,7 +5,7 @@ import { ColumnsToggle } from './QuestionsColumnsFields'
 import { freeDecimalPlaces, MAX_FREE_DECIMAL_PLACES } from '@/math/difficulty'
 import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX } from '@/math/counting-collections'
 import { CHOCOLATE_PORTION_MAX, pictureMathTypes } from '@/math/arithmetic-pictures'
-import { columnGridColumns, COLUMN_GRID_MAX, COLUMN_GRID_MIN, hasAdjustableColumnGrid, isColumnDivision, usesRandomColumnDecimals } from '@/math/column-arith'
+import { columnGridColumns, COLUMN_GRID_MAX, COLUMN_GRID_MIN, decimalColumnDefaults, hasAdjustableColumnGrid, isColumnDivision, isDecimalColumnDivision, isDecimalColumnMultiplication, MAX_DECIMAL_COLUMN_DIVISOR, usesRandomColumnDecimals } from '@/math/column-arith'
 import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureForm, divisionPictureStyle, ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import type { ExerciseBlock } from '@/math/types'
 import { worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, worksheetValueKind, worksheetValueRange, type WorksheetValueFields } from '@/math/worksheet-values'
@@ -42,7 +42,10 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   const problem = kind === 'problem'
   const swissMoney = block.exerciseType === 'problemes-argent'
   const columnDecimals = usesRandomColumnDecimals(block.exerciseType)
-  const integerDivisor = isColumnDivision(block.exerciseType)
+  const decimalBounds = Boolean(decimalColumnDefaults(block.exerciseType))
+  const decimalMultiplication = isDecimalColumnMultiplication(block.exerciseType)
+  const decimalDivision = isDecimalColumnDivision(block.exerciseType)
+  const integerDivisor = isColumnDivision(block.exerciseType) || decimalDivision
   const separatePrecision = !columnDecimals && (kind === 'operands' || kind === 'column-multiplication')
   const [edits, setEdits] = useState<WorksheetValueFields>({})
   const [feedback, setFeedback] = useState<ReturnType<ApplyMathValues>>()
@@ -51,6 +54,7 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
     numberSecondMin: range.secondMin ?? range.min, numberSecondMax: range.secondMax ?? range.max,
     numberResultMax: block.numberResultMax ?? (kind !== 'column-multiplication' && !block.numberLibre && range.resultMax !== range.max ? range.resultMax : undefined),
     numberDecimals: range.decimals, numberDecimalPlaces: range.places, numberSecondDecimalPlaces: range.secondPlaces,
+    numberDecimalPlacesMin: range.minPlaces, numberSecondDecimalPlacesMin: range.secondMinPlaces,
     ...edits,
   }
   const error = worksheetValueError({ ...block, ...fields })
@@ -61,12 +65,14 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   }
   function apply(all: boolean) {
     if (error) return
-    const { numberMin, numberMax, numberSecondMin, numberSecondMax, numberResultMax, numberDecimals, numberDecimalPlaces, numberSecondDecimalPlaces } = fields
+    const { numberMin, numberMax, numberSecondMin, numberSecondMax, numberResultMax, numberDecimals,
+      numberDecimalPlacesMin, numberDecimalPlaces, numberSecondDecimalPlacesMin, numberSecondDecimalPlaces } = fields
     const result = onApply({ numberMin, numberMax,
       ...(operation && { numberSecondMin, numberSecondMax }),
       ...(worksheetHasResultMax(kind) && { numberResultMax }),
       ...(allowsDecimals && { numberDecimals, numberDecimalPlaces: swissMoney ? 2 : numberDecimalPlaces }),
-      ...(separatePrecision && { numberSecondDecimalPlaces }),
+      ...((separatePrecision || decimalBounds) && { numberSecondDecimalPlaces: integerDivisor ? 0 : numberSecondDecimalPlaces }),
+      ...(decimalBounds && { numberDecimalPlacesMin, numberSecondDecimalPlacesMin }),
     }, all)
     setFeedback(result)
     if (result.applied) setEdits({})
@@ -118,14 +124,14 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
           <label className="select-shell">
             <span>{operands[1]} min</span>
             <NumberEntry className="pill-input" inputMode={secondIntegers ? 'numeric' : 'decimal'}
-              min={capacity?.capacityMin ?? 0} max={capacity?.capacityMax}
+              min={decimalDivision ? 1 : capacity?.capacityMin ?? 0} max={decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
               step={secondIntegers ? 1 : 'any'} value={fields.numberSecondMin}
               onChange={event => change({ numberSecondMin: event.currentTarget.valueAsNumber })} />
           </label>
           <label className="select-shell">
             <span>{operands[1]} max</span>
             <NumberEntry className="pill-input" inputMode={secondIntegers ? 'numeric' : 'decimal'}
-              min={capacity?.capacityMin ?? 0} max={capacity?.capacityMax}
+              min={decimalDivision ? 1 : capacity?.capacityMin ?? 0} max={decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
               step={secondIntegers ? 1 : 'any'} value={fields.numberSecondMax}
               onChange={event => change({ numberSecondMax: event.currentTarget.valueAsNumber })} />
           </label>
@@ -138,7 +144,7 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
             onChange={event => change({ numberResultMax: event.currentTarget.value === '' ? undefined : event.currentTarget.valueAsNumber })} />
         </label>}
         {hasAdjustableColumnGrid(block.exerciseType) && <ColumnsToggle label="Colonnes de la grille"
-          value={columnGridColumns(block.additionColumnDigits)} choices={columnGridChoices} onChange={onGridColumnsChange} />}
+          value={columnGridColumns(block.additionColumnDigits, block.exerciseType)} choices={columnGridChoices} onChange={onGridColumnsChange} />}
         <div className="worksheet-value-toolbar">
           {allowsDecimals && <div className="mode-toggle-block">
             <b>Décimales</b>
@@ -165,16 +171,32 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
           </div>
         </div>
         {swissMoney && fields.numberDecimals && <small>Montants par pas de 0,05 CHF</small>}
-        {columnDecimals && fields.numberDecimals && <small>{integerDivisor
+        {columnDecimals && !decimalBounds && fields.numberDecimals && <small>{integerDivisor
           ? 'Dividende de 1 à 3 décimales. Diviseur entier.'
           : 'De 0 à 3 décimales par nombre. Au moins un nombre est décimal.'}</small>}
+        {decimalBounds && fields.numberDecimals && <>
+          {([
+            ['1er nombre', 'numberDecimalPlacesMin', 'numberDecimalPlaces', [0, 3]],
+            ['2e nombre', 'numberSecondDecimalPlacesMin', 'numberSecondDecimalPlaces', [1, 2]],
+          ] as const).map(([operand, minKey, maxKey, choices]) => (
+            <div className="worksheet-value-bounds" key={operand}>
+              {([['min', minKey], ['max', maxKey]] as const).map(([bound, key]) => (
+                <SelectBox key={key} label={`Décimales ${bound} · ${operand}`} value={String(fields[key])}
+                  onChange={value => change({ [key]: Number(value) })}>
+                  {decimalMultiplication ? choices.map(value => <option key={value} value={value}>{value}</option>) : decimalPlaceOptions}
+                </SelectBox>
+              ))}
+            </div>
+          ))}
+          {decimalMultiplication && <small>Avec deux décimales, le second facteur est inférieur à 1.</small>}
+        </>}
         {allowsDecimals && fields.numberDecimals && !swissMoney && !columnDecimals && <>
           <SelectBox label={operation ? `${operands[0]} · décimales` : separatePrecision ? 'Décimales du 1er nombre' : 'Chiffres après la virgule'}
             value={String(freeDecimalPlaces(fields.numberDecimalPlaces))}
             onChange={value => change({ numberDecimalPlaces: Number(value) })}>
             {decimalPlaceOptions}
           </SelectBox>
-          {separatePrecision && <SelectBox label={operation ? `${operands[1]} · décimales` : 'Décimales du 2e nombre'}
+          {separatePrecision && !integerDivisor && <SelectBox label={operation ? `${operands[1]} · décimales` : 'Décimales du 2e nombre'}
             value={String(freeDecimalPlaces(fields.numberSecondDecimalPlaces))}
             onChange={value => change({ numberSecondDecimalPlaces: Number(value) })}>
             {decimalPlaceOptions}

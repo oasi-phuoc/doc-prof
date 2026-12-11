@@ -116,8 +116,8 @@ import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { studyColumnWidths } from '@/francais/study-lesson'
 import { mathStudyWords } from './study-words'
 import { mathStudySummaryOnThirdPage } from './study-pagination'
-import { arithmeticVariantExerciseType, COLUMN_DIVISION_GRID_DIGITS, hasAdjustableColumnGrid, isColumnDivision, isSchoolColumn, normalizeDivisionLayouts, schoolColumnVariants,
-  resizeColumnGrids, sanitizeItemNumberNoise } from './column-arith'
+import { arithmeticVariantExerciseType, COLUMN_DIVISION_GRID_DIGITS, columnGridColumns, hasAdjustableColumnGrid, isColumnDivision, isDecimalColumnDivision, isSchoolColumn, normalizeDivisionLayouts, schoolColumnVariants,
+  resizeColumnGrids, restoreDecimalColumnDivision, sanitizeItemNumberNoise } from './column-arith'
 import { isOperationTable, additionTableVariant, operationTableVariants } from './op-table'
 import { BLOCK_SEED_STEP, createRng, shuffle } from './rng'
 import type {
@@ -223,7 +223,10 @@ function buildSingleBlock(
       items: countingItems(config.exerciseType, Math.min(config.count, type?.maxCount ?? config.count), rng,
         undefined, undefined, variant, config.countingChoiceCount) ?? [] }
   }
-  if (values && config.numberLibre && worksheetValueError(config)) return {
+  const rangeConfig = isDecimalColumnDivision(config.exerciseType) && values
+    ? { ...config, numberSecondMin: values.secondMin, numberSecondMax: values.secondMax }
+    : config
+  if (values && config.numberLibre && worksheetValueError(rangeConfig)) return {
     title: fallbackTitle, instruction: '', items: [noWorksheetValues()],
   }
   if (config.exerciseType === ILLUSTRATED_DIVISION) return {
@@ -785,8 +788,13 @@ export function buildPage(
     const integerTrack = isIntegerTrackPractice(block.exerciseType)
     const multiplicationPictures = isMultiplicationPicturePractice(block.exerciseType)
     const columnGrid = hasAdjustableColumnGrid(block.exerciseType)
-    const rawItems = columnGrid ? resizeColumnGrids(selectedItems, block.additionColumnDigits)
+    const rawItems = columnGrid ? resizeColumnGrids(selectedItems, columnGridColumns(block.additionColumnDigits, block.exerciseType))
       : isColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(selectedItems, COLUMN_DIVISION_GRID_DIGITS)
+      : libre && isDecimalColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(selectedItems.map((item, index) =>
+        restoreDecimalColumnDivision(item) ?? {
+          ...(result.items[index] ?? result.items[0] ?? noWorksheetValues()),
+          libreId: item.libreId, libreLocked: item.libreLocked, points: item.points,
+        }))
       : block.exerciseType === mentalTypes.butterfly ? selectedItems.slice(0, 1).map(item => {
         const practice = item.mentalPractice
         if (practice?.kind === 'butterflies') {

@@ -14,12 +14,37 @@ export const ADDITION_COLUMN_VARIANTS = {
 export const COLUMN_GRID_MIN = 2
 export const COLUMN_GRID_MAX = 12
 export const COLUMN_GRID_DEFAULT = 5
+const DECIMAL_ADD_SUB_GRID_DEFAULT = 6
 export const COLUMN_MULTIPLICATION_GRID_DIGITS = 9
 export const MAX_DECIMAL_COLUMN_DIGITS = 12
 export const COLUMN_DIVISION_GRID_DIGITS = 5
 export const isColumnMultiplication = (type: string) => /^multiplication-(?:colonne|2chiffres)(?:-poser)?$/.test(type)
 export const hasTwoDigitMultiplier = (type: string) => /^multiplication-2chiffres(?:-poser)?$/.test(type)
 export const isColumnDivision = (type: string) => /^division-colonne(?:-poser)?$/.test(type)
+export const isDecimalAddSubColumn = (type: string) => /^decimaux-(?:add|sub)-colonne(?:-poser)?$/.test(type)
+export const isDecimalColumnMultiplication = (type: string) => /^decimaux-mul-colonne(?:-poser)?$/.test(type)
+export const isDecimalColumnDivision = (type: string) => /^decimaux-div-colonne(?:-poser)?$/.test(type)
+export const MAX_DECIMAL_COLUMN_DIVISOR = 9
+export const DECIMAL_DIVISION_COLUMN_RANGE = {
+  min: 1, max: 100, secondMin: 1, secondMax: MAX_DECIMAL_COLUMN_DIVISOR, decimals: true,
+  places: 1, secondPlaces: 0, resultMax: 100,
+} as const satisfies NumberRange
+const DECIMAL_ADD_SUB_COLUMN_RANGE = {
+  min: 1, max: 100, decimals: true, minPlaces: 0, places: 3, secondMinPlaces: 0, secondPlaces: 3, resultMax: 200,
+} as const satisfies NumberRange
+const DECIMAL_MULTIPLICATION_COLUMN_RANGE = {
+  min: 1, max: 100, secondMin: 0.01, secondMax: 9.9, decimals: true,
+  minPlaces: 0, places: 3, secondMinPlaces: 1, secondPlaces: 2, resultMax: 100,
+} as const satisfies NumberRange
+
+export function decimalColumnDefaults(type: string): NumberRange | undefined {
+  if (isDecimalAddSubColumn(type)) return DECIMAL_ADD_SUB_COLUMN_RANGE
+  if (isDecimalColumnMultiplication(type)) return DECIMAL_MULTIPLICATION_COLUMN_RANGE
+}
+
+export function isDecimalColumnDivisor(value: number | undefined): value is number {
+  return value !== undefined && Number.isInteger(value) && value >= 1 && value <= MAX_DECIMAL_COLUMN_DIVISOR
+}
 export const ARITHMETIC_LINE_VARIANTS = { complet: 'Calcul complet', trous: 'À trous' } as const
 export const ARITHMETIC_COLUMN_VARIANTS = { poses: 'Nombres posés', 'a-poser': 'À poser' } as const
 export type AdditionColumnVariant = keyof typeof ADDITION_COLUMN_VARIANTS
@@ -32,13 +57,14 @@ const SUBTRACTION_COLUMN_VARIANTS = {
 export const isSchoolColumn = (type: string) => type === ADDITION_COLUMN || type === SUBTRACTION_COLUMN
 export const isSchoolColumnLayout = (type: string) =>
   isSchoolColumn(type) || type === LEGACY_ADDITION_COLUMN || type === LEGACY_SUBTRACTION_COLUMN
-export const usesRandomColumnDecimals = (type: string) => isSchoolColumnLayout(type) || isColumnMultiplication(type) || isColumnDivision(type)
-export const hasAdjustableColumnGrid = (type: string) => isSchoolColumnLayout(type) || isColumnMultiplication(type)
+export const hasAdjustableColumnGrid = (type: string) => isSchoolColumnLayout(type) || isColumnMultiplication(type) || isDecimalAddSubColumn(type)
+export const usesRandomColumnDecimals = (type: string) => hasAdjustableColumnGrid(type) || isColumnDivision(type) || isDecimalColumnMultiplication(type)
 export const schoolColumnVariants = (type: string) =>
   type === SUBTRACTION_COLUMN ? SUBTRACTION_COLUMN_VARIANTS : ADDITION_COLUMN_VARIANTS
 
-export function columnGridColumns(value = COLUMN_GRID_DEFAULT) {
-  return Number.isFinite(value) ? Math.max(COLUMN_GRID_MIN, Math.min(COLUMN_GRID_MAX, Math.trunc(value))) : COLUMN_GRID_DEFAULT
+export function columnGridColumns(value?: number, type = '') {
+  const fallback = isDecimalAddSubColumn(type) ? DECIMAL_ADD_SUB_GRID_DEFAULT : COLUMN_GRID_DEFAULT
+  return value !== undefined && Number.isFinite(value) ? Math.max(COLUMN_GRID_MIN, Math.min(COLUMN_GRID_MAX, Math.trunc(value))) : fallback
 }
 
 export function normalizeLegacySchoolColumn<T extends ExerciseBlock>(block: T): T {
@@ -322,7 +348,7 @@ export function columnItem(
     const sa = scaleInt(a, pa)
     const sb = scaleInt(b, pb)
     const productRows = op === '×' && (sb >= 10 || forcePartials)
-      ? String(sb).split('').reverse().map((digit, index) => sa * Number(digit) * 10 ** index)
+      ? String(sb).padStart(forcePartials ? 2 : 1, '0').split('').reverse().map((digit, index) => sa * Number(digit) * 10 ** index)
       : []
     const width = Math.max(7, intWidthOf(a, pa) + pa, intWidthOf(b, pb) + pb,
       intWidthOf(result, places) + places, ...productRows.map((partial) => widthOf(partial)))
@@ -603,6 +629,23 @@ export function freeDivisionColumnItem(dividend: number, divisor: number, empty:
   return { ...work, a: dividend, b: divisor, result, dividend, divisor, freeOperandPlaces: places,
     prompt: pb > 0 ? `${original} → ${fmtOperand(shiftedDividend, shiftedPlaces)} ÷ ${shiftedDivisor}` : original,
     answer: fmt(result) }
+}
+
+export function restoreDecimalColumnDivision(item: MathItem): MathItem | undefined {
+  if (item.layout !== 'division-column') return item
+  const divisor = item.b ?? item.divisor
+  if (!isDecimalColumnDivisor(divisor)) return undefined
+  const shifted = (item.freeOperandPlaces?.[1] ?? 0) > 0 || item.prompt?.includes('→')
+  if (!shifted) return item
+  const dividend = item.a ?? item.dividend
+  if (dividend === undefined) return undefined
+  const places = item.freeOperandPlaces?.[0] ?? decimalPlacesOf(dividend)
+  const quotient = dividend / divisor
+  const quotientPlaces = Array.from({ length: 7 }, (_, i) => i).find(i => Math.abs(quotient - roundToPlaces(quotient, i)) < 1e-9)
+  if (quotientPlaces === undefined) return undefined
+  const empty = Boolean(item.blankOperands)
+  const rebuilt = freeDivisionColumnItem(dividend, divisor, empty, [places, 0], quotientPlaces)
+  return { ...item, ...rebuilt, prompt: empty ? rebuilt.prompt : undefined }
 }
 
 /** Aligne les divisions posées d’une fiche (même largeur / même nb de lignes de travail). */

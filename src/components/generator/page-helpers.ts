@@ -293,6 +293,8 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     }),
     numberSecondMin: prev?.exerciseType === type.id ? prev.numberSecondMin : undefined,
     numberSecondMax: prev?.exerciseType === type.id ? prev.numberSecondMax : undefined,
+    numberDecimalPlacesMin: prev?.exerciseType === type.id ? prev.numberDecimalPlacesMin : undefined,
+    numberSecondDecimalPlacesMin: prev?.exerciseType === type.id ? prev.numberSecondDecimalPlacesMin : undefined,
     ...clearLibreContentFreeze(),
     santeDefinitionFormat: undefined,
     santeDiagramFormat: undefined,

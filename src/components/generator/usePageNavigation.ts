@@ -159,7 +159,8 @@ export function buildTopicWorksheetPages(
         numberSecondMax: operation ? block.numberSecondMax : undefined,
         numberResultMax: block.numberResultMax,
         numberDecimals: block.numberDecimals, numberDecimalPlaces: block.numberDecimalPlaces,
-        numberSecondDecimalPlaces: block.numberSecondDecimalPlaces }
+        numberSecondDecimalPlaces: block.numberSecondDecimalPlaces,
+        numberDecimalPlacesMin: block.numberDecimalPlacesMin, numberSecondDecimalPlacesMin: block.numberSecondDecimalPlacesMin }
       return worksheetValueError(withValues) ? page : withValues
     })
   })
@@ -386,7 +387,9 @@ export function usePageNavigation({
         numberResultMax: activeBlock.numberResultMax,
       }),
       numberDecimals: activeBlock.numberDecimals,
+      numberDecimalPlacesMin: fields.numberDecimalPlacesMin,
       numberDecimalPlaces: activeBlock.numberDecimalPlaces,
+      numberSecondDecimalPlacesMin: fields.numberSecondDecimalPlacesMin,
       numberSecondDecimalPlaces: activeBlock.numberSecondDecimalPlaces,
       quadLibre: isQuadExercise(nextType.id) ? activeBlock.quadLibre : undefined,
       quadShapes: isQuadExercise(nextType.id) ? activeBlock.quadShapes : undefined,

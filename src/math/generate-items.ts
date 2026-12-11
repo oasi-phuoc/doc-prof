@@ -17,10 +17,6 @@ import {
   columnDivPair,
   columnMulPair,
   columnSubPair,
-  decimalAddPair,
-  decimalDivPair,
-  decimalMulPair,
-  decimalSubPair,
   distinctRangeValues,
   noWorksheetValues,
   valuesInRange,
@@ -76,7 +72,7 @@ import type {
   MathItem,
 } from './types'
 import {
-  ADDITION_COLUMN, LEGACY_ADDITION_COLUMN, SUBTRACTION_COLUMN, LEGACY_SUBTRACTION_COLUMN, isSchoolColumn, usesRandomColumnDecimals,
+  ADDITION_COLUMN, decimalColumnDefaults, DECIMAL_DIVISION_COLUMN_RANGE, LEGACY_ADDITION_COLUMN, SUBTRACTION_COLUMN, LEGACY_SUBTRACTION_COLUMN, isDecimalColumnDivision, isSchoolColumn, usesRandomColumnDecimals,
   columnItem,
   divisionColumnItem,
   fmt,
@@ -182,9 +178,12 @@ export function generateItems(
     return fractionOperationItems(FRACTION_OPERATIONS[typeId as keyof typeof FRACTION_OPERATIONS], count, rng, coordOptions?.numeracyVariant)
   }
   if (typeId === 'decimaux-comparer') return decimalComparisonItems(count, rng, range)
-  const freeArithmetic = range?.decimals && usesRandomColumnDecimals(typeId)
-    ? generateRandomDecimalColumns(typeId, rng, count, range)
-    : range && (range.decimals || range.resultMax !== undefined) && tryGenerateFreeArithmetic(typeId, rng, count, range)
+  const decimalDefaults = isDecimalColumnDivision(typeId) ? DECIMAL_DIVISION_COLUMN_RANGE : decimalColumnDefaults(typeId)
+  const arithmeticRange = range ?? decimalDefaults
+  const freeArithmetic = arithmeticRange?.decimals && usesRandomColumnDecimals(typeId)
+    ? generateRandomDecimalColumns(typeId, rng, count, arithmeticRange)
+    : arithmeticRange && (arithmeticRange.decimals || arithmeticRange.resultMax !== undefined || decimalDefaults) &&
+      tryGenerateFreeArithmetic(typeId, rng, count, arithmeticRange)
   if (freeArithmetic) return normalizeDivisionLayouts(normalizeColumnLayouts(freeArithmetic))
   const spatial = tryGenerateSpatialReasoning(typeId, rng, count, difficulty) ?? tryGenerateSpatialPractice(typeId, rng, count, difficulty)
   if (spatial) return spatial
@@ -618,28 +617,6 @@ function generateOne(
       const d = int(rng, 2, 9) * k
       const [sn, sd] = simplify(n, d)
       return { layout: 'inline', prompt: `${frac(n, d)} =`, answer: frac(sn, sd) }
-    }
-    case 'decimaux-add-colonne':
-    case 'decimaux-add-colonne-poser': {
-      const p = range ? columnAddPair(rng, difficulty, { ...range, decimals: true }) : decimalAddPair(rng, 40)
-      return columnItem('+', p.a, p.b, p.result, typeId.endsWith('poser'))
-    }
-    case 'decimaux-sub-colonne':
-    case 'decimaux-sub-colonne-poser': {
-      const p = range ? columnSubPair(rng, difficulty, { ...range, decimals: true }) : decimalSubPair(rng, 40)
-      return columnItem('−', p.a, p.b, p.result, typeId.endsWith('poser'))
-    }
-    case 'decimaux-mul-colonne':
-    case 'decimaux-mul-colonne-poser': {
-      const p = range ? columnMulPair(rng, difficulty, { ...range, decimals: true }) : decimalMulPair(rng, 20)
-      return columnItem('×', p.a, p.b, p.result, typeId.endsWith('poser'))
-    }
-    case 'decimaux-div-colonne':
-    case 'decimaux-div-colonne-poser': {
-      const p = range
-        ? columnDivPair(rng, { ...range, decimals: true })
-        : decimalDivPair(rng, difficulty === 'facile' ? 40 : difficulty === 'moyen' ? 120 : 400)
-      return divisionColumnItem(p.a, p.b, typeId.endsWith('poser'))
     }
     case 'decimaux-mul-ligne': {
       const factors = [

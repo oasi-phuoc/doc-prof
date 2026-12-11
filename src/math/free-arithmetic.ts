@@ -1,5 +1,5 @@
-import { columnItem, divisionColumnItem, freeDivisionColumnItem, inlineOp, isColumnDivision, isColumnMultiplication } from './column-arith'
-import { boundedDifference, noWorksheetValues, type NumberRange } from './difficulty'
+import { columnItem, decimalColumnDefaults, divisionColumnItem, freeDivisionColumnItem, inlineOp, isColumnDivision, isColumnMultiplication, isDecimalColumnDivision, isDecimalColumnMultiplication, MAX_DECIMAL_COLUMN_DIVISOR } from './column-arith'
+import { boundedDifference, freeDecimalPlaces, MAX_FREE_DECIMAL_PLACES, noWorksheetValues, type NumberRange } from './difficulty'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { ArithOp, MathItem } from './types'
 
@@ -69,15 +69,23 @@ const dividendPrecisions: [number, number][] = [[1, 0], [2, 0], [3, 0]]
 
 export function generateRandomDecimalColumns(type: string, rng: Rng, count: number, range: NumberRange): MathItem[] {
   const division = isColumnDivision(type)
-  const precisions = division ? dividendPrecisions : columnDecimalPrecisions
+  const defaults = decimalColumnDefaults(type)
+  const multiplication = isDecimalColumnMultiplication(type)
+  const within = (places: readonly number[], min = 0, max = MAX_FREE_DECIMAL_PLACES) =>
+    places.filter(value => value >= freeDecimalPlaces(min) && value <= freeDecimalPlaces(max))
+  const precisions = defaults ? within(multiplication ? [0, 3] : [0, 1, 2, 3],
+    range.minPlaces ?? defaults.minPlaces, range.places ?? defaults.places).flatMap(left =>
+    within(multiplication ? [1, 2] : [0, 1, 2, 3], range.secondMinPlaces ?? defaults.secondMinPlaces,
+      range.secondPlaces ?? defaults.secondPlaces).map((right): [number, number] => [left, right]))
+    : division ? dividendPrecisions : columnDecimalPrecisions
   const items: MathItem[] = []
   for (let index = 0; index < count; index++) {
     let item: MathItem | undefined
     for (const [places, secondPlaces] of shuffle(rng, precisions)) {
-      const candidates = tryGenerateFreeArithmetic(type, rng, 6, { ...range, places, secondPlaces }) ?? []
+      const candidates = tryGenerateFreeArithmetic(type, rng, defaults ? 1 : 6, { ...range, places, secondPlaces }) ?? []
       item = candidates.find(({ a, b }) => a !== undefined && b !== undefined &&
-        (!places || Math.round(a * 10 ** places) % 10 !== 0) &&
-        (!secondPlaces || Math.round(b * 10 ** secondPlaces) % 10 !== 0))
+        (defaults || (!places || Math.round(a * 10 ** places) % 10 !== 0) &&
+          (!secondPlaces || Math.round(b * 10 ** secondPlaces) % 10 !== 0)))
       if (item) break
     }
     if (!item) return [noWorksheetValues()]
@@ -91,17 +99,20 @@ export function tryGenerateFreeArithmetic(
 ): MathItem[] | undefined {
   const op = freeArithmeticType(typeId)
   if (!op) return undefined
-  const [pa, pb] = range.decimals ? [range.places ?? 1, range.secondPlaces ?? 1] : [0, 0]
+  const decimalDivision = isDecimalColumnDivision(typeId)
+  const pa = range.decimals ? range.places ?? 1 : 0
+  const pb = range.decimals && !decimalDivision ? range.secondPlaces ?? 1 : 0
   const sa = 10 ** pa
   const sb = 10 ** pb
   const limit = range.resultMax ?? Infinity
   const columnMultiplication = isColumnMultiplication(typeId)
+  const decimalMultiplication = isDecimalColumnMultiplication(typeId)
   const twoDigits = typeId.includes('-2chiffres')
-  const multiplierLimit = columnMultiplication ? (twoDigits ? 100 : 10) * sb - 1 : Infinity
+  const multiplierLimit = decimalMultiplication ? 99 : columnMultiplication ? (twoDigits ? 100 : 10) * sb - 1 : Infinity
   const loA = Math.max(0, Math.ceil(range.min * sa - 1e-9))
   const loB = Math.max(twoDigits ? 10 * sb : op === '÷' ? 1 : 0, Math.ceil((range.secondMin ?? range.min) * sb - 1e-9))
   const hiA = Math.floor(Math.min(range.max, op === '+' ? limit - loB / sb : op === '×' && loB ? limit / (loB / sb) : Infinity) * sa + 1e-9)
-  const hiB = Math.min(multiplierLimit, Math.floor((range.secondMax ?? range.max) * sb + 1e-9))
+  const hiB = Math.min(decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : multiplierLimit, Math.floor((range.secondMax ?? range.max) * sb + 1e-9))
   const firstMin = op === '−' ? Math.max(loA, Math.ceil(loB * sa / sb)) : loA
   const empty = typeId.endsWith('-poser')
   const inColumns = typeId.includes('-colonne') || twoDigits
@@ -160,12 +171,12 @@ export function tryGenerateFreeArithmetic(
     let item: MathItem
     if (inColumns) {
       item = op === '÷' ? freeDivisionColumnItem(a, b, empty, places, divisionPlaces)
-        : columnItem(op, a, b, result, empty, places, twoDigits)
+        : columnItem(op, a, b, result, empty, places, twoDigits || decimalMultiplication)
     } else {
       const missing = typeId.endsWith('-trou') ? pick(rng, ['a', 'b'] as const) : 'result'
       item = inlineOp(op, a, b, result, missing, places)
     }
-    items.push({ ...item, freeOperandPlaces: places })
+    items.push({ ...item, freeOperandPlaces: places, ...(decimalDivision && !empty && { prompt: undefined }) })
   }
   return items
 }

@@ -8,7 +8,9 @@ export type NumberRange = {
   min: number
   max: number
   decimals: boolean
+  minPlaces?: number
   places?: number
+  secondMinPlaces?: number
   secondPlaces?: number
   secondMin?: number
   secondMax?: number

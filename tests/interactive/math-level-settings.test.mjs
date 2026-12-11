@@ -6,7 +6,7 @@ const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-lo
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { exerciseTypeById, typesForTopic } = load(root + '/src/math/catalog.ts')
 const { worksheetValueError, worksheetValueKind, worksheetValueRange } = load(root + '/src/math/worksheet-values.ts')
-const { normalizeLegacyArithmeticVariant, normalizeLegacySchoolColumn } = load(root + '/src/math/column-arith.ts')
+const { freeDivisionColumnItem, normalizeLegacyArithmeticVariant, normalizeLegacySchoolColumn } = load(root + '/src/math/column-arith.ts')
 const { normalizeLegacyOperationTable } = load(root + '/src/math/op-table.ts')
 const { worksheetBlockColumns } = load(root + '/src/math/worksheet-columns.ts')
 const { chocolateDivisionResult, normalizeLegacyMentalBlock, pictureMathTypes } = load(root + '/src/math/arithmetic-pictures.ts')
@@ -503,6 +503,65 @@ test('posed operations share the setting for grid width and keep a minimum gap i
     assert(items.every(item => item.digitsA.length === 8 && item.digitsResult.length === 8))
     const restored = buildWorksheets([{ ...config, libreItems: items }], 42).flatMap(sheet => sheet.items)
     assert(restored.every((item, index) => item.digitsA.length === 5 && item.answer === items[index].answer))
+  }
+})
+
+test('decimal column sums and differences have a six-digit grid and independent precision bounds', () => {
+  for (const type of ['decimaux-add-colonne', 'decimaux-add-colonne-poser', 'decimaux-sub-colonne', 'decimaux-sub-colonne-poser']) {
+    assert.equal(worksheetValueRange({ exerciseType: type }).resultMax, 200)
+    const items = worksheet('algèbre', type, 'facile', 1025, { count: 40 })
+    assert.equal(items.length, 40)
+    assert(items.every(item => item.result >= 0 && item.result <= 200 && item.digitsA.length === 6))
+    for (const index of [0, 1]) {
+      assert.deepEqual([...new Set(items.map(item => item.freeOperandPlaces[index]))].sort(), [0, 1, 2, 3])
+    }
+    assert(items.some(item => item.freeOperandPlaces.every(places => places === 0)))
+    const custom = { numberLibre: true, numberDecimalPlacesMin: 2, numberDecimalPlaces: 3,
+      numberSecondDecimalPlacesMin: 0, numberSecondDecimalPlaces: 0, numberResultMax: 44, additionColumnDigits: 8 }
+    const edited = worksheet('algèbre', type, 'facile', 1025, custom)
+    assert(edited.every(item => item.result <= 44 && item.freeOperandPlaces[0] >= 2 && item.freeOperandPlaces[1] === 0 && item.digitsA.length === 8))
+    assert(worksheetValueError({ ...custom, exerciseType: type, numberDecimalPlacesMin: 3, numberDecimalPlaces: 1 }))
+  }
+})
+
+test('decimal column multiplication keeps two partial products and limits the second factor', () => {
+  for (const type of ['decimaux-mul-colonne', 'decimaux-mul-colonne-poser']) {
+    const items = worksheet('algèbre', type, 'facile', 5432, { count: 30 })
+    assert.equal(items.length, 30)
+    assert.deepEqual([...new Set(items.map(item => item.freeOperandPlaces[0]))].sort(), [0, 3])
+    assert.deepEqual([...new Set(items.map(item => item.freeOperandPlaces[1]))].sort(), [1, 2])
+    for (const item of items) {
+      const [first, second] = item.freeOperandPlaces
+      assert(item.b <= (second === 2 ? 0.99 : 9.9))
+      assert.equal(item.digitsPartials.length, 2)
+      const correction = item.digitsPartials.reduce((sum, digits) => sum + Number(digits.join('')), 0)
+      assert.equal(correction / 10 ** (first + second), item.result)
+    }
+    const revised = updateColumnCalculation(items[0], type, 12, 0.32).item
+    assert.equal(revised.result, 3.84)
+    assert.equal(revised.digitsPartials.length, 2)
+    assert(updateColumnCalculation(items[0], type, 12, 1.01).error)
+  }
+})
+
+test('decimal column divisions use an integer divisor of 1 to 9 and reopen without shifting it', () => {
+  for (const type of ['decimaux-div-colonne', 'decimaux-div-colonne-poser']) {
+    const items = worksheet('algèbre', type, 'facile', 7891, { count: 15, numberLibre: true,
+      numberSecondMin: 1, numberSecondMax: 120, numberSecondDecimalPlaces: 2, numberDecimalPlaces: 3 })
+    assert.equal(items.length, 15)
+    for (const item of items) {
+      assert(Number.isInteger(item.b) && item.b >= 1 && item.b <= 9)
+      assert.equal(item.freeOperandPlaces[1], 0)
+      assert.equal(Number(item.digitsB.join('')), item.b)
+      assert(!item.prompt?.includes('→'))
+      assert(Math.abs(item.result * item.b - item.a) < 1e-9)
+    }
+    const old = freeDivisionColumnItem(70.2, 9, type.endsWith('-poser'), [1, 1], 1)
+    const [restored] = worksheet('algèbre', type, 'facile', 42, { libreItems: [old], count: 1 })
+    assert.equal(restored.answer, '7,8')
+    assert.equal(Number(restored.digitsB.join('')), 9)
+    assert.equal(restored.prompt, type.endsWith('-poser') ? '70,2 ÷ 9' : undefined)
+    assert(updateColumnCalculation(restored, type, 70.2, 12).error)
   }
 })
 

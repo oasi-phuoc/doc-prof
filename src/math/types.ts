@@ -1287,7 +1287,9 @@ export type ExerciseBlock = {
   numberSecondMax?: number
   numberResultMax?: number
   numberDecimals?: boolean
+  numberDecimalPlacesMin?: number
   numberDecimalPlaces?: number
+  numberSecondDecimalPlacesMin?: number
   numberSecondDecimalPlaces?: number
   /** Choix des quadrilatères (sinon tirage au hasard parmi toutes les formes). */
   quadLibre?: boolean
