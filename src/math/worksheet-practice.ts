@@ -149,15 +149,16 @@ export function decimalCommaParts(answer: string) {
 }
 
 export function withDecimalPlaceAnswerFormats(practice: WorksheetPractice): WorksheetPractice {
-  const [rank, fraction, comma, ...rest] = practice.rows ?? []
-  if (!rank || !fraction) return practice
-  const digitRow = rank.response || !decimalDigitPlace(rank.answer) ? rank : { ...rank, response: 'digit-place' as const }
-  const fractionRow = fraction.response || !/^\d+\s*\/\s*100$/u.test(fraction.answer.trim())
-    ? fraction : { ...fraction, response: 'fraction' as const }
-  const commaRow = comma && !comma.response && decimalCommaParts(comma.answer)
-    ? { ...comma, response: 'decimal-comma' as const } : comma
-  if (digitRow === rank && fractionRow === fraction && commaRow === comma) return practice
-  return { ...practice, rows: [digitRow, fractionRow, ...(commaRow ? [commaRow] : []), ...rest] }
+  const savedRows = practice.rows
+  if (!savedRows) return practice
+  const rows = savedRows.map<ExerciseRow>((entry, index) => {
+    if (entry.response) return entry
+    if ((index === 0 || index === 3) && decimalDigitPlace(entry.answer)) return { ...entry, response: 'digit-place' }
+    if (index === 1 && /^\d+\s*\/\s*100$/u.test(entry.answer.trim())) return { ...entry, response: 'fraction' }
+    if (index === 2 && decimalCommaParts(entry.answer)) return { ...entry, response: 'decimal-comma' }
+    return entry
+  })
+  return rows.some((entry, index) => entry !== savedRows[index]) ? { ...practice, rows } : practice
 }
 
 function decimalPlace(rng: Rng, difficulty: Difficulty): WorksheetPractice {
@@ -173,7 +174,8 @@ function decimalPlace(rng: Rng, difficulty: Difficulty): WorksheetPractice {
     { question: `Écrivez ${decimal(hundredths)} en centièmes.`, answer: `${hundredths}/100`, response: 'fraction' },
     { question: `Placez une virgule dans ${seq}. Le chiffre ${digits[1]} doit être celui des dixièmes.`,
       answer: seq.slice(0, 1) + ',' + seq.slice(1), response: 'decimal-comma' },
-    row(`Dans ${seq}, ajoute un zéro à droite. Que représente maintenant le chiffre ${seq.at(-1)} ?`, 'Le chiffre des dizaines.'),
+    { question: `Dans ${seq}, ajoutez un zéro à droite. Que représente maintenant le chiffre ${seq.at(-1)} ?`,
+      answer: 'Dizaine', response: 'digit-place' },
   ] }
 }
 
@@ -678,7 +680,7 @@ const definitions = {
   'decimaux-surfaces-comparer': ['decimaux', 'Comparer des surfaces et des décimaux', 'Lis A dans le premier modèle et B dans le second. Colorie et place A et B sur la droite.', decimalComparison],
   'decimaux-surfaces-addition': ['decimaux', 'Additionner avec des carrés unités', 'Un carré vaut 1. Chaque petite case vaut 0,01. Utilise deux couleurs puis place l’arrivée sur la droite.', (rng, level) => decimalCalculation(rng, level, false)],
   'decimaux-surfaces-soustraction': ['decimaux', 'Soustraire avec des carrés unités', 'Barre les petites cases pour vérifier ton calcul puis place l’arrivée sur la droite.', (rng, level) => decimalCalculation(rng, level, true)],
-  [DECIMAL_PLACE_VALUE]: ['decimaux', 'La position des chiffres', 'Observe la place des chiffres de chaque côté de la virgule.', decimalPlace],
+  [DECIMAL_PLACE_VALUE]: ['decimaux', 'La position des chiffres', 'Observez la place des chiffres de chaque côté de la virgule.', decimalPlace],
   'decimaux-encadrer': ['decimaux', 'Encadrer à l’unité ou au dixième', 'Écris le nombre le plus proche de chaque côté. Les deux signes < sont stricts.', decimalBounds],
   'decimaux-correspondances': ['decimaux', 'Dixièmes et centièmes', 'Passe d’une écriture à l’autre.', decimalConversions],
   'decimaux-placer-droite': ['decimaux', 'Placer les décimaux sur une droite', 'Trouve la valeur d’un petit intervalle avant de placer les lettres.', placeDecimalsOnTrack],

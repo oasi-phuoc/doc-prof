@@ -222,7 +222,7 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
       if (response === 'digit-place') {
         const correct = show ? decimalDigitPlace(answer) : undefined
         return <div className="practice-row" key={index}>
-          <p>{question}</p>
+          <p>{renderMathInstruction(question)}</p>
           <ul className="practice-place-options" aria-label="Positions proposées">
             {DECIMAL_DIGIT_PLACES.map(choice => <li key={choice}>
               <span className="practice-place-check" data-worksheet-checked={choice === correct || undefined} aria-hidden="true">
@@ -234,7 +234,7 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
         </div>
       }
       if (response === 'fraction') return <div className="practice-row practice-fraction-response" key={index}>
-        <p>{question}</p>
+        <p>{renderMathInstruction(question)}</p>
         {show ? <FractionView value={answer} /> : <FractionAnswerBlank />}
       </div>
       const comma = response === 'decimal-comma' ? decimalCommaParts(answer) : undefined
