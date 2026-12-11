@@ -1,7 +1,7 @@
 import { fmt } from './column-arith'
 import { control, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
-import { fractionChoiceAxis, fractionChoiceItem, fractionTrackPractice, calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
+import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fractionTrackPractice, calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
 
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
@@ -18,6 +18,12 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   if (!practice) return undefined
   const model = numericQuestionModel(item)
   const update = (changes: Partial<WorksheetPractice>) => withWorksheetPractice(item, { ...practice, ...changes })
+  if (practice.fractionStrip) {
+    const strip = practice.fractionStrip
+    return model([control('Numérateur', strip.numerator, 1, 30), control('Dénominateur', strip.parts, 2, 10)],
+      ([numerator, parts]) => numerator! > 3 * parts! ? 'Choisissez une fraction qui représente au plus trois unités.'
+        : update(fractionStripPractice({ ...strip, numerator: numerator!, parts: parts! })))
+  }
   if (practice.arithmeticGrid) {
     const { values: previous, columnTotals, operator } = practice.arithmeticGrid
     const columns = columnTotals.length

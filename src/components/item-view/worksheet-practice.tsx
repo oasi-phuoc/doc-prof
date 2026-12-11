@@ -169,7 +169,30 @@ export function FractionChoiceTracks({ tracks, show }: { tracks: PracticeTrack[]
   </div>
 }
 
+function FractionStripView({ strip, show }: { strip: NonNullable<WorksheetPractice['fractionStrip']>; show: boolean }) {
+  const { parts, numerator, precolored, color } = strip
+  const units = Math.ceil(numerator / parts)
+  const showColor = precolored || show
+  return <div className="fraction-strip-card" data-fraction-color={color}>
+    <div className="fraction-strip" role="img" aria-label={`Bande de ${units} unité${units > 1 ? 's' : ''}, ${parts} parts par unité${showColor ? `, ${numerator} parts coloriées` : ''}`}>
+      {Array.from({ length: units * parts }, (_, index) => <span key={index}
+        className={index > 0 && index % parts === 0 ? 'fraction-strip-unit-start' : undefined}
+        data-colored={showColor && index < numerator ? 'true' : undefined} />)}
+    </div>
+    <div className="fraction-strip-equation">
+      {show || !precolored ? <FractionView value={`${numerator}/${parts}`} /> : <FractionAnswerBlank />}
+      <span>=</span>
+      <span className="fraction-strip-whole" aria-label={show ? `${Math.floor(numerator / parts)} unités entières` : 'Nombre d’unités entières à compléter'}>
+        {show ? Math.floor(numerator / parts) : null}
+      </span>
+      <span>+</span>
+      {show ? <FractionView value={`${numerator % parts}/${parts}`} /> : <FractionAnswerBlank />}
+    </div>
+  </div>
+}
+
 export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
+  if (activity.fractionStrip) return <FractionStripView strip={activity.fractionStrip} show={show} />
   if (activity.fractionTrack && activity.track) return <FractionTrackView track={activity.track} rows={activity.rows} show={show} />
   if (activity.fractionChoice && activity.track) return <FractionChoiceTracks tracks={[activity.track]} show={show} />
   return <div className="worksheet-practice">

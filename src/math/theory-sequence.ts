@@ -11,6 +11,7 @@ import { FISHING_DIVISION, FISHING_MULTIPLICATION, MISSING_NUMBER_TYPES } from '
 import { pictureMathTypes } from './arithmetic-pictures'
 import { mentalTypes } from './mental-practice'
 import { SPLIT_PRODUCTS } from './measurement-workshop'
+import { FRACTION_STRIPS } from './fraction-exercises'
 import { FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK } from './worksheet-practice'
 import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
@@ -100,7 +101,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Si 12 = 3 × 4, alors 12 est un multiple de 3 et 3 est un diviseur de 12. Je cherche le plus grand diviseur commun ou le plus petit multiple commun positif.'),
   ],
   fractions: [
-    unit('lecture', ['fractions'], ['fractions-identifier', FRACTION_PARTITION, FRACTION_NUMBER_LINE, FRACTION_CHOICE_TRACK, 'fractions-colorier', 'fractions-lire-figure', 'fractions-bandes-et-unites'],
+    unit('lecture', ['fractions'], ['fractions-identifier', FRACTION_PARTITION, FRACTION_NUMBER_LINE, FRACTION_CHOICE_TRACK, 'fractions-colorier', 'fractions-lire-figure', FRACTION_STRIPS],
       'Les parts qui forment l’unité doivent avoir la même taille.', 'Le dénominateur compte les parts égales de l’unité. Le numérateur compte les parts prises.'),
     unit('equivalence', ['fractions-equivalentes-theorie'], ['fractions-equivalentes', 'fractions-simplifier'],
       'Applique la même opération au numérateur et au dénominateur.', 'Je multiplie ou je divise les deux nombres par un même nombre non nul pour garder la valeur.'),

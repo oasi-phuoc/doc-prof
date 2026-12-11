@@ -1,3 +1,4 @@
+import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
 import { fmt, gcd } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
 import { calcBound, multiplicationTableProducts, noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
@@ -35,9 +36,11 @@ export type PracticeTrack = {
   points: { at: number; label: string; given?: boolean }[]
 }
 export type PracticeGrid = { units: number; parts: number; bands: number; given?: boolean; removed?: number; secondColor?: boolean }
+export type FractionStrip = { parts: number; numerator: number; color: number; precolored: boolean }
 type ExerciseRow = { question: string; answer: string }
 export type WorksheetPractice = {
   grids?: PracticeGrid[]
+  fractionStrip?: FractionStrip
   partitions?: { widths: number[]; correct: boolean; label: string; shade: number }[]
   rows?: ExerciseRow[]
   track?: PracticeTrack
@@ -161,18 +164,10 @@ function decimalConversions(rng: Rng): WorksheetPractice {
   }) }
 }
 
-function fractionStrips(rng: Rng, difficulty: Difficulty): WorksheetPractice {
-  const parts = pick(rng, difficulty === 'facile' ? [2, 3, 4] : [3, 4, 5, 6, 8, 10])
-  const values = shuffle(rng, [int(rng, 1, parts - 1), int(rng, parts + 1, 2 * parts - 1), int(rng, 2 * parts + 1, 3 * parts - 1)])
-  return {
-    grids: values.map((n, i) => grid(parts, n, i === 1)),
-    rows: values.map((n, i) => {
-      const whole = Math.floor(n / parts)
-      const fraction = `${n}/${parts}`
-      return row(i === 1 ? 'Lis la fraction coloriée et décompose-la.' : `Colorie ${fraction}. Écris le nombre d’unités entières et la fraction restante.`,
-        `${fraction} = ${whole} + ${n % parts}/${parts}`)
-    }),
-  }
+export function fractionStripPractice(fractionStrip: FractionStrip): WorksheetPractice {
+  const { numerator, parts } = fractionStrip
+  const whole = Math.floor(numerator / parts)
+  return { fractionStrip, rows: [row('', `${numerator}/${parts} = ${whole} + ${numerator % parts}/${parts}`)] }
 }
 
 export const FRACTION_DENOMINATORS = [2, 3, 4, 5, 6, 7, 8, 9, 10] as const
@@ -656,7 +651,7 @@ const definitions = {
   'decimaux-placer-droite': ['decimaux', 'Placer les décimaux sur une droite', 'Trouve la valeur d’un petit intervalle avant de placer les lettres.', placeDecimalsOnTrack],
   'decimaux-monnaie-rendue': ['decimaux', 'Rendre la monnaie', 'Calcule de tête. Écris la somme à rendre en francs.', money],
   'decimaux-enchainements': ['decimaux', 'Chaînes et résultats égaux', 'Suis les flèches. Dans les autres lignes, repère les deux résultats égaux.', chains],
-  'fractions-bandes-et-unites': ['fractions', 'Représenter plusieurs unités', 'Chaque bande vaut une unité. Les parts d’une bande sont égales.', fractionStrips],
+  [FRACTION_STRIPS]: ['fractions', 'Représenter plusieurs unités', fractionStripInstruction()],
   [FRACTION_PARTITION]: ['fractions', 'Choisir un partage', 'Vérifie le nombre et la taille des parts.'],
   [FRACTION_NUMBER_LINE]: ['fractions', 'Lire et placer sur une droite', 'Utilise le partage de l’unité pour retrouver le dénominateur.'],
   [FRACTION_CHOICE_TRACK]: ['fractions', 'Sur quelle droite ?', 'Place chaque fraction sur la droite qui convient. Utilise chaque droite une fois.'],
@@ -688,7 +683,7 @@ export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions
   visual: 'texte', supportsNumberRange: isIntegerTrackPractice(id) || id === CROSSED_DIVISIONS || id === DIVISION_MOSAIC ? undefined : false,
   preferredColumns: isCrossedNumbers(id) || id.endsWith('-nombres-prioritaires') ? 2 : 1,
   preferredCount: id === FRACTION_NUMBER_LINE ? FRACTION_TRACK_PAGE_CAPACITY : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX
-    : id === FRACTION_PARTITION ? 5 : id === 'decimaux-placer-droite' ? 2 : isCrossedNumbers(id) || isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
+    : id === FRACTION_STRIPS ? 3 : id === FRACTION_PARTITION ? 5 : id === 'decimaux-placer-droite' ? 2 : isCrossedNumbers(id) || isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
   maxCount: id === DIVISION_MOSAIC ? DIVISION_MOSAIC_COUNT : id === PRODUCT_MOSAIC ? 15 : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX : 12,
 }))
 
@@ -701,6 +696,17 @@ export function worksheetPracticeItems(type: string, count: number, rng: Rng, le
   }
   if (type === FRACTION_CHOICE_TRACK) return chooseFractionTracks(rng, count)
   if (!isWorksheetPractice(type)) return undefined
+  if (type === FRACTION_STRIPS) {
+    const colors = shuffle(rng, [0, 1, 2, 3, 4, 5])
+    return Array.from({ length: Math.min(count, 12) }, (_, index) => {
+      const parts = pick(rng, level === 'facile' ? [2, 3, 4] : FRACTION_DENOMINATORS)
+      const numerator = int(rng, 1, 2) * parts + int(rng, 1, parts - 1)
+      const worksheetPractice = fractionStripPractice({
+        parts, numerator, color: colors[index % colors.length]!, precolored: variant !== 'colorier',
+      })
+      return { layout: 'picture-math', worksheetPractice, answer: worksheetPractice.rows![0]!.answer }
+    })
+  }
   const [, , , builder]: Definition = definitions[type as keyof typeof definitions]
   return Array.from({ length: Math.min(count, 12) }, (_, index) => {
     const worksheetPractice = type === FRACTION_PARTITION ? fractionPartitions(rng, variant)

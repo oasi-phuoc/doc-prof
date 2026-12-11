@@ -10,6 +10,7 @@ import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { comparisonTypes } from './comparison'
 import { measurementTypes } from './measurement-pictures'
 import { REPEATED_ADDITION } from './number-representations'
+import { FRACTION_STRIPS } from './fraction-exercises'
 import { FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, isIntegerTrackPractice } from './worksheet-practice'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
 
@@ -20,7 +21,7 @@ const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
 ])
 
 export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
-  if ([FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, 'multiples-reconnaitre', 'decimaux-droite-graduee', 'decimaux-bonne-place'].includes(exerciseType) || isIntegerTrackPractice(exerciseType)) return 1
+  if ([FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, FRACTION_STRIPS, 'multiples-reconnaitre', 'decimaux-droite-graduee', 'decimaux-bonne-place'].includes(exerciseType) || isIntegerTrackPractice(exerciseType)) return 1
   if (exerciseType === NUMBER_RIDDLES || exerciseType === BASE_TEN_EXCHANGES || exerciseType === 'nombres-groupements' || exerciseType === NUMBER_TAGS) return 1
   if (exerciseType === READ_PROBLEM) return 2
   if (isComparisonWorkshop(exerciseType) && items.some(({ numberWorkshop }) => numberWorkshop?.kind === 'group' && numberWorkshop.circle)) {

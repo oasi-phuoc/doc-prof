@@ -2,6 +2,15 @@ import { frac, simplify } from './column-arith'
 import { int, shuffle, type Rng } from './rng'
 import type { MathItem } from './types'
 
+export const FRACTION_STRIPS = 'fractions-bandes-et-unites'
+export const FRACTION_STRIP_VARIANTS = { lire: 'Lire la fraction coloriée', colorier: 'Colorier la fraction proposée' } as const
+
+export function fractionStripInstruction(variant?: string): string {
+  return variant === 'colorier'
+    ? 'Coloriez la fraction proposée et écrivez le nombre d’unités entières et la fraction restante.'
+    : 'Lisez la fraction coloriée et écrivez le nombre d’unités entières et la fraction restante.'
+}
+
 export const FRACTION_DENOMINATOR_VARIANTS = {
   aleatoire: 'Aléatoire', meme: 'Mêmes dénominateurs', differents: 'Dénominateurs différents',
 } as const

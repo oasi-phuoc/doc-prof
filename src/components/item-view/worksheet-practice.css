@@ -118,12 +118,49 @@
 .fraction-choice-axis svg{max-width:610px;margin:0}
 .fraction-letter{display:inline-grid;place-items:center;min-width:1.4em;height:1.4em;padding-inline:.15em;border:1px solid;
   border-radius:3px;color:var(--fraction-ink);background:var(--fraction-fill);line-height:1;print-color-adjust:exact}
-:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="0"]{--fraction-ink:#214d73;--fraction-fill:#d9eafa}
-:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="1"]{--fraction-ink:#7a3d0d;--fraction-fill:#ffe5ca}
-:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="2"]{--fraction-ink:#285637;--fraction-fill:#dcf2d7}
-:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="3"]{--fraction-ink:#6a3b80;--fraction-fill:#f2e2fa}
-.fraction-choice-practice [data-fraction-color="4"]{--fraction-ink:#922c50;--fraction-fill:#f8dbe5}
-.fraction-choice-practice [data-fraction-color="5"]{--fraction-ink:#09615d;--fraction-fill:#d8f2ee}
+:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="0"],.fraction-strip-card[data-fraction-color="0"]{--fraction-ink:#214d73;--fraction-fill:#d9eafa}
+:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="1"],.fraction-strip-card[data-fraction-color="1"]{--fraction-ink:#7a3d0d;--fraction-fill:#ffe5ca}
+:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="2"],.fraction-strip-card[data-fraction-color="2"]{--fraction-ink:#285637;--fraction-fill:#dcf2d7}
+:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="3"],.fraction-strip-card[data-fraction-color="3"]{--fraction-ink:#6a3b80;--fraction-fill:#f2e2fa}
+.fraction-choice-practice [data-fraction-color="4"],.fraction-strip-card[data-fraction-color="4"]{--fraction-ink:#922c50;--fraction-fill:#f8dbe5}
+.fraction-choice-practice [data-fraction-color="5"],.fraction-strip-card[data-fraction-color="5"]{--fraction-ink:#09615d;--fraction-fill:#d8f2ee}
+.fraction-strip-card {
+  display: grid;
+  gap: .45em;
+  padding: .55em .75em;
+  border: 1px solid var(--fraction-fill);
+  border-radius: .45em;
+  background: color-mix(in srgb, var(--fraction-fill) 36%, white);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.fraction-strip {
+  display: flex;
+  min-height: 1.7em;
+  border: 1px solid #25242b;
+  background: white;
+}
+.fraction-strip > span { flex: 1 1 0; min-width: 0; }
+.fraction-strip > span + span { box-shadow: inset 1px 0 #25242b; }
+.fraction-strip > .fraction-strip-unit-start { box-shadow: inset 3px 0 #25242b; }
+.fraction-strip > [data-colored] { background: color-mix(in srgb, var(--fraction-fill) 72%, var(--fraction-ink)); }
+.fraction-strip-equation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+}
+.fraction-strip-equation .fraction-stack { margin: 0; top: 0; }
+.fraction-strip-whole {
+  display: inline-grid;
+  place-items: center;
+  width: 1.8em;
+  height: 1.8em;
+  border: 1px solid var(--math-answer-color, #135b44);
+  border-radius: 3px;
+  color: var(--math-answer-color, #135b44);
+  background: white;
+}
 .fraction-axis-point path,.fraction-choice-axis svg>path{stroke:var(--fraction-ink)}
 .fraction-axis-point rect{stroke:var(--fraction-ink);fill:var(--fraction-fill)}
 .fraction-axis-point text,.fraction-choice-axis svg>text{fill:var(--fraction-ink)}

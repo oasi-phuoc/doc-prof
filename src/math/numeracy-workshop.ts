@@ -1,4 +1,4 @@
-import { FRACTION_DENOMINATOR_VARIANTS } from './fraction-exercises'
+import { FRACTION_DENOMINATOR_VARIANTS, FRACTION_STRIPS, FRACTION_STRIP_VARIANTS } from './fraction-exercises'
 import { comparisonTypes, portraitComparisonVariants, selectionComparisonVariants } from './comparison'
 import { calcBound, distinctRangeValues, noWorksheetValues, roundToPlaces, type NumberRange } from './difficulty'
 import { ARITHMETIC_COLUMN_VARIANTS, ARITHMETIC_LINE_VARIANTS, fmt } from './column-arith'
@@ -66,6 +66,7 @@ export const NUMERACY_VARIANTS = {
   'division-colonne': ARITHMETIC_COLUMN_VARIANTS,
   [COMMON_NUMBER_LISTS]: { multiples: 'PPMC · Multiples', diviseurs: 'PGDC · Diviseurs' },
   'multiples-reconnaitre': { multiples: 'Reconnaître un multiple', diviseurs: 'Reconnaître un diviseur' },
+  [FRACTION_STRIPS]: FRACTION_STRIP_VARIANTS,
   ['fractions-add']: FRACTION_DENOMINATOR_VARIANTS,
   ['fractions-sub']: FRACTION_DENOMINATOR_VARIANTS,
   ['fractions-mul']: FRACTION_DENOMINATOR_VARIANTS,

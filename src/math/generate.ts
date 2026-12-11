@@ -3,6 +3,7 @@ import { ALICIA_DOMAIN } from '@/alicia/access'
 import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, isMeasurementWorkshop, measurementWorkshopItems, SPLIT_PRODUCTS, splitProductSize } from './measurement-workshop'
+import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
 import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
 import { isArithmeticMosaic, PRODUCT_MOSAIC } from './product-mosaic'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
@@ -541,7 +542,11 @@ function buildSingleBlock(
   const measurementWorkshop = measurementWorkshopItems(config.exerciseType, config.count, rng, difficulty)
   if (measurementWorkshop) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: measurementWorkshop }
   const practice = worksheetPracticeItems(config.exerciseType, config.count, rng, difficulty, range, config.numeracyVariant)
-  if (practice) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: practice }
+  if (practice) return {
+    title: fallbackTitle,
+    instruction: config.exerciseType === FRACTION_STRIPS ? fractionStripInstruction(config.numeracyVariant) : type?.instruction ?? '',
+    items: practice,
+  }
   const charts = readingChartItems(config.exerciseType, config.count, rng)
   if (charts) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: charts }
   const falc = falcProblemItems(config.exerciseType, config.count, difficulty, rng)
@@ -1290,7 +1295,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       !(block.items[0]?.numberWorkshop?.kind === 'group' && (block.items[0].numberWorkshop.circle || block.items[0].numberWorkshop.frogs)) &&
       !isMathTopicGlossary(block.exerciseType) &&
       !isMentalTable(block.exerciseType) && (!isWorksheetPractice(block.exerciseType) || isIntegerTrackPractice(block.exerciseType) ||
-        isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === 'decimaux-placer-droite')
+        isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === FRACTION_STRIPS || block.exerciseType === 'decimaux-placer-droite')
     const hasFullPageContent = (block: WorksheetBlock) =>
       (!flowsWithAlgebra(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
