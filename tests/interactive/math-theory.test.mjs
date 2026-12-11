@@ -316,7 +316,8 @@ try {
     assert.deepEqual(parts('multiplication').map(({ illustration, title }) => illustration ?? title),
       ['multiplication-en-ligne', 'Tables de multiplication de 1 à 12', 'multiplication-a-trou', 'multiplication-colonne', 'multiplication-deux-chiffres'])
     assert.deepEqual(parts('division').slice(0, 5).map(({ illustration }) => illustration), ['division-en-ligne', 'division-a-trou', 'division', 'division-posee', 'division-zero-quotient'])
-    assert(parts('decimaux').some(({ example }) => example === '7,5 ÷ 0,3 = 75 ÷ 3 = 25.'))
+    assert.equal(parts('decimaux').find(({ illustration }) => illustration === 'decimaux-diviseur')?.example,
+      '7,5 ÷ 0,3 = 75 ÷ 3 = 25. 7,5 ÷ 0,03 = 750 ÷ 3 = 250.')
     assert.deepEqual(parts('problemes').slice(0, 4).map(({ illustration }) => illustration),
       ['problemes', 'problemes-de-plus', 'problemes-de-moins', 'problemes-quantite-depart'])
     assert.match(parts('problemes')[3].example, /7 − 2 = 5/)
