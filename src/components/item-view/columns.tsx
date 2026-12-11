@@ -17,13 +17,12 @@ function DigitRow({
   showAnswer?: boolean
   answerDigits?: string[]
   carry?: boolean
-  /** Chiffres après la virgule ; la virgule est dans la case des unités. */
+  /** Nombre de cases décimales, à droite de la virgule. */
   decimalPlaces?: number
   showDecimalComma?: boolean
 }) {
   const cells = digits ?? []
-  const unitsIdx =
-    showDecimalComma && decimalPlaces > 0 ? cells.length - decimalPlaces - 1 : -1
+  const unitsIdx = !carry && showDecimalComma && decimalPlaces > 0 ? cells.length - decimalPlaces - 1 : -1
   return (
     <div className={`digit-row ${carry ? 'carry-row' : ''}`}>
       {cells.map((digit, index) => {
@@ -31,15 +30,12 @@ function DigitRow({
         const showComma = index === unitsIdx && (!empty || showAnswer)
         const isAnswer = Boolean(empty && showAnswer)
         return (
-          <span
-            className={`digit-cell ${empty && !showAnswer ? 'blank' : ''} ${carry ? 'carry' : ''}${
-              showComma ? ' has-comma' : ''
-            }${isAnswer ? ' is-answer' : ''}`}
-            key={index}
-          >
-            {shown}
-            {showComma ? <span className="digit-comma">,</span> : null}
-          </span>
+          <Fragment key={index}>
+            <span className={`digit-cell${empty && !showAnswer ? ' blank' : ''}${carry ? ' carry' : ''}${isAnswer ? ' is-answer' : ''}`}>
+              {shown}
+            </span>
+            {showComma && <span className={`digit-comma${isAnswer ? ' is-answer' : ''}`}><span>,</span></span>}
+          </Fragment>
         )
       })}
     </div>
