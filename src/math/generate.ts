@@ -1449,11 +1449,11 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           }
           const lesson = slice.items[0]?.mathTheory
           if ((page.domain === 'algèbre' || page.domain === 'géométrie') &&
-              lesson && !lesson.singleStudyPage && !lesson.placeValueWithZero && (lesson.subtraction || lesson.guide || lesson.chart || lesson.jumps ||
+              lesson && !lesson.singleStudyPage && !lesson.placeValueWithZero && (lesson.subtraction || lesson.guide || lesson.studyExplanationTables?.length || lesson.chart || lesson.jumps ||
                 lesson.topic === MEASUREMENT_TOPIC || lesson.topic === COMPARISON_TOPIC)) {
             append([{ ...slice, mathStudyPage: 1 }])
             append([{ ...slice, title: '', instruction: '', mathStudyPage: 2 }])
-            if (page.domain === 'géométrie' && mathStudySummaryOnThirdPage(lesson, a5)) {
+            if (mathStudySummaryOnThirdPage(lesson, a5)) {
               append([{ ...slice, title: '', instruction: '', mathStudyPage: 3 }])
             }
           } else {

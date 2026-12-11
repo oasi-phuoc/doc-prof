@@ -65,7 +65,7 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
       : geometryTopics.some(({ id }) => id === lesson.topic) ? lesson.illustration : undefined
   const showVisual = !lesson.hideVisual && Boolean(image)
   if (lesson.topic.startsWith('sante-')) return <HealthTheorySheet lesson={lesson} image={showVisual ? image : undefined} page={page} />
-  if (studyLayout || lesson.guide || lesson.subtraction) return <MathStudySheet lesson={lesson} image={showVisual ? image : undefined} page={studyPage}
+  if (studyLayout || lesson.guide || lesson.subtraction || lesson.studyExplanationTables?.length) return <MathStudySheet lesson={lesson} image={showVisual ? image : undefined} page={studyPage}
     stepsKey={stepsKey} stepsOnSecondPage={Boolean(studyPage && (compact || !lesson.subtraction))}
     separateSummary={mathStudySummaryOnThirdPage(lesson, Boolean(compact))} />
   const { title, heading } = lesson

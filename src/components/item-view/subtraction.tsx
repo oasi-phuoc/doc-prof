@@ -1,5 +1,6 @@
 import { subtractionObjects, type SubtractionObjectGroup } from '@/math/subtraction-objects'
 import { createRng, shuffle } from '@/math/rng'
+import { columnItem } from '@/math/column-arith'
 
 const SHEPHERD_BREEDS = [
   { file: 'border-collie', name: 'Border collie' },
@@ -62,20 +63,25 @@ export function SheepPenView({ start, eaten, dogs, seed, number, show }: {
 
 export function SubtractionColumn({ numbers }: { numbers: readonly [number, number] }) {
   const [start, removed] = numbers
-  const units = start % 10
-  const tens = Math.floor(start / 10)
-  const exchange = units < removed % 10
-  const difference = start - removed
+  const { digitsA = [], digitsB = [], digitsResult = [], carries = [] } = columnItem('−', start, removed, start - removed, false)
+  const headings = ['Milliers', 'Centaines', 'Dizaines', 'Unités'].slice(-digitsA.length)
+  const changed = digitsA.map((digit, index) => carries[index] || carries[index + 1]
+    ? Number(digit) + (carries[index] ? 10 : 0) - (carries[index + 1] ? 1 : 0)
+    : undefined)
   return (
     <table className="subtraction-column" aria-label={`Soustraction posée de ${removed} à ${start}`}>
-      <thead><tr><td /><th scope="col" aria-label="Dizaines">D</th><th scope="col" aria-label="Unités">U</th></tr></thead>
+      <thead><tr><td />{headings.map(heading => <th scope="col" aria-label={heading} key={heading}>{heading[0]}</th>)}</tr></thead>
       <tbody>
-        {exchange && <tr className="subtraction-exchange" aria-label="Après échange">
-          <td /><td>{tens - 1}</td><td>{units + 10}</td>
+        {carries.some(Boolean) && <tr className="subtraction-exchange" aria-label="Après échange">
+          <td />{changed.map((value, index) => <td key={index}>{value}</td>)}
         </tr>}
-        <tr data-math-role="given"><td /><td>{exchange ? <s>{tens}</s> : tens}</td><td>{exchange ? <s>{units}</s> : units}</td></tr>
-        <tr data-math-role="step"><td data-math-role="operator">−</td><td>{Math.floor(removed / 10)}</td><td>{removed % 10}</td></tr>
-        <tr className="subtraction-column-result" data-math-role="result"><td /><td>{Math.floor(difference / 10)}</td><td>{difference % 10}</td></tr>
+        <tr data-math-role="given"><td />{digitsA.map((digit, index) => (
+          <td key={index}>{changed[index] === undefined ? digit : <s>{digit}</s>}</td>
+        ))}</tr>
+        <tr data-math-role="step"><td data-math-role="operator">−</td>{digitsB.map((digit, index) => <td key={index}>{digit}</td>)}</tr>
+        <tr className="subtraction-column-result" data-math-role="result">
+          <td />{digitsResult.map((digit, index) => <td key={index}>{digit}</td>)}
+        </tr>
       </tbody>
     </table>
   )

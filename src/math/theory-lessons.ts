@@ -19,6 +19,13 @@ import { additionIntroduction } from './addition-theory-introduction'
 
 export type MathTheoryRole = 'given' | 'step' | 'result'
 
+export type MathTheoryExplanationTable = {
+  introduction: string
+  headers: string[]
+  rows: string[][]
+  widths?: number[]
+}
+
 export type MathTheoryGeometryGuide = {
   objectives: readonly string[]
   recall: string
@@ -42,6 +49,7 @@ export type MathTheoryLesson = {
   steps: string[]
   example: string
   exampleInDiscovery?: true
+  studyExplanationTables?: MathTheoryExplanationTable[]
   studyPractice?: Extract<import('@/francais/grammar-theory').GrammarTheoryBlock, { kind: 'practice' }>
   studyTakeaway?: string
   studyWordWidths?: number[]
@@ -282,8 +290,23 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     heading: 'Comment aligner les virgules ?',
     goal: 'La virgule sépare les unités des dixièmes.',
     words: [['Virgule', 'Le signe placé après les unités.', 'step'], ['Dixième', 'Une des 10 parts égales d’une unité.', 'given'], ['Centième', 'Une des 100 parts égales d’une unité.', 'result']],
-    steps: ['J’écris 1,2 sous la forme 1,20. La valeur est la même.', 'Je place les virgules l’une sous l’autre.', 'Je calcule en commençant par les centièmes.'],
-    example: '1,20 + 0,35 = 1,55.',
+    steps: [
+      'J’écris 1,2 sous la forme 1,20. La valeur est la même.',
+      'Je pose les nombres l’un sous l’autre. J’aligne les virgules.',
+      'Je commence par les centièmes. Je continue vers la gauche.',
+      'Je place la virgule du résultat sous les deux autres virgules.',
+    ],
+    studyExplanationTables: [{
+      introduction: 'Je pose aussi 57,9 + 2,4. Cette addition a deux retenues.',
+      headers: ['Colonne', 'Ce que je fais'],
+      widths: [26, 74],
+      rows: [
+        ['Dixièmes', '9 + 4 = 13. J’écris 3. Je reporte 1 dans les unités.'],
+        ['Unités', '7 + 2 + 1 = 10. J’écris 0. Je reporte 1 dans les dizaines.'],
+        ['Dizaines', '5 + 1 = 6. J’écris 6. Je lis 60,3.'],
+      ],
+    }],
+    example: '1,20 + 0,35 = 1,55. 57,9 + 2,4 = 60,3.',
     visualAlt: 'Les virgules de 1,20, 0,35 et 1,55 sont alignées. Les chiffres occupent les colonnes unités, dixièmes et centièmes.',
     illustration: 'decimaux',
     continuation: [extra.decimalLine, extra.compareDecimals, extra.subtractDecimals,
@@ -295,6 +318,16 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     goal: 'Chaque jus coûte le même prix.',
     words: [['Prix pour un jus', 'Le prix d’une seule bouteille.', 'step'], ['Prix total', 'Le prix de toutes les bouteilles.', 'result']],
     steps: ['Je lis le prix de 2 jus : 6 CHF.', 'Je divise par 2. Un jus coûte 3 CHF.', 'Je multiplie 3 CHF par 4.'],
+    studyExplanationTables: [{
+      introduction: 'Je peux aussi faire une règle de trois./nJe connais le prix de 2 jus. Je cherche le prix de 4 jus.',
+      headers: ['Ce que je fais', 'Mon calcul'],
+      widths: [73, 27],
+      rows: [
+        ['Je multiplie 6 par 4, le nombre de jus cherché.', '6 × 4 = 24'],
+        ['Je divise 24 par 2, le nombre de jus de départ.', '24 ÷ 2 = 12'],
+        ['J’écris le prix de 4 jus.', '12 CHF'],
+      ],
+    }],
     example: '4 jus coûtent 12 CHF.',
     visualAlt: 'Tableau de prix : deux jus valent 6 CHF, un jus vaut 3 CHF et quatre jus valent 12 CHF.',
     illustration: 'proportionnalite',

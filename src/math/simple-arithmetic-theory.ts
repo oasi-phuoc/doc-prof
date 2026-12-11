@@ -43,6 +43,15 @@ export const simpleArithmeticTheory = {
     words: [['×', 'Ce signe se lit « fois ».', 'step'], ['Facteurs', 'Les nombres que je multiplie. Dans 2 × 3, les facteurs sont 2 et 3.', 'given'],
       ['Produit', 'Le résultat de la multiplication.', 'result']],
     steps: ['Je vois 2 groupes.', 'Il y a 3 pommes dans chaque groupe.', 'J’additionne 3 et 3. Cela fait 6.', 'J’écris 2 × 3 = 6.'],
+    studyExplanationTables: [{
+      introduction: 'Certains mots indiquent combien de fois je prends le même nombre.',
+      headers: ['Mot', 'Ce que je fais', 'Exemple'],
+      rows: [
+        ['Double', 'Je multiplie par 2.', '4 × 2 = 8'],
+        ['Triple', 'Je multiplie par 3.', '4 × 3 = 12'],
+        ['Quadruple', 'Je multiplie par 4.', '4 × 4 = 16'],
+      ],
+    }],
     example: '2 × 3 = 3 + 3 = 6.',
     visualAlt: 'Deux groupes de trois pommes. Les six pommes sont réunies dans un groupe de six.',
     illustration: 'multiplication-en-ligne',
@@ -61,6 +70,15 @@ export const simpleArithmeticTheory = {
     goal: 'Je partage 6 pommes en 2 parts égales.',
     words: [['÷', 'Ce signe se lit « divisé par ».', 'step'], ['Parts égales', 'Chaque part contient autant de pommes.', 'given']],
     steps: ['Je prépare 2 parts.', 'Je distribue une pomme à la fois dans chaque part.', 'Je compte 3 pommes dans chaque part.'],
+    studyExplanationTables: [{
+      introduction: 'Je partage en parts égales. Je prends une seule part.',
+      headers: ['Mot', 'Ce que je fais', 'Exemple'],
+      rows: [
+        ['Moitié', 'Je divise par 2.', '12 ÷ 2 = 6'],
+        ['Tiers', 'Je divise par 3.', '12 ÷ 3 = 4'],
+        ['Quart', 'Je divise par 4.', '12 ÷ 4 = 3'],
+      ],
+    }],
     example: '6 ÷ 2 = 3. Je vérifie 2 × 3 = 6.',
     visualAlt: 'Six pommes au départ et deux parts avec trois pommes dans chacune.',
     illustration: 'division-en-ligne',

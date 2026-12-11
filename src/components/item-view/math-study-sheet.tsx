@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { MathTheoryRole } from '@/math/theory-lessons'
+import type { MathTheoryExplanationTable, MathTheoryRole } from '@/math/theory-lessons'
 import type { SubtractionTheoryExample } from '@/math/subtraction-theory'
 import type { MathItem } from '@/math/types'
 import { StudyTheorySheet } from '@/components/generator/StudyTheorySheet'
@@ -21,6 +21,15 @@ function wordRole(word: string, role: MathTheoryRole | undefined) {
 function isCalculation(sentence: string) {
   const math = sentence.replace(/\b(?:CHF|cm|dm|mm|km|kg|mL|min|PGDC|PPMC|PGCD|PPCM)\b/gu, '')
   return /[=≈×÷<>]/u.test(math) && !/\p{L}{3,}/u.test(math)
+}
+
+function ExplanationTables({ tables }: { tables: MathTheoryExplanationTable[] }) {
+  return tables.map(({ introduction, ...table }, index) => (
+    <div className="theory-section-content" key={index}>
+      <p><TheoryRichText text={introduction} /></p>
+      <TheoryBlockView item={{ layout: 'theory', answer: '', theoryBlock: { kind: 'table', ...table } }} study />
+    </div>
+  ))
 }
 
 export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnSecondPage, separateSummary, summary }: {
@@ -86,16 +95,26 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
     ),
   })
   const discoveryCount = sections.length
-  if (lesson.steps.length) sections.push({
+  const explanationTables = lesson.studyExplanationTables ?? []
+  const splitExplanation = Boolean(page && separateSummary && explanationTables.length > 1)
+  if (lesson.steps.length || explanationTables.length) sections.push({
     title: 'Je comprends',
-    content: <MathIllustratedSteps
-      steps={lesson.steps}
-      lessonKey={showImages ? stepsKey : undefined}
-      plain={plain}
-      renderText={highlight}
-    />,
+    content: <>
+      {lesson.steps.length > 0 && <MathIllustratedSteps
+        steps={lesson.steps}
+        lessonKey={showImages ? stepsKey : undefined}
+        plain={plain}
+        renderText={highlight}
+      />}
+      <ExplanationTables tables={splitExplanation ? explanationTables.slice(0, 1) : explanationTables} />
+    </>,
   })
   const openingCount = stepsOnSecondPage ? discoveryCount : sections.length
+  const continuationIndex = splitExplanation ? sections.length : undefined
+  if (splitExplanation) sections.push({
+    title: 'Je comprends',
+    content: <ExplanationTables tables={explanationTables.slice(1)} />,
+  })
   if (reading.length && !discoveryExample) sections.push({
     title: examples.length || lesson.studyPractice ? 'Je forme' : 'J’utilise',
     content: reading.map((text, index) => (
@@ -123,7 +142,10 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
     content: <TheoryBlockView item={{ layout: 'theory', answer: '', theoryBlock: lesson.studyPractice }} study />,
   })
   const opening = page == null || page === 1
-  const shownSections = page === 1 ? sections.slice(0, openingCount) : page === 2 ? sections.slice(openingCount) : page === 3 ? [] : sections
+  const shownSections = page === 1 ? sections.slice(0, openingCount)
+    : page === 2 ? sections.slice(openingCount, continuationIndex)
+      : page === 3 ? continuationIndex === undefined ? [] : sections.slice(continuationIndex)
+        : sections
   const showSummary = page == null || page === 3 || page === 2 && !separateSummary
 
   return (

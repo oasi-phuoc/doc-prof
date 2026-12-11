@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { AdditionTheoryContent } from '@/math/addition-theory-content'
+import { columnItem } from '@/math/column-arith'
 import { ADDITION_THEORY } from '@/math/theory-lessons'
 import type { MathItem } from '@/math/types'
 import { WorksheetImage } from '@/components/WorksheetImage'
@@ -133,18 +134,21 @@ function SignReading() {
 }
 
 function ColumnAddition({ left, right, step = 3 }: { left: number; right: number; step?: 1 | 2 | 3 }) {
-  const units = left % 10 + right % 10
-  const total = left + right
+  const { digitsA = [], digitsB = [], digitsResult = [], carries = [] } = columnItem('+', left, right, left + right, false)
+  const headings = ['Milliers', 'Centaines', 'Dizaines', 'Unités'].slice(-digitsA.length)
   return (
     <table className="addition-theory-columns" aria-label={`${left} plus ${right} en colonnes`} data-column-step={step}>
-      <thead>
-        <tr><td /><th scope="col">Dizaines</th><th scope="col">Unités</th></tr>
-      </thead>
+      <thead><tr><td />{headings.map(heading => <th scope="col" key={heading}>{heading}</th>)}</tr></thead>
       <tbody>
-        <tr className="addition-theory-carry"><td /><td>{step >= 2 && units >= 10 && <span aria-label="Retenue 1">1</span>}</td><td /></tr>
-        <tr><td /><td>{Math.floor(left / 10) || ''}</td><td>{left % 10}</td></tr>
-        <tr><td>+</td><td>{Math.floor(right / 10) || ''}</td><td>{right % 10}</td></tr>
-        <tr className="addition-theory-total"><td /><td>{step === 3 ? Math.floor(total / 10) || '' : ''}</td><td>{step >= 2 ? total % 10 : ''}</td></tr>
+        <tr className="addition-theory-carry"><td />{carries.map((digit, index) => (
+          <td key={index}>{digit && (step === 3 || step === 2 && index === digitsA.length - 2)
+            && <span aria-label={`Retenue ${digit}`}>{digit}</span>}</td>
+        ))}</tr>
+        <tr><td />{digitsA.map((digit, index) => <td key={index}>{digit}</td>)}</tr>
+        <tr><td>+</td>{digitsB.map((digit, index) => <td key={index}>{digit}</td>)}</tr>
+        <tr className="addition-theory-total"><td />{digitsResult.map((digit, index) => (
+          <td key={index}>{(step === 3 || step === 2 && index === digitsResult.length - 1) ? digit : ''}</td>
+        ))}</tr>
       </tbody>
     </table>
   )
@@ -232,6 +236,18 @@ function ColumnAdditionLesson({ lesson, sheet, page }: { lesson: Lesson; sheet: 
             <p>Il y a 3 dizaines. Écris 3 dans les dizaines. <Formula text="34 + 5 = 39" />.</p>
           </div>
           <ColumnAddition left={34} right={5} />
+        </div>
+      </Panel>
+      <Panel title="Avec deux retenues">
+        <div className="addition-column-lesson-step">
+          <div>
+            <p>Je pose 24 sous 579. Le 4 va sous le 9.</p>
+            <p><Formula text="9 + 4 = 13" />. J’écris 3 dans les unités. Je reporte 1 dans les dizaines.</p>
+            <p><Formula text="7 + 2 + 1 = 10" />. J’écris 0 dans les dizaines. Je reporte 1 dans les centaines.</p>
+            <p><Formula text="5 + 1 = 6" />. J’écris 6 dans les centaines.</p>
+            <p><Formula text="579 + 24 = 603" />.</p>
+          </div>
+          <ColumnAddition left={579} right={24} />
         </div>
       </Panel>
       <Panel title="Je retiens" accent="summary">

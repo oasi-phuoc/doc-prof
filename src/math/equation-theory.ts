@@ -4,8 +4,14 @@ export const equationTheory = [
   {
     title: 'Isoler une inconnue', heading: 'Comment trouver x dans 3x − 2 = 10 ?',
     goal: 'Je fais les mêmes calculs à gauche et à droite.',
-    words: [['3x', 'Cela veut dire 3 fois x.', 'given'], ['Isoler', 'Laisser x seul d’un côté.', 'step']],
-    steps: ['J’ajoute 2 des deux côtés. Je trouve 3x = 12.', 'Je divise les deux côtés par 3.', 'Je vérifie avec 3 × 4 − 2 = 10.'],
+    words: [['3x', 'Cela veut dire 3 fois x.', 'given'], ['Isoler', 'Laisser x seul d’un côté.', 'step'],
+      ['Opération inverse', 'Un calcul qui annule un autre calcul. Ajouter 2 annule le retrait de 2.', 'step']],
+    steps: [
+      'J’ajoute 2 des deux côtés pour enlever le −2. Il reste 3x = 12.',
+      'Je divise les deux côtés par 3 pour laisser x seul. Je trouve x = 4.',
+      'Dans le calcul de départ, je remplace x par 4.',
+      'Je vérifie que 3 × 4 − 2 donne bien 10.',
+    ],
     example: 'La solution est x = 4.',
     visualAlt: 'Les deux côtés reçoivent plus 2. Il reste trois x égaux à 12. La division par 3 donne x égal à 4.',
     illustration: 'equation-isoler',

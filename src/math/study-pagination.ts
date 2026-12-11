@@ -5,5 +5,6 @@ const longerGeometryLessons = new Set([
 ])
 
 export function mathStudySummaryOnThirdPage(lesson: MathTheoryLesson, a5: boolean): boolean {
-  return a5 && Boolean(lesson.illustration && longerGeometryLessons.has(lesson.illustration))
+  return a5 && ((lesson.studyExplanationTables?.length ?? 0) > 1 ||
+    Boolean(lesson.illustration && longerGeometryLessons.has(lesson.illustration)))
 }

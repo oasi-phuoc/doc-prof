@@ -129,7 +129,14 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
         ['17', 'Nombre à enlever', 'step'],
         ['25', 'Différence', 'result'],
       ],
-      steps: ['J’écris les unités sous les unités et les dizaines sous les dizaines.', 'Si je manque d’unités, je change 1 dizaine en 10 unités.', 'Je calcule les unités, puis les dizaines.'],
+      steps: [
+        'Je pose 42 en haut. Je pose 17 dessous. J’aligne les unités et les dizaines.',
+        'J’écris le signe − à gauche. Je trace un trait sous les nombres.',
+        'Je commence par les unités. 2 unités ne suffisent pas pour en enlever 7.',
+        'Je change 1 dizaine en 10 unités. Il reste 3 dizaines. J’ai maintenant 12 unités.',
+        'Je calcule 12 − 7 = 5. J’écris 5 dans les unités.',
+        'Je calcule 3 − 1 = 2. J’écris 2 dans les dizaines. Je lis 25.',
+      ],
       example: '42 − 17 = 25',
       subtraction: {
         numeral: 'IV',
@@ -139,9 +146,10 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
         column: [42, 17],
         examples: [
           { label: 'Sans échange', text: '6 − 3 = 3 unités. 5 − 2 = 3 dizaines.', calculation: '56 − 23 = 33', column: [56, 23] },
-          { label: 'Avec un échange', text: '42 devient 3 dizaines et 12 unités. Calcule 12 − 7, puis 3 − 1.', calculation: '42 − 17 = 25', column: [42, 17] },
+          { label: 'Avec un échange', text: '42 devient 3 dizaines et 12 unités. Je calcule 12 − 7, puis 3 − 1.', calculation: '42 − 17 = 25', column: [42, 17] },
+          { label: 'Avec un zéro dans les dizaines', text: 'Je change 1 centaine en 10 dizaines. Je change 1 de ces dizaines en 10 unités. J’ai 2 centaines, 9 dizaines et 12 unités.', calculation: '302 − 178 = 124', column: [302, 178] },
         ],
-        warning: 'Après un échange, barre l’ancien chiffre. Avec un 0 aux dizaines, échange d’abord une centaine. Pour 302 − 178, tu obtiens 2 centaines, 9 dizaines et 12 unités avant de soustraire.',
+        warning: 'Après un échange, je barre le chiffre de départ. J’écris le nouveau chiffre au-dessus.',
         takeaway: 'J’aligne les chiffres. Je commence par les unités. Je vérifie avec 25 + 17 = 42.',
       },
     },
