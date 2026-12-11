@@ -33,6 +33,8 @@ const exercise = (number: number, label: string, instruction: string, columns = 
   id: `tcm-csc-ex${String(number).padStart(2, '0')}`, topic: 'tcm-csc-test', label: `${cscSheetNumber(number)} — ${label}`,
   description: instruction, instruction, visual: 'texte', preferredColumns: columns,
 })
+const problemInstruction = 'Écrivez le calcul et le résultat dans la grille.'
+
 export const TCM_CSC_EXERCISE_TYPES: ExerciseType[] = [
   {
     id: 'tcm-csc-consignes',
@@ -65,7 +67,7 @@ export const TCM_CSC_EXERCISE_TYPES: ExerciseType[] = [
   exercise(19, 'Lire les coordonnées', 'Écrivez les coordonnées de chaque forme.'),
   exercise(20, 'Placer les formes', 'Dessinez chaque forme à l’emplacement indiqué.'),
   // L’identifiant historique ex21 n’est pas utilisé.
-  exercise(22, 'Problème — crayons', 'Résolvez le problème.'),
-  exercise(23, 'Problème — bus', 'Résolvez le problème.'),
-  exercise(24, 'Problème — perles', 'Résolvez le problème.'),
+  exercise(22, 'Problème — crayons', problemInstruction),
+  exercise(23, 'Problème — bus', problemInstruction),
+  exercise(24, 'Problème — perles', problemInstruction),
 ]

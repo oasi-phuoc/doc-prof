@@ -25,7 +25,7 @@ try {
     assert.deepEqual(blocks.slice(1).map((block) => block.exerciseNo), Array.from({ length: 24 }, (_, i) => i + 1))
     assert.equal(blocks.filter((block) => block.exerciseNo === 21).length, 1)
     assert.equal(blocks.slice(1).reduce((sum, block) => sum + (block.exerciseType === 'tcm-csc-ex14' ? block.pointsPerQuestion : block.count * block.pointsPerQuestion), 0), TCM_CSC_MAX_SCORE)
-    assert.equal(TCM_CSC_MAX_SCORE,89.5)
+    assert.equal(TCM_CSC_MAX_SCORE,92.5)
     const sheets=buildWorksheets(pages,77)
     assert.deepEqual(sheets.slice(1).map(sheet => sheet.blocks.map(block => Number(block.exerciseType.slice(-2)))), [
       [3], [1, 2], [18, 8], [12, 13], [4, 5], [6, 25, 7], [9, 16],

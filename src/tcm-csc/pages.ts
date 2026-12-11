@@ -1,6 +1,7 @@
 import type { ExerciseBlock, PageConfig } from '@/math/types'
 import { exerciseTypeById } from '@/math/catalog'
 import { cscSheetNumber, TCM_CSC_DOMAIN, TCM_CSC_PAGE_GROUPS } from './catalog'
+import { CSC_PROBLEM_POINTS } from './test'
 
 export const TCM_CSC_STEPS = [
   { number: 3, count: 6 }, { number: 1, count: 5 }, { number: 2, count: 5, points: 1.5 },
@@ -11,7 +12,9 @@ export const TCM_CSC_STEPS = [
   { number: 10, count: 8, columns: 2 }, { number: 11, count: 4, columns: 2, points: 1.5 },
   { number: 14, count: 3, points: 5 }, { number: 15, count: 2 }, { number: 17, count: 4 },
   { number: 19, count: 6 }, { number: 20, count: 6 },
-  { number: 22, count: 1 }, { number: 23, count: 1 }, { number: 24, count: 1 },
+  { number: 22, count: 1, points: CSC_PROBLEM_POINTS },
+  { number: 23, count: 1, points: CSC_PROBLEM_POINTS },
+  { number: 24, count: 1, points: CSC_PROBLEM_POINTS },
 ] as const
 
 function buildConsignesPage(): PageConfig {
