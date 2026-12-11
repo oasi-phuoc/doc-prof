@@ -8,6 +8,7 @@ import { cscOrderAscending, cscOrderInstruction, generateCscExercise } from './i
 export function tryGenerateTcmCscBlock(
   config: PageConfig,
   seed = 0,
+  worksheetSeed = seed,
 ): { instruction: string; items: MathItem[] } | null {
   if (!isTcmCscType(config.exerciseType)) return null
   if (isTcmCscConsignesType(config.exerciseType)) {
@@ -19,7 +20,7 @@ export function tryGenerateTcmCscBlock(
   if (config.exerciseType === 'tcm-csc-placeholder') return { instruction: 'Ouvrez le domaine TCM CSC pour préparer le test complet.', items: [] }
   const type = TCM_CSC_EXERCISE_TYPES.find((entry) => entry.id === config.exerciseType)
   const ascending = config.exerciseType === 'tcm-csc-ex06' || config.exerciseType === 'tcm-csc-ex25' ? cscOrderAscending(config.exerciseType, seed) : undefined
-  const items = scoreCscQuestions(config.exerciseType, generateCscExercise(config.exerciseType, config.count, seed, config.logiqueIds, config.countShapeScale, config.countIconTotal), config.pointsPerQuestion)
+  const items = scoreCscQuestions(config.exerciseType, generateCscExercise(config.exerciseType, config.count, seed, config.logiqueIds, config.countShapeScale, config.countIconTotal, worksheetSeed), config.pointsPerQuestion)
   const instruction = config.exerciseType === 'tcm-csc-ex03'
     ? 'Entourez les nombres que vous entendez.'
     : ascending === undefined ? (type?.instruction ?? '') : cscOrderInstruction(ascending)

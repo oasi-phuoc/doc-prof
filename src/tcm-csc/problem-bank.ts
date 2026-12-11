@@ -1,5 +1,4 @@
-/** Two source additions and one source subtraction, followed by 50 new contexts of each kind. */
-export type CscProblemTemplate = { id: string; operation: '+' | '−'; story: string; question: string; unit: string; defaults?: [number, number] }
+export type CscProblemTemplate = { id: string; operation: '+' | '−' | '+−'; story: string; question: string; unit: string; defaults?: [number, number] }
 type Entry = [story: string, question: string, unit: string]
 const additions: Entry[] = [
   ['La bibliothèque reçoit {a} livres le lundi, puis {b} livres le mardi.', 'Combien de livres reçoit-elle en tout ?', 'livres'],
@@ -105,11 +104,36 @@ const subtractions: Entry[] = [
   ['Une association reçoit {a} jouets. Elle offre {b} jouets.', 'Combien de jouets lui reste-t-il ?', 'jouets'],
   ['Une boîte contient {a} craies. On utilise {b} craies.', 'Combien de craies restent dans la boîte ?', 'craies'],
 ]
-const entries = (rows: Entry[], operation: '+' | '−') => rows.map(([story, question, unit], i): CscProblemTemplate => ({ id: `${operation === '+' ? 'addition' : 'soustraction'}-${String(i + 1).padStart(2, '0')}`, operation, story, question, unit }))
+const mixed: Entry[] = [
+  ['Mila a {a} livres. Elle reçoit {b} livres pour son anniversaire. Puis elle en prête {c} à ses amis.', 'Combien de livres lui reste-t-il ?', 'livres'],
+  ['Une classe a {a} cahiers dans une armoire. Le maître y range {b} cahiers et en distribue {c}.', 'Combien de cahiers restent dans l’armoire ?', 'cahiers'],
+  ['Il y a {a} pommes dans un panier. Jules ajoute {b} pommes. On en prend {c} pour faire une tarte.', 'Combien de pommes restent dans le panier ?', 'pommes'],
+  ['Un club a {a} ballons. Il achète {b} ballons et en donne {c} à une autre équipe.', 'Combien de ballons restent au club ?', 'ballons'],
+  ['Il y a {a} gobelets sur une table. Léa en apporte {b}. Puis les enfants prennent {c} gobelets.', 'Combien de gobelets restent sur la table ?', 'gobelets'],
+  ['Noé a {a} crayons dans une boîte. Il y ajoute {b} crayons neufs. Il en sort {c} pour dessiner.', 'Combien de crayons restent dans la boîte ?', 'crayons'],
+  ['À la caisse, il reste {a} billets pour le spectacle. On ajoute {b} billets. Le caissier en vend {c}.', 'Combien de billets sont encore disponibles ?', 'billets'],
+  ['Sofia a {a} jetons. Elle gagne {b} jetons à la première manche et en perd {c} à la deuxième.', 'Combien de jetons Sofia a-t-elle maintenant ?', 'jetons'],
+  ['Un camion transporte {a} cartons. Au dépôt, on charge {b} cartons. Au magasin, on en décharge {c}.', 'Combien de cartons le camion transporte-t-il encore ?', 'cartons'],
+  ['Un plat contient {a} biscuits. Lina y met {b} biscuits sortis du four. Ses amis prennent {c} biscuits.', 'Combien de biscuits restent dans le plat ?', 'biscuits'],
+]
+
+function entries(rows: Entry[], operation: CscProblemTemplate['operation'], prefix: string): CscProblemTemplate[] {
+  return rows.map(([story, question, unit], index) => ({
+    id: `${prefix}-${String(index + 1).padStart(2, '0')}`, operation, story, question, unit,
+  }))
+}
+
+const mixedProblems = entries(mixed, '+−', 'mixte')
+export const CSC_TEST_PROBLEM_VARIANTS = {
+  '+': ['addition-02', 'addition-09', 'addition-14', 'addition-15', 'addition-17', 'addition-20', 'addition-22', 'addition-31', 'addition-34', 'addition-50'],
+  '−': ['soustraction-05', 'soustraction-11', 'soustraction-13', 'soustraction-14', 'soustraction-16', 'soustraction-20', 'soustraction-27', 'soustraction-33', 'soustraction-41', 'soustraction-47'],
+  '+−': mixedProblems.map(({ id }) => id),
+} as const
+
 export const CSC_PROBLEM_BANK: readonly CscProblemTemplate[] = [
   { id: 'crayons-nadia-julie', operation: '+', story: 'Nadia et Julie achètent des crayons de couleur pour l’école. Nadia achète {a} crayons et Julie achète {b} crayons.', question: 'Combien de crayons ont-elles ensemble ?', unit: 'crayons', defaults: [12, 24] },
   { id: 'bus-martigny-sion', operation: '+', story: 'Un bus part de Martigny. Il y a {a} personnes dans le bus. À Sion, {b} personnes entrent dans le bus.', question: 'Combien de personnes y a-t-il dans le bus à Sion ?', unit: 'personnes', defaults: [25, 12] },
   { id: 'perles-patricia', operation: '−', story: 'Patricia a {a} perles dans une boîte. Elle utilise {b} perles pour faire un collier.', question: 'Combien de perles restent dans sa boîte ?', unit: 'perles', defaults: [98, 54] },
-  ...entries(additions, '+'), ...entries(subtractions, '−'),
+  ...entries(additions, '+', 'addition'), ...entries(subtractions, '−', 'soustraction'), ...mixedProblems,
 ]
 export const CSC_DEFAULT_PROBLEMS = ['crayons-nadia-julie', 'bus-martigny-sion', 'perles-patricia'] as const

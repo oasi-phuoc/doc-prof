@@ -43,6 +43,8 @@ import {
 import { isAudioOnlyGrammarCo } from '@/grammaire/exercises/co-bank'
 import { isTcmCfrConsignesType } from '@/tcm-cfr/test'
 import { isTcmCscConsignesType } from '@/tcm-csc/test'
+import { mathCorrectionInstruction } from '@/tpm/correction'
+import { TextField } from '@/tcf/fields'
 import { logiqueBankOptions } from '@/logique/generate'
 import {
   isTcfConsignesType,
@@ -987,6 +989,14 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   </small>
                 </label>
               ) : null}
+              {isTpmLike && !isTpmConsignesType(activeBlock.exerciseType) &&
+                !isTcmCfrConsignesType(activeBlock.exerciseType) && !isTcmCscConsignesType(activeBlock.exerciseType) &&
+                blockPointsTotal(sheetItems, activeBlock.pointsPerQuestion ?? 1) > 0 && (
+                  <TextField label="Consigne de correction" multiline rows={3}
+                    value={activeBlock.correctionInstruction ?? ''}
+                    placeholder={mathCorrectionInstruction(activeBlock.exerciseType, activeBlock.pointsPerQuestion ?? 1)}
+                    onChange={(correctionInstruction) => updatePage({ correctionInstruction: correctionInstruction || undefined })} />
+              )}
               {activeBlock.exerciseType === 'tcm-cfr-ex25' || activeBlock.exerciseType === 'tcm-cfr-ex26' ? (
                 <div className="mode-toggle-block">
                   <b>Forme</b>

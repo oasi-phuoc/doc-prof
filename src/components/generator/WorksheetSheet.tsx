@@ -53,7 +53,7 @@ import { isGuidedColumnType, isSingleColumnPractice } from '@/math/guided-practi
 import { isFundamentalPractice } from '@/math/fundamental-practice'
 import { worksheetBlockColumns } from './sheet-items'
 import { blockPointsTotal, formatPointsLabel, sumPointWeights } from '@/tpm/test'
-import { cscCorrectionRule } from '@/tcm-csc/test'
+import { mathCorrectionInstruction } from '@/tpm/correction'
 import { isReperageConstruire } from '@/math/coord-reperage'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { CONFETTI_INSTRUCTION, COUNT_COLLECTIONS, isCountingCollectionCardTemplate } from '@/math/counting-collections'
@@ -477,8 +477,8 @@ export function WorksheetSheet({
           const pointsBadge = formatPointsLabel(blockPts)
           const markingInDraft = page.domain === 'tcm-csc' && /^tcm-csc-ex2[234]$/.test(block.exerciseType)
           const tcmMarking = mode === 'answers' && (showBlockTitle || markingInDraft) && blockPts > 0 &&
-            (page.domain === 'tcm-csc' || page.domain === 'tcm-cfr')
-            ? cscCorrectionRule(block.exerciseType, perQ) ?? `${formatPointsLabel(perQ)} par question`
+            (page.domain === 'tcm-csc' || page.domain === 'tcm-cfr' || page.domain === 'tpm')
+            ? block.correctionInstruction?.trim() || mathCorrectionInstruction(block.exerciseType, perQ)
             : null
           const isGrammarScenario = Boolean(grammarScenarioFor(block.exerciseType))
           const firstTableRange = block.logistiqueTheorySlices?.[0]?.subquestionRange

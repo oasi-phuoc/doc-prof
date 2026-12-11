@@ -26,7 +26,10 @@ export function CscTaskBlock({ item, mode }: { item: MathItem; mode: PreviewMode
           const to = task.points[index * 2 + 1]?.label ?? String.fromCharCode(66 + index * 2)
           const letter = (label: string) => <span className="csc-connect-letter">{label}</span>
           const color = CSC_CONNECT_COLORS[index]
-          return <li key={from} className="csc-connect-line"><span>{letter(from)} à {letter(to)}</span>{color && <span>en {color.name}</span>}</li>
+          return <li key={from} className="csc-connect-line">
+            {letter(from)} à {letter(to)}
+            {color && <> en <strong className="csc-connect-color" style={{ color: color.ink }}>{color.name}</strong></>}
+          </li>
         })}
       </ol>
       <RasterDiagram viewBox={`0 0 ${frame.width} ${frame.height}`} role="img" aria-label="Points à relier avec la règle">
@@ -60,17 +63,19 @@ export function CscProblemBlock({ item, mode, draftGrid = true, marking }: {
   const question = parts.pop()
   const task = item.cscTask
   const operation = task?.kind === 'problem' ? CSC_PROBLEM_BANK.find(entry => entry.id === task.templateId)?.operation : undefined
+  const legacyCalculation = task?.kind === 'problem' && (operation === '+' || operation === '−')
+    ? `${task.a} ${operation} ${task.b} = ${operation === '+' ? task.a + task.b : task.a - task.b}`
+    : undefined
+  const calculation = item.calcAnswer ?? legacyCalculation
   const show = mode === 'answers'
   return <div className="csc-problem-text">
     <p>{parts.join('\n\n')}</p>
     <p><b>{question}</b></p>
     <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de développement">
-      {show && marking && <p className="csc-problem-marking">{marking}</p>}
-      {show && task?.kind === 'problem' && operation && (
-        <strong className="filled-answer draft-pad-answer">
-          {task.a} {operation} {task.b} = {operation === '+' ? task.a + task.b : task.a - task.b}
-        </strong>
+      {show && calculation && !item.libreError && (
+        <strong className="filled-answer draft-pad-answer">{calculation}</strong>
       )}
+      {show && marking && <p className="tcm-marking-rule csc-problem-marking">{marking}</p>}
     </div>
     <p className="csc-problem-answer">
       <span className="csc-problem-answer-label">Réponse :</span>

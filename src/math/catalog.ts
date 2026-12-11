@@ -839,7 +839,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('fractions-mul', 'fractions', 'Multiplier', 'Produit de deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
   t('fractions-div', 'fractions', 'Diviser', 'Division de deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
 
-  t('decimaux-comparer', 'decimaux', 'Comparer', 'Comparer 3,8 et 3,75.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
+  t('decimaux-comparer', 'decimaux', 'Comparer', 'Comparer 3,8 et 3,75.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 3, preferredCount: 12 }),
   t('decimaux-encadrer', 'decimaux', 'Encadrer à l’unité', 'Encadrer un nombre décimal entre deux entiers consécutifs.', 'Écrivez les deux entiers consécutifs qui encadrent chaque nombre.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
   t('decimaux-encadrer-dixieme', 'decimaux', 'Encadrer au dixième', 'Encadrer un nombre décimal entre deux dixièmes consécutifs.', 'Écrivez les deux dixièmes consécutifs qui encadrent chaque nombre.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
   t(DECIMAL_NUMBER_LINE, 'decimaux', 'Lire une droite graduée', 'Détermine la valeur d’une graduation à partir des repères décimaux.', 'Écris les nombres indiqués par les flèches.', 'ligne', { preferredColumns: 1, preferredCount: 7, maxCount: 12, supportsNumberRange: false }),

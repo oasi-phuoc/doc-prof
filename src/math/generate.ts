@@ -4,7 +4,7 @@ import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, isMeasurementWorkshop, measurementWorkshopItems, SPLIT_PRODUCTS, splitProductSize } from './measurement-workshop'
 import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
-import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, DECIMAL_PLACE_PAGE_CAPACITY, DECIMAL_PLACE_VALUE, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, withDecimalPlaceAnswerFormats, worksheetPracticeItems } from './worksheet-practice'
+import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, DECIMAL_PLACE_PAGE_CAPACITY, DECIMAL_PLACE_VALUE, decimalSurfaceInstruction, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, withDecimalPlaceAnswerFormats, worksheetPracticeItems } from './worksheet-practice'
 import { isArithmeticMosaic, PRODUCT_MOSAIC } from './product-mosaic'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
@@ -25,7 +25,7 @@ import { reviseSavedProblemWording } from './problem-number-source'
 import { isShortProblemType } from './short-problems'
 import { comparisonOperations, isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
-import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopVariant, isComparisonWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, numberWorkshopAnswer, THROWING_GAME } from './numeracy-workshop'
+import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopVariant, DECIMAL_SURFACES, isComparisonWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, numberWorkshopAnswer, THROWING_GAME } from './numeracy-workshop'
 import { COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from './geometry-workshop'
 import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
@@ -338,7 +338,7 @@ function buildSingleBlock(
       items: logique.items,
     }
   }
-  const tcmCsc = tryGenerateTcmCscBlock(config, seed)
+  const tcmCsc = tryGenerateTcmCscBlock(config, seed, worksheetSeed)
   if (tcmCsc) {
     return {
       title: fallbackTitle,
@@ -546,7 +546,8 @@ function buildSingleBlock(
   const practice = worksheetPracticeItems(config.exerciseType, config.count, rng, difficulty, range, config.numeracyVariant)
   if (practice) return {
     title: fallbackTitle,
-    instruction: config.exerciseType === FRACTION_STRIPS ? fractionStripInstruction(config.numeracyVariant) : type?.instruction ?? '',
+    instruction: config.exerciseType === FRACTION_STRIPS ? fractionStripInstruction(config.numeracyVariant)
+      : config.exerciseType === DECIMAL_SURFACES ? decimalSurfaceInstruction(config.numeracyVariant) : type?.instruction ?? '',
     items: practice,
   }
   const charts = readingChartItems(config.exerciseType, config.count, rng)
@@ -1082,7 +1083,8 @@ export function buildPage(
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
       sourceQuestionCount: items.length,
-      columns: isCrossedNumbers(block.exerciseType) || items.some(item => item.worksheetPractice?.priority) ? 2
+      columns: block.exerciseType === DECIMAL_SURFACES ? block.columns
+        : isCrossedNumbers(block.exerciseType) || items.some(item => item.worksheetPractice?.priority) ? 2
         : isTopicGlossary || combineDigits || config.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
         items.some(item => item.spatialReasoning || item.worksheetPractice || item.measurementWorkshop || item.mentalPractice || item.readingChart)
         ? 1 : isPicturePyramid(block.exerciseType)
@@ -1094,6 +1096,7 @@ export function buildPage(
       exerciseType: block.exerciseType,
       soutienSourceWords,
       pointsPerQuestion: block.pointsPerQuestion,
+      correctionInstruction: block.correctionInstruction,
       givens: libreGivens ?? result.givens,
       document: result.document,
       problemDraftGrids: block.problemDraftGrids,
@@ -1304,7 +1307,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       !(block.items[0]?.numberWorkshop?.kind === 'group' && (block.items[0].numberWorkshop.circle || block.items[0].numberWorkshop.frogs)) &&
       !isMathTopicGlossary(block.exerciseType) &&
       !isMentalTable(block.exerciseType) && (!isWorksheetPractice(block.exerciseType) || isIntegerTrackPractice(block.exerciseType) ||
-        isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === FRACTION_STRIPS || block.exerciseType === 'decimaux-placer-droite')
+        isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === FRACTION_STRIPS || block.exerciseType === DECIMAL_SURFACES || block.exerciseType === 'decimaux-placer-droite')
     const hasFullPageContent = (block: WorksheetBlock) =>
       (!flowsWithAlgebra(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||

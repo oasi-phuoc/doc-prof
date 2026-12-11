@@ -2,7 +2,7 @@ import { fmt } from './column-arith'
 import { control, numericQuestionModel } from './libre-question-values'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
 import type { MathItem } from './types'
-import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fractionTrackPractice, calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, decimalCalculationPractice, decimalComparisonPractice, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
+import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fractionTrackPractice, calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, decimalCalculationPractice, decimalComparisonPractice, decimalSurfacePractice, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
 
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
@@ -19,6 +19,17 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   if (!practice) return undefined
   const model = numericQuestionModel(item)
   const update = (changes: Partial<WorksheetPractice>) => withWorksheetPractice(item, { ...practice, ...changes })
+  const surface = practice.decimalSurface
+  if (surface && practice.grids?.[0]) {
+    const { parts, bands } = practice.grids[0]
+    return model([
+      { ...control('Parties dans le carré', parts === 10 ? 0 : 1, 0, 1), options: ['10', '100'] },
+      control('Parties coloriées', bands, 0, parts),
+    ], ([kind, shaded]) => {
+      const nextParts = kind === 0 ? 10 : 100
+      return update(decimalSurfacePractice(nextParts, Math.round(shaded! * nextParts / parts), surface))
+    })
+  }
   if (practice.fractionStrip) {
     const strip = practice.fractionStrip
     return model([control('Numérateur', strip.numerator, 1, 30), control('Dénominateur', strip.parts, 2, 10)],

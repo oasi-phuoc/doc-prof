@@ -11,12 +11,13 @@
 .csc-name-figure .geometry-figure { margin: 0; height: 100%; max-width: 100%; }
 .csc-shape-answer { padding-top: 12.5px; padding-bottom: 15px; }
 .csc-shape-names .answer-line-field { width: 100%; font-size: calc(11pt * var(--app-font-scale, 1)); }
-.csc-connect { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 8mm; align-items: start; width: 100%; margin: 0; border: 0; }
-.csc-connect ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4mm; align-items: flex-start; }
-.csc-connect-line { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; font-weight: 700; line-height: 1.15; color: var(--ink); }
-.csc-connect-letter,
+.csc-connect { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 3mm; width: min(100%, 124mm); margin-inline: auto; }
+.csc-connect ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm 8mm; }
+.csc-connect-line { text-align: center; white-space: nowrap; font-weight: 400; line-height: 1.15; color: var(--ink); }
+.csc-connect-letter { color: var(--purple); print-color-adjust: exact; }
+.csc-connect-color { font-weight: 700; print-color-adjust: exact; }
 .csc-connect-point { color: var(--purple); fill: var(--purple); font-weight: 700; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-.csc-connect :is(svg, .worksheet-diagram-png) { display: block; width: 100%; height: auto; }
+.csc-connect :is(svg, .worksheet-diagram-png) { display: block; width: 100%; height: auto; max-height: 54mm; object-fit: contain; }
 .csc-copy { display: flex; align-items: flex-start; justify-content: center; gap: 6mm; width: 100%; }
 .csc-copy > div { flex: 0 0 auto; text-align: center; }
 .csc-copy p { margin: 2px 0 5px; font-size: calc(11pt * var(--app-font-scale, 1)); }
@@ -54,10 +55,15 @@
 .csc-free-fields img { width: 100%; max-height: 120px; object-fit: contain; }
 .csc-problem-text { white-space: pre-line; }
 .csc-problem-text p { margin: 5px 0; }
+.csc-problem-text .draft-pad:has(> .csc-problem-marking) {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.csc-problem-text .draft-pad-answer { font-size: inherit; }
 .csc-problem-text .csc-problem-marking {
-  margin: 4px 8px 0;
-  font-size: .78em;
-  line-height: 1.22;
+  margin: 4px 8px 0 auto;
+  white-space: pre-line;
 }
 .csc-problem-text .draft-pad.draft-pad-short { --grid-rows: calc(5 * var(--sheet-columns, 1)); }
 .csc-problem-text .draft-pad + .csc-problem-answer { margin-top: calc(1lh + 3.5px); }
@@ -67,14 +73,17 @@
 .csc-sequence-hint { display: flex; align-items: center; gap: 0; }
 .csc-step-hint { border: 1.5px solid #6d3ca8; background: #f0e4ff; color: #492171; margin: 0 50px 0 0; display: flex; align-items: center; justify-content: center; font-weight: 700; print-color-adjust: exact; }
 .exercise-block:is([data-exercise-type="tcm-csc-ex04"], [data-exercise-type="tcm-csc-ex05"]) .exercise-grid { row-gap: calc(2mm + 10px); }
-.exercise-block:is([data-exercise-type="tcm-csc-ex04"], [data-exercise-type="tcm-csc-ex05"]) .tcm-marking-rule {
+.tcm-marking-rule {
   padding: 1px 6px;
   border: 1px solid var(--purple);
   border-radius: 4px;
   background: color-mix(in srgb, var(--purple) 10%, white);
-  font-size: .75em;
+  font-size: inherit;
+  white-space: pre-line;
   line-height: 1.15;
-  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   print-color-adjust: exact;
 }
 .exercise-block:is([data-exercise-type="tcm-csc-ex04"], [data-exercise-type="tcm-csc-ex05"]) .sequence-row { gap: 16px; }
@@ -118,6 +127,8 @@
 .is-tcm-csc .exercise-block + .exercise-block { margin-top: var(--csc-exercise-gap, 50px); }
 .is-tcm-csc .exercise-heading { border-bottom: 0; padding-bottom: 0; }
 .is-tcm-csc .exercise-heading-title-row { width: 100%; align-items: baseline; border-bottom: 1.5px solid var(--ink); padding-bottom: 0; }
+.exercise-heading-title-row:has(> .tcm-marking-rule) { flex-wrap: nowrap; }
+.exercise-heading-title-row:has(> .tcm-marking-rule) > h3 { flex: 0 0 auto; }
 .is-tcm-csc .exercise-heading h3,
 .is-tcm-csc .instruction-points { line-height: 1; }
 .is-tcm-csc .instruction-points { align-self: baseline; }

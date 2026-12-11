@@ -656,6 +656,7 @@ export function GeneratorPage({
     worksheets,
     a5Worksheets: a5LeftWorksheets && a5RightWorksheets ? { left: a5LeftWorksheets, right: a5RightWorksheets } : undefined,
     setPages,
+    setSeed,
     setMode,
     setBlockIndex,
     setLibreSnapshot,

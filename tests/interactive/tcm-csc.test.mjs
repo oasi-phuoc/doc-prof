@@ -25,7 +25,7 @@ try {
     assert.deepEqual(blocks.slice(1).map((block) => block.exerciseNo), Array.from({ length: 24 }, (_, i) => i + 1))
     assert.equal(blocks.filter((block) => block.exerciseNo === 21).length, 1)
     assert.equal(blocks.slice(1).reduce((sum, block) => sum + (block.exerciseType === 'tcm-csc-ex14' ? block.pointsPerQuestion : block.count * block.pointsPerQuestion), 0), TCM_CSC_MAX_SCORE)
-    assert.equal(TCM_CSC_MAX_SCORE, 99)
+    assert.equal(TCM_CSC_MAX_SCORE, 100)
     const sheets=buildWorksheets(pages,77)
     const renderedBlocks = sheets.flatMap(sheet => sheet.blocks)
     for (const [number, points] of [[4, 1.5], [10, 2], [11, 2]]) {
@@ -41,6 +41,9 @@ try {
       assert.equal(cscCorrectionRule(block.exerciseType, 1.5), '1,5 pt par ligne · −0,5 pt par erreur')
     }
     assert.equal(cscCorrectionRule('tcm-csc-ex14', 5), '1 pt par réponse. Marge d’erreur de ± 1 mm.')
+    const patterns = renderedBlocks.find(block => block.exerciseIndex === 14)
+    assert.equal(patterns.items.length * patterns.pointsPerQuestion, 3)
+    assert.equal(cscCorrectionRule(patterns.exerciseType, patterns.pointsPerQuestion), '1,5 pt par réponse.')
     const problemLines = ['1 point pour le calcul', '0,5 point pour le résultat', '0,5 point pour la réponse']
     for (const number of [22, 23, 24]) assert.deepEqual(cscCorrectionRule(`tcm-csc-ex${number}`, 2).split('\n'), problemLines)
     assert.deepEqual(sheets.slice(1).map(sheet => sheet.blocks.map(block => Number(block.exerciseType.slice(-2)))), [
@@ -194,20 +197,47 @@ try {
     }
     assert.deepEqual(logiqueBankOptions('logique-suite-graphique'), original)
   })
-  await test('103 distinct problem templates preserve the original defaults and produce correct variable results', () => {
-    assert.equal(CSC_PROBLEM_BANK.length, 103); assert.equal(new Set(CSC_PROBLEM_BANK.map((p) => p.id)).size, 103)
+  await test('113 distinct problem templates preserve the original defaults and produce correct variable results', () => {
+    assert.equal(CSC_PROBLEM_BANK.length, 113); assert.equal(new Set(CSC_PROBLEM_BANK.map((p) => p.id)).size, 113)
     assert.equal(CSC_PROBLEM_BANK.filter((p) => p.operation === '+').length, 52); assert.equal(CSC_PROBLEM_BANK.filter((p) => p.operation === '−').length, 51)
+    assert.equal(CSC_PROBLEM_BANK.filter((p) => p.operation === '+−').length, 10)
     assert.deepEqual(CSC_DEFAULT_PROBLEMS.map((id) => { const p = CSC_PROBLEM_BANK.find((p) => p.id === id); return buildCscProblem(id, ...p.defaults).result }), [36, 37, 44])
     for (const template of CSC_PROBLEM_BANK) for (let seed = 0; seed < 20; seed++) {
       const p = rollCscProblem(template.id, createRng(seed + 1))
-      assert.equal(p.result, template.operation === '+' ? p.a + p.b : p.a - p.b)
+      assert.equal(p.result, template.operation === '−' ? p.a - p.b : p.a + p.b - (p.c ?? 0))
       assert.ok(p.result >= 0 && p.result <= 100); assert.ok(!/[{}]/.test(p.statement))
     }
     assert.throws(() => buildCscProblem('perles-patricia', 10, 11))
     assert.throws(() => buildCscProblem('unknown', 10, 5))
     assert.throws(() => buildCscProblem('perles-patricia', 3.5, 1))
+    assert.throws(() => buildCscProblem('mixte-01', 10, 5, 16))
+    assert.throws(() => buildCscProblem('mixte-01', 10, 5))
+    assert.equal(buildCscProblem('mixte-01', 10, 5, 6).calculation, '10 + 5 − 6 = 9')
     const singular = buildCscProblem('addition-01', 21, 1)
     assert.match(singular.statement, /21 livres/); assert.match(singular.statement, /1 livre le mardi/)
+  })
+  await test('CSC problems alternate one addition and one subtraction while the last problem combines both', () => {
+    const orders = new Set()
+    for (const sample of samples) {
+      const problems = [22, 23, 24].map(number => sample.get(number)[0])
+      const variants = problems.map(({ cscTask }) => CSC_PROBLEM_BANK.find(({ id }) => id === cscTask.templateId))
+      assert.deepEqual(variants.slice(0, 2).map(({ operation }) => operation).sort(), ['+', '−'])
+      assert.equal(variants[2].operation, '+−')
+      orders.add(variants[0].operation)
+      const { a, b, c } = problems[2].cscTask
+      const edited = recalculateCsc({ ...problems[2], cscTask: { ...problems[2].cscTask, c: c - 1 } }, 'tcm-csc-ex24')
+      assert.equal(edited.calcAnswer, `${a} + ${b} − ${c - 1} = ${a + b - c + 1}`)
+    }
+    assert.equal(orders.size, 2)
+    for (const number of [22, 23, 24]) {
+      const variants = generateCscExercise(`tcm-csc-ex${number}`, 10, 42)
+      assert.equal(new Set(variants.map(({ cscTask }) => cscTask.templateId)).size, 10)
+    }
+    const page = buildTcmCscTestPages().find(({ exerciseType }) => exerciseType === 'tcm-csc-ex22')
+    page.extraBlocks[0].contentSeed = 34
+    const [sheet] = buildWorksheets([page], 13)
+    assert.match(sheet.blocks[0].items[0].calcAnswer, /−/)
+    assert.match(sheet.blocks[1].items[0].calcAnswer, /\+/)
   })
   await test('free edits recompute answers and audio, while invalid tasks report an error instead of guessing', () => {
     const item = structuredClone(samples[0].get(2)[0]); item.answer = '999'; item.cscTask = { kind: 'calculation-audio', a: 21, b: 7, operation: '−' }

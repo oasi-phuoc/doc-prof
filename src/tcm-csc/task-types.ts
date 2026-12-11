@@ -14,4 +14,4 @@ export type CscTask =
   | { kind: 'shape-names'; figures: Figure[] }
   | { kind: 'large-count'; scale?: number }
   | { kind: 'coordinates-left'; xDirection?: 'left-to-right' | 'right-to-left'; yDirection?: 'bottom-to-top' | 'top-to-bottom' }
-  | { kind: 'problem'; templateId: string; a: number; b: number }
+  | { kind: 'problem'; templateId: string; a: number; b: number; c?: number }

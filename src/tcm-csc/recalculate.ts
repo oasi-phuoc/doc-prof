@@ -38,8 +38,8 @@ export function recalculateCsc(item: MathItem, typeId: string): MathItem | null 
       return { ...item, placeParts: sorted.map(String), answer: sorted.join(item.orderOp === '>' ? ' > ' : ' < '), libreError: undefined }
     }
     if (task?.kind === 'problem') {
-      const p = buildCscProblem(task.templateId, task.a, task.b)
-      return { ...item, prompt: p.statement, answer: p.answer, libreError: undefined }
+      const p = buildCscProblem(task.templateId, task.a, task.b, task.c)
+      return { ...item, prompt: p.statement, answer: p.answer, calcAnswer: p.calculation, libreError: undefined }
     }
     if (task?.kind === 'calculation-audio' || task?.kind === 'operator') {
       if (!integers([task.a, task.b], task.kind === 'operator' ? 0 : 1, 100) || task.operation === '−' && task.b > task.a || task.operation === '+' && task.a + task.b > 100) throw new Error('Choisissez des entiers dont le résultat reste entre 0 et 100.')

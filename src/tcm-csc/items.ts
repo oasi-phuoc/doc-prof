@@ -6,7 +6,8 @@ import { pickSymmetryTemplate } from '@/tcm-cfr/symetrie'
 import { buildCountIconsItem } from '@/math/count-icons'
 import { tryGenerateReperage } from '@/math/coord-reperage'
 import { logiqueItemById, tryGenerateLogiqueBlock } from '@/logique/generate'
-import { CSC_DEFAULT_PROBLEMS, rollCscProblem } from './problems'
+import { CSC_TEST_PROBLEM_VARIANTS } from './problem-bank'
+import { rollCscProblem } from './problems'
 import { numberDecomposition } from '@/tcm-cfr/items'
 import { cscDeniseOperator } from './denise-recordings'
 
@@ -161,7 +162,7 @@ function countIconSplit(rng: Rng, total: number): { targetCount: number; distrac
   return { targetCount, distractorACount, distractorBCount: rest - distractorACount, exact: true }
 }
 
-export function tryGenerateTcmCscItems(typeId: string, count: number, rng: Rng, seed = 0, logiqueIds?: string[], countShapeScale?: 1 | 2 | 3, countIconTotal?: number): MathItem[] | null {
+export function tryGenerateTcmCscItems(typeId: string, count: number, rng: Rng, seed = 0, logiqueIds?: string[], countShapeScale?: 1 | 2 | 3, countIconTotal?: number, worksheetSeed = seed): MathItem[] | null {
   if (!typeId.startsWith('tcm-csc-ex')) return null
   const n = Math.max(1, Math.min(100, count)), exercise = Number(typeId.slice(-2))
   if (exercise === 1) return uniqueNumbers(rng, n, 1, 100).map(audioNumber)
@@ -192,12 +193,20 @@ export function tryGenerateTcmCscItems(typeId: string, count: number, rng: Rng, 
     return [{ ...buildCountIconsItem(rng, split), cscTask: { kind: 'large-count', scale: countShapeScale ?? 2 } }]
   }
   if (exercise === 19 || exercise === 20) return coordinates(rng, exercise === 20, n)
-  if (exercise >= 22 && exercise <= 24) return Array.from({ length: n }, () => {
-    const p = rollCscProblem(CSC_DEFAULT_PROBLEMS[exercise - 22]!, rng)
-    return { layout: 'algebra', prompt: p.statement, answer: p.answer, cscTask: { kind: 'problem', templateId: p.templateId, a: p.a, b: p.b } }
-  })
+  if (exercise >= 22 && exercise <= 24) {
+    // Both slots use the sheet seed so re-rolling either slot keeps one of each operation.
+    const additionSlot = worksheetSeed % 2 === 0 ? 22 : 23
+    const operation = exercise === 24 ? '+−' : exercise === additionSlot ? '+' : '−'
+    const templates = shuffle(rng, [...CSC_TEST_PROBLEM_VARIANTS[operation]])
+    return Array.from({ length: n }, (_, index) => {
+      const { templateId, a, b, c, statement, answer, calculation } = rollCscProblem(templates[index % templates.length]!, rng)
+      return { layout: 'algebra', prompt: statement, answer, calcAnswer: calculation, cscTask: { kind: 'problem', templateId, a, b, c } }
+    })
+  }
   return []
 }
 
 /** Same generator for an explicit re-roll in the free editor. */
-export function generateCscExercise(typeId: string, count: number, seed: number, logiqueIds?: string[], countShapeScale?: 1 | 2 | 3, countIconTotal?: number) { return tryGenerateTcmCscItems(typeId, count, createRng(seed), seed, logiqueIds, countShapeScale, countIconTotal) ?? [] }
+export function generateCscExercise(typeId: string, count: number, seed: number, logiqueIds?: string[], countShapeScale?: 1 | 2 | 3, countIconTotal?: number, worksheetSeed = seed) {
+  return tryGenerateTcmCscItems(typeId, count, createRng(seed), seed, logiqueIds, countShapeScale, countIconTotal, worksheetSeed) ?? []
+}

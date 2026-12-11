@@ -43,6 +43,7 @@ export type UseGenerateActionsParams = {
   worksheets: WorksheetPage[]
   a5Worksheets?: Record<'left' | 'right', WorksheetPage[]>
   setPages: Dispatch<SetStateAction<PageConfig[]>>
+  setSeed: Dispatch<SetStateAction<number>>
   setMode: Dispatch<SetStateAction<PreviewMode>>
   setBlockIndex: Dispatch<SetStateAction<number>>
   setLibreSnapshot: Dispatch<SetStateAction<PageConfig[] | null>>
@@ -64,6 +65,7 @@ export function useGenerateActions({
   worksheets,
   a5Worksheets,
   setPages,
+  setSeed,
   setMode,
   setBlockIndex,
   setLibreSnapshot,
@@ -247,6 +249,7 @@ export function useGenerateActions({
 
   function refreshSheet() {
     const nextSeed = randomSeed()
+    if (pages[0]?.domain === 'tcm-csc') setSeed(nextSeed)
     setPages((current) => {
       const domain = current[0]?.domain
       const templateByType = new Map<string, PageConfig[]>()

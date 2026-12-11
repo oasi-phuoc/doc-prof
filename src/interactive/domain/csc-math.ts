@@ -18,7 +18,7 @@ export function verifiedCscMath(item: MathItem): CscMath | undefined {
   }
   if (task?.kind === 'problem') {
     try {
-      const problem = buildCscProblem(task.templateId, task.a, task.b)
+      const problem = buildCscProblem(task.templateId, task.a, task.b, task.c)
       if (item.layout !== 'algebra' || item.libreError || item.prompt?.trim() !== problem.statement.trim() || item.answer.trim() !== problem.answer) {
         return { kind: 'invalid', reason: 'Le problème CSC, ses nombres et son corrigé ne correspondent plus. Validez les modifications dans la fiche.' }
       }

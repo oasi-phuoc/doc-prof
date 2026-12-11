@@ -50,6 +50,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     sheetTitle: page.sheetTitle,
     answerLineHeightPx: page.answerLineHeightPx,
     pointsPerQuestion: page.pointsPerQuestion,
+    correctionInstruction: page.correctionInstruction,
     track: page.track,
     verbGroup: page.verbGroup,
     phrasePolarity: page.phrasePolarity,
@@ -264,7 +265,7 @@ export function pageBlocks(page: PageConfig): ExerciseBlock[] {
 }
 
 export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig {
-  return { ...page, ...block, countingFrenchCase: block.countingFrenchCase, countingCollectionTemplate: block.countingCollectionTemplate, logistiqueBankRevision: block.logistiqueBankRevision, logistiqueTheoryView: block.logistiqueTheoryView, logistiqueSelection: block.logistiqueSelection, logistiqueEvaluation: block.logistiqueEvaluation, logistiqueGapMode: block.logistiqueGapMode, logistiquePresentation: block.logistiquePresentation, logistiqueWordingMode: block.logistiqueWordingMode, phraseCategories: block.phraseCategories, phraseImageLabels:block.phraseImageLabels, phraseImageShownCategories:block.phraseImageShownCategories, phraseSentenceType:block.phraseSentenceType, phraseVoice:block.phraseVoice, grammarCoLevel: block.grammarCoLevel, grammarCoAudioId: block.grammarCoAudioId,
+  return { ...page, ...block, correctionInstruction: block.correctionInstruction, countingFrenchCase: block.countingFrenchCase, countingCollectionTemplate: block.countingCollectionTemplate, logistiqueBankRevision: block.logistiqueBankRevision, logistiqueTheoryView: block.logistiqueTheoryView, logistiqueSelection: block.logistiqueSelection, logistiqueEvaluation: block.logistiqueEvaluation, logistiqueGapMode: block.logistiqueGapMode, logistiquePresentation: block.logistiquePresentation, logistiqueWordingMode: block.logistiqueWordingMode, phraseCategories: block.phraseCategories, phraseImageLabels:block.phraseImageLabels, phraseImageShownCategories:block.phraseImageShownCategories, phraseSentenceType:block.phraseSentenceType, phraseVoice:block.phraseVoice, grammarCoLevel: block.grammarCoLevel, grammarCoAudioId: block.grammarCoAudioId,
     grammarCoFormat: block.grammarCoFormat, grammarCoStatementSelection: block.grammarCoStatementSelection,
     societeCoStatements: block.societeCoStatements,
     societeSupportId: block.societeSupportId,

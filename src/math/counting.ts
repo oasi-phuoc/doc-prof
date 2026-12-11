@@ -236,12 +236,14 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
       const start = decimalScale ? int(rng, 1, 8) * decimalScale + (kind === 'arrow' ? -3 : int(rng, 0, decimalScale - 1))
         : range ? int(rng, min, max - step * (graduations - 1))
         : kind === 'arrow' ? int(rng, 1, 8) * 10 - 3 : kind === 'interval' ? int(rng, 0, 16) * step : int(rng, 0, 41)
-      const known = kind === 'arrow' ? [3, 13, 23] : kind === 'interval' ? [2, 3, ...(index % 2 ? [4] : [])] :
-        index % 4 === 0 ? [0, 2, 4, 5, 6, 7, 9, 10, 12, 13] : [4, 10]
-      const blankOptions = Array.from({ length: graduations - 2 }, (_, i) => i + 1).filter((i) => !known.includes(i))
-      const blanks = kind === 'arrow' ? [shuffle(rng, blankOptions)[0]!] :
-        kind === 'interval' ? [0, 1, 5, 6, 8] :
-        index % 4 === 0 ? [1, 3, 8, 11, 14] : [0, 7, 14, graduations - 1].filter((i, n, all) => all.indexOf(i) === n)
+      const positions = Array.from({ length: graduations }, (_, i) => i)
+      const denseBubbles = kind === 'bubbles' && index % 4 === 0
+      const blankCount = kind === 'interval' || denseBubbles ? 5 : graduations === 15 ? 3 : 4
+      const knownCount = denseBubbles ? graduations - blankCount : kind === 'interval' && index % 2 ? 3 : 2
+      const shuffled = kind === 'arrow' ? shuffle(rng, positions.slice(1, -1).filter(i => ![3, 13, 23].includes(i)))
+        : shuffle(rng, positions)
+      const known = kind === 'arrow' ? [3, 13, 23] : shuffled.slice(blankCount, blankCount + knownCount).sort((a, b) => a - b)
+      const blanks = shuffled.slice(0, kind === 'arrow' ? 1 : blankCount).sort((a, b) => a - b)
       const line = { kind: 'line', form: kind, start, step, graduations, known, blanks, slope, decimalScale } as const
       return activity(line, countingLineAnswer(line))
     }

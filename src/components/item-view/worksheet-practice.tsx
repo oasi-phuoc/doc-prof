@@ -1,4 +1,5 @@
 import { FractionAnswerBlank, FractionView } from '@/components/math/FractionView'
+import { fmt } from '@/math/column-arith'
 import { renderMathInstruction, renderMathInstructionWords } from '@/components/sheet-copy'
 import { Fragment } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
@@ -17,7 +18,7 @@ export function PracticeNumberTrack({ track, show, compact = false, fractionLett
   const labels = compact && track.labelEvery === step && track.labels.length <= 2 && step > 0
     ? integerTrackLabels(track.start, track.end, step) : track.labels
   const ticksWithLabels = new Set(labels.filter(({ solution }) => show || !solution).map(({ at }) => at))
-  return <svg className="practice-track practice-number-track" viewBox={`0 0 ${width} ${fractionLetters ? 82 : compact ? 68 : 100}`}
+  return <div className="practice-track practice-number-track"><svg viewBox={`0 0 ${width} ${fractionLetters ? 82 : compact ? 68 : 100}`}
     role="img" aria-label="Droite graduée">
     <path d={`M8 ${axis}H${width - 8}l-7 -4m7 4-7 4`} />
     {ticks.map(at => {
@@ -46,7 +47,7 @@ export function PracticeNumberTrack({ track, show, compact = false, fractionLett
         <text x={x(at)} y={tip - 4} textAnchor="middle">{label}</text>
       </g>
     })}
-  </svg>
+  </svg></div>
 }
 
 function UnitGrid({ model, show }: { model: PracticeGrid; show: boolean }) {
@@ -217,6 +218,27 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
   if (activity.fractionStrip) return <FractionStripView strip={activity.fractionStrip} show={show} />
   if (activity.fractionTrack && activity.track) return <FractionTrackView track={activity.track} rows={activity.rows} show={show} />
   if (activity.fractionChoice && activity.track) return <FractionChoiceTracks tracks={[activity.track]} show={show} />
+  if (activity.decimalSurface && activity.grids?.[0]) {
+    const model = activity.grids[0]
+    const fraction = `${model.bands}/${model.parts}`
+    const value = fmt(model.bands / model.parts)
+    return <div className="practice-decimal-surface" data-surface-variant={activity.decimalSurface}>
+      <UnitGrid model={model} show={show} />
+      <div className="practice-decimal-surface-answers">
+        {show || activity.decimalSurface === 'fraction'
+          ? <FractionView value={fraction} className={show && activity.decimalSurface !== 'fraction' ? 'practice-correct' : undefined} />
+          : <FractionAnswerBlank />}
+        {activity.decimalSurface === 'lire' && <span className="practice-answer" aria-label="Nombre décimal">
+          {show && <b className="practice-correct">{value}</b>}
+        </span>}
+      </div>
+      {activity.decimalSurface !== 'lire' && <div className="practice-decimal-surface-line">
+        <span>Nombre :</span>
+        {activity.decimalSurface === 'decimal' ? <strong>{value}</strong>
+          : <span className="practice-answer" aria-label="Nombre décimal">{show && <b className="practice-correct">{value}</b>}</span>}
+      </div>}
+    </div>
+  }
   return <div className="worksheet-practice">
     {!activity.arithmeticGrid && activity.rows?.map(({ question, answer, response }, index) => {
       if (response === 'digit-place') {

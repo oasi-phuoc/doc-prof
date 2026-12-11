@@ -6,8 +6,8 @@ const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-lo
 const { exerciseTypeById, topics, typesForTopic } = load(root + '/src/math/catalog.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { comparisonTypes, COMPARISON_THEORY, compareSign, comparisonItems } = load(root + '/src/math/comparison.ts')
-const { COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, NUMBER_LINE, NUMERACY_VARIANTS, numeracyItems } = load(root + '/src/math/numeracy-workshop.ts')
-const { countingTypes, frenchCountingCase, FRENCH_COUNTING_CASES, countingItems, countingDotPattern, DOT_COUNTING_CASES, resizeCountingPairs } = load(root + '/src/math/counting.ts')
+const { COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, DECIMAL_NUMBER_LINE, NUMBER_LINE, NUMERACY_VARIANTS, numeracyItems } = load(root + '/src/math/numeracy-workshop.ts')
+const { countingTypes, frenchCountingCase, FRENCH_COUNTING_CASES, countingItems, countingLineAnswer, countingDotPattern, DOT_COUNTING_CASES, resizeCountingPairs } = load(root + '/src/math/counting.ts')
 const { measurementTypes, measurementPictures, paperFigureArea } = load(root + '/src/math/measurement-pictures.ts')
 const { pictureMathTypes, pictureMathItems } = load(root + '/src/math/arithmetic-pictures.ts')
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
@@ -17,6 +17,7 @@ const { pictureMathEditor } = load(root + '/src/math/libre-picture-math.ts')
 const { worksheetValueRange } = load(root + '/src/math/worksheet-values.ts')
 const { tryGenerateNumberRepresentations } = load(root + '/src/math/number-representations.ts')
 const { numericExerciseFields } = load(root + '/src/math/libre-numeric-exercises.ts')
+const { hasEditableTextExercise, textExerciseEditor } = load(root + '/src/math/libre-text-exercises.ts')
 function read(type, seed, caseIndex, count = exerciseTypeById[type].preferredCount) {
   const rng = createRng(seed)
   return comparisonItems(type, count, rng) ?? countingItems(type, count, rng, caseIndex)
@@ -293,6 +294,38 @@ test('les exercices déplacés sont accessibles dans leur nouveau thème', () =>
     const { items } = numeracyItems(NUMBER_LINE, 4, createRng(87), variant, undefined, undefined, undefined, undefined,
       'facile', { min: 10, max: 100, decimals: false })
     assert(items.every(({ counting }) => counting.form === form && counting.start >= 10 && counting.start + (counting.graduations - 1) * counting.step <= 100))
+  }
+})
+
+test('les variantes de la droite graduée décimale exposent leurs valeurs au panneau de question', () => {
+  assert(hasEditableTextExercise(DECIMAL_NUMBER_LINE))
+  const variants = Object.keys(NUMERACY_VARIANTS[DECIMAL_NUMBER_LINE])
+  for (const variant of variants) {
+    const { items: [item] } = numeracyItems(DECIMAL_NUMBER_LINE, 1, createRng(87), variant)
+    const editor = textExerciseEditor(item, DECIMAL_NUMBER_LINE)
+    assert.deepEqual(editor.controls.slice(0, 3).map(({ label }) => label), ['Min de la droite', 'Max de la droite', 'Pas de graduation'])
+    assert(editor.controls.length > 3, variant)
+    assert.deepEqual(editor.change(0, editor.controls[0].value).answer, item.answer)
+  }
+  const { items: [item] } = numeracyItems(DECIMAL_NUMBER_LINE, 1, createRng(87), 'fleches')
+  const edited = textExerciseEditor(item, DECIMAL_NUMBER_LINE).change(4, 3, [-1, 4, 0.5, 1.5, 3])
+  assert.equal(edited.answer, '1,5 · 3')
+  assert.deepEqual(edited.numberWorkshop.marks, [1_500_000, 3_000_000])
+})
+
+test('les graduations à compléter varient pour les bulles et le calcul de l’écart', () => {
+  for (const type of [countingTypes.bubbles, countingTypes.interval]) {
+    const patterns = new Set()
+    for (let seed = 1; seed <= 20; seed++) {
+      const items = countingItems(type, 4, createRng(seed), undefined, undefined, undefined, undefined, true)
+      for (const { counting: line, answer } of items) {
+        assert(line.blanks.every(index => !line.known.includes(index) && index >= 0 && index < line.graduations))
+        assert(line.known.length >= 2)
+        assert.equal(answer, countingLineAnswer(line))
+      }
+      patterns.add(items[0].counting.blanks.join())
+    }
+    assert(patterns.size > 10)
   }
 })
 

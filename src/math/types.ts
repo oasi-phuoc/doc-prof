@@ -1111,6 +1111,8 @@ export type ExerciseBlock = {
    * Si absent, le total utilise le réglage global de la fiche.
    */
   pointsPerQuestion?: number
+  /** Texte du barème affiché uniquement sur le corrigé. */
+  correctionInstruction?: string
   /** Voc / Gram / Com — domaine français uniquement. */
   track?: FrenchTrack
   /** Groupe de verbes Gattegno ; `libre` reste lisible pour les anciennes fiches. */
@@ -1522,6 +1524,7 @@ export type WorksheetBlock = {
   logistiqueDetachedNarratives?: number[]
   /** Points par question (propagé depuis ExerciseBlock). */
   pointsPerQuestion?: number
+  correctionInstruction?: string
   /**
    * Poids de toutes les questions de l’exercice, posé sur la première feuille
    * d’un saut de page. Le badge affiche cette somme ; les feuilles suivantes

@@ -115,13 +115,14 @@
 .picture-lotto-groups > div { min-height: 20.5mm; padding: 1.3mm; border: .5px solid var(--lotto-accent); font-size: .85em; }
 .picture-lotto-groups strong { color: var(--picture-answer); }
 .picture-number-line, .picture-dot-scene { display: block; width: 100%; }
-.picture-number-line { max-height: 27mm; }
+.picture-number-line-frame { width: 100%; max-width: calc(27mm * 432 / 77); margin-inline: auto; container-type: inline-size; }
 .picture-number-line line { stroke: var(--number-line-rail); stroke-width: 1; }
 .picture-number-line path { stroke: var(--number-line-mark); stroke-width: 1; fill: none; }
 .picture-number-line :is(rect, circle) { stroke: var(--number-line-box); fill: var(--number-line-fill); }
 .picture-crossword rect { stroke: #343039; stroke-width: 1; fill: white; }
-.picture-number-line :is(text), .picture-crossword text { text-anchor: middle; dominant-baseline: central; font-family: 'ClairFLE Lecture', Arial, sans-serif; }
-.picture-number-line text { font-size: 10px; }
+.picture-number-line text, .picture-crossword text { text-anchor: middle; dominant-baseline: central; }
+.picture-crossword text { font-family: 'ClairFLE Lecture', Arial, sans-serif; }
+.picture-number-line text { font-size: inherit; font-size: calc(1em / (100cqw / 432px)); }
 .picture-dot-scene text { font-size: 7.5px; font-weight: 700; }
 .picture-svg-solution { color: var(--math-answer-color, #154e84); fill: currentColor; font-weight: 700; }
 .picture-crossword { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4mm; }
@@ -855,7 +856,7 @@
 :is(.a5-half, .a5-preview-half) .picture-pair.is-parcels { --parcel-side: 12mm; }
 :is(.a5-half, .a5-preview-half) .picture-pair { min-height: 15mm; }
 :is(.a5-half, .a5-preview-half) .picture-teen-comparison { width: min(100%, 25mm); }
-:is(.a5-half, .a5-preview-half) .picture-number-line { max-height: 16mm; }
+:is(.a5-half, .a5-preview-half) .picture-number-line-frame { max-width: calc(16mm * 432 / 77); }
 :is(.a5-half, .a5-preview-half) .picture-multiply .picture-tile-grid { --tile-side: 2mm; }
 @media print {
   :is(.picture-teen-comparison, .picture-ticket, .picture-selection, .picture-pyramid, .picture-complement, .picture-maze-grid, .picture-multiply-groups, .picture-parasol) { print-color-adjust: exact; }

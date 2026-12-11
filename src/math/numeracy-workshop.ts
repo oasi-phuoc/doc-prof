@@ -37,6 +37,12 @@ export const FROG_COLORS = [
 ] as const
 export const NUMBER_LINE = 'nombres-droite-graduee'
 export const DECIMAL_NUMBER_LINE = 'decimaux-droite-graduee'
+export const DECIMAL_SURFACES = 'decimaux-surfaces'
+export const DECIMAL_SURFACE_VARIANTS = {
+  lire: 'Lire la surface coloriée',
+  fraction: 'Colorier à partir d’une fraction',
+  decimal: 'Colorier à partir d’un décimal',
+} as const
 export const isNumberLineWorkshop = (type: string) => type === NUMBER_LINE || type === DECIMAL_NUMBER_LINE
 const lineVariants = { fleches: 'Lire les flèches', bulles: 'Complète les bulles', ecart: 'L’écart entre les graduations',
   intervalles: 'Colorier les intervalles', traits: 'Colorier les graduations' }
@@ -75,6 +81,7 @@ export const NUMERACY_VARIANTS = {
   [NUMBER_DECOMPOSITION]: { guidee: 'Aide sous les nombres', ligne: 'Exemple puis un seul trait' },
   [NUMBER_LINE]: lineVariants,
   [DECIMAL_NUMBER_LINE]: lineVariants,
+  [DECIMAL_SURFACES]: DECIMAL_SURFACE_VARIANTS,
   [countingTypes.write]: NUMBER_WRITING_VARIANTS,
   [SORT_NUMBERS]: { croissant: 'Du plus petit au plus grand', decroissant: 'Du plus grand au plus petit' },
   [FIND_EXTREME]: { petit: 'Le plus petit', grand: 'Le plus grand' },
@@ -149,11 +156,11 @@ export function colorBeamsNumberCount(value = COLOR_BEAMS_DEFAULT_NUMBERS) {
 }
 
 const numberWorkshopEditableTypes = new Set([
-  BASE_TEN_EXCHANGES, NUMBER_TAGS, THROWING_GAME, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE,
+  BASE_TEN_EXCHANGES, NUMBER_TAGS, THROWING_GAME, LARGE_COLLECTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCE,
 ])
 const numberWorkshopEditableVariants = new Set(['faisceaux', 'place', 'combine', 'encadrer-10', 'encadrer-100', 'grenouilles', 'entre', 'classer', 'ranger', 'extremes'])
 export function hasNumberWorkshopFields(type: string) {
-  return numberWorkshopEditableTypes.has(type) || numberWorkshopEditableVariants.has(comparisonWorkshopVariant(type) ?? '')
+  return isNumberLineWorkshop(type) || numberWorkshopEditableTypes.has(type) || numberWorkshopEditableVariants.has(comparisonWorkshopVariant(type) ?? '')
 }
 
 const colors = ['#15916a','#dd4153','#1879be','#d79408','#8a57b4']

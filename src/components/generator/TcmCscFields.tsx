@@ -31,10 +31,34 @@ export function TcmCscFields({ item, typeId, live = false, change: onChange }: {
   const number = (label: string, value: number, commit: (n: number) => void, min = 0, max = 100) => <NumberField key={`${label}:${value}`} label={label} value={value} change={commit} min={min} max={max} />
   let fields
   if (task?.kind === 'problem') {
-    const select = (id: string) => { const template = CSC_PROBLEM_BANK.find((entry) => entry.id === id)!; const p = template.defaults ? buildCscProblem(id, ...template.defaults) : rollCscProblem(id, createRng(randomSeed())); change({ ...item, cscTask: { kind: 'problem', templateId: id, a: p.a, b: p.b } }) }
-    fields = <><label>Choisir le problème<select aria-label="Choisir le problème" value={task.templateId} onChange={(e) => select(e.target.value)}>{[['+', 'Additions'], ['−', 'Soustractions']].map(([op, label]) => <optgroup key={op} label={label}>{CSC_PROBLEM_BANK.filter((entry) => entry.operation === op).map((entry) => <option key={entry.id} value={entry.id}>{entry.story.replaceAll('{a}', '…').replaceAll('{b}', '…')}</option>)}</optgroup>)}</select></label>
-      <div className="csc-free-columns">{number('Premier nombre', task.a, (a) => change({ ...item, cscTask: { ...task, a } }), 1, 999)}{number('Deuxième nombre', task.b, (b) => change({ ...item, cscTask: { ...task, b } }), 1, 999)}</div>
-      <button type="button" onClick={() => { const p = rollCscProblem(task.templateId, createRng(randomSeed())); change({ ...item, cscTask: { ...task, a: p.a, b: p.b } }) }}>Changer les nombres</button><p className="csc-problem-text">{item.prompt}</p></>
+    const mixed = typeId === 'tcm-csc-ex24'
+    const templates = CSC_PROBLEM_BANK.filter((entry) => (entry.operation === '+−') === mixed || entry.id === task.templateId)
+    const updateProblem = ({ templateId, a, b, c }: Pick<typeof task, 'templateId' | 'a' | 'b' | 'c'>) => {
+      change({ ...item, cscTask: { kind: 'problem', templateId, a, b, c } })
+    }
+    const rollNumbers = (id: string) => rollCscProblem(id, createRng(randomSeed()))
+    const select = (id: string) => {
+      const template = templates.find((entry) => entry.id === id)
+      if (!template) return
+      updateProblem(template.defaults ? buildCscProblem(id, ...template.defaults) : rollNumbers(id))
+    }
+    fields = <><label>Choisir le problème
+      <select aria-label="Choisir le problème" value={task.templateId} onChange={(e) => select(e.target.value)}>
+        {([['+', 'Additions'], ['−', 'Soustractions'], ['+−', 'Additions et soustractions']] as const).map(([op, label]) => {
+          const options = templates.filter((entry) => entry.operation === op)
+          return options.length > 0 && <optgroup key={op} label={label}>{options.map((entry) => (
+            <option key={entry.id} value={entry.id}>{entry.story.replace(/\{[abc]\}/g, '…')}</option>
+          ))}</optgroup>
+        })}
+      </select>
+    </label>
+      <div className="csc-free-columns">
+        {number('Premier nombre', task.a, (a) => updateProblem({ ...task, a }), 1, 999)}
+        {number('Deuxième nombre', task.b, (b) => updateProblem({ ...task, b }), 1, 999)}
+        {task.c !== undefined && number('Troisième nombre', task.c, (c) => updateProblem({ ...task, c }), 1, 999)}
+      </div>
+      <button type="button" onClick={() => updateProblem(rollNumbers(task.templateId))}>Changer les nombres</button>
+      <p className="csc-problem-text">{item.prompt}</p></>
   } else if (item.logique) {
     const choices = logiqueBankOptions('logique-suite-graphique')
     fields = <><label>Choisir la suite graphique<select aria-label="Choisir la suite graphique" value={item.logique.id ?? choices.find((choice) => choice.stem[0] === item.logique?.stem[0])?.id ?? ''} onChange={(e) => change(logiqueItemById('logique-suite-graphique', e.target.value, createRng(randomSeed())))}>{choices.map((choice, i) => <option key={choice.id} value={choice.id}>Suite graphique {i + 1}</option>)}</select></label>{item.logique.stem.map((src, i) => <img key={i} src={src} alt={`Suite graphique, image ${i + 1}`} />)}</>

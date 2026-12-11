@@ -15,7 +15,7 @@ function NumberLine({ activity, show }: { activity: NumberLineActivity; show: bo
   const first = form === 'interval' ? 42 : 20, last = 412
   const x = (i: number) => first + (last - first) * i / (graduations - 1)
   const y = (i: number) => 47 + slope * i / (graduations - 1)
-  return <svg className="picture-number-line" viewBox="0 -4 432 77" role="img"
+  return <div className="picture-number-line-frame"><svg className="picture-number-line" viewBox="0 -4 432 77" role="img"
     aria-label={`Droite graduée : repères ${known.map(label).join(' · ')}`}>
     {form === 'interval' && <g><circle cx="18" cy="47" r="12" />
       {show && <text x="18" y="47" className="picture-svg-solution">{fmt(step / decimalScale)}</text>}</g>}
@@ -27,12 +27,12 @@ function NumberLine({ activity, show }: { activity: NumberLineActivity; show: bo
         <path d={`M${x(i)} ${y(i) - 20}v13m-2 -3 2 3 2-3`} />
       </> : null}
       {form !== 'arrow' && blanks.includes(i) && (form === 'bubbles'
-        ? <circle cx={x(i)} cy={y(i) - 20} r="10" /> : <rect x={x(i) - 11} y={y(i) - 30} width="22" height="17" rx={slope === 0 ? 1 : 7} />)}
+        ? <circle cx={x(i)} cy={y(i) - 20} r={graduations <= 15 ? 11 : 10} /> : <rect x={x(i) - 14} y={y(i) - 30} width="28" height="17" rx={slope === 0 ? 1 : 7} />)}
       {(known.includes(i) || show && blanks.includes(i)) && <text x={x(i)}
         y={y(i) - (form === 'arrow' ? blanks.includes(i) ? 29 : 15 : 21)}
         className={known.includes(i) ? '' : 'picture-svg-solution'}>{label(i)}</text>}
     </g>)}
-  </svg>
+  </svg></div>
 }
 
 function FrenchCrossword({ activity, show }: { activity: FrenchActivity; show: boolean }) {

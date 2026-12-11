@@ -33,6 +33,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
     return 48 + rows * (a5 ? 29 : 34)
   }
   if (item.worksheetPractice?.fractionStrip) return a5 ? 108 : 125
+  if (item.worksheetPractice?.decimalSurface) return a5 ? 122 : 175
   if (item.worksheetPractice?.partitions) return a5 ? 131 : 139
   if (item.worksheetPractice?.fractionTrack) return a5 ? 158 : 197
   if (item.worksheetPractice?.compactTrack) return a5 ? 63 : 82

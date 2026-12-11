@@ -67,7 +67,7 @@ export const TCM_CSC_EXERCISE_TYPES: ExerciseType[] = [
   exercise(19, 'Lire les coordonnées', 'Écrivez les coordonnées de chaque forme.'),
   exercise(20, 'Placer les formes', 'Dessinez chaque forme à l’emplacement indiqué.'),
   // L’identifiant historique ex21 n’est pas utilisé.
-  exercise(22, 'Problème — crayons', problemInstruction),
-  exercise(23, 'Problème — bus', problemInstruction),
-  exercise(24, 'Problème — perles', problemInstruction),
+  exercise(22, 'Problème à une opération', problemInstruction),
+  exercise(23, 'Problème à une opération', problemInstruction),
+  exercise(24, 'Problème à deux opérations', problemInstruction),
 ]

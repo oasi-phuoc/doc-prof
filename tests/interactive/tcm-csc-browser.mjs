@@ -340,7 +340,7 @@ try {
   assert.match(await pads.first().getAttribute('class'),/with-grid/)
   const problem = editor.getByLabel('Choisir le problème', { exact: true })
   await problem.waitFor(); assert.equal(await problem.locator('option').count(), 103)
-  assert.equal(await problem.inputValue(), 'crayons-nadia-julie')
+  assert.match(await problem.inputValue(), /^(addition|soustraction)-\d{2}$/)
   await problem.selectOption('soustraction-01')
   await editor.getByLabel('Premier nombre', { exact: true }).fill('98'); await editor.getByLabel('Premier nombre', { exact: true }).blur()
   await editor.getByLabel('Deuxième nombre', { exact: true }).fill('54'); await editor.getByLabel('Deuxième nombre', { exact: true }).blur()
