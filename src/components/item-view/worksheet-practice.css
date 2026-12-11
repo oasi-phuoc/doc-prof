@@ -91,6 +91,10 @@
 .practice-priority text { font: 13px system-ui, sans-serif; }
 [data-exercise-type="fractions-choisir-le-partage"] { --ex-pad-y: 3px; --ex-grid-row-gap: 4px; }
 [data-exercise-type="fractions-choisir-le-partage"] .worksheet-practice { gap: .3em; }
+.practice-partition-instruction > span { display: block; }
+.practice-partition-instruction .fraction-stack { top: 0; }
+.practice-partition-instruction :is(.fraction-num, .fraction-den) { font-size: .85em; min-height: 0; line-height: 1; }
+.practice-partition-instruction .fraction-bar { margin-block: 1px; }
 .practice-partition-body {
   display: grid;
   grid-template-columns: min(60%, 24em) minmax(0, 1fr);
@@ -99,9 +103,10 @@
 }
 .practice-partition-body > .practice-correct { font-size: .9em; line-height: 1.25; }
 .practice-partitions { display: grid; gap: .2em; line-height: 1.1; }
-.practice-partitions > div { display: flex; align-items: center; gap: .5em; }
-.practice-partition { display: flex; flex: 1; height: 1.1em; border: 1px solid #394959; }
-.practice-partition > span + span { border-left: 1px solid #394959; }
+.practice-partitions > div { display: flex; align-items: center; gap: .5em; color: var(--fraction-ink); }
+.practice-partition { display: flex; flex: 1; height: 1.1em; border: 1px solid currentColor; }
+.practice-partition > span + span { border-left: 1px solid currentColor; }
+.practice-partition > .practice-fill { background: var(--fraction-fill); }
 
 .fraction-track-practice { display: grid; gap: .25em; }
 .fraction-choice-practice > .fraction-track-entries { margin-bottom: 50px; }
@@ -118,9 +123,9 @@
 .fraction-choice-axis svg{max-width:610px;margin:0}
 .fraction-letter{display:inline-grid;place-items:center;min-width:1.4em;height:1.4em;padding-inline:.15em;border:1px solid;
   border-radius:3px;color:var(--fraction-ink);background:var(--fraction-fill);line-height:1;print-color-adjust:exact}
-:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="0"],.fraction-strip-card[data-fraction-color="0"]{--fraction-ink:#214d73;--fraction-fill:#d9eafa}
-:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="1"],.fraction-strip-card[data-fraction-color="1"]{--fraction-ink:#7a3d0d;--fraction-fill:#ffe5ca}
-:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="2"],.fraction-strip-card[data-fraction-color="2"]{--fraction-ink:#285637;--fraction-fill:#dcf2d7}
+:is(.fraction-track-practice,.fraction-choice-practice,.practice-partitions) [data-fraction-color="0"],.fraction-strip-card[data-fraction-color="0"]{--fraction-ink:#214d73;--fraction-fill:#d9eafa}
+:is(.fraction-track-practice,.fraction-choice-practice,.practice-partitions) [data-fraction-color="1"],.fraction-strip-card[data-fraction-color="1"]{--fraction-ink:#7a3d0d;--fraction-fill:#ffe5ca}
+:is(.fraction-track-practice,.fraction-choice-practice,.practice-partitions) [data-fraction-color="2"],.fraction-strip-card[data-fraction-color="2"]{--fraction-ink:#285637;--fraction-fill:#dcf2d7}
 :is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="3"],.fraction-strip-card[data-fraction-color="3"]{--fraction-ink:#6a3b80;--fraction-fill:#f2e2fa}
 .fraction-choice-practice [data-fraction-color="4"],.fraction-strip-card[data-fraction-color="4"]{--fraction-ink:#922c50;--fraction-fill:#f8dbe5}
 .fraction-choice-practice [data-fraction-color="5"],.fraction-strip-card[data-fraction-color="5"]{--fraction-ink:#09615d;--fraction-fill:#d8f2ee}
@@ -136,14 +141,19 @@
 }
 .fraction-strip {
   display: flex;
+  gap: 10px;
+}
+.fraction-strip-unit {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
   min-height: 1.7em;
   border: 1px solid #25242b;
   background: white;
 }
-.fraction-strip > span { flex: 1 1 0; min-width: 0; }
-.fraction-strip > span + span { box-shadow: inset 1px 0 #25242b; }
-.fraction-strip > .fraction-strip-unit-start { box-shadow: inset 3px 0 #25242b; }
-.fraction-strip > [data-colored] { background: color-mix(in srgb, var(--fraction-fill) 72%, var(--fraction-ink)); }
+.fraction-strip-unit > span { flex: 1 1 0; min-width: 0; }
+.fraction-strip-unit > span + span { box-shadow: inset 1px 0 #25242b; }
+.fraction-strip-unit > [data-colored] { background: color-mix(in srgb, var(--fraction-fill) 72%, var(--fraction-ink)); }
 .fraction-strip-equation {
   display: flex;
   align-items: center;

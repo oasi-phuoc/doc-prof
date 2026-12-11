@@ -1,7 +1,8 @@
 import { fmt } from './column-arith'
 import { control, numericQuestionModel } from './libre-question-values'
+import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
 import type { MathItem } from './types'
-import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fractionTrackPractice, calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
+import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fractionTrackPractice, calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, decimalCalculationPractice, decimalComparisonPractice, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
 
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
@@ -72,6 +73,30 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
         : 'Choisissez des nombres de départ qui donnent des résultats positifs ou nuls.'
     })
   }
+  const surfaceTrack = practice.track && practice.grids?.length && type.startsWith('decimaux-surfaces-') ? practice.track : undefined
+  if (surfaceTrack) {
+    const scale = 100
+    const compare = type === 'decimaux-surfaces-comparer'
+    const subtract = type === 'decimaux-surfaces-soustraction'
+    const first = surfaceTrack.points[0]!.at
+    const second = surfaceTrack.points[1]?.at ?? first
+    return numericQuestionModel(item, true)([
+      ...lineFields(surfaceTrack.start / scale, surfaceTrack.end / scale, (surfaceTrack.step ?? 1) / scale, scale),
+      control(compare ? 'Nombre A' : 'Départ', first / scale, 0, 4, false),
+      control(compare ? 'Nombre B' : 'Arrivée', second / scale, 0, 4, false),
+    ], values => {
+      const axis = readLineFields(values, scale)
+      if (typeof axis === 'string') return axis
+      const { start, end, step, targets: [a, b] } = axis
+      if (a! < start || a! > end || b! < start || b! > end) return 'La droite doit contenir les deux nombres.'
+      if (!compare && (subtract ? b! > a! : b! < a!)) {
+        return subtract ? 'L’arrivée doit être inférieure ou égale au départ.' : 'L’arrivée doit être supérieure ou égale au départ.'
+      }
+      const data = compare ? decimalComparisonPractice(a!, b!) : decimalCalculationPractice(a!, Math.abs(b! - a!), subtract)
+      const labels = integerTrackLabels(start, end, step).map(({ at }) => ({ at, text: fmt(at / scale) }))
+      return update({ ...data, track: { ...data.track!, start, end, step, labelEvery: step * 5, labels } })
+    })
+  }
   if (practice.grids?.length || practice.partitions?.length) {
     const grids = practice.grids ?? []
     const partitions = practice.partitions ?? []
@@ -100,92 +125,88 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   }
   if (practice.track && isIntegerTrackPractice(type)) {
     const { track, trackProducts, trackOperator } = practice
-    const step = track.step ?? 1
     const fields = trackProducts
       ? trackProducts.flatMap(([a, b], i) => [
           control(`${track.points[i]!.label} · ${trackOperator ? 'dividende' : 'premier facteur'}`, a, trackOperator ? 0 : 1, trackOperator ? Number.MAX_SAFE_INTEGER : 999),
           control(`${track.points[i]!.label} · ${trackOperator ? 'diviseur' : 'second facteur'}`, b, 1, 999),
         ])
-      : track.points.map(({ at, label }) => control(`Point ${label}`, at, 0, Number.MAX_SAFE_INTEGER))
-    return model([control('Début de la droite', track.start, 0, Number.MAX_SAFE_INTEGER),
-      control('Fin de la droite', track.end, 0, Number.MAX_SAFE_INTEGER), ...fields], ([start, end, ...values]) => {
-      const factors = trackProducts?.map((_, i): [number, number] => [values[2 * i]!, values[2 * i + 1]!])
+      : track.points.map(({ at, label }) => lineValueField(`Nombre ${label}`, at))
+    return numericQuestionModel(item, true)([...lineFields(track.start, track.end, track.step ?? 1), ...fields], values => {
+      const axis = readLineFields(values)
+      if (typeof axis === 'string') return axis
+      const { start, end, step, targets } = axis
+      const factors = trackProducts?.map((_, i): [number, number] => [targets[2 * i]!, targets[2 * i + 1]!])
       const points = track.points.map((point, i) => {
         const operands = factors?.[i]
-        const at = !operands ? values[i]! : trackOperator ? operands[0] / operands[1] : product(operands)
+        const at = !operands ? targets[i]! : trackOperator ? operands[0] / operands[1] : product(operands)
         return { ...point, at }
       })
-      const span = end! - start!
-      if (span <= 0 || span % step !== 0 || span / step > 300 ||
-          new Set(points.map(({ at }) => at)).size < points.length ||
-          points.some(({ at }) => !Number.isInteger(at) || at < start! || at > end! || !factors && (at - start!) % step !== 0)) {
+      if (new Set(points.map(({ at }) => at)).size < points.length ||
+          points.some(({ at }) => !Number.isInteger(at) || at < start || at > end || !factors && (at - start) % step !== 0)) {
         return 'Choisissez des bornes compatibles avec le pas et des positions distinctes sur la droite.'
       }
-      const nextTrack = { ...track, start: start!, end: end!, points, labels: integerTrackLabels(start!, end!, step) }
+      const nextTrack = { ...track, start, end, step, points, labelEvery: step * 5, labels: integerTrackLabels(start, end, step) }
       return update({ track: nextTrack, trackProducts: factors,
         rows: factors ? calculationPlacementRows(factors, points, trackOperator) : largeNumberPlacementRows(points) })
     })
   }
   if (practice.track && practice.decimalTrackScale) {
     const track = practice.track
-    const scale = practice.decimalTrackScale
-    return model([control('Début de la droite', track.start / scale, 0, 9999, false),
-      control('Pas', (track.step ?? 1) / scale, 1 / scale, 100, false),
-      ...track.points.map(({ at, label }) => control('Point ' + label, at / scale, 0, 9999, false))],
-    (values, position) => {
-      const scaled = values.map(value => Math.round(value * scale))
-      if (scaled.some((value, index) => value / scale !== values[index])) return 'Respectez la précision de la graduation.'
-      const [start, step, ...positions] = scaled
-      const previousStep = track.step ?? 1
-      const end = start! + (track.end - track.start) / previousStep * step!
-      const points = track.points.map((point, index) => ({
-        ...point, at: position < 2 ? start! + (point.at - track.start) / previousStep * step! : positions[index]!,
-      }))
+    const previousScale = practice.decimalTrackScale
+    const scale = LINE_DECIMAL_SCALE
+    return numericQuestionModel(item, true)([
+      ...lineFields(track.start / previousScale, track.end / previousScale, (track.step ?? 1) / previousScale, scale),
+      ...track.points.map(({ at, label }) => lineValueField('Nombre ' + label, at / previousScale, scale)),
+    ], values => {
+      const axis = readLineFields(values, scale)
+      if (typeof axis === 'string') return axis
+      const { start, end, step, targets } = axis
+      const points = track.points.map((point, index) => ({ ...point, at: targets[index]! }))
       if (new Set(points.map(point => point.at)).size !== points.length ||
-          points.some(({ at }) => at <= start! || at >= end || (at - start!) % step! !== 0)) {
+          points.some(({ at }) => at <= start || at >= end || (at - start) % step !== 0)) {
         return 'Placez chaque lettre sur une graduation différente de la droite.'
       }
-      const labels = integerTrackLabels(start!, end, step!).map(({ at }) => ({ at, text: fmt(at / scale) }))
-      return update({ track: { start: start!, end, step, labelEvery: 5 * step!, points, labels },
+      const labels = integerTrackLabels(start, end, step).map(({ at }) => ({ at, text: fmt(at / scale) }))
+      return update({ decimalTrackScale: scale, track: { start, end, step, labelEvery: 5 * step, points, labels },
         rows: largeNumberPlacementRows(points, scale) })
     })
   }
-  if (practice.fractionTrack && practice.track) {
+  if (practice.track && (practice.fractionTrack || practice.fractionChoice)) {
     const track = practice.track
-    return model(track.points.map(point => control('Point ' + point.label + ' · numérateur', point.at, track.start, track.end)), values => {
-      if (new Set(values).size !== values.length) return 'Choisissez une graduation différente par lettre.'
-      return update(fractionTrackPractice({ ...track, points: track.points.map((point, index) => ({ ...point, at: values[index]! })) }))
-    })
-  }
-  if (practice.fractionChoice && practice.track) {
-    const track = practice.track
-    const point = track.points[0]!
-    return model([
-      control('Début de la droite', track.start / track.labelEvery, 0, 4),
-      control('Fin de la droite', track.end / track.labelEvery, 1, 5),
-      control('Dénominateur', track.labelEvery, 2, 12),
-      control('Numérateur de ' + point.label, point.at, 1, 60),
-    ], ([start, end, parts, at]) => {
-      if (start! >= end! || at! < start! * parts! || at! > end! * parts!) return 'Choisissez des bornes qui contiennent la fraction.'
-      return fractionChoiceItem({ ...fractionChoiceAxis(start!, end!, parts!), points: [{ ...point, at: at! }] }, item)
+    return numericQuestionModel(item, true)([
+      control('Min de la droite', track.start / track.labelEvery, 0, 300),
+      control('Max de la droite', track.end / track.labelEvery, 1, 300),
+      control('Pas (1 / dénominateur)', track.labelEvery, 2, 300),
+      ...track.points.map(({ at, label }) => control('Numérateur de ' + label, at, 0, 90_000)),
+    ], ([start, end, parts, ...values]) => {
+      const axis = fractionChoiceAxis(start!, end!, parts!)
+      if (start! >= end! || axis.end - axis.start > 300 ||
+          new Set(values).size !== values.length || values.some(at => at < axis.start || at > axis.end)) {
+        return 'Choisissez des graduations distinctes sur une droite de 1 à 300 intervalles.'
+      }
+      const nextTrack = { ...axis, points: track.points.map((point, i) => ({ ...point, at: values[i]! })) }
+      return practice.fractionChoice ? fractionChoiceItem(nextTrack, item) : update(fractionTrackPractice(nextTrack))
     })
   }
   const tracks = practice.tracks ?? (practice.track ? [practice.track] : [])
   if (tracks.length) {
-    const labels = tracks.flatMap((track, i) => [control(`Droite ${i + 1} · début`, track.start, -999_999, 999_999, false),
-      control(`Droite ${i + 1} · fin`, track.end, -999_999, 999_999, false),
-      ...track.points.map(point => control(`Droite ${i + 1} · point ${point.label}`, point.at, -999_999, 999_999, false))])
-    return model(labels, numbers => {
+    const labels = tracks.flatMap((track, i) => [
+      ...lineFields(track.start, track.end, track.step ?? 1).map(field =>
+        tracks.length < 2 ? field : { ...field, label: `Droite ${i + 1} · ${field.label}` }),
+      ...track.points.map(point => lineValueField(`Droite ${i + 1} · point ${point.label}`, point.at)),
+    ])
+    return numericQuestionModel(item, true)(labels, numbers => {
       let position = 0
       const updated: PracticeTrack[] = []
       for (const track of tracks) {
-        const start = numbers[position++]!
-        const end = numbers[position++]!
-        const points = track.points.map(point => ({ ...point, at: numbers[position++]! }))
-        if (end <= start || (end - start) / (track.step ?? 1) > 300 || points.some(point => point.at < start || point.at > end)) {
-          return 'Choisissez une droite contenant tous les points, avec au plus 300 graduations.'
-        }
-        updated.push({ ...track, start, end, points, labels: track.labels.filter(label => label.at >= start && label.at <= end) })
+        const count = track.points.length + 3
+        const axis = readLineFields(numbers.slice(position, position + count))
+        position += count
+        if (typeof axis === 'string') return axis
+        const { start, end, step, targets } = axis
+        if (targets.some(at => at < start || at > end)) return 'La droite doit contenir tous les points.'
+        const points = track.points.map((point, i) => ({ ...point, at: targets[i]! }))
+        updated.push({ ...track, start, end, step, points, labels: track.labels.filter(label => label.at >= start && label.at <= end) })
       }
       return update(practice.tracks ? { tracks: updated } : { track: updated[0] })
     })

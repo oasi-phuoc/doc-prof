@@ -1,5 +1,7 @@
 import { FractionAnswerBlank, FractionView } from '@/components/math/FractionView'
+import { renderMathInstructionWords } from '@/components/sheet-copy'
 import { Fragment } from 'react'
+import { mathInstructionLines } from '@/math/instructions'
 import { integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
@@ -175,9 +177,10 @@ function FractionStripView({ strip, show }: { strip: NonNullable<WorksheetPracti
   const showColor = precolored || show
   return <div className="fraction-strip-card" data-fraction-color={color}>
     <div className="fraction-strip" role="img" aria-label={`Bande de ${units} unité${units > 1 ? 's' : ''}, ${parts} parts par unité${showColor ? `, ${numerator} parts coloriées` : ''}`}>
-      {Array.from({ length: units * parts }, (_, index) => <span key={index}
-        className={index > 0 && index % parts === 0 ? 'fraction-strip-unit-start' : undefined}
-        data-colored={showColor && index < numerator ? 'true' : undefined} />)}
+      {Array.from({ length: units }, (_, unit) => <div className="fraction-strip-unit" key={unit}>
+        {Array.from({ length: parts }, (_, part) => <span key={part}
+          data-colored={showColor && unit * parts + part < numerator ? 'true' : undefined} />)}
+      </div>)}
     </div>
     <div className="fraction-strip-equation">
       {show || !precolored ? <FractionView value={`${numerator}/${parts}`} /> : <FractionAnswerBlank />}
@@ -199,8 +202,15 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
     {!activity.arithmeticGrid && activity.rows?.map(({ question, answer }, index) => {
       const entries = activity.track?.points.length ? question.replace(/^Place /, '').replace(/\.$/, '').split(' · ') : []
       const boxed = entries.length > 0 && entries.every(entry => /^[A-Z]\s*=/.test(entry))
+      const partitionLines = activity.partitions ? mathInstructionLines(question) : undefined
       return <div className="practice-row" key={index}>
-        {boxed ? <div className="practice-track-entries">{entries.map((entry, entryIndex) => <span key={entryIndex}>{entry}</span>)}</div> : <p>{question}</p>}
+        {partitionLines ? <p className="practice-partition-instruction">
+          {partitionLines.map((line, i) => <span key={i}>
+            {line.split(/(\d+\s*\/\s*\d+)/u).map((part, j) => j % 2
+              ? <FractionView value={part} key={j} />
+              : <Fragment key={j}>{renderMathInstructionWords(part)}</Fragment>)}
+          </span>)}
+        </p> : boxed ? <div className="practice-track-entries">{entries.map((entry, entryIndex) => <span key={entryIndex}>{entry}</span>)}</div> : <p>{question}</p>}
         {activity.grids?.[index] && <UnitGrid model={activity.grids[index]} show={show} />}
         {!activity.partitions && <span className="practice-answer">{show && <b className="practice-correct">{answer}</b>}</span>}
       </div>
@@ -209,7 +219,7 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
     {activity.tracks?.map((track, index) => <PracticeNumberTrack key={index} track={track} show={show} />)}
     {activity.partitions && <div className="practice-partition-body">
       <div className="practice-partitions">
-        {activity.partitions.map(({ widths, correct, label, shade }) => <div key={label}>
+        {activity.partitions.map(({ widths, correct, label, shade }, index) => <div key={label} data-fraction-color={index}>
           <strong className={show && correct ? 'practice-correct' : undefined}>{label}</strong>
           <div className="practice-partition" aria-label={`Bande ${label}`}>
             {widths.map((width, i) => <span key={i} style={{ flex: width }}

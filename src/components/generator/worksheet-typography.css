@@ -827,12 +827,14 @@
 
 .fraction-read-equation {
   display: grid;
-  grid-template-columns: 12em 3.45em 2.45em max-content;
+  grid-template-columns: minmax(0, 10em) 2em max-content max-content;
+  column-gap: 10px;
   align-items: center;
   line-height: 1.2;
+  text-align: start;
 }
-.fraction-read-equation > :first-child { text-align: end; }
-.fraction-read-equation > .fraction-stack { justify-self: start; margin-inline: 0; }
+.exercise-item:has(.fraction-read-equation) { align-items: center; }
+.fraction-read-equation > .fraction-stack { justify-self: stretch; margin-inline: 0; top: 0; }
 .fraction-read-equation .fraction-read-answer{display:inline-grid;place-items:center;width:1.9em;height:1.9em;
   min-width:0;border:1px solid var(--purple);border-radius:3px;color:var(--purple)}
 

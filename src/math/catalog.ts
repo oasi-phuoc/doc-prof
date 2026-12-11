@@ -226,11 +226,12 @@ const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
 const archivedWorksheetPracticeIds = new Set([
   'nombres-encadrements-et-intervalles', 'nombres-droite-indice-manquant', LEGACY_HEXAGON_ADDITION,
   'estimation-remplacer-nombres-ronds', 'estimation-placer-resultats', 'estimation-nombres-cibles',
+  'decimaux-placer-droite',
   'multiplication-multiples-et-trous', 'multiplication-livraisons-carrelage',
 ])
 const archivedComparisonIds = new Set<string>([comparisonTypes.symbol, comparisonTypes.boys,
   comparisonTypes.ascending, comparisonTypes.descending, comparisonTypes.tickets, 'comparaison-balancoires'])
-const archivedCountingIds = new Set<string>([countingTypes.bubbles, countingTypes.interval,
+const archivedCountingIds = new Set<string>([countingTypes.bubbles, countingTypes.interval, countingTypes.decimalArrow,
   countingTypes.choice, countingTypes.dots, countingTypes.tiles])
 
 const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES).map(([variant, label]) => {
@@ -270,14 +271,6 @@ const archivedMathPractices = [
     return t(id, 'nombres', 'Glossaire', 'Notions du thème avec des définitions et des illustrations.', '', 'texte',
       { preferredCount: count, maxCount: count, preferredColumns: 1, supportsNumberRange: false })
   }),
-  t('decimaux-add-colonne', 'decimaux', 'Addition en colonne (nombres posés)', 'Additions de décimaux déjà alignés.', 'Calculez les additions en colonnes.', 'colonne', { preferredColumns: 2 }),
-  t('decimaux-add-colonne-poser', 'decimaux', 'Addition en colonne à poser', 'Poser puis additionner des décimaux.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
-  t('decimaux-sub-colonne', 'decimaux', 'Soustraction en colonne (nombres posés)', 'Soustractions de décimaux déjà alignés.', 'Calculez les soustractions en colonnes.', 'colonne', { preferredColumns: 2 }),
-  t('decimaux-sub-colonne-poser', 'decimaux', 'Soustraction en colonne à poser', 'Poser puis soustraire des décimaux.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
-  t('decimaux-mul-colonne', 'decimaux', 'Multiplication en colonne (nombres posés)', 'Multiplier un décimal par un entier (posé).', 'Calculez les multiplications en colonnes.', 'colonne', { preferredColumns: 2 }),
-  t('decimaux-mul-colonne-poser', 'decimaux', 'Multiplication en colonne à poser', 'Poser puis multiplier un décimal par un entier.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
-  t('decimaux-div-colonne', 'decimaux', 'Division en colonne (nombres posés)', 'Division posée avec décimaux.', 'Effectuez les divisions en colonnes.', 'colonne', { preferredColumns: 1 }),
-  t('decimaux-div-colonne-poser', 'decimaux', 'Division en colonne à poser', 'Poser puis diviser des décimaux.', 'Posez la division, puis calculez.', 'colonne-vide', { preferredColumns: 1 }),
   t(DECIMAL_LINE_PRACTICE, 'decimaux', 'Lire des décimaux sur une droite', 'Trouver le décimal sous une flèche, avec un pas de 0,1 ou de 0,01.', 'Lisez le nombre indiqué par chaque flèche.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(LEGACY_ADDITION_COLUMN, 'addition', 'En colonnes (à poser)', 'Poser les nombres dans le tableau.',
     ADDITION_COLUMN_VARIANTS['a-poser'].instruction, 'colonne-vide', { preferredColumns: 3, preferredCount: 12 }),
@@ -847,7 +840,15 @@ export const exerciseTypes: ExerciseType[] = [
   t('fractions-div', 'fractions', 'Diviser', 'Division de deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
 
   t('decimaux-comparer', 'decimaux', 'Comparer', 'Comparer 3,8 et 3,75.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
-  t(DECIMAL_NUMBER_LINE, 'decimaux', 'Lire une droite graduée', 'Détermine la valeur d’une graduation à partir des repères décimaux.', 'Écris les nombres indiqués par les flèches.', 'ligne', { preferredColumns: 1, preferredCount: 2, maxCount: 12, supportsNumberRange: false }),
+  t(DECIMAL_NUMBER_LINE, 'decimaux', 'Lire une droite graduée', 'Détermine la valeur d’une graduation à partir des repères décimaux.', 'Écris les nombres indiqués par les flèches.', 'ligne', { preferredColumns: 1, preferredCount: 7, maxCount: 12, supportsNumberRange: false }),
+  t('decimaux-add-colonne', 'decimaux', 'Addition en colonne (nombres posés)', 'Additions de décimaux déjà alignés.', 'Calculez les additions en colonnes.', 'colonne', { preferredColumns: 2 }),
+  t('decimaux-add-colonne-poser', 'decimaux', 'Addition en colonne à poser', 'Poser puis additionner des décimaux.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
+  t('decimaux-sub-colonne', 'decimaux', 'Soustraction en colonne (nombres posés)', 'Soustractions de décimaux déjà alignés.', 'Calculez les soustractions en colonnes.', 'colonne', { preferredColumns: 2 }),
+  t('decimaux-sub-colonne-poser', 'decimaux', 'Soustraction en colonne à poser', 'Poser puis soustraire des décimaux.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
+  t('decimaux-mul-colonne', 'decimaux', 'Multiplication en colonne (nombres posés)', 'Multiplier un décimal par un entier (posé).', 'Calculez les multiplications en colonnes.', 'colonne', { preferredColumns: 2 }),
+  t('decimaux-mul-colonne-poser', 'decimaux', 'Multiplication en colonne à poser', 'Poser puis multiplier un décimal par un entier.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
+  t('decimaux-div-colonne', 'decimaux', 'Division en colonne (nombres posés)', 'Division posée avec décimaux.', 'Effectuez les divisions en colonnes.', 'colonne', { preferredColumns: 1 }),
+  t('decimaux-div-colonne-poser', 'decimaux', 'Division en colonne à poser', 'Poser puis diviser des décimaux.', 'Posez la division, puis calculez.', 'colonne-vide', { preferredColumns: 1 }),
   t('decimaux-mul-ligne', 'decimaux', 'Multiplication en ligne (facteurs)', 'Astuces × 0,5 · 0,25 · 0,2 · 0,1…', 'Calculez.', 'ligne'),
   t('decimaux-div-ligne', 'decimaux', 'Division en ligne (facteurs)', 'Astuces ÷ 0,5 · 0,25 · 0,2 · 0,1…', 'Calculez.', 'ligne'),
 

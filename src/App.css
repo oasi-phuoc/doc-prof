@@ -429,12 +429,12 @@ html,body,#root{
 }
 .compare-side.left{text-align:center;justify-self:center}
 .compare-side.right{text-align:center;justify-self:center}
-[data-worksheet-domain="algèbre"] :is([data-exercise-type="nombres-comparer"], [data-exercise-type="fractions-comparer"]) .compare-row.is-line{
+[data-worksheet-domain="algèbre"] :is([data-exercise-type="nombres-comparer"], [data-exercise-type="fractions-comparer"], [data-exercise-type="decimaux-comparer"]) .compare-row.is-line{
   width:fit-content;max-width:100%;grid-template-columns:minmax(3ch,max-content) 2.4em minmax(3ch,max-content);gap:.4em
 }
-[data-worksheet-domain="algèbre"] :is([data-exercise-type="nombres-comparer"], [data-exercise-type="fractions-comparer"]) .is-line .compare-side.left{justify-self:end}
-[data-worksheet-domain="algèbre"] :is([data-exercise-type="nombres-comparer"], [data-exercise-type="fractions-comparer"]) .is-line .compare-side.right{justify-self:start}
-[data-worksheet-domain="algèbre"] :is([data-exercise-type="nombres-comparer"], [data-exercise-type="fractions-comparer"]) .compare-write{text-align:center}
+[data-worksheet-domain="algèbre"] :is([data-exercise-type="nombres-comparer"], [data-exercise-type="fractions-comparer"], [data-exercise-type="decimaux-comparer"]) .is-line .compare-side.left{justify-self:end}
+[data-worksheet-domain="algèbre"] :is([data-exercise-type="nombres-comparer"], [data-exercise-type="fractions-comparer"], [data-exercise-type="decimaux-comparer"]) .is-line .compare-side.right{justify-self:start}
+[data-worksheet-domain="algèbre"] :is([data-exercise-type="nombres-comparer"], [data-exercise-type="fractions-comparer"], [data-exercise-type="decimaux-comparer"]) .compare-write{text-align:center}
 :is([data-exercise-type="addition-comparer"],[data-exercise-type="soustraction-comparer"]) .compare-write{width:2.4em;text-align:center}
 :is([data-exercise-type="addition-comparer"],[data-exercise-type="soustraction-comparer"]) .compare-row{column-gap:.35em}
 .compare-choices{display:inline-flex;gap:.25em;align-items:center}

@@ -15,6 +15,7 @@ import { worksheetPracticeValueEditor } from './libre-worksheet-practice'
 import { isWorksheetPractice } from './worksheet-practice'
 import { countingValueEditor, hasCountingValues } from './libre-counting-values'
 import { hasMentalValues, mentalValueEditor } from './libre-mental-values'
+import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
 
 const measurementTypes = new Set([
   'grandeurs-segments-a-mesurer', 'grandeurs-petits-traits', 'grandeurs-trace-et-mesure',
@@ -132,27 +133,20 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
   }
   if (workshop?.kind === 'axis') {
     const { start, step, divisions, marks, variant, decimalScale = 1 } = workshop
-    return model([
-      control('Début de la droite', start / decimalScale, -9999, 9999, decimalScale === 1),
-      control('Pas d’une graduation', step / decimalScale, (variant === 'intervalles' ? 2 : 1) / decimalScale, 100, decimalScale === 1),
-      ...marks.map((value, index) => control(`Nombre repéré ${index + 1}`, value / decimalScale, -9999, 19999, decimalScale === 1)),
-    ], (values, position) => {
-      const scaled = values.map(value => Math.round(value * decimalScale))
-      if (scaled.some((value, index) => value / decimalScale !== values[index])) return 'Respectez la précision de la graduation.'
-      const [newStart, newStep, ...enteredMarks] = scaled
-      const newMarks = position >= 2 ? enteredMarks : marks.map(value => {
-        const coordinate = (value - start) / step
-        const tick = Math.floor(coordinate)
-        return variant === 'intervalles'
-          ? newStart! + tick * newStep! + Math.min(newStep! - 1, Math.max(1, Math.round((coordinate - tick) * newStep!)))
-          : newStart! + Math.round(coordinate) * newStep!
-      })
-      if (new Set(newMarks).size !== newMarks.length || newMarks.some(value =>
-        value <= newStart! || value >= newStart! + divisions * newStep! ||
-        ((value - newStart!) % newStep! === 0) === (variant === 'intervalles'))) {
+    const scale = decimalScale > 1 ? LINE_DECIMAL_SCALE : 1
+    return numericQuestionModel(item, true)([
+      ...lineFields(start / decimalScale, (start + divisions * step) / decimalScale, step / decimalScale, scale),
+      ...marks.map((value, index) => lineValueField(`Nombre à repérer ${index + 1}`, value / decimalScale, scale)),
+    ], values => {
+      const axis = readLineFields(values, scale)
+      if (typeof axis === 'string') return axis
+      const { start, end, step, intervals, targets } = axis
+      if (new Set(targets).size !== targets.length || targets.some(value =>
+        value <= start || value >= end || ((value - start) % step === 0) === (variant === 'intervalles'))) {
         return 'Choisissez des nombres distincts sur la droite, placés selon le type de repère de l’exercice.'
       }
-      return updateWorkshop({ ...workshop, start: newStart!, step: newStep!, marks: newMarks })
+      return updateWorkshop({ ...workshop, start, step, divisions: intervals, marks: targets,
+        decimalScale: scale > 1 ? scale : undefined })
     })
   }
   if (workshop?.kind === 'group' && workshop.consecutiveNumbers) {

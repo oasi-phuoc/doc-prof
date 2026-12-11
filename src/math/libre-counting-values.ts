@@ -1,6 +1,7 @@
 import { numberToFrench } from '@/francais/french-numbers'
 import { countingDotPattern, countingLineAnswer, countingTypes, type CountingActivity } from './counting'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
+import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
 import type { MathItem } from './types'
 
 const types = new Set<string>(Object.values(countingTypes))
@@ -16,15 +17,28 @@ export function countingValueEditor(item: MathItem) {
       ([start]) => update({ ...data, start }))
   }
   if (data.kind === 'line') {
-    const scale = data.decimalScale ?? 1
-    return model([control('Début de la droite', data.start / scale, 0, 9999, scale === 1),
-      control('Pas', data.step / scale, 1 / scale, 1000, scale === 1),
-      ...data.blanks.map((position, i) => control(`Position de la case ${i + 1}`, position + 1, 1, data.graduations))],
-    ([start, step, ...positions]) => {
-      const blanks = positions.map(n => n - 1).sort((a, b) => a - b)
-      if (new Set(blanks).size !== blanks.length || blanks.some(position => data.known.includes(position))) return 'Choisissez des positions libres et distinctes.'
-      const line = { ...data, start: Math.round(start! * scale), step: Math.round(step! * scale), blanks }
-      if (line.start / scale !== start || line.step / scale !== step) return 'Respectez la précision de la graduation.'
+    const previousScale = data.decimalScale ?? 1
+    const scale = previousScale > 1 ? LINE_DECIMAL_SCALE : 1
+    const valueAt = (index: number) => (data.start + index * data.step) / previousScale
+    return numericQuestionModel(item, true)([
+      ...lineFields(valueAt(0), valueAt(data.graduations - 1), data.step / previousScale, scale),
+      ...data.blanks.map((position, i) => lineValueField(`Nombre à trouver ${i + 1}`, valueAt(position), scale)),
+    ], values => {
+      const axis = readLineFields(values, scale)
+      if (typeof axis === 'string') return axis
+      const { start, step, intervals, targets } = axis
+      const blanks = targets.map(n => (n - start) / step).sort((a, b) => a - b)
+      if (new Set(blanks).size !== blanks.length || blanks.some(index => !Number.isInteger(index) || index < 0 || index > intervals)) {
+        return 'Choisissez des nombres distincts qui tombent sur une graduation.'
+      }
+      const known = data.known.filter(index => index <= intervals && !blanks.includes(index))
+      for (const index of [0, intervals, ...Array.from({ length: intervals - 1 }, (_, i) => i + 1)]) {
+        if (known.length >= 2) break
+        if (!blanks.includes(index) && !known.includes(index)) known.push(index)
+      }
+      if (known.length < 2) return 'Laissez au moins deux graduations libres pour les repères.'
+      const line = { ...data, start, step, graduations: intervals + 1, blanks, known: known.sort((a, b) => a - b),
+        decimalScale: scale > 1 ? scale : undefined }
       return update(line, countingLineAnswer(line))
     })
   }

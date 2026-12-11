@@ -8,6 +8,7 @@ import { parseFrNumber } from '@/tpm/libre-parse'
 import { changeProblemNumber, problemNumberSource, problemNumberStep } from './problem-number-source'
 import { isProblemStudyType } from './problem-study'
 import { isGroupedProblem } from './grouped-problems'
+import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
 
 const TYPES = new Set([
   'nombres-groupements', 'nombres-intercaler', 'nombres-groupements-guide', 'nombres-droite-graduee',
@@ -67,15 +68,25 @@ export function textExerciseEditor(item: MathItem, type: string): MathEditorMode
   }
   if (item.numberLine) {
     const line = item.numberLine
-    return model([
-      control('Début de la droite', line.start, -9999, 9999, false), control('Pas de graduation', line.step, 0.01, 1000, false),
-      control('Position de la flèche', line.target, 1, line.intervals - 1),
-      control('Position du repère affiché', line.labelAt, 1, line.intervals),
-    ], ([start, step, target, labelAt]) => {
-      if (target === labelAt) return 'Choisissez une graduation différente de celle qui est indiquée.'
-      const result = fmt(start! + step! * target!)
-      return { numberLine: { ...line, start: start!, step: step!, target: target!, labelAt: labelAt! },
-        answer: type === 'decimaux-droite-guide' ? `${result}. Un pas vaut ${fmt(step!)}.` : result }
+    const scale = LINE_DECIMAL_SCALE
+    const valueAt = (index: number) => Math.round((line.start + index * line.step) * scale) / scale
+    return numericQuestionModel(item, true)([
+      ...lineFields(valueAt(0), valueAt(line.intervals), line.step, scale),
+      lineValueField('Nombre à trouver', valueAt(line.target), scale),
+      lineValueField('Repère affiché', valueAt(line.labelAt), scale),
+    ], values => {
+      const axis = readLineFields(values, scale)
+      if (typeof axis === 'string') return axis
+      const { start, step, intervals, targets: [wanted, reference] } = axis
+      const target = (wanted! - start) / step
+      const labelAt = (reference! - start) / step
+      if (target === labelAt || !Number.isInteger(target) || !Number.isInteger(labelAt) ||
+          target <= 0 || target >= intervals || labelAt <= 0 || labelAt > intervals) {
+        return 'Choisissez deux graduations distinctes sur la droite.'
+      }
+      const result = fmt(wanted! / scale)
+      return { numberLine: { start: start / scale, step: step / scale, intervals, target, labelAt },
+        answer: type === 'decimaux-droite-guide' ? `${result}. Un pas vaut ${fmt(step / scale)}.` : result }
     })
   }
   if (item.cfrGuided) {

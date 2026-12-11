@@ -90,14 +90,17 @@ function decimalComparison(rng: Rng, difficulty: Difficulty): WorksheetPractice 
   const whole = int(rng, 0, 2) * 100
   const n = whole + 10 * int(rng, 2, 8)
   const delta = difficulty === 'facile' ? pick(rng, [-20, 0, 20]) : pick(rng, [-11, -1, 0, 1, 19])
-  const m = n + delta
+  return decimalComparisonPractice(n, n + delta)
+}
+
+export function decimalComparisonPractice(n: number, m: number): WorksheetPractice {
   const right = n === m ? decimal(m) + '0' : decimal(m)
   return {
     grids: [grid(100, n), grid(100, m)],
     rows: [
       row(`Colorie ${decimal(n)}. Écris-le comme une somme puis en centièmes.`, `${mixed(n)} = ${n}/100`),
       row(`Colorie ${right}. Écris-le comme une somme puis en centièmes.`, `${mixed(m)} = ${m}/100`),
-      row(`Compare ${decimal(n)} et ${right} avec <, > ou =.`, `${decimal(n)} ${delta > 0 ? '<' : delta < 0 ? '>' : '='} ${right}`),
+      row(`Compare ${decimal(n)} et ${right} avec <, > ou =.`, `${decimal(n)} ${n < m ? '<' : n > m ? '>' : '='} ${right}`),
     ],
     track: {
       start: n - 25, end: n + 25, labelEvery: 5,
@@ -110,6 +113,10 @@ function decimalComparison(rng: Rng, difficulty: Difficulty): WorksheetPractice 
 function decimalCalculation(rng: Rng, difficulty: Difficulty, subtract: boolean): WorksheetPractice {
   const a = int(rng, 25, difficulty === 'facile' ? 135 : 245)
   const b = int(rng, 11, subtract ? Math.min(98, a - 1) : 99)
+  return decimalCalculationPractice(a, b, subtract)
+}
+
+export function decimalCalculationPractice(a: number, b: number, subtract: boolean): WorksheetPractice {
   const value = subtract ? a - b : a + b
   const symbol = subtract ? '−' : '+'
   return {
@@ -683,7 +690,7 @@ export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions
   visual: 'texte', supportsNumberRange: isIntegerTrackPractice(id) || id === CROSSED_DIVISIONS || id === DIVISION_MOSAIC ? undefined : false,
   preferredColumns: isCrossedNumbers(id) || id.endsWith('-nombres-prioritaires') ? 2 : 1,
   preferredCount: id === FRACTION_NUMBER_LINE ? FRACTION_TRACK_PAGE_CAPACITY : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX
-    : id === FRACTION_STRIPS ? 3 : id === FRACTION_PARTITION ? 5 : id === 'decimaux-placer-droite' ? 2 : isCrossedNumbers(id) || isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
+    : id === FRACTION_STRIPS ? 6 : id === FRACTION_PARTITION ? 7 : id === 'decimaux-placer-droite' ? 2 : isCrossedNumbers(id) || isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
   maxCount: id === DIVISION_MOSAIC ? DIVISION_MOSAIC_COUNT : id === PRODUCT_MOSAIC ? 15 : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX : 12,
 }))
 
@@ -698,8 +705,9 @@ export function worksheetPracticeItems(type: string, count: number, rng: Rng, le
   if (!isWorksheetPractice(type)) return undefined
   if (type === FRACTION_STRIPS) {
     const colors = shuffle(rng, [0, 1, 2, 3, 4, 5])
+    const denominators = shuffle(rng, [...FRACTION_DENOMINATORS])
     return Array.from({ length: Math.min(count, 12) }, (_, index) => {
-      const parts = pick(rng, level === 'facile' ? [2, 3, 4] : FRACTION_DENOMINATORS)
+      const parts = denominators[index % denominators.length]!
       const numerator = int(rng, 1, 2) * parts + int(rng, 1, parts - 1)
       const worksheetPractice = fractionStripPractice({
         parts, numerator, color: colors[index % colors.length]!, precolored: variant !== 'colorier',
