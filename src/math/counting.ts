@@ -1,3 +1,4 @@
+import { fmt } from './column-arith'
 import { numberToFrench } from '@/francais/french-numbers'
 import { noWorksheetValues, type NumberRange } from './difficulty'
 import { createRng, int, shuffle, type Rng } from './rng'
@@ -7,6 +8,7 @@ export const countingTypes = {
   dots: 'compter-points-a-relier',
   bubbles: 'compter-bulles',
   arrow: 'compter-bonne-place',
+  decimalArrow: 'decimaux-bonne-place',
   interval: 'compter-pas-graduation',
   french: 'compter-en-francais',
   matching: 'denombrement-relier',
@@ -47,7 +49,7 @@ const key = (x: number, y: number) => `${x},${y}`
 const crosswordText = (number: number) => numberToFrench(number).replace(/[^\p{L}]/gu, '').toUpperCase()
 export type CountingActivity =
   | { kind: 'dots'; scene: number; variant?: number; start?: number }
-  | { kind: 'line'; form: 'bubbles' | 'arrow' | 'interval'; start: number; step: number; graduations: number; known: number[]; blanks: number[]; slope: number }
+  | { kind: 'line'; form: 'bubbles' | 'arrow' | 'interval'; start: number; step: number; graduations: number; known: number[]; blanks: number[]; slope: number; decimalScale?: number }
   | { kind: 'french'; caseIndex: number; words: CrosswordWord[]; bank: number[] }
   | { kind: 'matching'; left: NumberReading[]; right: NumberReading[] }
   | { kind: 'place'; form: 'write' | 'choice' | 'tiles'; value: number; reversed: boolean; hideParts: boolean; candidates: number[];
@@ -188,11 +190,17 @@ function activity(counting: CountingActivity, answer: string): MathItem {
   return { layout: 'counting-activity', counting, answer }
 }
 
+export function countingLineAnswer({ form, start, step, blanks, decimalScale = 1 }: Extract<CountingActivity, { kind: 'line' }>) {
+  return [...(form === 'interval' ? [step] : []), ...blanks.map(at => start + at * step)].map(value => fmt(value / decimalScale)).join(' ; ')
+}
+
 export function countingItems(type: string, count: number, rng: Rng, caseIndex?: number, range?: NumberRange,
-  writingVariant?: NumberWritingVariant, choiceCount?: number): MathItem[] | undefined {
+  writingVariant?: NumberWritingVariant, choiceCount?: number, decimalLine = false): MathItem[] | undefined {
   const entry = Object.entries(countingTypes).find(([, id]) => id === type)
   if (!entry) return
-  const kind = entry[0] as keyof typeof countingTypes
+  const kind = type === countingTypes.decimalArrow ? 'arrow' : entry[0] as Exclude<keyof typeof countingTypes, 'decimalArrow'>
+  decimalLine ||= type === countingTypes.decimalArrow
+  const precisionOffset = decimalLine ? int(rng, 0, 1) : 0
   const intervalOffset = kind === 'interval' ? int(rng, 0, 3) : 0
   const variants = kind === 'dots' ? shuffle(rng, Array.from({ length: DOT_COUNTING_CASES }, (_, i) => i)) : []
   const singlePuzzle = kind === 'french' || kind === 'matching'
@@ -216,6 +224,7 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
       return { ...activity({ kind, left, right }, numbers.join(' ; ')), hideItemNumber: true }
     }
     if (kind === 'bubbles' || kind === 'arrow' || kind === 'interval') {
+      const decimalScale = decimalLine ? (index + precisionOffset) % 2 ? 100 : 10 : undefined
       const slope = kind === 'arrow' ? 0 : [0, 0, -18, 15][index % 4]!
       const preferredStep = kind === 'interval' ? [10, 2, 5, 10][(index + intervalOffset) % 4]! : 1
       const graduations = kind === 'arrow' ? 26 : kind === 'interval' ? 9 : index % 2 ? 19 : 15
@@ -224,7 +233,8 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
       const step = preferredStep * (graduations - 1) <= max - min ? preferredStep
         : [5, 2, 1].find(candidate => candidate < preferredStep && candidate * (graduations - 1) <= max - min)
       if (!step) return noWorksheetValues()
-      const start = range ? int(rng, min, max - step * (graduations - 1))
+      const start = decimalScale ? int(rng, 1, 8) * decimalScale + (kind === 'arrow' ? -3 : int(rng, 0, decimalScale - 1))
+        : range ? int(rng, min, max - step * (graduations - 1))
         : kind === 'arrow' ? int(rng, 1, 8) * 10 - 3 : kind === 'interval' ? int(rng, 0, 16) * step : int(rng, 0, 41)
       const known = kind === 'arrow' ? [3, 13, 23] : kind === 'interval' ? [2, 3, ...(index % 2 ? [4] : [])] :
         index % 4 === 0 ? [0, 2, 4, 5, 6, 7, 9, 10, 12, 13] : [4, 10]
@@ -232,8 +242,8 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
       const blanks = kind === 'arrow' ? [shuffle(rng, blankOptions)[0]!] :
         kind === 'interval' ? [0, 1, 5, 6, 8] :
         index % 4 === 0 ? [1, 3, 8, 11, 14] : [0, 7, 14, graduations - 1].filter((i, n, all) => all.indexOf(i) === n)
-      return activity({ kind: 'line', form: kind, start, step, graduations, known, blanks, slope },
-        [...(kind === 'interval' ? [step] : []), ...blanks.map((at) => start + at * step)].join(' ; '))
+      const line = { kind: 'line', form: kind, start, step, graduations, known, blanks, slope, decimalScale } as const
+      return activity(line, countingLineAnswer(line))
     }
     const value = int(rng, 1, 99)
     const swapped = value % 10 * 10 + Math.floor(value / 10)

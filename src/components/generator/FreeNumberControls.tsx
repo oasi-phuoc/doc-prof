@@ -5,7 +5,7 @@ import { ColumnsToggle } from './QuestionsColumnsFields'
 import { freeDecimalPlaces, MAX_FREE_DECIMAL_PLACES } from '@/math/difficulty'
 import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX } from '@/math/counting-collections'
 import { CHOCOLATE_PORTION_MAX, pictureMathTypes } from '@/math/arithmetic-pictures'
-import { columnGridColumns, COLUMN_GRID_MAX, COLUMN_GRID_MIN, hasAdjustableColumnGrid } from '@/math/column-arith'
+import { columnGridColumns, COLUMN_GRID_MAX, COLUMN_GRID_MIN, hasAdjustableColumnGrid, isColumnDivision, usesRandomColumnDecimals } from '@/math/column-arith'
 import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureForm, divisionPictureStyle, ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import type { ExerciseBlock } from '@/math/types'
 import { worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, worksheetValueKind, worksheetValueRange, type WorksheetValueFields } from '@/math/worksheet-values'
@@ -41,7 +41,9 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
     : { min: 0, step: 'any', inputMode: 'decimal' as const }
   const problem = kind === 'problem'
   const swissMoney = block.exerciseType === 'problemes-argent'
-  const separatePrecision = kind === 'operands' || kind === 'column-multiplication'
+  const columnDecimals = usesRandomColumnDecimals(block.exerciseType)
+  const integerDivisor = isColumnDivision(block.exerciseType)
+  const separatePrecision = !columnDecimals && (kind === 'operands' || kind === 'column-multiplication')
   const [edits, setEdits] = useState<WorksheetValueFields>({})
   const [feedback, setFeedback] = useState<ReturnType<ApplyMathValues>>()
   const fields = {
@@ -52,7 +54,7 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
     ...edits,
   }
   const error = worksheetValueError({ ...block, ...fields })
-  const secondIntegers = !fields.numberDecimals || freeDecimalPlaces(fields.numberSecondDecimalPlaces) === 0
+  const secondIntegers = integerDivisor || !fields.numberDecimals || freeDecimalPlaces(fields.numberSecondDecimalPlaces) === 0
   const change = (patch: WorksheetValueFields) => {
     setEdits(current => ({ ...current, ...patch }))
     setFeedback(undefined)
@@ -163,7 +165,10 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
           </div>
         </div>
         {swissMoney && fields.numberDecimals && <small>Montants par pas de 0,05 CHF</small>}
-        {allowsDecimals && fields.numberDecimals && !swissMoney && <>
+        {columnDecimals && fields.numberDecimals && <small>{integerDivisor
+          ? 'Dividende de 1 à 3 décimales. Diviseur entier.'
+          : 'De 0 à 3 décimales par nombre. Au moins un nombre est décimal.'}</small>}
+        {allowsDecimals && fields.numberDecimals && !swissMoney && !columnDecimals && <>
           <SelectBox label={operation ? `${operands[0]} · décimales` : separatePrecision ? 'Décimales du 1er nombre' : 'Chiffres après la virgule'}
             value={String(freeDecimalPlaces(fields.numberDecimalPlaces))}
             onChange={value => change({ numberDecimalPlaces: Number(value) })}>

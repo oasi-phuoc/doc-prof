@@ -3,12 +3,12 @@ import { ALICIA_DOMAIN } from '@/alicia/access'
 import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, isMeasurementWorkshop, measurementWorkshopItems, SPLIT_PRODUCTS, splitProductSize } from './measurement-workshop'
-import { CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
+import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
 import { isArithmeticMosaic, PRODUCT_MOSAIC } from './product-mosaic'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
 import { butterflyDecoyCount, butterflyFlowerCount, butterflyFlowerProducts, closestResultGroups, closestResultItems, isClosestResultPractice, isMentalTable, isOrganisedCalculation, mentalPracticeItems, mentalTypes, ORGANISED_CALCULATION_EXTRA_GAP, PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
-import { comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
+import { supportsComparisonAnswerFormat, comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
 import { measurementPictures, measurementTypes } from './measurement-pictures'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { isMultiplicationPicturePractice, MULTIPLICATION_PICTURE_QUESTION_LIMIT, picturePracticeCapacity } from './picture-exercise-catalog'
@@ -581,8 +581,8 @@ function buildSingleBlock(
   )
   const plainDecomposition = config.exerciseType === NUMBER_DECOMPOSITION && config.numeracyVariant === 'ligne'
   const compareOperations = comparisonOperations(config.exerciseType)
-  const compareLine = compareOperations ? config.numeracyVariant !== 'pastilles' : config.exerciseType === 'nombres-comparer' &&
-    (config.domain === 'tpm' || config.domain === 'algèbre' && config.numeracyVariant !== 'pastilles')
+  const comparisonFormat = supportsComparisonAnswerFormat(config.exerciseType)
+  const compareLine = comparisonFormat && config.numeracyVariant !== 'pastilles'
   const arithmeticInstruction = config.exerciseType === COMMON_NUMBER_LISTS
     ? config.numeracyVariant === 'diviseurs'
       ? 'Écrivez les diviseurs de chaque nombre dans l’ordre croissant, puis indiquez le PGDC.'
@@ -608,8 +608,8 @@ function buildSingleBlock(
         ? 'Additionne les deux nombres du dessous pour trouver celui du dessus. Si un nombre du dessous manque, soustrais l’autre nombre. Complète les cases vides.'
       : config.exerciseType === pictureMathTypes.productPyramid && config.pyramidVariant === 'trous'
         ? 'Multipliez les deux nombres du dessous pour trouver celui du dessus. Si un nombre du dessous manque, divisez le nombre du dessus par le nombre connu. Complétez les cases vides.'
-      : compareLine
-      ? config.domain === 'tpm' ? 'Comparez les nombres. Écrivez <, = ou >.' : 'Comparez les nombres et écrivez <, > ou =.'
+      : comparisonFormat
+      ? compareLine ? 'Comparez et écrivez <, = ou >.' : 'Entourez le bon symbole.'
       : config.exerciseType === DICE_TOTALS && config.diceOutcome === 'loses'
         ? 'Tina joue avec Ali. Elle perd toujours. Complète les dés.'
         : config.exerciseType === SHAPE_REASONS
@@ -699,11 +699,11 @@ export function buildPage(
       Array.isArray(block.libreItems) &&
       block.libreItems.length > 0 &&
       block.libreItems.length < result.items.length
-    const compareOperations = comparisonOperations(block.exerciseType)
-    const comparisonFormat = page.domain === 'algèbre' && (compareOperations || block.exerciseType === 'nombres-comparer')
+    const comparisonFormat = supportsComparisonAnswerFormat(block.exerciseType)
     const comparisonUsesLine = block.numeracyVariant !== 'pastilles'
     const savedInstruction = block.libreInstruction
     const outdatedInstruction =
+      block.exerciseType === 'multiples-reconnaitre' && savedInstruction === 'Entourez « Oui » ou « Non ».' ||
       block.exerciseType === pictureMathTypes.productPyramid && /^Écri(?:s|vez) dans chaque alvéole le produit des deux nombres juste en dessous\.$/.test(savedInstruction ?? '') ||
       block.exerciseType === CROSSED_NUMBERS && ['Le produit de chaque ligne se lit à droite. Le produit de chaque colonne se lit en bas.',
         'Utilisez une fois chacun des nombres proposés.'].includes(savedInstruction ?? '') ||
@@ -843,9 +843,13 @@ export function buildPage(
       const item = block.countingCollectionQuantities && (page.domain === 'algèbre' || page.domain === 'géométrie')
         ? withMathObjectQuantities(sourceItem, index, block.countingCollectionQuantities, block.exerciseType) : sourceItem
       // Les formulations relues gardent les décimales des données et la correspondance entre les versions.
-      const sanitized = item.logistiqueWording
+      const sanitized = item.logistiqueWording || block.exerciseType === 'decimaux-comparer' && item.layout === 'compare'
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      if (libre && block.exerciseType === FRACTION_NUMBER_LINE && sanitized.worksheetPractice?.track) {
+        const worksheetPractice = fractionTrackPractice(sanitized.worksheetPractice.track, index)
+        return { ...sanitized, hideItemNumber: false, worksheetPractice, answer: worksheetPractice.rows?.map(row => row.answer).join(' · ') ?? '' }
+      }
       if (block.exerciseType === READ_PROBLEM && sanitized.problemStudy?.kind === 'recognise') {
         return { ...sanitized, prompt: readProblemPrompt(sanitized.prompt), problemStudy: { kind: 'recognise' } }
       }
@@ -913,6 +917,11 @@ export function buildPage(
         if (savedSequence && /^\d{3} < \d{3} < \d{3}$/.test(savedSequence)) return {
           ...sanitized, numberWorkshop: { ...sanitized.numberWorkshop, consecutiveNumbers: savedSequence.split(' < ') },
         }
+      }
+      if (block.exerciseType === 'multiples-reconnaitre' && sanitized.layout === 'select' &&
+          (sanitized.answer === 'Oui' || sanitized.answer === 'Non')) {
+        return { ...sanitized, prompt: sanitized.prompt?.replace(' est-il ', ' est ').replace(/\s*\?$/u, '.'),
+          options: ['Vrai', 'Faux'], answer: sanitized.answer === 'Oui' ? 'Vrai' : 'Faux' }
       }
       if (comparisonFormat && sanitized.layout === 'compare') return { ...sanitized,
         cscTask: comparisonUsesLine ? { kind: 'compare-line' as const } : undefined }
@@ -1053,7 +1062,8 @@ export function buildPage(
         : items[0]?.pictureMath?.kind === 'thirty'
           ? blackjackInstruction(items[0].pictureMath.target, items[0].pictureMath.subtract)
         : commonComparisonInstruction ? result.instruction : frogColoring || combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
-        ? libre?.instruction.trim() || result.instruction : libre?.instruction ?? result.instruction,
+        ? libre?.instruction.trim() || result.instruction : libre?.instruction ?? (
+          comparisonFormat && !comparisonUsesLine && !result.instruction.includes('Entourez') ? 'Entourez le bon symbole.' : result.instruction),
       plainInstructionColors: block.plainInstructionColors,
       answerLineHeightPx: block.answerLineHeightPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
@@ -1280,7 +1290,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       !(block.items[0]?.numberWorkshop?.kind === 'group' && (block.items[0].numberWorkshop.circle || block.items[0].numberWorkshop.frogs)) &&
       !isMathTopicGlossary(block.exerciseType) &&
       !isMentalTable(block.exerciseType) && (!isWorksheetPractice(block.exerciseType) || isIntegerTrackPractice(block.exerciseType) ||
-        isCrossedNumbers(block.exerciseType))
+        isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === 'decimaux-placer-droite')
     const hasFullPageContent = (block: WorksheetBlock) =>
       (!flowsWithAlgebra(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
@@ -1397,7 +1407,8 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           }
         }
         const noHeader = Boolean(logisticsLayout?.hideChrome) || !a5 && (index > 0 || continuation)
-        const capacity = block.exerciseType === SHEEP_PEN_SUBTRACTION ? 2 : Math.min(mathMaxItems ?? Infinity,
+        const capacity = block.exerciseType === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX
+          : block.exerciseType === SHEEP_PEN_SUBTRACTION ? 2 : Math.min(mathMaxItems ?? Infinity,
           worksheetActivityCapacity(block, a5, largeText, noHeader, soutienOrders.has(block)))
         for (let offset = 0; offset < block.items.length; offset += capacity) {
           const end = offset + capacity

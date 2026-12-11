@@ -1,6 +1,6 @@
 import { freeDecimalPlaces, isTableMultiplication, MULTIPLICATION_TABLE_RANGE, numberRangeFrom, type NumberRange } from './difficulty'
 import { freeArithmeticType } from './free-arithmetic'
-import { COLUMN_MULTIPLICATION_GRID_DIGITS, hasTwoDigitMultiplier, isColumnMultiplication, MAX_DECIMAL_COLUMN_DIGITS } from './column-arith'
+import { COLUMN_MULTIPLICATION_GRID_DIGITS, hasTwoDigitMultiplier, isColumnDivision, isColumnMultiplication, MAX_DECIMAL_COLUMN_DIGITS, usesRandomColumnDecimals } from './column-arith'
 import { isGroupedProblem } from './grouped-problems'
 import { isOperationTable } from './op-table'
 import { FIND_EXTREME, NUMBER_LINE, NUMBER_SEQUENCE, SORT_NUMBERS, comparisonWorkshopVariant } from './numeracy-workshop'
@@ -103,7 +103,7 @@ function columnMultiplicationRange(config: ValueConfig) {
   const secondMax = config.numberSecondMax ?? (twoDigits ? 99 : 9)
   return {
     min, max, secondMin, secondMax, decimals: Boolean(config.numberDecimals),
-    places: freeDecimalPlaces(config.numberDecimalPlaces), secondPlaces: freeDecimalPlaces(config.numberSecondDecimalPlaces ?? 0),
+    places: 3, secondPlaces: 3,
     resultMax: config.numberResultMax ?? max * secondMax,
   }
 }
@@ -155,18 +155,24 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
       ...(operation && (includeActivityDefaults || independent || isQuotientActivity || type === pictureMathTypes.chocolateDivision) &&
         { secondMin: config.numberSecondMin ?? secondMin, secondMax: config.numberSecondMax ?? secondMax }) }
   }
-  const saved = numberRangeFrom(config)
+  const decimalComparison = type === 'decimaux-comparer'
+  const saved = numberRangeFrom(decimalComparison ? {
+    ...config, numberDecimals: config.numberDecimals ?? true, numberDecimalPlaces: config.numberDecimalPlaces ?? 2,
+  } : config)
   if (!saved && isTableMultiplication(config.exerciseType)) return MULTIPLICATION_TABLE_RANGE
   const defaults = INTEGER_TRACK_RANGES[config.exerciseType]
   const min = saved?.min ?? defaults?.min ?? 1
   const max = saved?.max ?? defaults?.max ?? 100
   const decimals = kind !== 'integer' && (saved?.decimals ?? config.exerciseType.startsWith('decimaux-'))
-  const secondMin = config.numberSecondMin ?? min
-  const secondMax = config.numberSecondMax ?? (operation === '÷' && !saved ? 12 : max)
+  const columnDecimals = usesRandomColumnDecimals(type)
+  const integerDivisor = isColumnDivision(type)
+  const secondMin = config.numberSecondMin ?? (integerDivisor ? 2 : min)
+  const secondMax = config.numberSecondMax ?? (integerDivisor ? 12 : operation === '÷' && !saved ? 12 : max)
   const defaultResultMax = operation === '×' && independent ? max * secondMax
     : operation === '÷' && independent ? max / (secondMin || 10 ** -(decimals ? saved?.secondPlaces ?? 1 : 0)) : max
   const resultMax = config.numberLibre && worksheetHasResultMax(kind) ? config.numberResultMax ?? defaultResultMax : max
-  return { min, max, decimals, places: saved?.places ?? 1, secondPlaces: saved?.secondPlaces ?? 1, resultMax,
+  return { min, max, decimals, places: columnDecimals ? 3 : saved?.places ?? (decimalComparison ? 2 : 1),
+    secondPlaces: integerDivisor ? 0 : columnDecimals ? 3 : saved?.secondPlaces ?? 1, resultMax,
     ...(operation && { secondMin, secondMax }) }
 }
 
@@ -230,9 +236,11 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
     return 'Pour cet exercice, choisissez une valeur maximale de 9 999.'
   }
   const minimumForType = config.exerciseType === 'nombres-position' ? 10 : config.exerciseType === 'nombres-decompose' ? 11 : 0
-  const places = decimals ? freeDecimalPlaces(config.numberDecimalPlaces) : 0
-  const second = decimals && (kind === 'operands' || columnRange)
-    ? columnRange?.secondPlaces ?? freeDecimalPlaces(config.numberSecondDecimalPlaces) : places
+  const columnDecimals = usesRandomColumnDecimals(config.exerciseType)
+  const integerDivisor = isColumnDivision(config.exerciseType)
+  const places = decimals ? columnDecimals ? 3 : freeDecimalPlaces(config.numberDecimalPlaces) : 0
+  const second = integerDivisor ? 0 : columnDecimals ? places : decimals && (kind === 'operands' || columnRange)
+    ? freeDecimalPlaces(config.numberSecondDecimalPlaces) : places
   if (columnRange) {
     const { secondMin, secondMax } = columnRange
     const twoDigits = hasTwoDigitMultiplier(config.exerciseType)
@@ -254,6 +262,9 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
   const secondMax = range ? range.secondMax ?? max : max
   if (operation && !columnRange && (!Number.isFinite(secondMin) || !Number.isFinite(secondMax) || secondMin < 0 || secondMax < secondMin)) {
     return `Choisissez des bornes positives ou nulles et dans l’ordre pour ${operation === '÷' ? 'le diviseur' : 'le deuxième facteur'}.`
+  }
+  if (integerDivisor && (!Number.isInteger(secondMin) || !Number.isInteger(secondMax) || secondMin < 1)) {
+    return 'Choisissez des bornes entières et positives pour le diviseur.'
   }
   const checkedRanges: [number, number, number, number][] = [[min, max, places, kind === 'measure' ? 1 : minimumForType]]
   if (operation || second !== places) checkedRanges.push([secondMin, secondMax, second, operation === '÷' ? 1 : minimumForType])

@@ -41,9 +41,10 @@ function MoneyPieces({ counts }: { counts: readonly number[] }) {
 
 function Axis({ data, solved }: { data:Extract<NumberWorkshop,{kind:'axis'}>; solved:boolean }) {
   const {start,step,divisions,major,marks,variant}=data
+  const label = (value: number) => fmt(value / (data.decimalScale ?? 1))
   const percent=(value:number)=>2+(value-start)/(step*divisions)*96
   return <div className="numeracy-axis" data-axis={variant}>
-    {variant!=='fleches'&&<div className="numeracy-chips">{marks.map((value,i)=><b key={value} style={{background:colors[i]}}>{value}</b>)}</div>}
+    {variant!=='fleches'&&<div className="numeracy-chips">{marks.map((value,i)=><b key={value} style={{background:colors[i]}}>{label(value)}</b>)}</div>}
     <div className="numeracy-axis-line">
       <div className="numeracy-axis-rail" />
       {Array.from({length:divisions+1},(_,i)=>{
@@ -51,11 +52,11 @@ function Axis({ data, solved }: { data:Extract<NumberWorkshop,{kind:'axis'}>; so
         const mark=marks.indexOf(number)
         return <div className="numeracy-axis-tick" data-major={i%major===0||undefined} data-edge={i===0?'first':i===divisions?'last':undefined} key={i} style={{left:percent(number)+'%',
           ...(solved&&variant==='traits'&&mark>=0?{borderColor:colors[mark],borderWidth:3}:{})}}>
-          {i%major===0&&<span>{number}</span>}
+          {i%major===0&&<span>{label(number)}</span>}
         </div>
       })}
       {variant==='fleches'&&marks.map(value=><b className="numeracy-axis-arrow" key={value} style={{left:percent(value)+'%'}}>
-        <span>{solved?value:' '}</span>↓
+        <span>{solved?label(value):' '}</span>↓
       </b>)}
       {variant==='intervalles'&&solved&&marks.map((value,i)=>{
         const low=start+Math.floor((value-start)/step)*step

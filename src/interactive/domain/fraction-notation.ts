@@ -17,6 +17,7 @@ export function fractionParts(text: string): FractionPart[] {
  * ordinary prose alone. Competition retains this same public prompt. */
 export function isFractionQuestion(prompt: string): boolean {
   const text = prompt.trim()
+  if (/^Le (?:numérateur|dénominateur) de [ +−\d/-]+ est(?:…|\?)?$/u.test(text)) return fractionParts(text).some(part => typeof part !== 'string')
   if (/^Dans [ +−\d/-]+, le (?:numérateur|dénominateur) est(?:…|\?)?$/u.test(text)) return fractionParts(text).some(part => typeof part !== 'string')
   const body = text.replace(/^(?:Simplifie|Compare)\s*:\s*/u, '')
   return /^[\d\s.,'’+−\-×÷*/=□<>?]+$/u.test(body) && /[=□<>]/u.test(body) && fractionParts(body).some(part => typeof part !== 'string')

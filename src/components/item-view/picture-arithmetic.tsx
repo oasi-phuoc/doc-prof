@@ -39,9 +39,11 @@ function BeeMaze({ activity, show }: { activity: Maze; show: boolean }) {
         ))}
         {positionedCells.map(({ text, position: [x, y] }, i) => {
           const [a, b] = text.split(' + ')
-          return <text key={i} x={x} y={y} fontSize={max > 100 ? 7 : 9} textAnchor="middle" dominantBaseline="central"
+          const twoLines = text.length > 9
+          const fontSize = Math.min(6, (cellWidth - 4) / ((twoLines ? Math.max(a!.length + 2, b!.length) : text.length) * .58))
+          return <text key={i} x={x} y={y} fontSize={fontSize} textAnchor="middle" dominantBaseline="central"
             className={show && solution.has(i) ? 'picture-svg-solution' : undefined}>
-            {max > 1000 ? <><tspan x={x} dy="-.53em">{a} +</tspan><tspan x={x} dy="1.06em">{b}</tspan></> : text}
+            {twoLines ? <><tspan x={x} dy="-.53em">{a} +</tspan><tspan x={x} dy="1.06em">{b}</tspan></> : text}
           </text>
         })}
       </svg>

@@ -8,7 +8,7 @@ import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarg
 import { bubbleCount, bubbleTarget, CALCULATION_CHAIN, chainLoopCount, DEFAULT_TARGET_COUNT, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingDecoyCount, fishingRodCount, isFishingPractice, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_CHAIN_LOOPS, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_CHAIN_LOOPS, MIN_FISHING_COUNT, PICTURE_ADDITIONS, SUBTRACTION_TARGETS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { keyDoorCounts, MAX_DECOY_DOORS, MAX_KEYS, MIN_KEYS } from '@/math/key-doors'
 import { butterflyDecoyCount, butterflyFlowerCount, closestDecoyCount, closestGroupCount, closestQuestionCount, isArithmeticTrail, isClosestResultPractice, MAX_BUTTERFLY_DECOYS, MAX_BUTTERFLY_FLOWERS, MAX_CLOSEST_DECOYS, MAX_CLOSEST_GROUPS, mentalTypes, MIN_BUTTERFLY_FLOWERS, MIN_CLOSEST_QUESTIONS, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
-import { isWorksheetPractice } from '@/math/worksheet-practice'
+import { FRACTION_CHOICE_TRACK, isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
 import { BRICK_ROW_COUNTS, comparisonSelectionSize, comparisonTypes, SELECTION_COLUMN_COUNTS, SELECTION_ROW_COUNTS } from '@/math/comparison'
@@ -522,7 +522,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               <div className="select-shell" data-control-help>
                 <div className="help-field-heading">
                   <label htmlFor={quantityId}>
-                    {isClosest ? 'Calculs' : countsPairs ? 'Paires' : countsBowls ? 'Bols' : countsDiscs ? 'Disques' : countsAppleTrees ? 'Pommiers' : countsSupports ? (countsRugs ? 'Tapis' : 'Tables') : countsGroups ? 'Groupes' : grammarSituations?'SITUATIONS':isTransform
+                    {activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Droites' : isClosest ? 'Calculs' : countsPairs ? 'Paires' : countsBowls ? 'Bols' : countsDiscs ? 'Disques' : countsAppleTrees ? 'Pommiers' : countsSupports ? (countsRugs ? 'Tapis' : 'Tables') : countsGroups ? 'Groupes' : grammarSituations?'SITUATIONS':isTransform
                       ? 'Sommets'
                       : isReperage
                         ? 'Questions'
@@ -539,7 +539,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   aria-describedby={quantityHelp ? `${quantityId}-help` : undefined}
                   className={`pill-input${questionsInputOverflow ? ' is-overflow' : ''}`}
                   aria-label={
-                    isClosest ? 'Nombre de calculs' : countsPairs ? 'Nombre de paires' : countsBowls ? 'Nombre de bols' : countsDiscs ? 'Nombre de disques' : countsAppleTrees ? 'Nombre de pommiers' : countsSupports ? (countsRugs ? 'Nombre de tapis' : 'Nombre de tables') : countsGroups ? 'Nombre de groupes' : isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
+                    activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Nombre de droites' : isClosest ? 'Nombre de calculs' : countsPairs ? 'Nombre de paires' : countsBowls ? 'Nombre de bols' : countsDiscs ? 'Nombre de disques' : countsAppleTrees ? 'Nombre de pommiers' : countsSupports ? (countsRugs ? 'Nombre de tapis' : 'Nombre de tables') : countsGroups ? 'Nombre de groupes' : isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
                       ? 'Nombre de lignes'
                       : isSoutienMotsCount
                         ? 'Nombre de mots'

@@ -1,3 +1,4 @@
+import { FRACTION_CHOICE_TRACK, fractionChoiceTracksAreDistinct } from '@/math/worksheet-practice'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { ActivityQuestions, QuestionLockIcon, QuestionRemoveIcon, UnlockedQuestionsRefresh } from './ActivityQuestions'
 import { updateInlineCalculation, type InlineCalculation } from '@/components/generator/libre/arithmetic'
@@ -879,7 +880,7 @@ export function TpmLibreEditor({
           actions: {
             previous: liveArithmetic && !fixedTest && index > 0 ? () => moveItem(index, -1) : undefined,
             next: liveArithmetic && !fixedTest && index < items.length - 1 ? () => moveItem(index, 1) : undefined,
-            duplicate: liveArithmetic && !fixedTest && (maxQuestions == null || items.length < maxQuestions)
+            duplicate: liveArithmetic && exerciseType !== FRACTION_CHOICE_TRACK && !fixedTest && (maxQuestions == null || items.length < maxQuestions)
               ? () => duplicateItem(index) : undefined,
             remove: liveArithmetic && !fixedTest && !item.libreLocked && items.length > 1
               ? () => onChangeItems(items.toSpliced(index, 1)) : undefined,
@@ -1052,16 +1053,25 @@ function renderFields(
   }
   const series = liveArithmetic ? numberSequence(item, exerciseType, index) : undefined
   const problemNumbers = item.layout === 'text' ? problemNumberSource(item) : undefined
-  const construction = liveArithmetic && !problemNumbers && !(exerciseType === 'nombres-suite' && series)
+  let construction = liveArithmetic && !problemNumbers && !(exerciseType === 'nombres-suite' && series)
     ? mathValueEditor(item, exerciseType) : undefined
   const practice = liveArithmetic ? item.worksheetPractice : undefined
   if (practice) {
+    if (construction && practice.fractionChoice) {
+      const model = construction
+      construction = { ...model, change(position, value, drafts) {
+        const next = model.change(position, value, drafts)
+        if (typeof next === 'string') return next
+        const tracks = items.with(index, next).flatMap(({ worksheetPractice: data }) => data?.track ? [data.track] : [])
+        return fractionChoiceTracksAreDistinct(tracks) ? next : 'Chaque fraction doit correspondre à une seule droite.'
+      } }
+    }
     const editRow = (indexRow: number, changes: { question?: string; answer?: string }) => patch(index,
       withWorksheetPractice(item, { ...practice, rows: practice.rows?.map((row, i) => i === indexRow ? { ...row, ...changes } : row) }))
     const mosaic = practice.mosaic
     return <>
       {construction && <MathValueFields model={construction} item={item} transient={transient} onChange={next => patch(index, next)} />}
-      {!practice.arithmeticGrid && practice.rows?.map(({ question, answer }, i) => <details className="phrase-settings" key={i} open={!construction || undefined}>
+      {!practice.arithmeticGrid && !practice.fractionChoice && !practice.fractionTrack && practice.rows?.map(({ question, answer }, i) => <details className="phrase-settings" key={i} open={!construction || undefined}>
         <summary>Énoncé et corrigé {i + 1}</summary>
         <Field label="Énoncé"><LineInput value={question} wide ariaLabel={`Énoncé ${i + 1}`}
           onChange={value => editRow(i, { question: value })} /></Field>

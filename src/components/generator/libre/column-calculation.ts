@@ -1,5 +1,5 @@
 import { COLUMN_MULTIPLICATION_GRID_DIGITS, columnItem, divisionColumnItem, freeDivisionColumnItem, isColumnMultiplication,
-  MAX_DECIMAL_COLUMN_DIGITS, normalizeColumnLayouts, normalizeDivisionLayouts, resizeColumnGrids, twoDigitMulItem } from '@/math/column-arith'
+  MAX_DECIMAL_COLUMN_DIGITS, normalizeColumnLayouts, normalizeDivisionLayouts, resizeColumnGrids, twoDigitMulItem, usesRandomColumnDecimals } from '@/math/column-arith'
 import { roundToPlaces } from '@/math/difficulty'
 import type { MathItem } from '@/math/types'
 import { ADDITION_CARRY_TYPE, SUBTRACTION_EXCHANGE_TYPE, subtractionExchangeItem } from '@/math/guided-practice'
@@ -35,7 +35,16 @@ export function updateColumnCalculation(item: MathItem, exerciseType: string, a:
   const test = isTestColumnType(exerciseType)
   const empty = item.layout === 'column-empty' || Boolean(item.blankOperands)
   const columnMultiplication = isColumnMultiplication(exerciseType)
-  const precision = item.freeOperandPlaces
+  const randomDecimals = usesRandomColumnDecimals(exerciseType) && item.freeOperandPlaces?.some(places => places > 0)
+  let precision = item.freeOperandPlaces
+  if (randomDecimals) {
+    const first = [0, 1, 2, 3].find(places => fitsDecimals(a, places))
+    const second = [0, 1, 2, 3].find(places => fitsDecimals(b, places))
+    if (op === '÷' && second !== 0) return { error: 'Saisissez un diviseur entier.' }
+    if (first === undefined || second === undefined) return { error: 'Saisissez au plus trois décimales par nombre.' }
+    if (!first && !second) return { error: 'Utilisez au moins un nombre décimal.' }
+    precision = [first, second]
+  }
   if (!test && precision) {
     const [pa, pb] = precision
     if (!fitsDecimals(a, pa) || !fitsDecimals(b, pb)) {
@@ -57,6 +66,7 @@ export function updateColumnCalculation(item: MathItem, exerciseType: string, a:
     }
     const next = op === '÷' ? freeDivisionColumnItem(a, b, empty, precision, quotientPlaces)
       : columnItem(op, a, b, roundToPlaces(result, places), empty, precision, twoDigits)
+    if (randomDecimals && op === '÷' && !empty) next.prompt = undefined
     const built = columnMultiplication ? resizeColumnGrids([next], item.digitsA?.length)[0]
       : (op === '÷' ? normalizeDivisionLayouts([item, next]) : normalizeColumnLayouts([item, next]))[1]
     return { item: { ...item, ...built, libreError: undefined } }

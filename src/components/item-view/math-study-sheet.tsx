@@ -63,7 +63,9 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
         : subtraction?.column ? <SubtractionColumn numbers={subtraction.column} /> : null
   ))
   const sections: { title: string; content: ReactNode }[] = []
-  if (context || recall || discovery) sections.push({
+  const discoveryExample = lesson.exampleInDiscovery && reading.length
+    ? reading.map((text, index) => <p className="math-study-calculation" key={index}>{highlight(text)}</p>) : undefined
+  if (context || recall || discovery || discoveryExample) sections.push({
     title: 'Je découvre',
     content: (
       <div className="math-study-discovery">
@@ -72,7 +74,10 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
             <SubtractionObjectRow {...group} transparent />
             <figcaption>{text}</figcaption>
           </figure>)}
-        </div> : discovery && <figure>{discovery}</figure>}
+        </div> : discovery && <figure>{discovery}
+          {discoveryExample && <figcaption className="math-study-discovery-example">{discoveryExample}</figcaption>}
+        </figure>}
+        {!discovery && discoveryExample}
         {(context || recall) && <div className="math-study-context">
           {context && <p>{highlight(context)}</p>}
           {recall && <p>{recall}</p>}
@@ -91,7 +96,7 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
     />,
   })
   const openingCount = stepsOnSecondPage ? discoveryCount : sections.length
-  if (reading.length) sections.push({
+  if (reading.length && !discoveryExample) sections.push({
     title: examples.length || lesson.studyPractice ? 'Je forme' : 'J’utilise',
     content: reading.map((text, index) => (
       <p className={isCalculation(text) ? 'math-study-calculation' : undefined} key={index}>{highlight(text)}</p>

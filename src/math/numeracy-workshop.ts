@@ -1,3 +1,4 @@
+import { FRACTION_DENOMINATOR_VARIANTS } from './fraction-exercises'
 import { comparisonTypes, portraitComparisonVariants, selectionComparisonVariants } from './comparison'
 import { calcBound, distinctRangeValues, noWorksheetValues, roundToPlaces, type NumberRange } from './difficulty'
 import { ARITHMETIC_COLUMN_VARIANTS, ARITHMETIC_LINE_VARIANTS, fmt } from './column-arith'
@@ -35,6 +36,10 @@ export const FROG_COLORS = [
   { name: 'jaune', color: '#e8ba26' },
 ] as const
 export const NUMBER_LINE = 'nombres-droite-graduee'
+export const DECIMAL_NUMBER_LINE = 'decimaux-droite-graduee'
+export const isNumberLineWorkshop = (type: string) => type === NUMBER_LINE || type === DECIMAL_NUMBER_LINE
+const lineVariants = { fleches: 'Lire les flèches', bulles: 'Complète les bulles', ecart: 'L’écart entre les graduations',
+  intervalles: 'Colorier les intervalles', traits: 'Colorier les graduations' }
 export const NUMBER_SEQUENCE = 'nombres-suite'
 const NUMBER_SEQUENCE_LENGTH = 6
 export const NUMBER_SEQUENCES_TOPIC = 'suites-nombres'
@@ -61,10 +66,14 @@ export const NUMERACY_VARIANTS = {
   'division-colonne': ARITHMETIC_COLUMN_VARIANTS,
   [COMMON_NUMBER_LISTS]: { multiples: 'PPMC · Multiples', diviseurs: 'PGDC · Diviseurs' },
   'multiples-reconnaitre': { multiples: 'Reconnaître un multiple', diviseurs: 'Reconnaître un diviseur' },
+  ['fractions-add']: FRACTION_DENOMINATOR_VARIANTS,
+  ['fractions-sub']: FRACTION_DENOMINATOR_VARIANTS,
+  ['fractions-mul']: FRACTION_DENOMINATOR_VARIANTS,
+  ['fractions-div']: FRACTION_DENOMINATOR_VARIANTS,
   [BASE_TEN_EXCHANGES]: { blocs: 'Compter les pièces', argent: 'Échanger des billets et des pièces', somme: 'Somme des billets et des pièces' },
   [NUMBER_DECOMPOSITION]: { guidee: 'Aide sous les nombres', ligne: 'Exemple puis un seul trait' },
-  [NUMBER_LINE]: { bulles: 'Complète les bulles', ecart: 'L’écart entre les graduations', fleches: 'Lire les flèches',
-    intervalles: 'Colorier les intervalles', traits: 'Colorier les graduations' },
+  [NUMBER_LINE]: lineVariants,
+  [DECIMAL_NUMBER_LINE]: lineVariants,
   [countingTypes.write]: NUMBER_WRITING_VARIANTS,
   [SORT_NUMBERS]: { croissant: 'Du plus petit au plus grand', decroissant: 'Du plus grand au plus petit' },
   [FIND_EXTREME]: { petit: 'Le plus petit', grand: 'Le plus grand' },
@@ -83,7 +92,7 @@ type Chip = { text: string; color?: string; match?: boolean; pair?: number }
 type PromptRow = { text: string; answer: string }
 export type NumberWorkshop =
   | { kind:'sequence'; step:number; values:number[]; clues:number[]; stepDisplay?: SequenceStepDisplay }
-  | { kind:'axis'; variant:string; start:number; step:number; divisions:number; major:number; marks:number[] }
+  | { kind:'axis'; variant:string; start:number; step:number; divisions:number; major:number; marks:number[]; decimalScale?: number }
   | { kind:'base-ten'; amount:[number,number,number]; money:boolean; exchange:boolean }
   | { kind:'collection'; subject:'moutons'|'carres'|'billes'|'feuilles'; number:number; rows?:number; columns?:number }
   | { kind:'throws'; players:{ name:string; tokens:[number,number,number] }[] }
@@ -101,7 +110,7 @@ export function squareCollection(number: number, rows = 13, columns = 20) {
 
 export function isNumberWorkshop(type:string) {
   return isComparisonWorkshop(type) ||
-    [BASE_TEN_EXCHANGES, NUMBER_LINE, NUMBER_TAGS, THROWING_GAME, NUMBER_RIDDLES, LARGE_COLLECTIONS, NUMBER_SEQUENCE].includes(type)
+    [BASE_TEN_EXCHANGES, NUMBER_LINE, DECIMAL_NUMBER_LINE, NUMBER_TAGS, THROWING_GAME, NUMBER_RIDDLES, LARGE_COLLECTIONS, NUMBER_SEQUENCE].includes(type)
 }
 
 export function comparisonWorkshopExercise(variant: string) {
@@ -262,7 +271,7 @@ function comparison(variant: string, rng: Rng, palette: typeof beamColors, numbe
 export function numberWorkshopAnswer(data:NumberWorkshop):string {
   switch(data.kind) {
     case 'sequence':return data.values.filter((_,i)=>!data.clues.includes(i)).map(fmt).join(' · ')
-    case 'axis':return data.marks.join(' · ')
+    case 'axis':return data.marks.map(value => fmt(value / (data.decimalScale ?? 1))).join(' · ')
     case 'base-ten':return String(data.amount[0]*100+data.amount[1]*10+data.amount[2])
     case 'collection':return String(data.number)
     case 'throws': return data.players.map(({tokens:[a,b,c]})=>a*100+b*10+c).join(' · ')
@@ -286,13 +295,17 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
   configuredComparisonNumberCount?: number, comparisonPlainNumbers?: boolean, difficulty: Difficulty = 'moyen',
   range?: NumberRange): { instruction:string; items:MathItem[] } | undefined {
   if(!isNumberWorkshop(type))return undefined
-  if (type === NUMBER_LINE && (variant === 'bulles' || variant === 'ecart')) {
+  const axis = isNumberLineWorkshop(type)
+  const decimalLine = type === DECIMAL_NUMBER_LINE
+  const precisionOffset = decimalLine ? int(rng, 0, 1) : 0
+  if (axis && (variant === 'bulles' || variant === 'ecart')) {
     const { type: countingType, instruction } = NUMBER_LINE_COUNTING_VARIANTS[variant]
-    return { instruction, items: countingItems(countingType, count, rng, undefined, range) ?? [] }
+    return { instruction: decimalLine && variant === 'bulles' ? 'Observe les nombres déjà écrits. Complète les bulles vides.' : instruction,
+      items: countingItems(countingType, count, rng, undefined, range, undefined, undefined, decimalLine) ?? [] }
   }
   const max = range?.max ?? calcBound(difficulty)
   const min = range?.min ?? 0
-  const selected = comparisonWorkshopVariant(type, variant) ?? variant ?? (type === NUMBER_LINE ? 'fleches' : 'blocs')
+  const selected = comparisonWorkshopVariant(type, variant) ?? variant ?? (axis ? 'fleches' : 'blocs')
   const boundsStep = selected === 'encadrer-10' ? 10 : selected === 'encadrer-100' ? 100 : undefined
   const integerMin = Math.ceil(min)
   const boundsMax = boundsStep ? Math.floor(max / boundsStep) * boundsStep - 1 : 0
@@ -335,17 +348,20 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
       return { kind: 'sequence', step: step / scale, values: sequenceValues(start / scale, step / scale),
         clues: [visible, visible + 1] }
     }
-    if(type===NUMBER_LINE){
+    if (axis) {
+      const decimalScale = decimalLine ? (i + precisionOffset) % 2 ? 100 : 10 : undefined
       const divisions=selected==='intervalles'?12:selected==='traits'?50:28
       const steps=selected==='intervalles'?[2,5,10,20,50,100]:selected==='traits'?[1,2,5,10,20,50]:[1,1,2,5,10,20,50,100]
-      const available = steps.filter(step => Math.ceil(min / step) + divisions <= Math.floor(max / step))
+      const available = decimalScale ? (selected === 'intervalles' ? [2, 5, 10] : [1, 2, 5, 10])
+        : steps.filter(step => Math.ceil(min / step) + divisions <= Math.floor(max / step))
       if (!available.length) return
       const step=pick(rng,available)
-      const start=step*int(rng,Math.ceil(min / step),Math.floor(max/step)-divisions)
+      const start = decimalScale ? decimalScale * int(rng, 1, 8) + step * int(rng, 0, 8)
+        : step * int(rng, Math.ceil(min / step), Math.floor(max / step) - divisions)
       const marks=selected==='intervalles'?shuffle(rng,[1,2,3,4,5,6,7,8,9,10]).slice(0,5).map(v=>start+v*step+int(rng,1,step-1)):
         selected==='traits'?shuffle(rng,Array.from({length:divisions-3},(_,i)=>i+2)).slice(0,5).map(v=>start+v*step):
           [start+int(rng,3,11)*step,start+int(rng,16,25)*step]
-      return {kind:'axis',variant:selected,start,step,divisions,major:selected==='traits'?10:selected==='intervalles'?2:10,marks}
+      return {kind:'axis',variant:selected,start,step,divisions,major:selected==='traits'?10:selected==='intervalles'?2:10,marks,decimalScale}
     }
     if (type === LARGE_COLLECTIONS) return squareCollection(int(rng, 113, 194))
     if(type===BASE_TEN_EXCHANGES){
@@ -387,7 +403,7 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
     : selected === 'ranger' ? `Range les nombres ${ascending ? 'du plus petit au plus grand' : 'du plus grand au plus petit'}.`
     : extremeColor ? `Colorie ${extremeColor.name} la case du ${greatest ? 'plus grand' : 'plus petit'} nombre.`
     : boundsStep ? `Encadre chaque nombre entre les deux ${boundsStep === 10 ? 'dizaines' : 'centaines'} qui l’entourent.`
-    : type===NUMBER_RIDDLES ? NUMBER_RIDDLE_INSTRUCTION : type===NUMBER_SEQUENCE?'Complète les suites.':type===NUMBER_LINE?
+    : type===NUMBER_RIDDLES ? NUMBER_RIDDLE_INSTRUCTION : type===NUMBER_SEQUENCE?'Complète les suites.':axis ?
     selected==='intervalles'?'Colorie l’intervalle de chaque nombre avec sa couleur.':
       selected==='traits'?'Colorie la graduation de chaque nombre avec sa couleur.':'Écris les nombres indiqués par les flèches.':''
   const maximum = type === LARGE_COLLECTIONS ? 1 : beams ? COLOR_BEAMS_MAX_DISCS

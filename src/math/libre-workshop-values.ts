@@ -131,12 +131,15 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
     })
   }
   if (workshop?.kind === 'axis') {
-    const { start, step, divisions, marks, variant } = workshop
+    const { start, step, divisions, marks, variant, decimalScale = 1 } = workshop
     return model([
-      control('Début de la droite', start, -9999, 9999),
-      control('Pas d’une graduation', step, variant === 'intervalles' ? 2 : 1, 100),
-      ...marks.map((value, index) => control(`Nombre repéré ${index + 1}`, value, -9999, 19999)),
-    ], ([newStart, newStep, ...enteredMarks], position) => {
+      control('Début de la droite', start / decimalScale, -9999, 9999, decimalScale === 1),
+      control('Pas d’une graduation', step / decimalScale, (variant === 'intervalles' ? 2 : 1) / decimalScale, 100, decimalScale === 1),
+      ...marks.map((value, index) => control(`Nombre repéré ${index + 1}`, value / decimalScale, -9999, 19999, decimalScale === 1)),
+    ], (values, position) => {
+      const scaled = values.map(value => Math.round(value * decimalScale))
+      if (scaled.some((value, index) => value / decimalScale !== values[index])) return 'Respectez la précision de la graduation.'
+      const [newStart, newStep, ...enteredMarks] = scaled
       const newMarks = position >= 2 ? enteredMarks : marks.map(value => {
         const coordinate = (value - start) / step
         const tick = Math.floor(coordinate)

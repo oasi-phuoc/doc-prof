@@ -32,6 +32,7 @@ const SUBTRACTION_COLUMN_VARIANTS = {
 export const isSchoolColumn = (type: string) => type === ADDITION_COLUMN || type === SUBTRACTION_COLUMN
 export const isSchoolColumnLayout = (type: string) =>
   isSchoolColumn(type) || type === LEGACY_ADDITION_COLUMN || type === LEGACY_SUBTRACTION_COLUMN
+export const usesRandomColumnDecimals = (type: string) => isSchoolColumnLayout(type) || isColumnMultiplication(type) || isColumnDivision(type)
 export const hasAdjustableColumnGrid = (type: string) => isSchoolColumnLayout(type) || isColumnMultiplication(type)
 export const schoolColumnVariants = (type: string) =>
   type === SUBTRACTION_COLUMN ? SUBTRACTION_COLUMN_VARIANTS : ADDITION_COLUMN_VARIANTS

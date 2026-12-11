@@ -1033,6 +1033,20 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
     )
   }
 
+  const common = /^(PGDC|PPMC)\s*(\(.+\))\s*=\s*$/u.exec(prompt)
+  if (common) return <div className="common-number-equation">
+    <strong>{common[1]}</strong><span>{common[2]}</span><span>=</span>
+    <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? item.answer : '\u00a0'}</span>
+  </div>
+
+  const modernReading = /^Le (numérateur|dénominateur) de (.+) est$/u.exec(prompt)
+  const savedReading = /^Dans (.+), le (numérateur|dénominateur) est$/u.exec(prompt)
+  const reading = modernReading ?? (savedReading && [savedReading[0], savedReading[2]!, savedReading[1]!])
+  if (reading) return <div className="fraction-read-equation">
+    <span>Le {reading[1]} de</span><FractionView value={reading[2]!} /><span>est</span>
+    <span className="inline-blank fraction-read-answer">{show ? item.answer : '\u00a0'}</span>
+  </div>
+
   const parsed = parseBinaryEquation(prompt)
   if (parsed) {
     return (

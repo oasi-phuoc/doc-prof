@@ -143,6 +143,11 @@ export function DivisionColumn({ item, mode, centered = false }: { item: MathIte
   const empty = Boolean(item.blankOperands)
   const workRows = item.digitsPartials ?? []
   const decimalPlaces = item.decimalPlaces ?? 0
+  const originalPlaces = item.freeOperandPlaces?.[1] === 0 ? item.freeOperandPlaces[0] : decimalPlaces
+  const extraZeros = show ? 0 : Math.max(0, decimalPlaces - originalPlaces)
+  const dividendDigits = extraZeros && item.digitsA
+    ? item.digitsA.map((digit, index, digits) => index >= digits.length - extraZeros ? '' : digit)
+    : item.digitsA
   const fixedRows = item.divisionRows ?? 0
   const digitCount = Math.max(2, (item.digitsA?.length ?? 0) + Math.max(item.digitsB?.length ?? 0, item.digitsResult?.length ?? 0))
   const className = `division-column school${centered ? ' has-centered-heading' : ''}`
@@ -151,7 +156,7 @@ export function DivisionColumn({ item, mode, centered = false }: { item: MathIte
   if (fixedRows > 0) {
     const width = Math.max(1, item.digitsA?.length ?? 5)
     const rightWidth = Math.max(1, item.digitsB?.length ?? width)
-    const left = [item.digitsA ?? blankDigits(width), ...workRows]
+    const left = [dividendDigits ?? blankDigits(width), ...workRows]
     while (left.length < fixedRows) left.push(blankDigits(width))
     const right = [item.digitsB ?? blankDigits(rightWidth), item.digitsResult ?? blankDigits(rightWidth)]
     while (right.length < fixedRows) right.push(blankDigits(rightWidth))
@@ -200,7 +205,7 @@ export function DivisionColumn({ item, mode, centered = false }: { item: MathIte
           <div className="column-line">
             <span className="column-line-sign" aria-hidden />
             <DigitRow
-              digits={item.digitsA}
+              digits={dividendDigits}
               empty={empty}
               showAnswer={show}
               answerDigits={item.digitsA}

@@ -96,7 +96,6 @@ export const MATH_GLOSSARY_TOPICS = {
     ["demi", "Demi", "Une des deux parts égales d’une unité. On l’écrit 1/2.", "Une moitié d’un disque est colorée."],
     ["tiers", "Tiers", "Une des trois parts égales d’une unité. On l’écrit 1/3.", "Une des trois parts égales d’un disque est colorée."],
     ["quart", "Quart", "Une des quatre parts égales d’une unité. On l’écrit 1/4.", "Un quart d’un disque est coloré."],
-    ["sixieme", "Un sixième", "Une des six parts égales d’une unité. On l’écrit 1/6.", "Un morceau blanc sur six morceaux égaux de chocolat."],
     ["simplifier", "Simplifier une fraction", "Diviser le numérateur et le dénominateur par le même nombre non nul pour garder la même valeur.", "Quatre sixièmes occupent la même longueur que deux tiers."],
   ],
   'lecture-graphiques': [

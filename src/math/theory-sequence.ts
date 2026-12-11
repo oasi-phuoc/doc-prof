@@ -11,7 +11,7 @@ import { FISHING_DIVISION, FISHING_MULTIPLICATION, MISSING_NUMBER_TYPES } from '
 import { pictureMathTypes } from './arithmetic-pictures'
 import { mentalTypes } from './mental-practice'
 import { SPLIT_PRODUCTS } from './measurement-workshop'
-import { CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK } from './worksheet-practice'
+import { FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK } from './worksheet-practice'
 import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
 
@@ -100,7 +100,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Si 12 = 3 × 4, alors 12 est un multiple de 3 et 3 est un diviseur de 12. Je cherche le plus grand diviseur commun ou le plus petit multiple commun positif.'),
   ],
   fractions: [
-    unit('lecture', ['fractions'], ['fractions-identifier', 'fractions-colorier', 'fractions-lire-figure'],
+    unit('lecture', ['fractions'], ['fractions-identifier', FRACTION_PARTITION, FRACTION_NUMBER_LINE, FRACTION_CHOICE_TRACK, 'fractions-colorier', 'fractions-lire-figure'],
       'Les parts qui forment l’unité doivent avoir la même taille.', 'Le dénominateur compte les parts égales de l’unité. Le numérateur compte les parts prises.'),
     unit('equivalence', ['fractions-equivalentes-theorie'], ['fractions-equivalentes', 'fractions-simplifier'],
       'Applique la même opération au numérateur et au dénominateur.', 'Je multiplie ou je divise les deux nombres par un même nombre non nul pour garder la valeur.'),
@@ -108,7 +108,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Le nombre du haut est celui que tu divises.', 'J’écris une fraction sous forme décimale en divisant le numérateur par le dénominateur.'),
     unit('comparaison', ['fractions-comparer-theorie'], ['fractions-comparer'],
       'Deux dénominateurs différents correspondent à des parts de tailles différentes.', 'Je mets les fractions au même dénominateur avant de comparer les numérateurs.'),
-    unit('sommes-differences', ['fractions-addition-theorie'], ['fractions-add'],
+    unit('sommes-differences', ['fractions-addition-theorie'], ['fractions-add', 'fractions-sub'],
       'Quand les parts sont de même taille, le dénominateur reste le même.', 'Je trouve un dénominateur commun, puis j’additionne ou je soustrais les numérateurs.'),
     unit('produits', ['fractions-multiplication-theorie'], ['fractions-mul'],
       'Les dénominateurs se multiplient aussi.', 'Je multiplie les numérateurs entre eux et les dénominateurs entre eux.'),
@@ -116,17 +116,17 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Retourne seulement la fraction après le signe ÷.', 'Je divise par une fraction en multipliant par son inverse.'),
   ],
   decimaux: [
-    unit('droite', ['decimaux-droite'], ['decimaux-droite-guide'],
+    unit('droite', ['decimaux-droite'], ['decimaux-droite-graduee', 'decimaux-placer-droite', 'decimaux-bonne-place'],
       'Entre 2 et 3, dix intervalles égaux valent chacun un dixième.', 'Je compte les intervalles à partir d’un repère connu.'),
     unit('comparaison', ['decimaux-comparer'], ['decimaux-comparer'],
       '3,8 et 3,80 ont la même valeur.', 'Je compare les parties entières, puis les dixièmes et les rangs suivants.'),
-    unit('addition', ['decimaux'], ['decimaux-add-colonne', 'decimaux-add-colonne-poser'],
+    unit('addition', ['decimaux'], [],
       'Les virgules se placent les unes sous les autres.', 'J’aligne les chiffres par rang et je garde la place de la virgule au résultat.'),
-    unit('soustraction', ['decimaux-soustraction'], ['decimaux-sub-colonne', 'decimaux-sub-colonne-poser'],
+    unit('soustraction', ['decimaux-soustraction'], [],
       '4,8 peut s’écrire 4,80 pour faire apparaître les centièmes.', 'J’aligne les virgules et je soustrais en commençant par le rang à droite.'),
-    unit('multiplication', ['decimaux-produit'], ['decimaux-mul-colonne', 'decimaux-mul-colonne-poser'],
+    unit('multiplication', ['decimaux-produit'], [],
       'Compte les chiffres après la virgule dans les deux facteurs.', 'Je place la virgule en utilisant le total des rangs décimaux des facteurs.'),
-    unit('division', ['decimaux-quotient', 'decimaux-diviseur'], ['decimaux-div-colonne', 'decimaux-div-colonne-poser'],
+    unit('division', ['decimaux-quotient', 'decimaux-diviseur'], [],
       'Pour rendre entier un diviseur décimal, multiplie les deux nombres par la même puissance de 10.', 'Je vérifie une division sans reste en multipliant le quotient par le diviseur.'),
     unit('calcul-en-ligne', ['decimaux-calculs-en-ligne'], ['decimaux-mul-ligne', 'decimaux-div-ligne'],
       'Estime d’abord le résultat. Cela aide à repérer une virgule mal placée.', 'La multiplication et la division sont des opérations inverses. Je peux passer de l’une à l’autre pour vérifier mon résultat.'),

@@ -34,3 +34,6 @@
   align-items: baseline;
   gap: .55em;
 }
+
+.common-number-list-rows{grid-template-columns:9em minmax(0,1fr);column-gap:15px}
+.a5-half .common-number-list-rows{grid-template-columns:7.5em minmax(0,1fr)}

@@ -60,7 +60,7 @@ export function commonNumberListItems(variant: string | undefined, count: number
 
 export function recognizeMultipleItem(multiple: number, divisor: number, variant?: string): MathItem {
   const prompt = variant === 'diviseurs'
-    ? `${divisor} est-il un diviseur de ${multiple} ?`
-    : `${multiple} est-il un multiple de ${divisor} ?`
-  return { layout: 'select', prompt, options: ['Oui', 'Non'], answer: multiple % divisor === 0 ? 'Oui' : 'Non' }
+    ? `${divisor} est un diviseur de ${multiple}.`
+    : `${multiple} est un multiple de ${divisor}.`
+  return { layout: 'select', prompt, options: ['Vrai', 'Faux'], answer: multiple % divisor === 0 ? 'Vrai' : 'Faux' }
 }

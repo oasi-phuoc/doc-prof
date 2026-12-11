@@ -1,7 +1,7 @@
 import { fmt } from './column-arith'
 import { control, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
-import { calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
+import { fractionChoiceAxis, fractionChoiceItem, fractionTrackPractice, calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
 
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
@@ -118,6 +118,50 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
       const nextTrack = { ...track, start: start!, end: end!, points, labels: integerTrackLabels(start!, end!, step) }
       return update({ track: nextTrack, trackProducts: factors,
         rows: factors ? calculationPlacementRows(factors, points, trackOperator) : largeNumberPlacementRows(points) })
+    })
+  }
+  if (practice.track && practice.decimalTrackScale) {
+    const track = practice.track
+    const scale = practice.decimalTrackScale
+    return model([control('Début de la droite', track.start / scale, 0, 9999, false),
+      control('Pas', (track.step ?? 1) / scale, 1 / scale, 100, false),
+      ...track.points.map(({ at, label }) => control('Point ' + label, at / scale, 0, 9999, false))],
+    (values, position) => {
+      const scaled = values.map(value => Math.round(value * scale))
+      if (scaled.some((value, index) => value / scale !== values[index])) return 'Respectez la précision de la graduation.'
+      const [start, step, ...positions] = scaled
+      const previousStep = track.step ?? 1
+      const end = start! + (track.end - track.start) / previousStep * step!
+      const points = track.points.map((point, index) => ({
+        ...point, at: position < 2 ? start! + (point.at - track.start) / previousStep * step! : positions[index]!,
+      }))
+      if (new Set(points.map(point => point.at)).size !== points.length ||
+          points.some(({ at }) => at <= start! || at >= end || (at - start!) % step! !== 0)) {
+        return 'Placez chaque lettre sur une graduation différente de la droite.'
+      }
+      const labels = integerTrackLabels(start!, end, step!).map(({ at }) => ({ at, text: fmt(at / scale) }))
+      return update({ track: { start: start!, end, step, labelEvery: 5 * step!, points, labels },
+        rows: largeNumberPlacementRows(points, scale) })
+    })
+  }
+  if (practice.fractionTrack && practice.track) {
+    const track = practice.track
+    return model(track.points.map(point => control('Point ' + point.label + ' · numérateur', point.at, track.start, track.end)), values => {
+      if (new Set(values).size !== values.length) return 'Choisissez une graduation différente par lettre.'
+      return update(fractionTrackPractice({ ...track, points: track.points.map((point, index) => ({ ...point, at: values[index]! })) }))
+    })
+  }
+  if (practice.fractionChoice && practice.track) {
+    const track = practice.track
+    const point = track.points[0]!
+    return model([
+      control('Début de la droite', track.start / track.labelEvery, 0, 4),
+      control('Fin de la droite', track.end / track.labelEvery, 1, 5),
+      control('Dénominateur', track.labelEvery, 2, 12),
+      control('Numérateur de ' + point.label, point.at, 1, 60),
+    ], ([start, end, parts, at]) => {
+      if (start! >= end! || at! < start! * parts! || at! > end! * parts!) return 'Choisissez des bornes qui contiennent la fraction.'
+      return fractionChoiceItem({ ...fractionChoiceAxis(start!, end!, parts!), points: [{ ...point, at: at! }] }, item)
     })
   }
   const tracks = practice.tracks ?? (practice.track ? [practice.track] : [])

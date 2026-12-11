@@ -1,3 +1,4 @@
+import { drawFractionChoiceTrack, FRACTION_CHOICE_TRACK, fractionChoiceItem } from '@/math/worksheet-practice'
 import { hasFlatRegeneration, isTestColumnType, liveEditorProfile } from './profiles'
 import { illustratedVocabCandidates } from './illustrated-vocab'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
@@ -87,6 +88,21 @@ export function rerollFlatActivity(
     ? Boolean(item.libreId && targeted.has(item.libreId))
     : !item.logistiqueRetained)
   if (!items.some(eligible)) return page
+
+  if (block.exerciseType === FRACTION_CHOICE_TRACK && items.every(item => item.worksheetPractice?.fractionChoice)) {
+    const tracks = items.map(item => item.worksheetPractice!.track!)
+    const rng = createRng(pageSeed + newSeed)
+    const next = items.map((item, index) => {
+      if (!eligible(item)) return item
+      const line = drawFractionChoiceTrack(tracks, index, rng)
+      if (!line) return item
+      tracks[index] = line
+      return fractionChoiceItem(line, item)
+    })
+    return setPageBlock(page, blockIndex, right
+      ? { a5RightLibre: { id: activityId, items: next, instruction: instruction ?? old.instruction, count: next.length } }
+      : { libreId: activityId, libreItems: next, libreInstruction: instruction ?? old.instruction })
+  }
 
   const groupedProblem = isCfrProblemExercise(block.exerciseType)
   const countingPuzzle = items[0]?.counting

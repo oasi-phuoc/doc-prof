@@ -1,3 +1,4 @@
+import { supportsComparisonAnswerFormat } from '@/math/comparison'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { countingChoices, countingTypes, FRENCH_COUNTING_CASES, NUMBER_CHOICE_COUNTS } from '@/math/counting'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
@@ -21,7 +22,7 @@ import { groupedProblemOperationFilter, groupedProblemOperations, groupedProblem
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, countingCollectionTemplateFor } from '@/math/counting-collections'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
-import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, NUMBER_LINE, NUMBER_SEQUENCE, SEQUENCE_STEP_DISPLAYS, sequenceStepLimit, type NumeracyVariantType, type SequenceStepDisplay } from '@/math/numeracy-workshop'
+import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, isNumberLineWorkshop, NUMBER_SEQUENCE, SEQUENCE_STEP_DISPLAYS, sequenceStepLimit, type NumeracyVariantType, type SequenceStepDisplay } from '@/math/numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticVariants, pictureMathTypes } from '@/math/arithmetic-pictures'
@@ -220,7 +221,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const santeLevel = santeBodyGame ? activeBlock.santeBodyGameLevel ?? 'A1' : santeMenuLevel
   const numeracyVariants = NUMERACY_VARIANTS[activeBlock.exerciseType as NumeracyVariantType]
   const compareOperations = comparisonOperations(activeBlock.exerciseType)
-  const comparisonFormat = activePage.domain === 'algèbre' && (compareOperations || activeBlock.exerciseType === 'nombres-comparer')
+  const comparisonFormat = supportsComparisonAnswerFormat(activeBlock.exerciseType)
   const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType]
   const schoolColumn = isSchoolColumn(activeBlock.exerciseType)
   const operationTable = isOperationTable(activeBlock.exerciseType)
@@ -619,7 +620,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
               {numeracyVariants && (
                 <SelectBox label="Variante" value={activeBlock.exerciseType === BASE_TEN_EXCHANGES && activeBlock.numeracyVariant === 'compter'
-                  ? 'blocs' : activeBlock.numeracyVariant ?? (activeBlock.exerciseType === NUMBER_LINE ? 'fleches' : Object.keys(numeracyVariants)[0])}
+                  ? 'blocs' : activeBlock.numeracyVariant ?? (isNumberLineWorkshop(activeBlock.exerciseType) ? 'fleches' : Object.keys(numeracyVariants)[0])}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), numeracyVariant: value,
                     ...(activeBlock.exerciseType === ILLUSTRATED_DIVISION && { numberSecondMin: undefined, numberSecondMax: undefined }),
                   })}>

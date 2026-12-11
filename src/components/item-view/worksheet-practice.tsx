@@ -1,20 +1,21 @@
+import { FractionAnswerBlank, FractionView } from '@/components/math/FractionView'
 import { Fragment } from 'react'
 import { integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
-export function PracticeNumberTrack({ track, show, compact = false }: { track: PracticeTrack; show: boolean; compact?: boolean }) {
+export function PracticeNumberTrack({ track, show, compact = false, fractionLetters = false }: { track: PracticeTrack; show: boolean; compact?: boolean; fractionLetters?: boolean }) {
   const width = 610
   const from = 30
   const to = width - from
   const step = track.step ?? 1
-  const axis = compact ? 39 : 55
+  const axis = fractionLetters ? 53 : compact ? 39 : 55
   const x = (at: number) => from + (at - track.start) * (to - from) / (track.end - track.start)
   const ticks = Array.from({ length: (track.end - track.start) / step + 1 }, (_, i) => track.start + i * step)
   const points = track.points.filter(({ given }) => given || show).slice().sort((a, b) => a.at - b.at)
-  const labels = compact && track.labels.length <= 2 && step > 0
+  const labels = compact && track.labelEvery === step && track.labels.length <= 2 && step > 0
     ? integerTrackLabels(track.start, track.end, step) : track.labels
   const ticksWithLabels = new Set(labels.filter(({ solution }) => show || !solution).map(({ at }) => at))
-  return <svg className="practice-track practice-number-track" viewBox={`0 0 ${width} ${compact ? 68 : 100}`}
+  return <svg className="practice-track practice-number-track" viewBox={`0 0 ${width} ${fractionLetters ? 82 : compact ? 68 : 100}`}
     role="img" aria-label="Droite graduée">
     <path d={`M8 ${axis}H${width - 8}l-7 -4m7 4-7 4`} />
     {ticks.map(at => {
@@ -26,6 +27,17 @@ export function PracticeNumberTrack({ track, show, compact = false }: { track: P
       x={x(at)} y={axis + 25}
       textAnchor={text.length > 6 && at === track.start ? 'start' : text.length > 6 && at === track.end ? 'end' : 'middle'}>{text}</text>)}
     {points.map(({ at, label, given }, i) => {
+      if (fractionLetters) {
+        const index = track.points.findIndex(point => point.label === label)
+        const left = x(at)
+        const bottom = axis - 13 - (i > 0 && left - x(points[i - 1]!.at) < 28 ? 19 : 0)
+        const width = label.length > 1 ? 27 : 20
+        return <g key={label} className="fraction-axis-point" data-fraction-color={index}>
+          <path d={`M${left} ${bottom}V${axis - 4}m-3-4 3 4 3-4`} />
+          <rect x={left - width / 2} y={bottom - 18} width={width} height={18} rx={3} />
+          <text x={left} y={bottom - 9} textAnchor="middle" dominantBaseline="central">{label}</text>
+        </g>
+      }
       const tip = i > 0 && x(at) - x(points[i - 1]!.at) < 45 ? axis - 26 : axis - 17
       return <g key={label} className={given ? undefined : 'practice-solution-mark'}>
         <path d={`M${x(at)} ${tip}V${axis - 8}m-3-4 3 4 3-4`} />
@@ -128,7 +140,36 @@ function PrioritySquare({ puzzle, show }: { puzzle: NonNullable<WorksheetPractic
   </svg>
 }
 
+function FractionTrackView({ track, rows, show }: { track: PracticeTrack; rows: WorksheetPractice['rows']; show: boolean }) {
+  return <div className="fraction-track-practice">
+    {[true, false].map((given, index) => <div className="fraction-track-question" key={index}>
+      <p>{rows?.[index]?.question}</p>
+      <div className="fraction-track-entries">{track.points.filter(point => Boolean(point.given) === given).map(point =>
+        <span className="fraction-track-entry" key={point.label}>
+          <b className="fraction-letter" data-fraction-color={track.points.indexOf(point)}>{point.label}</b>
+          <span>=</span>
+          {show || !given ? <FractionView value={point.at + '/' + track.labelEvery} /> : <FractionAnswerBlank />}
+        </span>)}</div>
+    </div>)}
+    <PracticeNumberTrack track={track} show={show} fractionLetters />
+  </div>
+}
+
+export function FractionChoiceTracks({ tracks, show }: { tracks: PracticeTrack[]; show: boolean }) {
+  const choices = tracks.map(track => ({ ...track.points[0]!, denominator: track.labelEvery })).sort((a, b) => a.label.localeCompare(b.label))
+  return <div className="fraction-choice-practice">
+    <div className="fraction-track-entries">{choices.map(({ at, label, denominator }) =>
+      <span className="fraction-track-entry" key={label}><b>{label}</b><span>=</span><FractionView value={at + '/' + denominator} /></span>)}
+    </div>
+    {tracks.map((track, index) => <div className="fraction-choice-axis" data-fraction-color={index} key={index}>
+      <b className="fraction-letter">{index + 1}</b><PracticeNumberTrack track={track} show={show} compact />
+    </div>)}
+  </div>
+}
+
 export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
+  if (activity.fractionTrack && activity.track) return <FractionTrackView track={activity.track} rows={activity.rows} show={show} />
+  if (activity.fractionChoice && activity.track) return <FractionChoiceTracks tracks={[activity.track]} show={show} />
   return <div className="worksheet-practice">
     {!activity.arithmeticGrid && activity.rows?.map(({ question, answer }, index) => {
       const entries = activity.track?.points.length ? question.replace(/^Place /, '').replace(/\.$/, '').split(' · ') : []
@@ -136,7 +177,7 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
       return <div className="practice-row" key={index}>
         {boxed ? <div className="practice-track-entries">{entries.map((entry, entryIndex) => <span key={entryIndex}>{entry}</span>)}</div> : <p>{question}</p>}
         {activity.grids?.[index] && <UnitGrid model={activity.grids[index]} show={show} />}
-        <span className="practice-answer">{show && <b className="practice-correct">{answer}</b>}</span>
+        {!activity.partitions && <span className="practice-answer">{show && <b className="practice-correct">{answer}</b>}</span>}
       </div>
     })}
     {activity.track && <PracticeNumberTrack track={activity.track} show={show} compact={activity.compactTrack} />}
@@ -150,6 +191,7 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
         </div>
       </div>)}
     </div>}
+    {show && activity.partitions && activity.rows?.map(({ answer }, index) => <div className="practice-correct" key={index}>{answer}</div>)}
     {activity.arithmeticGrid && <CrossedNumbers grid={activity.arithmeticGrid} show={show} />}
     {activity.pyramid && <HexagonPyramid pyramid={activity.pyramid} show={show} />}
     {activity.priority && <PrioritySquare puzzle={activity.priority} show={show} />}

@@ -41,6 +41,7 @@ export type MathTheoryLesson = {
   words: Array<[word: string, definition: string, role?: MathTheoryRole, image?: { src: string; alt: string }]>
   steps: string[]
   example: string
+  exampleInDiscovery?: true
   studyPractice?: Extract<import('@/francais/grammar-theory').GrammarTheoryBlock, { kind: 'practice' }>
   studyTakeaway?: string
   studyWordWidths?: number[]
@@ -263,7 +264,7 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
       'Je choisis le plus grand diviseur commun, 2. C’est le PGDC.',
     ],
     example: 'Le PPMC de 4 et de 6 est 12. Le PGDC de 4 et de 6 est 2.',
-    visualAlt: 'Les multiples de 4 sont 4, 8, 12, 16 et ainsi de suite. Ceux de 6 sont 6, 12, 18, 24 et ainsi de suite. Le PPMC est 12. Les diviseurs de 4 sont 1, 2 et 4. Ceux de 6 sont 1, 2, 3 et 6. Le PGDC est 2.',
+    visualAlt: 'Les multiples de 4 sont 4, 8, 12, 16 et ainsi de suite. Ceux de 6 sont 6, 12, 18, 24 et ainsi de suite. Le PPMC est 12. Le dessin montre les diviseurs 2 et 4 pour 4, puis 2, 3 et 6 pour 6. Le PGDC est 2.',
     illustration: 'multiples',
   },
   fractions: {
@@ -590,7 +591,9 @@ const theoryNumerals = [
 
 function geometryTheoryPart(part: MathTheoryLesson, guide: MathTheoryGuideDetails): MathTheoryLesson {
   const detail = geometryTheoryDetails.get(part.illustration ?? '')
-  if (!detail) return { ...part, guide }
+  if (!detail) return { ...part, guide,
+    ...(part.illustration === extra.decimalLine.illustration && { exampleInDiscovery: true as const, singleStudyPage: true as const }),
+  }
   const lesson = { ...part, ...detail.changes }
   return {
     ...lesson,

@@ -3,7 +3,7 @@ import { createRng, shuffle } from '@/math/rng'
 import { compareExact, type Rational } from './exact-math'
 import type { Choice } from './types'
 
-const TYPES = new Set(['fractions-identifier', 'fractions-equivalentes', 'fractions-simplifier', 'fractions-add', 'fractions-mul', 'fractions-div'])
+const TYPES = new Set(['fractions-identifier', 'fractions-equivalentes', 'fractions-simplifier', 'fractions-add', 'fractions-sub', 'fractions-mul', 'fractions-div'])
 type Fraction = Rational & { rawNumerator: bigint; rawDenominator: bigint }
 type Verified = { prompt: string; model: string; value: Rational; correctText: string; integer: boolean; distractors: Rational[] } | { reason: string }
 
@@ -49,10 +49,12 @@ export function verifiedFractions(item: MathItem, exerciseType: string): Verifie
   if (!answer) return fail('le corrigé doit être un entier ou une fraction à dénominateur positif non nul.')
   let value: Rational, model: string, question = prompt, distractors: Rational[] = []
   if (exerciseType === 'fractions-identifier') {
-    const match = /^Dans (.+), le (numérateur|dénominateur) est$/.exec(prompt)
-    const given = match && fraction(match[1]!)
-    if (!given || !match![1]!.includes('/')) return fail('la fraction et le terme demandé ne sont pas identifiables.')
-    const numerator = match![2] === 'numérateur'
+    const newer = /^Le (numérateur|dénominateur) de (.+) est$/.exec(prompt)
+    const older = /^Dans (.+), le (numérateur|dénominateur) est$/.exec(prompt)
+    const notation = newer?.[2] ?? older?.[1]
+    const given = notation?.includes('/') && fraction(notation)
+    if (!given) return fail('la fraction et le terme demandé ne sont pas identifiables.')
+    const numerator = (newer?.[1] ?? older?.[2]) === 'numérateur'
     value = reduced(numerator ? given.rawNumerator : given.rawDenominator)!
     distractors = [reduced(numerator ? given.rawDenominator : given.rawNumerator)!]
     question = `${prompt}…`
@@ -81,7 +83,7 @@ export function verifiedFractions(item: MathItem, exerciseType: string): Verifie
     const match = /^([+−-]?\d{1,18}\s*\/\s*\d{1,18})\s*([+−\-×÷])\s*([+−-]?\d{1,18}\s*\/\s*\d{1,18})\s*=\s*□?$/.exec(prompt)
     const left = match && fraction(match[1]!), right = match && fraction(match[3]!)
     const op = match?.[2]?.replace('-', '−')
-    if (!left || !right || !(exerciseType === 'fractions-add' ? op === '+' || op === '−' : op === (exerciseType === 'fractions-mul' ? '×' : '÷'))) return fail('les deux fractions et l’opération doivent correspondre à cet exercice.')
+    if (!left || !right || !(exerciseType === 'fractions-add' ? op === '+' || op === '−' : op === (exerciseType === 'fractions-sub' ? '−' : exerciseType === 'fractions-mul' ? '×' : '÷'))) return fail('les deux fractions et l’opération doivent correspondre à cet exercice.')
     const result = op === '+' || op === '−' ? add(left, right, op === '+' ? 1n : -1n) : op === '×' ? multiply(left, right) : divide(left, right)
     if (!result) return fail('une division par zéro ne peut pas devenir une question de jeu.')
     value = result

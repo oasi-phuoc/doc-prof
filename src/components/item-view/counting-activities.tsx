@@ -1,3 +1,4 @@
+import { fmt } from '@/math/column-arith'
 import type { CSSProperties } from 'react'
 import { numberToFrench } from '@/francais/french-numbers'
 import { countingDotPattern, type CountingActivity } from '@/math/counting'
@@ -8,26 +9,28 @@ type NumberLineActivity = Extract<CountingActivity, { kind: 'line' }>
 type FrenchActivity = Extract<CountingActivity, { kind: 'french' }>
 
 function NumberLine({ activity, show }: { activity: NumberLineActivity; show: boolean }) {
-  const { form, start, step, graduations, known, blanks, slope } = activity
+  const { form, start, step, graduations, known, blanks, slope, decimalScale = 1 } = activity
+  const label = (i: number) => fmt((start + i * step) / decimalScale)
+  const halfWidth = decimalScale > 1 ? 19 : 13
   const first = form === 'interval' ? 42 : 20, last = 412
   const x = (i: number) => first + (last - first) * i / (graduations - 1)
   const y = (i: number) => 47 + slope * i / (graduations - 1)
   return <svg className="picture-number-line" viewBox="0 -4 432 77" role="img"
-    aria-label={`Droite graduée : repères ${known.map((i) => start + i * step).join(', ')}`}>
+    aria-label={`Droite graduée : repères ${known.map(label).join(' · ')}`}>
     {form === 'interval' && <g><circle cx="18" cy="47" r="12" />
-      {show && <text x="18" y="47" className="picture-svg-solution">{step}</text>}</g>}
+      {show && <text x="18" y="47" className="picture-svg-solution">{fmt(step / decimalScale)}</text>}</g>}
     <line x1={first - 7} y1="47" x2={last + 7} y2={47 + slope} />
     {Array.from({ length: graduations }, (_, i) => <g key={i}>
       <line x1={x(i)} x2={x(i)} y1={y(i) - (known.includes(i) ? 8 : 4)} y2={y(i) + 4} />
       {form === 'arrow' && blanks.includes(i) ? <>
-        <rect x={x(i) - 13} y={y(i) - 38} width="26" height="18" rx="3" />
+        <rect x={x(i) - halfWidth} y={y(i) - 38} width={halfWidth * 2} height="18" rx="3" />
         <path d={`M${x(i)} ${y(i) - 20}v13m-2 -3 2 3 2-3`} />
       </> : null}
       {form !== 'arrow' && blanks.includes(i) && (form === 'bubbles'
         ? <circle cx={x(i)} cy={y(i) - 20} r="10" /> : <rect x={x(i) - 11} y={y(i) - 30} width="22" height="17" rx={slope === 0 ? 1 : 7} />)}
       {(known.includes(i) || show && blanks.includes(i)) && <text x={x(i)}
         y={y(i) - (form === 'arrow' ? blanks.includes(i) ? 29 : 15 : 21)}
-        className={known.includes(i) ? '' : 'picture-svg-solution'}>{start + i * step}</text>}
+        className={known.includes(i) ? '' : 'picture-svg-solution'}>{label(i)}</text>}
     </g>)}
   </svg>
 }

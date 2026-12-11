@@ -1,3 +1,4 @@
+import { drawFractionChoiceTrack, FRACTION_CHOICE_TRACK, fractionChoiceItem } from '@/math/worksheet-practice'
 import { worksheetOperandOperation, worksheetValueError, worksheetValueKind, type WorksheetValueFields } from '@/math/worksheet-values'
 import { grammarPageBreakQuestionId } from '@/grammaire/curriculum/pagination'
 import { generateGrammarSelection, grammarCutIds, grammarRequestKey, grammarSelectionCount, withGrammarQuestions } from '@/grammaire/curriculum/generate'
@@ -444,7 +445,8 @@ export function usePageConfig({
     }
     const resizePictureComparison = isPortraitComparison(activeBlock.exerciseType) || activeBlock.exerciseType === comparisonTypes.parcels
     const problemLimit = groupedProblemQuestionLimit(activeBlock.exerciseType, activeBlock.problemSelection)
-    const resizesAppliedItems = santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
+    const fractionChoice = activeBlock.exerciseType === FRACTION_CHOICE_TRACK
+    const resizesAppliedItems = fractionChoice || santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
       inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
       isAlphaWordGridProfile(editorProfile) || editorProfile === 'logique-visuelle' || editorProfile === 'mots-dans-l-ordre' ||
       editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno' || editorProfile === 'vocabulaire-illustre' ||
@@ -532,7 +534,18 @@ export function usePageConfig({
           const config = pageAsConfig(page, { ...fixed, libreItems: undefined })
           function resize(items: MathItem[], localSeed: number, id?: string) {
             const kept = trimUnlockedItems(items, fixed.count)
-            if (kept.length < fixed.count) {
+            if (fractionChoice) {
+              const lines = kept.flatMap(({ worksheetPractice }) => worksheetPractice?.fractionChoice && worksheetPractice.track
+                ? [worksheetPractice.track] : [])
+              if (lines.length !== kept.length) return buildPage(config, baseSeed + localSeed, 1, seed).items
+              const rng = createRng(baseSeed + localSeed)
+              while (kept.length < fixed.count) {
+                const track = drawFractionChoiceTrack(lines, lines.length, rng)
+                if (!track) break
+                lines.push(track)
+                kept.push(fractionChoiceItem(track))
+              }
+            } else if (kept.length < fixed.count) {
               if (glossaryBank) {
                 const sourceIds = new Set(kept.map(({ glossary }) => glossary?.sourceId ??
                   glossaryBank.find(({ term }) => term === glossary?.term)?.id))

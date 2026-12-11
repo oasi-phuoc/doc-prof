@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { createServer } from 'vite'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 
-const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', cacheDir: '/tmp/clairfle-fractions-unit' })
+const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', cacheDir: join(tmpdir(), 'clairfle-fractions-unit') })
 try {
   const { verifiedFractions, fractionChoices } = await vite.ssrLoadModule('/src/interactive/domain/fractions.ts')
   const {fractionParts,isFractionQuestion}=await vite.ssrLoadModule('/src/interactive/domain/fraction-notation.ts')
@@ -20,7 +22,7 @@ try {
   const { createGameSource, renewGameSource } = await vite.ssrLoadModule('/src/interactive/game-run.ts')
   const { competitionQuiz, parseCompetitionQuiz, createCompetition, competitionStep, competitionView } = await vite.ssrLoadModule('/src/interactive/competition/core.ts')
   const base = demoRecipe()
-  const families = ['fractions-identifier', 'fractions-equivalentes', 'fractions-simplifier', 'fractions-comparer', 'fractions-add', 'fractions-mul', 'fractions-div']
+  const families = ['fractions-identifier', 'fractions-equivalentes', 'fractions-simplifier', 'fractions-comparer', 'fractions-add', 'fractions-sub', 'fractions-mul', 'fractions-div']
   const config = (exerciseType, difficulty = 'moyen') => ({ ...defaultPage('algèbre'), topic: 'fractions', exerciseType, difficulty, count: 4, libreItems: undefined, extraBlocks: undefined })
   const source = (prompt, answer) => ({ layout: 'inline', prompt, answer })
   const gameFor = (type, ...items) => convertRecipe({ ...base, pages: [{ ...config(type), count: items.length, libreItems: items }] })
@@ -50,7 +52,7 @@ try {
     assert.ok(!renderToStaticMarkup(createElement(FractionText,{text:'<script>1/2</script>'})).includes('<script>'))
   })
 
-  await test('all seven actual fraction types retain every question, exact source keys and unchanged print data over 2,100 configurations', () => {
+  await test('all eight fraction types retain every question, exact source keys and unchanged print data over 2,400 configurations', () => {
     for (const type of families) for (const difficulty of ['facile', 'moyen', 'avance']) for (let seed = 1; seed <= 100; seed++) {
       const page = config(type, difficulty), recipe = { ...base, pages: [page], seed, libreMode: false }, before = structuredClone(recipe)
       const items = buildPage(page, seed).blocks.flatMap(block => block.items), paper = seed === 1 ? buildWorksheets(recipe.pages, seed) : undefined
@@ -68,7 +70,7 @@ try {
           const verified = verifiedFractions(item, type)
           assert.ok(verified && !verified.reason)
           // Recompute every arithmetic source with elementary cross-products.
-          if (['fractions-add', 'fractions-mul', 'fractions-div'].includes(type)) {
+          if (['fractions-add', 'fractions-sub', 'fractions-mul', 'fractions-div'].includes(type)) {
             const [left, op, right] = item.prompt.split(' '), [a, b] = ratio(left), [c, d] = ratio(right)
             const expected = op === '+' ? [a * d + c * b, b * d] : op === '−' ? [a * d - c * b, b * d] : op === '×' ? [a * c, b * d] : [a * d, b * c]
             assert.ok(equal(ratio(correct.text), expected))

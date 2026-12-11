@@ -19,7 +19,7 @@ import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './nu
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED_DIVISION } from './illustrated-division'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
-import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS, SORT_NUMBERS } from './numeracy-workshop'
+import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, DECIMAL_NUMBER_LINE, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS, SORT_NUMBERS } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
 import { BAG_ADD, BAG_MAX_MOVED, BAG_MAX_START, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUBTRACTION_TARGETS, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
@@ -95,7 +95,7 @@ export const topics: Topic[] = [
   { id: 'multiplication', label: 'Multiplications', domain: 'algèbre' },
   { id: 'division', label: 'Divisions', domain: 'algèbre' },
   { id: 'problemes', label: 'Problèmes', domain: 'algèbre' },
-  { id: 'multiples', label: 'Multiples, PPMC et PGDC', domain: 'algèbre' },
+  { id: 'multiples', label: 'Multiples et diviseurs', domain: 'algèbre' },
   { id: 'fractions', label: 'Fractions', domain: 'algèbre' },
   { id: 'decimaux', label: 'Nombres décimaux', domain: 'algèbre' },
   { id: 'proportionnalite', label: 'Pourcentages et proportions', domain: 'algèbre' },
@@ -270,6 +270,15 @@ const archivedMathPractices = [
     return t(id, 'nombres', 'Glossaire', 'Notions du thème avec des définitions et des illustrations.', '', 'texte',
       { preferredCount: count, maxCount: count, preferredColumns: 1, supportsNumberRange: false })
   }),
+  t('decimaux-add-colonne', 'decimaux', 'Addition en colonne (nombres posés)', 'Additions de décimaux déjà alignés.', 'Calculez les additions en colonnes.', 'colonne', { preferredColumns: 2 }),
+  t('decimaux-add-colonne-poser', 'decimaux', 'Addition en colonne à poser', 'Poser puis additionner des décimaux.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
+  t('decimaux-sub-colonne', 'decimaux', 'Soustraction en colonne (nombres posés)', 'Soustractions de décimaux déjà alignés.', 'Calculez les soustractions en colonnes.', 'colonne', { preferredColumns: 2 }),
+  t('decimaux-sub-colonne-poser', 'decimaux', 'Soustraction en colonne à poser', 'Poser puis soustraire des décimaux.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
+  t('decimaux-mul-colonne', 'decimaux', 'Multiplication en colonne (nombres posés)', 'Multiplier un décimal par un entier (posé).', 'Calculez les multiplications en colonnes.', 'colonne', { preferredColumns: 2 }),
+  t('decimaux-mul-colonne-poser', 'decimaux', 'Multiplication en colonne à poser', 'Poser puis multiplier un décimal par un entier.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
+  t('decimaux-div-colonne', 'decimaux', 'Division en colonne (nombres posés)', 'Division posée avec décimaux.', 'Effectuez les divisions en colonnes.', 'colonne', { preferredColumns: 1 }),
+  t('decimaux-div-colonne-poser', 'decimaux', 'Division en colonne à poser', 'Poser puis diviser des décimaux.', 'Posez la division, puis calculez.', 'colonne-vide', { preferredColumns: 1 }),
+  t(DECIMAL_LINE_PRACTICE, 'decimaux', 'Lire des décimaux sur une droite', 'Trouver le décimal sous une flèche, avec un pas de 0,1 ou de 0,01.', 'Lisez le nombre indiqué par chaque flèche.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(LEGACY_ADDITION_COLUMN, 'addition', 'En colonnes (à poser)', 'Poser les nombres dans le tableau.',
     ADDITION_COLUMN_VARIANTS['a-poser'].instruction, 'colonne-vide', { preferredColumns: 3, preferredCount: 12 }),
   ...Object.entries(LEGACY_ADDITION_TABLES).map(([id, variant]) => {
@@ -821,31 +830,24 @@ export const exerciseTypes: ExerciseType[] = [
 
   t(COMMON_NUMBER_LISTS, 'multiples', 'Compléter les listes', 'Trouver le PPMC ou le PGDC à partir de deux listes.',
     'Complétez les deux listes dans l’ordre croissant. Écrivez le résultat sur la ligne.', 'texte', { preferredCount: 4, preferredColumns: 1 }),
-  t('multiples-reconnaitre', 'multiples', 'Reconnaître un multiple', 'Reconnaître un multiple ou un diviseur.', 'Entourez « Oui » ou « Non ».', 'ligne', { preferredCount: 8 }),
+  t('multiples-reconnaitre', 'multiples', 'Vrai ou faux', 'Reconnaître un multiple ou un diviseur.', 'Cochez « Vrai » ou « Faux » pour chaque énoncé.', 'ligne', { preferredCount: 8 }),
   t('multiples-pgcd', 'multiples', 'PGDC', 'Plus grand diviseur commun de deux nombres.', 'Calculez le PGDC.', 'ligne'),
   t('multiples-ppcm', 'multiples', 'PPMC', 'Plus petit multiple commun positif de deux nombres.', 'Calculez le PPMC.', 'ligne'),
 
-  t('fractions-identifier', 'fractions', 'Lire une fraction', 'Donner le numérateur ou le dénominateur.', 'Complétez.', 'ligne'),
+  t('fractions-identifier', 'fractions', 'Lire une fraction', 'Donner le numérateur ou le dénominateur.', 'Complétez.', 'ligne', { preferredCount: 5, preferredColumns: 1 }),
   t('fractions-colorier', 'fractions', 'Colorier une fraction', 'Représenter une fraction en coloriant des parts égales.', 'Coloriez la fraction indiquée.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('fractions-lire-figure', 'fractions', 'Lire une fraction sur une figure', 'Écrire la fraction représentée par les parts coloriées.', 'Écrivez la fraction représentée.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('fractions-vers-decimal', 'fractions', 'Passer à l’écriture décimale', 'Passer de l’écriture fractionnaire à l’écriture décimale exacte.', 'Écrivez chaque fraction sous forme décimale.', 'ligne', { preferredColumns: 2, preferredCount: 8 }),
   t('fractions-equivalentes', 'fractions', 'Fractions équivalentes', 'Amplifier ou réduire : 2/5 = ?/10 ou 6/15 = ?/5.', 'Complétez la fraction équivalente.', 'ligne'),
   t('fractions-simplifier', 'fractions', 'Simplifier', 'Réduire une fraction.', 'Simplifiez chaque fraction.', 'ligne'),
   t('fractions-comparer', 'fractions', 'Comparer', 'Comparer deux fractions.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
-  t('fractions-add', 'fractions', 'Additionner / soustraire', 'Même dénominateur, puis dénominateurs différents.', 'Calculez et simplifiez si possible.', 'ligne'),
+  t('fractions-add', 'fractions', 'Additionner', 'Additionner deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
+  t('fractions-sub', 'fractions', 'Soustraire', 'Soustraire deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
   t('fractions-mul', 'fractions', 'Multiplier', 'Produit de deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
   t('fractions-div', 'fractions', 'Diviser', 'Division de deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
 
   t('decimaux-comparer', 'decimaux', 'Comparer', 'Comparer 3,8 et 3,75.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
-  t(DECIMAL_LINE_PRACTICE, 'decimaux', 'Lire des décimaux sur une droite', 'Trouver le décimal sous une flèche, avec un pas de 0,1 ou de 0,01.', 'Lisez le nombre indiqué par chaque flèche.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
-  t('decimaux-add-colonne', 'decimaux', 'Addition en colonne (nombres posés)', 'Additions de décimaux déjà alignés.', 'Calculez les additions en colonnes.', 'colonne', { preferredColumns: 2 }),
-  t('decimaux-add-colonne-poser', 'decimaux', 'Addition en colonne à poser', 'Poser puis additionner des décimaux.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
-  t('decimaux-sub-colonne', 'decimaux', 'Soustraction en colonne (nombres posés)', 'Soustractions de décimaux déjà alignés.', 'Calculez les soustractions en colonnes.', 'colonne', { preferredColumns: 2 }),
-  t('decimaux-sub-colonne-poser', 'decimaux', 'Soustraction en colonne à poser', 'Poser puis soustraire des décimaux.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
-  t('decimaux-mul-colonne', 'decimaux', 'Multiplication en colonne (nombres posés)', 'Multiplier un décimal par un entier (posé).', 'Calculez les multiplications en colonnes.', 'colonne', { preferredColumns: 2 }),
-  t('decimaux-mul-colonne-poser', 'decimaux', 'Multiplication en colonne à poser', 'Poser puis multiplier un décimal par un entier.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
-  t('decimaux-div-colonne', 'decimaux', 'Division en colonne (nombres posés)', 'Division posée avec décimaux.', 'Effectuez les divisions en colonnes.', 'colonne', { preferredColumns: 1 }),
-  t('decimaux-div-colonne-poser', 'decimaux', 'Division en colonne à poser', 'Poser puis diviser des décimaux.', 'Posez la division, puis calculez.', 'colonne-vide', { preferredColumns: 1 }),
+  t(DECIMAL_NUMBER_LINE, 'decimaux', 'Lire une droite graduée', 'Détermine la valeur d’une graduation à partir des repères décimaux.', 'Écris les nombres indiqués par les flèches.', 'ligne', { preferredColumns: 1, preferredCount: 2, maxCount: 12, supportsNumberRange: false }),
   t('decimaux-mul-ligne', 'decimaux', 'Multiplication en ligne (facteurs)', 'Astuces × 0,5 · 0,25 · 0,2 · 0,1…', 'Calculez.', 'ligne'),
   t('decimaux-div-ligne', 'decimaux', 'Division en ligne (facteurs)', 'Astuces ÷ 0,5 · 0,25 · 0,2 · 0,1…', 'Calculez.', 'ligne'),
 

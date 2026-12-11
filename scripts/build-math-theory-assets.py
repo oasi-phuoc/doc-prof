@@ -243,7 +243,7 @@ def multiples():
     d = Diagram(size=(920, 374))
     tables = [
         (0, 'Multiples', (4, 8, 12, 16), (6, 12, 18, 24), (12,), 'PPMC : 12', RESULT, GREEN_FILL),
-        (191, 'Diviseurs', (1, 2, 4), (1, 2, 3, 6), (1, 2), 'PGDC : 2', STEP, BLUE_FILL),
+        (191, 'Diviseurs', (2, 4), (2, 3, 6), (2,), 'PGDC : 2', STEP, BLUE_FILL),
     ]
     for top, title, first, second, common, answer, color, fill in tables:
         for y, number, values in [(top + 33, 4, first), (top + 94, 6, second)]:

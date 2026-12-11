@@ -44,6 +44,7 @@ export const countingPractices = [
   practice(n.dots, 'nombres', 'Les nombres à relier', 'Commence par le plus petit nombre. Relie les points dans l’ordre. Relie le dernier point au premier.', 1, 3),
   practice(n.bubbles, NUMBER_SEQUENCES_TOPIC, 'Complète les bulles', NUMBER_LINE_COUNTING_VARIANTS.bulles.instruction, 4, 6),
   practice(n.arrow, NUMBER_SEQUENCES_TOPIC, 'La bonne place', 'Lis les nombres sur la droite. Compte les graduations une par une. Écris dans la case le nombre indiqué par la flèche.', 6, 7),
+  practice(n.decimalArrow, 'decimaux', 'La bonne place', 'Lis les repères et compte les graduations. Écris dans la case le nombre décimal indiqué par la flèche.', 2, 7),
   practice(n.interval, NUMBER_SEQUENCES_TOPIC, 'L’écart entre les graduations', NUMBER_LINE_COUNTING_VARIANTS.ecart.instruction, 4, 6),
   practice(n.french, 'nombres', 'Compter en français', FRENCH_COUNTING_INSTRUCTION, 1),
   practice(n.matching, 'nombres', 'Relier le même nombre', 'Lis les cases. Relie les deux cases qui montrent le même nombre.', MATCHING_PAIRS_DEFAULT, MATCHING_PAIRS_MAX),

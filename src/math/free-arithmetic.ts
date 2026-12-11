@@ -1,6 +1,6 @@
-import { columnItem, divisionColumnItem, freeDivisionColumnItem, inlineOp, isColumnMultiplication } from './column-arith'
+import { columnItem, divisionColumnItem, freeDivisionColumnItem, inlineOp, isColumnDivision, isColumnMultiplication } from './column-arith'
 import { boundedDifference, noWorksheetValues, type NumberRange } from './difficulty'
-import { int, pick, type Rng } from './rng'
+import { int, pick, shuffle, type Rng } from './rng'
 import type { ArithOp, MathItem } from './types'
 
 export function freeArithmeticType(typeId: string): ArithOp | undefined {
@@ -59,6 +59,29 @@ function integerDivisions(type: string, rng: Rng, count: number, aMin: number, a
     const quotient = int(rng, lo, hi)
     const missing = type.endsWith('-trou') ? quotient === 0 ? 'a' : pick(rng, ['a', 'b'] as const) : 'result'
     items.push(inlineOp('÷', quotient * b, b, quotient, missing))
+  }
+  return items
+}
+
+const columnDecimalPrecisions: [number, number][] = [0, 1, 2, 3].flatMap(left =>
+  [0, 1, 2, 3].filter(right => left || right).map((right): [number, number] => [left, right]))
+const dividendPrecisions: [number, number][] = [[1, 0], [2, 0], [3, 0]]
+
+export function generateRandomDecimalColumns(type: string, rng: Rng, count: number, range: NumberRange): MathItem[] {
+  const division = isColumnDivision(type)
+  const precisions = division ? dividendPrecisions : columnDecimalPrecisions
+  const items: MathItem[] = []
+  for (let index = 0; index < count; index++) {
+    let item: MathItem | undefined
+    for (const [places, secondPlaces] of shuffle(rng, precisions)) {
+      const candidates = tryGenerateFreeArithmetic(type, rng, 6, { ...range, places, secondPlaces }) ?? []
+      item = candidates.find(({ a, b }) => a !== undefined && b !== undefined &&
+        (!places || Math.round(a * 10 ** places) % 10 !== 0) &&
+        (!secondPlaces || Math.round(b * 10 ** secondPlaces) % 10 !== 0))
+      if (item) break
+    }
+    if (!item) return [noWorksheetValues()]
+    items.push(division && !item.blankOperands ? { ...item, prompt: undefined } : item)
   }
   return items
 }

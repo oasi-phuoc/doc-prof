@@ -93,3 +93,32 @@
 .practice-partitions > div { display: flex; align-items: center; gap: .5em; }
 .practice-partition { display: flex; flex: 1; height: 1.5em; border: 1px solid #394959; }
 .practice-partition > span + span { border-left: 1px solid #394959; }
+
+.fraction-track-practice,.fraction-choice-practice{display:grid;gap:.25em}
+.fraction-track-question p{margin:0;line-height:1.2}
+.fraction-track-entries{display:flex;align-items:center;flex-wrap:wrap;column-gap:25px;row-gap:.3em}
+.fraction-track-entry{display:inline-flex;align-items:center;gap:.35em}
+.fraction-track-entry .fraction-stack{margin:0;top:0}
+.fraction-track-entry :is(.fraction-num,.fraction-den,.frac-write-slot){min-height:1.05em;line-height:1.05}
+.fraction-track-entry .frac-write-slot{height:1.05em;min-width:2.2em}
+.fraction-track-entry .fraction-bar{margin-block:1px}
+.fraction-track-practice .practice-number-track{max-width:555px;margin:0}
+.fraction-choice-axis{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:.6em}
+.fraction-choice-axis svg{max-width:610px;margin:0}
+.fraction-letter{display:inline-grid;place-items:center;min-width:1.4em;height:1.4em;padding-inline:.15em;border:1px solid;
+  border-radius:3px;color:var(--fraction-ink);background:var(--fraction-fill);line-height:1;print-color-adjust:exact}
+:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="0"]{--fraction-ink:#214d73;--fraction-fill:#d9eafa}
+:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="1"]{--fraction-ink:#7a3d0d;--fraction-fill:#ffe5ca}
+:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="2"]{--fraction-ink:#285637;--fraction-fill:#dcf2d7}
+:is(.fraction-track-practice,.fraction-choice-practice) [data-fraction-color="3"]{--fraction-ink:#6a3b80;--fraction-fill:#f2e2fa}
+.fraction-choice-practice [data-fraction-color="4"]{--fraction-ink:#922c50;--fraction-fill:#f8dbe5}
+.fraction-choice-practice [data-fraction-color="5"]{--fraction-ink:#09615d;--fraction-fill:#d8f2ee}
+.fraction-axis-point path,.fraction-choice-axis svg>path{stroke:var(--fraction-ink)}
+.fraction-axis-point rect{stroke:var(--fraction-ink);fill:var(--fraction-fill)}
+.fraction-axis-point text,.fraction-choice-axis svg>text{fill:var(--fraction-ink)}
+.fraction-axis-point text{font-weight:700}
+
+:is([data-exercise-type="decimaux-droite-graduee"],[data-exercise-type="decimaux-placer-droite"],[data-exercise-type="decimaux-bonne-place"]){--ex-pad-y:2px}
+[data-exercise-type="decimaux-placer-droite"] .worksheet-practice{gap:0}
+[data-exercise-type="decimaux-placer-droite"] .practice-answer{display:none}
+[data-exercise-type="decimaux-placer-droite"] .practice-track{max-width:580px;margin-block:0}

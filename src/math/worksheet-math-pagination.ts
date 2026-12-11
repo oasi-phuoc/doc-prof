@@ -9,7 +9,7 @@ import { isGroupedProblem } from './grouped-problems'
 import { commonNumberRows } from './common-number-lists'
 import { calculationChainColumns } from './illustrated-arithmetic'
 import { comparisonSelectionLayout, COMPARISON_PORTRAIT_LIMIT, isPortraitComparison } from './comparison'
-import { isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from './worksheet-practice'
+import { FRACTION_NUMBER_LINE, FRACTION_TRACK_PAGE_CAPACITY, isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from './worksheet-practice'
 import type { MathItem, WorksheetBlock } from './types'
 
 export function usesMathAutoPagination(domain: string | undefined): boolean {
@@ -31,6 +31,8 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
       .reduce((height, values) => height + Math.ceil(values.length / perRow), 0)
     return 48 + rows * (a5 ? 29 : 34)
   }
+  if (item.worksheetPractice?.partitions) return a5 ? 134 : 146
+  if (item.worksheetPractice?.fractionTrack) return a5 ? 158 : 197
   if (item.worksheetPractice?.compactTrack) return a5 ? 63 : 82
   if (item.worksheetPractice?.arithmeticGrid) return 84 + item.worksheetPractice.arithmeticGrid.values.length * 40
   if (item.illustratedArithmetic?.kind === 'chain') {
@@ -74,6 +76,8 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.numberWorkshop?.kind === 'classification') return 175
   if (item.numberWorkshop?.kind === 'sort') return 100
   if (item.numberWorkshop?.kind === 'extreme') return 62
+  if (item.numberWorkshop?.kind === 'axis' && item.numberWorkshop.decimalScale) return a5 ? 77 : 106
+  if (item.counting?.kind === 'line' && item.counting.decimalScale) return a5 ? 102 : 124
   if (item.numberWorkshop) return 130
   if (item.complexProblem?.crateLabels || item.mentalPractice?.kind === 'move') return a5 ? 440 : 520
   if (item.complexProblem) return a5 ? 350 : 445
@@ -124,6 +128,7 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
   let pending: WorksheetBlock[] = []
   let used = 0
   let pendingItems = 0
+  let pendingFractionTracks = 0
   let pendingPortraits = 0
   const headingHeight = 80 * Math.max(1, paper.fontScale)
   const pageHeight = () => {
@@ -137,9 +142,11 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
     pending = []
     used = 0
     pendingItems = 0
+    pendingFractionTracks = 0
     pendingPortraits = 0
   }
   for (const block of blocks) {
+    const fractionTracks = block.exerciseType === FRACTION_NUMBER_LINE
     const portraits = isPortraitComparison(block.exerciseType)
     const fullWidth = block.exerciseType !== 'transformations-tracer-axes' && block.items.some(item => item.layout === 'coord')
     const columns = fullWidth ? 1 : Math.max(1, Math.min(worksheetBlockColumns(block), paper.maxItems ?? Infinity))
@@ -160,6 +167,7 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
         const row = block.items.slice(end, end + (example ? 1 : columns))
         if (pendingItems + end - start + row.length > (paper.maxItems ?? Infinity)) break
         if (portraits && pendingPortraits + end - start + row.length > COMPARISON_PORTRAIT_LIMIT) break
+        if (fractionTracks && pendingFractionTracks + end - start + row.length > FRACTION_TRACK_PAGE_CAPACITY) break
         const height = metrics?.rows[end] ?? (Math.max(...row.map(item => questionHeight(item, block, paper.a5))) *
           Math.max(1, paper.fontScale) + gap + answerExtra)
         if ((end > start || pending.length) && used + sliceHeight + height > pageHeight()) break
@@ -181,6 +189,7 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
       })
       used += sliceHeight
       pendingItems += end - start
+      if (fractionTracks) pendingFractionTracks += end - start
       if (portraits) pendingPortraits += end - start
       start = end
       if (start < block.items.length) flush()

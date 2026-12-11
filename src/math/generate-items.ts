@@ -1,7 +1,8 @@
+import { FRACTION_OPERATIONS, fractionComparisonItems, fractionOperationItems } from './fraction-exercises'
 import { measurementPictures } from './measurement-pictures'
 import { isMentalArithmetic, mentalArithmeticSettings, SUBTRACTION_MENTAL, pictureMathItems, type PictureMathSettings } from './arithmetic-pictures'
 import { countingItems } from './counting'
-import { comparisonItems } from './comparison'
+import { comparisonItems, decimalComparisonItems } from './comparison'
 import { COMMON_NUMBER_LISTS, commonNumberListItems, positiveDivisors, recognizeMultipleItem } from './common-number-lists'
 /** Tirage des items maths purs (nombres, opérations, fractions…) — extrait de generate.ts. */
 import { SUBTRACTION_IMAGES, subtractionObjectItems } from './subtraction-objects'
@@ -53,7 +54,7 @@ import { illustratedArithmeticItems, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOT
 import { isProblemStudyType, problemStudyItems } from './problem-study'
 import { tryGenerateTcmCfrItems } from '@/tcm-cfr/items'
 import { tryGenerateTcmCscItems } from '@/tcm-csc/items'
-import { tryGenerateFreeArithmetic } from './free-arithmetic'
+import { generateRandomDecimalColumns, tryGenerateFreeArithmetic } from './free-arithmetic'
 import { tryGenerateSpatialPractice } from './spatial-practice'
 import { tryGenerateSpatialReasoning } from './spatial-reasoning'
 import { tryGenerateFunctionPractice } from './function-practice'
@@ -68,17 +69,14 @@ import { availableDigitPlaces, digitPositionItem } from './digit-positions'
 import { generateCountIcons } from '@/math/count-icons'
 import { int, pick, shuffle, type Rng } from './rng'
 import type {
-  ArithOp,
   Difficulty,
   ExerciseBlock,
   Figure,
   MathItem,
 } from './types'
 import {
-  ADDITION_COLUMN, LEGACY_ADDITION_COLUMN, SUBTRACTION_COLUMN, LEGACY_SUBTRACTION_COLUMN, isSchoolColumn,
+  ADDITION_COLUMN, LEGACY_ADDITION_COLUMN, SUBTRACTION_COLUMN, LEGACY_SUBTRACTION_COLUMN, isSchoolColumn, usesRandomColumnDecimals,
   columnItem,
-  dec,
-  decStr,
   divisionColumnItem,
   fmt,
   fmtOperand,
@@ -178,7 +176,14 @@ export function generateItems(
     return generateFractionFigures(rng, count, typeId === 'fractions-colorier' ? 'color' : 'read')
   }
   if (typeId === 'fractions-vers-decimal') return generateFractionDecimals(rng, count)
-  const freeArithmetic = range && (range.decimals || range.resultMax !== undefined) && tryGenerateFreeArithmetic(typeId, rng, count, range)
+  if (typeId === 'fractions-comparer') return fractionComparisonItems(count, rng)
+  if (Object.hasOwn(FRACTION_OPERATIONS, typeId)) {
+    return fractionOperationItems(FRACTION_OPERATIONS[typeId as keyof typeof FRACTION_OPERATIONS], count, rng, coordOptions?.numeracyVariant)
+  }
+  if (typeId === 'decimaux-comparer') return decimalComparisonItems(count, rng, range)
+  const freeArithmetic = range?.decimals && usesRandomColumnDecimals(typeId)
+    ? generateRandomDecimalColumns(typeId, rng, count, range)
+    : range && (range.decimals || range.resultMax !== undefined) && tryGenerateFreeArithmetic(typeId, rng, count, range)
   if (freeArithmetic) return normalizeDivisionLayouts(normalizeColumnLayouts(freeArithmetic))
   const spatial = tryGenerateSpatialReasoning(typeId, rng, count, difficulty) ?? tryGenerateSpatialPractice(typeId, rng, count, difficulty)
   if (spatial) return spatial
@@ -604,7 +609,7 @@ function generateOne(
       const n = int(rng, 1, 9)
       const d = int(rng, n + 1, 12)
       const ask = rng() < 0.5 ? 'numérateur' : 'dénominateur'
-      return { layout: 'inline', prompt: `Dans ${frac(n, d)}, le ${ask} est`, answer: ask === 'numérateur' ? String(n) : String(d) }
+      return { layout: 'inline', prompt: `Le ${ask} de ${frac(n, d)} est`, answer: ask === 'numérateur' ? String(n) : String(d) }
     }
     case 'fractions-simplifier': {
       const k = int(rng, 2, 6)
@@ -612,57 +617,6 @@ function generateOne(
       const d = int(rng, 2, 9) * k
       const [sn, sd] = simplify(n, d)
       return { layout: 'inline', prompt: `${frac(n, d)} =`, answer: frac(sn, sd) }
-    }
-    case 'fractions-comparer': {
-      const d = int(rng, 3, 12)
-      const n1 = int(rng, 1, d - 1)
-      let n2 = int(rng, 1, d - 1)
-      if (index % 4 === 0) n2 = n1
-      const left = n1 / d
-      const right = n2 / d
-      return {
-        layout: 'compare',
-        left: frac(n1, d),
-        right: frac(n2, d),
-        answer: left < right ? '<' : left > right ? '>' : '=',
-      }
-    }
-    case 'fractions-add': {
-      const d = int(rng, 4, 12)
-      const n1 = int(rng, 1, d - 2)
-      const n2 = int(rng, 1, d - n1)
-      const op: ArithOp = rng() < 0.5 ? '+' : '−'
-      const raw = op === '+' ? n1 + n2 : n1 - n2
-      const [sn, sd] = simplify(raw, d)
-      return { layout: 'inline', prompt: `${frac(n1, d)} ${op} ${frac(n2, d)} =`, answer: sd === 1 ? String(sn) : frac(sn, sd) }
-    }
-    case 'fractions-mul': {
-      const n1 = int(rng, 1, 5)
-      const d1 = int(rng, 2, 8)
-      const n2 = int(rng, 1, 5)
-      const d2 = int(rng, 2, 8)
-      const [sn, sd] = simplify(n1 * n2, d1 * d2)
-      return { layout: 'inline', prompt: `${frac(n1, d1)} × ${frac(n2, d2)} =`, answer: sd === 1 ? String(sn) : frac(sn, sd) }
-    }
-    case 'fractions-div': {
-      const n1 = int(rng, 1, 5)
-      const d1 = int(rng, 2, 8)
-      const n2 = int(rng, 1, 5)
-      const d2 = int(rng, 2, 8)
-      const [sn, sd] = simplify(n1 * d2, d1 * n2)
-      return { layout: 'inline', prompt: `${frac(n1, d1)} ÷ ${frac(n2, d2)} =`, answer: sd === 1 ? String(sn) : frac(sn, sd) }
-    }
-    case 'decimaux-comparer': {
-      const decRange: NumberRange | undefined = range ? { ...range, decimals: range.resultMax === undefined || range.decimals } : undefined
-      const a = decRange ? pickInRange(rng, decRange) : dec(rng, 9, 2)
-      let b = decRange ? pickInRange(rng, decRange) : dec(rng, 9, 2)
-      if (index % 5 === 0) b = a
-      return {
-        layout: 'compare',
-        left: decRange?.resultMax === undefined ? decStr(a) : fmtOperand(a, decRange.decimals ? decRange.places : 0),
-        right: decRange?.resultMax === undefined ? decStr(b) : fmtOperand(b, decRange.decimals ? decRange.places : 0),
-        answer: a < b ? '<' : a > b ? '>' : '=',
-      }
     }
     case 'decimaux-add-colonne':
     case 'decimaux-add-colonne-poser': {

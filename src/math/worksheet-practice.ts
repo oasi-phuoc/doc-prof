@@ -1,3 +1,4 @@
+import { fmt, gcd } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
 import { calcBound, multiplicationTableProducts, noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { NUMBER_SEQUENCES_TOPIC } from './numeracy-workshop'
@@ -40,7 +41,10 @@ export type WorksheetPractice = {
   partitions?: { widths: number[]; correct: boolean; label: string; shade: number }[]
   rows?: ExerciseRow[]
   track?: PracticeTrack
+  fractionTrack?: true
+  fractionChoice?: true
   compactTrack?: boolean
+  decimalTrackScale?: number
   trackProducts?: [number, number][]
   trackOperator?: '÷'
   tracks?: PracticeTrack[]
@@ -59,7 +63,6 @@ const decimal = (n: number) => String(n / 100).replace('.', ',')
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)
 const product = (values: number[]) => values.reduce((total, value) => total * value, 1)
 const mixed = (n: number) => `${Math.floor(n / 100)} + ${Math.floor(n / 10) % 10}/10 + ${n % 10}/100`
-const stepLabel = (n: number, steps: number) => `${Number((n / steps).toFixed(2))}`.replace('.', ',')
 const grid = (parts: number, bands: number, given = false, removed = 0): PracticeGrid => ({
   parts, bands, units: Math.max(1, Math.ceil((bands + removed) / parts)), given, removed,
 })
@@ -189,59 +192,127 @@ function fractionPartitions(rng: Rng, difficulty: Difficulty): WorksheetPractice
   }
 }
 
-function fractionTrack(rng: Rng, difficulty: Difficulty): WorksheetPractice {
-  const parts = pick(rng, difficulty === 'facile' ? [3, 4] : [3, 4, 5, 6, 8])
-  const shift = difficulty === 'avance' ? parts : 0
-  const end = shift + 3 * parts
-  const [a, b, c, d] = shuffle(rng, Array.from({ length: 3 * parts - 1 }, (_, i) => shift + i + 1).filter(n => n % parts)).slice(0, 4) as [number, number, number, number]
-  return {
-    track: {
-      start: shift, end, labelEvery: parts,
-      labels: [0, 1, 2, 3].map(i => ({ at: shift + i * parts, text: String(shift / parts + i) })),
-      points: [{ at: a, label: 'A', given: true }, { at: b, label: 'B', given: true }, { at: c, label: 'C' }, { at: d, label: 'D' }],
-    },
-    rows: [
-      row('En combien de parts égales chaque unité est-elle divisée ?', parts),
-      row('Écris les fractions qui correspondent à A et B.', `A = ${a}/${parts} · B = ${b}/${parts}`),
-      row(`Place C = ${c}/${parts} et D = ${d}/${parts}.`, `C = ${c}/${parts} · D = ${d}/${parts}`),
-    ],
+export const FRACTION_PARTITION = 'fractions-choisir-le-partage'
+export const FRACTION_NUMBER_LINE = 'fractions-sur-droite'
+export const FRACTION_CHOICE_TRACK = 'fractions-choisir-la-droite'
+export const FRACTION_CHOICE_MAX = 6
+export const FRACTION_TRACK_PAGE_CAPACITY = 3
+
+function fractionPointLetter(index: number) {
+  let label = ''
+  for (let n = index + 1; n > 0; n = Math.floor((n - 1) / 26)) {
+    label = String.fromCharCode(65 + (n - 1) % 26) + label
   }
+  return label
 }
 
-function chooseFractionTrack(rng: Rng): WorksheetPractice {
-  const divisors = shuffle(rng, [3, 4, 5, 10])
-  const names = ['A', 'B', 'C', 'D']
-  const fractions = divisors.map((parts, index) => {
-    const unit = int(rng, 2, 3)
-    const remainder = pick(rng, parts === 10 ? [1, 3, 7, 9] : parts === 4 ? [1, 3] : [1, 2])
-    return { parts, numerator: parts * unit + remainder, label: names[(index + 2) % names.length]! }
-  })
-  return {
-    tracks: divisors.map((parts, i) => ({
-      start: 2 * parts, end: 4 * parts, labelEvery: parts,
-      labels: [2, 3, 4].map(unit => ({ at: unit * parts, text: String(unit) })),
-      points: [{ at: fractions[i]!.numerator, label: fractions[i]!.label }],
-    })),
-    rows: [row('Place ' + shuffle(rng, fractions).map(({ numerator, parts, label }) => `${label} = ${numerator}/${parts}`).join(' · ') + '.',
-      fractions.map(({ label, parts }, i) => `${label} sur la droite ${i + 1} (${parts} intervalles par unité)`).join(' · '))],
+export function fractionTrackPractice(track: PracticeTrack, index?: number): WorksheetPractice {
+  const points = index === undefined ? track.points : track.points.map((point, position) => ({
+    ...point, label: fractionPointLetter(index * 4 + position),
+  }))
+  const read = points.filter(point => point.given)
+  const place = points.filter(point => !point.given)
+  const answer = (entries: typeof points) => entries.map(point => point.label + ' = ' + point.at + '/' + track.labelEvery).join(' · ')
+  return { fractionTrack: true, track: { ...track, points }, rows: [
+    row('Écris les fractions qui correspondent à ' + read.map(point => point.label).join(' et ') + '.', answer(read)),
+    row('Place les fractions ' + place.map(point => point.label).join(' et ') + ' sur la droite.', answer(place)),
+  ] }
+}
+
+function fractionTrack(rng: Rng, difficulty: Difficulty, index: number): WorksheetPractice {
+  const parts = pick(rng, difficulty === 'facile' ? [3, 4] : [3, 4, 5, 6, 8])
+  const positions = Array.from({ length: 9 * parts - 1 }, (_, offset) => parts + offset + 1).filter(at => at % parts)
+  const selected: number[] = []
+  for (const at of shuffle(rng, positions)) {
+    if (selected.some(other => Math.abs(at - other) < Math.ceil(parts / 2))) continue
+    selected.push(at)
+    if (selected.length === 4) break
+  }
+  return fractionTrackPractice({
+    start: parts, end: 10 * parts, labelEvery: parts,
+    labels: Array.from({ length: 10 }, (_, i) => ({ at: (i + 1) * parts, text: String(i + 1) })),
+    points: selected.sort((a, b) => a - b).map((at, i) => ({ at, label: '', given: i < 2 || undefined })),
+  }, index)
+}
+
+export function fractionChoiceAxis(start: number, end: number, parts: number): PracticeTrack {
+  return { start: start * parts, end: end * parts, labelEvery: parts, points: [],
+    labels: Array.from({ length: end - start + 1 }, (_, offset) => ({
+      at: (start + offset) * parts, text: String(start + offset),
+    })) }
+}
+
+function fractionFits(numerator: number, denominator: number, line: PracticeTrack) {
+  const at = numerator * line.labelEvery / denominator
+  return Number.isInteger(at) && at >= line.start && at <= line.end
+}
+
+export function fractionChoiceTracksAreDistinct(tracks: PracticeTrack[]) {
+  return tracks.every(({ points, labelEvery }, i) => points.length === 1 &&
+    tracks.every((track, j) => fractionFits(points[0]!.at, labelEvery, track) === (i === j)))
+}
+
+export function fractionChoiceItem(track: PracticeTrack, previous?: MathItem): MathItem {
+  const { label, at } = track.points[0]!
+  const answer = label + ' = ' + at + '/' + track.labelEvery
+  return { ...previous, layout: 'picture-math', hideItemNumber: true, answer,
+    worksheetPractice: { fractionChoice: true, track, rows: [row('Place ' + answer + '.', answer)] } }
+}
+
+const axisWindows = Array.from({ length: 4 }, (_, start) =>
+  Array.from({ length: 4 - start }, (_, i) => [start, start + i + 2] as const)).flat()
+const denominators = Array.from({ length: 11 }, (_, i) => i + 2)
+const reducedPositions = (line: PracticeTrack) => Array.from({ length: line.end - line.start - 1 }, (_, i) => line.start + i + 1)
+  .filter(at => gcd(at, line.labelEvery) === 1)
+
+function chooseFractionTracks(rng: Rng, count: number): MathItem[] {
+  const size = Math.max(1, Math.min(FRACTION_CHOICE_MAX, count))
+  const bounds = shuffle(rng, axisWindows).slice(0, size)
+  const names = shuffle(rng, Array.from({ length: size }, (_, i) => fractionPointLetter(i)))
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const parts = shuffle(rng, attempt === 11 ? denominators.slice(-6) : denominators)
+    const tracks = bounds.map(([start, end], i) => fractionChoiceAxis(start, end, parts[i]!))
+    const positions = tracks.map((line, i) => reducedPositions(line).filter(at =>
+      tracks.every((other, j) => i === j || !fractionFits(at, line.labelEvery, other))))
+    if (!positions.every(values => values.length)) continue
+    return tracks.map((line, i) => fractionChoiceItem({ ...line, points: [{ label: names[i]!, at: pick(rng, positions[i]!) }] }))
+  }
+  return []
+}
+
+export function drawFractionChoiceTrack(tracks: PracticeTrack[], index: number, rng: Rng) {
+  const previous = tracks[index]
+  const point = previous?.points[0]
+  const label = point?.label ?? Array.from({ length: FRACTION_CHOICE_MAX }, (_, i) => fractionPointLetter(i))
+    .find(name => tracks.every(track => track.points[0]?.label !== name))
+  if (!label) return
+  for (const [start, end] of shuffle(rng, axisWindows)) {
+    for (const parts of shuffle(rng, denominators)) {
+      const line = fractionChoiceAxis(start, end, parts)
+      for (const at of shuffle(rng, reducedPositions(line))) {
+        if (previous && previous.start === line.start && previous.end === line.end && previous.labelEvery === parts && point?.at === at) continue
+        const next = { ...line, points: [{ at, label }] }
+        if (fractionChoiceTracksAreDistinct(tracks.toSpliced(index, previous ? 1 : 0, next))) return next
+      }
+    }
   }
 }
 
 function placeDecimalsOnTrack(rng: Rng, difficulty: Difficulty): WorksheetPractice {
-  const max = calcBound(difficulty)
-  const major = 10
-  const divisions = 40
-  const unit = difficulty === 'facile' ? 10 : difficulty === 'moyen' ? 100 : 1000
+  const major = 5
+  const divisions = 25
+  const unit = pick(rng, [10, 100])
   const step = 1
-  const base = int(rng, 0, Math.floor((max * unit - divisions * step) / major)) * major
-  const display = (n: number) => stepLabel(n, unit)
+  const base = int(rng, 1, difficulty === 'avance' ? 100 : 12) * unit + int(rng, 0, 4)
+  const display = (n: number) => fmt(n / unit)
   const letters = ['A', 'B', 'C', 'D', 'E']
   const points = shuffle(rng, Array.from({ length: divisions - 1 }, (_, index) => base + step * (index + 1))
     .filter(n => (n - base) % major !== 0)).slice(0, 5).map((at, i) => ({ at, label: letters[i]! }))
   return {
+    compactTrack: true, decimalTrackScale: unit,
     track: {
       start: base, end: base + divisions * step, step, labelEvery: major, points,
-      labels: [base + major, base + 2 * major].map(at => ({ at, text: display(at) })),
+      labels: integerTrackLabels(base, base + divisions * step, step).map(({ at }) => ({ at, text: display(at) })),
     },
     rows: [row('Place ' + points.map(({ at, label }) => label + ' = ' + display(at)).join(' · ') + '.',
       [...points].sort((a, b) => a.at - b.at).map(({ label }) => label).join(' · ') + ' (de gauche à droite)')],
@@ -273,8 +344,8 @@ function integerTrack(range: NumberRange): PracticeTrack | undefined {
   return { start, end, step, labelEvery: step * 5, labels: integerTrackLabels(start, end, step), points: [] }
 }
 
-export function largeNumberPlacementRows(points: PracticeTrack['points']): NonNullable<WorksheetPractice['rows']> {
-  const prompt = points.map(({ at, label }) => `${label} = ${at}`).join(' · ')
+export function largeNumberPlacementRows(points: PracticeTrack['points'], scale = 1): NonNullable<WorksheetPractice['rows']> {
+  const prompt = points.map(({ at, label }) => `${label} = ${fmt(at / scale)}`).join(' · ')
   const answer = points.toSorted((a, b) => a.at - b.at).map(({ label }) => label).join(' · ')
   return [row(`Place ${prompt}.`, `${answer} (de gauche à droite)`)]
 }
@@ -579,9 +650,9 @@ const definitions = {
   'decimaux-monnaie-rendue': ['decimaux', 'Rendre la monnaie', 'Calcule de tête. Écris la somme à rendre en francs.', money],
   'decimaux-enchainements': ['decimaux', 'Chaînes et résultats égaux', 'Suis les flèches. Dans les autres lignes, repère les deux résultats égaux.', chains],
   'fractions-bandes-et-unites': ['fractions', 'Représenter plusieurs unités', 'Chaque bande vaut une unité. Les parts d’une bande sont égales.', fractionStrips],
-  'fractions-choisir-le-partage': ['fractions', 'Choisir un partage', 'Vérifie le nombre et la taille des parts.', fractionPartitions],
-  'fractions-sur-droite': ['fractions', 'Lire et placer sur une droite', 'Utilise le partage de l’unité pour retrouver le dénominateur.', fractionTrack],
-  'fractions-choisir-la-droite': ['fractions', 'Sur quelle droite ?', 'Place chaque fraction exactement. Utilise chaque droite une fois.', chooseFractionTrack],
+  [FRACTION_PARTITION]: ['fractions', 'Choisir un partage', 'Vérifie le nombre et la taille des parts.', fractionPartitions],
+  [FRACTION_NUMBER_LINE]: ['fractions', 'Lire et placer sur une droite', 'Utilise le partage de l’unité pour retrouver le dénominateur.'],
+  [FRACTION_CHOICE_TRACK]: ['fractions', 'Sur quelle droite ?', 'Place chaque fraction sur la droite qui convient. Utilise chaque droite une fois.'],
   [PLACE_LARGE_NUMBERS]: [NUMBER_SEQUENCES_TOPIC, 'Placer les grands nombres', 'Calcule le pas entre deux graduations puis place les lettres.', (rng, _level, range) => placeIntegersOnTrack(rng, range)],
   'nombres-encadrements-et-intervalles': ['nombres', 'Encadrements et intervalles', 'Lis les bornes. Les nombres cherchés se trouvent strictement entre les bornes.', numberIntervals],
   'nombres-droite-indice-manquant': ['nombres', 'Une graduation suffit-elle ?', 'Observe le repère déjà écrit sur les deux droites.', trackClues],
@@ -609,8 +680,9 @@ export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions
   id, topic, label, description: instruction, instruction,
   visual: 'texte', supportsNumberRange: isIntegerTrackPractice(id) || id === CROSSED_DIVISIONS || id === DIVISION_MOSAIC ? undefined : false,
   preferredColumns: isCrossedNumbers(id) || id.endsWith('-nombres-prioritaires') ? 2 : 1,
-  preferredCount: isCrossedNumbers(id) || isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
-  maxCount: id === DIVISION_MOSAIC ? DIVISION_MOSAIC_COUNT : id === PRODUCT_MOSAIC ? 15 : 12,
+  preferredCount: id === FRACTION_NUMBER_LINE ? FRACTION_TRACK_PAGE_CAPACITY : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX
+    : id === 'decimaux-placer-droite' ? 2 : id === FRACTION_PARTITION || isCrossedNumbers(id) || isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
+  maxCount: id === DIVISION_MOSAIC ? DIVISION_MOSAIC_COUNT : id === PRODUCT_MOSAIC ? 15 : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX : 12,
 }))
 
 export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty, range?: NumberRange): MathItem[] | undefined {
@@ -620,12 +692,13 @@ export function worksheetPracticeItems(type: string, count: number, rng: Rng, le
       layout: 'picture-math', hideItemNumber: true, worksheetPractice: { mosaic }, answer: mosaic.name,
     })) : [noWorksheetValues()]
   }
+  if (type === FRACTION_CHOICE_TRACK) return chooseFractionTracks(rng, count)
   if (!isWorksheetPractice(type)) return undefined
   const [, , , builder]: Definition = definitions[type as keyof typeof definitions]
-  return Array.from({ length: Math.min(count, 12) }, () => {
-    const worksheetPractice = builder?.(rng, level, range)
+  return Array.from({ length: Math.min(count, 12) }, (_, index) => {
+    const worksheetPractice = type === FRACTION_NUMBER_LINE ? fractionTrack(rng, level, index) : builder?.(rng, level, range)
     if (!worksheetPractice) return noWorksheetValues()
-    return { layout: 'picture-math', hideItemNumber: !isIntegerTrackPractice(type), worksheetPractice,
+    return { layout: 'picture-math', hideItemNumber: !isIntegerTrackPractice(type) && type !== FRACTION_PARTITION && type !== FRACTION_NUMBER_LINE, worksheetPractice,
       answer: worksheetPractice.rows?.map(({ answer }) => answer).join(' · ') ??
         (worksheetPractice.arithmeticGrid && crossedNumberAnswer(worksheetPractice.arithmeticGrid)) ??
         worksheetPractice.pyramid?.values.map(line => line.join(' · ')).join(' / ') ??

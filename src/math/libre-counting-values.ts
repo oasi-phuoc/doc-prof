@@ -1,5 +1,5 @@
 import { numberToFrench } from '@/francais/french-numbers'
-import { countingDotPattern, countingTypes, type CountingActivity } from './counting'
+import { countingDotPattern, countingLineAnswer, countingTypes, type CountingActivity } from './counting'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 
@@ -16,13 +16,16 @@ export function countingValueEditor(item: MathItem) {
       ([start]) => update({ ...data, start }))
   }
   if (data.kind === 'line') {
-    return model([control('Début de la droite', data.start, 0, 9999), control('Pas', data.step, 1, 1000),
+    const scale = data.decimalScale ?? 1
+    return model([control('Début de la droite', data.start / scale, 0, 9999, scale === 1),
+      control('Pas', data.step / scale, 1 / scale, 1000, scale === 1),
       ...data.blanks.map((position, i) => control(`Position de la case ${i + 1}`, position + 1, 1, data.graduations))],
     ([start, step, ...positions]) => {
       const blanks = positions.map(n => n - 1).sort((a, b) => a - b)
       if (new Set(blanks).size !== blanks.length || blanks.some(position => data.known.includes(position))) return 'Choisissez des positions libres et distinctes.'
-      return update({ ...data, start: start!, step: step!, blanks },
-        [...(data.form === 'interval' ? [step!] : []), ...blanks.map(position => start! + position * step!)].join(' ; '))
+      const line = { ...data, start: Math.round(start! * scale), step: Math.round(step! * scale), blanks }
+      if (line.start / scale !== start || line.step / scale !== step) return 'Respectez la précision de la graduation.'
+      return update(line, countingLineAnswer(line))
     })
   }
   if (data.kind === 'place') {

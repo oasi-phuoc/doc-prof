@@ -1,3 +1,4 @@
+import { fmtOperand } from './column-arith'
 import { int, shuffle, type Rng } from './rng'
 import { calcBound, distinctRangeValues, noWorksheetValues, type NumberRange } from './difficulty'
 import type { Difficulty, MathItem } from './types'
@@ -40,6 +41,57 @@ export const COMPARISON_ASSETS = '/lib/images/maths/comparaison/'
 export const REPLACEMENT_DIGITS = ['1', '2', '3', '4', '5'] as const
 
 export const compareSign = (left: number, right: number) => left < right ? '<' : left > right ? '>' : '='
+
+const comparisonAnswerTypes = new Set([
+  comparisonTypes.symbol, 'nombres-comparer', 'addition-comparer', 'soustraction-comparer',
+  'decimaux-comparer', 'fractions-comparer', 'relatifs-comparer', 'mesures-comparer-grandeurs',
+  'tpm-comparer', 'tcm-csc-ex07', 'tcm-cfr-ex04',
+])
+
+export const supportsComparisonAnswerFormat = (type: string) => comparisonAnswerTypes.has(type)
+
+export function decimalComparisonItems(count: number, rng: Rng, range?: NumberRange): MathItem[] {
+  const places = range ? range.decimals ? range.places ?? 2 : 0 : 2
+  const scale = 10 ** places
+  const min = Math.ceil((range?.min ?? 1) * scale - 1e-9)
+  const max = Math.floor((range?.max ?? 100) * scale + 1e-9)
+  if (!Number.isSafeInteger(max) || min > max) return [noWorksheetValues()]
+  const positions = shuffle(rng, Array.from({ length: count }, (_, index) => index))
+  const wide = Math.floor(count / 10) + Number(rng() < count % 10 / 10)
+  return positions.map(position => {
+    let pair: [number, number] | undefined
+    let shorter = false
+    if (position >= wide) {
+      if (places >= 2) {
+        const tenths = int(rng, 1, 9)
+        const hundredths = 1 + (tenths + int(rng, 0, 7)) % 9
+        const normal = 10 * tenths + hundredths
+        const reversed = 10 * hundredths + tenths
+        const patterns = [[10 * tenths, 10 * tenths], [10 * tenths, 10 * tenths - 1],
+          [normal, reversed], [normal, normal + 1], [normal, 100 + reversed]]
+        const mode = int(rng, 0, patterns.length - 1)
+        const offsets = patterns[mode]!.map(offset => offset * scale / 100)
+        const low = Math.ceil((min - Math.min(...offsets)) / scale)
+        const high = Math.floor((max - Math.max(...offsets)) / scale)
+        if (low <= high) {
+          const whole = int(rng, low, high) * scale
+          pair = [whole + offsets[0]!, whole + offsets[1]!]
+          shorter = mode < 2
+        }
+      }
+      if (!pair) {
+        const distance = int(rng, 0, Math.min(max - min, 5))
+        const first = int(rng, min, max - distance)
+        pair = [first, first + distance]
+      }
+    }
+    const [a, b] = pair ?? [int(rng, min, max), int(rng, min, max)]
+    const left = fmtOperand(a / scale, shorter ? 1 : places)
+    const right = fmtOperand(b / scale, places)
+    return rng() < .5 ? { layout: 'compare', left, right, answer: compareSign(a, b) }
+      : { layout: 'compare', left: right, right: left, answer: compareSign(b, a) }
+  })
+}
 
 type Selection = { kind: 'bricks' | 'bags'; numbers: number[]; selected: number[]; arrangement?: { rows: number[][]; columns: number } }
 export type ComparisonActivity =

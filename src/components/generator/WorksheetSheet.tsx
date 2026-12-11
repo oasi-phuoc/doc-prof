@@ -1,3 +1,5 @@
+import { GrammarCoTrueFalse } from '@/components/item-view/grammar-co-true-false'
+import { FractionChoiceTracks } from '@/components/item-view/worksheet-practice'
 import { fillsPictureActivityPage, SUBTRACTION_MENTAL, isMentalArithmetic, isPicturePyramid, mentalArithmeticSettings } from '@/math/arithmetic-pictures'
 import { MentalTable } from '@/components/item-view/mental-practice'
 import { isMentalTable, isOrganisedCalculation } from '@/math/mental-practice'
@@ -22,7 +24,7 @@ import { StudyTheoryLayout } from './StudyTheoryLayout'
 import '@/logistique-pq/worksheet.css'
 import { ExerciseFrame } from '@/components/math/ExerciseFrame'
 import { renderMathInstruction, renderSheetCopy } from '@/components/sheet-copy'
-import { isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from '@/math/worksheet-practice'
+import { FRACTION_CHOICE_TRACK, isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from '@/math/worksheet-practice'
 import { minimumColumnGap } from '@/math/activity-spacing'
 import { ItemView, tokenizeAlgebra } from '@/components/ItemView'
 import { WorksheetSettings, WorksheetSettingsScope } from './WorksheetSettings'
@@ -483,6 +485,9 @@ export function WorksheetSheet({
           const studyTheory = isStudyTheoryBlock(block)
           const isTheoryBlock = studyTheory || block.items.some((item) => item.layout === 'theory')
           const blockColumns = worksheetBlockColumns(block)
+          const fractionChoices = block.exerciseType === FRACTION_CHOICE_TRACK
+            ? block.items.flatMap(({ worksheetPractice: practice }) => practice?.fractionChoice && practice.track ? [practice.track] : [])
+            : []
           const priorityGrid = block.items.some(item => item.worksheetPractice?.priority)
           const intervalColumnGap = minimumColumnGap(blockColumns, block.items)
           const columnGap = blockColumns > 1 ? block.columnGapPx ??
@@ -652,7 +657,12 @@ export function WorksheetSheet({
               {!continuedSlice && numberWorkshop?.kind === 'bounds' && <NumberBoundsExample step={numberWorkshop.step} />}
               {!continuedSlice && numberWorkshop?.kind === 'between' && <NumberBetweenExample />}
               {!continuedSlice && numberWorkshop?.kind === 'group' && numberWorkshop.consecutiveNumbers && <NumberCombinationExample />}
-              {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0}
+              {block.exerciseType === 'multiples-reconnaitre' && block.items.every(item => item.prompt && (item.answer === 'Vrai' || item.answer === 'Faux'))
+                ? <GrammarCoTrueFalse mode={mode} heading="Énoncé" offset={block.itemOffset}
+                  statements={block.items.map((item, index) => ({ id: String(index), text: item.prompt!, correct: item.answer === 'Vrai', evidence: '' }))} />
+                : fractionChoices.length > 0 && fractionChoices.length === block.items.length
+                ? <FractionChoiceTracks tracks={fractionChoices} show={mode === 'answers'} />
+                : isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0}
                 show={mode === 'answers'} evaluation={evalMode} organisedCalculation={isOrganisedCalculation(block.exerciseType)} /> : <WorksheetItems
                 data-columns={blockColumns}
                 data-priority-grid={priorityGrid || undefined}

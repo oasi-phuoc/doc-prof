@@ -513,7 +513,9 @@ test('bounds and precision constrain the operands and computed totals', () => {
     const items = worksheet('algèbre', type, 'avance', 246, { ...custom, lineRoundPair: false })
     assert.equal(items.length, 5, type)
     assert(items.every(({ a, b, result, freeOperandPlaces }) => [a, b].every(value => value >= 2.5 && value <= 12)
-      && result <= 12 && freeOperandPlaces[0] === 1 && freeOperandPlaces[1] === 2), type)
+      && result <= 12 && (type === 'addition-colonne'
+        ? freeOperandPlaces.some(places => places > 0) && freeOperandPlaces.every(places => places <= 3)
+        : freeOperandPlaces[0] === 1 && freeOperandPlaces[1] === 2)), type)
   }
   const geometry = worksheet('géométrie', 'perimetres-carre', undefined, 42, { ...custom, numberMin: 2.1 })
   assert(geometry.every(({ dims, answer }) => dims.side >= 2.1 && dims.side <= 3 && readNumbers(answer)[0] <= 12))
@@ -1105,7 +1107,7 @@ test('decimal settings apply to problem prices and geometry measures', () => {
   }
 })
 
-test('each operand in posed multiplication and division has its own decimal precision', () => {
+test('posed decimal calculations permit changing the precision and require an integer divisor', () => {
   const base = { numberLibre: true, numberDecimals: true, numberMin: 12.34, numberMax: 12.34,
     numberSecondMin: 2.3, numberSecondMax: 2.3, numberDecimalPlaces: 2, numberSecondDecimalPlaces: 1 }
   for (const variant of ['poses', 'a-poser']) {
@@ -1115,18 +1117,20 @@ test('each operand in posed multiplication and division has its own decimal prec
     const revised = updateColumnCalculation(product, 'multiplication-colonne', 18.25, 2.5).item
     assert.equal(revised.result, 45.625)
     assert.ok(revised.digitsA.length >= product.digitsA.length)
-    assert.ok(updateColumnCalculation(product, 'multiplication-colonne', 18.253, 2.5).error)
-    assert.ok(updateColumnCalculation(product, 'multiplication-colonne', 18.25, 2.55).error)
+    assert.deepEqual(updateColumnCalculation(product, 'multiplication-colonne', 18.253, 2.5).item.freeOperandPlaces, [3, 1])
+    assert.ok(updateColumnCalculation(product, 'multiplication-colonne', 18.2535, 2.55).error)
+    assert.equal(product.blankOperands, variant === 'a-poser')
 
     const [division] = worksheet('algèbre', 'division-colonne', 'facile', 42, {
       ...base, numeracyVariant: variant,
-      numberMin: 10.35, numberMax: 10.35,
+      numberMin: 10.35, numberMax: 10.35, numberSecondMin: 3, numberSecondMax: 3,
     })
-    assert.deepEqual([division.dividend, division.divisor, division.quotient, division.remainder], [10.35, 2.3, 4.5, 0])
-    const edited = updateColumnCalculation(division, 'division-colonne', 10.35, 1.5).item
-    assert.equal(edited.quotient, 6.9)
+    assert.deepEqual([division.dividend, division.divisor, division.quotient, division.remainder], [10.35, 3, 3.45, 0])
+    assert.equal(division.blankOperands, variant === 'a-poser')
+    const edited = updateColumnCalculation(division, 'division-colonne', 10.36, 4).item
+    assert.equal(edited.quotient, 2.59)
     assert.equal(edited.remainder, 0)
-    assert.match(edited.prompt, /10,35 ÷ 1,5/u)
-    assert.ok(updateColumnCalculation(division, 'division-colonne', 10.35, 1.55).error)
+    assert.equal(edited.prompt, variant === 'a-poser' ? '10,36 ÷ 4' : undefined)
+    assert.match(updateColumnCalculation(division, 'division-colonne', 10.35, 1.5).error, /diviseur entier/u)
   }
 })

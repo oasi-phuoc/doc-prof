@@ -1,3 +1,4 @@
+import { FRACTION_OPERATIONS, fractionOperation } from './fraction-exercises'
 import { inlineOp, fmt, frac, gcd, lcm, roundTo, simplify } from './column-arith'
 import { roundToPlaces } from './difficulty'
 import { BAG_MAX_MOVED, BAG_MAX_START, isBagArithmetic } from './illustrated-arithmetic'
@@ -11,7 +12,7 @@ const TYPES = new Set([
   'estimation-dizaine', 'estimation-centaine', 'estimation-somme', 'estimation-difference',
   REPEATED_ADDITION, COMMON_NUMBER_LISTS, 'multiples-reconnaitre', 'multiples-pgcd', 'multiples-ppcm',
   'fractions-identifier', 'fractions-vers-decimal', 'fractions-equivalentes', 'fractions-simplifier',
-  'fractions-add', 'fractions-mul', 'fractions-div', 'decimaux-mul-ligne', 'decimaux-div-ligne',
+  'fractions-add', 'fractions-sub', 'fractions-mul', 'fractions-div', 'decimaux-mul-ligne', 'decimaux-div-ligne',
   'proportion-notion', 'proportion-de', 'proportion-var', 'relatifs-add', 'relatifs-mul',
   'puissances-calcul', 'puissances-10', 'puissances-racine', 'puissances-priorite',
   'addition-comparer', 'soustraction-comparer', 'fractions-comparer', 'mesures-comparer-grandeurs',
@@ -134,7 +135,7 @@ export function numericExerciseFields(item: MathItem, type: string): ExerciseFie
       return editor([field('Numérateur', a!, 0, 9999), denominator(b!)], ([n, den]) => {
         if (type === 'fractions-identifier') {
           const askNumerator = prompt.includes('numérateur')
-          return withCode(`Dans ${frac(n!, den!)}, le ${askNumerator ? 'numérateur' : 'dénominateur'} est`, String(askNumerator ? n : den))
+          return withCode(`Le ${askNumerator ? 'numérateur' : 'dénominateur'} de ${frac(n!, den!)} est`, String(askNumerator ? n : den))
         }
         if (type === 'fractions-simplifier') return withCode(`${frac(n!, den!)} =`, frac(...simplify(n!, den!)))
         return exact(n!, den!) ? withCode(`${frac(n!, den!)} =`, rendered(n! / den!))
@@ -150,18 +151,14 @@ export function numericExerciseFields(item: MathItem, type: string): ExerciseFie
       })
     }
     case 'fractions-add':
-      return editor([field('Premier numérateur', a!, 0, 9999), field('Second numérateur', c!, 0, 9999),
-        denominator(b!, 'Dénominateur commun')], ([n1, n2, den]) => {
-        const [n, div] = simplify(n1! + (subtract ? -1 : 1) * n2!, den!)
-        return withCode(`${n1}/${den} ${subtract ? '−' : '+'} ${n2}/${den} =`, div === 1 ? String(n) : frac(n, div))
-      })
+    case 'fractions-sub':
     case 'fractions-mul':
     case 'fractions-div': {
-      const quotient = type === 'fractions-div'
+      const op = type === 'fractions-add' && subtract ? '−' : FRACTION_OPERATIONS[type]
       return editor([field('Premier numérateur', a!, 0, 9999), denominator(b!, 'Premier dénominateur'),
-        field('Second numérateur', c!, quotient ? 1 : 0, 9999), denominator(d!, 'Second dénominateur')], ([n1, d1, n2, d2]) => {
-        const [n, div] = simplify(n1! * (quotient ? d2! : n2!), d1! * (quotient ? n2! : d2!))
-        return withCode(`${n1}/${d1} ${quotient ? '÷' : '×'} ${n2}/${d2} =`, div === 1 ? String(n) : frac(n, div))
+        field('Second numérateur', c!, op === '÷' ? 1 : 0, 9999), denominator(d!, 'Second dénominateur')], ([n1, d1, n2, d2]) => {
+        const result = fractionOperation(op, n1!, d1!, n2!, d2!)
+        return withCode(result.prompt!, result.answer)
       })
     }
     case 'decimaux-mul-ligne':
@@ -225,11 +222,11 @@ export function numericExerciseFields(item: MathItem, type: string): ExerciseFie
           roundToPlaces(w! + (plus ? 1 : -1) * x!, 6), roundToPlaces(y! + (plus ? 1 : -1) * z!, 6)))
     }
     case 'fractions-comparer': {
-      const [x, den] = numbers(item.left ?? '')
-      const [y] = numbers(item.right ?? '')
-      return editor([field('Numérateur de gauche', x!, 0, 9999), field('Numérateur de droite', y!, 0, 9999),
-        denominator(den!, 'Dénominateur commun')], ([n1, n2, common]) =>
-        comparison(frac(n1!, common!), frac(n2!, common!), n1!, n2!))
+      const [n1, d1] = numbers(item.left ?? '')
+      const [n2, d2] = numbers(item.right ?? '')
+      return editor([field('Numérateur de gauche', n1!, 0, 9999), denominator(d1!, 'Dénominateur de gauche'),
+        field('Numérateur de droite', n2!, 0, 9999), denominator(d2!, 'Dénominateur de droite')], ([a, b, c, d]) =>
+        comparison(frac(a!, b!), frac(c!, d!), a! * d!, c! * b!))
     }
     case 'mesures-comparer-grandeurs': {
       const left = item.left ?? ''

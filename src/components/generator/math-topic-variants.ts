@@ -1,3 +1,4 @@
+import { supportsComparisonAnswerFormat } from '@/math/comparison'
 import { ADDITION_COLUMN, SUBTRACTION_COLUMN } from '@/math/column-arith'
 import { ADDITION_TABLE, SUBTRACTION_TABLE } from '@/math/op-table'
 import { ADDITION_MENTAL, SUBTRACTION_MENTAL, pictureMathTypes } from '@/math/arithmetic-pictures'
@@ -14,6 +15,7 @@ import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
 import type { ExerciseBlock } from '@/math/types'
 
 export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
+  if (supportsComparisonAnswerFormat(type)) return [{ numeracyVariant: 'ligne' }, { numeracyVariant: 'pastilles' }]
   const numeracy = NUMERACY_VARIANTS[type as NumeracyVariantType]
   if (numeracy) return Object.keys(numeracy).map(numeracyVariant => ({ numeracyVariant }))
   const workshop = WORKSHOP_VARIANTS[type as GeometryWorkshopType]
@@ -30,10 +32,6 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
     case ADDITION_TABLE:
     case SUBTRACTION_TABLE:
       return [{ additionTableVariant: 'cells' }, { additionTableVariant: 'headers' }, { additionTableVariant: 'mixed' }]
-    case 'addition-comparer':
-    case 'soustraction-comparer':
-    case 'nombres-comparer':
-      return [{ numeracyVariant: 'ligne' }, { numeracyVariant: 'pastilles' }]
     case GRID_TRAILS:
       return [{ reperageVariant: 'pirate' }, { reperageVariant: 'damier' }]
     case SNACK_TABLE:
