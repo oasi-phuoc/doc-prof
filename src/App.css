@@ -430,8 +430,9 @@ html,body,#root{
 .compare-side.left{text-align:center;justify-self:center}
 .compare-side.right{text-align:center;justify-self:center}
 [data-worksheet-domain="algèbre"] :is([data-exercise-type="nombres-comparer"], [data-exercise-type="fractions-comparer"], [data-exercise-type="decimaux-comparer"], [data-exercise-type="relatifs-comparer"]) .compare-row.is-line{
-  width:fit-content;max-width:100%;grid-template-columns:minmax(3ch,max-content) 2.4em minmax(3ch,max-content);gap:.4em
+  width:fit-content;max-width:100%;grid-template-columns:minmax(3ch,max-content) var(--compare-answer-width,2.4em) minmax(3ch,max-content);gap:.4em
 }
+[data-exercise-type="relatifs-comparer"] .compare-row.is-line{--compare-answer-width:3em}
 [data-worksheet-domain="algèbre"] :is([data-exercise-type="nombres-comparer"], [data-exercise-type="fractions-comparer"], [data-exercise-type="decimaux-comparer"], [data-exercise-type="relatifs-comparer"]) .is-line .compare-side.left{justify-self:end}
 [data-worksheet-domain="algèbre"] :is([data-exercise-type="nombres-comparer"], [data-exercise-type="fractions-comparer"], [data-exercise-type="decimaux-comparer"], [data-exercise-type="relatifs-comparer"]) .is-line .compare-side.right{justify-self:start}
 [data-worksheet-domain="algèbre"] :is([data-exercise-type="nombres-comparer"], [data-exercise-type="fractions-comparer"], [data-exercise-type="decimaux-comparer"], [data-exercise-type="relatifs-comparer"]) .compare-write{text-align:center}
