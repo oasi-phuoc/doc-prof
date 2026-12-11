@@ -825,9 +825,20 @@
   max-height: 47mm;
 }
 
-.fraction-read-equation{display:grid;grid-template-columns:12em 3em 2em max-content;align-items:center;gap:.45em;line-height:1.2}
+.fraction-read-equation {
+  display: grid;
+  grid-template-columns: 12em 3.45em 2.45em max-content;
+  align-items: center;
+  line-height: 1.2;
+}
+.fraction-read-equation > :first-child { text-align: end; }
+.fraction-read-equation > .fraction-stack { justify-self: start; margin-inline: 0; }
 .fraction-read-equation .fraction-read-answer{display:inline-grid;place-items:center;width:1.9em;height:1.9em;
   min-width:0;border:1px solid var(--purple);border-radius:3px;color:var(--purple)}
+
+:is([data-exercise-type="fractions-colorier"], [data-exercise-type="fractions-lire-figure"]) {
+  --fraction-outline: #000;
+}
 
 .common-number-equation{display:grid;grid-template-columns:4em 7em 1em minmax(3em,1fr);align-items:center;column-gap:.35em}
 [data-worksheet-domain="algèbre"] :is(.activity-count-answer,.common-number-list-box,.picture-place-aligned .picture-answer,.fraction-read-answer){border-radius:.65mm}

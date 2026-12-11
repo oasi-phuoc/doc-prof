@@ -100,7 +100,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Si 12 = 3 × 4, alors 12 est un multiple de 3 et 3 est un diviseur de 12. Je cherche le plus grand diviseur commun ou le plus petit multiple commun positif.'),
   ],
   fractions: [
-    unit('lecture', ['fractions'], ['fractions-identifier', FRACTION_PARTITION, FRACTION_NUMBER_LINE, FRACTION_CHOICE_TRACK, 'fractions-colorier', 'fractions-lire-figure'],
+    unit('lecture', ['fractions'], ['fractions-identifier', FRACTION_PARTITION, FRACTION_NUMBER_LINE, FRACTION_CHOICE_TRACK, 'fractions-colorier', 'fractions-lire-figure', 'fractions-bandes-et-unites'],
       'Les parts qui forment l’unité doivent avoir la même taille.', 'Le dénominateur compte les parts égales de l’unité. Le numérateur compte les parts prises.'),
     unit('equivalence', ['fractions-equivalentes-theorie'], ['fractions-equivalentes', 'fractions-simplifier'],
       'Applique la même opération au numérateur et au dénominateur.', 'Je multiplie ou je divise les deux nombres par un même nombre non nul pour garder la valeur.'),

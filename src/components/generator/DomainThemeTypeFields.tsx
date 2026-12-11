@@ -1,3 +1,4 @@
+import { FRACTION_DENOMINATORS, FRACTION_NUMBER_LINE, FRACTION_PARTITION } from '@/math/worksheet-practice'
 import { supportsComparisonAnswerFormat } from '@/math/comparison'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { countingChoices, countingTypes, FRENCH_COUNTING_CASES, NUMBER_CHOICE_COUNTS } from '@/math/counting'
@@ -219,6 +220,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const santeMenuLevel = santeLevelForMenu(activeBlock.exerciseType, santeLevels)
   const santeBodyGame = activeBlock.exerciseType === BODY_GAME_TYPE
   const santeLevel = santeBodyGame ? activeBlock.santeBodyGameLevel ?? 'A1' : santeMenuLevel
+  const fractionDenominatorLabel = activeBlock.exerciseType === FRACTION_PARTITION ? 'Découpage'
+    : activeBlock.exerciseType === FRACTION_NUMBER_LINE ? 'Dénominateur' : undefined
   const numeracyVariants = NUMERACY_VARIANTS[activeBlock.exerciseType as NumeracyVariantType]
   const compareOperations = comparisonOperations(activeBlock.exerciseType)
   const comparisonFormat = supportsComparisonAnswerFormat(activeBlock.exerciseType)
@@ -226,7 +229,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const schoolColumn = isSchoolColumn(activeBlock.exerciseType)
   const operationTable = isOperationTable(activeBlock.exerciseType)
   const mentalArithmetic = isMentalArithmetic(activeBlock.exerciseType)
-  const hasVariant = Boolean(mentalArithmetic || schoolColumn || operationTable || isCountingCollection || numeracyVariants || comparisonFormat || workshopVariants ||
+  const hasVariant = Boolean(mentalArithmetic || schoolColumn || operationTable || isCountingCollection || fractionDenominatorLabel || numeracyVariants || comparisonFormat || workshopVariants ||
     [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, COMPLETE_FIGURES, SHAPE_REASONS,
       DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
   const TypeFields = hasVariant ? 'div' : Fragment
@@ -616,6 +619,13 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   }}>
                   {!collectionTemplate && <option value="" disabled>Choisir une variante</option>}
                   {COUNTING_CASES.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
+                </SelectBox>
+              )}
+              {fractionDenominatorLabel && (
+                <SelectBox label={fractionDenominatorLabel} value={activeBlock.numeracyVariant ?? 'aleatoire'}
+                  onChange={numeracyVariant => updatePage({ ...clearLibreContentFreeze(), numeracyVariant })}>
+                  <option value="aleatoire">Aléatoire (de 2 à 10 parts)</option>
+                  {FRACTION_DENOMINATORS.map(parts => <option key={parts} value={String(parts)}>{parts} parts</option>)}
                 </SelectBox>
               )}
               {numeracyVariants && (

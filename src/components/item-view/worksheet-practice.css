@@ -89,12 +89,23 @@
 .practice-priority path { stroke: #59748c; fill: none; stroke-width: 1; }
 .practice-priority rect { stroke: #394959; fill: #fff; stroke-width: 1; }
 .practice-priority text { font: 13px system-ui, sans-serif; }
-.practice-partitions { display: grid; gap: .6em; max-width: 24em; }
+[data-exercise-type="fractions-choisir-le-partage"] { --ex-pad-y: 3px; --ex-grid-row-gap: 4px; }
+[data-exercise-type="fractions-choisir-le-partage"] .worksheet-practice { gap: .3em; }
+.practice-partition-body {
+  display: grid;
+  grid-template-columns: min(60%, 24em) minmax(0, 1fr);
+  align-items: center;
+  column-gap: .7em;
+}
+.practice-partition-body > .practice-correct { font-size: .9em; line-height: 1.25; }
+.practice-partitions { display: grid; gap: .2em; line-height: 1.1; }
 .practice-partitions > div { display: flex; align-items: center; gap: .5em; }
-.practice-partition { display: flex; flex: 1; height: 1.5em; border: 1px solid #394959; }
+.practice-partition { display: flex; flex: 1; height: 1.1em; border: 1px solid #394959; }
 .practice-partition > span + span { border-left: 1px solid #394959; }
 
-.fraction-track-practice,.fraction-choice-practice{display:grid;gap:.25em}
+.fraction-track-practice { display: grid; gap: .25em; }
+.fraction-choice-practice > .fraction-track-entries { margin-bottom: 50px; }
+.fraction-choice-axes { display: grid; row-gap: calc(25px + .25em); }
 .fraction-track-question p{margin:0;line-height:1.2}
 .fraction-track-entries{display:flex;align-items:center;flex-wrap:wrap;column-gap:25px;row-gap:.3em}
 .fraction-track-entry{display:inline-flex;align-items:center;gap:.35em}

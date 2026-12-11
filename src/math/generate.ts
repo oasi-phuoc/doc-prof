@@ -540,7 +540,7 @@ function buildSingleBlock(
   if (workshop) return { title: fallbackTitle, ...workshop }
   const measurementWorkshop = measurementWorkshopItems(config.exerciseType, config.count, rng, difficulty)
   if (measurementWorkshop) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: measurementWorkshop }
-  const practice = worksheetPracticeItems(config.exerciseType, config.count, rng, difficulty, range)
+  const practice = worksheetPracticeItems(config.exerciseType, config.count, rng, difficulty, range, config.numeracyVariant)
   if (practice) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: practice }
   const charts = readingChartItems(config.exerciseType, config.count, rng)
   if (charts) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: charts }

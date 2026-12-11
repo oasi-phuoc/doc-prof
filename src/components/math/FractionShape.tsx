@@ -2,8 +2,8 @@
 const FRACTION_FILL = 'var(--purple)'
 /** Remplissage clair (ex. 21) : nettement plus pâle que la bordure. */
 const FRACTION_FILL_LIGHT = 'color-mix(in srgb, var(--purple) 18%, #fff)'
-const FRACTION_STROKE = 'var(--purple)'
-const FRACTION_STROKE_LIGHT = 'color-mix(in srgb, var(--purple) 45%, #fff)'
+const FRACTION_STROKE = 'var(--fraction-outline, var(--purple))'
+const FRACTION_STROKE_LIGHT = 'var(--fraction-outline, color-mix(in srgb, var(--purple) 45%, #fff))'
 
 export type ShapeKind = "rect" | "grid" | "square" | "triangle" | "circle" | "semicircle" | "quartercircle" | "hexagon";
 

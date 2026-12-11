@@ -161,9 +161,11 @@ export function FractionChoiceTracks({ tracks, show }: { tracks: PracticeTrack[]
     <div className="fraction-track-entries">{choices.map(({ at, label, denominator }) =>
       <span className="fraction-track-entry" key={label}><b>{label}</b><span>=</span><FractionView value={at + '/' + denominator} /></span>)}
     </div>
-    {tracks.map((track, index) => <div className="fraction-choice-axis" data-fraction-color={index} key={index}>
-      <b className="fraction-letter">{index + 1}</b><PracticeNumberTrack track={track} show={show} compact />
-    </div>)}
+    <div className="fraction-choice-axes">
+      {tracks.map((track, index) => <div className="fraction-choice-axis" data-fraction-color={index} key={index}>
+        <b className="fraction-letter">{index + 1}</b><PracticeNumberTrack track={track} show={show} compact />
+      </div>)}
+    </div>
   </div>
 }
 
@@ -182,16 +184,18 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
     })}
     {activity.track && <PracticeNumberTrack track={activity.track} show={show} compact={activity.compactTrack} />}
     {activity.tracks?.map((track, index) => <PracticeNumberTrack key={index} track={track} show={show} />)}
-    {activity.partitions && <div className="practice-partitions">
-      {activity.partitions.map(({ widths, correct, label, shade }) => <div key={label}>
-        <strong className={show && correct ? 'practice-correct' : undefined}>{label}</strong>
-        <div className="practice-partition" aria-label={`Bande ${label}`}>
-          {widths.map((width, i) => <span key={i} style={{ flex: width }}
-            className={show && i < shade ? 'practice-fill' : undefined} />)}
-        </div>
-      </div>)}
+    {activity.partitions && <div className="practice-partition-body">
+      <div className="practice-partitions">
+        {activity.partitions.map(({ widths, correct, label, shade }) => <div key={label}>
+          <strong className={show && correct ? 'practice-correct' : undefined}>{label}</strong>
+          <div className="practice-partition" aria-label={`Bande ${label}`}>
+            {widths.map((width, i) => <span key={i} style={{ flex: width }}
+              className={show && i < shade ? 'practice-fill' : undefined} />)}
+          </div>
+        </div>)}
+      </div>
+      {show && activity.rows?.map(({ answer }, index) => <div className="practice-correct" key={index}>{answer}</div>)}
     </div>}
-    {show && activity.partitions && activity.rows?.map(({ answer }, index) => <div className="practice-correct" key={index}>{answer}</div>)}
     {activity.arithmeticGrid && <CrossedNumbers grid={activity.arithmeticGrid} show={show} />}
     {activity.pyramid && <HexagonPyramid pyramid={activity.pyramid} show={show} />}
     {activity.priority && <PrioritySquare puzzle={activity.priority} show={show} />}

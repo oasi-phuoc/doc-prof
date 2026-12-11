@@ -31,7 +31,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
       .reduce((height, values) => height + Math.ceil(values.length / perRow), 0)
     return 48 + rows * (a5 ? 29 : 34)
   }
-  if (item.worksheetPractice?.partitions) return a5 ? 134 : 146
+  if (item.worksheetPractice?.partitions) return a5 ? 112 : 120
   if (item.worksheetPractice?.fractionTrack) return a5 ? 158 : 197
   if (item.worksheetPractice?.compactTrack) return a5 ? 63 : 82
   if (item.worksheetPractice?.arithmeticGrid) return 84 + item.worksheetPractice.arithmeticGrid.values.length * 40
