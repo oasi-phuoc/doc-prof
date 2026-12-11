@@ -26,6 +26,7 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
+  if (item.worksheetPractice?.equalResults) return a5 ? (item.worksheetPractice.equalResults.count > 5 ? 56 : 42) : 58
   if (item.commonNumberLists && item.a != null && item.b != null) {
     const perRow = Math.max(2, Math.floor((a5 ? 6 : 12) / (block.columns || 1)))
     const rows = commonNumberRows(item.commonNumberLists, item.a, item.b)

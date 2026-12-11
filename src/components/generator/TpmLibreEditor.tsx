@@ -1071,7 +1071,7 @@ function renderFields(
     const mosaic = practice.mosaic
     return <>
       {construction && <MathValueFields model={construction} item={item} transient={transient} onChange={next => patch(index, next)} />}
-      {!practice.arithmeticGrid && !practice.fractionChoice && !practice.fractionTrack && !practice.fractionStrip && practice.rows?.map(({ question, answer }, i) => <details className="phrase-settings" key={i} open={!construction || undefined}>
+      {!practice.arithmeticGrid && !practice.fractionChoice && !practice.fractionTrack && !practice.fractionStrip && !practice.equalResults && practice.rows?.map(({ question, answer }, i) => <details className="phrase-settings" key={i} open={!construction || undefined}>
         <summary>Énoncé et corrigé {i + 1}</summary>
         <Field label="Énoncé"><LineInput value={question} wide ariaLabel={`Énoncé ${i + 1}`}
           onChange={value => editRow(i, { question: value })} /></Field>

@@ -4,6 +4,7 @@ import { calcBound, distinctRangeValues, noWorksheetValues, roundToPlaces, type 
 import { ARITHMETIC_COLUMN_VARIANTS, ARITHMETIC_LINE_VARIANTS, fmt } from './column-arith'
 import { countingItems, countingTypes, NUMBER_LINE_COUNTING_VARIANTS, NUMBER_WRITING_VARIANTS } from './counting'
 import { doughVariants, measurementTypes } from './measurement-pictures'
+import { DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import { NUMBER_RIDDLE_INSTRUCTION, NUMBER_RIDDLE_MAX_QUESTIONS, numberRiddle, numberRiddleOrder } from './number-riddles'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
@@ -83,6 +84,7 @@ export const NUMERACY_VARIANTS = {
   [NUMBER_DECOMPOSITION]: { guidee: 'Aide sous les nombres', ligne: 'Exemple puis un seul trait' },
   [NUMBER_LINE]: lineVariants,
   [DECIMAL_NUMBER_LINE]: lineVariants,
+  [DECIMAL_UNIT_BOUNDS]: { unite: 'À l’unité', dixieme: 'Au dixième' },
   [DECIMAL_SURFACES]: DECIMAL_SURFACE_VARIANTS,
   [countingTypes.write]: NUMBER_WRITING_VARIANTS,
   [SORT_NUMBERS]: { croissant: 'Du plus petit au plus grand', decroissant: 'Du plus grand au plus petit' },
@@ -310,7 +312,7 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
   const precisionOffset = decimalLine ? int(rng, 0, 1) : 0
   if (axis && (variant === 'bulles' || variant === 'ecart')) {
     const { type: countingType, instruction } = NUMBER_LINE_COUNTING_VARIANTS[variant]
-    return { instruction: decimalLine && variant === 'bulles' ? 'Observe les nombres déjà écrits. Complète les bulles vides.' : instruction,
+    return { instruction: decimalLine && variant === 'bulles' ? 'Observez les nombres déjà écrits. Complétez les bulles vides.' : instruction,
       items: countingItems(countingType, count, rng, undefined, range, undefined, undefined, decimalLine, decimalLineKnownCount) ?? [] }
   }
   const max = range?.max ?? calcBound(difficulty)
@@ -414,8 +416,8 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
     : extremeColor ? `Colorie ${extremeColor.name} la case du ${greatest ? 'plus grand' : 'plus petit'} nombre.`
     : boundsStep ? `Encadre chaque nombre entre les deux ${boundsStep === 10 ? 'dizaines' : 'centaines'} qui l’entourent.`
     : type===NUMBER_RIDDLES ? NUMBER_RIDDLE_INSTRUCTION : type===NUMBER_SEQUENCE?'Complète les suites.':axis ?
-    selected==='intervalles'?'Colorie l’intervalle de chaque nombre avec sa couleur.':
-      selected==='traits'?'Colorie la graduation de chaque nombre avec sa couleur.':'Écris les nombres indiqués par les flèches.':''
+    selected==='intervalles'?'Coloriez l’intervalle de chaque nombre avec sa couleur.':
+      selected==='traits'?'Coloriez la graduation de chaque nombre avec sa couleur.':'Écrivez les nombres indiqués par les flèches.':''
   const maximum = type === LARGE_COLLECTIONS ? 1 : beams ? COLOR_BEAMS_MAX_DISCS
     : type === THROWING_GAME ? THROWING_GAME_MAX_QUESTIONS
       : type === NUMBER_RIDDLES ? NUMBER_RIDDLE_MAX_QUESTIONS

@@ -1,4 +1,4 @@
-import { drawFractionChoiceTrack, FRACTION_CHOICE_TRACK, fractionChoiceItem } from '@/math/worksheet-practice'
+import { drawFractionChoiceTrack, FRACTION_CHOICE_TRACK, fractionChoiceItem, LEGACY_EQUAL_RESULTS_INSTRUCTION } from '@/math/worksheet-practice'
 import { hasFlatRegeneration, isTestColumnType, liveEditorProfile } from './profiles'
 import { illustratedVocabCandidates } from './illustrated-vocab'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
@@ -193,20 +193,29 @@ export function rerollFlatActivity(
     signatures.add(signature(replacement))
     if (replacement.logistiqueSource) sources.add(replacement.logistiqueSource.id)
     problemTemplates?.add(replacement.problemTemplateId)
+    const practice = replacement.worksheetPractice
+    const count = item.worksheetPractice?.equalResults?.count
     return {
       ...replacement,
+      ...(practice?.equalResults && count !== undefined && {
+        worksheetPractice: { ...practice, equalResults: { ...practice.equalResults, count } },
+      }),
       points: item.points,
       noPoints: item.noPoints,
       libreId: schoolVocab ? item.libreId : `tirage-${(pageSeed >>> 0).toString(36)}-${(newSeed >>> 0).toString(36)}-${index}`,
     }
   })
   if (next.every((item, index) => item === items[index])) return page
+  const previousInstruction = instruction ?? old.instruction
+  const nextInstruction = previousInstruction === LEGACY_EQUAL_RESULTS_INSTRUCTION &&
+    next.some(item => item.worksheetPractice?.equalResults)
+    ? raw?.instruction ?? previousInstruction : previousInstruction
   if (right) return setPageBlock(page, blockIndex, {
-    a5RightLibre: { id: activityId, items: next, instruction: instruction ?? old.instruction, count: rightLibre?.count },
+    a5RightLibre: { id: activityId, items: next, instruction: nextInstruction, count: rightLibre?.count },
   })
   return setPageBlock(page, blockIndex, {
     libreId: activityId,
     libreItems: next,
-    libreInstruction: instruction ?? old.instruction,
+    libreInstruction: nextInstruction,
   })
 }

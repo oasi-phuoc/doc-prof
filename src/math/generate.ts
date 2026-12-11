@@ -4,7 +4,7 @@ import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, isMeasurementWorkshop, measurementWorkshopItems, SPLIT_PRODUCTS, splitProductSize } from './measurement-workshop'
 import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
-import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, DECIMAL_PLACE_PAGE_CAPACITY, DECIMAL_PLACE_VALUE, DECIMAL_SURFACE_CALCULATION_CAPACITY, decimalSurfaceInstruction, isDecimalSurfaceCalculation, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, withDecimalPlaceAnswerFormats, worksheetPracticeItems } from './worksheet-practice'
+import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, DECIMAL_EQUAL_RESULTS, LEGACY_EQUAL_RESULTS_INSTRUCTION, DECIMAL_PLACE_PAGE_CAPACITY, DECIMAL_PLACE_VALUE, DECIMAL_SURFACE_CALCULATION_CAPACITY, decimalSurfaceInstruction, isDecimalSurfaceCalculation, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, withDecimalPlaceAnswerFormats, worksheetPracticeItems } from './worksheet-practice'
 import { isArithmeticMosaic, PRODUCT_MOSAIC } from './product-mosaic'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
@@ -25,7 +25,7 @@ import { reviseSavedProblemWording } from './problem-number-source'
 import { isShortProblemType } from './short-problems'
 import { comparisonOperations, isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
-import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopVariant, DECIMAL_SURFACES, isComparisonWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, numberWorkshopAnswer, THROWING_GAME } from './numeracy-workshop'
+import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopVariant, DECIMAL_SURFACES, isComparisonWorkshop, isNumberLineWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, numberWorkshopAnswer, THROWING_GAME } from './numeracy-workshop'
 import { COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from './geometry-workshop'
 import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
@@ -132,7 +132,7 @@ import type {
 import { generateItems } from './generate-items'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { headingForSlice } from './page-break-heading'
-import { normalizeIntervalItems } from './number-intervals'
+import { boundsSteps, decimalBoundsExerciseType, normalizeIntervalItems } from './number-intervals'
 import { appendMathExercisePages, usesMathAutoPagination, type AlgebraPageMetrics } from './worksheet-math-pagination'
 
 /** CE instructions multi-docs → un bloc Exercice par document. */
@@ -559,7 +559,7 @@ function buildSingleBlock(
   if (falc) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: falc }
   const mental = mentalPracticeItems(config, difficulty, rng, range)
   if (mental) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: mental }
-  const generationType = arithmeticVariantExerciseType(config.exerciseType, config.numeracyVariant)
+  const generationType = decimalBoundsExerciseType(arithmeticVariantExerciseType(config.exerciseType, config.numeracyVariant), config.numeracyVariant)
   const generated = generateItems(
     generationType,
     Math.min(config.count, type?.maxCount ?? config.count),
@@ -713,7 +713,10 @@ export function buildPage(
     const comparisonFormat = supportsComparisonAnswerFormat(block.exerciseType)
     const comparisonUsesLine = block.numeracyVariant !== 'pastilles'
     const savedInstruction = block.libreInstruction
+    const legacyEqualResults = block.exerciseType === DECIMAL_EQUAL_RESULTS && block.libreItems?.length &&
+      block.libreItems.every(item => !item.worksheetPractice?.equalResults)
     const outdatedInstruction =
+      block.exerciseType === DECIMAL_EQUAL_RESULTS && !legacyEqualResults && savedInstruction === LEGACY_EQUAL_RESULTS_INSTRUCTION ||
       block.exerciseType === 'multiples-reconnaitre' && savedInstruction === 'Entourez « Oui » ou « Non ».' ||
       block.exerciseType === pictureMathTypes.productPyramid && /^Écri(?:s|vez) dans chaque alvéole le produit des deux nombres juste en dessous\.$/.test(savedInstruction ?? '') ||
       block.exerciseType === CROSSED_NUMBERS && ['Le produit de chaque ligne se lit à droite. Le produit de chaque colonne se lit en bas.',
@@ -756,7 +759,8 @@ export function buildPage(
       Array.isArray(block.libreItems) && (logisticsQuestions || block.libreItems.length > 0)
         ? {
             items: block.libreItems,
-            instruction: outdatedInstruction ? result.instruction : savedInstruction ?? result.instruction,
+            instruction: outdatedInstruction ? result.instruction : savedInstruction ??
+              (legacyEqualResults ? LEGACY_EQUAL_RESULTS_INSTRUCTION : result.instruction),
           }
         : null
     const hasStandaloneQuestions = logisticsQuestions && result.items.length === 0 &&
@@ -788,6 +792,7 @@ export function buildPage(
     const integerTrack = isIntegerTrackPractice(block.exerciseType)
     const multiplicationPictures = isMultiplicationPicturePractice(block.exerciseType)
     const columnGrid = hasAdjustableColumnGrid(block.exerciseType)
+    const colorIntervals = isNumberLineWorkshop(block.exerciseType) && block.numeracyVariant === 'intervalles'
     const rawItems = columnGrid ? resizeColumnGrids(selectedItems, columnGridColumns(block.additionColumnDigits, block.exerciseType))
       : isColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(selectedItems, COLUMN_DIVISION_GRID_DIGITS, COLUMN_DIVIDEND_GRID_DIGITS)
       : isDecimalColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(libre ? selectedItems.map((item, index) =>
@@ -1098,10 +1103,13 @@ export function buildPage(
         ? 1 : isPicturePyramid(block.exerciseType)
           ? block.pyramidColumns ?? (items.every(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.rows.length === 3) ? 3 : 1)
           : block.columns,
-      questionGapPx: columnGrid ? COLUMN_GRID_GAP + (block.questionGapPx ?? 0) : block.questionGapPx ?? (multiplicationPictures ||
-        block.exerciseType === ILLUSTRATED_DIVISION || block.exerciseType === pictureMathTypes.chocolateDivision ? 25 : undefined),
+      questionGapPx: columnGrid ? COLUMN_GRID_GAP + (block.questionGapPx ?? 0)
+        : colorIntervals ? (block.questionGapPx ?? 10) + 15
+        : block.questionGapPx ?? (multiplicationPictures || block.exerciseType === ILLUSTRATED_DIVISION ||
+          block.exerciseType === pictureMathTypes.chocolateDivision ? 25 : undefined),
       columnGapPx: columnGrid ? COLUMN_GRID_GAP + (block.columnGapPx ?? 0) : block.columnGapPx,
       exerciseType: block.exerciseType,
+      intervalStep: boundsSteps[decimalBoundsExerciseType(block.exerciseType, block.numeracyVariant)],
       soutienSourceWords,
       pointsPerQuestion: block.pointsPerQuestion,
       correctionInstruction: block.correctionInstruction,
@@ -1316,7 +1324,8 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       !(block.items[0]?.numberWorkshop?.kind === 'group' && (block.items[0].numberWorkshop.circle || block.items[0].numberWorkshop.frogs)) &&
       !isMathTopicGlossary(block.exerciseType) &&
       !isMentalTable(block.exerciseType) && (!isWorksheetPractice(block.exerciseType) || isIntegerTrackPractice(block.exerciseType) ||
-        isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === FRACTION_STRIPS || block.exerciseType === DECIMAL_SURFACES || block.exerciseType === 'decimaux-placer-droite')
+        isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === FRACTION_STRIPS || block.exerciseType === DECIMAL_SURFACES || block.exerciseType === 'decimaux-placer-droite' ||
+        block.exerciseType === DECIMAL_EQUAL_RESULTS && block.items.every(item => item.worksheetPractice?.equalResults))
     const hasFullPageContent = (block: WorksheetBlock) =>
       (!flowsWithAlgebra(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||

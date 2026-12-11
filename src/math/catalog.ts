@@ -3,6 +3,7 @@ import { ADDITION_TABLE, ADDITION_TABLE_VARIANTS, LEGACY_ADDITION_TABLES, SUBTRA
 import { NUMBER_RIDDLE_MAX_QUESTIONS } from './number-riddles'
 import { measurementWorkshopTypes } from './measurement-workshop'
 import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet-practice'
+import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
@@ -246,6 +247,7 @@ const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES
 })
 
 const archivedMathPractices = [
+  t(DECIMAL_TENTH_BOUNDS, 'decimaux', 'Encadrer au dixième', 'Encadrer un nombre décimal entre deux dixièmes consécutifs.', 'Écrivez les deux dixièmes consécutifs qui encadrent chaque nombre.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
   t('addition-trou', 'addition', 'En ligne avec des trous', 'Compléter 46 + ? = 83 ou ? + 37 = 83.', 'Complétez le nombre manquant.', 'trou'),
   t('soustraction-trou', 'soustraction', 'En ligne avec des trous', 'Compléter 83 − ? = 46 ou ? − 37 = 46.', 'Complétez le nombre manquant.', 'trou'),
   t('multiplication-trou', 'multiplication', 'En ligne avec des trous', 'Compléter 7 × ? = 56.', 'Complétez le nombre manquant.', 'trou', { preferredCount: 12 }),
@@ -840,9 +842,8 @@ export const exerciseTypes: ExerciseType[] = [
   t('fractions-div', 'fractions', 'Diviser', 'Division de deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
 
   t('decimaux-comparer', 'decimaux', 'Comparer', 'Comparer 3,8 et 3,75.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 3, preferredCount: 12 }),
-  t('decimaux-encadrer', 'decimaux', 'Encadrer à l’unité', 'Encadrer un nombre décimal entre deux entiers consécutifs.', 'Écrivez les deux entiers consécutifs qui encadrent chaque nombre.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
-  t('decimaux-encadrer-dixieme', 'decimaux', 'Encadrer au dixième', 'Encadrer un nombre décimal entre deux dixièmes consécutifs.', 'Écrivez les deux dixièmes consécutifs qui encadrent chaque nombre.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
-  t(DECIMAL_NUMBER_LINE, 'decimaux', 'Lire une droite graduée', 'Détermine la valeur d’une graduation à partir des repères décimaux.', 'Écris les nombres indiqués par les flèches.', 'ligne', { preferredColumns: 1, preferredCount: 7, maxCount: 12, supportsNumberRange: false }),
+  t(DECIMAL_UNIT_BOUNDS, 'decimaux', 'Encadrer', 'Encadrer un nombre décimal à l’unité ou au dixième.', 'Écrivez les deux entiers consécutifs qui encadrent chaque nombre.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
+  t(DECIMAL_NUMBER_LINE, 'decimaux', 'Lire une droite graduée', 'Déterminez la valeur d’une graduation à partir des repères décimaux.', 'Écrivez les nombres indiqués par les flèches.', 'ligne', { preferredColumns: 1, preferredCount: 7, maxCount: 12, supportsNumberRange: false }),
   t('decimaux-add-colonne', 'decimaux', 'Addition en colonne (nombres posés)', 'Additions de décimaux déjà alignés.', 'Calculez les additions en colonnes.', 'colonne', { preferredColumns: 2 }),
   t('decimaux-add-colonne-poser', 'decimaux', 'Addition en colonne à poser', 'Poser puis additionner des décimaux.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
   t('decimaux-sub-colonne', 'decimaux', 'Soustraction en colonne (nombres posés)', 'Soustractions de décimaux déjà alignés.', 'Calculez les soustractions en colonnes.', 'colonne', { preferredColumns: 2 }),

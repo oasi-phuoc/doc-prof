@@ -4,7 +4,7 @@ const informalCommands: Readonly<Record<string, string>> = {
   change: 'changez', cherche: 'cherchez', choisis: 'choisissez', classe: 'classez', coche: 'cochez',
   colorie: 'coloriez', commence: 'commencez', compare: 'comparez', complète: 'complétez',
   compte: 'comptez', construis: 'construisez', continue: 'continuez', convertis: 'convertissez',
-  copie: 'copiez', décompose: 'décomposez', décris: 'décrivez', déplace: 'déplacez',
+  copie: 'copiez', décompose: 'décomposez', décris: 'décrivez', déplace: 'déplacez', détermine: 'déterminez',
   dessine: 'dessinez', dis: 'dites', donne: 'donnez', écris: 'écrivez', écoute: 'écoutez',
   effectue: 'effectuez', enlève: 'enlevez', encadre: 'encadrez', entoure: 'entourez', estime: 'estimez', évite: 'évitez',
   évalue: 'évaluez', explique: 'expliquez', fais: 'faites', forme: 'formez', garde: 'gardez', identifie: 'identifiez',

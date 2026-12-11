@@ -119,6 +119,7 @@
 .picture-number-line line { stroke: var(--number-line-rail); stroke-width: 1; }
 .picture-number-line path { stroke: var(--number-line-mark); stroke-width: 1; fill: none; }
 .picture-number-line :is(rect, circle, ellipse) { stroke: var(--number-line-box); fill: var(--number-line-fill); }
+.picture-number-line .picture-number-line-step :is(circle, ellipse) { stroke: var(--purple); fill: var(--lavender); }
 .picture-crossword rect { stroke: #343039; stroke-width: 1; fill: white; }
 .picture-number-line text, .picture-crossword text { text-anchor: middle; dominant-baseline: central; }
 .picture-crossword text { font-family: 'ClairFLE Lecture', Arial, sans-serif; }

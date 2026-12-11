@@ -12,6 +12,7 @@ import type { SheetFormat } from '@/components/generator/sheet-format'
 import { HEX_COLOR } from '@/components/generator/theme'
 import { normalizeLegacyArithmeticVariant } from '@/math/column-arith'
 import { normalizeLegacyOperationTable } from '@/math/op-table'
+import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from '@/math/number-intervals'
 import { normalizeLegacyMentalBlock, normalizeLegacyPyramidBlock } from '@/math/arithmetic-pictures'
 import type { Domain, PageConfig } from '@/math/types'
 import { normalizeLegacyPhraseBlock } from '@/francais/phrase-themes'
@@ -118,7 +119,10 @@ export function migrateTpmToken(value: string): string {
 }
 
 function migrateArithmeticSettings<T extends import('@/math/types').ExerciseBlock>(block: T): T {
-  return normalizeLegacyOperationTable(normalizeLegacyArithmeticVariant(normalizeLegacyMentalBlock(normalizeLegacyPyramidBlock(block))))
+  const migrated = normalizeLegacyOperationTable(normalizeLegacyArithmeticVariant(normalizeLegacyMentalBlock(normalizeLegacyPyramidBlock(block))))
+  return migrated.exerciseType === DECIMAL_TENTH_BOUNDS
+    ? { ...migrated, exerciseType: DECIMAL_UNIT_BOUNDS, numeracyVariant: 'dixieme' }
+    : migrated
 }
 
 function migratePage(page: PageConfig): PageConfig {

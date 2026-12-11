@@ -6,6 +6,10 @@ export const DECIMAL_UNIT_BOUNDS = 'decimaux-encadrer'
 export const DECIMAL_TENTH_BOUNDS = 'decimaux-encadrer-dixieme'
 export const INSERT_NUMBER = 'nombres-intercaler'
 
+export function decimalBoundsExerciseType(type: string, variant?: string): string {
+  return type === DECIMAL_UNIT_BOUNDS && variant === 'dixieme' ? DECIMAL_TENTH_BOUNDS : type
+}
+
 export const boundsSteps: Readonly<Partial<Record<string, number>>> = {
   'nombres-encadrer-10': 10,
   'nombres-encadrer-100': 100,

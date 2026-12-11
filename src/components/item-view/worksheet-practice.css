@@ -49,6 +49,31 @@
 }
 .practice-comma-slot { width: .85em; font-weight: 700; color: var(--purple); }
 .practice-comma-slot[data-write] { border: 1px dashed var(--purple); }
+.practice-equal-results {
+  display: grid;
+  grid-template-columns: repeat(var(--calculation-card-count), minmax(0, 1fr));
+  gap: .4em;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.practice-equal-results li {
+  display: grid;
+  place-items: center;
+  min-height: 2.65em;
+  padding: .25em .15em;
+  border: 1px solid #c9c6ce;
+  border-radius: 6px;
+  text-align: center;
+  font-size: .93em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.28;
+}
+.practice-equal-results li[data-correct] {
+  background: var(--lavender);
+  border-color: var(--math-answer-color, var(--purple));
+  print-color-adjust: exact;
+}
 .practice-answer { min-height: 1.05em; border-bottom: 1px solid #8996a5; }
 .practice-correct { color: var(--math-answer-color, #135b44); fill: var(--math-answer-color, #135b44); }
 .practice-unit-grid { display: flex; flex-wrap: wrap; align-items: center; gap: .3em; padding: .15em 0; }

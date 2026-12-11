@@ -24,13 +24,14 @@ function NumberLine({ activity, show }: { activity: NumberLineActivity; show: bo
   const below = new Set(decimalClues ? [...known, ...blanks].sort((a, b) => a - b).filter((_, i) => i % 2) : [])
   return <div className="picture-number-line-frame"><svg className="picture-number-line" viewBox={viewBox} data-angle={angle} role="img"
     aria-label={`Droite graduée : repères ${known.map(label).join(' · ')}`}>
-    {form === 'interval' && <g>
+    {form === 'interval' && <g className="picture-number-line-step">
       {decimalClues ? <ellipse cx="18" cy="47" rx="15" ry="12" /> : <circle cx="18" cy="47" r="12" />}
       {show && <text x="18" y="47" className="picture-svg-solution">{fmt(step / decimalScale)}</text>}</g>}
     <line x1={first - 7} y1={railStart} x2={last + 7} y2={railEnd} />
     {Array.from({ length: graduations }, (_, i) => {
       const given = known.includes(i)
-      const blank = blanks.includes(i)
+      const blankIndex = blanks.indexOf(i)
+      const blank = blankIndex >= 0
       const tickX = x(i)
       const tickY = y(i)
       const positionBelow = below.has(i)
@@ -50,7 +51,7 @@ function NumberLine({ activity, show }: { activity: NumberLineActivity; show: bo
           ? <circle cx={tickX} cy={tickY - 20} r={graduations <= 15 ? 11 : 10} />
           : <rect x={tickX - 14} y={tickY - 30} width="28" height="17" rx={slope === 0 ? 1 : 7} />
       }
-      return <g key={i}>
+      return <g key={i} data-axis-answer-color={blank ? blankIndex % 5 : undefined}>
         <line x1={tickX} x2={tickX} y1={tickY - (given && !positionBelow ? 8 : 4)}
           y2={tickY + (given && positionBelow ? 8 : 4)} />
         {response}

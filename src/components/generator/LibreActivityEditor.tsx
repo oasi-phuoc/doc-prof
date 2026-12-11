@@ -1,5 +1,6 @@
 import { mathInstructionLines } from '@/math/instructions'
 import { isFishingPractice, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
+import { decimalBoundsExerciseType } from '@/math/number-intervals'
 import { freeDecimalPlaces } from '@/math/difficulty'
 import { isGroupedProblem } from '@/math/grouped-problems'
 import { COUNT_COLLECTIONS } from '@/math/counting-collections'
@@ -617,7 +618,7 @@ export function LibreActivityEditor({
           liveArithmetic={liveArithmetic}
           fixedTest={isTpmLike && mathAssessment !== 'custom'}
           assessmentPoints={mathAssessment === 'custom' ? activeBlock.pointsPerQuestion ?? assessmentDefaultPoints : undefined}
-          exerciseType={activeBlock.exerciseType}
+          exerciseType={decimalBoundsExerciseType(activeBlock.exerciseType, activeBlock.numeracyVariant)}
           problemDecimalPlaces={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType)
             ? activeBlock.numberDecimals ? freeDecimalPlaces(activeBlock.numberDecimalPlaces ?? 2) : 0 : undefined}
           problemBounds={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType) &&

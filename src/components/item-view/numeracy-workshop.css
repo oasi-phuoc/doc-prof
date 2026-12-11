@@ -11,6 +11,11 @@
 .numeracy-chips>b{font-size:.9em;min-width:2.4em;text-align:center;padding:.17em .43em;border:1px solid #8b9eb0;border-radius:.7em;background:#e6f1f7;color:#172838}
 .numeracy-chips>[data-match]{background:#cee8d8;border-color:#559373}
 :is(.numeracy-axis,.picture-number-line){--number-line-rail:#4d7282;--number-line-mark:#265975;--number-line-box:#7c909e;--number-line-fill:#e6f1f7}
+[data-axis-answer-color="0"]{--number-line-box:#5281ac;--number-line-fill:#e4f1ff}
+[data-axis-answer-color="1"]{--number-line-box:#56846e;--number-line-fill:#e5f4e9}
+[data-axis-answer-color="2"]{--number-line-box:#ab7844;--number-line-fill:#fff1db}
+[data-axis-answer-color="3"]{--number-line-box:#9871b6;--number-line-fill:#f1e8fa}
+[data-axis-answer-color="4"]{--number-line-box:#b16d87;--number-line-fill:#fce8ef}
 .numeracy-axis{width:100%;padding-bottom:.6em;--axis-number-width:calc(5ch + .86em + 2px)}
 .numeracy-axis .numeracy-chips>b,.numeracy-axis-arrow span{box-sizing:border-box;inline-size:var(--axis-number-width);font-variant-numeric:tabular-nums}
 .numeracy-axis .numeracy-chips>b{font-size:inherit}
@@ -21,7 +26,7 @@
 .numeracy-axis-tick[data-major]{bottom:4.6mm;height:3mm}
 .numeracy-axis-tick span{position:absolute;top:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.15}
 .numeracy-axis-arrow{position:absolute;bottom:6.7mm;transform:translateX(-50%);text-align:center;color:var(--number-line-mark)}
-.numeracy-axis-arrow span{display:block;min-width:2.45em;border:1px solid var(--number-line-box);background:var(--number-line-fill)}
+.numeracy-axis-arrow span{display:block;min-width:2.45em;border:1px solid var(--number-line-box);background:var(--number-line-fill);print-color-adjust:exact}
 .numeracy-axis-band{position:absolute;bottom:5.6mm;height:1.3mm}
 .numeracy-bounds-example{
   color:var(--purple);margin:0 0 .65em;padding:.45em .75em;border:1px solid currentColor;

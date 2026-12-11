@@ -1,9 +1,9 @@
 import { FractionAnswerBlank, FractionStack, FractionView } from '@/components/math/FractionView'
 import { fmt } from '@/math/column-arith'
 import { renderMathInstruction, renderMathInstructionWords } from '@/components/sheet-copy'
-import { Fragment } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
-import { DECIMAL_SURFACE_DECOMPOSITION, DECIMAL_DIGIT_PLACES, decimalCommaParts, decimalDigitPlace, decimalSurfaceComparisonValues, integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
+import { DECIMAL_SURFACE_DECOMPOSITION, DECIMAL_DIGIT_PLACES, decimalCommaParts, decimalDigitPlace, decimalSurfaceComparisonValues, equalResultCards, integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
 export function PracticeNumberTrack({ track, show, compact = false, fractionLetters = false }: { track: PracticeTrack; show: boolean; compact?: boolean; fractionLetters?: boolean }) {
@@ -291,6 +291,15 @@ function DecimalSurfaceCard({ model, variant, show, numberLabel = 'Nombre', valu
 }
 
 export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
+  const equalResults = activity.equalResults
+  if (equalResults) {
+    const cards = equalResultCards(equalResults)
+    return <ul className="practice-equal-results" style={{ '--calculation-card-count': cards.length } as CSSProperties}>
+      {cards.map(({ text, result }) => <li key={text} data-correct={show && result === equalResults.result || undefined}>
+        {text}
+      </li>)}
+    </ul>
+  }
   if (activity.fractionStrip) return <FractionStripView strip={activity.fractionStrip} show={show} />
   if (activity.fractionTrack && activity.track) return <FractionTrackView track={activity.track} rows={activity.rows} show={show} />
   if (activity.fractionChoice && activity.track) return <FractionChoiceTracks tracks={[activity.track]} show={show} />
@@ -345,7 +354,7 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
         <p>{renderMathInstruction(question)}</p>
         <CommaPlacement {...comma} show={show} />
       </div>
-      const entries = activity.track?.points.length ? question.replace(/^Place /, '').replace(/\.$/, '').split(' · ') : []
+      const entries = activity.track?.points.length ? question.replace(/^Placez? /u, '').replace(/\.$/, '').split(' · ') : []
       const boxed = entries.length > 0 && entries.every(entry => /^[A-Z]\s*=/.test(entry))
       const partitionLines = activity.partitions ? mathInstructionLines(question) : undefined
       return <div className="practice-row" key={index}>
@@ -355,7 +364,7 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
               ? <FractionView value={part} key={j} />
               : <Fragment key={j}>{renderMathInstructionWords(part)}</Fragment>)}
           </span>)}
-        </p> : boxed ? <div className="practice-track-entries">{entries.map((entry, entryIndex) => <span key={entryIndex}>{entry}</span>)}</div> : <p>{question}</p>}
+        </p> : boxed ? <div className="practice-track-entries">{entries.map((entry, entryIndex) => <span key={entryIndex}>{entry}</span>)}</div> : <p>{renderMathInstruction(question)}</p>}
         {activity.grids?.[index] && <UnitGrid model={activity.grids[index]} show={show} />}
         {!activity.partitions && <span className="practice-answer">{show && <b className="practice-correct">{answer}</b>}</span>}
       </div>

@@ -59,7 +59,8 @@ function Axis({ data, solved }: { data:Extract<NumberWorkshop,{kind:'axis'}>; so
           {labelled && <span>{label(number)}</span>}
         </div>
       })}
-      {variant==='fleches'&&marks.map(value=><b className="numeracy-axis-arrow" key={value} style={{left:percent(value)+'%'}}>
+      {variant==='fleches'&&marks.map((value, index)=><b className="numeracy-axis-arrow" key={value}
+        data-axis-answer-color={index % 5} style={{left:percent(value)+'%'}}>
         <span>{solved?label(value):' '}</span>↓
       </b>)}
       {variant==='intervalles'&&solved&&marks.map((value,i)=>{

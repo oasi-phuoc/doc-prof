@@ -23,7 +23,7 @@ const { withMathObjectQuantities } = load(root + '/src/math/object-quantities.ts
 const { pictureMathEditor } = load(root + '/src/math/libre-picture-math.ts')
 const { mentalValueEditor } = load(root + '/src/math/libre-mental-values.ts')
 const { DIVISION_MOSAIC, PRODUCT_MOSAIC, productCategory } = load(root + '/src/math/product-mosaic.ts')
-const { completePriorityGrid, CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_QUOTIENTS_ON_TRACK } = load(root + '/src/math/worksheet-practice.ts')
+const { completePriorityGrid, DECIMAL_EQUAL_RESULTS, equalResultCards, CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_QUOTIENTS_ON_TRACK } = load(root + '/src/math/worksheet-practice.ts')
 const { worksheetPracticeValueEditor } = load(root + '/src/math/libre-worksheet-practice.ts')
 const { updateColumnCalculation } = load(root + '/src/components/generator/libre/column-calculation.ts')
 const { rerollFlatActivity } = load(root + '/src/components/generator/libre/flat-items.ts')
@@ -39,6 +39,19 @@ const readNumbers = (text = '') => (text.match(/\d+(?:,\d+)?/g) ?? []).map(value
 const worksheet = (domain, exerciseType, difficulty, seed, extra = {}) => buildWorksheets([{
   domain, exerciseType, difficulty, topic: exerciseTypeById[exerciseType].topic, count: 5, columns: 1, ...extra,
 }], seed).flatMap(({ items }) => items)
+
+test('coloring number-line intervals adds fifteen pixels between questions', () => {
+  for (const exerciseType of ['nombres-droite-graduee', DECIMAL_NUMBER_LINE]) {
+    const config = { domain: 'algèbre', topic: exerciseTypeById[exerciseType].topic, exerciseType,
+      difficulty: 'facile', count: 3, columns: 1 }
+    for (const [settings, expected] of [[{}, 25], [{ questionGapPx: 7 }, 22]]) {
+      const [page] = buildWorksheets([{ ...config, numeracyVariant: 'intervalles', ...settings }], 1025)
+      assert.equal(page.blocks[0].questionGapPx, expected)
+      const [other] = buildWorksheets([{ ...config, numeracyVariant: 'fleches', ...settings }], 1025)
+      assert.equal(other.blocks[0].questionGapPx, settings.questionGapPx)
+    }
+  }
+})
 
 test('decimal clue lines balance three angles and support up to ten printed numbers', () => {
   for (const numeracyVariant of ['bulles', 'ecart']) {
@@ -71,6 +84,69 @@ test('decimal clue lines balance three angles and support up to ten printed numb
     .flatMap(sheet => sheet.items).map(item => item.counting.known.length)
   assert.deepEqual(combined.slice(0, 3), [10, 10, 10])
   assert(combined.slice(3).every(count => count >= 2 && count <= 4))
+})
+
+test('decimal equal-results questions have one pair and an independent card count', () => {
+  const exerciseType = DECIMAL_EQUAL_RESULTS
+  const { preferredCount, preferredColumns, label } = exerciseTypeById[exerciseType]
+  assert.equal(label, 'Résultats égaux')
+  assert.deepEqual([preferredCount, preferredColumns], [6, 1])
+  const choices = typesForTopic('decimaux').map(({ id }) => id)
+  assert.equal(choices[choices.indexOf('math-theorie-decimaux-comparaison') - 1], exerciseType)
+
+  const config = { domain: 'algèbre', topic: 'decimaux', exerciseType, difficulty: 'facile',
+    count: preferredCount, columns: preferredColumns }
+  const [page, extra] = buildWorksheets([config], 42)
+  assert.equal(extra, undefined)
+  assert.match(page.blocks[0].instruction, /coloriez les deux cartes/u)
+  assert.equal(page.items.length, 6)
+  for (const seed of [1, 42, 234, 501]) {
+    for (const item of worksheet('algèbre', exerciseType, 'facile', seed, { count: preferredCount })) {
+      const { equalResults } = item.worksheetPractice
+      const cards = equalResultCards(equalResults)
+      assert.equal(cards.length, 5)
+      assert.equal(item.hideItemNumber, false)
+      for (const { text, result } of equalResults.cards) {
+        const [a, b] = readNumbers(text)
+        assert.equal(Math.round((text.includes('+') ? a + b : a - b) * 100), result)
+      }
+      for (const count of [3, 8]) {
+        const editor = worksheetPracticeValueEditor(item, exerciseType)
+        const revised = editor.change(0, count)
+        const adjusted = equalResultCards(revised.worksheetPractice.equalResults)
+        assert.equal(adjusted.length, count)
+        assert.equal(adjusted.filter(card => card.result === equalResults.result).length, 2)
+        assert.equal(new Set(adjusted.map(card => card.result)).size, count - 1)
+        assert.equal(revised.answer, item.answer)
+      }
+    }
+  }
+  const [first, second, ...rest] = page.items
+  const changed = worksheetPracticeValueEditor(first, exerciseType).change(0, 8)
+  const frozen = { ...config, libreItems: [{ ...changed, libreId: 'question-1' }, second, ...rest] }
+  const rerolled = rerollFlatActivity(frozen, 0, 0, 42, 523, new Set(), 'question-1')
+  assert.equal(rerolled.libreItems[0].worksheetPractice.equalResults.count, 8)
+  assert.notDeepEqual(rerolled.libreItems[0].worksheetPractice.equalResults.cards, changed.worksheetPractice.equalResults.cards)
+  assert.equal(rerolled.libreItems[1].worksheetPractice.equalResults.count, 5)
+})
+
+test('decimal bounds use one menu entry with unit and tenth variants', () => {
+  const exerciseType = 'decimaux-encadrer'
+  const choices = typesForTopic('decimaux').map(({ id }) => id)
+  assert.equal(choices[choices.indexOf('decimaux-droite-graduee') + 1], exerciseType)
+  assert(!choices.includes('decimaux-encadrer-dixieme'))
+  assert.deepEqual(mathTopicVariants(exerciseType).map(({ numeracyVariant }) => numeracyVariant), ['unite', 'dixieme'])
+  for (const [numeracyVariant, step, wording] of [['unite', 1, /entiers/u], ['dixieme', 0.1, /dixièmes/u]]) {
+    const [page] = buildWorksheets([{ domain: 'algèbre', topic: 'decimaux', exerciseType,
+      difficulty: 'facile', columns: 2, count: 6, numeracyVariant }], 42)
+    assert.equal(page.blocks[0].intervalStep, step)
+    assert.match(page.blocks[0].instruction, wording)
+    for (const item of page.items) {
+      const value = readNumbers(item.prompt)[0]
+      assert(item.a < value && value < item.b)
+      assert(Math.abs(item.b - item.a - step) < 1e-8)
+    }
+  }
 })
 
 test('the decimal exercise menu places the comparison with surfaces right before Compare', () => {

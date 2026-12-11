@@ -1512,6 +1512,7 @@ export type WorksheetBlock = {
   questionGapPx?: number
   columnGapPx?: number
   exerciseType: string
+  intervalStep?: number
   soutienSourceWords?: Pick<ExerciseBlock, 'soutienExcludeWords' | 'soutienType1Words' | 'soutienType5Words' | 'soutienType5Articles'>
   /** Photo et paragraphes successifs qui l’habillent, dans la tranche de la feuille. */
   logistiqueWrappedFigures?: { start: number; end: number; placement: 'gauche' | 'droite' }[]
