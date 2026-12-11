@@ -4,7 +4,7 @@ import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, isMeasurementWorkshop, measurementWorkshopItems, SPLIT_PRODUCTS, splitProductSize } from './measurement-workshop'
 import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
-import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
+import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, DECIMAL_PLACE_PAGE_CAPACITY, DECIMAL_PLACE_VALUE, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, withDecimalPlaceAnswerFormats, worksheetPracticeItems } from './worksheet-practice'
 import { isArithmeticMosaic, PRODUCT_MOSAIC } from './product-mosaic'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
@@ -851,6 +851,9 @@ export function buildPage(
       const sanitized = item.logistiqueWording || block.exerciseType === 'decimaux-comparer' && item.layout === 'compare'
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      if (libre && block.exerciseType === DECIMAL_PLACE_VALUE && sanitized.worksheetPractice) {
+        return { ...sanitized, worksheetPractice: withDecimalPlaceAnswerFormats(sanitized.worksheetPractice) }
+      }
       if (libre && block.exerciseType === FRACTION_NUMBER_LINE && sanitized.worksheetPractice?.track) {
         const worksheetPractice = fractionTrackPractice(sanitized.worksheetPractice.track, index)
         return { ...sanitized, hideItemNumber: false, worksheetPractice, answer: worksheetPractice.rows?.map(row => row.answer).join(' · ') ?? '' }
@@ -1204,6 +1207,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   const type = block.exerciseType
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
   if (block.items.some(item => item.worksheetPractice?.priority)) return 4
+  if (type === DECIMAL_PLACE_VALUE) return a5 ? 1 : DECIMAL_PLACE_PAGE_CAPACITY
   if (isWorksheetPractice(type) || isMeasurementWorkshop(type)) return 1
   if (isOperationWordProblem(type)) return a5 ? 6 : 10
   if (isFalcProblem(type)) return a5 ? 1 : 2

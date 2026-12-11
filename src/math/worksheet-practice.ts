@@ -10,6 +10,9 @@ export const PLACE_LARGE_NUMBERS = 'nombres-placer-entiers'
 export const ESTIMATE_PRODUCTS_ON_TRACK = 'multiplication-placer-produits'
 export const ESTIMATE_QUOTIENTS_ON_TRACK = 'division-placer-quotients'
 export const TRACK_QUESTION_EXTRA_GAP = 25
+export const DECIMAL_PLACE_VALUE = 'decimaux-valeur-chiffres'
+export const DECIMAL_PLACE_PAGE_CAPACITY = 2
+export const DECIMAL_DIGIT_PLACES = ['Centaine', 'Dizaine', 'Unité', 'Dixième', 'Centième'] as const
 export const CROSSED_NUMBERS = 'multiplication-nombres-croises'
 export const CROSSED_DIVISIONS = 'division-nombres-croises'
 export const CROSSED_NUMBERS_INSTRUCTION = 'Complétez les cases pour obtenir les résultats indiqués à droite et en bas.'
@@ -37,7 +40,7 @@ export type PracticeTrack = {
 }
 export type PracticeGrid = { units: number; parts: number; bands: number; given?: boolean; removed?: number; secondColor?: boolean }
 export type FractionStrip = { parts: number; numerator: number; color: number; precolored: boolean }
-type ExerciseRow = { question: string; answer: string }
+type ExerciseRow = { question: string; answer: string; response?: 'digit-place' | 'fraction' }
 export type WorksheetPractice = {
   grids?: PracticeGrid[]
   fractionStrip?: FractionStrip
@@ -135,17 +138,32 @@ export function decimalCalculationPractice(a: number, b: number, subtract: boole
   }
 }
 
+export function decimalDigitPlace(answer: string) {
+  const label = answer.trim().toLowerCase().replace(/^le chiffre des /u, '').replace(/s?\.$|s$/u, '')
+  return DECIMAL_DIGIT_PLACES.find(choice => choice.toLowerCase() === label)
+}
+
+export function withDecimalPlaceAnswerFormats(practice: WorksheetPractice): WorksheetPractice {
+  const [rank, fraction, ...rest] = practice.rows ?? []
+  if (!rank || !fraction) return practice
+  const digitRow = rank.response || !decimalDigitPlace(rank.answer) ? rank : { ...rank, response: 'digit-place' as const }
+  const fractionRow = fraction.response || !/^\d+\s*\/\s*100$/u.test(fraction.answer.trim())
+    ? fraction : { ...fraction, response: 'fraction' as const }
+  if (digitRow === rank && fractionRow === fraction) return practice
+  return { ...practice, rows: [digitRow, fractionRow, ...rest] }
+}
+
 function decimalPlace(rng: Rng, difficulty: Difficulty): WorksheetPractice {
   const whole = String(calcBound(difficulty) - 1).length
-  const names = ['milliers', 'centaines', 'dizaines', 'unités', 'dixièmes', 'centièmes'].slice(4 - whole)
+  const names = ['Millier', ...DECIMAL_DIGIT_PLACES].slice(4 - whole)
   const digits = shuffle(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, whole + 2)
-  const place = int(rng, 0, names.length - 1)
+  const place = int(rng, whole === 4 ? 1 : 0, names.length - 1)
   const n = digits.slice(0, whole).join('') + ',' + digits.slice(whole).join('')
   const seq = digits.slice(0, whole).join('')
   const hundredths = int(rng, 12, calcBound(difficulty) - 1)
   return { rows: [
-    row(`Dans ${n}, que représente le chiffre ${digits[place]} ?`, `Le chiffre des ${names[place]}.`),
-    row(`Écris ${decimal(hundredths)} en centièmes.`, `${hundredths}/100`),
+    { question: `Dans ${n}, que représente le chiffre ${digits[place]} ?`, answer: names[place]!, response: 'digit-place' },
+    { question: `Écrivez ${decimal(hundredths)} en centièmes.`, answer: `${hundredths}/100`, response: 'fraction' },
     row(`Place une virgule dans ${seq}. Le chiffre ${digits[1]} doit être celui des dixièmes.`, seq.slice(0, 1) + ',' + seq.slice(1)),
     row(`Dans ${seq}, ajoute un zéro à droite. Que représente maintenant le chiffre ${seq.at(-1)} ?`, 'Le chiffre des dizaines.'),
   ] }
@@ -652,7 +670,7 @@ const definitions = {
   'decimaux-surfaces-comparer': ['decimaux', 'Comparer des surfaces et des décimaux', 'Lis A dans le premier modèle et B dans le second. Colorie et place A et B sur la droite.', decimalComparison],
   'decimaux-surfaces-addition': ['decimaux', 'Additionner avec des carrés unités', 'Un carré vaut 1. Chaque petite case vaut 0,01. Utilise deux couleurs puis place l’arrivée sur la droite.', (rng, level) => decimalCalculation(rng, level, false)],
   'decimaux-surfaces-soustraction': ['decimaux', 'Soustraire avec des carrés unités', 'Barre les petites cases pour vérifier ton calcul puis place l’arrivée sur la droite.', (rng, level) => decimalCalculation(rng, level, true)],
-  'decimaux-valeur-chiffres': ['decimaux', 'La position des chiffres', 'Observe la place des chiffres de chaque côté de la virgule.', decimalPlace],
+  [DECIMAL_PLACE_VALUE]: ['decimaux', 'La position des chiffres', 'Observe la place des chiffres de chaque côté de la virgule.', decimalPlace],
   'decimaux-encadrer': ['decimaux', 'Encadrer à l’unité ou au dixième', 'Écris le nombre le plus proche de chaque côté. Les deux signes < sont stricts.', decimalBounds],
   'decimaux-correspondances': ['decimaux', 'Dixièmes et centièmes', 'Passe d’une écriture à l’autre.', decimalConversions],
   'decimaux-placer-droite': ['decimaux', 'Placer les décimaux sur une droite', 'Trouve la valeur d’un petit intervalle avant de placer les lettres.', placeDecimalsOnTrack],
@@ -690,6 +708,7 @@ export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions
   visual: 'texte', supportsNumberRange: isIntegerTrackPractice(id) || id === CROSSED_DIVISIONS || id === DIVISION_MOSAIC ? undefined : false,
   preferredColumns: isCrossedNumbers(id) || id.endsWith('-nombres-prioritaires') ? 2 : 1,
   preferredCount: id === FRACTION_NUMBER_LINE ? FRACTION_TRACK_PAGE_CAPACITY : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX
+    : id === DECIMAL_PLACE_VALUE ? DECIMAL_PLACE_PAGE_CAPACITY
     : id === FRACTION_STRIPS ? 6 : id === FRACTION_PARTITION ? 7 : id === 'decimaux-placer-droite' ? 2 : isCrossedNumbers(id) || isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
   maxCount: id === DIVISION_MOSAIC ? DIVISION_MOSAIC_COUNT : id === PRODUCT_MOSAIC ? 15 : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX : 12,
 }))

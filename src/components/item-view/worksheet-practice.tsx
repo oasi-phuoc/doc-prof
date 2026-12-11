@@ -2,7 +2,7 @@ import { FractionAnswerBlank, FractionView } from '@/components/math/FractionVie
 import { renderMathInstructionWords } from '@/components/sheet-copy'
 import { Fragment } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
-import { integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
+import { DECIMAL_DIGIT_PLACES, decimalDigitPlace, integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
 export function PracticeNumberTrack({ track, show, compact = false, fractionLetters = false }: { track: PracticeTrack; show: boolean; compact?: boolean; fractionLetters?: boolean }) {
@@ -199,7 +199,25 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
   if (activity.fractionTrack && activity.track) return <FractionTrackView track={activity.track} rows={activity.rows} show={show} />
   if (activity.fractionChoice && activity.track) return <FractionChoiceTracks tracks={[activity.track]} show={show} />
   return <div className="worksheet-practice">
-    {!activity.arithmeticGrid && activity.rows?.map(({ question, answer }, index) => {
+    {!activity.arithmeticGrid && activity.rows?.map(({ question, answer, response }, index) => {
+      if (response === 'digit-place') {
+        const correct = show ? decimalDigitPlace(answer) : undefined
+        return <div className="practice-row" key={index}>
+          <p>{question}</p>
+          <ul className="practice-place-options" aria-label="Positions proposées">
+            {DECIMAL_DIGIT_PLACES.map(choice => <li key={choice}>
+              <span className="practice-place-check" data-worksheet-checked={choice === correct || undefined} aria-hidden="true">
+                {choice === correct ? '✓' : null}
+              </span>
+              <span>{choice}</span>
+            </li>)}
+          </ul>
+        </div>
+      }
+      if (response === 'fraction') return <div className="practice-row practice-fraction-response" key={index}>
+        <p>{question}</p>
+        {show ? <FractionView value={answer} /> : <FractionAnswerBlank />}
+      </div>
       const entries = activity.track?.points.length ? question.replace(/^Place /, '').replace(/\.$/, '').split(' · ') : []
       const boxed = entries.length > 0 && entries.every(entry => /^[A-Z]\s*=/.test(entry))
       const partitionLines = activity.partitions ? mathInstructionLines(question) : undefined
