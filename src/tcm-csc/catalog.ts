@@ -7,17 +7,17 @@ export const TCM_CSC_TOPICS: Topic[] = [
   { id: 'tcm-csc-test', label: 'Test CSC', domain: 'tcm-csc' },
 ]
 
-/**
- * Numéro affiché. Entourer (type 3) ouvre le test, puis les deux écoutes.
- * Le type 25 est le second rangement, inséré en 7 ; les types 7 à 20 avancent d’un cran.
- */
+/** Les identifiants des types restent stables dans les fiches enregistrées. */
+export const TCM_CSC_PAGE_GROUPS = [
+  [3], [1, 2], [18], [12, 13], [4, 5], [6, 25, 7], [8, 9], [16],
+  [10], [11], [14, 15], [17], [19], [20], [22, 23], [24],
+] as const
+
+const sheetOrder: readonly number[] = TCM_CSC_PAGE_GROUPS.flat()
+
 export function cscSheetNumber(typeNumber: number): number {
-  if (typeNumber === 3) return 1
-  if (typeNumber === 1) return 2
-  if (typeNumber === 2) return 3
-  if (typeNumber === 25) return 7
-  if (typeNumber >= 7 && typeNumber <= 20) return typeNumber + 1
-  return typeNumber
+  const index = sheetOrder.indexOf(typeNumber)
+  return index === -1 ? typeNumber : index + 1
 }
 
 /** Plafond du champ Questions quand il compte des éléments d’un seul dessin. */
@@ -46,6 +46,9 @@ export const TCM_CSC_EXERCISE_TYPES: ExerciseType[] = [
   exercise(3, 'Entourer les nombres', 'Entourez les nombres que vous entendez.'),
   exercise(1, 'Nombres entendus', 'Écrivez le nombre que vous entendez.'),
   exercise(2, 'Calculs entendus', 'Écrivez le calcul et son résultat.'),
+  exercise(18, 'Compter les formes', ''),
+  exercise(12, 'Reproduire une figure', 'Reproduisez la même figure sur le quadrillage de droite.'),
+  exercise(13, 'Agrandir une figure', 'Reproduisez la figure sur le grand quadrillage de droite.'),
   exercise(4, 'Suites avec indication', 'Complétez les suites de nombres.'),
   exercise(5, 'Suites sans aide', 'Complétez les suites de nombres.'),
   exercise(6, 'Ranger du plus petit au plus grand', 'Écrivez les nombres du plus petit au plus grand.'),
@@ -53,18 +56,15 @@ export const TCM_CSC_EXERCISE_TYPES: ExerciseType[] = [
   exercise(7, 'Comparer de 0 à 100', 'Comparez les nombres et écrivez <, > ou =.', 2),
   exercise(8, 'Décomposer les nombres', 'Décomposez les nombres en centaines, dizaines et unités.\nExemple : 243 = 200 + 40 + 3'),
   exercise(9, 'Nommer les signes', 'Écrivez le nom de chaque signe.'),
+  exercise(16, 'Suites graphiques', 'Cochez la forme qui continue la suite.'),
   exercise(10, 'Additions et soustractions posées', 'Calculez les additions et les soustractions.', 2),
   exercise(11, 'Poser les opérations', 'Posez les nombres dans les grilles, puis calculez.', 2),
-  exercise(12, 'Reproduire une figure', 'Reproduisez la même figure sur le quadrillage de droite.'),
-  exercise(13, 'Agrandir une figure', 'Reproduisez la même figure sur le quadrillage de droite.\n1 carré à gauche = 2 carrés à droite.'),
   exercise(14, 'Comparer des longueurs', ''),
   exercise(15, 'Relier des points', 'Avec la règle, reliez les points.'),
-  exercise(16, 'Suites graphiques', 'Cochez la forme qui continue la suite.'),
   exercise(17, 'Nommer les formes', 'Écrivez le nom de chaque forme géométrique.'),
-  exercise(18, 'Compter les formes', ''),
   exercise(19, 'Lire les coordonnées', 'Écrivez les coordonnées de chaque forme.'),
   exercise(20, 'Placer les formes', 'Dessinez chaque forme à l’emplacement indiqué.'),
-  // Exercice 21 réservé par le propriétaire ; il n’apparaît pas dans le test.
+  // L’identifiant historique ex21 n’est pas utilisé.
   exercise(22, 'Problème — crayons', 'Résolvez le problème.'),
   exercise(23, 'Problème — bus', 'Résolvez le problème.'),
   exercise(24, 'Problème — perles', 'Résolvez le problème.'),

@@ -60,8 +60,8 @@ export function CscProblemBlock({ item, mode, draftGrid = true }: { item: MathIt
 
 export function GridReproductionBlock({ item, mode }: { item: MathItem; mode: PreviewMode }) {
   const template = item.symmetryFigure
-  const scale = item.cscTask?.kind === 'copy' ? item.cscTask.scale : 1
   const rotation = item.gridRotation
+  const scale = !rotation && item.cscTask?.kind === 'copy' ? item.cscTask.scale : 1
   if (!template) return null
 
   const cellMm = 4 * 1.15
@@ -73,8 +73,8 @@ export function GridReproductionBlock({ item, mode }: { item: MathItem; mode: Pr
     {
       model: false,
       scale,
-      cols: rotation ? sourceRows : sourceCols * scale,
-      rows: rotation ? sourceCols : sourceRows * scale,
+      cols: rotation ? sourceRows : sourceCols,
+      rows: rotation ? sourceCols : sourceRows,
       heading: rotation ? 'Figure tournée' : scale === 2 ? 'Reproduction agrandie' : 'Reproduction',
     },
   ]
@@ -84,32 +84,34 @@ export function GridReproductionBlock({ item, mode }: { item: MathItem; mode: Pr
       {rotation && <p className="column-prompt">{item.prompt}</p>}
       <div className="csc-copy">
         {grids.map((grid) => {
-          const { cols, rows, model, heading } = grid
+          const { cols, rows, model, heading, scale: step } = grid
+          const width = cols * step
+          const height = rows * step
           const reveal = model || mode === 'answers'
           const point = (p: { x: number; y: number }) => {
             const x = p.x - offset
             const y = sourceRows - p.y
             if (!model && rotation === 'clockwise') return { x: 1 + sourceRows - y, y: 1 + x }
             if (!model && rotation === 'counterclockwise') return { x: 1 + y, y: 1 + sourceCols - x }
-            return { x: 1 + x * grid.scale, y: 1 + y * grid.scale }
+            return { x: 1 + x * step, y: 1 + y * step }
           }
           return (
             <div key={heading}>
               <p>{heading}</p>
               <RasterDiagram
-                data-copy-scale={grid.scale}
+                data-copy-scale={step}
                 data-copy-cols={cols}
                 data-copy-rows={rows}
-                viewBox={`0 0 ${cols + 2} ${rows + 2}`}
-                style={{ width: `${(cols + 2) * cellMm}mm`, height: `${(rows + 2) * cellMm}mm` }}
+                viewBox={`0 0 ${width + 2} ${height + 2}`}
+                style={{ width: `${(width + 2) * cellMm}mm`, height: `${(height + 2) * cellMm}mm` }}
                 role="img"
                 aria-label={model ? 'Quadrillage du modèle' : 'Quadrillage de reproduction'}
               >
                 {Array.from({ length: cols + 1 }, (_, x) =>
-                  <line key={`x${x}`} x1={x + 1} x2={x + 1} y1="1" y2={rows + 1} className="csc-copy-grid" />,
+                  <line key={`x${x}`} x1={x * step + 1} x2={x * step + 1} y1="1" y2={height + 1} className="csc-copy-grid" />,
                 )}
                 {Array.from({ length: rows + 1 }, (_, y) =>
-                  <line key={`y${y}`} y1={y + 1} y2={y + 1} x1="1" x2={cols + 1} className="csc-copy-grid" />,
+                  <line key={`y${y}`} y1={y * step + 1} y2={y * step + 1} x1="1" x2={width + 1} className="csc-copy-grid" />,
                 )}
                 {reveal && template.polylines.map((poly, i) => (
                   <path

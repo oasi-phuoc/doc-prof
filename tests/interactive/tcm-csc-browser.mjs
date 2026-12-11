@@ -157,10 +157,29 @@ try {
   const overflow = bounds.flatMap((sheet) => sheet.blocks.filter((block) => block.bottom > sheet.footer + 1).map((block) => ({ page: sheet.page, label: block.label, overflow: Math.round(block.bottom - sheet.footer) })))
   assert.deepEqual(overflow, [], 'Every printed exercise stays above its footer.')
   assert.equal(await printed.locator('.csc-copy').count(), copiesCount*2)
-  const copies = await printed.locator('.csc-copy').evaluateAll((pairs) => pairs.map((pair) => [...pair.querySelectorAll('svg')].map((svg) => ({ cols: Number(svg.dataset.copyCols), rows: Number(svg.dataset.copyRows), scale: Number(svg.dataset.copyScale), paths: svg.querySelectorAll('[data-copy-figure]').length,cellMm:svg.getBoundingClientRect().width/(Number(svg.dataset.copyCols)+2)*25.4/96,colors:[...svg.querySelectorAll('[data-copy-figure]')].map(path=>getComputedStyle(path).stroke),theme:getComputedStyle(svg).getPropertyValue('--purple').trim() }))))
+  const copies = await printed.locator('.csc-copy').evaluateAll(pairs => pairs.map(pair => [...pair.querySelectorAll('svg')].map(svg => {
+    const scale = Number(svg.dataset.copyScale), figurePaths = [...svg.querySelectorAll('[data-copy-figure]')]
+    const lines = [...svg.querySelectorAll('.csc-copy-grid')]
+    const vertical = lines.filter(line => line.getAttribute('x1') === line.getAttribute('x2'))
+    const rendered = svg.parentElement.querySelector('img.worksheet-diagram-png') ?? svg
+    const cell = Number(vertical[1].getAttribute('x1')) - Number(vertical[0].getAttribute('x1'))
+    return {
+      cols: vertical.length - 1, rows: lines.length - vertical.length - 1, scale,
+      cellMm: rendered.getBoundingClientRect().width * cell / svg.viewBox.baseVal.width * 25.4 / 96,
+      paths: figurePaths.length, colors: figurePaths.map(path => getComputedStyle(path).stroke),
+    }
+  })))
   assert.deepEqual(copies[0].map((grid) => grid.scale), [1, 1]); assert.deepEqual(copies[1].map((grid) => grid.scale), [1, 2])
-  for (const pair of copies.slice(0, 2)) { assert.ok(pair[0].paths > 0); assert.equal(pair[1].paths, 0); assert.equal(pair[1].cols, pair[0].cols * pair[1].scale); assert.equal(pair[1].rows, pair[0].rows * pair[1].scale) }
-  for(const pair of copies)for(const grid of pair){assert.ok(Math.abs(grid.cellMm-4.6)<.01);assert.ok(grid.colors.every(color=>color!=='rgb(24, 34, 56)'&&color!=='rgb(23, 78, 174)'))}
+  for (const pair of copies.slice(0, 2)) {
+    assert.ok(pair[0].paths > 0)
+    assert.equal(pair[1].paths, 0)
+    assert.equal(pair[1].cols, pair[0].cols)
+    assert.equal(pair[1].rows, pair[0].rows)
+  }
+  for (const pair of copies) for (const grid of pair) {
+    assert.ok(Math.abs(grid.cellMm - 4.6 * grid.scale) < .01)
+    assert.ok(grid.colors.every(color => color !== 'rgb(24, 34, 56)' && color !== 'rgb(23, 78, 174)'))
+  }
   if (pages === 34) for (const pair of copies.slice(2)) assert.ok(pair[0].paths > 0)
   const coords = await printed.locator('.coord-block.is-csc-left').evaluateAll((blocks) => blocks.map((block) => ({ questions: block.querySelectorAll('.coord-question').length, columns: getComputedStyle(block.querySelector('.coord-questions')).gridTemplateColumns.split(' ').length, side: block.querySelector('.coord-side').getBoundingClientRect().x, grid: block.querySelector('.coord-grid').getBoundingClientRect().x, gridWidth: block.querySelector('.coord-grid').getBoundingClientRect().width, legendRight:Math.max(...[...block.querySelectorAll('.coord-question')].map(node=>node.lastElementChild.getBoundingClientRect().right)), names:block.querySelectorAll('.coord-question-label').length, colors:[...new Set([...block.querySelectorAll('.coord-question-icon')].map(node=>getComputedStyle(node).color))], inline:[...block.querySelectorAll('.coord-question')].every(node=>{const icon=node.querySelector('.coord-question-icon').getBoundingClientRect(),pair=node.querySelector('.coord-pair,.coord-given,.filled-answer').getBoundingClientRect();return Math.abs((icon.y+icon.height/2)-(pair.y+pair.height/2))<3}) })))
   for (const coord of coords) { assert.equal(coord.questions, 6); assert.equal(coord.columns, 1); assert.ok(coord.side < coord.grid); assert.ok(Math.abs(coord.gridWidth-140*96/25.4)<1); assert.ok(coord.legendRight<=coord.grid-1,JSON.stringify(coord)); assert.equal(coord.names,0); assert.equal(coord.colors.length,6); assert.equal(coord.inline,true) }
@@ -218,7 +237,7 @@ try {
   assert.ok(Math.abs(calculation.size-1.5*calculation.body)<.1);assert.notEqual(calculation.color,'rgb(0, 0, 0)')
   const calculationCenters=await exercise(11).locator('.column-op').evaluateAll(nodes=>nodes.map(node=>{const prompt=node.querySelector('.column-prompt'),range=document.createRange();range.selectNodeContents(prompt);const text=range.getBoundingClientRect(),grid=node.querySelector('.digit-row').getBoundingClientRect();return {delta:Math.abs(text.x+text.width/2-grid.x-grid.width/2),align:getComputedStyle(prompt).textAlign}}))
   assert.ok(calculationCenters.every(value=>value.delta<1&&value.align==='center'),JSON.stringify(calculationCenters))
-  assert.match(await exercise(13).first().locator('.exercise-instruction').innerText(),/\n1 carré à gauche = 2 carrés à droite\./)
+  assert.equal((await exercise(13).first().locator('.exercise-instruction').innerText()).trim(), 'Reproduisez la figure sur le grand quadrillage de droite.')
   assert.match((await exercise(12).first().locator('.exercise-instruction').innerText()).trim(),/Reproduisez la même figure sur le quadrillage de droite\./)
   assert.doesNotMatch(await exercise(13).first().innerText(),/un carré du modèle correspond/)
   assert.equal(await exercise(14).first().locator('.tcf-audio-frame-head').count(),0)
@@ -266,7 +285,7 @@ try {
   assert.equal(lastProblemPage,busPage+1)
   const pdf = await page.pdf({ path: 'docs/tcm-csc/tcm-csc-exemple.pdf', preferCSSPageSize: true, printBackground: true })
   assert.equal([...pdf.toString('latin1').matchAll(/\/Type\s*\/Page\b/g)].length, pages)
-  results.push({ print: `${pages} portrait A4 pages; no exercise crosses its footer`, revisions:'20px CSC base body setting; fixed A4/A5 header/footer typography; bold A–E audio lines; equally sized square hint, number and answer boxes; Series 1/2 ordering next to exercise 7; new comparison instruction; 28.05px operation digits (-15%) in fixed 39px cells; exercise 11 calculations centered over the five digit columns excluding the sign gutter',gridEdges:{csc:cscEdges,check:'bottom and right strokes cover over 95% of the last cell in print-media screenshots; one-pixel borders, no negative margin'}, copies: '4.6mm squares (+15%); theme-colored model on the right and student target on the left; doubled rows and columns for enlargement; target figures hidden in student copies', geometry: 'Part 1/2 measuring frames preserve physical lengths; point zone with one instruction; Series 1/2 logic frames; Form 1–4 centered in 2x2 frames with 12.5px response padding and 15px below the answer; counting frame padded by 25px on all four sides with every rotated shape inside the padding; right-aligned coordinate grid, bold colored axes, same-size legend glyphs and 30px row gaps; double-height problem drafts and response spacing, exercise 24 on the next page' })
+  results.push({ print: `${pages} portrait A4 pages; no exercise crosses its footer`, revisions:'20px CSC base body setting; fixed A4/A5 header/footer typography; bold A–E audio lines; equally sized square hint, number and answer boxes; Series 1/2 ordering next to exercise 7; new comparison instruction; 28.05px operation digits (-15%) in fixed 39px cells; exercise 11 calculations centered over the five digit columns excluding the sign gutter',gridEdges:{csc:cscEdges,check:'bottom and right strokes cover over 95% of the last cell in print-media screenshots; one-pixel borders, no negative margin'}, copies: '4.6mm model squares and 9.2mm enlargement squares with equal row and column counts; target figures hidden in student copies', geometry: 'Part 1/2 measuring frames preserve physical lengths; point zone with one instruction; Series 1/2 logic frames; Form 1–4 centered in 2x2 frames with 12.5px response padding and 15px below the answer; counting frame padded by 25px on all four sides with every rotated shape inside the padding; right-aligned coordinate grid, bold colored axes, same-size legend glyphs and 30px row gaps; double-height problem drafts and response spacing, exercise 24 on the next page' })
   console.log('CSC : impression et géométrie vérifiées.')
   await page.close()
   page = await context.newPage()
@@ -293,7 +312,7 @@ try {
   }
   results.push({axes:'Both coordinate exercises expose independent horizontal and vertical directions in free mode; all four choices render and survive validation/reopening; row numbers stay on the right'})
 
-  await page.getByLabel('Page 11', { exact: true }).click()
+  await page.getByLabel('Page 9', { exact: true }).click()
   const editor = page.getByRole('complementary', { name: 'Paramètres de l’activité', exact: true })
   const logic = editor.getByLabel('Choisir la suite graphique', { exact: true }).first()
   await logic.waitFor()
@@ -320,7 +339,7 @@ try {
   await button(page, 'Fiche élève (cliquer pour corrigé)').click()
   assert.match(await preview(page).locator('.csc-problem-text').first().innerText(), /44 livres/)
   await preview(page).screenshot({ path: 'docs/tcm-csc/screenshots/problemes-corriges.png' })
-  results.push({ freeMode: 'source logic question selectable; 103 problem contexts available; changing to subtraction with 98 and 54 recomputes 44 books after validation', numbering: 'exercise 21 omitted; exercises 22, 23 and 24 kept' })
+  results.push({ freeMode: 'source logic question selectable; 103 problem contexts available; changing to subtraction with 98 and 54 recomputes 44 books after validation', numbering: 'continuous numbering from 1 to 24; exercises 22, 23 and 24 kept' })
   await generatorButton(page, 'Domaine').click()
   await page.getByRole('option',{name:'TCM CFR',exact:true}).click()
   await page.getByLabel('Page 1',{exact:true}).click();await checkTypography(page,20)

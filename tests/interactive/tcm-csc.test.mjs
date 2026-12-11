@@ -27,8 +27,11 @@ try {
     assert.equal(blocks.slice(1).reduce((sum, block) => sum + (block.exerciseType === 'tcm-csc-ex14' ? block.pointsPerQuestion : block.count * block.pointsPerQuestion), 0), TCM_CSC_MAX_SCORE)
     assert.equal(TCM_CSC_MAX_SCORE,82)
     const sheets=buildWorksheets(pages,77)
-    assert.ok(sheets.some(sheet=>[6,7,8].every(number=>sheet.blocks.some(block=>block.exerciseIndex===number))))
-    assert.ok(sheets.some(sheet=>[15,16].every(number=>sheet.blocks.some(block=>block.exerciseIndex===number))))
+    assert.deepEqual(sheets.slice(1).map(sheet => sheet.blocks.map(block => Number(block.exerciseType.slice(-2)))), [
+      [3], [1, 2], [18], [12, 13], [4, 5], [6, 25, 7], [8, 9], [16],
+      [10], [11], [14, 15], [17], [19], [20], [22, 23], [24],
+    ])
+    assert.equal(sheets[4].blocks[1].instruction, 'Reproduisez la figure sur le grand quadrillage de droite.')
     const problemPage=number=>sheets.findIndex(sheet=>sheet.blocks.some(block=>block.exerciseIndex===number))
     assert.equal(problemPage(22),problemPage(23));assert.equal(problemPage(24),problemPage(23)+1)
     const oneDrawing = new Set([3, 14, 15, 17, 18, 19, 20])
