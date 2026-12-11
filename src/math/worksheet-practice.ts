@@ -40,7 +40,7 @@ export type PracticeTrack = {
 }
 export type PracticeGrid = { units: number; parts: number; bands: number; given?: boolean; removed?: number; secondColor?: boolean }
 export type FractionStrip = { parts: number; numerator: number; color: number; precolored: boolean }
-type ExerciseRow = { question: string; answer: string; response?: 'digit-place' | 'fraction' }
+type ExerciseRow = { question: string; answer: string; response?: 'digit-place' | 'fraction' | 'decimal-comma' }
 export type WorksheetPractice = {
   grids?: PracticeGrid[]
   fractionStrip?: FractionStrip
@@ -143,14 +143,21 @@ export function decimalDigitPlace(answer: string) {
   return DECIMAL_DIGIT_PLACES.find(choice => choice.toLowerCase() === label)
 }
 
+export function decimalCommaParts(answer: string) {
+  const parts = /^(\d+)[,.](\d+)$/u.exec(answer.trim().replace(/[\s'’]/gu, ''))
+  return parts ? { integer: parts[1]!, decimal: parts[2]! } : undefined
+}
+
 export function withDecimalPlaceAnswerFormats(practice: WorksheetPractice): WorksheetPractice {
-  const [rank, fraction, ...rest] = practice.rows ?? []
+  const [rank, fraction, comma, ...rest] = practice.rows ?? []
   if (!rank || !fraction) return practice
   const digitRow = rank.response || !decimalDigitPlace(rank.answer) ? rank : { ...rank, response: 'digit-place' as const }
   const fractionRow = fraction.response || !/^\d+\s*\/\s*100$/u.test(fraction.answer.trim())
     ? fraction : { ...fraction, response: 'fraction' as const }
-  if (digitRow === rank && fractionRow === fraction) return practice
-  return { ...practice, rows: [digitRow, fractionRow, ...rest] }
+  const commaRow = comma && !comma.response && decimalCommaParts(comma.answer)
+    ? { ...comma, response: 'decimal-comma' as const } : comma
+  if (digitRow === rank && fractionRow === fraction && commaRow === comma) return practice
+  return { ...practice, rows: [digitRow, fractionRow, ...(commaRow ? [commaRow] : []), ...rest] }
 }
 
 function decimalPlace(rng: Rng, difficulty: Difficulty): WorksheetPractice {
@@ -164,7 +171,8 @@ function decimalPlace(rng: Rng, difficulty: Difficulty): WorksheetPractice {
   return { rows: [
     { question: `Dans ${n}, que représente le chiffre ${digits[place]} ?`, answer: names[place]!, response: 'digit-place' },
     { question: `Écrivez ${decimal(hundredths)} en centièmes.`, answer: `${hundredths}/100`, response: 'fraction' },
-    row(`Place une virgule dans ${seq}. Le chiffre ${digits[1]} doit être celui des dixièmes.`, seq.slice(0, 1) + ',' + seq.slice(1)),
+    { question: `Placez une virgule dans ${seq}. Le chiffre ${digits[1]} doit être celui des dixièmes.`,
+      answer: seq.slice(0, 1) + ',' + seq.slice(1), response: 'decimal-comma' },
     row(`Dans ${seq}, ajoute un zéro à droite. Que représente maintenant le chiffre ${seq.at(-1)} ?`, 'Le chiffre des dizaines.'),
   ] }
 }

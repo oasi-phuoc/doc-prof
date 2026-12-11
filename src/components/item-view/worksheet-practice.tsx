@@ -1,8 +1,8 @@
 import { FractionAnswerBlank, FractionView } from '@/components/math/FractionView'
-import { renderMathInstructionWords } from '@/components/sheet-copy'
+import { renderMathInstruction, renderMathInstructionWords } from '@/components/sheet-copy'
 import { Fragment } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
-import { DECIMAL_DIGIT_PLACES, decimalDigitPlace, integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
+import { DECIMAL_DIGIT_PLACES, decimalCommaParts, decimalDigitPlace, integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
 export function PracticeNumberTrack({ track, show, compact = false, fractionLetters = false }: { track: PracticeTrack; show: boolean; compact?: boolean; fractionLetters?: boolean }) {
@@ -194,6 +194,25 @@ function FractionStripView({ strip, show }: { strip: NonNullable<WorksheetPracti
   </div>
 }
 
+function CommaPlacement({ integer, decimal, show }: { integer: string; decimal: string; show: boolean }) {
+  const digits = [...(integer + decimal)]
+  const beforeLabel = digits.join(' ')
+  const afterLabel = show ? `${integer} virgule ${decimal}` : `${beforeLabel}, virgule à placer`
+  return <div className="practice-comma-placement">
+    {[false, true].map(after => <Fragment key={after ? 'après' : 'avant'}>
+      <b>{after ? 'Après' : 'Avant'}</b>
+      <span className="practice-comma-digits" role="img" aria-label={after ? afterLabel : beforeLabel}>
+        {digits.map((digit, index) => <Fragment key={index}>
+          {index > 0 && <span className="practice-comma-slot" data-write={after || undefined} aria-hidden="true">
+            {after && show && index === integer.length ? ',' : null}
+          </span>}
+          <span className="practice-comma-digit" aria-hidden="true">{digit}</span>
+        </Fragment>)}
+      </span>
+    </Fragment>)}
+  </div>
+}
+
 export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
   if (activity.fractionStrip) return <FractionStripView strip={activity.fractionStrip} show={show} />
   if (activity.fractionTrack && activity.track) return <FractionTrackView track={activity.track} rows={activity.rows} show={show} />
@@ -217,6 +236,11 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
       if (response === 'fraction') return <div className="practice-row practice-fraction-response" key={index}>
         <p>{question}</p>
         {show ? <FractionView value={answer} /> : <FractionAnswerBlank />}
+      </div>
+      const comma = response === 'decimal-comma' ? decimalCommaParts(answer) : undefined
+      if (comma) return <div className="practice-row" key={index}>
+        <p>{renderMathInstruction(question)}</p>
+        <CommaPlacement {...comma} show={show} />
       </div>
       const entries = activity.track?.points.length ? question.replace(/^Place /, '').replace(/\.$/, '').split(' · ') : []
       const boxed = entries.length > 0 && entries.every(entry => /^[A-Z]\s*=/.test(entry))

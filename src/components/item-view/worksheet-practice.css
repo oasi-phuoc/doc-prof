@@ -17,6 +17,26 @@
   align-items: center;
   column-gap: 10px;
 }
+.practice-comma-placement {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 10px;
+}
+.practice-comma-digits { display: flex; align-items: center; line-height: 1; }
+.practice-comma-digit, .practice-comma-slot {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  height: 1.55em;
+}
+.practice-comma-digit {
+  width: 1.55em;
+  border: 1px solid var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.practice-comma-slot { width: .85em; font-weight: 700; color: var(--purple); }
+.practice-comma-slot[data-write] { border: 1px dashed var(--purple); }
 .practice-answer { min-height: 1.05em; border-bottom: 1px solid #8996a5; }
 .practice-correct { color: var(--math-answer-color, #135b44); fill: var(--math-answer-color, #135b44); }
 .practice-unit-grid { display: flex; flex-wrap: wrap; align-items: center; gap: .3em; padding: .15em 0; }
