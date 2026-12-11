@@ -5,6 +5,8 @@ import { ARITHMETIC_COLUMN_VARIANTS, ARITHMETIC_LINE_VARIANTS, fmt } from './col
 import { countingItems, countingTypes, NUMBER_LINE_COUNTING_VARIANTS, NUMBER_WRITING_VARIANTS } from './counting'
 import { doughVariants, measurementTypes } from './measurement-pictures'
 import { DECIMAL_UNIT_BOUNDS } from './number-intervals'
+import { PERCENTAGE_GRID, PERCENTAGE_GRID_VARIANTS, PERCENTAGE_MISSING, PERCENTAGE_MISSING_VARIANTS } from './percentage-practice'
+import { POWER_MISSING, POWER_MISSING_VARIANTS, POWER_NOTATION, POWER_NOTATION_VARIANTS, POWER_SQUARES, POWER_SQUARE_VARIANTS } from './power-practice'
 import { NUMBER_RIDDLE_INSTRUCTION, NUMBER_RIDDLE_MAX_QUESTIONS, numberRiddle, numberRiddleOrder } from './number-riddles'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
@@ -86,6 +88,11 @@ export const NUMERACY_VARIANTS = {
   [DECIMAL_NUMBER_LINE]: lineVariants,
   [DECIMAL_UNIT_BOUNDS]: { unite: 'À l’unité', dixieme: 'Au dixième' },
   [DECIMAL_SURFACES]: DECIMAL_SURFACE_VARIANTS,
+  [PERCENTAGE_GRID]: PERCENTAGE_GRID_VARIANTS,
+  [PERCENTAGE_MISSING]: PERCENTAGE_MISSING_VARIANTS,
+  [POWER_SQUARES]: POWER_SQUARE_VARIANTS,
+  [POWER_NOTATION]: POWER_NOTATION_VARIANTS,
+  [POWER_MISSING]: POWER_MISSING_VARIANTS,
   [countingTypes.write]: NUMBER_WRITING_VARIANTS,
   [SORT_NUMBERS]: { croissant: 'Du plus petit au plus grand', decroissant: 'Du plus grand au plus petit' },
   [FIND_EXTREME]: { petit: 'Le plus petit', grand: 'Le plus grand' },

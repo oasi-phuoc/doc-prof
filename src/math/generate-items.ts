@@ -701,7 +701,7 @@ function generateOne(
       return {
         layout: 'text',
         prompt: `Un article coûte ${fmt(n)} CHF. Pendant les soldes, il est réduit de ${pct} %. Quel est le nouveau prix ?`,
-        calcAnswer: `${fmt(n)} − ${pct} %`,
+        calcAnswer: `${fmt(n)} − (${fmt(n)} × ${pct} ÷ 100)`,
         responseAnswer: `${result} CHF`,
         answer: `${result} CHF`,
       }

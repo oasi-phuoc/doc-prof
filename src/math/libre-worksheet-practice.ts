@@ -1,4 +1,7 @@
 import { fmt } from './column-arith'
+import { PERCENTAGE_PRODUCTS, percentageApples, percentagePracticeAnswer } from './percentage-practice'
+import { createRng } from './rng'
+import { powerPracticeAnswer } from './power-practice'
 import { control, numericQuestionModel } from './libre-question-values'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
 import type { MathItem } from './types'
@@ -7,6 +10,12 @@ import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fraction
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
 export function withWorksheetPractice(item: MathItem, worksheetPractice: WorksheetPractice): MathItem {
+  if (worksheetPractice.percentage) {
+    return { ...item, worksheetPractice, answer: percentagePracticeAnswer(worksheetPractice.percentage) }
+  }
+  if (worksheetPractice.power) {
+    return { ...item, worksheetPractice, answer: powerPracticeAnswer(worksheetPractice.power) }
+  }
   return { ...item, worksheetPractice, answer: worksheetPractice.rows?.map(row => row.answer).join(' · ') ||
     (worksheetPractice.arithmeticGrid && crossedNumberAnswer(worksheetPractice.arithmeticGrid)) ||
     worksheetPractice.pyramid?.values.flat().join(' · ') || worksheetPractice.priority?.values.map(value =>
@@ -19,6 +28,62 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   if (!practice) return undefined
   const model = numericQuestionModel(item)
   const update = (changes: Partial<WorksheetPractice>) => withWorksheetPractice(item, { ...practice, ...changes })
+  const percentage = practice.percentage
+  if (percentage) {
+    const rateField = (rate: number, min = 0) => control('Pourcentage', rate, min, 100, false)
+    const totalField = (total: number) => control('Quantité totale', total, 1, 9_999)
+    switch (percentage.kind) {
+      case 'grid':
+        return model([control('Cases coloriées sur 100', percentage.rate, 0, 100)], ([rate]) =>
+          update({ percentage: { ...percentage, rate: rate! } }))
+      case 'collection':
+        return model([control('Total de pommes', percentage.apples.length, 2, 30),
+          control('Pommes rouges', percentage.apples.filter(Boolean).length, 0, 30)], ([total, red]) => {
+          if (red! > total!) return 'Le nombre de pommes rouges doit être inférieur ou égal au total.'
+          if (red! * 10_000 % total!) return 'Choisissez un total qui donne un pourcentage exact à deux décimales au maximum.'
+          return update({ percentage: { kind: 'collection', apples: percentageApples(createRng(total! * 31 + red!), total!, red!) } })
+        })
+      case 'benchmarks':
+        return model([totalField(percentage.total), control('Pourcentage à calculer', percentage.rate, 11, 99)],
+          ([total, rate]) => update({ percentage: { ...percentage, total: total!, rate: rate! } }))
+      case 'missing':
+        return percentage.missing === 'taux'
+          ? model([totalField(percentage.total), control('Part', percentage.part, 0, 9_999)], ([total, part]) => {
+            if (part! > total!) return 'La part doit être inférieure ou égale au total.'
+            if (part! * 10_000 % total!) return 'Choisissez un pourcentage exact à deux décimales au maximum.'
+            return update({ percentage: { ...percentage, total: total!, part: part!, rate: part! * 100 / total! } })
+          })
+          : model([control('Part', percentage.part, 1, 9_999), rateField(percentage.rate, 1)], ([part, rate]) => {
+            const rateHundredths = Math.round(rate! * 100)
+            if (rateHundredths / 100 !== rate || part! * 10_000 % rateHundredths) {
+              return 'Choisissez deux valeurs qui donnent un total entier, avec au plus deux décimales pour le taux.'
+            }
+            return update({ percentage: { ...percentage, part: part!, rate: rate!, total: part! * 10_000 / rateHundredths } })
+          })
+      case 'discount':
+        return model([{ ...control('Article', percentage.product, 0, PERCENTAGE_PRODUCTS.length - 1),
+          options: PERCENTAGE_PRODUCTS.map(({ name }) => name) }, control('Prix initial en CHF', percentage.initial, 1, 9_999),
+        control('Remise en %', percentage.rate, 0, 100)], ([product, initial, rate]) =>
+          update({ percentage: { ...percentage, product: product!, initial: initial!, rate: rate! } }))
+    }
+  }
+  const power = practice.power
+  if (power) {
+    switch (power.kind) {
+      case 'square':
+      case 'cube':
+        return model([control('Cases sur un côté', power.side, 2, power.kind === 'cube' ? 5 : 10)],
+          ([side]) => update({ power: { ...power, side: side! } }))
+      case 'notation':
+      case 'missing':
+        return model([control('Base', power.base, 2, 12), control('Exposant', power.exponent, 2, 6)],
+          ([base, exponent]) => update({ power: { ...power, base: base!, exponent: exponent! } }))
+      case 'root-bounds':
+        return model([control('Nombre sous la racine', power.radicand, 2, 9999)], ([radicand]) =>
+          Number.isInteger(Math.sqrt(radicand!)) ? 'Choisissez un nombre qui n’est pas un carré parfait.'
+            : update({ power: { ...power, radicand: radicand! } }))
+    }
+  }
   const equalResults = practice.equalResults
   if (equalResults) {
     return model([control('Nombre de cartes', equalResults.count, EQUAL_RESULTS_MIN_CARDS, EQUAL_RESULTS_MAX_CARDS)],

@@ -16,6 +16,8 @@ import { FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, DECIMA
 import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { DECIMAL_UNIT_BOUNDS } from './number-intervals'
+import { PERCENTAGE_BENCHMARKS, PERCENTAGE_COLLECTION, PERCENTAGE_DISCOUNT, PERCENTAGE_GRID, PERCENTAGE_MISSING } from './percentage-practice'
+import { POWER_CUBES, POWER_MISSING, POWER_NOTATION, POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
 
 type TheoryUnitPlan = {
   id: string
@@ -134,11 +136,11 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Estime d’abord le résultat. Cela aide à repérer une virgule mal placée.', 'La multiplication et la division sont des opérations inverses. Je peux passer de l’une à l’autre pour vérifier mon résultat.'),
   ],
   proportionnalite: [
-    unit('proportion', ['proportionnalite'], ['proportion-notion', 'proportion-problemes'],
+    unit('proportion', ['proportionnalite'], [PERCENTAGE_GRID, 'proportion-notion', PERCENTAGE_COLLECTION],
       'Vérifie que le prix pour une unité reste le même.', 'Dans une situation proportionnelle, multiplier une quantité multiplie le prix par le même facteur.'),
-    unit('quantite', ['pourcentage', 'pourcentage-quantite'], ['proportion-de'],
+    unit('quantite', ['pourcentage', 'pourcentage-quantite'], [PERCENTAGE_BENCHMARKS, 'proportion-de', PERCENTAGE_MISSING],
       '25 % représente 25 sur 100, soit un quart.', 'Je divise le pourcentage par 100, puis je multiplie par la quantité de départ.'),
-    unit('variation', ['pourcentage-varier'], ['proportion-var'],
+    unit('variation', ['pourcentage-varier'], ['proportion-var', PERCENTAGE_DISCOUNT, 'proportion-problemes'],
       'La remise ou la hausse est une partie du prix de départ.', 'Je soustrais la remise ou j’ajoute la hausse au montant de départ.'),
   ],
   relatifs: [
@@ -152,12 +154,13 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Les règles des signes du produit s’appliquent aussi au quotient de deux nombres non nuls.', 'Deux signes identiques donnent un résultat positif. Deux signes différents donnent un résultat négatif.'),
   ],
   puissances: [
-    unit('carres-racines', ['puissances'], ['puissances-calcul', 'puissances-racine'],
+    unit('carres-racines', ['puissances'], [POWER_SQUARES, POWER_CUBES, POWER_NOTATION, 'puissances-calcul',
+      POWER_MISSING, 'puissances-racine', POWER_ROOT_BOUNDS],
       '3² signifie 3 × 3.', 'La racine carrée de 9 est 3, car 3² vaut 9.'),
     unit('dix', ['puissances-dix-theorie'], ['puissances-10'],
       '10³ contient trois facteurs 10.', 'Une puissance de 10 à exposant entier positif s’écrit 1 suivi du nombre de zéros indiqué.'),
-    unit('priorites', ['puissances-priorites-theorie'], ['puissances-priorite'],
-      'Dans 2 + 3 × 4, la multiplication se calcule en premier.', 'Je traite les parenthèses, puis les puissances, les produits et quotients, et enfin les sommes et différences.'),
+    unit('priorites', ['puissances-priorites-theorie'], [PRIORITIES_EXERCISE],
+      'Dans 2 + 3 × 4, la multiplication se calcule en premier.', 'Je traite les parenthèses, puis les puissances, les produits et quotients, et enfin les sommes et différences.', PRIORITIES_TOPIC),
   ],
   expressions: [
     unit('substitution', ['expressions', 'expressions-plusieurs-lettres'], ['expressions-substituer', 'expressions-evaluer-2var', 'expressions-evaluer-3var'],

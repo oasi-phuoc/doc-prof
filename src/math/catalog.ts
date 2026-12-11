@@ -4,6 +4,7 @@ import { NUMBER_RIDDLE_MAX_QUESTIONS } from './number-riddles'
 import { measurementWorkshopTypes } from './measurement-workshop'
 import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet-practice'
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
+import { PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
@@ -102,6 +103,7 @@ export const topics: Topic[] = [
   { id: 'proportionnalite', label: 'Pourcentages et proportions', domain: 'algèbre' },
   { id: 'relatifs', label: 'Nombres relatifs', domain: 'algèbre' },
   { id: 'puissances', label: 'Puissances et racines', domain: 'algèbre' },
+  { id: PRIORITIES_TOPIC, label: 'Priorités des opérations', domain: 'algèbre' },
   { id: 'expressions', label: 'Expressions algébriques', domain: 'algèbre' },
   { id: CHART_TOPIC, label: 'Lecture de graphiques', domain: 'algèbre' },
   { id: 'fonctions', label: 'Fonctions', domain: 'algèbre' },
@@ -876,7 +878,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('puissances-calcul', 'puissances', 'Calculer une puissance', 'Calculer 3², 2⁴.', 'Calculez.', 'ligne'),
   t('puissances-10', 'puissances', 'Puissances de 10', 'Écrire 10³ ou 0,01.', 'Écrivez le nombre demandé.', 'ligne'),
   t('puissances-racine', 'puissances', 'Racine carrée', 'Calculer √81.', 'Calculez.', 'ligne'),
-  t('puissances-priorite', 'puissances', 'Priorité des opérations', 'Calculer 3 + 2 × 4².', 'Calculez en respectant les priorités.', 'ligne'),
+  t(PRIORITIES_EXERCISE, PRIORITIES_TOPIC, 'Calculer dans le bon ordre', 'Calculer 3 + 2 × 4.', 'Calculez en respectant les priorités.', 'ligne'),
 
   t('expressions-substituer', 'expressions', 'Évaluer (1 variable)', 'Calculer des expressions pour une même valeur, ex. t = 3.', 'Calculez le résultat.', 'ligne', { preferredColumns: 2 }),
   t('expressions-evaluer-2var', 'expressions', 'Évaluer (2 variables)', 'Évaluer cinq expressions avec les mêmes valeurs de deux lettres.', 'Évaluez les expressions avec deux variables. Les expressions utilisent les mêmes valeurs.', 'ligne', { preferredColumns: 2 }),

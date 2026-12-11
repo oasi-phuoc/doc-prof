@@ -5,6 +5,8 @@ import { calcBound, multiplicationTableProducts, noWorksheetValues, valuesInRang
 import { DECIMAL_SURFACES, NUMBER_SEQUENCES_TOPIC, type DECIMAL_SURFACE_VARIANTS } from './numeracy-workshop'
 import { arithmeticMosaics, DIVISION_MOSAIC, DIVISION_MOSAIC_COUNT, isArithmeticMosaic, PRODUCT_MOSAIC, type ProductMosaic } from './product-mosaic'
 import type { Difficulty, ExerciseType, MathItem } from './types'
+import { isPercentagePractice, percentagePracticeItems, percentagePracticeTypes, type PercentagePractice } from './percentage-practice'
+import { isPowerPractice, powerPracticeItems, powerPracticeTypes, type PowerPractice } from './power-practice'
 
 export const PLACE_LARGE_NUMBERS = 'nombres-placer-entiers'
 export const ESTIMATE_PRODUCTS_ON_TRACK = 'multiplication-placer-produits'
@@ -67,6 +69,8 @@ export type WorksheetPractice = {
   decimalSurface?: DecimalSurfaceVariant
   fractionStrip?: FractionStrip
   equalResults?: EqualResults
+  percentage?: PercentagePractice
+  power?: PowerPractice
   partitions?: { widths: number[]; correct: boolean; label: string; shade: number }[]
   rows?: ExerciseRow[]
   track?: PracticeTrack
@@ -734,10 +738,10 @@ const definitions = {
 } satisfies Record<string, Definition>
 
 export function isWorksheetPractice(type: string): boolean {
-  return Object.hasOwn(definitions, type)
+  return isPercentagePractice(type) || isPowerPractice(type) || Object.hasOwn(definitions, type)
 }
 
-export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions).map(([id, [topic, label, instruction]]) => ({
+const otherWorksheetPracticeTypes: ExerciseType[] = Object.entries(definitions).map(([id, [topic, label, instruction]]) => ({
   id, topic, label, description: instruction, instruction,
   visual: 'texte', supportsNumberRange: isIntegerTrackPractice(id) || id === CROSSED_DIVISIONS || id === DIVISION_MOSAIC ? undefined : false,
   preferredColumns: id === DECIMAL_SURFACES || isCrossedNumbers(id) || id.endsWith('-nombres-prioritaires') ? 2 : 1,
@@ -750,7 +754,11 @@ export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions
     : id === DIVISION_MOSAIC ? DIVISION_MOSAIC_COUNT : id === PRODUCT_MOSAIC ? 15 : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX : 12,
 }))
 
+export const worksheetPracticeTypes = [...otherWorksheetPracticeTypes, ...percentagePracticeTypes, ...powerPracticeTypes]
+
 export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty, range?: NumberRange, variant?: string): MathItem[] | undefined {
+  if (isPercentagePractice(type)) return percentagePracticeItems(type, count, rng, level, variant)
+  if (isPowerPractice(type)) return powerPracticeItems(type, count, rng, level, variant)
   if (isArithmeticMosaic(type)) {
     const mosaics = arithmeticMosaics(type, rng, count, range)
     return mosaics.length ? mosaics.map(mosaic => ({

@@ -1,3 +1,4 @@
+import { PRIORITIES_TOPIC } from './power-practice'
 import { COMPARISON_THEORY, COMPARISON_TOPIC } from './comparison'
 import { CHART_TOPIC, type ReadingChart } from './reading-charts'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
@@ -793,7 +794,7 @@ lessonsByIllustration.set('arrondir-dizaine-centaine', {
 const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(Object.entries(mathTheorySequence).map(([topic, plan]) => [
   topic,
   plan.map(({ id, lessons, exercises, warning, takeaway, targetTopic }, index) => {
-    const numeral = theoryNumerals[index] ?? String(index + 1)
+    const numeral = targetTopic === PRIORITIES_TOPIC ? 'I' : theoryNumerals[index] ?? String(index + 1)
     const numberStudy = topic === 'nombres' && (id === 'numeration' || id === 'pair') ? id === 'numeration' ? 'place-value' : 'parity' : undefined
     const parts: MathTheoryLesson[] = numberStudy ? ([1, 2] as const).map(page => ({
       title: lessonsByIllustration.get(lessons[0]!)!.title,

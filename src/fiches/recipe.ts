@@ -13,6 +13,7 @@ import { HEX_COLOR } from '@/components/generator/theme'
 import { normalizeLegacyArithmeticVariant } from '@/math/column-arith'
 import { normalizeLegacyOperationTable } from '@/math/op-table'
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from '@/math/number-intervals'
+import { PRIORITIES_EXERCISE, PRIORITIES_THEORY, PRIORITIES_TOPIC } from '@/math/power-practice'
 import { normalizeLegacyMentalBlock, normalizeLegacyPyramidBlock } from '@/math/arithmetic-pictures'
 import type { Domain, PageConfig } from '@/math/types'
 import { normalizeLegacyPhraseBlock } from '@/francais/phrase-themes'
@@ -120,6 +121,9 @@ export function migrateTpmToken(value: string): string {
 
 function migrateArithmeticSettings<T extends import('@/math/types').ExerciseBlock>(block: T): T {
   const migrated = normalizeLegacyOperationTable(normalizeLegacyArithmeticVariant(normalizeLegacyMentalBlock(normalizeLegacyPyramidBlock(block))))
+  if (migrated.exerciseType === PRIORITIES_EXERCISE || migrated.exerciseType === PRIORITIES_THEORY) {
+    return { ...migrated, topic: PRIORITIES_TOPIC }
+  }
   return migrated.exerciseType === DECIMAL_TENTH_BOUNDS
     ? { ...migrated, exerciseType: DECIMAL_UNIT_BOUNDS, numeracyVariant: 'dixieme' }
     : migrated

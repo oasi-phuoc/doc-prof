@@ -26,6 +26,26 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
+  const percentage = item.worksheetPractice?.percentage
+  if (percentage) {
+    switch (percentage.kind) {
+      case 'grid': return a5 ? 130 : 160
+      case 'collection': return (a5 ? 96 : 108) + Math.ceil(percentage.apples.length / 5) * (a5 ? 27 : 33)
+      case 'benchmarks': return a5 ? 116 : 132
+      case 'missing': return a5 ? 145 : 170
+      case 'discount': return a5 ? 170 : 195
+    }
+  }
+  const power = item.worksheetPractice?.power
+  if (power) {
+    switch (power.kind) {
+      case 'square': return a5 ? 125 : 150
+      case 'cube': return a5 ? 225 : 260
+      case 'notation': return a5 ? 104 : 118
+      case 'missing':
+      case 'root-bounds': return a5 ? 62 : 75
+    }
+  }
   if (item.worksheetPractice?.equalResults) return a5 ? (item.worksheetPractice.equalResults.count > 5 ? 56 : 42) : 58
   if (item.commonNumberLists && item.a != null && item.b != null) {
     const perRow = Math.max(2, Math.floor((a5 ? 6 : 12) / (block.columns || 1)))

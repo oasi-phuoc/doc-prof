@@ -2,6 +2,8 @@ import { NumberEntry } from '@/components/generator/NumberEntry'
 import { countingTypes, matchingPairCount } from '@/math/counting'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isMultiplicationPicturePractice } from '@/math/picture-exercise-catalog'
+import { isPercentagePractice } from '@/math/percentage-practice'
+import { isPowerPractice } from '@/math/power-practice'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { isGroupedProblem, problemFamilyMinimumCount } from '@/math/grouped-problems'
 import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, isBlackjackType, isPicturePyramid, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount, SUBTRACTION_PATH_COLUMNS, SUBTRACTION_PATH_ROWS, subtractionPathSize } from '@/math/arithmetic-pictures'
@@ -330,9 +332,11 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     (!sheetItems.some(({ layout }) => layout === 'coord') || activeBlock.exerciseType === 'transformations-tracer-axes')
   const hasTcfQuestionColumns = sheetItems.some(({ tcf }) => tcf?.kind === 'qcm' || tcf?.kind === 'lignes')
   const painFormColumns = activeBlock.exerciseType === SANTE_PAIN_FORM_TYPE
-  const columnOptions = painFormColumns || isGuidedColumnType(activeBlock.exerciseType) || activeBlock.exerciseType === SHAPE_PRACTICE
+  const mathCardColumns = isPercentagePractice(activeBlock.exerciseType) || isPowerPractice(activeBlock.exerciseType)
+  const columnOptions = painFormColumns || mathCardColumns || isGuidedColumnType(activeBlock.exerciseType) || activeBlock.exerciseType === SHAPE_PRACTICE
     ? [1, 2] : [1, 2, 3]
-  const selectedColumns = painFormColumns ? (activeBlock.columns === 2 ? 2 : 1) : activeBlock.columns
+  const selectedColumns = painFormColumns ? (activeBlock.columns === 2 ? 2 : 1)
+    : mathCardColumns ? Math.min(activeBlock.columns ?? 2, 2) : activeBlock.columns
   const logistics = logistiqueType(activeBlock.exerciseType)
   const isLogistiqueTheory = logistics?.kind === 'theorie'
   const theoryView = activeBlock.logistiqueTheoryView ?? 'complet'
@@ -670,7 +674,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               isAlphaPrononcerCols ? null : (
               <div className="mode-toggle-block activity-columns-field">
                 <b>Colonnes</b>
-                <div className={`mode-toggle ${painFormColumns ? 'is-2' : 'is-3'}`} role="group" aria-label="Nombre de colonnes">
+                <div className={`mode-toggle ${painFormColumns || mathCardColumns ? 'is-2' : 'is-3'}`} role="group" aria-label="Nombre de colonnes">
                   {columnOptions.map((value) => (
                     <button
                       key={value}

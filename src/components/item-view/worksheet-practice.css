@@ -331,3 +331,118 @@
 [data-exercise-type="decimaux-placer-droite"] .worksheet-practice{gap:0}
 [data-exercise-type="decimaux-placer-droite"] .practice-answer{display:none}
 [data-exercise-type="decimaux-placer-droite"] .practice-track{max-width:580px;margin-block:0}
+
+.practice-math-card {
+  display: grid;
+  gap: .45em;
+  min-width: 0;
+  padding: .55em;
+  border: 1px solid #d6d4da;
+  border-radius: 6px;
+}
+.practice-math-card .picture-answer { --picture-answer: var(--math-answer-color, var(--purple)); }
+.practice-percentage-grid {
+  grid-template-columns: minmax(0, 110px) minmax(0, 1fr);
+  align-items: center;
+}
+.practice-percentage-grid .practice-unit-grid { padding: 0; }
+.practice-percentage-grid svg { width: 100%; height: auto; }
+.practice-percentage-given { justify-self: center; color: var(--purple); }
+.practice-percentage-equivalence {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .15em .3em;
+}
+.practice-percentage-number { white-space: nowrap; }
+.practice-percentage-apples {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 32px));
+  justify-content: center;
+  gap: .2em;
+}
+.practice-percentage-apples img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.practice-math-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .3em .5em;
+  margin: 0;
+}
+.practice-math-fields dd { margin: 0; white-space: nowrap; }
+.practice-math-fields .picture-answer { min-width: 2.25em; }
+.practice-percentage-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+.practice-percentage-table :is(th, td) { border: 1px solid #d6d4da; padding: .18em .25em; }
+.practice-percentage-table th { width: 1%; padding-inline: .4em; text-align: left; }
+.practice-percentage-table tr:first-child { color: var(--purple); background: var(--lavender); print-color-adjust: exact; }
+.practice-percentage-calculation {
+  display: flex;
+  align-items: baseline;
+  gap: .5em;
+  margin: 0;
+}
+.practice-percentage-calculation .picture-answer { flex: 1; min-width: 0; justify-content: flex-start; }
+.practice-percentage-sale {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  text-align: center;
+  gap: .5em;
+}
+.practice-percentage-sale figure { margin: 0; }
+.practice-percentage-sale img { display: block; height: 65px; width: 100%; object-fit: contain; }
+.practice-percentage-sale figure figcaption { line-height: 1.15; }
+.practice-percentage-sale > div { display: grid; justify-items: center; gap: .25em; line-height: 1.3; }
+.practice-percentage-discount {
+  color: var(--purple);
+  background: var(--lavender);
+  padding: .12em .45em;
+  border-radius: 5px;
+  font-weight: 700;
+  print-color-adjust: exact;
+}
+.a5-half .practice-percentage-apples { grid-template-columns: repeat(5, minmax(0, 25px)); }
+.a5-half .practice-percentage-grid { grid-template-columns: minmax(0, 85px) minmax(0, 1fr); }
+.a5-half .practice-percentage-sale img { height: 50px; }
+
+.practice-power-square {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  justify-content: center;
+}
+.practice-power-square .picture-tile-grid {
+  --tile-side: 12px;
+  border-color: var(--purple);
+  background: repeating-linear-gradient(to right, transparent 0 calc(var(--tile-side) - 1px), var(--purple) calc(var(--tile-side) - 1px) var(--tile-side)),
+    repeating-linear-gradient(to bottom, var(--lavender) 0 calc(var(--tile-side) - 1px), var(--purple) calc(var(--tile-side) - 1px) var(--tile-side));
+}
+.practice-power-square-values { display: grid; justify-items: center; text-align: center; gap: .2em; }
+.practice-power-equation { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .45em; }
+.practice-power-expression { font-weight: 700; }
+.practice-power-expression sup .picture-answer { min-width: 1.75em; min-height: 1.05em; padding-inline: .1em; }
+.practice-power-layers {
+  display: grid;
+  grid-template-columns: repeat(var(--cube-layers), minmax(0, 1fr));
+  align-items: start;
+  gap: .25em;
+}
+.practice-power-layer {
+  display: grid;
+  grid-template-columns: repeat(var(--cube-side), minmax(0, 17px));
+  gap: 1px;
+  justify-content: center;
+  padding: .16em;
+  background: var(--lavender);
+  border: 1px solid #d6d4da;
+  border-radius: 4px;
+  print-color-adjust: exact;
+}
+.practice-power-layer img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.practice-power-printed { justify-self: center; }
+.a5-half .practice-power-square .picture-tile-grid { --tile-side: 8px; }
+.a5-half .practice-power-layer { grid-template-columns: repeat(var(--cube-side), minmax(0, 13px)); }

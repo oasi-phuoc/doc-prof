@@ -25,6 +25,8 @@ import '@/logistique-pq/worksheet.css'
 import { ExerciseFrame } from '@/components/math/ExerciseFrame'
 import { renderMathInstruction, renderSheetCopy } from '@/components/sheet-copy'
 import { DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, isDecimalSurfaceCalculation, isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from '@/math/worksheet-practice'
+import { isPercentagePractice } from '@/math/percentage-practice'
+import { isPowerPractice } from '@/math/power-practice'
 import { minimumColumnGap } from '@/math/activity-spacing'
 import { boundsSteps, INSERT_NUMBER } from '@/math/number-intervals'
 import { ItemView, tokenizeAlgebra } from '@/components/ItemView'
@@ -280,7 +282,7 @@ export function WorksheetSheet({
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
   const compactMathHeader = Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
     collectionPage || hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
-      Boolean(picturePracticeCapacity(exerciseType, true)) || exerciseType === DECIMAL_EQUAL_RESULTS || isDecimalSurfaceCalculation(exerciseType) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
+      Boolean(picturePracticeCapacity(exerciseType, true)) || exerciseType === DECIMAL_EQUAL_RESULTS || isPercentagePractice(exerciseType) || isPowerPractice(exerciseType) || isDecimalSurfaceCalculation(exerciseType) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(
     (item) =>

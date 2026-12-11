@@ -3,6 +3,12 @@ import { fmt } from '@/math/column-arith'
 import { renderMathInstruction, renderMathInstructionWords } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
+import { PERCENTAGE_PRODUCTS, percentageBenchmarkCalculation, percentageBenchmarks, percentageDiscount, type PercentagePractice } from '@/math/percentage-practice'
+import redApple from '@/math/media/theory/elements/pomme.png'
+import greenApple from '@/math/media/theory/elements/pomme-verte.png'
+import { powerNotation, powerProduct, type PowerPractice } from '@/math/power-practice'
+import cubePicture from '@/math/media/base-ten/cube.png'
+import { PictureAnswer, TileGrid } from './picture-elements'
 import { DECIMAL_SURFACE_DECOMPOSITION, DECIMAL_DIGIT_PLACES, decimalCommaParts, decimalDigitPlace, decimalSurfaceComparisonValues, equalResultCards, integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
@@ -296,7 +302,180 @@ function DecimalSurfaceCard({ model, variant, show, numberLabel = 'Nombre', valu
   </div>
 }
 
+function PercentageCalculationLine({ calculation }: { calculation?: string }) {
+  return <p className="practice-percentage-calculation">
+    <span>Calcul</span><PictureAnswer label="Calcul" value={calculation} />
+  </p>
+}
+
+function PercentagePracticeView({ exercise, show }: { exercise: PercentagePractice; show: boolean }) {
+  switch (exercise.kind) {
+    case 'grid': {
+      const { rate, color, colorIn } = exercise
+      return <div className="practice-math-card practice-percentage-grid">
+        <UnitGrid model={{ units: 1, parts: 100, bands: rate, color, given: !colorIn }} show={show} />
+        {colorIn ? <strong className="practice-percentage-given">{rate} %</strong>
+          : <div className="practice-percentage-equivalence">
+            <FractionStack den={100} num={<PictureAnswer label="Nombre de cases coloriées" value={show ? rate : undefined} />} />
+            <span>=</span>
+            <span className="practice-percentage-number">
+              <PictureAnswer label="Pourcentage" value={show ? rate : undefined} /> %
+            </span>
+          </div>}
+      </div>
+    }
+    case 'collection': {
+      const total = exercise.apples.length
+      const red = exercise.apples.filter(Boolean).length
+      return <div className="practice-math-card">
+        <div className="practice-percentage-apples" role="group" aria-label="Pommes à compter">
+          {exercise.apples.map((isRed, index) => <img src={isRed ? redApple : greenApple}
+            alt={isRed ? 'Pomme rouge' : 'Pomme verte'} key={index} />)}
+        </div>
+        <dl className="practice-math-fields">
+          <dt>{renderMathInstructionWords('Pommes rouges')}</dt>
+          <dd><PictureAnswer label="Nombre de pommes rouges" value={show ? red : undefined} /></dd>
+          <dt>Total de pommes</dt>
+          <dd><PictureAnswer label="Nombre total de pommes" value={show ? total : undefined} /></dd>
+          <dt>Pourcentage de {renderMathInstructionWords('pommes rouges')}</dt>
+          <dd><PictureAnswer label="Pourcentage de pommes rouges" value={show ? fmt(red * 100 / total) : undefined} /> %</dd>
+        </dl>
+      </div>
+    }
+    case 'benchmarks': {
+      const values = percentageBenchmarks(exercise)
+      return <div className="practice-math-card">
+        <table className="practice-percentage-table">
+          <tbody>
+            <tr><th scope="row">Pourcentage</th>
+              {values.map(({ percent }) => <td key={percent}>{percent} %</td>)}
+            </tr>
+            <tr><th scope="row">Quantité</th>
+              {values.map(({ percent, amount }) => <td key={percent}>
+                {percent === 100 ? <strong>{fmt(amount)}</strong>
+                  : <PictureAnswer label={`Quantité pour ${percent} %`} value={show ? fmt(amount) : undefined} />}
+              </td>)}
+            </tr>
+          </tbody>
+        </table>
+        <PercentageCalculationLine calculation={show ? percentageBenchmarkCalculation(exercise) : undefined} />
+      </div>
+    }
+    case 'missing': {
+      const { missing, total, part, rate } = exercise
+      const findTotal = missing === 'total'
+      const calculation = findTotal ? `${fmt(part)} × 100 ÷ ${fmt(rate)}` : `${fmt(part)} ÷ ${fmt(total)} × 100`
+      return <div className="practice-math-card">
+        <dl className="practice-math-fields">
+          <dt>Part</dt><dd><strong>{fmt(part)}</strong></dd>
+          <dt>Total</dt>
+          <dd>{findTotal ? <PictureAnswer label="Total" value={show ? fmt(total) : undefined} /> : <strong>{fmt(total)}</strong>}</dd>
+          <dt>Pourcentage</dt>
+          <dd>{findTotal ? <strong>{fmt(rate)} %</strong>
+            : <><PictureAnswer label="Pourcentage" value={show ? fmt(rate) : undefined} /> %</>}</dd>
+        </dl>
+        <PercentageCalculationLine calculation={show ? calculation : undefined} />
+      </div>
+    }
+    case 'discount': {
+      const { product, initial, rate } = exercise
+      const article = PERCENTAGE_PRODUCTS[product]!
+      const { discount, final } = percentageDiscount(initial, rate)
+      return <div className="practice-math-card">
+        <div className="practice-percentage-sale">
+          <figure><img src={article.image} alt="" /><figcaption>{article.name}</figcaption></figure>
+          <div>
+            <span>Prix initial</span>
+            <strong>{fmt(initial)} CHF</strong>
+            <span className="practice-percentage-discount">−{rate} %</span>
+          </div>
+        </div>
+        <dl className="practice-math-fields">
+          <dt>Montant de la remise</dt>
+          <dd><PictureAnswer label="Montant de la remise" value={show ? fmt(discount) : undefined} /> CHF</dd>
+          <dt>Nouveau prix</dt>
+          <dd><PictureAnswer label="Nouveau prix" value={show ? fmt(final) : undefined} /> CHF</dd>
+        </dl>
+      </div>
+    }
+  }
+}
+
+function PowerPracticeView({ exercise, show }: { exercise: PowerPractice; show: boolean }) {
+  switch (exercise.kind) {
+    case 'square': {
+      const { side, root } = exercise
+      const cells = side ** 2
+      return <div className="practice-math-card practice-power-square">
+        <TileGrid rows={side} columns={side} />
+        <div className="practice-power-square-values">
+          <span>{root ? `${cells} cases en tout` : `${side} cases de côté`}</span>
+          <div className="practice-power-equation">
+            <strong>{root ? `√${cells}` : powerNotation(side, 2)}</strong>
+            <span>=</span>
+            <PictureAnswer label={root ? 'Racine carrée' : 'Carré'} value={show ? root ? side : cells : undefined} />
+          </div>
+        </div>
+      </div>
+    }
+    case 'cube': {
+      const { side } = exercise
+      return <div className="practice-math-card">
+        <div className="practice-power-layers" role="group" aria-label="Couches du cube"
+          style={{ '--cube-layers': Math.min(side, 3), '--cube-side': side } as CSSProperties}>
+          {Array.from({ length: side }, (_, layer) => <div className="practice-power-layer" key={layer}>
+            {Array.from({ length: side ** 2 }, (_, index) => <img src={cubePicture} alt="Cube" key={index} />)}
+          </div>)}
+        </div>
+        <dl className="practice-math-fields">
+          <dt>Cubes par couche</dt><dd><PictureAnswer label="Cubes par couche" value={show ? side ** 2 : undefined} /></dd>
+          <dt>Nombre de couches</dt><dd><PictureAnswer label="Nombre de couches" value={show ? side : undefined} /></dd>
+          <dt>Puissance</dt><dd><PictureAnswer label="Puissance" value={show ? powerNotation(side, 3) : undefined} /></dd>
+          <dt>Total de cubes</dt><dd><PictureAnswer label="Total de cubes" value={show ? side ** 3 : undefined} /></dd>
+        </dl>
+      </div>
+    }
+    case 'notation': {
+      const { base, exponent, expand } = exercise
+      const product = powerProduct(base, exponent)
+      const power = powerNotation(base, exponent)
+      return <div className="practice-math-card">
+        <strong className="practice-power-printed">{expand ? power : product}</strong>
+        <dl className="practice-math-fields">
+          <dt>{expand ? 'Produit' : 'Puissance'}</dt>
+          <dd><PictureAnswer label={expand ? 'Produit' : 'Puissance'} value={show ? expand ? product : power : undefined} /></dd>
+          <dt>Résultat</dt><dd><PictureAnswer label="Résultat" value={show ? fmt(base ** exponent) : undefined} /></dd>
+        </dl>
+      </div>
+    }
+    case 'missing': {
+      const { base, exponent, missing } = exercise
+      return <div className="practice-math-card">
+        <div className="practice-power-equation">
+          <span className="practice-power-expression">
+            {missing === 'base' ? <PictureAnswer label="Base" value={show ? base : undefined} /> : base}
+            <sup>{missing === 'exposant' ? <PictureAnswer label="Exposant" value={show ? exponent : undefined} /> : exponent}</sup>
+          </span>
+          <span>=</span><strong>{fmt(base ** exponent)}</strong>
+        </div>
+      </div>
+    }
+    case 'root-bounds': {
+      const lower = Math.floor(Math.sqrt(exercise.radicand))
+      return <div className="practice-math-card">
+        <div className="practice-power-equation">
+          <PictureAnswer label="Entier inférieur" value={show ? lower : undefined} />
+          <span>&lt;</span><strong>√{exercise.radicand}</strong><span>&lt;</span>
+          <PictureAnswer label="Entier supérieur" value={show ? lower + 1 : undefined} />
+        </div>
+      </div>
+    }
+  }
+}
+
 export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
+  if (activity.power) return <PowerPracticeView exercise={activity.power} show={show} />
+  if (activity.percentage) return <PercentagePracticeView exercise={activity.percentage} show={show} />
   const equalResults = activity.equalResults
   if (equalResults) {
     const cards = equalResultCards(equalResults)

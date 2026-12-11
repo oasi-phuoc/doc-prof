@@ -172,7 +172,7 @@ export function textExerciseEditor(item: MathItem, type: string): MathEditorMode
     return model([control('Prix initial en CHF', numbers[0]!, 1, 9999, false), control('Réduction en %', numbers[1]!, 0, 100)], ([price, pct]) => {
       const answer = fmt(price! * (1 - pct! / 100)) + ' CHF'
       return { prompt: `Un article coûte ${fmt(price!)} CHF. Pendant les soldes, il est réduit de ${pct} %. Quel est le nouveau prix ?`,
-        calcAnswer: `${fmt(price!)} − ${pct} %`, responseAnswer: answer, answer }
+        calcAnswer: `${fmt(price!)} − (${fmt(price!)} × ${pct} ÷ 100)`, responseAnswer: answer, answer }
     })
   }
   if (item.shapePractice) {
