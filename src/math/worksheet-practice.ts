@@ -12,6 +12,8 @@ export const ESTIMATE_QUOTIENTS_ON_TRACK = 'division-placer-quotients'
 export const TRACK_QUESTION_EXTRA_GAP = 25
 export const DECIMAL_PLACE_VALUE = 'decimaux-valeur-chiffres'
 export const DECIMAL_PLACE_PAGE_CAPACITY = 2
+const DECIMAL_UNIT_GUIDE = 'Un carré vaut 1 et chaque petite case vaut 0,01.'
+export const DECIMAL_SURFACE_DECOMPOSITION = 'Écrivez le résultat sous forme de somme de fractions.'
 const DECIMAL_SURFACE_MAX = 9
 export const DECIMAL_DIGIT_PLACES = ['Centaine', 'Dizaine', 'Unité', 'Dixième', 'Centième'] as const
 export const CROSSED_NUMBERS = 'multiplication-nombres-croises'
@@ -39,7 +41,7 @@ export type PracticeTrack = {
   labels: { at: number; text: string; solution?: boolean }[]
   points: { at: number; label: string; given?: boolean }[]
 }
-export type PracticeGrid = { units: number; parts: number; bands: number; given?: boolean; removed?: number; secondColor?: boolean }
+export type PracticeGrid = { units: number; parts: number; bands: number; given?: boolean; removed?: number; secondColor?: boolean; color?: number }
 export type FractionStrip = { parts: number; numerator: number; color: number; precolored: boolean }
 type ExerciseRow = { question: string; answer: string; response?: 'digit-place' | 'fraction' | 'decimal-comma' }
 type DecimalSurfaceVariant = keyof typeof DECIMAL_SURFACE_VARIANTS
@@ -121,17 +123,17 @@ export function decimalComparisonPractice(n: number, m: number): WorksheetPracti
 function decimalCalculation(rng: Rng, difficulty: Difficulty, subtract: boolean): WorksheetPractice {
   const a = int(rng, 25, difficulty === 'facile' ? 135 : 245)
   const b = int(rng, 11, subtract ? Math.min(98, a - 1) : 99)
-  return decimalCalculationPractice(a, b, subtract)
+  return decimalCalculationPractice(a, b, subtract, subtract ? int(rng, 0, 5) : undefined)
 }
 
-export function decimalCalculationPractice(a: number, b: number, subtract: boolean): WorksheetPractice {
+export function decimalCalculationPractice(a: number, b: number, subtract: boolean, color?: number): WorksheetPractice {
   const value = subtract ? a - b : a + b
   const symbol = subtract ? '−' : '+'
   return {
-    grids: subtract ? [grid(100, value, true, b)] : [grid(100, a), { ...grid(100, b), secondColor: true }],
+    grids: subtract ? [{ ...grid(100, value, true, b), color }] : [grid(100, a), { ...grid(100, b), secondColor: true }],
     rows: [
       row(`Calcule ${decimal(a)} ${symbol} ${decimal(b)}.`, `${decimal(a)} ${symbol} ${decimal(b)} = ${decimal(value)}`),
-      row(subtract ? 'Barre la quantité retirée. Écris la différence sous forme de somme.' : 'Colorie les deux nombres. Écris le résultat sous forme de somme.', mixed(value)),
+      row(DECIMAL_SURFACE_DECOMPOSITION, mixed(value)),
     ],
     track: {
       start: Math.floor(Math.min(a, value) / 10) * 10, end: Math.ceil(Math.max(a, value) / 10) * 10,
@@ -672,8 +674,8 @@ type Definition = readonly [topic: string, label: string, instruction: string, b
 const definitions = {
   [DECIMAL_SURFACES]: ['decimaux', 'Décimaux sur des surfaces', decimalSurfaceInstruction()],
   'decimaux-surfaces-comparer': ['decimaux', 'Comparer des surfaces et des décimaux', 'Lis A dans le premier modèle et B dans le second. Colorie et place A et B sur la droite.', decimalComparison],
-  'decimaux-surfaces-addition': ['decimaux', 'Additionner avec des carrés unités', 'Un carré vaut 1. Chaque petite case vaut 0,01. Utilise deux couleurs puis place l’arrivée sur la droite.', (rng, level) => decimalCalculation(rng, level, false)],
-  'decimaux-surfaces-soustraction': ['decimaux', 'Soustraire avec des carrés unités', 'Barre les petites cases pour vérifier ton calcul puis place l’arrivée sur la droite.', (rng, level) => decimalCalculation(rng, level, true)],
+  'decimaux-surfaces-addition': ['decimaux', 'Additionner avec des carrés unités', `${DECIMAL_UNIT_GUIDE}\nColoriez les deux nombres avec deux couleurs.`, (rng, level) => decimalCalculation(rng, level, false)],
+  'decimaux-surfaces-soustraction': ['decimaux', 'Soustraire avec des carrés unités', `${DECIMAL_UNIT_GUIDE}\nBarrez le nombre à enlever.`, (rng, level) => decimalCalculation(rng, level, true)],
   [DECIMAL_PLACE_VALUE]: ['decimaux', 'La position des chiffres', 'Observez la place des chiffres de chaque côté de la virgule.', decimalPlace],
   'decimaux-correspondances': ['decimaux', 'Dixièmes et centièmes', 'Passe d’une écriture à l’autre.', decimalConversions],
   'decimaux-placer-droite': ['decimaux', 'Placer les décimaux sur une droite', 'Trouve la valeur d’un petit intervalle avant de placer les lettres.', placeDecimalsOnTrack],

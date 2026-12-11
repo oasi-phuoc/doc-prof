@@ -1,9 +1,9 @@
-import { FractionAnswerBlank, FractionView } from '@/components/math/FractionView'
+import { FractionAnswerBlank, FractionStack, FractionView } from '@/components/math/FractionView'
 import { fmt } from '@/math/column-arith'
 import { renderMathInstruction, renderMathInstructionWords } from '@/components/sheet-copy'
 import { Fragment } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
-import { DECIMAL_DIGIT_PLACES, decimalCommaParts, decimalDigitPlace, integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
+import { DECIMAL_SURFACE_DECOMPOSITION, DECIMAL_DIGIT_PLACES, decimalCommaParts, decimalDigitPlace, integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
 export function PracticeNumberTrack({ track, show, compact = false, fractionLetters = false }: { track: PracticeTrack; show: boolean; compact?: boolean; fractionLetters?: boolean }) {
@@ -57,7 +57,7 @@ function UnitGrid({ model, show }: { model: PracticeGrid; show: boolean }) {
   const columns = square ? 10 : model.parts
   const rows = model.parts === 100 ? 10 : 1
   const shapeClass = model.secondColor ? 'practice-fill-second' : 'practice-fill'
-  return <div className="practice-unit-grid">
+  return <div className="practice-unit-grid" data-fraction-color={model.color}>
     {Array.from({ length: model.units }, (_, unit) =>
       <svg key={unit} width={width + 2} height={height + 2} viewBox={`-1 -1 ${width + 2} ${height + 2}`} role="img"
         aria-label={`Unité ${unit + 1} partagée en ${model.parts} parts égales`}>
@@ -73,6 +73,52 @@ function UnitGrid({ model, show }: { model: PracticeGrid; show: boolean }) {
           </g>
         })}
       </svg>)}
+  </div>
+}
+
+function DecimalSurfaceCalculation({ first, second, track, show }: {
+  first: PracticeGrid; second?: PracticeGrid; track: PracticeTrack; show: boolean
+}) {
+  const removed = first.removed ?? 0
+  const total = first.bands + (second?.bands ?? 0)
+  const units = Math.floor(total / 100)
+  const tenths = Math.floor(total / 10) % 10
+  const hundredths = total % 10
+  return <div className="worksheet-practice practice-decimal-calculation">
+    {second ? <div className="practice-decimal-calculation-operands">
+      {[first, second].map((operand, index) => <Fragment key={index}>
+        {index > 0 && <b className="practice-decimal-calculation-plus">+</b>}
+        <div className="practice-decimal-calculation-grid">
+          <b>{fmt(operand.bands / 100)}</b>
+          <UnitGrid model={operand} show={show} />
+        </div>
+      </Fragment>)}
+    </div> : <div className="practice-decimal-calculation-grid">
+      <b>{fmt((first.bands + removed) / 100)} − {fmt(removed / 100)}</b>
+      <UnitGrid model={first} show={show} />
+    </div>}
+    <div className="practice-decimal-calculation-result">
+      <span>Résultat :</span>
+      <span className="practice-answer">{show && <b className="practice-correct">{fmt(total / 100)}</b>}</span>
+    </div>
+    <div className="practice-row">
+      <p>{renderMathInstruction(DECIMAL_SURFACE_DECOMPOSITION)}</p>
+      <div className="practice-decimal-calculation-sum">
+        <span className="practice-decimal-calculation-box" aria-label={show ? `${units} unités` : 'Nombre d’unités'}>
+          {show ? units : null}
+        </span>
+        <span>+</span>
+        <FractionStack ariaLabel={show ? `${tenths} sur 10` : 'Nombre de dixièmes sur 10'} den={10}
+          num={<span className="practice-decimal-calculation-box">{show ? tenths : null}</span>} />
+        <span>+</span>
+        <FractionStack ariaLabel={show ? `${hundredths} sur 100` : 'Nombre de centièmes sur 100'} den={100}
+          num={<span className="practice-decimal-calculation-box">{show ? hundredths : null}</span>} />
+      </div>
+    </div>
+    <div className="practice-row">
+      <p>{renderMathInstruction('Placez l’arrivée sur la droite.')}</p>
+      <PracticeNumberTrack track={track} show={show} />
+    </div>
   </div>
 }
 
@@ -218,6 +264,10 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
   if (activity.fractionStrip) return <FractionStripView strip={activity.fractionStrip} show={show} />
   if (activity.fractionTrack && activity.track) return <FractionTrackView track={activity.track} rows={activity.rows} show={show} />
   if (activity.fractionChoice && activity.track) return <FractionChoiceTracks tracks={[activity.track]} show={show} />
+  const [firstGrid, secondGrid] = activity.grids ?? []
+  if (firstGrid && activity.track && (secondGrid?.secondColor || !secondGrid && firstGrid.given)) {
+    return <DecimalSurfaceCalculation first={firstGrid} second={secondGrid} track={activity.track} show={show} />
+  }
   if (activity.decimalSurface && activity.grids?.[0]) {
     const model = activity.grids[0]
     const fraction = `${model.bands}/${model.parts}`
