@@ -226,7 +226,7 @@ const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
 const archivedWorksheetPracticeIds = new Set([
   'nombres-encadrements-et-intervalles', 'nombres-droite-indice-manquant', LEGACY_HEXAGON_ADDITION,
   'estimation-remplacer-nombres-ronds', 'estimation-placer-resultats', 'estimation-nombres-cibles',
-  'decimaux-placer-droite',
+  'decimaux-placer-droite', 'decimaux-correspondances',
   'multiplication-multiples-et-trous', 'multiplication-livraisons-carrelage',
 ])
 const archivedComparisonIds = new Set<string>([comparisonTypes.symbol, comparisonTypes.boys,

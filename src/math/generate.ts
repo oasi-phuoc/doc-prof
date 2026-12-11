@@ -866,7 +866,7 @@ export function buildPage(
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
       if (libre && block.exerciseType === DECIMAL_PLACE_VALUE && sanitized.worksheetPractice) {
-        return { ...sanitized, worksheetPractice: withDecimalPlaceAnswerFormats(sanitized.worksheetPractice) }
+        return { ...sanitized, hideItemNumber: false, worksheetPractice: withDecimalPlaceAnswerFormats(sanitized.worksheetPractice) }
       }
       if (libre && block.exerciseType === FRACTION_NUMBER_LINE && sanitized.worksheetPractice?.track) {
         const worksheetPractice = fractionTrackPractice(sanitized.worksheetPractice.track, index)

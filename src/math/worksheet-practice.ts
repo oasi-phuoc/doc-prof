@@ -773,7 +773,7 @@ export function worksheetPracticeItems(type: string, count: number, rng: Rng, le
       : type === FRACTION_NUMBER_LINE ? fractionTrack(rng, index, variant) : builder?.(rng, level, range)
     if (!worksheetPractice) return noWorksheetValues()
     return { layout: 'picture-math', hideItemNumber: !isIntegerTrackPractice(type) && !isDecimalSurfaceCalculation(type) &&
-      type !== FRACTION_PARTITION && type !== FRACTION_NUMBER_LINE, worksheetPractice,
+      type !== FRACTION_PARTITION && type !== FRACTION_NUMBER_LINE && type !== DECIMAL_PLACE_VALUE, worksheetPractice,
       answer: worksheetPractice.rows?.map(({ answer }) => answer).join(' · ') ??
         (worksheetPractice.arithmeticGrid && crossedNumberAnswer(worksheetPractice.arithmeticGrid)) ??
         worksheetPractice.pyramid?.values.map(line => line.join(' · ')).join(' / ') ??

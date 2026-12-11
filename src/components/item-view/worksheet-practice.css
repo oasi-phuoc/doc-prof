@@ -12,11 +12,23 @@
   line-height: 1;
   color: white;
 }
+[data-exercise-type="decimaux-valeur-chiffres"] .exercise-item.layout-picture-math {
+  border: 1px solid #d6d4da !important;
+  border-radius: 6px;
+  padding: var(--ex-pad-y) 10px;
+}
+[data-exercise-type="decimaux-valeur-chiffres"] .worksheet-practice {
+  gap: .35em;
+  line-height: 1.35;
+}
+[data-exercise-type="decimaux-valeur-chiffres"] .exercise-item > .item-number { line-height: 1.35; }
 .practice-row.practice-fraction-response {
-  grid-template-columns: minmax(0, 1fr) max-content;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   column-gap: 10px;
 }
+.practice-fraction-response .fraction-stack { margin-inline: 0; }
 .practice-comma-placement {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);

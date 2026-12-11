@@ -251,11 +251,11 @@ function CommaPlacement({ integer, decimal, show }: { integer: string; decimal: 
     {[false, true].map(after => <Fragment key={after ? 'après' : 'avant'}>
       <b>{after ? 'Après' : 'Avant'}</b>
       <span className="practice-comma-digits" role="img" aria-label={after ? afterLabel : beforeLabel}>
-        {digits.map((digit, index) => <Fragment key={index}>
-          {index > 0 && <span className="practice-comma-slot" data-write={after || undefined} aria-hidden="true">
+        {[...digits, ''].map((digit, index) => <Fragment key={index}>
+          <span className="practice-comma-slot" data-write={after || undefined} aria-hidden="true">
             {after && show && index === integer.length ? ',' : null}
-          </span>}
-          <span className="practice-comma-digit" aria-hidden="true">{digit}</span>
+          </span>
+          {digit && <span className="practice-comma-digit" aria-hidden="true">{digit}</span>}
         </Fragment>)}
       </span>
     </Fragment>)}

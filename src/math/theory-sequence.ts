@@ -12,7 +12,7 @@ import { pictureMathTypes } from './arithmetic-pictures'
 import { mentalTypes } from './mental-practice'
 import { SPLIT_PRODUCTS } from './measurement-workshop'
 import { FRACTION_STRIPS } from './fraction-exercises'
-import { FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK } from './worksheet-practice'
+import { FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, DECIMAL_PLACE_VALUE, CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK } from './worksheet-practice'
 import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
 
@@ -117,7 +117,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Retourne seulement la fraction après le signe ÷.', 'Je divise par une fraction en multipliant par son inverse.'),
   ],
   decimaux: [
-    unit('droite', ['decimaux-droite'], ['decimaux-droite-graduee'],
+    unit('droite', ['decimaux-droite'], ['decimaux-droite-graduee', DECIMAL_PLACE_VALUE],
       'Entre 2 et 3, dix intervalles égaux valent chacun un dixième.', 'Je compte les intervalles à partir d’un repère connu.'),
     unit('comparaison', ['decimaux-comparer'], ['decimaux-surfaces', 'decimaux-surfaces-comparer', 'decimaux-comparer'],
       '3,8 et 3,80 ont la même valeur.', 'Je compare les parties entières, puis les dixièmes et les rangs suivants.'),
