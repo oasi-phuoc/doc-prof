@@ -44,6 +44,15 @@ await test('les identifiants Cloudflare et les autres variables ne deviennent pa
   assert.deepEqual(JSON.parse(h.calls[0].input), { ACCESS_ADMIN: 'FixtureAdmin!9' })
 })
 
+await test('le build du Worker accepte le code Full fourni sous le nom de la variable client', async () => {
+  const shared = harness({ env: { VITE_ACCESS_FULL: ' fixture-full ' } })
+  assert.equal(await shared.run(), 0)
+  assert.deepEqual(JSON.parse(shared.calls[0].input), { ACCESS_FULL: 'fixture-full' })
+  const explicit = harness({ env: { ACCESS_FULL: 'fixture-full-worker', VITE_ACCESS_FULL: 'fixture-full-client' } })
+  assert.equal(await explicit.run(), 0)
+  assert.deepEqual(JSON.parse(explicit.calls[0].input), { ACCESS_FULL: 'fixture-full-worker' })
+})
+
 await test('une synchronisation refusée bloque le déploiement et conserve le code d’échec', async () => {
   const h = harness({ env: { ACCESS_ADMIN: 'FixtureAdmin!9' }, codes: [17] })
   assert.equal(await h.run(), 17)

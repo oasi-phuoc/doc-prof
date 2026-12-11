@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type FormEvent } from 'react'
-import { readAccessPassword } from '@/fiches/password'
-import { FichesApiError } from '@/fiches/api'
+import { readAccessAccount } from '@/access'
+import { FichesApiError, readFicheSyncPassword } from '@/fiches/api'
 import { readSessionUser } from '@/fiches/session'
 import { normalizeFicheAuthor, readFicheAuthor, rememberFicheAuthor } from '@/fiches/author'
 
@@ -17,10 +17,11 @@ export function SaveFicheDialog({
 }) {
   const titleId = useId()
   const sessionUser = readSessionUser()
+  const isFullAccess = !sessionUser && readAccessAccount() === 'full'
   const [name, setName] = useState(initialName)
   const [savedBy, setSavedBy] = useState(() => sessionUser ? `${sessionUser.givenName} ${sessionUser.familyName}` : readFicheAuthor())
   const [password, setPassword] = useState('')
-  const [needsPassword, setNeedsPassword] = useState(() => !readAccessPassword())
+  const [needsPassword, setNeedsPassword] = useState(() => !readFicheSyncPassword())
   const [needsLogistiqueLogin, setNeedsLogistiqueLogin] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -45,20 +46,20 @@ export function SaveFicheDialog({
       return
     }
     if (needsPassword && !password.trim()) {
-      setError('Saisissez votre mot de passe pour synchroniser les fiches.')
+      setError(isFullAccess ? 'Saisissez le code utilisé pour vous connecter au compte Full.' : 'Saisissez votre mot de passe pour synchroniser les fiches.')
       return
     }
     setBusy(true)
     setError(null)
     try {
-      await onSubmit({ name: trimmed, savedBy: author, asNew, password: password.trim() })
+      await onSubmit({ name: trimmed, savedBy: author, asNew, password: needsPassword ? password.trim() : '' })
       rememberFicheAuthor(author)
       onClose()
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : 'L’enregistrement n’a pas abouti. Réessayez.'
       setError(message)
       if (caught instanceof FichesApiError && caught.code === 'logistique-session') setNeedsLogistiqueLogin(true)
-      else if (!readAccessPassword()) setNeedsPassword(true)
+      else setNeedsPassword(!readFicheSyncPassword())
     } finally {
       setBusy(false)
     }
@@ -122,7 +123,7 @@ export function SaveFicheDialog({
           <a className="text-link" href="/acces?logistique">Se reconnecter à Logistique</a>
         ) : needsPassword ? (
           <label className="access-field">
-            <span>Mot de passe</span>
+            <span>{isFullAccess ? 'Code du compte Full' : 'Mot de passe'}</span>
             <input
               type="password"
               autoComplete="current-password"

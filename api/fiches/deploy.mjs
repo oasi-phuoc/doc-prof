@@ -27,7 +27,10 @@ export async function deployWithBuildSecrets({ env = process.env, args = [], run
   if (args.length === 0) {
     const secrets = {}
     for (const name of accessSecrets) {
-      const value = env[name]
+      // Le code Full peut être fourni sous le même nom que dans le build client.
+      const value = name === 'ACCESS_FULL' && !env.ACCESS_FULL?.trim()
+        ? env.VITE_ACCESS_FULL?.trim()
+        : env[name]
       if (typeof value !== 'string' || value.trim() === '') continue
       if (value !== value.trim()) {
         log(`La variable de build ${name} contient un espace en début ou fin. Corrigez sa valeur avant de déployer.`)

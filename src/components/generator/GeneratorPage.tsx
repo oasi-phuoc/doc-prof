@@ -90,7 +90,7 @@ import { isSocieteCoType } from '@/societe/types'
 import { phraseSelection } from '@/francais/phrase-options'
 import { isPhraseThemeId } from '@/francais/phrase-themes'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
-import { createFiche, storeSyncPassword, updateFiche } from '@/fiches/api'
+import { createFiche, storeFicheSyncPassword, updateFiche } from '@/fiches/api'
 import { readSessionUser } from '@/fiches/session'
 import { buildFicheRecipe, readStagedFiche, rememberFicheOnHistory, stageFicheNavigation } from '@/fiches/recipe'
 import { markMathAssessmentCopy, mathAssessmentBlockGroups, mathAssessmentFormat, moveAssessmentPages, moveMathAssessmentBlock, moveMathAssessmentPage } from '@/tpm/assessment'
@@ -813,7 +813,7 @@ export function GeneratorPage({
   }
 
   async function persistFiche(input: { name: string; savedBy: string; asNew: boolean; password: string }) {
-    if (input.password) storeSyncPassword(input.password)
+    if (input.password) storeFicheSyncPassword(input.password)
     const recipe = buildFicheRecipe({
       savedBy: input.savedBy,
       pages,

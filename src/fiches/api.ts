@@ -2,7 +2,7 @@ import { FICHE_BODY_MAX_CHARS } from '@/fiches/libre-metadata'
 import { clearAccessPassword, readAccessPassword, rememberAccessPassword } from '@/fiches/password'
 import { migrateDomainToken, parseFicheRecipe, type FicheRecipe, type SavedFiche } from '@/fiches/recipe'
 import type { Domain } from '@/math/types'
-import { readAccessAccount } from '@/access'
+import { readAccessAccount, resolveAccountFromPassword } from '@/access'
 import { canAccessLogistiquePq, isLogistiquePqDomain } from '@/logistique/domains'
 import { ficheUsesLogistiquePq } from '@/logistique-pq/access'
 import { ALICIA_DOMAIN, ficheUsesAlicia } from '@/alicia/access'
@@ -55,6 +55,13 @@ function parseSaved(value: unknown): SavedFiche | null {
   }
 }
 
+export function readFicheSyncPassword(): string | null {
+  const password = readAccessPassword()
+  if (password && readAccessAccount() === 'full' && !password.startsWith('cfu_') &&
+      resolveAccountFromPassword(password) !== 'full') return null
+  return password
+}
+
 export async function request(path: string, init?: RequestInit): Promise<unknown> {
   const base = apiBase()
   if (!base) {
@@ -63,7 +70,8 @@ export async function request(path: string, init?: RequestInit): Promise<unknown
       'La synchronisation n’est pas encore branchée sur ce site.',
     )
   }
-  const password = readAccessPassword()
+  const isFicheRequest = path === '/fiches' || path.startsWith('/fiches/')
+  const password = isFicheRequest ? readFicheSyncPassword() : readAccessPassword()
   if (!password) {
     throw new FichesApiError(
       'password',
@@ -87,6 +95,9 @@ export async function request(path: string, init?: RequestInit): Promise<unknown
     )
   }
   if (response.status === 401) {
+    if (isFicheRequest && readAccessAccount() === 'full' && resolveAccountFromPassword(password) === 'full') {
+      throw new FichesApiError('config', 'Le serveur de synchronisation refuse le code du compte Full. Le réglage du compte Full doit être vérifié sur le serveur.')
+    }
     if (readAccessPassword() === password) clearAccessPassword()
     if (password.startsWith('cfl_')) {
       throw new FichesApiError('logistique-session', 'Votre session Logistique a expiré. Reconnectez-vous.')
@@ -206,5 +217,12 @@ export async function deleteFiche(id: string): Promise<void> {
 }
 
 export function storeSyncPassword(password: string) {
+  rememberAccessPassword(password)
+}
+
+export function storeFicheSyncPassword(password: string) {
+  if (readAccessAccount() === 'full' && resolveAccountFromPassword(password) !== 'full') {
+    throw new FichesApiError('password', 'Saisissez le code utilisé pour vous connecter au compte Full.')
+  }
   rememberAccessPassword(password)
 }

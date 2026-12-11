@@ -106,6 +106,68 @@ try {
     })
   }
 
+  await test('la synchronisation Full utilise son propre code et conserve la fiche si le serveur le refuse', async () => {
+    const server = await createServer({
+      configFile: false,
+      resolve: { alias: { '@': resolve('src') } },
+      server: { middlewareMode: true, hmr: false, ws: false },
+      appType: 'custom',
+      optimizeDeps: { noDiscovery: true, include: [] },
+      define: {
+        'import.meta.env.VITE_ACCESS_ADMIN': JSON.stringify('admin-fixture'),
+        'import.meta.env.VITE_ACCESS_FULL': JSON.stringify('full-fixture'),
+        'import.meta.env.VITE_FICHES_API_URL': JSON.stringify('https://fiches.example'),
+      },
+    })
+    const h = harness()
+    const originalFetch = globalThis.fetch
+    const originalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+    const storage = new Map([['clairfle-fiche-sync', 'admin-fixture']])
+    const localStorage = {
+      getItem: key => storage.get(key) ?? null,
+      setItem: (key, value) => storage.set(key, value),
+      removeItem: key => storage.delete(key),
+    }
+    let acceptFull = true
+    const credentials = []
+    try {
+      const { createFiche, readFicheSyncPassword, storeFicheSyncPassword, updateFiche } = await server.ssrLoadModule('/src/fiches/api.ts')
+      Object.defineProperty(globalThis, 'localStorage', { value: localStorage, configurable: true })
+      globalThis.window = { localStorage }
+      globalThis.document = { cookie: 'clairfle-fiche-access=full' }
+      globalThis.fetch = async (url, init) => {
+        const token = init.headers.Authorization
+        credentials.push(token)
+        assert.equal(token, 'Bearer full-fixture')
+        if (!acceptFull) return new Response(null, { status: 401 })
+        const result = await h.request(init.method, new URL(url).pathname, JSON.parse(init.body))
+        return Response.json(result.body, { status: result.status })
+      }
+      const worksheet = data('algèbre')
+      assert.equal(readFicheSyncPassword(), null)
+      await assert.rejects(createFiche(worksheet.name, worksheet.recipe), { code: 'password' })
+      assert.throws(() => storeFicheSyncPassword('admin-fixture'), { code: 'password' })
+      assert.equal(credentials.length, 0)
+      storeFicheSyncPassword('full-fixture')
+      const saved = await createFiche(worksheet.name, worksheet.recipe)
+      acceptFull = false
+      await assert.rejects(updateFiche(saved.id, 'Mise à jour', worksheet.recipe), { code: 'config' })
+      assert.equal(readFicheSyncPassword(), 'full-fixture')
+      acceptFull = true
+      const updated = await updateFiche(saved.id, 'Mise à jour', worksheet.recipe)
+      assert.equal(updated.id, saved.id)
+      assert.equal(updated.name, 'Mise à jour')
+    } finally {
+      globalThis.fetch = originalFetch
+      if (originalStorage) Object.defineProperty(globalThis, 'localStorage', originalStorage)
+      else delete globalThis.localStorage
+      delete globalThis.window
+      delete globalThis.document
+      h.close()
+      await server.close()
+    }
+  })
+
   await test('saving regular and mixed permitted worksheets remains possible for full', async () => {
     const h = harness('algèbre')
     try {

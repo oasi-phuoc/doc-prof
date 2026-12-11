@@ -1,6 +1,6 @@
 import { openInteractive } from '@/interactive/navigation'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
-import { ACCESS_DOMAIN_OPTIONS } from '@/access'
+import { ACCESS_DOMAIN_OPTIONS, readAccessAccount } from '@/access'
 import { Header } from '@/components/generator/Header'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { DEFAULT_INSTITUTIONAL } from '@/components/math/PrintDocumentChrome'
@@ -10,9 +10,10 @@ import {
   FichesApiError,
   fichesApiConfigured,
   listFiches,
-  storeSyncPassword,
+  readFicheSyncPassword,
+  storeFicheSyncPassword,
 } from '@/fiches/api'
-import { readAccessPassword } from '@/fiches/password'
+import { readSessionUser } from '@/fiches/session'
 import { stageFicheNavigation, type SavedFiche } from '@/fiches/recipe'
 import { canReuseLogistiqueEvaluation, reuseLogistiqueEvaluation } from '@/logistique/model'
 import { randomSeed } from '@/math/rng'
@@ -66,8 +67,9 @@ export function SavedFichesPage({
   onOpenGenerator: () => void
   onLogout: () => void
 }) {
+  const isFullAccess = readAccessAccount() === 'full' && !readSessionUser()
   const [password, setPassword] = useState('')
-  const [unlocked, setUnlocked] = useState(() => Boolean(readAccessPassword()))
+  const [unlocked, setUnlocked] = useState(() => Boolean(readFicheSyncPassword()))
   const [configured] = useState(fichesApiConfigured)
   const [fiches, setFiches] = useState<SavedFiche[]>([])
   const [query, setQuery] = useState('')
@@ -175,7 +177,12 @@ export function SavedFichesPage({
 
   const unlock = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    storeSyncPassword(password)
+    try {
+      storeFicheSyncPassword(password)
+    } catch (caught) {
+      setUnlockError(caught instanceof Error ? caught.message : 'La connexion n’a pas abouti.')
+      return
+    }
     setUnlockError(null)
     setError(null)
     setUnlocked(true)
@@ -241,9 +248,9 @@ export function SavedFichesPage({
           <form className="access-card fiches-card" onSubmit={unlock}>
             <p className="eyebrow">Fiches enregistrées</p>
             <h1>Synchroniser les fiches</h1>
-            <p className="access-lead">Saisissez votre mot de passe pour afficher les fiches enregistrées.</p>
+            <p className="access-lead">{isFullAccess ? 'Saisissez le code utilisé pour vous connecter au compte Full.' : 'Saisissez votre mot de passe pour afficher les fiches enregistrées.'}</p>
             <label className="access-field">
-              <span>Mot de passe</span>
+              <span>{isFullAccess ? 'Code du compte Full' : 'Mot de passe'}</span>
               <input
                 type="password"
                 autoComplete="current-password"
