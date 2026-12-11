@@ -48,7 +48,7 @@ export function updateColumnCalculation(item: MathItem, exerciseType: string, a:
     if (op === '÷' && second !== 0) return { error: 'Saisissez un diviseur entier.' }
     if (first === undefined || second === undefined) return { error: 'Saisissez au plus trois décimales par nombre.' }
     if (!decimalBounds && !first && !second) return { error: 'Utilisez au moins un nombre décimal.' }
-    if (decimalColumnProduct && (second > 2 || Math.round(b * 10 ** second) > 99)) {
+    if ((decimalColumnProduct || columnMultiplication && !twoDigits) && (second > 2 || Math.round(b * 10 ** second) > 99)) {
       return { error: 'Choisissez un second facteur de 9,9 au plus avec une décimale, ou de 0,99 au plus avec deux décimales.' }
     }
     precision = [first, second]
@@ -73,7 +73,7 @@ export function updateColumnCalculation(item: MathItem, exerciseType: string, a:
       return { error: `Le calcul dépasse la grille de ${width} chiffres.` }
     }
     const next = op === '÷' ? freeDivisionColumnItem(a, b, empty, precision, quotientPlaces)
-      : columnItem(op, a, b, roundToPlaces(result, places), empty, precision, twoDigits || decimalColumnProduct)
+      : columnItem(op, a, b, roundToPlaces(result, places), empty, precision, twoDigits || decimalColumnProduct || columnMultiplication && randomDecimals)
     if (randomDecimals && op === '÷' && !empty) next.prompt = undefined
     const built = adjustableWidth ? resizeColumnGrids([next], columnGridColumns(item.digitsA?.length, exerciseType))[0]
       : (op === '÷' ? normalizeDivisionLayouts([item, next]) : normalizeColumnLayouts([item, next]))[1]

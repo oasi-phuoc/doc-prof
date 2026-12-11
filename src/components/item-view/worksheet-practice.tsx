@@ -3,7 +3,7 @@ import { fmt } from '@/math/column-arith'
 import { renderMathInstruction, renderMathInstructionWords } from '@/components/sheet-copy'
 import { Fragment } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
-import { DECIMAL_SURFACE_DECOMPOSITION, DECIMAL_DIGIT_PLACES, decimalCommaParts, decimalDigitPlace, integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
+import { DECIMAL_SURFACE_DECOMPOSITION, DECIMAL_DIGIT_PLACES, decimalCommaParts, decimalDigitPlace, decimalSurfaceComparisonValues, integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
 export function PracticeNumberTrack({ track, show, compact = false, fractionLetters = false }: { track: PracticeTrack; show: boolean; compact?: boolean; fractionLetters?: boolean }) {
@@ -97,27 +97,29 @@ function DecimalSurfaceCalculation({ first, second, track, show }: {
       <b>{fmt((first.bands + removed) / 100)} − {fmt(removed / 100)}</b>
       <UnitGrid model={first} show={show} />
     </div>}
-    <div className="practice-decimal-calculation-result">
-      <span>Résultat :</span>
-      <span className="practice-answer">{show && <b className="practice-correct">{fmt(total / 100)}</b>}</span>
-    </div>
-    <div className="practice-row">
-      <p>{renderMathInstruction(DECIMAL_SURFACE_DECOMPOSITION)}</p>
-      <div className="practice-decimal-calculation-sum">
-        <span className="practice-decimal-calculation-box" aria-label={show ? `${units} unités` : 'Nombre d’unités'}>
-          {show ? units : null}
-        </span>
-        <span>+</span>
-        <FractionStack ariaLabel={show ? `${tenths} sur 10` : 'Nombre de dixièmes sur 10'} den={10}
-          num={<span className="practice-decimal-calculation-box">{show ? tenths : null}</span>} />
-        <span>+</span>
-        <FractionStack ariaLabel={show ? `${hundredths} sur 100` : 'Nombre de centièmes sur 100'} den={100}
-          num={<span className="practice-decimal-calculation-box">{show ? hundredths : null}</span>} />
+    <div className="practice-decimal-calculation-summary">
+      <div className="practice-decimal-calculation-result">
+        <span>Résultat :</span>
+        <span className="practice-answer">{show && <b className="practice-correct">{fmt(total / 100)}</b>}</span>
+      </div>
+      <div className="practice-decimal-calculation-decomposition">
+        <p>{renderMathInstruction(DECIMAL_SURFACE_DECOMPOSITION)}</p>
+        <div className="practice-decimal-calculation-sum">
+          <span className="practice-decimal-calculation-box" aria-label={show ? `${units} unités` : 'Nombre d’unités'}>
+            {show ? units : null}
+          </span>
+          <span>+</span>
+          <FractionStack ariaLabel={show ? `${tenths} sur 10` : 'Nombre de dixièmes sur 10'} den={10}
+            num={<span className="practice-decimal-calculation-box">{show ? tenths : null}</span>} />
+          <span>+</span>
+          <FractionStack ariaLabel={show ? `${hundredths} sur 100` : 'Nombre de centièmes sur 100'} den={100}
+            num={<span className="practice-decimal-calculation-box">{show ? hundredths : null}</span>} />
+        </div>
       </div>
     </div>
     <div className="practice-row">
       <p>{renderMathInstruction('Placez l’arrivée sur la droite.')}</p>
-      <PracticeNumberTrack track={track} show={show} />
+      <PracticeNumberTrack track={track} show={show} compact />
     </div>
   </div>
 }
@@ -260,6 +262,34 @@ function CommaPlacement({ integer, decimal, show }: { integer: string; decimal: 
   </div>
 }
 
+function DecimalSurfaceCard({ model, variant, show, numberLabel = 'Nombre', value = fmt(model.bands / model.parts),
+  fixedDenominator = variant === 'lire' }: {
+  model: PracticeGrid
+  variant: NonNullable<WorksheetPractice['decimalSurface']>
+  show: boolean
+  numberLabel?: string
+  value?: string
+  fixedDenominator?: boolean
+}) {
+  const fraction = `${model.bands}/${model.parts}`
+  return <div className="practice-decimal-surface" data-surface-variant={variant}>
+    <UnitGrid model={model} show={show} />
+    <div className="practice-decimal-surface-answers">
+      {show || variant === 'fraction'
+        ? <FractionView value={fraction} className={show && variant !== 'fraction' ? 'practice-correct' : undefined} />
+        : fixedDenominator
+          ? <FractionStack className="fraction-answer-blank" ariaLabel={`Numérateur à compléter sur ${model.parts}`}
+            num={<span className="frac-write-slot">{'\u00a0'}</span>} den={model.parts} />
+          : <FractionAnswerBlank />}
+    </div>
+    <div className="practice-decimal-surface-line">
+      <span>{numberLabel} :</span>
+      {variant === 'decimal' ? <strong>{value}</strong>
+        : <span className="practice-answer" aria-label="Nombre décimal">{show && <b className="practice-correct">{value}</b>}</span>}
+    </div>
+  </div>
+}
+
 export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
   if (activity.fractionStrip) return <FractionStripView strip={activity.fractionStrip} show={show} />
   if (activity.fractionTrack && activity.track) return <FractionTrackView track={activity.track} rows={activity.rows} show={show} />
@@ -268,26 +298,27 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
   if (firstGrid && activity.track && (secondGrid?.secondColor || !secondGrid && firstGrid.given)) {
     return <DecimalSurfaceCalculation first={firstGrid} second={secondGrid} track={activity.track} show={show} />
   }
-  if (activity.decimalSurface && activity.grids?.[0]) {
-    const model = activity.grids[0]
-    const fraction = `${model.bands}/${model.parts}`
-    const value = fmt(model.bands / model.parts)
-    return <div className="practice-decimal-surface" data-surface-variant={activity.decimalSurface}>
-      <UnitGrid model={model} show={show} />
-      <div className="practice-decimal-surface-answers">
-        {show || activity.decimalSurface === 'fraction'
-          ? <FractionView value={fraction} className={show && activity.decimalSurface !== 'fraction' ? 'practice-correct' : undefined} />
-          : <FractionAnswerBlank />}
-        {activity.decimalSurface === 'lire' && <span className="practice-answer" aria-label="Nombre décimal">
-          {show && <b className="practice-correct">{value}</b>}
-        </span>}
+  if (firstGrid && secondGrid && activity.track) {
+    const [a, b] = decimalSurfaceComparisonValues(firstGrid.bands, secondGrid.bands)
+    return <div className="worksheet-practice">
+      <div className="practice-decimal-surface-pair">
+        <DecimalSurfaceCard model={{ ...firstGrid, color: firstGrid.color ?? 0 }} variant="decimal" show={show}
+          numberLabel="Nombre A" value={a} fixedDenominator />
+        <DecimalSurfaceCard model={{ ...secondGrid, color: secondGrid.color ?? 1 }} variant="decimal" show={show}
+          numberLabel="Nombre B" value={b} fixedDenominator />
       </div>
-      {activity.decimalSurface !== 'lire' && <div className="practice-decimal-surface-line">
-        <span>Nombre :</span>
-        {activity.decimalSurface === 'decimal' ? <strong>{value}</strong>
-          : <span className="practice-answer" aria-label="Nombre décimal">{show && <b className="practice-correct">{value}</b>}</span>}
-      </div>}
+      <div className="practice-decimal-surface-comparison">
+        <strong>{a}</strong>
+        <span className="practice-answer" aria-label="Signe de comparaison">{show && <b className="practice-correct">
+          {firstGrid.bands < secondGrid.bands ? '<' : firstGrid.bands > secondGrid.bands ? '>' : '='}
+        </b>}</span>
+        <strong>{b}</strong>
+      </div>
+      <PracticeNumberTrack track={activity.track} show={show} compact />
     </div>
+  }
+  if (activity.decimalSurface && firstGrid) {
+    return <DecimalSurfaceCard model={firstGrid} variant={activity.decimalSurface} show={show} />
   }
   return <div className="worksheet-practice">
     {!activity.arithmeticGrid && activity.rows?.map(({ question, answer, response }, index) => {

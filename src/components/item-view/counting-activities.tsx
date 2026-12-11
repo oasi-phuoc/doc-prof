@@ -9,29 +9,56 @@ type NumberLineActivity = Extract<CountingActivity, { kind: 'line' }>
 type FrenchActivity = Extract<CountingActivity, { kind: 'french' }>
 
 function NumberLine({ activity, show }: { activity: NumberLineActivity; show: boolean }) {
-  const { form, start, step, graduations, known, blanks, slope, decimalScale = 1 } = activity
+  const { form, start, step, graduations, known, blanks, slope, angle, decimalScale = 1 } = activity
+  const decimalClues = angle !== undefined
   const label = (i: number) => fmt((start + i * step) / decimalScale)
   const halfWidth = decimalScale > 1 ? 19 : 13
   const first = form === 'interval' ? 42 : 20, last = 412
-  const x = (i: number) => first + (last - first) * i / (graduations - 1)
-  const y = (i: number) => 47 + slope * i / (graduations - 1)
-  return <div className="picture-number-line-frame"><svg className="picture-number-line" viewBox="0 -4 432 77" role="img"
+  const width = last - first
+  const rise = decimalClues ? -width * Math.tan(angle * Math.PI / 180) : slope
+  const x = (i: number) => first + width * i / (graduations - 1)
+  const y = (i: number) => 47 + rise * i / (graduations - 1)
+  const railStart = decimalClues ? 47 - rise * 7 / width : 47
+  const railEnd = decimalClues ? y(graduations - 1) + rise * 7 / width : 47 + slope
+  const viewBox = decimalClues ? `0 ${Math.min(railStart, railEnd) - 36} 432 ${72 + Math.abs(railEnd - railStart)}` : '0 -4 432 77'
+  const below = new Set(decimalClues ? [...known, ...blanks].sort((a, b) => a - b).filter((_, i) => i % 2) : [])
+  return <div className="picture-number-line-frame"><svg className="picture-number-line" viewBox={viewBox} data-angle={angle} role="img"
     aria-label={`Droite graduée : repères ${known.map(label).join(' · ')}`}>
-    {form === 'interval' && <g><circle cx="18" cy="47" r="12" />
+    {form === 'interval' && <g>
+      {decimalClues ? <ellipse cx="18" cy="47" rx="15" ry="12" /> : <circle cx="18" cy="47" r="12" />}
       {show && <text x="18" y="47" className="picture-svg-solution">{fmt(step / decimalScale)}</text>}</g>}
-    <line x1={first - 7} y1="47" x2={last + 7} y2={47 + slope} />
-    {Array.from({ length: graduations }, (_, i) => <g key={i}>
-      <line x1={x(i)} x2={x(i)} y1={y(i) - (known.includes(i) ? 8 : 4)} y2={y(i) + 4} />
-      {form === 'arrow' && blanks.includes(i) ? <>
-        <rect x={x(i) - halfWidth} y={y(i) - 38} width={halfWidth * 2} height="18" rx="3" />
-        <path d={`M${x(i)} ${y(i) - 20}v13m-2 -3 2 3 2-3`} />
-      </> : null}
-      {form !== 'arrow' && blanks.includes(i) && (form === 'bubbles'
-        ? <circle cx={x(i)} cy={y(i) - 20} r={graduations <= 15 ? 11 : 10} /> : <rect x={x(i) - 14} y={y(i) - 30} width="28" height="17" rx={slope === 0 ? 1 : 7} />)}
-      {(known.includes(i) || show && blanks.includes(i)) && <text x={x(i)}
-        y={y(i) - (form === 'arrow' ? blanks.includes(i) ? 29 : 15 : 21)}
-        className={known.includes(i) ? '' : 'picture-svg-solution'}>{label(i)}</text>}
-    </g>)}
+    <line x1={first - 7} y1={railStart} x2={last + 7} y2={railEnd} />
+    {Array.from({ length: graduations }, (_, i) => {
+      const given = known.includes(i)
+      const blank = blanks.includes(i)
+      const tickX = x(i)
+      const tickY = y(i)
+      const positionBelow = below.has(i)
+      const labelCenterY = tickY + (positionBelow ? 21 : -21)
+      let response
+      if (blank && form === 'arrow') {
+        response = <>
+          <rect x={tickX - halfWidth} y={tickY - 38} width={halfWidth * 2} height="18" rx="3" />
+          <path d={`M${tickX} ${tickY - 20}v13m-2 -3 2 3 2-3`} />
+        </>
+      } else if (blank && decimalClues) {
+        response = form === 'bubbles'
+          ? <ellipse cx={tickX} cy={labelCenterY} rx="18" ry="11" />
+          : <rect x={tickX - 18} y={labelCenterY - 10} width="36" height="20" rx="3" />
+      } else if (blank) {
+        response = form === 'bubbles'
+          ? <circle cx={tickX} cy={tickY - 20} r={graduations <= 15 ? 11 : 10} />
+          : <rect x={tickX - 14} y={tickY - 30} width="28" height="17" rx={slope === 0 ? 1 : 7} />
+      }
+      return <g key={i}>
+        <line x1={tickX} x2={tickX} y1={tickY - (given && !positionBelow ? 8 : 4)}
+          y2={tickY + (given && positionBelow ? 8 : 4)} />
+        {response}
+        {(given || show && blank) && <text x={tickX}
+          y={form === 'arrow' ? tickY - (blank ? 29 : 15) : labelCenterY}
+          className={given ? undefined : 'picture-svg-solution'}>{label(i)}</text>}
+      </g>
+    })}
   </svg></div>
 }
 

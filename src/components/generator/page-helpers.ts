@@ -299,6 +299,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     santeDefinitionFormat: undefined,
     santeDiagramFormat: undefined,
     numeracyVariant: prev?.exerciseType === type.id ? prev.numeracyVariant : undefined,
+    decimalLineKnownCount: prev?.exerciseType === type.id ? prev.decimalLineKnownCount : undefined,
     divisionWithRemainder: prev?.exerciseType === type.id ? prev.divisionWithRemainder : undefined,
     beamNumberCount: prev?.exerciseType === type.id ? prev.beamNumberCount : undefined,
     comparisonNumberCount: prev?.exerciseType === type.id ? prev.comparisonNumberCount : undefined,

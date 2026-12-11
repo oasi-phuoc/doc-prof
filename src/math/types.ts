@@ -1153,6 +1153,7 @@ export type ExerciseBlock = {
   problemTextLevel?: ProblemTextLevel
   problemSelection?: string
   numeracyVariant?: string
+  decimalLineKnownCount?: number
   divisionWithRemainder?: boolean
   beamNumberCount?: number
   comparisonNumberCount?: number

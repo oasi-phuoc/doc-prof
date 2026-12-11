@@ -1,7 +1,7 @@
 import { FRACTION_DENOMINATORS, FRACTION_NUMBER_LINE, FRACTION_PARTITION } from '@/math/worksheet-practice'
 import { supportsComparisonAnswerFormat } from '@/math/comparison'
 import { NumberEntry } from '@/components/generator/NumberEntry'
-import { countingChoices, countingTypes, FRENCH_COUNTING_CASES, NUMBER_CHOICE_COUNTS } from '@/math/counting'
+import { countingChoices, countingTypes, DECIMAL_LINE_KNOWN_COUNTS, FRENCH_COUNTING_CASES, NUMBER_CHOICE_COUNTS } from '@/math/counting'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { DEFAULT_NUMBER_DRAWING, numberDrawingTemplates } from '@/math/number-drawing-templates'
 import { mentalTypes, squirrelLimit, SQUIRREL_MIN, SQUIRREL_MAX } from '@/math/mental-practice'
@@ -23,7 +23,7 @@ import { groupedProblemOperationFilter, groupedProblemOperations, groupedProblem
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, countingCollectionTemplateFor } from '@/math/counting-collections'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
-import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, isNumberLineWorkshop, NUMBER_SEQUENCE, SEQUENCE_STEP_DISPLAYS, sequenceStepLimit, type NumeracyVariantType, type SequenceStepDisplay } from '@/math/numeracy-workshop'
+import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, isDecimalClueLine, isNumberLineWorkshop, NUMBER_SEQUENCE, SEQUENCE_STEP_DISPLAYS, sequenceStepLimit, type NumeracyVariantType, type SequenceStepDisplay } from '@/math/numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticVariants, pictureMathTypes } from '@/math/arithmetic-pictures'
@@ -517,6 +517,13 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     ...(activeBlock.exerciseType === ILLUSTRATED_DIVISION && { numberSecondMin: undefined, numberSecondMax: undefined }),
                   })}>
                   {Object.entries(numeracyVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </SelectBox>
+              )}
+              {isDecimalClueLine(activeBlock.exerciseType, activeBlock.numeracyVariant) && (
+                <SelectBox label="Nombres déjà écrits" value={String(activeBlock.decimalLineKnownCount ?? '')}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), decimalLineKnownCount: value ? Number(value) : undefined })}>
+                  <option value="">Aléatoire (2 à 4)</option>
+                  {DECIMAL_LINE_KNOWN_COUNTS.map(count => <option key={count} value={String(count)}>{count}</option>)}
                 </SelectBox>
               )}
               {mentalArithmetic && <SelectBox label="Variante" value={mentalArithmeticVariant(activeBlock.additionMentalVariant)}

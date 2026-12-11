@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties } from 'react'
 import type { MathItem, PreviewMode } from '@/math/types'
+import { decimalPlacesOf } from '@/math/column-arith'
 
 const placeLabels = ['Unités', 'Dizaines', 'Centaines']
 
@@ -11,6 +12,7 @@ function DigitRow({
   carry,
   decimalPlaces = 0,
   showDecimalComma = false,
+  commaAfter,
 }: {
   digits?: string[]
   empty?: boolean
@@ -20,9 +22,10 @@ function DigitRow({
   /** Nombre de cases décimales, à droite de la virgule. */
   decimalPlaces?: number
   showDecimalComma?: boolean
+  commaAfter?: number
 }) {
   const cells = digits ?? []
-  const unitsIdx = !carry && showDecimalComma && decimalPlaces > 0 ? cells.length - decimalPlaces - 1 : -1
+  const unitsIdx = !carry && showDecimalComma ? commaAfter ?? (decimalPlaces > 0 ? cells.length - decimalPlaces - 1 : -1) : -1
   return (
     <div className={`digit-row ${carry ? 'carry-row' : ''}`}>
       {cells.map((digit, index) => {
@@ -141,13 +144,19 @@ function blankDigits(width: number): string[] {
 export function DivisionColumn({ item, mode, centered = false }: { item: MathItem; mode: PreviewMode; centered?: boolean }) {
   const show = mode === 'answers'
   const empty = Boolean(item.blankOperands)
-  const workRows = item.digitsPartials ?? []
   const decimalPlaces = item.decimalPlaces ?? 0
-  const originalPlaces = item.freeOperandPlaces?.[1] === 0 ? item.freeOperandPlaces[0] : decimalPlaces
-  const extraZeros = show ? 0 : Math.max(0, decimalPlaces - originalPlaces)
-  const dividendDigits = extraZeros && item.digitsA
-    ? item.digitsA.map((digit, index, digits) => index >= digits.length - extraZeros ? '' : digit)
-    : item.digitsA
+  const storedDividend = item.digitsA ?? []
+  const dividendStart = Math.max(0, storedDividend.findIndex(Boolean))
+  const alignLeft = (row: string[]) => row.map((_, index) => row[index + dividendStart] ?? '')
+  const workRows = (item.digitsPartials ?? []).map(alignLeft)
+  const dividend = item.dividend ?? item.a
+  const originalPlaces = item.freeOperandPlaces
+    ? Math.max(0, item.freeOperandPlaces[0] - item.freeOperandPlaces[1])
+    : dividend === undefined ? decimalPlaces : decimalPlacesOf(dividend)
+  const digitsInDividend = storedDividend.filter(Boolean).length
+  const dividendLength = digitsInDividend - Math.max(0, decimalPlaces - originalPlaces)
+  const dividendDigits = alignLeft(storedDividend).map((digit, index) => index < dividendLength ? digit : '')
+  const dividendCommaAfter = dividendLength - originalPlaces - 1
   const fixedRows = item.divisionRows ?? 0
   const digitCount = Math.max(2, (item.digitsA?.length ?? 0) + Math.max(item.digitsB?.length ?? 0, item.digitsResult?.length ?? 0))
   const className = `division-column school${centered ? ' has-centered-heading' : ''}`
@@ -156,7 +165,7 @@ export function DivisionColumn({ item, mode, centered = false }: { item: MathIte
   if (fixedRows > 0) {
     const width = Math.max(1, item.digitsA?.length ?? 5)
     const rightWidth = Math.max(1, item.digitsB?.length ?? width)
-    const left = [dividendDigits ?? blankDigits(width), ...workRows]
+    const left = [dividendDigits.length ? dividendDigits : blankDigits(width), ...workRows]
     while (left.length < fixedRows) left.push(blankDigits(width))
     const right = [item.digitsB ?? blankDigits(rightWidth), item.digitsResult ?? blankDigits(rightWidth)]
     while (right.length < fixedRows) right.push(blankDigits(rightWidth))
@@ -173,7 +182,8 @@ export function DivisionColumn({ item, mode, centered = false }: { item: MathIte
                   showAnswer={show}
                   answerDigits={digits}
                   decimalPlaces={decimalPlaces}
-                  showDecimalComma={index === 0 && decimalPlaces > 0}
+                  showDecimalComma={index === 0 && originalPlaces > 0}
+                  commaAfter={dividendCommaAfter}
                 />
               </div>
             ))}
@@ -208,9 +218,9 @@ export function DivisionColumn({ item, mode, centered = false }: { item: MathIte
               digits={dividendDigits}
               empty={empty}
               showAnswer={show}
-              answerDigits={item.digitsA}
-              decimalPlaces={decimalPlaces}
-              showDecimalComma={decimalPlaces > 0}
+              answerDigits={dividendDigits}
+              showDecimalComma={originalPlaces > 0}
+              commaAfter={dividendCommaAfter}
             />
           </div>
           {workRows.map((row, index) => {

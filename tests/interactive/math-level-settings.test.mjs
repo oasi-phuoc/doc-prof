@@ -10,7 +10,7 @@ const { freeDivisionColumnItem, normalizeLegacyArithmeticVariant, normalizeLegac
 const { normalizeLegacyOperationTable } = load(root + '/src/math/op-table.ts')
 const { worksheetBlockColumns } = load(root + '/src/math/worksheet-columns.ts')
 const { chocolateDivisionResult, normalizeLegacyMentalBlock, pictureMathTypes } = load(root + '/src/math/arithmetic-pictures.ts')
-const { LARGE_COLLECTIONS, NUMBER_SEQUENCE, numberWorkshopAnswer, THROWING_GAME } = load(root + '/src/math/numeracy-workshop.ts')
+const { DECIMAL_NUMBER_LINE, DECIMAL_SURFACES, LARGE_COLLECTIONS, NUMBER_SEQUENCE, numberWorkshopAnswer, THROWING_GAME } = load(root + '/src/math/numeracy-workshop.ts')
 const { workshopValueEditor } = load(root + '/src/math/libre-workshop-values.ts')
 const { numberSequence } = load(root + '/src/components/generator/libre/number-sequence.ts')
 const { textExerciseEditor } = load(root + '/src/math/libre-text-exercises.ts')
@@ -39,6 +39,109 @@ const readNumbers = (text = '') => (text.match(/\d+(?:,\d+)?/g) ?? []).map(value
 const worksheet = (domain, exerciseType, difficulty, seed, extra = {}) => buildWorksheets([{
   domain, exerciseType, difficulty, topic: exerciseTypeById[exerciseType].topic, count: 5, columns: 1, ...extra,
 }], seed).flatMap(({ items }) => items)
+
+test('decimal clue lines balance three angles and support up to ten printed numbers', () => {
+  for (const numeracyVariant of ['bulles', 'ecart']) {
+    const build = (seed, extra = {}) => worksheet('algèbre', DECIMAL_NUMBER_LINE, 'facile', seed,
+      { count: 9, numeracyVariant, ...extra })
+    const firstAngles = new Set()
+    for (let seed = 1; seed <= 12; seed++) {
+      const lines = build(seed).map(item => item.counting)
+      assert.equal(lines.length, 9)
+      for (const angle of [-10, 0, 10]) assert.equal(lines.filter(line => line.angle === angle).length, 3)
+      assert(lines.every(line => line.known.length >= 2 && line.known.length <= 4))
+      firstAngles.add(build(seed, { count: 1 })[0].counting.angle)
+    }
+    assert.equal(firstAngles.size, 3)
+    for (const count of [2, 4, 10]) {
+      const item = build(42, { count: 1, decimalLineKnownCount: count })[0]
+      const { known, blanks, graduations, start, step, decimalScale } = item.counting
+      assert.equal(known.length, count)
+      assert.equal(new Set([...known, ...blanks]).size, known.length + blanks.length)
+      assert([...known, ...blanks].every(at => at >= 0 && at < graduations))
+      const answers = blanks.map(at => (start + at * step) / decimalScale)
+      if (numeracyVariant === 'ecart') answers.unshift(step / decimalScale)
+      assert.deepEqual(readNumbers(item.answer), answers)
+    }
+  }
+
+  const block = { exerciseType: DECIMAL_NUMBER_LINE, topic: 'decimaux', difficulty: 'facile',
+    columns: 1, count: 3, numeracyVariant: 'ecart' }
+  const combined = buildWorksheets([{ ...block, domain: 'algèbre', decimalLineKnownCount: 10, extraBlocks: [block] }], 42)
+    .flatMap(sheet => sheet.items).map(item => item.counting.known.length)
+  assert.deepEqual(combined.slice(0, 3), [10, 10, 10])
+  assert(combined.slice(3).every(count => count >= 2 && count <= 4))
+})
+
+test('the decimal exercise menu places the comparison with surfaces right before Compare', () => {
+  const types = typesForTopic('decimaux').map(({ id }) => id)
+  const compare = types.indexOf('decimaux-comparer')
+  assert(compare > 0)
+  assert.equal(types[compare - 1], 'decimaux-surfaces-comparer')
+})
+
+test('all decimal surface variants default to eight squares with varied, stable fill colors', () => {
+  const count = exerciseTypeById[DECIMAL_SURFACES].preferredCount
+  assert.equal(count, 8)
+  for (const numeracyVariant of ['lire', 'fraction', 'decimal']) {
+    const items = worksheet('algèbre', DECIMAL_SURFACES, 'facile', 42, { count, numeracyVariant, columns: 2 })
+    assert.equal(items.length, count)
+    const grids = items.map(item => item.worksheetPractice.grids[0])
+    assert.equal(new Set(grids.map(grid => grid.color)).size, 6)
+    assert.equal(grids.filter(grid => grid.parts === 10).length, 4)
+    assert(grids.every(grid => Boolean(grid.given) === (numeracyVariant === 'lire')))
+    const edited = worksheetPracticeValueEditor(items[0], DECIMAL_SURFACES).change(1, 2)
+    assert.equal(edited.worksheetPractice.grids[0].color, grids[0].color)
+  }
+})
+
+test('decimal addition and subtraction with unit squares default to two stacked exercises per page', () => {
+  for (const exerciseType of ['decimaux-surfaces-addition', 'decimaux-surfaces-soustraction']) {
+    const { preferredCount, preferredColumns } = exerciseTypeById[exerciseType]
+    assert.equal(preferredCount, 2)
+    const config = { domain: 'algèbre', exerciseType, topic: 'decimaux', difficulty: 'facile',
+      count: preferredCount, columns: preferredColumns }
+    for (const a5 of [false, true]) {
+      const [sheet, extra] = buildWorksheets([config], 42, 1, { a5 })
+      assert.equal(extra, undefined)
+      assert.equal(sheet.items.length, 2)
+      assert.equal(worksheetBlockColumns(sheet.blocks[0]), 1)
+      const longer = buildWorksheets([{ ...config, count: 5 }], 42, 1, { a5 })
+      assert.deepEqual(longer.map(page => page.items.length), [2, 2, 1])
+    }
+  }
+})
+
+test('decimal unit-square calculations keep three squares per addend and six for subtraction', () => {
+  for (const subtract of [false, true]) {
+    const type = subtract ? 'decimaux-surfaces-soustraction' : 'decimaux-surfaces-addition'
+    const maxFirst = subtract ? 600 : 300
+    for (let seed = 1; seed <= 24; seed++) {
+      const items = worksheet('algèbre', type, 'facile', seed, { count: 12 })
+      for (const { worksheetPractice: { grids, track } } of items) {
+        const [first, second] = track.points.map(point => point.at)
+        assert(first >= 0 && first <= maxFirst && second >= 0 && second <= 600)
+        assert(Math.abs(second - first) <= 300)
+        assert(track.end > track.start)
+        if (subtract) {
+          assert(second <= first)
+          assert.deepEqual(grids.map(grid => grid.units), [6])
+          assert.equal(grids[0].removed, first - second)
+        } else {
+          assert(second >= first && grids.length === 2 && grids.every(grid => grid.units <= 3))
+        }
+      }
+    }
+    const [item] = worksheet('algèbre', type, 'facile', 42, { count: 1 })
+    const editor = worksheetPracticeValueEditor(item, type)
+    const start = subtract ? 6 : 3
+    const end = subtract ? 3 : 6
+    const updated = editor.change(4, end, [0, 6, 0.02, start, end])
+    assert.deepEqual(updated.worksheetPractice.grids.map(grid => grid.units), subtract ? [6] : [3, 3])
+    assert.equal(typeof editor.change(4, end - 0.01 * (subtract ? 1 : -1), [0, 7, 0.02, start, end]), 'string')
+    assert.equal(typeof editor.change(3, start + 0.01), 'string')
+  }
+})
 
 test('Compter en images has one editable square grid and reopens older collections', () => {
   const ids = typesForTopic('nombres').map(type => type.id)
@@ -472,7 +575,7 @@ test('column multiplication keeps independent factor bounds and a full grid afte
     const range = worksheetValueRange({ exerciseType: type })
     assert.deepEqual([range.min, range.max, range.secondMin, range.secondMax], [11, 999, secondMin, secondMax])
     assert.equal(exerciseTypeById[type].preferredColumns, 3)
-    assert.equal(exerciseTypeById[type].preferredCount, type.endsWith('-poser') ? 9 : 12)
+    assert.equal(exerciseTypeById[type].preferredCount, 6)
     for (const seed of [13, 42, 246]) {
       const items = worksheet('algèbre', type, 'avance', seed, { numberLibre: true, numberMin: 120, numberMax: 130,
         numberSecondMin: secondMin, numberSecondMax: secondMin + 1, numberResultMax: 125 * (secondMin + 1) })
@@ -541,6 +644,35 @@ test('decimal column multiplication keeps two partial products and limits the se
     assert.equal(revised.result, 3.84)
     assert.equal(revised.digitsPartials.length, 2)
     assert(updateColumnCalculation(items[0], type, 12, 1.01).error)
+  }
+})
+
+test('regular column multiplication with decimals limits the multiplier to two working digits', () => {
+  const type = 'multiplication-colonne'
+  const range = worksheetValueRange({ exerciseType: type, numberDecimals: true })
+  assert.deepEqual([range.secondMin, range.secondMax], [0, 9.9])
+  for (const numeracyVariant of ['poses', 'a-poser']) {
+    const options = { numberLibre: true, numberDecimals: true, numeracyVariant }
+    const items = worksheet('algèbre', type, 'facile', 342, { ...options, count: 40 })
+    assert.equal(items.length, 40)
+    assert(items.some(item => item.b > 1 && !Number.isInteger(item.b)))
+    assert(items.some(item => item.b < 1))
+    for (const item of items) {
+      const secondPlaces = item.freeOperandPlaces[1]
+      assert(item.b >= 0 && item.b <= 9.9)
+      assert(secondPlaces <= (item.b > 1 ? 1 : 2))
+      assert.equal(item.digitsPartials.length, 2)
+      assert.equal(item.blankOperands, numeracyVariant === 'a-poser')
+    }
+    const [sample] = items
+    assert(updateColumnCalculation(sample, type, 36.3, 1.11).error)
+    const product = updateColumnCalculation(sample, type, 36.3, 9.9).item
+    assert.equal(product.result, 359.37)
+    assert.equal(product.digitsPartials.length, 2)
+    const [fixed] = worksheet('algèbre', type, 'facile', 342, { ...options, numberMin: 36.3, numberMax: 36.3,
+      numberSecondMin: 9.9, numberSecondMax: 9.9, count: 1 })
+    assert.equal(fixed.result, 359.37)
+    assert.equal(fixed.digitsPartials.length, 2)
   }
 })
 
@@ -628,7 +760,7 @@ test('independent factor, dividend and divisor bounds apply to complete, missing
   assert.equal(infeasible.noPoints, true)
 })
 
-test('arithmetic variants use one menu entry and both column divisions default to six five-by-five grids', () => {
+test('arithmetic variants use one menu entry and both column division variants default to four grids with six dividend cells', () => {
   for (const topic of ['addition', 'soustraction', 'multiplication', 'division']) {
     const type = `${topic}-ligne`
     assert(!typesForTopic(topic).some(({ id }) => id === `${topic}-trou`))
@@ -639,13 +771,13 @@ test('arithmetic variants use one menu entry and both column divisions default t
     assert.deepEqual(normalizeLegacyArithmeticVariant({ exerciseType: `${topic}-trou` }), { exerciseType: type, numeracyVariant: 'trous' })
   }
   const { preferredCount, preferredColumns } = exerciseTypeById['division-colonne']
-  assert.deepEqual([preferredCount, preferredColumns], [6, 2])
+  assert.deepEqual([preferredCount, preferredColumns], [4, 2])
   for (const numeracyVariant of ['poses', 'a-poser']) {
     const items = worksheet('algèbre', 'division-colonne', 'facile', 42,
       { numeracyVariant, count: preferredCount, columns: preferredColumns })
-    assert.equal(items.length, 6)
+    assert.equal(items.length, 4)
     for (const item of items) {
-      assert.deepEqual([item.digitsA.length, item.digitsB.length, item.digitsResult.length], [5, 5, 5])
+      assert.deepEqual([item.digitsA.length, item.digitsB.length, item.digitsResult.length], [6, 5, 5])
       assert.equal(item.blankOperands, numeracyVariant === 'a-poser')
     }
   }

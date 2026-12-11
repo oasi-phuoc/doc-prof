@@ -71,13 +71,14 @@ export function generateRandomDecimalColumns(type: string, rng: Rng, count: numb
   const division = isColumnDivision(type)
   const defaults = decimalColumnDefaults(type)
   const multiplication = isDecimalColumnMultiplication(type)
+  const singleDigitProduct = isColumnMultiplication(type) && !type.includes('-2chiffres')
   const within = (places: readonly number[], min = 0, max = MAX_FREE_DECIMAL_PLACES) =>
     places.filter(value => value >= freeDecimalPlaces(min) && value <= freeDecimalPlaces(max))
   const precisions = defaults ? within(multiplication ? [0, 3] : [0, 1, 2, 3],
     range.minPlaces ?? defaults.minPlaces, range.places ?? defaults.places).flatMap(left =>
     within(multiplication ? [1, 2] : [0, 1, 2, 3], range.secondMinPlaces ?? defaults.secondMinPlaces,
       range.secondPlaces ?? defaults.secondPlaces).map((right): [number, number] => [left, right]))
-    : division ? dividendPrecisions : columnDecimalPrecisions
+    : division ? dividendPrecisions : columnDecimalPrecisions.filter(([, right]) => !singleDigitProduct || right <= 2)
   const items: MathItem[] = []
   for (let index = 0; index < count; index++) {
     let item: MathItem | undefined
@@ -108,7 +109,8 @@ export function tryGenerateFreeArithmetic(
   const columnMultiplication = isColumnMultiplication(typeId)
   const decimalMultiplication = isDecimalColumnMultiplication(typeId)
   const twoDigits = typeId.includes('-2chiffres')
-  const multiplierLimit = decimalMultiplication ? 99 : columnMultiplication ? (twoDigits ? 100 : 10) * sb - 1 : Infinity
+  const compactProduct = decimalMultiplication || columnMultiplication && !twoDigits
+  const multiplierLimit = compactProduct ? Math.min(10 * sb - 1, 99) : twoDigits ? 100 * sb - 1 : Infinity
   const loA = Math.max(0, Math.ceil(range.min * sa - 1e-9))
   const loB = Math.max(twoDigits ? 10 * sb : op === '÷' ? 1 : 0, Math.ceil((range.secondMin ?? range.min) * sb - 1e-9))
   const hiA = Math.floor(Math.min(range.max, op === '+' ? limit - loB / sb : op === '×' && loB ? limit / (loB / sb) : Infinity) * sa + 1e-9)
@@ -171,7 +173,7 @@ export function tryGenerateFreeArithmetic(
     let item: MathItem
     if (inColumns) {
       item = op === '÷' ? freeDivisionColumnItem(a, b, empty, places, divisionPlaces)
-        : columnItem(op, a, b, result, empty, places, twoDigits || decimalMultiplication)
+        : columnItem(op, a, b, result, empty, places, twoDigits || decimalMultiplication || columnMultiplication && range.decimals)
     } else {
       const missing = typeId.endsWith('-trou') ? pick(rng, ['a', 'b'] as const) : 'result'
       item = inlineOp(op, a, b, result, missing, places)

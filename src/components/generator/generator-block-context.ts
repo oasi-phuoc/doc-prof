@@ -1,5 +1,5 @@
 import { FRACTION_STRIPS } from '@/math/fraction-exercises'
-import { FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION } from '@/math/worksheet-practice'
+import { FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, isDecimalSurfaceCalculation } from '@/math/worksheet-practice'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, comparisonWorkshopVariant, NUMBER_PLACEMENT_MAX_QUESTIONS } from '@/math/numeracy-workshop'
 import { isLogistiqueReferenceType, logistiquePresentationFor, logistiqueType } from '@/logistique/catalog'
 import { logistiqueModuleCapacities } from '@/logistique/generate'
@@ -179,6 +179,7 @@ const isAlphaSyllabeTableCols =
 const isAlphaPrononcerCols = isAlphabetisation && soutienKind === 'syllabes-prononcer'
 /** Types sans option colonnes (lettre / souligner). */
 const hideColumnsOption =
+  isDecimalSurfaceCalculation(activeBlock.exerciseType) ||
   [FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, FRACTION_STRIPS].includes(activeBlock.exerciseType) ||
   activeBlock.exerciseType === BASE_TEN_EXCHANGES || activeBlock.exerciseType === 'nombres-groupements' ||
   (activePage.domain === 'santé' && activeBlock.exerciseType !== SANTE_PAIN_FORM_TYPE) ||

@@ -4,7 +4,7 @@ import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, isMeasurementWorkshop, measurementWorkshopItems, SPLIT_PRODUCTS, splitProductSize } from './measurement-workshop'
 import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
-import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, DECIMAL_PLACE_PAGE_CAPACITY, DECIMAL_PLACE_VALUE, decimalSurfaceInstruction, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, withDecimalPlaceAnswerFormats, worksheetPracticeItems } from './worksheet-practice'
+import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, DECIMAL_PLACE_PAGE_CAPACITY, DECIMAL_PLACE_VALUE, DECIMAL_SURFACE_CALCULATION_CAPACITY, decimalSurfaceInstruction, isDecimalSurfaceCalculation, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, withDecimalPlaceAnswerFormats, worksheetPracticeItems } from './worksheet-practice'
 import { isArithmeticMosaic, PRODUCT_MOSAIC } from './product-mosaic'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
@@ -116,7 +116,7 @@ import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { studyColumnWidths } from '@/francais/study-lesson'
 import { mathStudyWords } from './study-words'
 import { mathStudySummaryOnThirdPage } from './study-pagination'
-import { arithmeticVariantExerciseType, COLUMN_DIVISION_GRID_DIGITS, columnGridColumns, hasAdjustableColumnGrid, isColumnDivision, isDecimalColumnDivision, isSchoolColumn, normalizeDivisionLayouts, schoolColumnVariants,
+import { arithmeticVariantExerciseType, COLUMN_DIVIDEND_GRID_DIGITS, COLUMN_DIVISION_GRID_DIGITS, columnGridColumns, hasAdjustableColumnGrid, isColumnDivision, isDecimalColumnDivision, isSchoolColumn, normalizeDivisionLayouts, schoolColumnVariants,
   resizeColumnGrids, restoreDecimalColumnDivision, sanitizeItemNumberNoise } from './column-arith'
 import { isOperationTable, additionTableVariant, operationTableVariants } from './op-table'
 import { BLOCK_SEED_STEP, createRng, shuffle } from './rng'
@@ -540,7 +540,7 @@ function buildSingleBlock(
       : snackItems(config.count, rng, config.reperageVariant),
   }
   const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement,
-    config.beamNumberCount, config.comparisonNumberCount, config.comparisonPlainNumbers, difficulty, values)
+    config.beamNumberCount, config.comparisonNumberCount, config.comparisonPlainNumbers, difficulty, values, config.decimalLineKnownCount)
   if (numbers) return { title: fallbackTitle, ...numbers }
   const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant, config.geometryWorkshopFigureCount)
   if (workshop) return { title: fallbackTitle, ...workshop }
@@ -789,12 +789,12 @@ export function buildPage(
     const multiplicationPictures = isMultiplicationPicturePractice(block.exerciseType)
     const columnGrid = hasAdjustableColumnGrid(block.exerciseType)
     const rawItems = columnGrid ? resizeColumnGrids(selectedItems, columnGridColumns(block.additionColumnDigits, block.exerciseType))
-      : isColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(selectedItems, COLUMN_DIVISION_GRID_DIGITS)
-      : libre && isDecimalColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(selectedItems.map((item, index) =>
+      : isColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(selectedItems, COLUMN_DIVISION_GRID_DIGITS, COLUMN_DIVIDEND_GRID_DIGITS)
+      : isDecimalColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(libre ? selectedItems.map((item, index) =>
         restoreDecimalColumnDivision(item) ?? {
           ...(result.items[index] ?? result.items[0] ?? noWorksheetValues()),
           libreId: item.libreId, libreLocked: item.libreLocked, points: item.points,
-        }))
+        }) : selectedItems, 1, COLUMN_DIVIDEND_GRID_DIGITS)
       : block.exerciseType === mentalTypes.butterfly ? selectedItems.slice(0, 1).map(item => {
         const practice = item.mentalPractice
         if (practice?.kind === 'butterflies') {
@@ -1224,6 +1224,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
   if (block.items.some(item => item.worksheetPractice?.priority)) return 4
   if (type === DECIMAL_PLACE_VALUE) return a5 ? 1 : DECIMAL_PLACE_PAGE_CAPACITY
+  if (isDecimalSurfaceCalculation(type)) return DECIMAL_SURFACE_CALCULATION_CAPACITY
   if (isWorksheetPractice(type) || isMeasurementWorkshop(type)) return 1
   if (isOperationWordProblem(type)) return a5 ? 6 : 10
   if (isFalcProblem(type)) return a5 ? 1 : 2

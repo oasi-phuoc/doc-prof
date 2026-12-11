@@ -32,11 +32,12 @@ export function countingValueEditor(item: MathItem) {
         return 'Choisissez des nombres distincts qui tombent sur une graduation.'
       }
       const known = data.known.filter(index => index <= intervals && !blanks.includes(index))
+      const knownCount = data.angle === undefined ? 2 : data.known.length
       for (const index of [0, intervals, ...Array.from({ length: intervals - 1 }, (_, i) => i + 1)]) {
-        if (known.length >= 2) break
+        if (known.length >= knownCount) break
         if (!blanks.includes(index) && !known.includes(index)) known.push(index)
       }
-      if (known.length < 2) return 'Laissez au moins deux graduations libres pour les repères.'
+      if (known.length < knownCount) return `Laissez au moins ${knownCount} graduations libres pour les nombres déjà écrits.`
       const line = { ...data, start, step, graduations: intervals + 1, blanks, known: known.sort((a, b) => a - b),
         decimalScale: scale > 1 ? scale : undefined }
       return update(line, countingLineAnswer(line))

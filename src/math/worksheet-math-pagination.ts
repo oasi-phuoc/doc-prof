@@ -80,7 +80,9 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.numberWorkshop?.kind === 'sort') return 100
   if (item.numberWorkshop?.kind === 'extreme') return 62
   if (item.numberWorkshop?.kind === 'axis' && item.numberWorkshop.decimalScale) return a5 ? 77 : 106
-  if (item.counting?.kind === 'line' && item.counting.decimalScale) return a5 ? 102 : 124
+  if (item.counting?.kind === 'line' && item.counting.decimalScale) {
+    return item.counting.angle ? (a5 ? 151 : 216) : (a5 ? 102 : 124)
+  }
   if (item.numberWorkshop) return 130
   if (item.complexProblem?.crateLabels || item.mentalPractice?.kind === 'move') return a5 ? 440 : 520
   if (item.complexProblem) return a5 ? 350 : 445

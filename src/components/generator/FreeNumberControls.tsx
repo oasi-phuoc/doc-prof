@@ -44,6 +44,7 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   const columnDecimals = usesRandomColumnDecimals(block.exerciseType)
   const decimalBounds = Boolean(decimalColumnDefaults(block.exerciseType))
   const decimalMultiplication = isDecimalColumnMultiplication(block.exerciseType)
+  const limitedDecimalMultiplier = decimalMultiplication || kind === 'column-multiplication' && !block.exerciseType.includes('-2chiffres')
   const decimalDivision = isDecimalColumnDivision(block.exerciseType)
   const integerDivisor = isColumnDivision(block.exerciseType) || decimalDivision
   const separatePrecision = !columnDecimals && (kind === 'operands' || kind === 'column-multiplication')
@@ -173,7 +174,9 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
         {swissMoney && fields.numberDecimals && <small>Montants par pas de 0,05 CHF</small>}
         {columnDecimals && !decimalBounds && fields.numberDecimals && <small>{integerDivisor
           ? 'Dividende de 1 à 3 décimales. Diviseur entier.'
-          : 'De 0 à 3 décimales par nombre. Au moins un nombre est décimal.'}</small>}
+          : limitedDecimalMultiplier
+            ? 'Premier facteur de 0 à 3 décimales. Second facteur jusqu’à 9,9, avec deux décimales possibles sous 1.'
+            : 'De 0 à 3 décimales par nombre. Au moins un nombre est décimal.'}</small>}
         {decimalBounds && fields.numberDecimals && <>
           {([
             ['1er nombre', 'numberDecimalPlacesMin', 'numberDecimalPlaces', [0, 3]],

@@ -1,5 +1,5 @@
 import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
-import { fmt, gcd } from './column-arith'
+import { fmt, fmtOperand, gcd } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
 import { calcBound, multiplicationTableProducts, noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { DECIMAL_SURFACES, NUMBER_SEQUENCES_TOPIC, type DECIMAL_SURFACE_VARIANTS } from './numeracy-workshop'
@@ -15,6 +15,13 @@ export const DECIMAL_PLACE_PAGE_CAPACITY = 2
 const DECIMAL_UNIT_GUIDE = 'Un carré vaut 1 et chaque petite case vaut 0,01.'
 export const DECIMAL_SURFACE_DECOMPOSITION = 'Écrivez le résultat sous forme de somme de fractions.'
 const DECIMAL_SURFACE_MAX = 9
+export const DECIMAL_SURFACE_CALCULATION_CAPACITY = 2
+export const DECIMAL_SURFACE_OPERAND_MAX = 3
+export const DECIMAL_SURFACE_SUM_MAX = DECIMAL_SURFACE_OPERAND_MAX * 2
+
+export function isDecimalSurfaceCalculation(type: string): boolean {
+  return type === 'decimaux-surfaces-addition' || type === 'decimaux-surfaces-soustraction'
+}
 export const DECIMAL_DIGIT_PLACES = ['Centaine', 'Dizaine', 'Unité', 'Dixième', 'Centième'] as const
 export const CROSSED_NUMBERS = 'multiplication-nombres-croises'
 export const CROSSED_DIVISIONS = 'division-nombres-croises'
@@ -86,12 +93,12 @@ export function decimalSurfaceInstruction(variant?: string): string {
   return `Chaque grand carré vaut une unité.\n${direction}`
 }
 
-export function decimalSurfacePractice(parts: number, bands: number, variant: DecimalSurfaceVariant): WorksheetPractice {
+export function decimalSurfacePractice(parts: number, bands: number, variant: DecimalSurfaceVariant, color?: number): WorksheetPractice {
   const fraction = `${bands}/${parts}`
   const value = fmt(bands / parts)
   return {
     decimalSurface: variant,
-    grids: [grid(parts, bands, variant === 'lire')],
+    grids: [{ ...grid(parts, bands, variant === 'lire'), color }],
     rows: [row(variant === 'fraction' ? fraction : variant === 'decimal' ? value : '', `${fraction} = ${value}`)],
   }
 }
@@ -103,14 +110,18 @@ function decimalComparison(rng: Rng, difficulty: Difficulty): WorksheetPractice 
   return decimalComparisonPractice(n, n + delta)
 }
 
+export function decimalSurfaceComparisonValues(n: number, m: number): [string, string] {
+  return [decimal(n), n === m ? fmtOperand(m / 100, m % 100 === 0 ? 1 : m % 10 === 0 ? 2 : 3) : decimal(m)]
+}
+
 export function decimalComparisonPractice(n: number, m: number): WorksheetPractice {
-  const right = n === m ? decimal(m) + '0' : decimal(m)
+  const [left, right] = decimalSurfaceComparisonValues(n, m)
   return {
     grids: [grid(100, n), grid(100, m)],
     rows: [
-      row(`Colorie ${decimal(n)}. Écris-le comme une somme puis en centièmes.`, `${mixed(n)} = ${n}/100`),
-      row(`Colorie ${right}. Écris-le comme une somme puis en centièmes.`, `${mixed(m)} = ${m}/100`),
-      row(`Compare ${decimal(n)} et ${right} avec <, > ou =.`, `${decimal(n)} ${n < m ? '<' : n > m ? '>' : '='} ${right}`),
+      row(left, `${n}/100 = ${left}`),
+      row(right, `${m}/100 = ${right}`),
+      row(`Comparez ${left} et ${right}.`, `${left} ${n < m ? '<' : n > m ? '>' : '='} ${right}`),
     ],
     track: {
       start: n - 25, end: n + 25, labelEvery: 5,
@@ -120,25 +131,29 @@ export function decimalComparisonPractice(n: number, m: number): WorksheetPracti
   }
 }
 
-function decimalCalculation(rng: Rng, difficulty: Difficulty, subtract: boolean): WorksheetPractice {
-  const a = int(rng, 25, difficulty === 'facile' ? 135 : 245)
-  const b = int(rng, 11, subtract ? Math.min(98, a - 1) : 99)
-  return decimalCalculationPractice(a, b, subtract, subtract ? int(rng, 0, 5) : undefined)
+function decimalCalculation(rng: Rng, subtract: boolean): WorksheetPractice {
+  const a = int(rng, 0, DECIMAL_SURFACE_OPERAND_MAX * 100)
+  const b = int(rng, 0, DECIMAL_SURFACE_OPERAND_MAX * 100)
+  return subtract ? decimalCalculationPractice(a + b, b, true, int(rng, 0, 5))
+    : decimalCalculationPractice(a, b, false)
 }
 
 export function decimalCalculationPractice(a: number, b: number, subtract: boolean, color?: number): WorksheetPractice {
   const value = subtract ? a - b : a + b
   const symbol = subtract ? '−' : '+'
+  const lower = Math.floor(Math.min(a, value) / 10) * 10
+  const upper = Math.ceil(Math.max(a, value) / 10) * 10
+  const start = lower === upper && lower > 0 ? lower - 10 : lower
+  const end = Math.max(start + 10, upper)
   return {
-    grids: subtract ? [{ ...grid(100, value, true, b), color }] : [grid(100, a), { ...grid(100, b), secondColor: true }],
+    grids: subtract ? [{ ...grid(100, value, true, b), units: DECIMAL_SURFACE_SUM_MAX, color }]
+      : [grid(100, a), { ...grid(100, b), secondColor: true }],
     rows: [
       row(`Calcule ${decimal(a)} ${symbol} ${decimal(b)}.`, `${decimal(a)} ${symbol} ${decimal(b)} = ${decimal(value)}`),
       row(DECIMAL_SURFACE_DECOMPOSITION, mixed(value)),
     ],
     track: {
-      start: Math.floor(Math.min(a, value) / 10) * 10, end: Math.ceil(Math.max(a, value) / 10) * 10,
-      labels: [Math.floor(Math.min(a, value) / 10) * 10, Math.ceil(Math.max(a, value) / 10) * 10]
-        .map(at => ({ at, text: decimal(at) })),
+      start, end, labels: [start, end].map(at => ({ at, text: decimal(at) })),
       labelEvery: 10, step: 1,
       points: [{ at: a, label: 'Départ', given: true }, { at: value, label: 'Arrivée' }],
     },
@@ -673,9 +688,9 @@ type Builder = (rng: Rng, difficulty: Difficulty, range?: NumberRange) => Worksh
 type Definition = readonly [topic: string, label: string, instruction: string, builder?: Builder]
 const definitions = {
   [DECIMAL_SURFACES]: ['decimaux', 'Décimaux sur des surfaces', decimalSurfaceInstruction()],
-  'decimaux-surfaces-comparer': ['decimaux', 'Comparer des surfaces et des décimaux', 'Lis A dans le premier modèle et B dans le second. Colorie et place A et B sur la droite.', decimalComparison],
-  'decimaux-surfaces-addition': ['decimaux', 'Additionner avec des carrés unités', `${DECIMAL_UNIT_GUIDE}\nColoriez les deux nombres avec deux couleurs.`, (rng, level) => decimalCalculation(rng, level, false)],
-  'decimaux-surfaces-soustraction': ['decimaux', 'Soustraire avec des carrés unités', `${DECIMAL_UNIT_GUIDE}\nBarrez le nombre à enlever.`, (rng, level) => decimalCalculation(rng, level, true)],
+  'decimaux-surfaces-comparer': ['decimaux', 'Comparer des surfaces et des décimaux', 'Coloriez chaque nombre et écrivez sa fraction en centièmes.\nÉcrivez <, > ou = et placez A et B sur la droite graduée.', decimalComparison],
+  'decimaux-surfaces-addition': ['decimaux', 'Additionner avec des carrés unités', `${DECIMAL_UNIT_GUIDE}\nColoriez les deux nombres avec deux couleurs.`, rng => decimalCalculation(rng, false)],
+  'decimaux-surfaces-soustraction': ['decimaux', 'Soustraire avec des carrés unités', `${DECIMAL_UNIT_GUIDE}\nBarrez le nombre à enlever.`, rng => decimalCalculation(rng, true)],
   [DECIMAL_PLACE_VALUE]: ['decimaux', 'La position des chiffres', 'Observez la place des chiffres de chaque côté de la virgule.', decimalPlace],
   'decimaux-correspondances': ['decimaux', 'Dixièmes et centièmes', 'Passe d’une écriture à l’autre.', decimalConversions],
   'decimaux-placer-droite': ['decimaux', 'Placer les décimaux sur une droite', 'Trouve la valeur d’un petit intervalle avant de placer les lettres.', placeDecimalsOnTrack],
@@ -714,7 +729,8 @@ export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions
   preferredColumns: id === DECIMAL_SURFACES || isCrossedNumbers(id) || id.endsWith('-nombres-prioritaires') ? 2 : 1,
   preferredCount: id === FRACTION_NUMBER_LINE ? FRACTION_TRACK_PAGE_CAPACITY : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX
     : id === DECIMAL_PLACE_VALUE ? DECIMAL_PLACE_PAGE_CAPACITY
-    : id === FRACTION_STRIPS || id === DECIMAL_SURFACES ? 6 : id === FRACTION_PARTITION ? 7 : id === 'decimaux-placer-droite' ? 2 : isCrossedNumbers(id) || isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
+    : isDecimalSurfaceCalculation(id) ? DECIMAL_SURFACE_CALCULATION_CAPACITY
+    : id === DECIMAL_SURFACES ? 8 : id === FRACTION_STRIPS ? 6 : id === FRACTION_PARTITION ? 7 : id === 'decimaux-placer-droite' ? 2 : isCrossedNumbers(id) || isIntegerTrackPractice(id) || id.endsWith('-nombres-prioritaires') ? 4 : 1,
   maxCount: id === DECIMAL_SURFACES ? DECIMAL_SURFACE_MAX
     : id === DIVISION_MOSAIC ? DIVISION_MOSAIC_COUNT : id === PRODUCT_MOSAIC ? 15 : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX : 12,
 }))
@@ -732,9 +748,10 @@ export function worksheetPracticeItems(type: string, count: number, rng: Rng, le
     const mode = variant === 'fraction' || variant === 'decimal' ? variant : 'lire'
     const denominators = shuffle(rng, [10, 100])
     const amounts = new Map([10, 100].map(parts => [parts, shuffle(rng, Array.from({ length: parts - 1 }, (_, i) => i + 1))]))
+    const colors = shuffle(rng, [0, 1, 2, 3, 4, 5])
     return Array.from({ length: Math.max(1, Math.min(count, DECIMAL_SURFACE_MAX)) }, (_, i) => {
       const parts = denominators[i % denominators.length]!
-      const worksheetPractice = decimalSurfacePractice(parts, amounts.get(parts)!.pop()!, mode)
+      const worksheetPractice = decimalSurfacePractice(parts, amounts.get(parts)!.pop()!, mode, colors[i % colors.length])
       return { layout: 'picture-math', hideItemNumber: true, worksheetPractice, answer: worksheetPractice.rows![0]!.answer }
     })
   }
@@ -755,7 +772,8 @@ export function worksheetPracticeItems(type: string, count: number, rng: Rng, le
     const worksheetPractice = type === FRACTION_PARTITION ? fractionPartitions(rng, variant)
       : type === FRACTION_NUMBER_LINE ? fractionTrack(rng, index, variant) : builder?.(rng, level, range)
     if (!worksheetPractice) return noWorksheetValues()
-    return { layout: 'picture-math', hideItemNumber: !isIntegerTrackPractice(type) && type !== FRACTION_PARTITION && type !== FRACTION_NUMBER_LINE, worksheetPractice,
+    return { layout: 'picture-math', hideItemNumber: !isIntegerTrackPractice(type) && !isDecimalSurfaceCalculation(type) &&
+      type !== FRACTION_PARTITION && type !== FRACTION_NUMBER_LINE, worksheetPractice,
       answer: worksheetPractice.rows?.map(({ answer }) => answer).join(' · ') ??
         (worksheetPractice.arithmeticGrid && crossedNumberAnswer(worksheetPractice.arithmeticGrid)) ??
         worksheetPractice.pyramid?.values.map(line => line.join(' · ')).join(' / ') ??

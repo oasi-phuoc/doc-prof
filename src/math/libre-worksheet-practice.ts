@@ -2,7 +2,7 @@ import { fmt } from './column-arith'
 import { control, numericQuestionModel } from './libre-question-values'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
 import type { MathItem } from './types'
-import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fractionTrackPractice, calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, decimalCalculationPractice, decimalComparisonPractice, decimalSurfacePractice, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
+import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fractionTrackPractice, calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, decimalCalculationPractice, decimalComparisonPractice, DECIMAL_SURFACE_OPERAND_MAX, DECIMAL_SURFACE_SUM_MAX, decimalSurfacePractice, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
 
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
@@ -21,13 +21,13 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   const update = (changes: Partial<WorksheetPractice>) => withWorksheetPractice(item, { ...practice, ...changes })
   const surface = practice.decimalSurface
   if (surface && practice.grids?.[0]) {
-    const { parts, bands } = practice.grids[0]
+    const { parts, bands, color } = practice.grids[0]
     return model([
       { ...control('Parties dans le carré', parts === 10 ? 0 : 1, 0, 1), options: ['10', '100'] },
       control('Parties coloriées', bands, 0, parts),
     ], ([kind, shaded]) => {
       const nextParts = kind === 0 ? 10 : 100
-      return update(decimalSurfacePractice(nextParts, Math.round(shaded! * nextParts / parts), surface))
+      return update(decimalSurfacePractice(nextParts, Math.round(shaded! * nextParts / parts), surface, color))
     })
   }
   if (practice.fractionStrip) {
@@ -93,8 +93,9 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
     const second = surfaceTrack.points[1]?.at ?? first
     return numericQuestionModel(item, true)([
       ...lineFields(surfaceTrack.start / scale, surfaceTrack.end / scale, (surfaceTrack.step ?? 1) / scale, scale),
-      control(compare ? 'Nombre A' : 'Départ', first / scale, 0, 4, false),
-      control(compare ? 'Nombre B' : 'Arrivée', second / scale, 0, 4, false),
+      control(compare ? 'Nombre A' : 'Départ', first / scale, 0,
+        compare ? 4 : subtract ? DECIMAL_SURFACE_SUM_MAX : DECIMAL_SURFACE_OPERAND_MAX, false),
+      control(compare ? 'Nombre B' : 'Arrivée', second / scale, 0, compare ? 4 : DECIMAL_SURFACE_SUM_MAX, false),
     ], values => {
       const axis = readLineFields(values, scale)
       if (typeof axis === 'string') return axis
@@ -103,8 +104,13 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
       if (!compare && (subtract ? b! > a! : b! < a!)) {
         return subtract ? 'L’arrivée doit être inférieure ou égale au départ.' : 'L’arrivée doit être supérieure ou égale au départ.'
       }
+      const difference = Math.abs(b! - a!)
+      if (!compare && (difference > DECIMAL_SURFACE_OPERAND_MAX * scale ||
+        (!subtract && a! > DECIMAL_SURFACE_OPERAND_MAX * scale))) {
+        return subtract ? 'Retirez au maximum 3 unités.' : 'Choisissez deux nombres compris entre 0 et 3.'
+      }
       const data = compare ? decimalComparisonPractice(a!, b!)
-        : decimalCalculationPractice(a!, Math.abs(b! - a!), subtract, practice.grids?.[0]?.color)
+        : decimalCalculationPractice(a!, difference, subtract, practice.grids?.[0]?.color)
       const labels = integerTrackLabels(start, end, step).map(({ at }) => ({ at, text: fmt(at / scale) }))
       return update({ ...data, track: { ...data.track!, start, end, step, labelEvery: step * 5, labels } })
     })

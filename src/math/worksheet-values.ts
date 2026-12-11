@@ -1,6 +1,6 @@
 import { freeDecimalPlaces, isTableMultiplication, MAX_FREE_DECIMAL_PLACES, MULTIPLICATION_TABLE_RANGE, numberRangeFrom, type NumberRange } from './difficulty'
 import { freeArithmeticType } from './free-arithmetic'
-import { COLUMN_MULTIPLICATION_GRID_DIGITS, DECIMAL_DIVISION_COLUMN_RANGE, decimalColumnDefaults, hasTwoDigitMultiplier, isColumnDivision, isColumnMultiplication, isDecimalColumnDivision, isDecimalColumnDivisor, isDecimalColumnMultiplication, MAX_DECIMAL_COLUMN_DIGITS, usesRandomColumnDecimals } from './column-arith'
+import { COLUMN_MULTIPLICATION_GRID_DIGITS, DECIMAL_DIVISION_COLUMN_RANGE, decimalColumnDefaults, hasTwoDigitMultiplier, isColumnDivision, isColumnMultiplication, isDecimalColumnDivision, isDecimalColumnDivisor, isDecimalColumnMultiplication, MAX_DECIMAL_COLUMN_DIGITS, MAX_DECIMAL_COLUMN_MULTIPLIER, usesRandomColumnDecimals } from './column-arith'
 import { isGroupedProblem } from './grouped-problems'
 import { isOperationTable } from './op-table'
 import { FIND_EXTREME, NUMBER_LINE, NUMBER_SEQUENCE, SORT_NUMBERS, comparisonWorkshopVariant } from './numeracy-workshop'
@@ -99,11 +99,12 @@ function columnMultiplicationRange(config: ValueConfig) {
   const twoDigits = hasTwoDigitMultiplier(config.exerciseType)
   const min = config.numberMin ?? 11
   const max = config.numberMax ?? 999
-  const secondMin = config.numberSecondMin ?? (twoDigits ? 11 : 2)
-  const secondMax = config.numberSecondMax ?? (twoDigits ? 99 : 9)
+  const limitedDecimals = Boolean(config.numberDecimals) && !twoDigits
+  const secondMin = config.numberSecondMin ?? (twoDigits ? 11 : limitedDecimals ? 0 : 2)
+  const secondMax = config.numberSecondMax ?? (twoDigits ? 99 : limitedDecimals ? MAX_DECIMAL_COLUMN_MULTIPLIER : 9)
   return {
     min, max, secondMin, secondMax, decimals: Boolean(config.numberDecimals),
-    places: 3, secondPlaces: 3,
+    places: 3, secondPlaces: limitedDecimals ? 2 : 3,
     resultMax: config.numberResultMax ?? max * secondMax,
   }
 }
@@ -281,12 +282,12 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
   const columnDecimals = usesRandomColumnDecimals(config.exerciseType)
   const integerDivisor = isColumnDivision(config.exerciseType) || decimalDivision
   const places = decimals ? variableRange?.places ?? (columnDecimals ? 3 : freeDecimalPlaces(config.numberDecimalPlaces)) : 0
-  const second = integerDivisor || !decimals ? 0 : variableRange?.secondPlaces ?? (columnDecimals ? places : decimals && (kind === 'operands' || columnRange)
+  const second = integerDivisor || !decimals ? 0 : variableRange?.secondPlaces ?? columnRange?.secondPlaces ?? (columnDecimals ? places : decimals && (kind === 'operands' || columnRange)
     ? freeDecimalPlaces(config.numberSecondDecimalPlaces) : places)
   if (columnRange) {
     const { secondMin, secondMax } = columnRange
     const twoDigits = hasTwoDigitMultiplier(config.exerciseType)
-    const upper = (twoDigits ? 100 : 10) - 10 ** -second
+    const upper = decimals && !twoDigits ? MAX_DECIMAL_COLUMN_MULTIPLIER : (twoDigits ? 100 : 10) - 10 ** -second
     if (!Number.isFinite(secondMin) || !Number.isFinite(secondMax) || secondMin > secondMax ||
         secondMin < (twoDigits ? 10 : 0) || secondMax > upper || second === 0 && (!Number.isInteger(secondMin) || !Number.isInteger(secondMax))) {
       return `Choisissez des bornes entre ${twoDigits ? 10 : 0} et ${upper.toString().replace('.', ',')} pour le second facteur.`

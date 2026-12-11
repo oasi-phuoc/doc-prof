@@ -52,11 +52,19 @@
   border-radius: 6px;
 }
 .practice-decimal-surface .practice-unit-grid svg { width: min(100%, 124px); height: auto; }
-.practice-decimal-surface-answers { display: grid; justify-items: center; gap: .5em; }
-.practice-decimal-surface-answers .practice-answer { width: min(100%, 4em); text-align: center; }
+.practice-decimal-surface-answers { display: grid; justify-items: center; }
 .practice-decimal-surface-line { grid-column: 1 / -1; display: flex; gap: .5em; align-items: baseline; }
 .practice-decimal-surface-line .practice-answer { flex: 1; }
-.practice-decimal-calculation { gap: .75em; }
+.practice-decimal-surface-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65em; }
+.practice-decimal-surface-pair .practice-decimal-surface {
+  grid-template-columns: minmax(0, 1fr) minmax(2.5em, max-content);
+  gap: .5em;
+}
+.practice-decimal-surface-pair .practice-unit-grid { flex-wrap: nowrap; }
+.practice-decimal-surface-pair .practice-unit-grid svg { flex: 1 1 0; min-width: 0; max-width: 105px; }
+.practice-decimal-surface-comparison { display: flex; align-items: baseline; justify-content: center; gap: .5em; }
+.practice-decimal-surface-comparison .practice-answer { width: 2.4em; text-align: center; border-color: var(--purple); }
+.practice-decimal-calculation, .practice-decimal-calculation-summary { display: grid; gap: .3em; }
 .practice-decimal-calculation-operands {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -78,6 +86,18 @@
 .practice-decimal-calculation-grid svg { flex: 1 1 52px; max-width: 72px; height: auto; }
 .practice-decimal-calculation-result { display: flex; align-items: baseline; gap: .5em; }
 .practice-decimal-calculation-result .practice-answer { flex: 1; border-color: var(--math-answer-color, var(--purple)); }
+.practice-decimal-calculation-decomposition {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5em;
+}
+.practice-decimal-calculation-decomposition p { margin: 0; }
+.practice-decimal-calculation .practice-number-track { margin-block: 0; }
+.a5-half .practice-decimal-calculation-summary { grid-template-columns: minmax(4.5em, .7fr) 3fr; align-items: center; gap: .75em; }
+.a5-half .practice-decimal-calculation-result { display: grid; gap: 0; }
+.a5-half .practice-decimal-calculation-grid svg { max-width: 54px; }
+.a5-half .practice-decimal-calculation-box { width: 1.4em; height: 1.4em; }
 .practice-decimal-calculation-sum { display: flex; align-items: center; gap: .55em; }
 .practice-decimal-calculation-box {
   display: inline-grid;

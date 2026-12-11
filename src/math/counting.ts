@@ -22,6 +22,10 @@ export const NUMBER_LINE_COUNTING_VARIANTS = {
   bulles: { type: countingTypes.bubbles, instruction: 'Chaque graduation vaut 1. Observez les nombres déjà écrits. Complétez les bulles vides.' },
   ecart: { type: countingTypes.interval, instruction: 'Observez les nombres déjà écrits. Écrivez le pas dans le rond, puis complétez les étiquettes.' },
 } as const
+export const DECIMAL_LINE_KNOWN_COUNTS = [2, 3, 4, 5, 6, 7, 8, 9, 10] as const
+const DECIMAL_LINE_ANGLES = [0, 10, -10] as const
+type DecimalLineAngle = typeof DECIMAL_LINE_ANGLES[number]
+
 export const MATCHING_PAIRS_DEFAULT = 6
 export const MATCHING_PAIRS_MAX = 12
 export const NUMBER_WRITING_VARIANTS = {
@@ -49,7 +53,7 @@ const key = (x: number, y: number) => `${x},${y}`
 const crosswordText = (number: number) => numberToFrench(number).replace(/[^\p{L}]/gu, '').toUpperCase()
 export type CountingActivity =
   | { kind: 'dots'; scene: number; variant?: number; start?: number }
-  | { kind: 'line'; form: 'bubbles' | 'arrow' | 'interval'; start: number; step: number; graduations: number; known: number[]; blanks: number[]; slope: number; decimalScale?: number }
+  | { kind: 'line'; form: 'bubbles' | 'arrow' | 'interval'; start: number; step: number; graduations: number; known: number[]; blanks: number[]; slope: number; decimalScale?: number; angle?: DecimalLineAngle }
   | { kind: 'french'; caseIndex: number; words: CrosswordWord[]; bank: number[] }
   | { kind: 'matching'; left: NumberReading[]; right: NumberReading[] }
   | { kind: 'place'; form: 'write' | 'choice' | 'tiles'; value: number; reversed: boolean; hideParts: boolean; candidates: number[];
@@ -195,13 +199,17 @@ export function countingLineAnswer({ form, start, step, blanks, decimalScale = 1
 }
 
 export function countingItems(type: string, count: number, rng: Rng, caseIndex?: number, range?: NumberRange,
-  writingVariant?: NumberWritingVariant, choiceCount?: number, decimalLine = false): MathItem[] | undefined {
+  writingVariant?: NumberWritingVariant, choiceCount?: number, decimalLine = false, decimalLineKnownCount?: number): MathItem[] | undefined {
   const entry = Object.entries(countingTypes).find(([, id]) => id === type)
   if (!entry) return
   const kind = type === countingTypes.decimalArrow ? 'arrow' : entry[0] as Exclude<keyof typeof countingTypes, 'decimalArrow'>
   decimalLine ||= type === countingTypes.decimalArrow
   const precisionOffset = decimalLine ? int(rng, 0, 1) : 0
   const intervalOffset = kind === 'interval' ? int(rng, 0, 3) : 0
+  const decimalClueLine = decimalLine && (kind === 'bubbles' || kind === 'interval')
+  const angleOrder = decimalClueLine ? shuffle(rng, DECIMAL_LINE_ANGLES) : undefined
+  const angles = angleOrder && shuffle(rng, Array.from({ length: count }, (_, i) => angleOrder[i % angleOrder.length]!))
+  const configuredKnown = DECIMAL_LINE_KNOWN_COUNTS.find(value => value === decimalLineKnownCount)
   const variants = kind === 'dots' ? shuffle(rng, Array.from({ length: DOT_COUNTING_CASES }, (_, i) => i)) : []
   const singlePuzzle = kind === 'french' || kind === 'matching'
   return Array.from({ length: singlePuzzle ? Math.min(1, count) : count }, (_, index) => {
@@ -225,9 +233,15 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
     }
     if (kind === 'bubbles' || kind === 'arrow' || kind === 'interval') {
       const decimalScale = decimalLine ? (index + precisionOffset) % 2 ? 100 : 10 : undefined
-      const slope = kind === 'arrow' ? 0 : [0, 0, -18, 15][index % 4]!
+      const angle = angles?.[index]
+      const slope = kind === 'arrow' || angle !== undefined ? 0 : [0, 0, -18, 15][index % 4]!
       const preferredStep = kind === 'interval' ? [10, 2, 5, 10][(index + intervalOffset) % 4]! : 1
-      const graduations = kind === 'arrow' ? 26 : kind === 'interval' ? 9 : index % 2 ? 19 : 15
+      const defaultGraduations = kind === 'arrow' ? 26 : kind === 'interval' ? 9 : index % 2 ? 19 : 15
+      const denseBubbles = kind === 'bubbles' && index % 4 === 0
+      const blankCount = kind === 'interval' || denseBubbles ? 5 : defaultGraduations === 15 ? 3 : 4
+      const knownCount = decimalClueLine ? configuredKnown ?? int(rng, 2, 4)
+        : denseBubbles ? defaultGraduations - blankCount : kind === 'interval' && index % 2 ? 3 : 2
+      const graduations = decimalClueLine ? Math.max(defaultGraduations, knownCount + blankCount) : defaultGraduations
       const min = range ? Math.ceil(range.min) : 0
       const max = range ? Math.floor(range.max) : Infinity
       const step = preferredStep * (graduations - 1) <= max - min ? preferredStep
@@ -237,14 +251,12 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
         : range ? int(rng, min, max - step * (graduations - 1))
         : kind === 'arrow' ? int(rng, 1, 8) * 10 - 3 : kind === 'interval' ? int(rng, 0, 16) * step : int(rng, 0, 41)
       const positions = Array.from({ length: graduations }, (_, i) => i)
-      const denseBubbles = kind === 'bubbles' && index % 4 === 0
-      const blankCount = kind === 'interval' || denseBubbles ? 5 : graduations === 15 ? 3 : 4
-      const knownCount = denseBubbles ? graduations - blankCount : kind === 'interval' && index % 2 ? 3 : 2
       const shuffled = kind === 'arrow' ? shuffle(rng, positions.slice(1, -1).filter(i => ![3, 13, 23].includes(i)))
         : shuffle(rng, positions)
       const known = kind === 'arrow' ? [3, 13, 23] : shuffled.slice(blankCount, blankCount + knownCount).sort((a, b) => a - b)
       const blanks = shuffled.slice(0, kind === 'arrow' ? 1 : blankCount).sort((a, b) => a - b)
-      const line = { kind: 'line', form: kind, start, step, graduations, known, blanks, slope, decimalScale } as const
+      const line = { kind: 'line', form: kind, start, step, graduations, known, blanks, slope, decimalScale,
+        ...(angle === undefined ? {} : { angle }) } as const
       return activity(line, countingLineAnswer(line))
     }
     const value = int(rng, 1, 99)

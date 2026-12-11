@@ -18,6 +18,8 @@ const DECIMAL_ADD_SUB_GRID_DEFAULT = 6
 export const COLUMN_MULTIPLICATION_GRID_DIGITS = 9
 export const MAX_DECIMAL_COLUMN_DIGITS = 12
 export const COLUMN_DIVISION_GRID_DIGITS = 5
+export const COLUMN_DIVIDEND_GRID_DIGITS = 6
+export const MAX_DECIMAL_COLUMN_MULTIPLIER = 9.9
 export const isColumnMultiplication = (type: string) => /^multiplication-(?:colonne|2chiffres)(?:-poser)?$/.test(type)
 export const hasTwoDigitMultiplier = (type: string) => /^multiplication-2chiffres(?:-poser)?$/.test(type)
 export const isColumnDivision = (type: string) => /^division-colonne(?:-poser)?$/.test(type)
@@ -33,7 +35,7 @@ const DECIMAL_ADD_SUB_COLUMN_RANGE = {
   min: 1, max: 100, decimals: true, minPlaces: 0, places: 3, secondMinPlaces: 0, secondPlaces: 3, resultMax: 200,
 } as const satisfies NumberRange
 const DECIMAL_MULTIPLICATION_COLUMN_RANGE = {
-  min: 1, max: 100, secondMin: 0.01, secondMax: 9.9, decimals: true,
+  min: 1, max: 100, secondMin: 0, secondMax: MAX_DECIMAL_COLUMN_MULTIPLIER, decimals: true,
   minPlaces: 0, places: 3, secondMinPlaces: 1, secondPlaces: 2, resultMax: 100,
 } as const satisfies NumberRange
 
@@ -204,7 +206,7 @@ export function lcm(a: number, b: number): number {
   return Math.abs(a * b) / gcd(a, b)
 }
 
-function decimalPlacesOf(n: number): number {
+export function decimalPlacesOf(n: number): number {
   if (!Number.isFinite(n)) return 0
   for (let places = 0; places <= 3; places++) {
     const factor = 10 ** places
@@ -649,10 +651,10 @@ export function restoreDecimalColumnDivision(item: MathItem): MathItem | undefin
 }
 
 /** Aligne les divisions posées d’une fiche (même largeur / même nb de lignes de travail). */
-export function normalizeDivisionLayouts(items: MathItem[], minWidth = 1): MathItem[] {
+export function normalizeDivisionLayouts(items: MathItem[], minWidth = 1, minDividendWidth = minWidth): MathItem[] {
   const divItems = items.filter((item) => item.layout === 'division-column')
   if (divItems.length === 0) return items
-  const maxWidth = Math.max(minWidth, ...divItems.map((item) => item.digitsA?.length ?? 0))
+  const maxWidth = Math.max(minDividendWidth, ...divItems.map((item) => item.digitsA?.length ?? 0))
   const maxWork = Math.max(2, ...divItems.map((item) => item.digitsPartials?.length ?? 0))
   const maxDivisor = Math.max(minWidth, ...divItems.map((item) => item.digitsB?.length ?? 0))
   const maxQuotient = Math.max(minWidth, ...divItems.map((item) => item.digitsResult?.length ?? 0))

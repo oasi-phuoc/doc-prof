@@ -119,7 +119,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
   decimaux: [
     unit('droite', ['decimaux-droite'], ['decimaux-droite-graduee'],
       'Entre 2 et 3, dix intervalles égaux valent chacun un dixième.', 'Je compte les intervalles à partir d’un repère connu.'),
-    unit('comparaison', ['decimaux-comparer'], ['decimaux-surfaces', 'decimaux-comparer'],
+    unit('comparaison', ['decimaux-comparer'], ['decimaux-surfaces', 'decimaux-surfaces-comparer', 'decimaux-comparer'],
       '3,8 et 3,80 ont la même valeur.', 'Je compare les parties entières, puis les dixièmes et les rangs suivants.'),
     unit('addition', ['decimaux'], ['decimaux-surfaces-addition', 'decimaux-add-colonne', 'decimaux-add-colonne-poser'],
       'Les virgules se placent les unes sous les autres.', 'J’aligne les chiffres par rang et je garde la place de la virgule au résultat.'),

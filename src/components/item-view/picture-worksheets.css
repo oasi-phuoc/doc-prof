@@ -118,11 +118,12 @@
 .picture-number-line-frame { width: 100%; max-width: calc(27mm * 432 / 77); margin-inline: auto; container-type: inline-size; }
 .picture-number-line line { stroke: var(--number-line-rail); stroke-width: 1; }
 .picture-number-line path { stroke: var(--number-line-mark); stroke-width: 1; fill: none; }
-.picture-number-line :is(rect, circle) { stroke: var(--number-line-box); fill: var(--number-line-fill); }
+.picture-number-line :is(rect, circle, ellipse) { stroke: var(--number-line-box); fill: var(--number-line-fill); }
 .picture-crossword rect { stroke: #343039; stroke-width: 1; fill: white; }
 .picture-number-line text, .picture-crossword text { text-anchor: middle; dominant-baseline: central; }
 .picture-crossword text { font-family: 'ClairFLE Lecture', Arial, sans-serif; }
 .picture-number-line text { font-size: inherit; font-size: calc(1em / (100cqw / 432px)); }
+.picture-number-line[data-angle] text { font-size: min(13px, calc(1em / (100cqw / 432px))); }
 .picture-dot-scene text { font-size: 7.5px; font-weight: 700; }
 .picture-svg-solution { color: var(--math-answer-color, #154e84); fill: currentColor; font-weight: 700; }
 .picture-crossword { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4mm; }

@@ -44,6 +44,8 @@ export const DECIMAL_SURFACE_VARIANTS = {
   decimal: 'Colorier à partir d’un décimal',
 } as const
 export const isNumberLineWorkshop = (type: string) => type === NUMBER_LINE || type === DECIMAL_NUMBER_LINE
+export const isDecimalClueLine = (type: string, variant?: string) =>
+  type === DECIMAL_NUMBER_LINE && (variant === 'bulles' || variant === 'ecart')
 const lineVariants = { fleches: 'Lire les flèches', bulles: 'Complète les bulles', ecart: 'L’écart entre les graduations',
   intervalles: 'Colorier les intervalles', traits: 'Colorier les graduations' }
 export const NUMBER_SEQUENCE = 'nombres-suite'
@@ -301,7 +303,7 @@ export function numberWorkshopAnswer(data:NumberWorkshop):string {
 
 export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,increment?:number,beamNumberCount?:number,
   configuredComparisonNumberCount?: number, comparisonPlainNumbers?: boolean, difficulty: Difficulty = 'moyen',
-  range?: NumberRange): { instruction:string; items:MathItem[] } | undefined {
+  range?: NumberRange, decimalLineKnownCount?: number): { instruction:string; items:MathItem[] } | undefined {
   if(!isNumberWorkshop(type))return undefined
   const axis = isNumberLineWorkshop(type)
   const decimalLine = type === DECIMAL_NUMBER_LINE
@@ -309,7 +311,7 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
   if (axis && (variant === 'bulles' || variant === 'ecart')) {
     const { type: countingType, instruction } = NUMBER_LINE_COUNTING_VARIANTS[variant]
     return { instruction: decimalLine && variant === 'bulles' ? 'Observe les nombres déjà écrits. Complète les bulles vides.' : instruction,
-      items: countingItems(countingType, count, rng, undefined, range, undefined, undefined, decimalLine) ?? [] }
+      items: countingItems(countingType, count, rng, undefined, range, undefined, undefined, decimalLine, decimalLineKnownCount) ?? [] }
   }
   const max = range?.max ?? calcBound(difficulty)
   const min = range?.min ?? 0
