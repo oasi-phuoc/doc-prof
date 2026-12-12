@@ -7381,6 +7381,174 @@
   "pending": [],
   "images": [
     {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-3-suite-1-1-il-realise-des-documentaires.webp",
+      "label": "Il réalise des documentaires.",
+      "sha256": "6975c685622da113ef94504cd794b0076af8b4e5523190da78934100f5e97946",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "c5c94a0213ea8a80218bf84ecb43292d6e777b5081760a075679a74d2a68152d",
+      "prompt": "Homme adulte aux cheveux châtains et à la chemise marron clair. Il tourne un documentaire dans un petit espace naturel, avec une caméra professionnelle sur trépied qu’il dirige vers un sujet réel, et un technicien en arrière-plan. Pas de tourisme ni ordinateur."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-3-suite-1-2-il-ecrit-des-romans.webp",
+      "label": "Il écrit des romans.",
+      "sha256": "69d39092c47de068122c5081349435af62eac95247bb210f00ef6cf06ea00585",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "30629e81b5ebd4c239c5141da5a7fa96fb9ed36e02fe4b2ed4cf3d11a6503dc0",
+      "prompt": "Le même homme écrit à son bureau avec un manuscrit épais, plusieurs pages de brouillon et des romans reliés. Pas d’appareil photo ni groupe de personnes."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-3-suite-1-3-il-guide-des-touristes.webp",
+      "label": "Il guide des touristes.",
+      "sha256": "622d4dbf60eb2032e3709358f8713f62f930dc4c3b4dac647234c853cb13ca22",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "17042a69822c0d3b934028b2f9f46e101aaaf426b262d0c67e3dcd770758fbde",
+      "prompt": "Le même homme guide quatre visiteurs dans une rue neutre. Il montre du doigt un détail d’architecture, un plan de visite dans l’autre main et les visiteurs suivent son geste. Pas de caméra ni manuscrit."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/029-1-q1-1-il-creait-des-jeux.webp",
+      "label": "Il créait des jeux.",
+      "sha256": "fbae0a28861f0cace73e7f379c6830ea25bd1adb08c60911edfca6288c60b5d1",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "e68392697a0f79693a815d02089b02f54ab143fe513413a474dfe71049cbef57",
+      "prompt": "Un garçon de douze ans aux cheveux châtains et pull bleu clair travaille avec un ordinateur. L’écran montre un outil simple où il assemble un petit niveau de jeu, avec éléments graphiques et une vue de jeu, sans texte. Il crée le jeu, il ne joue pas avec une manette."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/029-1-q1-2-il-vendait-du-materiel.webp",
+      "label": "Il vendait du matériel.",
+      "sha256": "45e3aa03bb74781e281ab7322cd49e9b2975038fd2eb7358b611577087529468",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "18ddcff3f282f2c6f3b959b035c4075cc4c2a1e1f0b0345d28cfcde1407fa1c2",
+      "prompt": "Le même garçon de douze ans est devant son ordinateur à la maison. Il prépare une fiche de vente en ligne avec du matériel électronique d’occasion disposé à côté, et une photo de la fiche montrant l’équipement avec un symbole de panier discret, sans texte ni prix lisible."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/029-1-q1-3-il-ecrivait-des-articles.webp",
+      "label": "Il écrivait des articles.",
+      "sha256": "5a9610fda0137a95a61868e1228078154b8a6ba8aa2c0869c8263e463731fc3f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "13253a1f472fd32dc036691fd894be3765ac35999ff48a063d2b9d13e45dcd20",
+      "prompt": "Le même garçon de douze ans tape des articles sur son ordinateur. L’écran montre une mise en page de journal avec une photo et des lignes grises, le garçon utilise un carnet de notes et un clavier. Pas d’équipement en vente ni interface de jeu."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/041-1-suite-6-1-il-regarde-les-matchs.webp",
+      "label": "Il regarde les matchs.",
+      "sha256": "d89abc13010b882302b669c6b9fbda8565d3e71d75f695a66d9ad1eb04984aad",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "1d6b6056dd58ded491d5a4e926d752f606089714965af8cc98c677a8bd8a58f4",
+      "prompt": "Homme adulte de teint brun et de corpulence forte, pull prune, assis dans son séjour devant une télévision sur laquelle deux équipes de football sont en train de jouer. Télé et attitude de spectateur visibles."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/041-1-suite-6-2-il-entraine-une-equipe.webp",
+      "label": "Il entraîne une équipe.",
+      "sha256": "0bf5847282d40588d4a99e0171e71b83e62d7732c8347cc231dbb345b1f1a36a",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "ae71bc0ba882ea9f05507ea3daaea10a50e890baa1fe83b26834490e93cbd350",
+      "prompt": "Le même homme adulte, en tenue d’entraîneur à côté d’un terrain, tient un tableau tactique et donne des consignes à quatre joueurs attentifs. Il reste au bord du terrain, pas de télévision."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/041-1-suite-6-3-il-joue-toutes-les-semaines.webp",
+      "label": "Il joue toutes les semaines.",
+      "sha256": "07e8cc09f7bb7c38aed800cc9fcd5f413017a226533445bacbcffd5981674479",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "72252d9beb637ce37ce36d8df8106c58ca277846aef5c20259b1004a2ed7537d",
+      "prompt": "Le même homme adulte, en tenue de sport et chaussures adaptées, joue au football sur le terrain, il conduit le ballon alors que d’autres adultes jouent autour de lui. Pas de télévision."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-3-1-en-face-dalexis.webp",
+      "label": "En face d’Alexis.",
+      "sha256": "8398c3e55fba2ca251f08da798b58b6ff131070a55e5a70ea6f5d739f59507ca",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "7ecf19d0f5cd33e410ba7740d859465effa9cf503e1f2234bb36575f9be1fcca",
+      "prompt": "Intérieur d’une rame de métro neutre. Cadrage large et vue un peu surélevée montrant le plan des assises, Alexis, homme noir aux cheveux courts, pull bleu nuit, est assis à gauche, une jeune femme en manteau mauve est sur un siège qui lui fait exactement face, les deux visages se regardent à travers un étroit passage. Aucun autre personnage."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-3-2-a-cote-dalexis.webp",
+      "label": "À côté d’Alexis.",
+      "sha256": "55c2f3b7676c3ca2c65f06f332e60c177d9cf60d75d3f3578efede936c7f30fa",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "9f72d424d91367269fb1935b53ba2a522f7fecc3f86b7565a07cb7e4f3024457",
+      "prompt": "Même rame, même Alexis et même jeune femme en manteau mauve. Tous deux assis sur deux places immédiatement côte à côte sur la même banquette, tournés dans la même direction. Les sièges devant et derrière sont vides."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-3-3-derriere-alexis.webp",
+      "label": "Derrière Alexis.",
+      "sha256": "c1c23a29f33bdc81c1d53814bb8749ed373916fef5b512b37646a580066dd848",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "c60de6961ff27740665207cbce4eb5b3959c3bae85aab6673856bf6219afeeb3",
+      "prompt": "Même rame, même Alexis et même jeune femme en manteau mauve. On voit deux rangées distinctes de sièges. Alexis est assis dans la première, la femme est assise sur le siège de la deuxième rangée directement derrière lui, dans le même axe et tous deux tournés dans la même direction. Côte à côte impossible."
+    },
+    {
       "path": "/lib/images/tcf/co/scenes/mobile-a2/001-2-une-maison-dans-une-grotte.webp",
       "label": "Une maison dans une grotte",
       "sha256": "7028acd983be10b471016bdf07cc174782283f8fd90c4d4556dc8fa78aaba9b2",

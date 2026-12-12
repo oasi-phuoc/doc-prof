@@ -1566,5 +1566,61 @@
       "texte": "De décrocher le tableau.",
       "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/077-1-suite-3-3-de-decrocher-le-tableau.webp"
     }
+  ],
+  "gram-co-mobile-a2-001-p3-suite-1": [
+    {
+      "texte": "Il réalise des documentaires.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-3-suite-1-1-il-realise-des-documentaires.webp"
+    },
+    {
+      "texte": "Il écrit des romans.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-3-suite-1-2-il-ecrit-des-romans.webp"
+    },
+    {
+      "texte": "Il guide des touristes.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-3-suite-1-3-il-guide-des-touristes.webp"
+    }
+  ],
+  "gram-co-mobile-a2-029-p1-q1": [
+    {
+      "texte": "Il créait des jeux.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/029-1-q1-1-il-creait-des-jeux.webp"
+    },
+    {
+      "texte": "Il vendait du matériel.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/029-1-q1-2-il-vendait-du-materiel.webp"
+    },
+    {
+      "texte": "Il écrivait des articles.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/029-1-q1-3-il-ecrivait-des-articles.webp"
+    }
+  ],
+  "gram-co-mobile-a2-041-p1-suite-6": [
+    {
+      "texte": "Il regarde les matchs.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/041-1-suite-6-1-il-regarde-les-matchs.webp"
+    },
+    {
+      "texte": "Il entraîne une équipe.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/041-1-suite-6-2-il-entraine-une-equipe.webp"
+    },
+    {
+      "texte": "Il joue toutes les semaines.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/041-1-suite-6-3-il-joue-toutes-les-semaines.webp"
+    }
+  ],
+  "gram-co-mobile-a2-048-p1-suite-3": [
+    {
+      "texte": "En face d’Alexis.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-3-1-en-face-dalexis.webp"
+    },
+    {
+      "texte": "À côté d’Alexis.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-3-2-a-cote-dalexis.webp"
+    },
+    {
+      "texte": "Derrière Alexis.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-3-3-derriere-alexis.webp"
+    }
   ]
 }
