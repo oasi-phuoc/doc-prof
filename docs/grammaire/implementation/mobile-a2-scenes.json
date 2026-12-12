@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "audio_listening_performed": false,
+  "review_note": "La concordance a été contrôlée à partir des transcriptions et des scènes relues. Chaque image est liée à son extrait et à son empreinte.",
+  "sources": [
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-001-extrait-2.mp3",
+      "audioSha256": "989a0038c24bd47770eeb6d910f3b9db63cfb055d5edd3921f5eb134cc027ebc",
+      "transcription": "Marie — Bonjour, je m’appelle Marie. Je suis professeur de géographie le jour et artiste la nuit. Je fais de la peinture et de la sculpture. Je vis à la campagne dans une maison très particulière : une grotte. Oui, vous avez bien entendu, une grotte. Une maison sous terre dans la montagne, c’est génial ! Pas d’électricité mais des bougies, c’est un paradis !",
+      "transcriptionSha256": "e19493babf11a430d95fcaf3b3f070cbcf66818ee0b2473bf639cc13fa70b7d1",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/001-2-une-maison-dans-une-grotte.webp",
+      "imageSha256": "7028acd983be10b471016bdf07cc174782283f8fd90c4d4556dc8fa78aaba9b2",
+      "label": "Une maison dans une grotte"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-004-extrait-2.mp3",
+      "audioSha256": "eb682f3d659c8ac2fa924a25116ae3c4ab2d9df8de04a5d5fef4b4825996e986",
+      "transcription": "Ayda — Je m’appelle Ayda et je suis venue trois fois au Café Babel. Mais cette fois-ci, je suis un peu déçue. Je n’ai trouvé personne pour discuter en turc. Alors j’ai discuté en anglais.",
+      "transcriptionSha256": "3f24686664997e52da5745317c05443fe2055598c5882f30b8c5e15178a6068f",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/004-2-une-conversation-au-cafe.webp",
+      "imageSha256": "f2f97d23f0b25c68bb12148a981b4ca71ec279fd4e4e96efbf1fac6ce83586c8",
+      "label": "Une conversation au café"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-004-extrait-3.mp3",
+      "audioSha256": "8d3fec9da51752d03e7723f1a119171c40b511cfed251a1af3856a1d3595c0bc",
+      "transcription": "Marc — Moi, c’est Marc, j’ai vécu trois ans aux États-Unis. Je viens régulièrement au Café Babel pour maintenir mon niveau d’anglais. Je trouve toujours des Américains et des Anglais sympas !",
+      "transcriptionSha256": "196c8778b671e1bb1503f4ddc8fb1f237411f73393cd47119d216bed0f65352b",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/004-3-des-echanges-au-cafe.webp",
+      "imageSha256": "075670678c51a6db306e80b5d0ab19edcfd545b3883501d97f7b7941ef79d886",
+      "label": "Des échanges au café"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-006-extrait-1.mp3",
+      "audioSha256": "a2043075540cd1e0e501ad6cb6bba7e9fcd2f1ce3b16eb90aa6a49d6f8535b19",
+      "transcription": "Journaliste — Aujourd’hui, j’assiste à un gigantesque dîner en blanc place de la Concorde. Ce nouvel événement populaire fait fureur à Paris chaque été. Excusez-moi, monsieur, que faut-il apporter pour ce dîner ?\nHomme — Il faut apporter une table, des chaises, une bouteille, un bon dîner. Il faut venir en blanc.\nFemme — Il y a du monde partout ! Il y a dix mille personnes, paraît-il, environ cinq mille tables.\nJournaliste — Et l’idée, c’est quoi ?\nHomme — L’idée, c’est de passer une bonne soirée, tous ensemble, avec des amis. Ce sont des groupes d’amis, en fait. Donc on s’invite et puis on parle. On a tous rendez-vous, on ne sait pas où on va et puis en fait on se retrouve là et on dîne tous ensemble !\nJournaliste — Tout le monde ne peut pas y participer…\nFemme — Non ! On y participe par relation. Voilà, c’est un petit groupe qui est devenu de plus en plus grand.\nJournaliste — Mais ce n’est pas légal, tout ça…\nHomme — Ce n’est pas interdit. Et ça se passe toujours très bien. Il n’y a jamais eu de problème, donc il y a une certaine tolérance. On tolère ce moment de grande fête. On n’est contre rien, on est là juste pour dîner dans un bel endroit de Paris, un dîner élégant, un dîner fin, avec des gens qui s’amusent, voilà.",
+      "transcriptionSha256": "1c3101b2d51977c42a66600deb18e3cd1f9c42c604b9b0fcf08a239a523a6ef7",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/006-1-un-diner-en-blanc-sur-une-grande-place.webp",
+      "imageSha256": "76205ff0ce16b82904a3c4e5bc0ec913e1df95717399f6b42b058a994f13edfb",
+      "label": "Un dîner en blanc sur une grande place"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-013-extrait-1.mp3",
+      "audioSha256": "80bc4eced53e1777b928b4052c4f75e055e74debe0be6a5698fe6f42eb72d9ea",
+      "transcription": "Lucie — Ah ! Enfin, Jessica ! Ça fait des heures que j’essaie de t’appeler ! Je t’ai laissé au moins dix messages. Tu as eu mes textos ? T’es où, là ? Au restaurant ? Et alors, tu peux pas répondre ? Il n’y a pas de réseau ? Mmm… Attends, attends, j’ai un double appel ! C’est ma mère ! Je te reprends tout de suite après. Oui, maman ? Non, non, tu ne me déranges pas. Pour dimanche ? Oui, oui, oui, j’apporte le gâteau. Qu’est-ce que vous préférez ? Et Jean-Michel ? Non ! Une nouvelle copine, à son âge ? Mais il a au moins soixante ans ! Sur Internet, tu dis ? Raconte ! Ça alors ! Bon, on se rappelle. Jessica, tu es toujours là ? Jessica ? T’es toujours là ? Non, non, tu ne me déranges pas. Je suis dans la salle d’embarquement de l’aéroport. Oui. Tu as fini le dossier Vital ? Parce que j’ai eu un mail du client et il n’est pas content. D’accord ! D’accord ! Mon avion atterrit à vingt-deux heures trente, je vais l’appeler en arrivant. Non, non, non, il m’a donné son numéro de portable. Et on arrête de travailler avec la société Star. J’ai prévenu le directeur, j’ai envoyé un SMS ce matin. Et il faut aussi parler de Bruxelles. C’est très, très important ! Alors moi, je propose…\nHomme — Excusez-moi, madame, vous ne pourriez pas parler un peu moins fort ?\nLucie — Mais monsieur, je travaille, moi !\nHomme — Ah bon, vous travaillez ? Alors moi aussi, je vais travailler !",
+      "transcriptionSha256": "38b968ec28028c679801af55d55462da9079c2f27523eaa71ca1a258af639d3c",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/013-1-un-appel-dans-la-salle-dembarquement.webp",
+      "imageSha256": "d0cebc07ed69150f9032172c106092caa6c731835c9e899ce3992bb2b939958f",
+      "label": "Un appel dans la salle d’embarquement"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-015-extrait-1.mp3",
+      "audioSha256": "0aaf15ad63f9816f4f4f679f6449ac57e992af3b84bce521f84d8e39949786cf",
+      "transcription": "Léo — Pardon, mademoiselle, on ne s’est pas déjà rencontrés quelque part ?\nAudrey — Euh, non, je ne crois pas.\nLéo — Mais si, je vous assure. Vous vous appelez bien Clara ?\nAudrey — Ah non, non, non ! Il doit y avoir erreur. Je m’appelle Audrey.\nLéo — Mais si, Audrey ! C’est moi, Léo. Vous êtes de Paris, on s’est vus l’an dernier sur cette plage !\nAudrey — Pas du tout. Je viens de Rennes et c’est la première fois que je viens dans la région.\nLéo — Alors je vous ai vue en rêve… Je peux vous offrir un verre ?\nAudrey — Désolée, mais j’attends mon copain.",
+      "transcriptionSha256": "a2a4d7bfa6d8ec12d5b2d4eb50d04f75c93da537f03d6fe91616e7668cbe5f31",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/015-1-une-rencontre-au-bord-de-la-plage.webp",
+      "imageSha256": "15c889ba25dbe09c503efce575f0f7963d6b0dafed2e873d89f530fcd14d6a56",
+      "label": "Une rencontre au bord de la plage"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-017-extrait-1.mp3",
+      "audioSha256": "038af6a79713835581cc5db546e32d42d215dfc866d2dbbf0a47ef2da1cf6170",
+      "transcription": "Votre attention, s’il vous plaît. Dernier appel avant la fermeture des portes. Madame Dominique Roussel et monsieur Ahmed Charbi, passagers du vol AF 5231 à destination de Casablanca, sont invités à se rendre en porte 31 pour embarquement immédiat.",
+      "transcriptionSha256": "bac323171e74d4b615da395ea37a096168788a26d9283df932cd9141b5c3dd1c",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/017-1-le-dernier-appel-avant-lembarquement.webp",
+      "imageSha256": "9ad68c7d51adb1384a3bc86efc84c366bc4c39c4a818b62c08fe86ac876c7acb",
+      "label": "Le dernier appel avant l’embarquement"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-018-extrait-1.mp3",
+      "audioSha256": "eaf5f22941481145522e689739159a1e2e4f5580150f2d1ae90400768bd65361",
+      "transcription": "Sandra — Je m’appelle Sandra, je vis à Lille, je suis greeter depuis quatre ans, et j’adore ! Je ne suis pas guide mais je connais bien Lille et je veux partager ma ville avec des touristes qui veulent voir la ville autrement. Ma spécialité ? Les boutiques de créateurs, parce que la mode branchée, ce n’est pas que Paris.",
+      "transcriptionSha256": "ebd495ef3672642294f597bbef956fc277d634c9c5a150ded8d31c4d32628b8d",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/018-1-des-vitrines-de-createurs.webp",
+      "imageSha256": "d52cdb6fb02de04fc2cb06e57cffc2b958594a9a1f7fa6eff19027bf4c570dbe",
+      "label": "Des vitrines de créateurs"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-018-extrait-2.mp3",
+      "audioSha256": "16e585f1ac894659fd7a2dc86b8c3e2333f524b404d3b5d6d2716ee8481fb474",
+      "transcription": "Étienne — Mon nom est Étienne. Moi aussi, je suis greeter, et je propose des balades autour du centre-ville de Lille, dans les anciens bistrots oubliés et dans les brasseries artisanales. C’est une autre façon de rencontrer la ville et ses habitants, autour d’un verre, toujours sympathique.",
+      "transcriptionSha256": "a1fcaf129e5c27bac30a7797262cce4ed7114b79b908d201d7b2f353c766cc16",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/018-2-une-visite-dans-un-bistrot.webp",
+      "imageSha256": "123cb1e752f8578ddc9fb1f59d0c703f12bff1babd5b165fb6ffe7b2cdbe1820",
+      "label": "Une visite dans un bistrot"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-018-extrait-3.mp3",
+      "audioSha256": "10b4ff212157f2cbe5f9163d9ec7d3ed5666155ecbe4c05345d3964cedd2bbd0",
+      "transcription": "Khaled — Moi, c’est Khaled. Ma passion, c’est le métro. Et avec un ticket, je fais visiter un Lille insolite, moderne, sous terre, et qui a tellement de choses à dire. Souvent, après une visite, on garde contact et je fais régulièrement des échanges avec des passionnés du métro de New York et du Caire. Un guide parle avec ses livres, un greeter avec son cœur.",
+      "transcriptionSha256": "1c969a56cc75998c4f18d12f11f8fbb709e708d8f59bb0c23ffff3ea3d7c3444",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/018-3-une-visite-sur-le-quai-du-metro.webp",
+      "imageSha256": "3ebd688c4cf0fa616aae00288c5645e087845a2fff4b232abb8359e0747b37fd",
+      "label": "Une visite sur le quai du métro"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-021-extrait-1.mp3",
+      "audioSha256": "de85d2044a6b9e4dc2516fd129a2f3cd35e57cab5b077e731417d23369104333",
+      "transcription": "Sonia — Oh, regarde cette annonce pour une jolie maison en Provence : deux chambres, une grande terrasse, la mer tout près, ça te dit ?\nMilo — Oui et non. J’aime bien l’idée d’une maison provençale typique, mais ça me rappelle notre échange sur la Côte d’Azur. Les voisins étaient vraiment très bruyants : quand on était sur la terrasse, on entendait leur musique et souvent aussi leurs disputes. Ce n’était pas très reposant, tout ça. En plus, il faisait vraiment trop chaud et on devait dormir la fenêtre ouverte, avec le bruit. Et la péniche à Paris, ça te dit ?\nSonia — Voyons : quartier central, péniche coquette, une chambre, une grande terrasse. Ça a l’air sympa, tout ça, mais le quartier au bord de la Seine semble très touristique. C’est un peu comme l’année dernière, tu te souviens ? On logeait dans un bel appartement du Quartier latin, mais comme il était au rez-de-chaussée, les touristes nous regardaient par la fenêtre ! C’était drôle au début, mais après deux semaines, on en avait vraiment ras-le-bol !\nMilo — Oui, finalement, c’est vrai, nos échanges étaient géniaux. Les seuls problèmes qu’on a eus, c’était avec les voisins. Cherchons un lieu plus tranquille. Oh regarde, un chalet en montagne ! Perdu au bord d’un lac, cadre époustouflant, un vrai paradis !",
+      "transcriptionSha256": "aa08b7a07f24782f77b224f3a35cae1c5d19173e9bdcc1e49e904785b1defeed",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/021-1-choisir-un-logement-de-vacances.webp",
+      "imageSha256": "f1df71c8b027f206d3a5157bdd65668eedd0ab79dd1d4518b0813142f3377019",
+      "label": "Choisir un logement de vacances"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-023-extrait-1.mp3",
+      "audioSha256": "3db2a10a9c9c34fb693570d2ea467b5fbd2e511ced48520e6a720174dced75c4",
+      "transcription": "Aurélie — Bonjour ! Je m’appelle Aurélie, je suis partie comme volontaire à Madagascar avec Enfance du Monde, et je voudrais vous faire partager cette inoubliable aventure. Ce séjour de tourisme équitable et solidaire m’a permis d’établir des relations vraies avec la population, d’échanger et de m’intégrer à la vie locale. Je travaillais dans l’école du village, où il y avait une cinquantaine d’enfants. Je leur donnais des cours de français, et l’après-midi, j’organisais des activités en français : des jeux d’équipe, du théâtre, de la cuisine. C’était formidable. Je logeais chez un professeur du village. Je partageais vraiment le mode de vie des villageois. Pendant ce séjour, j’ai appris énormément sur la culture locale et j’ai vraiment eu l’impression d’aider au développement de la communauté.",
+      "transcriptionSha256": "25321fc9f207dd06b1765fbd95e2d20db176493412c03d041a7b36a457aecfb9",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/023-1-une-activite-dans-lecole-du-village.webp",
+      "imageSha256": "aaa90d975f931eda1dbc4ca6c11be9cd48c9785b8282c0b361dd5b2d146e743b",
+      "label": "Une activité dans l’école du village"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-026-extrait-1.mp3",
+      "audioSha256": "5edd2246687a10e68666eee62b28a7ca483d0efc00d5e509ae6c2dd531e67405",
+      "transcription": "Narration — Amandine rencontre un conseiller pour l’emploi qui lui suggère des changements sur son CV.\nAmandine — Bonjour, Pierre. Alors, que pensez-vous de mon CV ?\nPierre — Bonjour Amandine. Au niveau de la présentation, il est clair, facile à lire. Cependant, sur le contenu, il y a des points à améliorer. J’ai quelques questions sur les dates d’abord, car il y a des trous. Que faites-vous depuis avril 2012 ?\nAmandine — Je cherche du travail et j’ai commencé un petit projet en freelance il y a quatre mois.\nPierre — Alors, il faut l’ajouter sur votre CV. D’autre part, qu’avez-vous fait entre 2002 et 2004 ?\nAmandine — J’étais journaliste assistante au journal Le Progrès, à Lyon.\nPierre — C’est très important, vous devez le mentionner sur votre CV ! Pendant combien de temps ?\nAmandine — J’ai été pigiste pendant trois mois, puis journaliste assistante pendant un an.\nPierre — Très bien, je l’ajoute. Un autre problème : dans la rubrique « expérience professionnelle », il faut supprimer tous vos petits boulots étudiants, animation, vendanges, etc. Ces informations ne sont pas utiles aux recruteurs.\nAmandine — D’accord, et pour mes expériences de journalisme, il y a des choses à modifier ?\nPierre — Oui, il faut ajouter des détails sur vos expériences de journalisme. Par exemple, que faisiez-vous quand vous travailliez pour le journal Aujourd’hui ?\nAmandine — Au début, je rapportais les faits divers : accidents, crimes, événements, etc. Ensuite j’ai changé de département et j’écrivais des analyses pour la rubrique société, c’était plus intéressant.\nPierre — D’accord, c’est noté. Ah, une dernière chose, Amandine : votre photo est un peu trop… euh… informelle pour un CV.\nAmandine — Ah bon ? Vous trouvez ? Pourtant je pensais que cette photo décontractée était originale !\nPierre — Oui, effectivement, très originale, mais les recruteurs sont classiques, eux ! Alors choisissez une photo plus classique, s’il vous plaît.",
+      "transcriptionSha256": "47775faee8b1a21fa3c5ffe6606ae6a1f8f921e0792c361d393634dc23dfc135",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/026-1-ameliorer-un-cv.webp",
+      "imageSha256": "e11adcc0f9656a749b5fa0cae5dd16a2f19f703a1128afba7af464b56185172a",
+      "label": "Améliorer un CV"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-029-extrait-1.mp3",
+      "audioSha256": "e0ef8652cdd80cb233cae95d39e1724c0611fad741fdca74630d4b43d0f5f928",
+      "transcription": "Recruteur 1 — Votre candidature a retenu notre attention. Pourquoi avez-vous choisi l’École supérieure d’informatique de Lyon ?\nThibaut — Petit, j’étais passionné de jeux en ligne. À douze ans, je créais des jeux sur des sites gratuits, mais je voulais aller plus loin. Et c’est pour cette raison que j’ai fait de l’informatique, spécialité réseau. À l’École supérieure d’informatique de Lyon, j’ai pris la responsabilité du site de l’école et la fréquentation a été multipliée par quatre. J’ai aussi renforcé la sécurité : nous n’avons eu qu’une attaque, et en interne !\nRecruteur 2 — Je vois que vous êtes sportif.\nThibaut — Oui, je suis champion universitaire de tennis. J’aime les ordinateurs, mais je veux aussi avoir une activité physique.\nRecruteur 3 — Vous parlez bien le chinois ? Vous êtes mobile ?\nThibaut — J’ai passé les dix premières années de ma vie à Hong Kong : c’est presque ma langue maternelle ! Mais je parle aussi l’anglais couramment et je me débrouille en espagnol. Je suis tout à fait disposé à voyager.\nRecruteur 1 — À votre avis, quelles sont les qualités nécessaires pour le poste que nous proposons ?\nThibaut — La connaissance technique est indispensable, mais la patience et la ténacité sont au moins aussi importantes, et la discrétion, j’imagine !\nRecruteur 2 — Pourquoi postuler chez nous ?\nThibaut — J’ai rencontré un de vos employés lors d’un forum. Quand il m’a parlé du matériel mis à disposition et des missions à effectuer sur le réseau, j’ai été enthousiasmé.\nRecruteur 3 — Bien, monsieur, je pense que nous vous recontacterons prochainement pour passer des entretiens complémentaires.",
+      "transcriptionSha256": "0c8725950b463c2cbb9b03c6f53d817f807fd6a6b14088b4cb54cd83fa4f0ff1",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/029-1-un-entretien-devant-trois-recruteurs.webp",
+      "imageSha256": "7acec83054150b403669d596ed8b21d8c8b34b9459e10a037c2996aca03c83bd",
+      "label": "Un entretien devant trois recruteurs"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-031-extrait-1.mp3",
+      "audioSha256": "377b865e094fd1a5908601ce4da4399361978080d2bf03afa01be779ab5dd45f",
+      "transcription": "Narration — Léa parle de son expérience à l’étranger pour un journal étudiant.\nJournaliste — Comment as-tu connu le volontariat international en entreprise ?\nLéa — La dernière année de mes études d’ingénieur, je faisais un stage à EDF. Mon chef m’a parlé du VIE. EDF ouvrait un bureau d’études en Chine et on m’a proposé un VIE d’un an à Beijing.\nJournaliste — Qu’est-ce que cette expérience t’a apporté ?\nLéa — Vivre et travailler à l’étranger apporte une ouverture sur le monde, une plus grande tolérance, une remise en question sur ses méthodes de travail ou son mode de vie. On est plus ouvert. Au départ, Beijing a été un choc. Mais petit à petit, j’ai rencontré des gens venant de partout, de cultures différentes, et j’ai même appris un peu le chinois.\nJournaliste — Et que faisais-tu exactement ?\nLéa — Je m’occupais d’étudier l’implantation des centrales : un travail d’ingénieur, avec de nombreux déplacements.\nJournaliste — Quels sont les avantages et les inconvénients d’un travail en VIE ?\nLéa — Que des avantages ! C’est l’aventure sans les risques. On a un bon salaire, six semaines de vacances et une expérience irremplaçable. Seul inconvénient : ça ne dure qu’un an !\nJournaliste — Et par rapport à Erasmus ?\nLéa — On a une expérience d’expatriation similaire, mais le VIE, c’est un vrai travail. Ça ne s’adresse pas aux étudiants, mais aux jeunes diplômés.\nJournaliste — Et après le VIE, tu as des projets ?\nLéa — Oui, maintenant, je veux repartir vivre et travailler à l’étranger. J’ai postulé pour un travail au Japon. J’attends la réponse.",
+      "transcriptionSha256": "cf321da40dffe9571cc18f53ae1f8060d0d89bb182becf35c3ee50ff43c37c7e",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/031-1-une-interview-pour-un-journal-etudiant.webp",
+      "imageSha256": "0ba6f57b2239f98815b9c2213ba29fb557d8759be3c980bb92a032c43f8f341b",
+      "label": "Une interview pour un journal étudiant"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-033-extrait-1.mp3",
+      "audioSha256": "bed352fdc140f197699926a16f1b6cfee8542f6c22df235d2a6161f3e1db1406",
+      "transcription": "Benjamin — Alors ? Tu as déménagé ? Tu as trouvé un appartement ?\nDamien — Oui, un logement participatif dans un écoquartier.\nBenjamin — Un quoi ?\nDamien — Un logement participatif dans un écoquartier ! C’est super ! J’ai obtenu l’appartement par une amie qui connaissait quelqu’un.\nBenjamin — Euh, c’est quoi exactement ?\nDamien — C’est un logement dans une résidence avec des services en commun : la laverie, la salle des fêtes, les chambres d’amis, les jardins potagers pour produire ses propres légumes, etc. C’est très convivial.\nBenjamin — Genre communauté hippie ?\nDamien — Mais non, pas du tout ! On vit chacun chez soi, j’ai mon trois-pièces. Mais on réalise ensemble certaines choses, comme l’entretien du jardin. C’est plus économique, et puis on a des relations authentiques avec ses voisins. On ne se sent jamais seul. Tu sais, maintenant, il faut se préoccuper des énergies renouvelables. Tout est pensé pour être écologique et durable. On a installé des panneaux solaires. On récupère l’eau de pluie pour les légumes. On recycle et on va construire un garage à vélos.\nBenjamin — C’est beaucoup de travail ! Tu fais du jardinage, toi ?\nDamien — Parfaitement ! D’ailleurs, je t’invite à la prochaine fête du quartier pour venir déguster un gratin fait avec mes pommes de terre bio, sans pesticides ni produits chimiques. Tu m’en diras des nouvelles !\nBenjamin — OK ! Je veux voir comment l’écoquartier a transformé mon copain fou d’ordinateur en professionnel du jardinage.",
+      "transcriptionSha256": "6af8ef19a6060de9a512c76c0e04c94cc9f3c43edbf03292af05ccc9a82e7d1e",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/033-1-le-potager-de-la-residence.webp",
+      "imageSha256": "462acadf628ce9f8dfc3264656e0e1bdb075c8cf54a753621a2e252d1445d9e1",
+      "label": "Le potager de la résidence"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-036-extrait-1.mp3",
+      "audioSha256": "16060b5d75fc95252e4782924bbc7d6632fb629e12a872a3cc12d56db1e31991",
+      "transcription": "Jean — Le tri, moi, je n’y comprends rien !\nLéa — C’est pourtant simple, la poubelle blanche, c’est pour le verre, la poubelle jaune, le plastique et le papier, et tout le reste va dans la poubelle verte.\nJean — Et les boîtes de conserve ?\nLéa — Avec le plastique et le papier !\nJean — Simple ! Simple ! Et les pots à confiture, hein ?\nLéa — Le pot avec le verre et le couvercle dans la poubelle jaune. Ce n’est pas compliqué, quand même !\nJean — Oui, oui. Et puis d’abord, pourquoi tu tries ?\nLéa — Parce que c’est plus… enfin c’est moins… bref, c’est mieux pour l’environnement !\nJean — Je comprends. Si on ne trie pas, on ne pourra pas recycler et on augmentera le trou de la couche d’ozone.\nLéa — Oui, à peu près. Si on ne fait pas attention aujourd’hui, on le paiera demain.\nJean — Bon, alors, les piles et le métal, c’est dans la poubelle jaune ?\nLéa — Mais non, les piles, c’est spécial ! On les rapporte au magasin.\nJean — Ah bon ? Et les ampoules en verre vont dans la poubelle blanche ?\nLéa — Euh, non. C’est aussi une exception : au magasin.\nJean — Ah ah ! Simple, tu dis ? Et les lunettes vont où, alors ?\nLéa — Sur ton nez, gros malin ! Parce que si tu les jettes, tu ne verras plus rien !",
+      "transcriptionSha256": "69ee16aec0acb9d71e8ef8fc15633481df3e0b11202794634c7259507a2d0f56",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/036-1-trier-les-dechets.webp",
+      "imageSha256": "d112b7c05e9b8aac0c9c0d193e8d16af872c63e6c971349733a5ecdf39918584",
+      "label": "Trier les déchets"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-038-extrait-1.mp3",
+      "audioSha256": "80862d9cea61cb2a12b4ab2a18935aac23a29be8b7afbb6b85a3ffefb26a23f1",
+      "transcription": "Le PARK(ing) DAY, c’est une manifestation mondiale, citoyenne, artistique, créative, ludique. L’idée, c’est qu’on s’installe sur des places de parking de façon légale. Donc vous payez vos places de parking. Terra Eco a payé ses places de parking, je le jure. Non commerciale : on n’est pas là pour vendre des choses, des magazines, etc. On est là pour que les gens s’arrêtent, prennent un café avec nous, discutent, et puis qu’on s’interroge ensemble sur la place de la voiture dans la ville. Et l’idée, voilà, c’est de se dire : bon, la voiture, on en a un peu marre. La mobilité douce, elle n’est pas encore parfaite, donc discutons et cherchons ensemble des solutions. Donc voilà, c’est un grand moment festif, créatif, ludique.",
+      "transcriptionSha256": "3b2c78cfcbb22a1e8824126fcf32e855cc2341d788a61378796231ddeadd7385",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/038-1-un-cafe-sur-une-place-de-stationnement.webp",
+      "imageSha256": "2913337e6b82b4529094c81532091185b145e70090acdebb28da1dfdd00645dd",
+      "label": "Un café sur une place de stationnement"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-041-extrait-1.mp3",
+      "audioSha256": "4f4dd97d89780f4442bb2ccfe21fc4dd3c8cf6727c24e47b23505a55971d2575",
+      "transcription": "Maxime — Bonjour, docteur.\nMédecin — Bonjour Maxime, alors qu’est-ce qu’il y a ?\nMaxime — Je me sens fatigué, j’ai des problèmes de digestion et en plus j’ai pris cinq kilos en trois mois.\nMédecin — Ça fait beaucoup, effectivement. Est-ce que vous avez changé de rythme de vie récemment ?\nMaxime — J’ai changé de travail, maintenant je travaille dans l’export et je voyage beaucoup.\nMédecin — Ah, et est-ce que vous mangez équilibré ?\nMaxime — Ben, pas vraiment. Je déjeune souvent rapidement et je grignote un peu l’après-midi.\nMédecin — Et le soir, vous mangez beaucoup ?\nMaxime — Oui, parce que j’ai faim ! Je dîne plutôt copieusement.\nMédecin — Mais ce n’est pas sain du tout. Vous devez manger correctement à midi et il faut manger léger le soir.\nMaxime — Oui bon, j’essaierai.\nMédecin — Et le sport ?\nMaxime — Oui, j’adore regarder les matchs de foot.\nMédecin — Mais ce n’est pas du sport ! Vous devez faire de l’exercice pour rester en forme.\nMaxime — Mmm. Bon alors, vous avez un médicament à me prescrire ?\nMédecin — Désolé, il n’y a pas de pilule miracle pour votre problème, c’est vous qui devez trouver la solution tout seul.\nMaxime — Quoi ? Moi ? Et les médicaments, alors ?\nMédecin — Pas besoin de médicaments pour améliorer votre hygiène de vie. Mais il faut des changements radicaux : mangez doucement, ne grignotez pas, pratiquez un sport régulièrement et surtout mangez sain. Voilà la solution miracle !",
+      "transcriptionSha256": "2759293e7a9eb916e3d84b2cd21ff6b50c80cc77ffa5054fbd6cca9b64ff7633",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/041-1-une-consultation-medicale.webp",
+      "imageSha256": "cd43511dba17e6aea70df6769115fb6da9a9d97b23e023a2f1af6e2639bd8111",
+      "label": "Une consultation médicale"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-044-extrait-1.mp3",
+      "audioSha256": "c78a97e2d2a77768361d3b39d6982eba6e4e6132516880449074144b6c807de2",
+      "transcription": "Animateur — Aujourd’hui, dans notre rubrique « Santé », un nouveau concept de sport urbain : la gym en ville, ou Urban Training. Tristan, dites-nous tout. Comment fonctionne la gym en ville ?\nTristan — En fait, c’est très simple. Il s’agit d’utiliser la ville comme un terrain de sport, avec l’aide d’un entraîneur professionnel. C’est-à-dire, par exemple, vous utilisez un banc public, un escalier, un trottoir pour faire de l’exercice.\nAnimateur — Alors, on utilise le mobilier urbain comme matériel de sport ?\nTristan — Oui, c’est exactement ça, on transforme la ville en un immense terrain de gym !\nAnimateur — Alors, comment se déroule une séance type ?\nTristan — Une séance type dure une heure trente. Le groupe se retrouve à un endroit donné avec un entraîneur. D’abord, il y a quinze minutes d’échauffement. On s’échauffe en courant et en faisant des étirements. Ensuite, on commence les exercices de musculation. À la fin, on refait des étirements pour éviter les courbatures.\nAnimateur — Mais dites donc, c’est très intensif, tout ça. Alors, la gym en ville, c’est seulement pour les bons sportifs ?\nTristan — Pas du tout ! Il y a des groupes de niveaux : débutants, intermédiaires et avancés.\nAnimateur — Et vous, comment avez-vous trouvé votre première séance de gym en ville ?\nTristan — C’était très convivial, amusant et original. On rencontre des gens sympas tout en faisant du sport.\nAnimateur — Vous recommandez la gym en ville à nos auditeurs ?\nTristan — Ah oui, tout à fait ! Pour quatre euros seulement, c’est une super aventure.\nAnimateur — Ah, je vois qu’il y a une séance ce soir, vous y retournez avec moi ?\nTristan — Euh… je voudrais bien, mais j’ai beaucoup de courbatures aujourd’hui.",
+      "transcriptionSha256": "0c48091d43d9c4199a83e3311905ba30b9a9e6a5bf16dde0b80400929b04d141",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/044-1-parler-de-la-gym-dans-une-emission.webp",
+      "imageSha256": "19b38e151899101f6837a5b59b1accd925c298ade21334c320f92a552c8430c7",
+      "label": "Parler de la gym dans une émission"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-046-extrait-2.mp3",
+      "audioSha256": "39c16db01d7ee8770d6f467e5bb6a6030c72dbfec0aa912bb8efafd68ddcac9d",
+      "transcription": "Alice — Ce qui me détend le plus ? Après une longue journée de travail, rien de mieux qu’une longue séance de piscine. Je nage pendant quarante-cinq minutes et je ressors détendue physiquement et mentalement. Parfois, je vais aussi à l’aquagym le matin, avant le travail, et je vois la différence : au travail, je suis plus calme, plus concentrée et beaucoup moins stressée.",
+      "transcriptionSha256": "9a1cf5eb36a6c8ee12e36e4c3fcc263af181972bdf3d411738ed36c25373ad96",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/046-2-nager-pour-se-detendre.webp",
+      "imageSha256": "e5736fc00a6051645e373895f34089eb9fe1e4d4512eee80d899c34883be8b55",
+      "label": "Nager pour se détendre"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-051-extrait-1.mp3",
+      "audioSha256": "4579eceec89896d0379500d09dab56095b88bd3ba62dbec238272a43c07ba73c",
+      "transcription": "Laurie — Allô ? Bonjour, ici Laurie Dufour. Je téléphone parce qu’il y a un problème dans ma salle de bain. Il y a de l’eau par terre. J’ai déjà coupé l’eau, mais ça continue de couler. Je vous remercie donc de me rappeler dès que possible au 06 76 09 23 65.",
+      "transcriptionSha256": "15ed2ab102a8bf6301fa2699823454bc68aa0ec8e62737558b95bc2040747d45",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/051-1-une-fuite-dans-la-salle-de-bain.webp",
+      "imageSha256": "914df0bdcaadc00a2bd953892374a77a4e3114bd3445c87038ab0b548a16e910",
+      "label": "Une fuite dans la salle de bain"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-051-extrait-3.mp3",
+      "audioSha256": "0e8101f9b645449c9bcd85650b97c90bfbfcc7751bf342f262b11879e58ee8f3",
+      "transcription": "Arthur — Allô ? Allô ? Ah, c’est encore le répondeur ! Ici Arthur Lejeune. Je vous ai appelé il y a une heure pour un dépannage de serrurerie. Vous m’avez dit que le serrurier arrivait tout de suite, mais il n’est jamais venu. À cause de vous, je suis dehors en pyjama. Faites quelque chose ! Rappelez-moi au 06 92 21 54 44 ou je vais devoir appeler les pompiers !",
+      "transcriptionSha256": "40794e6e06ff00b4e2abcdab4d0bfec94ff7105741f86d1a5e87959751e71d73",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/051-3-un-appel-au-serrurier.webp",
+      "imageSha256": "0caf93e26b43f38c3a8ded36a61a4b6bb9e391e12d5708151f10edb6c66283d9",
+      "label": "Un appel au serrurier"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-053-extrait-1.mp3",
+      "audioSha256": "9304d5e49fa926ea95e46f99b352a3661e9d0f4e3f7371a82b67d1028086ee04",
+      "transcription": "Animateur — Bonjour. Aujourd’hui, dans notre émission, nous nous demandons si les Français sont superstitieux ou rationnels. Djamila est notre invitée. Elle est d’origine marocaine et depuis qu’elle vit en France, elle découvre les Français et leurs coutumes. Djamila, quand vous êtes arrivée en France, étiez-vous superstitieuse ?\nDjamila — Oui, j’avais des superstitions marocaines. Par exemple, s’asseoir sur une table porte malheur, siffler dans une maison aussi, mais répandre de l’eau de mer dans toute la maison porte bonheur.\nAnimateur — Et maintenant, vous croyez encore aux superstitions marocaines ?\nDjamila — Non, plus trop. Petit à petit, j’ai abandonné mes superstitions marocaines parce que mes amis français les trouvaient bizarres et moi, j’aimais l’idée de devenir cartésienne comme eux. Alors je les ai abandonnées pour devenir moi aussi car-té-sienne.\nAnimateur — Et alors ?\nDjamila — Et alors, grosse surprise : moi, je suis devenue cartésienne, mais mes amis français ont en fait plein de superstitions ! Ils ne sont pas aussi cartésiens qu’ils le croient.\nAnimateur — Par exemple ?\nDjamila — Par exemple, si je leur offre un couteau, ils me donnent une pièce d’un euro pour ne pas couper notre amitié. Pour se porter chance, ils touchent du bois en disant : « Je touche du bois. » La plupart de mes amis refusent de passer sous une échelle. Ah, et le plus drôle, c’est que mes amis me disent « merde » avant un examen parce que ça porte chance ! Ce n’est pas très rationnel, tout ça.",
+      "transcriptionSha256": "42340688688323b0be3075640d2887063e2fe7278869fb37cebc59fa52f51c4e",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/053-1-une-emission-sur-les-superstitions.webp",
+      "imageSha256": "755033c6614b19f42ffb0d7138a1195231c5f6ac18c955f9a1a4f096de7a975d",
+      "label": "Une émission sur les superstitions"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-056-extrait-1.mp3",
+      "audioSha256": "f5a7513b3213bcacb7d356c4fcca9ee66e8de13fd05fe334bf675f2d692c4295",
+      "transcription": "Homme — Ah là là, quelle journée !\nFemme — Ah bon, pourquoi ? Qu’est-ce qui t’arrive ?\nHomme — En fait, mon ordinateur est tombé en panne ce matin et j’ai perdu tous mes dossiers.\nFemme — Aïe, aïe, aïe ! Quelle galère ! Tous tes dossiers ?\nHomme — Oui, tous ! Et en plus, j’ai rendez-vous avec un client difficile cet après-midi et il ne va pas être content si j’annule au dernier moment…\nFemme — Ah mais tu sais, j’y pense, Julien, mon collègue, est revenu de vacances et il est très fort en informatique. Je suis sûre qu’il pourra t’aider.\nHomme — Oui, bonne idée, merci. Je l’appelle tout de suite !\nFemme — Bonne chance ! Sinon, il y a toujours la société de dépannage informatique en face du bureau.",
+      "transcriptionSha256": "9a7a8f9b9a98841e788206eee33370a21e226fc4aecda235ef09026502211d96",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/056-1-un-ordinateur-en-panne.webp",
+      "imageSha256": "53f12b278d88a671253b9cf5ffa1e55a6ec9b4870054f156a6de608815a285cf",
+      "label": "Un ordinateur en panne"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-057-extrait-1.mp3",
+      "audioSha256": "8fecf43454a0743d9519902641075aeb042318a67de2acc84cf25201d707d11c",
+      "transcription": "Votre attention, s’il vous plaît. En raison de fortes chutes de neige, le vol AF 325 à destination de Vancouver est annulé. Le prochain vol partira demain à 6 h 45. Les passagers sont invités à se rendre au bureau d’Air France dans le hall des départs, où des tickets hôtels et restaurants seront distribués aux passagers. Nous ferons notre possible pour vous proposer d’autres vols pour Vancouver demain.",
+      "transcriptionSha256": "9690212c23d78c858ccc4362637a4c206ba74f9fa5fc783a075b692d3bce463e",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/057-1-une-annonce-au-hall-des-departs.webp",
+      "imageSha256": "b829fb34624818308bad817995874dc29493cbbd00a81e445aa96c73a93b8159",
+      "label": "Une annonce au hall des départs"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-058-extrait-1.mp3",
+      "audioSha256": "3b8f4320a6cafae0ce1c4aae2688bbdc8cd08c5e7d52bc1c2e41ee3a066059c2",
+      "transcription": "Vincent — Moi, c’est Vincent, j’ai trente-deux ans, je suis responsable commercial dans une entreprise de textile. Mon patron est plutôt autoritaire, mais juste, et nous nous vouvoyons. C’est lui qui prend la majorité des décisions. J’aime travailler dans cette entreprise parce que c’est structuré, les horaires sont fixes et les réunions posent des objectifs clairs et précis. Je m’entends bien avec mes collègues, mais nous gardons des relations strictement professionnelles. On est là pour travailler, pas pour faire la conversation.",
+      "transcriptionSha256": "99d9d95da8021bd772e76e0f3d3e0b573b81dcc312e1779cb43e76ccff873519",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/058-1-une-reunion-dans-une-entreprise-textile.webp",
+      "imageSha256": "677a35b792115dc1f6c57c367fb7cd758e4aa77d91da59f8fd50db85885508f7",
+      "label": "Une réunion dans une entreprise textile"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-058-extrait-2.mp3",
+      "audioSha256": "91a61d6ae7c85f1386b3c12b00bacede7be6c41808c6246cb5c06ace6d6b7b13",
+      "transcription": "Fanny — Je m’appelle Fanny et j’ai vingt-huit ans. Je suis dessinatrice de films d’animation. Mon boulot est passionnant, je change souvent de société et donc de projets, alors c’est extrêmement varié. Pas le temps de m’ennuyer. Du coup, je rencontre plein de monde à chaque projet et j’ai l’habitude de travailler avec des équipes mobiles et dynamiques. L’animation est un milieu très convivial. Tout le monde se tutoie et la tenue de rigueur, c’est jean-baskets.",
+      "transcriptionSha256": "b7651d0848e9bb5dd680397a8ffcdc375315654aa7cdc86f179117b3248751ab",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/058-2-un-studio-de-films-danimation.webp",
+      "imageSha256": "d1e365c3c583f932c7932227556fca975fabbaf22718feddade8246e8afb9a5b",
+      "label": "Un studio de films d’animation"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-058-extrait-3.mp3",
+      "audioSha256": "7c222bdc8fb205152bd3130d484cdb68237894a282e40cb7c06ba2ee6c9f1b3a",
+      "transcription": "Karim — Et moi, c’est Karim, trente-cinq ans. Je suis responsable des ressources humaines dans une entreprise d’informatique. D’une manière générale, j’aime bien mon travail. On porte le costume-cravate, mais ça ne me dérange pas. C’est vrai, mon patron n’accepte pas les retards, c’est neuf heures, dix-huit heures, tous les jours. Mais il ne me contacte jamais le week-end ou pendant les vacances. Et ça, c’est la liberté.",
+      "transcriptionSha256": "af57d03a2fc2b7c148ce4f05bcaeea4f0c70975a20b317abe1a5dff85dc4afda",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/058-3-au-travail-en-costume-et-cravate.webp",
+      "imageSha256": "cbfe41ba119d99de769fa11e15f63c8d4df265fb7a0f5f9e3a28e04d96ffa180",
+      "label": "Au travail en costume et cravate"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-061-extrait-1.mp3",
+      "audioSha256": "65a7254568eec2c66d4f21f556bfa8b57532c4821d15d9779b3ee68ad3598450",
+      "transcription": "Arthur — Aujourd’hui, nous recevons Adeline Gaillard, cinquante ans, coach professionnelle et personnelle. Adeline, bonjour. Depuis combien de temps êtes-vous coach ?\nAdeline — Bonjour Arthur, depuis sept ans. Et je dois dire que c’est une profession passionnante parce qu’elle est très variée.\nArthur — Pourriez-vous donner une brève définition du coaching pour nos auditeurs ?\nAdeline — Le coach aide le coaché à développer ses capacités et à atteindre ses objectifs personnels ou professionnels.\nArthur — Donc, c’est un peu le spécialiste des transitions réussies ?\nAdeline — Oui, c’est un peu ça ! Un coach facilite le changement, il permet au coaché de devenir plus performant dans sa vie. Ce peut être un changement de carrière, un changement de région, un changement relationnel ou simplement un changement de perception.\nArthur — À quels domaines s’applique le coaching ?\nAdeline — À toutes les sphères de la vie : la famille, le travail, la finance, l’amour, la relation aux autres en général.\nArthur — Et comment se passe une séance de coaching ?\nAdeline — Une séance dure une heure. Le coaché parle de son problème et le coach l’aide à définir un objectif à atteindre.\nArthur — Quelle est la différence entre le coaching et le conseil, ou consulting ?\nAdeline — Une grosse différence : le coach ne trouve pas la solution à la place de son client. Non, il pose simplement des questions à son client pour l’aider à trouver lui-même sa propre solution.\nArthur — Combien coûte une séance de coaching pour les particuliers ?\nAdeline — Entre soixante-dix et cent cinquante euros par heure.\nArthur — Très bien, Adeline, merci pour toutes ces informations. Bon courage pour la suite.",
+      "transcriptionSha256": "a9f49c9c8f9fe5159cca99262713236415322e0de566e8a7006ffc039c9f1f0d",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/061-1-une-coach-a-la-radio.webp",
+      "imageSha256": "ea4aa8e7f2e980b48c4195fdddaf24d5f658dcb14e9f350514420fa59e08ab2b",
+      "label": "Une coach à la radio"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-063-extrait-1.mp3",
+      "audioSha256": "8719f240a8ad2a13b16680172c3e610a2b6f6fb84203551f22848b0bdda4965e",
+      "transcription": "Journaliste — Aujourd’hui, nous recevons Gaëlle, qui a monté à Paris une association bénévole : Quartier 20. Alors, Gaëlle, pourriez-vous nous parler de votre association ?\nGaëlle — En fait, il s’agit d’une association d’entraide de quartier destinée à tous les résidents de mon quartier.\nJournaliste — Comment ça fonctionne ?\nGaëlle — Nous nous retrouvons au café une fois par mois, et là, chacun peut proposer son aide ou en demander.\nJournaliste — Et quel type d’aide apportez-vous ?\nGaëlle — Cela dépend des besoins. Certains proposent de l’aide pour trouver un logement, du travail. D’autres proposent du soutien scolaire, des conseils de bricolage et même du conseil juridique.\nJournaliste — Combien de bénévoles y a-t-il et qui sont-ils ?\nGaëlle — Nous sommes une trentaine, plus ceux qui passent de temps en temps. Nous venons de toutes sortes d’horizons. Certains sont informaticiens, avocats, artisans et d’autres sont professeurs, assistants sociaux, employés de bureau… C’est vraiment un grand forum de compétences.\nJournaliste — Comment avez-vous monté l’association ?\nGaëlle — Uniquement par réseau ! J’ai d’abord utilisé le bouche-à-oreille dans mon quartier. J’en ai parlé à mes voisins et j’ai mis des annonces dans les petits commerces. Puis j’ai organisé la première réunion dans un café du quartier. Pour finir, j’ai créé un groupe Facebook et un autre bénévole a créé le site Internet.\nJournaliste — Et vous voulez continuer longtemps ?\nGaëlle — Oui, et grandir encore ! C’est vraiment génial, ça a transformé le quartier. Maintenant, la plupart des voisins se connaissent. On organise des groupes de sortie par affinités : théâtre, restaurant, randonnée… On a une vraie vie de quartier ! Quartier 20 a rendu le quartier plus convivial et plus citoyen.",
+      "transcriptionSha256": "f19130334c686c041875a35c024eadd16656eab53adb2cf6081624755d4ce74b",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/063-1-une-interview-sur-lentraide-du-quartier.webp",
+      "imageSha256": "ad27cc416d96fa9d1e087c49c249070fe0b3ffff451a20d8e6fbfd104fd4cf5e",
+      "label": "Une interview sur l’entraide du quartier"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-065-extrait-1.mp3",
+      "audioSha256": "efbeae634554a4310ba56037b385093fc3d4350355f939759b4bf94b61672a53",
+      "transcription": "Stéphanie — Regarde ! Tu as vu la petite robe que j’ai achetée aux enchères sur Internet ?\nClaire — Euh, tu l’as payée cher ?\nStéphanie — Une véritable affaire ! Tu as vu la marque ? Coco de la Lune ! Je l’ai payée 99 euros, c’est moins cher qu’en solde ! C’était la dernière, j’ai fait une offre et je l’ai remportée ! Comment tu la trouves ?\nClaire — Euh, tu comptes vraiment la porter ? Enfin, je veux dire, pour sortir de chez toi ? Parce que…\nStéphanie — Parce que quoi ?\nClaire — C’est une robe qui est originale, avec ses manches de longueurs différentes et ses motifs… Mais moi, enfin, si j’étais toi, je demanderais un remboursement.\nStéphanie — Me faire rembourser ? Une Coco de la Lune à 99 euros ? Tu es folle !\nClaire — Tu peux peut-être l’échanger, tu sais, je ne suis pas certaine que le vert moutarde et le rouge soient vraiment à la mode cet hiver.\nStéphanie — Tu n’y connais rien ! Elle est superbe.\nClaire — Écoute ! Tu connais le site trocdemarques.com ? Je suis sûre que tu pourrais troquer ta robe contre une veste noire ou un sac, disons un truc passe-partout que tu pourras encore porter dans quinze jours. Ou tu pourrais la mettre au dépôt-vente du boulevard.\nStéphanie — Non, mais tu rêves ! Tu ne trouves pas que je suis stylée dans cette robe ?\nClaire — Bon, tu veux vraiment savoir ce que je pense ? Tu as l’air d’un sac dans cette robe.\nStéphanie — Un sac ? C’est la jalousie qui te fait parler ! Non mais, et toi, tu t’es regardée ?",
+      "transcriptionSha256": "8d926f15f999240d275f74bc63114f110352b96c5e36599784b2591abd44ec3b",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/065-1-un-avis-sur-une-robe-asymetrique.webp",
+      "imageSha256": "96df61755b5100cea2d3ded274a2a09da6538b7e27280355f15151b2e2f957b0",
+      "label": "Un avis sur une robe asymétrique"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-068-extrait-1.mp3",
+      "audioSha256": "c61570c282673afc89419820d3a95afa99692e18178d2bc8d0c8e7682b889f35",
+      "transcription": "Manon — Dis donc, tu ferais bien d’aller chez le coiffeur, toi !\nClaudia — Oui, je sais… Mais tu comprends, on vient d’acheter un appartement, donc en ce moment, on est un peu juste.\nFélix — En plus, il faut refaire la plomberie et je ne suis pas vraiment bricoleur. La peinture, ça va, mais franchement, la plomberie, c’est trop compliqué !\nManon — Pourquoi vous ne faites pas du troc ?\nClaudia — Du troc ?\nManon — Oui, tu ne connais pas l’association « La Trocante » ? Tu t’inscris, tu dis ce que tu sais faire et tu échanges. Toi, Félix, tu sais peindre. Eh bien, tu proposes de faire de la peinture et tu trouves quelqu’un qui propose de la plomberie. Toi, Claudia, tu es une championne du jardinage, donc tu offres du jardinage contre de la coiffure.\nFélix — C’est bien beau, ton système, mais il faut trouver une coiffeuse qui a un jardin et un plombier qui veut refaire sa peinture. C’est pas gagné !\nManon — Attendez, je vous explique. C’est simple, une heure de temps, c’est une heure de temps pour tout le monde. D’accord ?\nClaudia — Oui.\nManon — Par exemple, tu peins une chambre en quatre heures. Eh bien, la chambre que tu as peinte par l’association te rapporte un crédit de 240 minutes-troc. Tu peux échanger ce crédit de minutes contre 240 minutes-troc de plomberie, ou 120 minutes de massage et 120 minutes de baby-sitting, etc.\nFélix — Ah oui, des massages après la peinture, j’en veux !\nClaudia — Félix, je te rappelle qu’on doit refaire la plomberie ! Et c’est un truc qui marche ?\nManon — Mes rideaux, que vous trouvez si beaux, eh bien je les ai fait faire comme ça, contre de la promenade de chiens. Et notre terrasse ?\nClaudia — Je croyais que c’était ton petit copain qui l’avait faite ?\nManon — J’y arrive. Eh bien, à l’époque où on s’est rencontrés, c’était un troqueur de services… mais c’est une autre histoire !",
+      "transcriptionSha256": "3eb42a74dfb59a52442435d3561e1105316564615df4ded76da22fee789d620c",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/068-1-un-echange-de-services.webp",
+      "imageSha256": "b0947be4439f97e723ec46c77c2e9dedd19c52542a6c32860ef4b017e0cd8f77",
+      "label": "Un échange de services"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-072-extrait-1.mp3",
+      "audioSha256": "fa631174b3e5fae80fa6ad60f4bf11103687aa0da46974cb8f2569b23c2cc158",
+      "transcription": "Journaliste — Bonjour, avez-vous aimé l’exposition ?\nAntoine — Alors moi, j’ai adoré ! C’est très original ! C’est la deuxième fois que je viens. Ces lignes, ces couleurs, cette créativité ! Il faut absolument que je fasse découvrir cet artiste à mes amis.",
+      "transcriptionSha256": "d1dc31000184602c590ba28f7526936b0a50d29fc840be506bebb7f81f679895",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/072-1-un-avis-enthousiaste-apres-lexposition.webp",
+      "imageSha256": "d0d0dc294cd062f65970dacee769bd825de13cd4d46c2ee5d5bb5143a500b562",
+      "label": "Un avis enthousiaste après l’exposition"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-072-extrait-2.mp3",
+      "audioSha256": "b31dcb3771ed1fb430d9affcef1125f5d3ba132b390a6b6b375a919112d95c9e",
+      "transcription": "Laure — Alors moi, pas du tout. De l’art ? J’espère que vous plaisantez ! C’est infantile ! Vous voulez que je vous dise ? Un enfant de cinq ans peut en faire autant. Tenez, donnez des crayons de couleur à mon petit neveu et je suis sûre qu’il fera aussi bien. Oh, c’est une escroquerie !",
+      "transcriptionSha256": "7394c386da3224b98e8599ad6928c28d4607e84de135ac8b78a42d8f8151ca0a",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/072-2-un-avis-sceptique-apres-lexposition.webp",
+      "imageSha256": "2c5c250e9e89e41ca7b4684d23d54b0e520df23182ef8d85c660c765f4a0269a",
+      "label": "Un avis sceptique après l’exposition"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-072-extrait-3.mp3",
+      "audioSha256": "d00d2dc09b4501700a95aef8cb7914cb58e49616c50e9e0d873527f387416d15",
+      "transcription": "Tania — Je ne peux pas dire que j’ai détesté, non, mais ça me laisse une impression étrange. Je suis mal à l’aise devant ces personnages difformes et grossiers, mais en même temps impressionnants. Je ne crois pas que je revienne, mais c’est à voir.",
+      "transcriptionSha256": "73a813131a9c187d9475b66b0042df1c93e305fd4d88f8bc7507b3c73ad17f98",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/072-3-un-avis-partage-devant-les-uvres.webp",
+      "imageSha256": "19d6d813801fd3653c91702cbde8ef35e36205b37dc902544ee4bae5e7984aa3",
+      "label": "Un avis partagé devant les œuvres"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-075-extrait-1.mp3",
+      "audioSha256": "a484a6229a0cb41acc106a711afd2eaf06fb2f2ccc48ba259ae4c06cfeffe9a0",
+      "transcription": "Éléonore — J’aimerais bien qu’on aille au restaurant pour l’anniversaire de Victor. Tu as une idée ?\nBertrand — Le restaurant de fromages, ça vous dit ?\nLucie — Oh, non ! Je ne suis pas sûre que Victor veuille encore y aller. On y a dîné deux fois le mois dernier. Si on allait dans un bar à huîtres ?\nÉléonore — Beurk ! L’idée de manger un animal vivant me dégoûte.\nBertrand — J’ai une idée : le resto dans le noir. On y mange dans le noir complet !\nÉléonore — Et qu’est-ce qu’on mange ?\nBertrand — C’est la surprise ! Comme tu ne vois rien, tu dois deviner ce que tu manges. Et ce n’est pas facile. Il faut aussi que tu sois très attentif à tes gestes : utiliser la fourchette, le couteau et ton verre sans les voir, c’est tout un art !\nLucie — Mais si on sort tous ensemble, c’est pour se voir et pour parler, pas pour s’enfermer dans le noir et ne pas savoir ce qu’on mange.\nBertrand — Mais dans le noir, tu peux parler ! Et puis c’est souvent assez drôle, tu discutes avec tes voisins. Je réserve, je vous assure que c’est très bon en plus. Ah, un détail : il faut que ce soir-là vous portiez des vêtements faciles à laver, parce que quand on mange les yeux fermés, il y a parfois des accidents.",
+      "transcriptionSha256": "d814396bfb8f92fdf42868f1f585a92e57fbf5e4c913de16361ba79305fab143",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/075-1-choisir-un-restaurant-entre-amis.webp",
+      "imageSha256": "216723bf4d4b0d26d9c25bde18536622299455eaede19f47563121536c20b73d",
+      "label": "Choisir un restaurant entre amis"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/mobile-a2/piste-077-extrait-1.mp3",
+      "audioSha256": "adb0dea274ba9ce576a690d541c252202c772f4e328ae02e092d2ecfab03d9c9",
+      "transcription": "Marc — Cher ?\nSerge — Deux cent mille.\nMarc — Deux cent mille ?\nSerge — Handtington me le reprend à vingt-deux.\nMarc — Qui est-ce ?\nSerge — Handtington ?!\nMarc — Connais pas.\nSerge — Handtington ! La galerie Handtington !\nMarc — La galerie Handtington te le reprend à vingt-deux ?\nSerge — Non, pas la galerie. Lui. Handtington lui-même. Pour lui.\nMarc — Et pourquoi ce n’est pas Handtington qui l’a acheté ?\nSerge — Parce que tous ces gens ont intérêt à vendre à des particuliers. Il faut que le marché circule.\nMarc — Ouais…\nSerge — Alors ?… Tu n’es pas bien là. Regarde-le d’ici. Tu aperçois les lignes ?\nMarc — Comment s’appelle le…\nSerge — Peintre. Antrios.\nMarc — Connu ?\nSerge — Très. Très !",
+      "transcriptionSha256": "0a0a3ab268626b91fde1210e5d2e87a2bcac4d20e22db507a786d296b702ff30",
+      "image": "/lib/images/tcf/co/scenes/mobile-a2/077-1-mieux-regarder-un-tableau.webp",
+      "imageSha256": "27d0ba18daf0155338c495c12acbacf416ec2fd01c59c8b1e51b533d53f06f15",
+      "label": "Mieux regarder un tableau"
+    }
+  ]
+}

@@ -7381,6 +7381,1042 @@
   "pending": [],
   "images": [
     {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/001-2-une-maison-dans-une-grotte.webp",
+      "label": "Une maison dans une grotte",
+      "sha256": "7028acd983be10b471016bdf07cc174782283f8fd90c4d4556dc8fa78aaba9b2",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "00c9ce2724a17f99ff939f3ef0e52448ef9c84bff5bb97c51f3df1770bc094f6",
+      "prompt": "Une professeure adulte de teint brun clair et aux cheveux bouclés courts montre le séjour de sa maison troglodyte. Les parois sont en roche naturelle, la pièce est simple, un petit chevalet et une sculpture discrète côtoient quelques bougies allumées. La lumière du jour entre par une ouverture dans la roche. Aucun luminaire électrique."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/004-2-une-conversation-au-cafe.webp",
+      "label": "Une conversation au café",
+      "sha256": "f2f97d23f0b25c68bb12148a981b4ca71ec279fd4e4e96efbf1fac6ce83586c8",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "8eaa46e871079b5614a349f84e617838e7242680bbd1cb70aaf087866efd2d54",
+      "prompt": "Ayda, une jeune adulte au teint olive et aux cheveux noirs ondulés, échange autour d’une table de café avec une autre jeune adulte à la peau claire et aux cheveux roux. Deux petites tasses et une table accueillante. Un café de conversation aux fenêtres ouvertes sur une rue neutre. Visages concentrés mais naturels."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/004-3-des-echanges-au-cafe.webp",
+      "label": "Des échanges au café",
+      "sha256": "075670678c51a6db306e80b5d0ab19edcfd545b3883501d97f7b7941ef79d886",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "bbaed9645f9563e58718be624f1cb6a09a5faf5199ace2a458841c15114363fb",
+      "prompt": "Marc, un homme blanc d’une cinquantaine d’années avec des cheveux poivre et sel et une veste en maille bordeaux, converse avec un homme noir avec des lunettes et une femme aux cheveux blonds courts, autour d’une table de café. L’espace et les trois personnes sont visibles, quelques tasses. Cadre différent de celui d’Ayda."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/006-1-un-diner-en-blanc-sur-une-grande-place.webp",
+      "label": "Un dîner en blanc sur une grande place",
+      "sha256": "76205ff0ce16b82904a3c4e5bc0ec913e1df95717399f6b42b058a994f13edfb",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "d67884794986f169cf43c72ece683bd9fed9f2ec9acc59e7737e1a5a0271e1cc",
+      "prompt": "Une journaliste noire d’une trentaine d’années avec un petit micro sans logo interroge un homme d’âge mûr de teint olive et une femme aux cheveux roux, tous deux entièrement vêtus de blanc. Autour d’eux, des convives en blanc installent un dîner à des tables couvertes de nappes blanches. Grande place minérale ouverte, façades neutres, pas de monument parisien ni d’emblème."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/013-1-un-appel-dans-la-salle-dembarquement.webp",
+      "label": "Un appel dans la salle d’embarquement",
+      "sha256": "d0cebc07ed69150f9032172c106092caa6c731835c9e899ce3992bb2b939958f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "d22e413617f68b19603db737f830c0bfefd92b1b400699fe3371496766ec699f",
+      "prompt": "Dans une salle d’embarquement vitrée, Lucie, femme d’affaires adulte de teint brun clair, cheveux bruns, pantalon prune et veste légère, parle au téléphone près d’une valise. Un voyageur plus âgé en pull bleu lui demande poliment de parler moins fort. Une file de sièges et un avion sans logo par la fenêtre."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/015-1-une-rencontre-au-bord-de-la-plage.webp",
+      "label": "Une rencontre au bord de la plage",
+      "sha256": "15c889ba25dbe09c503efce575f0f7963d6b0dafed2e873d89f530fcd14d6a56",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "e84e2c33a11a8df3ea38668badeb20b29942bb07d9af1499a7e349d0e026444f",
+      "prompt": "Au bord d’une plage, Léo, jeune homme noir aux cheveux très courts, s’adresse à Audrey, jeune femme aux cheveux châtains clairs, qui répond avec surprise. Deux personnes habillées en civil, visibles en entier, la mer et une promenade de bord de mer derrière. Aucun élément de ville identifiable."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/017-1-le-dernier-appel-avant-lembarquement.webp",
+      "label": "Le dernier appel avant l’embarquement",
+      "sha256": "9ad68c7d51adb1384a3bc86efc84c366bc4c39c4a818b62c08fe86ac876c7acb",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "3df760cfadfe4b8c93ae47dc9c7a81b27fe17c048a57e6318cd15b0cf27f1cc8",
+      "prompt": "Deux passagers adultes, une femme aux cheveux blonds courts et un homme de teint olive avec des cheveux noirs, se hâtent avec leurs bagages cabine vers une porte d’embarquement vitrée. Un agent d’accueil fait signe à la porte. Un avion neutre et la passerelle sont visibles par les vitres, sans logo ni texte d’aéroport."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/018-1-des-vitrines-de-createurs.webp",
+      "label": "Des vitrines de créateurs",
+      "sha256": "d52cdb6fb02de04fc2cb06e57cffc2b958594a9a1f7fa6eff19027bf4c570dbe",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "c17f3233fc43739070d24d252582fe7446c8450fa29399ccf020bf7a7b9a86f9",
+      "prompt": "Sandra, femme blonde aux cheveux courts et trench ocre, accompagne trois visiteurs adultes devant une petite boutique de vêtements de créateurs dans une rue commerçante aux bâtiments en brique. Elle leur indique les pièces originales dans une vitrine. Décor urbain sans nom de ville ni symbole."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/018-2-une-visite-dans-un-bistrot.webp",
+      "label": "Une visite dans un bistrot",
+      "sha256": "123cb1e752f8578ddc9fb1f59d0c703f12bff1babd5b165fb6ffe7b2cdbe1820",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "70d6b359d7eb53f3a1a4674d2029086e244bf76c3941b401a724c0448554e51a",
+      "prompt": "Étienne, homme blanc à barbe rousse et veste bleu foncé, fait découvrir à deux visiteurs adultes de carnations différentes un ancien bistrot. Il leur montre le comptoir en bois autour d’un verre, décor chaud et modeste, bouteilles neutres, aucun mot sur les murs."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/018-3-une-visite-sur-le-quai-du-metro.webp",
+      "label": "Une visite sur le quai du métro",
+      "sha256": "3ebd688c4cf0fa616aae00288c5645e087845a2fff4b232abb8359e0747b37fd",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "37a41fc1284e6e146fccc04779425eeed03a4b11aedb23162cbd2eb9b2134faa",
+      "prompt": "Khaled, homme de teint brun aux cheveux noirs courts et à la veste terracotta, indique le quai du métro à deux visiteurs adultes avec de petits tickets. Un train neutre attend derrière eux, le quai souterrain est bien reconnaissable, aucun logo ni nom de station."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/021-1-choisir-un-logement-de-vacances.webp",
+      "label": "Choisir un logement de vacances",
+      "sha256": "f1df71c8b027f206d3a5157bdd65668eedd0ab79dd1d4518b0813142f3377019",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "3ec0e72249a22d67ca3aa159447e02a845c33231b23afb6f1150f88a692c108a",
+      "prompt": "Sonia, femme à la peau noire avec des cheveux courts, et Milo, homme blanc aux cheveux châtains, comparent des annonces sur un ordinateur portable à leur table. Ils se penchent ensemble vers un écran où l’on distingue des petites photos, notamment un chalet au bord d’un lac, sans texte."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/023-1-une-activite-dans-lecole-du-village.webp",
+      "label": "Une activité dans l’école du village",
+      "sha256": "aaa90d975f931eda1dbc4ca6c11be9cd48c9785b8282c0b361dd5b2d146e743b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "f08f9134732839933e2774f8069bdc299f1c484a159d149437df8f8081e8c5d9",
+      "prompt": "Aurélie, jeune femme brune de peau claire en chemise bleu doux, anime une activité en petit groupe avec quatre enfants et un adulte de l’école dans une salle de village malgache ordinaire. Les élèves échangent autour d’une table avec cahiers, salle lumineuse, scène du quotidien sans caricature ni marque."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/026-1-ameliorer-un-cv.webp",
+      "label": "Améliorer un CV",
+      "sha256": "e11adcc0f9656a749b5fa0cae5dd16a2f19f703a1128afba7af464b56185172a",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "35b213ed821b5ebb1791253d29e5d9aa41afea0d6b934782d693cddf754a0bc3",
+      "prompt": "Amandine, femme aux cheveux blonds frisés, et Pierre, conseiller en emploi d’âge mûr de teint brun foncé avec chemise beige, examinent un CV imprimé sur un bureau. Il pointe une rubrique du document et elle écoute. Le texte du CV reste illisible. Cadrage montrant leurs silhouettes assises en entier, table de biais."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/029-1-un-entretien-devant-trois-recruteurs.webp",
+      "label": "Un entretien devant trois recruteurs",
+      "sha256": "7acec83054150b403669d596ed8b21d8c8b34b9459e10a037c2996aca03c83bd",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "95b78624a80fbebf60e2fce077e2032cf969db74260de80674b4c3dc3e8a4ccd",
+      "prompt": "Thibaut, jeune adulte aux cheveux châtains en veste légère, passe un entretien devant exactement trois recruteurs adultes d’âges et de carnations variés dans une petite salle de réunion. Les recruteurs sont disposés en face de lui autour d’une table, tous les quatre visibles. Des feuilles sans texte et de l’eau sont sur la table."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/031-1-une-interview-pour-un-journal-etudiant.webp",
+      "label": "Une interview pour un journal étudiant",
+      "sha256": "0ba6f57b2239f98815b9c2213ba29fb557d8759be3c980bb92a032c43f8f341b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "73cc60b8972cfbb4cb4bf355c2e3c0f90d46d44c4edb6d806bf16aa852a9cca1",
+      "prompt": "Léa, jeune femme de teint brun clair aux cheveux noirs mi-longs et portant un pull vert, répond à un jeune journaliste étudiant d’ascendance asiatique qui prend des notes dans un carnet. Petit bureau de rédaction en milieu universitaire, sans mots lisibles ni marque. Les deux personnes apparaissent sur des sièges ordinaires."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/033-1-le-potager-de-la-residence.webp",
+      "label": "Le potager de la résidence",
+      "sha256": "462acadf628ce9f8dfc3264656e0e1bdb075c8cf54a753621a2e252d1445d9e1",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "615aabb118c8c60d92d8689835d824498df61b3c2b6f9a130a325a1f1c2be40e",
+      "prompt": "Damien, homme barbu de teint clair avec une chemise à carreaux souples, montre à Benjamin, homme noir à la silhouette élancée, le potager partagé au pied d’une résidence. Bacs à légumes au premier plan, panneaux solaires visibles sur une toiture et récupérateur d’eau discret, tous deux entiers et en conversation."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/036-1-trier-les-dechets.webp",
+      "label": "Trier les déchets",
+      "sha256": "d112b7c05e9b8aac0c9c0d193e8d16af872c63e6c971349733a5ecdf39918584",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "959e0ec044e3a8f7861ba991fe9f575d71bcb075f1a16af1cfdd05efbda5ec5e",
+      "prompt": "Léa et Jean discutent devant exactement trois bacs à couvercle dans un espace de recyclage ordinaire. Le bac de gauche est entièrement blanc, celui du milieu entièrement jaune et celui de droite entièrement vert. Une bouteille en verre et un pot figurent parmi les objets, sans logo. Deux adultes entiers et aucun autre bac."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/038-1-un-cafe-sur-une-place-de-stationnement.webp",
+      "label": "Un café sur une place de stationnement",
+      "sha256": "2913337e6b82b4529094c81532091185b145e70090acdebb28da1dfdd00645dd",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "4bba8f44810369108dd0c755734aedac48379164f1a4be300d3fb1f53efcc9b8",
+      "prompt": "Des bénévoles et deux passants discutent en buvant du café sur une place de stationnement urbaine temporairement aménagée avec petite table et plantes. Le marquage de la place au sol la rend reconnaissable. Rue neutre, pas de panneau ni slogan lisible, adultes de profils variés."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/041-1-une-consultation-medicale.webp",
+      "label": "Une consultation médicale",
+      "sha256": "cd43511dba17e6aea70df6769115fb6da9a9d97b23e023a2f1af6e2639bd8111",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "e67f4800013d8bcfad8c4fbbfeb16bc0c1b79161491651c638b9026d25433ed1",
+      "prompt": "Maxime, homme adulte de corpulence forte, peau brune et cheveux courts, explique sa situation à un médecin d’âge mûr au teint clair. Échange calme de part et d’autre d’un bureau, cabinet ordinaire, chaises simples, silhouette des deux interlocuteurs visible et pas de logo ni affiche écrite."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/044-1-parler-de-la-gym-dans-une-emission.webp",
+      "label": "Parler de la gym dans une émission",
+      "sha256": "19b38e151899101f6837a5b59b1accd925c298ade21334c320f92a552c8430c7",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "7ac7d19b2df6696215c1302d690a80894c4bafb529ebcb500caeed31074be3e7",
+      "prompt": "Dans un studio de radio sans logo, un animateur adulte au teint brun clair et cheveux poivre et sel interroge Tristan, un jeune adulte noir de profil sportif, en tenue de ville. Deux micros clairement visibles sur leurs pieds, casques audio, indicateurs non lisibles. Tous deux sont assis sur des sièges ordinaires de part et d’autre d’une petite table."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/046-2-nager-pour-se-detendre.webp",
+      "label": "Nager pour se détendre",
+      "sha256": "e5736fc00a6051645e373895f34089eb9fe1e4d4512eee80d899c34883be8b55",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "8e41bc285365ed59598d424c2670d16669195f3fa7c924d5a25043d58cbf265f",
+      "prompt": "Alice, femme adulte à la peau brune et au bonnet bleu doux, nage réellement dans une ligne d’eau d’une piscine couverte claire. Son corps entier est en grande partie visible dans l’eau, mouvement naturel et discret. Installation sportive neutre et lignes d’eau nettes."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/051-1-une-fuite-dans-la-salle-de-bain.webp",
+      "label": "Une fuite dans la salle de bain",
+      "sha256": "914df0bdcaadc00a2bd953892374a77a4e3114bd3445c87038ab0b548a16e910",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "bcb90deae18e023065226ae7410e596216f46a4e58f092c1c0a7c822122a7979",
+      "prompt": "Laurie, femme adulte de peau claire aux cheveux bruns et coupe courte, laisse un message au téléphone dans sa salle de bain. De l’eau coule lentement près d’un tuyau sous le lavabo et s’étale sur le carrelage. Elle reste en retrait de la flaque, visiblement préoccupée. Pas de coordonnées affichées."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/051-3-un-appel-au-serrurier.webp",
+      "label": "Un appel au serrurier",
+      "sha256": "0caf93e26b43f38c3a8ded36a61a4b6bb9e391e12d5708151f10edb6c66283d9",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "04b75b65fe38028f35a3180f6c8ac8569727733b35f55819e85059221f1ff3e5",
+      "prompt": "Arthur, homme adulte aux cheveux bruns et en pyjama bleu marine, est dehors devant la porte fermée d’un immeuble. Il laisse un message au téléphone, l’air pressé. Porte et serrure visibles, décor neutre et simple, aucun professionnel n’est arrivé."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/053-1-une-emission-sur-les-superstitions.webp",
+      "label": "Une émission sur les superstitions",
+      "sha256": "755033c6614b19f42ffb0d7138a1195231c5f6ac18c955f9a1a4f096de7a975d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "94cabacace53b8abd41e919d1cec59ec0596e973acb44081d347e3fb057aadfa",
+      "prompt": "Djamila, femme d’origine marocaine au teint olive et aux cheveux bruns bouclés, intervient dans une émission face à un animateur de radio d’âge mûr, homme noir aux cheveux courts grisonnants. Deux microphones sur pieds, studio calme, deux interlocuteurs visibles, composition différente de l’émission sur le sport."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/056-1-un-ordinateur-en-panne.webp",
+      "label": "Un ordinateur en panne",
+      "sha256": "53f12b278d88a671253b9cf5ffa1e55a6ec9b4870054f156a6de608815a285cf",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "c542e67b5496778e5be6bc5d4c2babb3877bed7b48ed7b095f9e7e28b60462f0",
+      "prompt": "Dans un bureau, un homme adulte de teint clair regarde avec inquiétude son ordinateur portable à écran éteint. Sa collègue asiatique aux cheveux longs et à la chemise vert clair lui propose de l’aide près de lui. Pas de texte ni symbole sur l’écran, décor de bureau ordinaire et naturel."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/057-1-une-annonce-au-hall-des-departs.webp",
+      "label": "Une annonce au hall des départs",
+      "sha256": "b829fb34624818308bad817995874dc29493cbbd00a81e445aa96c73a93b8159",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "7cfe9d30951ad43e86b0f9c44d7467396d34d9259e1d0aea0d3f2c29f8ff561a",
+      "prompt": "Dans un hall de départ, des voyageurs adultes de profils variés près d’un comptoir de compagnie aérienne lèvent la tête en entendant une annonce. À travers les grandes vitres, le tarmac est enneigé et la neige tombe. Les comptoirs, l’écran et l’avion restent sans texte ni marque."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/058-1-une-reunion-dans-une-entreprise-textile.webp",
+      "label": "Une réunion dans une entreprise textile",
+      "sha256": "677a35b792115dc1f6c57c367fb7cd758e4aa77d91da59f8fd50db85885508f7",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "f389f2feb6ce329fda8c47cce737132ce8d12724a350a525f5e27985cf6ff4b2",
+      "prompt": "Vincent, adulte de peau claire et cheveux bruns, en veste bleu foncé, assiste à une réunion avec une femme collègue de teint brun et un responsable plus âgé à lunettes. Des échantillons de tissu discrets donnent le contexte professionnel. Les personnes restent visibles autour de la table et l’ambiance est formelle."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/058-2-un-studio-de-films-danimation.webp",
+      "label": "Un studio de films d’animation",
+      "sha256": "d1e365c3c583f932c7932227556fca975fabbaf22718feddade8246e8afb9a5b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "5c33857ba1d4f7a405975dbc75f425e6f37229c60be871acc5ca627070d4018e",
+      "prompt": "Fanny, jeune femme noire aux cheveux bouclés courts et aux baskets, dessine un personnage de dessin animé sur une tablette graphique dans un studio d’animation. Un collègue et une collègue de profils différents travaillent sur d’autres postes. Écran avec images de mouvement sans texte ni personnage connu."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/058-3-au-travail-en-costume-et-cravate.webp",
+      "label": "Au travail en costume et cravate",
+      "sha256": "cbfe41ba119d99de769fa11e15f63c8d4df265fb7a0f5f9e3a28e04d96ffa180",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "4d62e91393159a9d7542f4e45ccb21fce83eddcde618343cf545e5f8031f5b5a",
+      "prompt": "Karim, homme de teint olive aux cheveux noirs, porte un costume anthracite et une cravate bordeaux au bureau. Il échange un document avec une collègue en tenue professionnelle, les deux personnes visibles en entier. Quelques postes informatiques neutres donnent le contexte, aucun logo et aucune écriture visible."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/061-1-une-coach-a-la-radio.webp",
+      "label": "Une coach à la radio",
+      "sha256": "ea4aa8e7f2e980b48c4195fdddaf24d5f658dcb14e9f350514420fa59e08ab2b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "d18d9d6537351a22b87e7b28df22a145caeb440317f4265b066dff3df260a53e",
+      "prompt": "Adeline, femme d’une cinquantaine d’années à la peau claire et aux cheveux gris bouclés, et Arthur, animateur plus jeune à la peau brune avec chemise turquoise, discutent dans un studio équipé de deux micro-casques. Cadrage large, lumière mate, décor différent des deux autres interviews radio."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/063-1-une-interview-sur-lentraide-du-quartier.webp",
+      "label": "Une interview sur l’entraide du quartier",
+      "sha256": "ad27cc416d96fa9d1e087c49c249070fe0b3ffff451a20d8e6fbfd104fd4cf5e",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "69599c17cc88b384c1d7f3fc39c41f678ecda477bde1087e58cd9355f25a8183",
+      "prompt": "Une journaliste aux cheveux noirs courts interroge Gaëlle, femme d’une quarantaine d’années avec lunettes et veste vert forêt, près de l’entrée d’un café de quartier. Un petit micro et, en arrière-plan, deux bénévoles discutent autour d’une table. Rue verdoyante sans emblème ni texte. Les deux interlocutrices visibles entièrement."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/065-1-un-avis-sur-une-robe-asymetrique.webp",
+      "label": "Un avis sur une robe asymétrique",
+      "sha256": "96df61755b5100cea2d3ded274a2a09da6538b7e27280355f15151b2e2f957b0",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "b0d0494967befd1fbc6c187bb54e5596cd95031382ae1ea9738502559fdcb59d",
+      "prompt": "Stéphanie, jeune adulte métisse élancée, porte une robe originale vert moutarde et rouge, avec une manche réellement longue et l’autre réellement courte. Claire, de peau claire et aux cheveux roux attachés, lui donne son avis. Intérieur simple et lumineux, deux femmes visibles en entier, aucune marque."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/068-1-un-echange-de-services.webp",
+      "label": "Un échange de services",
+      "sha256": "b0947be4439f97e723ec46c77c2e9dedd19c52542a6c32860ef4b017e0cd8f77",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "58b3511c38c38794446e1a45400623170ff84a816883e7577a701a92de639354",
+      "prompt": "Manon, femme noire aux cheveux bouclés courts, explique une idée à Claudia, femme brune de petite taille, et à Félix, homme blanc aux cheveux châtain et lunettes, assis autour d’une petite table dans l’appartement. Un rouleau de peinture et une caisse à outils discrets dans la pièce, surfaces et vêtements neutres."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/072-1-un-avis-enthousiaste-apres-lexposition.webp",
+      "label": "Un avis enthousiaste après l’exposition",
+      "sha256": "d0d0dc294cd062f65970dacee769bd825de13cd4d46c2ee5d5bb5143a500b562",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "22acf89af5c31952b54525fa587b668ff6bac1b7a0bec87e08f2bebfc9b87ded",
+      "prompt": "À la sortie d’une galerie, une journaliste aux cheveux noirs mi-longs et veste anthracite tend un petit micro à Antoine, homme souriant et enthousiaste avec moustache, pull bleu et cheveux courts. Derrière eux, une toile vivante présente des formes et des lignes colorées. Les deux adultes entiers."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/072-2-un-avis-sceptique-apres-lexposition.webp",
+      "label": "Un avis sceptique après l’exposition",
+      "sha256": "2c5c250e9e89e41ca7b4684d23d54b0e520df23182ef8d85c660c765f4a0269a",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "30ec4178da6f5add4b42d06289cb8dc3d6b0ac41f213d811fe5b93cba01d8ce1",
+      "prompt": "Dans la même galerie aux murs ivoire et au sol en bois clair, la même journaliste aux cheveux noirs et veste anthracite interroge Laure, femme adulte aux cheveux roux courts et cardigan vert, qui répond d’un air sceptique. Une toile contemporaine discrète derrière elles, composition autonome. Deux adultes entières et aucune écriture."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/072-3-un-avis-partage-devant-les-uvres.webp",
+      "label": "Un avis partagé devant les œuvres",
+      "sha256": "19d6d813801fd3653c91702cbde8ef35e36205b37dc902544ee4bae5e7984aa3",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "2bec371303fc0ae3a9d570647de8b6bb36787ddcbcaf51722df1be7528f516d2",
+      "prompt": "Dans la même galerie aux murs ivoire et au sol en bois clair, Tania, une femme à la peau brune et aux cheveux longs attachés, regarde avec une expression réservée des figures abstraites aux formes inhabituelles. La journaliste aux cheveux noirs et veste anthracite l’écoute avec son micro abaissé, deux adultes visibles."
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/075-1-choisir-un-restaurant-entre-amis.webp",
+      "label": "Choisir un restaurant entre amis",
+      "sha256": "216723bf4d4b0d26d9c25bde18536622299455eaede19f47563121536c20b73d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "20e8c3573e69e3de8037de3a999b6a2fc5937b689ff31819cbac2a2e4adbadd6",
+      "prompt": "Éléonore, Lucie et Bertrand, trois adultes d’apparences distinctes, discutent ensemble autour d’une table de salon à propos d’un restaurant pour un anniversaire. Éléonore réfléchit, Lucie réagit et Bertrand propose une idée d’un geste. Trois personnes et une scène de conversation"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/mobile-a2/077-1-mieux-regarder-un-tableau.webp",
+      "label": "Mieux regarder un tableau",
+      "sha256": "27d0ba18daf0155338c495c12acbacf416ec2fd01c59c8b1e51b533d53f06f15",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "source": "Mobile A2, scène de compréhension orale",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "c69c9725ba4be716aa7ff667e7576dec1bd43c557fa768508498ac63b8e1cd0d",
+      "prompt": "Dans un séjour clair, Serge indique à Marc un autre endroit d’où observer un tableau minimaliste très pâle avec quelques fines lignes. Deux hommes en vêtements ordinaires et différents, Marc regarde le tableau et Serge pointe l’endroit. Les deux interlocuteurs et la toile bien visibles, sans prix ni cartel."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-2-suite-1-1-de-la-peinture-et-de-la-sculpture.webp",
+      "label": "De la peinture et de la sculpture.",
+      "sha256": "18f27662236e9cdfb9b99efc2db90bd63d76c0e7cdc5851c33112295f00eae34",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "206e902c89a1f218bd7b314a0ab29c4b2468079fae95de83b8622f069c2e4f97",
+      "prompt": "Artiste adulte aux cheveux noirs bouclés et au pull bleu doux dans un atelier. Elle peint une toile sur un chevalet avec une main, et juste à côté une sculpture d’argile clairement inachevée avec un outil de modelage sur son établi. Peinture et sculpture bien distinctes."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-2-suite-1-2-de-la-danse-et-du-chant.webp",
+      "label": "De la danse et du chant.",
+      "sha256": "358daf13e991c43a645d8d8a765b8899aa54fd7f5a5c006705b316c9a15f5cc0",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "3e9588b157d58703470cb2f14d52264a9ab87a15a54a9315be6065c02e8ae574",
+      "prompt": "La même artiste se tient dans une salle de répétition simple. Elle danse un pas ample en chantant dans un micro tenu près de la bouche. Voir clairement les pieds et le geste de chant."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-2-suite-1-3-de-la-couture-et-de-la-photographie.webp",
+      "label": "De la couture et de la photographie.",
+      "sha256": "56e7e540169fc8a9142f3b8a7828ca357593cfd6fe1f89f1ca9c7c1bd83c0436",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "d8c7c60a79f2dd00f8cf1b037a1792981a5db4d55424b30c03e6801514702712",
+      "prompt": "La même artiste guide une étoffe sous le pied d’une machine à coudre, et un appareil photographique équipé d’un objectif ainsi que deux tirages de photos sont bien visibles à côté. Les deux activités sont lisibles."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/006-1-suite-4-1-une-bouteille-et-le-diner.webp",
+      "label": "Une bouteille et le dîner.",
+      "sha256": "22c2637d3bb13a105671d952ee049d2533a6fe0a067d2e4584e0bf79cb7c7c89",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "57e4be1022835a671183e54b10683b890f5473ed52098bb23c60b53ee8bb63eb",
+      "prompt": "Une bouteille de boisson en verre sans étiquette et un dîner complet sur une grande assiette, légumes et plat salé, juste ces deux éléments bien séparés."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/006-1-suite-4-2-des-fleurs-et-des-serviettes.webp",
+      "label": "Des fleurs et des serviettes.",
+      "sha256": "40fc917ea693bead85eb559bd0c493754a26cd794bab0a26e298b126ff939799",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "b7b77a2bf905a9ec4910c0c9953e69562bc94cf75722b3dafa15831a679e22a5",
+      "prompt": "Un bouquet de fleurs fraîchement cueillies et une pile de serviettes de table en tissu blanc, côte à côte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/006-1-suite-4-3-des-livres-et-des-jeux.webp",
+      "label": "Des livres et des jeux.",
+      "sha256": "460f8c743d9bca401b4de9a0b642a6b8c7d5b4c9372952a3f3c66de9218ead4f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "ee9c443af7fb7a7b2ab769c834b52a93e5b6f6e2ae0ad69798b01c8414a50120",
+      "prompt": "Une pile de livres et un jeu de société ouvert avec un petit plateau, pions et dés, disposés côte à côte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/017-1-suite-1-1-monter-dans-lavion-tout-de-suite.webp",
+      "label": "Monter dans l’avion tout de suite.",
+      "sha256": "1537c7b6566f565a9ba06a09b2e4effc7032189def85e00407e31b22e8026904",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "cdc77d675539ec4d61e8bc8c2e3db746e7ff377eb84db59df62e7878991aee45",
+      "prompt": "La même paire de voyageurs adultes, une femme en veste terracotta et un homme en veste bleu foncé avec des bagages cabine, pénètrent dans un avion sans logo en suivant la passerelle ouverte de l’aéroport. Porte de l’avion reconnaissable."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/017-1-suite-1-2-recuperer-leurs-valises.webp",
+      "label": "Récupérer leurs valises.",
+      "sha256": "766f2068484526923a4ca191975b1866169265de3096be3c26918d823eece32e",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "e624e5e60842d4bbfbba8e2b659541fce012f58634998885f211d7e4eb0efeb5",
+      "prompt": "La même paire de voyageurs récupère des valises colorées sur le carrousel à bagages, une main saisit la poignée d’une valise. Aucune porte d’avion."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/017-1-suite-1-3-aller-au-bureau-des-billets.webp",
+      "label": "Aller au bureau des billets.",
+      "sha256": "8b4f9edfe1fa3b29024728d741a37fbd72fcd8c5f3a5627596fa404f31b15cc6",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "9c724066de6dfe082d31f1f5ab71aff721f865d7dcdc58ef2582dee988888f68",
+      "prompt": "La même paire de voyageurs demande des billets à un agent derrière le comptoir d’un guichet de vente, le guichetier leur tend deux cartons étroits. Ni bagages sur un tapis ni porte d’avion."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/044-1-q3-1-en-courant-et-en-faisant-des-etirements.webp",
+      "label": "En courant et en faisant des étirements.",
+      "sha256": "bc8447f3c130e6fb03d575f74ca7da6d7884c34eef4e77a2b82576c3aae99de3",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "a87209df2e77b758bb2b4db6d7fa05c05272024dac3150be7745a866be2bac66",
+      "prompt": "Dans une zone de sport en plein air, deux adultes courent en même temps que deux autres font un étirement debout du mollet, mains appuyées à un mur bas. Les deux actions course et étirement sont très claires dans une scène continue. Visages et corps naturels."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/044-1-q3-2-en-portant-des-poids-et-en-sautant.webp",
+      "label": "En portant des poids et en sautant.",
+      "sha256": "231c77d04cad39a8661ff99deeabc090f54d21250a26c184d2be05be5fb6120c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "87ca4025795aaba1af177394fa6b135a32b4f1da9af8c72b7b7db7c00293aa5e",
+      "prompt": "Dans la même zone de sport, deux adultes soulèvent de petites haltères, tandis que deux autres exécutent un saut sur place avec les pieds décollés du sol. Deux actions claires, aucun vélo."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/044-1-q3-3-en-marchant-et-en-faisant-du-velo.webp",
+      "label": "En marchant et en faisant du vélo.",
+      "sha256": "6a86e8d57be10532fa847a9702cce181f7116987ba40a14e36124b0103ea4897",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "d1d58eaf5f135b159dd8a1fe742e5274286e2d8115e1aefaa9b6aba589a89516",
+      "prompt": "Dans la même zone de sport, deux adultes marchent à pied, un troisième adulte roule à bicyclette à côté. Ni charge ni geste d’étirement."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/046-3-suite-3-1-a-la-montagne-ou-a-la-campagne.webp",
+      "label": "À la montagne ou à la campagne.",
+      "sha256": "a31b6aa78e71665f9381327cb7a30f738e30e623f39cb419eef9c84c295426d8",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "9a48af506e60a31b982b83382e5c6c6d55d7a5fe7b99cba1330c739d019e0d07",
+      "prompt": "Un paysage continu de chemins de randonnée, prairie légèrement vallonnée avec une ferme au premier plan, sommets de montagne à l’arrière-plan, un adulte marche sur le sentier, ciel clair, aucune rivière ou mer."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/046-3-suite-3-2-en-centre-ville-ou-dans-les-gares.webp",
+      "label": "En centre-ville ou dans les gares.",
+      "sha256": "6e6fb279e0efa44483175178f09ea921c2114cdd1596c14907cc3691353f2ad9",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "508a1bc6a95f92447345037c604fcd7e51b63cee149fc284249dbf5fb5c2b369",
+      "prompt": "Un paysage urbain continu. Un adulte marche parmi les bâtiments d’un centre-ville sur une place piétonne à côté d’une gare vitrée où un train se voit derrière la façade. Pas de montagne ni de mer."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/046-3-suite-3-3-au-bord-de-la-mer-ou-dans-les-ports.webp",
+      "label": "Au bord de la mer ou dans les ports.",
+      "sha256": "c6399036d25bff886f58371d1d2c6a88c8b277a56f3b605787213df507e07407",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "368eea4f8c341dbb43af1cb28e8efe5e0477262619c7783239ed663580d3b590",
+      "prompt": "Un adulte se promène au bord de la mer sur un chemin qui rejoint un petit port avec quelques bateaux et des quais. Mer et port reconnaissables dans la même scène, ni montagne ni train."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-2-1-par-terre-devant-lui.webp",
+      "label": "Par terre, devant lui.",
+      "sha256": "991793d924dbcee054fb308d954cda33e1d2b03209fa5599ffb304ff80bb33a0",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "9b78959f1eea854f43f2a12a041cffcaa9d7c7307282f7dbc1271bf6e3cbedac",
+      "prompt": "Intérieur d’une rame de métro neutre, vue large de biais. Alexis, homme noir avec pull bleu nuit et cheveux courts, est assis avec un livre sur les genoux. Un sac à dos rouge sombre repose uniquement sur le sol bien visible juste devant ses deux pieds. Le siège contigu à Alexis et le porte-bagages au-dessus sont entièrement vides."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-2-2-sur-le-siege-a-cote-de-lui.webp",
+      "label": "Sur le siège à côté de lui.",
+      "sha256": "71736b8729ee058119d7e236625470d38a8c779a97d80e3f3b00d2bf89304b1c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "e8632c02afb961a714cccbfa65b66b68b014bf9811957ca53ab64107d5219576",
+      "prompt": "Même rame, même homme assis et cadrage. Son unique sac à dos rouge sombre repose bien sur le coussin du siège contigu, à droite d’Alexis, au même niveau que ses genoux. Le sol et le porte-bagages sont vides."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-2-3-sur-le-porte-bagages-au-dessus-de-lui.webp",
+      "label": "Sur le porte-bagages au-dessus de lui.",
+      "sha256": "d6e1a1db58b451693505dc2c2ff6fc625a27892a9b3f4da845dec757c7e3722b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "2fc9e776b8b994fb1c74c0cef31352710ab64549b3b05bf4121cc7e5e1daa24d",
+      "prompt": "Même rame, même homme assis et cadrage. Son unique sac à dos rouge sombre est posé sur une tablette porte-bagages métallique au-dessus de sa tête. Siège contigu et sol vides."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-9-1-de-lui-preter-son-telephone.webp",
+      "label": "De lui prêter son téléphone.",
+      "sha256": "a42619df8131bb2de1010b41e734b3ab52fec21554e7e058dd3f9ed7baaa6db2",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "59880c0b4016102f510bd8e682cc802286536658e894bf708b2711cbb5b79507",
+      "prompt": "Alexis, homme noir en pull bleu nuit, tend une main vers Chafika, jeune femme de teint olive en veste fauve, qui lui prête un smartphone identifiable avec un écran noir. Les deux adultes en entier et le téléphone clairement visible entre leurs mains. Pas de clé."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-9-2-de-lui-preter-ses-cles.webp",
+      "label": "De lui prêter ses clés.",
+      "sha256": "bc82b536cb4cb8d942bd551a644798566fffda10860f8f9496a02744ec68b950",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "98ecf7e3c61ea5b5fe43798e0dd2eba270e94587d720eb0c2d11db52107f3b2f",
+      "prompt": "Les mêmes Alexis et Chafika et la même scène. Elle lui prête un trousseau avec deux clés de maison, il ouvre la main pour le recevoir. Les clés visibles, aucun téléphone."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-9-3-de-laccompagner-a-la-banque.webp",
+      "label": "De l’accompagner à la banque.",
+      "sha256": "6d546dea4ff908e481f303a607126bce31e1c8d46a79825ce2885a215f8f0785",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "ec3158873c7360cb7a21f10a199ea6d25632a86a20b9c1ff6a137e53e60b6595",
+      "prompt": "Les mêmes Alexis et Chafika marchent ensemble vers l’entrée d’une banque neutre, distributeur mural gris et guichets visibles derrière la porte vitrée. Rien ne passe de main en main, aucun logo, pas de texte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/053-1-q1-1-repandre-de-leau-de-mer-dans-la-maison.webp",
+      "label": "Répandre de l’eau de mer dans la maison.",
+      "sha256": "42a922fc0da2d4a87d315aca6f3ef8c13b4c3a0e157af93bf356fc91bfabfe23",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "a438bcd7b87f110f4a63749b11fefbe09c8e69b854c1a7001dfeea92afd2f554",
+      "prompt": "Femme adulte aux cheveux bouclés, teint olive, en haut jaune doux, dans une maison près de la mer avec une porte ouverte sur le rivage. Elle verse un peu d’eau d’une cruche sur le sol carrelé, geste bien visible. Le littoral indique l’eau de mer. Pas de table utilisée ni geste à la bouche."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/053-1-q1-2-siffler-dans-la-maison.webp",
+      "label": "Siffler dans la maison.",
+      "sha256": "fffdef681ff0a2196cb8d7b738fa29b5656493c0a8d86c54f7fe8bb61eed40b4",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "e758481ebb257c5dc36c750b7002b52a87ad7d6a62bedc82dc826aff44b1a183",
+      "prompt": "Même femme et même pièce de maison au bord de la mer. Debout mains libres, elle siffle clairement avec ses lèvres pincées. Deux très petites notes discrètes près de la bouche peuvent préciser le sifflement, sans bulle. Aucun objet dans les mains."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/053-1-q1-3-sasseoir-sur-une-table.webp",
+      "label": "S’asseoir sur une table.",
+      "sha256": "48c3aaf4178905aa22c1c667ff190eadae605fec5fbdc4121b308be34f3f87cb",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "39022937b0cac4712562c0640ba5b91451f31224469afa5adfbb14695a4d4dbf",
+      "prompt": "Même femme et même pièce de maison au bord de la mer. Elle s’assoit clairement sur le plateau d’une table, les pieds dans le vide, une chaise inutilisée à côté. Pas de cruche ni sifflement."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/057-1-q1-1-parce-quil-neige-beaucoup.webp",
+      "label": "Parce qu’il neige beaucoup.",
+      "sha256": "e4db66d2fded086f9ba9cdee91277713cee8254203bfaff4929c329b43c5e625",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "05680e2876c6d896a95a5d7a0c27f4972d1e0b8fe03106816c0c76346ace38be",
+      "prompt": "Depuis le hall d’un aéroport neutre on voit un avion immobile entouré d’une forte neige en train de tomber. Tarmac, ailes et vitres couverts de neige. Quelques voyageurs au premier plan. Ni maintenance ni foule exceptionnellement dense."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/057-1-q1-2-parce-que-lavion-est-en-panne.webp",
+      "label": "Parce que l’avion est en panne.",
+      "sha256": "d61cbb9cca3dfe0cde0a7bf82705ac7a8563bc7a06dfbd3f6e81f0c645f2b1f8",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "a3a09f53338d07c74206dbbe82ee81e45aa6d789d56888e32f359c7fefea7f64",
+      "prompt": "Depuis le même hall, par temps clair sec, un avion est à l’arrêt avec panneau de maintenance de son moteur ouvert et deux techniciens qui l’examinent. Pas de réparation inquiétante, aucune neige ni foule."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/057-1-q1-3-parce-quil-y-a-trop-de-passagers.webp",
+      "label": "Parce qu’il y a trop de passagers.",
+      "sha256": "bc9250abd0a6d3b7ac9d918bd354d487273da227cfb95ee4f206cbc9021f65dd",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "ee904ff17b33c59fc3238db0fc3d8a4a7d1561c84fb3871b37dcb93f1bead385",
+      "prompt": "Dans le même hall par temps clair et sec, beaucoup trop de voyageurs patientent debout dans une très longue file serrée qui déborde la salle. Avion normal derrière la vitre, pas de maintenance et pas de neige."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/058-2-q1-1-elle-dessine-des-films-danimation.webp",
+      "label": "Elle dessine des films d’animation.",
+      "sha256": "c5ad3a6aded40dc967254eb068999f1798d9aa978c56b5ddee09172e78b991ae",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "761bddc0a7721d05b49ef41de440e8b4b4a501092c40ae5aa4d703ec8a529e3e",
+      "prompt": "Fanny, jeune adulte noire aux cheveux bouclés courts et en veste lavande, anime un petit personnage original sur une tablette à stylet. Sur le poste on voit plusieurs poses du même personnage qui montrent un mouvement animation. Pas de couture ni entretien."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/058-2-q1-2-elle-fabrique-des-vetements.webp",
+      "label": "Elle fabrique des vêtements.",
+      "sha256": "9551156b3fc56179299b43072e5e386590dd6e1e4d6ba4fbf6732a5b977a3e11",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "7fd5f1933ca2a090ded73f26cd31ec2b3bc05507e6c06b5dd986135c82cf7db0",
+      "prompt": "La même Fanny assemble un vêtement dans un atelier avec une machine à coudre et de l’étoffe, une veste inachevée et des patrons en papier visibles."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/058-2-q1-3-elle-recrute-des-employes.webp",
+      "label": "Elle recrute des employés.",
+      "sha256": "f242ae489ec9f7c55db2ecb1b8ef4c267f6796d65fc163f8832dc6e491061aec",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "491db97d8368cfe4a58c6896e6dd029439e0856616f516fffdd9514f1d665866",
+      "prompt": "La même Fanny mène un entretien de recrutement avec une candidate adulte et examine son CV à un bureau, elle pose une question. Pas de dessin, tablette ou machine à coudre."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/070-1-suite-1-1-des-vetements-et-des-aliments.webp",
+      "label": "Des vêtements et des aliments.",
+      "sha256": "4d56d736af7817c76f3ede73db6b710580af7848ed6fe4ccb05f78ef2d46904c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "8a38637d8f45fffd7ff2401ae8d8c21ee6dfb902b414d52324afd5a48c713931",
+      "prompt": "Un vêtement plié, par exemple une chemise ou un pull doux, et à côté un petit groupe distinct de produits alimentaires, un paquet de café neutre et du chocolat, sans logo. Exactement les deux catégories vêtements et aliments."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/070-1-suite-1-2-des-meubles-et-des-outils.webp",
+      "label": "Des meubles et des outils.",
+      "sha256": "1b4d86eeb833585e4f7ef5faef8b61fa7c0d518d15cae8ba68face47af7ab9b9",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "fa2ab1f41f18281a6628fcd78b34533ca9f1dbc40386bd8c13a672c27f0d312f",
+      "prompt": "Une chaise à côté d’un ensemble d’outils de bricolage reconnaissables, marteau et tournevis, groupe meuble et outils. Aucun vêtement ni aliment."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/070-1-suite-1-3-des-fleurs-et-des-jouets.webp",
+      "label": "Des fleurs et des jouets.",
+      "sha256": "921ca340811fbe43a54da7244f10529e6e1a28dd424b457398ddddaeccc0b1ad",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "1cf0cbe82de0be8655a68002f46f7106b1e9b26216c329b4c133ea9a2f422833",
+      "prompt": "Un bouquet de fleurs et de petits jouets sans marque, une voiture en bois et trois cubes, dans deux petits groupes distincts. Aucun vêtement ni aliment."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/077-1-suite-3-1-de-regarder-depuis-un-autre-endroit.webp",
+      "label": "De regarder depuis un autre endroit.",
+      "sha256": "8129cb0cc6e7491d3fed3cf69febdf77275f26384b42f2481db62d5dccea9a13",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "03b105500b88e5ee4b15ba7d45ad29ba1a971521d4470e509515e0eb1831ef33",
+      "prompt": "Deux hommes, Serge en chemise vert sauge et Marc en pull bordeaux, devant un grand tableau crème avec de fines lignes presque blanches dans un séjour clair. Serge indique du doigt un autre endroit au sol à gauche du tableau, Marc fait un pas de côté et tourne la tête vers la toile. Tableau reste au mur et lampe éteinte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/077-1-suite-3-2-dallumer-une-lampe.webp",
+      "label": "D’allumer une lampe.",
+      "sha256": "d123e7fc0aa97af95403be2ec4944748beca6d1ccc1084f14ac0888c25db5cf0",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "c340290d81a4573869300f3cd012c7f1080cb35360ec99b44c344284235fa4ad",
+      "prompt": "Les mêmes deux hommes et le même tableau au mur. Serge indique l’interrupteur d’une lampe sur pied et Marc allume la lampe avec la main, l’abat-jour est visible et éclairé. Aucun geste de déplacer le tableau."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/077-1-suite-3-3-de-decrocher-le-tableau.webp",
+      "label": "De décrocher le tableau.",
+      "sha256": "413da0bdaa9b8b8fecbd1c07e34f12f10957d6b636765206b730d7bb2121b308",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "db3cd4a65b746cab169ce57f1c9d65ba204d7e4d00a8bd243e46c82254dd5e47",
+      "prompt": "Les mêmes deux hommes et le même séjour. Marc saisit les deux côtés du cadre de la toile crème et soulève clairement le tableau pour le décrocher du mur sous le regard de Serge. Aucune lampe ou indication d’emplacement."
+    },
+    {
       "path": "/lib/images/tcf/co/qcm/mobile-a2/allumer-une-bougie.webp",
       "label": "Allumer une bougie",
       "sha256": "13f69d18874f82662a9f40b9301c9c31f0b61c0a8003282593f813c70bf0f869",

@@ -1,10 +1,12 @@
-import catalog from '../../../docs/grammaire/implementation/ecoutes-a1-scenes.json'
+import a1 from '../../../docs/grammaire/implementation/ecoutes-a1-scenes.json'
+import mobileA2 from '../../../docs/grammaire/implementation/mobile-a2-scenes.json'
 import type { TcfCoComplet } from '@/tcf/types'
 
 type ListeningScene = { audio: string; transcription: string; image: string; label: string }
 type SceneSupport = Pick<TcfCoComplet['support'], 'image' | 'images' | 'image_description' | 'images_descriptions'>
 
-const scenesByAudio = new Map((catalog.sources as ListeningScene[]).map(scene => [scene.audio, scene]))
+const sources: readonly ListeningScene[] = [...a1.sources, ...mobileA2.sources]
+const scenesByAudio = new Map(sources.map(scene => [scene.audio, scene]))
 
 /** Une modification de la transcription invalide l’association relue. */
 export function listeningScene(audio: string, transcription: string): ListeningScene | undefined {
