@@ -42,7 +42,7 @@
       "situation": "s4",
       "dialogue": 4,
       "image": "/lib/images/tcf/co/scenes/magasins/les-achats-4.webp",
-      "sha256": "f84fd78a5b0109bd8f6e01adf0af2205bda0906742ceeda37e614e274ef9b453",
+      "sha256": "168a585bdcf5c6c759335b0ae49327171bbd9988ccd7d2ab7db57b9c638d6e17",
       "source_batch": "active-audios-834",
       "review_note": "Étudiante souriante lisant une feuille tournée vers elle, ami qui la félicite dans un contexte scolaire ; aucun résultat chiffré."
     },
@@ -9286,15 +9286,15 @@
       "id": "co834-scene-achats-4",
       "label": "Féliciter une étudiante qui a réussi ses examens",
       "path": "/lib/images/tcf/co/scenes/magasins/les-achats-4.webp",
-      "source_png": "/workspace/generated_images/exec-54c47ccb-add9-478a-9b88-d623ad9433db.png",
+      "source_png": "/workspace/generated_images/exec-2622040c-977d-4d8b-b6d7-89275523a6f5.png",
       "prompt": "RECOMPOSER L’ILLUSTRATION FOURNIE EN PAYSAGE EXACT 4:3, quatre de large pour trois de haut. Préserver le style DESSINÉ CE/CO de référence, semi-réaliste aux contours fins, couleurs chaleureuses et ombres douces. La composition doit garder TOUS les personnages et tous les éléments utiles de la scène sans les étirer ni les rogner. Adapter naturellement le décor au nouveau cadre 4:3. Les personnages ont exactement deux bras et deux mains et des gestes anatomiquement corrects. Ne pas changer l’action, le lieu ni le sens de la scène. Aucun texte lisible, aucune lettre, aucun chiffre, aucun montant, aucune date, aucun jour ni mois, aucun logo, aucun signe de correction. Scène à conserver : Féliciter une étudiante qui a réussi ses examens. Vérification de sens : Étudiante souriante lisant une feuille tournée vers elle, ami qui la félicite dans un contexte scolaire ; aucun résultat chiffré.",
       "review_note": "Scène recomposée en 4:3, sans étirement ni découpe des éléments utiles. Étudiante souriante lisant une feuille tournée vers elle, ami qui la félicite dans un contexte scolaire ; aucun résultat chiffré.",
       "kind": "scene",
       "exercise": "tcf-a2-sb-co-4",
       "dialogue": 4,
-      "source_sha256": "9db701c4bcff425e3936c875b451190ce01f667755bbd1110244aafaa52869e4",
-      "sha256": "f84fd78a5b0109bd8f6e01adf0af2205bda0906742ceeda37e614e274ef9b453",
-      "bytes": 235080,
+      "source_sha256": "645142d48d6e9d2f92b0f28688260a53b05394c636ca4e232fa80dd21e58bec3",
+      "sha256": "168a585bdcf5c6c759335b0ae49327171bbd9988ccd7d2ab7db57b9c638d6e17",
+      "bytes": 284150,
       "status": "visually_reviewed",
       "domain": "co",
       "batch": "active-audios-834",
@@ -9430,15 +9430,15 @@
       "id": "co834-scene-famille-1",
       "label": "Demander à emprunter le téléphone d’un ami",
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-1.webp",
-      "source_png": "/workspace/generated_images/exec-92d8866d-1b00-4742-9b8f-83e7138c074e.png",
+      "source_png": "/workspace/generated_images/exec-3e0ae040-e931-4a07-ad89-cf18fe0aa24d.png",
       "prompt": "Modifier l’illustration fournie pour une composition RECTANGULAIRE HORIZONTALE AU RAPPORT EXACT 4:3, quatre de large pour trois de haut. Préserver fidèlement le style DESSINÉ semi-réaliste CE/CO, les couleurs chaleureuses et les contours fins de la référence. Recomposer le décor afin de garder l’action entière et tous les éléments utiles, sans étirer ni rogner les personnages, animaux ou objets. Anatomie naturelle, deux bras et deux mains par personne. Aucun texte lisible, lettre, chiffre, montant, date, jour, mois, logo, cadre ni signe de correction. Scène complète à conserver : Demander à emprunter le téléphone d’un ami. Contrôle de sens : La femme demande le prêt du téléphone tenu par l’homme ; ils se parlent face à face, aucun appel déjà commencé.",
       "review_note": "Scène complète en 4:3 ; proportions, style et éléments utiles conservés. La femme demande le prêt du téléphone tenu par l’homme ; ils se parlent face à face, aucun appel déjà commencé.",
       "kind": "scene",
       "exercise": "tcf-a2-sc-co-4",
       "dialogue": 1,
-      "source_sha256": "4212cc26d0508442774ca2f64545f20c102b878bd27c76eacb29fbd85ceb728c",
-      "sha256": "161d1b21807bc5eb9a4e45c516a8434846c0031fe4bb90e8856a12948eda9941",
-      "bytes": 205760,
+      "source_sha256": "d002390e7eeb0b5f9a5da5c2b8c4de70043867c1f174d81f9912ecc84e89e5e8",
+      "sha256": "be239567a5d835a75e76ba27440855559fdf239f69321d9d64ed3228be7202bf",
+      "bytes": 292550,
       "status": "visually_reviewed",
       "domain": "co",
       "batch": "active-audios-834",
@@ -9478,15 +9478,15 @@
       "id": "co834-scene-famille-2",
       "label": "Un adolescent a mal à la tête et parle avec sa mère",
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-2.webp",
-      "source_png": "/workspace/generated_images/exec-24acd699-0967-420b-9647-62d39ffd2ee3.png",
+      "source_png": "/workspace/generated_images/exec-679e2d61-4c8b-4689-b076-5880cfc60659.png",
       "prompt": "Modifier l’illustration fournie pour une composition RECTANGULAIRE HORIZONTALE AU RAPPORT EXACT 4:3, quatre de large pour trois de haut. Préserver fidèlement le style DESSINÉ semi-réaliste CE/CO, les couleurs chaleureuses et les contours fins de la référence. Recomposer le décor afin de garder l’action entière et tous les éléments utiles, sans étirer ni rogner les personnages, animaux ou objets. Anatomie naturelle, deux bras et deux mains par personne. Aucun texte lisible, lettre, chiffre, montant, date, jour, mois, logo, cadre ni signe de correction. Scène complète à conserver : Un adolescent a mal à la tête et parle avec sa mère. Contrôle de sens : Lycéen avec la main sur le front, mère inquiète et affaires scolaires ; scène fidèle au mal de tête avant les cours.",
       "review_note": "Scène complète en 4:3 ; proportions, style et éléments utiles conservés. Lycéen avec la main sur le front, mère inquiète et affaires scolaires ; scène fidèle au mal de tête avant les cours.",
       "kind": "scene",
       "exercise": "tcf-a2-sc-co-4",
       "dialogue": 2,
-      "source_sha256": "a8de7cdec155a7954745acde20230ec571ce9afe52c04e9a371fa9fa889ff74e",
-      "sha256": "c0c38116dc1c84aebd64da62455d709f9e65de39c2dec4f1d9d0ff11a982643e",
-      "bytes": 203956,
+      "source_sha256": "e6d60fe18231054a7554dca14ada2a7f6f6945c28dcec004018aed8ca7a0ba03",
+      "sha256": "ee51e213fbd090add91632c3af80d1903d70bee6afab3bb3f5a02ee8cfed0930",
+      "bytes": 248922,
       "status": "visually_reviewed",
       "domain": "co",
       "batch": "active-audios-834",
@@ -9526,15 +9526,15 @@
       "id": "co834-scene-famille-3",
       "label": "Deux élèves discutent d’un cours de musique non préparé",
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-3.webp",
-      "source_png": "/workspace/generated_images/exec-592f1974-f794-4273-b822-c4b5c2adbfa5.png",
+      "source_png": "/workspace/generated_images/exec-490297df-fa86-4674-b43e-1737278b8eb5.png",
       "prompt": "Modifier l’illustration fournie pour une composition RECTANGULAIRE HORIZONTALE AU RAPPORT EXACT 4:3, quatre de large pour trois de haut. Préserver fidèlement le style DESSINÉ semi-réaliste CE/CO, les couleurs chaleureuses et les contours fins de la référence. Recomposer le décor afin de garder l’action entière et tous les éléments utiles, sans étirer ni rogner les personnages, animaux ou objets. Anatomie naturelle, deux bras et deux mains par personne. Aucun texte lisible, lettre, chiffre, montant, date, jour, mois, logo, cadre ni signe de correction. Scène complète à conserver : Deux élèves discutent d’un cours de musique non préparé. Contrôle de sens : Deux garçons discutent devant une salle de musique ; cahier de portées vides et élève inquiet, aucun concert.",
       "review_note": "Scène complète en 4:3 ; proportions, style et éléments utiles conservés. Deux garçons discutent devant une salle de musique ; cahier de portées vides et élève inquiet, aucun concert.",
       "kind": "scene",
       "exercise": "tcf-a2-sc-co-4",
       "dialogue": 3,
-      "source_sha256": "52b78ee242a61e304645bac065483a6b16491272dad1646c23d715c22af2ae65",
-      "sha256": "1334c559d0a618a05e156a3baefbda802502d4421cc906ae4c273c657c156a94",
-      "bytes": 173226,
+      "source_sha256": "53898c8e9f5245d764027d2cdfb8473bf006b23490fe565a062da31222a15839",
+      "sha256": "3730fd49b8f60849e2384e801e5e329dd972bf23e1eeeced7a60add94cfe7b75",
+      "bytes": 206890,
       "status": "visually_reviewed",
       "domain": "co",
       "batch": "active-audios-834",
@@ -9574,15 +9574,15 @@
       "id": "co834-scene-famille-4",
       "label": "Une grand-mère téléphone en attendant son petit-fils pour déjeuner",
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-4.webp",
-      "source_png": "/workspace/generated_images/exec-1a410f28-16f8-49c8-9a71-5d2aa8b75f51.png",
+      "source_png": "/workspace/generated_images/exec-d92fda46-93c2-4c60-bfed-624fb88b36c0.png",
       "prompt": "Modifier l’illustration fournie pour une composition RECTANGULAIRE HORIZONTALE AU RAPPORT EXACT 4:3, quatre de large pour trois de haut. Préserver fidèlement le style DESSINÉ semi-réaliste CE/CO, les couleurs chaleureuses et les contours fins de la référence. Recomposer le décor afin de garder l’action entière et tous les éléments utiles, sans étirer ni rogner les personnages, animaux ou objets. Anatomie naturelle, deux bras et deux mains par personne. Aucun texte lisible, lettre, chiffre, montant, date, jour, mois, logo, cadre ni signe de correction. Scène complète à conserver : Une grand-mère téléphone en attendant son petit-fils pour déjeuner. Contrôle de sens : Grand-mère au téléphone devant deux couverts dont une place vide, pour le déjeuner oublié ; aucun horaire visible.",
       "review_note": "Scène complète en 4:3 ; proportions, style et éléments utiles conservés. Grand-mère au téléphone devant deux couverts dont une place vide, pour le déjeuner oublié ; aucun horaire visible.",
       "kind": "scene",
       "exercise": "tcf-a2-sc-co-4",
       "dialogue": 4,
-      "source_sha256": "1efbd7557a402199ae60b1035db77a65803aaddbba1925b28f50f8bf74659ae5",
-      "sha256": "3b56f3566e1d67dbeaeaf3434bf97a6337fe47bfefbcd9de11d22f8756652932",
-      "bytes": 239544,
+      "source_sha256": "3d2f321fcf746f33af4e3df9ed51ac48148ad60bd7ebe05c1bf34ff2cab38b9a",
+      "sha256": "598ba802d46fbda3cbbfcd9c18919184737cc232a78e9c700dc291521850c658",
+      "bytes": 267032,
       "status": "visually_reviewed",
       "domain": "co",
       "batch": "active-audios-834",
@@ -9622,15 +9622,15 @@
       "id": "co834-scene-famille-leurre-1",
       "label": "Faire les courses de légumes au marché",
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-leurre-1.webp",
-      "source_png": "/workspace/generated_images/exec-fa289c07-2ea3-4e91-b614-b8664ed7a331.png",
+      "source_png": "/workspace/generated_images/exec-651d49a4-e249-4c1c-b75b-75feedf7adae.png",
       "prompt": "Modifier l’illustration fournie pour une composition RECTANGULAIRE HORIZONTALE AU RAPPORT EXACT 4:3, quatre de large pour trois de haut. Préserver fidèlement le style DESSINÉ semi-réaliste CE/CO, les couleurs chaleureuses et les contours fins de la référence. Recomposer le décor afin de garder l’action entière et tous les éléments utiles, sans étirer ni rogner les personnages, animaux ou objets. Anatomie naturelle, deux bras et deux mains par personne. Aucun texte lisible, lettre, chiffre, montant, date, jour, mois, logo, cadre ni signe de correction. Scène complète à conserver : Faire les courses de légumes au marché. Contrôle de sens : Achat de légumes au marché, sans téléphone ni école ni repas familial ; ne correspond à aucun dialogue.",
       "review_note": "Scène complète en 4:3 ; proportions, style et éléments utiles conservés. Achat de légumes au marché, sans téléphone ni école ni repas familial ; ne correspond à aucun dialogue.",
       "kind": "scene",
       "exercise": "tcf-a2-sc-co-4",
       "dialogue": null,
-      "source_sha256": "dd6cbc05be1ef1d3a1abc5e59ea4e24d0c5a57c4d6ab8daf7aaffd24abe70038",
-      "sha256": "0d7a36ddf7969c2b35cf7bed0b03e7f1d960e49424e1b7e981348b84b2d9f661",
-      "bytes": 304306,
+      "source_sha256": "39249d34ff122b40a4fc4a632ccaa31136eaed41102a0799a23b63ec50be607f",
+      "sha256": "68d20c7021659dd56785fb10c17578a5569befe1ffaf538b2960ba8b16b88305",
+      "bytes": 356170,
       "status": "visually_reviewed",
       "domain": "co",
       "batch": "active-audios-834",
@@ -9670,15 +9670,15 @@
       "id": "co834-scene-famille-leurre-2",
       "label": "Jouer au tennis en plein air",
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-leurre-2.webp",
-      "source_png": "/workspace/generated_images/exec-60fef675-0a15-4eb1-a4dd-5e373b4b8983.png",
+      "source_png": "/workspace/generated_images/exec-890505d3-c19d-441d-a1ab-5ad88c2454ec.png",
       "prompt": "Modifier l’illustration fournie pour une composition RECTANGULAIRE HORIZONTALE AU RAPPORT EXACT 4:3, quatre de large pour trois de haut. Préserver fidèlement le style DESSINÉ semi-réaliste CE/CO, les couleurs chaleureuses et les contours fins de la référence. Recomposer le décor afin de garder l’action entière et tous les éléments utiles, sans étirer ni rogner les personnages, animaux ou objets. Anatomie naturelle, deux bras et deux mains par personne. Aucun texte lisible, lettre, chiffre, montant, date, jour, mois, logo, cadre ni signe de correction. Scène complète à conserver : Jouer au tennis en plein air. Contrôle de sens : Partie de tennis en plein air ; ne correspond à aucun dialogue de cette série.",
       "review_note": "Scène complète en 4:3 ; proportions, style et éléments utiles conservés. Partie de tennis en plein air ; ne correspond à aucun dialogue de cette série.",
       "kind": "scene",
       "exercise": "tcf-a2-sc-co-4",
       "dialogue": null,
-      "source_sha256": "ac9174cb1321c6ca410dcd446909e13f6824c748f7f0e0d5fe9ce03de99fda22",
-      "sha256": "2e91648e03ea1847d24ac46f663c2f631bc703ec064de001b4f371d1b082a094",
-      "bytes": 274700,
+      "source_sha256": "e4413d3afa66ea53a21f38a1f1b485984f2f54103cd6cd5cfd79db608320c1d7",
+      "sha256": "6145054135222cc1a33402f4c101ebedb9aa4760175aae94133b347bb4880d2b",
+      "bytes": 293828,
       "status": "visually_reviewed",
       "domain": "co",
       "batch": "active-audios-834",
@@ -60773,9 +60773,9 @@
       "path": "/lib/images/tcf/co/scenes/restaurant/boire-le-jus-d-une-amie.webp",
       "label": "Illustration existante : boire le jus d une amie",
       "domain": "ce-co",
-      "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "d533081b4109c8db299cea7b15c8a006aebadf35b221e977fd35d3bc683e1a48",
-      "bytes": 357892,
+      "generation_method": "imagegen",
+      "sha256": "9d2788bf5db15025b4c8e0bae0279c36446a6fdc33451f94d3f3b6e7a371a32b",
+      "bytes": 334034,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -60802,7 +60802,9 @@
           "register": "docs/tcf/corrections-interlocuteurs-20261115.json",
           "action": "replace_existing_scene"
         }
-      ]
+      ],
+      "source_png": "/workspace/generated_images/exec-1c94fa04-5075-4b25-8c3a-0c3e33086c42.png",
+      "source_sha256": "a0ab1f44d25272c4a01401368a7d28081f5453636c2b7f6880ed4c765299097f"
     },
     {
       "id": "retained-20261107-f43220550282",
@@ -61079,9 +61081,9 @@
       "path": "/lib/images/tcf/co/scenes/bibliotheque/prendre-un-livre.webp",
       "label": "Illustration existante : prendre un livre",
       "domain": "ce-co",
-      "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "c97639e38f0913ee3a2dfc4679fa6226c118ac19e63f659a9fe06cd5ec3bde62",
-      "bytes": 347286,
+      "generation_method": "imagegen",
+      "sha256": "caa1fa8690f3f341c0476b307161c8164680fd05d74045e66aeba05fc52342b6",
+      "bytes": 309116,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -61111,7 +61113,9 @@
           "register": "docs/tcf/cadrages-finaux-20261115.json",
           "action": "replace_framing"
         }
-      ]
+      ],
+      "source_png": "/workspace/generated_images/exec-eba24585-af3a-47ef-9bf5-bf7fdafdf7ef.png",
+      "source_sha256": "d7d486c1bd60f1a63952969b43dc3c10527fe866f648de9c5078fc33996efa35"
     },
     {
       "id": "retained-20261107-5979e5f11b80",
@@ -61293,9 +61297,9 @@
       "path": "/lib/images/tcf/co/scenes/bibliotheque/aller-a-la-bibliotheque.webp",
       "label": "Illustration existante : aller a la bibliotheque",
       "domain": "ce-co",
-      "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "39d6f6d4aa9f16a11854c6d87dc1b93d5dd2279f17158794878373c1a00b87f6",
-      "bytes": 440170,
+      "generation_method": "imagegen",
+      "sha256": "dc8f2ccdafffcda7f0b9d94b87b5fff30fe66bd5ffb9e12523be7159b0a7a15d",
+      "bytes": 306144,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -61315,7 +61319,9 @@
       "gallery_types": [],
       "gallery_themes": [],
       "style_references": [],
-      "reference_images": []
+      "reference_images": [],
+      "source_png": "/workspace/generated_images/exec-8f88a766-2877-4607-894b-30df8e590bbd.png",
+      "source_sha256": "0d8a1a2fba01fb78c8f42023e6864061c350ace54bc8f68049d43f116a7a532f"
     },
     {
       "id": "retained-20261107-58002b72b96b",
@@ -102755,10 +102761,10 @@
       "label": "Le verre de jus d’orange — dialogue en entier",
       "path": "/lib/images/tcf/co/scenes/reprises/dialogue-jus-orange-personnages-entiers.png",
       "prompt": "EDIT THE FIRST ATTACHED IMAGE to correct its framing and match the approved TCF painting style from the SECOND and THIRD attached references. The first image supplies ONLY the scene and existing interlocutors; the last two are art-direction references ONLY, never copy their people, studio or beverages into this scene. Warm softly painted semi-realistic digital illustration, gentle volumes and shading, fine discreet contours, natural warm colours and materials, believable anatomy. No photograph, 3D render, heavy black cartoon contours or flat vector art. Generate ONE coherent natural scene, native EXACTLY 1448 x 1086 pixels, 4:3 LANDSCAPE, with a MUCH WIDER view. Both actual main speakers must be visible and interacting with EACH OTHER, complete from top of head through all shoes, with generous margins and visible floor. Recompose furniture and camera distance naturally, not stretching the old image. No viewer-as-interlocutor, no missing speaker, no replacing the speakers with a third person mentioned in the text. Keep their existing depicted identities, roles and appearance, without claiming that uncertain voices or genders have been verified. All shoes plain unbranded with NO swoosh, tick, star, stripe, lettering or logo. No readable words, dates, day or month names, prices, amounts, time, calendar, clocks, branding, flag, watermark, speech bubbles, inset, photo collage or printed source transcript. Keep the same TWO adult women: Marine on the left, fair freckled skin, auburn hair in a messy bun and olive knit sweater; her friend on the right, warm medium-brown skin, dusty rose hijab and dark navy blouse. Marine is accidentally drinking her FRIEND'S orange juice from a clear glass and looks apologetic; the friend reaches gently toward THAT glass with a surprised open-hand gesture. No aggression. Keep the meaning of 'Attention Marine, c’est mon verre ... Je suis désolée'. WIDE FULL-BODY seated view in a small café with a SMALL ROUND PEDESTAL TABLE set slightly off to one side between them, NOT across their legs. Angle the chairs and table so BOTH women's entire legs and ALL shoes and chair feet are clearly visible. Give Marine dark plain trousers and brown shoes, her friend cream trousers and plain navy shoes. Their hands and the ENTIRE held glass must be inside frame. The tabletop can carry only a few unlabelled breakfast items and another glass, but must not dominate or hide legs. No extra main speaking person. Background patrons should be omitted for clarity. No written menu. Source transcript for semantic context only, NOT writing to draw: Attention Marine, c'est mon verre. Pardon ? Tu es en train de boire mon jus d'orange. Je suis désolée.",
-      "source_png": "/workspace/generated_images/exec-6328744b-8f74-46a8-abf9-fafcba97b36b.png",
-      "source_sha256": "65651c9c451d904da68e0b7d8e39ffdb8ab453d2b709c329e354315cf7fee7c7",
-      "sha256": "65651c9c451d904da68e0b7d8e39ffdb8ab453d2b709c329e354315cf7fee7c7",
-      "bytes": 2489122,
+      "source_png": "/workspace/generated_images/exec-5a7e1692-9456-4cec-bf9d-da57d9e45022.png",
+      "source_sha256": "e907df79e87608c3670e6c637e3d960ececbbb0676790d65940a4dfb3732d62f",
+      "sha256": "e907df79e87608c3670e6c637e3d960ececbbb0676790d65940a4dfb3732d62f",
+      "bytes": 2755500,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -191496,10 +191502,10 @@
       "label": "Présenter sa carte d’identité au cinéma",
       "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
       "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Au guichet d’un cinéma, un jeune spectateur adulte d’environ vingt ans, peau mate, visage étroit, cheveux très courts très bouclés et veste vert foncé, présente sa carte d’identité au contrôleur masculin aux cheveux gris, peau claire, gilet bleu et appareil auditif discret. La carte est tenue de dos, sans texte ni chiffre. Les deux se regardent calmement. Comptoir court de côté et entrée de salle avec écran de cinéma esquissé au fond pour distinguer le lieu. Corps et appuis cohérents, pas de contrôle médical, pas d’affiche d’âge ni prix ni numéro de salle.",
-      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-19-01-carte-identite-cinema-20261129.png",
-      "source_sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
-      "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
-      "bytes": 2301383,
+      "source_png": "/workspace/generated_images/exec-6a4a4bb7-4a2c-4c67-91e4-5e3d66f1b844.png",
+      "source_sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b",
+      "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b",
+      "bytes": 2276611,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -193229,7 +193235,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -193280,7 +193286,7 @@
       "reference_images": [
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
@@ -193339,7 +193345,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -193394,7 +193400,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -193445,7 +193451,7 @@
       "reference_images": [
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
@@ -193504,7 +193510,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -193614,7 +193620,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -193669,7 +193675,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -193779,7 +193785,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -193830,7 +193836,7 @@
       "reference_images": [
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
@@ -193889,7 +193895,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -193944,7 +193950,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -193999,7 +194005,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -195125,7 +195131,7 @@
       "reference_images": [
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -195173,7 +195179,7 @@
       "reference_images": [
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         },
         {
           "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -195417,7 +195423,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         }
       ],
       "style_references": [
@@ -195513,7 +195519,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         }
       ],
       "style_references": [
@@ -195561,7 +195567,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         }
       ],
       "style_references": [
@@ -195801,7 +195807,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         }
       ],
       "style_references": [
@@ -196857,7 +196863,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         }
       ],
       "style_references": [
@@ -199737,7 +199743,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         }
       ],
       "style_references": [
@@ -199785,7 +199791,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         }
       ],
       "style_references": [
@@ -199833,7 +199839,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         }
       ],
       "style_references": [
@@ -200025,7 +200031,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         }
       ],
       "style_references": [
@@ -200121,7 +200127,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         }
       ],
       "style_references": [
@@ -200313,7 +200319,7 @@
         },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+          "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b"
         }
       ],
       "style_references": [

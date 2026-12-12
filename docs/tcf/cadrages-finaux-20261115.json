@@ -162,13 +162,13 @@
       "source_png": "/workspace/generated_images/exec-a58124a0-a45a-483c-922c-a188b78ff9b4.png",
       "source_bytes_preserved": true,
       "previous_image": "/lib/images/tcf/co/scenes/bibliotheque/prendre-un-livre.webp",
-      "previous_image_sha256": "c97639e38f0913ee3a2dfc4679fa6226c118ac19e63f659a9fe06cd5ec3bde62",
+      "previous_image_sha256": "caa1fa8690f3f341c0476b307161c8164680fd05d74045e66aeba05fc52342b6",
       "reference": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
       "reference_sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538",
       "reference_images": [
         {
           "path": "/lib/images/tcf/co/scenes/bibliotheque/prendre-un-livre.webp",
-          "sha256": "c97639e38f0913ee3a2dfc4679fa6226c118ac19e63f659a9fe06cd5ec3bde62",
+          "sha256": "caa1fa8690f3f341c0476b307161c8164680fd05d74045e66aeba05fc52342b6",
           "role": "content"
         },
         {
@@ -1330,7 +1330,7 @@
       "image": "/lib/images/tcf/co/scenes/reprises/dialogue-roman-bibliotheque-en-pied.png",
       "image_sha256": "af7e44de48d44fc13e169c72693e341912f8e1df5fc5b5efb95b20cdac197760",
       "previous_image": "/lib/images/tcf/co/scenes/bibliotheque/prendre-un-livre.webp",
-      "previous_image_sha256": "c97639e38f0913ee3a2dfc4679fa6226c118ac19e63f659a9fe06cd5ec3bde62",
+      "previous_image_sha256": "caa1fa8690f3f341c0476b307161c8164680fd05d74045e66aeba05fc52342b6",
       "action": "replace_framing",
       "visual_review": "Lectrice et employée sont entières dans l’allée ; le second livre reste une possibilité proposée. Les lecteurs de fond sont des figurants, sans titre ni nombre écrit.",
       "gender_review": {

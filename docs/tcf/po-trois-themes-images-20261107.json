@@ -508,7 +508,7 @@
       "before": "/lib/images/vocabulaire/famille-personnes/grands-parents.webp",
       "after": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-4.webp",
       "label": "Une grand-mère téléphone en attendant son petit-fils pour déjeuner",
-      "sha256": "3b56f3566e1d67dbeaeaf3434bf97a6337fe47bfefbcd9de11d22f8756652932",
+      "sha256": "598ba802d46fbda3cbbfcd9c18919184737cc232a78e9c700dc291521850c658",
       "source_manifest": "docs/tcf/images-generees.json",
       "status": "visually_reviewed_for_theme"
     },
@@ -538,7 +538,7 @@
       "before": "/lib/images/vocabulaire/famille-personnes/cousins.webp",
       "after": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-2.webp",
       "label": "Un adolescent a mal à la tête et parle avec sa mère",
-      "sha256": "c0c38116dc1c84aebd64da62455d709f9e65de39c2dec4f1d9d0ff11a982643e",
+      "sha256": "ee51e213fbd090add91632c3af80d1903d70bee6afab3bb3f5a02ee8cfed0930",
       "source_manifest": "docs/tcf/images-generees.json",
       "status": "visually_reviewed_for_theme"
     },
@@ -689,7 +689,7 @@
       "before": "/lib/images/vocabulaire/ville/marché.webp",
       "after": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-leurre-1.webp",
       "label": "Faire les courses de légumes au marché",
-      "sha256": "0d7a36ddf7969c2b35cf7bed0b03e7f1d960e49424e1b7e981348b84b2d9f661",
+      "sha256": "68d20c7021659dd56785fb10c17578a5569befe1ffaf538b2960ba8b16b88305",
       "source_manifest": "docs/tcf/images-generees.json",
       "status": "visually_reviewed_for_theme"
     },
@@ -759,7 +759,7 @@
       "before": "/lib/images/vocabulaire/ville/marché.webp",
       "after": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-leurre-1.webp",
       "label": "Faire les courses de légumes au marché",
-      "sha256": "0d7a36ddf7969c2b35cf7bed0b03e7f1d960e49424e1b7e981348b84b2d9f661",
+      "sha256": "68d20c7021659dd56785fb10c17578a5569befe1ffaf538b2960ba8b16b88305",
       "source_manifest": "docs/tcf/images-generees.json",
       "status": "visually_reviewed_for_theme"
     },

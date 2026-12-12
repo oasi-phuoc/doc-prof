@@ -368,7 +368,7 @@
       "transcription": "Je suis désolé, mais ce film est violent. Il est interdit aux moins de 16 ans. — Mais j’ai 20 ans ! Regardez ma carte d’identité.",
       "sourceSha256": "4277197f52c21d57a67eb89d6b8d1c6d5ca0d39bfef619df0dd7977dc98f2604",
       "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-      "imageSha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
+      "imageSha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b",
       "audioSha256": "ec2b243aa73ab8ceecd4b20ba8e084898c557df1d1e03d0f984e1d9bc569d921",
       "themes": [
         "loisirs"
@@ -810,10 +810,10 @@
       "label": "Présenter sa carte d’identité au cinéma",
       "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
       "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Au guichet d’un cinéma, un jeune spectateur adulte d’environ vingt ans, peau mate, visage étroit, cheveux très courts très bouclés et veste vert foncé, présente sa carte d’identité au contrôleur masculin aux cheveux gris, peau claire, gilet bleu et appareil auditif discret. La carte est tenue de dos, sans texte ni chiffre. Les deux se regardent calmement. Comptoir court de côté et entrée de salle avec écran de cinéma esquissé au fond pour distinguer le lieu. Corps et appuis cohérents, pas de contrôle médical, pas d’affiche d’âge ni prix ni numéro de salle.",
-      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-19-01-carte-identite-cinema-20261129.png",
-      "source_sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
-      "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
-      "bytes": 2301383,
+      "source_png": "/workspace/generated_images/exec-6a4a4bb7-4a2c-4c67-91e4-5e3d66f1b844.png",
+      "source_sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b",
+      "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b",
+      "bytes": 2276611,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",

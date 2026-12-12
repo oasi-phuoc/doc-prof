@@ -11,7 +11,7 @@
       "transcription": "Attention Marine, c'est mon verre. Pardon ? Tu es en train de boire mon jus d'orange. Je suis désolée.",
       "sourceSha256": "f70d9a8332e185cbc551ea1ee610e26b3bce86982748d6135b41c86fadc4cb30",
       "image": "/lib/images/tcf/co/scenes/restaurant/boire-le-jus-d-une-amie.webp",
-      "imageSha256": "d533081b4109c8db299cea7b15c8a006aebadf35b221e977fd35d3bc683e1a48",
+      "imageSha256": "9d2788bf5db15025b4c8e0bae0279c36446a6fdc33451f94d3f3b6e7a371a32b",
       "themes": [
         "alimentation"
       ],
@@ -25,7 +25,7 @@
       "note": "Marine et l’accord féminin concordent. Le genre de la propriétaire du verre n’est pas précisé dans les paroles ; sa voix reste à confirmer.",
       "audioSha256": "d43633d49f744deb0b45f5dc62336e85704b869e1b49b7b34b6e5b8fab72aa02",
       "corrected_image": "/lib/images/tcf/co/scenes/reprises/dialogue-jus-orange-personnages-entiers.png",
-      "corrected_image_sha256": "65651c9c451d904da68e0b7d8e39ffdb8ab453d2b709c329e354315cf7fee7c7",
+      "corrected_image_sha256": "e907df79e87608c3670e6c637e3d960ececbbb0676790d65940a4dfb3732d62f",
       "later_correction_register": "docs/tcf/corrections-interlocuteurs-20261115.json"
     },
     {
@@ -216,7 +216,7 @@
       "transcription": "Je peux prendre un roman ?\nJe veux lire un nouveau livre.\n— Bien sûr, prends deux livres si tu veux.",
       "sourceSha256": "be6615ff3c157194cbfc90fc65285c0e221e83bddedb89064fc443c4d04077fd",
       "image": "/lib/images/tcf/co/scenes/bibliotheque/prendre-un-livre.webp",
-      "imageSha256": "c97639e38f0913ee3a2dfc4679fa6226c118ac19e63f659a9fe06cd5ec3bde62",
+      "imageSha256": "caa1fa8690f3f341c0476b307161c8164680fd05d74045e66aeba05fc52342b6",
       "themes": [
         "lecture",
         "culture"
@@ -306,7 +306,7 @@
       "transcription": "Éric, où vas-tu ?\nJe vais à la bibliothèque.\nJe dois emprunter des livres.",
       "sourceSha256": "0ce12065823f42660e95dbaeccec39c308df0c33dbe761b724237a36121a0deb",
       "image": "/lib/images/tcf/co/scenes/bibliotheque/aller-a-la-bibliotheque.webp",
-      "imageSha256": "39d6f6d4aa9f16a11854c6d87dc1b93d5dd2279f17158794878373c1a00b87f6",
+      "imageSha256": "dc8f2ccdafffcda7f0b9d94b87b5fff30fe66bd5ffb9e12523be7159b0a7a15d",
       "themes": [
         "lecture",
         "culture",

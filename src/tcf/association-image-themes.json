@@ -9,7 +9,7 @@
       "transcription": "Attention Marine, c'est mon verre. Pardon ? Tu es en train de boire mon jus d'orange. Je suis désolée.",
       "sourceSha256": "f70d9a8332e185cbc551ea1ee610e26b3bce86982748d6135b41c86fadc4cb30",
       "image": "/lib/images/tcf/co/scenes/reprises/dialogue-jus-orange-personnages-entiers.png",
-      "imageSha256": "65651c9c451d904da68e0b7d8e39ffdb8ab453d2b709c329e354315cf7fee7c7",
+      "imageSha256": "e907df79e87608c3670e6c637e3d960ececbbb0676790d65940a4dfb3732d62f",
       "themes": [
         "alimentation"
       ],
@@ -556,7 +556,7 @@
       "transcription": "Éric, où vas-tu ?\nJe vais à la bibliothèque.\nJe dois emprunter des livres.",
       "sourceSha256": "0ce12065823f42660e95dbaeccec39c308df0c33dbe761b724237a36121a0deb",
       "image": "/lib/images/tcf/co/scenes/bibliotheque/aller-a-la-bibliotheque.webp",
-      "imageSha256": "39d6f6d4aa9f16a11854c6d87dc1b93d5dd2279f17158794878373c1a00b87f6",
+      "imageSha256": "dc8f2ccdafffcda7f0b9d94b87b5fff30fe66bd5ffb9e12523be7159b0a7a15d",
       "themes": [
         "lecture",
         "culture",
@@ -5379,7 +5379,7 @@
       "transcription": "Je suis désolé, mais ce film est violent. Il est interdit aux moins de 16 ans. — Mais j’ai 20 ans ! Regardez ma carte d’identité.",
       "sourceSha256": "4277197f52c21d57a67eb89d6b8d1c6d5ca0d39bfef619df0dd7977dc98f2604",
       "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-      "imageSha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
+      "imageSha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b",
       "audioSha256": "ec2b243aa73ab8ceecd4b20ba8e084898c557df1d1e03d0f984e1d9bc569d921",
       "themes": [
         "loisirs"
@@ -5863,7 +5863,7 @@
     {
       "id": "audio-jus-orange",
       "image": "/lib/images/tcf/co/scenes/reprises/dialogue-jus-orange-personnages-entiers.png",
-      "sha256": "65651c9c451d904da68e0b7d8e39ffdb8ab453d2b709c329e354315cf7fee7c7",
+      "sha256": "e907df79e87608c3670e6c637e3d960ececbbb0676790d65940a4dfb3732d62f",
       "themes": [
         "alimentation"
       ],

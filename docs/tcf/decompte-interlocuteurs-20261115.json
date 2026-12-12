@@ -80,7 +80,7 @@
       "transcription": "Je peux prendre un roman ?\nJe veux lire un nouveau livre.\n— Bien sûr, prends deux livres si tu veux.",
       "source_sha256": "be6615ff3c157194cbfc90fc65285c0e221e83bddedb89064fc443c4d04077fd",
       "image": "/lib/images/tcf/co/scenes/bibliotheque/prendre-un-livre.webp",
-      "image_sha256": "c97639e38f0913ee3a2dfc4679fa6226c118ac19e63f659a9fe06cd5ec3bde62",
+      "image_sha256": "caa1fa8690f3f341c0476b307161c8164680fd05d74045e66aeba05fc52342b6",
       "previous_status": "full_interlocutor_recount_pending",
       "status": "needs_framing_rework",
       "visual_review": {
@@ -188,7 +188,7 @@
       "transcription": "Éric, où vas-tu ?\nJe vais à la bibliothèque.\nJe dois emprunter des livres.",
       "source_sha256": "0ce12065823f42660e95dbaeccec39c308df0c33dbe761b724237a36121a0deb",
       "image": "/lib/images/tcf/co/scenes/bibliotheque/aller-a-la-bibliotheque.webp",
-      "image_sha256": "39d6f6d4aa9f16a11854c6d87dc1b93d5dd2279f17158794878373c1a00b87f6",
+      "image_sha256": "dc8f2ccdafffcda7f0b9d94b87b5fff30fe66bd5ffb9e12523be7159b0a7a15d",
       "previous_status": "full_interlocutor_recount_pending",
       "status": "interlocutors_visually_counted",
       "visual_review": {

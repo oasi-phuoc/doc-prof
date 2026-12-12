@@ -26,7 +26,7 @@
     {
       "id": "audio-jus-orange",
       "image": "/lib/images/tcf/co/scenes/reprises/dialogue-jus-orange-personnages-entiers.png",
-      "sha256": "65651c9c451d904da68e0b7d8e39ffdb8ab453d2b709c329e354315cf7fee7c7",
+      "sha256": "e907df79e87608c3670e6c637e3d960ececbbb0676790d65940a4dfb3732d62f",
       "themes": [
         "alimentation"
       ],
@@ -2077,7 +2077,7 @@
       "exercise": "tcf-a1-tpa-co-4",
       "dialogue": 3,
       "image": "/lib/images/tcf/co/scenes/bibliotheque/aller-a-la-bibliotheque.webp",
-      "image_sha256": "39d6f6d4aa9f16a11854c6d87dc1b93d5dd2279f17158794878373c1a00b87f6",
+      "image_sha256": "dc8f2ccdafffcda7f0b9d94b87b5fff30fe66bd5ffb9e12523be7159b0a7a15d",
       "scene_review": {
         "status": "interlocutors_visually_counted",
         "visible_interlocutors": 2,

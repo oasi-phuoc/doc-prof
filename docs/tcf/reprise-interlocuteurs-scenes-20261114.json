@@ -39,11 +39,11 @@
       "audio_sha256": "d43633d49f744deb0b45f5dc62336e85704b869e1b49b7b34b6e5b8fab72aa02",
       "source_sha256": "f70d9a8332e185cbc551ea1ee610e26b3bce86982748d6135b41c86fadc4cb30",
       "image": "/lib/images/tcf/co/scenes/reprises/dialogue-jus-orange-personnages-entiers.png",
-      "image_sha256": "65651c9c451d904da68e0b7d8e39ffdb8ab453d2b709c329e354315cf7fee7c7",
+      "image_sha256": "e907df79e87608c3670e6c637e3d960ececbbb0676790d65940a4dfb3732d62f",
       "audio_listening_performed": false,
       "status": "corrected_framing_existing_binding",
       "previous_image": "/lib/images/tcf/co/scenes/restaurant/boire-le-jus-d-une-amie.webp",
-      "previous_image_sha256": "d533081b4109c8db299cea7b15c8a006aebadf35b221e977fd35d3bc683e1a48",
+      "previous_image_sha256": "9d2788bf5db15025b4c8e0bae0279c36446a6fdc33451f94d3f3b6e7a371a32b",
       "correction_register": "docs/tcf/corrections-interlocuteurs-20261115.json",
       "visible_interlocutors": 2,
       "full_body_visible": true
@@ -290,7 +290,7 @@
       },
       "recount_register": "docs/tcf/decompte-interlocuteurs-20261115.json",
       "previous_image": "/lib/images/tcf/co/scenes/bibliotheque/prendre-un-livre.webp",
-      "previous_image_sha256": "c97639e38f0913ee3a2dfc4679fa6226c118ac19e63f659a9fe06cd5ec3bde62",
+      "previous_image_sha256": "caa1fa8690f3f341c0476b307161c8164680fd05d74045e66aeba05fc52342b6",
       "previous_visual_review": {
         "visible_main_interlocutors_minimum": 2,
         "minimum_required_interlocutors": 2,
@@ -471,7 +471,7 @@
       "audio_sha256": "6e61ee7f1b143d3278a654a01606e30cfa2ff47ceef985605b04561d97f7184a",
       "source_sha256": "0ce12065823f42660e95dbaeccec39c308df0c33dbe761b724237a36121a0deb",
       "image": "/lib/images/tcf/co/scenes/bibliotheque/aller-a-la-bibliotheque.webp",
-      "image_sha256": "39d6f6d4aa9f16a11854c6d87dc1b93d5dd2279f17158794878373c1a00b87f6",
+      "image_sha256": "dc8f2ccdafffcda7f0b9d94b87b5fff30fe66bd5ffb9e12523be7159b0a7a15d",
       "audio_listening_performed": false,
       "status": "interlocutors_visually_counted",
       "visual_review": {

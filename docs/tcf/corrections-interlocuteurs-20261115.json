@@ -24,13 +24,13 @@
       "key": "dialogue-jus-orange-personnages-entiers",
       "label": "Le verre de jus d’orange — dialogue en entier",
       "path": "/lib/images/tcf/co/scenes/reprises/dialogue-jus-orange-personnages-entiers.png",
-      "sha256": "65651c9c451d904da68e0b7d8e39ffdb8ab453d2b709c329e354315cf7fee7c7",
+      "sha256": "e907df79e87608c3670e6c637e3d960ececbbb0676790d65940a4dfb3732d62f",
       "width": 1448,
       "height": 1086,
       "source_png": "/workspace/generated_images/exec-6328744b-8f74-46a8-abf9-fafcba97b36b.png",
       "source_bytes_preserved": true,
       "previous_image": "/lib/images/tcf/co/scenes/restaurant/boire-le-jus-d-une-amie.webp",
-      "previous_image_sha256": "d533081b4109c8db299cea7b15c8a006aebadf35b221e977fd35d3bc683e1a48",
+      "previous_image_sha256": "9d2788bf5db15025b4c8e0bae0279c36446a6fdc33451f94d3f3b6e7a371a32b",
       "binding_action": "replace_existing_scene",
       "preserves_existing_voice_reserve": true,
       "reference": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
@@ -38,7 +38,7 @@
       "reference_images": [
         {
           "path": "/lib/images/tcf/co/scenes/restaurant/boire-le-jus-d-une-amie.webp",
-          "sha256": "d533081b4109c8db299cea7b15c8a006aebadf35b221e977fd35d3bc683e1a48",
+          "sha256": "9d2788bf5db15025b4c8e0bae0279c36446a6fdc33451f94d3f3b6e7a371a32b",
           "role": "content"
         },
         {

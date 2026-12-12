@@ -45397,7 +45397,7 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/bibliotheque/01-bibliotheque-chercher-methode-apprendre-chinois.webp",
-      "sha256": "17eb2f13968378cc498d0423c1bd370128519acf0015459200cc9ff7b4c5a6ac",
+      "sha256": "2c51d252d36ca12aa65e2ec95b268ffed46b6a14b22759bd3a21475768cff815",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "01 bibliotheque chercher methode apprendre chinois",
@@ -45413,12 +45413,12 @@
         "jeune",
         "homme"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Scène redessinée dans le style peint TCF ; le geste indique le rayon des langues.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot060.json"
     },
     {
       "path": "/lib/images/tcf/co/scenes/bibliotheque/02-bibliotheque-fermeture-exceptionnelle.webp",
-      "sha256": "740a0de18726dfb1552961314793315a0657af69f8ca7abb297ce267cb9ba263",
+      "sha256": "79f529a04cccd1d3be1190e279a20833f9b31ecdd902909b92825c18ecea9671",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "02 bibliotheque fermeture exceptionnelle",
@@ -45435,12 +45435,12 @@
         "jeune",
         "homme"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Scène redessinée dans le style peint TCF ; le panneau de fermeture reste visible.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot060.json"
     },
     {
       "path": "/lib/images/tcf/co/scenes/bibliotheque/03-bibliotheque-inscription.webp",
-      "sha256": "f0110b7cabf75233c3c775ff37701f988bcc4e72849b4d8926f29dbec46899b2",
+      "sha256": "1a256c73074c20f4b156cbc3f633423af4081a9aa138d3910d58afe0b27742e3",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "03 bibliotheque inscription",
@@ -45455,12 +45455,12 @@
         "comptoir",
         "bibliothèque"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Inscription redessinée dans le style peint TCF ; mains naturellement posées au comptoir et sur le sac.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot060.json"
     },
     {
       "path": "/lib/images/tcf/co/scenes/bibliotheque/04-bibliotheque-regle-pour-emprunter.webp",
-      "sha256": "847ffdcc1295e98b1e202eb4636442dcdc0c9160540fd00b862a20a6973a5350",
+      "sha256": "3e52d85ebf0884a6ccce31e63bfeceaf094123af9185eebc77e23e8416790771",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "04 bibliotheque regle pour emprunter",
@@ -45476,12 +45476,12 @@
         "jeune",
         "homme"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Scène redessinée dans le style peint TCF ; livres, conditions de prêt et gestes vérifiés.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot060.json"
     },
     {
       "path": "/lib/images/tcf/co/scenes/bibliotheque/aller-a-la-bibliotheque.webp",
-      "sha256": "39d6f6d4aa9f16a11854c6d87dc1b93d5dd2279f17158794878373c1a00b87f6",
+      "sha256": "dc8f2ccdafffcda7f0b9d94b87b5fff30fe66bd5ffb9e12523be7159b0a7a15d",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Illustration existante : aller a la bibliotheque",
@@ -45496,12 +45496,12 @@
         "ami",
         "bâtiment"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Démarche et main levée revues dans le style peint TCF.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot057.json"
     },
     {
       "path": "/lib/images/tcf/co/scenes/bibliotheque/prendre-un-livre.webp",
-      "sha256": "c97639e38f0913ee3a2dfc4679fa6226c118ac19e63f659a9fe06cd5ec3bde62",
+      "sha256": "caa1fa8690f3f341c0476b307161c8164680fd05d74045e66aeba05fc52342b6",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Illustration existante : prendre un livre",
@@ -45517,12 +45517,12 @@
         "bibliothécaire",
         "lecture"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Scène redessinée dans le style peint TCF ; les deux doigts levés et la prise des livres restent lisibles.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot057.json"
     },
     {
       "path": "/lib/images/tcf/co/scenes/cinema/02-cinema-quel-film-voir.webp",
-      "sha256": "bca74d6457cbe95ab4a5756aa929aadbfcd2c0198059769c8af5eb3f5917e9bd",
+      "sha256": "5b7cf8f88e30427f53bbcbe1989bfd0e69b9b03fe1e14ea22a520335907bc910",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "02 cinema quel film voir",
@@ -45537,7 +45537,7 @@
         "affiches",
         "cinéma"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Dialogue devant les affiches redessiné dans le style peint TCF.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot060.json"
     },
     {
@@ -49493,24 +49493,25 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/magasins/les-achats-4.webp",
-      "sha256": "f84fd78a5b0109bd8f6e01adf0af2205bda0906742ceeda37e614e274ef9b453",
+      "sha256": "168a585bdcf5c6c759335b0ae49327171bbd9988ccd7d2ab7db57b9c638d6e17",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Féliciter une étudiante qui a réussi ses examens",
       "previous_keywords": "Féliciter une étudiante qui a réussi ses examens co834-scene-achats-4",
-      "current_label": "Une jeune fille lit une feuille près d’un garçon dans un couloir",
-      "current_keywords": "jeune fille lit feuille près garçon couloir",
-      "visual_label": "Une jeune fille lit une feuille près d’un garçon dans un couloir",
+      "current_label": "Une adolescente lit une lettre pendant qu’un camarade la félicite dans un couloir",
+      "current_keywords": "adolescente lire lettre camarade féliciter couloir casiers école",
+      "visual_label": "Une adolescente lit une lettre pendant qu’un camarade la félicite dans un couloir",
       "visual_keywords": [
-        "jeune",
-        "fille",
-        "lit",
-        "feuille",
-        "près",
-        "garçon",
-        "couloir"
+        "adolescente",
+        "lire",
+        "lettre",
+        "camarade",
+        "féliciter",
+        "couloir",
+        "casiers",
+        "école"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Prise des cahiers et gestes de félicitations redessinés pour séparer clairement les deux mains.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot056.json"
     },
     {
@@ -50057,7 +50058,7 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/reprises/dialogue-jus-orange-personnages-entiers.png",
-      "sha256": "65651c9c451d904da68e0b7d8e39ffdb8ab453d2b709c329e354315cf7fee7c7",
+      "sha256": "e907df79e87608c3670e6c637e3d960ececbbb0676790d65940a4dfb3732d62f",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Le verre de jus d’orange — dialogue en entier",
@@ -50074,7 +50075,7 @@
         "jus",
         "terrasse"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Scène entière redessinée, avec les deux femmes et leurs appuis visibles ; le geste désigne le verre porté aux lèvres.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot058.json"
     },
     {
@@ -50690,7 +50691,7 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/restaurant/boire-le-jus-d-une-amie.webp",
-      "sha256": "d533081b4109c8db299cea7b15c8a006aebadf35b221e977fd35d3bc683e1a48",
+      "sha256": "9d2788bf5db15025b4c8e0bae0279c36446a6fdc33451f94d3f3b6e7a371a32b",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Illustration existante : boire le jus d une amie",
@@ -50708,7 +50709,7 @@
         "parle",
         "café"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Scène redessinée dans le style peint TCF ; les gestes convergent vers le verre tenu par l’amie.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot057.json"
     },
     {
@@ -50979,7 +50980,7 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/scenes-courtes/27-loisirs-propositions-aller-au-cinema.webp",
-      "sha256": "648f3a8e682fa4c00c531f182b60e2677239c748afc81a4323e910ee51873a1c",
+      "sha256": "4726c91199f4dcd7359af3bab8f419aa54b1ef7f29583d0a78a450c7aee9ef1c",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "27 loisirs propositions aller au cinema",
@@ -50995,7 +50996,7 @@
         "affiche",
         "cinéma"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Scène redessinée dans le style peint TCF ; l’affiche de 20 h reste lisible.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot060.json"
     },
     {
@@ -51270,7 +51271,7 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-1.webp",
-      "sha256": "161d1b21807bc5eb9a4e45c516a8434846c0031fe4bb90e8856a12948eda9941",
+      "sha256": "be239567a5d835a75e76ba27440855559fdf239f69321d9d64ed3228be7202bf",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Demander à emprunter le téléphone d’un ami",
@@ -51287,12 +51288,12 @@
         "canapé",
         "smartphone"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Style peint TCF ; la demande de prêt du téléphone et les deux postures assises restent lisibles.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot056.json"
     },
     {
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-2.webp",
-      "sha256": "c0c38116dc1c84aebd64da62455d709f9e65de39c2dec4f1d9d0ff11a982643e",
+      "sha256": "ee51e213fbd090add91632c3af80d1903d70bee6afab3bb3f5a02ee8cfed0930",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un adolescent a mal à la tête et parle avec sa mère",
@@ -51307,12 +51308,12 @@
         "parle",
         "femme"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Style peint TCF, mains et pieds du jeune homme et posture de sa mère revus.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot059.json"
     },
     {
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-3.webp",
-      "sha256": "1334c559d0a618a05e156a3baefbda802502d4421cc906ae4c273c657c156a94",
+      "sha256": "3730fd49b8f60849e2384e801e5e329dd972bf23e1eeeced7a60add94cfe7b75",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Deux élèves discutent d’un cours de musique non préparé",
@@ -51330,12 +51331,12 @@
         "salle",
         "musique"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Style peint TCF ; cahier, geste de soutien et appuis des deux élèves revus.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot056.json"
     },
     {
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-4.webp",
-      "sha256": "3b56f3566e1d67dbeaeaf3434bf97a6337fe47bfefbcd9de11d22f8756652932",
+      "sha256": "598ba802d46fbda3cbbfcd9c18919184737cc232a78e9c700dc291521850c658",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Une grand-mère téléphone en attendant son petit-fils pour déjeuner",
@@ -51353,12 +51354,12 @@
         "plat",
         "smartphone"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Style peint TCF ; prise du téléphone et position des pieds sous la table revues.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot059.json"
     },
     {
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-leurre-1.webp",
-      "sha256": "0d7a36ddf7969c2b35cf7bed0b03e7f1d960e49424e1b7e981348b84b2d9f661",
+      "sha256": "68d20c7021659dd56785fb10c17578a5569befe1ffaf538b2960ba8b16b88305",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Faire les courses de légumes au marché",
@@ -51373,12 +51374,12 @@
         "cliente",
         "marché"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Style peint TCF ; présentation de la courgette, prise du panier et appuis revus.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot056.json"
     },
     {
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-leurre-2.webp",
-      "sha256": "2e91648e03ea1847d24ac46f663c2f631bc703ec064de001b4f371d1b082a094",
+      "sha256": "6145054135222cc1a33402f4c101ebedb9aa4760175aae94133b347bb4880d2b",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Jouer au tennis en plein air",
@@ -51393,7 +51394,7 @@
         "tennis",
         "court"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Style peint TCF ; prises et appuis des deux joueurs de tennis contrôlés.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot057.json"
     },
     {
@@ -51733,7 +51734,7 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/vie-quotidienne/les-nouvelles-4.webp",
-      "sha256": "0238d0631c0e7e36f3902a246e48a52e5a59b4ab2f75661fcf6b97adafe43723",
+      "sha256": "72abf5c46b3a0064792e5b132f181293b22ab545e98c369d8b7333b4a0914912",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les nouvelles 4",
@@ -51748,7 +51749,7 @@
         "assises",
         "bus"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Proportions de la main et prise du sac revues ; l’homme avec le carton reste visible par la vitre.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot059.json"
     },
     {
@@ -169796,7 +169797,7 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-      "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
+      "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Présenter sa carte d’identité au cinéma",
@@ -169810,7 +169811,7 @@
         "spectateur",
         "contrôle"
       ],
-      "review_note": "Le jeune spectateur adulte montre une carte de dos au contrôleur masculin à cheveux gris, conformément à je suis désolé. Les deux se regardent calmement, les corps et chaussures sont entiers, le comptoir et l’entrée de salle sont plausibles. Aucun âge, date, montant ou film réel écrit.",
+      "review_note": "Poignets et prise de la carte revus, appuis des deux personnages vérifiés.",
       "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
     },
     {
