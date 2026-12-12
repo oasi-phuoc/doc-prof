@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 12093,
-    "visually_reviewed": 8551,
+    "total": 12158,
+    "visually_reviewed": 8616,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 179,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 6709,
+      "TCF": 6774,
       "Vocabulaire": 2224,
       "Vie scolaire": 108
     }
@@ -212190,6 +212190,1035 @@
       ],
       "current_label": "Deux femmes se rencontrent pour un entretien",
       "current_keywords": "entretien emploi bureau directrice candidate dossier chaises ordinateur"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/57-1-un-plat-noir-ebreche.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b9252b00cfc753a45ed3d9f3e401c73b18684a6cfdc420345fabe22a445deb06",
+      "visual_label": "Un plat noir ébréché",
+      "visual_keywords": [
+        "plat",
+        "service",
+        "noir",
+        "cassé",
+        "fissure"
+      ],
+      "current_label": "Un plat noir ébréché",
+      "current_keywords": "plat service noir cassé fissure"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/57-2-un-verre-rouge-ebreche.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "60e65290e69bb66d4c97e630b32151727e81858d058961b089de8e5de4db4341",
+      "visual_label": "Un verre rouge ébréché",
+      "visual_keywords": [
+        "verre",
+        "rouge",
+        "ébréché",
+        "transparent"
+      ],
+      "current_label": "Un verre rouge ébréché",
+      "current_keywords": "verre rouge ébréché transparent"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/57-3-une-assiette-blanche-felee.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "004e17959bb3af0fd61c20cf27013cc4d30c703dee541b64d2c6c642e97f0337",
+      "visual_label": "Une assiette blanche fêlée",
+      "visual_keywords": [
+        "assiette",
+        "blanche",
+        "fêlée",
+        "cassée"
+      ],
+      "current_label": "Une assiette blanche fêlée",
+      "current_keywords": "assiette blanche fêlée cassée"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/88-1-un-pantalon-noir.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "7e9596d72601cdc127ab15bddd815adb3551b1576965d7a61142f863c5cd21f5",
+      "visual_label": "Un pantalon noir",
+      "visual_keywords": [
+        "pantalon",
+        "noir",
+        "vêtement"
+      ],
+      "current_label": "Un pantalon noir",
+      "current_keywords": "pantalon noir vêtement"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/88-2-un-pantalon-bleu.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "1c2b6fef8f41d4e7a0c926e6d71fbb361e1b57871c34c7cf9741a8d16063183a",
+      "visual_label": "Un pantalon bleu",
+      "visual_keywords": [
+        "pantalon",
+        "bleu",
+        "vêtement"
+      ],
+      "current_label": "Un pantalon bleu",
+      "current_keywords": "pantalon bleu vêtement"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/88-3-une-jupe-noire.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b75b557be2f4bbe9af0983a1af89ffcf8434735e47cdb810283d30d87ca12e00",
+      "visual_label": "Une jupe noire",
+      "visual_keywords": [
+        "jupe",
+        "noire",
+        "vêtement"
+      ],
+      "current_label": "Une jupe noire",
+      "current_keywords": "jupe noire vêtement"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/95-1-un-refrigerateur-et-une-cuisiniere.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "2f0404a744849683368c671f8e8a0fbfe518a156dfa6905ff75afde2d83f83e9",
+      "visual_label": "Un réfrigérateur et une cuisinière",
+      "visual_keywords": [
+        "réfrigérateur",
+        "frigo",
+        "cuisinière",
+        "four",
+        "cuisine"
+      ],
+      "current_label": "Un réfrigérateur et une cuisinière",
+      "current_keywords": "réfrigérateur frigo cuisinière four cuisine"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/95-2-un-evier-et-des-placards.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b2f6504063feff42073c974844b3aa5eddd85ec8dde4841833e8ff6b10a8c733",
+      "visual_label": "Un évier et des placards",
+      "visual_keywords": [
+        "évier",
+        "robinet",
+        "placard",
+        "portes",
+        "meuble"
+      ],
+      "current_label": "Un évier et des placards",
+      "current_keywords": "évier robinet placard portes meuble"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/95-3-un-lave-linge-et-une-table.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "61b1b449007c166e294524a9ab33ecf1c3e0358144129fca6268e9176f7d62d7",
+      "visual_label": "Un lave-linge et une table",
+      "visual_keywords": [
+        "lave-linge",
+        "machine à laver",
+        "table",
+        "électroménager"
+      ],
+      "current_label": "Un lave-linge et une table",
+      "current_keywords": "lave-linge machine à laver table électroménager"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/107-1-une-manette-de-jeu-video.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "c5bfa127c560af8af692365b4d6d58a85155f40f37fe724cb64c16cb617067a6",
+      "visual_label": "Une manette de jeu vidéo",
+      "visual_keywords": [
+        "manette",
+        "jeu vidéo",
+        "boutons",
+        "console"
+      ],
+      "current_label": "Une manette de jeu vidéo",
+      "current_keywords": "manette jeu vidéo boutons console"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/107-2-un-jeu-de-cartes.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "2f7744d22b74e720d719902900287738936fd05983447b1bb4aa2c76ccfda8e5",
+      "visual_label": "Un jeu de cartes",
+      "visual_keywords": [
+        "jeu de cartes",
+        "cartes",
+        "carreau",
+        "trèfle",
+        "pique"
+      ],
+      "current_label": "Un jeu de cartes",
+      "current_keywords": "jeu de cartes cartes carreau trèfle pique"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/107-3-un-puzzle.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "bfafec7f5b2c96a77d21c107b352e6b7ba6795c8a0f86b53cc2753a3eee13e09",
+      "visual_label": "Un puzzle",
+      "visual_keywords": [
+        "puzzle",
+        "pièces",
+        "assemblage"
+      ],
+      "current_label": "Un puzzle",
+      "current_keywords": "puzzle pièces assemblage"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/114-1-une-trousse-et-un-cahier.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b09db5fc8ad8d14a86b61288189a0a08189c491f9cd0a3b8ec3047ae3bc70708",
+      "visual_label": "Une trousse et un cahier",
+      "visual_keywords": [
+        "trousse",
+        "cahier",
+        "fermeture",
+        "jaune",
+        "vert"
+      ],
+      "current_label": "Une trousse et un cahier",
+      "current_keywords": "trousse cahier fermeture jaune vert"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/114-2-une-gomme-et-un-stylo.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "73ba800ade364a849fe706f6711cf572fe504cd210c8ee04318ab1479fbe0d76",
+      "visual_label": "Une gomme et un stylo",
+      "visual_keywords": [
+        "gomme",
+        "stylo",
+        "rose",
+        "bleu",
+        "écriture"
+      ],
+      "current_label": "Une gomme et un stylo",
+      "current_keywords": "gomme stylo rose bleu écriture"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/114-3-une-chaise-et-un-bureau.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "eaf781c7c789dd1cf3e4aa133198524af3932a4b81ca6168a15a9023eeecc934",
+      "visual_label": "Une chaise et un bureau",
+      "visual_keywords": [
+        "chaise",
+        "bureau",
+        "tiroir",
+        "bois"
+      ],
+      "current_label": "Une chaise et un bureau",
+      "current_keywords": "chaise bureau tiroir bois"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/123-1-une-assiette-de-pates.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "04a31017f8bed925a6cf6bb4af268c5545f5ebc408e6ff9fc06dc0f3094415bc",
+      "visual_label": "Une assiette de pâtes",
+      "visual_keywords": [
+        "pâtes",
+        "fusilli",
+        "assiette",
+        "sauce tomate"
+      ],
+      "current_label": "Une assiette de pâtes",
+      "current_keywords": "pâtes fusilli assiette sauce tomate"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/123-2-une-assiette-de-poisson.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "3d8236d4a96a62eccbfbf56ae30f36ec88ef440d1aba1ae902e9d695c2aae3d8",
+      "visual_label": "Une assiette de poisson",
+      "visual_keywords": [
+        "poisson",
+        "filet",
+        "assiette",
+        "citron"
+      ],
+      "current_label": "Une assiette de poisson",
+      "current_keywords": "poisson filet assiette citron"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-riz-un-bol-de-riz.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "e127872b5e67a5b771dee637dab78f863b641081c34a3be9f5e9bbac88da4a12",
+      "visual_label": "Un bol de riz",
+      "visual_keywords": [
+        "riz",
+        "bol",
+        "blanc",
+        "grains"
+      ],
+      "current_label": "Un bol de riz",
+      "current_keywords": "riz bol blanc grains"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-poulet-du-poulet-roti.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "9990e761a66e90ccf7bf14d89b40d23cf2eaf774f16997a2fe19fba796486239",
+      "visual_label": "Du poulet rôti",
+      "visual_keywords": [
+        "poulet",
+        "volaille",
+        "cuisse",
+        "assiette"
+      ],
+      "current_label": "Du poulet rôti",
+      "current_keywords": "poulet volaille cuisse assiette"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-soupe-un-bol-de-soupe.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ffd05ca7186c73b15b428b0601aecbfaeea980012f85dffe08a18499421c936d",
+      "visual_label": "Un bol de soupe",
+      "visual_keywords": [
+        "soupe",
+        "bol",
+        "légumes",
+        "orange"
+      ],
+      "current_label": "Un bol de soupe",
+      "current_keywords": "soupe bol légumes orange"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/127-1-du-poulet-avec-du-riz.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "fcfe19ec408e90f701718437dca6b6b46f0bffa9de563dda3d749802b8d499d4",
+      "visual_label": "Du poulet avec du riz",
+      "visual_keywords": [
+        "poulet",
+        "riz",
+        "assiette",
+        "volaille"
+      ],
+      "current_label": "Du poulet avec du riz",
+      "current_keywords": "poulet riz assiette volaille"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/127-2-du-poisson-avec-des-pates.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "14779f2bc2463bcf8bc0e66488db93e4176d6e2a6ca1e9e34571d6e1062a0c89",
+      "visual_label": "Du poisson avec des pâtes",
+      "visual_keywords": [
+        "poisson",
+        "pâtes",
+        "fusilli",
+        "assiette"
+      ],
+      "current_label": "Du poisson avec des pâtes",
+      "current_keywords": "poisson pâtes fusilli assiette"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/127-3-une-soupe-avec-du-pain.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "541b30b2c66eea944f9a540dfa6d93d33e7639c7da9cbd09aeb9b70481fad519",
+      "visual_label": "Une soupe avec du pain",
+      "visual_keywords": [
+        "soupe",
+        "pain",
+        "bol",
+        "tranche"
+      ],
+      "current_label": "Une soupe avec du pain",
+      "current_keywords": "soupe pain bol tranche"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-haricots-verts-des-haricots-verts.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "fe418af9b2a6278904f3330c0d78c3f4b14d85b04fe7cdf24e86e28930e02225",
+      "visual_label": "Des haricots verts",
+      "visual_keywords": [
+        "haricots verts",
+        "légumes",
+        "gousses"
+      ],
+      "current_label": "Des haricots verts",
+      "current_keywords": "haricots verts légumes gousses"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-tarte-une-part-de-tarte.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ca1866d9be936631a1ae0f62ce63732348fc5df972bdca51df52329c69cb8425",
+      "visual_label": "Une part de tarte",
+      "visual_keywords": [
+        "tarte",
+        "pomme",
+        "part",
+        "pâte",
+        "dessert"
+      ],
+      "current_label": "Une part de tarte",
+      "current_keywords": "tarte pomme part pâte dessert"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-fraise-des-fruits-frais.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "d77f5c0470b7a770ffcc41a0de42b4f218fe127cd7c27f045fe9f4b6f7865957",
+      "visual_label": "Des fruits frais",
+      "visual_keywords": [
+        "fruits",
+        "pomme",
+        "poire",
+        "raisins",
+        "grappe"
+      ],
+      "current_label": "Des fruits frais",
+      "current_keywords": "fruits pomme poire raisins grappe"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-glace-une-coupe-de-glace.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "38000083c905717ebc2c352ebfdb6ba6b522ed1e1deb58e210cd6f95f3623099",
+      "visual_label": "Une coupe de glace",
+      "visual_keywords": [
+        "glace",
+        "vanille",
+        "fraise",
+        "boules",
+        "coupe",
+        "verre"
+      ],
+      "current_label": "Une coupe de glace",
+      "current_keywords": "glace vanille fraise boules coupe verre"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-salade-de-fruits-une-salade-de-fruits.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b83b975d569346b2a9bfc342da193e7137ba499a57bf79d4c1b7a28f8d08561e",
+      "visual_label": "Une salade de fruits",
+      "visual_keywords": [
+        "salade de fruits",
+        "fruits",
+        "coupe",
+        "morceaux"
+      ],
+      "current_label": "Une salade de fruits",
+      "current_keywords": "salade de fruits fruits coupe morceaux"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-baguette-une-baguette-de-pain.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "41ae18bf8cda9d56f0e505e49aee9e5cc9c58610ddccceb2a4c5ef0ba1e088c2",
+      "visual_label": "Une baguette de pain",
+      "visual_keywords": [
+        "baguette",
+        "pain",
+        "croûte"
+      ],
+      "current_label": "Une baguette de pain",
+      "current_keywords": "baguette pain croûte"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-croissant-un-croissant.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "708f8b689bc37cc63df4e89fac7c07757d7ad29b0f526b3a15542446cafd90ed",
+      "visual_label": "Un croissant",
+      "visual_keywords": [
+        "croissant",
+        "viennoiserie",
+        "feuilletage"
+      ],
+      "current_label": "Un croissant",
+      "current_keywords": "croissant viennoiserie feuilletage"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-brioche-une-brioche.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "d8d0bdd4bfb47deb1506e7d8e5653173defef3a7e9610028cc854d45e7021bb6",
+      "visual_label": "Une brioche",
+      "visual_keywords": [
+        "brioche",
+        "viennoiserie",
+        "pâtisserie",
+        "dorée"
+      ],
+      "current_label": "Une brioche",
+      "current_keywords": "brioche viennoiserie pâtisserie dorée"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/140-3-un-pain-de-mie-tranche.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "4c716c8e17cf60e3228b67f9e9f105d540130404180837c3d4141b0b2d6cab47",
+      "visual_label": "Un pain de mie tranché",
+      "visual_keywords": [
+        "pain de mie",
+        "tranches",
+        "croûte",
+        "blanc"
+      ],
+      "current_label": "Un pain de mie tranché",
+      "current_keywords": "pain de mie tranches croûte blanc"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-chaise-une-chaise-en-bois.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "dabbd21d2ccb48a20b7b6e50e3b4bb7b3f9831a4303d8c1271a070579ee9dda8",
+      "visual_label": "Une chaise en bois",
+      "visual_keywords": [
+        "chaise",
+        "bois",
+        "dossier",
+        "meuble"
+      ],
+      "current_label": "Une chaise en bois",
+      "current_keywords": "chaise bois dossier meuble"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-bureau-d-ecolier-un-bureau-a-tiroirs.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "9ac223485044f338affe193433477b4bf144173581ef7a0d2baf35821a712a6d",
+      "visual_label": "Un bureau à tiroirs",
+      "visual_keywords": [
+        "bureau",
+        "tiroirs",
+        "bois",
+        "meuble"
+      ],
+      "current_label": "Un bureau à tiroirs",
+      "current_keywords": "bureau tiroirs bois meuble"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-canape-un-canape-vert.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "44e3c369577aff6d5fab161b78c8e93e8102a630f8434a16957b00788c7fcc50",
+      "visual_label": "Un canapé vert",
+      "visual_keywords": [
+        "canapé",
+        "vert",
+        "assise",
+        "coussins",
+        "meuble"
+      ],
+      "current_label": "Un canapé vert",
+      "current_keywords": "canapé vert assise coussins meuble"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/153-1-un-lit-et-une-armoire.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "cb1bba4e95680080cfcfe38b9d15abb979619417bcb8e4a3253173b598cb143e",
+      "visual_label": "Un lit et une armoire",
+      "visual_keywords": [
+        "lit",
+        "armoire",
+        "bois",
+        "meubles",
+        "portes"
+      ],
+      "current_label": "Un lit et une armoire",
+      "current_keywords": "lit armoire bois meubles portes"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/153-2-une-table-et-un-canape.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "054227a30401f29d1794bd6d8482c1b9c79cd2335ffeb220896de350680ff69d",
+      "visual_label": "Une table et un canapé",
+      "visual_keywords": [
+        "table",
+        "canapé",
+        "vert",
+        "meubles"
+      ],
+      "current_label": "Une table et un canapé",
+      "current_keywords": "table canapé vert meubles"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/153-3-un-bureau-et-une-chaise.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "28c676a1322d34c5793b9a4bc83ea6500a288500d09a0b75b8c00cd1271a1638",
+      "visual_label": "Un bureau et une chaise",
+      "visual_keywords": [
+        "bureau",
+        "chaise",
+        "tiroirs",
+        "bois",
+        "meubles"
+      ],
+      "current_label": "Un bureau et une chaise",
+      "current_keywords": "bureau chaise tiroirs bois meubles"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/158-1-une-tasse-de-the-chaud.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "7c25573dc92d189ea4adfdec1ab7806abb0c57a137b082dd3f9dd1aff5a52f47",
+      "visual_label": "Une tasse de thé chaud",
+      "visual_keywords": [
+        "thé chaud",
+        "tasse",
+        "verre",
+        "vapeur",
+        "soucoupe"
+      ],
+      "current_label": "Une tasse de thé chaud",
+      "current_keywords": "thé chaud tasse verre vapeur soucoupe"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/158-2-un-verre-de-cafe-froid.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "a3c3f82ee512878dfe60d246bc3377e28a0ac8939e624e73fc85d9d8c135168c",
+      "visual_label": "Un verre de café froid",
+      "visual_keywords": [
+        "café froid",
+        "verre",
+        "glaçons",
+        "boisson"
+      ],
+      "current_label": "Un verre de café froid",
+      "current_keywords": "café froid verre glaçons boisson"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-lait-un-verre-de-lait.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "889e87d5b7dac83b146e26533fddcad12c10fb68de81cda68afe799300630940",
+      "visual_label": "Un verre de lait",
+      "visual_keywords": [
+        "lait",
+        "verre",
+        "blanc",
+        "boisson"
+      ],
+      "current_label": "Un verre de lait",
+      "current_keywords": "lait verre blanc boisson"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-pizza-une-pizza.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "d9f9ee01b2192c988ca25fcb13c90d03e44ec74244d063cb541a31a42d1496fd",
+      "visual_label": "Une pizza",
+      "visual_keywords": [
+        "pizza",
+        "assiette",
+        "fromage",
+        "sauce tomate"
+      ],
+      "current_label": "Une pizza",
+      "current_keywords": "pizza assiette fromage sauce tomate"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-049-c-train-un-train-de-voyageurs.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "92c0ac8e743db5790aeeec0204b6ae2b4f1702326aa19dd9f4218006c989797f",
+      "visual_label": "Un train de voyageurs",
+      "visual_keywords": [
+        "train",
+        "rame",
+        "transport",
+        "wagons",
+        "rail"
+      ],
+      "current_label": "Un train de voyageurs",
+      "current_keywords": "train rame transport wagons rail"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-avion-un-avion-de-ligne.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "0f078676e6c04e41678261c6dbd22703619f4e3ba7939c842223de620524380f",
+      "visual_label": "Un avion de ligne",
+      "visual_keywords": [
+        "avion",
+        "transport",
+        "ailes",
+        "réacteurs",
+        "fuselage"
+      ],
+      "current_label": "Un avion de ligne",
+      "current_keywords": "avion transport ailes réacteurs fuselage"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-collier-un-collier-dore.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "8b7e94bafaf6ee3e207ec8bf840825c7baa34897192916753a9bee59e81016ff",
+      "visual_label": "Un collier doré",
+      "visual_keywords": [
+        "collier",
+        "bijou",
+        "chaîne",
+        "pendentif",
+        "pierre verte"
+      ],
+      "current_label": "Un collier doré",
+      "current_keywords": "collier bijou chaîne pendentif pierre verte"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-bague-une-bague-doree.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "72df8958f8733d8efb5213ed38aee2e285ed28863f117dc28f8e585f0e4ce6a4",
+      "visual_label": "Une bague dorée",
+      "visual_keywords": [
+        "bague",
+        "bijou",
+        "anneau",
+        "or",
+        "pierre claire"
+      ],
+      "current_label": "Une bague dorée",
+      "current_keywords": "bague bijou anneau or pierre claire"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-078-c-bracelet-un-bracelet-de-perles-turquoises.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "673c4448b07748c40fa4c88f91b0dc49aaaa61d8abdb6925a9142021145e2020",
+      "visual_label": "Un bracelet de perles turquoises",
+      "visual_keywords": [
+        "bracelet",
+        "perles",
+        "turquoise",
+        "fermoir",
+        "bijou"
+      ],
+      "current_label": "Un bracelet de perles turquoises",
+      "current_keywords": "bracelet perles turquoise fermoir bijou"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/176-1-un-sac-dans-le-coffre-a-bagages.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "c0e0d19a301b71aa5f4920439d94db326ba8018d30b73cad6459eef61aaf3e72",
+      "visual_label": "Un sac dans le coffre à bagages",
+      "visual_keywords": [
+        "avion",
+        "cabine",
+        "hublots",
+        "bagage",
+        "coffre",
+        "sac"
+      ],
+      "current_label": "Un sac dans le coffre à bagages",
+      "current_keywords": "avion cabine hublots bagage coffre sac"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/176-2-un-sac-sur-les-genoux.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "1541a1838b956d5e4cda3ad0c879f99b7e0c1c5067cecb3ebcce9660861bb9c4",
+      "visual_label": "Un sac sur les genoux",
+      "visual_keywords": [
+        "avion",
+        "hublots",
+        "sièges",
+        "voyageuse",
+        "bagage",
+        "genoux"
+      ],
+      "current_label": "Un sac sur les genoux",
+      "current_keywords": "avion hublots sièges voyageuse bagage genoux"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/176-3-un-sac-dans-le-passage.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "66f435d8751cb09ccc8e0c0e1cde7189f33fbd80423c0fe36f616faafe9bb65a",
+      "visual_label": "Un sac dans le passage",
+      "visual_keywords": [
+        "avion",
+        "allée",
+        "passage",
+        "bagage",
+        "sac",
+        "sièges",
+        "hublots"
+      ],
+      "current_label": "Un sac dans le passage",
+      "current_keywords": "avion allée passage bagage sac sièges hublots"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/179-1-un-sac-dans-le-coffre-au-dessus-des-sieges.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "056961997e49b447b73509aceeb7bdb7402546393b8fab3c9c79426f961c9d92",
+      "visual_label": "Un sac dans le coffre au-dessus des sièges",
+      "visual_keywords": [
+        "train",
+        "porte-bagages",
+        "sièges",
+        "valise",
+        "paysage"
+      ],
+      "current_label": "Un sac dans le coffre au-dessus des sièges",
+      "current_keywords": "train porte-bagages sièges valise paysage"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/179-2-un-sac-sur-le-siege.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "88440485dfdf6a18559564201f5cb9b36a629035f84b9f93224e5ac6cf57dd87",
+      "visual_label": "Un sac sur le siège",
+      "visual_keywords": [
+        "train",
+        "siège",
+        "valise",
+        "bagage",
+        "coussin",
+        "fenêtre"
+      ],
+      "current_label": "Un sac sur le siège",
+      "current_keywords": "train siège valise bagage coussin fenêtre"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/179-3-un-sac-dans-le-couloir.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "68bce906ce356027a79113c9c0c495d69c60c9c249b2b073a8dfab21f9a190c3",
+      "visual_label": "Un sac dans le couloir",
+      "visual_keywords": [
+        "train",
+        "allée",
+        "couloir",
+        "valise",
+        "bagage",
+        "sièges"
+      ],
+      "current_label": "Un sac dans le couloir",
+      "current_keywords": "train allée couloir valise bagage sièges"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/182-1-une-valise-sous-le-siege.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "78ae596685aa50aaa6e4f0d3cfbcf0b1ea5c8f90e54f6fa964e66fd3fab8cf64",
+      "visual_label": "Une valise sous le siège",
+      "visual_keywords": [
+        "train",
+        "bagage",
+        "siège",
+        "sous le siège",
+        "fenêtre"
+      ],
+      "current_label": "Une valise sous le siège",
+      "current_keywords": "train bagage siège sous le siège fenêtre"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/182-2-une-valise-sur-le-siege.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "30f133c35399820ca58a141fc2002ed04803cc325b13dde91a4c91ad8940a8bb",
+      "visual_label": "Une valise sur le siège",
+      "visual_keywords": [
+        "train",
+        "bagage",
+        "siège",
+        "sur le siège",
+        "fenêtre"
+      ],
+      "current_label": "Une valise sur le siège",
+      "current_keywords": "train bagage siège sur le siège fenêtre"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/182-3-une-valise-dans-le-passage-du-train.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "fa3e9a2e280e432ab7fdb5b9b29e02b771df8c645b221ce66c36568e6d06bd69",
+      "visual_label": "Une valise dans le passage du train",
+      "visual_keywords": [
+        "train",
+        "couloir",
+        "passage",
+        "sac",
+        "bagage",
+        "sièges"
+      ],
+      "current_label": "Une valise dans le passage du train",
+      "current_keywords": "train couloir passage sac bagage sièges"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/001-3-suite-1-1-un-realisateur-filme-dans-la-foret.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "e96b56e32ecaa833c562574d55339e9830cdc7178bfc9963f2dbb4fb59322760",
+      "visual_label": "Un réalisateur filme dans la forêt",
+      "visual_keywords": [
+        "caméra",
+        "trépied",
+        "forêt tropicale",
+        "végétation",
+        "toucan",
+        "ruisseau",
+        "réalisateur"
+      ],
+      "current_label": "Un réalisateur filme dans la forêt",
+      "current_keywords": "caméra trépied forêt tropicale végétation toucan ruisseau réalisateur"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/001-3-suite-1-2-un-romancier-ecrit-a-son-bureau.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b235322365f93814b8da73983c572faf6edd78e8f41517ada24b239625c2bc0d",
+      "visual_label": "Un romancier écrit à son bureau",
+      "visual_keywords": [
+        "écriture",
+        "manuscrit",
+        "feuilles",
+        "auteur",
+        "bureau",
+        "livres",
+        "crayon"
+      ],
+      "current_label": "Un romancier écrit à son bureau",
+      "current_keywords": "écriture manuscrit feuilles auteur bureau livres crayon"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/001-3-suite-1-3-un-guide-accompagne-des-touristes.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "47a880189f795c1aa2385b912067df7d2c2028ec60aa0c3aa1b8c9db5cd2f48e",
+      "visual_label": "Un guide accompagne des touristes",
+      "visual_keywords": [
+        "guide touristique",
+        "visiteurs",
+        "groupe",
+        "visite",
+        "façade",
+        "arcades",
+        "rue"
+      ],
+      "current_label": "Un guide accompagne des touristes",
+      "current_keywords": "guide touristique visiteurs groupe visite façade arcades rue"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/029-1-q1-1-un-adolescent-cree-un-jeu-sur-son-ordinateur.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "290f11e400b3b03be5ce18dbd9cc2505ee47b507de1af2537440ffa967e12c84",
+      "visual_label": "Un adolescent crée un jeu sur son ordinateur",
+      "visual_keywords": [
+        "adolescent",
+        "ordinateur",
+        "écran",
+        "clavier",
+        "création de jeu vidéo",
+        "jeu de plateforme",
+        "bureau"
+      ],
+      "current_label": "Un adolescent crée un jeu sur son ordinateur",
+      "current_keywords": "adolescent ordinateur écran clavier création de jeu vidéo jeu de plateforme bureau"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/029-1-q1-2-un-adolescent-photographie-du-materiel-a-vendre.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b6f0ac72a65209344d5113613919f033c9b4a7d2cde8cf5dee8de7a70720228e",
+      "visual_label": "Un adolescent photographie du matériel à vendre",
+      "visual_keywords": [
+        "adolescent",
+        "casque audio",
+        "carton",
+        "clavier",
+        "ordinateur",
+        "annonce en ligne"
+      ],
+      "current_label": "Un adolescent photographie du matériel à vendre",
+      "current_keywords": "adolescent casque audio carton clavier ordinateur annonce en ligne"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/029-1-q1-3-un-adolescent-redige-un-article-sur-son-ordinateur.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "a2aa70b0186ab9b90a0206c838570ee1a496b8dd871e9dbb8de831cd6cdf1ab5",
+      "visual_label": "Un adolescent rédige un article sur son ordinateur",
+      "visual_keywords": [
+        "adolescent",
+        "rédaction",
+        "article",
+        "ordinateur",
+        "écran",
+        "cahier",
+        "clavier"
+      ],
+      "current_label": "Un adolescent rédige un article sur son ordinateur",
+      "current_keywords": "adolescent rédaction article ordinateur écran cahier clavier"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/048-1-suite-3-1-dans-le-metro-une-femme-est-assise-en-face-dun-lecteur.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "06ade11772ce7c3398748e64d8ad5c78c11ab8f4f622b3794ca6391947176774",
+      "visual_label": "Dans le métro, une femme est assise en face d’un lecteur",
+      "visual_keywords": [
+        "métro",
+        "banquettes",
+        "en face",
+        "voyageurs",
+        "livre",
+        "sac",
+        "face à face"
+      ],
+      "current_label": "Dans le métro, une femme est assise en face d’un lecteur",
+      "current_keywords": "métro banquettes en face voyageurs livre sac face à face"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/048-1-suite-3-2-dans-le-metro-une-femme-est-assise-a-cote-dun-lecteur.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "a1633bd11cb7d2787189a6744307dcdca9fa3a1fbd57d298f7d9559eae299b44",
+      "visual_label": "Dans le métro, une femme est assise à côté d’un lecteur",
+      "visual_keywords": [
+        "métro",
+        "banquette",
+        "à côté",
+        "voyageurs",
+        "livre",
+        "sac",
+        "côte à côte"
+      ],
+      "current_label": "Dans le métro, une femme est assise à côté d’un lecteur",
+      "current_keywords": "métro banquette à côté voyageurs livre sac côte à côte"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/048-1-suite-3-3-dans-le-metro-une-femme-est-assise-derriere-un-lecteur.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "5605ac9d3f3e632585e7e5b77f1e86d65e1203a433bea0d41fe9e4c4899d2715",
+      "visual_label": "Dans le métro, une femme est assise derrière un lecteur",
+      "visual_keywords": [
+        "métro",
+        "banquettes",
+        "derrière",
+        "voyageurs",
+        "livre",
+        "sac",
+        "dossier"
+      ],
+      "current_label": "Dans le métro, une femme est assise derrière un lecteur",
+      "current_keywords": "métro banquettes derrière voyageurs livre sac dossier"
     }
   ]
 }

@@ -3218,5 +3218,525 @@
         "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/tricoter.webp"
       }
     ]
+  },
+  "gram-co-communication-progressive-a1-039-p1-suite-1": {
+    "prompt": "Quel objet est cassé ?",
+    "choices": [
+      {
+        "text": "Un plat noir",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/57-1-un-plat-noir-ebreche.webp"
+      },
+      {
+        "text": "Un verre rouge",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/57-2-un-verre-rouge-ebreche.webp"
+      },
+      {
+        "text": "Une assiette blanche",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/57-3-une-assiette-blanche-felee.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-062-p1-suite-1": {
+    "prompt": "Que cherche la cliente au début ?",
+    "choices": [
+      {
+        "text": "Un pantalon noir",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/88-1-un-pantalon-noir.webp"
+      },
+      {
+        "text": "Un pantalon bleu",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/88-2-un-pantalon-bleu.webp"
+      },
+      {
+        "text": "Une jupe noire",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/88-3-une-jupe-noire.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-066-p1-suite-2": {
+    "prompt": "Que doit apporter la personne pour la cuisine ?",
+    "choices": [
+      {
+        "text": "Un réfrigérateur et une cuisinière",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/95-1-un-refrigerateur-et-une-cuisiniere.webp"
+      },
+      {
+        "text": "Un évier et des placards",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/95-2-un-evier-et-des-placards.webp"
+      },
+      {
+        "text": "Un lave-linge et une table",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/95-3-un-lave-linge-et-une-table.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-222-p5-suite-1": {
+    "prompt": "Qu’est-ce que Manon aime bien comme jeu ?",
+    "choices": [
+      {
+        "text": "Les jeux vidéo",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/107-1-une-manette-de-jeu-video.webp"
+      },
+      {
+        "text": "Les jeux de cartes",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/107-2-un-jeu-de-cartes.webp"
+      },
+      {
+        "text": "Les puzzles",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/107-3-un-puzzle.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-034-p1-suite-1": {
+    "prompt": "Quels objets sont dans le sac ?",
+    "choices": [
+      {
+        "text": "Une trousse et un cahier",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/114-1-une-trousse-et-un-cahier.webp"
+      },
+      {
+        "text": "Une gomme et un stylo",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/114-2-une-gomme-et-un-stylo.webp"
+      },
+      {
+        "text": "Une chaise et un bureau",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/114-3-une-chaise-et-un-bureau.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-094-q1": {
+    "prompt": "Que vont manger Léa et sa famille ?",
+    "choices": [
+      {
+        "text": "Des pâtes",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/123-1-une-assiette-de-pates.webp"
+      },
+      {
+        "text": "Du poisson",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/123-2-une-assiette-de-poisson.webp"
+      },
+      {
+        "text": "Du riz",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-riz-un-bol-de-riz.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-094-p1-suite-2": {
+    "prompt": "Quel repas Léa pense-t-elle manger avant que son père réponde ?",
+    "choices": [
+      {
+        "text": "Du poisson",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/123-2-une-assiette-de-poisson.webp"
+      },
+      {
+        "text": "Du poulet",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-poulet-du-poulet-roti.webp"
+      },
+      {
+        "text": "De la soupe",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-soupe-un-bol-de-soupe.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-094-extrait-q1": {
+    "prompt": "Qu’est-ce que la personne choisit en entrée ?",
+    "choices": [
+      {
+        "text": "Des carottes.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-carottes-dessinees.webp"
+      },
+      {
+        "text": "Du riz.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-riz-un-bol-de-riz.webp"
+      },
+      {
+        "text": "Du poulet.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-poulet-du-poulet-roti.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-094-p2-suite-2": {
+    "prompt": "Que contient le plat de la première personne ?",
+    "choices": [
+      {
+        "text": "Du poulet et du riz",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/127-1-du-poulet-avec-du-riz.webp"
+      },
+      {
+        "text": "Du poisson et des pâtes",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/127-2-du-poisson-avec-des-pates.webp"
+      },
+      {
+        "text": "De la soupe et du pain",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/127-3-une-soupe-avec-du-pain.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-094-p2-suite-3": {
+    "prompt": "Quel légume la deuxième personne dit-elle manger ?",
+    "choices": [
+      {
+        "text": "Des courgettes",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-courgettes-dessinees.webp"
+      },
+      {
+        "text": "Des carottes",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-carottes-dessinees.webp"
+      },
+      {
+        "text": "Des haricots",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-haricots-verts-des-haricots-verts.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-094-extrait-q2": {
+    "prompt": "Quel dessert le serveur propose-t-il ?",
+    "choices": [
+      {
+        "text": "Du gâteau.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/gateau-simple.webp"
+      },
+      {
+        "text": "De la tarte.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-tarte-une-part-de-tarte.webp"
+      },
+      {
+        "text": "Des fruits.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-fraise-des-fruits-frais.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-094-p3-suite-1": {
+    "prompt": "Quel dessert le client demande-t-il avant la proposition du serveur ?",
+    "choices": [
+      {
+        "text": "De la tarte",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-tarte-une-part-de-tarte.webp"
+      },
+      {
+        "text": "De la glace",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-glace-une-coupe-de-glace.webp"
+      },
+      {
+        "text": "Une salade de fruits",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-salade-de-fruits-une-salade-de-fruits.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-102-extrait-q3": {
+    "prompt": "Qu’est-ce que la personne adore ?",
+    "choices": [
+      {
+        "text": "Le fromage.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/fromage.webp"
+      },
+      {
+        "text": "Le pain.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-baguette-une-baguette-de-pain.webp"
+      },
+      {
+        "text": "Le poulet.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-poulet-du-poulet-roti.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-102-extrait-q4": {
+    "prompt": "Qu’est-ce que la personne aime manger au restaurant italien ?",
+    "choices": [
+      {
+        "text": "Des pâtes.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/123-1-une-assiette-de-pates.webp"
+      },
+      {
+        "text": "Du riz.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-riz-un-bol-de-riz.webp"
+      },
+      {
+        "text": "De la soupe.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-soupe-un-bol-de-soupe.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-102-extrait-q5": {
+    "prompt": "Que mange la personne au petit-déjeuner ?",
+    "choices": [
+      {
+        "text": "Du pain.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-baguette-une-baguette-de-pain.webp"
+      },
+      {
+        "text": "Du fromage.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/fromage.webp"
+      },
+      {
+        "text": "Des courgettes.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-courgettes-dessinees.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-107-p2-suite-1": {
+    "prompt": "Quel produit l’enfant demande-t-il au père ?",
+    "choices": [
+      {
+        "text": "Des croissants",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-croissant-un-croissant.webp"
+      },
+      {
+        "text": "De la brioche",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-brioche-une-brioche.webp"
+      },
+      {
+        "text": "Du pain de mie",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/140-3-un-pain-de-mie-tranche.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-115-p4-suite-1": {
+    "prompt": "Quel objet coûte ce prix ?",
+    "choices": [
+      {
+        "text": "Une table",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/table.webp"
+      },
+      {
+        "text": "Une chaise",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-chaise-une-chaise-en-bois.webp"
+      },
+      {
+        "text": "Un bureau",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-bureau-d-ecolier-un-bureau-a-tiroirs.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-017-p1-suite-3": {
+    "prompt": "Quel meuble est dans le salon ?",
+    "choices": [
+      {
+        "text": "Un canapé",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-canape-un-canape-vert.webp"
+      },
+      {
+        "text": "Un lit",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/016-a-grand-lit.webp"
+      },
+      {
+        "text": "Une armoire",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/armoire.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-017-p1-suite-4": {
+    "prompt": "Quels meubles sont dans la chambre ?",
+    "choices": [
+      {
+        "text": "Un lit et une armoire",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/153-1-un-lit-et-une-armoire.webp"
+      },
+      {
+        "text": "Une table et un canapé",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/153-2-une-table-et-un-canape.webp"
+      },
+      {
+        "text": "Un bureau et une chaise",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/153-3-un-bureau-et-une-chaise.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-042-p1-suite-1": {
+    "prompt": "Quelle boisson est nommée en plus de l’eau ?",
+    "choices": [
+      {
+        "text": "Du thé chaud",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/158-1-une-tasse-de-the-chaud.webp"
+      },
+      {
+        "text": "Du café froid",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/158-2-un-verre-de-cafe-froid.webp"
+      },
+      {
+        "text": "Du lait",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-lait-un-verre-de-lait.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-050-p1-suite-1": {
+    "prompt": "Quel plat propose la première phrase ?",
+    "choices": [
+      {
+        "text": "Une pizza",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-pizza-une-pizza.webp"
+      },
+      {
+        "text": "Un gâteau",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/gateau-simple.webp"
+      },
+      {
+        "text": "Une soupe",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-soupe-un-bol-de-soupe.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-076-q1": {
+    "prompt": "De quel transport les voyageurs descendent-ils ?",
+    "choices": [
+      {
+        "text": "D’un train",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-049-c-train-un-train-de-voyageurs.webp"
+      },
+      {
+        "text": "D’un avion",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-avion-un-avion-de-ligne.webp"
+      },
+      {
+        "text": "D’un bateau",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bateau.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-054-p1-q1": {
+    "prompt": "Quel bijou est complimenté au début ?",
+    "choices": [
+      {
+        "text": "Un collier.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-collier-un-collier-dore.webp"
+      },
+      {
+        "text": "Une bague.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-bague-une-bague-doree.webp"
+      },
+      {
+        "text": "Un bracelet.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-078-c-bracelet-un-bracelet-de-perles-turquoises.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-076-p4-suite-3": {
+    "prompt": "Où faut-il mettre les bagages à main ?",
+    "choices": [
+      {
+        "text": "Dans les coffres",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/176-1-un-sac-dans-le-coffre-a-bagages.webp"
+      },
+      {
+        "text": "Sur les genoux",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/176-2-un-sac-sur-les-genoux.webp"
+      },
+      {
+        "text": "Dans le passage",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/176-3-un-sac-dans-le-passage.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-077-p1-suite-2": {
+    "prompt": "Où faut-il mettre les bagages à main ?",
+    "choices": [
+      {
+        "text": "Dans les coffres",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/179-1-un-sac-dans-le-coffre-au-dessus-des-sieges.webp"
+      },
+      {
+        "text": "Sur les sièges",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/179-2-un-sac-sur-le-siege.webp"
+      },
+      {
+        "text": "Dans le couloir",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/179-3-un-sac-dans-le-couloir.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-082-p1-suite-1": {
+    "prompt": "Où faut-il ranger les bagages ?",
+    "choices": [
+      {
+        "text": "Sous le siège",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/182-1-une-valise-sous-le-siege.webp"
+      },
+      {
+        "text": "Sur le siège",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/182-2-une-valise-sur-le-siege.webp"
+      },
+      {
+        "text": "Dans le passage",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/182-3-une-valise-dans-le-passage-du-train.webp"
+      }
+    ]
   }
 }

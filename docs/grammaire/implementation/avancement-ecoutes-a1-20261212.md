@@ -62,6 +62,8 @@ Le quota ImageGen a interrompu la production des visuels manquants pour les ques
 
 ## Choix illustrés du lot suivant
 
-Ce lot ajoute le mode **Image** à 74 questions d’écoute. Au total, 161 des 187 questions du registre disposent de trois choix illustrés. Les objets isolés ont un fond transparent. Les 26 autres questions restent disponibles en modes Texte et Phrase. Leur statut « À illustrer » figure dans le registre.
+Le deuxième lot a ajouté 74 QCM. Le dernier lot complète les 26 questions restantes, dont 5 de *Communication progressive A1* et 21 de *Bonjour et bienvenue*. Les **187 QCM** du registre proposent désormais trois choix illustrés dans Grammaire et le TCF.
 
-[Registre des choix illustrés et en attente](ecoutes-a1-illustrations.csv)
+Chaque choix utilise un fichier individuel au format paysage 4:3. Les objets isolés ont un fond transparent. Les images de bagages montrent la position par rapport au siège, au coffre ou au passage. Les objets et les scènes ont été vérifiés avec les énoncés et le corrigé.
+
+[Registre des choix illustrés](ecoutes-a1-illustrations.csv)

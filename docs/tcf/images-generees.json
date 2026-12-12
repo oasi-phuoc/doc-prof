@@ -207404,6 +207404,1436 @@
         "Situations CO"
       ],
       "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-57-1",
+      "label": "Un plat noir ébréché",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/57-1-un-plat-noir-ebreche.webp",
+      "sha256": "b9252b00cfc753a45ed3d9f3e401c73b18684a6cfdc420345fabe22a445deb06",
+      "width": 960,
+      "height": 720,
+      "bytes": 29394,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-674e9922-d0bc-4eb0-b028-91d79b12f310.png",
+      "source_sha256": "fade8cc210d7e1aa7caca4f2262f67eeabe3fb0890e1b33caa0d6be86b54d34c"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-57-2",
+      "label": "Un verre rouge ébréché",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/57-2-un-verre-rouge-ebreche.webp",
+      "sha256": "60e65290e69bb66d4c97e630b32151727e81858d058961b089de8e5de4db4341",
+      "width": 960,
+      "height": 720,
+      "bytes": 26858,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-ba986a0b-9ae2-41ef-9d6b-c18f495433bd.png",
+      "source_sha256": "677b23d3c50e37be4ba66b292fc8be8d134fe4aec7ef8bb40db5be8a09a5598d"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-57-3",
+      "label": "Une assiette blanche fêlée",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/57-3-une-assiette-blanche-felee.webp",
+      "sha256": "004e17959bb3af0fd61c20cf27013cc4d30c703dee541b64d2c6c642e97f0337",
+      "width": 960,
+      "height": 720,
+      "bytes": 35856,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-08129763-eda7-4985-85f4-99301a1ed61a.png",
+      "source_sha256": "6ee441ebb6fbadec1070f7a9e4cda67f0ad043f75faf28c0597d00817674bcc8"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-88-1",
+      "label": "Un pantalon noir",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/88-1-un-pantalon-noir.webp",
+      "sha256": "7e9596d72601cdc127ab15bddd815adb3551b1576965d7a61142f863c5cd21f5",
+      "width": 960,
+      "height": 720,
+      "bytes": 15302,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-b7b2fe63-a3fc-45a1-a365-fd1b3a842777.png",
+      "source_sha256": "46c609fe41842645ce6b94c4d5e740fd35193c71fd2dcd42e55cc4324c086b2a"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-88-2",
+      "label": "Un pantalon bleu",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/88-2-un-pantalon-bleu.webp",
+      "sha256": "1c2b6fef8f41d4e7a0c926e6d71fbb361e1b57871c34c7cf9741a8d16063183a",
+      "width": 960,
+      "height": 720,
+      "bytes": 20062,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-ca599e6b-4bdf-4974-a16c-ed9abee25e21.png",
+      "source_sha256": "752bf497ff469ab600b57575a3dc66052648f5f9ccf59552fc19a4825fddc69b"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-88-3",
+      "label": "Une jupe noire",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/88-3-une-jupe-noire.webp",
+      "sha256": "b75b557be2f4bbe9af0983a1af89ffcf8434735e47cdb810283d30d87ca12e00",
+      "width": 960,
+      "height": 720,
+      "bytes": 17376,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-42bc5a25-01ad-431f-83df-8c7b80d54008.png",
+      "source_sha256": "ea34ed1f2c6e86b84e73904b2422bd321b91d73d5f7436ad125cbd060c1a0330"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-95-1",
+      "label": "Un réfrigérateur et une cuisinière",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/95-1-un-refrigerateur-et-une-cuisiniere.webp",
+      "sha256": "2f0404a744849683368c671f8e8a0fbfe518a156dfa6905ff75afde2d83f83e9",
+      "width": 960,
+      "height": 720,
+      "bytes": 25914,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-866aa739-4a6d-4d62-acc4-ecc3ed41453a.png",
+      "source_sha256": "f89e2d14c76bd111a5e7fcd84602e3a9b5eb7ff07be6c7df11292fc7679237f6"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-95-2",
+      "label": "Un évier et des placards",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/95-2-un-evier-et-des-placards.webp",
+      "sha256": "b2f6504063feff42073c974844b3aa5eddd85ec8dde4841833e8ff6b10a8c733",
+      "width": 960,
+      "height": 720,
+      "bytes": 42144,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-cf56fa5d-ea43-4403-9eec-65869bf32f41.png",
+      "source_sha256": "4a1a80ef0c2408b74871a4776f96a8575e3cd9d25f4dd9fa5dca5070e96b97f5"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-95-3",
+      "label": "Un lave-linge et une table",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/95-3-un-lave-linge-et-une-table.webp",
+      "sha256": "61b1b449007c166e294524a9ab33ecf1c3e0358144129fca6268e9176f7d62d7",
+      "width": 960,
+      "height": 720,
+      "bytes": 43836,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-6ad8d5d8-390e-4c72-9422-cfdde3e89f15.png",
+      "source_sha256": "22c904a13fee2c423a8e7adb46b18d91faccd31ed9d379fed108dd4284907fbe"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-107-1",
+      "label": "Une manette de jeu vidéo",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/107-1-une-manette-de-jeu-video.webp",
+      "sha256": "c5bfa127c560af8af692365b4d6d58a85155f40f37fe724cb64c16cb617067a6",
+      "width": 960,
+      "height": 720,
+      "bytes": 46726,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-c72e73a5-0238-4301-b39e-5b9db43af090.png",
+      "source_sha256": "72b6d29d405053101e9d1ad4d133ccfd7c4b8aa83a21b0728aeb91611cf6a770"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-107-2",
+      "label": "Un jeu de cartes",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/107-2-un-jeu-de-cartes.webp",
+      "sha256": "2f7744d22b74e720d719902900287738936fd05983447b1bb4aa2c76ccfda8e5",
+      "width": 960,
+      "height": 720,
+      "bytes": 73704,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-662edb8d-6689-46e3-af1d-1b474b7b7017.png",
+      "source_sha256": "4bbb1ed082c86f715189d2790c3c099453832ad024145b6fe1d17c8ee21bf54b"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-107-3",
+      "label": "Un puzzle",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/107-3-un-puzzle.webp",
+      "sha256": "bfafec7f5b2c96a77d21c107b352e6b7ba6795c8a0f86b53cc2753a3eee13e09",
+      "width": 960,
+      "height": 720,
+      "bytes": 67578,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-369a5bc3-ff9f-4b82-94ab-8afca4cea03b.png",
+      "source_sha256": "2c9f51524996a83fcc14e263c76246d2538284078cf25674b8611e41985f3bb8"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-114-1",
+      "label": "Une trousse et un cahier",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/114-1-une-trousse-et-un-cahier.webp",
+      "sha256": "b09db5fc8ad8d14a86b61288189a0a08189c491f9cd0a3b8ec3047ae3bc70708",
+      "width": 960,
+      "height": 720,
+      "bytes": 52438,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-9739f1ec-31ba-4a38-b5c1-57376746a46d.png",
+      "source_sha256": "1c21999f9c1b07d73365c75b5743d568332f7f864b5f90ed39d4bcface605afa"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-114-2",
+      "label": "Une gomme et un stylo",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/114-2-une-gomme-et-un-stylo.webp",
+      "sha256": "73ba800ade364a849fe706f6711cf572fe504cd210c8ee04318ab1479fbe0d76",
+      "width": 960,
+      "height": 720,
+      "bytes": 32940,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-3f751866-a2e1-408a-be0c-8c610a3a9e33.png",
+      "source_sha256": "d60383a8b4b254732430d0cb256247bf11879ec37cfc2b99c1f8072af15f4d2d"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-114-3",
+      "label": "Une chaise et un bureau",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/114-3-une-chaise-et-un-bureau.webp",
+      "sha256": "eaf781c7c789dd1cf3e4aa133198524af3932a4b81ca6168a15a9023eeecc934",
+      "width": 960,
+      "height": 720,
+      "bytes": 74666,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-6fb21cd3-bfcf-4c2a-a416-0eff6f156425.png",
+      "source_sha256": "f67d4efea0c1cc6bd4bf5b2da824a9f23421eff49cf93d24d585893057186af3"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-123-1",
+      "label": "Une assiette de pâtes",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/123-1-une-assiette-de-pates.webp",
+      "sha256": "04a31017f8bed925a6cf6bb4af268c5545f5ebc408e6ff9fc06dc0f3094415bc",
+      "width": 960,
+      "height": 720,
+      "bytes": 66274,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-792a4530-c465-4ee3-bff8-7a436f4f8770.png",
+      "source_sha256": "90f44ad05f43d266adfa87b9ba4e4b4dddaada8260ef936cdfdd135a7c4e518b"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-123-2",
+      "label": "Une assiette de poisson",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/123-2-une-assiette-de-poisson.webp",
+      "sha256": "3d8236d4a96a62eccbfbf56ae30f36ec88ef440d1aba1ae902e9d695c2aae3d8",
+      "width": 960,
+      "height": 720,
+      "bytes": 69450,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-9d6ec299-0dc7-4fce-b131-d5b1aab0a67a.png",
+      "source_sha256": "aff736877b4cd5283f085c6a66b510ee218134b278e2f2a392135b316a519052"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-riz",
+      "label": "Un bol de riz",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-riz-un-bol-de-riz.webp",
+      "sha256": "e127872b5e67a5b771dee637dab78f863b641081c34a3be9f5e9bbac88da4a12",
+      "width": 960,
+      "height": 720,
+      "bytes": 43196,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-5d3d8f1f-87b2-4a6a-9e87-6a94c2669718.png",
+      "source_sha256": "4d0debaede62f6a4730c871c55a25a3fb28201ead46c937bd339674b8b9f56c9"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-poulet",
+      "label": "Du poulet rôti",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-poulet-du-poulet-roti.webp",
+      "sha256": "9990e761a66e90ccf7bf14d89b40d23cf2eaf774f16997a2fe19fba796486239",
+      "width": 960,
+      "height": 720,
+      "bytes": 90170,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-f6cc3a62-7bf9-49f7-831a-fd2086de11d9.png",
+      "source_sha256": "8cbf82413cff04d7a62ccd1753973f99e7ab77edf1bb3c4243eed5bd412d8624"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-soupe",
+      "label": "Un bol de soupe",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-soupe-un-bol-de-soupe.webp",
+      "sha256": "ffd05ca7186c73b15b428b0601aecbfaeea980012f85dffe08a18499421c936d",
+      "width": 960,
+      "height": 720,
+      "bytes": 53690,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-5f2b1748-3ed5-4ce3-802e-45d962c1030f.png",
+      "source_sha256": "9a306e8e5bc6e9c652c387fad965b1e8799c2488c4ed10bea5004be6b912b6d4"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-127-1",
+      "label": "Du poulet avec du riz",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/127-1-du-poulet-avec-du-riz.webp",
+      "sha256": "fcfe19ec408e90f701718437dca6b6b46f0bffa9de563dda3d749802b8d499d4",
+      "width": 960,
+      "height": 720,
+      "bytes": 84222,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-9ed9eeb2-9e31-47f7-ac6a-a28f778791c4.png",
+      "source_sha256": "de7ab2de4808b13b9551e6cf227fb31a15239bd56d4274614e3f6f076ea35c4b"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-127-2",
+      "label": "Du poisson avec des pâtes",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/127-2-du-poisson-avec-des-pates.webp",
+      "sha256": "14779f2bc2463bcf8bc0e66488db93e4176d6e2a6ca1e9e34571d6e1062a0c89",
+      "width": 960,
+      "height": 720,
+      "bytes": 78336,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-a3436bb3-997f-4eea-823a-406820c9f941.png",
+      "source_sha256": "4a54bf8db6e7c4d8cb5408cd21d574c52d3b502514155c9c273fb226e8130ccc"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-127-3",
+      "label": "Une soupe avec du pain",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/127-3-une-soupe-avec-du-pain.webp",
+      "sha256": "541b30b2c66eea944f9a540dfa6d93d33e7639c7da9cbd09aeb9b70481fad519",
+      "width": 960,
+      "height": 720,
+      "bytes": 65376,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-e3038b5f-1f79-425f-8ac3-fbd4864180da.png",
+      "source_sha256": "9bc0c961d3c8181a14ee1775bef1c1d0e2840429a22e889e8b4e9c06822e23b6"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-haricots-verts",
+      "label": "Des haricots verts",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-haricots-verts-des-haricots-verts.webp",
+      "sha256": "fe418af9b2a6278904f3330c0d78c3f4b14d85b04fe7cdf24e86e28930e02225",
+      "width": 960,
+      "height": 720,
+      "bytes": 56550,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-d1c435fa-dd2b-4eef-a1d6-aa2699ae7224.png",
+      "source_sha256": "f5291bf7e1358578d15edeb97ef876429de7a08cf8adcf8ac2e4ca89d30eeaa9"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-tarte",
+      "label": "Une part de tarte",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-tarte-une-part-de-tarte.webp",
+      "sha256": "ca1866d9be936631a1ae0f62ce63732348fc5df972bdca51df52329c69cb8425",
+      "width": 960,
+      "height": 720,
+      "bytes": 98938,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-8d601415-ee77-44a0-a571-804fc45d75ef.png",
+      "source_sha256": "6bb8ace9bee4f3d3e79f2748057337af7c680f9a4577944212569c9d691a0ba4"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-fraise",
+      "label": "Des fruits frais",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-fraise-des-fruits-frais.webp",
+      "sha256": "d77f5c0470b7a770ffcc41a0de42b4f218fe127cd7c27f045fe9f4b6f7865957",
+      "width": 960,
+      "height": 720,
+      "bytes": 69252,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-d290ec57-04d4-49d1-9e88-4c46f58d434e.png",
+      "source_sha256": "56598a13ca3828d7d741603d74ff6e0d7dec017344d76967b8188309565ab274"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-glace",
+      "label": "Une coupe de glace",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-glace-une-coupe-de-glace.webp",
+      "sha256": "38000083c905717ebc2c352ebfdb6ba6b522ed1e1deb58e210cd6f95f3623099",
+      "width": 960,
+      "height": 720,
+      "bytes": 66690,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-9173c85d-b9fe-4f79-9b7f-fb63e35af9d2.png",
+      "source_sha256": "522b6f15c58b4bc47ef5f1bf1420e5ecceaccc1f0b79a565507abbb22c5ff464"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-salade-de-fruits",
+      "label": "Une salade de fruits",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-salade-de-fruits-une-salade-de-fruits.webp",
+      "sha256": "b83b975d569346b2a9bfc342da193e7137ba499a57bf79d4c1b7a28f8d08561e",
+      "width": 960,
+      "height": 720,
+      "bytes": 96330,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-54cae446-8bad-436d-81b4-c19a7d3b2ee9.png",
+      "source_sha256": "721c8368e6ffea842e16b5e7f47006d27af4b33f45cc905818309415c1ec10d9"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-baguette",
+      "label": "Une baguette de pain",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-baguette-une-baguette-de-pain.webp",
+      "sha256": "41ae18bf8cda9d56f0e505e49aee9e5cc9c58610ddccceb2a4c5ef0ba1e088c2",
+      "width": 960,
+      "height": 720,
+      "bytes": 58006,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-844e6c17-2fc0-46cd-9753-c20942c66375.png",
+      "source_sha256": "167c28c3d7d991b93d78f48b2860ca9cd591bd721987a720925ce0741662112c"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-croissant",
+      "label": "Un croissant",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-croissant-un-croissant.webp",
+      "sha256": "708f8b689bc37cc63df4e89fac7c07757d7ad29b0f526b3a15542446cafd90ed",
+      "width": 960,
+      "height": 720,
+      "bytes": 99344,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-d6c7cf2c-a527-4fd0-b1a4-eda0c1d2cacc.png",
+      "source_sha256": "671d0c9ac17aff44174a3fddd0bedfd370279d40e3648432b962bf65eec38254"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-brioche",
+      "label": "Une brioche",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-brioche-une-brioche.webp",
+      "sha256": "d8d0bdd4bfb47deb1506e7d8e5653173defef3a7e9610028cc854d45e7021bb6",
+      "width": 960,
+      "height": 720,
+      "bytes": 73974,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-38e56d35-4fcf-4ac6-851f-90d34562fe22.png",
+      "source_sha256": "fb04d2d74f376e3112980d99ad43a58dc4d9e8f86fde7df637e4e9e8ca844734"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-140-3",
+      "label": "Un pain de mie tranché",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/140-3-un-pain-de-mie-tranche.webp",
+      "sha256": "4c716c8e17cf60e3228b67f9e9f105d540130404180837c3d4141b0b2d6cab47",
+      "width": 960,
+      "height": 720,
+      "bytes": 94178,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-5193b9e9-302c-4f0b-b1e5-9833c9b17b4c.png",
+      "source_sha256": "e7c47a69205e1309986e5c472db6c9dd343b2200aedf77b08cfd4c3d3c5bcc39"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-chaise",
+      "label": "Une chaise en bois",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-chaise-une-chaise-en-bois.webp",
+      "sha256": "dabbd21d2ccb48a20b7b6e50e3b4bb7b3f9831a4303d8c1271a070579ee9dda8",
+      "width": 960,
+      "height": 720,
+      "bytes": 39016,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-c87e18f5-75cb-4046-9689-ba604556be74.png",
+      "source_sha256": "3fdbcb03dfd2363b5907a0b7d926cbe8eeacf86bfcfe35d63bedf62925d572c3"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-bureau-d-ecolier",
+      "label": "Un bureau à tiroirs",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-bureau-d-ecolier-un-bureau-a-tiroirs.webp",
+      "sha256": "9ac223485044f338affe193433477b4bf144173581ef7a0d2baf35821a712a6d",
+      "width": 960,
+      "height": 720,
+      "bytes": 48106,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-d48e4a9a-c050-4dcb-874b-5614159eb853.png",
+      "source_sha256": "5a1ff195546debe85d6719ba065e3772d49bd66e2fe6c5cdbcc7420be319829f"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-canape",
+      "label": "Un canapé vert",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-canape-un-canape-vert.webp",
+      "sha256": "44e3c369577aff6d5fab161b78c8e93e8102a630f8434a16957b00788c7fcc50",
+      "width": 960,
+      "height": 720,
+      "bytes": 44858,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-e5f32518-336f-4ef2-9d42-61261fbd2fe7.png",
+      "source_sha256": "c7f1e4508c0b045b45f9e1c53f02e47e0f96261ec97371d502729901a5857dec"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-153-1",
+      "label": "Un lit et une armoire",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/153-1-un-lit-et-une-armoire.webp",
+      "sha256": "cb1bba4e95680080cfcfe38b9d15abb979619417bcb8e4a3253173b598cb143e",
+      "width": 960,
+      "height": 720,
+      "bytes": 46104,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-7d5621cc-2749-44b8-9538-f66562518447.png",
+      "source_sha256": "f494478b5dde37c4baac5bf45b7d45b1c4c846a669c62d800b1e467b02987dbf"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-153-2",
+      "label": "Une table et un canapé",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/153-2-une-table-et-un-canape.webp",
+      "sha256": "054227a30401f29d1794bd6d8482c1b9c79cd2335ffeb220896de350680ff69d",
+      "width": 960,
+      "height": 720,
+      "bytes": 33520,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-927ddc0e-727e-43cd-ad6f-76c817cc8962.png",
+      "source_sha256": "a5b094be1683aa0ea7d7831293b84be07f4b4b6b2cfe9152944ffb76f2df5b53"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-153-3",
+      "label": "Un bureau et une chaise",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/153-3-un-bureau-et-une-chaise.webp",
+      "sha256": "28c676a1322d34c5793b9a4bc83ea6500a288500d09a0b75b8c00cd1271a1638",
+      "width": 960,
+      "height": 720,
+      "bytes": 55888,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-18b3c2a7-9d3f-4cf2-87e2-54a71aae2bad.png",
+      "source_sha256": "19b761d35eda7b78a8503dfa9bb13a113cfd4429a993b07b9fc10b7ef17fcaf8"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-158-1",
+      "label": "Une tasse de thé chaud",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/158-1-une-tasse-de-the-chaud.webp",
+      "sha256": "7c25573dc92d189ea4adfdec1ab7806abb0c57a137b082dd3f9dd1aff5a52f47",
+      "width": 960,
+      "height": 720,
+      "bytes": 51446,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-283c3304-a592-4c3b-9d2a-3f4bf2714fc5.png",
+      "source_sha256": "7390452201aa1f3fa6d36c946875bad9f10a6d436e6c0766e8f5a36092eb2836"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-158-2",
+      "label": "Un verre de café froid",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/158-2-un-verre-de-cafe-froid.webp",
+      "sha256": "a3c3f82ee512878dfe60d246bc3377e28a0ac8939e624e73fc85d9d8c135168c",
+      "width": 960,
+      "height": 720,
+      "bytes": 34354,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-69fd95e4-6d55-4a58-ae6f-dbf3e33b102b.png",
+      "source_sha256": "63fd2dcbdf113c4c20157c1623d97e023fc41daa89f859539cfed2e25eedfb01"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-lait",
+      "label": "Un verre de lait",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-lait-un-verre-de-lait.webp",
+      "sha256": "889e87d5b7dac83b146e26533fddcad12c10fb68de81cda68afe799300630940",
+      "width": 960,
+      "height": 720,
+      "bytes": 29502,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-5d300050-5785-4fbb-ae60-a22791e0c8d1.png",
+      "source_sha256": "e63a4dca1ab0fe63af6c938a51b77bdc2ebd5ac537c8906a143b01e17a3246d2"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-pizza",
+      "label": "Une pizza",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-pizza-une-pizza.webp",
+      "sha256": "d9f9ee01b2192c988ca25fcb13c90d03e44ec74244d063cb541a31a42d1496fd",
+      "width": 960,
+      "height": 720,
+      "bytes": 97818,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-6a30a5a4-756c-479c-8183-145682899a09.png",
+      "source_sha256": "293b7e958fccf4b54cb1cb0f010720c4eaf67247fb3e9589570d513a42c9f889"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-049-c-train",
+      "label": "Un train de voyageurs",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-049-c-train-un-train-de-voyageurs.webp",
+      "sha256": "92c0ac8e743db5790aeeec0204b6ae2b4f1702326aa19dd9f4218006c989797f",
+      "width": 960,
+      "height": 720,
+      "bytes": 36204,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-dc659a36-8229-4bd0-a383-f69a8fdd32e1.png",
+      "source_sha256": "0d794cd85b73aed53138709ac8bd59944eff394fa7a8f94998b7ae42ea6b8be6"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-avion",
+      "label": "Un avion de ligne",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-avion-un-avion-de-ligne.webp",
+      "sha256": "0f078676e6c04e41678261c6dbd22703619f4e3ba7939c842223de620524380f",
+      "width": 960,
+      "height": 720,
+      "bytes": 41688,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-226ab362-a22a-4691-810a-1b6f859d9ea9.png",
+      "source_sha256": "7cb02e56ad7f11f786fae0c3312f30122d45e0918df09953e865411d2f28a528"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-collier",
+      "label": "Un collier doré",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-collier-un-collier-dore.webp",
+      "sha256": "8b7e94bafaf6ee3e207ec8bf840825c7baa34897192916753a9bee59e81016ff",
+      "width": 960,
+      "height": 720,
+      "bytes": 49466,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-478add67-1d9a-4470-9f80-65ce649c8e4f.png",
+      "source_sha256": "46a8ac0aea7888a6e25d7fbf748155c045cf90b63cc6da114151cf23ea178f83"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-bague",
+      "label": "Une bague dorée",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-bague-une-bague-doree.webp",
+      "sha256": "72df8958f8733d8efb5213ed38aee2e285ed28863f117dc28f8e585f0e4ce6a4",
+      "width": 960,
+      "height": 720,
+      "bytes": 59228,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-a71469f7-cc3c-462e-8dd6-2943caa3f2d1.png",
+      "source_sha256": "3fd63ba1f0cd2c0fc2e829ea7257b47618a6589c962fc881be812fd9e907ee64"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-extra-078-c-bracelet",
+      "label": "Un bracelet de perles turquoises",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-078-c-bracelet-un-bracelet-de-perles-turquoises.webp",
+      "sha256": "673c4448b07748c40fa4c88f91b0dc49aaaa61d8abdb6925a9142021145e2020",
+      "width": 960,
+      "height": 720,
+      "bytes": 130354,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-f00fa7ef-b035-4802-b535-3a9e5868fb36.png",
+      "source_sha256": "2e7b6ec9b9d23b720f48d92ecd553687beb1fa1934ff2023de8992da0f63ca73"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-176-1",
+      "label": "Un sac dans le coffre à bagages",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/176-1-un-sac-dans-le-coffre-a-bagages.webp",
+      "sha256": "c0e0d19a301b71aa5f4920439d94db326ba8018d30b73cad6459eef61aaf3e72",
+      "width": 960,
+      "height": 720,
+      "bytes": 76648,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-3c9e4df4-a907-4254-ae2a-7a928c148b03.png",
+      "source_sha256": "aedf416e3230c1a097d80bc00a8b4f99dfb386ce5009c72fa1cc67c3a32991e2"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-176-2",
+      "label": "Un sac sur les genoux",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/176-2-un-sac-sur-les-genoux.webp",
+      "sha256": "1541a1838b956d5e4cda3ad0c879f99b7e0c1c5067cecb3ebcce9660861bb9c4",
+      "width": 960,
+      "height": 720,
+      "bytes": 109528,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-96d5fd60-4943-4599-aa9b-8ea07e8fd6ef.png",
+      "source_sha256": "e010c1100611dcc510e799a2dc3956d2c6edfcbbde8bee1aadf8c718b18b631f"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-176-3",
+      "label": "Un sac dans le passage",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/176-3-un-sac-dans-le-passage.webp",
+      "sha256": "66f435d8751cb09ccc8e0c0e1cde7189f33fbd80423c0fe36f616faafe9bb65a",
+      "width": 960,
+      "height": 720,
+      "bytes": 123642,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-7a38ff86-2c37-41dd-a367-5f21dd298c1c.png",
+      "source_sha256": "1b7e1237c6576df907b449d0b704fd7c9fcdec1e53a9f14c365bf5590c565ba4"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-179-1",
+      "label": "Un sac dans le coffre au-dessus des sièges",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/179-1-un-sac-dans-le-coffre-au-dessus-des-sieges.webp",
+      "sha256": "056961997e49b447b73509aceeb7bdb7402546393b8fab3c9c79426f961c9d92",
+      "width": 960,
+      "height": 720,
+      "bytes": 126908,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-7cc0150c-dfab-498f-80e0-67090f4491f1.png",
+      "source_sha256": "5ad4452d2546f3b9ead5063a7b8ea5cf8edad7b3e87eb2127f9d8c249f32e46c"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-179-2",
+      "label": "Un sac sur le siège",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/179-2-un-sac-sur-le-siege.webp",
+      "sha256": "88440485dfdf6a18559564201f5cb9b36a629035f84b9f93224e5ac6cf57dd87",
+      "width": 960,
+      "height": 720,
+      "bytes": 95578,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-da2b472f-48cc-4759-82fa-a66115083f24.png",
+      "source_sha256": "12e36812de211a4c45ace3399dbdd02b932c3a45e038f79b3dec1c55b391e662"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-179-3",
+      "label": "Un sac dans le couloir",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/179-3-un-sac-dans-le-couloir.webp",
+      "sha256": "68bce906ce356027a79113c9c0c495d69c60c9c249b2b073a8dfab21f9a190c3",
+      "width": 960,
+      "height": 720,
+      "bytes": 120434,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-775181d6-a44c-417c-958a-47798c1834ad.png",
+      "source_sha256": "1538c27708a4a2c156749cebaf80f6eb1ff1f26c8faa7dce84b4aad267ff00d9"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-182-1",
+      "label": "Une valise sous le siège",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/182-1-une-valise-sous-le-siege.webp",
+      "sha256": "78ae596685aa50aaa6e4f0d3cfbcf0b1ea5c8f90e54f6fa964e66fd3fab8cf64",
+      "width": 960,
+      "height": 720,
+      "bytes": 114198,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-d00c488a-e955-41df-bc4f-e77282c6b0aa.png",
+      "source_sha256": "6c1cc5e41cdf01209469ded3fc3c0f7b475f7669b73ed69d716365f51e7b1fb6"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-182-2",
+      "label": "Une valise sur le siège",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/182-2-une-valise-sur-le-siege.webp",
+      "sha256": "30f133c35399820ca58a141fc2002ed04803cc325b13dde91a4c91ad8940a8bb",
+      "width": 960,
+      "height": 720,
+      "bytes": 106486,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-51cef734-0c8a-42ce-a04a-db5ac2dfabd4.png",
+      "source_sha256": "a78d3bcc40174808b937d868036c3cdfbfac07238edb67ad4995fd9f94384c66"
+    },
+    {
+      "id": "co-ecoutes-a1-qcm-a1-182-3",
+      "label": "Une valise dans le passage du train",
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/182-3-une-valise-dans-le-passage-du-train.webp",
+      "sha256": "fa3e9a2e280e432ab7fdb5b9b29e02b771df8c645b221ce66c36568e6d06bd69",
+      "width": 960,
+      "height": 720,
+      "bytes": 112196,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1"
+      ],
+      "source_png": "exec-c452cf65-752b-4948-8bdb-639cff1613cc.png",
+      "source_sha256": "c96b033c7ac1818f234d037de10b6e3b3d880b70b0ba9df70f41876108f35b5c"
+    },
+    {
+      "id": "co-mobile-a2-qcm-mobile-001-3-suite-1-1",
+      "label": "Un réalisateur filme dans la forêt",
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/001-3-suite-1-1-un-realisateur-filme-dans-la-foret.webp",
+      "sha256": "e96b56e32ecaa833c562574d55339e9830cdc7178bfc9963f2dbb4fb59322760",
+      "width": 960,
+      "height": 720,
+      "bytes": 210566,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A2"
+      ],
+      "source_png": "exec-4dee0a09-b4e6-400c-b7e1-ee2109988394.png",
+      "source_sha256": "76ea84f67e326b2345c7135501ebf5a840a1ef3980df259ad3f1d7961290bb17"
+    },
+    {
+      "id": "co-mobile-a2-qcm-mobile-001-3-suite-1-2",
+      "label": "Un romancier écrit à son bureau",
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/001-3-suite-1-2-un-romancier-ecrit-a-son-bureau.webp",
+      "sha256": "b235322365f93814b8da73983c572faf6edd78e8f41517ada24b239625c2bc0d",
+      "width": 960,
+      "height": 720,
+      "bytes": 126428,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A2"
+      ],
+      "source_png": "exec-eda3ee18-23f8-4c3c-a8ac-c6ee047a6a78.png",
+      "source_sha256": "27627e547ca555430aea5ae18442824e2454a57f1fcb36f7c19773206a56e45e"
+    },
+    {
+      "id": "co-mobile-a2-qcm-mobile-001-3-suite-1-3",
+      "label": "Un guide accompagne des touristes",
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/001-3-suite-1-3-un-guide-accompagne-des-touristes.webp",
+      "sha256": "47a880189f795c1aa2385b912067df7d2c2028ec60aa0c3aa1b8c9db5cd2f48e",
+      "width": 960,
+      "height": 720,
+      "bytes": 205458,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A2"
+      ],
+      "source_png": "exec-449efcf4-0a65-4be7-ae67-ee247e2d37a0.png",
+      "source_sha256": "61ac3f16dba6c5041815b45fdffa4dfc0f53ae3c1f0095e9a66728188191e8ef"
+    },
+    {
+      "id": "co-mobile-a2-qcm-mobile-029-1-q1-1",
+      "label": "Un adolescent crée un jeu sur son ordinateur",
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/029-1-q1-1-un-adolescent-cree-un-jeu-sur-son-ordinateur.webp",
+      "sha256": "290f11e400b3b03be5ce18dbd9cc2505ee47b507de1af2537440ffa967e12c84",
+      "width": 960,
+      "height": 720,
+      "bytes": 122918,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A2"
+      ],
+      "source_png": "exec-e3dea849-608c-4e11-abbe-2bc81c092a62.png",
+      "source_sha256": "555420024ecb1c4246e485a0c9ab18658e68b622dac0defb11051d81100da51f"
+    },
+    {
+      "id": "co-mobile-a2-qcm-mobile-029-1-q1-2",
+      "label": "Un adolescent photographie du matériel à vendre",
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/029-1-q1-2-un-adolescent-photographie-du-materiel-a-vendre.webp",
+      "sha256": "b6f0ac72a65209344d5113613919f033c9b4a7d2cde8cf5dee8de7a70720228e",
+      "width": 960,
+      "height": 720,
+      "bytes": 134118,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A2"
+      ],
+      "source_png": "exec-4fdc653f-9051-417e-aab4-887da14da8b4.png",
+      "source_sha256": "b0645fd0bfea4be637a16d537061ffda418f4c19d32a7fdc5654730db9676f35"
+    },
+    {
+      "id": "co-mobile-a2-qcm-mobile-029-1-q1-3",
+      "label": "Un adolescent rédige un article sur son ordinateur",
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/029-1-q1-3-un-adolescent-redige-un-article-sur-son-ordinateur.webp",
+      "sha256": "a2aa70b0186ab9b90a0206c838570ee1a496b8dd871e9dbb8de831cd6cdf1ab5",
+      "width": 960,
+      "height": 720,
+      "bytes": 132034,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A2"
+      ],
+      "source_png": "exec-eff72f63-cc75-44e8-9505-635b257dfda8.png",
+      "source_sha256": "3653d0217dc41dcd670ac874b9284df94c028beb8d1f108029e1240c26780a36"
+    },
+    {
+      "id": "co-mobile-a2-qcm-mobile-048-1-suite-3-1",
+      "label": "Dans le métro, une femme est assise en face d’un lecteur",
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/048-1-suite-3-1-dans-le-metro-une-femme-est-assise-en-face-dun-lecteur.webp",
+      "sha256": "06ade11772ce7c3398748e64d8ad5c78c11ab8f4f622b3794ca6391947176774",
+      "width": 960,
+      "height": 720,
+      "bytes": 142042,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A2"
+      ],
+      "source_png": "exec-885799e4-e14a-449d-8c25-51ea1a4acd83.png",
+      "source_sha256": "9fbe00b8ba9102db8d85b6ad0b67bf359dd976c72ef3ae0123d036ef3ace600d"
+    },
+    {
+      "id": "co-mobile-a2-qcm-mobile-048-1-suite-3-2",
+      "label": "Dans le métro, une femme est assise à côté d’un lecteur",
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/048-1-suite-3-2-dans-le-metro-une-femme-est-assise-a-cote-dun-lecteur.webp",
+      "sha256": "a1633bd11cb7d2787189a6744307dcdca9fa3a1fbd57d298f7d9559eae299b44",
+      "width": 960,
+      "height": 720,
+      "bytes": 127944,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A2"
+      ],
+      "source_png": "exec-983d1663-bf42-423a-8289-ea8d210fe245.png",
+      "source_sha256": "78511fb89694714df87531ecd93d79ba279c20dcdc42465b363dcc7db0ae378a"
+    },
+    {
+      "id": "co-mobile-a2-qcm-mobile-048-1-suite-3-3",
+      "label": "Dans le métro, une femme est assise derrière un lecteur",
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/048-1-suite-3-3-dans-le-metro-une-femme-est-assise-derriere-un-lecteur.webp",
+      "sha256": "5605ac9d3f3e632585e7e5b77f1e86d65e1203a433bea0d41fe9e4c4899d2715",
+      "width": 960,
+      "height": 720,
+      "bytes": 152578,
+      "aspect_ratio": "4:3",
+      "domain": "co",
+      "batch": "ecoutes-qcm-20261212",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A2"
+      ],
+      "source_png": "exec-3c7158c6-4fd3-4e49-a7e1-6ddad1397903.png",
+      "source_sha256": "c8c53ab07373741991df2b6e0ac3a1d7d5e097557e86c6113dc0593bb3ff622a"
     }
   ]
 }

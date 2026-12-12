@@ -35,3 +35,5 @@ Les 58 extraits comprennent maintenant 392 questions, dont 269 nouvelles. Chaque
 Les 58 extraits et leurs 392 questions sont disponibles au niveau **A1–A2**, dans **Compréhension orale → Message → Audio principal de la banque → Grammaire · Mobile A2**. Ce choix reprend les questions, leur corrigé et les illustrations déjà associées à l’écoute dans Grammaire. Pour un exercice à six audios courts, les trois extraits Mobile A2 peuvent être associés à trois extraits de la banque TCF.
 
 Le registre détaille les 116 QCM illustrables et les 38 extraits associés à une description de scène. **116 QCM** sont disponibles au format Image dans Grammaire et le TCF, et **38 scènes** sont intégrées aux extraits. Les objets isolés sont détourés sur fond transparent. Les décors gardent les repères utiles à la compréhension, sans emblèmes français. [Registre des illustrations](mobile-a2-illustrations.csv)
+
+Pour les QCM sur Maxence, Thibaut et Alexis, le personnage reste reconnaissable dans les trois choix. Chaque choix est une illustration individuelle au format paysage 4:3.

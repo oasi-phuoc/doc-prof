@@ -1570,29 +1570,29 @@
   "gram-co-mobile-a2-001-p3-suite-1": [
     {
       "texte": "Il réalise des documentaires.",
-      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-3-suite-1-1-il-realise-des-documentaires.webp"
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/001-3-suite-1-1-un-realisateur-filme-dans-la-foret.webp"
     },
     {
       "texte": "Il écrit des romans.",
-      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-3-suite-1-2-il-ecrit-des-romans.webp"
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/001-3-suite-1-2-un-romancier-ecrit-a-son-bureau.webp"
     },
     {
       "texte": "Il guide des touristes.",
-      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-3-suite-1-3-il-guide-des-touristes.webp"
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/001-3-suite-1-3-un-guide-accompagne-des-touristes.webp"
     }
   ],
   "gram-co-mobile-a2-029-p1-q1": [
     {
       "texte": "Il créait des jeux.",
-      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/029-1-q1-1-il-creait-des-jeux.webp"
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/029-1-q1-1-un-adolescent-cree-un-jeu-sur-son-ordinateur.webp"
     },
     {
       "texte": "Il vendait du matériel.",
-      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/029-1-q1-2-il-vendait-du-materiel.webp"
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/029-1-q1-2-un-adolescent-photographie-du-materiel-a-vendre.webp"
     },
     {
       "texte": "Il écrivait des articles.",
-      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/029-1-q1-3-il-ecrivait-des-articles.webp"
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/029-1-q1-3-un-adolescent-redige-un-article-sur-son-ordinateur.webp"
     }
   ],
   "gram-co-mobile-a2-041-p1-suite-6": [
@@ -1612,15 +1612,15 @@
   "gram-co-mobile-a2-048-p1-suite-3": [
     {
       "texte": "En face d’Alexis.",
-      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-3-1-en-face-dalexis.webp"
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/048-1-suite-3-1-dans-le-metro-une-femme-est-assise-en-face-dun-lecteur.webp"
     },
     {
       "texte": "À côté d’Alexis.",
-      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-3-2-a-cote-dalexis.webp"
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/048-1-suite-3-2-dans-le-metro-une-femme-est-assise-a-cote-dun-lecteur.webp"
     },
     {
       "texte": "Derrière Alexis.",
-      "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-3-3-derriere-alexis.webp"
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/048-1-suite-3-3-dans-le-metro-une-femme-est-assise-derriere-un-lecteur.webp"
     }
   ]
 }

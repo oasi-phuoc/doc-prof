@@ -2501,6 +2501,398 @@
       "generatedWith": "ImageGen",
       "transparent": false,
       "prompt": "Une femme adulte tricote une pelote de laine avec deux aiguilles à la main, morceau de maille qui descend. Aucun fer ni machine à coudre."
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/57-1-un-plat-noir-ebreche.webp",
+      "label": "Un plat noir ébréché",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "large shallow black oval serving platter, visibly cracked in two pieces"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/57-2-un-verre-rouge-ebreche.webp",
+      "label": "Un verre rouge ébréché",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "red translucent upright tumbler for water with one distinct chip at the rim"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/57-3-une-assiette-blanche-felee.webp",
+      "label": "Une assiette blanche fêlée",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "white circular dinner plate with a prominent clean fracture and separated edge piece"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/88-1-un-pantalon-noir.webp",
+      "label": "Un pantalon noir",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "plain black full-length trousers, front view, side seams and waist clear, no belt"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/88-2-un-pantalon-bleu.webp",
+      "label": "Un pantalon bleu",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "plain royal blue full-length trousers, front view, side seams and waist clear, no belt"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/88-3-une-jupe-noire.webp",
+      "label": "Une jupe noire",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "plain black knee-length skirt, front view, waistband and hem clear"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/95-1-un-refrigerateur-et-une-cuisiniere.webp",
+      "label": "Un réfrigérateur et une cuisinière",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "a standalone tall ivory refrigerator and a separate black front low domestic stove and oven, both items fully visible side by side"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/95-2-un-evier-et-des-placards.webp",
+      "label": "Un évier et des placards",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "a short detachable kitchen sink with a chrome faucet and a separate freestanding pale green cupboard with two doors, both clearly distinct"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/95-3-un-lave-linge-et-une-table.webp",
+      "label": "Un lave-linge et une table",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "a standalone front-loading washing machine and a simple wooden dining table side by side, no other objects"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/107-1-une-manette-de-jeu-video.webp",
+      "label": "Une manette de jeu vidéo",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "standard handheld console game controller in warm grey with muted coloured buttons, no screen and no logo"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/107-2-un-jeu-de-cartes.webp",
+      "label": "Un jeu de cartes",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "small fan of illustrated playing cards with suits and a few simple pips, visible unmistakable classic deck"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/107-3-un-puzzle.webp",
+      "label": "Un puzzle",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "several distinct interlocking cardboard jigsaw pieces partially arranged, recognisable seam shapes"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/114-1-une-trousse-et-un-cahier.webp",
+      "label": "Une trousse et un cahier",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "a zippered mustard pencil case beside a green school notebook, both separate and visible"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/114-2-une-gomme-et-un-stylo.webp",
+      "label": "Une gomme et un stylo",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "a pink rectangular eraser and blue ballpoint pen side by side"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/114-3-une-chaise-et-un-bureau.webp",
+      "label": "Une chaise et un bureau",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "a simple wooden chair next to a school writing desk with a drawer, both entirely visible"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/123-1-une-assiette-de-pates.webp",
+      "label": "Une assiette de pâtes",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "single serving of cooked pasta spirals with subtle tomato sauce on a plain ivory dinner plate"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/123-2-une-assiette-de-poisson.webp",
+      "label": "Une assiette de poisson",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "single fish fillet with silver skin and lemon slice on an ivory dinner plate, clearly recognizable fish"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-riz-un-bol-de-riz.webp",
+      "label": "Un bol de riz",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "A small cream bowl filled with cooked white rice, clearly separated individual rice grains"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-poulet-du-poulet-roti.webp",
+      "label": "Du poulet rôti",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "One cooked roast chicken leg with golden skin on a small white oval plate, no side dishes"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-soupe-un-bol-de-soupe.webp",
+      "label": "Un bol de soupe",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "A single cream bowl with orange vegetable soup, no bread or side dishes"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/127-1-du-poulet-avec-du-riz.webp",
+      "label": "Du poulet avec du riz",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "one ivory plate of roasted chicken with a distinct side of white rice, both clearly visible"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/127-2-du-poisson-avec-des-pates.webp",
+      "label": "Du poisson avec des pâtes",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "one ivory plate with a distinct fish fillet and a clearly separate serving of fusilli pasta"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/127-3-une-soupe-avec-du-pain.webp",
+      "label": "Une soupe avec du pain",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "a simple ceramic bowl of orange vegetable soup beside a separate crusty slice of bread"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-haricots-verts-des-haricots-verts.webp",
+      "label": "Des haricots verts",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "Four distinct uncooked green beans in a small bundle, characteristic long narrow pods"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-tarte-une-part-de-tarte.webp",
+      "label": "Une part de tarte",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "One neatly cut slice of open apple tart with visible crimped shortcrust and thin glossy apple slices, no other dessert"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-fraise-des-fruits-frais.webp",
+      "label": "Des fruits frais",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "A small group of whole fresh fruit, one apple, one pear, and a small bunch of grapes. All recognizable and no other objects"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-glace-une-coupe-de-glace.webp",
+      "label": "Une coupe de glace",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "A small glass dessert cup containing two distinctly shaped scoops of vanilla and strawberry ice cream, no fruit or other desserts"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-salade-de-fruits-une-salade-de-fruits.webp",
+      "label": "Une salade de fruits",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "A plain small clear bowl containing fresh cubed fruit salad, different natural fruit colors and textures, no whipped cream"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-baguette-une-baguette-de-pain.webp",
+      "label": "Une baguette de pain",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "Single long crusty baguette with classic tapered ends and scoring, placed diagonally, full object visible"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-croissant-un-croissant.webp",
+      "label": "Un croissant",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "One golden crescent croissant, laminated pastry texture, no other food, gentle three-quarters view"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-brioche-une-brioche.webp",
+      "label": "Une brioche",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "One classic round golden brioche à tête with a small risen top, no other bread, gentle three-quarters view"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/140-3-un-pain-de-mie-tranche.webp",
+      "label": "Un pain de mie tranché",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "a compact square white sandwich loaf, three slices partially fanned beside the loaf, light brown crust, isolated"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-chaise-une-chaise-en-bois.webp",
+      "label": "Une chaise en bois",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "One simple chair with oak backrest and seat, complete body, front three quarters view"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-bureau-d-ecolier-un-bureau-a-tiroirs.webp",
+      "label": "Un bureau à tiroirs",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "One pale wooden writing desk with drawer unit, complete body, no chair or other items next to it"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-canape-un-canape-vert.webp",
+      "label": "Un canapé vert",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "One two-seat muted sage green sofa with armrests and feet visible, gentle front three quarters view, no cushions other than upholstery"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/153-1-un-lit-et-une-armoire.webp",
+      "label": "Un lit et une armoire",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "a complete simple bed beside a separate matching wooden wardrobe with two doors, both fully visible"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/153-2-une-table-et-un-canape.webp",
+      "label": "Une table et un canapé",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "a standalone oak dining table beside a sage-green two-seat sofa, both completely visible"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/153-3-un-bureau-et-une-chaise.webp",
+      "label": "Un bureau et une chaise",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "a complete desk with two drawers and a separate wooden chair with a backrest"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/158-1-une-tasse-de-the-chaud.webp",
+      "label": "Une tasse de thé chaud",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "a clear glass cup showing amber tea and a tiny rising plume of steam, matching visual scale of other beverage choices, no words"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/158-2-un-verre-de-cafe-froid.webp",
+      "label": "Un verre de café froid",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "clear highball glass filled with medium-brown iced coffee and distinct ice cubes, no straw"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-lait-un-verre-de-lait.webp",
+      "label": "Un verre de lait",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "A single clear straight tumbler filled with bright white milk, no straw, no package"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-pizza-une-pizza.webp",
+      "label": "Une pizza",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "One whole round cheese and tomato pizza seen from above on a pale simple round plate, no other food"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-049-c-train-un-train-de-voyageurs.webp",
+      "label": "Un train de voyageurs",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "One compact two-car modern Swiss-style passenger train in neutral deep red and silver with no logo or symbols, both cars fully visible"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-avion-un-avion-de-ligne.webp",
+      "label": "Un avion de ligne",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "One commercial passenger airplane in muted cream and blue with no livery logos or marks, entire airframe clearly visible"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-collier-un-collier-dore.webp",
+      "label": "Un collier doré",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "A single complete fine golden necklace with a small green gemstone pendant, oval arrangement"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-bague-une-bague-doree.webp",
+      "label": "Une bague dorée",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "A single simple gold finger ring with a small pale gemstone, inside opening clearly transparent"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/extra-078-c-bracelet-un-bracelet-de-perles-turquoises.webp",
+      "label": "Un bracelet de perles turquoises",
+      "generatedWith": "ImageGen",
+      "transparent": true,
+      "prompt": "Bracelet court en perles turquoises et crème avec fermoir doré, isolé sur fond transparent"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/176-1-un-sac-dans-le-coffre-a-bagages.webp",
+      "label": "Un sac dans le coffre à bagages",
+      "generatedWith": "ImageGen",
+      "transparent": false,
+      "prompt": "inside a plane cabin, woman places a carry-on bag fully into open overhead locker, emphasize bag above seat back level, unmarked seats"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/176-2-un-sac-sur-les-genoux.webp",
+      "label": "Un sac sur les genoux",
+      "generatedWith": "ImageGen",
+      "transparent": false,
+      "prompt": "inside a plane cabin, seated woman holds carry-on bag on her own lap, open walkway clear, not stowed overhead"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/176-3-un-sac-dans-le-passage.webp",
+      "label": "Un sac dans le passage",
+      "generatedWith": "ImageGen",
+      "transparent": false,
+      "prompt": "inside a plane cabin, carry-on bag plainly sits in the aisle between seat rows on the floor, seated traveler and aisle shown, no arrows"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/179-1-un-sac-dans-le-coffre-au-dessus-des-sieges.webp",
+      "label": "Un sac dans le coffre au-dessus des sièges",
+      "generatedWith": "ImageGen",
+      "transparent": false,
+      "prompt": "inside a coach, open overhead luggage shelf holding a teal bag clearly positioned above seat backs, aisle and two rows visible"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/179-2-un-sac-sur-le-siege.webp",
+      "label": "Un sac sur le siège",
+      "generatedWith": "ImageGen",
+      "transparent": false,
+      "prompt": "inside a coach, same teal bag prominently lies on the surface of an empty passenger seat, next to clear aisle"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/179-3-un-sac-dans-le-couloir.webp",
+      "label": "Un sac dans le couloir",
+      "generatedWith": "ImageGen",
+      "transparent": false,
+      "prompt": "inside a coach, the same teal carry-on bag plainly sits in the aisle between seat rows on the floor, two empty seats and aisle visible"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/182-1-une-valise-sous-le-siege.webp",
+      "label": "Une valise sous le siège",
+      "generatedWith": "ImageGen",
+      "transparent": false,
+      "prompt": "compact teal carry-on bag visibly positioned beneath the seat of a train, show from a low angle so clear open space under the seat is visible"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/182-2-une-valise-sur-le-siege.webp",
+      "label": "Une valise sur le siège",
+      "generatedWith": "ImageGen",
+      "transparent": false,
+      "prompt": "same compact teal carry-on bag visibly positioned on the seat cushion on a train, no other bag"
+    },
+    {
+      "image": "/lib/images/tcf/co/qcm/ecoutes-a1/182-3-une-valise-dans-le-passage-du-train.webp",
+      "label": "Une valise dans le passage du train",
+      "generatedWith": "ImageGen",
+      "transparent": false,
+      "prompt": "same compact teal carry-on bag clearly sits on the floor in the aisle between rows of train seats, aisle lines visible"
     }
   ]
 }
