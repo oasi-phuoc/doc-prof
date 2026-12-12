@@ -49,3 +49,11 @@ Le registre contient une ligne par extrait et une ligne par question dont les tr
 Les 97 scènes proposées décrivent un échange identifiable dans un lieu et à un moment cohérents. Le registre donne la situation, les intervenants lorsque l’écoute les identifie et le chemin de l’image de contexte lorsqu’il en existe une. Une scène de support donne le contexte de l’écoute et évite de dévoiler la réponse. Les pictogrammes et les scènes de choix doivent représenter toute la réponse entendue. L’association de scénarios au TCF s’active après validation de la scène exacte et de son lien avec l’audio. [Guide des illustrations TCF](../../tcf/style-images.md)
 
 La banque des questions et les durées sont enregistrées dans le [registre des extraits relus](ecoutes-a1-enrichies.json).
+
+## Choix illustrés des 100 premières questions du registre
+
+Le lot publié active le mode **Image** pour 87 QCM complets et 261 choix. Les objets isolés sont détourés avec un canal alpha. Les scènes, les objets et les cadrans restent lisibles au format paysage 4:3. La question, le texte et le corrigé de la banque servent aussi au mode Image.
+
+Le quota ImageGen a interrompu la production des visuels manquants pour les questions 62, 63, 77, 79, 81, 86, 88, 92 et 95 du registre. Les questions 47, 57, 66 et 89 demandent une reprise visuelle pour distinguer clairement les trois réponses. Ces 13 questions restent disponibles dans leurs modes Texte et Phrase.
+
+[Correspondances des questions et des images](ecoutes-a1-qcm-images.json) · [Consignes de génération et provenance](ecoutes-a1-qcm-prompts.json)

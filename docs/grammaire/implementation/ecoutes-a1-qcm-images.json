@@ -1,0 +1,1742 @@
+{
+  "gram-co-communication-progressive-a1-002-p1-q1": {
+    "prompt": "Quel fruit la cliente choisit-elle pour la tarte ?",
+    "choices": [
+      {
+        "text": "Des fraises.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/001-a-fraises.webp"
+      },
+      {
+        "text": "Des pommes.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/001-b-pommes.webp"
+      },
+      {
+        "text": "Des citrons.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/001-c-citrons.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-002-p1-suite-1": {
+    "prompt": "Combien de pains au chocolat la cliente demande-t-elle ?",
+    "choices": [
+      {
+        "text": "Deux",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/002-a-deux-pains-au-chocolat.webp"
+      },
+      {
+        "text": "Un",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/002-b-un-pain-au-chocolat.webp"
+      },
+      {
+        "text": "Trois",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/002-c-trois-pains-au-chocolat.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-003-p1-suite-3": {
+    "prompt": "Que contient le paquet ?",
+    "choices": [
+      {
+        "text": "Un livre de cuisine",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/003-a-livre-de-cuisine.webp"
+      },
+      {
+        "text": "Une veste",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/003-b-veste.webp"
+      },
+      {
+        "text": "Un jouet",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/003-c-jouet.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-003-p1-suite-5": {
+    "prompt": "Que représentent les jolis timbres ?",
+    "choices": [
+      {
+        "text": "Des monuments",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/004-a-timbres-avec-des-monuments.webp"
+      },
+      {
+        "text": "Des animaux",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/004-b-timbres-avec-des-animaux.webp"
+      },
+      {
+        "text": "Des fleurs",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/004-c-timbres-avec-des-fleurs.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-004-p1-suite-1": {
+    "prompt": "Combien de courgettes la cliente commande-t-elle ?",
+    "choices": [
+      {
+        "text": "Deux",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/005-a-deux-courgettes.webp"
+      },
+      {
+        "text": "Quatre",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/005-b-quatre-courgettes.webp"
+      },
+      {
+        "text": "Une",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/005-c-une-courgette.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-004-p1-suite-2": {
+    "prompt": "De quelle couleur est le poivron demandé ?",
+    "choices": [
+      {
+        "text": "Vert",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/006-a-poivron-vert.webp"
+      },
+      {
+        "text": "Rouge",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/006-b-poivron-rouge.webp"
+      },
+      {
+        "text": "Jaune",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/006-c-poivron-jaune.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-004-p1-suite-3": {
+    "prompt": "Quel fruit demande-t-elle par quatre ?",
+    "choices": [
+      {
+        "text": "Des pommes",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/001-b-pommes.webp"
+      },
+      {
+        "text": "Des fraises",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/001-a-fraises.webp"
+      },
+      {
+        "text": "Des poires",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/007-c-poires.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-004-p1-suite-4": {
+    "prompt": "Quel produit ajoute-t-elle à la fin ?",
+    "choices": [
+      {
+        "text": "Du persil",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/008-a-persil.webp"
+      },
+      {
+        "text": "Du basilic",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/008-b-basilic.webp"
+      },
+      {
+        "text": "De la salade",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/008-c-salade.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-005-p1-q1": {
+    "prompt": "Combien de tranches de jambon le client demande-t-il ?",
+    "choices": [
+      {
+        "text": "Quatre.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/009-a-quatre-tranches-de-jambon.webp"
+      },
+      {
+        "text": "Deux.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/009-b-deux-tranches-de-jambon.webp"
+      },
+      {
+        "text": "Douze.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/009-c-douze-tranches-de-jambon.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-005-p1-suite-2": {
+    "prompt": "Combien d’œufs commande-t-il ?",
+    "choices": [
+      {
+        "text": "Une douzaine",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/010-a-carton-de-douze-oeufs.webp"
+      },
+      {
+        "text": "Une demi-douzaine",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/010-b-carton-de-six-oeufs.webp"
+      },
+      {
+        "text": "Deux douzaines",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/010-c-deux-cartons-de-douze-oeufs.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-005-p1-suite-3": {
+    "prompt": "Combien de bouteilles d’eau prend-il ?",
+    "choices": [
+      {
+        "text": "Deux",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/011-a-deux-bouteilles-d-eau.webp"
+      },
+      {
+        "text": "Une",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/011-b-une-bouteille-d-eau.webp"
+      },
+      {
+        "text": "Quatre",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/011-c-quatre-bouteilles-d-eau.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-006-p1-q1": {
+    "prompt": "De quelle couleur est le stylo que le client choisit ?",
+    "choices": [
+      {
+        "text": "Bleu.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/012-a-stylo-bleu.webp"
+      },
+      {
+        "text": "Noir.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/012-b-stylo-noir.webp"
+      },
+      {
+        "text": "Vert.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/012-c-stylo-vert.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-006-p1-suite-1": {
+    "prompt": "Quel type de stylo cherche le client ?",
+    "choices": [
+      {
+        "text": "Un stylo à plume",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/013-a-stylo-a-plume.webp"
+      },
+      {
+        "text": "Un stylo à bille",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/013-b-stylo-a-bille.webp"
+      },
+      {
+        "text": "Un feutre",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/013-c-feutre.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-007-p1-q1": {
+    "prompt": "Pour combien de personnes est la commande ?",
+    "choices": [
+      {
+        "text": "Six personnes.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/014-a-six-personnes-a-table.webp"
+      },
+      {
+        "text": "Deux personnes.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/014-b-deux-personnes-a-table.webp"
+      },
+      {
+        "text": "Quatre personnes.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/014-c-quatre-personnes-a-table.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-008-p1-suite-3": {
+    "prompt": "Que veut-il à la fin du repas ?",
+    "choices": [
+      {
+        "text": "Un café et l’addition",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/015-a-cafe-et-l-addition.webp"
+      },
+      {
+        "text": "Un thé et le menu",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/015-b-the-et-le-menu.webp"
+      },
+      {
+        "text": "Un verre de lait et l’addition",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/015-c-verre-de-lait-et-l-addition.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-009-p1-q1": {
+    "prompt": "Quel lit le client demande-t-il ?",
+    "choices": [
+      {
+        "text": "Un grand lit.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/016-a-grand-lit.webp"
+      },
+      {
+        "text": "Deux petits lits.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/016-b-deux-petits-lits.webp"
+      },
+      {
+        "text": "Un lit pour bébé.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/016-c-lit-pour-bebe.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-011-p1-suite-1": {
+    "prompt": "Quel vêtement la cliente demande-t-elle à essayer ?",
+    "choices": [
+      {
+        "text": "Une jupe",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/017-a-jupe.webp"
+      },
+      {
+        "text": "Un pantalon",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/017-b-pantalon.webp"
+      },
+      {
+        "text": "Un manteau",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/017-c-manteau.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-012-p1-suite-1": {
+    "prompt": "Quelles chaussures la cliente a-t-elle vues en vitrine ?",
+    "choices": [
+      {
+        "text": "Des sandales",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/018-a-sandales.webp"
+      },
+      {
+        "text": "Des bottes",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/018-b-bottes.webp"
+      },
+      {
+        "text": "Des baskets",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/018-c-baskets.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-013-p1-q1": {
+    "prompt": "Que cherche le client ?",
+    "choices": [
+      {
+        "text": "Un ordinateur portable.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/019-a-ordinateur-portable.webp"
+      },
+      {
+        "text": "Une télévision.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/019-b-television.webp"
+      },
+      {
+        "text": "Un téléphone.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/019-c-telephone.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-015-p1-q1": {
+    "prompt": "Quelle est la nouvelle heure du rendez-vous ?",
+    "choices": [
+      {
+        "text": "19 h.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/020-a-horloge-a-19-h.webp"
+      },
+      {
+        "text": "18 h.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/020-b-horloge-a-18-h.webp"
+      },
+      {
+        "text": "16 h 45.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/020-c-horloge-a-16-h-45.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-016-p1-suite-1": {
+    "prompt": "Que veut acheter la voyageuse au début ?",
+    "choices": [
+      {
+        "text": "Des tickets de métro",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/021-a-tickets-de-metro.webp"
+      },
+      {
+        "text": "Des billets d’avion",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/021-b-billets-d-avion.webp"
+      },
+      {
+        "text": "Des billets de cinéma",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/021-c-billets-de-cinema.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-016-p1-suite-2": {
+    "prompt": "Combien de tickets contient un carnet ?",
+    "choices": [
+      {
+        "text": "Dix",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/022-a-dix-tickets-de-metro.webp"
+      },
+      {
+        "text": "Cinq",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/022-b-cinq-tickets-de-metro.webp"
+      },
+      {
+        "text": "Vingt",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/022-c-vingt-tickets-de-metro.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-017-p1-q1": {
+    "prompt": "De quel sport parle la dame ?",
+    "choices": [
+      {
+        "text": "Du tennis.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/023-a-tennis.webp"
+      },
+      {
+        "text": "Du football.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/023-b-football.webp"
+      },
+      {
+        "text": "De la natation.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/023-c-natation.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-018-p1-q1": {
+    "prompt": "À quelle heure commence le feu d’artifice ?",
+    "choices": [
+      {
+        "text": "Vers 23 h.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/024-a-horloge-a-23-h.webp"
+      },
+      {
+        "text": "Vers 18 h.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/020-b-horloge-a-18-h.webp"
+      },
+      {
+        "text": "Vers midi.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/024-c-horloge-a-midi.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-020-p1-q1": {
+    "prompt": "Qu’est-ce qui est interdit dans la station ?",
+    "choices": [
+      {
+        "text": "Skier hors des pistes.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/025-a-skieur-hors-piste.webp"
+      },
+      {
+        "text": "Prendre les remontées.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/025-b-skieurs-en-telesiege.webp"
+      },
+      {
+        "text": "Faire du ski sur une piste rouge.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/025-c-skieur-sur-une-piste-rouge.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-020-p2-q1": {
+    "prompt": "Quelle piste est trop difficile pour l’enfant ?",
+    "choices": [
+      {
+        "text": "La piste noire.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/026-a-balise-noire-sur-une-piste-de-ski.webp"
+      },
+      {
+        "text": "La piste verte.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/026-b-balise-verte-sur-une-piste-de-ski.webp"
+      },
+      {
+        "text": "La piste rouge.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/026-c-balise-rouge-sur-une-piste-de-ski.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-020-p2-suite-2": {
+    "prompt": "Que peut-on faire sur la piste verte ?",
+    "choices": [
+      {
+        "text": "De la luge",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/027-a-luge.webp"
+      },
+      {
+        "text": "Du vélo",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/027-b-velo.webp"
+      },
+      {
+        "text": "De la natation",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/027-c-natation.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-021-p1-q1": {
+    "prompt": "Qu’est-ce que Sophie veut apprendre ?",
+    "choices": [
+      {
+        "text": "À nager.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/028-a-cours-de-natation.webp"
+      },
+      {
+        "text": "À skier.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/028-b-cours-de-ski.webp"
+      },
+      {
+        "text": "À danser.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/028-c-cours-de-danse.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-021-p1-suite-1": {
+    "prompt": "Quel vêtement Sophie a-t-elle pris ?",
+    "choices": [
+      {
+        "text": "Un maillot de bain",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/029-a-maillot-de-bain.webp"
+      },
+      {
+        "text": "Un bonnet d’hiver",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/029-b-bonnet-d-hiver.webp"
+      },
+      {
+        "text": "Des gants",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/029-c-gants.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-023-p1-q1": {
+    "prompt": "Où les clients veulent-ils se promener ?",
+    "choices": [
+      {
+        "text": "Dans la forêt.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/030-a-promenade-en-foret.webp"
+      },
+      {
+        "text": "Au bord de la mer.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/030-b-promenade-au-bord-de-la-mer.webp"
+      },
+      {
+        "text": "Dans un centre commercial.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/030-c-promenade-dans-un-centre-commercial.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-023-p1-suite-1": {
+    "prompt": "Quels vélos les clients souhaitent-ils louer ?",
+    "choices": [
+      {
+        "text": "Des VTT",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/031-a-vtt.webp"
+      },
+      {
+        "text": "Des vélos classiques",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/031-b-velos-classiques.webp"
+      },
+      {
+        "text": "Des vélos d’appartement",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/031-c-velos-d-appartement.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-023-p1-suite-5": {
+    "prompt": "Quels accessoires les clients demandent-ils ?",
+    "choices": [
+      {
+        "text": "Des antivols",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/032-a-antivols.webp"
+      },
+      {
+        "text": "Des paniers",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/032-b-paniers.webp"
+      },
+      {
+        "text": "Des lampes",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/032-c-lampes.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-024-p1-q1": {
+    "prompt": "Qu’est-ce que le client veut acheter un jour ?",
+    "choices": [
+      {
+        "text": "Une maison ou un appartement.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/033-a-maison-et-immeuble-d-appartements.webp"
+      },
+      {
+        "text": "Un vélo.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/033-b-velo-de-ville.webp"
+      },
+      {
+        "text": "Un ordinateur.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/019-a-ordinateur-portable.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-025-p1-suite-2": {
+    "prompt": "Quel appareil veut-il trouver ?",
+    "choices": [
+      {
+        "text": "Un rasoir électrique",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/034-a-rasoir-electrique.webp"
+      },
+      {
+        "text": "Un sèche-cheveux",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/034-b-seche-cheveux.webp"
+      },
+      {
+        "text": "Un mixeur",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/034-c-mixeur.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-026-p1-q1": {
+    "prompt": "Quel lieu les voyageurs cherchent-ils ?",
+    "choices": [
+      {
+        "text": "Un château.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/035-a-chateau.webp"
+      },
+      {
+        "text": "Une gare.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/035-b-gare.webp"
+      },
+      {
+        "text": "Un hôtel.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/035-c-hotel.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-026-p1-suite-1": {
+    "prompt": "Quel bâtiment faut-il dépasser dans le village ?",
+    "choices": [
+      {
+        "text": "L’église",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/036-a-eglise.webp"
+      },
+      {
+        "text": "La mairie",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/036-b-mairie.webp"
+      },
+      {
+        "text": "La gare",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/036-c-gare.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-027-p1-q1": {
+    "prompt": "Quel objet la personne cherche-t-elle ?",
+    "choices": [
+      {
+        "text": "Son portefeuille.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/037-a-portefeuille.webp"
+      },
+      {
+        "text": "Ses clés.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/037-b-cles.webp"
+      },
+      {
+        "text": "Son téléphone.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/019-c-telephone.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-028-p1-q1": {
+    "prompt": "Combien de chambres a la maison ?",
+    "choices": [
+      {
+        "text": "Trois.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/038-a-plan-de-trois-chambres.webp"
+      },
+      {
+        "text": "Deux.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/038-b-plan-de-deux-chambres.webp"
+      },
+      {
+        "text": "Quatre.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/038-c-plan-de-quatre-chambres.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-028-p1-suite-1": {
+    "prompt": "Qu’y a-t-il à l’extérieur de la maison ?",
+    "choices": [
+      {
+        "text": "Un petit jardin",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/039-a-petit-jardin.webp"
+      },
+      {
+        "text": "Un balcon",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/039-b-balcon.webp"
+      },
+      {
+        "text": "Une piscine",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/039-c-piscine.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-029-p1-suite-2": {
+    "prompt": "Quel type de plage la personne trouve-t-elle mieux pour les enfants ?",
+    "choices": [
+      {
+        "text": "Une petite plage avec des rochers",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/040-a-petite-plage-avec-des-rochers.webp"
+      },
+      {
+        "text": "Une plage avec un port",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/040-b-plage-avec-un-port.webp"
+      },
+      {
+        "text": "Une plage sans rochers",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/040-c-plage-sans-rochers.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-030-p1-q1": {
+    "prompt": "Quelle couleur a la nappe choisie ?",
+    "choices": [
+      {
+        "text": "Blanche.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/041-a-table-avec-une-nappe-blanche.webp"
+      },
+      {
+        "text": "Bleue.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/041-b-table-avec-une-nappe-bleue.webp"
+      },
+      {
+        "text": "Verte.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/041-c-table-avec-une-nappe-verte.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-030-p1-suite-1": {
+    "prompt": "Où se trouve la nappe choisie ?",
+    "choices": [
+      {
+        "text": "Dans le placard du bas",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/042-a-nappe-dans-le-placard-du-bas.webp"
+      },
+      {
+        "text": "Sur la table",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/042-b-nappe-sur-la-table.webp"
+      },
+      {
+        "text": "Sur l’étagère du haut",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/042-c-nappe-sur-l-etagere-du-haut.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-030-p1-suite-2": {
+    "prompt": "Sur quelle étagère se trouvent les verres choisis ?",
+    "choices": [
+      {
+        "text": "En haut",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/043-a-verres-sur-l-etagere-du-haut.webp"
+      },
+      {
+        "text": "En bas",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/043-b-verres-sur-l-etagere-du-bas.webp"
+      },
+      {
+        "text": "Au milieu",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/043-c-verres-sur-l-etagere-du-milieu.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-030-p1-suite-3": {
+    "prompt": "Comment reconnaît-on les assiettes choisies ?",
+    "choices": [
+      {
+        "text": "Elles ont un motif bleu.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/044-a-assiettes-a-motif-bleu.webp"
+      },
+      {
+        "text": "Elles ont un motif vert.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/044-b-assiettes-a-motif-vert.webp"
+      },
+      {
+        "text": "Elles sont rouges sans motif.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/044-c-assiettes-rouges-unies.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-031-p1-suite-1": {
+    "prompt": "Où veulent-ils aller s’il fait beau ?",
+    "choices": [
+      {
+        "text": "À la plage",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/045-a-a-la-plage.webp"
+      },
+      {
+        "text": "À la piscine",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/045-b-a-la-piscine.webp"
+      },
+      {
+        "text": "À la montagne",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/045-c-a-la-montagne.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-031-p1-suite-2": {
+    "prompt": "Que fera la personne si l’eau est trop froide ?",
+    "choices": [
+      {
+        "text": "Elle restera au soleil.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/046-a-femme-au-soleil-sur-une-serviette.webp"
+      },
+      {
+        "text": "Elle fera du bateau.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/046-b-femme-dans-une-barque.webp"
+      },
+      {
+        "text": "Elle se baignera.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/046-c-femme-dans-la-mer.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-032-p1-suite-1": {
+    "prompt": "Quels appareils faut-il en plus des ordinateurs ?",
+    "choices": [
+      {
+        "text": "Un fax et une photocopieuse",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/048-a-fax-et-une-photocopieuse.webp"
+      },
+      {
+        "text": "Une imprimante et une radio",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/048-b-imprimante-et-une-radio.webp"
+      },
+      {
+        "text": "Un scanner et un appareil photo",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/048-c-scanner-et-un-appareil-photo.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-033-p1-suite-2": {
+    "prompt": "Quel moyen de transport Noémie va-t-elle prendre ?",
+    "choices": [
+      {
+        "text": "Le bus",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/049-a-bus.webp"
+      },
+      {
+        "text": "Le métro",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/049-b-metro.webp"
+      },
+      {
+        "text": "Le train",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/049-c-train.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-034-p2-q1": {
+    "prompt": "Qu’est-ce que la personne a oublié ?",
+    "choices": [
+      {
+        "text": "La réunion.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/050-a-reunion-de-bureau.webp"
+      },
+      {
+        "text": "Le repas.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/050-b-repas-a-table.webp"
+      },
+      {
+        "text": "Le train.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/050-c-train-en-gare.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-037-p1-suite-1": {
+    "prompt": "Quelle jambe faut-il lever ?",
+    "choices": [
+      {
+        "text": "La droite",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/051-a-jambe-droite-levee-a-la-barre.webp"
+      },
+      {
+        "text": "La gauche",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/051-b-jambe-gauche-levee-a-la-barre.webp"
+      },
+      {
+        "text": "Les deux",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/051-c-deux-jambes-levees-sur-des-barres.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-037-p1-suite-2": {
+    "prompt": "Quand les personnes s’allongent, où doivent être leurs pieds ?",
+    "choices": [
+      {
+        "text": "Au sol",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/052-a-pieds-au-sol-sur-un-tapis.webp"
+      },
+      {
+        "text": "Sur une chaise",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/052-b-pieds-sur-le-siege-d-une-chaise.webp"
+      },
+      {
+        "text": "En l’air",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/052-c-pieds-leves-au-dessus-du-tapis.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-037-p1-suite-3": {
+    "prompt": "Quel exercice la personne propose-t-elle ensuite ?",
+    "choices": [
+      {
+        "text": "Des abdominaux",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/053-a-abdominaux.webp"
+      },
+      {
+        "text": "De la natation",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/053-b-natation.webp"
+      },
+      {
+        "text": "De la course",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/053-c-course.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-038-p1-q1": {
+    "prompt": "Avec quoi les enfants jouent-ils ?",
+    "choices": [
+      {
+        "text": "Un ballon.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/054-a-ballon.webp"
+      },
+      {
+        "text": "Un vélo.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/054-b-velo.webp"
+      },
+      {
+        "text": "Une corde.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/054-c-corde.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-038-p1-suite-2": {
+    "prompt": "Que trouve Jules dans le sable ?",
+    "choices": [
+      {
+        "text": "Un vieux papier",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/055-a-vieux-papier.webp"
+      },
+      {
+        "text": "Un caillou",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/055-b-caillou.webp"
+      },
+      {
+        "text": "Une petite balle",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/055-c-petite-balle.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-039-p1-q1": {
+    "prompt": "Quel objet la mère ne trouve-t-elle plus ?",
+    "choices": [
+      {
+        "text": "Son porte-monnaie.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/056-a-porte-monnaie.webp"
+      },
+      {
+        "text": "Son téléphone.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/056-b-telephone.webp"
+      },
+      {
+        "text": "Son sac.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/056-c-sac.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-039-p1-suite-2": {
+    "prompt": "Quel paquet la mère cherche-t-elle aussi ?",
+    "choices": [
+      {
+        "text": "Un paquet de bonbons",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/058-a-paquet-de-bonbons.webp"
+      },
+      {
+        "text": "Un paquet de biscuits",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/058-b-paquet-de-biscuits.webp"
+      },
+      {
+        "text": "Un paquet de farine",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/058-c-paquet-de-farine.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-041-p1-suite-3": {
+    "prompt": "Que lui propose-t-on après le repas ?",
+    "choices": [
+      {
+        "text": "Un café",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/059-a-cafe.webp"
+      },
+      {
+        "text": "Un thé",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/059-b-the.webp"
+      },
+      {
+        "text": "Un jus",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/059-c-jus.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-042-p1-suite-3": {
+    "prompt": "Quel autre service demande-t-on à la fin ?",
+    "choices": [
+      {
+        "text": "Répondre au téléphone",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/060-a-repondre-au-telephone.webp"
+      },
+      {
+        "text": "Aller à la poste",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/060-b-aller-a-la-poste.webp"
+      },
+      {
+        "text": "Imprimer une affiche",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/060-c-imprimer-une-affiche.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-043-p1-q1": {
+    "prompt": "Où les personnes proposent-elles de faire le pique-nique ?",
+    "choices": [
+      {
+        "text": "Dans la forêt.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/061-a-dans-la-foret.webp"
+      },
+      {
+        "text": "À la plage.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/061-b-a-la-plage.webp"
+      },
+      {
+        "text": "Dans le jardin.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/061-c-dans-le-jardin.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-044-p1-suite-3": {
+    "prompt": "Quel produit la pharmacienne propose-t-elle pour l’enfant ?",
+    "choices": [
+      {
+        "text": "Un sirop",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/064-a-sirop.webp"
+      },
+      {
+        "text": "Un thermomètre",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/064-b-thermometre.webp"
+      },
+      {
+        "text": "Un pansement",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/064-c-pansement.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-045-p1-q1": {
+    "prompt": "Où la personne est-elle tombée ?",
+    "choices": [
+      {
+        "text": "Dans l’escalier.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/065-a-dans-l-escalier.webp"
+      },
+      {
+        "text": "Dans la rue.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/065-b-dans-la-rue.webp"
+      },
+      {
+        "text": "Dans le jardin.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/065-c-dans-le-jardin.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-046-p1-q1": {
+    "prompt": "Où le patient a-t-il mal ?",
+    "choices": [
+      {
+        "text": "À la cheville.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/067-a-personne-montrant-sa-cheville.webp"
+      },
+      {
+        "text": "À l’épaule.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/067-b-personne-montrant-son-epaule.webp"
+      },
+      {
+        "text": "Au poignet.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/067-c-personne-montrant-son-poignet.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-046-p1-suite-1": {
+    "prompt": "Que faisait le patient quand il s’est blessé ?",
+    "choices": [
+      {
+        "text": "Il courait dans la rue.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/068-a-course-dans-la-rue.webp"
+      },
+      {
+        "text": "Il montait dans le bus.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/068-b-montee-dans-le-bus.webp"
+      },
+      {
+        "text": "Il travaillait assis.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/068-c-travail-assis-au-bureau.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-047-p1-q1": {
+    "prompt": "Quel spectacle la personne n’aime-t-elle pas du tout ?",
+    "choices": [
+      {
+        "text": "Le cirque.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/069-a-cirque.webp"
+      },
+      {
+        "text": "Le théâtre.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/069-b-theatre.webp"
+      },
+      {
+        "text": "Le cabaret.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/069-c-cabaret.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-047-p1-suite-2": {
+    "prompt": "Quel type de spectacle les deux personnes aiment-elles ?",
+    "choices": [
+      {
+        "text": "Le théâtre",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/070-a-theatre.webp"
+      },
+      {
+        "text": "Le cirque",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/070-b-cirque.webp"
+      },
+      {
+        "text": "Les matchs",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/070-c-matchs.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-048-p1-suite-3": {
+    "prompt": "Quelles tâches sait-elle faire pour un bébé ?",
+    "choices": [
+      {
+        "text": "Changer les couches et donner un biberon",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/071-a-couches-et-biberon.webp"
+      },
+      {
+        "text": "Réparer une poussette et préparer un bain",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/071-b-reparation-de-poussette-et-baignoire.webp"
+      },
+      {
+        "text": "Préparer le cartable et lire un livre",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/071-c-cartable-et-livre-illustre.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-050-p1-suite-3": {
+    "prompt": "Que propose la personne à la fin ?",
+    "choices": [
+      {
+        "text": "Du champagne",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/072-a-champagne.webp"
+      },
+      {
+        "text": "Du jus d’orange",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/059-c-jus.webp"
+      },
+      {
+        "text": "Du thé",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/059-b-the.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-051-p1-q1": {
+    "prompt": "Quel métier Thibaut veut-il faire ?",
+    "choices": [
+      {
+        "text": "Pâtissier.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/073-a-patissier.webp"
+      },
+      {
+        "text": "Professeur.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/073-b-professeur.webp"
+      },
+      {
+        "text": "Menuisier.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/073-c-menuisier.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-052-p1-q1": {
+    "prompt": "Où la personne pense-t-elle avoir passé la journée ?",
+    "choices": [
+      {
+        "text": "À la maison.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/074-a-salon-d-une-maison.webp"
+      },
+      {
+        "text": "Au commissariat.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/074-b-accueil-au-commissariat.webp"
+      },
+      {
+        "text": "Au travail.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/074-c-espace-de-bureaux.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-053-p1-q1": {
+    "prompt": "De quelle couleur est l’anorak ?",
+    "choices": [
+      {
+        "text": "Bleu foncé.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/075-a-anorak-bleu-fonce.webp"
+      },
+      {
+        "text": "Vert clair.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/075-b-anorak-vert-clair.webp"
+      },
+      {
+        "text": "Noir.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/075-c-anorak-noir.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-053-p1-suite-1": {
+    "prompt": "Que portait l’homme à sa sortie de l’immeuble ?",
+    "choices": [
+      {
+        "text": "Des lunettes de soleil",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/076-a-lunettes-de-soleil.webp"
+      },
+      {
+        "text": "Un chapeau",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/076-b-chapeau.webp"
+      },
+      {
+        "text": "Une écharpe",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/076-c-echarpe.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-054-p1-suite-1": {
+    "prompt": "De quel accessoire parle-t-on après le collier ?",
+    "choices": [
+      {
+        "text": "D’une écharpe",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/076-c-echarpe.webp"
+      },
+      {
+        "text": "D’un sac",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/078-b-sac.webp"
+      },
+      {
+        "text": "D’un bracelet",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/078-c-bracelet.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-057-p1-q1": {
+    "prompt": "Combien de buts l’équipe a-t-elle marqués ?",
+    "choices": [
+      {
+        "text": "Zéro.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/080-a-but-de-football-vide.webp"
+      },
+      {
+        "text": "Un.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/080-b-un-ballon-dans-un-but-de-football.webp"
+      },
+      {
+        "text": "Trois.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/080-c-trois-ballons-dans-un-but-de-football.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-058-p1-q1": {
+    "prompt": "Que font les artistes pendant le spectacle ?",
+    "choices": [
+      {
+        "text": "Ils dansent, chantent et jouent la comédie.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/082-a-danse-chant-et-theatre-sur-scene.webp"
+      },
+      {
+        "text": "Ils lisent un livre.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/082-b-lecture-d-un-livre-sur-scene.webp"
+      },
+      {
+        "text": "Ils peignent un tableau.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/082-c-peinture-d-un-tableau-sur-scene.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-059-p1-suite-3": {
+    "prompt": "Que faut-il faire au boulevard ?",
+    "choices": [
+      {
+        "text": "Le traverser",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/083-a-traversee-d-un-boulevard.webp"
+      },
+      {
+        "text": "Prendre le tram",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/083-b-montee-dans-un-tram.webp"
+      },
+      {
+        "text": "Faire demi-tour",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/083-c-demi-tour-sur-le-trottoir.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-060-p1-q1": {
+    "prompt": "Où se trouve la clé ?",
+    "choices": [
+      {
+        "text": "Sur la table de l’entrée.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/084-a-cle-sur-une-console-d-entree.webp"
+      },
+      {
+        "text": "Dans le sac à main.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/084-b-cle-dans-un-sac-a-main.webp"
+      },
+      {
+        "text": "Dans le garage.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/084-c-cle-sur-un-etabli-de-garage.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-060-p1-suite-1": {
+    "prompt": "Quelle clé Armelle cherche-t-elle ?",
+    "choices": [
+      {
+        "text": "La clé de la voiture",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/085-a-cle-de-la-voiture.webp"
+      },
+      {
+        "text": "La clé de la cave",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/085-b-cle-de-la-cave.webp"
+      },
+      {
+        "text": "La clé du bureau",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/085-c-cle-du-bureau.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-061-p2-q1": {
+    "prompt": "Quel cadeau Elsa propose-t-elle pour Julien ?",
+    "choices": [
+      {
+        "text": "Un appareil photo.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/087-a-appareil-photo.webp"
+      },
+      {
+        "text": "Un téléphone.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/019-c-telephone.webp"
+      },
+      {
+        "text": "Un livre.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/003-a-livre-de-cuisine.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-064-p1-suite-6": {
+    "prompt": "De quel côté Jérôme a-t-il un bras cassé ?",
+    "choices": [
+      {
+        "text": "À droite",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/090-a-platre-au-bras-droit-vu-de-dos.webp"
+      },
+      {
+        "text": "À gauche",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/090-b-platre-au-bras-gauche-vu-de-dos.webp"
+      },
+      {
+        "text": "Des deux côtés",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/090-c-platre-aux-deux-bras-vu-de-dos.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-065-p1-q1": {
+    "prompt": "Après quel magasin se trouve la poste ?",
+    "choices": [
+      {
+        "text": "Après la librairie.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/091-a-poste-a-cote-d-une-librairie.webp"
+      },
+      {
+        "text": "Après la pharmacie.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/091-b-poste-a-cote-d-une-pharmacie.webp"
+      },
+      {
+        "text": "Après la boulangerie.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/091-c-poste-a-cote-d-une-boulangerie.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-065-p2-suite-4": {
+    "prompt": "Quelle taille d’emballage le client choisit-il ?",
+    "choices": [
+      {
+        "text": "La plus grande",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/093-a-main-prenant-la-grande-boite.webp"
+      },
+      {
+        "text": "La moyenne",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/093-b-main-prenant-la-boite-moyenne.webp"
+      },
+      {
+        "text": "La plus petite",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/093-c-main-prenant-la-petite-boite.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-066-p1-q1": {
+    "prompt": "Combien de chambres a l’appartement ?",
+    "choices": [
+      {
+        "text": "Deux.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/094-a-plan-de-deux-chambres.webp"
+      },
+      {
+        "text": "Trois.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/094-b-plan-de-trois-chambres.webp"
+      },
+      {
+        "text": "Une.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/094-c-plan-d-une-chambre.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-066-p1-suite-3": {
+    "prompt": "Qu’est-ce qu’on peut mettre sur le balcon ?",
+    "choices": [
+      {
+        "text": "Une table et deux chaises",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/096-a-table-et-deux-chaises-sur-un-balcon.webp"
+      },
+      {
+        "text": "Un grand lit et une armoire",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/096-b-lit-et-armoire-sur-un-balcon.webp"
+      },
+      {
+        "text": "Un canapé et un tapis",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/096-c-canape-et-tapis-sur-un-balcon.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-067-p1-suite-2": {
+    "prompt": "Où sont les coordonnées du client ?",
+    "choices": [
+      {
+        "text": "Sur le bureau de Mélanie",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/097-a-carte-sur-un-bureau.webp"
+      },
+      {
+        "text": "Sur le mur",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/097-b-carte-affichee-au-mur.webp"
+      },
+      {
+        "text": "Dans la salle de réunion",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/097-c-carte-sur-une-table-de-reunion.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-067-p1-suite-5": {
+    "prompt": "Où Myriam est-elle bloquée ?",
+    "choices": [
+      {
+        "text": "À l’aéroport",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/098-a-voyageuse-a-l-aeroport.webp"
+      },
+      {
+        "text": "À la gare",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/098-b-voyageuse-en-gare.webp"
+      },
+      {
+        "text": "Au restaurant",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/098-c-voyageuse-au-restaurant.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-142-p1-suite-2": {
+    "prompt": "Quel commerce cherchent-ils surtout à la fin ?",
+    "choices": [
+      {
+        "text": "Un café",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/099-a-cafe.webp"
+      },
+      {
+        "text": "Une boulangerie",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/099-b-boulangerie.webp"
+      },
+      {
+        "text": "Une pharmacie",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/099-c-pharmacie.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-160-p1-suite-1": {
+    "prompt": "Dans quel paysage la personne compte-t-elle aller ?",
+    "choices": [
+      {
+        "text": "À la montagne",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/100-a-paysage-de-montagne.webp"
+      },
+      {
+        "text": "Au bord de la mer",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/100-b-paysage-de-bord-de-mer.webp"
+      },
+      {
+        "text": "Dans le désert",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/100-c-paysage-de-dunes-desertiques.webp"
+      }
+    ]
+  }
+}

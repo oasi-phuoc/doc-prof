@@ -1,6 +1,7 @@
 import a1 from '../../../docs/grammaire/implementation/ecoutes-a1-enrichies.json'
+import a1ImageChoices from '../../../docs/grammaire/implementation/ecoutes-a1-qcm-images.json'
 import mobileA2 from '../../../docs/grammaire/implementation/mobile-a2-enrichi.json'
-import type { TcfListeningImageKind, TcfQuestion, TcfQuestionQcmTexte } from '@/tcf/types'
+import type { TcfChoixImage, TcfListeningImageKind, TcfQuestion, TcfQuestionQcmTexte } from '@/tcf/types'
 
 type ReviewedQuestion = readonly [
   prompt: string, answer: string, distractor1: string, distractor2: string,
@@ -19,6 +20,10 @@ type ReviewedExcerpt = {
 }
 
 const review = { ...a1, ...mobileA2 } as unknown as Readonly<Partial<Record<string, ReviewedExcerpt>>>
+const imageChoices = a1ImageChoices as Partial<Record<string, {
+  prompt: string
+  choices: { text: string; image: string; correct: boolean }[]
+}>>
 
 export function listeningReview(audio: string) {
   return review[audio]
@@ -37,6 +42,21 @@ function reviewedQuestion(
     formes: { lignes: { nb_lignes: 1, reponse_modele: answer } },
     ecoute: { preuve: evidence, qcmImage: image ?? null },
     ...(audio === undefined ? {} : { audio }),
+  }
+}
+
+function addImageChoices(question: TcfQuestion): TcfQuestion {
+  if (question.type_reponse !== 'qcm_texte' || !question.sourceKey) return question
+  const match = imageChoices[question.sourceKey]
+  if (!match || match.prompt !== question.enonce || question.choix.length !== 3) return question
+  const choices = question.choix.flatMap<TcfChoixImage>(choice => {
+    const image = match.choices.find(row => row.text === choice.texte && row.correct === Boolean(choice.correct))?.image
+    return image ? [{ id: choice.id, image, correct: choice.correct, fixe: choice.fixe }] : []
+  })
+  if (choices.length !== 3) return question
+  return {
+    ...question,
+    formes: { ...question.formes, qcm_image: { melanger: question.melanger, choix: choices } },
   }
 }
 
@@ -64,5 +84,5 @@ export function enrichListening(
       reviewedQuestion(question, `${id}-p${index + 1}-suite-${position + 1}`, audios.length > 1 ? index + 1 : undefined),
     ) ?? [],
   )
-  return [...original, ...additions]
+  return [...original, ...additions].map(addImageChoices)
 }
