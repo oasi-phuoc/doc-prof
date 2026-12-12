@@ -549,6 +549,7 @@ export type MathItem = {
   intervalMissingMiddle?: boolean
   numberWorkshop?: import('./numeracy-workshop').NumberWorkshop
   trail?: import('./reperage-games').Trail
+  reperageVisual?: import('./reperage-practice').ReperageVisual
   snackTable?: import('./reperage-games').SnackTable
   gridFrieze?: import('@/logique/frise').GridFrieze[]
   geometryWorkshop?: import('./geometry-workshop').Workshop
@@ -620,6 +621,7 @@ export type MathItem = {
     definition: string
     figure: string
     example?: string
+    completeTerm?: boolean
   }
   /** Mode de réponse orale : QCM texte, trait libre, ou QCM images. */
   answerMode?: 'qcm' | 'text' | 'images'

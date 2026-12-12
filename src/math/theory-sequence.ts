@@ -2,6 +2,7 @@ import { COMPARISON_TOPIC } from './comparison'
 import { countingTypes } from './counting'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
+import { reperageExercises } from './reperage-practice'
 import { BASE_TEN_EXCHANGES, LARGE_COLLECTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
@@ -343,19 +344,21 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
     ], 'Une longueur, une aire et un volume utilisent des unités différentes.', 'Je pars de la formule du volume pour retrouver la mesure cherchée.'),
   ],
   reperage: [
-    unit('grilles', ['reperage-grilles-obliques'], ['reperage-lire', 'reperage-placer', GRID_TRAILS, SNACK_TABLE, 'reperage-grille-oblique'],
+    unit('positions', ['reperage-positions-theorie'], [reperageExercises.positions, SNACK_TABLE],
+      'Si la consigne dit « à ma droite », prenez le point de vue de la personne qui parle.', 'Pour situer un objet, je précise sa position par rapport à un autre.'),
+    unit('grilles', ['reperage-grilles-obliques'], ['reperage-lire', 'reperage-placer', 'reperage-grille-oblique'],
       'Suis la colonne et la ligne depuis leurs repères, même sur une grille inclinée.', 'Une adresse de case associe une colonne et une ligne.'),
     unit('cercles', ['reperage-cercles'], ['reperage-grille-circulaire'],
       'Commence par les repères donnés sur le dessin.', 'Je croise la direction et le cercle pour retrouver la case.'),
     unit('plans', ['reperage-cases-theorie'], ['reperage-plan-sion'],
       'Vérifie quelle partie du code indique la colonne et laquelle indique la ligne.', 'Je repère le lieu à l’intersection des deux indications.'),
-    unit('trajets', ['reperage-trajet-theorie'], ['reperage-itineraires'],
+    unit('trajets', ['reperage-trajet-theorie'], [reperageExercises.missingArrow, GRID_TRAILS, 'reperage-itineraires'],
       'Vérifie où le nord est indiqué avant de choisir la direction.', 'Je suis les déplacements un par un et je compare les distances dans la même unité.'),
-    unit('coordonnees', ['reperage'], [],
+    unit('coordonnees', ['reperage'], [reperageExercises.positiveAxes],
       'Lis le déplacement horizontal en premier.', 'Le premier nombre situe le point à gauche ou à droite. Le second le situe en bas ou en haut.'),
-    unit('quatre-cadrans', ['reperage-quatre-cadrans'], ['reperage-cadrans-lire', 'reperage-cadrans-placer', 'reperage-cadrans-libre'],
+    unit('quatre-cadrans', ['reperage-quatre-cadrans'], [reperageExercises.quadrants, 'reperage-cadrans-lire', 'reperage-cadrans-placer', 'reperage-cadrans-libre'],
       'Le signe indique de quel côté de l’origine tu te déplaces.', 'Je lis les deux axes et je note les coordonnées dans l’ordre horizontal, vertical.'),
-    unit('droites', ['reperage-droites-theorie'], ['reperage-droites', 'reperage-construire'],
+    unit('droites', ['reperage-droites-theorie'], [reperageExercises.alignment, 'reperage-droites', 'reperage-construire'],
       'Vérifie que plusieurs points respectent la même règle.', 'Je peux tracer une droite à partir de deux points distincts.'),
   ],
   transformations: [

@@ -2,6 +2,7 @@ import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { grammarScenarios } from '@/grammaire/exercises/parcours'
 import { exerciseTypeById, isArchivedMathPractice, typesForTopic } from '@/math/catalog'
 import { FORMES_VOCABULARY, isMathTopicGlossary } from '@/math/glossary-banks'
+import { reperageExercises, reperageGlossary } from '@/math/reperage-practice'
 import { SHAPE_PROPERTIES_TOPIC } from '@/math/shape-properties'
 import { isTpfFamilyDomain, TCF_CSC_DOMAIN } from '@/tcf/catalog'
 import { TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
@@ -141,7 +142,10 @@ export function typeChoicesForBlock(
 export function typeMenuChoicesForBlock(domain: Domain, block: Pick<ExerciseBlock, 'exerciseType' | 'topic' | 'track'>) {
   const types = typeChoicesForBlock(domain, block)
   let menu = domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
-  if (domain === 'géométrie' && block.topic !== 'figures') {
+  if (domain === 'géométrie' && block.topic === 'reperage') {
+    const review = [reperageGlossary, reperageExercises.glossary]
+    menu = [...menu.filter(({ id }) => !review.includes(id)), ...review.flatMap(id => menu.filter(type => type.id === id))]
+  } else if (domain === 'géométrie' && block.topic !== 'figures') {
     const glossary = menu.find(({ id }) => isMathTopicGlossary(id) && id !== FORMES_VOCABULARY)
     if (glossary) menu = [
       ...menu.filter(({ id }) => isTheoryMenuType(id)),

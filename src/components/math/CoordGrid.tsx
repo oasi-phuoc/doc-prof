@@ -437,7 +437,8 @@ function AxesScene({
       height={`${svgH}mm`}
       viewBox={`0 0 ${svgW} ${svgH}`}
       role="img"
-      aria-label={scene.hideGrid ? 'Zone de construction' : hideAxes ? 'Quadrillage sans axes' : 'Repère à quatre cadrans'}
+      aria-label={scene.hideGrid ? 'Zone de construction' : hideAxes ? 'Quadrillage sans axes'
+        : originCol === 0 && originRow === 0 ? 'Repère à axes positifs' : 'Repère à quatre cadrans'}
     >
       {fineN
         ? Array.from({ length: visibleCols * fineN + 1 }, (_, i) => {

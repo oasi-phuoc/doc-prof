@@ -1,0 +1,32 @@
+.reperage-visual{margin:0 0 .55em;min-width:0}
+.reperage-position-pictures{
+  display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));
+  width:min(100%,9rem);aspect-ratio:1;gap:.25rem;margin-inline:auto
+}
+.reperage-position-pictures>img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.reperage-position-pictures>img:nth-child(1){grid-area:2/2}
+.reperage-position-pictures>img:nth-child(2){grid-area:1/2}
+.reperage-position-pictures>img:nth-child(3){grid-area:2/1}
+.reperage-position-pictures>img:nth-child(4){grid-area:2/3}
+.reperage-position-pictures>img:nth-child(5){grid-area:3/2}
+.reperage-path-board{
+  display:grid;width:min(100%,11rem);margin-inline:auto;border-block-start:1px solid var(--ink);
+  border-inline-start:1px solid var(--ink);print-color-adjust:exact
+}
+.reperage-path-board>span{
+  display:grid;place-items:center;aspect-ratio:1;border-block-end:1px solid var(--ink);
+  border-inline-end:1px solid var(--ink);font-size:.85em
+}
+.reperage-path-board>span[data-path]{background:var(--lavender)}
+.reperage-path-board b{display:grid;place-items:center;inline-size:1.35em;block-size:1.35em;line-height:1}
+.reperage-start{border-radius:50%;background:var(--purple);color:#fff}
+.reperage-end{border:1px solid var(--purple);color:var(--purple);border-radius:3px}
+.reperage-path-steps{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35em;margin-block-start:.5em;font-size:.9em}
+.reperage-path-steps strong{display:grid;place-items:center;min-width:1.3em;line-height:1.25;font-size:1.25em}
+.reperage-path-steps strong[data-missing]{border:1px solid var(--purple);border-radius:3px;color:var(--purple)}
+.reperage-practice-axes .coord-grid.scene-axes{max-width:100%;height:auto}
+.item-content:has(>.reperage-visual) .select-pills-prompt:empty{display:none}
+.item-content:has(>.reperage-visual) .select-pills{justify-content:center}
+.item-content:has(>.reperage-visual) .select-pills-row{gap:.3em}
+.glossary-card.is-completion .answer-line-field{min-width:min(100%,15em);margin-top:.5em}
+.glossary-card.is-completion .glossary-definition{text-align:start}

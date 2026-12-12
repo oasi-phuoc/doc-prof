@@ -648,7 +648,7 @@ export function tryGenerateReperage(
   const instruction =
     task === 'place'
       ? 'Dessinez chaque forme à l’emplacement indiqué.'
-      : 'Écrivez les coordonnées de chaque forme.'
+      : 'Écrivez le code de la case de chaque forme.'
 
   if (config.coordLibre) {
     const scene = sceneFromLibre(config)

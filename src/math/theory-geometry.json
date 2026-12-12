@@ -736,13 +736,13 @@
       "question": "Où trouver le code B3 ?",
       "goal": "La lettre indique la colonne et le chiffre indique la ligne.",
       "word": [
-        "Repère",
-        "Un point qui indique un lieu précis."
+        "Légende",
+        "La liste qui explique les symboles et les couleurs du plan."
       ],
       "steps": [
-        "Je cherche B en haut du plan.",
-        "Je descends jusqu’à la ligne 3.",
-        "Je lis le nom près du point dans cette case."
+        "Je repère la colonne B grâce aux lettres du plan.",
+        "Je suis cette colonne jusqu’à la ligne 3.",
+        "Dans la case B3, je lis le nom du lieu ou je reconnais son symbole grâce à la légende."
       ],
       "answer": "Sur l’exemple, B3 indique la gare.",
       "diagram": [
@@ -774,7 +774,7 @@
         "Je suis les directions autorisées.",
         "Je compare les nombres de pas de deux trajets."
       ],
-      "answer": "Si le nord est en haut, une case vers la droite va vers l’est.",
+      "answer": "Quand le nord est en haut, l’est est à droite, le sud en bas et l’ouest à gauche. Si la flèche du nord pointe ailleurs, je prends cette flèche comme repère.",
       "diagram": [
         [
           "Nord",
@@ -804,7 +804,7 @@
         "Je monte de trois cases. Je place le point.",
         "Si le point est donné, je défais les pas pour trouver l’origine."
       ],
-      "answer": "Le premier nombre donne le déplacement horizontal.",
+      "answer": "Je lis toujours l’abscisse avant l’ordonnée. Pour (−2 ; 3), je vais deux unités à gauche et trois unités vers le haut. Le point est dans le cadran II.",
       "diagram": [
         [
           "Origine",
@@ -832,7 +832,7 @@
       "steps": [
         "Je repère le croisement et je descends pour lire x.",
         "Je vais vers l’axe vertical pour lire y.",
-        "Pour tracer une droite, je place deux points et je les relie à la règle."
+        "Pour tracer une droite, je place deux points distincts. Je les relie à la règle et je prolonge le trait."
       ],
       "answer": "Une droite qui coupe l’axe vertical en y = 2 passe par (0 ; 2).",
       "diagram": [

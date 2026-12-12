@@ -20,6 +20,8 @@ import { ReadingChartView } from './reading-chart'
 import { NumberLinePractice } from './number-representations'
 import { algebraTheoryVisuals } from './algebra-theory-visuals'
 import { relativeDisplacement } from '@/math/relative-practice'
+import { positionExample } from '@/math/reperage-practice'
+import { ReperagePracticeGraphic } from './reperage-practice'
 import './worksheet-practice.css'
 
 const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../../math/media/theory/falc/*.png'], {
@@ -50,6 +52,8 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
   if (lesson.numberWords) return <FrenchNumberChart title={lesson.title} withSummary={lesson.numberWords === true} />
   if (lesson.numberStudy) return <NumberStudy lesson={lesson} {...lesson.numberStudy} />
   if (lesson.placeValueWithZero) return <PlaceValueWithZero lesson={lesson} />
+  if (lesson.illustration === 'reperage-positions-theorie') return <MathStudySheet lesson={lesson} page={page} stepsOnSecondPage={Boolean(page)}
+    visual={<ReperagePracticeGraphic visual={positionExample} mode="student" />} />
   if (lesson.illustrations && !lesson.visualSrc) return <MathStudySheet lesson={lesson} page={page}
     visual={<div className="math-study-side-illustrations">
       {lesson.illustrations.map(({ key, title, alt }) => <div key={key}>

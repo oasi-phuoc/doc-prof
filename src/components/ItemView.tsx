@@ -34,6 +34,7 @@ import { CscTaskBlock, CscProblemBlock } from './item-view/tcm-csc'
 import { OpTableBlock } from './item-view/op-table'
 import { CompareRow, EncadrementRow, OrderRow, SequenceRow } from './item-view/compare'
 import { CoordBlock, GeoBlock } from './item-view/geo-coord'
+import { ReperagePracticeGraphic } from './item-view/reperage-practice'
 import {
   AudioDictationBlock,
   MetroMapBlock,
@@ -481,21 +482,25 @@ export function ItemView({
         {item.illustratedArithmetic && <IllustratedArithmeticView item={item} exercise={item.illustratedArithmetic} mode={mode} number={index + 1} />}
         {item.problemStudy && <ProblemStudyView item={item} study={item.problemStudy} mode={mode} format={problemChoiceFormat} />}
         {item.frise && <LogicFrieze frise={item.frise} mode={mode} palette={frisePalette} />}
+        {item.reperageVisual && <ReperagePracticeGraphic visual={item.reperageVisual} mode={mode} />}
         {item.layout === 'select' && !item.problemStudy && <SelectPillsRow item={oralItem} mode={mode} />}
         {item.layout === 'theory' && (
           item.mathTheory ? <MathTheoryView lesson={item.mathTheory} studyLayout={mathStudyLayout} studyPage={mathStudyPage}
             compact={compactMathStudy} /> : <TheoryBlockView item={item} study={studyTheory} />
         )}
         {item.layout === 'glossary' && item.glossary ? (
-          <div className={item.glossary.figure ? 'glossary-card' : 'glossary-card without-figure'}>
+          <div className={`glossary-card${item.glossary.figure ? '' : ' without-figure'}${item.glossary.completeTerm ? ' is-completion' : ''}`}>
             {item.glossary.figure && (
               <div className="glossary-figure-wrap">
                 <GlossaryFigure id={item.glossary.figure} />
               </div>
             )}
             <div className="glossary-text">
-              <p className="glossary-term">{item.glossary.term}</p>
+              {!item.glossary.completeTerm && <p className="glossary-term">{item.glossary.term}</p>}
               <p className="glossary-definition">{item.glossary.definition}</p>
+              {item.glossary.completeTerm && <span className={`answer-line-field${mode === 'answers' ? ' filled' : ''}`}>
+                {mode === 'answers' ? item.glossary.term : '\u00a0'}
+              </span>}
               {item.glossary.example && <p className="glossary-example">{item.glossary.example}</p>}
             </div>
           </div>

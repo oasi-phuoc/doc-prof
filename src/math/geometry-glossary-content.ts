@@ -148,6 +148,9 @@ export const geometryGlossaryAdditions = {
     ['trajet', 'Trajet', 'Chemin entre un point de départ et un point d’arrivée. Des flèches peuvent indiquer les déplacements.', 'Un trajet indiqué sur un quadrillage.', 'theory/reperage-trajet-theorie'],
     ['cercles-concentriques', 'Cercles concentriques', 'Cercles de tailles différentes qui ont le même centre.', 'Des cercles sont tracés autour d’un même centre.', 'theory/reperage-cercles'],
     ['rayon', 'Rayon sur un repère circulaire', 'Segment tracé du centre vers le bord. Le croisement d’un rayon et d’un cercle indique une position.', 'Des rayons coupent des cercles concentriques.', 'theory/reperage-cercles'],
+    ['legende', 'Légende', 'Liste qui explique les symboles et les couleurs d’un plan ou d’une carte.', 'Le plan utilise des symboles et des couleurs pour distinguer les lieux.', 'theory/reperage-cases-theorie'],
+    ['points-cardinaux', 'Points cardinaux', 'Quatre directions principales pour s’orienter. Ce sont le nord, l’est, le sud et l’ouest.', 'La flèche du nord aide à lire les directions sur le plan.', 'theory/reperage-trajet-theorie'],
+    ['points-alignes', 'Points alignés', 'Points qui appartiennent à une même droite.', 'Des points sont situés sur une même droite du repère.', 'theory/reperage-droites-theorie'],
   ],
   transformations: [
     ['modele', 'Modèle', 'Figure de référence que l’on observe pour tracer une copie. Sur un quadrillage, on peut repérer ses sommets en comptant les carreaux.', 'Une figure est placée sur un quadrillage pour être recopiée.', 'theory/figures-copier-theorie'],

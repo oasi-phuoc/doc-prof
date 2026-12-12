@@ -53,6 +53,7 @@ import { tryGenerateTcmCscItems } from '@/tcm-csc/items'
 import { generateRandomDecimalColumns, tryGenerateFreeArithmetic } from './free-arithmetic'
 import { tryGenerateSpatialPractice } from './spatial-practice'
 import { tryGenerateSpatialReasoning } from './spatial-reasoning'
+import { reperagePracticeItems } from './reperage-practice'
 import { tryGenerateFunctionPractice } from './function-practice'
 import { tryGenerateExpressionPractice } from './expression-practice'
 import { tryGenerateGeometryMeasurement } from './geometry-measurement'
@@ -187,7 +188,8 @@ export function generateItems(
     : arithmeticRange && (arithmeticRange.decimals || arithmeticRange.resultMax !== undefined || decimalDefaults) &&
       tryGenerateFreeArithmetic(typeId, rng, count, arithmeticRange)
   if (freeArithmetic) return normalizeDivisionLayouts(normalizeColumnLayouts(freeArithmetic))
-  const spatial = tryGenerateSpatialReasoning(typeId, rng, count, difficulty) ?? tryGenerateSpatialPractice(typeId, rng, count, difficulty)
+  const spatial = reperagePracticeItems(typeId, count, rng, difficulty) ??
+    tryGenerateSpatialReasoning(typeId, rng, count, difficulty) ?? tryGenerateSpatialPractice(typeId, rng, count, difficulty)
   if (spatial) return spatial
   const functionPractice = tryGenerateFunctionPractice(typeId, rng, count, difficulty)
   if (functionPractice) return functionPractice

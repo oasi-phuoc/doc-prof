@@ -516,6 +516,19 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     illustration: 'reperage',
     continuation: [
       {
+        title: 'Décrire la position d’un objet',
+        heading: 'Où se trouve l’objet par rapport à la maison ?',
+        goal: 'Je décris une position à l’aide d’un objet de référence.',
+        words: [['Objet de référence', 'L’objet à partir duquel on décrit la position.'],
+          ['À gauche ou à droite', 'Deux positions sur une même ligne.'], ['Au-dessus ou au-dessous', 'Deux positions dans une même colonne.']],
+        steps: ['Repérez l’objet de référence. Ici, c’est la maison au milieu.',
+          'Regardez sur les côtés, puis au-dessus et au-dessous de la maison.',
+          'Nommez l’objet, sa position et l’objet de référence.'],
+        example: 'La pomme est à gauche de la maison. L’étoile est au-dessus de la maison. La maison est entre la pomme et le panier.',
+        visualAlt: 'La maison est au milieu. La pomme est à gauche, le panier à droite, l’étoile en haut et le poisson en bas.',
+        illustration: 'reperage-positions-theorie',
+      },
+      {
         title: 'Lire les cases d’un quadrillage',
         heading: 'Comment trouver une case quand les colonnes penchent ?',
         goal: 'Je lis la lettre de la colonne, puis le numéro de la ligne.',
