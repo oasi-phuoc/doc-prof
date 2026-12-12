@@ -236,11 +236,18 @@ export const MATH_GLOSSARY_TOPICS = {
   ],
   conversions: [
     ["conversion", "Conversion", "Exprimer la même mesure dans une autre unité, sans changer la grandeur.", "Deux mètres et deux cents centimètres désignent la même longueur."],
+    ["grandeur", "Grandeur", "Ce que l’on mesure, par exemple une longueur, une masse, une aire ou une durée.", "La grandeur mesurée par une balance est la masse."],
+    ["unite-commune", "Unité commune", "Même unité utilisée pour comparer ou calculer avec plusieurs mesures.", "Pour additionner 1,4 m et 35 cm, on écrit 140 cm + 35 cm."],
+    ["tableau-conversion", "Tableau de conversion", "Tableau qui aligne les chiffres d’une mesure avec les unités correspondantes.", "Dans 1,5 m, on place 1 dans la colonne m et 5 dans la colonne dm."],
     ["longueur", "Unités de longueur", "Unités qui mesurent la distance. Un mètre vaut 100 centimètres.", "Un mètre se décompose en 100 cm ou 1 000 mm."],
     ["masse", "Unités de masse", "Unités comme le gramme et le kilogramme qui mesurent la masse. Un kilogramme vaut 1 000 grammes.", "Un kilogramme est égal à mille grammes."],
     ["contenance", "Unités de contenance", "Unités comme le litre et le millilitre qui mesurent ce que peut contenir un récipient. Un litre vaut 1 000 millilitres.", "Un récipient gradué illustre l’égalité entre un litre et mille millilitres."],
     ["surface", "Unités d’aire", "Unités comme le mètre carré et le décimètre carré. Un mètre carré vaut 100 décimètres carrés.", "Un carré de 1 m de côté contient 100 petits carrés de 1 dm de côté."],
+    ["hectare", "Hectare (ha)", "Unité d’aire égale à 10 000 mètres carrés.", "Un terrain carré de 100 m de côté mesure 1 ha."],
+    ["volume-capacite", "Équivalence entre volume et capacité", "Correspondance entre les unités cubes et les unités en litres.", "1 dm³ = 1 L et 1 cm³ = 1 mL."],
     ["temps", "Unités de temps", "Unités comme la seconde, la minute et l’heure. Une heure vaut 60 minutes.", "Une heure correspond à 60 minutes et 3 600 secondes."],
+    ["horaire", "Horaire", "Moment indiqué par l’horloge. Pour calculer une durée, on compare deux horaires.", "De 14 h 35 à 15 h 20, la durée est de 45 minutes."],
+    ["vitesse", "Unité de vitesse", "Distance parcourue par unité de temps. On exprime notamment une vitesse en km/h ou en m/s.", "Une vitesse de 10 m/s est égale à 36 km/h."],
     ...geometryGlossaryAdditions['conversions'],
   ],
   perimetres: [

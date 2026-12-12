@@ -103,7 +103,7 @@ function rangedConversions(rng: Rng, count: number, units: string[], factor: num
 
 /**
  * Lot de conversions de longueur :
- * - chaque couple d’unités (from→to) est unique dans le lot ;
+ * - chaque couple dirigé est utilisé une fois avant de recommencer le cycle ;
  * - les deux dernières questions (5 et 6 si count ≥ 5) sont en décimal.
  */
 export function generateLengthConversionBatch(rng: Rng, count: number, range?: NumberRange, difficulty: Difficulty = 'moyen'): MathItem[] {
@@ -111,17 +111,8 @@ export function generateLengthConversionBatch(rng: Rng, count: number, range?: N
   const factor = stepFactor('length')
   if (range?.resultMax !== undefined) return rangedConversions(rng, n, LENGTH, factor, range)
   const pairs = shuffle(rng, adjacentDirectedPairs(LENGTH))
-  const chosen = pairs.slice(0, Math.min(n, pairs.length))
-  while (chosen.length < n) {
-    // Repli très rare : ajouter une paire non encore utilisée si le pool est insuffisant.
-    const extra = adjacentDirectedPairs(LENGTH).find(
-      ([a, b]) => !chosen.some(([x, y]) => x === a && y === b),
-    )
-    if (!extra) break
-    chosen.push(extra)
-  }
-
-  return chosen.map(([fromIdx, toIdx], index) => {
+  return Array.from({ length: n }, (_, index) => {
+    const [fromIdx, toIdx] = pairs[index % pairs.length]!
     const from = LENGTH[fromIdx]!
     const to = LENGTH[toIdx]!
     const towardSmaller = toIdx < fromIdx

@@ -36,6 +36,7 @@ import { generateDecomposeItem } from './decompose'
 import { SUBTRACTION_TABLE, isOperationTable, additionTableVariant, generateOpTableItem } from './op-table'
 import { generatePerimetreCompose } from './perimetre-compose'
 import { generateLengthConversionBatch, tryGenerateConversion } from './conversions'
+import { tryGenerateConversionPractice } from './conversion-practice'
 import { tryGenerateTpmItems } from '@/tpm/items'
 import { figureConstructionItems, type FigureCompletionVariant, type TargetShape } from './figure-construction'
 import { schoolNamingFigures, tryGenerateFigure } from './figures-school'
@@ -206,6 +207,8 @@ export function generateItems(
   if (functionPractice) return functionPractice
   const expressions = tryGenerateExpressionPractice(typeId, count, rng, difficulty)
   if (expressions) return expressions
+  const conversions = tryGenerateConversionPractice(typeId, rng, count, difficulty)
+  if (conversions) return conversions
   const geometryMeasurement = tryGenerateGeometryMeasurement(typeId, rng, count)
   if (geometryMeasurement) return geometryMeasurement
   const constructions = tryGenerateGeometryConstructions(typeId, rng, count)

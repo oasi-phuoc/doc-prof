@@ -147,6 +147,11 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.layout === 'geo' && (item.calcAnswer || item.responseAnswer)) return 310
   if (item.relativeTemperature) return 216
   if (item.numberLine?.signed) return 104
+  if (item.conversionPractice) {
+    const { kind } = item.conversionPractice
+    if (kind === 'scale' || kind === 'area' || kind === 'volume') return 205
+    if (kind === 'ruler' || kind === 'timeline' || kind === 'table') return 134
+  }
   if (item.expressionPractice) {
     if (item.expressionPractice.kind === 'rectangle') return 155
     if (item.expressionPractice.kind === 'tiles' || item.expressionPractice.kind === 'bags') return 145

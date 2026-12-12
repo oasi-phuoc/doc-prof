@@ -13,9 +13,10 @@ import { INSERT_NUMBER, insertNumberItem, normalizeIntervalItems } from './numbe
 import { formatRelative } from './relative-practice'
 import { expressionPracticeEditor, expressionPracticeTypes } from './expression-practice'
 import { functionExerciseEditor, functionExerciseTypes } from './function-exercises'
+import { conversionPracticeEditor, conversionPracticeTypes } from './conversion-practice'
 
 const TYPES = new Set([
-  ...expressionPracticeTypes, ...functionExerciseTypes,
+  ...expressionPracticeTypes, ...functionExerciseTypes, ...conversionPracticeTypes,
   'nombres-groupements', 'nombres-intercaler', 'nombres-groupements-guide', 'nombres-droite-graduee',
   'problemes-addition', 'problemes-soustraction', 'problemes-add-sub', 'problemes-multiplication', 'problemes-division',
   'problemes-melange', 'problemes-donnees-utiles', 'problemes-lire-menu', 'problemes-courts-horaires',
@@ -56,6 +57,7 @@ export function problemNumberEditor(item: MathItem, numbers: NonNullable<ReturnT
 export function textExerciseEditor(item: MathItem, type: string): MathEditorModel | undefined {
   if (item.expressionPractice) return expressionPracticeEditor(item)
   if (item.functionExercise) return functionExerciseEditor(item)
+  if (item.conversionPractice) return conversionPracticeEditor(item)
   const workshop = workshopValueEditor(item, type)
   if (workshop) return workshop
   const numbers = problemNumberSource(item)

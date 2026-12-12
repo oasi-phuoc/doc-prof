@@ -213,6 +213,326 @@
   ],
   "conversions": [
     {
+      "id": "conversions-methode",
+      "title": "Choisir une méthode de conversion",
+      "question": "Pourquoi le nombre change-t-il lorsque je change d’unité ?",
+      "goal": "La même mesure peut s’écrire avec des nombres et des unités différents.",
+      "word": [
+        "Grandeur",
+        "Ce que je mesure, par exemple une longueur, une masse ou une durée."
+      ],
+      "steps": [
+        "Je repère la grandeur mesurée et l’unité demandée.",
+        "Je cherche une relation de référence. Par exemple, 1 m = 100 cm.",
+        "Le centimètre est plus petit que le mètre. Il faut davantage de centimètres pour la même longueur.",
+        "Pour passer de mètres à centimètres, je multiplie par 100. Pour revenir en mètres, je divise par 100.",
+        "Je vérifie le sens de la conversion et j’écris l’unité avec le résultat."
+      ],
+      "answer": "2,4 m = 2,4 × 100 cm = 240 cm. En sens inverse, 240 cm = 2,4 m.",
+      "diagram": [
+        [
+          "Départ",
+          "2,4 m"
+        ],
+        [
+          "Relation",
+          "1 m = 100 cm"
+        ],
+        [
+          "Arrivée",
+          "240 cm"
+        ]
+      ],
+      "explanationTables": [
+        {
+          "introduction": "Je choisis une relation adaptée à la grandeur.",
+          "headers": [
+            "Grandeur",
+            "Relations utiles"
+          ],
+          "rows": [
+            [
+              "Longueur",
+              "1 m = 100 cm = 1 000 mm"
+            ],
+            [
+              "Masse",
+              "1 t = 1 000 kg et 1 kg = 1 000 g"
+            ],
+            [
+              "Capacité",
+              "1 L = 100 cL = 1 000 mL"
+            ],
+            [
+              "Aire",
+              "1 m² = 100 dm²"
+            ],
+            [
+              "Volume",
+              "1 m³ = 1 000 dm³"
+            ],
+            [
+              "Durée",
+              "1 j = 24 h et 1 h = 60 min"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conversions-masses-theorie",
+      "title": "Convertir des masses",
+      "question": "Comment écrire en grammes une masse lue en kilogrammes ?",
+      "goal": "Je trouve la relation entre l’unité de départ et l’unité demandée.",
+      "word": [
+        "Masse",
+        "Grandeur mesurée avec une balance. On peut l’exprimer en grammes ou en kilogrammes."
+      ],
+      "steps": [
+        "Une tonne vaut 1 000 kg. Un kilogramme vaut 1 000 g. Un gramme vaut 1 000 mg.",
+        "Je lis 1,75 kg sur la balance. Je repère le kilogramme comme unité de départ.",
+        "Pour exprimer cette masse en grammes, je multiplie 1,75 par 1 000.",
+        "Dans l’autre sens, je divise les grammes par 1 000 pour obtenir des kilogrammes.",
+        "Dans le tableau, trois rangs de chiffres séparent la tonne du kilogramme, comme le kilogramme du gramme."
+      ],
+      "answer": "1,75 kg = 1 750 g. 325 g = 0,325 kg. 2,4 t = 2 400 kg.",
+      "diagram": [
+        [
+          "Lecture de la balance",
+          "1,75 kg"
+        ],
+        [
+          "Relation",
+          "1 kg = 1 000 g"
+        ],
+        [
+          "Masse en grammes",
+          "1 750 g"
+        ]
+      ]
+    },
+    {
+      "id": "conversions-capacites-theorie",
+      "title": "Convertir des capacités",
+      "question": "Quelle quantité de liquide contient le verre doseur ?",
+      "goal": "Je repère l’unité de l’instrument, puis j’exprime la quantité en litres ou dans un sous-multiple.",
+      "word": [
+        "Capacité",
+        "Volume maximal que peut contenir un récipient. Une quantité de liquide peut aussi s’exprimer en litres."
+      ],
+      "steps": [
+        "Je lis l’unité de graduation. Le verre doseur indique des millilitres.",
+        "Je repère le niveau du liquide. Ici, il correspond à 500 mL.",
+        "Un litre vaut 10 dL, 100 cL ou 1 000 mL. De mL à L, je divise donc par 1 000.",
+        "Je peux aussi utiliser le tableau de kL, hL, daL, L, dL, cL et mL.",
+        "Pour passer de 0,75 L à cL, je multiplie par 100. J’obtiens 75 cL."
+      ],
+      "answer": "500 mL = 0,5 L. 75 cL = 0,75 L. 3 dL = 30 cL = 300 mL.",
+      "diagram": [
+        [
+          "Niveau",
+          "500 mL"
+        ],
+        [
+          "Relation",
+          "1 000 mL = 1 L"
+        ],
+        [
+          "En litres",
+          "0,5 L"
+        ]
+      ]
+    },
+    {
+      "id": "conversions-aires-theorie",
+      "title": "Convertir des aires",
+      "question": "Combien de décimètres carrés dans un mètre carré ?",
+      "goal": "Un changement d’unité touche les deux dimensions d’un rectangle.",
+      "word": [
+        "Décimètre carré (dm²)",
+        "Aire d’un carré de 1 dm de côté."
+      ],
+      "steps": [
+        "Un carré de 1 m de côté mesure 10 dm de côté.",
+        "Il contient 10 rangées de 10 carrés de 1 dm², donc 100 dm².",
+        "Chaque pas vers l’unité plus petite multiplie l’aire par 100. Chaque pas vers l’unité plus grande la divise par 100.",
+        "Dans le tableau d’aire, j’utilise deux cases par unité et je place le chiffre des unités dans la case de droite.",
+        "Pour un terrain, je peux aussi utiliser l’are ou l’hectare. Un are vaut 100 m² et un hectare vaut 10 000 m²."
+      ],
+      "answer": "1 m² = 100 dm² = 10 000 cm². 250 cm² = 2,5 dm². 5 000 m² = 0,5 ha.",
+      "diagram": [
+        [
+          "Un côté",
+          "1 m = 10 dm"
+        ],
+        [
+          "Aire en dm²",
+          "10 × 10 = 100"
+        ],
+        [
+          "Relation",
+          "1 m² = 100 dm²"
+        ]
+      ]
+    },
+    {
+      "id": "conversions-volumes-theorie",
+      "title": "Convertir des volumes",
+      "question": "Combien de centimètres cubes dans un décimètre cube ?",
+      "goal": "Je convertis les trois dimensions ou je convertis directement le volume.",
+      "word": [
+        "Centimètre cube (cm³)",
+        "Volume d’un cube de 1 cm d’arête."
+      ],
+      "steps": [
+        "Un cube de 1 dm d’arête mesure 10 cm sur chaque arête.",
+        "Une couche contient 10 × 10 cubes de 1 cm³. Il y a 10 couches.",
+        "Je calcule 10 × 10 × 10 = 1 000. Donc 1 dm³ = 1 000 cm³.",
+        "Vers une unité de volume voisine plus petite, je multiplie par 1 000. Dans l’autre sens, je divise par 1 000.",
+        "Dans le tableau de volume, j’utilise trois cases par unité et je place le chiffre des unités dans la case de droite."
+      ],
+      "answer": "1 dm³ = 1 000 cm³. 2,5 m³ = 2 500 dm³. 350 cm³ = 0,35 dm³.",
+      "diagram": [
+        [
+          "Une arête",
+          "1 dm = 10 cm"
+        ],
+        [
+          "Trois dimensions",
+          "10 × 10 × 10"
+        ],
+        [
+          "Volume",
+          "1 000 cm³"
+        ]
+      ]
+    },
+    {
+      "id": "conversions-volume-capacite-theorie",
+      "title": "Relier un volume et une capacité",
+      "question": "Quelle quantité d’eau remplit un cube de 1 dm d’arête ?",
+      "goal": "Le volume intérieur d’un récipient permet de déterminer sa capacité.",
+      "word": [
+        "Litre (L)",
+        "Capacité d’un récipient dont le volume intérieur est de 1 dm³."
+      ],
+      "steps": [
+        "Un cube intérieur de 1 dm d’arête a un volume de 1 dm³. Il peut contenir 1 L.",
+        "Comme 1 dm³ = 1 000 cm³ et 1 L = 1 000 mL, 1 cm³ correspond à 1 mL.",
+        "Comme 1 m³ = 1 000 dm³, 1 m³ correspond à 1 000 L.",
+        "Je choisis l’égalité utile, puis je convertis encore si l’unité demandée est différente."
+      ],
+      "answer": "0,8 m³ = 800 L. 450 cm³ = 450 mL = 0,45 L. 2,5 L = 2,5 dm³.",
+      "diagram": [
+        [
+          "Mètre cube",
+          "1 m³ = 1 000 L"
+        ],
+        [
+          "Décimètre cube",
+          "1 dm³ = 1 L"
+        ],
+        [
+          "Centimètre cube",
+          "1 cm³ = 1 mL"
+        ]
+      ]
+    },
+    {
+      "id": "conversions-frise-theorie",
+      "title": "Calculer une durée sur une frise",
+      "question": "Combien de temps s’écoule entre 14 h 35 et 15 h 20 ?",
+      "goal": "Je découpe le temps écoulé en intervalles faciles à compter.",
+      "word": [
+        "Horaire",
+        "Moment indiqué par l’horloge. La durée mesure le temps écoulé entre deux horaires."
+      ],
+      "steps": [
+        "Je place le départ à 14 h 35 et l’arrivée à 15 h 20.",
+        "De 14 h 35 à 15 h, il s’écoule 25 min.",
+        "De 15 h à 15 h 20, il s’écoule encore 20 min. J’additionne les deux intervalles.",
+        "Si l’arrivée est le lendemain, je compte jusqu’à minuit, puis je continue à partir de 0 h."
+      ],
+      "answer": "De 14 h 35 à 15 h 20, il s’écoule 25 + 20 = 45 min. De 23 h 50 à 0 h 15 le lendemain, il s’écoule 10 + 15 = 25 min.",
+      "diagram": [
+        [
+          "Départ",
+          "14 h 35"
+        ],
+        [
+          "Heure ronde",
+          "15 h"
+        ],
+        [
+          "Arrivée",
+          "15 h 20"
+        ]
+      ]
+    },
+    {
+      "id": "conversions-vitesse-theorie",
+      "title": "Convertir des vitesses",
+      "question": "Pourquoi 10 m/s valent-ils 36 km/h ?",
+      "goal": "Je tiens compte à la fois de l’unité de distance et de l’unité de temps.",
+      "word": [
+        "Mètre par seconde (m/s)",
+        "Nombre de mètres parcourus en une seconde à vitesse constante."
+      ],
+      "steps": [
+        "À 10 m/s, on parcourt 10 m en une seconde.",
+        "Une heure contient 3 600 secondes. À la même vitesse, on parcourt 36 000 m en une heure.",
+        "36 000 m font 36 km. Donc 10 m/s = 36 km/h.",
+        "Pour passer directement de m/s à km/h, je multiplie par 3,6. Pour passer de km/h à m/s, je divise par 3,6."
+      ],
+      "answer": "20 m/s × 3,6 donne 72 km/h. Pour revenir, 72 km/h ÷ 3,6 donne 20 m/s.",
+      "diagram": [
+        [
+          "En une seconde",
+          "10 m"
+        ],
+        [
+          "En une heure",
+          "10 × 3 600 m = 36 000 m"
+        ],
+        [
+          "En kilomètres par heure",
+          "36 km/h"
+        ]
+      ]
+    },
+    {
+      "id": "conversions-problemes-theorie",
+      "title": "Utiliser les conversions dans un problème",
+      "question": "Comment comparer ou additionner des mesures écrites dans des unités différentes ?",
+      "goal": "Je choisis une unité commune, puis je vérifie l’unité du résultat demandé.",
+      "word": [
+        "Unité commune",
+        "Même unité choisie pour écrire toutes les mesures d’un calcul ou d’une comparaison."
+      ],
+      "steps": [
+        "Je repère les mesures données. Ici, je réunis 1,4 m de ruban et 35 cm de ruban.",
+        "Je convertis 1,4 m en 140 cm pour avoir deux longueurs dans la même unité.",
+        "J’additionne 140 cm et 35 cm. J’obtiens 175 cm.",
+        "Si on me demande le total en mètres, je convertis 175 cm en 1,75 m.",
+        "Je peux aussi convertir les mesures dans la même unité pour les comparer."
+      ],
+      "answer": "1,4 m + 35 cm = 140 cm + 35 cm = 175 cm = 1,75 m. 750 mL > 65 cL, car 65 cL = 650 mL.",
+      "diagram": [
+        [
+          "Unité commune",
+          "cm"
+        ],
+        [
+          "Calcul",
+          "140 + 35 = 175 cm"
+        ],
+        [
+          "Résultat demandé",
+          "1,75 m"
+        ]
+      ]
+    },
+    {
       "id": "mesures-lire-echelle",
       "title": "Lire un instrument gradué",
       "question": "Combien vaut un petit trait ?",

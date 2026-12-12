@@ -98,6 +98,9 @@ export const ARCHIVED_TURNED_SHAPES_THEORY = `${MATH_THEORY_PREFIX}figures-forme
 export const ARCHIVED_ROUNDING_HUNDRED_THEORY = `${MATH_THEORY_PREFIX}estimation-centaine`
 export const ARCHIVED_MULTIPLES_COMMON_THEORY = `${MATH_THEORY_PREFIX}multiples-communs`
 export const ARCHIVED_RELATIVE_OPERATIONS_THEORY = `${MATH_THEORY_PREFIX}relatifs-deplacements`
+export const ARCHIVED_CONVERSION_THEORIES = [
+  `${MATH_THEORY_PREFIX}conversions-aires-volumes`, `${MATH_THEORY_PREFIX}conversions-masses-capacites`,
+]
 
 export const ADDITION_THEORY = {
   introduction: { id: `${MATH_THEORY_PREFIX}addition`, content: additionIntroduction },
@@ -429,13 +432,18 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     }],
   },
   conversions: {
-    title: 'Changer d’unité de longueur',
+    title: 'Convertir des longueurs',
     heading: 'Comment passer des mètres aux centimètres ?',
     goal: 'La longueur reste la même quand j’écris une autre unité.',
     words: [['Mètre (m)', 'Une unité de longueur.', 'given'], ['Centimètre (cm)', 'Il faut 100 cm pour faire 1 m.', 'result'], ['Millimètre (mm)', 'Il faut 10 mm pour faire 1 cm.']],
-    steps: ['Je sais que 1 m = 100 cm.', 'Pour passer de mètres à centimètres, je multiplie par 100.', 'Pour revenir aux mètres, je divise par 100.'],
-    example: '2 m = 200 cm.',
-    visualAlt: 'Une flèche fois 100 relie 2 mètres à 200 centimètres. La flèche de retour indique diviser par 100.',
+    steps: ['Je lis les unités de gauche à droite dans le tableau. km, hm, dam, m, dm, cm et mm.',
+      'Chaque passage vers une unité plus petite correspond à une multiplication par 10.',
+      'Pour aller du mètre au centimètre, je passe par le décimètre. Je multiplie par 100.',
+      'Dans le tableau, je place le chiffre des unités dans la colonne de départ, puis les autres chiffres à gauche ou à droite.',
+      'Je lis le nombre dans l’unité demandée. Je place la virgule après la colonne de cette unité, si nécessaire.',
+      'Pour passer vers une unité plus grande, je divise. Par exemple, 85 mm ÷ 10 donne 8,5 cm.'],
+    example: '1,5 m = 150 cm. 85 mm = 8,5 cm. 2,4 km = 2 400 m.',
+    visualAlt: 'Dans le tableau de longueur, le chiffre 1 est dans la colonne des mètres, le 5 dans celle des décimètres et le 0 dans celle des centimètres. On lit 150 cm.',
     illustration: 'conversions',
     continuation: [{
       title: 'Lire une longueur sur une règle',
@@ -835,6 +843,7 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
 
 const archivedTheoryIds = new Set([
   ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY,
+  ...ARCHIVED_CONVERSION_THEORIES,
 ])
 const archivedTheoryUnits: MathTheoryUnit[] = [
   ...Object.values(theoryUnitsBySourceTopic).flat().filter(({ id }) => archivedTheoryIds.has(id)),

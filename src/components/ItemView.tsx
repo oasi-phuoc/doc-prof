@@ -117,6 +117,7 @@ import { FunctionValueTable, NumberLinePractice } from './item-view/number-repre
 import { RelativeTemperature } from './item-view/relative-practice'
 import { ExpressionIllustration } from './item-view/expression-practice'
 import { FunctionExerciseVisual } from './item-view/function-exercises'
+import { ConversionPracticeVisual } from './item-view/conversion-practice'
 
 const exerciseImages = import.meta.glob<string>(['../math/media/angles/*.png', '../math/media/cube-nets/*.png'], {
   eager: true,
@@ -625,6 +626,7 @@ export function ItemView({
         {item.spatialReasoning && <SpatialReasoningView practice={item.spatialReasoning} mode={mode} showDrawingExample={showSolidDrawingExample} />}
         {item.measureScale && <MeasurementScale scale={item.measureScale} />}
         {item.rulerSegment && <RulerSegmentFigure segment={item.rulerSegment} />}
+        {item.conversionPractice && <ConversionPracticeVisual item={item} mode={mode} />}
         {item.rectangleMeasures && <RectangleMeasuresPractice rectangle={item.rectangleMeasures} mode={mode} />}
         {item.translationPractice && <TranslationPractice practice={item.translationPractice} mode={mode} />}
         {item.sionMap && <><RealMapFigure data={item.sionMap} mode={mode} /><RealMapQuestions data={item.sionMap} mode={mode} /></>}
@@ -637,6 +639,7 @@ export function ItemView({
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}
         {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} />}
         {isStackedText && !item.townMap && !item.parkPerimeter && item.functionExercise?.kind !== 'table' && item.functionExercise?.kind !== 'draw' &&
+          item.conversionPractice?.kind !== 'table' &&
           !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab &&
           <StackedPrompt mathInstructions={mathInstructions} item={item} mode={mode} showHelp={problemHelp} />}
         {!isProblem &&

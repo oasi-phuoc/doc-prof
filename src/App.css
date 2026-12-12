@@ -6639,6 +6639,56 @@ textarea.pill-input,
 .math-relative-temperature-pair figcaption { font-size: .85em; }
 .math-function-values{width:100%;border-collapse:collapse;margin-bottom:var(--ex-prompt-gap);text-align:center}
 .math-function-values :is(th,td){border:1px solid var(--line);padding:2px}
+.math-conversion-table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  text-align: center;
+  margin: 0 0 var(--ex-prompt-gap);
+}
+.math-conversion-table :is(th, td) { border: 1px solid currentColor; }
+.math-conversion-table th { font-size: .85em; font-weight: 500; padding: .12em; }
+.math-conversion-table th[data-conversion-target] { border-bottom: 2px solid currentColor; font-weight: 700; }
+.math-conversion-table td { position: relative; height: 1.7em; }
+.math-conversion-table td[data-unit-start] { border-left-width: 1.5px; }
+.math-conversion-comma { position: absolute; right: .06em; bottom: .05em; }
+.math-conversion-shape {
+  display: block;
+  width: min(100%, 228px);
+  height: auto;
+  margin: 0 auto var(--ex-prompt-gap);
+  color: var(--ink);
+  font-size: 12px;
+}
+.math-conversion-shape text { fill: currentColor; }
+.math-conversion-outline, .math-conversion-grid { fill: none; stroke: currentColor; }
+.math-conversion-outline { stroke-width: 1.45; }
+.math-conversion-grid { stroke-width: .55; }
+.math-conversion-timeline {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 1.35em .5em var(--ex-prompt-gap);
+  padding-top: .45em;
+  border-top: 1.5px solid currentColor;
+  font-variant-numeric: tabular-nums;
+  min-height: 1.8em;
+}
+.math-conversion-time-edge, .math-conversion-time-middle { position: relative; }
+.math-conversion-time-edge::before, .math-conversion-time-middle::before {
+  content: "";
+  position: absolute;
+  top: -.74em;
+  height: .51em;
+  border-left: 1.5px solid currentColor;
+}
+.math-conversion-time-edge:first-child::before { left: 0; }
+.math-conversion-time-edge:nth-child(3)::before { right: 0; }
+.math-conversion-time-middle { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.math-conversion-time-middle:empty { display: none; }
+.math-conversion-time-middle::before { left: 50%; }
+.math-conversion-time-total { position: absolute; top: -1.4em; left: 50%; transform: translateX(-50%); }
 .math-function-fill-table { table-layout: fixed; }
 .math-function-fill-table :is(th, td) { height: 1.85em; border-color: currentColor; }
 .math-function-graph {

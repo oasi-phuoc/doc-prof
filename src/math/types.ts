@@ -773,6 +773,7 @@ export type MathItem = {
   spatialReasoning?: import('./spatial-reasoning').SpatialReasoning
   measureScale?: { kind: 'mass' | 'capacity' | 'duration'; unit: string; step: number; tick: number }
   rulerSegment?: { startMm: number; endMm: number; guided: boolean }
+  conversionPractice?: import('./conversion-practice').ConversionPractice
   additionCarryPractice?: 'guided' | 'independent'
   subtractionExchange?: { guided: boolean; digits: string[] }
   rectangleMeasures?: { length: number; width: number; guided: boolean }
