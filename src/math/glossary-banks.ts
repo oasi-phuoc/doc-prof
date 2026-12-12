@@ -4,7 +4,6 @@ import { MATH_GLOSSARY_TOPICS, type IllustratedGlossaryEntry } from './glossary-
 export const LEGACY_ALGEBRA_GLOSSARY = 'glossaire-algebre-mots'
 export const LEGACY_GEOMETRY_GLOSSARY = 'glossaire-geometrie-mots'
 export const MATH_TOPIC_GLOSSARY_PREFIX = 'math-glossaire-'
-export const LEGACY_FIGURES_GLOSSARY = MATH_TOPIC_GLOSSARY_PREFIX + 'figures'
 export const FORMES_VOCABULARY = MATH_TOPIC_GLOSSARY_PREFIX + 'vocabulaire-formes'
 
 export type GlossaryEntry = {
@@ -102,4 +101,15 @@ export function mathGlossaryBank(typeId: string): readonly GlossaryEntry[] | und
   if (typeId === LEGACY_ALGEBRA_GLOSSARY) return ALGEBRA_GLOSSARY
   if (typeId === LEGACY_GEOMETRY_GLOSSARY) return GEOMETRY_GLOSSARY
   return topicBanks.get(typeId)
+}
+
+export function mathGlossaryCompletionType(topic: string): string {
+  return topic === 'reperage' ? 'reperage-completer' : `${topic}-completer-glossaire`
+}
+
+export function mathGlossaryCompletionBank(typeId: string): readonly GlossaryEntry[] | undefined {
+  if (typeId === 'reperage-completer') return topicBanks.get(MATH_TOPIC_GLOSSARY_PREFIX + 'reperage')
+  const suffix = '-completer-glossaire'
+  if (!typeId.endsWith(suffix)) return
+  return topicBanks.get(MATH_TOPIC_GLOSSARY_PREFIX + typeId.slice(0, -suffix.length))
 }

@@ -16,7 +16,7 @@ try {
   const { algebraTopics, geometryTopics, defaultPage, firstTypeFor, typesForTopic } = await server.ssrLoadModule('/src/math/catalog.ts')
   const { MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic } = await server.ssrLoadModule('/src/math/theory-lessons.ts')
   const { buildWorksheets } = await server.ssrLoadModule('/src/math/generate.ts')
-  const { typeChoicesForBlock } = await server.ssrLoadModule('/src/components/generator/generator-derived.ts')
+  const { typeChoicesForBlock, typeMenuChoicesForBlock } = await server.ssrLoadModule('/src/components/generator/generator-derived.ts')
   const openings = (sheets) => sheets.filter(({ blocks }) => (blocks[0]?.mathStudyPage ?? 1) === 1)
 
   const configs = [...algebraTopics, ...geometryTopics]
@@ -339,22 +339,71 @@ try {
     }
   })
 
-  await test('geometry worksheets put each study unit ahead of its exercises', async () => {
+  await test('geometry menus and worksheets place each theory before its exercises, with the glossaries at the end', async () => {
     const { buildTopicWorksheetPages } = await server.ssrLoadModule('/src/components/generator/usePageNavigation.ts')
+    const { isMathTopicGlossary, mathGlossaryBank, mathGlossaryCompletionType, MATH_TOPIC_GLOSSARY_PREFIX } = await server.ssrLoadModule('/src/math/glossary-banks.ts')
     for (const { id: topic } of geometryTopics) {
       const units = mathTheoryUnitsByTopic[topic]
-      if (!units) continue
-      const first = typesForTopic(topic)[0]
-      const config = { ...defaultPage('géométrie'), topic, exerciseType: first.id }
-      const generated = buildTopicWorksheetPages('géométrie', config, () => ({}))
+      assert(units?.length, topic)
       const planned = units.flatMap(({ id, exercises }) => [id, ...exercises])
-      assert.deepEqual(generated.map(({ exerciseType }) => exerciseType).filter(id => planned.includes(id)), planned, topic)
+      const types = typesForTopic(topic)
+      const config = { ...defaultPage('géométrie'), topic, exerciseType: types[0].id }
+      const menu = typeMenuChoicesForBlock('géométrie', config).map(({ id }) => id)
+      assert.deepEqual(menu, types.map(({ id }) => id), topic)
+      const generated = buildTopicWorksheetPages('géométrie', config, () => ({}))
+      assert.deepEqual([...new Set(generated.map(({ exerciseType }) => exerciseType))], menu, topic)
+      assert.equal(menu[0], units[0].id, topic)
+      const glossary = MATH_TOPIC_GLOSSARY_PREFIX + topic
+      const completion = mathGlossaryCompletionType(topic)
+      assert.deepEqual(menu.slice(-2), [glossary, completion], topic)
+      assert.deepEqual(menu.filter(id => !isMathTopicGlossary(id) && id !== completion), planned, topic)
+      const bank = mathGlossaryBank(glossary)
+      assert(bank.every(({ definition }) => definition.trim()), topic)
+      assert.equal(new Set(bank.map(({ id }) => id)).size, bank.length, topic)
+      const review = buildWorksheets(generated.slice(-2), 41).flatMap(({ items }) => items)
+      const completed = review.filter(item => item.glossary?.completeTerm)
+      assert.equal(review.length - completed.length, bank.length, topic)
+      assert.equal(completed.length, 8, topic)
+      for (const { glossary: { sourceId }, answer } of completed) {
+        assert.equal(answer, bank.find(({ id }) => id === sourceId).term)
+      }
     }
-    const shapes = typesForTopic('proprietes-formes')
-    assert.deepEqual(shapes.slice(0, 4).map(({ id }) => id), [
-      'math-theorie-proprietes-formes-carre', 'proprietes-formes-carre',
-      'math-theorie-proprietes-formes-rectangle', 'proprietes-formes-rectangle',
-    ])
+    const shapes = typesForTopic('proprietes-formes').map(({ id }) => id)
+    const { shapeStudies, shapePropertyType, SHAPE_PROPERTIES_REVIEW } = await server.ssrLoadModule('/src/math/shape-properties.ts')
+    for (const study of shapeStudies) {
+      const index = shapes.indexOf('math-theorie-proprietes-formes-' + study.id)
+      assert(index >= 0)
+      assert.equal(shapes[index + 1], shapePropertyType(study))
+      assert(shapes.indexOf(SHAPE_PROPERTIES_REVIEW) > index)
+    }
+    const locations = typesForTopic('reperage').map(({ id }) => id)
+    for (const archived of ['reperage-plan-trajet-court', 'reperage-plan-orientation', 'reperage-plan-cases']) {
+      assert(!locations.includes(archived))
+    }
+  })
+
+  await test('every geometry topic has a diagram-based workshop with reproducible questions and answers', async () => {
+    const { geometryPractice } = await server.ssrLoadModule('/src/math/geometry-curriculum-practice.ts')
+    const exercises = new Set(Object.values(geometryPractice))
+    for (const { id: topic } of geometryTopics) {
+      const type = typesForTopic(topic).find(({ id }) => exercises.has(id))
+      assert(type, topic)
+      const config = { ...defaultPage('géométrie'), topic, exerciseType: type.id, count: 1, columns: 1 }
+      const build = seed => buildWorksheets([config], seed)[0].items[0]
+      assert.deepEqual(build(41), build(41), topic)
+      const signatures = new Set()
+      for (let seed = 1; seed <= 16; seed++) {
+        const { measurementWorkshop: workshop, answer } = build(seed)
+        assert(workshop.marks.length && workshop.width > 0 && workshop.height > 0)
+        assert.equal(answer, workshop.questions.map(question => question.solution).join(' · '))
+        for (const { prompt, solution, choices } of workshop.questions) {
+          assert(prompt && solution)
+          if (choices) assert(choices.includes(solution))
+        }
+        signatures.add(JSON.stringify(workshop))
+      }
+      assert(signatures.size > 1, topic)
+    }
   })
 
   await test('multipage transformations preserve the title and order of surrounding exercises', () => {

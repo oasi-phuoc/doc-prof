@@ -77,7 +77,7 @@ import { paginateSoutienAudioA5 } from '@/francais/soutien/audio-pagination'
 import { parseSoutienType } from '@/francais/soutien/kinds'
 import { hasSoutienOrderFilters } from '@/francais/soutien/order-options'
 import { parseAlphaType } from '@/alphabetisation/kinds'
-import { FORMES_VOCABULARY, isMathTopicGlossary, LEGACY_FIGURES_GLOSSARY, mathGlossaryBank } from './glossary-banks'
+import { FORMES_VOCABULARY, isMathTopicGlossary, mathGlossaryBank } from './glossary-banks'
 import { alphaPhraseOrderItem, tryGenerateAlphabetisationBatch } from '@/alphabetisation/generate'
 import { tryGenerateLectureBatch } from '@/francais/lecture'
 import { tryGeneratePhraseBatch } from '@/francais/phrase'
@@ -376,7 +376,7 @@ function buildSingleBlock(
   const glossaryBank = mathGlossaryBank(config.exerciseType)
   if (glossaryBank) {
     const byTopic = isMathTopicGlossary(config.exerciseType)
-    const completeGeometryGlossary = byTopic && config.domain === 'géométrie' && config.exerciseType !== LEGACY_FIGURES_GLOSSARY
+    const completeGeometryGlossary = byTopic && config.domain === 'géométrie'
     const count = completeGeometryGlossary
       ? glossaryBank.length
       : Math.max(1, Math.min(config.count || (byTopic ? glossaryBank.length : 8), glossaryBank.length))

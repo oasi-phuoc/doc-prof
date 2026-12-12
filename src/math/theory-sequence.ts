@@ -1,3 +1,5 @@
+import { geometryPractice } from './geometry-curriculum-practice'
+import { measurementTypes } from './measurement-pictures'
 import { COMPARISON_TOPIC } from './comparison'
 import { countingTypes } from './counting'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
@@ -5,8 +7,8 @@ import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { TOWN_MAP } from './town-map'
 import { reperageExercises } from './reperage-practice'
 import { BASE_TEN_EXCHANGES, LARGE_COLLECTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
-import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
-import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
+import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
+import { COMPLETE_GRID_SQUARES } from './figure-construction'
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { FISHING_DIVISION, FISHING_MULTIPLICATION, MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
@@ -249,14 +251,20 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Si le problème demande une longueur, elle doit être positive. Une équation au carré peut avoir deux solutions.', 'Je distingue la valeur d’une racine carrée et les solutions d’une équation au carré.'),
   ],
   figures: [
-    unit('formes', ['figures-familles'], ['figures-nommer', COMPLETE_GRID_SQUARES, CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP],
+    unit('contours', ['formes-contours'], [geometryPractice.contours],
+      'Vérifiez que le contour est fermé et composé de segments.', 'Je reconnais un polygone en suivant le bord de la figure.'),
+    unit('formes', ['figures-familles'], ['figures-nommer', CIRCLE_SHAPE_WORKSHOP],
       'Une figure peut être tournée tout en gardant ses propriétés.', 'Je reconnais une famille de figures en regardant son contour et ses côtés.'),
+    unit('construire', ['formes-carres'], [COMPLETE_GRID_SQUARES, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP],
+      'Vérifiez les angles et les déplacements sur le quadrillage.', 'Je place les sommets puis je trace les côtés.'),
     unit('formes-tournees', ['figures-classer'], ['figures-nommer-guide'],
       'Les longueurs et les angles restent les mêmes quand je tourne une figure.', 'Je compte les côtés et je vérifie leurs longueurs et les angles.'),
-    unit('proprietes', ['figures'], ['figures-proprietes', 'figures-familles-quadrilateres', SHAPE_REASONS, COMPLETE_FIGURES, DESCRIPTION_WORKSHOP],
+    unit('proprietes', ['figures'], ['figures-proprietes'],
       'Deux figures à quatre côtés peuvent avoir des propriétés différentes.', 'Je repère les côtés, les sommets et les angles pour décrire une figure.', SHAPE_PROPERTIES_TOPIC),
     unit('angles', ['figures-angles'], ['figures-angles', RIGHT_ANGLE_WORKSHOP, 'figures-comparer-angles'],
       'Compare l’ouverture, même quand les côtés de l’angle sont longs ou courts.', 'Je compare l’angle à 90° pour savoir s’il est aigu, droit ou obtus.', SHAPE_PROPERTIES_TOPIC),
+    unit('rapporteur', ['proprietes-rapporteur'], [geometryPractice.protractor],
+      'Choisissez la série de nombres qui commence à 0° sur le côté aligné.', 'Je lis la mesure en degrés sur la bonne graduation.', SHAPE_PROPERTIES_TOPIC),
     unit('droites', ['droites', 'figures-tracer-parallele'], ['figures-tracer-droites', 'figures-droites-a-comparer', 'figures-points-et-intersection'],
       'Vérifie que l’équerre n’a pas glissé avant de tracer.', 'Les parallèles restent à la même distance. Les perpendiculaires forment un angle droit.', SHAPE_PROPERTIES_TOPIC),
     unit('patrons', ['figures-patron-theorie'], ['figures-patrons-cube'],
@@ -268,10 +276,22 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
     unit('agrandir', ['agrandissement'], ['figures-agrandir'],
       'Pour agrandir, multiplie les déplacements horizontaux et verticaux par le même facteur.', 'Le facteur d’agrandissement s’applique à toutes les longueurs.', 'transformations'),
   ],
+  'grandeurs-mesures': [
+    unit('distances', ['grandeurs-distance'], [measurementTypes.petanque, measurementTypes.beach],
+      'Comparez les distances depuis le même repère.', 'Je repère le départ de chaque longueur avant de comparer.'),
+    unit('etalon', ['grandeurs-etalon'], ['grandeurs-petits-traits', geometryPractice.units],
+      'Reportez exactement la même longueur, sans espace ni chevauchement.', 'La même longueur se mesure avec plus de petites unités.'),
+    unit('regle', ['grandeurs-regle'], ['grandeurs-segments-a-mesurer', 'grandeurs-trace-et-mesure', 'grandeurs-sur-la-ligne', 'grandeurs-mesurer-plancher', 'grandeurs-comparer-trajets'],
+      'Le bord de la règle ne correspond pas toujours à zéro.', 'Je lis les deux graduations et je calcule leur différence.'),
+    unit('contenance', ['grandeurs-contenance'], [measurementTypes.liquid],
+      'Quand les récipients sont différents, utilisez un récipient gradué.', 'Je compare les quantités en utilisant une mesure adaptée.'),
+    unit('superposition', ['grandeurs-superposition'], [SUPERPOSITION_WORKSHOP],
+      'Vérifiez le contour entier, même si les figures sont tournées.', 'Je peux déplacer, tourner ou retourner une figure pour la superposer.'),
+  ],
   'vues-solides': [
     unit('cote', ['vues-solides-cote'], ['vues-solides-cote'],
       'Depuis un côté, une pile peut en cacher une autre.', 'Je regarde dans la direction donnée et je relève ce qui est visible dans chaque colonne.'),
-    unit('dessus', ['vues-solides-dessus'], ['figures-plan-piles', 'vues-solides-dessus'],
+    unit('dessus', ['vues-solides-dessus'], ['figures-plan-piles', 'vues-solides-dessus', geometryPractice.piles],
       'Chaque pile occupe une seule case dans la vue de dessus.', 'Je repère les cases occupées et, si le plan le demande, la hauteur des piles.'),
     unit('fleches', ['vues-solides-fleches'], ['vues-solides-fleches'],
       'Oriente le dessin selon le côté d’où arrive la flèche.', 'Je dessine à plat ce que je vois depuis la direction indiquée.'),
@@ -297,9 +317,11 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Les kilogrammes mesurent une masse et les litres une capacité.', 'Je vérifie la grandeur à convertir, puis le rapport entre les deux unités.'),
     unit('temps', ['mesures-temps'], ['conversions-temps', 'mesures-comparer-grandeurs'],
       '1 h 30 min correspond à 90 min.', 'Je multiplie les heures par 60 et j’ajoute les minutes.'),
+    unit('echelle', ['conversions-echelle'], [geometryPractice.scale],
+      'Une échelle met en relation deux longueurs. Lisez les unités.', 'Je multiplie du plan vers le terrain et je divise dans l’autre sens.'),
   ],
   perimetres: [
-    unit('tour', ['perimetres'], ['perimetres-triangle', 'perimetres-trapeze', 'perimetres-quadrilatere'],
+    unit('tour', ['perimetres'], ['perimetres-triangle', 'perimetres-trapeze', 'perimetres-quadrilatere', 'mesures-perimetres-segments'],
       'Compte chaque côté une seule fois.', 'J’additionne tous les côtés du contour dans la même unité.'),
     unit('cotes-egaux', ['perimetres-cotes-egaux'], [
       'perimetres-carre', 'perimetres-rectangle', 'perimetres-parallelogramme', 'perimetres-losange',
@@ -309,14 +331,18 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
     unit('cotes-manquants', ['perimetres-cotes-manquants'], [
       'perimetres-carre-manquant', 'perimetres-rectangle-manquant', 'perimetres-triangle-manquant',
       'perimetres-parallelogramme-manquant', 'perimetres-losange-manquant', 'perimetres-trapeze-manquant',
-      'perimetres-quadrilatere-manquant', 'perimetres-melange',
+      'perimetres-quadrilatere-manquant', 'perimetres-melange', 'mesures-perimetres-caches',
     ], 'Une même longueur peut apparaître plusieurs fois sur le contour.', 'Je pars du périmètre et je retrouve la mesure par une opération inverse.'),
     unit('contours-composes', ['perimetres-figure-composee'], ['perimetres-composees'],
       'Un trait de découpage à l’intérieur ne fait pas partie du tour.', 'Je suis le bord extérieur et je retrouve les côtés non indiqués.'),
+    unit('bords-communs', ['perimetres-partage'], [geometryPractice.sharedPerimeter],
+      'Le bord commun est compté deux fois dans la somme des périmètres.', 'Pour mesurer le tour de l’ensemble, je garde le bord extérieur.'),
   ],
   aires: [
-    unit('surface', ['aires'], ['aires-carre', 'aires-rectangle', 'aires-perimetre-rectangle-guide'],
+    unit('surface', ['aires'], ['aires-carre', 'aires-rectangle', 'aires-perimetre-rectangle-guide', measurementTypes.paint, 'mesures-aires-papiers-a-trier'],
       'Une aire s’exprime en unités carrées, par exemple cm².', 'L’aire mesure la surface recouverte. Le périmètre mesure le tour.'),
+    unit('demi-carreaux', ['aires-demi-carreaux'], [geometryPractice.halfCells, measurementTypes.paper],
+      'Deux demi-carreaux ont la même aire qu’un carreau entier.', 'Je compte les carreaux entiers et je divise le nombre de demi-carreaux par deux.'),
     unit('base-hauteur', ['aires-bases-hauteurs'], ['aires-triangle', 'aires-parallelogramme', 'aires-losange'],
       'La hauteur se mesure à angle droit par rapport à la base.', 'Je repère la base et la hauteur, puis j’applique la formule de la figure.'),
     unit('trapeze', ['aires-trapeze-theorie'], ['aires-trapeze', 'aires-quadrilatere'],
@@ -327,12 +353,14 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'aires-carre-manquant', 'aires-rectangle-manquant', 'aires-triangle-manquant', 'aires-parallelogramme-manquant',
       'aires-losange-manquant', 'aires-trapeze-manquant', 'aires-quadrilatere-manquant', 'aires-melange',
     ], 'Repère ce qui manque avant de choisir l’opération inverse.', 'Je pars de la formule de l’aire pour retrouver la longueur cherchée.'),
-    unit('decouper', ['aires-decouper'], ['aires-composees-quadrillage', 'aires-perimetres-comparer'],
+    unit('decouper', ['aires-decouper'], ['aires-composees-quadrillage', 'mesures-aires-decompositions', 'mesures-aires-metamorphoses', 'aires-perimetres-comparer'],
       'Compte chaque partie une seule fois et vérifie les vides.', 'Je découpe la surface en formes connues, puis je calcule leurs aires.'),
   ],
   volumes: [
     unit('cubes', ['volumes'], ['volumes-cube'],
       'Les cubes cachés comptent aussi dans le volume.', 'Je trouve le nombre de cubes par couche, puis je multiplie par le nombre de couches.'),
+    unit('couches', ['volumes-couches'], [geometryPractice.layers],
+      'Additionnez les couches de tailles différentes.', 'Je compte tous les cubes, y compris dans les couches cachées.'),
     unit('base-hauteur', ['volumes-base-hauteur'], ['volumes-pave', 'volumes-quadrilatere', 'volumes-cylindre'],
       'Choisis une hauteur perpendiculaire à la base.', 'Le volume d’un prisme droit ou d’un cylindre vaut l’aire de la base multipliée par la hauteur.'),
     unit('cone', ['volumes-cone-theorie'], ['volumes-cone'],
@@ -355,7 +383,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Vérifie quelle partie du code indique la colonne et laquelle indique la ligne.', 'Je repère le lieu à l’intersection des deux indications.'),
     unit('trajets', ['reperage-trajet-theorie'], [reperageExercises.missingArrow, GRID_TRAILS, 'reperage-itineraires', TOWN_MAP],
       'Vérifie où le nord est indiqué avant de choisir la direction.', 'Je suis les déplacements un par un et je compare les distances dans la même unité.'),
-    unit('coordonnees', ['reperage'], [reperageExercises.positiveAxes],
+    unit('coordonnees', ['reperage'], [reperageExercises.positiveAxes, geometryPractice.coordinates],
       'Lis le déplacement horizontal en premier.', 'Le premier nombre situe le point à gauche ou à droite. Le second le situe en bas ou en haut.'),
     unit('quatre-cadrans', ['reperage-quatre-cadrans'], [reperageExercises.quadrants, 'reperage-cadrans-lire', 'reperage-cadrans-placer', 'reperage-cadrans-libre'],
       'Le signe indique de quel côté de l’origine tu te déplaces.', 'Je lis les deux axes et je note les coordonnées dans l’ordre horizontal, vertical.'),
@@ -363,6 +391,8 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Vérifie que plusieurs points respectent la même règle.', 'Je peux tracer une droite à partir de deux points distincts.'),
   ],
   transformations: [
+    unit('reduction', ['transformations-reduction'], [geometryPractice.reduction],
+      'Réduisez toutes les longueurs dans la même proportion.', 'Je divise les déplacements par le même nombre.'),
     unit('translation', ['translation'], ['transformations-translation'],
       'Chaque sommet suit le même déplacement.', 'Une translation fait glisser toute la figure dans la même direction et sur la même distance.'),
     unit('rotation', ['rotation'], ['transformations-quart-tour'],

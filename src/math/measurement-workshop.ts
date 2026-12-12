@@ -1,4 +1,5 @@
 import { int, pick, shuffle, type Rng } from './rng'
+import { geometryPracticeDefinitions } from './geometry-curriculum-practice'
 import { calcBound } from './difficulty'
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import type { Difficulty, ExerciseType, MathItem } from './types'
@@ -15,9 +16,9 @@ const splitProductColors = [
 ] as const
 type SplitProductColors = readonly [typeof splitProductColors[number], typeof splitProductColors[number]]
 export type DrawingMark =
-  | { kind: 'line' | 'polygon'; points: Point[]; fill?: string; endMarks?: boolean; dashed?: boolean; solution?: boolean }
+  | { kind: 'line' | 'polygon'; points: Point[]; fill?: string; endMarks?: boolean; dashed?: boolean; solution?: boolean; emphasis?: boolean }
   | { kind: 'text'; at: Point; text: string; align?: 'start' | 'middle' | 'end'; solution?: boolean }
-  | { kind: 'circle'; at: Point; radius: number; fill?: string; solution?: boolean }
+  | { kind: 'circle'; at: Point; radius: number; fill?: string; solution?: boolean; outline?: boolean }
 
 export type MeasurementWorkshop = {
   width: number
@@ -25,7 +26,7 @@ export type MeasurementWorkshop = {
   physical?: boolean
   grid?: { step: number; x: number; y: number }
   marks: DrawingMark[]
-  questions: { prompt: string; solution: string }[]
+  questions: { prompt: string; solution: string; choices?: string[] }[]
   splitProducts?: { colors: SplitProductColors; expressions: [string, string] }
 }
 
@@ -412,6 +413,7 @@ function metamorphosis(rng: Rng, level: Difficulty, variant?: number): Measureme
 type Builder = (rng: Rng, level: Difficulty) => MeasurementWorkshop
 type Definition = readonly [topic: string, label: string, instruction: string, builder: Builder]
 const definitions = {
+  ...geometryPracticeDefinitions,
   'grandeurs-segments-a-mesurer': ['grandeurs-mesures', 'Segments à mesurer et à comparer', 'Imprime à 100 %. Utilise une règle.', measureSegments],
   'grandeurs-petits-traits': ['grandeurs-mesures', 'Petits traits et bande unité', 'Imprime à 100 %. Reporte la longueur de la bande colorée.', unitStrip],
   'grandeurs-trace-et-mesure': ['grandeurs-mesures', 'Trace et mesure', 'Imprime à 100 %. Commence chaque segment au point donné.', drawSegments],

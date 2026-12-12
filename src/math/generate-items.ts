@@ -1,3 +1,4 @@
+import { mathGlossaryCompletionBank } from './glossary-banks'
 import { FRACTION_OPERATIONS, fractionComparisonItems, fractionOperationItems } from './fraction-exercises'
 import { measurementPictures } from './measurement-pictures'
 import { isMentalArithmetic, mentalArithmeticSettings, SUBTRACTION_MENTAL, pictureMathItems, type PictureMathSettings } from './arithmetic-pictures'
@@ -190,6 +191,12 @@ export function generateItems(
       tryGenerateFreeArithmetic(typeId, rng, count, arithmeticRange)
   if (freeArithmetic) return normalizeDivisionLayouts(normalizeColumnLayouts(freeArithmetic))
   if (typeId === TOWN_MAP) return townMapItems(rng, difficulty, coordOptions?.numeracyVariant)
+  const definitions = mathGlossaryCompletionBank(typeId)
+  if (definitions) {
+    return shuffle(rng, [...definitions]).slice(0, count).map(({ id, term, definition }) => ({
+      layout: 'glossary', glossary: { sourceId: id, term, definition, figure: '', completeTerm: true }, answer: term,
+    }))
+  }
   const spatial = reperagePracticeItems(typeId, count, rng, difficulty) ??
     tryGenerateSpatialReasoning(typeId, rng, count, difficulty) ?? tryGenerateSpatialPractice(typeId, rng, count, difficulty)
   if (spatial) return spatial

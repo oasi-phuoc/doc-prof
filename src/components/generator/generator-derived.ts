@@ -1,8 +1,7 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { grammarScenarios } from '@/grammaire/exercises/parcours'
 import { exerciseTypeById, isArchivedMathPractice, typesForTopic } from '@/math/catalog'
-import { FORMES_VOCABULARY, isMathTopicGlossary } from '@/math/glossary-banks'
-import { reperageExercises, reperageGlossary } from '@/math/reperage-practice'
+import { isMathTopicGlossary, mathGlossaryCompletionType } from '@/math/glossary-banks'
 import { SHAPE_PROPERTIES_TOPIC } from '@/math/shape-properties'
 import { isTpfFamilyDomain, TCF_CSC_DOMAIN } from '@/tcf/catalog'
 import { TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
@@ -131,9 +130,10 @@ export function typeChoicesForBlock(
   const savedType = exerciseTypeById[block.exerciseType]
   const movedFromFigures = block.topic === 'figures' && savedType &&
     (['vues-solides', SHAPE_PROPERTIES_TOPIC, 'transformations'].includes(savedType.topic) || mathTheoryTopic(savedType.id) === 'figures')
+  const review = (id: string) => isMathTopicGlossary(id) || id === mathGlossaryCompletionType(block.topic)
   const practice = savedType && (isArchivedMathPractice(savedType.id) || movedFromFigures) &&
     !choices.some(({ id }) => id === savedType.id)
-    ? [...choices.filter(({ id }) => !isMathTopicGlossary(id)), savedType, ...choices.filter(({ id }) => isMathTopicGlossary(id))]
+    ? [...choices.filter(({ id }) => !review(id)), savedType, ...choices.filter(({ id }) => review(id))]
     : choices
   if (theory) return [theory, ...practice.filter((type) => type.id !== theoryId)]
   return savedType?.id === theoryId ? [savedType, ...practice] : practice
@@ -141,18 +141,7 @@ export function typeChoicesForBlock(
 
 export function typeMenuChoicesForBlock(domain: Domain, block: Pick<ExerciseBlock, 'exerciseType' | 'topic' | 'track'>) {
   const types = typeChoicesForBlock(domain, block)
-  let menu = domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
-  if (domain === 'géométrie' && block.topic === 'reperage') {
-    const review = [reperageGlossary, reperageExercises.glossary]
-    menu = [...menu.filter(({ id }) => !review.includes(id)), ...review.flatMap(id => menu.filter(type => type.id === id))]
-  } else if (domain === 'géométrie' && block.topic !== 'figures') {
-    const glossary = menu.find(({ id }) => isMathTopicGlossary(id) && id !== FORMES_VOCABULARY)
-    if (glossary) menu = [
-      ...menu.filter(({ id }) => isTheoryMenuType(id)),
-      glossary,
-      ...menu.filter(type => type !== glossary && !isTheoryMenuType(type.id)),
-    ]
-  }
+  const menu = domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
   let theoryIndex = 0
   return menu.map(type => isTheoryMenuType(type.id) ? { ...type, label: `Théorie ${romanNumber(++theoryIndex)}` } : type)
 }

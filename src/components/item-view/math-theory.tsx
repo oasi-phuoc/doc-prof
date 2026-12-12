@@ -16,6 +16,7 @@ import { MathIllustratedSteps } from './math-illustrated-steps'
 import { TheoryBlockView } from './problems'
 import { AdditionTheoryView } from './addition-theory'
 import { OperationPropertyImage } from './operation-properties'
+import { MeasurementDrawing } from './measurement-workshop'
 import { ReadingChartView } from './reading-chart'
 import { NumberLinePractice } from './number-representations'
 import { algebraTheoryVisuals } from './algebra-theory-visuals'
@@ -46,7 +47,7 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
   if (lesson.multiplicationTables) return <MultiplicationTables title={lesson.title} />
   const page = studyPage === 3 ? undefined : studyPage
   if (lesson.topic === COMPARISON_TOPIC && !lesson.illustration) return <ComparisonTheoryView lesson={lesson} page={page} />
-  if (lesson.topic === MEASUREMENT_TOPIC) return <RulerTheoryView lesson={lesson} page={page} />
+  if (lesson.topic === MEASUREMENT_TOPIC && !lesson.guide) return <RulerTheoryView lesson={lesson} page={page} />
   if (lesson.numberWords === 'writing') return <MathStudySheet lesson={lesson} page={2} stepsOnSecondPage
     summary={<FrenchNumberListening takeaway={lesson.studyTakeaway} />} />
   if (lesson.numberWords) return <FrenchNumberChart title={lesson.title} withSummary={lesson.numberWords === true} />
@@ -86,7 +87,7 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
     (Boolean(lesson.visualSrc) || lesson.illustration !== 'relatifs-signes-theorie')
   if (lesson.topic.startsWith('sante-')) return <HealthTheorySheet lesson={lesson} image={showVisual ? image : undefined} page={page} />
   if (studyLayout || lesson.guide || lesson.subtraction || lesson.studyExplanationTables?.length || exerciseVisual) return <MathStudySheet lesson={lesson} image={showVisual ? image : undefined} page={studyPage}
-    visual={exerciseVisual}
+    visual={lesson.studyDiagram ? <MeasurementDrawing activity={lesson.studyDiagram} show alt={lesson.visualAlt} /> : exerciseVisual}
     stepsKey={stepsKey} stepsOnSecondPage={Boolean(studyPage && (compact || !lesson.subtraction))}
     separateSummary={mathStudySummaryOnThirdPage(lesson, Boolean(compact))} />
   const { title, heading } = lesson

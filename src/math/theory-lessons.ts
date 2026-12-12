@@ -1,5 +1,8 @@
 import { OPERATION_PROPERTIES_TOPIC, type OperationPropertyDiagram } from './operation-properties'
 import { operationPropertiesTheory } from './operation-properties-theory'
+import { geometryCurriculumLessons } from './geometry-curriculum-lessons'
+import { COMPLETE_FIGURES, SHAPE_REASONS } from './figure-construction'
+import { DESCRIPTION_WORKSHOP } from './geometry-workshop'
 import { PRIORITIES_TOPIC } from './power-practice'
 import { COMPARISON_THEORY, COMPARISON_TOPIC } from './comparison'
 import { CHART_TOPIC, type ReadingChart } from './reading-charts'
@@ -62,6 +65,7 @@ export type MathTheoryLesson = {
   hideVisual?: boolean
   illustration?: string
   illustrations?: readonly { key: string; title: string; alt: string }[]
+  studyDiagram?: import('./measurement-workshop').MeasurementWorkshop
   guideFigure?: { type: Figure; dims?: FigureDims }
   guide?: MathTheoryGuideDetails
   subtraction?: SubtractionTheoryDetails
@@ -748,12 +752,12 @@ export const mentalStrategyTheories: MathTheoryUnit[] = [
   },
 ]
 
-function shapeTheoryUnit(id: string, part: MathTheoryLesson, exercise: string): MathTheoryUnit {
+function shapeTheoryUnit(id: string, part: MathTheoryLesson, exercises: readonly string[]): MathTheoryUnit {
   return {
     id: `${MATH_THEORY_PREFIX}${SHAPE_PROPERTIES_TOPIC}-${id}`,
     topic: SHAPE_PROPERTIES_TOPIC,
     label: part.title,
-    exercises: [exercise],
+    exercises,
     parts: [part],
   }
 }
@@ -808,9 +812,15 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
       title: lessonsByIllustration.get(lessons[0]!)!.title,
       ...(page === 1 ? numberStudyIntroductions[numberStudy] : { goal: '', words: [] }),
       steps: [], example: '', visualAlt: '', numberStudy: { kind: numberStudy, page }, singleStudyPage: true,
-    })) : lessons.map((key, i) => geometryTheoryPart(lessonsByIllustration.get(key)!, {
-      numeral, warning, takeaway, ...(lessons.length > 1 && { page: { number: i + 1, total: lessons.length } }),
-    }))
+    })) : lessons.map((key, i) => {
+      const guide = { numeral, warning, takeaway, ...(lessons.length > 1 && { page: { number: i + 1, total: lessons.length } }) }
+      const supplement = geometryCurriculumLessons[key as keyof typeof geometryCurriculumLessons]
+      if (supplement) {
+        const { geometry, ...part } = supplement
+        return { ...part, guide: { ...guide, geometry } }
+      }
+      return geometryTheoryPart(lessonsByIllustration.get(key)!, guide)
+    })
     return {
       id: `${MATH_THEORY_PREFIX}${topic}-${id}`,
       topic: targetTopic ?? topic,
@@ -877,9 +887,20 @@ mathTheoryUnitsByTopic.nombres?.unshift({
 })
 mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] = [
   ...(mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] ?? []),
-  ...shapeStudies.map((study, i) => shapeTheoryUnit(study.id, shapePropertyLesson(study, theoryNumerals[i] ?? String(i + 1)), shapePropertyType(study))),
-  shapeTheoryUnit('comparer', geometryPropertiesReview, SHAPE_PROPERTIES_REVIEW),
+  ...shapeStudies.map((study, i) => shapeTheoryUnit(study.id, shapePropertyLesson(study, theoryNumerals[i] ?? String(i + 1)), [shapePropertyType(study)])),
+  shapeTheoryUnit('comparer', geometryPropertiesReview, [
+    SHAPE_PROPERTIES_REVIEW, 'figures-familles-quadrilateres', SHAPE_REASONS, COMPLETE_FIGURES, DESCRIPTION_WORKSHOP,
+  ]),
 ]
+// Les deux leçons déplacées depuis Formes conservent les identifiants des fiches enregistrées.
+const transformationsOrder = [
+  'figures-copier-agrandir', 'transformations-axes', 'transformations-axiale', 'transformations-translation',
+  'transformations-rotation', 'transformations-centrale', 'transformations-axiale-coordonnees',
+  'figures-agrandir', 'transformations-reduction',
+]
+mathTheoryUnitsByTopic.transformations.sort((a, b) =>
+  transformationsOrder.indexOf(a.id.slice(MATH_THEORY_PREFIX.length)) - transformationsOrder.indexOf(b.id.slice(MATH_THEORY_PREFIX.length)))
+
 const mathTheoryUnitById = new Map(
   [...Object.values(mathTheoryUnitsByTopic).flat(), ...mentalStrategyTheories, ...archivedTheoryUnits].map(unit => [unit.id, unit]),
 )

@@ -1,0 +1,264 @@
+import type { DrawingMark, MeasurementWorkshop } from './measurement-workshop'
+import { int, pick, shuffle, type Rng } from './rng'
+
+type Point = readonly [number, number]
+
+const blue = '#c9dcea'
+const green = '#d7e4b7'
+const coral = '#f4cdb6'
+const ink = '#30455a'
+
+const line = (points: Point[], options: Pick<Extract<DrawingMark, { points: Point[] }>, 'dashed' | 'endMarks' | 'solution'> = {}): DrawingMark =>
+  ({ kind: 'line', points, ...options })
+const label = (x: number, y: number, text: string, align: 'start' | 'middle' | 'end' = 'middle', solution = false): DrawingMark =>
+  ({ kind: 'text', at: [x, y], text, align, solution })
+const dot = (x: number, y: number, radius = 0.9, solution = false): DrawingMark =>
+  ({ kind: 'circle', at: [x, y], radius, fill: ink, solution })
+const polygon = (points: Point[], fill = 'none'): DrawingMark => ({ kind: 'polygon', points, fill })
+const rectangle = (x: number, y: number, w: number, h: number, fill = 'none') =>
+  polygon([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], fill)
+const answer = (prompt: string, solution: string, choices?: string[]) => ({ prompt, solution, choices })
+const format = (value: number) => String(value).replace('.', ',')
+
+function grid(x: number, y: number, columns: number, rows: number, step: number): DrawingMark[] {
+  return [
+    ...Array.from({ length: columns + 1 }, (_, i) => line([[x + step * i, y], [x + step * i, y + rows * step]])),
+    ...Array.from({ length: rows + 1 }, (_, i) => line([[x, y + step * i], [x + columns * step, y + step * i]])),
+  ]
+}
+
+export function figureContours(order: readonly string[]): MeasurementWorkshop {
+  const shape: Record<string, (x: number) => DrawingMark> = {
+    triangle: x => polygon([[x + 7, 8], [x + 25, 27], [x, 31]], green),
+    cercle: x => ({ kind: 'circle', at: [x + 13, 20], radius: 11, fill: 'none', outline: true }),
+    ouvert: x => line([[x + 2, 10], [x + 24, 18], [x + 21, 29], [x + 2, 32], [x + 3, 21]]),
+    pentagone: x => polygon([[x, 17], [x + 10, 7], [x + 25, 13], [x + 23, 28], [x + 4, 31]], coral),
+  }
+  const letters = ['A', 'B', 'C', 'D']
+  const letter = (name: string) => letters[order.indexOf(name)]!
+  return { width: 144, height: 44, marks: order.flatMap((name, i) => [
+    shape[name]!(6 + 36 * i), label(19 + 36 * i, 40, letters[i]!),
+  ]), questions: [
+    answer('Quelle ligne est ouverte ?', letter('ouvert'), letters),
+    answer('Quels dessins sont des polygones ?', order.flatMap((name, i) =>
+      name === 'triangle' || name === 'pentagone' ? [letters[i]!] : []).join(' et ')),
+    answer('Combien de côtés a le polygone ' + letter('pentagone') + ' ?', '5 côtés'),
+  ] }
+}
+
+export function measureWithTwoUnits(groups: number, ratio: number): MeasurementWorkshop {
+  const small = 11
+  const large = small * ratio
+  const start = (150 - groups * large) / 2
+  const strip = (size: number, count: number, y: number, fill: string) =>
+    Array.from({ length: count }, (_, i) => rectangle(start + i * size, y, size, 6, fill))
+  return { width: 150, height: 54, marks: [
+    label(75, 6, 'Longueur à mesurer'),
+    line([[start, 12], [start + groups * large, 12]], { endMarks: true }),
+    label(75, 22, 'Avec la petite unité'),
+    ...strip(small, groups * ratio, 26, blue),
+    label(75, 42, 'Avec la grande unité'),
+    ...strip(large, groups, 46, green),
+  ], questions: [
+    answer('Combien de petites unités mesurent cette longueur ?', String(groups * ratio)),
+    answer('Combien de grandes unités mesurent cette longueur ?', String(groups)),
+    answer('Combien de petites unités font une grande unité ?', String(ratio)),
+  ] }
+}
+
+export function readProtractor(degrees: number, fromRight: boolean): MeasurementWorkshop {
+  const x = 73, y = 62
+  const at = (angle: number, radius: number): Point => [
+    x + radius * Math.cos(angle * Math.PI / 180),
+    y - radius * Math.sin(angle * Math.PI / 180),
+  ]
+  const arc = (radius: number) => line(Array.from({ length: 61 }, (_, i) => at(i * 3, radius)))
+  const ticks = Array.from({ length: 37 }, (_, i) => {
+    const angle = i * 5
+    return line([at(angle, 46), at(angle, angle % 10 === 0 ? 43 : 44.5)])
+  })
+  const numbers = Array.from({ length: 7 }, (_, i) => i * 30).flatMap(angle => [
+    label(...at(angle, 51), String(angle)), label(...at(angle, 37), String(180 - angle)),
+  ])
+  const base = at(fromRight ? 0 : 180, 58)
+  const ray = at(fromRight ? degrees : 180 - degrees, 60)
+  return { width: 146, height: 69, marks: [
+    arc(46), arc(42), ...ticks, ...numbers, line([at(0, 55), at(180, 55)]),
+    { kind: 'line', points: [base, [x, y], ray], emphasis: true }, dot(x, y),
+  ], questions: [
+    answer('De quel côté lis-tu le 0° pour mesurer cet angle ?',
+      fromRight ? 'À droite' : 'À gauche', ['À gauche', 'À droite']),
+    answer('Mesure l’angle en degrés.', degrees + '°'),
+    answer('Comment s’appelle cet angle ?', degrees < 90 ? 'Aigu' : degrees === 90 ? 'Droit' : 'Obtus', ['Aigu', 'Droit', 'Obtus']),
+  ] }
+}
+
+function missingPile(rng: Rng): MeasurementWorkshop {
+  const heights = shuffle(rng, [0, 0, 1, 1, 2, 2, 3, int(rng, 2, 4), int(rng, 1, 4)])
+  const hidden = pick(rng, heights.flatMap((height, i) => height > 0 ? [i] : []))
+  const total = heights.reduce((sum, height) => sum + height, 0)
+  const step = 13
+  return { width: 125, height: 55, marks: [
+    label(62.5, 7, 'Total : ' + total + ' cubes'),
+    ...grid(43, 12, 3, 3, step),
+    ...heights.flatMap((height, index) => {
+      const x = 43 + index % 3 * step, y = 12 + Math.floor(index / 3) * step
+      return [
+        ...(height ? [rectangle(x, y, step, step, blue)] : []),
+        label(x + step / 2, y + 8, index === hidden ? '?' : String(height)),
+      ]
+    }),
+  ], questions: [
+    answer('Combien de cases du plan sont occupées ?', '7 cases'),
+    answer('Combien de cubes y a-t-il dans la pile marquée d’un point d’interrogation ?', String(heights[hidden]) + ' cubes'),
+  ] }
+}
+
+export function planScale(scale: number, ab: number, bc: number): MeasurementWorkshop {
+  const middle = 15 + ab * 12, end = middle + bc * 12
+  return { width: 150, height: 53, marks: [
+    label(12, 10, 'Échelle : 1 cm représente ' + scale + ' m', 'start'),
+    line([[15, 30], [middle, 30], [end, 30]]),
+    ...[15, middle, end].flatMap((x, i) => [dot(x, 30, 1.2), label(x, 24, ['A', 'B', 'C'][i]!)]),
+    label((15 + middle) / 2, 39, ab + ' cm'),
+    label((middle + end) / 2, 39, bc + ' cm'),
+  ], questions: [
+    answer('Quelle distance réelle sépare A et B ?', ab + ' × ' + scale + ' = ' + (ab * scale) + ' m'),
+    answer('Quelle distance réelle sépare A et C en passant par B ?', '(' + ab + ' + ' + bc + ') × ' + scale + ' = ' + ((ab + bc) * scale) + ' m'),
+    answer('Quelle longueur représente ' + (3 * scale) + ' m sur ce plan ?', '3 cm'),
+  ] }
+}
+
+export function sharedPerimeter(a: number, b: number, h: number): MeasurementWorkshop {
+  const scale = Math.min(116 / (a + b), 28 / h)
+  const left = (146 - (a + b) * scale) / 2, shared = left + a * scale, right = shared + b * scale
+  const top = 14, bottom = top + h * scale
+  return { width: 146, height: 56, marks: [
+    rectangle(left, top, a * scale, h * scale, green), rectangle(shared, top, b * scale, h * scale, blue),
+    label((left + shared) / 2, 10, a + ' m'), label((shared + right) / 2, 10, b + ' m'),
+    label(left - 2, (top + bottom) / 2 + 1, h + ' m', 'end'),
+    label((left + shared) / 2, (top + bottom) / 2 + 1, 'A'),
+    label((shared + right) / 2, (top + bottom) / 2 + 1, 'B'),
+  ], questions: [
+    answer('Quel est le périmètre de chaque enclos ?', 'A : ' + 2 * (a + h) + ' m · B : ' + 2 * (b + h) + ' m'),
+    answer('On enlève la séparation. Quelle longueur de clôture reste-t-il ?', '2 × (' + (a + b) + ' + ' + h + ') = ' + 2 * (a + b + h) + ' m'),
+    answer('Pourquoi la somme des deux périmètres est-elle plus grande ?', 'La séparation y est comptée deux fois.'),
+  ] }
+}
+
+export function areaHalfCells(size: number, mirrored: boolean): MeasurementWorkshop {
+  const step = 8, side = size * step, x = (114 - side) / 2, y = 8
+  return { width: 114, height: side + 25, marks: [
+    polygon([[x, y + side], [x + side, y + side], [mirrored ? x + side : x, y]], blue),
+    ...grid(x, y, size, size, step),
+    label(57, y + side + 9, 'Un carreau entier vaut 1 cm².'),
+  ], questions: [
+    answer('Combien de carreaux sont entièrement coloriés ?', String(size * (size - 1) / 2)),
+    answer('Combien de carreaux sont coloriés à moitié ?', String(size)),
+    answer('Quelle est l’aire de la partie coloriée ?', format(size ** 2 / 2) + ' cm²'),
+  ] }
+}
+
+export function cubeLayers(rows: number, middle: number, upper: number): MeasurementWorkshop {
+  const step = 8
+  const counts = [rows * 4, middle, upper]
+  return { width: 144, height: 53, marks: [
+    ...counts.flatMap((count, index) => {
+      const x = 4 + index * 47, y = 12
+      return [
+        label(x + 16, 7, ['Couche du bas', 'Couche du milieu', 'Couche du haut'][index]!),
+        ...Array.from({ length: count }, (_, i) => rectangle(x + i % 4 * step, y + Math.floor(i / 4) * step, step, step, [blue, green, coral][index])),
+        ...grid(x, y, 4, rows, step),
+      ]
+    }),
+    label(72, 50, 'Une case coloriée représente un cube de 1 cm³.'),
+  ], questions: [
+    answer('Compte les cubes de chaque couche, de bas en haut.', counts.join(' · ')),
+    answer('Quel est le volume total de la construction ?', counts.join(' + ') + ' = ' + counts.reduce((sum, count) => sum + count, 0) + ' cm³'),
+    answer('Combien de cubes une pile peut-elle contenir au maximum dans cette construction ?', '3 cubes'),
+  ] }
+}
+
+function firstQuadrant(rng: Rng): MeasurementWorkshop {
+  const positions = shuffle(rng, [[1, 4], [2, 5], [3, 1], [4, 2], [5, 3]] as const)
+  const [a, b, c] = positions as [Point, Point, Point, ...Point[]]
+  const step = 9, x = 29, y = 63
+  const at = ([u, v]: Point): Point => [x + step * u, y - step * v]
+  const place = ([u, v]: Point, name: string, solution = false): DrawingMark[] => [
+    dot(u, v, 1.25, solution), label(u + 2.5, v - 2, name, 'middle', solution),
+  ]
+  return { width: 116, height: 72, marks: [
+    ...grid(x, y - step * 6, 6, 6, step),
+    { kind: 'line', points: [[x, 5], [x, y], [92, y]], emphasis: true },
+    line([[x - 1.5, 7], [x, 5], [x + 1.5, 7]]), line([[90, y - 1.5], [92, y], [90, y + 1.5]]),
+    label(96, y + 1, 'x'), label(x - 4, 6, 'y'), label(x - 3, y + 5, '0'),
+    ...Array.from({ length: 6 }, (_, i) => [
+      label(x + (i + 1) * step, y + 5, String(i + 1)), label(x - 4, y - (i + 1) * step + 1, String(i + 1)),
+    ]).flat(),
+    ...place(at(a), 'A'), ...place(at(b), 'B'), ...place(at(c), 'C', true),
+  ], questions: [
+    answer('Écris les coordonnées de A et de B.', 'A (' + a.join(' ; ') + ') · B (' + b.join(' ; ') + ')'),
+    answer('Place le point C (' + c.join(' ; ') + ').', 'C est placé sur le repère.'),
+  ] }
+}
+
+export function reduceOnGrid(divisor: number, direction: number): MeasurementWorkshop {
+  const cells = 6, step = 7
+  const first = 11, second = 84, y = 11
+  const sourcePoint = ([u, v]: Point): Point => [first + (direction === 1 ? u : cells - u) * step, y + v * step]
+  const targetPoint = ([u, v]: Point): Point => [second + (direction === 1 ? u : cells - u) * step, y + v * step]
+  const reduced: Point[] = [[0, 0], [2, 0], [2, 1], [1, 2], [0, 2]]
+  const source = reduced.map(([u, v]) => sourcePoint([u * divisor, v * divisor]))
+  const target = reduced.map(targetPoint)
+  return { width: 138, height: 61, marks: [
+    label(first + 21, 7, 'Figure de départ'), label(second + 21, 7, 'Figure réduite'),
+    polygon(source, blue),
+    ...grid(first, y, cells, cells, step), ...grid(second, y, cells, cells, step),
+    line([...target, target[0]!], { solution: true }),
+    dot(...source[0]!, 1.15), dot(...target[0]!, 1.15),
+  ], questions: [
+    answer('Le côté du haut mesure ' + (2 * divisor) + ' carreaux. Combien en mesure-t-il après la réduction ?', '2 carreaux'),
+    answer('Réduis la figure. Commence au point marqué et divise les déplacements par ' + divisor + '.', 'La figure réduite est tracée sur le quadrillage.'),
+  ] }
+}
+
+export const geometryPractice = {
+  contours: 'figures-contours-polygones',
+  units: 'grandeurs-deux-unites',
+  protractor: 'figures-lire-rapporteur',
+  piles: 'vues-solides-pile-manquante',
+  scale: 'conversions-echelle-plan',
+  sharedPerimeter: 'perimetres-contours-partages',
+  halfCells: 'aires-demi-carreaux',
+  layers: 'volumes-couches-de-cubes',
+  coordinates: 'reperage-premier-quadrant',
+  reduction: 'transformations-reduire',
+} as const
+
+export const geometryPracticeDefinitions = {
+  [geometryPractice.contours]: ['figures', 'Contours ouverts et polygones', 'Observez les contours. Cochez ou écrivez vos réponses.',
+    (rng: Rng) => figureContours(shuffle(rng, ['triangle', 'cercle', 'ouvert', 'pentagone']))],
+  [geometryPractice.units]: ['grandeurs-mesures', 'Une longueur, deux unités', 'Comparez les deux bandes. Comptez les unités de chaque taille.',
+    (rng: Rng) => {
+      const ratio = int(rng, 2, 3)
+      return measureWithTwoUnits(int(rng, 2, ratio === 3 ? 4 : 6), ratio)
+    }],
+  [geometryPractice.protractor]: ['proprietes-formes', 'Lire un rapporteur', 'Suivez le côté de l’angle placé sur le rapporteur. Choisissez la graduation qui commence à 0°.',
+    (rng: Rng) => readProtractor(int(rng, 3, 15) * 10, int(rng, 0, 1) === 1)],
+  [geometryPractice.piles]: ['vues-solides', 'Retrouver une pile de cubes', 'Les nombres indiquent la hauteur des piles. Une case avec 0 est vide.', missingPile],
+  [geometryPractice.scale]: ['conversions', 'Distances sur un plan à l’échelle', 'Utilisez l’échelle écrite sur le plan et les longueurs indiquées.',
+    (rng: Rng) => planScale(pick(rng, [20, 25, 50, 100]), int(rng, 2, 5), int(rng, 2, 5))],
+  [geometryPractice.sharedPerimeter]: ['perimetres', 'Deux enclos, un seul contour', 'Observez la séparation commune. Calculez les longueurs de clôture.',
+    (rng: Rng) => sharedPerimeter(int(rng, 6, 9), int(rng, 10, 15), int(rng, 5, 8))],
+  [geometryPractice.halfCells]: ['aires', 'Aire en demi-carreaux', 'Comptez les carreaux entiers et les demi-carreaux, puis calculez l’aire.',
+    (rng: Rng) => areaHalfCells(int(rng, 3, 7), int(rng, 0, 1) === 1)],
+  [geometryPractice.layers]: ['volumes', 'Compter les cubes par couche', 'Les trois dessins montrent les couches d’une même construction.',
+    (rng: Rng) => {
+      const rows = int(rng, 3, 4)
+      const middle = int(rng, 7, rows * 4 - 2)
+      return cubeLayers(rows, middle, int(rng, 2, middle - 2))
+    }],
+  [geometryPractice.coordinates]: ['reperage', 'Lire et placer dans un repère', 'Partez de 0. Lisez l’axe horizontal, puis l’axe vertical.', firstQuadrant],
+  [geometryPractice.reduction]: ['transformations', 'Réduire une figure sur quadrillage', 'Observez les déplacements entre les sommets. Dessinez à partir du point donné.',
+    (rng: Rng) => reduceOnGrid(int(rng, 2, 3), pick(rng, [-1, 1]))],
+} as const

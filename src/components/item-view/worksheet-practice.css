@@ -222,6 +222,8 @@
 .practice-split-product-table :is(th, td) { height: 1.8em; padding: .1em .4em; border: 1px solid #8996a5; print-color-adjust: exact; }
 .measurement-drawing.is-physical { width: auto; max-width: none; flex: none; }
 .measurement-drawing line, .measurement-drawing polygon, .measurement-drawing polyline { stroke: #30455a; stroke-width: .34; }
+.measurement-drawing .measurement-outline { stroke: #30455a; stroke-width: .34; }
+.measurement-drawing .measurement-emphasis polyline { stroke-width: .7; }
 .measurement-drawing text { font: 3.25px system-ui, sans-serif; fill: #16283a; }
 .measurement-drawing .measurement-grid line { stroke: #88929a; stroke-width: .18; }
 .measurement-drawing.has-grid polygon { fill-opacity: .55; }

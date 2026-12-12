@@ -2,7 +2,9 @@ import type { DrawingMark, MeasurementWorkshop } from '@/math/measurement-worksh
 import './worksheet-practice.css'
 
 function Mark({ mark }: { mark: DrawingMark }) {
-  const className = mark.solution ? 'measurement-solution' : undefined
+  const className = mark.solution ? 'measurement-solution'
+    : 'emphasis' in mark && mark.emphasis ? 'measurement-emphasis'
+      : 'outline' in mark && mark.outline ? 'measurement-outline' : undefined
   if (mark.kind === 'text') return <text className={className} x={mark.at[0]} y={mark.at[1]} textAnchor={mark.align ?? 'middle'}>{mark.text}</text>
   if (mark.kind === 'circle') return <circle className={className} cx={mark.at[0]} cy={mark.at[1]} r={mark.radius} fill={mark.fill} />
   const points = mark.points.map(([x, y]) => `${x},${y}`).join(' ')
@@ -20,29 +22,44 @@ function Mark({ mark }: { mark: DrawingMark }) {
   </g>
 }
 
-export function MeasurementWorkshopView({ activity, show }: { activity: MeasurementWorkshop; show: boolean }) {
+export function MeasurementDrawing({ activity, show, alt }: {
+  activity: MeasurementWorkshop
+  show: boolean
+  alt: string
+}) {
   const { width, height, grid, splitProducts } = activity
   const axis = (origin: number, limit: number, step: number) =>
     Array.from({ length: Math.floor((limit - origin) / step) + 1 }, (_, i) => origin + i * step)
-  return <div className="worksheet-practice">
-    <svg className={`measurement-drawing${activity.physical ? ' is-physical' : ''}${grid ? ' has-grid' : ''}${splitProducts ? ' is-split-products' : ''}`}
+  return <svg className={`measurement-drawing${activity.physical ? ' is-physical' : ''}${grid ? ' has-grid' : ''}${splitProducts ? ' is-split-products' : ''}`}
       style={activity.physical ? { width: width + 'mm', height: height + 'mm' }
         : splitProducts ? { width: `min(100%, ${width * 8}px)` } : undefined}
-      viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Figure de l’exercice">
+      viewBox={`0 0 ${width} ${height}`} role="img" aria-label={alt}>
       {grid && <g className="measurement-grid">
         {axis(grid.x, width, grid.step).map(x => <line key={'x' + x} x1={x} y1="0" x2={x} y2={height} />)}
         {axis(grid.y, height, grid.step).map(y => <line key={'y' + y} x1="0" y1={y} x2={width} y2={y} />)}
       </g>}
       {activity.marks.map((mark, i) => (show || !mark.solution) && <Mark key={i} mark={mark} />)}
-    </svg>
-    {activity.questions.map(({ prompt, solution }, index) => <div className="practice-row" key={prompt}>
+  </svg>
+}
+
+export function MeasurementWorkshopView({ activity, show }: { activity: MeasurementWorkshop; show: boolean }) {
+  const { splitProducts } = activity
+  return <div className="worksheet-practice">
+    <MeasurementDrawing activity={activity} show={show} alt="Figure de l’exercice" />
+    {activity.questions.map(({ prompt, solution, choices }, index) => <div className="practice-row" key={prompt}>
       <p>{splitProducts && <b className="practice-question-number">{index + 1}. </b>}{prompt}</p>
       {splitProducts && index === 0 ? <table className="practice-split-product-table">
         <thead><tr>{splitProducts.colors.map(({ name, fill }) => <th scope="col" key={name} style={{ backgroundColor: fill }}>{name}</th>)}</tr></thead>
         <tbody><tr>{splitProducts.expressions.map((expression, i) => <td key={splitProducts.colors[i]!.name}>
           {show && <b className="practice-correct">{expression}</b>}
         </td>)}</tr></tbody>
-      </table> : <span className="practice-answer">{show && <b className="practice-correct">{solution}</b>}</span>}
+      </table> : choices ? <ul className="practice-place-options">
+        {choices.map(choice => <li key={choice}>
+          <span className="practice-place-check" aria-hidden="true">
+            {show && choice === solution && <b className="practice-correct">✓</b>}
+          </span>{choice}
+        </li>)}
+      </ul> : <span className="practice-answer">{show && <b className="practice-correct">{solution}</b>}</span>}
     </div>)}
   </div>
 }

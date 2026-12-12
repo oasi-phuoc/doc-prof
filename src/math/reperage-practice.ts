@@ -1,6 +1,5 @@
 import { COUNT_PICTURES } from './counting-collections'
 import { formatAxesCoord } from './coord-reperage'
-import { mathGlossaryBank, MATH_TOPIC_GLOSSARY_PREFIX } from './glossary-banks'
 import { arrows } from './reperage-games'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { CoordScene, Difficulty, ExerciseType, MathItem } from './types'
@@ -11,11 +10,7 @@ export const reperageExercises = {
   positiveAxes: 'reperage-axes-positifs',
   quadrants: 'reperage-identifier-cadran',
   alignment: 'reperage-points-alignes',
-  glossary: 'reperage-completer',
 } as const
-
-export const reperageGlossary = `${MATH_TOPIC_GLOSSARY_PREFIX}reperage`
-const vocabulary = mathGlossaryBank(reperageGlossary)!
 
 const type = (id: string, label: string, instruction: string, preferredCount: number, preferredColumns = 2): ExerciseType => ({
   id, topic: 'reperage', label, instruction, description: instruction, visual: 'geo',
@@ -28,8 +23,6 @@ export const reperagePracticeTypes = [
   type(reperageExercises.positiveAxes, 'Lire un repère à axes positifs', 'Lisez d’abord l’axe horizontal, puis l’axe vertical. Entourez les coordonnées de P.', 4),
   type(reperageExercises.quadrants, 'Reconnaître les cadrans et les axes', 'Situez chaque point. Entourez la réponse qui convient.', 6),
   type(reperageExercises.alignment, 'Repérer les points alignés', 'Repérez les trois points qui sont sur une même droite. Entourez la lettre du point qui reste.', 4),
-  { ...type(reperageExercises.glossary, 'Compléter le glossaire', 'Lisez chaque définition. Écrivez le mot qui convient.', 8, 1),
-    maxCount: vocabulary.length },
 ]
 
 export const positionPictures = {
@@ -154,9 +147,5 @@ export function reperagePracticeItems(id: string, count: number, rng: Rng, diffi
     }
     case reperageExercises.alignment:
       return Array.from({ length: count }, () => alignment(rng))
-    case reperageExercises.glossary:
-      return shuffle(rng, [...vocabulary]).slice(0, count).map(({ id, term, definition }) => ({
-        layout: 'glossary', glossary: { sourceId: id, term, definition, figure: '', completeTerm: true }, answer: term,
-      }))
   }
 }

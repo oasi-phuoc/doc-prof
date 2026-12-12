@@ -23,7 +23,7 @@ import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED_DIVISION } from './illustrated-division'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { TOWN_MAP } from './town-map'
-import { reperageExercises, reperagePracticeTypes } from './reperage-practice'
+import { reperagePracticeTypes } from './reperage-practice'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, DECIMAL_NUMBER_LINE, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS, SORT_NUMBERS } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
@@ -36,7 +36,7 @@ import { subtractionTheories } from './subtraction-theory'
 import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyType, shapeStudies } from './shape-properties'
 import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRACTICE } from './fundamental-practice'
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
-import { ALGEBRA_GLOSSARY, FORMES_VOCABULARY, GEOMETRY_GLOSSARY, LEGACY_ALGEBRA_GLOSSARY, LEGACY_FIGURES_GLOSSARY, LEGACY_GEOMETRY_GLOSSARY, MATH_TOPIC_GLOSSARY_PREFIX, mathGlossaryBank } from './glossary-banks'
+import { ALGEBRA_GLOSSARY, FORMES_VOCABULARY, GEOMETRY_GLOSSARY, LEGACY_ALGEBRA_GLOSSARY, LEGACY_GEOMETRY_GLOSSARY, MATH_TOPIC_GLOSSARY_PREFIX, isMathTopicGlossary, mathGlossaryBank, mathGlossaryCompletionType } from './glossary-banks'
 import { CFR_GUIDED_TYPES } from './cfr-guided-practice'
 import { ASSEMBLE_SOLID, CAMERA_VIEWS, DRAW_SOLID_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
 import {
@@ -326,9 +326,6 @@ const archivedMathPractices = [
   ),
   theoryType(ARCHIVED_TURNED_SHAPES_THEORY, 'figures', mathTheoryUnitForType(ARCHIVED_TURNED_SHAPES_THEORY)!.label),
   t(SHAPE_PRACTICE, 'figures', 'Reconnaître une forme tournée', 'Reconnaître un triangle, un rectangle ou un carré, même tourné.', 'Nommez chaque forme.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
-  t(LEGACY_FIGURES_GLOSSARY, 'figures', 'Glossaire', 'Notions des anciennes fiches du thème Formes.', '', 'texte',
-    { preferredColumns: 1, preferredCount: mathGlossaryBank(LEGACY_FIGURES_GLOSSARY)!.length,
-      maxCount: mathGlossaryBank(LEGACY_FIGURES_GLOSSARY)!.length, supportsNumberRange: false }),
   t('reperage-grille-carree', 'reperage', 'Se repérer sur un quadrillage carré', 'Lire des cases et dessiner des symboles sur une grille carrée.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-rectangulaire', 'reperage', 'Se repérer sur un quadrillage rectangulaire', 'Lire des cases sur une grille plus large que haute.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-plan-trajet-court', 'reperage', 'Trouver un trajet plus court', 'Choisir un trajet minimum sur un plan en évitant les cases barrées.', 'Sur le plan, les cases hachurées sont fermées.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
@@ -1245,14 +1242,22 @@ export const exerciseTypes: ExerciseType[] = [
   ...TCM_CFR_EXERCISE_TYPES,
 ]
 
-for (const { id: topic } of [...algebraTopics, ...geometryTopics]) {
-  const forms = topic === 'figures'
-  const id = forms ? FORMES_VOCABULARY : MATH_TOPIC_GLOSSARY_PREFIX + topic
+for (const { id: topic, domain } of [...algebraTopics, ...geometryTopics]) {
+  const id = MATH_TOPIC_GLOSSARY_PREFIX + topic
   const bank = mathGlossaryBank(id)
   if (!bank) continue
-  exerciseTypes.push(t(id, topic, forms ? 'Vocabulaire des formes' : 'Glossaire',
-    forms ? 'Les formes planes et leurs noms sur une page.' : 'Notions du thème avec des définitions et des illustrations.',
+  if (topic === 'figures') {
+    const vocabularyCount = mathGlossaryBank(FORMES_VOCABULARY)!.length
+    exerciseTypes.push(t(FORMES_VOCABULARY, topic, 'Vocabulaire des formes', 'Les formes planes et leurs noms sur une page.',
+      '', 'texte', { preferredColumns: 1, preferredCount: vocabularyCount, maxCount: vocabularyCount, supportsNumberRange: false }))
+  }
+  exerciseTypes.push(t(id, topic, 'Glossaire', 'Notions du thème avec des définitions et des illustrations.',
     '', 'texte', { preferredColumns: 1, preferredCount: bank.length, maxCount: bank.length, supportsNumberRange: false }))
+  if (domain === 'géométrie') {
+    exerciseTypes.push(t(mathGlossaryCompletionType(topic), topic, 'Compléter le glossaire', 'Retrouver les termes du thème à partir de leurs définitions.',
+      'Lisez chaque définition. Écrivez le mot qui convient.', 'texte',
+      { preferredColumns: 1, preferredCount: Math.min(8, bank.length), maxCount: bank.length, supportsNumberRange: false }))
+  }
 }
 
 /** Soutien FR : 17 types × chaque lettre / son (thèmes Voyelles → Sons complexes). */
@@ -1367,12 +1372,9 @@ export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[
   const orderedIds = new Set(ordered.map(({ id }) => id))
   // La théorie intégrale conserve son identifiant pour les fiches enregistrées.
   const topicChoices = [...ordered, ...choices.filter(({ id }) => id !== `${MATH_THEORY_PREFIX}${topic}` && !orderedIds.has(id))]
-  if (topic === 'reperage') {
-    return [...topicChoices.filter(({ id }) => id !== reperageExercises.glossary), exerciseTypeById[reperageExercises.glossary]!]
-  }
-  if (topic === 'figures') {
-    return [exerciseTypeById[FORMES_VOCABULARY]!, ...topicChoices.filter(({ id }) =>
-      id !== FORMES_VOCABULARY && !id.startsWith(MATH_THEORY_PREFIX))]
+  if (geometryTopics.some(({ id }) => id === topic)) {
+    const review = (id: string) => isMathTopicGlossary(id) || id === mathGlossaryCompletionType(topic)
+    return [...topicChoices.filter(({ id }) => !review(id)), ...topicChoices.filter(({ id }) => review(id))]
   }
   if (topic === 'problemes') {
     const hidden = new Set([READ_PROBLEM, UNDERSTAND_PROBLEM, COMPLEX_PROBLEMS, mentalTypes.move, 'problemes-donnees-utiles',

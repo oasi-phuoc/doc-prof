@@ -1,4 +1,4 @@
-import { geometryGlossaryAdditions } from './geometry-glossary-content'
+import { geometryGlossaryAdditions, planeShapeVocabulary } from './geometry-glossary-content'
 
 /** Mots des glossaires classés dans l’ordre de découverte de chaque thème. */
 export type IllustratedGlossaryEntry = readonly [id: string, term: string, definition: string, imageDescription: string, image?: string]
@@ -187,6 +187,12 @@ export const MATH_GLOSSARY_TOPICS = {
     ["angle-obtus", "Angle obtus", "Angle qui mesure plus de 90° et moins de 180°.", "Un angle de 120 degrés est plus grand que l’angle droit repéré en pointillé."],
     ["paralleles", "Droites parallèles", "Droites distinctes du même plan qui ne se coupent jamais, même si on les prolonge.", "Deux droites de même direction à distance constante."],
     ["perpendiculaires", "Droites perpendiculaires", "Deux droites qui se coupent en formant des angles droits.", "Deux droites et le petit carré qui indique leur angle droit."],
+    ["ligne-ouverte", "Ligne ouverte", "Ligne dont le point de départ et le point d’arrivée sont distincts.", "Un trait démarre à un point et se termine à un autre.", "figures/segment"],
+    ["ligne-fermee", "Ligne fermée", "Ligne qui rejoint son point de départ et forme une boucle.", "Un pentagone revient à son point de départ.", "figures/polygone"],
+    ...planeShapeVocabulary,
+    ["noeud", "Nœud du quadrillage", "Point où deux lignes d’un quadrillage se croisent.", "Une figure dont les sommets sont placés aux croisements.", "theory/figures-copier-theorie"],
+    ["patron", "Patron du cube", "Assemblage de six carrés qui permet de plier un cube sans superposer deux faces.", "Six carrés reliés, prêts à être pliés.", "theory/figures-patron-theorie"],
+    ["point-de-vue", "Point de vue", "Endroit depuis lequel on regarde une scène ou un objet.", "Le même lieu vu depuis plusieurs directions.", "theory/figures-points-vue-theorie"],
   ],
   "grandeurs-mesures": [
     ["grandeur", "Grandeur", "Caractéristique que l’on peut mesurer, comme une longueur, une masse, une durée ou une contenance.", "La graduation du verre doseur permet de mesurer la contenance."],
