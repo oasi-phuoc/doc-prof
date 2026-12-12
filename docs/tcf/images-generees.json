@@ -7381,6 +7381,2044 @@
   "pending": [],
   "images": [
     {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/allumer-une-bougie.webp",
+      "label": "Allumer une bougie",
+      "sha256": "13f69d18874f82662a9f40b9301c9c31f0b61c0a8003282593f813c70bf0f869",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "f98161360b67aa80174fe3c366ad6f112ad709befc345aa3b3b33a7ad76d37c6"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/aquagym.webp",
+      "label": "Aquagym",
+      "sha256": "33dd909f825a3f9742a136bff84d3d1e4983a8366eada96a3fd99a367ba092e2",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "13fbf94d344a63e3b4e48602e2bac9778c0df0608c6d62e99d8dff2874845deb"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/bar-a-huitres.webp",
+      "label": "Bar a huitres",
+      "sha256": "49529c648f4407f500a4f4024a86fdbc748559f8fdc813a3934f97e3abd84130",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "bd4f9bd0d9ed1a3e56964f7feceecdb847818cd8399ba0d8b5b32b426b35ec7d"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/cafe-serve-un-verre.webp",
+      "label": "Un homme offre un verre d’eau",
+      "sha256": "f7684494962e464a4478abc35df164060a79cf87f9592834800210c15247e8e1",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "bdfede492b72609ca9b6031a25f801c19327cedbb869814a05a71242c6961e33"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/chalet-au-bord-d-un-lac.webp",
+      "label": "Chalet au bord d un lac",
+      "sha256": "3f3413e53d4195fcf3be565ea65e228d180e30ce5bc33bc5036c7fd0ca94860d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "77fef8a5041da239d0cab5ec1f7b88295782a0044d6e210237ec19c0916db354"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/couper-les-cheveux.webp",
+      "label": "Couper les cheveux",
+      "sha256": "5d683811bfee792aa2ad9d554d4c6fb91296320ec75194dc53b39ee244c71cfc",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "86486c710a9bebb1b4303ca1bca2b6d6edc5a1fe012323a3d01a64c55ef51263"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/ampoule.webp",
+      "label": "Ampoule",
+      "sha256": "47888507ee11b707f974d4a2a142e357f0a880c6be46ebdc41d6b9387b27c002",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "5c3e889f0096aa42039550d5e9bf17193df03aa4669833ffe705f9825b243d65"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/antenne-de-television.webp",
+      "label": "Antenne de television",
+      "sha256": "2b2ff93fdcd3d338ba34d79e163e16822da349de0b525d1d9a29d8b7f597e32c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "ccfff18e9f9598ca8856ac1c88e453c411ed99b0781dd59f2748d349b6ee112a"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/armoire.webp",
+      "label": "Armoire",
+      "sha256": "0ced3ade0a6d690a07f441709936c1e0a1fd78d201c9e8e315438754c87d1a20",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "24b46a58b26784d6c47c5b4a90b399fd34b5568525a8e03f352762268b0ddc47"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bac-blanc.webp",
+      "label": "Bac blanc",
+      "sha256": "53ac10093ca66ac110d57a17790e220e89a183326b347aac46883bd999650516",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "27aaccca4b2692ab63064fb9940b370fdb741e322521e82ebd4de4f4c0c04de8"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bac-jaune.webp",
+      "label": "Bac jaune",
+      "sha256": "caff34a16e679a523ddb35cd9c1d0a4ab993608100e232df3083e6790aef53b8",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "bd8db8ffbf27616bd8ee929f1922e5731aadc05f8d6cc3ef5c9bf939be73f0d0"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bac-vert.webp",
+      "label": "Bac vert",
+      "sha256": "61e3db4c9e78ffeefadf68c7cc8440009f672acba7d48f755c3b9d522ee1ba40",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "87b16bc3baa577aacf9ce2b9ad19c1e77b34b27f90646272687bd6e10e855ea5"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/banane.webp",
+      "label": "Banane",
+      "sha256": "71436a0371d89bc422573995a8890243e41181e72ddeeb01d8fd582941988446",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "df35da178e7728d0f225ba41bb1a0cad75f4dcb056ea5f43fee636dddea011b1"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/banc.webp",
+      "label": "Banc",
+      "sha256": "ef19c8a48e880184cd74f2fce3d8608d1393bbb1cb3da60c67f091552dfb831d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "c8fd239298573ee9596db1c981fc95ba6c307a447e442dbaad6144281ed5f275"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/basketball.webp",
+      "label": "Basketball",
+      "sha256": "2e039aa49c0cb7ad67879300a0e3cf0cc385b7f6fc4aab8602cc52aa65351cc9",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "68cd62796d829ad72d12867423c7de10baf546fe007135cf2543a181e0882517"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bateau.webp",
+      "label": "Bateau",
+      "sha256": "37104b935ad18531d4307e116c7f9aefddf54ece0a5b3c0853b7dc8fd16d7d36",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "c270f85055d9641ef5a6597b301020da932af425db93b64f72ecdd236103cd6f"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/billet-de-train-136b.webp",
+      "label": "Billet de train",
+      "sha256": "acfddaf3a8259ffad8aa5a50e24a77d75bfdc7f4cf0de423ccb4d8d6a9bba06d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "761261a0b80bfdea68d895658892078ab0aca904645fa0a311c0439477e939fb"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bleu-et-blanc.webp",
+      "label": "Bleu et blanc",
+      "sha256": "de5e91b95b99522d43736cefd839086336521b6e281d65895b7ce012ea119e10",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/blouse-et-bottes.webp",
+      "label": "Blouse et bottes",
+      "sha256": "8e99d87a732b69ebc3289a586554430f018617e706193b366feee7e7a0536ede",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "d9abe1f47dcf3a953b8fb0266c065857a641b6ce038e99d74e049bb177cd0d7b"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bouquet.webp",
+      "label": "Bouquet",
+      "sha256": "e1f82d080c8b82c5f8e2f57eec78d8ac029b2641a193d07e7f4080f2292237c8",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "081dac23725dd301c59ec73a279dee73515227fed984d09d64019d5fd2e8df92"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/boutique.webp",
+      "label": "Boutique",
+      "sha256": "6eb8a0a5dcda57b7f538fbf5c00204d83bfb791e520423e4d5320e657eb9e360",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "dba0dbe9a39421d7aec366720eac37d6ec496582bc66ec0db7b13c7ff5f9aadf"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/boxe.webp",
+      "label": "Boxe",
+      "sha256": "2655ada949f4d1ac513039ca37356d776b37fa699869c829f53b6b235e7aa80a",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "b044c48695302d040302e08e731dc88a95a908afb8415b13ded353515a9a7387"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/buffet.webp",
+      "label": "Buffet",
+      "sha256": "2923cf8b43bdde91a41aad35a1bb64edd7c8a1285cf6d4322a64d31f58a5e2d8",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "9307442b293447d81e64b77a9b58b084a68adac5337c7e0ef489f5d060b7d2bb"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/camping.webp",
+      "label": "Camping",
+      "sha256": "1944c9dde40f8a2e673cd4bbf60a2a8e29774446e581b60fa6fb98eace04663c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "c3308534694b226aa408acc145d45193f62748cf9c282064faf6137d0b26cdfb"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/chat-noir.webp",
+      "label": "Chat noir",
+      "sha256": "26e874ddc22075395013b9d74e723e776a10b7e9cd6ea2e22cbeeb2f0bd52573",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "a88f56542547d0065869bd88a3d010db1ad9b1aa9d3c656b4c8d869537cc49b6"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/chemise-blanche.webp",
+      "label": "Chemise blanche",
+      "sha256": "6d45890fc8b74886cac6a42b325592e5f996855d9aa309354cce4e70f62ca065",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "51548148a2bb3912122557d14b03e263e45fc9100ab8fa9ab8dac665a2016216"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/chemise-bleue-claire.webp",
+      "label": "Chemise bleue claire",
+      "sha256": "4b874893b2d95bba9179f0074d2ed2ab747256dd4ec6bb65e52ed6934e4bc080",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "c7656658befb56881444326e3e4f195eef440945d83ac348f88b2fee2de421fa"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/chemise-bleue.webp",
+      "label": "Chemise bleue",
+      "sha256": "bf8a396f48053c22b7243959c51b89b3db8c166c492012efa0a022149e1c977f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "efbc61a33dd268411a44f2635c6447a9621243f9e7db0e364b6109a44dcf6195"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/chemise-rouge.webp",
+      "label": "Chemise rouge",
+      "sha256": "4aa7d628212506581dd199e07d68ba2aa56f27b41d9fb6b9935ab0c5a6a67073",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "e2073d644aa77afbde2fb60a0783cc3a94ef92e20c5cb836f5af0d5e8303acf0"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/chocolat.webp",
+      "label": "Chocolat",
+      "sha256": "e0841c0b1b1c51795f734acb54fc4364aa9b49b59a3fe8277500ada9889a6fe4",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "eb879baeef2936aaac0fa53531dc7884d1ad19fc0b7d36a7588b321884bab00b"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/cigogne-blanche.webp",
+      "label": "Cigogne blanche",
+      "sha256": "0baa990fba955bfdbf7c927b6b8a89cb6cba4a876577f6491a05b68936e79a77",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "023aeda1c83698c5052e6578e79bc638a4467dabab3c46799fdae4de9fe624d5"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/ciseaux-et-papier.webp",
+      "label": "Ciseaux et papier",
+      "sha256": "154bfcda2ec78933c135dec7a3903b7af94d99f5a7634e4dfecc903cb914458b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "9bfa4f276e1bb62390da8477508a18591062d4deb129d15a12d0b904a32ca3e3"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-bouteille-jus-dessinee.webp",
+      "label": "Bouteille de jus",
+      "sha256": "dd0d09e476183c9d16268080af5af1f9398070d3804686b033ab97f8fc2d9e37",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "47c459048d4de271e5d9b982699aaeb45344189a8013e7b66f1a7e53a73cb901"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-carottes-dessinees.webp",
+      "label": "Carottes",
+      "sha256": "26fa01f12ad3f3ddf79d8d8ca2fed5de94f8a5330e338bfcbe0a6c47f1a7dcf7",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "bac77c7eb87b5481f3de2b651a1b4285f519b331555a056514f1f6835938627b"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-courgettes-dessinees.webp",
+      "label": "Courgettes",
+      "sha256": "bf5aa4c35fa14d73ee15acb81eda2874a9077bf6aca0cd07c89e474c6702f0fe",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "9e5cc9d444b307213920b44d3c85cdcdcaed8d662b07e5244498fb0aca1f7d5a"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-jus-orange-dessine.webp",
+      "label": "Verre de jus d’orange",
+      "sha256": "f251caa83caca10b463a885859d7277b315c0774ddf8a54e76dd8e5d92b8051c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "c7874c2e456f22e791f42edd06fa67c3ec940e5dfe480b301edb47d825e064a1"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-pommes-terre-dessinees.webp",
+      "label": "Pommes de terre",
+      "sha256": "c4dbfab9c6f0f78a2baa31e5f369876b103ebed54c8d0e416da04a9583793e7d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "c1cefc7fd0698403463d19d128f2e0f57e3b4b2dbd3ce5a088f48b03591b180b"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-verre-eau-dessine.webp",
+      "label": "Verre d’eau",
+      "sha256": "ed48771e3ac6266e9331c1b4e861321cfa80d816a0e8ff0a2b64de4cb46aa3a4",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "ba0b79d0ad630194056db837559750d391c5a383f21dd0289a0694cd7b6b8ced"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/compteur-electrique.webp",
+      "label": "Compteur electrique",
+      "sha256": "094c6311720834233ceaa540ccd3f33bce1d13c2d40efab35d2ed997439c57f8",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "52e6cc289c15a51790f629de4294bf857f3265ac26bef30facf2389ada0eb5ec"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/confiture.webp",
+      "label": "Confiture",
+      "sha256": "310846b348780b2e7188e8437b7f842130123d832afd321721675cc9bdac1286",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "38bec0091711e50a795385e1ed9dc14fd13296a6fdd21a06e131559fe44ff8fa"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/conserve.webp",
+      "label": "Conserve",
+      "sha256": "4cd01de6ddd7d99e5f5f9362d639899381fa8e2ec6111fb93ffdacbc9c0b1346",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "8cef5c7aeaa4165f3c49dc7eadfa33ad946dc7ae95148047778d3dfcd215b030"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/costume-et-cravate.webp",
+      "label": "Costume et cravate",
+      "sha256": "00db1c58903a9896996588cbe6578c81a1f714ef7b714a2de38de311c4f769ab",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "3ca8e3361cb751cfeb2f506eea67b6a44085e92c00099a80b9ea5b9f37c6f401"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/costume.webp",
+      "label": "Costume",
+      "sha256": "1a29e8a0cbfa0920c6df4c53dc245423e235cb4923775590cc482806e35fed0c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "b96ddd1ca0277ed20b665d91352a00df49f57616fe74d2ea4d9f38cd4afd8f7d"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/coussin.webp",
+      "label": "Coussin",
+      "sha256": "e139ed020b8b2aaa75c5b8c5a9de4be6e23c7665a43fcbaeb152281c66abfe74",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "41a6bf37758b993d2d415c84533002033175b42ffd2ff75c91f354a5f4d92f3e"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/couteau.webp",
+      "label": "Couteau",
+      "sha256": "5d7b1ccd25002669ed777b7d0d1a9c457aa71bd5ee63b11f9891a2e7e8989703",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "b3508deea579c401b8903ded57c94a37f44db95f125d10b8ffb3a8c6dd7af4b5"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/crayons-de-couleur.webp",
+      "label": "Crayons de couleur",
+      "sha256": "08b51ad724e395225fe7042df0a63864c837bfd24b712322396aa6090ed9f5ad",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "bb5d68375259958b96f5941b610d8f15b99a77184a748478a808845850ee5969"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/cv-en-papier-162a.webp",
+      "label": "CV imprimé",
+      "sha256": "0e63e3b8171f7568f3542da2f7f899e77d5963c09a7614b1a74e047067874494",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "3c2ca92cda1cc5bfab0c4e43336a869059e167c3ab4fed889970dd5b35b4e5a2"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/danse.webp",
+      "label": "Danse",
+      "sha256": "61feae25219e99fafe95ad0f158c755e012d2deb15d9a5263831c202f285b7a6",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "3f4598ef16adbbd7455d7e280b1d0592e1c0c514cbd41c99eb73badb2b0d9b91"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/dix-heures.webp",
+      "label": "Dix heures",
+      "sha256": "a82eeb1b91e9bbc45a28c7a3c77b9aff2991fff8fb2b92da5824e53e338426f7",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/echelle.webp",
+      "label": "Echelle",
+      "sha256": "8548fccf774f98ec8f033664073f4f5e45869c3bbb71550f35fc3e15cf59702c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "ac7cc291014067d4f220a58a055a833def56534a28fc2523c41fe5e755c2950e"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/eolienne.webp",
+      "label": "Eolienne",
+      "sha256": "67f77eafce8df98756e6bfb8bff8e415facaefed12a5bf0132582375ae3d1d7f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "24ab41120cc4b4f22377a6f5cab1ad85df3a076843c1ab672a00864cefc1b156"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/euro.webp",
+      "label": "Euro",
+      "sha256": "8bca4d17d7e8fb3cfe0c36f63a699dbd3c03c237674669b181ddf4851bb2f422",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "37adccb3a841810af168031f3b3ac3767d0e0fe20f423f89ccdf1055b4c90ef4"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/extension573-billet-avion.webp",
+      "label": "Billet d’avion",
+      "sha256": "d92b74064110db639559ec18c2a59a37a16cc454253164bdead4b2ae58f32f4a",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "01b7d7a245532238b9e93247230cf003ef3091d90974d0be308b8480c4cbb382"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/extension573-contrat-location.webp",
+      "label": "Contrat de location",
+      "sha256": "1b66886d6179fc7ebda9947f8243e7145c95c37ae7ed7c2f8cc86658cf2050da",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "8b67fbde28396d717fff4ada5f3867cf2130c57f85473acc4aebacba38df85e3"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/extension573-impermeable-simple.webp",
+      "label": "Extension573 impermeable simple",
+      "sha256": "f55d6ee31f0e140ff22ffd666b39fdacb413d9e27b26b98d8c63860352a56b58",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "8ef8d6e8dfec66b8bcee6b12ec90240aa102c47738869d01ab5b550bbc87073c"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/extension573-menu-restaurant.webp",
+      "label": "Menu de restaurant",
+      "sha256": "f7ba9fa499b620fa57bc202606b16f34b51fe729ce89c7d8a380f9148e4b028f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "8cee3a8ab65c0958107c682743f80aa800a4b7999f4707f6dc6d10faa9a58455"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/extension573-ticket-metro.webp",
+      "label": "Ticket de métro",
+      "sha256": "05a09f76b9e074a6658a9e6d3efa7df782700952e7f1f2cea791f12ebc9400fa",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "3b1950a60f23911afa9b14d6e7edb5ccfcc4063e54e691b57fe1c825e4404b94"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/football.webp",
+      "label": "Football",
+      "sha256": "e8345478c2e5c24469654d512e0d71f8a393462ffa37daec213244aa510ffb3e",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "3d7fa532bb2c203811dbb479bc9d5d147774fc85e1d6730a2cb1817a22e03b97"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/fraise.webp",
+      "label": "Fraise",
+      "sha256": "c53a7d7aa26e2bd52fa6d67c643ee9b11a8316ef30a5432d91b074de60dd6ba1",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "574683962914fe62b7152d2b0b06d6bf15f575dfbafc7da359bb8cb30eab1151"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/fromage.webp",
+      "label": "Fromage",
+      "sha256": "2017508bc93b9fccbdc887d6b8f31e8a518f60367ef7d4a63b208dae1bc92ba0",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "5cb2f0be972dd7522345200815c2999efed9ed3d3df7c506ef5ebf517ea6d8fe"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/gateau-simple.webp",
+      "label": "Gateau simple",
+      "sha256": "175f9fb0fc1d5014346d68b65fe635ef42cb4b397e65b4faa06aed3ae6353082",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "297c3158c57b57796e0d01c61ef6c62568df57573009bee956900e606b71b32e"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/gris-et-violet.webp",
+      "label": "Gris et violet",
+      "sha256": "07642dd9f22919eee30d0d7a96a34940587d5e32a01daa28545f9820c014f212",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/guitare.webp",
+      "label": "Guitare",
+      "sha256": "bc73a265cb16e9ef5cc1c3fde222f0ecaf42f5eef5eb852cde5197b260e83789",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "ce9bc8080c6f073de6cf31820db58b5a056be4903b6c49f46ef3e9282b230cfe"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/huit-heures.webp",
+      "label": "Huit heures",
+      "sha256": "d63be4d1337f21563dfa84e9cf681e0d0d6e430e3543b142d595ba5d9621d354",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/imprimante.webp",
+      "label": "Imprimante",
+      "sha256": "7c8d2b5596f7f8323c0c73d0ce52634cf93aaca543848d4425aabf83b400dee1",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "c072b558168afdf517b1d938b02836a9c0c7994709a9b4fc701ef62b21189b68"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/jean-et-baskets.webp",
+      "label": "Jean et baskets",
+      "sha256": "f45807e986ad3662ef3225fc219b02039ba1f22ca04bdfadd4dad8066b5eb7a3",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "c4eb9f722f4c0b81b4df9d70dbbac23ad8fc4a97da74225a62347b42051089be"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/kayak.webp",
+      "label": "Kayak",
+      "sha256": "4b24eabe28fd9213ac5e920a89a5c53294be92d2de177259f26d05a44f87059c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "4fb23abb5ae6fae8c454d5ce86cc440a384960aaf688dfc89655edb0f0df08b4"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/lampe.webp",
+      "label": "Lampe",
+      "sha256": "0f15f27cc7b56794842e1ad4b8187214cff76529a7e1889200a4128f450d0d10",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "07a33c15ae5b22575d365ebcb9617aea36b3bac85dfa1a01986423c80a178a1d"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/lanterne-solaire.webp",
+      "label": "Lanterne solaire",
+      "sha256": "2d64242c6bfc486f2b40d9e963b58d02a6bfbd33aa9638def4ab4174299aa218",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "db060073dd6e238b647a0069c60b247dcd484ae9b13534490461230375077cdc"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/lapin-rose.webp",
+      "label": "Lapin rose",
+      "sha256": "7c11866d60ee4956d39189f2e9f23f5f9d15ad119129d56ca63cda1e738e6f91",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "9e61ea2473b43cdcb45985b9ecee85762dc3ea7816571256e6bf372f8ae0a86e"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/lettre-dans-une-enveloppe-047b.webp",
+      "label": "Lettre et enveloppe",
+      "sha256": "ccdf2c937868e8c3d30ce10a968c5f1b8fd67fa058e2914d55702c4b8d0838a3",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "46e72c91a4a37904059e5bb972949fc36c015381aecd5a08b6290a082f9a9f0e"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/livre.webp",
+      "label": "Livre",
+      "sha256": "0ee4321aea4e84493217160e582c7dcb50e2dcacc43663443d9181e853827b6f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "7e336c672fc2004faa72b7e7381f5f628ad99c301e060ee938bcea709b45b2de"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/metro.webp",
+      "label": "Metro",
+      "sha256": "b793716960eef4f21015d0aebab6f7b14cdb8838a635f5ede575d4aef7956449",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "7aa3f7efc7e3a759c325ecf86223662cc89a270800994a289bd82fea23d9bac3"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/miel.webp",
+      "label": "Miel",
+      "sha256": "9dbc9b5a68d17ff7452486061a41d15861b75bd329adecfb45c468af96dc25b3",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "151a066f26dafed28cdbe984fb65be486f9d59ee71a7f2d2028204769bda2db8"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/montre.webp",
+      "label": "Montre",
+      "sha256": "67f73ba4d30d2b5df66feab25c4d29fc7ab14bb96aa9f323f2c3e54e9a31f51d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "a2a9c9d60d4214c423b8a232e02f6420b33120dee66083007e5ec07808c2b755"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/neuf-heures.webp",
+      "label": "Neuf heures",
+      "sha256": "66f4ffbae3b0262724cfdc23ca1138ec8e682d8c4b784de00fa568c0faa565fe",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/onze-heures.webp",
+      "label": "Onze heures",
+      "sha256": "dc832ad304560f0053ab5ff79ac49a692671a397e32aacc3dcf0fd203f29745d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/ordinateur.webp",
+      "label": "Ordinateur",
+      "sha256": "8a0d5cc240cbb6f52dc1c49e45eac65ed3b44c6f9db93dcca78f075a382b4082",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "70302135f4572c7ce876847c68e70b842d6cbe2873b2825ebd7dd9592a7384f4"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/panneau-solaire.webp",
+      "label": "Panneau solaire",
+      "sha256": "c3da8b8091bc3a01ce512b2dbbbf704662ed32d1b68e8593d4d87a79b61c0280",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "8599ba9bd2c6eb151b5cfa4fd680520cf749fb1f1f73738bf7df53fda35b1dd6"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/pantalon-gris.webp",
+      "label": "Pantalon gris",
+      "sha256": "94753cb3d7c9b2cf817988e5c730e7eec619bed30544456dc066dd9dccdf8bea",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "3efa5b8b2ca98223fd397b14c15e470e25ac034c8d6186cd0d7cad7d37cb6ca1"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/passeport.webp",
+      "label": "Passeport",
+      "sha256": "01c3d130e1992655a9c028039617c6c82940cd011d50c17e3505a297037c07ba",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "af702b14f7f99e46b60b9dcb351c84a3398ec3f2c3931eaf1c8fa8f8fa4e92ae"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/pate-a-modeler.webp",
+      "label": "Pate a modeler",
+      "sha256": "b062dc9350f5915bb088b9c78072f316e9ff49775b0f81531a287cd1790bc204",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "697b7e5442ece6c06b78d21d0d36c3a08a4244022368f5a5c9cce79efde55eda"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/photographie.webp",
+      "label": "Photographie",
+      "sha256": "647f0058ed9092cce1d3fd59db9f521e7af570f3f78f2f6404b7d8b0df65b40b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "7f78d2ea6c536ba8d8b9bb64d9e33b22e73a8babcec0d8250b15928d9cdca96a"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/piano.webp",
+      "label": "Piano",
+      "sha256": "c0451d6c09eb9b9ee0cfc81fd952a526a1a40c133d6f7e628021000bec387631",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "3ecbc817293874b047b3a8a470029fb64affa65732adc9da63bd1eb639508621"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/pont.webp",
+      "label": "Pont",
+      "sha256": "6b241087f915802a0c26f6db7e33dc37e4fd14477e1d5e027a71854f29ca7c23",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "fece55f0a2e9a84917001c5aac56e150b804543f08ce1183776124b14a6de61d"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/poubelle.webp",
+      "label": "Poubelle",
+      "sha256": "6cbc68a1bd9380f0028242f0fd3fbb6d96e63350e8a0071eefd24d1b21162759",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "2d3371d51f1b34edc8144620b727608ef5a280d9d3829cd1bf55feff01fce6f2"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/pyjama.webp",
+      "label": "Pyjama",
+      "sha256": "c4ed063c242d771b4636d3f37ce8451ed79c85e943d86ebe5862ea229b0e8abc",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "0506312d1bb677e78c3e6697d7b4b83ad198955de186a1159e4831f43781ddae"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/qcm-vehicule-vtt-ivoire.webp",
+      "label": "Vélo tout-terrain",
+      "sha256": "cc1c83a503ecb32a4ff2068be08d0037e9c8631ef06114b80597f5cab8dd6321",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "e039dd5b7d0da8baeebf6cd181190fb38f623fe296f21d9edc8345ada6404785"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/raisin.webp",
+      "label": "Raisin",
+      "sha256": "b9b36210a287d038d6efdd6ef7eb13c38eee18e7d5c348b1d1af5b72a3d81798",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "e880895ebdf480ad5a9c2f2c30048dc36aabb0b7d583274f89609cbc17dca39c"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/rideau.webp",
+      "label": "Rideau",
+      "sha256": "492b13a0f6e75e12028f0818f28edd1bf579618ee38c74ca950d4c96a2246b26",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "26f22de1a6c9003b65d8ff5d9997235ce0f3558670475f9c52c7a42dd0ce0d37"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/robe-manches-asymetriques.webp",
+      "label": "Robe manches asymetriques",
+      "sha256": "377831dfe4ee588ec5f7ac6fb54a67a47507cd91b55c86a74ab6c38f360960f4",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "41ec34f8f4e86c75cef57c060e8205ba114bf187cf012fbbb576b332d7231182"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/robe-manches-courtes.webp",
+      "label": "Robe manches courtes",
+      "sha256": "d7a3ee1d61ac811650f8a2d6de1753fcc4a095ccf82999cae2c3aaeb37690a54",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "d515ef685293e8445bb63ef1c6d34eccf683d570292b8f6324a5a7bfe41b08ee"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/robe-sans-manches.webp",
+      "label": "Robe sans manches",
+      "sha256": "968b5a2406ae7ff25c3b5baced6ce55d38054d2f4ee404986177da0e70886a26",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "db2c744df7a7d5418cb1b5504493a50493231946b31717f7294c1bf76948efbc"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/robinet.webp",
+      "label": "Robinet",
+      "sha256": "93b8b6d01008c16bbd314147867a27ee7715dc95fe544d8c64493653c5631923",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "218ac4ebcf3686fe8af31cbb08e085e64d83a26ffcf3dd5fbb4c2aa07bd851bd"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/sac-a-dos.webp",
+      "label": "Sac a dos",
+      "sha256": "9cec8c3149dc058313e8c8f2a52c1447c75aa94946d1122cadf8a225c8b9d855",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "1287931a4929224ed90a9734e0dea98e5a3dff53e16cff524783a818f18dea65"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/sculpture.webp",
+      "label": "Sculpture",
+      "sha256": "623865d9480c3fa7989a277804a7d7bd05cf7b68409bc2d5c84238ac953e88bb",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "0ae07771f2b2c3c3b94e0309b064273e3a01f36bc56d57ea36f3f781713b9365"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/serrure.webp",
+      "label": "Serrure",
+      "sha256": "018b7e133ce9957b41125a7c0b77ef478e858a2063129689b4a398c8bfba5fb2",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "406180844cda42bc349025c923736a0e79fbb1835ee0e0eee54c41570d13f3e3"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/smartphone.webp",
+      "label": "Smartphone",
+      "sha256": "acdc72194a57b415bf577dd6ac2cb81c0b5452a2da53f3721d8b107c5d5292d5",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "73ec29f6dee6c3b7b945e2fa0df0eefb5a5eb47dbc9222c340cadc8dce42a1cf"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/table-de-cafe.webp",
+      "label": "Table de cafe",
+      "sha256": "1bb8461b22a9f746ab5b3419fcd70e3dbe69f500b714013b4898d905f6c9103a",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "6064d72b45e1c4f3a25185cca9be7e81f9087070c18ed90442f4d0cf9a822d39"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/table.webp",
+      "label": "Table",
+      "sha256": "b30c3d66ea7b3d5cd77aacf294b3a6321ac0864bde2e5c3b7ffc80e65f4c461b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "c4bfa1396474d5fc6fb7d754f7ce920e46bb96dab6ea986be76d3824422c050a"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tableau-minimaliste.webp",
+      "label": "Tableau minimaliste",
+      "sha256": "4050bc7be7366e14de309aca42c2c61a534c0978b3fba70fc0437603dd894a6c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "4d3f29ddd173d556b76938450f782185f0c19cfc1ff2a0754280e08f381ae3d7"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tapis.webp",
+      "label": "Tapis",
+      "sha256": "8a68a4098314a982351087b0927003a330a430fe9dd55b61764d2adae5713b10",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "5f1315afe953f85cfbad4948917273b914e3d2792c27975558585e50ec7e0af9"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tasse-de-cafe.webp",
+      "label": "Tasse de café et soucoupe",
+      "sha256": "178de620a1b5fd1970d60314b415f0a73094469c984a173f2def1d6950862d7d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "87861a2432c989fb025183aa8f323068b18ed9997dc1f611130133e763378259"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tennis-homme.webp",
+      "label": "Tennis homme",
+      "sha256": "af947763da8fb7196a540e2cf432d04d90a647564695520c48d15fbdbdedc6b3",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "5bdea85683eeb46e401c943099bb5f9d3dc123bfdb2d85425bb6bdf6ef4883ce"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tennis.webp",
+      "label": "Tennis",
+      "sha256": "7a2b3d784dc0c1097d761f58bc023053bed531577875b58bc6632baf6e5c40af",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "a88c92b3ce9063fb469e585ad77e855bb5d9903a068afc6829324d07d944e8c9"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-0.webp",
+      "label": "Touche 0",
+      "sha256": "db0806a33c093878d227e4d95ea78a5f81c43a0fbff521394366080949c1d63a",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-1.webp",
+      "label": "Touche 1",
+      "sha256": "3ce6f59830776066d9a3caadaafd756c2369672f0d90059f5abc44cd72fe8b3c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-2.webp",
+      "label": "Touche 2",
+      "sha256": "041db24e48e961c181a6d5ff2a22b83d9b48acebfe2d2c02ec6543131938e44f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-3.webp",
+      "label": "Touche 3",
+      "sha256": "4ccdfc82b8859f501448a4cb1296ddaf6df0f1f3cc82653942c9850bb5bb4d8c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-diese.webp",
+      "label": "Touche diese",
+      "sha256": "8a49b804d83fc0c5acdef5b1b42f72b0ea8c50c956f3373119beac31bb842b64",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-etoile.webp",
+      "label": "Touche etoile",
+      "sha256": "be1b2c5e2b70ff3dbce7c688356f0285217bbac7a59e36a214914eaabb214bbb",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/velo.webp",
+      "label": "Velo",
+      "sha256": "88be1a8e6eba1cb7c7a440bfbf4ead4cd80659f4b67bff6a93444d2e4e10bcc8",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "77a2104531622653723e645b94d806f6a069ac33938b78af7dcbce97a607e9a8"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vert-moutarde-et-rouge.webp",
+      "label": "Vert moutarde et rouge",
+      "sha256": "abfe4810fd1de0fb7d8a54e7e428ed9a53053c2f80e9a96b54a7e33bf9900cb1",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/veste-noire.webp",
+      "label": "Veste noire",
+      "sha256": "d9b471458ae14ec1b19733fc09f9b171e51fb6d70d44b8b06606fe81740d6822",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "2896f93a0ca4230061509680640de8b6bef9b09b7e7771d6c689acf44510e30c"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/veste.webp",
+      "label": "Veste",
+      "sha256": "ad7650ceea4a05aefb33476ca488311d4ac1bb112663fe95f8b1cad67e25b0dc",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "b4b9359aa6a15d93a1bbd577f5326d879e185bfb9aa586a9e01a11c82decf803"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vingt-deux-heures-trente.webp",
+      "label": "Vingt deux heures trente",
+      "sha256": "03b6b8b2bec14ae3011072c07e400533d926433319ba8b22269a1067d78c4c8f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vingt-heures-trente.webp",
+      "label": "Vingt heures trente",
+      "sha256": "496bee42e92d256545d91fb0833c2b90af84b4583500491651665acc3167fb62",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vingt-trois-heures-vingt.webp",
+      "label": "Vingt trois heures vingt",
+      "sha256": "928e6a4c10aba27ccdb0de92605d8fae3a775ad5bd6140b710fb49ac4c125dba",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "schéma",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/violon.webp",
+      "label": "Violon",
+      "sha256": "235a28c1088ea391a345c05fc6273ceb25ab6899cbdd8fad2c43c41c5ab409d9",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "e8da46b2d8484b36dfe55db6b60d5f943c0f29279d9923643c183f09e2d22a74"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vocab-bougies.webp",
+      "label": "Bougies crème",
+      "sha256": "6ec6f027b693ae803faa602b01a15f8122866b4ff5fd2ca642f9f0bdc92961ed",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "53342db8185074fce890b892d460e7dc652269bfd491f13732c2346e1388e002"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vocab-carte-identite.webp",
+      "label": "Carte d’identité",
+      "sha256": "06ec8f867018366083869469e54b9e31239e03adf2d2b7b202d8f5e06bb4561d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "4648606418ea907ee8d0cb2ea23c543f77903f6245607c04e314952d97b58622"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vocab-chaises.webp",
+      "label": "Chaises en bois",
+      "sha256": "c4ff4f00ae20dbdac6b79ab11f63f4a807a68cc18c839ed8b218590ee6286123",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "75247a61054e593277b0c9948fc4ee23cec41cac27806aab0bef05e774c63df7"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/voiture.webp",
+      "label": "Voiture",
+      "sha256": "2aa468e2d73c13b12d8a1db5883746540f20c70766792d4491432b4897849c6e",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "2b01b51fec0deb3039c014baa69a1615ea4fb13d6092da5f867ead88102f118c"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/detoures/yoga.webp",
+      "label": "Yoga",
+      "sha256": "c1e81a022f22301d07297bc75122236cb5a44ad7aa07b0e3d3253a6ddeb2db5b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen, détourage",
+      "transparent": true,
+      "source_sha256": "284469b1a9fb13cb837a3d4968455897dc02797f92a051906d9ef94daabf9571"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/enseignant-devant-la-classe.webp",
+      "label": "Enseignant devant la classe",
+      "sha256": "27c733117439022eb2b62223ced00cf771ac8f125e225c7ac875e0dd4d6c1cf6",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "c854156200a9852f38bc89cb62ae76732cc9e7e8eaacf1039106957e87bdce13"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/entree-hopital.webp",
+      "label": "Entree hopital",
+      "sha256": "2e27226390662402cf3e815c455ce4f19a86d320156eb9c1922a2f4c0260f1af",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "0f96f300f28713da5fd59869b2c1d43cd1b4cdc702028e2d45190a2d6e52de16"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/faire-de-la-couture.webp",
+      "label": "Faire de la couture",
+      "sha256": "57c006825ac9598c842126fd51c3c7579531feb4db679f6b1bc39a1cb101bda3",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "b67a597c88002a5854f21889966ffb883b21db86626b26e70aed7018d1ba3d9e"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/femme-a-velo.webp",
+      "label": "Femme a velo",
+      "sha256": "0b21a8f8e03466ccf5ae246cc9b73afa6c336113466199ab78b709540c5a0697",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "c942528a5fabfcb47ab8e61d737a1e0cbda4993bdc94899279b06b2072cf0b79"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/garage-a-velos.webp",
+      "label": "Garage a velos",
+      "sha256": "585b01c1566df46f24da04e074351abc0b940e05bdece65c95a7b818ea568d7e",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "6e30ff26871b63ee882a67ab3e48032485274d04ed7783ef648a57eb2b5d0fc8"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/gite.webp",
+      "label": "Gite",
+      "sha256": "19b5843a5aaecb0465322caaf2e7947f28864e91781f7a895e4e1432eb3d92de",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "e34d857145fdbf1d61b710a54949bae968f0c787d4af18228835a32be96c7bdd"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/grotte-habitee.webp",
+      "label": "Grotte habitee",
+      "sha256": "0978a2b900adbc41ab8864c19a3466e4937745dc92f2fca75b9bbf31cdf4cb67",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "1b4cd0a273f3ebc6f803a77d04877a8a1f136198dc1ca5b565bf0f56cf238287"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/homme-train-ecrivant.webp",
+      "label": "Homme train ecrivant",
+      "sha256": "9574de480ff28ea60da018faa346c0f1c0eefcfda6d67206baae18ce1efe2f25",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "3f1e401f537377f521ed95f66be1681d185186ccd2670a033fd5394b2e727e47"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/homme-train-lisant.webp",
+      "label": "Homme train lisant",
+      "sha256": "70f5b09f5237e31ef74c3ef94c4e50b588e4579fae95083394c9101f2eb1866e",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "760dabd807316ca7b87b5ee42fd164da65498063d28e3650db45e82219504c7c"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/homme-train-s-endormant.webp",
+      "label": "Homme train s endormant",
+      "sha256": "c9da2225afe059411839ea179c673a3b91a732d9b8b49acf3b3943bbf494c2e5",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "304161ea707396e05e12291848ff4f35edd92fd2f7fd54176fc79e8c4b502933"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/installer-une-porte.webp",
+      "label": "Installer une porte",
+      "sha256": "d2840676dc2d8f670503abbf0bd164baf2b8b60d43670e4b2db30b869bef7120",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "00430423c8ed311d249362be4919b77a4e34f48e0833cbce6c5a0bfaaf0d0b89"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/jardiner-corrige.webp",
+      "label": "Femme qui plante dans un potager",
+      "sha256": "ed4992a7be489c281251afabe7ad072cefbcdd3fa993e15bea75a35f49c85e72",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "39f048f7fc8ebb945892b330c8901814b3e3882d54c69def003a03cd989d75f1"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/mairie-dans-un-paysage.webp",
+      "label": "Mairie sur une place arborée",
+      "sha256": "3bf2ec0931f780878245c85dcb5ebfd8f319c0d3fbfe26a4db48930c0ab94e95",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "fab8b3144c91ac238e26cebe5f43611ef8a0c047f96f51534a9f6d63a61eae59"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/maison-provencale.webp",
+      "label": "Maison provencale",
+      "sha256": "e2e16881c4cd2b1404480a9a84113b7453cd90838c8e4d0efc694f6f3e217e0b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "a99b8697691b3b2687d6416bc495d63f3843ea07302bd96dddbc2e1866a877d0"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/montrer-le-chemin.webp",
+      "label": "Montrer le chemin",
+      "sha256": "3b8c8a50f3dc8c9c8be839d40de45e7d430862669bbca9583cf0b01e85e21987",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "ac07e12d9401624524072cabc2cd35d5b0f7a5e2f750f06452e9dd55a829e6ac"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/musculation.webp",
+      "label": "Musculation",
+      "sha256": "ec9a5d8ba61d6828864c2b816c4c17ac2a38b8fe1c3c393803a889fd1d7da6b7",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "4a3bc1ab199c6c65e6a247a285014e85c83fcebf8ebb8d85017e6e4200727726"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/peindre-un-mur.webp",
+      "label": "Peindre un mur",
+      "sha256": "b3a630e6a16ec9532137e0fda0ab4643a63f74363a51f4ebad07ac3607d2a2cd",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "04892614381f78a3674060eef4117b988249a08f3d7a30ba44c9fa496f88ce51"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/pompier-detoure.webp",
+      "label": "Pompier en tenue de protection",
+      "sha256": "35cfd8da43bf703405ef79e06c282d18f6e5aa6059fa86f80c41f3b0a66987a9",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": true,
+      "source_sha256": "980a8c1e5b616b33819e8a85a52509655d86622fd588f81d7a7cbe37241fb45f"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/poser-du-carrelage.webp",
+      "label": "Poser du carrelage",
+      "sha256": "419d79d1e93273c404f1916198c7ac7fb4ffbe68855c467c40721b9abffe2142",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "fb198a290c1249bacf31d464fb504be0bdcacfa13e8afe86db573ff99ad405e4"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/poste-de-police-dans-un-quartier.webp",
+      "label": "Poste de police dans une rue arborée",
+      "sha256": "d50c3625b92cac4d4eb690046a06ab60aaec9dc76d8099be8bb5a2dc5bf6726b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "221dcd7e4b3f75998e4de7234ac3dbcd5c4c1c895012143ee2fadc061626fbd9"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/rafting.webp",
+      "label": "Rafting",
+      "sha256": "c4d0afe373f22288ddc8907321dc7157816f236f32631dd750bb6ee02cfebf90",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "e07bc539515a01ab9781b20ee98b7e5f62678bbd34b2578b62fbd9bafb21874e"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/reparer-des-tuyaux.webp",
+      "label": "Reparer des tuyaux",
+      "sha256": "d87588a662cf7132091892201b4c377e5443a474504acd33e54705010cee9f44",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "0852efc1d1870ac4c63655cc9d73ce35198ebafaa1d28caa34ffc0363e05cc9c"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/soir-de-fete.webp",
+      "label": "Soir de fete",
+      "sha256": "c0da88f40ef88c1718c6ddc00d58128eeba64da5f68ab354372f02fd8383b3dc",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "a5db22ad6380a52f590300757599191dad46575da9ce113a63f3d90f7ab00034"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/stationnement-en-rue.webp",
+      "label": "Stationnement en rue",
+      "sha256": "4deff2daee8340468416ee0e6c40517273a3dee2f273ad4b2194ba0ae0085c2a",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "7b6e822f364e596cc30e9576e6f56584bd92e50471d1fabe287cac37cf5db0e9"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/taper-dans-les-mains.webp",
+      "label": "Taper dans les mains",
+      "sha256": "cd0599f447470c9623b087504f0783b6bdb1ffc471d49551ce7a9b483ede906d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "c119dc3fb65a54914a795b515d939f727ebbfedfc75050780df6a1cd6bf017bc"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/tir-a-l-arc.webp",
+      "label": "Tir a l arc",
+      "sha256": "03420d8cb022af0cbe685425e60e5586521f0b0ae391d0b25ffe8192c879dc7b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "bad786e31c7a52ca0c9fc47403c00dc92eca679978a613239dce8ecc53f32d1b"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/toucher-du-bois.webp",
+      "label": "Toucher du bois",
+      "sha256": "fc7470f1969e766d6c77a2ee9115d482eb673cf4e7d07d56b77e5ac018f55ca8",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "b8a8ccd527ecc161072055578f946c42a5e15cba620e29136e3d3f7351a2509b"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/un-voisin-sur-le-seuil.webp",
+      "label": "Un voisin sur le seuil",
+      "sha256": "78965bd0b51b31c3d06e31bbc686d12de6892891fbf209cc0b7fe91f42f863be",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "b86289fef5a14893489a218aa0bf24b959276f89b024a183ca22333819cf76c9"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/voyageur-lisant.webp",
+      "label": "Voyageur lisant",
+      "sha256": "cd2cf379c173ba405a32f37b9cf9f94f4af93ee16e065f57bf7926093350e2c0",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "ad45b58019641003ac1faea95bf163b2cc57c4a75b37b2bdce3d553b3eac34e6"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/voyageur-regardant-une-video.webp",
+      "label": "Voyageur regardant une video",
+      "sha256": "ed33878347798c4e291586eacb28dff8fdc8ab59a18ef1f2c4b062bd78cb76c5",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "bfae5edd40f33be47aee8545d5220ed34989b858c8eea7ef4274b967d8d676bb"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/voyageur-telephonant.webp",
+      "label": "Voyageur telephonant",
+      "sha256": "d1f871eb3ac1c76d900a088da7c09ac1b2285748a193f52304c71e4a1390cee0",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "a1ec322d6d8c7ea1c7143e980e0586f755c89a13df30d3c17ed657e628bfae07"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/voyageuse-dormant.webp",
+      "label": "Voyageuse dormant",
+      "sha256": "0f7d83dfb623afa7ab6eda3819fb083d86a89df9ea068555af7d32f167172968",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "de64515fcc8ad8a9fd23dcdf73220d9c01fc03f699293ed46b40789d6e85204e"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/voyageuse-lisant.webp",
+      "label": "Voyageuse lisant",
+      "sha256": "1cd32384d4098053b2f7c94a7c056d81f3e076211727eef52ec2623185a58ceb",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "3b0c86b9447df755fbaf987e6f78ba9f402e3da0db8e35fc173bee59d5d1b28a"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/mobile-a2/voyageuse-sur-ordinateur.webp",
+      "label": "Voyageuse sur ordinateur",
+      "sha256": "e43abe0f9e4ffd0d5e69286fb21981eda53061d9e02f778c2f163645ac9822e3",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Mobile A2, QCM Image",
+      "method": "imagegen",
+      "transparent": false,
+      "source_sha256": "769ad5ad261e9aec501439dbd1825355ec3cade475a981a546ef91fc6e271b6e"
+    },
+    {
       "id": "b3a9535d4a2f",
       "path": "/lib/images/tcf/qcm-audit/b3a9535d4a2f.webp",
       "source_png": "/workspace/generated_images/exec-294cbff1-821a-4f78-892d-e47891e6110b.png",

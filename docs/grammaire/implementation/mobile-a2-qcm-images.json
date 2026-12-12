@@ -1,0 +1,1402 @@
+{
+  "gram-co-mobile-a2-001-p1-q1": [
+    {
+      "texte": "Il est cuisinier.",
+      "image": "/lib/images/tcf/catalogue/metiers/chef-cuisinier.webp"
+    },
+    {
+      "texte": "Il est professeur.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/enseignant-devant-la-classe.webp"
+    },
+    {
+      "texte": "Il est guide.",
+      "image": "/lib/images/tcf/catalogue/metiers/guide-touristique.webp"
+    }
+  ],
+  "gram-co-mobile-a2-001-p1-q2": [
+    {
+      "texte": "Le kayak.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/kayak.webp"
+    },
+    {
+      "texte": "Le vélo.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/velo.webp"
+    },
+    {
+      "texte": "Le tennis.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tennis.webp"
+    }
+  ],
+  "gram-co-mobile-a2-001-p1-suite-2": [
+    {
+      "texte": "Ils font du ski.",
+      "image": "/lib/images/tcf/qcm-audit/cfr/ski-alpin-118b.webp"
+    },
+    {
+      "texte": "Ils font de l’escalade.",
+      "image": "/lib/images/tcf/qcm-audit/co306-escalade-dessine.webp"
+    },
+    {
+      "texte": "Ils font du camping.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/camping.webp"
+    }
+  ],
+  "gram-co-mobile-a2-001-p1-suite-3": [
+    {
+      "texte": "À la mer.",
+      "image": "/lib/images/tcf/co/bg/plage.webp"
+    },
+    {
+      "texte": "À la montagne.",
+      "image": "/lib/images/tcf/co/bg/montagne.webp"
+    },
+    {
+      "texte": "À la campagne.",
+      "image": "/lib/images/tcf/qcm-audit/qcm-a2-habiter-campagne.png"
+    }
+  ],
+  "gram-co-mobile-a2-001-p2-q1": [
+    {
+      "texte": "Dans une grotte.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/grotte-habitee.webp"
+    },
+    {
+      "texte": "Dans un chalet.",
+      "image": "/lib/images/tcf/co/bg/chalet.webp"
+    },
+    {
+      "texte": "Dans un appartement.",
+      "image": "/lib/images/tcf/qcm-audit/co306-immeuble-moderne-dessine.webp"
+    }
+  ],
+  "gram-co-mobile-a2-001-p2-suite-2": [
+    {
+      "texte": "Des bougies.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vocab-bougies.webp"
+    },
+    {
+      "texte": "Des lampes électriques.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/lampe.webp"
+    },
+    {
+      "texte": "Des lanternes solaires.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/lanterne-solaire.webp"
+    }
+  ],
+  "gram-co-mobile-a2-004-p1-q2": [
+    {
+      "texte": "À une exposition.",
+      "image": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-peintures.png"
+    },
+    {
+      "texte": "À un concert.",
+      "image": "/lib/images/tcf/co/bg/concert.webp"
+    },
+    {
+      "texte": "Au cinéma.",
+      "image": "/lib/images/tcf/co/bg/cinema.webp"
+    }
+  ],
+  "gram-co-mobile-a2-006-p1-q1": [
+    {
+      "texte": "Du blanc.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/chemise-blanche.webp"
+    },
+    {
+      "texte": "Du rouge.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/chemise-rouge.webp"
+    },
+    {
+      "texte": "Du bleu.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/chemise-bleue.webp"
+    }
+  ],
+  "gram-co-mobile-a2-006-p1-q2": [
+    {
+      "texte": "Des chaises.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vocab-chaises.webp"
+    },
+    {
+      "texte": "Des coussins.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/coussin.webp"
+    },
+    {
+      "texte": "Des bancs.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/banc.webp"
+    }
+  ],
+  "gram-co-mobile-a2-006-p1-suite-3": [
+    {
+      "texte": "Une table.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/table.webp"
+    },
+    {
+      "texte": "Un buffet.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/buffet.webp"
+    },
+    {
+      "texte": "Une armoire.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/armoire.webp"
+    }
+  ],
+  "gram-co-mobile-a2-008-p1-q1": [
+    {
+      "texte": "Au lycée.",
+      "image": "/lib/images/tcf/qcm-audit/qcm-delf2-lycee-exterieur.png"
+    },
+    {
+      "texte": "Au travail.",
+      "image": "/lib/images/tcf/co/bg/bureau.webp"
+    },
+    {
+      "texte": "Dans un club de sport.",
+      "image": "/lib/images/tcf/co/bg/gymnase.webp"
+    }
+  ],
+  "gram-co-mobile-a2-008-p1-suite-2": [
+    {
+      "texte": "Ils vont à des fêtes.",
+      "image": "/lib/images/tcf/co/bg/fete-anniversaire.webp"
+    },
+    {
+      "texte": "Ils vont à la piscine.",
+      "image": "/lib/images/tcf/co/bg/piscine.webp"
+    },
+    {
+      "texte": "Ils vont à la bibliothèque.",
+      "image": "/lib/images/tcf/co/bg/bibliotheque.webp"
+    }
+  ],
+  "gram-co-mobile-a2-008-p2-q1": [
+    {
+      "texte": "Au travail.",
+      "image": "/lib/images/tcf/co/bg/bureau.webp"
+    },
+    {
+      "texte": "À la gare.",
+      "image": "/lib/images/tcf/co/bg/gare.webp"
+    },
+    {
+      "texte": "Au lycée.",
+      "image": "/lib/images/tcf/qcm-audit/qcm-delf2-lycee-exterieur.png"
+    }
+  ],
+  "gram-co-mobile-a2-008-p2-suite-3": [
+    {
+      "texte": "Dans un club de théâtre.",
+      "image": "/lib/images/tcf/catalogue/metiers/comedien.webp"
+    },
+    {
+      "texte": "Dans un club de dessin.",
+      "image": "/lib/images/tcf/co/bg/cours-dessin.webp"
+    },
+    {
+      "texte": "Dans un club de tennis.",
+      "image": "/lib/images/tcf/co/bg/court-tennis.webp"
+    }
+  ],
+  "gram-co-mobile-a2-008-p2-suite-4": [
+    {
+      "texte": "De la randonnée.",
+      "image": "/lib/images/tcf/qcm-audit/vocab-randonnee.webp"
+    },
+    {
+      "texte": "Du vélo.",
+      "image": "/lib/images/tcf/catalogue/actions/faire-du-velo.webp"
+    },
+    {
+      "texte": "Du ski.",
+      "image": "/lib/images/tcf/qcm-audit/cfr/ski-alpin-118b.webp"
+    }
+  ],
+  "gram-co-mobile-a2-008-p3-q2": [
+    {
+      "texte": "Faire du bateau.",
+      "image": "/lib/images/tcf/qcm-audit/qcm-hist1-bateau-lac.png"
+    },
+    {
+      "texte": "Faire du théâtre.",
+      "image": "/lib/images/tcf/catalogue/metiers/comedien.webp"
+    },
+    {
+      "texte": "Faire du ski.",
+      "image": "/lib/images/tcf/qcm-audit/cfr/ski-alpin-118b.webp"
+    }
+  ],
+  "gram-co-mobile-a2-011-p1-q1": [
+    {
+      "texte": "Dans le train.",
+      "image": "/lib/images/tcf/po/a2/train.webp"
+    },
+    {
+      "texte": "Au bureau.",
+      "image": "/lib/images/tcf/co/bg/bureau.webp"
+    },
+    {
+      "texte": "Au restaurant.",
+      "image": "/lib/images/tcf/co/bg/restaurant.webp"
+    }
+  ],
+  "gram-co-mobile-a2-011-p1-q2": [
+    {
+      "texte": "Il lisait.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/homme-train-lisant.webp"
+    },
+    {
+      "texte": "Il dormait.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/homme-train-s-endormant.webp"
+    },
+    {
+      "texte": "Il écrivait.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/homme-train-ecrivant.webp"
+    }
+  ],
+  "gram-co-mobile-a2-011-p1-suite-2": [
+    {
+      "texte": "Elle a travaillé sur son ordinateur.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/voyageuse-sur-ordinateur.webp"
+    },
+    {
+      "texte": "Elle a lu un livre.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/voyageuse-lisant.webp"
+    },
+    {
+      "texte": "Elle a dormi.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/voyageuse-dormant.webp"
+    }
+  ],
+  "gram-co-mobile-a2-011-p1-suite-7": [
+    {
+      "texte": "Il l’a invitée à déjeuner.",
+      "image": "/lib/images/tcf/co/bg/restaurant.webp"
+    },
+    {
+      "texte": "Il l’a invitée à danser.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/danse.webp"
+    },
+    {
+      "texte": "Il l’a invitée à prendre le train.",
+      "image": "/lib/images/vocabulaire/transports/train.webp"
+    }
+  ],
+  "gram-co-mobile-a2-013-p1-q2": [
+    {
+      "texte": "Dans la salle d’embarquement.",
+      "image": "/lib/images/vocabulaire/voyage/embarquement.webp"
+    },
+    {
+      "texte": "Dans un restaurant.",
+      "image": "/lib/images/tcf/co/bg/restaurant.webp"
+    },
+    {
+      "texte": "Dans le bureau du client.",
+      "image": "/lib/images/tcf/co/bg/bureau.webp"
+    }
+  ],
+  "gram-co-mobile-a2-013-p1-q3": [
+    {
+      "texte": "À 22 h 30.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vingt-deux-heures-trente.webp"
+    },
+    {
+      "texte": "À 20 h 30.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vingt-heures-trente.webp"
+    },
+    {
+      "texte": "À 23 h 20.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vingt-trois-heures-vingt.webp"
+    }
+  ],
+  "gram-co-mobile-a2-013-p1-suite-2": [
+    {
+      "texte": "Un gâteau.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/gateau-simple.webp"
+    },
+    {
+      "texte": "Des fleurs.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bouquet.webp"
+    },
+    {
+      "texte": "Une bouteille de jus.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-bouteille-jus-dessinee.webp"
+    }
+  ],
+  "gram-co-mobile-a2-015-p1-suite-3": [
+    {
+      "texte": "De lui offrir à boire.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/cafe-serve-un-verre.webp"
+    },
+    {
+      "texte": "De lui prêter un livre.",
+      "image": "/lib/images/tcf/catalogue/actions/preter-un-livre.webp"
+    },
+    {
+      "texte": "De lui montrer le chemin.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/montrer-le-chemin.webp"
+    }
+  ],
+  "gram-co-mobile-a2-016-p1-q1": [
+    {
+      "texte": "La touche 2.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-2.webp"
+    },
+    {
+      "texte": "La touche 1.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-1.webp"
+    },
+    {
+      "texte": "La touche 3.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-3.webp"
+    }
+  ],
+  "gram-co-mobile-a2-016-p1-q2": [
+    {
+      "texte": "La touche étoile.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-etoile.webp"
+    },
+    {
+      "texte": "La touche zéro.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-0.webp"
+    },
+    {
+      "texte": "La touche dièse.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-diese.webp"
+    }
+  ],
+  "gram-co-mobile-a2-016-p1-suite-3": [
+    {
+      "texte": "La touche 1.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-1.webp"
+    },
+    {
+      "texte": "La touche 2.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-2.webp"
+    },
+    {
+      "texte": "La touche 3.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-3.webp"
+    }
+  ],
+  "gram-co-mobile-a2-016-p1-suite-4": [
+    {
+      "texte": "La touche 3.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-3.webp"
+    },
+    {
+      "texte": "La touche 1.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-1.webp"
+    },
+    {
+      "texte": "La touche 2.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/touche-2.webp"
+    }
+  ],
+  "gram-co-mobile-a2-018-p1-q2": [
+    {
+      "texte": "Des boutiques de créateurs.",
+      "image": "/lib/images/tcf/co/bg/magasin-vetements.webp"
+    },
+    {
+      "texte": "Des stations de métro.",
+      "image": "/lib/images/tcf/qcm-audit/co306-station-metro-dessine.webp"
+    },
+    {
+      "texte": "Des terrains de sport.",
+      "image": "/lib/images/tcf/co/bg/stade.webp"
+    }
+  ],
+  "gram-co-mobile-a2-018-p2-q1": [
+    {
+      "texte": "Des cafés et des brasseries.",
+      "image": "/lib/images/tcf/co/bg/cafe.webp"
+    },
+    {
+      "texte": "Des musées et des galeries.",
+      "image": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-peintures.png"
+    },
+    {
+      "texte": "Des parcs et des jardins.",
+      "image": "/lib/images/tcf/co/bg/parc.webp"
+    }
+  ],
+  "gram-co-mobile-a2-018-p3-q1": [
+    {
+      "texte": "En métro.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/metro.webp"
+    },
+    {
+      "texte": "À vélo.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/velo.webp"
+    },
+    {
+      "texte": "En bateau.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bateau.webp"
+    }
+  ],
+  "gram-co-mobile-a2-018-p3-suite-1": [
+    {
+      "texte": "Un ticket de métro.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/extension573-ticket-metro.webp"
+    },
+    {
+      "texte": "Un billet de train.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/billet-de-train-136b.webp"
+    },
+    {
+      "texte": "Un billet d’avion.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/extension573-billet-avion.webp"
+    }
+  ],
+  "gram-co-mobile-a2-021-p1-q2": [
+    {
+      "texte": "Un chalet au bord d’un lac.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/chalet-au-bord-d-un-lac.webp"
+    },
+    {
+      "texte": "Une péniche à Paris.",
+      "image": "/lib/images/tcf/qcm-audit/edito-lieux/peniche-logement.png"
+    },
+    {
+      "texte": "Une maison en Provence.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/maison-provencale.webp"
+    }
+  ],
+  "gram-co-mobile-a2-021-p1-suite-1": [
+    {
+      "texte": "Une maison en Provence.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/maison-provencale.webp"
+    },
+    {
+      "texte": "Un appartement à Paris.",
+      "image": "/lib/images/tcf/qcm-audit/co306-immeuble-moderne-dessine.webp"
+    },
+    {
+      "texte": "Un chalet à la montagne.",
+      "image": "/lib/images/tcf/qcm-audit/edito-lieux/chalet-montagne.png"
+    }
+  ],
+  "gram-co-mobile-a2-022-p1-suite-1": [
+    {
+      "texte": "Dans un hôtel.",
+      "image": "/lib/images/tcf/co/bg/hotel.webp"
+    },
+    {
+      "texte": "Dans une maison.",
+      "image": "/lib/images/tcf/qcm-audit/qcm-a2-habiter-campagne.png"
+    },
+    {
+      "texte": "Dans un camping.",
+      "image": "/lib/images/tcf/co/bg/camping.webp"
+    }
+  ],
+  "gram-co-mobile-a2-022-p1-suite-2": [
+    {
+      "texte": "Ils faisaient la fête.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/soir-de-fete.webp"
+    },
+    {
+      "texte": "Ils travaillaient.",
+      "image": "/lib/images/tcf/qcm-audit/qcm-a1-lot20-au-travail.png"
+    },
+    {
+      "texte": "Ils jouaient au tennis.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tennis.webp"
+    }
+  ],
+  "gram-co-mobile-a2-023-p1-suite-1": [
+    {
+      "texte": "Dans l’école du village.",
+      "image": "/lib/images/tcf/co/bg/ecole.webp"
+    },
+    {
+      "texte": "Dans un hôpital.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/entree-hopital.webp"
+    },
+    {
+      "texte": "Dans un hôtel.",
+      "image": "/lib/images/tcf/co/bg/hotel.webp"
+    }
+  ],
+  "gram-co-mobile-a2-023-p1-suite-4": [
+    {
+      "texte": "La cuisine.",
+      "image": "/lib/images/tcf/catalogue/actions/cuisiner.webp"
+    },
+    {
+      "texte": "Le dessin.",
+      "image": "/lib/images/vocabulaire/loisirs/dessin.webp"
+    },
+    {
+      "texte": "La natation.",
+      "image": "/lib/images/tcf/catalogue/actions/nager-a-la-piscine.webp"
+    }
+  ],
+  "gram-co-mobile-a2-025-p1-q1": [
+    {
+      "texte": "Au gîte.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/gite.webp"
+    },
+    {
+      "texte": "Dans un château.",
+      "image": "/lib/images/tcf/co/bg/chateau.webp"
+    },
+    {
+      "texte": "Au bord de la rivière.",
+      "image": "/lib/images/tcf/qcm-audit/vocab-riviere.webp"
+    }
+  ],
+  "gram-co-mobile-a2-025-p1-q2": [
+    {
+      "texte": "Du VTT.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/qcm-vehicule-vtt-ivoire.webp"
+    },
+    {
+      "texte": "De l’escalade.",
+      "image": "/lib/images/tcf/qcm-audit/co306-escalade-dessine.webp"
+    },
+    {
+      "texte": "Du tir à l’arc.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/tir-a-l-arc.webp"
+    }
+  ],
+  "gram-co-mobile-a2-025-p1-q3": [
+    {
+      "texte": "Du rafting.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/rafting.webp"
+    },
+    {
+      "texte": "De l’escalade.",
+      "image": "/lib/images/tcf/qcm-audit/co306-escalade-dessine.webp"
+    },
+    {
+      "texte": "Du vélo.",
+      "image": "/lib/images/tcf/catalogue/actions/faire-du-velo.webp"
+    }
+  ],
+  "gram-co-mobile-a2-025-p1-suite-3": [
+    {
+      "texte": "L’escalade.",
+      "image": "/lib/images/tcf/qcm-audit/co306-escalade-dessine.webp"
+    },
+    {
+      "texte": "Le rafting.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/rafting.webp"
+    },
+    {
+      "texte": "La natation.",
+      "image": "/lib/images/tcf/catalogue/actions/nager-a-la-piscine.webp"
+    }
+  ],
+  "gram-co-mobile-a2-025-p1-suite-4": [
+    {
+      "texte": "Dans un château.",
+      "image": "/lib/images/tcf/co/bg/chateau.webp"
+    },
+    {
+      "texte": "Dans un parc en ville.",
+      "image": "/lib/images/tcf/co/bg/parc.webp"
+    },
+    {
+      "texte": "Sur un bateau.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bateau.webp"
+    }
+  ],
+  "gram-co-mobile-a2-025-p1-suite-5": [
+    {
+      "texte": "Le tir à l’arc.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/tir-a-l-arc.webp"
+    },
+    {
+      "texte": "Le VTT.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/qcm-vehicule-vtt-ivoire.webp"
+    },
+    {
+      "texte": "Le tennis.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tennis.webp"
+    }
+  ],
+  "gram-co-mobile-a2-026-p1-suite-1": [
+    {
+      "texte": "Un CV.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/cv-en-papier-162a.webp"
+    },
+    {
+      "texte": "Un menu.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/extension573-menu-restaurant.webp"
+    },
+    {
+      "texte": "Un billet de train.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/billet-de-train-136b.webp"
+    }
+  ],
+  "gram-co-mobile-a2-029-p1-suite-4": [
+    {
+      "texte": "Au tennis.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tennis-homme.webp"
+    },
+    {
+      "texte": "Au football.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/football.webp"
+    },
+    {
+      "texte": "Au basket.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/basketball.webp"
+    }
+  ],
+  "gram-co-mobile-a2-033-p1-q1": [
+    {
+      "texte": "Le jardin.",
+      "image": "/lib/images/tcf/co/bg/jardin.webp"
+    },
+    {
+      "texte": "La cuisine de Damien.",
+      "image": "/lib/images/tcf/co/bg/cuisine.webp"
+    },
+    {
+      "texte": "Son salon.",
+      "image": "/lib/images/tcf/co/bg/salon.webp"
+    }
+  ],
+  "gram-co-mobile-a2-033-p1-suite-2": [
+    {
+      "texte": "Une laverie.",
+      "image": "/lib/images/tcf/qcm-audit/co306-laverie-dessine.webp"
+    },
+    {
+      "texte": "Une boulangerie.",
+      "image": "/lib/images/tcf/co/bg/boulangerie.webp"
+    },
+    {
+      "texte": "Une pharmacie.",
+      "image": "/lib/images/tcf/co/bg/pharmacie.webp"
+    }
+  ],
+  "gram-co-mobile-a2-033-p1-suite-5": [
+    {
+      "texte": "Des panneaux solaires.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/panneau-solaire.webp"
+    },
+    {
+      "texte": "Des éoliennes.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/eolienne.webp"
+    },
+    {
+      "texte": "Des antennes de télévision.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/antenne-de-television.webp"
+    }
+  ],
+  "gram-co-mobile-a2-033-p1-suite-6": [
+    {
+      "texte": "Un garage à vélos.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/garage-a-velos.webp"
+    },
+    {
+      "texte": "Une piscine.",
+      "image": "/lib/images/tcf/co/bg/piscine.webp"
+    },
+    {
+      "texte": "Un abri pour les voitures.",
+      "image": "/lib/images/vocabulaire/maison/garage.webp"
+    }
+  ],
+  "gram-co-mobile-a2-033-p1-suite-8": [
+    {
+      "texte": "Des pommes de terre.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-pommes-terre-dessinees.webp"
+    },
+    {
+      "texte": "Des courgettes.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-courgettes-dessinees.webp"
+    },
+    {
+      "texte": "Des carottes.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-carottes-dessinees.webp"
+    }
+  ],
+  "gram-co-mobile-a2-036-p1-q1": [
+    {
+      "texte": "La blanche.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bac-blanc.webp"
+    },
+    {
+      "texte": "La jaune.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bac-jaune.webp"
+    },
+    {
+      "texte": "La verte.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bac-vert.webp"
+    }
+  ],
+  "gram-co-mobile-a2-036-p1-suite-1": [
+    {
+      "texte": "La jaune.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bac-jaune.webp"
+    },
+    {
+      "texte": "La blanche.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bac-blanc.webp"
+    },
+    {
+      "texte": "La verte.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bac-vert.webp"
+    }
+  ],
+  "gram-co-mobile-a2-036-p1-suite-3": [
+    {
+      "texte": "Dans la jaune.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bac-jaune.webp"
+    },
+    {
+      "texte": "Dans la blanche.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bac-blanc.webp"
+    },
+    {
+      "texte": "Dans la verte.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bac-vert.webp"
+    }
+  ],
+  "gram-co-mobile-a2-036-p1-suite-4": [
+    {
+      "texte": "Les ampoules.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/ampoule.webp"
+    },
+    {
+      "texte": "Les boîtes de conserve.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/conserve.webp"
+    },
+    {
+      "texte": "Les pots à confiture.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/confiture.webp"
+    }
+  ],
+  "gram-co-mobile-a2-038-p1-q1": [
+    {
+      "texte": "Sur des places de stationnement.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/stationnement-en-rue.webp"
+    },
+    {
+      "texte": "Dans un centre commercial.",
+      "image": "/lib/images/tcf/co/bg/centre-commercial.webp"
+    },
+    {
+      "texte": "Sur le quai d’une gare.",
+      "image": "/lib/images/tcf/qcm-audit/qcm-delf100-quai-gare.png"
+    }
+  ],
+  "gram-co-mobile-a2-038-p1-suite-3": [
+    {
+      "texte": "Un café.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tasse-de-cafe.webp"
+    },
+    {
+      "texte": "Un jus d’orange.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-jus-orange-dessine.webp"
+    },
+    {
+      "texte": "Un verre d’eau.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-verre-eau-dessine.webp"
+    }
+  ],
+  "gram-co-mobile-a2-044-p1-q1": [
+    {
+      "texte": "Un banc.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/banc.webp"
+    },
+    {
+      "texte": "Une table de café.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/table-de-cafe.webp"
+    },
+    {
+      "texte": "Une poubelle.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/poubelle.webp"
+    }
+  ],
+  "gram-co-mobile-a2-044-p1-suite-1": [
+    {
+      "texte": "Dans les rues de la ville.",
+      "image": "/lib/images/vocabulaire/ville/rue.webp"
+    },
+    {
+      "texte": "Dans une piscine.",
+      "image": "/lib/images/tcf/co/bg/piscine.webp"
+    },
+    {
+      "texte": "Dans un gymnase.",
+      "image": "/lib/images/tcf/co/bg/gymnase.webp"
+    }
+  ],
+  "gram-co-mobile-a2-044-p1-suite-4": [
+    {
+      "texte": "Des exercices de musculation.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/musculation.webp"
+    },
+    {
+      "texte": "Des exercices de danse.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/danse.webp"
+    },
+    {
+      "texte": "Une longue pause.",
+      "image": "/lib/images/tcf/co/bg/salle-de-pause.webp"
+    }
+  ],
+  "gram-co-mobile-a2-046-p1-q1": [
+    {
+      "texte": "D’un club de randonnée.",
+      "image": "/lib/images/tcf/qcm-audit/vocab-randonnee.webp"
+    },
+    {
+      "texte": "D’un club de tennis.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tennis.webp"
+    },
+    {
+      "texte": "D’un club de lecture.",
+      "image": "/lib/images/tcf/catalogue/actions/lire-a-la-bibliotheque.webp"
+    }
+  ],
+  "gram-co-mobile-a2-046-p1-suite-1": [
+    {
+      "texte": "De la natation.",
+      "image": "/lib/images/tcf/catalogue/actions/nager-a-la-piscine.webp"
+    },
+    {
+      "texte": "Du tennis.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tennis-homme.webp"
+    },
+    {
+      "texte": "Du ski.",
+      "image": "/lib/images/tcf/qcm-audit/cfr/ski-alpin-118b.webp"
+    }
+  ],
+  "gram-co-mobile-a2-046-p2-suite-1": [
+    {
+      "texte": "Elle va nager.",
+      "image": "/lib/images/tcf/catalogue/actions/nager-a-la-piscine.webp"
+    },
+    {
+      "texte": "Elle joue du piano.",
+      "image": "/lib/images/tcf/qcm-audit/grammaire-jouer-piano-salon.webp"
+    },
+    {
+      "texte": "Elle fait du vélo.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/femme-a-velo.webp"
+    }
+  ],
+  "gram-co-mobile-a2-046-p2-suite-2": [
+    {
+      "texte": "De l’aquagym.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/aquagym.webp"
+    },
+    {
+      "texte": "Du yoga.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/yoga.webp"
+    },
+    {
+      "texte": "Du vélo.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/femme-a-velo.webp"
+    }
+  ],
+  "gram-co-mobile-a2-046-p3-q1": [
+    {
+      "texte": "Du piano.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/piano.webp"
+    },
+    {
+      "texte": "De la guitare.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/guitare.webp"
+    },
+    {
+      "texte": "Du violon.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/violon.webp"
+    }
+  ],
+  "gram-co-mobile-a2-046-p3-suite-2": [
+    {
+      "texte": "Du yoga.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/yoga.webp"
+    },
+    {
+      "texte": "De la boxe.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/boxe.webp"
+    },
+    {
+      "texte": "De l’aquagym.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/aquagym.webp"
+    }
+  ],
+  "gram-co-mobile-a2-048-p1-q1": [
+    {
+      "texte": "Il lisait un livre.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/voyageur-lisant.webp"
+    },
+    {
+      "texte": "Il regardait une vidéo.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/voyageur-regardant-une-video.webp"
+    },
+    {
+      "texte": "Il téléphonait.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/voyageur-telephonant.webp"
+    }
+  ],
+  "gram-co-mobile-a2-048-p1-q2": [
+    {
+      "texte": "Au poste de police.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/poste-de-police-dans-un-quartier.webp"
+    },
+    {
+      "texte": "À la banque.",
+      "image": "/lib/images/tcf/co/bg/banque.webp"
+    },
+    {
+      "texte": "Chez le serrurier.",
+      "image": "/lib/images/tcf/catalogue/metiers/serrurier.webp"
+    }
+  ],
+  "gram-co-mobile-a2-048-p1-suite-1": [
+    {
+      "texte": "Son sac.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/sac-a-dos.webp"
+    },
+    {
+      "texte": "Sa veste.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/veste.webp"
+    },
+    {
+      "texte": "Sa montre.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/montre.webp"
+    }
+  ],
+  "gram-co-mobile-a2-048-p1-suite-6": [
+    {
+      "texte": "La carte d’identité d’Alexis.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vocab-carte-identite.webp"
+    },
+    {
+      "texte": "Le passeport de Chafika.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/passeport.webp"
+    },
+    {
+      "texte": "Un contrat de location.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/extension573-contrat-location.webp"
+    }
+  ],
+  "gram-co-mobile-a2-051-p1-q1": [
+    {
+      "texte": "Dans sa salle de bain.",
+      "image": "/lib/images/tcf/qcm-audit/salle-de-bains-avec-douche-et-lave-linge.webp"
+    },
+    {
+      "texte": "Dans sa cuisine.",
+      "image": "/lib/images/tcf/co/bg/cuisine.webp"
+    },
+    {
+      "texte": "Dans son couloir.",
+      "image": "/lib/images/vocabulaire/maison/couloir.webp"
+    }
+  ],
+  "gram-co-mobile-a2-051-p3-q2": [
+    {
+      "texte": "Dehors.",
+      "image": "/lib/images/vocabulaire/ville/rue.webp"
+    },
+    {
+      "texte": "Dans sa voiture.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/voiture.webp"
+    },
+    {
+      "texte": "Dans sa chambre.",
+      "image": "/lib/images/tcf/co/bg/chambre.webp"
+    }
+  ],
+  "gram-co-mobile-a2-051-p3-suite-2": [
+    {
+      "texte": "Un pyjama.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/pyjama.webp"
+    },
+    {
+      "texte": "Un costume.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/costume.webp"
+    },
+    {
+      "texte": "Un imperméable.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/extension573-impermeable-simple.webp"
+    }
+  ],
+  "gram-co-mobile-a2-051-p3-suite-3": [
+    {
+      "texte": "Les pompiers.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/pompier-detoure.webp"
+    },
+    {
+      "texte": "Son voisin.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/un-voisin-sur-le-seuil.webp"
+    },
+    {
+      "texte": "Le maçon.",
+      "image": "/lib/images/tcf/catalogue/metiers/macon.webp"
+    }
+  ],
+  "gram-co-mobile-a2-053-p1-q2": [
+    {
+      "texte": "Une pièce d’un euro.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/euro.webp"
+    },
+    {
+      "texte": "Un autre couteau.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/couteau.webp"
+    },
+    {
+      "texte": "Une lettre.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/lettre-dans-une-enveloppe-047b.webp"
+    }
+  ],
+  "gram-co-mobile-a2-053-p1-suite-3": [
+    {
+      "texte": "Ils touchent du bois.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/toucher-du-bois.webp"
+    },
+    {
+      "texte": "Ils allument une bougie.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/allumer-une-bougie.webp"
+    },
+    {
+      "texte": "Ils tapent dans leurs mains.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/taper-dans-les-mains.webp"
+    }
+  ],
+  "gram-co-mobile-a2-053-p1-suite-4": [
+    {
+      "texte": "Une échelle.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/echelle.webp"
+    },
+    {
+      "texte": "Une table.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/table.webp"
+    },
+    {
+      "texte": "Un pont.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/pont.webp"
+    }
+  ],
+  "gram-co-mobile-a2-055-p1-q2": [
+    {
+      "texte": "À 11 h.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/onze-heures.webp"
+    },
+    {
+      "texte": "À 9 h.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/neuf-heures.webp"
+    },
+    {
+      "texte": "À 10 h.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/dix-heures.webp"
+    }
+  ],
+  "gram-co-mobile-a2-055-p1-suite-1": [
+    {
+      "texte": "Un compteur électrique.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/compteur-electrique.webp"
+    },
+    {
+      "texte": "Un robinet.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/robinet.webp"
+    },
+    {
+      "texte": "Une serrure.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/serrure.webp"
+    }
+  ],
+  "gram-co-mobile-a2-056-p1-q1": [
+    {
+      "texte": "Son ordinateur.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/ordinateur.webp"
+    },
+    {
+      "texte": "Son téléphone.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/smartphone.webp"
+    },
+    {
+      "texte": "Son imprimante.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/imprimante.webp"
+    }
+  ],
+  "gram-co-mobile-a2-058-p2-suite-3": [
+    {
+      "texte": "En jean et baskets.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/jean-et-baskets.webp"
+    },
+    {
+      "texte": "En costume et cravate.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/costume-et-cravate.webp"
+    },
+    {
+      "texte": "En blouse et bottes.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/blouse-et-bottes.webp"
+    }
+  ],
+  "gram-co-mobile-a2-058-p3-q1": [
+    {
+      "texte": "À 9 h.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/neuf-heures.webp"
+    },
+    {
+      "texte": "À 8 h.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/huit-heures.webp"
+    },
+    {
+      "texte": "À 10 h.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/dix-heures.webp"
+    }
+  ],
+  "gram-co-mobile-a2-058-p3-suite-2": [
+    {
+      "texte": "Un costume avec une cravate.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/costume-et-cravate.webp"
+    },
+    {
+      "texte": "Un jean avec des baskets.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/jean-et-baskets.webp"
+    },
+    {
+      "texte": "Une blouse avec des bottes.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/blouse-et-bottes.webp"
+    }
+  ],
+  "gram-co-mobile-a2-063-p1-q1": [
+    {
+      "texte": "Au café.",
+      "image": "/lib/images/tcf/co/bg/cafe.webp"
+    },
+    {
+      "texte": "À la mairie.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/mairie-dans-un-paysage.webp"
+    },
+    {
+      "texte": "À la bibliothèque.",
+      "image": "/lib/images/tcf/co/bg/bibliotheque.webp"
+    }
+  ],
+  "gram-co-mobile-a2-063-p1-suite-4": [
+    {
+      "texte": "Dans les petits commerces.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/boutique.webp"
+    },
+    {
+      "texte": "Dans le métro.",
+      "image": "/lib/images/tcf/qcm-audit/co306-station-metro-dessine.webp"
+    },
+    {
+      "texte": "Dans les hôpitaux.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/entree-hopital.webp"
+    }
+  ],
+  "gram-co-mobile-a2-063-p1-suite-7": [
+    {
+      "texte": "Des sorties au théâtre.",
+      "image": "/lib/images/tcf/co/bg/theatre.webp"
+    },
+    {
+      "texte": "Des sorties à la piscine.",
+      "image": "/lib/images/tcf/co/bg/piscine.webp"
+    },
+    {
+      "texte": "Des sorties à la plage.",
+      "image": "/lib/images/tcf/co/bg/plage.webp"
+    }
+  ],
+  "gram-co-mobile-a2-065-p1-suite-2": [
+    {
+      "texte": "Les manches sont de longueurs différentes.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/robe-manches-asymetriques.webp"
+    },
+    {
+      "texte": "Les deux manches sont très courtes.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/robe-manches-courtes.webp"
+    },
+    {
+      "texte": "La robe n’a pas de manches.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/robe-sans-manches.webp"
+    }
+  ],
+  "gram-co-mobile-a2-065-p1-suite-3": [
+    {
+      "texte": "Le vert moutarde et le rouge.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/vert-moutarde-et-rouge.webp"
+    },
+    {
+      "texte": "Le bleu et le blanc.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/bleu-et-blanc.webp"
+    },
+    {
+      "texte": "Le gris et le violet.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/gris-et-violet.webp"
+    }
+  ],
+  "gram-co-mobile-a2-065-p1-suite-5": [
+    {
+      "texte": "Une veste noire.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/veste-noire.webp"
+    },
+    {
+      "texte": "Une chemise bleue.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/chemise-bleue-claire.webp"
+    },
+    {
+      "texte": "Un pantalon gris.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/pantalon-gris.webp"
+    }
+  ],
+  "gram-co-mobile-a2-068-p1-q1": [
+    {
+      "texte": "Refaire la plomberie.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/reparer-des-tuyaux.webp"
+    },
+    {
+      "texte": "Installer une porte.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/installer-une-porte.webp"
+    },
+    {
+      "texte": "Poser du carrelage.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/poser-du-carrelage.webp"
+    }
+  ],
+  "gram-co-mobile-a2-068-p1-suite-2": [
+    {
+      "texte": "Faire de la peinture.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/peindre-un-mur.webp"
+    },
+    {
+      "texte": "Réparer des tuyaux.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/reparer-des-tuyaux.webp"
+    },
+    {
+      "texte": "Couper les cheveux.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/couper-les-cheveux.webp"
+    }
+  ],
+  "gram-co-mobile-a2-068-p1-suite-3": [
+    {
+      "texte": "Du jardinage.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/jardiner-corrige.webp"
+    },
+    {
+      "texte": "Du baby-sitting.",
+      "image": "/lib/images/tcf/catalogue/actions/baby-sitting.webp"
+    },
+    {
+      "texte": "De la couture.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/faire-de-la-couture.webp"
+    }
+  ],
+  "gram-co-mobile-a2-068-p1-suite-7": [
+    {
+      "texte": "Des rideaux.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/rideau.webp"
+    },
+    {
+      "texte": "Un tapis.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tapis.webp"
+    },
+    {
+      "texte": "Une table.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/table.webp"
+    }
+  ],
+  "gram-co-mobile-a2-070-p1-suite-3": [
+    {
+      "texte": "Le chocolat.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/chocolat.webp"
+    },
+    {
+      "texte": "Le fromage.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/fromage.webp"
+    },
+    {
+      "texte": "Le miel.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/miel.webp"
+    }
+  ],
+  "gram-co-mobile-a2-070-p3-suite-1": [
+    {
+      "texte": "Des bananes.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/banane.webp"
+    },
+    {
+      "texte": "Des raisins.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/raisin.webp"
+    },
+    {
+      "texte": "Des fraises.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/fraise.webp"
+    }
+  ],
+  "gram-co-mobile-a2-072-p2-suite-2": [
+    {
+      "texte": "Des crayons de couleur.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/crayons-de-couleur.webp"
+    },
+    {
+      "texte": "Des ciseaux et du papier.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/ciseaux-et-papier.webp"
+    },
+    {
+      "texte": "De la pâte à modeler.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/pate-a-modeler.webp"
+    }
+  ],
+  "gram-co-mobile-a2-075-p1-suite-2": [
+    {
+      "texte": "Un bar à huîtres.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/bar-a-huitres.webp"
+    },
+    {
+      "texte": "Une crêperie.",
+      "image": "/lib/images/tcf/co/bg/creperie.webp"
+    },
+    {
+      "texte": "Une pizzeria.",
+      "image": "/lib/images/tcf/co/bg/pizzeria.webp"
+    }
+  ],
+  "gram-co-mobile-a2-077-p1-suite-1": [
+    {
+      "texte": "D’un tableau.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tableau-minimaliste.webp"
+    },
+    {
+      "texte": "D’une sculpture.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/sculpture.webp"
+    },
+    {
+      "texte": "D’un livre.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/livre.webp"
+    }
+  ],
+  "gram-co-mobile-a2-080-p1-q1": [
+    {
+      "texte": "Un lapin rose.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/lapin-rose.webp"
+    },
+    {
+      "texte": "Une cigogne blanche.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/cigogne-blanche.webp"
+    },
+    {
+      "texte": "Un chat noir.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/chat-noir.webp"
+    }
+  ],
+  "gram-co-mobile-a2-080-p1-suite-4": [
+    {
+      "texte": "La sculpture.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/sculpture.webp"
+    },
+    {
+      "texte": "La photographie.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/photographie.webp"
+    },
+    {
+      "texte": "La danse.",
+      "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/danse.webp"
+    }
+  ]
+}

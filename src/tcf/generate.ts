@@ -95,6 +95,7 @@ function buildFormVariant(
     lettre: TCF_LETTRES[i] ?? String(i + 1),
     texte: 'texte' in c ? c.texte : undefined,
     image: 'image' in c ? c.image : undefined,
+    ...('alt' in c && c.alt ? { alt: c.alt } : {}),
     correct: c.correct === true,
   }))
   return {

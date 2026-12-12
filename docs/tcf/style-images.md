@@ -4,11 +4,11 @@ Les images du commit **`48a753d8`** définissent le rendu peint des scènes. Le 
 
 - Peinture numérique semi-réaliste détaillée, volumes doux et progressifs, contours fins et discrets, couleurs naturelles chaleureuses.
 - Objets isolés **détourés sur fond transparent**, avec des matières détaillées et des contours nets. Les marges et les ouvertures de la silhouette sont transparentes. [Référence visuelle des objets](references/objet-detoure-tcf.webp)
-- Scènes et personnages dans le même traitement peint. Varier les visages, origines, genres, âges, morphologies et situations de handicap de façon naturelle, sans stéréotypes.
+- Scènes et personnages dans le même traitement peint. Pour les lieux et les bâtiments, composer un paysage ou un décor lisible et choisir un cadre sans drapeau ni emblème national accessoire. Pour un métier, montrer la personne et sa tenue ou son action caractéristique. Varier les visages, origines, genres, âges, morphologies et situations de handicap de façon naturelle, sans stéréotypes.
 - Illustrations de choix et scènes CE/CO : paysage **4:3 exact**, sujet entier et composition lisible. Préserver le sens de toute la réponse, les couleurs et les quantités pertinentes. Aucun montant, date, jour ou mois ; les horloges restent possibles.
 - Documents CE complets : suivre [affiches-ce.md](affiches-ce.md), en portrait ou paysage selon la lisibilité, avec le texte suisse, les horaires, dates et prix CHF de la source. Typographie géométrique proche de Century Gothic, aucun surlignage ni horloge décorative trompeuse.
 
-Pour générer ou reprendre un objet isolé, joindre la [référence détourée](references/objet-detoure-tcf.webp) et exporter en PNG ou WebP avec transparence alpha. Contrôler le sujet entier et ses contours sur un fond clair et un fond sombre. Un QCM illustré garde une échelle et un cadrage cohérents entre ses choix.
+Pour générer ou reprendre un objet isolé, joindre la [référence détourée](references/objet-detoure-tcf.webp) et exporter en PNG ou WebP avec transparence alpha. Contrôler le sujet entier et ses contours sur un fond clair et un fond sombre. Un QCM illustré garde une échelle et un cadrage cohérents entre ses choix. Exemples pour Mobile A2 [verre d’eau](../../public/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-verre-eau-dessine.webp) et [chemise blanche](../../public/lib/images/tcf/co/qcm/mobile-a2/detoures/chemise-blanche.webp).
 
 Pour les scènes, choisir des références qui montrent le sujet et le décor attendus. Les fichiers `co834-club-musique-dessine.webp` et `co834-club-photo-dessine.webp` montrent le traitement des personnages et des matières.
 

@@ -124,6 +124,7 @@ export function switchQuestionForm(q: TcfQuestion, next: TcfTypeReponse): TcfQue
       libreLocked: q.libreLocked,
       correctionARevoir: q.correctionARevoir,
       lecture: q.lecture,
+      ecoute: q.ecoute,
       formes: nextFormes,
     },
     next,

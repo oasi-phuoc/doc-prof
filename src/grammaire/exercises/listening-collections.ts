@@ -1,4 +1,5 @@
 import mobileTracks from '../../../docs/grammaire/implementation/mobile-a2.json'
+import mobileA2ImageChoices from '../../../docs/grammaire/implementation/mobile-a2-qcm-images.json'
 import type { TcfQuestion } from '@/tcf/types'
 import type { GrammarCoEntry } from './co-bank'
 import type { GrammarCoThemeId } from './co-themes'
@@ -77,7 +78,32 @@ export function listeningCollection(tracks: readonly ListeningTrack[], collectio
   })
 }
 
+const mobileA2Images: Readonly<Partial<Record<string, readonly { texte: string; image: string }[]>>> =
+  mobileA2ImageChoices
+
+function enrichMobileA2Listening(id: string, audios: readonly string[], original: readonly TcfQuestion[]): TcfQuestion[] {
+  return enrichListening(id, audios, original).map(question => {
+    if (question.type_reponse !== 'qcm_texte' || !question.sourceKey) return question
+    const images = mobileA2Images[question.sourceKey]
+    if (!images || images.length !== question.choix.length ||
+        question.choix.some((choice, index) => choice.texte !== images[index]?.texte)) return question
+
+    return {
+      ...question,
+      formes: {
+        ...question.formes,
+        qcm_image: {
+          melanger: question.melanger,
+          choix: question.choix.map(({ id, texte, correct, fixe }, index) => ({
+            id, correct, fixe, image: images[index]!.image, alt: texte,
+          })),
+        },
+      },
+    }
+  })
+}
+
 export const mobileA2Listening = listeningCollection(mobileTracks as ListeningTrack[], {
   uploadId: 'mobile-a2', title: 'Mobile A2', level: 'A2', groupInSelector: true,
-  enrichQuestions: enrichListening,
+  enrichQuestions: enrichMobileA2Listening,
 })

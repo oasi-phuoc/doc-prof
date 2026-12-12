@@ -15,7 +15,7 @@ export type TcfListeningImageKind = 'objet' | 'scène' | 'quantité' | 'horloge'
 // —— Questions (CE / CO) ——
 
 export type TcfChoixTexte = { id: string; texte: string; correct?: boolean; fixe?: boolean }
-export type TcfChoixImage = { id: string; image: string; correct?: boolean; fixe?: boolean }
+export type TcfChoixImage = { id: string; image: string; alt?: string; correct?: boolean; fixe?: boolean }
 
 /** Variante QCM texte stockée hors de la forme active. */
 export type TcfFormeQcmTexte = { melanger?: boolean; choix: TcfChoixTexte[] }
@@ -397,7 +397,7 @@ export type TcfTypeExercice = TcfExercise['type_exercice']
 
 // —— Items rendus sur la fiche A4 (après tirage / mélange) ——
 
-export type TcfChoixRendu = { lettre: string; texte?: string; image?: string; correct: boolean }
+export type TcfChoixRendu = { lettre: string; texte?: string; image?: string; alt?: string; correct: boolean }
 
 /** Une question à l’intérieur d’un cadre Audio (trois moyens). */
 export type TcfCadreQuestion =
