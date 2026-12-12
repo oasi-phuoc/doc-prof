@@ -56,6 +56,12 @@ La banque des questions et les durées sont enregistrées dans le [registre des 
 
 Le lot publié active le mode **Image** pour 87 QCM complets et 261 choix. Les objets isolés sont détourés avec un canal alpha. Les scènes, les objets et les cadrans restent lisibles au format paysage 4:3. La question, le texte et le corrigé de la banque servent aussi au mode Image.
 
-Le quota ImageGen a interrompu la production des visuels manquants pour les questions 62, 63, 77, 79, 81, 86, 88, 92 et 95 du registre. Les questions 47, 57, 66 et 89 demandent une reprise visuelle pour distinguer clairement les trois réponses. Ces 13 questions restent disponibles dans leurs modes Texte et Phrase.
+Le quota ImageGen a interrompu la production des visuels manquants pour les questions 62, 63, 77, 79, 81, 86, 88, 92 et 95 du registre. Les questions 47, 57, 66 et 89 demandent une reprise visuelle pour distinguer clairement les trois réponses. Ces 13 questions faisaient partie du lot suivant.
 
 [Correspondances des questions et des images](ecoutes-a1-qcm-images.json) · [Consignes de génération et provenance](ecoutes-a1-qcm-prompts.json)
+
+## Choix illustrés du lot suivant
+
+Ce lot ajoute le mode **Image** à 74 questions d’écoute. Au total, 161 des 187 questions du registre disposent de trois choix illustrés. Les objets isolés ont un fond transparent. Les 26 autres questions restent disponibles en modes Texte et Phrase. Leur statut « À illustrer » figure dans le registre.
+
+[Registre des choix illustrés et en attente](ecoutes-a1-illustrations.csv)

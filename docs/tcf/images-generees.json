@@ -7381,6 +7381,1494 @@
   "pending": [],
   "images": [
     {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/deux-ordinateurs-b5220b9.webp",
+      "label": "Deux ordinateurs",
+      "sha256": "d2718a0d4cf4d583f6aa134e0878475bea5374cc08a6b8fd100b15132cae4521",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/quatre-ordinateurs-a27740b.webp",
+      "label": "Quatre ordinateurs",
+      "sha256": "a9a38bedb7cca49f73cb8c63bee28e6624755d0fc2e5c59373a2ea1019ebca12",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/tomates.webp",
+      "label": "Tomates",
+      "sha256": "20eebf63d6850c1b32c37b4a5082ce614b48d1da13113672d056ffdf1e122751",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "0d9bc15fe87393d91df6091746cd94b5725717eecfd4c9026430a3c1f5ee4e01",
+      "prompt": "Trois tomates rouges mûres entières avec tiges bien visibles."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/des-poivrons-1b8bb4e.webp",
+      "label": "Des poivrons",
+      "sha256": "d5cc1671c7d75d141a31863130ea2f82fc7a9413cfa880582a957e1a2afc3735",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/valise.webp",
+      "label": "Valise",
+      "sha256": "d980984602e144b7bcfa7705b7402ec314c5faf3270f7cda205b54056a177b18",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "664b860703de99e0148c38037923f0b257eda59279d9786c154c916def166560",
+      "prompt": "Une valise à roulettes bleu moyen, fermeture fermée et poignée escamotable rentrée."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/carton-jaune.webp",
+      "label": "Carton jaune",
+      "sha256": "a25f76540f3e85b9923e80766e9393bbe82007bd3f495f2fd97f169ef7b889a8",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "13f8dd8c44da88c1ae4d36da1375cc8821defa8c16acbe08c737d780f90c4a92",
+      "prompt": "Une petite boîte cubique de colis en carton jaune soleil fermée, légèrement en perspective, clairement un carton, sans inscription ni pictogramme."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/jambe-platre.webp",
+      "label": "Jambe platre",
+      "sha256": "c5d4c949a3d4a895219ef1e17ecc1569f8fa2f7e2e956759e90eed02eb408418",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "3e4e96d88f7a72e5bf2271745e36cdfafe93d7595117b1e31c55034af7bc3b7b",
+      "prompt": "Même type de plan pédagogique large, homme adulte de teint olive et cheveux foncés sur une chaise basse ordinaire, un long plâtre blanc s’étend du haut de la jambe sous le genou jusqu’à la cheville, clairement sur la jambe. Bras et mains sans aucun pansement et pied non blessé."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/bras-platre.webp",
+      "label": "Bras platre",
+      "sha256": "0eca9f0fd0f2f3522bab2ea2d1dd2f79ae216ac78a986df78b9f4a6362d39cd8",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "4b92eb6fab1a019a7dbe327e0164f1d6b665ee12284b827ba98d341f3cbffaea",
+      "prompt": "Homme adulte de teint olive et cheveux foncés sur une chaise basse ordinaire, un bras avec un plâtre blanc long qui couvre l’avant-bras et le coude, le bras en écharpe. Pieds et jambes visibles et en bonne santé, aucun autre pansement."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/poignet-platre.webp",
+      "label": "Poignet platre",
+      "sha256": "b6b1a87201f38ce37ba665fa333304933c0dac09cbd169bd2ef63a4fd7668180",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "c796281694cb4304d99a2c78a2b45ba93fdbfddfedb2d03ed040f1d4ef19afae",
+      "prompt": "Homme adulte de teint olive et cheveux foncés sur une chaise basse ordinaire, un tout petit plâtre blanc net autour du poignet, coude et reste du bras entièrement libres et sans écharpe. Jambes et pieds visibles en bonne santé."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/deux-cartons-jaunes-c1cf83b.webp",
+      "label": "Deux cartons jaunes",
+      "sha256": "2b24e267c65b1c48143461057f9e96705a797039381e52a15af038554aecb53f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/trois-cartons-jaunes-d00a16f.webp",
+      "label": "Trois cartons jaunes",
+      "sha256": "7d88cb2ae1db90e47554c4d1aeba857c2d974f73f79291ffa9d865000cc7a074",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cle-sous-papiers.webp",
+      "label": "Cle sous papiers",
+      "sha256": "45ab0332909e8af7ae661fa468695e714ec869399aa6d88279396faacd494f62",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "74e353d10d22ce6204048883a8da07ef0405c47139374253ae1920990ad84dbd",
+      "prompt": "Gros plan en plongée sur une table en bois clair. Une clé de voiture à poignée noire est presque cachée sous une petite pile de feuilles de papier blanc, on en voit encore le bout en métal dépasser d’un coin. Aucun panier ou chapeau, zéro texte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cle-sous-chapeau.webp",
+      "label": "Cle sous chapeau",
+      "sha256": "cc9f7ba8ba2eab8e0ff9f1af8e34d2c43c9e08bf6421fc703f3bf251953940b1",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "348ec6fb92ace35f79472aa665d8833de5fd01bf6a31458c03de98b82474e7d6",
+      "prompt": "Gros plan en plongée sur une table en bois clair. Une clé de voiture à poignée noire est sous le rebord d’un chapeau beige posé sur le plateau, une extrémité métallique dépasse du rebord, aucun papier ni panier."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cle-sous-panier.webp",
+      "label": "Cle sous panier",
+      "sha256": "642d3faa27f16b865082d3ebddce1f0fe327e2bd4866e049703f1247d9ac248f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "0bad6d93c3bad2646d2aed8f9cf4e69ebb2227fd72f955601616e9b41fecebe7",
+      "prompt": "Gros plan en plongée sur une table en bois clair. Une clé de voiture à poignée noire est presque cachée par le bord d’un petit panier rond retourné sur le plateau. Le bout métallique dépasse, aucun papier ni chapeau."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/pied-platre.webp",
+      "label": "Pied platre",
+      "sha256": "165186fb7efc07d45ff4e4201cd6e1737d21ead3e88b98c0897497fcfb111919",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "bc5fd35445e7839ccf6a2ce56c5cc893180e6e7d8a7513208d8fc99436117abc",
+      "prompt": "Homme adulte de teint olive et cheveux foncés sur une chaise basse ordinaire, un plâtre blanc couvre uniquement le pied blessé, les orteils dépassent un peu et tout le mollet reste libre. Pas de pansement sur les autres membres."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/des-livres-ad1b0b3.webp",
+      "label": "Des livres",
+      "sha256": "94ae89c8c788bc6e66dec075b15f6c33330d97984c2426b6055004d448ee1dc4",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/tickets-bus.webp",
+      "label": "Tickets bus",
+      "sha256": "77e38176c4a25a2010969072df02ef69027439065426dd9f2469e20626132f7b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma",
+      "transparent": true,
+      "source_sha256": "44e41e6e00462308aba1854b4dda704f5393bd493566960e4c96180d16df6a00",
+      "prompt": "Des tickets de bus"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/regarder-la-television.webp",
+      "label": "Regarder la television",
+      "sha256": "f0826fbe9c0282d38baa0bf2bd53acb9e4e5d27e0d3687d5337b0789a2328550",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "094b2a25fd61981b93736e50a868d79ba18ce833e8f156e834e465f3f5712986",
+      "prompt": "Une personne assise dans un salon regarde sur un grand téléviseur une émission avec une présentatrice. Écran visible de biais et sans écriture, aucune manette, aucun autre écran."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/jouer-aux-jeux-video.webp",
+      "label": "Jouer aux jeux video",
+      "sha256": "b77347cb882f047b21c007fdb1433dd324773faa7d1cda6b2f5d8aa7fdb4ad7a",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "f4f7f84dd1d609026723058e5e4a448822d8cdd867e3cf01f13fb184888a9186",
+      "prompt": "Une jeune adulte assise, manette clairement tenue à deux mains, joue à un jeu vidéo de course générique sur un écran de salon. Écran et manette bien visibles, personnage et couleurs naturels."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/faire-du-sport.webp",
+      "label": "Faire du sport",
+      "sha256": "878ae4bf3b9f7d4773099306d45676f9347d2c8cf4619331fe647c5af0706b70",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "1be4f1a7c7407deb34a7cc6f306d961f19999ea22686e11de741ac4bcc2096f1",
+      "prompt": "Deux adultes font des exercices de remise en forme en tenue de sport dans un parc, un adulte fait une fente et l’autre soulève deux petites haltères dans un coin dégagé. Mouvement naturel, sans télés, ordinateur ou téléphone."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/surfer-sur-internet.webp",
+      "label": "Surfer sur internet",
+      "sha256": "01df823230f258464bfd5720a27be21edf1b4da84874887f841723368efad90e",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "b3d96f5537406d64a69e96149cfe291ff6e01a3b4e059c4c8e97ff48968c3ea3",
+      "prompt": "Une personne consulte des pages web derrière son ordinateur portable, un doigt sur le pavé tactile. Écran de biais visible avec une mosaïque de petites vignettes et lignes neutres, sans console, manette ou jeu. Activité de navigation identifiable."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/entree-cafe-du-canal.webp",
+      "label": "Entree cafe du canal",
+      "sha256": "ae6943cd7464bacc5eede11ab95e3f557df74648a55a619b55d983f6527ff541",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "a797572e8c580545bdfacd2a98e678d7dd226916aaf501b31c3dd41a579567b0",
+      "prompt": "Façade accueillante d’un petit café comprenant des tables et tasses en terrasse, caniveau ou canal navigable clairement visible juste devant avec une rambarde, sur la berge, pas de train, pas de colonnes de musée. Auvent sans nom ni texte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/devant-la-gare.webp",
+      "label": "Devant la gare",
+      "sha256": "d1ad5280a231a5414161c793139f7d4346fbd392003a328f6daa38f68352602b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "d0191435596965f71c432dd5030fd8cbdd59ce4d2e76885d0872f0923fd33ca9",
+      "prompt": "Façade d’une gare ferroviaire contemporaine et neutre, auvent et entrée vitrée, avec un train visible à travers une ouverture latérale et quelques voyageurs dehors. Pas de drapeau, logo ni mot lisible."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/devant-le-musee.webp",
+      "label": "Devant le musee",
+      "sha256": "f36c982f72754c690eaa6184ca989e66f910c25f67fa181deda2c2ef98fca6b5",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "5707e31e86c0aba66089ae65197e50f4a0c518062b7356c741ea8cbca1175994",
+      "prompt": "Parvis d’un musée d’art contemporain à la façade neutre et entrée vitrée, une sculpture abstraite exposée dehors indique le lieu, deux visiteurs sur le parvis. Pas d’emblème ni inscription."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-10-00.webp",
+      "label": "Horloge analogique à 10 h 00",
+      "sha256": "6a5d3e37e08b18018ce546aea1cfd11414ea37fa4e1c66ac210fc97b79cea8d4",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-08-00.webp",
+      "label": "Horloge analogique à 8 h 00",
+      "sha256": "8a25e4dd63b5d865a6373302799b2bacf22cbdd26ea6538e3e815ac45e6c09dd",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-14-00.webp",
+      "label": "Horloge analogique à 14 h 00",
+      "sha256": "baac223909e74d84a31c5cb3426b4245c220a8479cbdcb333ae63f66379677c0",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/repas-en-pique-nique.webp",
+      "label": "Repas en pique nique",
+      "sha256": "cd47d1a44b97d66ed3e2f1cdf1fd331e466226486e2ec4ebd0cc63b1f359608d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "4e6f33df6d30955c9387c324348b732e2a3a6135fe68b80f8246d721885b8f97",
+      "prompt": "Trois amis adultes de profils différents prennent un pique-nique sur une nappe en plein air sur l’herbe, panier, sandwichs et fruits au milieu. Un même paysage de parc neutre."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/repas-au-cafe.webp",
+      "label": "Repas au cafe",
+      "sha256": "2da710e4d0b26e7c3463a893389bb9d08a897cca29175c66bbf3a37a72c5488b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "d4154b0c37c0a2dfc6509df6e244140a96a07896fcdf981ea5b138ead099026f",
+      "prompt": "Deux adultes prennent un repas léger à une petite table dans un café neutre. Chaque personne a une assiette de repas et une boisson, comptoir en arrière-plan, pas de panneaux."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/repas-a-la-maison.webp",
+      "label": "Repas a la maison",
+      "sha256": "8b57b60a99c0a1cb6dae1aced69a009f37e0fc054c8b753a413fc929319f0ce2",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "370df8746c415b673a9651233b60552d0ad21eef32ee712534b908558483888b",
+      "prompt": "Une petite famille partage un repas dans une salle à manger d’appartement. Une table, des chaises, des assiettes et des meubles de maison. Pas de personnel de service ni d’inscription."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/un-cahier-et-un-stylo-20d433a.webp",
+      "label": "Un cahier et un stylo",
+      "sha256": "d3526550b5b7bd92e6a86dc0195c877a733c1f24d9b98b5997f524135ce9a963",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/une-chaise-et-une-table-c5b2745.webp",
+      "label": "Une chaise et une table",
+      "sha256": "038464a9b7aca826ac928521af181fdf1385472e286bab2333a2920bde4f4ecd",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/gomme.webp",
+      "label": "Gomme",
+      "sha256": "cbc0161d01bcb2dc64c95c212ff0b787a168621dd20b41f5ab78d235a54db483",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "fbb6a7313116bce96524ff5d6257db77fff145e7289abfb38eada98b44f1a696",
+      "prompt": "Une seule gomme scolaire blanche avec manchon bleu neutre et aucun texte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/un-livre-et-une-gomme-0e75a8b.webp",
+      "label": "Un livre et une gomme",
+      "sha256": "46f5d489038725748dfe67dfd4b207cdafd6a579a4be4c2752bf6be3e6b715ad",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/trousse.webp",
+      "label": "Trousse",
+      "sha256": "ef522fcfb8237cb980204d75ed16c21c0369af422b534043a0f8f6acce992db4",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "fedc1ca23a9acb3fd00f279b07f3dbf1d517ae2d4a38252d1d8ab624dde1b334",
+      "prompt": "Une trousse d’écolier cylindrique orange douce avec fermeture éclair, sans crayons autour et pas de texte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/regle.webp",
+      "label": "Regle",
+      "sha256": "78f0b689c0a73d8037d2ee76cc9b11c8a4a77fa7f03129ccf97643dfb0fc0573",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "9bc5808a03affd557890aabc0f0f5bfeedfa8bbfa709841d767a4b55716f7a8e",
+      "prompt": "Une règle droite d’écolier en plastique transparent avec petites graduations nettes. Pas de nombre obligatoire, aucune main et aucun autre objet."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/crayon.webp",
+      "label": "Crayon",
+      "sha256": "637e7e6a0facd6cd2838fac55d55f90f21f1f35330fa9be58de74654b782d203",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": true,
+      "source_sha256": "95c9bff51fc5593334ac75263de76c52e0e65f501981078b380d80ac063ecce1",
+      "prompt": "Un crayon à papier en bois jaune taillé, avec pointe graphite, posé en diagonale, entier."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cuisiniere.webp",
+      "label": "Cuisiniere",
+      "sha256": "266f7598d3d070f4f0cb884c9d25827ae3f7a00dc1533bb08bc869f982b5d64a",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "4edce76f827a53cd7700e00ae9f1ae52b9e4b073733c3973a73d34bd101f9bcd",
+      "prompt": "Une cuisinière adulte à la peau brune, cheveux attachés et tablier professionnel unicolore, prépare un plat dans une cuisine professionnelle, elle remue une casserole. Figure et action bien visibles."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/ingenieure.webp",
+      "label": "Ingenieure",
+      "sha256": "207a58722266e3b18bbb5624387ec0b3e36c423c4fcbfd96282e4c4d250fa196",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "5d686ce66d13d14f5cdc97ee62da38c544b99e04de786adce3bd40a5ff06c8e1",
+      "prompt": "Une ingénieure adulte de teint clair avec un casque de sécurité, tient des plans techniques et examine une machine industrielle dans un atelier. Geste professionnel, aucun danger ni logo."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/informaticienne.webp",
+      "label": "Informaticienne",
+      "sha256": "4ccfb64874aa6bb059d355a88c505155b43e0709b82042c8bb2602e98231fb57",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "033427229560bf064cb104c378453d92b38014af46ffe355238853e4de3c8478",
+      "prompt": "Une informaticienne adulte de teint brun clair à lunettes, assise devant le boîtier ouvert d’un ordinateur fixe, examine les composants internes et un moniteur. Atelier calme et sans marque, gestes professionnels."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/surf.webp",
+      "label": "Surf",
+      "sha256": "ba46fc5ed08dd0969eb5afe8c7998fd67ae9f912c320f37d4979d516a509e01f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "df633a05feaa0a210e0ef6e1a6b70400f27fdb2903127f2afe38cdf4bb5a2b64",
+      "prompt": "Un adulte en combinaison glisse debout sur une planche de surf au sommet d’une petite vague, au bord de la mer. Sport clairement identifiable, pas de piscine ni bouteille de plongée."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/plongee.webp",
+      "label": "Plongee",
+      "sha256": "6fa585234f7cb979a3fbdc90e007f299cd4bb3472905083e8d6d52054b0e925b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "364e7e8b1926a8e095bb6dbbb299c23441e112d75a6a45abeed70bd4fb38f869",
+      "prompt": "Une adulte en combinaison et masque de plongeuse nage sous l’eau avec une bouteille de plongée et des palmes, en vue entière près d’un récif calme. Aucun texte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/equitation.webp",
+      "label": "Equitation",
+      "sha256": "e9039ae2f0bd18fbbbed8d06087204e696e450f2d775651902e0bb698057681c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "77d7e63a33da86fb13d302f00d6efa8c9302d88c5d5331ca328a5905c5b9460f",
+      "prompt": "Une jeune adulte aux cheveux bruns monte un cheval brun dans un manège extérieur. Casque équestre et tenue de sport, cadre qui montre entièrement personne et cheval."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/course-a-pied.webp",
+      "label": "Course a pied",
+      "sha256": "42591102e60324d305e709f44f8241cbe317c6b935209fbc66a9270e270401df",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "a394c70e1315ba1bce91125cb4bab63d81f96f28887055d2b9506df9a52040cd",
+      "prompt": "Une adulte noire court réellement à pied le long d’un sentier plat dans un parc, tenue sportive, silhouette de profil entière, bras fléchis et une jambe en l’air. Aucun vélo ni accessoire."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/badminton.webp",
+      "label": "Badminton",
+      "sha256": "b0d2f796cf8937ffd10fee4162eb9680c1d0781303e107b7c9e3d4fd8153cfb0",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "8b5838af586f5b782a6be2af7838f730ea730650fbe47e29106d645d0a744940",
+      "prompt": "Deux personnes adultes jouent au badminton de part et d’autre d’un filet, petites raquettes et volant blanc nettement visibles. Terrain simple, pas de balle jaune, pas de texte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/dessiner.webp",
+      "label": "Dessiner",
+      "sha256": "be04b46afa7c1537415ca1aad81583937880902eb592a41cb59448929b073456",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "a516132f7b64114518bc52f6aadc374aed907d7bdef0cfe19cdbba9eb9636fef",
+      "prompt": "Une adulte dessine à la mine graphite dans un carnet à une table, crayon et traits faits main visibles près du visage. Aucun livre à lire ni ordinateur."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/verre-de-lait.webp",
+      "label": "Verre de lait",
+      "sha256": "347a8e7d67606e8ec51f5d19213d18730ecd4430a2071862a2077885e788067c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma",
+      "transparent": true,
+      "source_sha256": "b8bacf1b9fd7b24ccc77c6c45d3076406d2d3d7adcc80f0778785bc5b68404c7",
+      "prompt": "Du lait"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/des-courgettes-et-des-poivrons-0129086.webp",
+      "label": "Des courgettes et des poivrons",
+      "sha256": "659a9f53a443b97b6d8168489aa678bc53df69d999fabd30667af177c72cb0b4",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/des-carottes-et-des-tomates-426c479.webp",
+      "label": "Des carottes et des tomates",
+      "sha256": "b9ddf36021e9b227464d380957131407f828c21adb23ae4ea2ff720821ba6511",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/trois-bananes-c22d128.webp",
+      "label": "Trois bananes",
+      "sha256": "0813c147bef1674829c18c3a42ef52751f514de4e1377957fe26e8df4ce38584",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/deux-bananes-d8b1a79.webp",
+      "label": "Deux bananes",
+      "sha256": "b33fca143a6b794d04d4339de73b7df7dc21ae160854303149c88fb76174a782",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/une-baguette-et-deux-croissants-2a517d8.webp",
+      "label": "Une baguette et deux croissants",
+      "sha256": "a6c80e897442d966545a0a24341ccbb9ea62894565d8ee5585ca841cb6b0c108",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/deux-baguettes-et-un-croissant-7e5e971.webp",
+      "label": "Deux baguettes et un croissant",
+      "sha256": "494a0105961c5d84b4dc3428acf5fd8e434c2908083526679bf8c1b16c4893de",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/trois-croissants-e74a8f5.webp",
+      "label": "Trois croissants",
+      "sha256": "92d69d2640e012cf279c2b8eed105ec7ce37b9ae614d33f734ccdf6840be4478",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/carte-paiement-neutre.webp",
+      "label": "Carte paiement neutre",
+      "sha256": "25b0a474d511fe00d52ae8428061cd4e2d8858d05fb54ce0b8fb65215f327688",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma",
+      "transparent": true,
+      "source_sha256": "37c80b79f098dcd92724c76f31014ea24f9fddc0cd0babff9e27d7e95008ce99",
+      "prompt": "Par carte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/avec-des-pieces-0a25a89.webp",
+      "label": "Avec des pièces",
+      "sha256": "6a3475717a36429c54d3f7cb3e3dc5fc1ad7d05a1a3dfd052c842de1b3f005a6",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Composition de sujets détourés",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cheque-neutre.webp",
+      "label": "Cheque neutre",
+      "sha256": "ec2de6549c7980d034c6ffbc55b5962ef38455c269e1f1be40f49783e6b35450",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma",
+      "transparent": true,
+      "source_sha256": "2eb5ee2711af598caa45a99fb4ccf8cb2b7939c9dd3516d607353ec3db2c9502",
+      "prompt": "Avec un chèque."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-06-15.webp",
+      "label": "Horloge analogique à 6 h 15",
+      "sha256": "1baadd0791c0cdfc1d04eef25261a02dccb21a98a07051939c094a05c2c3e28b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-06-45.webp",
+      "label": "Horloge analogique à 6 h 45",
+      "sha256": "70f3814e55f6c9cfc3b2158cbe29db92d368159bbe2cf2a18e7808b2714c56ae",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-07-30.webp",
+      "label": "Horloge analogique à 7 h 30",
+      "sha256": "e9f54170c5958d8851091afc11c8a893ce123eceec02b988ba1fc4af57dc3d54",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/se-laver-et-s-habiller.webp",
+      "label": "Se laver et s habiller",
+      "sha256": "511243efab420c3324e022be1110578b091feb9b7e22ba267fe4b999c4fb241e",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "65d334fbb7397793bdf4b70d6d6bbdde970409ecc249938a70eb40419a19b6b4",
+      "prompt": "Une femme adulte, entièrement habillée d’un pantalon et d’un t-shirt, se lave le visage au lavabo de la salle de bain. Une chemise prête à enfiler et des vêtements de jour sont posés près du lavabo, évoquant l’habillage qui suit. Pas de nudité ni miroir trompeur."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/partir-a-la-gare.webp",
+      "label": "Partir a la gare",
+      "sha256": "9507b21d464e6fc7efb820e6168dfa84fa8fc32edf6449801417e252bf937d4d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "58256550a368bb11513d928d4b771660fcd1b2028e731fb8cf485ebdaa865493",
+      "prompt": "Une femme adulte avec un manteau gris part vers l’entrée d’une gare identifiable, un sac à l’épaule et un train au loin derrière un quai. Pas de marque ni emblème."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/petit-dejeuner.webp",
+      "label": "Petit dejeuner",
+      "sha256": "cf26274afd0e5d22b695cdb9e0037f4a3c61053e812f9f876b1201b7a8c1d8d6",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "3343a0d84ec3818df8c1b9f8d3070e46ee73e28eea20d2654e3a5a11917991a7",
+      "prompt": "Une femme adulte mange un petit-déjeuner à une table de cuisine, tasse, tartine et bol, lumière du matin et tenue ordinaire. Aucun texte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-07-00.webp",
+      "label": "Horloge analogique à 7 h 00",
+      "sha256": "ba467fb494382bdd6f7a7de993d6fd21b1226a674ed1cb06028138c2bb94f3ad",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-06-00.webp",
+      "label": "Horloge analogique à 6 h 00",
+      "sha256": "1201ebcf9750a108be9e0b21b0998f64d8f8863ed1b2ef3e74ff83260c4eca74",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-09-00.webp",
+      "label": "Horloge analogique à 9 h 00",
+      "sha256": "3531836dbe3668a04b017d26750b994d7102c61cd184deb70b575cec9cc7bb83",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-11-00.webp",
+      "label": "Horloge analogique à 11 h 00",
+      "sha256": "4012b9ee527f60e29d1524b92cabdce3669158e28fd3d12f6a11d40b20994265",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-18-00.webp",
+      "label": "Horloge analogique à 18 h 00",
+      "sha256": "1201ebcf9750a108be9e0b21b0998f64d8f8863ed1b2ef3e74ff83260c4eca74",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-17-00.webp",
+      "label": "Horloge analogique à 17 h 00",
+      "sha256": "92c74575ca350f78f438bd496a81feb0b91690f448bc5eab6ec29acce32ff113",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-20-00.webp",
+      "label": "Horloge analogique à 20 h 00",
+      "sha256": "8a25e4dd63b5d865a6373302799b2bacf22cbdd26ea6538e3e815ac45e6c09dd",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/s-asseoir.webp",
+      "label": "S asseoir",
+      "sha256": "b01465d168c59524c9cb355de10ba0e107c96fefcad62417f16a2178d21643d7",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "9593a37ca6008f134cc736bf85f739fa7895ca029539451dd64ca94d9d20dc6b",
+      "prompt": "Une femme adulte est en train de s’asseoir sur une chaise ordinaire à l’intérieur, geste clair, ses genoux se plient et ses mains s’approchent de l’assise. Rien d’autre n’est montré comme action principale."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/attendre-dehors.webp",
+      "label": "Attendre dehors",
+      "sha256": "ac8af21aa0e8c9f87c3d17448f04d9d8eb6dfcd0c8f1d006773e7852e34d3e30",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "b43716043b8b8c49d807a594efec1b3a82a8949cf4716c3cb66e5e334d4c6162",
+      "prompt": "Une personne adulte debout à l’extérieur attend devant une porte fermée dans la rue. Porte et trottoir bien visibles, pas de siège, personne ne touche à la poignée."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/fermer-la-porte.webp",
+      "label": "Fermer la porte",
+      "sha256": "6ac01a72a4a39ac0567402387dc6a123a0369a97cdfbfada09e6b5bf78244756",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "5a847717476586581874978ce11ddb4f11f5e95e84935198549cb281b1cb31fb",
+      "prompt": "Une personne adulte ferme une porte ordinaire, sa main tient la poignée et le battant est à moitié fermé contre le chambranle. Pas de fenêtre manipulée, décor simple."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/ouvrir-la-bouche.webp",
+      "label": "Ouvrir la bouche",
+      "sha256": "e40260eba93e5bd18b6427a182a7b9c4f5f7630d45e45e95344b8762988dc5f9",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "bb6a0f5cdcb965010799d076acbcf7886d01be2542a653cdb1e9ae3ae07d7e59",
+      "prompt": "Une patiente adulte assise sur un siège ordinaire ouvre la bouche pour un examen simple, un médecin à côté dirige une petite lampe vers son visage. Visuel médical naturel, sans aiguille ni texte."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/ouvrir-la-fenetre.webp",
+      "label": "Ouvrir la fenetre",
+      "sha256": "eae1fd9cc8e0fe7e26741fb6b8a5727bd693ee12431bc25df0869263f317d9a4",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "b318be4221255faf56510910bc9cf5056ff3c9f105756f74312b4fbc45f978ac",
+      "prompt": "Une personne adulte ouvre les battants d’une fenêtre dans une maison et regarde dehors, une main sur le montant. Aucune porte ne bouge. Paysage neutre vert par la fenêtre."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/boire-de-l-eau.webp",
+      "label": "Boire de l eau",
+      "sha256": "c5315c4882b882cdadf0461e5cc01f431f39d3408687ca4ef38ac170a328972c",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "0fdd1a86b3c600b271d228561e1782cc34b4be0f86d5b2d6ce0a6adea019157f",
+      "prompt": "Une femme adulte porte un verre transparent d’eau claire à ses lèvres et boit. On distingue le verre, l’eau et le geste, cuisine simple."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/anniversaire.webp",
+      "label": "Anniversaire",
+      "sha256": "6b63adbb522f11cca52d012823cf3cf776f4d74f71321ece3b28892b21f5e6dc",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "b86d07ebaa19387d24c959fbef93c6cf47ae6d6cf7fb0d34cbed12a2ad900457",
+      "prompt": "Adultes et un enfant près d’une table d’anniversaire avec gâteau et quelques bougies allumées. Gestes de fête discrets, sans texte, ni décoration saisonnière ou nationale."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/mariage.webp",
+      "label": "Mariage",
+      "sha256": "7339711cceab1398e9dd66ace68281e61ede0f293b7101841c7f732077d287a6",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "53e6bcbbe65856915d096305e6e0b7ec7314a097b8764e98a8732ded25753357",
+      "prompt": "Deux personnes adultes en tenue de mariage échangent des alliances sous une petite arche fleurie et des proches les regardent, dehors dans un jardin neutre. Pas de drapeau ni élément religieux explicite."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/fete-d-ecole.webp",
+      "label": "Fete d ecole",
+      "sha256": "230c3442287ecdce1b17c41a3f53a88f55b1553b43cf6006012d540ca2f9493b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "bbefa9ea64d39d54b11780ce1c793430da28779d9b911131daee1ba6c4de3ebc",
+      "prompt": "Une petite fête pédagogique dans la cour d’une école avec des enfants et quelques parents autour de stands et d’un petit spectacle sur une estrade, sans gâteau, bougies ou bannière lisible."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/naissance.webp",
+      "label": "Naissance",
+      "sha256": "3ee5b4f7afe65c2e979fbbee791e23bec5f08688814614c17408f0ba4b922688",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "07ff8a65b211ba7e29f8095fb424a62baf0ddca123eae308607b586b605c3444",
+      "prompt": "Un parent porte doucement un nouveau-né emmailloté, un autre proche adulte est à côté, lumière naturelle douce dans une chambre simple. Événement naissance lisible, sans emblèmes."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/demenagement.webp",
+      "label": "Demenagement",
+      "sha256": "e414b19ed9723cfcb8948d266a484de48d9f0bdf787b17e0a72dcd6dc34a05f9",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "9b83e895b033bcaf91edb39b7497a500f9b4740bf5f2b55124974e4bb7ffae36",
+      "prompt": "Deux adultes transportent des cartons de déménagement et un petit meuble d’un logement vers une camionnette banalisée stationnée devant, silhouettes lisibles. Aucun mot ni drapeau."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/prendre-le-train.webp",
+      "label": "Prendre le train",
+      "sha256": "58435e74d5dd03ec1cd18f9dbee4e41367abcc77d506881bad453c206f8f2f2f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "580ee3f2b157cb594668a8265d32af724249375beaae12e9f41d809589a89063",
+      "prompt": "Un adulte monte dans un train neutre sur un quai, une jambe sur la marche, porte et train visibles sans drapeau ni texte. Pas d’avion ni autobus."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/danser.webp",
+      "label": "Danser",
+      "sha256": "29d6d5942c8475a40ad1039d125e551731d27253f350ac752787038a48dfe076",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "6677b3146f314735fdf251521dae16e088653239160071bb7399149ef2320633",
+      "prompt": "Trois adultes en tenues de ville dansent ensemble, l’un lève les bras et les autres font un pas de danse. Petit parquet en intérieur, lumière chaleureuse sans texte. Aucun microphone ni instrument joué."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/rentrer-chez-soi.webp",
+      "label": "Rentrer chez soi",
+      "sha256": "e97714117c67afab3a4075e3df2947f0ab19d4a861b52b4957c3c1711910f16f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "1da50b6678a188fe09ea390c7246b6fdb1ed00853487c4aaf226b6b36b5c8d9f",
+      "prompt": "Une femme adulte en tenue de ville ouvre la porte de son propre appartement et y rentre, sac suspendu près de l’entrée, aucune autre action. Scène simple et lisible"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/faire-les-courses.webp",
+      "label": "Faire les courses",
+      "sha256": "a7fac1f6e607c151f6e51a11cececeacbb641c085effe6b7891efd4c071f54e2",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "5f441a88cf8dd7cb86a90e5c3810f2249dd8cd84323cce3124d8460f605b96e4",
+      "prompt": "Une adulte pousse un chariot rempli de quelques fruits et produits dans un petit magasin alimentaire. Rayon simple, pas de texte ou marque."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/discotheque.webp",
+      "label": "Discotheque",
+      "sha256": "22c533da01ced25545955da7e56c80772441525a186f5ed4311d7523acd1cad6",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "28161d116fce206b39185b703e7c9849e17b09dc64dc4a59011f0c2b61237385",
+      "prompt": "Des adultes dansent dans une discothèque accueillante avec quelques faisceaux lumineux mats et une petite piste de danse, aucune enseigne ni alcool visible, des groupes variés en entier."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-20-30.webp",
+      "label": "Horloge analogique à 20 h 30",
+      "sha256": "5e616d961b5e190c1a9898ae7573f819791c9fe306bd2172de6a4b2c526c787f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-18-30.webp",
+      "label": "Horloge analogique à 18 h 30",
+      "sha256": "67b68cb878bcb565d79bc8536ae73fa2fe22d6bf02393870c7535e6f087d3e30",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-22-30.webp",
+      "label": "Horloge analogique à 22 h 30",
+      "sha256": "d9e33c50681da679f38a799fb19c9702bb5aae632d8485549257b4a2cb4b180f",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma horaire",
+      "transparent": true
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/boire-un-cafe.webp",
+      "label": "Boire un cafe",
+      "sha256": "57f3c6b3bfab768295bd92c8c894d859ff2a8f8350e8a92f72af19eeb75d41b2",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "be89629d364fbd8b2590edaf9cf11f79e0b1353523ae14c4e54fe45f44c5e558",
+      "prompt": "Un adulte assis dans un café porte à ses lèvres une petite tasse de café, soucoupe sur la table et café noir visible. Pas de texte ni marque."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/faire-les-magasins.webp",
+      "label": "Faire les magasins",
+      "sha256": "9c0e1cff195b7025d2d979134a486125611deee79c88a61138740260202d12e6",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "0ae37bb0188e7bc706d13ef36fe00547daedca0a51e9bb8b5c98356684669f75",
+      "prompt": "Une adulte regarde des vêtements dans un magasin, tient un cintre et choisit parmi des vêtements neutres. Pas de produits alimentaires ou panier de supermarché."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/match-de-foot.webp",
+      "label": "Match de foot",
+      "sha256": "81a2c8e794c5d152727ea185bae7301c61f992c7a7b2a30e13f737cb82eaccb9",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "cbf6ed2eef7a2a5e23c95c02f725e4094e3aa6dda2eb328cf686ae7ab01f3a86",
+      "prompt": "Petite compétition de football avec deux équipes dans un stade générique, un ballon et deux buts, quelques spectateurs et aucune enseigne ou drapeau."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/concert.webp",
+      "label": "Concert",
+      "sha256": "79b7a83baae326c86fc08ae2f90d4532c66e604d7829fab79b126d00ad0f7c3d",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "5e51fd8b5626d95b7a516c433f01d700ea9112956364935fa18e525bf1e3e340",
+      "prompt": "Un concert vivant avec trois musiciens qui jouent vraiment de leurs instruments sur une scène, des adultes assis au premier plan, pas de texte ni marque."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cours-de-francais.webp",
+      "label": "Cours de francais",
+      "sha256": "93809bf7f1aea0e330945f4311f64aa018cbc77deb2e7608ef9248b539dda5b2",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "2d25d1386662e0d41e97ddaa452459a408dc61ad84002e3590fb873db1e3922c",
+      "prompt": "Un adulte enseignant parle à trois étudiants adultes autour d’une table dans une salle de classe, il montre une page de grammaire sans écriture identifiable au tableau blanc, décor de cours de langues."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/train-immobile.webp",
+      "label": "Train immobile",
+      "sha256": "812c7128ee76911d42783da3afbaffbc2a73ad3b5d671772a6f9607649d95911",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "9e30ed46b570282ca278d2778d137e6a204de428a9be2580937976ef3edb859e",
+      "prompt": "Un train est complètement arrêté au quai, avec un voyageur qui attend près de la porte fermée, rails et quai stables, scène neutre. Pas de marques."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/ouverture-du-guichet.webp",
+      "label": "Ouverture du guichet",
+      "sha256": "9ab7e5a9a8311c56c3ed7884a5e708435e7857835fb9cf5f48a04915fdb06841",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "6c59d2fe0cc3e00bc3339524c5467619d44a477a60ea7963b0d4531301eaa45f",
+      "prompt": "Dans une gare neutre, un guichet fermé dont le volet est en train de se lever, une préposée et un voyageur attendent de part et d’autre. Au premier plan se trouve clairement le guichet, aucun train n’est au premier plan."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/train-qui-part.webp",
+      "label": "Train qui part",
+      "sha256": "7ff08ad12235e7300d90682789de6ab6266e9ceb2cef2cd1b299242f7d1cd395",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "626d3ed59893732a9c0ee9612a5c68dbc27c63ec67d85f3c04dc9a73d6163b77",
+      "prompt": "Un train quitte le quai en roulant, vue de trois quarts arrière avec un léger effet de mouvement dehors, les portes sont fermées et quai presque vide. Pas de logo ni drapeau."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/meteo-nuages.webp",
+      "label": "Meteo nuages",
+      "sha256": "ba0c97ec0e64377248da49104b422a5553f9ea8ddc7d2d29f63d2b1cc6550bab",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma",
+      "transparent": true,
+      "source_sha256": "4410ad3a9deeecbee021a5b3a493315736a5aec603ef78f9c291c24f123b3b73",
+      "prompt": "Nuageux"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/meteo-soleil.webp",
+      "label": "Meteo soleil",
+      "sha256": "8107d1cb5a806526464c450b18b40b5ef389b365bf4ff282b5de4ea9171be849",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma",
+      "transparent": true,
+      "source_sha256": "abcb40769e11020980fd100c1426f0cdfee45b675c26c7a1a0f5e5cca0edf3a3",
+      "prompt": "Ensoleillé"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/meteo-neige.webp",
+      "label": "Meteo neige",
+      "sha256": "7c5721171a13bc4d3368aca9983bb1ca93aa2dc2c39eb5c18e6053ef3e3edd83",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma",
+      "transparent": true,
+      "source_sha256": "a447f47700ac5e6ebb8fbf3cd40ec4ad5009ed3f44c115d286e5362528dbad13",
+      "prompt": "Neigeux"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/attention-a-la-marche.webp",
+      "label": "Attention a la marche",
+      "sha256": "6fd7c10a3c1070b2e46c2c2bf744a9cfe5ccc7128a133b97925c45ab7773c51e",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "ee9b950b4a48330461b667b37f228ea439dd139dafdbd87ac33a2ca6bac7eb72",
+      "prompt": "À la porte d’un véhicule ferroviaire, gros plan sur la marche devant un adulte qui descend avec précaution. La ligne jaune générique sur le bord de cette marche est nettement visible. Aucun texte, aucune valise en premier plan."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/ecrire-au-tableau.webp",
+      "label": "Ecrire au tableau",
+      "sha256": "bd9a5198240b55ca7d24fdbc6d16b4aeb48fa5c8f660e1b4436530af333a6605",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "47df51b5ecafd6f535132838d1d82d5fcb2b9b350a4c0502cbcdc8793567929b",
+      "prompt": "Un enseignant adulte écrit à un tableau blanc avec un marqueur et deux élèves regardent, les mots ou marques du tableau ne sont pas lisibles, main et tableau visibles."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/stylo-couleur-noir.webp",
+      "label": "Stylo couleur noir",
+      "sha256": "82c98b3391980ed2b8cb598ce321f01dc126adae7800973ef3231b1664967ba6",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma",
+      "transparent": true,
+      "source_sha256": "ba59af2f8ff0065c3f71bfbc0ac6cc53f43b8843136891aca06186260e3da0f7",
+      "prompt": "Noir"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/stylo-couleur-bleu.webp",
+      "label": "Stylo couleur bleu",
+      "sha256": "069326b6c7bd5249185527d46591caff2c0f37ce6a2ae8bc0a74d0bb4aee6e7b",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma",
+      "transparent": true,
+      "source_sha256": "3a6a1bb3d0c19233189443e7c46611e585d9628141b4419f6b85fe15c4369d5c",
+      "prompt": "Bleu"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/stylo-couleur-rouge.webp",
+      "label": "Stylo couleur rouge",
+      "sha256": "44629ecb3fb7fe9837b5169ff43f6b62c929e9374aa6f10bcdbf64446f9a3287",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "Schéma",
+      "transparent": true,
+      "source_sha256": "c7d0d1fdeee1b6b91230816d698d0bb284a5d89e0de19ede7dcbec4f3633db72",
+      "prompt": "Rouge"
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/aide-a-domicile.webp",
+      "label": "Aide a domicile",
+      "sha256": "5c4d778ddc91bf95b7f0e73f2a545ef3fc6e9d48275bf3989af6ae721360e4af",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "f1cc854b4ee2486c79073b089863b6d217d8a57082ec8fc419f04223818016e0",
+      "prompt": "Une professionnelle aide une dame âgée assise sur un fauteuil ordinaire chez elle, lui apporte un petit plateau et discute avec elle dans son salon. Pas de costume infirmier ni matériel médical."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/serveur-au-cafe.webp",
+      "label": "Serveur au cafe",
+      "sha256": "c735c13172eb2b0829fd4f1c661c0021a3eec2691c0d639ba28406e3aa98e448",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "0c57462617135ce91b36770f25f671b0497f13cba3caddf6c0bf8a377fdc97c8",
+      "prompt": "Un homme adulte avec tablier neutre travaille comme serveur et dépose une tasse sur la table d’un client dans un café. Aucun logo."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/conducteur-de-bus.webp",
+      "label": "Conducteur de bus",
+      "sha256": "02ffe9540310d918b55aea6ca13adce41730372072521768fbfc16ac4286f9a0",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "fe188cc48b86106cc1d15607336d0253514669d33b9d7fdaa97ee3a38fa9fdff",
+      "prompt": "Un homme adulte conduit un bus urbain neutre, assis au volant, vue depuis l’extérieur à travers pare-brise qui montre assez de véhicule pour l’identifier. Aucun logo ni drapeau."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/repasser.webp",
+      "label": "Repasser",
+      "sha256": "40fd9f08010999b9abdd89c2e5d0acf23011a4c210e78a1fab580e27719d7acf",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "d448300ea74ba96ff4d39df839f207f26784c3a9d19a52a7f09929199df4b8f5",
+      "prompt": "Une femme adulte utilise un fer à repasser en contact avec une chemise sur la table à repasser. Fer, chemise et geste bien lisibles, buanderie naturelle."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/coudre.webp",
+      "label": "Coudre",
+      "sha256": "c433be579a456e73a2cf39be130ac4fb5b6251b175a4a5067ae8a68e861650df",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "ea95252479324679c4b8f401af93ad4a1bf72ccc72528dfabe11132215d88c27",
+      "prompt": "Une femme adulte pousse une étoffe sous le pied d’une machine à coudre de table, bobine et aiguille visibles, elle ne tient pas d’aiguilles à tricoter ni de fer."
+    },
+    {
+      "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/tricoter.webp",
+      "label": "Tricoter",
+      "sha256": "4a61b621a7f6681af64881cbfd300fa12f363a00a8c0cf46f0015a27616ae6f3",
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Illustration"
+      ],
+      "source": "Écoutes A1, QCM Image",
+      "method": "ImageGen",
+      "transparent": false,
+      "source_sha256": "d852b33aa03e29bcc3b0b9825048b31393bc51feb63d08b891c9a8d92bdc12e9",
+      "prompt": "Une femme adulte tricote une pelote de laine avec deux aiguilles à la main, morceau de maille qui descend. Aucun fer ni machine à coudre."
+    },
+    {
       "path": "/lib/images/tcf/co/qcm/mobile-a2/suite/001-3-suite-1-1-il-realise-des-documentaires.webp",
       "label": "Il réalise des documentaires.",
       "sha256": "6975c685622da113ef94504cd794b0076af8b4e5523190da78934100f5e97946",

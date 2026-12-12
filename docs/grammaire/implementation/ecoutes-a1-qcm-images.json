@@ -1738,5 +1738,1485 @@
         "image": "/lib/images/tcf/co/qcm/ecoutes-a1/100-c-paysage-de-dunes-desertiques.webp"
       }
     ]
+  },
+  "gram-co-communication-progressive-a1-032-p1-q1": {
+    "prompt": "De combien d’ordinateurs ont-ils besoin ?",
+    "choices": [
+      {
+        "text": "Deux.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/deux-ordinateurs-b5220b9.webp"
+      },
+      {
+        "text": "Un.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/ordinateur.webp"
+      },
+      {
+        "text": "Quatre.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/quatre-ordinateurs-a27740b.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-043-p1-suite-1": {
+    "prompt": "Quel légume les personnes proposent-elles d’emporter ?",
+    "choices": [
+      {
+        "text": "Des tomates",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/tomates.webp"
+      },
+      {
+        "text": "Des carottes",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-carottes-dessinees.webp"
+      },
+      {
+        "text": "Des poivrons",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/des-poivrons-1b8bb4e.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-043-p1-suite-4": {
+    "prompt": "Dans quoi veulent-elles mettre les affaires ?",
+    "choices": [
+      {
+        "text": "Dans un sac à dos",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/sac-a-dos.webp"
+      },
+      {
+        "text": "Dans une valise",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/valise.webp"
+      },
+      {
+        "text": "Dans un carton",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/carton-jaune.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-045-p1-suite-1": {
+    "prompt": "Quelle partie du corps la personne s’est-elle cassée ?",
+    "choices": [
+      {
+        "text": "La jambe",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/jambe-platre.webp"
+      },
+      {
+        "text": "Le bras",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/bras-platre.webp"
+      },
+      {
+        "text": "Le poignet",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/poignet-platre.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-054-p1-suite-3": {
+    "prompt": "Avec quel vêtement va bien l’écharpe ?",
+    "choices": [
+      {
+        "text": "Le manteau",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/017-c-manteau.webp"
+      },
+      {
+        "text": "Le pantalon",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/pantalon-gris.webp"
+      },
+      {
+        "text": "La robe",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/robe-manches-courtes.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-057-p1-suite-2": {
+    "prompt": "Combien de cartons jaunes l’équipe reçoit-elle ?",
+    "choices": [
+      {
+        "text": "Deux",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/deux-cartons-jaunes-c1cf83b.webp"
+      },
+      {
+        "text": "Un",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/carton-jaune.webp"
+      },
+      {
+        "text": "Trois",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/trois-cartons-jaunes-d00a16f.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-060-p1-suite-5": {
+    "prompt": "Sous quoi Tanguy lui suggère-t-il de regarder sur la table ?",
+    "choices": [
+      {
+        "text": "Sous les papiers",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cle-sous-papiers.webp"
+      },
+      {
+        "text": "Sous un chapeau",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cle-sous-chapeau.webp"
+      },
+      {
+        "text": "Sous un panier",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cle-sous-panier.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-064-p1-q1": {
+    "prompt": "Qu’est-ce que Jérôme s’est cassé ?",
+    "choices": [
+      {
+        "text": "Le bras.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/bras-platre.webp"
+      },
+      {
+        "text": "La jambe.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/jambe-platre.webp"
+      },
+      {
+        "text": "Le pied.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/pied-platre.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-065-p1-suite-1": {
+    "prompt": "Que cherche à acheter la personne ?",
+    "choices": [
+      {
+        "text": "Des timbres",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/004-c-timbres-avec-des-fleurs.webp"
+      },
+      {
+        "text": "Des livres",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/des-livres-ad1b0b3.webp"
+      },
+      {
+        "text": "Des tickets de bus",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/tickets-bus.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-222-p1-q1": {
+    "prompt": "Qu’est-ce que Pierre déteste faire ?",
+    "choices": [
+      {
+        "text": "Regarder la télévision.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/regarder-la-television.webp"
+      },
+      {
+        "text": "Jouer aux jeux vidéo.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/jouer-aux-jeux-video.webp"
+      },
+      {
+        "text": "Aller au cinéma.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/bg/cinema.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-222-p1-suite-1": {
+    "prompt": "Où Pierre aime-t-il aller ?",
+    "choices": [
+      {
+        "text": "Au cinéma",
+        "correct": true,
+        "image": "/lib/images/tcf/co/bg/cinema.webp"
+      },
+      {
+        "text": "Au stade",
+        "correct": false,
+        "image": "/lib/images/tcf/co/bg/stade.webp"
+      },
+      {
+        "text": "À la piscine",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/045-b-a-la-piscine.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-222-p2-q1": {
+    "prompt": "Qu’est-ce qu’Annick adore ?",
+    "choices": [
+      {
+        "text": "Aller au cinéma.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/bg/cinema.webp"
+      },
+      {
+        "text": "Faire du sport.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/faire-du-sport.webp"
+      },
+      {
+        "text": "Surfer sur Internet.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/surfer-sur-internet.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-222-p3-suite-1": {
+    "prompt": "Qu’est-ce que Louise déteste faire ?",
+    "choices": [
+      {
+        "text": "Regarder la télévision",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/regarder-la-television.webp"
+      },
+      {
+        "text": "Jouer aux jeux vidéo",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/jouer-aux-jeux-video.webp"
+      },
+      {
+        "text": "Faire du sport",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/faire-du-sport.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-222-p4-q1": {
+    "prompt": "De quel instrument Sylvain aime-t-il jouer ?",
+    "choices": [
+      {
+        "text": "Du piano.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/piano.webp"
+      },
+      {
+        "text": "De la guitare.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/guitare.webp"
+      },
+      {
+        "text": "Du violon.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/violon.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-222-p4-suite-1": {
+    "prompt": "Qu’est-ce que Sylvain déteste ?",
+    "choices": [
+      {
+        "text": "Jouer aux jeux vidéo",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/jouer-aux-jeux-video.webp"
+      },
+      {
+        "text": "Faire du sport",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/faire-du-sport.webp"
+      },
+      {
+        "text": "Jouer du piano",
+        "correct": false,
+        "image": "/lib/images/tcf/qcm-audit/grammaire-jouer-piano-salon.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-222-p5-suite-2": {
+    "prompt": "Qu’est-ce que Manon adore faire ?",
+    "choices": [
+      {
+        "text": "Surfer sur Internet",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/surfer-sur-internet.webp"
+      },
+      {
+        "text": "Aller au cinéma",
+        "correct": false,
+        "image": "/lib/images/tcf/co/bg/cinema.webp"
+      },
+      {
+        "text": "Faire du sport",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/faire-du-sport.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-223-p1-q1": {
+    "prompt": "Où est le rendez-vous ?",
+    "choices": [
+      {
+        "text": "Devant le Café du Canal.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/entree-cafe-du-canal.webp"
+      },
+      {
+        "text": "Devant la gare.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/devant-la-gare.webp"
+      },
+      {
+        "text": "Devant le musée.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/devant-le-musee.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-223-p1-suite-1": {
+    "prompt": "Quelle activité Élise propose-t-elle ?",
+    "choices": [
+      {
+        "text": "Faire du vélo",
+        "correct": true,
+        "image": "/lib/images/tcf/catalogue/actions/faire-du-velo.webp"
+      },
+      {
+        "text": "Jouer au tennis",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tennis-homme.webp"
+      },
+      {
+        "text": "Aller nager",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/053-b-natation.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-223-p1-suite-3": {
+    "prompt": "À quelle heure se donnent-ils rendez-vous ?",
+    "choices": [
+      {
+        "text": "À 10 h",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-10-00.webp"
+      },
+      {
+        "text": "À 8 h",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-08-00.webp"
+      },
+      {
+        "text": "À 14 h",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-14-00.webp"
+      }
+    ]
+  },
+  "gram-co-communication-progressive-a1-complement-223-p1-suite-4": {
+    "prompt": "Quel type de repas évoquent-ils ?",
+    "choices": [
+      {
+        "text": "Un pique-nique",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/repas-en-pique-nique.webp"
+      },
+      {
+        "text": "Un repas au café",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/repas-au-cafe.webp"
+      },
+      {
+        "text": "Un repas à la maison",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/repas-a-la-maison.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-029-extrait-q1": {
+    "prompt": "Quels objets faut-il prendre ?",
+    "choices": [
+      {
+        "text": "Un cahier et un stylo.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/un-cahier-et-un-stylo-20d433a.webp"
+      },
+      {
+        "text": "Une chaise et une table.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/une-chaise-et-une-table-c5b2745.webp"
+      },
+      {
+        "text": "Un livre et une gomme.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/un-livre-et-une-gomme-0e75a8b.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-034-p1-suite-2": {
+    "prompt": "Quel petit objet est nommé avec le stylo ?",
+    "choices": [
+      {
+        "text": "Une gomme",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/gomme.webp"
+      },
+      {
+        "text": "Une règle",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/regle.webp"
+      },
+      {
+        "text": "Un crayon",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/crayon.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-057-extrait-q1": {
+    "prompt": "Quel métier la femme dit-elle exercer ?",
+    "choices": [
+      {
+        "text": "Cuisinière",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cuisiniere.webp"
+      },
+      {
+        "text": "Ingénieure",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/ingenieure.webp"
+      },
+      {
+        "text": "Informaticienne",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/informaticienne.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-071-q1": {
+    "prompt": "De quel sport parlent les personnes au début ?",
+    "choices": [
+      {
+        "text": "Du football",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/football.webp"
+      },
+      {
+        "text": "Du ski",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/025-c-skieur-sur-une-piste-rouge.webp"
+      },
+      {
+        "text": "Du tennis",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tennis-homme.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-071-p1-suite-1": {
+    "prompt": "Quel sport Khalil n’aime-t-il pas ?",
+    "choices": [
+      {
+        "text": "Le basket",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/basketball.webp"
+      },
+      {
+        "text": "Le football",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/football.webp"
+      },
+      {
+        "text": "La natation",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/053-b-natation.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-071-p1-suite-2": {
+    "prompt": "Quel sport dans l’eau Khalil dit-il aimer ?",
+    "choices": [
+      {
+        "text": "La natation",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/053-b-natation.webp"
+      },
+      {
+        "text": "Le surf",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/surf.webp"
+      },
+      {
+        "text": "La plongée",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/plongee.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-071-p1-suite-3": {
+    "prompt": "Quel sport avec un cheval Sophie dit-elle aimer ?",
+    "choices": [
+      {
+        "text": "L’équitation",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/equitation.webp"
+      },
+      {
+        "text": "La course à pied",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/course-a-pied.webp"
+      },
+      {
+        "text": "Le badminton",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/badminton.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-074-p1-suite-3": {
+    "prompt": "Quel loisir vient à la fin ?",
+    "choices": [
+      {
+        "text": "Les randonnées",
+        "correct": true,
+        "image": "/lib/images/tcf/qcm-audit/vocab-randonnee.webp"
+      },
+      {
+        "text": "Les jeux vidéo",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/jouer-aux-jeux-video.webp"
+      },
+      {
+        "text": "Le dessin",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/dessiner.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-082-q1": {
+    "prompt": "Quel lieu la personne cherche-t-elle ?",
+    "choices": [
+      {
+        "text": "Un hôtel",
+        "correct": true,
+        "image": "/lib/images/tcf/co/bg/hotel.webp"
+      },
+      {
+        "text": "Une école",
+        "correct": false,
+        "image": "/lib/images/tcf/co/bg/ecole.webp"
+      },
+      {
+        "text": "Un hôpital",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/entree-hopital.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-094-p1-suite-1": {
+    "prompt": "Qu’est-ce que Léa demande à boire ?",
+    "choices": [
+      {
+        "text": "Du jus d’orange",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-jus-orange-dessine.webp"
+      },
+      {
+        "text": "De l’eau",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-verre-eau-dessine.webp"
+      },
+      {
+        "text": "Du lait",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/verre-de-lait.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-102-q1": {
+    "prompt": "Quel fruit la personne mange-t-elle ?",
+    "choices": [
+      {
+        "text": "Du raisin",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/raisin.webp"
+      },
+      {
+        "text": "Des pommes",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/001-b-pommes.webp"
+      },
+      {
+        "text": "Des poires",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/007-c-poires.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-102-extrait-q1": {
+    "prompt": "Quels légumes la personne a-t-elle ?",
+    "choices": [
+      {
+        "text": "Des courgettes et des poivrons.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/des-courgettes-et-des-poivrons-0129086.webp"
+      },
+      {
+        "text": "Des carottes et des tomates.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/des-carottes-et-des-tomates-426c479.webp"
+      },
+      {
+        "text": "Des pommes de terre.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-pommes-terre-dessinees.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-102-extrait-q2": {
+    "prompt": "Que boit la personne ?",
+    "choices": [
+      {
+        "text": "Du café.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tasse-de-cafe.webp"
+      },
+      {
+        "text": "Du thé.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/059-b-the.webp"
+      },
+      {
+        "text": "De l’eau.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-verre-eau-dessine.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-102-p3-suite-1": {
+    "prompt": "Quelle boisson la personne refuse-t-elle ?",
+    "choices": [
+      {
+        "text": "Du thé",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/059-b-the.webp"
+      },
+      {
+        "text": "Du jus",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/059-c-jus.webp"
+      },
+      {
+        "text": "Du lait",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/verre-de-lait.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-107-p1-suite-2": {
+    "prompt": "Combien de bananes la cliente prend-elle ?",
+    "choices": [
+      {
+        "text": "Trois",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/trois-bananes-c22d128.webp"
+      },
+      {
+        "text": "Deux",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/deux-bananes-d8b1a79.webp"
+      },
+      {
+        "text": "Une",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/banane.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-107-extrait-q1": {
+    "prompt": "Que commande le père ?",
+    "choices": [
+      {
+        "text": "Une baguette et deux croissants.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/une-baguette-et-deux-croissants-2a517d8.webp"
+      },
+      {
+        "text": "Deux baguettes et un croissant.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/deux-baguettes-et-un-croissant-7e5e971.webp"
+      },
+      {
+        "text": "Trois croissants.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/trois-croissants-e74a8f5.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-107-extrait-q2": {
+    "prompt": "Comment le client paie-t-il ?",
+    "choices": [
+      {
+        "text": "Par carte.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/carte-paiement-neutre.webp"
+      },
+      {
+        "text": "Avec des pièces.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/avec-des-pieces-0a25a89.webp"
+      },
+      {
+        "text": "Avec un chèque.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cheque-neutre.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-115-p2-suite-1": {
+    "prompt": "Quel article est à vendre dans cet échange ?",
+    "choices": [
+      {
+        "text": "Un livre",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/livre.webp"
+      },
+      {
+        "text": "Une table",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/table.webp"
+      },
+      {
+        "text": "Un stylo",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/012-a-stylo-bleu.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-115-p3-suite-1": {
+    "prompt": "Quel fruit est à vendre ?",
+    "choices": [
+      {
+        "text": "Des fraises",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/001-a-fraises.webp"
+      },
+      {
+        "text": "Des pommes",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/001-b-pommes.webp"
+      },
+      {
+        "text": "Du raisin",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/raisin.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a11-115-p6-suite-1": {
+    "prompt": "Quel objet est annoncé à ce prix ?",
+    "choices": [
+      {
+        "text": "Un stylo",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/012-a-stylo-bleu.webp"
+      },
+      {
+        "text": "Un livre",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/livre.webp"
+      },
+      {
+        "text": "Une trousse",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/trousse.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-001-q1": {
+    "prompt": "À quelle heure Sylvie se lève-t-elle ?",
+    "choices": [
+      {
+        "text": "À 6 h 15",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-06-15.webp"
+      },
+      {
+        "text": "À 6 h 45",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-06-45.webp"
+      },
+      {
+        "text": "À 7 h 30",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-07-30.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-001-p1-suite-1": {
+    "prompt": "Que fait Sylvie juste après s’être levée ?",
+    "choices": [
+      {
+        "text": "Elle se lave et s’habille.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/se-laver-et-s-habiller.webp"
+      },
+      {
+        "text": "Elle part à la gare.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/partir-a-la-gare.webp"
+      },
+      {
+        "text": "Elle prend le petit-déjeuner.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/petit-dejeuner.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-001-p1-suite-3": {
+    "prompt": "À quelle heure Sylvie sort-elle de la maison ?",
+    "choices": [
+      {
+        "text": "7 h",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-07-00.webp"
+      },
+      {
+        "text": "6 h",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-06-00.webp"
+      },
+      {
+        "text": "8 h",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-08-00.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-001-p1-suite-4": {
+    "prompt": "Quel moyen de transport Sylvie prend-elle ?",
+    "choices": [
+      {
+        "text": "Le train",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/049-c-train.webp"
+      },
+      {
+        "text": "Le bus",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/049-a-bus.webp"
+      },
+      {
+        "text": "Le vélo",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/velo.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-010-q1": {
+    "prompt": "La personne sort à quelle heure dans la première phrase ?",
+    "choices": [
+      {
+        "text": "À 8 h",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-08-00.webp"
+      },
+      {
+        "text": "À 6 h",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-06-00.webp"
+      },
+      {
+        "text": "À 9 h",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-09-00.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-010-p1-suite-1": {
+    "prompt": "Jusqu’à quelle heure les enfants dorment-ils le week-end ?",
+    "choices": [
+      {
+        "text": "11 h",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-11-00.webp"
+      },
+      {
+        "text": "10 h",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-10-00.webp"
+      },
+      {
+        "text": "8 h",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-08-00.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-017-p1-suite-5": {
+    "prompt": "À quelle heure Nicole peut-elle visiter ?",
+    "choices": [
+      {
+        "text": "18 h",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-18-00.webp"
+      },
+      {
+        "text": "17 h",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-17-00.webp"
+      },
+      {
+        "text": "20 h",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-20-00.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-030-q1": {
+    "prompt": "Après « Entrez », quelle consigne entendez-vous ?",
+    "choices": [
+      {
+        "text": "Asseyez-vous.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/s-asseoir.webp"
+      },
+      {
+        "text": "Attendez dehors.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/attendre-dehors.webp"
+      },
+      {
+        "text": "Fermez la porte.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/fermer-la-porte.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-030-p1-suite-2": {
+    "prompt": "Que doit ouvrir la patiente pour l’examen ?",
+    "choices": [
+      {
+        "text": "La bouche",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/ouvrir-la-bouche.webp"
+      },
+      {
+        "text": "Son sac",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/084-b-cle-dans-un-sac-a-main.webp"
+      },
+      {
+        "text": "La fenêtre",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/ouvrir-la-fenetre.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-042-q1": {
+    "prompt": "De quelle action parle la première phrase ?",
+    "choices": [
+      {
+        "text": "Boire de l’eau.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/boire-de-l-eau.webp"
+      },
+      {
+        "text": "Faire du sport.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/faire-du-sport.webp"
+      },
+      {
+        "text": "Aller à l’hôpital.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/entree-hopital.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-045-q1": {
+    "prompt": "Quelle fête entend-on dans le premier message ?",
+    "choices": [
+      {
+        "text": "Un anniversaire",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/anniversaire.webp"
+      },
+      {
+        "text": "Un mariage",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/mariage.webp"
+      },
+      {
+        "text": "Une fête d’école",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/fete-d-ecole.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-045-extrait-q1": {
+    "prompt": "À quel événement la personne ne peut-elle pas aller ?",
+    "choices": [
+      {
+        "text": "À un mariage.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/mariage.webp"
+      },
+      {
+        "text": "À un anniversaire.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/anniversaire.webp"
+      },
+      {
+        "text": "À une fête d’école.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/fete-d-ecole.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-045-extrait-q2": {
+    "prompt": "De quel événement parle le message ?",
+    "choices": [
+      {
+        "text": "D’une naissance.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/naissance.webp"
+      },
+      {
+        "text": "D’un mariage.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/mariage.webp"
+      },
+      {
+        "text": "D’un déménagement.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/demenagement.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-050-p1-suite-2": {
+    "prompt": "Quel instrument est nommé ?",
+    "choices": [
+      {
+        "text": "La guitare",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/guitare.webp"
+      },
+      {
+        "text": "Le piano",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/piano.webp"
+      },
+      {
+        "text": "Le violon",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/violon.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-050-p1-suite-3": {
+    "prompt": "Quel sport est nommé ?",
+    "choices": [
+      {
+        "text": "Le ski",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/025-c-skieur-sur-une-piste-rouge.webp"
+      },
+      {
+        "text": "La natation",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/053-b-natation.webp"
+      },
+      {
+        "text": "Le tennis",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tennis-homme.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-059-q1": {
+    "prompt": "Que veut faire Simon ce week-end ?",
+    "choices": [
+      {
+        "text": "Voir un film.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/bg/cinema.webp"
+      },
+      {
+        "text": "Jouer au tennis.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/detoures/tennis-homme.webp"
+      },
+      {
+        "text": "Prendre le train.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/prendre-le-train.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-059-p1-suite-5": {
+    "prompt": "Que va faire Louise après le restaurant ?",
+    "choices": [
+      {
+        "text": "Danser",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/danser.webp"
+      },
+      {
+        "text": "Aller au cinéma",
+        "correct": false,
+        "image": "/lib/images/tcf/co/bg/cinema.webp"
+      },
+      {
+        "text": "Rentrer tout de suite",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/rentrer-chez-soi.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-062-p1-suite-3": {
+    "prompt": "Quelle sortie est proposée avec « pourquoi pas » ?",
+    "choices": [
+      {
+        "text": "Manger au restaurant",
+        "correct": true,
+        "image": "/lib/images/tcf/co/bg/restaurant.webp"
+      },
+      {
+        "text": "Voir un film",
+        "correct": false,
+        "image": "/lib/images/tcf/co/bg/cinema.webp"
+      },
+      {
+        "text": "Aller danser",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/danser.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-064-p1-suite-1": {
+    "prompt": "Que prévoit la personne pour dimanche ?",
+    "choices": [
+      {
+        "text": "Faire du sport",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/faire-du-sport.webp"
+      },
+      {
+        "text": "Aller danser",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/danser.webp"
+      },
+      {
+        "text": "Faire des courses",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/faire-les-courses.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-064-p1-suite-3": {
+    "prompt": "Que veulent-ils faire samedi soir ?",
+    "choices": [
+      {
+        "text": "Danser en discothèque",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/discotheque.webp"
+      },
+      {
+        "text": "Lire à la bibliothèque",
+        "correct": false,
+        "image": "/lib/images/tcf/catalogue/actions/lire-a-la-bibliotheque.webp"
+      },
+      {
+        "text": "Prendre le train",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/prendre-le-train.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-067-p1-suite-1": {
+    "prompt": "À quelle heure est la sortie dans la première réponse ?",
+    "choices": [
+      {
+        "text": "20 h 30",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-20-30.webp"
+      },
+      {
+        "text": "18 h 30",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-18-30.webp"
+      },
+      {
+        "text": "22 h 30",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/horloge-22-30.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-069-q1": {
+    "prompt": "Que veut faire la première personne ?",
+    "choices": [
+      {
+        "text": "Boire un café.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/boire-un-cafe.webp"
+      },
+      {
+        "text": "Aller au musée.",
+        "correct": false,
+        "image": "/lib/images/vie-scolaire/sortie/visiter-un-musee.webp"
+      },
+      {
+        "text": "Faire les magasins.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/faire-les-magasins.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-069-p1-suite-1": {
+    "prompt": "À quel événement veulent-ils assister ?",
+    "choices": [
+      {
+        "text": "Un match de foot",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/match-de-foot.webp"
+      },
+      {
+        "text": "Un concert",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/concert.webp"
+      },
+      {
+        "text": "Un cours de français",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/cours-de-francais.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-076-extrait-q2": {
+    "prompt": "Que faut-il attendre avant de descendre ?",
+    "choices": [
+      {
+        "text": "L’arrêt complet du train.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/train-immobile.webp"
+      },
+      {
+        "text": "L’ouverture du guichet.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/ouverture-du-guichet.webp"
+      },
+      {
+        "text": "Le départ du train.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/train-qui-part.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-076-p4-suite-1": {
+    "prompt": "Quel temps fait-il en Belgique ?",
+    "choices": [
+      {
+        "text": "Nuageux",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/meteo-nuages.webp"
+      },
+      {
+        "text": "Ensoleillé",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/meteo-soleil.webp"
+      },
+      {
+        "text": "Neigeux",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/meteo-neige.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-076-p4-suite-4": {
+    "prompt": "Que doit-on attacher quand le signal est allumé ?",
+    "choices": [
+      {
+        "text": "La ceinture",
+        "correct": true,
+        "image": "/lib/images/tcf/qcm-audit/co306-ceinture-securite-avion-dessine.webp"
+      },
+      {
+        "text": "Les chaussures",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/018-c-baskets.webp"
+      },
+      {
+        "text": "Les bagages",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/valise.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-077-q1": {
+    "prompt": "Au début, à quoi faut-il faire attention ?",
+    "choices": [
+      {
+        "text": "À la marche.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/attention-a-la-marche.webp"
+      },
+      {
+        "text": "À la fenêtre.",
+        "correct": false,
+        "image": "/lib/images/tcf/qcm-audit/qcm-corr19-002-fenetre-train.png"
+      },
+      {
+        "text": "À la valise.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/valise.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-077-p1-suite-3": {
+    "prompt": "Quel temps est annoncé à la fin ?",
+    "choices": [
+      {
+        "text": "Nuageux",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/meteo-nuages.webp"
+      },
+      {
+        "text": "Ensoleillé",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/meteo-soleil.webp"
+      },
+      {
+        "text": "Neigeux",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/meteo-neige.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-082-q1": {
+    "prompt": "Quelle action indique la première phrase ?",
+    "choices": [
+      {
+        "text": "Descendre à la prochaine station.",
+        "correct": true,
+        "image": "/lib/images/tcf/qcm-audit/qcm-lot20e-descendre-train.png"
+      },
+      {
+        "text": "Téléphoner dans le wagon.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/voyageur-telephonant.webp"
+      },
+      {
+        "text": "Monter dans l’avion.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/017-1-suite-1-1-monter-dans-lavion-tout-de-suite.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-082-p1-suite-2": {
+    "prompt": "Quelle action est interdite dans le wagon ?",
+    "choices": [
+      {
+        "text": "Téléphoner",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/voyageur-telephonant.webp"
+      },
+      {
+        "text": "Lire",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/voyageur-lisant.webp"
+      },
+      {
+        "text": "S’asseoir",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/mobile-a2/suite/048-1-suite-3-2-a-cote-dalexis.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-100-q1": {
+    "prompt": "Que fait l’enseignant dans la première phrase ?",
+    "choices": [
+      {
+        "text": "Il écrit au tableau.",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/ecrire-au-tableau.webp"
+      },
+      {
+        "text": "Il lit un livre.",
+        "correct": false,
+        "image": "/lib/images/tcf/catalogue/actions/lire-dans-un-fauteuil.webp"
+      },
+      {
+        "text": "Il ferme la porte.",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/fermer-la-porte.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-100-p1-suite-3": {
+    "prompt": "De quelle couleur est le stylo de la dernière phrase ?",
+    "choices": [
+      {
+        "text": "Noir",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/stylo-couleur-noir.webp"
+      },
+      {
+        "text": "Bleu",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/stylo-couleur-bleu.webp"
+      },
+      {
+        "text": "Rouge",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/stylo-couleur-rouge.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-110-q1": {
+    "prompt": "Quel travail l’entreprise propose-t-elle ?",
+    "choices": [
+      {
+        "text": "Aide à domicile",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/aide-a-domicile.webp"
+      },
+      {
+        "text": "Serveur au café",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/serveur-au-cafe.webp"
+      },
+      {
+        "text": "Conducteur de bus",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/conducteur-de-bus.webp"
+      }
+    ]
+  },
+  "gram-co-bonjour-a12-110-p1-suite-4": {
+    "prompt": "Quel travail avec le linge sait-elle faire ?",
+    "choices": [
+      {
+        "text": "Repasser",
+        "correct": true,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/repasser.webp"
+      },
+      {
+        "text": "Coudre",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/coudre.webp"
+      },
+      {
+        "text": "Tricoter",
+        "correct": false,
+        "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/tricoter.webp"
+      }
+    ]
   }
 }

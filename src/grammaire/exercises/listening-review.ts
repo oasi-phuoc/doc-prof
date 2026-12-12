@@ -51,7 +51,7 @@ function addImageChoices(question: TcfQuestion): TcfQuestion {
   if (!match || match.prompt !== question.enonce || question.choix.length !== 3) return question
   const choices = question.choix.flatMap<TcfChoixImage>(choice => {
     const image = match.choices.find(row => row.text === choice.texte && row.correct === Boolean(choice.correct))?.image
-    return image ? [{ id: choice.id, image, correct: choice.correct, fixe: choice.fixe }] : []
+    return image ? [{ id: choice.id, image, alt: choice.texte, correct: choice.correct, fixe: choice.fixe }] : []
   })
   if (choices.length !== 3) return question
   return {
