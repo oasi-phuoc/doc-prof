@@ -144,3 +144,19 @@ Les lectures sont dans `question-reading-data.json`, `question-open-reading-data
 ## Taille des banques du présent
 
 Tous les types hors CE de « Conjuguer au présent » contiennent 50 questions ou situations, y compris « Écrire une phrase utile » et « Dire une phrase utile » des verbes modaux. Leur source est `exercises/modal-production-data.json`, reconstruite par `scripts/build-modal-production.py`. La lecture des verbes modaux dispose de 20 textes originaux dans `exercises/modal-reading-data.json`, avec QCM ou réponse écrite et sauts de page. Les autres thèmes de communication conservent leurs banques existantes.
+
+## Ateliers illustrés du quotidien
+
+Les deux volumes de *La grammaire au quotidien* servent de référence pour les situations de communication et les formes de réponse. Les dialogues, exemples, choix et corrigés des nouveaux ateliers sont rédigés pour le projet. Les références aux leçons sont enregistrées dans chaque banque sous `curriculum/daily/`.
+
+Les 19 thèmes ont chacun une lecture illustrée avec 20 documents de trois questions. Dans le générateur, elles se trouvent dans **Compréhension écrite (CE)**. Une fiche peut faire travailler dans la même situation le repérage d’un mot, le choix d’une forme et la réécriture d’une phrase. Les cinq autres banques proposent des questions individuelles et illustrées. Les deux banques à compléter partagent leurs questions entre les variantes QCM et lacune.
+
+| Exercice individuel | Sous-thème | Niveau |
+| --- | --- | --- |
+| Se présenter avec être, avoir et s’appeler | Qui suis-je ? | A1 |
+| Relier chaque objet à son déterminant possessif | Les déterminants possessifs | A1 |
+| Choisir bon, bien, meilleur ou mieux | Le comparatif | A2 |
+| Donner une consigne et transformer en interdiction | L’impératif | A2 |
+| Placer lui et leur dans des phrases mélangées | Pronoms COI | A2 |
+
+Chaque question ou document utilise une illustration du projet adaptée au format A4. Le [manifeste](../../docs/grammaire/implementation/quotidien-illustrations.json) associe le fichier d’origine, le texte alternatif et la copie optimisée à son empreinte. Les corrections donnent la réponse et expliquent la règle. Les lectures relient aussi chaque correction à un extrait du document.

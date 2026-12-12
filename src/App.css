@@ -7438,6 +7438,27 @@ textarea.pill-input,
 .grammar-reading-support h3 { margin: 0 0 3mm; font-size: 1.05em; }
 .grammar-reading-genre { color: var(--muted); font-size: .9em; }
 .grammar-reading-text { white-space: pre-line; line-height: 1.6; text-align: justify; }
+.grammar-illustrated-document,
+.grammar-illustrated-practice {
+  padding: 3mm 4mm;
+  border: 1px solid color-mix(in srgb, var(--purple) 34%, white);
+  border-inline-start: 2px solid var(--purple);
+  border-radius: 2mm;
+  background: color-mix(in srgb, var(--purple) 5%, white);
+  break-inside: avoid;
+}
+.grammar-illustrated-document .grammar-reading-image-left { align-items: center; gap: 4mm; }
+.grammar-illustrated-document .grammar-reading-text { text-align: start; overflow-wrap: anywhere; }
+.grammar-illustrated-document .grammar-support-image { min-height: 22mm; }
+.grammar-illustrated-document .grammar-support-image img { max-height: 30mm; }
+.grammar-illustrated-practice {
+  display: grid;
+  grid-template-columns: minmax(0, 24mm) minmax(0, 1fr);
+  align-items: start;
+  gap: 4mm;
+}
+.grammar-illustrated-practice .grammar-support-image { margin: 0; }
+.grammar-illustrated-practice .grammar-support-image img { max-height: 21mm; }
 .grammar-production-lines .answer-line-field { height: 8mm; }
 .grammar-production-model { white-space: pre-line; line-height: 1.6; }
 .grammar-production h3 { margin: 0 0 2mm; font-size: 1em; }

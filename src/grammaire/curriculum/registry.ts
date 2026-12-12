@@ -99,6 +99,13 @@ import directions from './data/e6.json'
 import locationArticles from './data/e7.json'
 import { banksWithWordExercises } from './word-exercise-banks'
 import { pdfExerciseBanks } from './pdf-exercise-banks'
+import { communicationDecks } from './daily/communication'
+import { everydayDecks } from './daily/everyday'
+import { descriptionDecks } from './daily/description'
+import { storyDecks } from './daily/stories'
+import { discourseDecks } from './daily/discourse'
+import { practiceDecks } from './daily/practice'
+import { foundationDecks } from './daily/foundations'
 import { activityDailyBanks } from './daily-bank-aliases'
 import type { ExerciseType } from '@/math/types'
 import { assertGrammarBank } from './validation'
@@ -115,7 +122,11 @@ export const GRAMMAR_PILOT_BANKS = banksWithWordExercises(originalBanks).map(ban
       }
     : bank,
 )
-export const GRAMMAR_ACTIVE_BANKS = [...GRAMMAR_PILOT_BANKS, ...pdfExerciseBanks]
+export const GRAMMAR_ACTIVE_BANKS = [
+  ...GRAMMAR_PILOT_BANKS, ...pdfExerciseBanks,
+  ...communicationDecks, ...everydayDecks, ...descriptionDecks, ...storyDecks, ...discourseDecks,
+  ...foundationDecks, ...practiceDecks,
+]
 GRAMMAR_ACTIVE_BANKS.forEach(assertGrammarBank)
 
 export function grammarBanksForType(typeId: string): GrammarBank[] {

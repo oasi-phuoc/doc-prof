@@ -7,8 +7,9 @@ import { GrammarSentence } from './grammar-fields'
 export function GrammarReadingView({question:q,mode}:{question:GrammarQuestion;mode:PreviewMode}) {
   const u=q.unit,corrected=mode==='answers'
   if (u.kind!=='reading') return null
+  const illustrated = u.source.partition === 'daily-illustrated'
   const child=grammarReadingChild(q)
-  if (!child) return <div className="grammar-question grammar-reading-support" data-document-id={u.id}>
+  if (!child) return <div className={`grammar-question grammar-reading-support${illustrated ? ' grammar-illustrated-document' : ''}`} data-document-id={u.id}>
     <p className="grammar-reading-genre">Texte {q.readingPart?.kind==='support'?q.readingPart.documentNumber:''} · {u.genre}</p>
     <h3>{u.prompt}{q.readingPart?.kind==='support'&&q.readingPart.continued?' (suite)':''}</h3>
     {u.supportLayout==='image-left'?<div className="grammar-reading-image-left"><GrammarImageSupports supports={u.imageSupports}/><div className="grammar-reading-text">{u.text}</div></div>:<>

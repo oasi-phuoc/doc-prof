@@ -73,7 +73,7 @@ export function validGrammarUnit(value: unknown): value is GrammarUnit {
     value.pairs.every(p=>record(p)&&text(p.id)&&text(p.left)&&text(p.right)&&text(p.sourceId)) &&
     unique(value.pairs.map(p=>p.id)) && unique(value.pairs.map(p=>key(p.left))) && unique(value.pairs.map(p=>key(p.right)))
   if (value.kind==='reading') return text(value.genre) && text(value.text) && Array.isArray(value.questions) &&
-    value.questions.length>=2 && value.questions.length<=8 && value.questions.every(q=>validGrammarReadingQuestion(q,value.text as string)) &&
+    value.questions.length>=1 && value.questions.length<=8 && value.questions.every(q=>validGrammarReadingQuestion(q,value.text as string)) &&
     unique(value.questions.map(q=>q.id)) && (value.supportLayout===undefined||value.supportLayout==='image-left'&&Array.isArray(value.imageSupports)&&value.imageSupports.length===1)
   if (value.kind==='production') return ['written','oral'].includes(String(value.mode)) && text(value.task) &&
     Array.isArray(value.rubric) && value.rubric.length>=3 && value.rubric.length<=8 &&
@@ -88,7 +88,7 @@ export function assertGrammarBank(bank: GrammarBank): void {
     !Array.isArray(bank.units) || bank.units.length<(bank.presentations.includes('document-set')?20:50) || !bank.units.every(validGrammarUnit) || !unique(bank.units.map(u=>u.id))) fail()
   if (bank.presentations.includes('document-set') && bank.units.reduce((n,u)=>n+(u.kind==='reading'?u.questions.length:0),0)<50) fail()
   // New banks follow COM-02; the unit reader retains older saved questionnaires.
-  if (bank.presentations.includes('document-set') && bank.units.some(u=>u.kind==='reading'&&u.questions.length>5)) fail()
+  if (bank.presentations.includes('document-set') && bank.units.some(u=>u.kind==='reading'&&(u.questions.length<2||u.questions.length>5))) fail()
   if (!unique([...bank.units.map(u=>u.id),...bank.units.flatMap(u=>u.kind==='reading'||u.kind==='scenario'&&u.contract==='closed'?u.questions.map(q=>q.id):[])])) fail()
   if(!consistentGrammarImages(bank.units))fail()
   const meanings=bank.units.map(u=>key(u.kind==='reading'?u.text:u.kind==='scenario'?u.situation+'|'+u.turns.map(t=>t.text).join('|'):u.kind==='order'?u.answers[0]!:u.kind==='match'?u.pairs.map(p=>p.left).sort().join('|'):(u.cue?u.cue+'|':'')+u.prompt))

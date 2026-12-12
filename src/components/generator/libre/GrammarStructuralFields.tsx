@@ -82,6 +82,7 @@ export function GrammarStructuralFields({ question, edit }: { question: GrammarQ
   }
   if (unit.kind === 'order') {
     return <>
+      {unit.cue && edit('Indice', unit.cue, (cue) => replace({ ...unit, cue: cue || undefined }), review)}
       {unit.tokens.map((token, index) => edit(`Élément ${index + 1} de la solution`, token.text, (text) => {
         const tokens = replaceAt(unit.tokens, index, { ...token, text })
         const sentence = joinPhrase(tokens).replace(/[.!?]+$/, '')

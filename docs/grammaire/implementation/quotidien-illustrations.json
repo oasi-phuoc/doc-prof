@@ -1,0 +1,1010 @@
+{
+  "theorie/annoncer-son-depart": {
+    "id": "quotidien-annoncer-son-depart",
+    "src": "/lib/images/grammaire/curriculum/sha256/ee5e10124a8730eb0e100559feae8692105b222cc2de507ff24ec9cceedaf8a5.webp",
+    "sha256": "ee5e10124a8730eb0e100559feae8692105b222cc2de507ff24ec9cceedaf8a5",
+    "alt": "Une personne annonce son départ.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/annoncer-son-depart.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/arriver-au-marche": {
+    "id": "quotidien-arriver-au-marche",
+    "src": "/lib/images/grammaire/curriculum/sha256/dd2830f3cefd5df4369c7940651cc14045e0cdd88ca2a5e4c22d9aa78f5eb0e0.webp",
+    "sha256": "dd2830f3cefd5df4369c7940651cc14045e0cdd88ca2a5e4c22d9aa78f5eb0e0",
+    "alt": "Une personne arrive au marché.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/arriver-au-marche.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/attendre-a-deux-devant-la-gare": {
+    "id": "quotidien-attendre-a-deux-devant-la-gare",
+    "src": "/lib/images/grammaire/curriculum/sha256/f849226c37366ef624ad2ac2e01d44fb82b93d6a7eba055e6830c3481fdc8ef3.webp",
+    "sha256": "f849226c37366ef624ad2ac2e01d44fb82b93d6a7eba055e6830c3481fdc8ef3",
+    "alt": "Deux personnes attendent devant la gare.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/attendre-a-deux-devant-la-gare.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/attendre-seule-devant-la-gare": {
+    "id": "quotidien-attendre-seule-devant-la-gare",
+    "src": "/lib/images/grammaire/curriculum/sha256/5307fceb9207350796df56ca908b9e0e8cb685e8ef11d5fac43109ce0ba51944.webp",
+    "sha256": "5307fceb9207350796df56ca908b9e0e8cb685e8ef11d5fac43109ce0ba51944",
+    "alt": "Une personne attend devant la gare.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/attendre-seule-devant-la-gare.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/attendre-sous-labri-de-bus": {
+    "id": "quotidien-attendre-sous-labri-de-bus",
+    "src": "/lib/images/grammaire/curriculum/sha256/c2c0bf4061a531ba1faddfc24cdac3d7105361746c73f88c8832771c1f364af6.webp",
+    "sha256": "c2c0bf4061a531ba1faddfc24cdac3d7105361746c73f88c8832771c1f364af6",
+    "alt": "Une personne attend sous un abribus.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/attendre-sous-labri-de-bus.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/au-revoir-en-quittant-le-centre": {
+    "id": "quotidien-au-revoir-en-quittant-le-centre",
+    "src": "/lib/images/grammaire/curriculum/sha256/b1ca077b7b3bea816137829a444110cd6bcc57de6e067b3c6f69021dbece796d.webp",
+    "sha256": "b1ca077b7b3bea816137829a444110cd6bcc57de6e067b3c6f69021dbece796d",
+    "alt": "Deux personnes se disent au revoir devant un centre.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/au-revoir-en-quittant-le-centre.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/commencer-a-preparer-le-repas": {
+    "id": "quotidien-commencer-a-preparer-le-repas",
+    "src": "/lib/images/grammaire/curriculum/sha256/7d01cea68e5d84c9644be9afb70065294e3c5be3b203700c7dff7284174f8bf0.webp",
+    "sha256": "7d01cea68e5d84c9644be9afb70065294e3c5be3b203700c7dff7284174f8bf0",
+    "alt": "Une personne commence à préparer le repas.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/commencer-a-preparer-le-repas.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/comparer-deux-piles-de-livres": {
+    "id": "quotidien-comparer-deux-piles-de-livres",
+    "src": "/lib/images/grammaire/curriculum/sha256/48b5e2b74f01025a714397f26e21e104b891fd6b04b4902ffa0400fdd7202886.webp",
+    "sha256": "48b5e2b74f01025a714397f26e21e104b891fd6b04b4902ffa0400fdd7202886",
+    "alt": "Deux piles de livres à comparer.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/comparer-deux-piles-de-livres.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/comparer-les-moments-de-lecture": {
+    "id": "quotidien-comparer-les-moments-de-lecture",
+    "src": "/lib/images/grammaire/curriculum/sha256/f44afc51f317b7dcf1f4c1adf39e4e0c42e2e8ba431464d166399d0db862e99c.webp",
+    "sha256": "f44afc51f317b7dcf1f4c1adf39e4e0c42e2e8ba431464d166399d0db862e99c",
+    "alt": "Plusieurs moments de lecture.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/comparer-les-moments-de-lecture.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/conseiller-a-un-collegue-de-se-reposer": {
+    "id": "quotidien-conseiller-a-un-collegue-de-se-reposer",
+    "src": "/lib/images/grammaire/curriculum/sha256/781f08f2a08c87caf75a2239d1df6fe986283b7a279516395396ba009ba4b523.webp",
+    "sha256": "781f08f2a08c87caf75a2239d1df6fe986283b7a279516395396ba009ba4b523",
+    "alt": "Une personne parle à un collègue qui semble fatigué.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/conseiller-a-un-collegue-de-se-reposer.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/consulter-son-agenda-avant-de-partir": {
+    "id": "quotidien-consulter-son-agenda-avant-de-partir",
+    "src": "/lib/images/grammaire/curriculum/sha256/bd732a75b4e3203f6ed907a0be57e7a72dfd8aa375650667d06a8b5393694268.webp",
+    "sha256": "bd732a75b4e3203f6ed907a0be57e7a72dfd8aa375650667d06a8b5393694268",
+    "alt": "Une personne consulte son agenda avant de partir.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/consulter-son-agenda-avant-de-partir.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/couper-une-tranche-de-pain": {
+    "id": "quotidien-couper-une-tranche-de-pain",
+    "src": "/lib/images/grammaire/curriculum/sha256/6a52b92dac599e828ea79d8025707151dc27566f2510a54fa20ec2729ba8f723.webp",
+    "sha256": "6a52b92dac599e828ea79d8025707151dc27566f2510a54fa20ec2729ba8f723",
+    "alt": "Une personne coupe une tranche de pain.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/couper-une-tranche-de-pain.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/demander-a-un-ami-de-fermer-la-porte": {
+    "id": "quotidien-demander-a-un-ami-de-fermer-la-porte",
+    "src": "/lib/images/grammaire/curriculum/sha256/8c793ece7d627d64f5648fb8ee996e90c64d76e8f7143ebb1564bbce5b4cdf61.webp",
+    "sha256": "8c793ece7d627d64f5648fb8ee996e90c64d76e8f7143ebb1564bbce5b4cdf61",
+    "alt": "Deux personnes discutent près d’une porte.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/demander-a-un-ami-de-fermer-la-porte.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/demander-de-fermer-une-porte": {
+    "id": "quotidien-demander-de-fermer-une-porte",
+    "src": "/lib/images/grammaire/curriculum/sha256/1c5486407bf6925f1c51b84f0694ea43f0b52b6b770eca69a8917d80b69fe40f.webp",
+    "sha256": "1c5486407bf6925f1c51b84f0694ea43f0b52b6b770eca69a8917d80b69fe40f",
+    "alt": "Une personne demande de fermer la porte.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/demander-de-fermer-une-porte.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/demander-douvrir-une-porte": {
+    "id": "quotidien-demander-douvrir-une-porte",
+    "src": "/lib/images/grammaire/curriculum/sha256/b8962a120846f36ea9f2771cfcd7a463198f04a656301d3c2fbcef43c33a1d7c.webp",
+    "sha256": "b8962a120846f36ea9f2771cfcd7a463198f04a656301d3c2fbcef43c33a1d7c",
+    "alt": "Une personne demande d’ouvrir la porte.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/demander-douvrir-une-porte.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/demander-un-citron-au-marche": {
+    "id": "quotidien-demander-un-citron-au-marche",
+    "src": "/lib/images/grammaire/curriculum/sha256/18451ead39724689e3180fb37c0d16a74c19300277c060057a8284c83abc728f.webp",
+    "sha256": "18451ead39724689e3180fb37c0d16a74c19300277c060057a8284c83abc728f",
+    "alt": "Une personne demande un citron au marché.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/demander-un-citron-au-marche.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/detourees/appeler-paul": {
+    "id": "quotidien-detourees-appeler-paul",
+    "src": "/lib/images/grammaire/curriculum/sha256/ee82e1df8f566663bd636d694853e3f6989d10a61672411fbd3fa4783d29bd6f.webp",
+    "sha256": "ee82e1df8f566663bd636d694853e3f6989d10a61672411fbd3fa4783d29bd6f",
+    "alt": "Une personne parle au téléphone.",
+    "width": 440,
+    "height": 334,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/detourees/appeler-paul.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/detourees/demander-un-verre-deau": {
+    "id": "quotidien-detourees-demander-un-verre-deau",
+    "src": "/lib/images/grammaire/curriculum/sha256/f827c978c5caa8d8ed6d8ef054c84dec7aa951dcfdd900fef5cc52b1dcedf1a8.webp",
+    "sha256": "f827c978c5caa8d8ed6d8ef054c84dec7aa951dcfdd900fef5cc52b1dcedf1a8",
+    "alt": "Une personne demande un verre d’eau.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/detourees/demander-un-verre-deau.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/detourees/donner-un-livre-a-lina": {
+    "id": "quotidien-detourees-donner-un-livre-a-lina",
+    "src": "/lib/images/grammaire/curriculum/sha256/7ecd2ac15f304fbed6cb444a97a111cb4964210dff02d8c334d4c7af38fa0101.webp",
+    "sha256": "7ecd2ac15f304fbed6cb444a97a111cb4964210dff02d8c334d4c7af38fa0101",
+    "alt": "Une personne tend un livre à une autre.",
+    "width": 440,
+    "height": 335,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/detourees/donner-un-livre-a-lina.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/detourees/parler-en-francais": {
+    "id": "quotidien-detourees-parler-en-francais",
+    "src": "/lib/images/grammaire/curriculum/sha256/7a3c8b5a824a0062aa732adeb75d3443f0a7cfdca42335829236e6a9b6ae8370.webp",
+    "sha256": "7a3c8b5a824a0062aa732adeb75d3443f0a7cfdca42335829236e6a9b6ae8370",
+    "alt": "Deux personnes discutent.",
+    "width": 440,
+    "height": 325,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/detourees/parler-en-francais.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/detourees/prendre-le-bus": {
+    "id": "quotidien-detourees-prendre-le-bus",
+    "src": "/lib/images/grammaire/curriculum/sha256/21720a9634f39e73d172eb26d725bda7052d417af92a968cd77e4b11a31c73a8.webp",
+    "sha256": "21720a9634f39e73d172eb26d725bda7052d417af92a968cd77e4b11a31c73a8",
+    "alt": "Une personne prend le bus.",
+    "width": 440,
+    "height": 346,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/detourees/prendre-le-bus.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/detourees/ranger-la-salle": {
+    "id": "quotidien-detourees-ranger-la-salle",
+    "src": "/lib/images/grammaire/curriculum/sha256/de72c1ed58a9298b9ff7a8ab9a6210f0046cb8150482cc6ab46b936d54e021f7.webp",
+    "sha256": "de72c1ed58a9298b9ff7a8ab9a6210f0046cb8150482cc6ab46b936d54e021f7",
+    "alt": "Une personne range une salle.",
+    "width": 440,
+    "height": 339,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/detourees/ranger-la-salle.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/detourees/remplir-une-gourde": {
+    "id": "quotidien-detourees-remplir-une-gourde",
+    "src": "/lib/images/grammaire/curriculum/sha256/5bb85581922153eba237bf9e13cbd95c95c54e0e4e0615bc845676c6b2e682a9.webp",
+    "sha256": "5bb85581922153eba237bf9e13cbd95c95c54e0e4e0615bc845676c6b2e682a9",
+    "alt": "Une personne remplit sa gourde.",
+    "width": 440,
+    "height": 332,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/detourees/remplir-une-gourde.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/detourees/venir-a-velo": {
+    "id": "quotidien-detourees-venir-a-velo",
+    "src": "/lib/images/grammaire/curriculum/sha256/dd4e58d09a215c9fdbdde05bc76c1d60b716d558948b4b56722e610aeb676405.webp",
+    "sha256": "dd4e58d09a215c9fdbdde05bc76c1d60b716d558948b4b56722e610aeb676405",
+    "alt": "Une personne se déplace à vélo.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/detourees/venir-a-velo.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/dire-son-prenom-au-premier-cours": {
+    "id": "quotidien-dire-son-prenom-au-premier-cours",
+    "src": "/lib/images/grammaire/curriculum/sha256/51d74346308752807fb53ed6504e6c93ad6692090ceb5952ed3840ea80504ff6.webp",
+    "sha256": "51d74346308752807fb53ed6504e6c93ad6692090ceb5952ed3840ea80504ff6",
+    "alt": "Une personne se présente au premier cours.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/dire-son-prenom-au-premier-cours.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/ecouter-la-radio-en-cuisinant": {
+    "id": "quotidien-ecouter-la-radio-en-cuisinant",
+    "src": "/lib/images/grammaire/curriculum/sha256/09859017a2657aa4c3a63e1aae11584eb23ed8a1f48eb99ed8529e0355885c59.webp",
+    "sha256": "09859017a2657aa4c3a63e1aae11584eb23ed8a1f48eb99ed8529e0355885c59",
+    "alt": "Une personne cuisine avec la radio allumée.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/ecouter-la-radio-en-cuisinant.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/entrer-a-la-poste-avec-une-lettre": {
+    "id": "quotidien-entrer-a-la-poste-avec-une-lettre",
+    "src": "/lib/images/grammaire/curriculum/sha256/223f4fe1c4c9257b0c50077d57d21c703e65ab738a1727cffa6e11b42d029f54.webp",
+    "sha256": "223f4fe1c4c9257b0c50077d57d21c703e65ab738a1727cffa6e11b42d029f54",
+    "alt": "Une personne entre à la poste avec du courrier.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/entrer-a-la-poste-avec-une-lettre.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/fermer-la-route-avec-une-barriere": {
+    "id": "quotidien-fermer-la-route-avec-une-barriere",
+    "src": "/lib/images/grammaire/curriculum/sha256/efc109914cbe98dbda54dd2f7f8b37b3bcfa423e86bec00e819e481fa413b639.webp",
+    "sha256": "efc109914cbe98dbda54dd2f7f8b37b3bcfa423e86bec00e819e481fa413b639",
+    "alt": "Une barrière ferme la route.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/fermer-la-route-avec-une-barriere.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/indiquer-la-grande-salle": {
+    "id": "quotidien-indiquer-la-grande-salle",
+    "src": "/lib/images/grammaire/curriculum/sha256/21c2f3d343fbbacf2f3187dc33728c638739e916c5a84df7961790971329ee6b.webp",
+    "sha256": "21c2f3d343fbbacf2f3187dc33728c638739e916c5a84df7961790971329ee6b",
+    "alt": "Une personne montre une salle.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/indiquer-la-grande-salle.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/indiquer-qui-travaille-dans-un-atelier": {
+    "id": "quotidien-indiquer-qui-travaille-dans-un-atelier",
+    "src": "/lib/images/grammaire/curriculum/sha256/50b959e46d863fe776d19b9eb7db5b9cc97c83f8be63062aa674366b9697fd28.webp",
+    "sha256": "50b959e46d863fe776d19b9eb7db5b9cc97c83f8be63062aa674366b9697fd28",
+    "alt": "Une personne travaille dans un atelier.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/indiquer-qui-travaille-dans-un-atelier.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/kenza-se-prepare-devant-le-miroir": {
+    "id": "quotidien-kenza-se-prepare-devant-le-miroir",
+    "src": "/lib/images/grammaire/curriculum/sha256/06a8f477295987c4fc201d7f458c5a3b36f618e5a458f7fe61b4069a479f7d70.webp",
+    "sha256": "06a8f477295987c4fc201d7f458c5a3b36f618e5a458f7fe61b4069a479f7d70",
+    "alt": "Une personne se prépare devant le miroir.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/kenza-se-prepare-devant-le-miroir.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/laver-le-velo": {
+    "id": "quotidien-laver-le-velo",
+    "src": "/lib/images/grammaire/curriculum/sha256/6e939b1738e659c4884ed7661eb2a926703da7d71df26f64904f9ef99ef66c78.webp",
+    "sha256": "6e939b1738e659c4884ed7661eb2a926703da7d71df26f64904f9ef99ef66c78",
+    "alt": "Une personne nettoie un vélo.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/laver-le-velo.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/le-bus-chaque-matin": {
+    "id": "quotidien-le-bus-chaque-matin",
+    "src": "/lib/images/grammaire/curriculum/sha256/0143c6bf40b54e172625431ea00a6e221797d64765abcd8589729a06e04a7913.webp",
+    "sha256": "0143c6bf40b54e172625431ea00a6e221797d64765abcd8589729a06e04a7913",
+    "alt": "Un trajet en bus le matin.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/le-bus-chaque-matin.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/manger-une-tranche-de-pain": {
+    "id": "quotidien-manger-une-tranche-de-pain",
+    "src": "/lib/images/grammaire/curriculum/sha256/68b9e130be31ae9bdd9a0343b912c23c97399711b2bf139b550b2b019842452e.webp",
+    "sha256": "68b9e130be31ae9bdd9a0343b912c23c97399711b2bf139b550b2b019842452e",
+    "alt": "Une personne mange une tranche de pain.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/manger-une-tranche-de-pain.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/marcher-avec-son-ami": {
+    "id": "quotidien-marcher-avec-son-ami",
+    "src": "/lib/images/grammaire/curriculum/sha256/cff6ab82964d7c412cf8b484f8de222317a7785e39d8739157e077a4c95684dc.webp",
+    "sha256": "cff6ab82964d7c412cf8b484f8de222317a7785e39d8739157e077a4c95684dc",
+    "alt": "Deux personnes marchent ensemble.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/marcher-avec-son-ami.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/monter-dans-le-bus": {
+    "id": "quotidien-monter-dans-le-bus",
+    "src": "/lib/images/grammaire/curriculum/sha256/9618b6e4889c63837db175579473b3ca990dde472d0ab6da29bf455f0c081354.webp",
+    "sha256": "9618b6e4889c63837db175579473b3ca990dde472d0ab6da29bf455f0c081354",
+    "alt": "Une personne monte dans le bus.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/monter-dans-le-bus.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/monter-dans-le-bus-du-quartier": {
+    "id": "quotidien-monter-dans-le-bus-du-quartier",
+    "src": "/lib/images/grammaire/curriculum/sha256/58a8c8834147ecd4c5d127568a5a987e2d9015d244dde3e18debbd6f43e1c932.webp",
+    "sha256": "58a8c8834147ecd4c5d127568a5a987e2d9015d244dde3e18debbd6f43e1c932",
+    "alt": "Montée dans le bus du quartier.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/monter-dans-le-bus-du-quartier.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/montrer-ou-on-habite": {
+    "id": "quotidien-montrer-ou-on-habite",
+    "src": "/lib/images/grammaire/curriculum/sha256/77d022c6c84e3e7f13765f4b036bd9817c339d03d6a813e425f8f26f05a65dfa.webp",
+    "sha256": "77d022c6c84e3e7f13765f4b036bd9817c339d03d6a813e425f8f26f05a65dfa",
+    "alt": "Une personne montre son lieu d’habitation.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/montrer-ou-on-habite.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/montrer-sa-cle-aux-objets-trouves": {
+    "id": "quotidien-montrer-sa-cle-aux-objets-trouves",
+    "src": "/lib/images/grammaire/curriculum/sha256/3cde63f89557d0320403d54ea111603aace793b8ee155375160fe22e4d179fa1.webp",
+    "sha256": "3cde63f89557d0320403d54ea111603aace793b8ee155375160fe22e4d179fa1",
+    "alt": "Une personne montre une clé au bureau des objets trouvés.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/montrer-sa-cle-aux-objets-trouves.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/montrer-son-billet-au-controleur": {
+    "id": "quotidien-montrer-son-billet-au-controleur",
+    "src": "/lib/images/grammaire/curriculum/sha256/ced00361cb33b172209c53743939fd2493b1322ced4a5bfd1e26ca09b4a070a8.webp",
+    "sha256": "ced00361cb33b172209c53743939fd2493b1322ced4a5bfd1e26ca09b4a070a8",
+    "alt": "Une personne montre un billet à un contrôleur.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/montrer-son-billet-au-controleur.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/montrer-son-sac-aux-objets-trouves": {
+    "id": "quotidien-montrer-son-sac-aux-objets-trouves",
+    "src": "/lib/images/grammaire/curriculum/sha256/f2a1844e1489f53201131ece68dfba623350e57de9c40be9aa721dcedc08ab27.webp",
+    "sha256": "f2a1844e1489f53201131ece68dfba623350e57de9c40be9aa721dcedc08ab27",
+    "alt": "Une personne montre un sac aux objets trouvés.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/montrer-son-sac-aux-objets-trouves.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/montrer-un-sac-au-comptoir": {
+    "id": "quotidien-montrer-un-sac-au-comptoir",
+    "src": "/lib/images/grammaire/curriculum/sha256/964f6a5dff31ec132265e4050831767ac0ee1032fc6822b68d985c9dce812e84.webp",
+    "sha256": "964f6a5dff31ec132265e4050831767ac0ee1032fc6822b68d985c9dce812e84",
+    "alt": "Une personne montre un sac au comptoir.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/montrer-un-sac-au-comptoir.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/montrer-une-valise-au-comptoir": {
+    "id": "quotidien-montrer-une-valise-au-comptoir",
+    "src": "/lib/images/grammaire/curriculum/sha256/45d79219a22bdd1a068627cd0fbf737bb847fa5a08299a5815a9ca9b13dabdcf.webp",
+    "sha256": "45d79219a22bdd1a068627cd0fbf737bb847fa5a08299a5815a9ca9b13dabdcf",
+    "alt": "Une personne montre une valise.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/montrer-une-valise-au-comptoir.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/observer-une-salle-de-cours-claire": {
+    "id": "quotidien-observer-une-salle-de-cours-claire",
+    "src": "/lib/images/grammaire/curriculum/sha256/2abf8c46ab0346b320ce552a47e832a0911962527b7884f069b1ed6edb403095.webp",
+    "sha256": "2abf8c46ab0346b320ce552a47e832a0911962527b7884f069b1ed6edb403095",
+    "alt": "Une salle de cours lumineuse.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/observer-une-salle-de-cours-claire.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/ouvrir-un-parapluie-sous-la-pluie": {
+    "id": "quotidien-ouvrir-un-parapluie-sous-la-pluie",
+    "src": "/lib/images/grammaire/curriculum/sha256/c8a3f24895e5694132c116ba3921cfde65b2910c4537a430dc47ea5c1ad08c17.webp",
+    "sha256": "c8a3f24895e5694132c116ba3921cfde65b2910c4537a430dc47ea5c1ad08c17",
+    "alt": "Une personne ouvre son parapluie sous la pluie.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/ouvrir-un-parapluie-sous-la-pluie.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/parler-a-samir-devant-le-centre": {
+    "id": "quotidien-parler-a-samir-devant-le-centre",
+    "src": "/lib/images/grammaire/curriculum/sha256/34ee23c36630eeea6a5ac4e38b14f43d9468dd3283d7024dea9a97d52008d5cb.webp",
+    "sha256": "34ee23c36630eeea6a5ac4e38b14f43d9468dd3283d7024dea9a97d52008d5cb",
+    "alt": "Deux personnes discutent devant un centre.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/parler-a-samir-devant-le-centre.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/partir-a-velo-malgre-la-pluie": {
+    "id": "quotidien-partir-a-velo-malgre-la-pluie",
+    "src": "/lib/images/grammaire/curriculum/sha256/af58eb1cc3fab281f9aac442d1dab5504de78128a1fcbfe8315b0b00ecc2ac9f.webp",
+    "sha256": "af58eb1cc3fab281f9aac442d1dab5504de78128a1fcbfe8315b0b00ecc2ac9f",
+    "alt": "Une personne part à vélo sous la pluie.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/partir-a-velo-malgre-la-pluie.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/peser-les-pommes-au-marche": {
+    "id": "quotidien-peser-les-pommes-au-marche",
+    "src": "/lib/images/grammaire/curriculum/sha256/ff0073685bc8e93b3f7f9dee750e7a7465b77d26ff997aee647b647be508cd78.webp",
+    "sha256": "ff0073685bc8e93b3f7f9dee750e7a7465b77d26ff997aee647b647be508cd78",
+    "alt": "Des pommes sont pesées au marché.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/peser-les-pommes-au-marche.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/placer-la-cle-dans-la-boite": {
+    "id": "quotidien-placer-la-cle-dans-la-boite",
+    "src": "/lib/images/grammaire/curriculum/sha256/c4a754a496ade861f8f2337b18b3c6e6c4b2e6d41ee2b215a1a7cbd0579eeb37.webp",
+    "sha256": "c4a754a496ade861f8f2337b18b3c6e6c4b2e6d41ee2b215a1a7cbd0579eeb37",
+    "alt": "Une main place une clé dans une boîte.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/placer-la-cle-dans-la-boite.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/plan-de-deux-lignes-de-bus": {
+    "id": "quotidien-plan-de-deux-lignes-de-bus",
+    "src": "/lib/images/grammaire/curriculum/sha256/00b07ad59780cfca8cfa373bfce24e3da5e977a23def441859383cea15b0e087.webp",
+    "sha256": "00b07ad59780cfca8cfa373bfce24e3da5e977a23def441859383cea15b0e087",
+    "alt": "Un plan montre deux lignes de bus.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/plan-de-deux-lignes-de-bus.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/porter-le-pain-sur-la-terrasse": {
+    "id": "quotidien-porter-le-pain-sur-la-terrasse",
+    "src": "/lib/images/grammaire/curriculum/sha256/591ed983e9a8c86b01e8432fe79940efb0eb4073e2b53c987b9886d003d793aa.webp",
+    "sha256": "591ed983e9a8c86b01e8432fe79940efb0eb4073e2b53c987b9886d003d793aa",
+    "alt": "Une personne apporte du pain sur une terrasse.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/porter-le-pain-sur-la-terrasse.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/prendre-la-tasse-bleue": {
+    "id": "quotidien-prendre-la-tasse-bleue",
+    "src": "/lib/images/grammaire/curriculum/sha256/236bee93b3c0032704558425d11f1b2b999ec5432eb5b4eafa10711ebbbe5b08.webp",
+    "sha256": "236bee93b3c0032704558425d11f1b2b999ec5432eb5b4eafa10711ebbbe5b08",
+    "alt": "Une main prend une tasse bleue.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/prendre-la-tasse-bleue.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/prendre-quelques-pommes": {
+    "id": "quotidien-prendre-quelques-pommes",
+    "src": "/lib/images/grammaire/curriculum/sha256/93e0c26fe24205c49166b1d991472bf2ca4e2943dde303d3bd9047a16f931a6e.webp",
+    "sha256": "93e0c26fe24205c49166b1d991472bf2ca4e2943dde303d3bd9047a16f931a6e",
+    "alt": "Une personne prend plusieurs pommes.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/prendre-quelques-pommes.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/preparer-le-repas-de-ce-soir": {
+    "id": "quotidien-preparer-le-repas-de-ce-soir",
+    "src": "/lib/images/grammaire/curriculum/sha256/6fd89c5b2a2b41dc3533aa05a8a04f61b8845bd35523a59b344e47320a876a6b.webp",
+    "sha256": "6fd89c5b2a2b41dc3533aa05a8a04f61b8845bd35523a59b344e47320a876a6b",
+    "alt": "Une personne prépare le repas du soir.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/preparer-le-repas-de-ce-soir.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/presenter-son-voisin-sur-le-palier": {
+    "id": "quotidien-presenter-son-voisin-sur-le-palier",
+    "src": "/lib/images/grammaire/curriculum/sha256/6ea5c07fa20a47f4f255f339b8e299e9e9d92bd991b25f6a5a054d2f2c0ff2f0.webp",
+    "sha256": "6ea5c07fa20a47f4f255f339b8e299e9e9d92bd991b25f6a5a054d2f2c0ff2f0",
+    "alt": "Des personnes se présentent sur un palier.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/presenter-son-voisin-sur-le-palier.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/prevoir-de-cuisiner-ensemble": {
+    "id": "quotidien-prevoir-de-cuisiner-ensemble",
+    "src": "/lib/images/grammaire/curriculum/sha256/f572fdff17678c8613f82f2db397afac781aad78800e634f3981abd1e8c95368.webp",
+    "sha256": "f572fdff17678c8613f82f2db397afac781aad78800e634f3981abd1e8c95368",
+    "alt": "Des personnes prévoient un repas ensemble.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/prevoir-de-cuisiner-ensemble.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/ranger-ses-cahiers-en-fin-de-cours": {
+    "id": "quotidien-ranger-ses-cahiers-en-fin-de-cours",
+    "src": "/lib/images/grammaire/curriculum/sha256/b859438b788b9a695a635663926a39488b366b8177792b59f9e81e4cfb6b6be2.webp",
+    "sha256": "b859438b788b9a695a635663926a39488b366b8177792b59f9e81e4cfb6b6be2",
+    "alt": "Une personne range ses cahiers à la fin du cours.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/ranger-ses-cahiers-en-fin-de-cours.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/rendre-des-cahiers": {
+    "id": "quotidien-rendre-des-cahiers",
+    "src": "/lib/images/grammaire/curriculum/sha256/efd165ab1c8e9648e3b878c89c97874cf2a7ef0a1b939377a31a3a87931ee58f.webp",
+    "sha256": "efd165ab1c8e9648e3b878c89c97874cf2a7ef0a1b939377a31a3a87931ee58f",
+    "alt": "Une personne rend des cahiers.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/rendre-des-cahiers.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/rester-sur-le-banc": {
+    "id": "quotidien-rester-sur-le-banc",
+    "src": "/lib/images/grammaire/curriculum/sha256/bd6d55458c65f445f85ab28313311a7652a7b002a72a1b3a5d8b47792012b769.webp",
+    "sha256": "bd6d55458c65f445f85ab28313311a7652a7b002a72a1b3a5d8b47792012b769",
+    "alt": "Une personne s’assoit sur un banc.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/rester-sur-le-banc.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/retard-du-bus-puis-marche": {
+    "id": "quotidien-retard-du-bus-puis-marche",
+    "src": "/lib/images/grammaire/curriculum/sha256/32bd51b7b88ede5aaae221be27f213594eee0b5bea41a57f0a6657dfd89d74c4.webp",
+    "sha256": "32bd51b7b88ede5aaae221be27f213594eee0b5bea41a57f0a6657dfd89d74c4",
+    "alt": "Une personne part à pied après avoir attendu le bus.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/retard-du-bus-puis-marche.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/sac-gris-moins-lourd": {
+    "id": "quotidien-sac-gris-moins-lourd",
+    "src": "/lib/images/grammaire/curriculum/sha256/0a3dfaa253487fdea4fefe1e666a233d34c6c85d634592ddb712febaf72ba06d.webp",
+    "sha256": "0a3dfaa253487fdea4fefe1e666a233d34c6c85d634592ddb712febaf72ba06d",
+    "alt": "Un sac gris.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/sac-gris-moins-lourd.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/salut-devant-le-centre": {
+    "id": "quotidien-salut-devant-le-centre",
+    "src": "/lib/images/grammaire/curriculum/sha256/03485e69222a20474461418e0306c219b610adc9aecd0c8c7650ffc4fd0bf4d1.webp",
+    "sha256": "03485e69222a20474461418e0306c219b610adc9aecd0c8c7650ffc4fd0bf4d1",
+    "alt": "Deux personnes se saluent devant un centre.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/salut-devant-le-centre.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/se-laver-le-visage-au-lavabo": {
+    "id": "quotidien-se-laver-le-visage-au-lavabo",
+    "src": "/lib/images/grammaire/curriculum/sha256/d93a3063bea94a26483fc02395123c2e66cb8dae17f83033fe513838c20c7cba.webp",
+    "sha256": "d93a3063bea94a26483fc02395123c2e66cb8dae17f83033fe513838c20c7cba",
+    "alt": "Une personne se lave le visage au lavabo.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/se-laver-le-visage-au-lavabo.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/se-lever-a-deux-le-matin": {
+    "id": "quotidien-se-lever-a-deux-le-matin",
+    "src": "/lib/images/grammaire/curriculum/sha256/e59cba8688f597def0dac97270ceed8d8815e8065cc3a96cfc878edf12f930f4.webp",
+    "sha256": "e59cba8688f597def0dac97270ceed8d8815e8065cc3a96cfc878edf12f930f4",
+    "alt": "Deux personnes se lèvent le matin.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/se-lever-a-deux-le-matin.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/se-lever-seule-le-matin": {
+    "id": "quotidien-se-lever-seule-le-matin",
+    "src": "/lib/images/grammaire/curriculum/sha256/c5047ea07497eaf7e51da5e566746e84ac3d0263c9db3554f051425b034732cb.webp",
+    "sha256": "c5047ea07497eaf7e51da5e566746e84ac3d0263c9db3554f051425b034732cb",
+    "alt": "Une personne se lève le matin.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/se-lever-seule-le-matin.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/si-pluie-alors-bus": {
+    "id": "quotidien-si-pluie-alors-bus",
+    "src": "/lib/images/grammaire/curriculum/sha256/59b819b38ed00e4bab566461d0f403dbedb0289afc2e77f7641ed429903d4a90.webp",
+    "sha256": "59b819b38ed00e4bab566461d0f403dbedb0289afc2e77f7641ed429903d4a90",
+    "alt": "Une scène de pluie et un trajet en bus.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/si-pluie-alors-bus.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/trajet-du-marche-vers-la-maison": {
+    "id": "quotidien-trajet-du-marche-vers-la-maison",
+    "src": "/lib/images/grammaire/curriculum/sha256/d6ee60315a049a57e4498d957c0c7d36d9171797add820e3463ea340bd6fbe2d.webp",
+    "sha256": "d6ee60315a049a57e4498d957c0c7d36d9171797add820e3463ea340bd6fbe2d",
+    "alt": "Un trajet du marché à la maison.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/trajet-du-marche-vers-la-maison.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/trajet-vers-le-marche": {
+    "id": "quotidien-trajet-vers-le-marche",
+    "src": "/lib/images/grammaire/curriculum/sha256/b088d6b4bf73a9abb54ee7018b1f08991ee1a008c8169976c23a4d8ce1c1ab2c.webp",
+    "sha256": "b088d6b4bf73a9abb54ee7018b1f08991ee1a008c8169976c23a4d8ce1c1ab2c",
+    "alt": "Un trajet jusqu’au marché.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/trajet-vers-le-marche.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/trois-sacs-trois-poids": {
+    "id": "quotidien-trois-sacs-trois-poids",
+    "src": "/lib/images/grammaire/curriculum/sha256/4941e9308189eacd4dceda3c68e5fb9a5e8176dce26c9679b010047e1221c963.webp",
+    "sha256": "4941e9308189eacd4dceda3c68e5fb9a5e8176dce26c9679b010047e1221c963",
+    "alt": "Trois sacs de poids différents.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/trois-sacs-trois-poids.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/trois-valises-trois-prix": {
+    "id": "quotidien-trois-valises-trois-prix",
+    "src": "/lib/images/grammaire/curriculum/sha256/514c143ed45d80bf96cc6842a8033841223a913cfb8f18175eb417c9415ed675.webp",
+    "sha256": "514c143ed45d80bf96cc6842a8033841223a913cfb8f18175eb417c9415ed675",
+    "alt": "Trois valises avec des prix différents.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/trois-valises-trois-prix.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/verser-de-la-soupe-dans-un-bol": {
+    "id": "quotidien-verser-de-la-soupe-dans-un-bol",
+    "src": "/lib/images/grammaire/curriculum/sha256/198ee1a623779480dd00336e92b79c55f134c296615b4e429c95a5376492448d.webp",
+    "sha256": "198ee1a623779480dd00336e92b79c55f134c296615b4e429c95a5376492448d",
+    "alt": "Une personne verse de la soupe dans un bol.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/verser-de-la-soupe-dans-un-bol.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  },
+  "theorie/vous-demander-a-l-accueil": {
+    "id": "quotidien-vous-demander-a-l-accueil",
+    "src": "/lib/images/grammaire/curriculum/sha256/a35e2ae6538489ef242432393dc60b32322c0816197fcd5830f65407599a016c.webp",
+    "sha256": "a35e2ae6538489ef242432393dc60b32322c0816197fcd5830f65407599a016c",
+    "alt": "Une personne s’adresse à un agent d’accueil.",
+    "width": 440,
+    "height": 330,
+    "source": {
+      "path": "/lib/images/grammaire/theorie/vous-demander-a-l-accueil.webp",
+      "manifest": "docs/grammaire/implementation/quotidien-illustrations.json",
+      "rights": "project-generated",
+      "note": "Illustration originale du projet, adaptée au format des cartes de grammaire."
+    }
+  }
+}
