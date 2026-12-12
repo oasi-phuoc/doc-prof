@@ -1,6 +1,9 @@
+import { OPERATION_PROPERTIES_TOPIC, type OperationPropertyDiagram } from './operation-properties'
+import { operationPropertiesTheory } from './operation-properties-theory'
 import { PRIORITIES_TOPIC } from './power-practice'
 import { COMPARISON_THEORY, COMPARISON_TOPIC } from './comparison'
 import { CHART_TOPIC, type ReadingChart } from './reading-charts'
+import { readingChartTheory } from './reading-chart-theory'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { CONNECT_NUMBERS, FRENCH_NUMBER_THEORY } from './number-reading'
 import { COUNT_COLLECTIONS } from './counting-collections'
@@ -69,7 +72,9 @@ export type MathTheoryLesson = {
   additionSheet?: { lesson: AdditionTheoryKind; page: 1 | 2 }
   multiplicationTables?: true
   jumps?: { start: number; moves: number[] }
+  operationPropertyImage?: OperationPropertyDiagram
   chart?: ReadingChart
+  showChartSolution?: true
 }
 
 type MathTheoryCourse = MathTheoryLesson & { continuation?: MathTheoryLesson[] }
@@ -128,30 +133,8 @@ export function additionTheoryCourse(typeId: string): MathTheoryCourse | undefin
 }
 
 const baseTheoryLessons: Record<string, MathTheoryCourse> = {
-  [CHART_TOPIC]: {
-    title: 'Lire un graphique',
-    goal: 'Je repère une valeur et son unité.',
-    words: [
-      ['Axe horizontal', 'La ligne du bas. Ici, elle indique le jour.'],
-      ['Axe vertical', 'La ligne de gauche. Ici, elle indique la pluie en mm.'],
-      ['Graduation', 'Un repère pour lire une valeur.'],
-    ],
-    steps: ['Lis le titre. Le graphique montre la pluie tombée chaque jour.',
-      'Cherche le mardi sur la ligne du bas. Suis sa barre jusqu’à son sommet.',
-      'Lis la hauteur au même niveau sur la ligne de gauche. L’unité est le millimètre.'],
-    example: 'Il est tombé 6 mm de pluie mardi.',
-    studyTakeaway: 'Je repère la catégorie sur l’axe du bas. Je lis la valeur à la hauteur de la barre et j’écris son unité.',
-    studyPractice: { kind: 'practice', instruction: '', items: [{
-      prompt: 'Quelle hauteur de pluie le graphique indique-t-il pour mercredi ?', answer: '4 mm',
-      explanation: 'Le sommet de la barre de mercredi est sur la graduation 4.',
-    }] },
-    visualAlt: 'Trois barres indiquent 2 mm lundi, 6 mm mardi et 4 mm mercredi.',
-    chart: {
-      kind: 'bars', title: 'La pluie pendant trois jours', context: '', xTitle: 'Jour', yTitle: 'Pluie (mm)',
-      step: 2, minorStep: 1, questions: [],
-      bars: [{ label: 'Lundi', value: 2 }, { label: 'Mardi', value: 6 }, { label: 'Mercredi', value: 4 }],
-    },
-  },
+  [OPERATION_PROPERTIES_TOPIC]: operationPropertiesTheory,
+  [CHART_TOPIC]: readingChartTheory,
   [COMPARISON_TOPIC]: {
     title: 'Comparer des nombres',
     goal: 'Je compare deux nombres.\nJe choisis le signe <, = ou >.',

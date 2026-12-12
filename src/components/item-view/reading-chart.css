@@ -12,6 +12,29 @@
 .chart-legend { display: flex; justify-content: center; gap: 6mm; font-weight: 700; }
 .chart-questions { display: grid; gap: var(--question-gap, 2.5mm); padding-inline-start: 6mm; }
 .chart-questions li::marker { color: var(--purple); font-weight: 700; }
-.chart-questions .answer-line-field { display: block; }
-.a5-half .reading-chart svg { max-height: 59mm; }
+.chart-question-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6em, 32%); align-items: end; gap: .55em; }
+.chart-questions .answer-line-field { display: block; min-height: var(--activity-answer-line-height, 1.45em); }
+.a5-half .reading-chart svg { max-height: 53mm; }
 .a5-half .chart-questions { margin-block: 1mm; gap: min(var(--question-gap, 1.5mm), 6mm); }
+
+.reading-chart .chart-axis-break { fill: none; stroke: #1c2730; stroke-width: 1; }
+.chart-group-bar { stroke: #28282d; stroke-width: 1; }
+.chart-group-bar[data-series="1"] { stroke-dasharray: 3 2; }
+.chart-legend span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .28em; }
+.chart-legend-swatch { display: inline-block; width: .85em; height: .85em; border: 1px solid #28282d; print-color-adjust: exact; }
+.chart-legend-swatch[data-series="1"] { border-style: dashed; }
+.chart-legend small { font-weight: 400; }
+.chart-pie { display: grid; grid-template-columns: minmax(0, 210px) auto; justify-content: center; align-items: center; gap: 5mm; }
+.reading-chart .chart-pie svg { max-height: 58mm; }
+.chart-sector path { stroke: white; stroke-width: 1.5; }
+.chart-sector text { fill: white; font-weight: 700; }
+.chart-pie-legend { display: grid; gap: .35em; padding: 0; margin: 0; list-style: none; }
+.chart-pie-legend b { display: inline-grid; place-items: center; min-width: 1.4em; border-radius: .25em; color: white; print-color-adjust: exact; }
+.chart-data { width: 100%; border-collapse: collapse; margin-block: 2mm; font-size: .92em; }
+.chart-data :is(th, td) { border: 1px solid #bbb8c2; padding: .24em .35em; text-align: center; }
+.chart-data th { text-align: left; background: var(--lavender); print-color-adjust: exact; }
+.a5-half .chart-pie { grid-template-columns: minmax(0, 46mm) auto; }
+.a5-half .reading-chart:has(.chart-questions) > svg { max-height: 46mm; font-size: 15px; }
+.a5-half .reading-chart:has(.chart-questions) .chart-bar-value { font-size: 13px; }
+.a5-half .chart-question-row { line-height: 1.22; }
+.a5-half .math-study-discovery .reading-chart > svg { max-height: 47mm; font-size: 15px; }

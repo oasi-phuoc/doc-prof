@@ -4,6 +4,7 @@ import { NUMBER_RIDDLE_MAX_QUESTIONS } from './number-riddles'
 import { measurementWorkshopTypes } from './measurement-workshop'
 import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet-practice'
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
+import { OPERATION_PROPERTIES_TOPIC } from './operation-properties'
 import { PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
@@ -104,6 +105,7 @@ export const topics: Topic[] = [
   { id: 'relatifs', label: 'Nombres relatifs', domain: 'algèbre' },
   { id: 'puissances', label: 'Puissances et racines', domain: 'algèbre' },
   { id: PRIORITIES_TOPIC, label: 'Priorités des opérations', domain: 'algèbre' },
+  { id: OPERATION_PROPERTIES_TOPIC, label: 'Propriétés des opérations', domain: 'algèbre' },
   { id: 'expressions', label: 'Expressions algébriques', domain: 'algèbre' },
   { id: CHART_TOPIC, label: 'Lecture de graphiques', domain: 'algèbre' },
   { id: 'fonctions', label: 'Fonctions', domain: 'algèbre' },

@@ -17,6 +17,8 @@ import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import { PERCENTAGE_BENCHMARKS, PERCENTAGE_COLLECTION, PERCENTAGE_DISCOUNT, PERCENTAGE_GRID, PERCENTAGE_MISSING } from './percentage-practice'
+import { CHART_CHANGE, CHART_DRAW, CHART_GROUPED, CHART_PIE, CHART_SCALE, CHART_TOPIC } from './reading-chart-practice'
+import { OPERATION_PROPERTIES_TOPIC, PROPERTY_ARRAYS, PROPERTY_COMPENSATION, PROPERTY_DISTRIBUTION, PROPERTY_GROUPING, PROPERTY_IDENTITIES, PROPERTY_PROBLEMS, PROPERTY_SPLIT_GRID, PROPERTY_TRUE_FALSE } from './operation-properties'
 import { POWER_CUBES, POWER_MISSING, POWER_NOTATION, POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
 
 type TheoryUnitPlan = {
@@ -162,6 +164,22 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
     unit('priorites', ['puissances-priorites-theorie'], [PRIORITIES_EXERCISE],
       'Dans 2 + 3 × 4, la multiplication se calcule en premier.', 'Je traite les parenthèses, puis les puissances, les produits et quotients, et enfin les sommes et différences.', PRIORITIES_TOPIC),
   ],
+  [OPERATION_PROPERTIES_TOPIC]: [
+    unit('commutativite', ['proprietes-commutativite'], [PROPERTY_ARRAYS],
+      '8 − 3 = 5, mais 3 − 8 = −5. De même, 12 ÷ 3 = 4, mais 3 ÷ 12 = 0,25.', 'Je peux échanger les termes d’une addition ou les facteurs d’une multiplication.'),
+    unit('associativite', ['proprietes-associativite'], [PROPERTY_GROUPING],
+      'Dans une chaîne de soustractions ou de divisions, déplacer les parenthèses peut changer le résultat.', 'Je regroupe des nombres qui donnent une dizaine, une centaine ou un produit facile.'),
+    unit('distributivite', ['proprietes-distribuer', 'proprietes-factoriser'], [PROPERTY_SPLIT_GRID, PROPERTY_DISTRIBUTION],
+      'Le facteur doit multiplier tous les termes à l’intérieur de la parenthèse.', 'Je développe pour séparer un calcul en produits simples. Je factorise pour remplacer plusieurs produits par un seul.'),
+    unit('zero-un', ['proprietes-zero-un'], [PROPERTY_IDENTITIES],
+      'Diviser par zéro est impossible, y compris dans 0 ÷ 0.', 'Ajouter 0 ou multiplier par 1 conserve le nombre. Multiplier par 0 donne 0.'),
+    unit('inverses', ['proprietes-inverses'], [],
+      'Après une multiplication par 0, le résultat ne permet pas de retrouver le nombre de départ.', 'Je vérifie une addition par une soustraction et une multiplication par une division.'),
+    unit('compensation', ['proprietes-compenser'], [PROPERTY_COMPENSATION],
+      'Je change les deux nombres de la même façon. Pour le quotient, le facteur de transformation doit être non nul.', 'Pour conserver un écart, je décale les deux nombres. Pour conserver un quotient, je les multiplie ou les divise par le même nombre.'),
+    unit('verifier', ['proprietes-verifier'], [PROPERTY_TRUE_FALSE, PROPERTY_PROBLEMS],
+      'Une égalité vraie pour un exemple ne prouve pas une règle générale.', 'Je choisis une transformation qui conserve le résultat, puis je vérifie avec un calcul ou un contre-exemple.'),
+  ],
   expressions: [
     unit('lire-et-ecrire', ['expressions-ecriture-theorie'], ['expressions-lire-dessin', 'expressions-traduire', 'expressions-coefficients'],
       'Dans 3x, le signe de multiplication est sous-entendu.', 'Une lettre représente un nombre. Les parenthèses indiquent les calculs à faire en premier.'),
@@ -183,6 +201,18 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Dans le carré d’une somme, le terme 2ab vient de deux produits identiques.', 'Je peux vérifier une identité avec la double distributivité.'),
     unit('equivalence', ['expressions-equivalence-theorie'], ['expressions-equivalentes'],
       'Le même résultat pour x = 0 peut être une coïncidence.', 'Je réduis les deux expressions pour vérifier leur égalité. Une seule valeur qui donne des résultats différents suffit pour les distinguer.'),
+  ],
+  [CHART_TOPIC]: [
+    unit('axes', ['graphiques-axes-theorie'], [CHART_SCALE, 'graphiques-stations-ski', 'graphiques-precipitations'],
+      'Comptez les intervalles entre deux repères. Dix unités peuvent correspondre à plusieurs petits intervalles.', 'Je lis le titre, les axes, les unités et le pas avant de lire une valeur.'),
+    unit('barres', ['graphiques-barres-theorie'], [CHART_GROUPED, 'graphiques-nuitees'],
+      'Si l’axe des valeurs ne part pas de zéro, la hauteur d’une barre ne suffit pas pour comparer les quantités. Lisez les valeurs sur l’axe.', 'J’utilise la légende, je lis les nombres utiles, puis je choisis le calcul demandé.'),
+    unit('courbes', ['graphiques-courbe-theorie'], [CHART_CHANGE, 'graphiques-salaires', 'graphiques-train-altitudes'],
+      'L’axe vertical peut commencer au-dessus de zéro. Une variation entre deux points se calcule avec leurs valeurs.', 'Je lis les deux points. Pour la variation, je calcule la valeur d’arrivée moins celle du départ.'),
+    unit('secteurs', ['graphiques-secteurs-theorie'], [CHART_PIE],
+      '40 % représente 40 personnes seulement si le total est de 100 personnes.', 'La somme des pourcentages vaut 100 %. Pour retrouver un nombre de personnes, j’applique le pourcentage au total.'),
+    unit('construire', ['graphiques-construction-theorie'], [CHART_DRAW],
+      'Respectez l’échelle et l’ordre des données. Des intervalles égaux sur un même axe représentent des écarts égaux.', 'Je prépare les axes, je reporte chaque donnée et je vérifie le résultat avec le tableau.'),
   ],
   fonctions: [
     unit('regle', ['fonctions'], ['fonctions-calculer-images'],

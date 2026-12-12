@@ -15,6 +15,7 @@ import { MathTheoryPanel } from './math-theory-panel'
 import { MathIllustratedSteps } from './math-illustrated-steps'
 import { TheoryBlockView } from './problems'
 import { AdditionTheoryView } from './addition-theory'
+import { OperationPropertyImage } from './operation-properties'
 import { ReadingChartView } from './reading-chart'
 import { NumberLinePractice } from './number-representations'
 import { algebraTheoryVisuals } from './algebra-theory-visuals'
@@ -57,8 +58,10 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
           <WorksheetImage src={visuals[`../../math/media/theory/falc/${key}.png`]!} alt={alt} />}
       </div>)}
     </div>} />
+  if (lesson.operationPropertyImage && !lesson.visualSrc) return <MathStudySheet lesson={lesson} page={page}
+    visual={<OperationPropertyImage diagram={lesson.operationPropertyImage} />} />
   if (lesson.chart || lesson.jumps) return <MathStudySheet lesson={lesson} page={page}
-    stepsOnSecondPage={Boolean(page && (compact || !lesson.subtraction))} visual={lesson.chart ? <ReadingChartView chart={lesson.chart} show={false} />
+    stepsOnSecondPage={Boolean(page && (compact || !lesson.subtraction))} visual={lesson.chart ? <ReadingChartView chart={lesson.chart} show={Boolean(lesson.showChartSolution)} />
       : <JumpDiagram jumps={lesson.jumps!} alt={lesson.visualAlt} />} />
 
   const filename = lesson.illustration ? `falc/${lesson.illustration}` : lesson.topic

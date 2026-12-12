@@ -36,6 +36,16 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
       case 'discount': return a5 ? 170 : 195
     }
   }
+  const property = item.worksheetPractice?.operationProperty
+  if (property) {
+    switch (property.kind) {
+      case 'arrays': return (a5 ? 52 : 64) + Math.max(property.rows, property.columns) * (a5 ? 17 : 21)
+      case 'split-grid': return (a5 ? 95 : 105) + property.a * (a5 ? 14 : 17)
+      case 'problem': return a5 ? 155 : 172
+      case 'judgment': return a5 ? 94 : 106
+      default: return a5 ? 85 : 96
+    }
+  }
   const power = item.worksheetPractice?.power
   if (power) {
     switch (power.kind) {

@@ -5,9 +5,11 @@ import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, isMeasurementWorkshop, measurementWorkshopItems, SPLIT_PRODUCTS, splitProductSize } from './measurement-workshop'
 import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
 import { isPercentagePractice, percentagePracticeInstruction } from './percentage-practice'
+import { isOperationPropertyPractice, operationPropertyInstruction } from './operation-properties'
 import { isPowerPractice, powerPracticeInstruction } from './power-practice'
-import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, DECIMAL_EQUAL_RESULTS, LEGACY_EQUAL_RESULTS_INSTRUCTION, DECIMAL_PLACE_PAGE_CAPACITY, DECIMAL_PLACE_VALUE, DECIMAL_SURFACE_CALCULATION_CAPACITY, decimalSurfaceInstruction, isDecimalSurfaceCalculation, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isWorksheetPractice, withDecimalPlaceAnswerFormats, worksheetPracticeItems } from './worksheet-practice'
+import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, DECIMAL_EQUAL_RESULTS, LEGACY_EQUAL_RESULTS_INSTRUCTION, DECIMAL_PLACE_PAGE_CAPACITY, DECIMAL_PLACE_VALUE, DECIMAL_SURFACE_CALCULATION_CAPACITY, decimalSurfaceInstruction, isDecimalSurfaceCalculation, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isMathCardPractice, isWorksheetPractice, withDecimalPlaceAnswerFormats, worksheetPracticeItems } from './worksheet-practice'
 import { isArithmeticMosaic, PRODUCT_MOSAIC } from './product-mosaic'
+import { chartPracticeInstruction, isChartPractice } from './reading-chart-practice'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
 import { butterflyDecoyCount, butterflyFlowerCount, butterflyFlowerProducts, closestResultGroups, closestResultItems, isClosestResultPractice, isMentalTable, isOrganisedCalculation, mentalPracticeItems, mentalTypes, ORGANISED_CALCULATION_EXTRA_GAP, PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
@@ -556,11 +558,13 @@ function buildSingleBlock(
       : config.exerciseType === DECIMAL_SURFACES ? decimalSurfaceInstruction(config.numeracyVariant)
         : isPercentagePractice(config.exerciseType) ? percentagePracticeInstruction(config.exerciseType, config.numeracyVariant)
           : isPowerPractice(config.exerciseType) ? powerPracticeInstruction(config.exerciseType, config.numeracyVariant)
-            : type?.instruction ?? '',
+            : isOperationPropertyPractice(config.exerciseType) ? operationPropertyInstruction(config.exerciseType, config.numeracyVariant)
+              : type?.instruction ?? '',
     items: practice,
   }
-  const charts = readingChartItems(config.exerciseType, config.count, rng)
-  if (charts) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: charts }
+  const charts = readingChartItems(config.exerciseType, config.count, rng, config.numeracyVariant)
+  if (charts) return { title: fallbackTitle, items: charts, instruction: isChartPractice(config.exerciseType)
+    ? chartPracticeInstruction(config.exerciseType, config.numeracyVariant) : type?.instruction ?? '' }
   const falc = falcProblemItems(config.exerciseType, config.count, difficulty, rng)
   if (falc) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: falc }
   const mental = mentalPracticeItems(config, difficulty, rng, range)
@@ -1103,7 +1107,7 @@ export function buildPage(
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
       sourceQuestionCount: items.length,
-      columns: block.exerciseType === DECIMAL_SURFACES || isPercentagePractice(block.exerciseType) || isPowerPractice(block.exerciseType) ? block.columns
+      columns: block.exerciseType === DECIMAL_SURFACES || isMathCardPractice(block.exerciseType) ? block.columns
         : isCrossedNumbers(block.exerciseType) || items.some(item => item.worksheetPractice?.priority) ? 2
         : isTopicGlossary || combineDigits || config.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
         items.some(item => item.spatialReasoning || item.worksheetPractice || item.measurementWorkshop || item.mentalPractice || item.readingChart)
@@ -1332,7 +1336,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       !isMathTopicGlossary(block.exerciseType) &&
       !isMentalTable(block.exerciseType) && (!isWorksheetPractice(block.exerciseType) || isIntegerTrackPractice(block.exerciseType) ||
         isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === FRACTION_STRIPS || block.exerciseType === DECIMAL_SURFACES || block.exerciseType === 'decimaux-placer-droite' ||
-        isPercentagePractice(block.exerciseType) || isPowerPractice(block.exerciseType) ||
+        isMathCardPractice(block.exerciseType) ||
         block.exerciseType === DECIMAL_EQUAL_RESULTS && block.items.every(item => item.worksheetPractice?.equalResults))
     const hasFullPageContent = (block: WorksheetBlock) =>
       (!flowsWithAlgebra(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||

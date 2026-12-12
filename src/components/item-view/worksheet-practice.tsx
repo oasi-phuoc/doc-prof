@@ -6,6 +6,7 @@ import { mathInstructionLines } from '@/math/instructions'
 import { PERCENTAGE_PRODUCTS, percentageBenchmarkCalculation, percentageBenchmarks, percentageDiscount, type PercentagePractice } from '@/math/percentage-practice'
 import redApple from '@/math/media/theory/elements/pomme.png'
 import greenApple from '@/math/media/theory/elements/pomme-verte.png'
+import { OperationPropertiesView } from './operation-properties'
 import { powerNotation, powerProduct, type PowerPractice } from '@/math/power-practice'
 import cubePicture from '@/math/media/base-ten/cube.png'
 import { PictureAnswer, TileGrid } from './picture-elements'
@@ -474,6 +475,7 @@ function PowerPracticeView({ exercise, show }: { exercise: PowerPractice; show: 
 }
 
 export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
+  if (activity.operationProperty) return <OperationPropertiesView exercise={activity.operationProperty} show={show} />
   if (activity.power) return <PowerPracticeView exercise={activity.power} show={show} />
   if (activity.percentage) return <PercentagePracticeView exercise={activity.percentage} show={show} />
   const equalResults = activity.equalResults

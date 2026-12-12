@@ -1,0 +1,54 @@
+.property-array-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35em; align-items: center; }
+.property-apple-array {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1.15em));
+  justify-content: center;
+  gap: .1em;
+}
+.property-apple-array img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.property-split-diagram {
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content);
+  justify-content: center;
+  align-items: center;
+  gap: .15em .35em;
+  --property-cell: 1em;
+}
+.property-split-labels { grid-column: 2; display: grid; text-align: center; font-size: .85em; font-weight: 700; }
+.property-split-labels > span:nth-last-child(2) { color: #164e68; }
+.property-split-labels > span:last-child { color: #74351b; }
+.property-split-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(.58em, var(--property-cell)));
+  border: 1px solid #30323a;
+}
+.property-split-grid > span { aspect-ratio: 1; box-shadow: inset 0 0 0 .5px #30323a; background: #afd8ec; print-color-adjust: exact; }
+.property-split-grid > [data-second] { background: #f3c5a0; }
+.property-split-grid > [data-removed] { background: repeating-linear-gradient(135deg, #f6ded2 0 3px, #9a5137 3px 4px, #f6ded2 4px 6px); }
+
+.property-lines { display: grid; gap: .3em; }
+.property-equation { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2em .3em; }
+.property-array-pair .property-equation { justify-content: center; flex-wrap: nowrap; gap: .15em; }
+.property-equation .picture-answer {
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  border-radius: .24em;
+  min-width: 2em;
+  min-height: 1.65em;
+}
+.property-array-pair .picture-answer { min-width: 1.65em; }
+.practice-math-card > p { margin: 0; }
+.property-question { font-weight: 700; color: var(--purple); }
+.property-writing-field { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2em .5em; }
+.property-writing-field .property-writing { flex: 1 1 15em; }
+.picture-answer.property-writing { min-height: 1.6em; justify-content: flex-start; white-space: normal; }
+.property-verdict { display: flex; flex-wrap: wrap; gap: .7em 1.6em; }
+.property-verdict > span { display: inline-flex; align-items: center; gap: .35em; }
+.property-check { width: 1em; height: 1em; border: 1px solid #696974; border-radius: .18em; line-height: .9; text-align: center; }
+.property-check[data-checked] { border-color: var(--purple); color: var(--purple); font-weight: 700; }
+.a5-half .property-apple-array { grid-template-columns: repeat(var(--columns), minmax(0, 1.1em)); }
+.a5-half .property-split-diagram { --property-cell: .9em; }
+.math-study-discovery .property-array-pair { width: min(100%, 21em); margin-inline: auto; }
+
+.property-split-total { grid-column: 1 / -1; }
+.a5-half [data-exercise-type="math-theorie-proprietes-operations-zero-un"] .study-theory { --addition-padding: .8mm; --addition-gap: 1.15mm; }

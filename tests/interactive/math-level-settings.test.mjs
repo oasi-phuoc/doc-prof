@@ -1521,3 +1521,74 @@ test('posed decimal calculations permit changing the precision and require an in
     assert.match(updateColumnCalculation(division, 'division-colonne', 10.35, 1.5).error, /diviseur entier/u)
   }
 })
+
+test('operation properties generate balanced judgments, valid shortcuts and aligned visual products', () => {
+  const { operationPropertyAnswer, operationPropertyJudgment, operationPropertyLines } = load(root + '/src/math/operation-properties.ts')
+  const types = typesForTopic('proprietes-operations')
+  assert.equal(types.filter(({ id }) => id.startsWith('math-theorie-')).length, 7)
+  assert.equal(types.filter(({ id }) => !id.startsWith('math-theorie-')).length, 8)
+  for (const [id, numeracyVariant] of [
+    ['proprietes-echanger-facteurs'], ['proprietes-rectangle-decompose', 'difference'],
+    ['proprietes-regrouper', 'produit'], ['proprietes-distribuer-factoriser', 'facteur-difference'],
+    ['proprietes-compenser', 'quotient'], ['proprietes-vrai-faux'],
+  ]) {
+    const pages = buildWorksheets([{ domain: 'algèbre', topic: 'proprietes-operations',
+      exerciseType: id, numeracyVariant, count: 6, columns: 2, difficulty: 'avance' }], 112, 1)
+    const items = pages.flatMap(({ items }) => items)
+    assert.equal(items.length, 6)
+    let trueCount = 0
+    for (const item of items) {
+      const property = item.worksheetPractice.operationProperty
+      assert.equal(item.answer, operationPropertyAnswer(property))
+      if (property.kind === 'arrays') {
+        assert.notEqual(property.rows, property.columns)
+        const lines = operationPropertyLines(property)
+        assert.equal(lines[0].at(-1).answer, property.rows * property.columns)
+        assert.equal(lines[1].at(-1).answer, lines[0].at(-1).answer)
+        const updated = worksheetPracticeValueEditor(item, id).change(0, property.columns === 3 ? 4 : 3)
+        assert.notEqual(typeof updated, 'string')
+        assert.equal(updated.answer, operationPropertyAnswer(updated.worksheetPractice.operationProperty))
+      }
+      if (property.kind === 'distribution' || property.kind === 'split-grid') {
+        assert.equal(property.subtract, true)
+        assert(property.b > property.c)
+        const lines = operationPropertyLines(property)
+        assert.equal(lines.at(-1).at(-1).answer, property.a * (property.b - property.c))
+      }
+      if (property.kind === 'group') assert.equal((property.a * property.c) % 10, 0)
+      if (property.kind === 'compensation') assert.equal(property.a % property.b, 0)
+      if (property.kind === 'judgment') trueCount += Number(operationPropertyJudgment(property).correct)
+    }
+    if (id === 'proprietes-vrai-faux') assert.equal(trueCount, 3)
+  }
+})
+
+test('chart activities compute values from their data and keep construction variants editable', () => {
+  const { OPERATION_PROPERTIES_TOPIC } = load(root + '/src/math/operation-properties.ts')
+  const { CHART_TOPIC, CHART_DRAW, CHART_PIE, CHART_GROUPED, CHART_SCALE, CHART_CHANGE } = load(root + '/src/math/reading-chart-practice.ts')
+  const themes = topicsForDomain('algèbre').map(({ id }) => id)
+  assert.equal(themes[themes.indexOf('priorites-operatoires') + 1], OPERATION_PROPERTIES_TOPIC)
+  assert.equal(typesForTopic(CHART_TOPIC).filter(({ id }) => id.startsWith('math-theorie-')).length, 5)
+  assert(exerciseTypeById['math-theorie-lecture-graphiques'])
+  for (const [exerciseType, numeracyVariant] of [[CHART_SCALE], [CHART_GROUPED], [CHART_CHANGE], [CHART_PIE], [CHART_DRAW, 'barres'], [CHART_DRAW, 'courbe']]) {
+    const [page] = buildWorksheets([{ domain: 'algèbre', topic: CHART_TOPIC, exerciseType, numeracyVariant, count: 1, columns: 1 }], 57, 1)
+    const item = page.items[0]
+    const chart = item.readingChart
+    assert.equal(item.answer, chart.questions.map(({ answer }) => answer).join(' · '))
+    if (exerciseType === CHART_DRAW) {
+      assert.equal(chart.kind, numeracyVariant === 'courbe' ? 'lines' : 'bars')
+      assert.equal(chart.construction, true)
+      const updated = workshopValueEditor(item, exerciseType).change(2, 23)
+      assert.equal(updated.readingChart.endAt, 25)
+      if (numeracyVariant === 'courbe') assert.equal(updated.readingChart.questions[0].answer, '23 L')
+    }
+    if (chart.kind === 'pie') {
+      assert.equal(chart.sectors.reduce((total, sector) => total + sector.percent, 0), 100)
+      const hidden = chart.sectors.find(sector => sector.hidden)
+      assert.equal(chart.questions[0].answer, `${hidden.percent} %`)
+      assert.equal(chart.questions[1].answer, `${chart.total * hidden.percent / 100} personnes`)
+      const edited = workshopValueEditor(item, exerciseType).change(0, 200)
+      assert.equal(edited.readingChart.questions[1].answer, `${hidden.percent * 2} personnes`)
+    }
+  }
+})

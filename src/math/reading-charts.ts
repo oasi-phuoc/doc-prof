@@ -1,7 +1,8 @@
 import { int, shuffle, type Rng } from './rng'
 import type { ExerciseType, MathItem } from './types'
+import { CHART_TOPIC, chartPracticeTypes, isChartPractice, randomChartPractice } from './reading-chart-practice'
 
-export const CHART_TOPIC = 'lecture-graphiques'
+export { CHART_TOPIC }
 const chartTopics = {
   'graphiques-stations-ski': 'Stations de ski',
   'graphiques-precipitations': 'Précipitations mensuelles',
@@ -19,16 +20,22 @@ export type ReadingChart = {
   step: number
   startAt?: number
   minorStep?: number
+  endAt?: number
+  construction?: true
 } & (
   | { kind: 'horizontal' | 'bars'; bars: { label: string; value: number }[] }
-  | { kind: 'lines'; series: { label: string; points: { x: number; y: number; name?: string }[] }[]; stepX: number }
+  | { kind: 'lines'; series: { label: string; points: { x: number; y: number; name?: string }[] }[]; stepX: number; startX?: number }
+  | { kind: 'grouped'; categories: string[]; groups: { label: string; values: number[] }[] }
+  | { kind: 'pie'; sectors: { label: string; percent: number; hidden?: boolean }[]; total: number }
 )
 
-export const chartExerciseTypes: ExerciseType[] = Object.entries(chartTopics).map(([id, label]) => ({
+const legacyChartTypes: ExerciseType[] = Object.entries(chartTopics).map(([id, label]) => ({
   id, topic: CHART_TOPIC, label, description: 'Lire les graduations du graphique, repérer des valeurs et les comparer.',
-  instruction: 'Observe le titre, les axes et les graduations. Utilise le graphique pour répondre.',
+  instruction: 'Observez le titre, les axes et les graduations. Utilisez le graphique pour répondre.',
   visual: 'texte', preferredColumns: 1, preferredCount: 1, maxCount: 5, supportsNumberRange: false,
 }))
+
+export const chartExerciseTypes = [...chartPracticeTypes, ...legacyChartTypes]
 
 const format = (value: number) => value.toLocaleString('fr-CH').replace(/[’']/g, ' ')
 const question = (prompt: string, answer: string) => ({ prompt, answer })
@@ -71,7 +78,7 @@ export function buildRainChart(bars: ChartBar[], target = 100): ReadingChart {
     xTitle: 'Mois', yTitle: 'Hauteur (mm)', bars, step: 20, questions: [
       question('Quel mois a reçu le plus d’eau ?', monthsAt(Math.max(...values))),
       question('Quel mois a reçu le moins d’eau ?', monthsAt(Math.min(...values))),
-      question('Quelle hauteur lis-tu pour février ?', `${values[1]} mm`),
+      question('Quelle hauteur d’eau le graphique indique-t-il pour février ?', `${values[1]} mm`),
       question(`Quels mois ont reçu ${target} mm ?`, monthsAt(target) || 'Aucun mois.'),
       question('Quelle est la différence entre septembre et décembre ?', `${Math.abs(values[8]! - values[11]!)} mm`),
     ],
@@ -153,15 +160,16 @@ export function buildHotelChart(bars: ChartBar[]): ReadingChart {
   }
 }
 
-export function readingChartItems(type: string, count: number, rng: Rng): MathItem[] | undefined {
+export function readingChartItems(type: string, count: number, rng: Rng, variant?: string): MathItem[] | undefined {
   const builders = {
     'graphiques-stations-ski': ski, 'graphiques-precipitations': rain, 'graphiques-salaires': salaries,
     'graphiques-train-altitudes': railway, 'graphiques-nuitees': hotel,
   } as const
-  if (!Object.hasOwn(builders, type)) return undefined
-  const build = builders[type as keyof typeof builders]
+  const build = isChartPractice(type) ? () => randomChartPractice(type, rng, variant) :
+    Object.hasOwn(builders, type) ? () => builders[type as keyof typeof builders](rng) : undefined
+  if (!build) return undefined
   return Array.from({ length: Math.min(5, count) }, () => {
-    const readingChart = build(rng)
+    const readingChart = build()
     return { layout: 'picture-math', readingChart, hideItemNumber: true, answer: readingChart.questions.map(({ answer }) => answer).join(' · ') }
   })
 }

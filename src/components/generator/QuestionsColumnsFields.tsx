@@ -2,15 +2,13 @@ import { NumberEntry } from '@/components/generator/NumberEntry'
 import { countingTypes, matchingPairCount } from '@/math/counting'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isMultiplicationPicturePractice } from '@/math/picture-exercise-catalog'
-import { isPercentagePractice } from '@/math/percentage-practice'
-import { isPowerPractice } from '@/math/power-practice'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { isGroupedProblem, problemFamilyMinimumCount } from '@/math/grouped-problems'
 import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, isBlackjackType, isPicturePyramid, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount, SUBTRACTION_PATH_COLUMNS, SUBTRACTION_PATH_ROWS, subtractionPathSize } from '@/math/arithmetic-pictures'
 import { bubbleCount, bubbleTarget, CALCULATION_CHAIN, chainLoopCount, DEFAULT_TARGET_COUNT, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingDecoyCount, fishingRodCount, isFishingPractice, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_CHAIN_LOOPS, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_CHAIN_LOOPS, MIN_FISHING_COUNT, PICTURE_ADDITIONS, SUBTRACTION_TARGETS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { keyDoorCounts, MAX_DECOY_DOORS, MAX_KEYS, MIN_KEYS } from '@/math/key-doors'
 import { butterflyDecoyCount, butterflyFlowerCount, closestDecoyCount, closestGroupCount, closestQuestionCount, isArithmeticTrail, isClosestResultPractice, MAX_BUTTERFLY_DECOYS, MAX_BUTTERFLY_FLOWERS, MAX_CLOSEST_DECOYS, MAX_CLOSEST_GROUPS, mentalTypes, MIN_BUTTERFLY_FLOWERS, MIN_CLOSEST_QUESTIONS, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
-import { FRACTION_CHOICE_TRACK, isWorksheetPractice } from '@/math/worksheet-practice'
+import { isMathCardPractice, FRACTION_CHOICE_TRACK, isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
 import { BRICK_ROW_COUNTS, comparisonSelectionSize, comparisonTypes, SELECTION_COLUMN_COUNTS, SELECTION_ROW_COUNTS } from '@/math/comparison'
@@ -332,7 +330,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     (!sheetItems.some(({ layout }) => layout === 'coord') || activeBlock.exerciseType === 'transformations-tracer-axes')
   const hasTcfQuestionColumns = sheetItems.some(({ tcf }) => tcf?.kind === 'qcm' || tcf?.kind === 'lignes')
   const painFormColumns = activeBlock.exerciseType === SANTE_PAIN_FORM_TYPE
-  const mathCardColumns = isPercentagePractice(activeBlock.exerciseType) || isPowerPractice(activeBlock.exerciseType)
+  const mathCardColumns = isMathCardPractice(activeBlock.exerciseType)
   const columnOptions = painFormColumns || mathCardColumns || isGuidedColumnType(activeBlock.exerciseType) || activeBlock.exerciseType === SHAPE_PRACTICE
     ? [1, 2] : [1, 2, 3]
   const selectedColumns = painFormColumns ? (activeBlock.columns === 2 ? 2 : 1)

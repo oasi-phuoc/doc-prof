@@ -1,3 +1,4 @@
+import { CHART_CHANGE, CHART_DRAW, CHART_GROUPED, CHART_PIE, CHART_SCALE, changeChart, drawChart, groupedChart, pieChart, scaleChart } from './reading-chart-practice'
 import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
@@ -266,6 +267,48 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
     const updated = (readingChart: ReadingChart): Partial<MathItem> => ({
       readingChart, answer: readingChart.questions.map(({ answer }) => answer).join(' · '),
     })
+    if (type === CHART_SCALE && chart.kind === 'bars') {
+      return model([control('Pas entre deux grandes graduations', chart.step, 5, 50),
+        ...chart.bars.map(({ label, value }) => control(label, value, 0, 200))], ([step, ...values]) => {
+        if (![5, 10, 25, 50].includes(step!) || Math.max(...values) > step! * 5) return 'Choisissez un pas de 5, 10, 25 ou 50 et des valeurs adaptées à cette échelle.'
+        if (values.some(value => value % (step! / 5))) return 'Les valeurs doivent tomber sur les petites graduations.'
+        return updated(scaleChart(values, step!))
+      })
+    }
+    if (type === CHART_GROUPED && chart.kind === 'grouped') {
+      const length = chart.categories.length
+      return model(chart.groups.flatMap(group => chart.categories.map((month, index) =>
+        control(`${month} · ${group.label}`, group.values[index]!, 0, 30))), values => {
+        if (values.some(value => value % 2)) return 'Choisissez des valeurs paires pour tomber sur les graduations.'
+        return updated(groupedChart(values.slice(0, length), values.slice(length)))
+      })
+    }
+    if (type === CHART_CHANGE && chart.kind === 'lines') {
+      return model([control('Première graduation de température', chart.startAt ?? 0, 0, 26),
+        ...chart.series[0]!.points.map(({ x, y }) => control(`${x} h (°C)`, y, 0, 32))], ([start, ...values]) => {
+        if (values.some(value => value < start! || value > start! + 14)) return 'Les températures doivent tenir sur l’échelle à partir de la première graduation.'
+        return updated(changeChart(values, start!))
+      })
+    }
+    if (type === CHART_PIE && chart.kind === 'pie') {
+      return model([control('Nombre de personnes', chart.total, 20, 200),
+        ...chart.sectors.filter(sector => !sector.hidden).map(({ label, percent }) => control(`${label} (%)`, percent, 10, 70))],
+      ([total, ...percentages]) => {
+        const missing = 100 - percentages.reduce((sum, value) => sum + value, 0)
+        if (missing < 10 || percentages.some(value => value % 5) || total! % 20) {
+          return 'Choisissez un total multiple de 20 et des pourcentages multiples de 5. Laissez au moins 10 % pour le secteur manquant.'
+        }
+        const hidden = chart.sectors.findIndex(sector => sector.hidden)
+        percentages.splice(hidden, 0, missing)
+        return updated(pieChart(percentages, total!, hidden))
+      })
+    }
+    if (type === CHART_DRAW && (chart.kind === 'bars' || chart.kind === 'lines')) {
+      const values = chart.kind === 'lines'
+        ? chart.series[0]!.points.map(({ x, y }) => control(`${x} h (L)`, y, 0, 24))
+        : chart.bars.map(({ label, value }) => control(label, value, 0, 24))
+      return model(values, numbers => updated(drawChart(numbers, chart.kind === 'lines')))
+    }
     if (chart.kind === 'lines' && type === 'graphiques-salaires') {
       const mila = chart.series[0]?.points[1]?.y
       const sami = chart.series[1]?.points[1]?.y

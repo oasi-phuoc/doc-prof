@@ -1,6 +1,7 @@
 import { fmt } from './column-arith'
 import { PERCENTAGE_PRODUCTS, percentageApples, percentagePracticeAnswer } from './percentage-practice'
 import { createRng } from './rng'
+import { operationPropertyAnswer, PROPERTY_JUDGMENT_FORM_COUNT } from './operation-properties'
 import { powerPracticeAnswer } from './power-practice'
 import { control, numericQuestionModel } from './libre-question-values'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
@@ -10,6 +11,9 @@ import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fraction
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
 export function withWorksheetPractice(item: MathItem, worksheetPractice: WorksheetPractice): MathItem {
+  if (worksheetPractice.operationProperty) {
+    return { ...item, worksheetPractice, answer: operationPropertyAnswer(worksheetPractice.operationProperty) }
+  }
   if (worksheetPractice.percentage) {
     return { ...item, worksheetPractice, answer: percentagePracticeAnswer(worksheetPractice.percentage) }
   }
@@ -28,6 +32,50 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   if (!practice) return undefined
   const model = numericQuestionModel(item)
   const update = (changes: Partial<WorksheetPractice>) => withWorksheetPractice(item, { ...practice, ...changes })
+  const property = practice.operationProperty
+  if (property) {
+    const save = (next: typeof property) => update({ operationProperty: next })
+    switch (property.kind) {
+      case 'arrays':
+        return model([control('Rangées', property.rows, 2, 9), control('Pommes par rangée', property.columns, 2, 9)],
+          ([rows, columns]) => rows === columns ? 'Choisissez deux nombres différents pour montrer l’échange des facteurs.'
+            : save({ ...property, rows: rows!, columns: columns! }))
+      case 'group':
+        return model([control('Premier nombre', property.a, 1, 999), control('Deuxième nombre', property.b, 1, 99),
+          control('Dernier nombre', property.c, 1, 999)], ([a, b, c]) => save({ ...property, a: a!, b: b!, c: c! }))
+      case 'split-grid':
+      case 'distribution':
+      case 'problem': {
+        const picture = property.kind === 'split-grid'
+        const removing = property.kind === 'problem' ? property.scenario === 'seats' : property.subtract
+        return model([control(picture ? 'Rangées' : 'Facteur commun', property.a, 2, picture ? 6 : 99),
+          control(picture ? 'Colonnes de départ' : 'Premier nombre', property.b, 2, picture ? removing ? 12 : 6 : 99),
+          control(picture ? 'Colonnes à ajouter ou à enlever' : 'Deuxième nombre', property.c, 1, picture ? removing ? 11 : 6 : 99)],
+          ([a, b, c]) => removing && c! >= b! ? 'Le nombre retiré doit être inférieur au nombre de départ.'
+            : save({ ...property, a: a!, b: b!, c: c! }))
+      }
+      case 'identity':
+        return model([control('Nombre de départ', property.a, 2, 9999)], ([a]) => save({ ...property, a: a! }))
+      case 'inverse':
+        return model([control('Nombre de départ', property.a, 2, 999), control('Nombre ajouté ou multiplié', property.b, 2, 99)],
+          ([a, b]) => save({ ...property, a: a!, b: b! }))
+      case 'compensation':
+        return model([control(property.divide ? 'Dividende simplifié' : 'Premier terme', property.a, 2, 999),
+          control(property.divide ? 'Diviseur simplifié' : 'Terme à soustraire', property.b, 2, 999),
+          control(property.divide ? 'Facteur de simplification' : 'Nombre ajouté aux deux', property.shift, 1, 100)], ([a, b, shift]) => {
+          if (property.divide && a! % b!) return 'Choisissez des nombres qui donnent un quotient entier.'
+          if (!property.divide && a! < b!) return 'Le premier terme doit être supérieur ou égal au terme à soustraire.'
+          return save({ ...property, a: a!, b: b!, shift: shift! })
+        })
+      case 'judgment':
+        return model([control('Premier nombre', property.a, 6, 99), control('Deuxième nombre', property.b, 3, 20),
+          control('Numéro de l’égalité', property.form + 1, 1, PROPERTY_JUDGMENT_FORM_COUNT)], ([a, b, form]) => {
+          if (a! < b! + 2) return 'Le premier nombre doit dépasser le deuxième d’au moins 2.'
+          if (form === 6 && b! % 2) return 'Choisissez un deuxième nombre pair pour cette égalité.'
+          return save({ ...property, a: a!, b: b!, form: form! - 1 })
+        })
+    }
+  }
   const percentage = practice.percentage
   if (percentage) {
     const rateField = (rate: number, min = 0) => control('Pourcentage', rate, min, 100, false)
