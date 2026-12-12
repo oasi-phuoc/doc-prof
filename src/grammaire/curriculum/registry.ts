@@ -106,6 +106,7 @@ import { storyDecks } from './daily/stories'
 import { discourseDecks } from './daily/discourse'
 import { practiceDecks } from './daily/practice'
 import { foundationDecks } from './daily/foundations'
+import { bonjourDecks } from './daily/bonjour'
 import { activityDailyBanks } from './daily-bank-aliases'
 import type { ExerciseType } from '@/math/types'
 import { assertGrammarBank } from './validation'
@@ -125,7 +126,7 @@ export const GRAMMAR_PILOT_BANKS = banksWithWordExercises(originalBanks).map(ban
 export const GRAMMAR_ACTIVE_BANKS = [
   ...GRAMMAR_PILOT_BANKS, ...pdfExerciseBanks,
   ...communicationDecks, ...everydayDecks, ...descriptionDecks, ...storyDecks, ...discourseDecks,
-  ...foundationDecks, ...practiceDecks,
+  ...foundationDecks, ...practiceDecks, ...bonjourDecks,
 ]
 GRAMMAR_ACTIVE_BANKS.forEach(assertGrammarBank)
 

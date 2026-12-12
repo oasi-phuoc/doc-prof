@@ -84,9 +84,12 @@ export function validGrammarUnit(value: unknown): value is GrammarUnit {
 
 export function assertGrammarBank(bank: GrammarBank): void {
   const fail = () => { throw new GrammarCurriculumError('GRAMMAR_BANK_INVALID',`Banque grammaticale invalide : ${bank.activityId}.`) }
+  const documentSet = bank.presentations.includes('document-set')
+  const minimumUnits = bank.fixedDocument ? 1 : documentSet ? 20 : 50
   if (bank.schemaVersion!==1 || !text(bank.revision) || !text(bank.activityId) || !['A1','A2','B1'].includes(bank.level) ||
-    !Array.isArray(bank.units) || bank.units.length<(bank.presentations.includes('document-set')?20:50) || !bank.units.every(validGrammarUnit) || !unique(bank.units.map(u=>u.id))) fail()
-  if (bank.presentations.includes('document-set') && bank.units.reduce((n,u)=>n+(u.kind==='reading'?u.questions.length:0),0)<50) fail()
+    !Array.isArray(bank.units) || bank.units.length<minimumUnits || !bank.units.every(validGrammarUnit) || !unique(bank.units.map(u=>u.id))) fail()
+  if (bank.fixedDocument && (!documentSet || bank.presentations.length!==1 || bank.units.length!==1)) fail()
+  if (documentSet && !bank.fixedDocument && bank.units.reduce((n,u)=>n+(u.kind==='reading'?u.questions.length:0),0)<50) fail()
   // New banks follow COM-02; the unit reader retains older saved questionnaires.
   if (bank.presentations.includes('document-set') && bank.units.some(u=>u.kind==='reading'&&(u.questions.length<2||u.questions.length>5))) fail()
   if (!unique([...bank.units.map(u=>u.id),...bank.units.flatMap(u=>u.kind==='reading'||u.kind==='scenario'&&u.contract==='closed'?u.questions.map(q=>q.id):[])])) fail()

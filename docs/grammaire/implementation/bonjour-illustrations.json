@@ -1,0 +1,226 @@
+{
+  "a11-accueil": {
+    "id": "a11-accueil",
+    "src": "/lib/images/grammaire/curriculum/sha256/897c2d23395ee85d833ff8b2e4b674b6c28b70ae33349fef46e307691537d8e5.webp",
+    "sha256": "897c2d23395ee85d833ff8b2e4b674b6c28b70ae33349fef46e307691537d8e5",
+    "alt": "Deux apprenants se saluent devant le bureau d’accueil du centre de cours.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/897c2d23395ee85d833ff8b2e4b674b6c28b70ae33349fef46e307691537d8e5.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a11-classe": {
+    "id": "a11-classe",
+    "src": "/lib/images/grammaire/curriculum/sha256/e1f848f6d7ab5ba31c003689a57d6bd63253e86272941dcbed41c923ca819d3c.webp",
+    "sha256": "e1f848f6d7ab5ba31c003689a57d6bd63253e86272941dcbed41c923ca819d3c",
+    "alt": "Une élève montre un stylo à sa professeure dans la salle de classe.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/e1f848f6d7ab5ba31c003689a57d6bd63253e86272941dcbed41c923ca819d3c.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a11-identite": {
+    "id": "a11-identite",
+    "src": "/lib/images/grammaire/curriculum/sha256/39aa807d27e9b62cbc773a03c107087200f684e496553976e01469d861b6356c.webp",
+    "sha256": "39aa807d27e9b62cbc773a03c107087200f684e496553976e01469d861b6356c",
+    "alt": "Trois élèves discutent ensemble près d’une fenêtre.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/39aa807d27e9b62cbc773a03c107087200f684e496553976e01469d861b6356c.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a11-loisirs": {
+    "id": "a11-loisirs",
+    "src": "/lib/images/grammaire/curriculum/sha256/43f1d264314527f362b0d3f4fa5c9dadb22cb85e41f40917238611324aacf31b.webp",
+    "sha256": "43f1d264314527f362b0d3f4fa5c9dadb22cb85e41f40917238611324aacf31b",
+    "alt": "Trois personnes se retrouvent avec un ballon, un vélo et un livre.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/43f1d264314527f362b0d3f4fa5c9dadb22cb85e41f40917238611324aacf31b.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a11-marche": {
+    "id": "a11-marche",
+    "src": "/lib/images/grammaire/curriculum/sha256/e2ada7831f095abe75aa29ee5bbcf71c02b04de9b7dc78d0ddb59a32d48f1e0c.webp",
+    "sha256": "e2ada7831f095abe75aa29ee5bbcf71c02b04de9b7dc78d0ddb59a32d48f1e0c",
+    "alt": "Un client montre des pommes à une vendeuse, au marché.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/e2ada7831f095abe75aa29ee5bbcf71c02b04de9b7dc78d0ddb59a32d48f1e0c.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a11-metiers": {
+    "id": "a11-metiers",
+    "src": "/lib/images/grammaire/curriculum/sha256/64172cb92197ce9d1914b75dabda731453a24b7fb8df34fb1a1988bece9240e9.webp",
+    "sha256": "64172cb92197ce9d1914b75dabda731453a24b7fb8df34fb1a1988bece9240e9",
+    "alt": "Une mécanicienne tient une clé près d’un vélo. Deux personnes discutent avec elle.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/64172cb92197ce9d1914b75dabda731453a24b7fb8df34fb1a1988bece9240e9.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a11-repas": {
+    "id": "a11-repas",
+    "src": "/lib/images/grammaire/curriculum/sha256/3e4204364c321bf007810f3584e4ae06d2602df4dbf4275d30975033656d6c19.webp",
+    "sha256": "3e4204364c321bf007810f3584e4ae06d2602df4dbf4275d30975033656d6c19",
+    "alt": "Deux personnes déjeunent au café. Une personne verse de l’eau dans un verre.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/3e4204364c321bf007810f3584e4ae06d2602df4dbf4275d30975033656d6c19.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a11-ville": {
+    "id": "a11-ville",
+    "src": "/lib/images/grammaire/curriculum/sha256/d100e0134d5820ae7841e4c9688a07720664ec8c713efe2eacd7f1b748563de0.webp",
+    "sha256": "d100e0134d5820ae7841e4c9688a07720664ec8c713efe2eacd7f1b748563de0",
+    "alt": "Deux personnes consultent un plan et montrent un arrêt de bus sur une place.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/d100e0134d5820ae7841e4c9688a07720664ec8c713efe2eacd7f1b748563de0.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a12-emploi": {
+    "id": "a12-emploi",
+    "src": "/lib/images/grammaire/curriculum/sha256/05e708b2474d094ac7dcdc7ebd06ae698f4405e9fce4d80a6ad441fc648e80f4.webp",
+    "sha256": "05e708b2474d094ac7dcdc7ebd06ae698f4405e9fce4d80a6ad441fc648e80f4",
+    "alt": "Une candidate remet son CV pendant un entretien de travail.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/05e708b2474d094ac7dcdc7ebd06ae698f4405e9fce4d80a6ad441fc648e80f4.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a12-famille": {
+    "id": "a12-famille",
+    "src": "/lib/images/grammaire/curriculum/sha256/abe11f6f7b078592de63093f61b4abd4e926286c7133938101a20379d4141870.webp",
+    "sha256": "abe11f6f7b078592de63093f61b4abd4e926286c7133938101a20379d4141870",
+    "alt": "Quatre personnes regardent un album de famille autour d’une table.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/abe11f6f7b078592de63093f61b4abd4e926286c7133938101a20379d4141870.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a12-formation": {
+    "id": "a12-formation",
+    "src": "/lib/images/grammaire/curriculum/sha256/e84bdb899805d97801d2e0a1debd2ad4f74d157c93c40dad4657a76270fa9136.webp",
+    "sha256": "e84bdb899805d97801d2e0a1debd2ad4f74d157c93c40dad4657a76270fa9136",
+    "alt": "Un apprenant remplit un formulaire avec l’aide de la formatrice.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/e84bdb899805d97801d2e0a1debd2ad4f74d157c93c40dad4657a76270fa9136.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a12-logement": {
+    "id": "a12-logement",
+    "src": "/lib/images/grammaire/curriculum/sha256/117344bd4621dd1b772bac15a1f4ce3ba244f26067c14e88d211e4cb4da4d249.webp",
+    "sha256": "117344bd4621dd1b772bac15a1f4ce3ba244f26067c14e88d211e4cb4da4d249",
+    "alt": "Deux personnes visitent un appartement avec une agente.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/117344bd4621dd1b772bac15a1f4ce3ba244f26067c14e88d211e4cb4da4d249.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a12-medecin": {
+    "id": "a12-medecin",
+    "src": "/lib/images/grammaire/curriculum/sha256/4a11b448c0578a91abd614a5f0b3ad7256a0ba2ea7e825af446acfd83849870d.webp",
+    "sha256": "4a11b448c0578a91abd614a5f0b3ad7256a0ba2ea7e825af446acfd83849870d",
+    "alt": "Une médecin remet un papier à son patient dans un cabinet.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/4a11b448c0578a91abd614a5f0b3ad7256a0ba2ea7e825af446acfd83849870d.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a12-routine": {
+    "id": "a12-routine",
+    "src": "/lib/images/grammaire/curriculum/sha256/2af631f6f9fc4a7ba6699c3d65f22b38838dd116937f0130cbb698527b93508a.webp",
+    "sha256": "2af631f6f9fc4a7ba6699c3d65f22b38838dd116937f0130cbb698527b93508a",
+    "alt": "Une femme met sa veste le matin. Un homme se prépare aussi.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/2af631f6f9fc4a7ba6699c3d65f22b38838dd116937f0130cbb698527b93508a.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a12-sortie": {
+    "id": "a12-sortie",
+    "src": "/lib/images/grammaire/curriculum/sha256/d072f950cb6376b58cabf4e7dd9fab9c2364e8878e7c45a7471531f8ac607f48.webp",
+    "sha256": "d072f950cb6376b58cabf4e7dd9fab9c2364e8878e7c45a7471531f8ac607f48",
+    "alt": "Deux amis discutent devant un cinéma et regardent un téléphone.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/d072f950cb6376b58cabf4e7dd9fab9c2364e8878e7c45a7471531f8ac607f48.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  },
+  "a12-voyage": {
+    "id": "a12-voyage",
+    "src": "/lib/images/grammaire/curriculum/sha256/55d550d5995d31dba8d783550df2cbfcf8ac081a04690f5454126d8f44459369.webp",
+    "sha256": "55d550d5995d31dba8d783550df2cbfcf8ac081a04690f5454126d8f44459369",
+    "alt": "Une voyageuse avec une valise parle à une agente au guichet de la gare.",
+    "width": 1448,
+    "height": 1086,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/55d550d5995d31dba8d783550df2cbfcf8ac081a04690f5454126d8f44459369.webp",
+      "manifest": "docs/grammaire/implementation/bonjour-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale générée avec ImageGen. Références graphiques TCF choisies par l’enseignant : place, arrêt de bus et restaurant."
+    }
+  }
+}

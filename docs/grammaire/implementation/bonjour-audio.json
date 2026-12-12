@@ -1,0 +1,202 @@
+{
+  "a11-020": {
+    "duration": 70.783,
+    "sha256": "262bda7e3f4d0bb4a48b67263b80bdff64b7d21d0d17a19c729f83fd8bab4e48",
+    "filename": "020 Bonjour_020.mp3"
+  },
+  "a11-029": {
+    "duration": 91.898,
+    "sha256": "1a0259b1e1ed048304b28b7968762621060f600ea7c87beb16af0b22574f83fd",
+    "filename": "029 Bonjour_029.mp3"
+  },
+  "a11-034": {
+    "duration": 53.662,
+    "sha256": "259272ccb67e828038ca53c34a5977c484f0e9d410cb0da942a1685e0969f01d",
+    "filename": "034 Bonjour_034.mp3"
+  },
+  "a11-041": {
+    "duration": 44.605,
+    "sha256": "97c37636682f95aed5e898f6f3a476ad746ca2b7a75260cee4b92d1d7691eded",
+    "filename": "041 Bonjour_041.mp3"
+  },
+  "a11-042": {
+    "duration": 46.38,
+    "sha256": "27a75c7032419c24bd2b9244edabc28ff1ce376eab107f4c628817e209270fc7",
+    "filename": "042 Bonjour_042.mp3"
+  },
+  "a11-045": {
+    "duration": 82.528,
+    "sha256": "88897a0c69ff0de42ce2f400bc120a833f41942397d18ae030ab6443fddeedf5",
+    "filename": "045 Bonjour_045.mp3"
+  },
+  "a11-056": {
+    "duration": 38.028,
+    "sha256": "9b0612471eec328ebf9b01bbd154790f18e113909a2b7aec60c17ba970d1dc08",
+    "filename": "056 Bonjour_056.mp3"
+  },
+  "a11-057": {
+    "duration": 97.666,
+    "sha256": "a6a7bb72b5319142ea7b4ba02c79d2ca5191b7138094b657eeded414de42c769",
+    "filename": "057 Bonjour_057.mp3"
+  },
+  "a11-068": {
+    "duration": 57.316,
+    "sha256": "0400dbb1d1197d881db81f2d6c4e19332e575b584735442352f803252404b75f",
+    "filename": "068 Bonjour_068.mp3"
+  },
+  "a11-071": {
+    "duration": 85.582,
+    "sha256": "ed96d1c1a160bef7b69efee0c92a0c52de3d8df5c422aed4025d8bd310cd8c8c",
+    "filename": "071 Bonjour_071.mp3"
+  },
+  "a11-074": {
+    "duration": 54.184,
+    "sha256": "e80921edb183de8e8771aff4c54f9ff3c4279dd859c366f9ce2e333043625dc9",
+    "filename": "074 Bonjour_074.mp3"
+  },
+  "a11-082": {
+    "duration": 117.215,
+    "sha256": "ff9ff044dd5bd9989b9f9c541e599266b1332a78eb4493ddac62bc31cf09fb50",
+    "filename": "082 Bonjour_082.mp3"
+  },
+  "a11-094": {
+    "duration": 105.496,
+    "sha256": "2d8800df6479b4666e408107afa6928d3ef9f8fbc085963954d8050ab64ff27b",
+    "filename": "094 Bonjour_094.mp3"
+  },
+  "a11-102": {
+    "duration": 70.157,
+    "sha256": "19bcd9dafab7ce6cb01428a6deeadfba2cc81a29b6a9f630f88d2240e40973e3",
+    "filename": "102 Bonjour_102.mp3"
+  },
+  "a11-107": {
+    "duration": 101.738,
+    "sha256": "63ec6bacc8a316535bf0a37dc2e8e0f4a2aa16aad8c2ea6f2591cd6b2cbe75bb",
+    "filename": "107 Bonjour_107.mp3"
+  },
+  "a11-115": {
+    "duration": 65.537,
+    "sha256": "a7fe0b64dd0d8e9282c11408b568d04e54461c669077defa16be80b281a04c6f",
+    "filename": "115 Bonjour_115.mp3"
+  },
+  "a12-001": {
+    "duration": 30.154,
+    "sha256": "fd51434eb9073cf1b0d182b86faebc0eb6c797f7499ad263895d98963a96e689",
+    "filename": "bonjour_bienvenue_piste_001.mp3"
+  },
+  "a12-010": {
+    "duration": 53.741,
+    "sha256": "7e5d03f6fcfcadc86bb8960efc4e67e8269a17deef8f35ca7a679164099e3801",
+    "filename": "bonjour_bienvenue_piste_010.mp3"
+  },
+  "a12-016": {
+    "duration": 113.163,
+    "sha256": "077cfb1d8128c2bf7c8b3948260696c916a3417523c483bbf66ebc9102822039",
+    "filename": "bonjour_bienvenue_piste_016.mp3"
+  },
+  "a12-017": {
+    "duration": 96.692,
+    "sha256": "06b26dd8e510a0bb0d6cf4f8922e8f7aaa30ed6a285b34ca7ac68403302dcaf7",
+    "filename": "bonjour_bienvenue_piste_017.mp3"
+  },
+  "a12-030": {
+    "duration": 93.747,
+    "sha256": "f32355717715fd9c245284043e160f4c14841115ea3ce734e18becda4d33721a",
+    "filename": "bonjour_bienvenue_piste_030.mp3"
+  },
+  "a12-042": {
+    "duration": 30.91,
+    "sha256": "28c159b51e6e4a1ea1b27df60540e0f05ba8808b3e35f1074ac461a2effe93df",
+    "filename": "bonjour_bienvenue_piste_042.mp3"
+  },
+  "a12-043": {
+    "duration": 97.448,
+    "sha256": "45a95d79da8c1515004f6031431a7a1877c39857b211c9074a35471f2c6e9485",
+    "filename": "bonjour_bienvenue_piste_043.mp3"
+  },
+  "a12-045": {
+    "duration": 52.307,
+    "sha256": "99c318ce7e58407917ec8c16543ea5c99d15fa71838656ed66977831087f6fd5",
+    "filename": "bonjour_bienvenue_piste_045.mp3"
+  },
+  "a12-050": {
+    "duration": 29.19,
+    "sha256": "55bab3ac5f9e553669766000ba4d9e74389962a61ccb3915ecac8b699d44bbd3",
+    "filename": "bonjour_bienvenue_piste_050.mp3"
+  },
+  "a12-059": {
+    "duration": 59.84,
+    "sha256": "3c396edb6021589f08cbb5c4a60add3533410f77ee31cbedd3c1822429abc3f1",
+    "filename": "bonjour_bienvenue_piste_059.mp3"
+  },
+  "a12-062": {
+    "duration": 38.129,
+    "sha256": "fae7a9cd057f05eca4272a64f53b8a996a01072b3025601ce62d1137e3715694",
+    "filename": "bonjour_bienvenue_piste_062.mp3"
+  },
+  "a12-064": {
+    "duration": 34.455,
+    "sha256": "b7c4b38b14a7afda40e421c0dc708a91ac6fa14bbba87fe80038277314c2f48e",
+    "filename": "bonjour_bienvenue_piste_064.mp3"
+  },
+  "a12-067": {
+    "duration": 37.426,
+    "sha256": "fd5420df301c06cb6a59ceba60bfb4ab096b515858503e281bbf4509d5cf3257",
+    "filename": "bonjour_bienvenue_piste_067.mp3"
+  },
+  "a12-069": {
+    "duration": 42.638,
+    "sha256": "0e48032c42f2aa565702433dc02a3f18b002be7c30a8ff11cca0f1146b8c7301",
+    "filename": "bonjour_bienvenue_piste_069.mp3"
+  },
+  "a12-076": {
+    "duration": 118.767,
+    "sha256": "e61c26c6505753f50a3d50ccd346579bcd918c77634e1f40101b45d28888d656",
+    "filename": "bonjour_bienvenue_piste_076.mp3"
+  },
+  "a12-077": {
+    "duration": 42.091,
+    "sha256": "3a95dbf26efa92f6507fa206bd558b4db9e2ae2a2b8fe2bcca76352871e879ae",
+    "filename": "bonjour_bienvenue_piste_077.mp3"
+  },
+  "a12-082": {
+    "duration": 37.035,
+    "sha256": "719b4af760ef1318e7a7ff892ccf1ee6fb8b3ec290e5f6dbf3182888e42e95c2",
+    "filename": "bonjour_bienvenue_piste_082.mp3"
+  },
+  "a12-084": {
+    "duration": 30.91,
+    "sha256": "a9ec4a9ecab2b3a598f9a9c56b4b96ccf83291f7171dd076d05b818f0fe4f7be",
+    "filename": "bonjour_bienvenue_piste_084.mp3"
+  },
+  "a12-094": {
+    "duration": 84.521,
+    "sha256": "676b7c7739cd6072a2c35cf8890fc076c85efbc38a0d75653d0d74e1b5a690b0",
+    "filename": "bonjour_bienvenue_piste_094.mp3"
+  },
+  "a12-100": {
+    "duration": 32.865,
+    "sha256": "f45f6c3eecee4644f5cca3e41d5dab0082c22763e8e76f754fd1b1f1fcd362c2",
+    "filename": "bonjour_bienvenue_piste_100.mp3"
+  },
+  "a12-102": {
+    "duration": 27.157,
+    "sha256": "d907548196f5b7f6f4a21c2da556987486996a18f29128306f5eb1ff600e9b79",
+    "filename": "bonjour_bienvenue_piste_102.mp3"
+  },
+  "a12-110": {
+    "duration": 81.602,
+    "sha256": "3a2527b104800be16280f342b3fa531aad1b29eae469fc43a3f8a1104fd78bd5",
+    "filename": "bonjour_bienvenue_piste_110.mp3"
+  },
+  "a12-116": {
+    "duration": 31.379,
+    "sha256": "47262e3d26289bb794b6e3227ae4cd99d1d46489d39f62fbeed22cfaeeda0fb4",
+    "filename": "bonjour_bienvenue_piste_116.mp3"
+  },
+  "a12-121": {
+    "duration": 56.321,
+    "sha256": "63b74bc894d0a8954053c6dcfa3f44f666a1a67066544b109b71a04ae178a6ee",
+    "filename": "bonjour_bienvenue_piste_121.mp3"
+  }
+}

@@ -61,6 +61,8 @@ export type GrammarBank = {
   level: GrammarLevel
   label: string
   objective: string
+  /** Fiche à document unique, proposée comme support fixe dans le sélecteur. */
+  fixedDocument?: true
   editorialStatus: 'reviewed' | 'approved'
   review: { reviewer: string; date: string; humanReview: 'pending' | 'approved'; note: string }
   presentations: GrammarPresentation[]

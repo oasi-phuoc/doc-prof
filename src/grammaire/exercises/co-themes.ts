@@ -38,6 +38,16 @@ export const GRAMMAR_CO_THEMES = [
   {id:'candidater',label:'Candidater',topic:'gram-demander',subId:'co-candidater'},
   {id:'entretien-embauche',label:'Entretien d’embauche',topic:'gram-demander',subId:'co-entretien-embauche'},
   {id:'integration-entreprise',label:'S’intégrer dans l’entreprise',topic:'gram-demander',subId:'co-integration-entreprise'},
+  {id:'articles-indefinis',label:'Les articles indéfinis',topic:'gram-aliments',subId:'g1',existing:true},
+  {id:'articles-definis',label:'Les articles définis',topic:'gram-aliments',subId:'g2',existing:true},
+  {id:'questions-en-classe',label:'Poser une question',topic:'gram-questions',subId:'c1',existing:true},
+  {id:'questions-ouvertes',label:'Les mots interrogatifs',topic:'gram-questions',subId:'c2',existing:true},
+  {id:'pronoms-toniques',label:'Les pronoms toniques',topic:'gram-activite',subId:'d3',existing:true},
+  {id:'imperatif',label:'L’impératif',topic:'gram-conseiller',subId:'f11',existing:true},
+  {id:'futur-proche',label:'Le futur proche',topic:'gram-avenir',subId:'futur-proche',existing:true},
+  {id:'aller-venir',label:'Aller et venir',topic:'gram-present',subId:'aller-destination',existing:true},
+  {id:'verbes-en-re',label:'Verbes en -re et -oir',topic:'gram-present',subId:'re-oir',existing:true},
+  {id:'adjectifs',label:'Les adjectifs',topic:'gram-decrire',subId:'f7',existing:true},
 ] as const
 export type GrammarCoThemeId = (typeof GRAMMAR_CO_THEMES)[number]['id']
 export const GRAMMAR_CO_LEVELS = ['A1', 'A2', 'B1'] as const

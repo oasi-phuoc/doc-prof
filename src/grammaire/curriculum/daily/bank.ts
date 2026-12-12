@@ -1,8 +1,10 @@
-import illustrationManifest from '../../../../docs/grammaire/implementation/quotidien-illustrations.json'
+import dailyIllustrations from '../../../../docs/grammaire/implementation/quotidien-illustrations.json'
+import bonjourIllustrations from '../../../../docs/grammaire/implementation/bonjour-illustrations.json'
 import type { GrammarBank, GrammarImageSupport, GrammarLevel, GrammarPresentation, GrammarReadingQuestion, GrammarUnit } from '../types'
 
+const illustrationManifest = { ...dailyIllustrations, ...bonjourIllustrations }
 type Illustration = keyof typeof illustrationManifest
-type Question = readonly [prompt: string, answer: string, evidence: string, explanation: string, ...distractors: string[]]
+export type Question = readonly [prompt: string, answer: string, evidence: string, explanation: string, ...distractors: string[]]
 export type Document = readonly [title: string, image: Illustration, text: string, ...questions: Question[]]
 type Deck = {
   topic: NonNullable<GrammarBank['topic']>
@@ -13,8 +15,8 @@ type Deck = {
   reference: string
 }
 
-export function illustratedReading(deck: Deck, documents: readonly Document[]): GrammarBank {
-  const activityId = `gram-ex-${deck.subtheme}-curriculum-quotidien`
+export function illustratedReading(deck: Deck, documents: readonly Document[], series = 'quotidien'): GrammarBank {
+  const activityId = `gram-ex-${deck.subtheme}-curriculum-${series}`
   const units = documents.map(([prompt, image, text, ...questions], position): GrammarUnit => {
     const source = unitSource(activityId, image, position)
     const readingQuestions = questions.map(([prompt, answer, evidence, explanation, ...distractors], index): GrammarReadingQuestion => ({
@@ -39,9 +41,12 @@ export function illustratedReading(deck: Deck, documents: readonly Document[]): 
       explanation: 'Relisez la situation. Cherchez les mots qui aident à répondre.',
     }
   })
-  return makeBank(deck, activityId, ['document-set'], {
-    'document-set': 'Lisez la situation.\nCochez la bonne réponse ou écrivez sur la ligne.',
-  }, units)
+  return {
+    ...makeBank(deck, activityId, ['document-set'], {
+      'document-set': 'Lisez la situation.\nCochez la bonne réponse ou écrivez sur la ligne.',
+    }, units),
+    revision: `${series}-1`,
+  }
 }
 
 type PracticeUnit = Extract<GrammarUnit, { kind: 'completion' | 'transform' | 'order' | 'match' }>
