@@ -10,6 +10,7 @@ export type TcfCompetence = 'CE' | 'CO' | 'PE' | 'PO'
 export type TcfTypeReponse = 'qcm_texte' | 'qcm_image' | 'lignes'
 export type TcfCeFormat = 'texte' | 'image' | 'falc'
 export type TcfReadingSkill = 'reperer' | 'reformuler' | 'relier' | 'inferer'
+export type TcfListeningImageKind = 'objet' | 'scène' | 'quantité' | 'horloge' | 'couleur' | 'position'
 
 // —— Questions (CE / CO) ——
 
@@ -43,6 +44,8 @@ export type TcfQuestionBase = {
   correctionARevoir?: boolean
   /** Métadonnées de la banque CE. Une illustration est décrite si elle se prête à la question. */
   lecture?: { competence?: TcfReadingSkill; illustration: string | null }
+  /** Repère du corrigé et nature des trois choix à illustrer, avant attribution d’images. */
+  ecoute?: { preuve?: string; qcmImage: TcfListeningImageKind | null }
   /** Énoncé affiché au-dessus de la réponse. */
   enonce: string
   /** CO multi-pistes (six_courts / trois_moyens / complet découpé) : n° d’audio 1-based. */

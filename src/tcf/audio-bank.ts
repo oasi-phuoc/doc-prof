@@ -1,3 +1,4 @@
+import { a1ListeningReview } from '@/grammaire/exercises/a1-listening-review'
 import { tcfObjectPool, tcfObjectTranscription, type TcfObjectPool } from './object-pool'
 import {
   TCF_AUDIO_TAG_COURT,
@@ -23,7 +24,7 @@ const durations: Readonly<Record<string, number>> = audioDurations
 
 function lengthTag(audio: string, questionCount: number) {
   const reviewed = (reviewedPools as Record<string, { tag: 'court' | 'moyen' | 'long' }>)[audio]
-  return reviewed?.tag ?? tcfTagForAudioDuration(durations[audio]) ?? tcfTagForQuestionPoolSize(questionCount)
+  return reviewed?.tag ?? tcfTagForAudioDuration(a1ListeningReview(audio)?.duration ?? durations[audio]) ?? tcfTagForQuestionPoolSize(questionCount)
 }
 
 export type TcfAudioEntry = {

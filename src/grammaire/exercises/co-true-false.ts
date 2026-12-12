@@ -146,20 +146,20 @@ export function grammarCoStatements(
       .map((choice) => choice.texte.trim())
       .filter((answer) => answer && answer.toLocaleLowerCase('fr') !== expected.toLocaleLowerCase('fr'))
     if (!alternatives.length) return []
-    return [{ id: `qcm-${index + 1}`, text, expected, alternatives, audio: question.audio }]
+    return [{ id: `qcm-${index + 1}`, text, expected, alternatives, audio: question.audio, evidence: question.ecoute?.preuve }]
   })
-  const available = questions.some((question) => question.audio !== undefined)
+  const available = exercise.questions.some(question => question.ecoute) || questions.some(question => question.audio !== undefined)
     ? questions
     : questions.slice(0, MAX_STATEMENTS)
 
   const trueCount = Math.floor(available.length / 2) + (available.length % 2 === 1 && rng() < 0.5 ? 1 : 0)
   const outcomes = shuffle(rng, available.map((_, index) => index < trueCount))
-  return available.map(({ id, text, expected, alternatives, audio }, index) => {
+  return available.map(({ id, text, expected, alternatives, audio, evidence }, index) => {
     const correct = outcomes[index]!
     return {
       id, text, correct,
       proposedAnswer: correct ? expected : pick(rng, alternatives),
-      evidence: `Réponse attendue : ${expected}`,
+      evidence: evidence ? `La réponse est « ${expected} ». On entend « ${evidence} ».` : `Réponse attendue : ${expected}`,
       ...(audio !== undefined ? { audio } : {}),
     }
   })

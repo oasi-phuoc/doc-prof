@@ -444,6 +444,7 @@ export function AudioCadre({
               <TcfFormMarginIcons
                 filled={formSelect.filled}
                 active={active}
+                imagePossible={formSelect.imagePossible}
                 layout="cadre"
                 onSelect={(form) => onSelectForm(q.formModeIndex!, form)}
               />

@@ -1,0 +1,4851 @@
+{
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-002-extrait-1.mp3": {
+    "duration": 27.664,
+    "length": "moyen",
+    "tcfTheme": "magasins",
+    "scene": "Une cliente commande des viennoiseries puis une tarte à une boulangère devant une vitrine.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Combien de pains au chocolat la cliente demande-t-elle ?",
+        "Deux",
+        "Un",
+        "Trois",
+        "deux pains au chocolat",
+        "quantité"
+      ],
+      [
+        "Quelle brioche commande-t-elle ?",
+        "Une brioche au sucre",
+        "Une brioche au chocolat",
+        "Une brioche aux raisins",
+        "une brioche au sucre"
+      ],
+      [
+        "Pour combien de personnes est la tarte ?",
+        "Six",
+        "Quatre",
+        "Huit",
+        "une tarte pour six personnes"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-003-extrait-1.mp3": {
+    "duration": 63.843,
+    "length": "long",
+    "tcfTheme": "lieux-publics",
+    "scene": "Au guichet de poste, une cliente montre un colis et reçoit une fiche de douane.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quelle formule d’envoi la cliente choisit-elle ?",
+        "En prioritaire",
+        "En tarif normal",
+        "En express le jour même",
+        "En prioritaire, s’il vous plaît"
+      ],
+      [
+        "Que doit-elle remplir avant l’envoi ?",
+        "Une fiche de douane",
+        "Un formulaire de carte bancaire",
+        "Une demande de passeport",
+        "remplir cette fiche de douane"
+      ],
+      [
+        "Que contient le paquet ?",
+        "Un livre de cuisine",
+        "Une veste",
+        "Un jouet",
+        "Un livre de cuisine",
+        "objet"
+      ],
+      [
+        "Combien de timbres pour l’Europe contient le carnet ?",
+        "Dix",
+        "Cinq",
+        "Vingt",
+        "10 timbres à 50 centimes"
+      ],
+      [
+        "Que représentent les jolis timbres ?",
+        "Des monuments",
+        "Des animaux",
+        "Des fleurs",
+        "les principaux monuments de France",
+        "objet"
+      ],
+      [
+        "Quel est le total à payer ?",
+        "16 euros",
+        "8,50 euros",
+        "10 euros",
+        "Au total cela fera 16 euros"
+      ],
+      [
+        "Vers quelle zone la cliente veut-elle envoyer des lettres avec son carnet de timbres ?",
+        "Vers l’Europe",
+        "Vers les États-Unis",
+        "Vers l’Amérique du Sud",
+        "un carnet de timbres pour l’Europe"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-004-extrait-1.mp3": {
+    "duration": 21.682,
+    "length": "moyen",
+    "tcfTheme": "magasins",
+    "scene": "Une cliente et une marchande au comptoir d’un étal de fruits et légumes.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Combien de courgettes la cliente commande-t-elle ?",
+        "Deux",
+        "Quatre",
+        "Une",
+        "Deux courgettes",
+        "quantité"
+      ],
+      [
+        "De quelle couleur est le poivron demandé ?",
+        "Vert",
+        "Rouge",
+        "Jaune",
+        "un poivron vert",
+        "couleur"
+      ],
+      [
+        "Quel fruit demande-t-elle par quatre ?",
+        "Des pommes",
+        "Des fraises",
+        "Des poires",
+        "quatre pommes",
+        "objet"
+      ],
+      [
+        "Quel produit ajoute-t-elle à la fin ?",
+        "Du persil",
+        "Du basilic",
+        "De la salade",
+        "un peu de persil",
+        "objet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-005-extrait-1.mp3": {
+    "duration": 31.817,
+    "length": "moyen",
+    "tcfTheme": "magasins",
+    "scene": "Un client demande à un épicier un morceau de fromage et d’autres produits.",
+    "existingImage": "quantité",
+    "questions": [
+      [
+        "Quel fromage le client demande-t-il ?",
+        "Du comté",
+        "Du chèvre",
+        "Du brie",
+        "un morceau de comté"
+      ],
+      [
+        "Combien d’œufs commande-t-il ?",
+        "Une douzaine",
+        "Une demi-douzaine",
+        "Deux douzaines",
+        "une douzaine d’oeufs",
+        "quantité"
+      ],
+      [
+        "Combien de bouteilles d’eau prend-il ?",
+        "Deux",
+        "Une",
+        "Quatre",
+        "deux bouteilles d’eau plate",
+        "quantité"
+      ],
+      [
+        "Quel type d’eau choisit-il ?",
+        "De l’eau plate",
+        "De l’eau gazeuse",
+        "De l’eau aromatisée",
+        "d’eau plate"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-006-extrait-1.mp3": {
+    "duration": 43.651,
+    "length": "moyen",
+    "tcfTheme": "magasins",
+    "scene": "Un vendeur présente plusieurs stylos à plume à un client au comptoir d’une papeterie.",
+    "existingImage": "couleur",
+    "questions": [
+      [
+        "Quel type de stylo cherche le client ?",
+        "Un stylo à plume",
+        "Un stylo à bille",
+        "Un feutre",
+        "des stylos à plume",
+        "objet"
+      ],
+      [
+        "Quel est le prix du stylo noir ?",
+        "32 euros",
+        "47 euros",
+        "75 euros",
+        "Il fait 32 euros"
+      ],
+      [
+        "Quel est le prix du stylo bleu ?",
+        "47 euros",
+        "32 euros",
+        "75 euros",
+        "Tous ces stylos sont à 47 euros"
+      ],
+      [
+        "Pourquoi le client veut-il le stylo ?",
+        "Pour l’offrir",
+        "Pour l’examiner plus tard",
+        "Pour le réparer",
+        "C’est pour offrir ? Oui"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-007-extrait-1.mp3": {
+    "duration": 42.684,
+    "length": "moyen",
+    "tcfTheme": "magasins",
+    "scene": "Une cliente commande un plateau de fruits de mer à un vendeur devant un comptoir de poissonnerie.",
+    "existingImage": "quantité",
+    "questions": [
+      [
+        "Pour quel jour la cliente passe-t-elle commande ?",
+        "Samedi",
+        "Vendredi",
+        "Dimanche",
+        "Samedi en fin d’après-midi"
+      ],
+      [
+        "Pour quel repas est le plateau ?",
+        "Le dîner",
+        "Le petit-déjeuner",
+        "Le déjeuner",
+        "C’est pour le dîner"
+      ],
+      [
+        "Quel plateau choisit la cliente ?",
+        "Le plateau classique",
+        "Le plateau mélangé",
+        "Les deux plateaux",
+        "Un plateau classique me semble très bien"
+      ],
+      [
+        "Combien coûte le plateau classique ?",
+        "20 euros",
+        "30 euros",
+        "6 euros",
+        "un plateau classique à vingt euros"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-008-extrait-1.mp3": {
+    "duration": 31.687,
+    "length": "moyen",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Un client assis choisit son repas auprès d’un serveur à côté de sa table au café.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Combien coûte le menu ?",
+        "12 euros",
+        "10 euros",
+        "20 euros",
+        "un menu à 12 euros"
+      ],
+      [
+        "Comment le client veut-il son entrecôte ?",
+        "À point",
+        "Saignante",
+        "Bien cuite",
+        "À point"
+      ],
+      [
+        "Que veut-il à la fin du repas ?",
+        "Un café et l’addition",
+        "Un thé et le menu",
+        "Un verre de lait et l’addition",
+        "un café. Et l’addition",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-009-extrait-1.mp3": {
+    "duration": 41.326,
+    "length": "moyen",
+    "tcfTheme": "vacances",
+    "scene": null,
+    "note": "Réservation par téléphone. Le client et la réception ne partagent pas le même lieu.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Pour combien de personnes est la chambre ?",
+        "Deux",
+        "Une",
+        "Trois",
+        "une chambre pour deux personnes"
+      ],
+      [
+        "Combien coûte la chambre ?",
+        "62 euros",
+        "26 euros",
+        "82 euros",
+        "à 62€"
+      ],
+      [
+        "Le petit-déjeuner est-il compris ?",
+        "Non, il coûte 8 euros par personne.",
+        "Oui, il est compris.",
+        "Non, il coûte 12 euros par personne.",
+        "le petit déjeuner est à 8 euros par personne"
+      ],
+      [
+        "À quel nom est la réservation ?",
+        "Mercier",
+        "Fournier",
+        "Martin",
+        "Au nom de Mercier"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-010-extrait-1.mp3": {
+    "duration": 67.971,
+    "length": "long",
+    "tcfTheme": "transports",
+    "scene": "Au guichet d’une gare, un employé présente des horaires de train à un voyageur.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel jour le voyageur part-il ?",
+        "Mercredi 15",
+        "Vendredi 17",
+        "Jeudi 16",
+        "le mercredi 15 au matin"
+      ],
+      [
+        "À quelle heure part le train de l’aller ?",
+        "7 h 41",
+        "8 h 45",
+        "9 h 15",
+        "7 h 41 alors"
+      ],
+      [
+        "Dans quelle gare de Lille arrive-t-il ?",
+        "Lille Europe",
+        "Lille Flandre",
+        "Lille Centre",
+        "vous arrivez à Lille Europe"
+      ],
+      [
+        "À quelle heure part le train du retour ?",
+        "18 h 11",
+        "19 h 47",
+        "17 h 41",
+        "18 h 11"
+      ],
+      [
+        "Quelle classe choisit le voyageur ?",
+        "La seconde classe",
+        "La première classe",
+        "Il ne choisit pas de classe.",
+        "Première ou seconde ? Seconde"
+      ],
+      [
+        "Combien paie-t-il pour ses billets ?",
+        "92 euros",
+        "29 euros",
+        "87 euros",
+        "ça fait 92 euros"
+      ],
+      [
+        "À quelle heure le train de l’aller arrive-t-il à Lille ?",
+        "8 h 45",
+        "7 h 41",
+        "9 h 15",
+        "Arrivée à Lille à 8 h 45"
+      ],
+      [
+        "Jusqu’à quand peut-on échanger les billets ?",
+        "Jusqu’au départ",
+        "Jusqu’à la veille",
+        "Jusqu’au lendemain du voyage",
+        "échangeables et remboursables jusqu’au départ"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-011-extrait-1.mp3": {
+    "duration": 55.928,
+    "length": "long",
+    "tcfTheme": "magasins",
+    "scene": "Dans un magasin de vêtements, une cliente montre la longueur de la jupe à la vendeuse devant les cabines.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel vêtement la cliente demande-t-elle à essayer ?",
+        "Une jupe",
+        "Un pantalon",
+        "Un manteau",
+        "essayer cette jupe",
+        "objet"
+      ],
+      [
+        "Où sont les cabines ?",
+        "Au fond",
+        "À l’entrée",
+        "À l’étage",
+        "Les cabines sont au fond"
+      ],
+      [
+        "Quelle nouvelle taille la vendeuse apporte-t-elle ?",
+        "40",
+        "42",
+        "36",
+        "Je vous apporte un 40"
+      ],
+      [
+        "Après le deuxième essayage, comment la cliente trouve-t-elle la longueur ?",
+        "Assez longue",
+        "Trop courte",
+        "Trop longue",
+        "c’est assez long comme ça"
+      ],
+      [
+        "Veut-elle essayer un haut en plus ?",
+        "Non",
+        "Oui",
+        "Elle veut essayer un manteau.",
+        "Ça suffit pour aujourd’hui"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-012-extrait-1.mp3": {
+    "duration": 42.005,
+    "length": "moyen",
+    "tcfTheme": "magasins",
+    "scene": "Une cliente et une vendeuse discutent pendant un essayage de sandales en magasin.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quelles chaussures la cliente a-t-elle vues en vitrine ?",
+        "Des sandales",
+        "Des bottes",
+        "Des baskets",
+        "les sandales qui sont dans la vitrine",
+        "objet"
+      ],
+      [
+        "Pourquoi la première paire ne convient-elle pas ?",
+        "Elle est trop petite.",
+        "Elle est trop grande.",
+        "Elle est trop lourde.",
+        "c’est trop petit"
+      ],
+      [
+        "Que propose la vendeuse ?",
+        "Un autre modèle",
+        "Un remboursement",
+        "Une autre couleur du même modèle",
+        "un autre modèle dans le même style"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-013-extrait-1.mp3": {
+    "duration": 62.145,
+    "length": "long",
+    "tcfTheme": "magasins",
+    "scene": "Un vendeur présente deux ordinateurs portables à un client dans un magasin d’informatique.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Pour quel usage le client cherche-t-il surtout un ordinateur ?",
+        "Personnel",
+        "Professionnel",
+        "Uniquement scolaire",
+        "plutôt personnel"
+      ],
+      [
+        "Que conserve-t-il sur l’ordinateur ?",
+        "Des photos",
+        "Des cartes d’abonnement",
+        "Des billets imprimés",
+        "je stocke aussi des photos"
+      ],
+      [
+        "Pourquoi un des modèles est-il plus cher ?",
+        "Il a plus de fonctionnalités.",
+        "Il est d’occasion.",
+        "Il a moins de mémoire.",
+        "parce qu’il a plus de fonctionnalités"
+      ],
+      [
+        "Que décide le client à la fin ?",
+        "Il va réfléchir.",
+        "Il achète tout de suite.",
+        "Il commande les deux appareils.",
+        "je vais réfléchir"
+      ],
+      [
+        "Où peut-il consulter les détails ?",
+        "Sur le site internet",
+        "Dans une brochure papier",
+        "Dans une publicité à la radio",
+        "sur notre site internet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-014-extrait-1.mp3": {
+    "duration": 41.744,
+    "length": "moyen",
+    "tcfTheme": "sante",
+    "scene": null,
+    "note": "Appel de prise de rendez-vous au cabinet dentaire.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel cabinet le patient appelle-t-il ?",
+        "Un cabinet dentaire",
+        "Un cabinet vétérinaire",
+        "Un cabinet de kinésithérapie",
+        "Cabinet dentaire"
+      ],
+      [
+        "Quelle heure propose d’abord la secrétaire pour aujourd’hui ?",
+        "15 h 45",
+        "16 h 15",
+        "18 h 30",
+        "aujourd’hui à 15 h 45"
+      ],
+      [
+        "Est-ce sa première visite au cabinet ?",
+        "Oui",
+        "Non, il vient chaque mois.",
+        "Non, il vient chaque semaine.",
+        "c’est la première fois que je viens"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-015-extrait-1.mp3": {
+    "duration": 33.463,
+    "length": "moyen",
+    "tcfTheme": "sante",
+    "scene": null,
+    "note": "Appel de patient pour décaler un rendez-vous.",
+    "existingImage": "horloge",
+    "questions": [
+      [
+        "Pourquoi la patiente téléphone-t-elle ?",
+        "Pour décaler son rendez-vous",
+        "Pour annuler son rendez-vous",
+        "Pour un premier rendez-vous",
+        "changer l’heure de mon rendez-vous"
+      ],
+      [
+        "Quel jour veut-elle venir ?",
+        "Le même jour",
+        "Le lendemain",
+        "La semaine suivante",
+        "Le même jour"
+      ],
+      [
+        "À partir de quelle heure peut-elle venir ?",
+        "18 h",
+        "16 h 45",
+        "19 h 30",
+        "à partir de 18 h"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-016-extrait-1.mp3": {
+    "duration": 47.517,
+    "length": "long",
+    "tcfTheme": "transports",
+    "scene": "Une voyageuse demande des tickets et des indications à un agent près d’un guichet.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Que veut acheter la voyageuse au début ?",
+        "Des tickets de métro",
+        "Des billets d’avion",
+        "Des billets de cinéma",
+        "Dix tickets de métro",
+        "objet"
+      ],
+      [
+        "Combien de tickets contient un carnet ?",
+        "Dix",
+        "Cinq",
+        "Vingt",
+        "Dix tickets de métro",
+        "quantité"
+      ],
+      [
+        "Où doit-elle changer de métro ?",
+        "À Palais Royal",
+        "À Bastille",
+        "À la gare du Nord",
+        "vous devez changer à Palais Royal"
+      ],
+      [
+        "Quel bus est direct ?",
+        "Le 69",
+        "Le 96",
+        "Le 19",
+        "vous avez le 69"
+      ],
+      [
+        "Peut-elle utiliser le même ticket dans le bus ?",
+        "Oui",
+        "Non, il faut un autre ticket.",
+        "Non, il faut un abonnement.",
+        "les mêmes tickets pour le bus et pour le métro"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-017-extrait-1.mp3": {
+    "duration": 54.126,
+    "length": "long",
+    "tcfTheme": "loisirs",
+    "scene": "Une mère demande une brochure à l’accueil d’une association sportive.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Combien de temps dure un stage ?",
+        "Une semaine",
+        "Une journée",
+        "Un mois",
+        "des stages d’une semaine"
+      ],
+      [
+        "Quand ont lieu ces stages ?",
+        "Pendant les vacances scolaires",
+        "Tous les mercredis",
+        "Après chaque cours",
+        "pendant les vacances scolaires"
+      ],
+      [
+        "À partir de quand peut-elle inscrire ses enfants ?",
+        "Du 1er juin",
+        "Du 1er juillet",
+        "Du 15 mai",
+        "À partir du 1er juin"
+      ],
+      [
+        "Que faut-il joindre pour chaque enfant ?",
+        "Un certificat médical",
+        "Une photo du club",
+        "Un billet de train",
+        "un certificat médical pour chaque enfant"
+      ],
+      [
+        "Où peut-on télécharger la brochure ?",
+        "Sur le site de l’association",
+        "Sur le site de la mairie",
+        "Sur le site de la gare",
+        "Vous pouvez aussi télécharger la brochure"
+      ],
+      [
+        "À qui la dame veut-elle réserver des places au stage ?",
+        "À ses enfants",
+        "À ses amis",
+        "À ses collègues",
+        "inscrire maintenant mes enfants"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-018-extrait-1.mp3": {
+    "duration": 41.117,
+    "length": "moyen",
+    "tcfTheme": "fetes",
+    "scene": null,
+    "note": "L’échange décrit trois événements à des lieux et heures différents.",
+    "existingImage": "horloge",
+    "questions": [
+      [
+        "À quelle heure commence le défilé ?",
+        "Vers 18 h",
+        "Vers 21 h",
+        "Vers 23 h",
+        "un défilé qui commence vers 18 h"
+      ],
+      [
+        "D’où part le défilé ?",
+        "De la place Colbert",
+        "De la place de la mairie",
+        "Du château",
+        "point de départ est place Colbert"
+      ],
+      [
+        "D’où conseille-t-on de regarder le feu d’artifice ?",
+        "De devant le château",
+        "De la grande gare",
+        "De l’intérieur de la mairie",
+        "Je vous conseille d’aller devant le château"
+      ],
+      [
+        "Que peut-on faire sur la place de la mairie ?",
+        "Aller au bal",
+        "Prendre le départ du défilé",
+        "Visiter le château",
+        "un grand bal sur la place de la mairie"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-019-extrait-1.mp3": {
+    "duration": 29.309,
+    "length": "moyen",
+    "tcfTheme": "lieux-publics",
+    "scene": "Une personne demande des renseignements sur un visa à un guichet.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Où l’homme doit-il aller pour son visa ?",
+        "À l’ambassade du Canada",
+        "À la gare",
+        "À la mairie",
+        "aller à l’ambassade du Canada"
+      ],
+      [
+        "Que lui conseille-t-on pour connaître les papiers à apporter ?",
+        "Téléphoner à l’ambassade",
+        "Acheter un billet",
+        "Aller au commissariat",
+        "téléphoner à l’ambassade"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-020-extrait-1.mp3": {
+    "duration": 15.047,
+    "length": "moyen",
+    "tcfTheme": "vacances",
+    "scene": "Des skieurs montrent leur forfait à un agent près des remontées, devant un départ de piste.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Que permet le forfait ?",
+        "Prendre toutes les remontées de la station.",
+        "Prendre une seule remontée.",
+        "Louer des skis.",
+        "toutes les remontées de la station"
+      ],
+      [
+        "De quel danger parlent les skieurs ?",
+        "Des avalanches",
+        "De l’orage",
+        "De la chaleur",
+        "risques d’avalanche"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-020-extrait-2.mp3": {
+    "duration": 18.469,
+    "length": "moyen",
+    "tcfTheme": "vacances",
+    "scene": "Une mère et son enfant en tenue de ski discutent au croisement de pistes, avant de partir.",
+    "existingImage": "couleur",
+    "questions": [
+      [
+        "Quelle piste la mère lui propose-t-elle pour skier avec eux ?",
+        "La rouge",
+        "La noire",
+        "La bleue",
+        "Tu peux prendre la rouge"
+      ],
+      [
+        "Que peut-on faire sur la piste verte ?",
+        "De la luge",
+        "Du vélo",
+        "De la natation",
+        "faire de la luge sur la piste verte",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-021-extrait-1.mp3": {
+    "duration": 24.738,
+    "length": "moyen",
+    "tcfTheme": "vacances",
+    "scene": "Une famille parle près de la piscine des enfants dans un hôtel de vacances.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quel vêtement Sophie a-t-elle pris ?",
+        "Un maillot de bain",
+        "Un bonnet d’hiver",
+        "Des gants",
+        "tu as pris ton maillot de bain ? Oui maman",
+        "objet"
+      ],
+      [
+        "Où la personne a-t-elle vu l’annonce des cours ?",
+        "Dans l’hôtel",
+        "Dans le bus",
+        "Dans un restaurant",
+        "j’ai vu l’annonce dans l’hôtel"
+      ],
+      [
+        "Pour qui est la piscine dont ils parlent ?",
+        "Pour les enfants",
+        "Pour le personnel",
+        "Pour les nageurs professionnels",
+        "une piscine pour les enfants"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-022-extrait-1.mp3": {
+    "duration": 35.318,
+    "length": "moyen",
+    "tcfTheme": "vacances",
+    "scene": "Une cliente se plaint auprès d’une personne à l’accueil du camping.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Qu’est-ce que la publicité promettait pour les emplacements ?",
+        "De l’ombre",
+        "De la neige",
+        "Une piscine chauffée",
+        "camping ombragé"
+      ],
+      [
+        "Combien de douches sont fermées ?",
+        "La moitié",
+        "Toutes",
+        "Une seule",
+        "La moitié des douches sont fermées"
+      ],
+      [
+        "Qui la personne va-t-elle demander de faire venir ?",
+        "Un technicien",
+        "Un médecin",
+        "Un guide",
+        "demander à un technicien de venir"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-023-extrait-1.mp3": {
+    "duration": 49.685,
+    "length": "long",
+    "tcfTheme": "vacances",
+    "scene": "Des clients louent des vélos tout-terrain auprès d’un commerçant.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quels vélos les clients souhaitent-ils louer ?",
+        "Des VTT",
+        "Des vélos classiques",
+        "Des vélos d’appartement",
+        "Des VTT, c’est pour faire",
+        "objet"
+      ],
+      [
+        "Combien de temps gardent-ils les vélos ?",
+        "Une journée",
+        "Une heure",
+        "Une demi-journée",
+        "Pour la journée si c’est possible"
+      ],
+      [
+        "Quel est le montant de la caution par vélo ?",
+        "150 euros",
+        "13 euros",
+        "50 euros",
+        "caution de 150 euros par vélo"
+      ],
+      [
+        "Combien coûte la location d’un vélo par jour ?",
+        "13 euros",
+        "30 euros",
+        "150 euros",
+        "13 euros par vélo pour la journée"
+      ],
+      [
+        "Quels accessoires les clients demandent-ils ?",
+        "Des antivols",
+        "Des paniers",
+        "Des lampes",
+        "vous avez des antivols",
+        "objet"
+      ],
+      [
+        "Comment les clients paient-ils la caution ?",
+        "Par chèque",
+        "Par carte",
+        "En espèces",
+        "un chèque de caution"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-024-extrait-1.mp3": {
+    "duration": 40.281,
+    "length": "moyen",
+    "tcfTheme": "lieux-publics",
+    "scene": "Une conseillère bancaire reçoit un client pour parler d’un compte d’épargne.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Quel compte l’homme veut-il ouvrir ?",
+        "Un compte d’épargne",
+        "Un compte pour une entreprise",
+        "Un compte pour un enfant",
+        "ouvrir un compte d’épargne"
+      ],
+      [
+        "Combien peut-il mettre par mois au maximum ?",
+        "100 euros",
+        "80 euros",
+        "150 euros",
+        "80 ou 100 euros maximum"
+      ],
+      [
+        "Peut-il changer plus tard le montant versé ?",
+        "Oui",
+        "Non",
+        "Seulement au bout d’un an",
+        "vous souhaitez changer le montant, il n’y a pas de problème"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-025-extrait-1.mp3": {
+    "duration": 25.287,
+    "length": "moyen",
+    "tcfTheme": "magasins",
+    "scene": "Une employée indique les rayons à un client près d’un escalator dans un magasin.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel rayon le client cherche-t-il d’abord ?",
+        "La papeterie",
+        "Les chaussures",
+        "Les jouets",
+        "je cherche le rayon papeterie"
+      ],
+      [
+        "Quel appareil veut-il trouver ?",
+        "Un rasoir électrique",
+        "Un sèche-cheveux",
+        "Un mixeur",
+        "un rasoir électrique",
+        "objet"
+      ],
+      [
+        "À quel endroit du rayon sont les rasoirs ?",
+        "En bas",
+        "En haut",
+        "Au milieu",
+        "En bas du rayon"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-026-extrait-1.mp3": {
+    "duration": 48.744,
+    "length": "long",
+    "tcfTheme": "vacances",
+    "scene": "Deux voyageurs consultent leur carte pendant qu’un passant leur indique une route.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quel bâtiment faut-il dépasser dans le village ?",
+        "L’église",
+        "La mairie",
+        "La gare",
+        "Vous passez devant l’église",
+        "objet"
+      ],
+      [
+        "Quelle rue faut-il prendre ensuite ?",
+        "La deuxième rue à droite",
+        "La première rue à droite",
+        "La deuxième rue à gauche",
+        "la deuxième rue à droite"
+      ],
+      [
+        "Dans quel village la route arrive-t-elle ?",
+        "Villeneuve",
+        "Bazoches",
+        "Bourgneuf",
+        "un village qui s’appelle Villeneuve"
+      ],
+      [
+        "De quel côté faut-il tourner au panneau du château ?",
+        "À gauche",
+        "À droite",
+        "Il faut aller tout droit.",
+        "Vous devez tourner à gauche"
+      ],
+      [
+        "Quelle distance faut-il parcourir avant le village ?",
+        "Trois à quatre kilomètres",
+        "Un à deux kilomètres",
+        "Six à sept kilomètres",
+        "Vous faites trois, quatre kilomètres"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-027-extrait-1.mp3": {
+    "duration": 37.721,
+    "length": "moyen",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Une personne fouille sa poche et parle à un proche après avoir perdu son portefeuille.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Chez qui la personne a-t-elle sorti son portefeuille ?",
+        "Chez le fromager",
+        "Chez le boulanger",
+        "Chez le pharmacien",
+        "Chez le fromager"
+      ],
+      [
+        "Qu’est-ce qui lui fait penser que le portefeuille est tombé ?",
+        "Elle a entendu un bruit.",
+        "Elle a vu un voleur.",
+        "Le fromager l’a appelée.",
+        "j’ai entendu un bruit"
+      ],
+      [
+        "Où doit-elle faire la déclaration de perte ?",
+        "Au commissariat",
+        "À la banque",
+        "À la poste",
+        "aller au commissariat de police"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-028-extrait-1.mp3": {
+    "duration": 42.789,
+    "length": "moyen",
+    "tcfTheme": "maison",
+    "scene": null,
+    "note": "La maison est décrite par téléphone. Les interlocuteurs ne visitent pas les pièces ensemble.",
+    "existingImage": "quantité",
+    "questions": [
+      [
+        "Qu’y a-t-il à l’extérieur de la maison ?",
+        "Un petit jardin",
+        "Un balcon",
+        "Une piscine",
+        "avec un petit jardin",
+        "objet"
+      ],
+      [
+        "Combien de salles de bain y a-t-il ?",
+        "Deux",
+        "Une",
+        "Trois",
+        "deux salles de bain"
+      ],
+      [
+        "Quelle est la surface approximative ?",
+        "90 m²",
+        "60 m²",
+        "120 m²",
+        "Environ 90 mètres carrés"
+      ],
+      [
+        "Où se trouve le lave-linge ?",
+        "Dans la cuisine",
+        "Dans le jardin",
+        "Dans le séjour",
+        "il y en a un dans la cuisine"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-029-extrait-1.mp3": {
+    "duration": 41.117,
+    "length": "moyen",
+    "tcfTheme": "vacances",
+    "scene": "Deux adultes comparent des destinations avec une carte étalée devant eux.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quelle région est moins loin d’après l’échange ?",
+        "La Normandie",
+        "La Bretagne",
+        "La Provence",
+        "la Normandie aussi, et c’est moins loin"
+      ],
+      [
+        "Quel type de plage la personne trouve-t-elle mieux pour les enfants ?",
+        "Une petite plage avec des rochers",
+        "Une plage avec un port",
+        "Une plage sans rochers",
+        "une plus petite plage avec des rochers",
+        "scène"
+      ],
+      [
+        "Quelle troisième région est proposée à la fin ?",
+        "La Provence",
+        "L’Alsace",
+        "La Bourgogne",
+        "si on allait en Provence"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-030-extrait-1.mp3": {
+    "duration": 35.187,
+    "length": "moyen",
+    "tcfTheme": "maison",
+    "scene": "Deux personnes préparent une table devant un placard et un buffet ouverts.",
+    "existingImage": "couleur",
+    "questions": [
+      [
+        "Où se trouve la nappe choisie ?",
+        "Dans le placard du bas",
+        "Sur la table",
+        "Sur l’étagère du haut",
+        "dans le placard du bas",
+        "position"
+      ],
+      [
+        "Sur quelle étagère se trouvent les verres choisis ?",
+        "En haut",
+        "En bas",
+        "Au milieu",
+        "Sur l’étagère du haut",
+        "position"
+      ],
+      [
+        "Comment reconnaît-on les assiettes choisies ?",
+        "Elles ont un motif bleu.",
+        "Elles ont un motif vert.",
+        "Elles sont rouges sans motif.",
+        "un motif bleu",
+        "couleur"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-031-extrait-1.mp3": {
+    "duration": 26.645,
+    "length": "moyen",
+    "tcfTheme": "vacances",
+    "scene": "Deux personnes discutent côte à côte de leur programme du lendemain.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Où veulent-ils aller s’il fait beau ?",
+        "À la plage",
+        "À la piscine",
+        "À la montagne",
+        "on va à la plage",
+        "scène"
+      ],
+      [
+        "Que fera la personne si l’eau est trop froide ?",
+        "Elle restera au soleil.",
+        "Elle fera du bateau.",
+        "Elle se baignera.",
+        "je resterai au soleil",
+        "scène"
+      ],
+      [
+        "Que prévoient-ils de faire en ville ?",
+        "Des courses",
+        "Une visite au musée",
+        "Une promenade en bateau",
+        "On ira en ville faire des courses"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-032-extrait-1.mp3": {
+    "duration": 29.989,
+    "length": "moyen",
+    "tcfTheme": "travail",
+    "scene": "Deux collègues discutent du matériel à prévoir dans un bureau.",
+    "existingImage": "quantité",
+    "questions": [
+      [
+        "Quels appareils faut-il en plus des ordinateurs ?",
+        "Un fax et une photocopieuse",
+        "Une imprimante et une radio",
+        "Un scanner et un appareil photo",
+        "une photocopieuse et un fax",
+        "objet"
+      ],
+      [
+        "Que vont-ils créer ?",
+        "Un site internet",
+        "Un magazine papier",
+        "Une émission de radio",
+        "On va créer un site internet"
+      ],
+      [
+        "Qui a promis de les aider ?",
+        "Bruno",
+        "Léo",
+        "Guillaume",
+        "Bruno, il a promis de nous aider"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-033-extrait-1.mp3": {
+    "duration": 37.904,
+    "length": "moyen",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Trois adultes se présentent dans la rue près d’un arrêt de bus.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Qui est Noémie pour la personne qui la présente ?",
+        "Une ancienne collègue",
+        "Une voisine",
+        "Une cousine",
+        "Noémie, une ancienne collègue"
+      ],
+      [
+        "Quel moyen de transport Noémie va-t-elle prendre ?",
+        "Le bus",
+        "Le métro",
+        "Le train",
+        "Je vais prendre le bus",
+        "objet"
+      ],
+      [
+        "Pourquoi Noémie quitte-t-elle les autres ?",
+        "Son bus arrive.",
+        "Elle va déjeuner.",
+        "Elle doit aller à la poste.",
+        "mon bus arrive"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-034-extrait-1.mp3": {
+    "duration": 10.501,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Deux adultes s’arrêtent dans un passage après s’être croisés de trop près, puis s’excusent.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Pourquoi l’homme s’excuse-t-il ?",
+        "Il n’avait pas vu la dame.",
+        "Il a oublié son rendez-vous.",
+        "Il ne connaît pas la rue.",
+        "je ne vous avais pas vue"
+      ],
+      [
+        "Comment la dame réagit-elle ?",
+        "Elle dit que ce n’est rien.",
+        "Elle appelle quelqu’un.",
+        "Elle lui demande de partir.",
+        "Ce n’est rien"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-034-extrait-2.mp3": {
+    "duration": 6.322,
+    "length": "court",
+    "tcfTheme": "travail",
+    "scene": "Une personne rejoint des collègues autour d’une table avant le début d’une réunion.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Pourquoi la personne s’excuse-t-elle ?",
+        "Elle est en retard.",
+        "Elle a perdu un document.",
+        "Elle doit partir.",
+        "désolé d’être en retard"
+      ],
+      [
+        "La réunion a-t-elle déjà commencé ?",
+        "Non",
+        "Oui",
+        "Elle est terminée.",
+        "nous n’avons pas encore commencé"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-034-extrait-3.mp3": {
+    "duration": 6.478,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Une personne se retourne vers quelqu’un qui vient de l’appeler.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Pourquoi Isabelle s’excuse-t-elle ?",
+        "Elle n’a pas entendu la personne.",
+        "Elle a oublié un prénom.",
+        "Elle a raté le bus.",
+        "je ne t’avais pas entendu"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-035-extrait-1.mp3": {
+    "duration": 23.275,
+    "length": "moyen",
+    "tcfTheme": "vie-quotidienne",
+    "scene": null,
+    "note": "Message transmis par téléphone à un tiers.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Comment Vincent connaît-il Guillaume ?",
+        "Ils sont copains de fac.",
+        "Ils sont voisins.",
+        "Ils sont cousins.",
+        "un copain de fac"
+      ],
+      [
+        "Sur quel téléphone Vincent souhaite-t-il être rappelé ?",
+        "Sur son mobile",
+        "Sur le téléphone du bureau",
+        "Sur un téléphone fixe",
+        "me rappeler sur mon mobile"
+      ],
+      [
+        "Guillaume a-t-il déjà le numéro de Vincent ?",
+        "Oui",
+        "Non",
+        "Le dialogue ne le précise pas.",
+        "Il a votre numéro ? Oui, oui"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-036-extrait-1.mp3": {
+    "duration": 24.895,
+    "length": "moyen",
+    "tcfTheme": "travail",
+    "scene": null,
+    "note": "Appel sur un standard. Les interlocuteurs sont à distance.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Comment s’appelle la personne qui appelle ?",
+        "Frédéric Lemaître",
+        "Daniel Rodin",
+        "Alain Sabatier",
+        "De la part de Frédéric Lemaître"
+      ],
+      [
+        "Pourquoi la secrétaire ne passe-t-elle pas l’appel ?",
+        "Le poste de Daniel est occupé.",
+        "Daniel est en vacances.",
+        "Le numéro a changé.",
+        "son poste est occupé"
+      ],
+      [
+        "Que décide de faire la personne qui appelle ?",
+        "Rappeler plus tard",
+        "Laisser un message",
+        "Attendre en ligne",
+        "je le rappellerai plus tard"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-037-extrait-1.mp3": {
+    "duration": 39.889,
+    "length": "moyen",
+    "tcfTheme": "loisirs",
+    "scene": "Une enseignante de gym montre des gestes à des adultes dans une salle d’exercice.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quelle jambe faut-il lever ?",
+        "La droite",
+        "La gauche",
+        "Les deux",
+        "Levez la jambe droite",
+        "scène"
+      ],
+      [
+        "Quand les personnes s’allongent, où doivent être leurs pieds ?",
+        "Au sol",
+        "Sur une chaise",
+        "En l’air",
+        "les pieds au sol",
+        "position"
+      ],
+      [
+        "Quel exercice la personne propose-t-elle ensuite ?",
+        "Des abdominaux",
+        "De la natation",
+        "De la course",
+        "Nous allons faire des abdominaux",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-038-extrait-1.mp3": {
+    "duration": 35.161,
+    "length": "moyen",
+    "tcfTheme": "loisirs",
+    "scene": "Au parc, deux enfants se lancent un ballon près d’un bac à sable avec un adulte à proximité.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Comment s’appelle la camarade de Jules ?",
+        "Anaïs",
+        "Alice",
+        "Louise",
+        "il y a Anaïs"
+      ],
+      [
+        "Que trouve Jules dans le sable ?",
+        "Un vieux papier",
+        "Un caillou",
+        "Une petite balle",
+        "Un vieux papier",
+        "objet"
+      ],
+      [
+        "Que lui demande-t-on de ne pas faire ?",
+        "Mettre le papier dans sa bouche",
+        "Remettre le papier dans le sable",
+        "Prendre le ballon",
+        "Ne le mets pas dans ta bouche"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-039-extrait-1.mp3": {
+    "duration": 29.466,
+    "length": "moyen",
+    "tcfTheme": "maison",
+    "scene": "Une mère interroge son enfant au sujet d’objets introuvables dans une pièce de la maison.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Quel objet est cassé ?",
+        "Un plat noir",
+        "Un verre rouge",
+        "Une assiette blanche",
+        "cassé le plat noir",
+        "objet"
+      ],
+      [
+        "Quel paquet la mère cherche-t-elle aussi ?",
+        "Un paquet de bonbons",
+        "Un paquet de biscuits",
+        "Un paquet de farine",
+        "le paquet de bonbons",
+        "objet"
+      ],
+      [
+        "Le garçon dit-il avoir vu le porte-monnaie ?",
+        "Non",
+        "Oui",
+        "Il dit l’avoir rangé.",
+        "Je n’ai pas vu ton porte-monnaie"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-040-extrait-1.mp3": {
+    "duration": 28.108,
+    "length": "moyen",
+    "tcfTheme": "fetes",
+    "scene": "De nouveaux locataires rencontrent deux voisins sur le palier de leur immeuble.",
+    "existingImage": null,
+    "questions": [
+      [
+        "À quel étage habitent les nouveaux locataires ?",
+        "Au cinquième",
+        "Au deuxième",
+        "Au premier",
+        "du cinquième étage"
+      ],
+      [
+        "Pourquoi organisent-ils cet apéritif ?",
+        "Pour connaître leurs voisins",
+        "Pour célébrer un mariage",
+        "Pour vendre des meubles",
+        "pour connaître nos voisins"
+      ],
+      [
+        "Le monsieur peut-il venir vendredi ?",
+        "Non",
+        "Oui",
+        "Il ne répond pas.",
+        "je ne serai pas là vendredi"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-041-extrait-1.mp3": {
+    "duration": 31.922,
+    "length": "moyen",
+    "tcfTheme": "travail",
+    "scene": "Deux collègues se parlent au bureau avant d’aller déjeuner.",
+    "existingImage": null,
+    "questions": [
+      [
+        "À quel moment la personne propose-t-elle d’appeler ?",
+        "Vers midi",
+        "Vers neuf heures",
+        "Vers dix-huit heures",
+        "Je t’appelle vers midi"
+      ],
+      [
+        "Que finit la collègue avant de partir ?",
+        "Un rapport",
+        "Une réunion",
+        "Un repas",
+        "Je finis juste un rapport"
+      ],
+      [
+        "Que lui propose-t-on après le repas ?",
+        "Un café",
+        "Un thé",
+        "Un jus",
+        "Tu veux prendre un café",
+        "objet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-042-extrait-1.mp3": {
+    "duration": 34.011,
+    "length": "moyen",
+    "tcfTheme": "travail",
+    "scene": "Des collègues échangent près d’un fax et d’un téléphone dans un bureau.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Qui Isabelle doit-elle prévenir du retard ?",
+        "Alain Sabatier",
+        "Daniel Rodin",
+        "Frédéric Lemaître",
+        "prévenir Alain Sabatier"
+      ],
+      [
+        "À quelle entreprise faut-il envoyer le fax ?",
+        "BNH",
+        "Réflexe",
+        "La Poste",
+        "numéro de fax de la société BNH"
+      ],
+      [
+        "Quel autre service demande-t-on à la fin ?",
+        "Répondre au téléphone",
+        "Aller à la poste",
+        "Imprimer une affiche",
+        "répondre à mon téléphone quelques minutes",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-043-extrait-1.mp3": {
+    "duration": 32.444,
+    "length": "moyen",
+    "tcfTheme": "loisirs",
+    "scene": "Deux personnes préparent un pique-nique autour d’une table, avec un sac à dos à proximité.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quel légume les personnes proposent-elles d’emporter ?",
+        "Des tomates",
+        "Des carottes",
+        "Des poivrons",
+        "du jambon, du pain, des tomates",
+        "objet"
+      ],
+      [
+        "Où comptent-elles acheter les gâteaux ?",
+        "À la pâtisserie",
+        "À la pharmacie",
+        "À la gare",
+        "s’arrête à la pâtisserie"
+      ],
+      [
+        "Quelles assiettes pensent-elles prendre ?",
+        "Des assiettes en carton",
+        "Des assiettes en métal",
+        "Des assiettes en verre",
+        "les assiettes en carton"
+      ],
+      [
+        "Dans quoi veulent-elles mettre les affaires ?",
+        "Dans un sac à dos",
+        "Dans une valise",
+        "Dans un carton",
+        "dans le sac à dos",
+        "objet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-044-extrait-1.mp3": {
+    "duration": 39.784,
+    "length": "moyen",
+    "tcfTheme": "sante",
+    "scene": "Un adulte demande deux produits à une pharmacienne au comptoir.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Pour qui le client demande-t-il le premier produit ?",
+        "Pour lui-même",
+        "Pour un enfant",
+        "Pour son frère",
+        "C’est pour moi"
+      ],
+      [
+        "Quel problème a-t-il après avoir mangé ?",
+        "Il digère mal.",
+        "Il a mal au dos.",
+        "Il s’est tordu la cheville.",
+        "quelque chose que je n’ai pas digéré"
+      ],
+      [
+        "Quel produit la pharmacienne propose-t-elle pour l’enfant ?",
+        "Un sirop",
+        "Un thermomètre",
+        "Un pansement",
+        "je vais vous donner un sirop",
+        "objet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-045-extrait-1.mp3": {
+    "duration": 35.84,
+    "length": "moyen",
+    "tcfTheme": "sante",
+    "scene": "Une personne se renseigne et propose son aide à une femme qui lui raconte une chute.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quelle partie du corps la personne s’est-elle cassée ?",
+        "La jambe",
+        "Le bras",
+        "Le poignet",
+        "Je me suis cassé la jambe",
+        "scène"
+      ],
+      [
+        "Quand a-t-elle fait sa chute ?",
+        "Samedi dernier",
+        "Ce matin",
+        "Lundi dernier",
+        "samedi dernier"
+      ],
+      [
+        "Qu’allait-elle faire quand elle est tombée ?",
+        "Ses courses",
+        "Un cours de sport",
+        "Une réunion",
+        "Je descendais faire mes courses"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-046-extrait-1.mp3": {
+    "duration": 31.608,
+    "length": "moyen",
+    "tcfTheme": "sante",
+    "scene": "Dans un cabinet, le médecin examine la cheville d’un patient assis.",
+    "existingImage": "position",
+    "questions": [
+      [
+        "Que faisait le patient quand il s’est blessé ?",
+        "Il courait dans la rue.",
+        "Il montait dans le bus.",
+        "Il travaillait assis.",
+        "en courant dans la rue",
+        "scène"
+      ],
+      [
+        "Comment est la cheville d’après le médecin ?",
+        "Enflée",
+        "Coupée",
+        "Brûlée",
+        "elle est enflée"
+      ],
+      [
+        "Que pense le médecin ?",
+        "C’est une grosse entorse.",
+        "C’est une fracture du bras.",
+        "C’est une petite coupure.",
+        "vous avez une grosse entorse"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-047-extrait-1.mp3": {
+    "duration": 30.903,
+    "length": "moyen",
+    "tcfTheme": "loisirs",
+    "scene": "Deux amis parlent de leurs goûts en matière de sorties et de spectacles.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quel spectacle la personne va-t-elle voir ce soir ?",
+        "Un cabaret",
+        "Un cirque",
+        "Un film",
+        "un spectacle de cabaret ce soir"
+      ],
+      [
+        "Quel type de spectacle les deux personnes aiment-elles ?",
+        "Le théâtre",
+        "Le cirque",
+        "Les matchs",
+        "Moi aussi, j’adore le théâtre",
+        "scène"
+      ],
+      [
+        "Qu’est-ce que la personne déteste devant le cinéma ?",
+        "Faire la queue",
+        "Acheter un billet",
+        "Voir les affiches",
+        "je déteste faire la queue devant le cinéma"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-048-extrait-1.mp3": {
+    "duration": 53.629,
+    "length": "long",
+    "tcfTheme": "travail",
+    "scene": "Une candidate et un parent discutent d’un emploi de garde d’enfants, assis autour d’une table.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel âge a le bébé à garder ?",
+        "Cinq mois",
+        "Neuf mois",
+        "Quatre mois",
+        "un bébé de 5 mois"
+      ],
+      [
+        "Combien de petits frères la candidate a-t-elle ?",
+        "Deux",
+        "Un",
+        "Trois",
+        "j’ai deux petits frères"
+      ],
+      [
+        "Quelles tâches sait-elle faire pour un bébé ?",
+        "Changer les couches et donner un biberon",
+        "Réparer une poussette et préparer un bain",
+        "Préparer le cartable et lire un livre",
+        "changer les couches et donner un biberon",
+        "scène"
+      ],
+      [
+        "À quelle condition peut-elle venir le week-end ?",
+        "Si on la prévient quelques jours avant.",
+        "Si elle peut venir le jeudi.",
+        "Seulement le dimanche.",
+        "si vous me prévenez quelques jours à l’avance"
+      ],
+      [
+        "Qui la candidate a-t-elle souvent aidé à garder ses frères et sa sœur ?",
+        "Sa mère",
+        "Son père",
+        "Sa voisine",
+        "J’ai beaucoup aidé ma mère"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-049-extrait-1.mp3": {
+    "duration": 44.46,
+    "length": "moyen",
+    "tcfTheme": "travail",
+    "scene": "Des collègues discutent d’un projet lors d’une réunion autour d’une table.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel événement évoquent les collègues ?",
+        "Une conférence",
+        "Un mariage",
+        "Un match",
+        "organiser cette conférence"
+      ],
+      [
+        "Que pense Marie-Claude du projet ?",
+        "Il est intéressant.",
+        "Il est ridicule.",
+        "Il est inutile.",
+        "je pense que le projet est intéressant"
+      ],
+      [
+        "D’après son courriel, François est-il favorable au projet ?",
+        "Oui",
+        "Non",
+        "Il ne connaît pas le projet.",
+        "il est pour apparemment"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-050-extrait-1.mp3": {
+    "duration": 36.754,
+    "length": "moyen",
+    "tcfTheme": "fetes",
+    "scene": "Une invitée surprend la personne qui fête son anniversaire devant d’autres invités.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Pour quel événement Jane vient-elle ?",
+        "Un anniversaire",
+        "Un mariage",
+        "Un départ en voyage",
+        "C’est ton anniversaire aujourd’hui"
+      ],
+      [
+        "Qui Jane a-t-elle appelé ?",
+        "Philippe",
+        "François",
+        "Julien",
+        "j’ai téléphoné à Philippe"
+      ],
+      [
+        "Que propose la personne à la fin ?",
+        "Du champagne",
+        "Du jus d’orange",
+        "Du thé",
+        "Eh bien, champagne",
+        "objet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-051-extrait-1.mp3": {
+    "duration": 36.467,
+    "length": "moyen",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Deux parents discutent de la scolarité et des projets de leurs enfants.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quel diplôme la fille a-t-elle obtenu en juin ?",
+        "Le bac",
+        "Un diplôme de cuisine",
+        "Un permis de conduire",
+        "ma fille a eu le bac en juin"
+      ],
+      [
+        "Où la fille entre-t-elle en octobre ?",
+        "À l’université",
+        "Au collège",
+        "Dans une pâtisserie",
+        "elle entre en fac en octobre"
+      ],
+      [
+        "Que veut faire Thibaut ?",
+        "Travailler",
+        "Reprendre le lycée",
+        "Partir en vacances",
+        "Il veut travailler"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-052-extrait-1.mp3": {
+    "duration": 36.78,
+    "length": "moyen",
+    "tcfTheme": "lieux-publics",
+    "scene": "Un policier assis interroge Thierry et prend des notes sur son emploi du temps.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quel jour intéresse le policier ?",
+        "Lundi dernier",
+        "Le mardi suivant",
+        "Aujourd’hui",
+        "de lundi dernier"
+      ],
+      [
+        "Pourquoi Thierry est-il sorti ?",
+        "Pour faire une course",
+        "Pour aller au travail",
+        "Pour rencontrer le policier",
+        "pour faire une course"
+      ],
+      [
+        "Vers quelle heure pense-t-il être sorti ?",
+        "Vers cinq heures et demie",
+        "Vers midi",
+        "Vers huit heures du matin",
+        "probablement vers cinq heures et demie"
+      ],
+      [
+        "Quel bruit pense-t-il avoir entendu chez les voisins ?",
+        "Des personnes parlent fort.",
+        "Un chien aboie.",
+        "Un réveil sonne.",
+        "j’ai entendu parler fort"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-053-extrait-1.mp3": {
+    "duration": 37.016,
+    "length": "moyen",
+    "tcfTheme": "lieux-publics",
+    "scene": "Dans un entretien, une personne décrit un homme à son interlocuteur.",
+    "existingImage": "couleur",
+    "questions": [
+      [
+        "Que portait l’homme à sa sortie de l’immeuble ?",
+        "Des lunettes de soleil",
+        "Un chapeau",
+        "Une écharpe",
+        "il portait des lunettes de soleil",
+        "objet"
+      ],
+      [
+        "Qu’a-t-il demandé à la personne ?",
+        "À quel étage elle habitait",
+        "L’adresse du commissariat",
+        "L’heure du prochain bus",
+        "il m’a demandé à quel étage j’habitais"
+      ],
+      [
+        "Comment marchait-il ?",
+        "D’une manière un peu bizarre",
+        "Très vite",
+        "En courant",
+        "il marchait d’une manière un peu bizarre"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-054-extrait-1.mp3": {
+    "duration": 37.277,
+    "length": "moyen",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Deux femmes se font des compliments sur un collier et une écharpe avant le dîner.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "De quel accessoire parle-t-on après le collier ?",
+        "D’une écharpe",
+        "D’un sac",
+        "D’un bracelet",
+        "tu as toujours de belles écharpes",
+        "objet"
+      ],
+      [
+        "Où la personne a-t-elle trouvé son écharpe ?",
+        "Dans une boutique près de chez elle",
+        "Sur un marché à l’étranger",
+        "Dans une gare",
+        "dans une petite boutique à côté de chez moi"
+      ],
+      [
+        "Avec quel vêtement va bien l’écharpe ?",
+        "Le manteau",
+        "Le pantalon",
+        "La robe",
+        "elle va très bien avec ton manteau",
+        "objet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-055-extrait-1.mp3": {
+    "duration": 30.328,
+    "length": "moyen",
+    "tcfTheme": "fetes",
+    "scene": "Une personne annonce deux bonnes nouvelles à un petit groupe de proches.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Combien de nouvelles annonce-t-elle ?",
+        "Deux",
+        "Une",
+        "Trois",
+        "j’ai deux nouvelles à vous annoncer"
+      ],
+      [
+        "Qu’annonce-t-elle après son permis ?",
+        "Elle va se marier.",
+        "Elle va déménager.",
+        "Elle va passer un examen.",
+        "nous allons nous marier"
+      ],
+      [
+        "Comment réagit une personne à l’annonce du mariage ?",
+        "Elle souhaite du bonheur au couple.",
+        "Elle demande de remettre le mariage.",
+        "Elle annonce son propre mariage.",
+        "Tous mes vœux de bonheur"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-056-extrait-1.mp3": {
+    "duration": 48.457,
+    "length": "long",
+    "tcfTheme": "loisirs",
+    "scene": "Après un match, un ami encourage le joueur déçu au bord du terrain.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Que pense le joueur de sa façon de jouer ?",
+        "Il pense avoir mal joué.",
+        "Il pense avoir très bien joué.",
+        "Il n’a pas d’avis.",
+        "J’ai mal joué"
+      ],
+      [
+        "Combien de fois a-t-il perdu en un mois ?",
+        "Deux fois",
+        "Une fois",
+        "Trois fois",
+        "la deuxième fois que je suis battu en un mois"
+      ],
+      [
+        "D’après l’ami, qui était plus en forme ?",
+        "L’adversaire",
+        "Le joueur",
+        "Les deux pareil",
+        "Ton adversaire était plus en forme"
+      ],
+      [
+        "Combien du match l’ami a-t-il vu ?",
+        "Le match entier",
+        "Seulement la fin",
+        "Seulement le début",
+        "j’ai vu la totalité du match"
+      ],
+      [
+        "Quel résultat l’ami espère-t-il pour la prochaine compétition ?",
+        "Une victoire",
+        "Une nouvelle défaite",
+        "L’annulation du match",
+        "tu vas gagner la prochaine compétition"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-057-extrait-1.mp3": {
+    "duration": 37.355,
+    "length": "moyen",
+    "tcfTheme": "loisirs",
+    "scene": "Deux supporters discutent après un match de football.",
+    "existingImage": "quantité",
+    "questions": [
+      [
+        "Qui a changé la composition de l’équipe ?",
+        "Julien",
+        "Renaud",
+        "Léo",
+        "Julien a changé la composition"
+      ],
+      [
+        "Combien de cartons jaunes l’équipe reçoit-elle ?",
+        "Deux",
+        "Un",
+        "Trois",
+        "Deux cartons jaunes",
+        "quantité"
+      ],
+      [
+        "Quel était le score final cité ?",
+        "3 à 0",
+        "2 à 0",
+        "1 à 1",
+        "3 à 0"
+      ],
+      [
+        "Que décide une des personnes à la fin ?",
+        "Arrêter d’aller voir les matchs",
+        "Aller au prochain match",
+        "Rejoindre l’équipe",
+        "je vais arrêter d’aller voir leurs matchs"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-058-extrait-1.mp3": {
+    "duration": 24.66,
+    "length": "moyen",
+    "tcfTheme": "loisirs",
+    "scene": "Deux spectateurs discutent de ce qu’ils ont vu à la sortie d’un spectacle.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Les personnes ont-elles aimé le spectacle ?",
+        "Oui, beaucoup.",
+        "Non, pas du tout.",
+        "L’une est partie avant la fin.",
+        "quel spectacle extraordinaire"
+      ],
+      [
+        "Les acteurs sont-ils des professionnels ?",
+        "Non",
+        "Oui",
+        "On ne le sait pas.",
+        "ce ne sont pas des professionnels"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-059-extrait-1.mp3": {
+    "duration": 55.327,
+    "length": "long",
+    "tcfTheme": "lieux-publics",
+    "scene": "Dans la rue, un passant explique à une personne comment continuer à pied vers la rue cherchée.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Pourquoi la première personne conseille-t-elle de demander ailleurs ?",
+        "Elle n’est pas du quartier.",
+        "Elle doit prendre le bus.",
+        "Elle n’entend pas la question.",
+        "je ne suis pas du quartier"
+      ],
+      [
+        "Jusqu’à quel repère faut-il d’abord aller ?",
+        "Jusqu’au boulevard",
+        "Jusqu’à la gare",
+        "Jusqu’au parc",
+        "Vous allez jusqu’au boulevard"
+      ],
+      [
+        "Que faut-il faire au boulevard ?",
+        "Le traverser",
+        "Prendre le tram",
+        "Faire demi-tour",
+        "Vous traversez le boulevard",
+        "scène"
+      ],
+      [
+        "De quel côté la rue cherchée se trouve-t-elle ?",
+        "À gauche",
+        "À droite",
+        "En face",
+        "sur votre gauche"
+      ],
+      [
+        "La rue est-elle loin à pied ?",
+        "Non, à quelques minutes.",
+        "Oui, à une heure.",
+        "Oui, à trente minutes.",
+        "à quelques minutes à pied"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-060-extrait-1.mp3": {
+    "duration": 70.975,
+    "length": "long",
+    "tcfTheme": "maison",
+    "scene": "Deux adultes cherchent une clé à l’entrée de leur logement. Garder la table et le manteau visibles sans montrer la réponse.",
+    "existingImage": "position",
+    "questions": [
+      [
+        "Quelle clé Armelle cherche-t-elle ?",
+        "La clé de la voiture",
+        "La clé de la cave",
+        "La clé du bureau",
+        "la clé de la voiture",
+        "objet"
+      ],
+      [
+        "Quel sac Armelle a-t-elle vidé ?",
+        "Son sac à main",
+        "Son sac de sport",
+        "Son sac de courses",
+        "dans ton sac à main"
+      ],
+      [
+        "Où Armelle était-elle allée chercher les enfants ?",
+        "À l’école",
+        "Au parc",
+        "À la gare",
+        "chercher les enfants à l’école"
+      ],
+      [
+        "Armelle retrouve-t-elle la clé dans son manteau ?",
+        "Non",
+        "Oui, dans une poche.",
+        "Oui, dans la capuche.",
+        "chercher dans mon manteau. Non, il n’y a rien"
+      ],
+      [
+        "Sous quoi Tanguy lui suggère-t-il de regarder sur la table ?",
+        "Sous les papiers",
+        "Sous un chapeau",
+        "Sous un panier",
+        "sous les papiers",
+        "position"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-061-extrait-1.mp3": {
+    "duration": 28.63,
+    "length": "moyen",
+    "tcfTheme": "fetes",
+    "scene": null,
+    "note": "Invitation téléphonique. L’anniversaire est à venir.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Pour qui Elsa prépare-t-elle la fête ?",
+        "Julien",
+        "Jérémy",
+        "Philippe",
+        "pour les trente ans de Julien"
+      ],
+      [
+        "Quel âge Julien va-t-il avoir ?",
+        "Trente ans",
+        "Vingt ans",
+        "Quarante ans",
+        "les trente ans de Julien"
+      ],
+      [
+        "Qui Elsa doit-elle encore appeler ?",
+        "Le cousin Jérémy",
+        "La sœur Blandine",
+        "Le voisin Philippe",
+        "son cousin Jérémy"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-061-extrait-2.mp3": {
+    "duration": 42.371,
+    "length": "moyen",
+    "tcfTheme": "fetes",
+    "scene": null,
+    "note": "Appel entre deux personnes à distance. La fête et le mariage sont évoqués à l’avance.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Pourquoi Jérémy ne peut-il pas venir à l’anniversaire ?",
+        "Il va au mariage de Fanny.",
+        "Il est au travail.",
+        "Il part à l’étranger.",
+        "c’est le mariage de Fanny"
+      ],
+      [
+        "Combien Jérémy donne-t-il pour le cadeau ?",
+        "20 euros",
+        "10 euros",
+        "30 euros",
+        "d’accord pour vingt euros"
+      ],
+      [
+        "Comment doit-il envoyer sa participation ?",
+        "Par chèque",
+        "En espèces",
+        "Par carte",
+        "m’envoyer un chèque aujourd’hui"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-062-extrait-1.mp3": {
+    "duration": 79.412,
+    "length": "long",
+    "tcfTheme": "magasins",
+    "scene": "Une cliente et un vendeur discutent près des cabines d’essayage d’un magasin de vêtements.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Que cherche la cliente au début ?",
+        "Un pantalon noir",
+        "Un pantalon bleu",
+        "Une jupe noire",
+        "je cherche un pantalon noir",
+        "objet"
+      ],
+      [
+        "Quelle taille le vendeur propose-t-il pour le premier essai ?",
+        "40",
+        "42",
+        "44",
+        "essayez-le en 40"
+      ],
+      [
+        "Où sont les cabines d’essayage ?",
+        "Au fond",
+        "Près de l’entrée",
+        "À l’étage",
+        "cabines d’essayage sont au fond"
+      ],
+      [
+        "Combien coûte le second pantalon ?",
+        "150 euros",
+        "90 euros",
+        "63 euros",
+        "150 euros"
+      ],
+      [
+        "Que décide la cliente en fin d’échange ?",
+        "Elle va réfléchir.",
+        "Elle achète le second.",
+        "Elle achète le premier.",
+        "je vais réfléchir"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-063-extrait-1.mp3": {
+    "duration": 35.082,
+    "length": "moyen",
+    "tcfTheme": "sante",
+    "scene": null,
+    "note": "Appel téléphonique pour annuler une consultation.",
+    "existingImage": null,
+    "questions": [
+      [
+        "À quelle heure était prévu le rendez-vous annulé ?",
+        "16 h 15",
+        "15 h 15",
+        "17 h 30",
+        "à seize heures quinze"
+      ],
+      [
+        "Pourquoi le patient annule-t-il ?",
+        "Il part en voyage professionnel.",
+        "Il change de médecin.",
+        "Il doit aller à l’école.",
+        "partir en voyage professionnel"
+      ]
+    ],
+    "correctedQuestion": [
+      "Que fait le patient ?",
+      "Il annule son rendez-vous.",
+      "Il arrive en retard.",
+      "Il demande une visite à domicile.",
+      "Votre rendez-vous est annulé"
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-063-extrait-2.mp3": {
+    "duration": 36.415,
+    "length": "moyen",
+    "tcfTheme": "sante",
+    "scene": null,
+    "note": "Appel téléphonique pour déplacer une consultation.",
+    "existingImage": null,
+    "questions": [
+      [
+        "À quel nom est le rendez-vous demandé ?",
+        "Roussel",
+        "Blanchet",
+        "Mercier",
+        "madame Roussel"
+      ],
+      [
+        "Quel jour avait lieu le rendez-vous avant le changement ?",
+        "Mercredi",
+        "Vendredi",
+        "Jeudi",
+        "J’avais rendez-vous mercredi"
+      ],
+      [
+        "Quel jour la patiente propose-t-elle en plus du vendredi ?",
+        "Jeudi",
+        "Mardi",
+        "Samedi",
+        "Jeudi soir ou vendredi"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-064-extrait-1.mp3": {
+    "duration": 61.858,
+    "length": "long",
+    "tcfTheme": "sante",
+    "scene": "Un homme avec un plâtre à droite parle avec sa voisine à l’extérieur près de chez eux.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Où Jérôme a-t-il glissé ?",
+        "Dans le jardin",
+        "Dans la salle de bain",
+        "Dans la rue",
+        "J’ai couru dans le jardin"
+      ],
+      [
+        "Où l’a-t-on transporté ?",
+        "À l’hôpital",
+        "À la pharmacie",
+        "Chez une voisine",
+        "transporté à l’hôpital"
+      ],
+      [
+        "Combien de temps doit-il garder le plâtre au minimum ?",
+        "Quatre semaines",
+        "Une semaine",
+        "Dix jours",
+        "Au moins quatre semaines"
+      ],
+      [
+        "Quel service la voisine propose-t-elle ?",
+        "Faire les courses",
+        "Garder les enfants",
+        "Réparer un vélo",
+        "Je peux vous faire des courses"
+      ],
+      [
+        "Pourquoi la femme de Jérôme a-t-elle aussi besoin de temps ?",
+        "Leur fille est très enrhumée.",
+        "Elle passe son permis.",
+        "Leur fils est en vacances.",
+        "la petite est très enrhumée"
+      ],
+      [
+        "De quel côté Jérôme a-t-il un bras cassé ?",
+        "À droite",
+        "À gauche",
+        "Des deux côtés",
+        "C’est le bras droit",
+        "position"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-065-extrait-1.mp3": {
+    "duration": 14.158,
+    "length": "court",
+    "tcfTheme": "lieux-publics",
+    "scene": "Dans la rue, une passante indique la direction du bureau de poste.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Que cherche à acheter la personne ?",
+        "Des timbres",
+        "Des livres",
+        "Des tickets de bus",
+        "acheter des timbres",
+        "objet"
+      ],
+      [
+        "De quel côté se trouve la poste ?",
+        "À droite",
+        "À gauche",
+        "Juste derrière elles",
+        "juste là, à droite"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-065-extrait-2.mp3": {
+    "duration": 42.057,
+    "length": "moyen",
+    "tcfTheme": "lieux-publics",
+    "scene": "Un client choisit un emballage pour son colis devant un guichet de poste.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Combien de timbres contient un carnet ?",
+        "Dix",
+        "Cinq",
+        "Douze",
+        "Justement, dix timbres"
+      ],
+      [
+        "L’affranchissement de l’emballage est-il déjà payé ?",
+        "Oui",
+        "Non",
+        "Seulement si le colis dépasse sept kilos.",
+        "vous achetez l’emballage avec le timbre dessus"
+      ],
+      [
+        "Quel poids maximum le vendeur indique-t-il ?",
+        "Sept kilos",
+        "Trois kilos",
+        "Dix kilos",
+        "jusqu’à sept kilos"
+      ],
+      [
+        "Quelle taille d’emballage le client choisit-il ?",
+        "La plus grande",
+        "La moyenne",
+        "La plus petite",
+        "je vais prendre le plus grand modèle",
+        "objet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-066-extrait-1.mp3": {
+    "duration": 80.248,
+    "length": "long",
+    "tcfTheme": "maison",
+    "scene": null,
+    "note": "Appel téléphonique au sujet d’un appartement. Les pièces sont seulement décrites.",
+    "existingImage": "quantité",
+    "questions": [
+      [
+        "Quelle est la surface de l’appartement ?",
+        "53 m²",
+        "35 m²",
+        "65 m²",
+        "53 mètres carrés"
+      ],
+      [
+        "Que doit apporter la personne pour la cuisine ?",
+        "Un réfrigérateur et une cuisinière",
+        "Un évier et des placards",
+        "Un lave-linge et une table",
+        "apportiez un réfrigérateur et une cuisinière",
+        "objet"
+      ],
+      [
+        "Qu’est-ce qu’on peut mettre sur le balcon ?",
+        "Une table et deux chaises",
+        "Un grand lit et une armoire",
+        "Un canapé et un tapis",
+        "une table et deux chaises",
+        "objet"
+      ],
+      [
+        "Combien coûte le loyer par mois ?",
+        "670 euros",
+        "760 euros",
+        "607 euros",
+        "670 euros par mois"
+      ],
+      [
+        "À quelle heure peut-on visiter ?",
+        "14 h 30",
+        "13 h 40",
+        "15 h 30",
+        "quatorze heures trente"
+      ],
+      [
+        "À quel étage est le logement ?",
+        "Au quatrième",
+        "Au troisième",
+        "Au deuxième",
+        "au quatrième étage"
+      ],
+      [
+        "Les charges sont-elles comprises dans le loyer ?",
+        "Oui",
+        "Non",
+        "Les charges sont gratuites le premier mois.",
+        "charges comprises"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-067-extrait-1.mp3": {
+    "duration": 64.313,
+    "length": "long",
+    "tcfTheme": "travail",
+    "scene": "Plusieurs collègues demandent des services à une employée dans un bureau partagé.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel appel Mélanie attend-elle ?",
+        "Un appel urgent d’un client",
+        "Un appel de sa famille",
+        "Un appel de l’aéroport",
+        "J’attends un appel urgent d’un client"
+      ],
+      [
+        "Où sont les coordonnées du client ?",
+        "Sur le bureau de Mélanie",
+        "Sur le mur",
+        "Dans la salle de réunion",
+        "Elles sont là, sur mon bureau",
+        "position"
+      ],
+      [
+        "Dans combien de temps Adrien a-t-il rendez-vous ?",
+        "Un quart d’heure",
+        "Une demi-heure",
+        "Deux heures",
+        "dans un quart d’heure"
+      ],
+      [
+        "Que Thomas veut-il déplacer dans son logiciel ?",
+        "Un tableau",
+        "Une photo",
+        "Une vidéo",
+        "déplacer ce tableau"
+      ],
+      [
+        "Où Myriam est-elle bloquée ?",
+        "À l’aéroport",
+        "À la gare",
+        "Au restaurant",
+        "Elle est bloquée à l’aéroport",
+        "scène"
+      ],
+      [
+        "Pourquoi la réunion est-elle reportée ?",
+        "Myriam est en retard.",
+        "Le client arrive en avance.",
+        "Le dossier est perdu.",
+        "la réunion est reportée car Myriam est en retard"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-004-extrait-1.mp3": {
+    "duration": 2.22,
+    "length": "court",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Mot isolé, utile en grammaire pour la salutation.",
+    "existingImage": null,
+    "questions": []
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-007-extrait-1.mp3": {
+    "duration": 7.027,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Paul et Madame Leroux se saluent lors d’une rencontre.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Comment Paul appelle-t-il la dame ?",
+        "Madame Leroux",
+        "Madame Mercier",
+        "Madame Vignon",
+        "Bonjour madame Leroux"
+      ],
+      [
+        "Comment va Madame Leroux ?",
+        "Bien",
+        "Mal",
+        "Elle ne répond pas.",
+        "Bien. Et vous"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-142-extrait-1.mp3": {
+    "duration": 21.447,
+    "length": "moyen",
+    "tcfTheme": "loisirs",
+    "scene": "Deux personnes échangent des adresses de cafés dans une rue commerçante.",
+    "existingImage": null,
+    "questions": [
+      [
+        "De quelle ville parlent les personnes ?",
+        "Bordeaux",
+        "Lille",
+        "Paris",
+        "Tu connais Bordeaux"
+      ],
+      [
+        "Quel commerce cherchent-ils surtout à la fin ?",
+        "Un café",
+        "Une boulangerie",
+        "Une pharmacie",
+        "Tu connais de bons cafés",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-160-extrait-1.mp3": {
+    "duration": 11.912,
+    "length": "court",
+    "tcfTheme": "vacances",
+    "scene": "Deux personnes discutent d’un projet de voyage, sans montrer qu’elles sont déjà arrivées.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Dans quel paysage la personne compte-t-elle aller ?",
+        "À la montagne",
+        "Au bord de la mer",
+        "Dans le désert",
+        "Oui, dans la montagne",
+        "scène"
+      ],
+      [
+        "Que propose la personne à la fin ?",
+        "De l’accompagner",
+        "De prendre un autre avion",
+        "De rester chez elle",
+        "Tu m’accompagnes"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-222-extrait-1.mp3": {
+    "duration": 10.371,
+    "length": "court",
+    "tcfTheme": "loisirs",
+    "scene": null,
+    "note": "Portrait oral. Le locuteur décrit plusieurs activités.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Où Pierre aime-t-il aller ?",
+        "Au cinéma",
+        "Au stade",
+        "À la piscine",
+        "J’aime bien aller au cinéma",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-222-extrait-2.mp3": {
+    "duration": 11.572,
+    "length": "court",
+    "tcfTheme": "loisirs",
+    "scene": null,
+    "note": "Portrait oral. Le locuteur décrit plusieurs activités.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Qu’est-ce qu’Annick déteste faire ?",
+        "Faire du sport",
+        "Cuisiner",
+        "Faire du vélo",
+        "je déteste faire du sport"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-222-extrait-3.mp3": {
+    "duration": 11.598,
+    "length": "court",
+    "tcfTheme": "loisirs",
+    "scene": null,
+    "note": "Portrait oral. Le locuteur décrit plusieurs activités.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Qu’est-ce que Louise déteste faire ?",
+        "Regarder la télévision",
+        "Jouer aux jeux vidéo",
+        "Faire du sport",
+        "je déteste regarder la télévision",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-222-extrait-4.mp3": {
+    "duration": 12.774,
+    "length": "court",
+    "tcfTheme": "loisirs",
+    "scene": null,
+    "note": "Portrait oral. Le locuteur décrit plusieurs activités.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Qu’est-ce que Sylvain déteste ?",
+        "Jouer aux jeux vidéo",
+        "Faire du sport",
+        "Jouer du piano",
+        "Je déteste jouer aux jeux vidéo",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-222-extrait-5.mp3": {
+    "duration": 8.96,
+    "length": "court",
+    "tcfTheme": "loisirs",
+    "scene": null,
+    "note": "Portrait oral. Le locuteur décrit plusieurs activités.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Qu’est-ce que Manon aime bien comme jeu ?",
+        "Les jeux vidéo",
+        "Les jeux de cartes",
+        "Les puzzles",
+        "J’aime bien les jeux vidéo",
+        "objet"
+      ],
+      [
+        "Qu’est-ce que Manon adore faire ?",
+        "Surfer sur Internet",
+        "Aller au cinéma",
+        "Faire du sport",
+        "J’adore surfer sur Internet",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-223-extrait-1.mp3": {
+    "duration": 28.264,
+    "length": "moyen",
+    "tcfTheme": "loisirs",
+    "scene": "Deux amis se parlent et organisent une sortie à vélo avec leur groupe.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quelle activité Élise propose-t-elle ?",
+        "Faire du vélo",
+        "Jouer au tennis",
+        "Aller nager",
+        "faire du vélo avec Hichem",
+        "scène"
+      ],
+      [
+        "Quel jour se donnent-ils rendez-vous ?",
+        "Samedi",
+        "Dimanche",
+        "Vendredi",
+        "samedi à dix heures"
+      ],
+      [
+        "À quelle heure se donnent-ils rendez-vous ?",
+        "À 10 h",
+        "À 8 h",
+        "À 14 h",
+        "à dix heures",
+        "horloge"
+      ],
+      [
+        "Quel type de repas évoquent-ils ?",
+        "Un pique-nique",
+        "Un repas au café",
+        "Un repas à la maison",
+        "On fait un pique-nique",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-1.mp3": {
+    "duration": 10.449,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Deux amies se saluent de manière familière quand elles se rencontrent.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Comment va Julie ?",
+        "Bien",
+        "Mal",
+        "Elle ne répond pas.",
+        "Salut Alice, ça va"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-2.mp3": {
+    "duration": 12.278,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Un homme et une femme adultes se saluent poliment lors d’une rencontre.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Qu’utilise l’homme pour demander des nouvelles ?",
+        "Comment allez-vous ?",
+        "Comment t’appelles-tu ?",
+        "Où allez-vous ?",
+        "comment allez-vous"
+      ],
+      [
+        "Comment va la dame ?",
+        "Bien",
+        "Très mal",
+        "Elle ne répond pas.",
+        "Bien, merci"
+      ]
+    ],
+    "correctedQuestion": [
+      "Quel mot dit l’homme après « Bonjour » ?",
+      "Madame",
+      "Monsieur",
+      "Les enfants",
+      "Bonjour madame"
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-3.mp3": {
+    "duration": 13.349,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Une femme et un homme se saluent au début d’une rencontre du soir.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel pronom utilisent-ils entre eux ?",
+        "Vous",
+        "Tu",
+        "Nous",
+        "Et vous"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-4.mp3": {
+    "duration": 3.736,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Deux personnes se saluent brièvement, l’une appelle Marie par son prénom.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Que se disent les deux personnes ?",
+        "Salut !",
+        "Au revoir !",
+        "Merci !",
+        "Salut !"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-5.mp3": {
+    "duration": 4.833,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Deux adultes se quittent en se disant au revoir.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel mot la seconde personne utilise-t-elle pour s’adresser à la première ?",
+        "Madame",
+        "Monsieur",
+        "Marie",
+        "Au revoir madame"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-029-extrait-1.mp3": {
+    "duration": 14.838,
+    "length": "court",
+    "tcfTheme": "ecole",
+    "scene": "Une personne pose une question à son enseignant dans un cours de français.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel mot anglais la personne veut-elle traduire ?",
+        "Student",
+        "Teacher",
+        "School",
+        "student"
+      ],
+      [
+        "Quel mot dit-elle pour répondre au professeur à la fin ?",
+        "Merci !",
+        "Au revoir !",
+        "Pardon ?",
+        "Merci !"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-029-extrait-2.mp3": {
+    "duration": 25.182,
+    "length": "moyen",
+    "tcfTheme": "ecole",
+    "scene": "Une personne montre son cahier à l’enseignant qui lui donne la consigne, sans texte visible.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Quel mot les élèves doivent-ils écrire ?",
+        "Salut",
+        "Bonjour",
+        "Matin",
+        "écrivez « salut »"
+      ],
+      [
+        "Quelle lettre le professeur prononce-t-il en premier en épelant le mot ?",
+        "S",
+        "A",
+        "T",
+        "S, A, L, U, T"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-029-extrait-3.mp3": {
+    "duration": 14.341,
+    "length": "court",
+    "tcfTheme": "ecole",
+    "scene": "Un professeur demande à une personne de répéter un mot plus fort en classe.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Comment la personne doit-elle parler ensuite ?",
+        "Plus fort",
+        "Moins fort",
+        "Plus vite",
+        "Parlez plus fort"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-029-extrait-4.mp3": {
+    "duration": 16.666,
+    "length": "moyen",
+    "tcfTheme": "ecole",
+    "scene": "Un enseignant parle à des personnes réunies autour de tables de cours.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Que demande l’élève quand il ne comprend pas ?",
+        "De répéter la consigne",
+        "De sortir de la salle",
+        "De changer de groupe",
+        "Vous pouvez répéter"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-034-extrait-1.mp3": {
+    "duration": 40.777,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Phrases de grammaire indépendantes sur les articles indéfinis.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quels objets sont dans le sac ?",
+        "Une trousse et un cahier",
+        "Une gomme et un stylo",
+        "Une chaise et un bureau",
+        "une trousse et un cahier",
+        "objet"
+      ],
+      [
+        "Quel petit objet est nommé avec le stylo ?",
+        "Une gomme",
+        "Une règle",
+        "Un crayon",
+        "un stylo et une gomme",
+        "objet"
+      ],
+      [
+        "Quel article entendez-vous devant « bureau » ?",
+        "Un",
+        "Une",
+        "Des",
+        "un bureau"
+      ],
+      [
+        "Qui est dans le groupe ?",
+        "Un étudiant et une étudiante",
+        "Deux professeures",
+        "Deux étudiants",
+        "un étudiant et une étudiante"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-041-extrait-1.mp3": {
+    "duration": 32.183,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Énoncés de prononciation indépendants. L’intonation est celle de la séquence transcrite.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quels mots sont prononcés dans la dernière phrase ?",
+        "Je comprends.",
+        "Vous comprenez ?",
+        "Ça va ?",
+        "Je comprends"
+      ],
+      [
+        "Quels mots entend-on dans la troisième phrase ?",
+        "Ça va ?",
+        "Vous pouvez répéter.",
+        "Je comprends.",
+        "Ça va ?"
+      ],
+      [
+        "Quelle phrase revient au début et à la fin sous deux intonations ?",
+        "Vous pouvez répéter.",
+        "Je comprends.",
+        "Madame.",
+        "Vous pouvez répéter ?"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-042-extrait-1.mp3": {
+    "duration": 36.937,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Série d’intonation et de mots isolés.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel mot prononce la voix à la fin ?",
+        "Monsieur",
+        "Madame",
+        "Merci",
+        "Monsieur ?"
+      ],
+      [
+        "Que dit la troisième phrase ?",
+        "Je comprends.",
+        "Tu comprends ?",
+        "Vous comprenez ?",
+        "Je comprends"
+      ],
+      [
+        "Quels mots entendez-vous juste avant « Vous comprenez ? » ?",
+        "Vous pouvez répéter ?",
+        "Ça va.",
+        "Je comprends.",
+        "Vous pouvez répéter ? Vous comprenez ?"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-1.mp3": {
+    "duration": 21.447,
+    "length": "moyen",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Deux personnes font connaissance et échangent leurs prénoms et leurs âges.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Comment s’appelle la deuxième personne qui se présente ?",
+        "Jillian",
+        "Lina",
+        "Élodie",
+        "je m’appelle Jillian"
+      ],
+      [
+        "Quel âge a Élodie ?",
+        "21 ans",
+        "24 ans",
+        "26 ans",
+        "J’ai 21 ans"
+      ],
+      [
+        "Quel âge a Jillian ?",
+        "24 ans",
+        "21 ans",
+        "25 ans",
+        "J’ai 24 ans"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-2.mp3": {
+    "duration": 30.955,
+    "length": "moyen",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Deux adultes se présentent en échangeant poliment.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel prénom donne la personne qui se présente ?",
+        "Lina",
+        "Lisa",
+        "Élodie",
+        "je m’appelle Lina Wang"
+      ],
+      [
+        "Quel nom de famille épelle-t-elle ?",
+        "Wang",
+        "Leroux",
+        "Dubois",
+        "W, A, N, G"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-3.mp3": {
+    "duration": 10.083,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Deux personnes parlent d’une troisième personne.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel âge a Tom ?",
+        "25 ans",
+        "21 ans",
+        "24 ans",
+        "Il a 25 ans"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-056-extrait-1.mp3": {
+    "duration": 25.182,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Phrases indépendantes sur l’âge et le prénom.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Comment s’appelle la personne de la première phrase ?",
+        "Lisa",
+        "Lina",
+        "Julie",
+        "Elle s’appelle Lisa"
+      ],
+      [
+        "Quels sont les deux prénoms entendus ensemble ?",
+        "Axel et Rémi",
+        "Lisa et Lina",
+        "Axel et Tom",
+        "Ils s’appellent Axel et Rémi"
+      ],
+      [
+        "Quel âge est donné dans la dernière phrase ?",
+        "30 ans",
+        "23 ans",
+        "20 ans",
+        "J’ai trente ans"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-057-extrait-1.mp3": {
+    "duration": 29.44,
+    "length": "moyen",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Deux adultes font connaissance et parlent de leur métier.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel métier John dit-il exercer ?",
+        "Infirmier",
+        "Cuisinier",
+        "Ingénieur",
+        "Je suis infirmier"
+      ],
+      [
+        "Quel métier Lili dit-elle exercer ?",
+        "Informaticienne",
+        "Serveuse",
+        "Ingénieure",
+        "Je suis informaticienne"
+      ],
+      [
+        "De quelle nationalité John se présente-t-il ?",
+        "Américain",
+        "Chinois",
+        "Français",
+        "Je suis américain"
+      ]
+    ],
+    "correctedQuestion": [
+      "Quel mot Lili utilise-t-elle pour sa nationalité ?",
+      "Chinoise",
+      "Américaine",
+      "Suisse",
+      "je suis chinoise"
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-057-extrait-2.mp3": {
+    "duration": 27.899,
+    "length": "moyen",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Deux adultes qui se rencontrent échangent sur leur pays et leur métier.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quelle est la nationalité de Tufan ?",
+        "Il est indien.",
+        "Il est mongol.",
+        "Il est japonais.",
+        "Je suis indien"
+      ],
+      [
+        "Quelle est la nationalité d’Odval ?",
+        "Elle est mongole.",
+        "Elle est indienne.",
+        "Elle est japonaise.",
+        "je suis mongole"
+      ],
+      [
+        "Quel métier Tufan dit-il exercer ?",
+        "Ingénieur",
+        "Infirmier",
+        "Serveur",
+        "Je suis ingénieur"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-057-extrait-3.mp3": {
+    "duration": 15.517,
+    "length": "moyen",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Deux interlocuteurs parlent de Nicolas devant eux ou à proximité.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel métier Nicolas fait-il ?",
+        "Serveur",
+        "Cuisinier",
+        "Informaticien",
+        "Il est serveur"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-068-extrait-1.mp3": {
+    "duration": 47.517,
+    "length": "long",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Liste de phrases sur des métiers sans scène commune.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel métier vient juste après « employée » ?",
+        "Informaticien",
+        "Ingénieur",
+        "Musicien",
+        "Elle est employée. Il est informaticien"
+      ],
+      [
+        "Quel métier entend-on juste avant « Elle est journaliste » ?",
+        "Musicien",
+        "Directrice",
+        "Serveuse",
+        "Il est musicien. Elle est journaliste"
+      ],
+      [
+        "Quel métier entendez-vous dans la dernière phrase ?",
+        "Serveuse",
+        "Employée",
+        "Cuisinière",
+        "Elle est serveuse"
+      ],
+      [
+        "Quel métier est entendu juste après « Il est ingénieur » ?",
+        "Directrice",
+        "Directeur",
+        "Directeurs",
+        "Elle est directrice"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-071-extrait-1.mp3": {
+    "duration": 68.859,
+    "length": "long",
+    "tcfTheme": "loisirs",
+    "scene": "Sophie et Khalil discutent de sport pendant qu’ils regardent un match.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Quel sport Khalil n’aime-t-il pas ?",
+        "Le basket",
+        "Le football",
+        "La natation",
+        "je n’aime pas le basket",
+        "scène"
+      ],
+      [
+        "Quel sport dans l’eau Khalil dit-il aimer ?",
+        "La natation",
+        "Le surf",
+        "La plongée",
+        "la natation",
+        "scène"
+      ],
+      [
+        "Quel sport avec un cheval Sophie dit-elle aimer ?",
+        "L’équitation",
+        "La course à pied",
+        "Le badminton",
+        "l’équitation",
+        "scène"
+      ],
+      [
+        "Comment s’appelle la femme ?",
+        "Sophie",
+        "Louise",
+        "Alice",
+        "Je m’appelle Sophie"
+      ],
+      [
+        "Quelle est la nationalité de Khalil ?",
+        "Il est français.",
+        "Il est tunisien.",
+        "Il est indien.",
+        "Je suis français"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-074-extrait-1.mp3": {
+    "duration": 46.054,
+    "length": "long",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Liste de loisirs, sans situation de communication continue.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel article entendez-vous avant « jeux vidéo » ?",
+        "Les",
+        "La",
+        "Le",
+        "Les jeux vidéo"
+      ],
+      [
+        "Quel article entendez-vous avant « musique » ?",
+        "La",
+        "Les",
+        "Le",
+        "La musique"
+      ],
+      [
+        "Quel loisir vient à la fin ?",
+        "Les randonnées",
+        "Les jeux vidéo",
+        "Le dessin",
+        "Les randonnées",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-082-extrait-1.mp3": {
+    "duration": 108.356,
+    "length": "long",
+    "tcfTheme": "lieux-publics",
+    "scene": "Une passante indique un itinéraire à une personne qui cherche un hôtel dans la rue.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Pourquoi le premier passant ne peut-il pas renseigner la personne ?",
+        "Il n’habite pas à Brest.",
+        "Il n’a pas le temps.",
+        "Il cherche aussi un hôtel.",
+        "Je n’habite pas à Brest"
+      ],
+      [
+        "Dans quelle rue la personne se trouve-t-elle au début ?",
+        "Rue Molière",
+        "Avenue Georges-Clemenceau",
+        "Rue de la Gare",
+        "Nous sommes rue Molière"
+      ],
+      [
+        "Après quel repère doit-elle tourner ?",
+        "Après le parc",
+        "Après l’hôtel",
+        "Après le supermarché",
+        "Après le parc"
+      ],
+      [
+        "De quel côté doit-elle tourner après le parc ?",
+        "À gauche",
+        "À droite",
+        "Tout droit",
+        "vous tournez à gauche"
+      ],
+      [
+        "Quel bâtiment doit-elle dépasser juste avant l’hôtel ?",
+        "La poste",
+        "Un cinéma",
+        "Une école",
+        "Après la poste, c’est l’hôtel"
+      ],
+      [
+        "Quel numéro porte l’hôtel dans l’avenue ?",
+        "7",
+        "5",
+        "17",
+        "c’est au 7, avenue Georges-Clemenceau"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-094-extrait-1.mp3": {
+    "duration": 30.093,
+    "length": "moyen",
+    "tcfTheme": "maison",
+    "scene": "Une enfant parle à ses parents au sujet du repas, autour d’une table familiale.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Qu’est-ce que Léa demande à boire ?",
+        "Du jus d’orange",
+        "De l’eau",
+        "Du lait",
+        "Du jus d’orange. Merci",
+        "objet"
+      ],
+      [
+        "Quel repas Léa pense-t-elle manger avant que son père réponde ?",
+        "Du poisson",
+        "Du poulet",
+        "De la soupe",
+        "Est-ce qu’on mange du poisson",
+        "objet"
+      ]
+    ],
+    "correctedQuestion": [
+      "Que vont manger Léa et sa famille ?",
+      "Des pâtes",
+      "Du poisson",
+      "Du riz",
+      "nous mangeons des pâtes",
+      "objet"
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-094-extrait-2.mp3": {
+    "duration": 39.549,
+    "length": "moyen",
+    "tcfTheme": "ecole",
+    "scene": "Deux personnes choisissent leur repas dans un restaurant universitaire.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "À qui est destiné ce restaurant ?",
+        "Aux étudiants",
+        "Aux touristes",
+        "Aux chauffeurs",
+        "le restaurant pour les étudiants"
+      ],
+      [
+        "Que contient le plat de la première personne ?",
+        "Du poulet et du riz",
+        "Du poisson et des pâtes",
+        "De la soupe et du pain",
+        "du poulet et du riz en plat",
+        "objet"
+      ],
+      [
+        "Quel légume la deuxième personne dit-elle manger ?",
+        "Des courgettes",
+        "Des carottes",
+        "Des haricots",
+        "des légumes, des courgettes",
+        "objet"
+      ],
+      [
+        "Pourquoi la deuxième personne refuse-t-elle l’eau ?",
+        "Elle n’a pas soif.",
+        "Elle n’a plus faim.",
+        "Elle a déjà du thé.",
+        "je n’ai pas soif"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-094-extrait-3.mp3": {
+    "duration": 20.506,
+    "length": "moyen",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Un serveur propose un dessert à un client assis à sa table.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Quel dessert le client demande-t-il avant la proposition du serveur ?",
+        "De la tarte",
+        "De la glace",
+        "Une salade de fruits",
+        "vous avez de la tarte",
+        "objet"
+      ],
+      [
+        "La tarte demandée est-elle disponible ?",
+        "Non",
+        "Oui",
+        "Le serveur propose deux tartes.",
+        "Non monsieur, désolé"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-1.mp3": {
+    "duration": 5.538,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": null,
+    "note": "Mini-échange sur un aliment, lieu et interlocuteurs non précisés.",
+    "existingImage": null,
+    "questions": [],
+    "correctedQuestion": [
+      "Quel fruit la personne mange-t-elle ?",
+      "Du raisin",
+      "Des pommes",
+      "Des poires",
+      "Oui, du raisin",
+      "objet"
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-2.mp3": {
+    "duration": 7.419,
+    "length": "court",
+    "tcfTheme": "magasins",
+    "scene": "Un client demande des légumes devant un étal où un vendeur le renseigne.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Quel aliment demande d’abord le client ?",
+        "Des légumes",
+        "Des boissons",
+        "Du pain",
+        "Vous avez des légumes"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-3.mp3": {
+    "duration": 5.251,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": null,
+    "note": "Mini-échange sur une boisson sans décor identifiable.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Quelle boisson la personne refuse-t-elle ?",
+        "Du thé",
+        "Du jus",
+        "Du lait",
+        "Tu bois du thé ? — Non",
+        "objet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-4.mp3": {
+    "duration": 5.956,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": null,
+    "note": "Mini-échange sur un goût sans décor identifiable.",
+    "existingImage": "objet",
+    "questions": []
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-5.mp3": {
+    "duration": 6.896,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": null,
+    "note": "Le restaurant est évoqué dans une question, sans scène de repas en cours.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "De quel type de restaurant parle-t-on ?",
+        "Un restaurant italien",
+        "Un restaurant grec",
+        "Un restaurant chinois",
+        "au restaurant italien"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-6.mp3": {
+    "duration": 4.389,
+    "length": "court",
+    "tcfTheme": "vie-quotidienne",
+    "scene": null,
+    "note": "Question brève sur les habitudes du petit-déjeuner.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "À quel repas la phrase fait-elle référence ?",
+        "Au petit-déjeuner",
+        "Au déjeuner",
+        "Au dîner",
+        "au petit déjeuner"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-107-extrait-1.mp3": {
+    "duration": 37.277,
+    "length": "moyen",
+    "tcfTheme": "magasins",
+    "scene": "Une cliente achète des bananes et du raisin à un étal de fruits.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Combien coûte le kilo de bananes ?",
+        "3 euros",
+        "2,50 euros",
+        "4,35 euros",
+        "trois euros le kilo"
+      ],
+      [
+        "Combien de bananes la cliente prend-elle ?",
+        "Trois",
+        "Deux",
+        "Une",
+        "trois bananes",
+        "quantité"
+      ],
+      [
+        "Quel est le total demandé ?",
+        "4,35 euros",
+        "2,50 euros",
+        "3 euros",
+        "Ça fait quatre euros trente-cinq"
+      ]
+    ],
+    "correctedQuestion": [
+      "Combien coûte le raisin ?",
+      "2,50 €",
+      "5,20 €",
+      "12,50 €",
+      "Il coûte deux euros cinquante"
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-107-extrait-2.mp3": {
+    "duration": 31.478,
+    "length": "moyen",
+    "tcfTheme": "magasins",
+    "scene": "Un père et son enfant parlent avec un employé dans une boulangerie.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Quel produit l’enfant demande-t-il au père ?",
+        "Des croissants",
+        "De la brioche",
+        "Du pain de mie",
+        "tu achètes des croissants",
+        "objet"
+      ],
+      [
+        "Combien coûte un croissant ?",
+        "1,10 euro",
+        "1 euro",
+        "3,20 euros",
+        "Ils coûtent un euro dix"
+      ],
+      [
+        "Quel est le total à la fin ?",
+        "3,20 euros",
+        "1,10 euro",
+        "2,50 euros",
+        "ça fait trois euros vingt"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-107-extrait-3.mp3": {
+    "duration": 16.744,
+    "length": "moyen",
+    "tcfTheme": "magasins",
+    "scene": "Un client règle un achat au comptoir devant une caisse, sans mettre en évidence le mode de paiement.",
+    "existingImage": "objet",
+    "questions": [
+      [
+        "Quel est le montant demandé ?",
+        "48,10 euros",
+        "48 euros",
+        "40,18 euros",
+        "quarante-huit euros et dix centimes"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-1.mp3": {
+    "duration": 5.172,
+    "length": "court",
+    "tcfTheme": "magasins",
+    "scene": null,
+    "note": "Montant seul, utilisable comme bref message de caisse.",
+    "existingImage": null,
+    "questions": []
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-2.mp3": {
+    "duration": 6.531,
+    "length": "court",
+    "tcfTheme": "magasins",
+    "scene": "Deux personnes parlent du prix d’un livre à un comptoir.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel article est à vendre dans cet échange ?",
+        "Un livre",
+        "Une table",
+        "Un stylo",
+        "Le livre coûte combien",
+        "objet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-3.mp3": {
+    "duration": 6.531,
+    "length": "court",
+    "tcfTheme": "magasins",
+    "scene": "Un client demande le prix des fraises à un marchand.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel fruit est à vendre ?",
+        "Des fraises",
+        "Des pommes",
+        "Du raisin",
+        "Les fraises coûtent combien",
+        "objet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-4.mp3": {
+    "duration": 7.079,
+    "length": "court",
+    "tcfTheme": "magasins",
+    "scene": "Une personne indique le prix d’une table en magasin.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel objet coûte ce prix ?",
+        "Une table",
+        "Une chaise",
+        "Un bureau",
+        "La table ?",
+        "objet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-5.mp3": {
+    "duration": 4.571,
+    "length": "court",
+    "tcfTheme": "magasins",
+    "scene": null,
+    "note": "Montant seul, utilisable comme bref message de caisse.",
+    "existingImage": null,
+    "questions": []
+  },
+  "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-6.mp3": {
+    "duration": 4.859,
+    "length": "court",
+    "tcfTheme": "magasins",
+    "scene": null,
+    "note": "Phrase de prix sur un article. Interlocuteurs non identifiés.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel objet est annoncé à ce prix ?",
+        "Un stylo",
+        "Un livre",
+        "Une trousse",
+        "Le stylo coûte",
+        "objet"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-001-extrait-1.mp3": {
+    "duration": 64.235,
+    "length": "long",
+    "tcfTheme": "vie-quotidienne",
+    "scene": "Sylvie raconte sa routine du matin et du soir à une autre personne qui vient d’arriver en retard.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Que fait Sylvie juste après s’être levée ?",
+        "Elle se lave et s’habille.",
+        "Elle part à la gare.",
+        "Elle prend le petit-déjeuner.",
+        "Je me lave et je m’habille",
+        "scène"
+      ],
+      [
+        "Vers quelle heure Sylvie prend-elle son petit-déjeuner ?",
+        "Vers 6 h 45",
+        "Vers 6 h 15",
+        "Vers 7 h 23",
+        "vers six heures quarante-cinq"
+      ],
+      [
+        "À quelle heure Sylvie sort-elle de la maison ?",
+        "7 h",
+        "6 h",
+        "8 h",
+        "À sept heures, je sors de la maison",
+        "horloge"
+      ],
+      [
+        "Quel moyen de transport Sylvie prend-elle ?",
+        "Le train",
+        "Le bus",
+        "Le vélo",
+        "pour le train de sept heures vingt-trois",
+        "objet"
+      ],
+      [
+        "Vers quelle heure Sylvie se couche-t-elle ?",
+        "22 h 30",
+        "21 h 30",
+        "23 h 30",
+        "vers vingt-deux heures trente"
+      ],
+      [
+        "Comment Sylvie change-t-elle sa routine le week-end ?",
+        "Elle se lève plus tard.",
+        "Elle se lève plus tôt.",
+        "Elle prend le même train.",
+        "Je me lève plus tard"
+      ],
+      [
+        "À quelle heure est le train de Sylvie ?",
+        "7 h 23",
+        "7 h",
+        "6 h 45",
+        "train de sept heures vingt-trois"
+      ]
+    ],
+    "correctedQuestion": [
+      "À quelle heure Sylvie se lève-t-elle ?",
+      "À 6 h 15",
+      "À 6 h 45",
+      "À 7 h 30",
+      "Je me lève à six heures quinze",
+      "horloge"
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-010-extrait-1.mp3": {
+    "duration": 48.353,
+    "length": "long",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Phrases de routine et questions sans dialogue commun.",
+    "existingImage": "horloge",
+    "questions": [
+      [
+        "Jusqu’à quelle heure les enfants dorment-ils le week-end ?",
+        "11 h",
+        "10 h",
+        "8 h",
+        "dorment jusqu’à onze heures",
+        "horloge"
+      ],
+      [
+        "Que fait la personne le dimanche après-midi ?",
+        "Elle se repose.",
+        "Elle sort.",
+        "Elle cuisine.",
+        "Le dimanche après-midi, je me repose"
+      ],
+      [
+        "Quand Tom sort-il ?",
+        "Après le petit-déjeuner",
+        "Avant le petit-déjeuner",
+        "Après le dîner",
+        "Tom sort après le petit-déjeuner"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-016-extrait-1.mp3": {
+    "duration": 107.99,
+    "length": "long",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Exercice de transformation grammaticale avec consignes audibles.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel pronom tonique commence les réponses transformées ?",
+        "Moi",
+        "Toi",
+        "Lui",
+        "Moi, je suis cuisinier"
+      ],
+      [
+        "Quel est le féminin entendu pour « infirmier » ?",
+        "Infirmière",
+        "Infirmier",
+        "Employée",
+        "je suis infirmière"
+      ],
+      [
+        "Quel est le féminin entendu pour « pâtissier » ?",
+        "Pâtissière",
+        "Pâtissier",
+        "Cuisinière",
+        "je suis pâtissière"
+      ],
+      [
+        "Quel est le dernier métier travaillé ?",
+        "Employé ou employée",
+        "Poissonnier ou poissonnière",
+        "Cuisinier ou cuisinière",
+        "Toi, tu es employé"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-017-extrait-1.mp3": {
+    "duration": 83.54,
+    "length": "long",
+    "tcfTheme": "maison",
+    "scene": null,
+    "note": "Appel au sujet d’un logement décrit à distance, sans visite dans cet extrait.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Que fait Nicole dans la vie ?",
+        "Elle est étudiante.",
+        "Elle est propriétaire.",
+        "Elle est employée de l’agence.",
+        "Je suis étudiante"
+      ],
+      [
+        "Le logement est-il meublé ?",
+        "Oui",
+        "Non",
+        "Seule la cuisine est meublée.",
+        "Oui, il est meublé"
+      ],
+      [
+        "Quel meuble est dans le salon ?",
+        "Un canapé",
+        "Un lit",
+        "Une armoire",
+        "un beau salon avec un canapé",
+        "objet"
+      ],
+      [
+        "Quels meubles sont dans la chambre ?",
+        "Un lit et une armoire",
+        "Une table et un canapé",
+        "Un bureau et une chaise",
+        "une grande chambre avec un lit et une armoire",
+        "objet"
+      ],
+      [
+        "À quelle heure Nicole peut-elle visiter ?",
+        "18 h",
+        "17 h",
+        "20 h",
+        "visiter l’appartement à dix-huit heures",
+        "horloge"
+      ],
+      [
+        "À quel étage se trouve le logement ?",
+        "Au troisième",
+        "Au deuxième",
+        "Au quatrième",
+        "C’est au troisième étage"
+      ],
+      [
+        "Quel document avec sa photo Nicole a-t-elle dans son dossier ?",
+        "Une pièce d’identité",
+        "Un billet de train",
+        "Un certificat médical",
+        "Une pièce d’identité"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-030-extrait-1.mp3": {
+    "duration": 84.741,
+    "length": "long",
+    "tcfTheme": "sante",
+    "scene": "Un médecin reçoit une patiente dans son cabinet. La patiente est assise pendant l’examen.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Depuis quand la patiente a-t-elle mal ?",
+        "Depuis hier",
+        "Depuis ce matin",
+        "Depuis lundi dernier",
+        "Depuis hier, j’ai mal partout"
+      ],
+      [
+        "Que doit ouvrir la patiente pour l’examen ?",
+        "La bouche",
+        "Son sac",
+        "La fenêtre",
+        "Ouvrez la bouche",
+        "scène"
+      ],
+      [
+        "La patiente a-t-elle de la fièvre ?",
+        "Oui",
+        "Non",
+        "Elle ne le sait pas.",
+        "Oui, j’ai de la fièvre"
+      ],
+      [
+        "Que lui donne le médecin ?",
+        "Une ordonnance",
+        "Un billet",
+        "Un formulaire d’inscription",
+        "Voilà votre ordonnance"
+      ],
+      [
+        "Où la patiente doit-elle aller demain ?",
+        "Au laboratoire",
+        "À la gare",
+        "À la pharmacie",
+        "Demain, vous devez aller au laboratoire"
+      ],
+      [
+        "Pourquoi doit-elle aller au laboratoire ?",
+        "Pour faire des analyses",
+        "Pour acheter du pain",
+        "Pour voir la pédiatre",
+        "pour faire des analyses"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-042-extrait-1.mp3": {
+    "duration": 25.574,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Consignes isolées, sans situation commune.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quelle boisson est nommée en plus de l’eau ?",
+        "Du thé chaud",
+        "Du café froid",
+        "Du lait",
+        "Il faut boire du thé chaud",
+        "objet"
+      ],
+      [
+        "Quel document faut-il avoir à la fin ?",
+        "Une ordonnance",
+        "Un billet",
+        "Un passeport",
+        "Il faut avoir une ordonnance"
+      ],
+      [
+        "Quelle activité est mentionnée entre les deux boissons ?",
+        "Faire du sport",
+        "Courir vers l’hôpital",
+        "Écrire une lettre",
+        "Il faut faire du sport"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-043-extrait-1.mp3": {
+    "duration": 89.104,
+    "length": "long",
+    "tcfTheme": "lieux-publics",
+    "scene": "Un père répond aux questions d’une agente de l’état civil à un guichet municipal.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel document la personne de l’état civil veut-elle compléter ?",
+        "Le livret de famille",
+        "Le permis de conduire",
+        "Le titre de transport",
+        "compléter votre livret de famille"
+      ],
+      [
+        "Dans quelle ville José est-il né ?",
+        "Bruxelles",
+        "Lille",
+        "Paris",
+        "à Bruxelles"
+      ],
+      [
+        "Quel est le prénom de la femme de José ?",
+        "Charlotte",
+        "Odette",
+        "Elena",
+        "Ma femme s’appelle Charlotte"
+      ],
+      [
+        "Dans quelle ville le mariage a-t-il eu lieu ?",
+        "Lille",
+        "Bruxelles",
+        "Genève",
+        "à Lille"
+      ],
+      [
+        "Comment s’appelle le premier enfant ?",
+        "Alexis",
+        "Elena",
+        "Maurice",
+        "Mon fils s’appelle Alexis"
+      ],
+      [
+        "Quel prénom a le bébé ?",
+        "Elena",
+        "Charlotte",
+        "Anne-Lou",
+        "Ma fille s’appelle Elena"
+      ],
+      [
+        "Quelle est la situation de famille de José ?",
+        "Il est marié.",
+        "Il est célibataire.",
+        "Il est divorcé.",
+        "Non, je suis marié"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-045-extrait-1.mp3": {
+    "duration": 11.52,
+    "length": "court",
+    "tcfTheme": "fetes",
+    "scene": null,
+    "note": "Chanson très brève. Une fête serait une représentation du thème, avec des participants indéterminés.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quel âge la personne fête-t-elle ?",
+        "35 ans",
+        "25 ans",
+        "45 ans",
+        "Trente-cinq ans"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-045-extrait-2.mp3": {
+    "duration": 11.912,
+    "length": "court",
+    "tcfTheme": "fetes",
+    "scene": null,
+    "note": "Message à distance au sujet d’un mariage où la personne ne va pas.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Pourquoi la personne ne peut-elle pas venir ?",
+        "Elle est malade.",
+        "Elle travaille.",
+        "Elle prend le train.",
+        "Je suis malade"
+      ],
+      [
+        "Que souhaite-t-elle aux personnes qui se marient ?",
+        "Beaucoup de bonheur",
+        "Un bon voyage",
+        "Un bon rétablissement",
+        "je vous souhaite beaucoup de bonheur"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-045-extrait-3.mp3": {
+    "duration": 14.968,
+    "length": "court",
+    "tcfTheme": "fetes",
+    "scene": null,
+    "note": "Réaction à une annonce. Le bébé est évoqué et la personne a hâte de le voir.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quel est le prénom du bébé ?",
+        "Anne-Lou",
+        "Elena",
+        "Charlotte",
+        "la petite Anne-Lou"
+      ],
+      [
+        "Quel poids la personne annonce-t-elle ?",
+        "2,9 kg",
+        "2,2 kg",
+        "3,9 kg",
+        "Deux kilos neuf"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-050-extrait-1.mp3": {
+    "duration": 24.007,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Série de formes du verbe faire.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel plat propose la première phrase ?",
+        "Une pizza",
+        "Un gâteau",
+        "Une soupe",
+        "Faisons une pizza",
+        "objet"
+      ],
+      [
+        "Quel instrument est nommé ?",
+        "La guitare",
+        "Le piano",
+        "Le violon",
+        "Fait de la guitare",
+        "objet"
+      ],
+      [
+        "Quel sport est nommé ?",
+        "Le ski",
+        "La natation",
+        "Le tennis",
+        "Faites du ski",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-059-extrait-1.mp3": {
+    "duration": 47.909,
+    "length": "long",
+    "tcfTheme": "loisirs",
+    "scene": "Trois amis debout discutent d’une invitation au cinéma, avant la sortie.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quel film Simon propose-t-il ?",
+        "Mission impossible 7",
+        "Un film sur la danse",
+        "Un film sur Genève",
+        "Je vais voir « Mission impossible 7 »"
+      ],
+      [
+        "Dans quelle ville est le cinéma ?",
+        "Genève",
+        "Bruxelles",
+        "Montréal",
+        "à Genève"
+      ],
+      [
+        "À quelle heure est la séance ?",
+        "20 h 30",
+        "18 h 30",
+        "21 h 30",
+        "à vingt heures trente"
+      ],
+      [
+        "Pourquoi Louise ne vient-elle pas ?",
+        "Elle dîne au restaurant avec des amis.",
+        "Elle est malade.",
+        "Elle prend le train.",
+        "je vais dîner au restaurant avec des amis"
+      ],
+      [
+        "Que va faire Louise après le restaurant ?",
+        "Danser",
+        "Aller au cinéma",
+        "Rentrer tout de suite",
+        "après, nous allons danser",
+        "scène"
+      ],
+      [
+        "Gabriel accepte-t-il l’invitation ?",
+        "Oui",
+        "Non",
+        "Il hésite.",
+        "Je veux bien venir avec toi"
+      ],
+      [
+        "Quel jour Simon veut-il aller au cinéma ?",
+        "Samedi",
+        "Vendredi",
+        "Dimanche",
+        "C’est samedi soir"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-062-extrait-1.mp3": {
+    "duration": 32.862,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Catalogue de formules d’invitation, d’acceptation, de refus et de questions.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quelle réponse signifie un refus ?",
+        "Désolé, je ne peux pas.",
+        "Bonne idée.",
+        "Oui, avec plaisir.",
+        "Désolé, je ne peux pas"
+      ],
+      [
+        "Quelle question demande le lieu ?",
+        "C’est où ?",
+        "C’est quand ?",
+        "Tu veux venir ?",
+        "C’est où ?"
+      ],
+      [
+        "Quelle sortie est proposée avec « pourquoi pas » ?",
+        "Manger au restaurant",
+        "Voir un film",
+        "Aller danser",
+        "Pourquoi pas manger au restaurant",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-064-extrait-1.mp3": {
+    "duration": 29.623,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Phrases d’exercice sur le futur proche et les sorties.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Que prévoit la personne pour dimanche ?",
+        "Faire du sport",
+        "Aller danser",
+        "Faire des courses",
+        "Dimanche, je vais faire du sport",
+        "scène"
+      ],
+      [
+        "Où le groupe va-t-il manger cet après-midi ?",
+        "Au restaurant",
+        "À la maison",
+        "À l’école",
+        "nous allons manger au restaurant"
+      ],
+      [
+        "Que veulent-ils faire samedi soir ?",
+        "Danser en discothèque",
+        "Lire à la bibliothèque",
+        "Prendre le train",
+        "ils vont danser en discothèque",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-067-extrait-1.mp3": {
+    "duration": 32.34,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Énumération de réponses sur l’heure et le lieu.",
+    "existingImage": null,
+    "questions": [
+      [
+        "À quelle heure est la sortie dans la première réponse ?",
+        "20 h 30",
+        "18 h 30",
+        "22 h 30",
+        "à vingt heures trente",
+        "horloge"
+      ],
+      [
+        "Dans quelle ville est le théâtre nommé ?",
+        "Montréal",
+        "Genève",
+        "Bruxelles",
+        "théâtre national de Montréal"
+      ],
+      [
+        "Quels sont les deux jours proposés ?",
+        "Samedi et dimanche",
+        "Lundi et mardi",
+        "Jeudi et vendredi",
+        "Samedi ou dimanche"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-069-extrait-1.mp3": {
+    "duration": 37.616,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Phrases indépendantes avec le verbe vouloir.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "À quel événement veulent-ils assister ?",
+        "Un match de foot",
+        "Un concert",
+        "Un cours de français",
+        "au match de foot",
+        "scène"
+      ],
+      [
+        "Quel musée la personne veut-elle visiter ?",
+        "Le musée de la bande dessinée",
+        "Le musée du train",
+        "Le musée de l’aviation",
+        "le musée de la bande dessinée"
+      ],
+      [
+        "Où le dernier groupe veut-il rester ce week-end ?",
+        "À la maison",
+        "Au bureau",
+        "Au restaurant",
+        "nous voulons rester à la maison"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-076-extrait-1.mp3": {
+    "duration": 18.077,
+    "length": "moyen",
+    "tcfTheme": "transports",
+    "scene": null,
+    "note": "Annonce de train adressée aux voyageurs, sans échange entre personnes.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel arrêt est annoncé ?",
+        "Saint-Michel Notre-Dame",
+        "Gare du Nord",
+        "Châtelet",
+        "Saint-Michel Notre-Dame"
+      ],
+      [
+        "À quoi faut-il faire attention en descendant ?",
+        "À la marche",
+        "À sa ceinture",
+        "À l’escalator",
+        "Attention à la marche"
+      ]
+    ],
+    "correctedQuestion": [
+      "De quel transport les voyageurs descendent-ils ?",
+      "D’un train",
+      "D’un avion",
+      "D’un bateau",
+      "en descendant du train",
+      "objet"
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-076-extrait-2.mp3": {
+    "duration": 26.462,
+    "length": "moyen",
+    "tcfTheme": "transports",
+    "scene": null,
+    "note": "Annonce à bord d’un bus, sans dialogue.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Que doivent faire les voyageurs avec leur titre de transport ?",
+        "Le valider",
+        "Le jeter",
+        "Le rendre au chauffeur",
+        "Avez-vous validé votre titre de transport"
+      ],
+      [
+        "Où faut-il mettre les bagages ?",
+        "Aux emplacements prévus",
+        "Dans le passage",
+        "Devant la porte",
+        "dans les emplacements prévus"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-076-extrait-3.mp3": {
+    "duration": 31.53,
+    "length": "moyen",
+    "tcfTheme": "transports",
+    "scene": null,
+    "note": "Annonce de train à l’arrivée, sans interlocuteurs visibles.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Dans quelle gare arrive le train ?",
+        "Aix-en-Provence TGV",
+        "Paris-Nord",
+        "Bruxelles-Midi",
+        "nous arrivons en gare d’Aix-en-Provence TGV"
+      ],
+      [
+        "À quel espace faut-il faire attention ?",
+        "Entre le marchepied et le quai",
+        "Entre deux sièges",
+        "Entre deux wagons",
+        "entre le marchepied et le quai"
+      ],
+      [
+        "Que dit la dernière voix ?",
+        "N’oubliez pas vos affaires !",
+        "Préparez vos billets !",
+        "Attachez votre ceinture !",
+        "N’oubliez pas vos affaires"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-076-extrait-4.mp3": {
+    "duration": 26.749,
+    "length": "moyen",
+    "tcfTheme": "transports",
+    "scene": null,
+    "note": "Annonce avant décollage, sans dialogue entre les passagers.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel temps fait-il en Belgique ?",
+        "Nuageux",
+        "Ensoleillé",
+        "Neigeux",
+        "le temps est nuageux",
+        "scène"
+      ],
+      [
+        "Quelle température est annoncée ?",
+        "15 degrés",
+        "5 degrés",
+        "25 degrés",
+        "il fait quinze degrés"
+      ],
+      [
+        "Où faut-il mettre les bagages à main ?",
+        "Dans les coffres",
+        "Sur les genoux",
+        "Dans le passage",
+        "placer les bagages à main dans les coffres",
+        "position"
+      ],
+      [
+        "Que doit-on attacher quand le signal est allumé ?",
+        "La ceinture",
+        "Les chaussures",
+        "Les bagages",
+        "Attachez votre ceinture",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-077-extrait-1.mp3": {
+    "duration": 35.187,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Montage de phrases issues de plusieurs annonces.",
+    "existingImage": "position",
+    "questions": [
+      [
+        "Que faut-il faire avec le titre de transport ?",
+        "Le valider",
+        "L’imprimer après le trajet",
+        "Le laisser sur le siège",
+        "validé votre titre de transport"
+      ],
+      [
+        "Où faut-il mettre les bagages à main ?",
+        "Dans les coffres",
+        "Sur les sièges",
+        "Dans le couloir",
+        "placer les bagages à main dans les coffres",
+        "position"
+      ],
+      [
+        "Quel temps est annoncé à la fin ?",
+        "Nuageux",
+        "Ensoleillé",
+        "Neigeux",
+        "En Belgique, le temps est nuageux",
+        "scène"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-082-extrait-1.mp3": {
+    "duration": 31.922,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Phrases d’exercice sur des consignes de plusieurs transports.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Où faut-il ranger les bagages ?",
+        "Sous le siège",
+        "Sur le siège",
+        "Dans le passage",
+        "Rangez vos bagages sous votre siège",
+        "position"
+      ],
+      [
+        "Quelle action est interdite dans le wagon ?",
+        "Téléphoner",
+        "Lire",
+        "S’asseoir",
+        "ne devez pas téléphoner dans le wagon",
+        "scène"
+      ],
+      [
+        "À qui la dernière consigne interdit-elle de parler ?",
+        "Au conducteur du bus",
+        "À un voisin de siège",
+        "Au contrôleur du train",
+        "Ne parlez pas au conducteur du bus"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-084-extrait-1.mp3": {
+    "duration": 25.574,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Phrases d’exercice sur aller et venir avec des villes différentes.",
+    "existingImage": null,
+    "questions": [
+      [
+        "De quelle ville vient la personne dans la phrase avec « tu » ?",
+        "Rome",
+        "Porto",
+        "Londres",
+        "Tu viens de Rome"
+      ],
+      [
+        "Qui vient de Porto ?",
+        "Nous",
+        "Vous",
+        "Elles",
+        "Nous venons de Porto"
+      ],
+      [
+        "Dans quelle ville les personnes vont-elles à la fin ?",
+        "Amsterdam",
+        "Stuttgart",
+        "Bruges",
+        "Elles vont à Amsterdam"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-094-extrait-1.mp3": {
+    "duration": 74.057,
+    "length": "long",
+    "tcfTheme": "ecole",
+    "scene": "Une personne s’inscrit à un cours de français auprès d’une agente à l’accueil du centre.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Pourquoi la personne veut-elle apprendre à parler français ?",
+        "Pour parler avec ses collègues",
+        "Pour partir en vacances",
+        "Pour mieux lire des recettes",
+        "parler avec mes collègues"
+      ],
+      [
+        "Quel niveau est indiqué sur son attestation ?",
+        "A2",
+        "A1",
+        "B1",
+        "une attestation de niveau A2"
+      ],
+      [
+        "Quel jour débutent les cours ?",
+        "Lundi 5 septembre",
+        "Mardi 5 septembre",
+        "Lundi 15 septembre",
+        "Lundi 5 septembre"
+      ],
+      [
+        "Quelles sont les heures du cours du soir ?",
+        "De 18 h à 20 h",
+        "De 16 h à 18 h",
+        "De 20 h à 22 h",
+        "de dix-huit à vingt heures"
+      ],
+      [
+        "Combien coûte la formation ?",
+        "250 euros",
+        "150 euros",
+        "84 euros",
+        "deux cent cinquante euros"
+      ],
+      [
+        "Combien de personnes sont dans la classe ?",
+        "Quinze",
+        "Quatorze",
+        "Vingt",
+        "Quinze"
+      ],
+      [
+        "Comment la personne décide-t-elle de payer ?",
+        "Par chèque",
+        "Par carte",
+        "En espèces",
+        "je vais payer par chèque"
+      ],
+      [
+        "Quel document faut-il compléter pour s’inscrire ?",
+        "Le formulaire d’inscription",
+        "Une fiche de paie",
+        "Une demande de logement",
+        "compléter le formulaire d’inscription"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-100-extrait-1.mp3": {
+    "duration": 27.847,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Phrases indépendantes sur lire et écrire à la formation.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Où la personne écrit-elle son adresse ?",
+        "Sur le formulaire d’inscription",
+        "Sur une carte postale",
+        "Sur le tableau",
+        "mon adresse sur le formulaire d’inscription"
+      ],
+      [
+        "Que lit la personne dans la quatrième phrase ?",
+        "Le catalogue de formation",
+        "Un journal",
+        "Un roman",
+        "Je lis le catalogue de formation"
+      ],
+      [
+        "De quelle couleur est le stylo de la dernière phrase ?",
+        "Noir",
+        "Bleu",
+        "Rouge",
+        "un stylo noir",
+        "couleur"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-102-extrait-1.mp3": {
+    "duration": 22.021,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Phrases indépendantes avec des mots interrogatifs.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Dans la deuxième question, qu’est-ce qu’on veut compter ?",
+        "Les heures de cours",
+        "Les personnes",
+        "Les jours de congé",
+        "combien d’heures de cours"
+      ],
+      [
+        "Quel mot demande la raison d’étudier l’anglais ?",
+        "Pourquoi",
+        "Quand",
+        "Combien",
+        "Pourquoi tu étudies l’anglais"
+      ],
+      [
+        "Quel mot demande la date de début ?",
+        "Quand",
+        "Comment",
+        "Pourquoi",
+        "La formation commence quand"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-110-extrait-1.mp3": {
+    "duration": 71.262,
+    "length": "long",
+    "tcfTheme": "travail",
+    "scene": "Une directrice et une candidate se font face lors d’un entretien de recrutement.",
+    "existingImage": "scène",
+    "questions": [
+      [
+        "Quel contrat la directrice propose-t-elle ?",
+        "Un CDI",
+        "Un CDD",
+        "Un stage",
+        "aide à domicile en CDI"
+      ],
+      [
+        "Combien de temps la formation a-t-elle duré ?",
+        "Douze mois",
+        "Six mois",
+        "Deux ans",
+        "une formation pendant douze mois"
+      ],
+      [
+        "Dans quelle ville la candidate travaille-t-elle ?",
+        "Bordeaux",
+        "Bruxelles",
+        "Genève",
+        "Je travaille à Bordeaux"
+      ],
+      [
+        "Quel travail avec le linge sait-elle faire ?",
+        "Repasser",
+        "Coudre",
+        "Tricoter",
+        "Savez-vous repasser le linge",
+        "scène"
+      ],
+      [
+        "La candidate peut-elle travailler le week-end ?",
+        "Oui",
+        "Non",
+        "Seulement le dimanche",
+        "disponible la semaine et le week-end ? — Oui"
+      ],
+      [
+        "En quelle année la candidate a-t-elle obtenu son diplôme ?",
+        "2020",
+        "2022",
+        "2018",
+        "mon diplôme en 2020"
+      ],
+      [
+        "Quelles qualités la candidate cite-t-elle ?",
+        "Dynamique, calme et ponctuelle",
+        "Créative, bavarde et sportive",
+        "Timide, rapide et souriante",
+        "Je suis dynamique, calme et ponctuelle"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-116-extrait-1.mp3": {
+    "duration": 26.227,
+    "length": "moyen",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Liste de phrases d’exercice sur savoir et connaître.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Qu’est-ce que le groupe ne connaît pas au travail ?",
+        "Ses horaires",
+        "Son adresse",
+        "Son salaire",
+        "Nous ne connaissons pas nos horaires"
+      ],
+      [
+        "Quel type de travail mentionne la question ?",
+        "Le travail en équipe",
+        "Le travail de nuit",
+        "Le travail seul",
+        "Vous savez travailler en équipe"
+      ]
+    ]
+  },
+  "/lib/audio/grammaire/co/bonjour/a12/piste-121-extrait-1.mp3": {
+    "duration": 51.644,
+    "length": "long",
+    "tcfTheme": null,
+    "scene": null,
+    "note": "Consignes de transformation des adjectifs en séries.",
+    "existingImage": null,
+    "questions": [
+      [
+        "Quel est le féminin entendu pour « souriant » ?",
+        "Souriante",
+        "Souriant",
+        "Sourire",
+        "Elle est souriante"
+      ],
+      [
+        "Quel adjectif féminin suit « Il est intelligent » ?",
+        "Intelligente",
+        "Intelligent",
+        "Patiente",
+        "Elle est intelligente"
+      ],
+      [
+        "Quel est l’adjectif féminin entendu tout à la fin ?",
+        "Bavarde",
+        "Souriante",
+        "Patiente",
+        "Elle est bavarde"
+      ]
+    ]
+  }
+}

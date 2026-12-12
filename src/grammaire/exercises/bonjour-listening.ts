@@ -4,6 +4,7 @@ import decodedRecordings from '../../../docs/grammaire/implementation/bonjour-de
 import type { TcfQuestion } from '@/tcf/types'
 import type { GrammarCoEntry } from './co-bank'
 import type { GrammarCoThemeId } from './co-themes'
+import { enrichA1Listening } from './a1-listening-review'
 
 type AudioQuestion = readonly [prompt: string, answer: string, distractor1: string, distractor2: string]
 type DecodedRecording = {
@@ -151,7 +152,7 @@ function listeningEntries(code: 'a11' | 'a12', tracks: readonly Track[]): Gramma
           ? 'Écoutez chaque extrait. Puis cochez une réponse par question.'
           : 'Écoutez la piste. Puis cochez une réponse par question.',
         support: { ...support, image: images[scene].src },
-        questions: editedQuestions,
+        questions: enrichA1Listening(id, support.audios ?? [support.audio!], editedQuestions),
       },
     }
   })

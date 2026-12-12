@@ -2,6 +2,7 @@ import collection from '../../../docs/grammaire/implementation/communication-pro
 import type { TcfQuestion } from '@/tcf/types'
 import type { GrammarCoEntry } from './co-bank'
 import type { GrammarCoThemeId } from './co-themes'
+import { enrichA1Listening } from './a1-listening-review'
 
 type Track = {
   id: string
@@ -23,7 +24,7 @@ type Track = {
 export const communicationProgressiveListening = (collection as Track[]).map<GrammarCoEntry>(track => {
   const id = 'gram-co-communication-progressive-a1-' + track.id
   const multiple = track.parts.length > 1
-  const questions = track.parts.flatMap((part, index) => part.questions.map<TcfQuestion>(({ prompt, answer, alternatives }, position) => ({
+  const originalQuestions = track.parts.flatMap((part, index) => part.questions.map<TcfQuestion>(({ prompt, answer, alternatives }, position) => ({
     sourceKey: id + '-p' + (index + 1) + '-q' + (position + 1),
     enonce: prompt,
     type_reponse: 'qcm_texte',
@@ -31,6 +32,7 @@ export const communicationProgressiveListening = (collection as Track[]).map<Gra
     formes: { lignes: { nb_lignes: 1, reponse_modele: answer } },
     ...(multiple ? { audio: index + 1 } : {}),
   })))
+  const questions = enrichA1Listening(id, track.parts.map(part => part.audio), originalQuestions)
   return {
     theme: track.theme,
     level: 'A1',

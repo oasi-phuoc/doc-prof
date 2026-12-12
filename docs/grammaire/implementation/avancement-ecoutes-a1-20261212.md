@@ -20,3 +20,32 @@ La série regroupe les 66 pistes numérotées de 02 à 67 et les six fichiers `P
 Les transcriptions sont issues d’une reconnaissance vocale locale suivie de corrections sur les passages ambigus. La transcription de la piste 052 (« Enquête policière ») a été complétée à partir du dialogue écrit fourni par l’enseignant.
 
 [Pistes sources, thèmes, points de coupe, transcriptions et corrigés](communication-progressive-a1.json)
+
+## Questions complémentaires et sélection TCF
+
+Les 152 extraits proposent 617 questions au total. Les 465 nouvelles questions sont reliées chacune à un passage de la transcription. Le même audio peut être travaillé en QCM, en réponse courte ou en vrai ou faux dans Grammaire. Dans le dialogue de Sylvie, 6 h 15 correspond à l’heure à laquelle elle se lève. La question utilise donc « se lève ».
+
+| Série | Extraits | Questions au total | Scénarios illustrables |
+| --- | ---: | ---: | ---: |
+| Communication progressive A1 | 82 | 358 | 64 |
+| Bonjour et bienvenue | 70 | 259 | 33 |
+| Total | 152 | 617 | 97 |
+
+Les catégories suivent les seuils du générateur TCF. La durée est mesurée sur chaque fichier MP3 découpé.
+
+| Catégorie | Durée | Extraits classés | Extraits proposés au TCF A0–A1 |
+| --- | --- | ---: | ---: |
+| Court | Jusqu’à 15 s | 35 | 34 |
+| Moyen | Plus de 15 s et jusqu’à 45 s | 87 | 71 |
+| Long | Plus de 45 s | 30 | 25 |
+| Total | | 152 | 130 |
+
+Le tirage TCF prend une question pour un extrait court, deux pour un moyen et cinq par défaut pour un long. Les 22 séries de phrases isolées, mots seuls et montages d’énoncés servent à l’entraînement grammatical. Les 130 extraits du TCF utilisent les mêmes fichiers que Grammaire.
+
+## Illustrations à préparer
+
+Le registre contient une ligne par extrait et une ligne par question dont les trois réponses se prêtent à un choix visuel. Les 187 propositions couvrent des objets, des scènes, des quantités, des positions, des couleurs et des horloges. Pour une horloge, les trois cadrans analogiques doivent être distincts. Pour une couleur, une position ou une quantité, garder le même sujet et le même cadrage. [Registre des pistes et des choix à illustrer](ecoutes-a1-illustrations.csv)
+
+Les 97 scènes proposées décrivent un échange identifiable dans un lieu et à un moment cohérents. Le registre donne la situation, les intervenants lorsque l’écoute les identifie et le chemin de l’image de contexte lorsqu’il en existe une. Une scène de support donne le contexte de l’écoute et évite de dévoiler la réponse. Les pictogrammes et les scènes de choix doivent représenter toute la réponse entendue. L’association de scénarios au TCF s’active après validation de la scène exacte et de son lien avec l’audio. [Guide des illustrations TCF](../../tcf/style-images.md)
+
+La banque des questions et les durées sont enregistrées dans le [registre des extraits relus](ecoutes-a1-enrichies.json).

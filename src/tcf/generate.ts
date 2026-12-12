@@ -140,6 +140,11 @@ function coFrameAudioSrc(ex: TcfExercise, audioNumber: number): string | undefin
   return src || undefined
 }
 
+function questionImagePossible(question: TcfQuestion): boolean | undefined {
+  if (question.ecoute) return Boolean(question.ecoute.qcmImage)
+  if (question.lecture) return Boolean(question.lecture.illustration && !question.image && !question.images?.length)
+}
+
 function questionItem(
   q: TcfQuestion,
   numero: number,
@@ -163,7 +168,7 @@ function questionItem(
   const formSelect: TcfFormSelect | undefined =
     filled.length > 0
       ? { active: resolved.type_reponse, filled, variants,
-          imagePossible: q.lecture && Boolean(q.lecture.illustration && !q.image && !q.images?.length) }
+          imagePossible: questionImagePossible(q) }
       : undefined
   const variant = variants[resolved.type_reponse] ?? buildFormVariant(resolved, rng)
   if (variant.kind === 'lignes') {
@@ -229,7 +234,7 @@ function cadreQuestionInner(
   const variants = questionFormVariants(q, filled, rng)
   const formSelect: TcfFormSelect | undefined =
     filled.length > 0
-      ? { active: resolved.type_reponse, filled, variants }
+      ? { active: resolved.type_reponse, filled, variants, imagePossible: questionImagePossible(q) }
       : undefined
   const variant = variants[resolved.type_reponse] ?? buildFormVariant(resolved, rng)
   if (variant.kind === 'lignes') {
