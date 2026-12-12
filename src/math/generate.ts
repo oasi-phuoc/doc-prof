@@ -593,6 +593,7 @@ function buildSingleBlock(
       additionMentalVariant: config.additionMentalVariant,
       numeracyVariant: config.numeracyVariant,
       parkPerimeterScene: config.parkPerimeterScene,
+      townMapScene: config.townMapScene,
       divisionWithRemainder: config.divisionWithRemainder,
       repeatedAdditionCardCount: config.repeatedAdditionCardCount,
       additionColumnVariant: config.additionColumnVariant,
@@ -889,6 +890,9 @@ export function buildPage(
       const sanitized = item.logistiqueWording || block.exerciseType === 'decimaux-comparer' && item.layout === 'compare'
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      if (sanitized.townMap && block.townMapPresentation) {
+        return { ...sanitized, townMap: { ...sanitized.townMap, presentation: block.townMapPresentation } }
+      }
       if (libre && block.exerciseType === DECIMAL_PLACE_VALUE && sanitized.worksheetPractice) {
         return { ...sanitized, hideItemNumber: false, worksheetPractice: withDecimalPlaceAnswerFormats(sanitized.worksheetPractice) }
       }

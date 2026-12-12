@@ -130,7 +130,7 @@ export function generateItems(
   worksheetSeed?: number,
   orderAscending?: boolean,
   coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; bubbleCount?: number; bubbleTarget?: number; fishingRodCount?: number; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
-    Pick<ExerciseBlock, 'chainLoopCount' | 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId' | 'additionColumnVariant' | 'additionTableVariant' | 'repeatedAdditionCardCount' | 'parkPerimeterScene'> & LineArithmeticSettings & PictureMathSettings,
+    Pick<ExerciseBlock, 'chainLoopCount' | 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId' | 'additionColumnVariant' | 'additionTableVariant' | 'repeatedAdditionCardCount' | 'parkPerimeterScene' | 'townMapScene'> & LineArithmeticSettings & PictureMathSettings,
 ): MathItem[] {
   const typeId = isSchoolColumn(configuredType) && coordOptions?.additionColumnVariant === 'a-poser'
     ? configuredType === ADDITION_COLUMN ? LEGACY_ADDITION_COLUMN : LEGACY_SUBTRACTION_COLUMN
@@ -192,7 +192,7 @@ export function generateItems(
     : arithmeticRange && (arithmeticRange.decimals || arithmeticRange.resultMax !== undefined || decimalDefaults) &&
       tryGenerateFreeArithmetic(typeId, rng, count, arithmeticRange)
   if (freeArithmetic) return normalizeDivisionLayouts(normalizeColumnLayouts(freeArithmetic))
-  if (typeId === TOWN_MAP) return townMapItems(rng, difficulty, coordOptions?.numeracyVariant)
+  if (typeId === TOWN_MAP) return townMapItems(rng, difficulty, coordOptions?.numeracyVariant, coordOptions?.townMapScene)
   if (typeId === PARK_PERIMETER) return parkPerimeterItems(rng, difficulty, coordOptions?.numeracyVariant, coordOptions?.parkPerimeterScene)
   const definitions = mathGlossaryCompletionBank(typeId)
   if (definitions) {

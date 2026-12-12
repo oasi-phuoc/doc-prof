@@ -1221,6 +1221,8 @@ export type ExerciseBlock = {
   realMapNotation?: RealMapSettings['notation']
   realMapQuestionCount?: number
   parkPerimeterScene?: string
+  townMapScene?: string
+  townMapPresentation?: import('./town-map').TownMapPresentation
   /** Formulaire grammaire / TPF : cases lettre à la place des traits. */
   formulaireLetterGrid?: boolean
   /**

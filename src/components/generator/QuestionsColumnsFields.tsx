@@ -24,6 +24,8 @@ import { GENEVA_MAP_ID, mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamili
 import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
 import { PARK_PERIMETER } from '@/math/park-perimeter'
 import { parkScenesForVariant } from '@/math/park-perimeter-scenes'
+import { TOWN_MAP } from '@/math/town-map'
+import { TownMapFields } from './TownMapFields'
 import { isLogistiqueReferenceType, logistiquePresentationFor, logistiquePresentationLabels,
   logistiqueTheoryOptionLabels, logistiqueTheoryOptions, logistiqueType } from '@/logistique/catalog'
 import { logistiqueHasFalc, logistiqueHasSummary, logistiqueHasTheoryOption, logistiqueHasWording, logistiqueModuleCapacities } from '@/logistique/generate'
@@ -711,6 +713,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <option value="">Aléatoire</option>
                 {parkPlans.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
               </SelectBox>}
+              {activeBlock.exerciseType === TOWN_MAP && <TownMapFields block={activeBlock} updatePage={updatePage} />}
               {mapPlan && (
                 <>
                   <SelectBox label="Série de plans" value={mapPlan.family} onChange={(family) => {

@@ -58,7 +58,7 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
     }
   }
   if (item.townMap) {
-    const { questions } = item.townMap
+    const { questions, sceneId, presentation } = item.townMap
     const names = townLandmarkIds.map(id => townLandmarks[id].name)
     const controls: Bound[] = []
     const groups = questions.map(question => {
@@ -79,7 +79,7 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
           : { ...question, from: place, to: townLandmarkIds[values[second!]!]! }
       })
       if (next.some(question => 'from' in question && question.from === question.to)) return 'Choisissez deux lieux différents.'
-      return townMapItem(next)
+      return townMapItem(next, sceneId, presentation)
     }, { groups, label: 'Question', title: 'Questions du plan' })
   }
   if (item.parkPerimeter) {

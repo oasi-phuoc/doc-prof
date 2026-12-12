@@ -250,6 +250,8 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     realMapNotation: prev?.exerciseType === type.id ? prev.realMapNotation : undefined,
     realMapQuestionCount: prev?.exerciseType === type.id ? prev.realMapQuestionCount : undefined,
     parkPerimeterScene: prev?.exerciseType === type.id ? prev.parkPerimeterScene : undefined,
+    townMapScene: prev?.exerciseType === type.id ? prev.townMapScene : undefined,
+    townMapPresentation: prev?.exerciseType === type.id ? prev.townMapPresentation : undefined,
     libreId: undefined,
     logistiqueBankRevision: undefined,
     logistiqueTheoryView: undefined,
