@@ -10,6 +10,9 @@ export const DRAW_SOLID_VIEWS = 'vues-solides-dessiner'
 export const ASSEMBLE_SOLID = 'vues-solides-assembler'
 export const LABEL_SOLID_VIEWS = 'figures-vues-solide'
 export const CHOOSE_SOLID = 'figures-solide-depuis-vues'
+export const COMPLETE_SOLID_PLAN = 'vues-solides-completer-plan'
+export const ASSEMBLE_SOLID_PLAN = 'vues-solides-dessiner-depuis-plan'
+export const COMPARE_SOLID_PLANS = 'vues-solides-comparer-plans'
 export const spatialGrids = {
   'reperage-grille-carree': 'square',
   'reperage-grille-rectangulaire': 'rectangle',
@@ -19,7 +22,8 @@ export const spatialGrids = {
 
 export function isSpatialFullPageType(type: string) {
   return type === SIDE_VIEW || type === TOP_VIEW || type === CAMERA_VIEWS || type === LABEL_SOLID_VIEWS ||
-    type === CHOOSE_SOLID || type === DRAW_SOLID_VIEWS || type === ASSEMBLE_SOLID || type === 'figures-plan-piles' || Object.hasOwn(spatialGrids, type)
+    type === CHOOSE_SOLID || type === DRAW_SOLID_VIEWS || type === ASSEMBLE_SOLID || type === COMPLETE_SOLID_PLAN ||
+    type === ASSEMBLE_SOLID_PLAN || type === COMPARE_SOLID_PLANS || type === 'figures-plan-piles' || Object.hasOwn(spatialGrids, type)
 }
 
 export const viewingSides = [2, 4, 6, 8] as const
@@ -40,6 +44,10 @@ export type GridPractice = {
   kind: 'grid'; grid: GridKind; columns: number; rows: number
   read: GridMark[]; place: GridMark[]
 }
+export type SolidPlanPractice =
+  | { kind: 'complete-plan'; board: Board }
+  | { kind: 'assemble-plan'; board: Board }
+  | { kind: 'compare-plans'; boards: [Board, Board] }
 export type SpatialReasoning =
   | { kind: 'side' | 'top'; board: Board; side: ViewingSide; choices: FlatView[]; correct: number }
   | { kind: 'cameras'; board: Board; cameras: Camera[] }
@@ -47,6 +55,7 @@ export type SpatialReasoning =
   | { kind: 'choose-solid'; boards: Board[]; shown: SolidView[]; correct: number }
   | { kind: 'draw-solid'; board: Board }
   | { kind: 'assemble-solid'; board: Board }
+  | SolidPlanPractice
   | GridPractice
 
 const stackColors: readonly CubeColor[] = ['red', 'green', 'blue', 'yellow']
@@ -145,6 +154,47 @@ function assembleSolid(rng: Rng, count: number, difficulty: Difficulty): MathIte
 
 function viewKey(board: Board, shown: readonly SolidView[]) {
   return JSON.stringify(shown.map(view => cubeView(board, view)))
+}
+
+export function plansShareView([a, b]: [Board, Board], view: SolidView): boolean {
+  return viewKey(a, [view]) === viewKey(b, [view])
+}
+
+export function cubeCount(board: Board): number {
+  return board.flat().reduce((sum, pile) => sum + pile.length, 0)
+}
+
+const heightPlanModels = [
+  [[2, 0, 3], [1, 2, 0]],
+  [[0, 3, 1], [2, 0, 1]],
+  [[3, 0, 2], [2, 1, 0]],
+  [[3, 0, 2], [0, 2, 1]],
+]
+
+const comparingPlanModels: [number[][], number[][]][] = [
+  [[[1, 2], [2, 2]], [[2, 2], [2, 2]]],
+  [[[0, 2], [2, 1]], [[0, 2], [2, 3]]],
+  [[[1, 2, 1], [0, 2, 1]], [[1, 2, 1], [0, 3, 1]]],
+  [[[0, 2, 1], [1, 1, 0]], [[0, 2, 0], [1, 1, 1]]],
+  [[[1, 3], [3, 0]], [[2, 3], [3, 0]]],
+]
+
+export function solidPlanExample(): Board {
+  return colorModel(heightPlanModels[0]!)
+}
+
+export function hiddenCubesExample(): [Board, Board] {
+  const [a, b] = comparingPlanModels[0]!
+  return [colorModel(a, () => 'cream'), colorModel(b, () => 'cream')]
+}
+
+function solidPlanItem(question: SolidPlanPractice): MathItem {
+  const answer = question.kind !== 'compare-plans'
+    ? [...question.board.flatMap((row, y) => row.flatMap((pile, x) =>
+      pile.length ? [`${gridCode({ x, y })} = ${pile.length}`] : [])), `${cubeCount(question.board)} cubes`]
+    : [...solidViews.map(view => `${solidViewNames[view]} : ${plansShareView(question.boards, view) ? 'même vue' : 'vue différente'}`),
+      ...question.boards.map((board, i) => `Solide ${choiceLetter(i)} : ${cubeCount(board)} cubes`)]
+  return { layout: 'text', spatialReasoning: question, answer: answer.join(' · ') }
 }
 
 function labelSolid(board: Board, order: SolidView[]): MathItem {
@@ -269,6 +319,10 @@ export function spatialQuestionWithPayload(question: Exclude<SpatialReasoning, G
         ? item(`${heights.flat().reduce((total, height) => total + height, 0)} cubes`)
         : 'Le sommet de chaque pile doit rester visible de face ou du côté droit.'
     }
+    case 'complete-plan':
+    case 'assemble-plan':
+    case 'compare-plans':
+      return solidPlanItem(question)
   }
 }
 
@@ -313,6 +367,12 @@ export function tryGenerateSpatialReasoning(type: string, rng: Rng, count: numbe
   if (type === LABEL_SOLID_VIEWS || type === CHOOSE_SOLID) return existingSolidPractice(type, rng, count, difficulty)
   if (type === DRAW_SOLID_VIEWS) return drawSolidViews(rng, count, difficulty)
   if (type === ASSEMBLE_SOLID) return assembleSolid(rng, count, difficulty)
+  if (type === COMPLETE_SOLID_PLAN) return shuffle(rng, heightPlanModels).slice(0, count).map(heights =>
+    solidPlanItem({ kind: 'complete-plan', board: colorModel(heights) }))
+  if (type === ASSEMBLE_SOLID_PLAN) return shuffle(rng, difficulty === 'facile' ? heightPlanModels : assemblyModels[difficulty]).slice(0, count).map(heights =>
+    solidPlanItem({ kind: 'assemble-plan', board: colorModel(heights) }))
+  if (type === COMPARE_SOLID_PLANS) return shuffle(rng, comparingPlanModels).slice(0, count).map(([a, b]) =>
+    solidPlanItem({ kind: 'compare-plans', boards: [colorModel(a, () => 'cream'), colorModel(b, () => 'cream')] }))
   if (type === SIDE_VIEW || type === TOP_VIEW) return Array.from({ length: count }, () => matchView(type === SIDE_VIEW ? 'side' : 'top', rng, difficulty))
   if (type === CAMERA_VIEWS) return [matchCameras(rng, difficulty)]
   if (Object.hasOwn(spatialGrids, type)) return [readGrid(spatialGrids[type as keyof typeof spatialGrids], rng, difficulty)]

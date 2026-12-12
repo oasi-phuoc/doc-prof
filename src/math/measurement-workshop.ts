@@ -6,6 +6,9 @@ import type { Difficulty, ExerciseType, MathItem } from './types'
 
 type Point = readonly [number, number]
 export const SPLIT_PRODUCTS = 'multiplication-rectangle-decoupe'
+export const MEASURE_SQUARE_UNITS = 'grandeurs-carreaux'
+export const MEASURE_ELAPSED_TIME = 'grandeurs-durees'
+export const BALANCE_WEIGHTS = 'grandeurs-masses-equilibre'
 const splitProductColors = [
   { name: 'Rouge', plural: 'rouges', fill: '#f3b6ac' },
   { name: 'Bleu', plural: 'bleues', fill: '#a8cee8' },
@@ -41,6 +44,86 @@ const colors = ['#c9dcea', '#f4cdb6', '#d7e4b7', '#dcd1e9', '#edccd7', '#bce2d9'
 
 function rectangle(x: number, y: number, width: number, height: number): Point[] {
   return [[x, y], [x + width, y], [x + width, y + height], [x, y + height]]
+}
+
+export function squareUnits(width: number, height: number): MeasurementWorkshop {
+  const x = 8, y = 8, size = 8
+  const corner = x + width * size, bottom = y + height * size
+  const areaA = width * height
+  const widthB = width + 2
+  const wholeB = widthB * (height - 1) - 2
+  const areaB = wholeB + 1
+  const startB = corner + 2 * size, endB = startB + widthB * size
+  return {
+    width: endB + 8, height: bottom + 8, grid: { step: size, x: 0, y: 0 },
+    marks: [
+      text(x + width * size / 2, y - 3, 'A'), polygon(rectangle(x, y, width * size, height * size), colors[0]),
+      text(startB + widthB * size / 2, y - 3, 'B'),
+      polygon([[startB, y], [endB - size, y], [endB, y + size], [endB, y + (height - 1) * size],
+        [startB + size, y + (height - 1) * size], [startB, y + (height - 2) * size]], colors[2]),
+    ],
+    questions: [
+      question('Comptez les carreaux entiers et les demi-carreaux. Donnez l’aire de A et de B.',
+        `A = ${areaA} cm². B = ${wholeB} + 0,5 + 0,5 = ${areaB} cm².`),
+      question('Comparez les deux aires avec <, = ou >.', `A ${areaA === areaB ? '=' : areaA < areaB ? '<' : '>'} B.`),
+    ],
+  }
+}
+
+function areaInSquares(rng: Rng): MeasurementWorkshop {
+  const height = int(rng, 3, 4)
+  return squareUnits(int(rng, 2, 5), height)
+}
+
+export function elapsedTime(hour: number, startMinutes: number, endMinutes: number): MeasurementWorkshop {
+  const first = 60 - startMinutes
+  const length = first + endMinutes
+  const midpoint = 9 + 106 * first / length
+  const start = `${hour} h ${startMinutes}`
+  const end = `${hour + 1} h ${String(endMinutes).padStart(2, '0')}`
+  return {
+    width: 124, height: 33, marks: [
+      line([[9, 15], [115, 15]]),
+      line([[9, 12], [9, 18]]), line([[midpoint, 12], [midpoint, 18]]), line([[115, 12], [115, 18]]),
+      text(9, 23, start), text(midpoint, 23, `${hour + 1} h`), text(115, 23, end),
+      text((9 + midpoint) / 2, 10, `${first} min`, true), text((115 + midpoint) / 2, 10, `${endMinutes} min`, true),
+    ],
+    questions: [
+      question(`Combien de minutes passent de ${start} à ${hour + 1} h ?`, `${first} min`),
+      question('Combien de temps dure le trajet en tout ?', `${first} + ${endMinutes} = ${length} min.`),
+    ],
+  }
+}
+
+function durationOnTimeline(rng: Rng): MeasurementWorkshop {
+  return elapsedTime(int(rng, 7, 17), pick(rng, [35, 40, 45, 50]), pick(rng, [10, 15, 20, 25]))
+}
+
+function balanceWeights(rng: Rng): MeasurementWorkshop {
+  const weights = shuffle(rng, [20, 50, 100, 200]).slice(0, 3)
+  const objectOnLeft = int(rng, 0, 1) === 0
+  const objectX = objectOnLeft ? 28 : 92
+  const weightsX = objectOnLeft ? 92 : 28
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  return {
+    width: 120, height: 45,
+    marks: [
+      polygon([[60, 23], [53, 42], [67, 42]]),
+      line([[28, 22], [92, 22]]),
+      line([[10, 20], [46, 20]]), line([[74, 20], [110, 20]]),
+      polygon(rectangle(objectX - 12, 7, 24, 13), colors[1]),
+      text(objectX, 15, 'Objet'),
+      ...weights.flatMap((weight, i) => {
+        const x = weightsX - 16 + i * 11
+        return [polygon(rectangle(x, 11, 10, 9), colors[0]), text(x + 5, 17, String(weight))]
+      }),
+      text(weightsX, 30, 'Masses en g'),
+    ],
+    questions: [
+      question('Quelle est la masse totale des trois poids ?', `${weights.join(' + ')} = ${total} g.`),
+      question('La balance est en équilibre. Quelle est la masse de l’objet ?', `L’objet a la même masse que les poids réunis. Il a une masse de ${total} g.`),
+    ],
+  }
 }
 
 function measureSegments(rng: Rng): MeasurementWorkshop {
@@ -420,6 +503,9 @@ const definitions = {
   'grandeurs-sur-la-ligne': ['grandeurs-mesures', 'Sur la ligne', 'Imprime à 100 %. Place les points à la bonne distance.', pointsAtDistance],
   'grandeurs-comparer-trajets': ['grandeurs-mesures', 'Deux lignes brisées', 'Imprime à 100 %. Compare les longueurs des trajets.', brokenRoutes],
   'grandeurs-mesurer-plancher': ['grandeurs-mesures', 'Planches pour le plancher', 'Imprime à 100 %. Mesure les longueurs avec une règle.', floorboards],
+  [MEASURE_SQUARE_UNITS]: ['grandeurs-mesures', 'Compter les carreaux et les demi-carreaux', 'Un carreau entier couvre 1 cm². Deux demi-carreaux font un carreau entier.', areaInSquares],
+  [MEASURE_ELAPSED_TIME]: ['grandeurs-mesures', 'Calculer la durée d’un trajet', 'Lisez les heures sur la frise. Calculez le temps qui passe.', durationOnTimeline],
+  [BALANCE_WEIGHTS]: ['grandeurs-mesures', 'Trouver la masse sur une balance en équilibre', 'Observez la balance. Lisez les masses des poids en grammes.', balanceWeights],
   'figures-comparer-angles': [SHAPE_PROPERTIES_TOPIC, 'Comparer des angles', 'Compare l’ouverture des angles. Vérifie avec un gabarit ou du papier calque.', angles],
   'figures-droites-a-comparer': [SHAPE_PROPERTIES_TOPIC, 'Parallèles, perpendiculaires ou sécantes', 'Observe les paires de droites. Aide-toi de l’équerre.', lineRelationships],
   'figures-points-et-intersection': [SHAPE_PROPERTIES_TOPIC, 'Points alignés et intersection', 'Trace les droites à la règle.', alignedPoints],

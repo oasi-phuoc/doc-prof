@@ -11,6 +11,7 @@ export { SION_GRID, SION_PLACES } from './real-map-catalog'
 export const ADDITION_CARRY_TYPE = 'addition-retenue-guidee'
 export const SUBTRACTION_EXCHANGE_TYPE = 'soustraction-echange-guide'
 export const RULER_SEGMENT_TYPE = 'mesures-lire-segment'
+export const MEASUREMENT_RULER = 'grandeurs-lire-regle'
 export const RECTANGLE_MEASURES_TYPE = 'aires-perimetre-rectangle-guide'
 export const TRANSLATION_PRACTICE_TYPE = 'transformations-translation-guidee'
 export const REAL_MAP_TYPE = 'reperage-plan-sion'
@@ -20,7 +21,7 @@ export function isGuidedColumnType(typeId: string): boolean {
 }
 
 export function isSingleColumnPractice(typeId: string): boolean {
-  return typeId === RULER_SEGMENT_TYPE || typeId === RECTANGLE_MEASURES_TYPE ||
+  return typeId === RULER_SEGMENT_TYPE || typeId === MEASUREMENT_RULER || typeId === RECTANGLE_MEASURES_TYPE ||
     typeId === TRANSLATION_PRACTICE_TYPE || typeId === REAL_MAP_TYPE || isCfrGuidedType(typeId) || isSpatialFullPageType(typeId)
 }
 
@@ -134,7 +135,7 @@ export function tryGenerateGuidedPractice(
   if (typeId === ADDITION_CARRY_TYPE) {
     return Array.from({ length: count }, (_, index) => additionWithCarry(rng, difficulty, index))
   }
-  if (typeId === RULER_SEGMENT_TYPE) {
+  if (typeId === RULER_SEGMENT_TYPE || typeId === MEASUREMENT_RULER) {
     return Array.from({ length: count }, (_, index) => measureSegment(rng, difficulty, index))
   }
   if (typeId === SUBTRACTION_EXCHANGE_TYPE) {

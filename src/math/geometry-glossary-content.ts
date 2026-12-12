@@ -33,6 +33,10 @@ export const geometryGlossaryAdditions = {
     ['contenance', 'Contenance (capacité)', 'Quantité maximale qu’un récipient peut contenir. On l’exprime par exemple en litres ou en millilitres.', 'Un récipient gradué en millilitres.', 'conversions/contenance'],
     ['report-unite', 'Report de l’unité', 'Action de placer la même unité bout à bout, sans laisser d’espace ni la faire chevaucher.', 'Un étalon est déplacé plusieurs fois.', 'theory/mesures-etalon-theorie'],
     ['superposable', 'Figures superposables', 'Figures que l’on peut placer exactement l’une sur l’autre, sous la même forme et à la même taille.', 'Deux triangles de même taille et de même forme.', 'transformations/translation'],
+    ['equilibre', 'Balance en équilibre', 'Les deux plateaux sont à la même hauteur. Ils portent la même masse.', 'Deux masses égales, 1 kilogramme et 1 000 grammes.', 'conversions/masse'],
+    ['niveau', 'Niveau du liquide', 'Hauteur du liquide dans le récipient. Je lis la graduation à cette hauteur.', 'Le niveau est visible sur un récipient gradué.', 'conversions/contenance'],
+    ['aire', 'Aire', 'Mesure de la place à l’intérieur d’une figure. On peut compter les carreaux pour la trouver.', 'Une surface est recouverte de carreaux.', 'theory/aires'],
+    ['demi-carreau', 'Demi-carreau', 'Moitié d’un carreau. Deux demi-carreaux font un carreau entier.', 'Un quadrillage aide à compter les parties de carreaux.', 'theory/aires-decouper'],
   ],
   'proprietes-formes': [
     ['figure-plane', 'Figure plane', 'Figure tracée dans le plan. Un triangle et un cercle sont des figures planes.', 'Une famille de figures planes.', 'theory/figures-familles'],
@@ -84,6 +88,9 @@ export const geometryGlossaryAdditions = {
     ['case-occupee', 'Case occupée', 'Case du plan qui contient au moins un cube. Une pile entière occupe une seule case sur le plan.', 'Les cases occupées sont visibles de dessus.', 'vues-solides/vue-dessus'],
     ['point-de-vue', 'Point de vue', 'Endroit d’où l’on regarde le solide. Une flèche peut indiquer dans quelle direction regarder.', 'Des flèches autour d’un assemblage.', 'theory/vues-solides-fleches'],
     ['profondeur', 'Profondeur', 'Dimension mesurée d’avant en arrière. La vue de dessus permet de repérer les cubes placés derrière les autres.', 'Des cubes sont placés sur plusieurs rangées.', 'theory/figures-vues-cubes'],
+    ['cube-cache', 'Cube caché', 'Cube qu’un autre cube masque dans une vue. Il fait toujours partie du solide.', 'Une pile de devant masque des cubes placés derrière.', 'theory/vues-solides-cote'],
+    ['silhouette', 'Silhouette du solide', 'Contour du solide tel qu’on le voit depuis une direction donnée.', 'Les contours changent selon la direction de la vue.', 'theory/figures-reconstruire-vues'],
+    ['perspective', 'Perspective', 'Dessin qui montre plusieurs côtés d’un solide à la fois.', 'Un cube dessiné en perspective.', 'proprietes-formes/cube'],
     ['vue-arriere', 'Vue arrière', 'Dessin de ce qui est visible depuis l’arrière du solide.', 'Des points de vue différents autour d’une même scène.', 'theory/figures-points-vue-theorie'],
   ],
   conversions: [

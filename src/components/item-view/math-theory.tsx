@@ -20,6 +20,7 @@ import { MeasurementDrawing } from './measurement-workshop'
 import { ReadingChartView } from './reading-chart'
 import { NumberLinePractice } from './number-representations'
 import { algebraTheoryVisuals } from './algebra-theory-visuals'
+import { geometryFoundationsVisuals } from './geometry-foundations-visuals'
 import { relativeDisplacement } from '@/math/relative-practice'
 import { positionExample } from '@/math/reperage-practice'
 import { ReperagePracticeGraphic } from './reperage-practice'
@@ -81,8 +82,9 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
     : lesson.topic === SHAPE_PROPERTIES_TOPIC && lesson.illustration === 'figures-familles' ? 'proprietes-comparer'
       : geometryTopics.some(({ id }) => id === lesson.topic) ? lesson.illustration : undefined
   const relativeLine = lesson.visualSrc ? undefined : relativeTheoryLines[lesson.illustration ?? '']
-  const algebraVisual = lesson.visualSrc ? undefined : algebraTheoryVisuals[lesson.illustration ?? '']
-  const exerciseVisual = relativeLine ? <NumberLinePractice line={relativeLine} reference /> : algebraVisual
+  const illustration = lesson.illustration ?? ''
+  const lessonVisual = lesson.visualSrc ? undefined : algebraTheoryVisuals[illustration] ?? geometryFoundationsVisuals[illustration]
+  const exerciseVisual = relativeLine ? <NumberLinePractice line={relativeLine} reference /> : lessonVisual
   const showVisual = !lesson.hideVisual && Boolean(image) &&
     (Boolean(lesson.visualSrc) || lesson.illustration !== 'relatifs-signes-theorie')
   if (lesson.topic.startsWith('sante-')) return <HealthTheorySheet lesson={lesson} image={showVisual ? image : undefined} page={page} />

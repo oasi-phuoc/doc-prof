@@ -91,3 +91,15 @@
 .exercise-block:has(.spatial-match-view) .exercise-item { padding-block-start: 0; }
 .a5-half .spatial-match-view > .spatial-cube-scene { max-height: 33mm; }
 .a5-half .spatial-match-view .spatial-view-options img { max-height: 21mm; object-fit: contain; }
+.spatial-solid-plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: .75em;
+  text-align: center;
+}
+.spatial-solid-plans figure { margin: 0; }
+.spatial-solid-plans :is(.spatial-cube-scene, .spatial-flat-view) { width: min(100%, 15em); height: 6em; margin-inline: auto; }
+.spatial-solid-plans .spatial-flat-view { width: min(100%, 6em); }
+.spatial-compared-projections { align-items: start; }
+.spatial-compared-projections .spatial-flat-view { height: 2.8em; }

@@ -1,5 +1,4 @@
 import { geometryPractice } from './geometry-curriculum-practice'
-import { measurementTypes } from './measurement-pictures'
 import { COMPARISON_TOPIC } from './comparison'
 import { countingTypes } from './counting'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
@@ -14,7 +13,11 @@ import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { FISHING_DIVISION, FISHING_MULTIPLICATION, MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
 import { pictureMathTypes } from './arithmetic-pictures'
 import { mentalTypes } from './mental-practice'
-import { SPLIT_PRODUCTS } from './measurement-workshop'
+import { BALANCE_WEIGHTS, MEASURE_ELAPSED_TIME, MEASURE_SQUARE_UNITS, SPLIT_PRODUCTS } from './measurement-workshop'
+import { MEASUREMENT_TOPIC, measurementTypes } from './measurement-pictures'
+import { CHOOSE_MEASUREMENT_UNIT, READ_CAPACITY_SCALE, READ_DURATION_SCALE, READ_MASS_SCALE } from './measurement-practice'
+import { MEASUREMENT_RULER } from './guided-practice'
+import { ASSEMBLE_SOLID, ASSEMBLE_SOLID_PLAN, CAMERA_VIEWS, CHOOSE_SOLID, COMPARE_SOLID_PLANS, COMPLETE_SOLID_PLAN, DRAW_SOLID_VIEWS, LABEL_SOLID_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
 import { FRACTION_STRIPS } from './fraction-exercises'
 import { FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, DECIMAL_EQUAL_RESULTS, DECIMAL_PLACE_VALUE, CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK } from './worksheet-practice'
 import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
@@ -276,29 +279,42 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
     unit('agrandir', ['agrandissement'], ['figures-agrandir'],
       'Pour agrandir, multiplie les déplacements horizontaux et verticaux par le même facteur.', 'Le facteur d’agrandissement s’applique à toutes les longueurs.', 'transformations'),
   ],
-  'grandeurs-mesures': [
-    unit('distances', ['grandeurs-distance'], [measurementTypes.petanque, measurementTypes.beach],
-      'Comparez les distances depuis le même repère.', 'Je repère le départ de chaque longueur avant de comparer.'),
-    unit('etalon', ['grandeurs-etalon'], ['grandeurs-petits-traits', geometryPractice.units],
-      'Reportez exactement la même longueur, sans espace ni chevauchement.', 'La même longueur se mesure avec plus de petites unités.'),
-    unit('regle', ['grandeurs-regle'], ['grandeurs-segments-a-mesurer', 'grandeurs-trace-et-mesure', 'grandeurs-sur-la-ligne', 'grandeurs-mesurer-plancher', 'grandeurs-comparer-trajets'],
-      'Le bord de la règle ne correspond pas toujours à zéro.', 'Je lis les deux graduations et je calcule leur différence.'),
-    unit('contenance', ['grandeurs-contenance'], [measurementTypes.liquid],
-      'Quand les récipients sont différents, utilisez un récipient gradué.', 'Je compare les quantités en utilisant une mesure adaptée.'),
+  [MEASUREMENT_TOPIC]: [
+    unit('identifier', ['grandeurs-identifier'], [CHOOSE_MEASUREMENT_UNIT],
+      'Vérifiez ce que vous mesurez avant de choisir l’unité.', 'J’écris toujours un nombre et une unité.'),
     unit('superposition', ['grandeurs-superposition'], [SUPERPOSITION_WORKSHOP],
-      'Vérifiez le contour entier, même si les figures sont tournées.', 'Je peux déplacer, tourner ou retourner une figure pour la superposer.'),
+      'Tourner ou retourner une figure garde ses dimensions.', 'Deux figures sont superposables si tous leurs bords se recouvrent.'),
+    unit('etalon', ['grandeurs-etalon'], ['grandeurs-petits-traits', geometryPractice.units],
+      'Posez chaque bande à la suite de la précédente, sans trou ni chevauchement.', 'La même longueur se mesure avec plus de petites unités.'),
+    unit('regle', ['grandeurs-regle'], [
+      MEASUREMENT_RULER, 'grandeurs-segments-a-mesurer', 'grandeurs-trace-et-mesure', 'grandeurs-sur-la-ligne', 'grandeurs-mesurer-plancher',
+    ], 'Pour mesurer directement sur une feuille, imprimez-la à 100 %.', 'Avec une règle, je fais la différence entre les deux graduations.'),
+    unit('distances', ['grandeurs-distance'], [measurementTypes.petanque, measurementTypes.beach, 'grandeurs-comparer-trajets'],
+      'Un trajet peut être plus long que la distance en ligne droite.', 'Je mesure chaque partie d’un trajet et j’ajoute les longueurs.'),
+    unit('masse', ['grandeurs-masse'], [READ_MASS_SCALE, BALANCE_WEIGHTS],
+      'Sur le cadran, comptez les espaces entre les traits.', 'La balance me donne la masse. Je l’écris en g ou en kg.'),
+    unit('contenance', ['grandeurs-contenance'], [measurementTypes.liquid, READ_CAPACITY_SCALE],
+      'Comparez les hauteurs de liquide dans des récipients identiques.', 'Le verre doseur permet de lire la quantité, par exemple en mL.'),
+    unit('aire', ['grandeurs-aire'], [MEASURE_SQUARE_UNITS],
+      'Je compte les carreaux à l’intérieur de la figure.', 'Deux demi-carreaux font un carreau entier.'),
+    unit('duree', ['grandeurs-duree'], [READ_DURATION_SCALE, MEASURE_ELAPSED_TIME],
+      'Pour passer à l’heure suivante, comptez jusqu’à 60 min.', 'Je peux couper le trajet à une heure entière, puis additionner les deux durées.'),
   ],
   'vues-solides': [
-    unit('cote', ['vues-solides-cote'], ['vues-solides-cote'],
-      'Depuis un côté, une pile peut en cacher une autre.', 'Je regarde dans la direction donnée et je relève ce qui est visible dans chaque colonne.'),
-    unit('dessus', ['vues-solides-dessus'], ['figures-plan-piles', 'vues-solides-dessus', geometryPractice.piles],
-      'Chaque pile occupe une seule case dans la vue de dessus.', 'Je repère les cases occupées et, si le plan le demande, la hauteur des piles.'),
-    unit('fleches', ['vues-solides-fleches'], ['vues-solides-fleches'],
-      'Oriente le dessin selon le côté d’où arrive la flèche.', 'Je dessine à plat ce que je vois depuis la direction indiquée.'),
-    unit('trois-vues', ['figures-vues-cubes'], ['figures-vues-solide', 'vues-solides-dessiner'],
-      'Garde les directions indiquées sur le plateau.', 'Je distingue la vue de face, la vue de droite et la vue de dessus.'),
-    unit('assembler', ['figures-reconstruire-vues'], ['figures-solide-depuis-vues', 'vues-solides-assembler'],
+    unit('cote', ['vues-solides-cote'], [SIDE_VIEW],
+      'Depuis un côté, une pile peut en cacher une autre.', 'Je regarde dans le sens de la flèche et je repère les cubes visibles.'),
+    unit('dessus', ['vues-solides-dessus'], [TOP_VIEW],
+      'Chaque pile occupe une seule case dans la vue de dessus.', 'Je repère les cases occupées et je garde la face en bas du plan.'),
+    unit('plan', ['vues-solides-plan-chiffre'], ['figures-plan-piles', geometryPractice.piles, COMPLETE_SOLID_PLAN, ASSEMBLE_SOLID_PLAN],
+      'Le nombre de cases occupées donne le nombre de piles.', 'J’additionne les hauteurs pour trouver le nombre total de cubes.'),
+    unit('fleches', ['vues-solides-fleches'], [CAMERA_VIEWS],
+      'Partez du début de la flèche et regardez vers sa pointe.', 'Depuis un coin, je peux voir deux côtés.'),
+    unit('trois-vues', ['figures-vues-cubes'], [LABEL_SOLID_VIEWS, DRAW_SOLID_VIEWS],
+      'Garde les directions indiquées sur le plateau.', 'Je dessine chaque vue séparément.'),
+    unit('assembler', ['figures-reconstruire-vues'], [CHOOSE_SOLID, ASSEMBLE_SOLID],
       'Plusieurs solides peuvent avoir la même vue de face.', 'Je vérifie la construction avec toutes les vues données.'),
+    unit('cubes-caches', ['vues-solides-cubes-caches'], [COMPARE_SOLID_PLANS],
+      'Un cube caché compte aussi dans le total.', 'Le plan chiffré permet de vérifier chaque hauteur.'),
   ],
   conversions: [
     unit('regle', ['regle'], ['mesures-segments', 'mesures-lire-segment'],

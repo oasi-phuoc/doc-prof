@@ -2,6 +2,7 @@ import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, LEGACY_ADDITION_COLUMN, SUBT
 import { ADDITION_TABLE, ADDITION_TABLE_VARIANTS, LEGACY_ADDITION_TABLES, SUBTRACTION_TABLE, LEGACY_SUBTRACTION_TABLES, operationTableVariants } from './op-table'
 import { NUMBER_RIDDLE_MAX_QUESTIONS } from './number-riddles'
 import { measurementWorkshopTypes } from './measurement-workshop'
+import { measurementSkills } from './measurement-practice'
 import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet-practice'
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import { OPERATION_PROPERTIES_TOPIC } from './operation-properties'
@@ -38,9 +39,10 @@ import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRA
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
 import { ALGEBRA_GLOSSARY, FORMES_VOCABULARY, GEOMETRY_GLOSSARY, LEGACY_ALGEBRA_GLOSSARY, LEGACY_GEOMETRY_GLOSSARY, MATH_TOPIC_GLOSSARY_PREFIX, isMathTopicGlossary, mathGlossaryBank, mathGlossaryCompletionType } from './glossary-banks'
 import { CFR_GUIDED_TYPES } from './cfr-guided-practice'
-import { ASSEMBLE_SOLID, CAMERA_VIEWS, DRAW_SOLID_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
+import { ASSEMBLE_SOLID, ASSEMBLE_SOLID_PLAN, CAMERA_VIEWS, COMPARE_SOLID_PLANS, COMPLETE_SOLID_PLAN, DRAW_SOLID_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
 import {
   ADDITION_CARRY_TYPE,
+  MEASUREMENT_RULER,
   REAL_MAP_TYPE,
   RECTANGLE_MEASURES_TYPE,
   RULER_SEGMENT_TYPE,
@@ -761,6 +763,7 @@ export const exerciseTypes: ExerciseType[] = [
     'texte', { preferredColumns: 1, preferredCount: 5, maxCount: 25, supportsNumberRange: false }),
   ...countingPractices.filter(({ id }) => id !== countingTypes.french && !archivedCountingIds.has(id)),
   ...measurementPractices,
+  ...measurementSkills,
   ...worksheetPracticeTypes.filter(({ id }) => id !== ESTIMATE_QUOTIENTS_ON_TRACK && !archivedWorksheetPracticeIds.has(id)),
   closestResultType(mentalTypes.closestProducts, 'multiplication', 'Calculs organisés et produits approchés', 'multiplication'),
   ...measurementWorkshopTypes,
@@ -941,6 +944,9 @@ export const exerciseTypes: ExerciseType[] = [
   t('figures-tracer-droites', SHAPE_PROPERTIES_TOPIC, 'Tracer des droites à l’équerre', 'Construire une parallèle ou une perpendiculaire passant par un point donné.', 'Tracez chaque droite avec une règle et une équerre.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('figures-vues-solide', 'vues-solides', 'Vues d’un solide en cubes', 'Associer trois dessins aux vues de face, du côté droit et du dessus.', 'Regardez le solide. Suivez les deux flèches. Écrivez une lettre pour chaque vue.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
   t('figures-plan-piles', 'vues-solides', 'Lire le plan d’un empilement', 'Compter les piles et les cubes, puis dessiner la vue de dessus.', 'Lisez le plan. Le chiffre indique le nombre de cubes dans une pile.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
+  t(COMPLETE_SOLID_PLAN, 'vues-solides', 'Compléter le plan d’un solide', 'Noter la hauteur de chaque pile et compter tous les cubes.', 'Observez le solide. Écrivez le nombre de cubes de chaque pile dans la case correspondante.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
+  t(ASSEMBLE_SOLID_PLAN, 'vues-solides', 'Dessiner un solide à partir de son plan', 'Construire les piles en lisant leurs hauteurs.', 'Lisez la hauteur de chaque pile sur le plan. Dessinez les piles sur le quadrillage. Suivez les couleurs du plan.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
+  t(COMPARE_SOLID_PLANS, 'vues-solides', 'Comparer les vues de deux solides', 'Déduire les vues à partir des hauteurs et comparer le nombre de cubes.', 'Lisez les deux plans. Pour chaque direction, écrivez « même vue » ou « vue différente ». Comptez les cubes de chaque solide.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
   t('figures-solide-depuis-vues', 'vues-solides', 'Retrouver le solide à partir des vues', 'Identifier un solide parmi trois modèles grâce à ses vues.', 'Comparez la place et la couleur des cubes. Cochez le solide qui correspond aux vues.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
   t('figures-points-de-vue', 'figures', 'Associer une image à un point de vue', 'Reconnaître ce qu’on voit en regardant un lieu depuis différents côtés.', 'Sur le plan, les flèches indiquent dans quel sens on regarde.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(SIDE_VIEW, 'vues-solides', 'Choisir la vue de côté', 'Comparer quatre vues d’un plateau de cubes colorés.', 'Placez-vous au départ de la flèche. Regardez dans son sens. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
@@ -952,6 +958,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures', 'Reconnaître des figures de mêmes dimensions par déplacement ou retournement.', 4, 4),
+  t(MEASUREMENT_RULER, MEASUREMENT_TOPIC, 'Lire les deux graduations', 'Mesurer un segment qui peut commencer après le zéro de la règle.', 'Lisez la règle dessinée. Calculez la longueur de chaque segment.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('mesures-segments', 'conversions', 'Mesurer des segments à la règle', 'Mesurer des segments à taille réelle puis comparer leurs longueurs.', 'Imprimez à 100 %, puis mesurez chaque segment et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
   t(RULER_SEGMENT_TYPE, 'conversions', 'Lire un segment sur une règle', 'Calculer une longueur avec les deux graduations d’une règle dessinée.', 'Trouvez la longueur de chaque segment.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(LENGTH_PRACTICE, 'conversions', 'Additionner des cm et des mm', 'Convertir en millimètres puis additionner deux longueurs.', 'Calculez chaque longueur totale en mm.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),

@@ -19,6 +19,7 @@ import { curriculumTheory } from './curriculum-theory'
 import { subtractionTheoryForType, type SubtractionTheoryDetails } from './subtraction-theory'
 import { mathTheorySequence } from './theory-sequence'
 import { geometryTheoryDetails } from './geometry-theory-content'
+import { measurementTheoryParts, solidPlanTheoryParts } from './geometry-foundations-theory'
 import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyLesson, shapePropertyType, shapeStudies } from './shape-properties'
 import type { Figure, FigureDims } from './types'
 import { additionTheoryContent } from './addition-theory-content'
@@ -615,6 +616,7 @@ export const mathTheoryLessons: Record<string, MathTheoryCourse> = Object.fromEn
 )
 
 const lessonsByIllustration = new Map<string, MathTheoryLesson>()
+for (const lesson of [...measurementTheoryParts, ...solidPlanTheoryParts]) lessonsByIllustration.set(lesson.illustration, lesson)
 for (const topic of Object.keys(mathTheorySequence)) {
   const { continuation = [], ...first } = mathTheoryLessons[topic]!
   for (const lesson of [first, ...continuation]) {

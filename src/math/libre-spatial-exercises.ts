@@ -1,4 +1,6 @@
 import { fmt } from './column-arith'
+import { MEASUREMENT_RULER } from './guided-practice'
+import { isMeasurementScaleType } from './measurement-practice'
 import { CFR_GRID, cfrPrompt, cfrSolution, transformedPoint, type CfrGuidedPractice } from './cfr-guided-practice'
 import { TRANSLATION_GRID, translatePoint } from './guided-practice'
 import type { MathEditorControl, MathEditorModel, MathEditorObjects } from './libre-constructions'
@@ -9,7 +11,7 @@ import {
   cameraLetters, editLandmarkRoute, getSpatialMap, mapCellCode,
 } from './spatial-practice'
 import {
-  choiceLetter, gridCode, spatialQuestionWithPayload, symbolNames, solidViewNames, solidViews, upgradeLegacySolid,
+  ASSEMBLE_SOLID_PLAN, choiceLetter, COMPARE_SOLID_PLANS, COMPLETE_SOLID_PLAN, gridCode, spatialQuestionWithPayload, symbolNames, solidViewNames, solidViews, upgradeLegacySolid,
   type Board, type Camera, type ViewingSide,
 } from './spatial-reasoning'
 import type { MathItem, SpatialCamera } from './types'
@@ -18,7 +20,8 @@ import { TOWN_MAP, townLandmarks, townLandmarkIds, townMapItem } from './town-ma
 const TYPES = new Set([
   'figures-points-de-vue', 'figures-vues-solide', 'figures-plan-piles', 'figures-solide-depuis-vues',
   'vues-solides-cote', 'vues-solides-dessus', 'vues-solides-fleches', 'vues-solides-dessiner', 'vues-solides-assembler',
-  'mesures-lire-segment', 'mesures-addition-longueurs', 'mesures-lire-instrument', 'mesures-etalon',
+  COMPLETE_SOLID_PLAN, ASSEMBLE_SOLID_PLAN, COMPARE_SOLID_PLANS,
+  'mesures-lire-segment', MEASUREMENT_RULER, 'mesures-addition-longueurs', 'mesures-lire-instrument', 'mesures-etalon',
   'aires-perimetre-rectangle-guide', 'aires-composees-quadrillage', 'aires-perimetres-comparer',
   'reperage-plan-trajet-court', 'reperage-plan-orientation', 'reperage-plan-cases', 'reperage-plan-sion',
   TOWN_MAP,
@@ -27,7 +30,7 @@ const TYPES = new Set([
   'transformations-centrale-guidee',
 ])
 
-export function isSpatialLibreExercise(type: string) { return TYPES.has(type) }
+export function isSpatialLibreExercise(type: string) { return TYPES.has(type) || isMeasurementScaleType(type) }
 
 type Bound = MathEditorControl & { min: number; max: number; integer: boolean }
 const control = (label: string, value: number, min: number, max: number, integer = true): Bound =>
@@ -255,6 +258,18 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
   if (question.kind === 'choose-solid') {
     return model([choice('Solide à reconnaître', question.correct, question.boards.map((_, i) => 'Solide ' + choiceLetter(i)))],
       ([correct]) => spatialQuestionWithPayload({ ...question, correct: correct! }))
+  }
+  if (question.kind === 'compare-plans') {
+    const piles = question.boards.flatMap((board, i) => board.flatMap((row, y) => row.flatMap((pile, x) =>
+      pile.length ? [{ i, x, y, color: pile[0]!, height: pile.length }] : [])))
+    return model(piles.map(({ i, x, y, height }) => control(`Plan ${choiceLetter(i)} · pile ${gridCode({ x, y })}`, height, 1, 5)), values => {
+      const boards: [Board, Board] = [
+        question.boards[0].map(row => row.slice()),
+        question.boards[1].map(row => row.slice()),
+      ]
+      piles.forEach(({ i, x, y, color }, index) => { boards[i]![y]![x] = Array.from({ length: values[index]! }, () => color) })
+      return spatialQuestionWithPayload({ ...question, boards })
+    })
   }
   if (question.kind === 'cameras') {
     return model(question.cameras.map((camera, i) => choice('Caméra de la vue ' + choiceLetter(i), camera - 1,

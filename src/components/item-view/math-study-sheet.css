@@ -35,6 +35,7 @@
 .math-study-side-illustrations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; text-align: center; }
 .math-study-side-illustrations img { display: block; width: 100%; height: 30mm; object-fit: contain; }
 .a5-half .math-study-side-illustrations img { height: 21mm; }
+.math-study-instruments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2mm; text-align: center; }
 
 .math-study-discovery-example{margin-top:.25em;text-align:center}
 

@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
 import './spatial-reasoning.css'
 import {
-  cameraCorner, choiceLetter, cubeView, gridCode, heightOf, sideView, solidViewNames, solidViews, symbolNames, topView,
+  cameraCorner, choiceLetter, cubeCount, cubeView, gridCode, heightOf, plansShareView, sideView, solidViewNames, solidViews, symbolNames, topView,
   type Board, type Camera, type CubeColor, type FlatView, type GridPractice, type GridSymbol,
   type SolidView, type SpatialReasoning, type ViewingSide,
 } from '@/math/spatial-reasoning'
@@ -77,15 +77,19 @@ function CubeScene({ board, arrow, corner = false, oriented = false, compact = f
   </RasterDiagram>
 }
 
-function FlatDiagram({ cells, top = false, cameras = false, drawing }: {
-  cells: FlatView; top?: boolean; cameras?: boolean; drawing?: 'blank' | 'filled'
+function FlatDiagram({ cells, top = false, cameras = false, drawing, heights }: {
+  cells: FlatView; top?: boolean; cameras?: boolean; drawing?: 'blank' | 'filled'; heights?: number[][]
 }) {
   const columns = cells[0]!.length
   const unit = 19, w = columns * unit, h = cells.length * unit
   const pad = cameras ? 35 : 2
   const grid = top || Boolean(drawing)
   const inset = top && !drawing ? 2.9 : 0.7
-  const descriptors = top ? cells.map((row, index) => row.flatMap((color, x) => color ? [`${gridCode({ x, y: index })} ${colors[color][3]}`] : []).join(', ')).filter(Boolean)
+  const descriptors = top ? cells.map((row, y) => row.flatMap((color, x) => {
+    if (!color) return []
+    const height = heights?.[y]?.[x]
+    return [`${gridCode({ x, y })} ${colors[color][3]}${height ? `, ${height} cube${height > 1 ? 's' : ''}` : ''}`]
+  }).join(', ')).filter(Boolean)
     : cells[0]!.map((_, x) => [...cells].reverse().flatMap(row => row[x] ? [colors[row[x]!][3]] : []).join(', ') || 'vide')
   const directions: { label: Camera; corner: Point; dx: number; dy: number }[] = [
     { label: 1, corner: [0, 0], dx: -1, dy: -1 }, { label: 2, corner: [w / 2, 0], dx: 0, dy: -1 },
@@ -99,9 +103,11 @@ function FlatDiagram({ cells, top = false, cameras = false, drawing }: {
       : `${top ? 'Vue de dessus' : 'Vue de gauche à droite, cubes du bas vers le haut'}. ${descriptors.join(' · ')}.`}>
     {!grid && <rect x="0" y={h} width={w} height="5" fill="#d5dde4" stroke="#596374" strokeWidth=".8" />}
     {cells.map((row, y) => row.map((color, x) => <g key={`${x}-${y}`}>
-      {grid && <rect x={x * unit} y={y * unit} width={unit} height={unit} fill="#fff" stroke="#5d6573" strokeWidth=".8" />}
+      {grid && <rect x={x * unit} y={y * unit} width={unit} height={unit} fill="none" stroke="#5d6573" strokeWidth=".8" />}
       {drawing !== 'blank' && color && <rect x={x * unit + inset} y={y * unit + inset} width={unit - 2 * inset} height={unit - 2 * inset}
         fill={colors[color][0]} stroke={colors[color][2]} strokeWidth=".65" />}
+      {Boolean(heights?.[y]?.[x]) && <text x={(x + .5) * unit} y={(y + .5) * unit} textAnchor="middle"
+        dominantBaseline="central" fill="#141925" fontSize="10" fontWeight="700">{heights?.[y]?.[x]}</text>}
     </g>))}
     {drawing && !top && <line x1="0" y1={h} x2={w} y2={h} stroke="#454f5a" strokeWidth="1.6" />}
     {cameras && directions.map(({ corner: [x, y], dx, dy, label }) => <g key={label}>
@@ -161,6 +167,46 @@ function GridFigure({ practice, answers }: { practice: GridPractice; answers: bo
 
 function ShortAnswer({ children }: { children?: ReactNode }) {
   return <span className={`spatial-short-answer${children ? ' is-filled' : ''}`}>{children || '\u00a0'}</span>
+}
+
+function HeightPlan({ board, show }: { board: Board; show: boolean }) {
+  return <FlatDiagram cells={topView(board)} top heights={show ? board.map(row => row.map(pile => pile.length)) : undefined} />
+}
+
+export function SolidHeightPlan({ board, show }: { board: Board; show: boolean }) {
+  return <div className="spatial-solid-plans">
+    <figure><figcaption>Le solide</figcaption><CubeScene board={board} compact oriented /></figure>
+    <figure><figcaption>Plan vu de dessus</figcaption><HeightPlan board={board} show={show} /><small>Face en bas</small></figure>
+  </div>
+}
+
+export function SolidPlanComparison({ boards, show, reference = false }: { boards: [Board, Board]; show: boolean; reference?: boolean }) {
+  return <div className="spatial-reasoning">
+    <div className="spatial-solid-plans">
+      {boards.map((board, index) => <figure key={index}>
+        <figcaption>Plan {choiceLetter(index)}</figcaption><HeightPlan board={board} show /><small>Face en bas</small>
+      </figure>)}
+    </div>
+    {!reference && <div className="spatial-view-answers">
+      {solidViews.map(view => <span key={view}><strong>{solidViewNames[view]}</strong>
+        <ShortAnswer>{show ? plansShareView(boards, view) ? 'Même vue' : 'Vue différente' : undefined}</ShortAnswer>
+      </span>)}
+    </div>}
+    {!reference && <div className="spatial-view-answers">
+      {boards.map((board, index) => <span key={index}>
+        <strong>Cubes dans {choiceLetter(index)}</strong> <ShortAnswer>{show ? cubeCount(board) : undefined}</ShortAnswer>
+      </span>)}
+    </div>}
+    {show && <div className="spatial-solid-plans spatial-compared-projections">
+      {boards.map((board, index) => <section key={index} aria-label={`Vues du solide ${choiceLetter(index)}`}>
+        <strong>Solide {choiceLetter(index)}</strong>
+        <div className="spatial-three-options">{solidViews.map(view => <figure key={view}>
+          <FlatDiagram cells={cubeView(board, view)} top={view === 'top'} />
+          <figcaption>{solidViewNames[view]}</figcaption>
+        </figure>)}</div>
+      </section>)}
+    </div>}
+  </div>
 }
 
 const workedDrawingBoard: Board = [[['yellow'], ['blue', 'blue']], [['green'], ['red']]]
@@ -255,6 +301,18 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
   practice: SpatialReasoning; mode: PreviewMode; showDrawingExample?: boolean
 }) {
   const answers = mode === 'answers'
+  if (practice.kind === 'complete-plan') return <div className="spatial-reasoning">
+    <SolidHeightPlan board={practice.board} show={answers} />
+    <p>Combien de cubes y a-t-il en tout ? <ShortAnswer>{answers ? cubeCount(practice.board) : undefined}</ShortAnswer></p>
+  </div>
+  if (practice.kind === 'assemble-plan') return <div className="spatial-reasoning spatial-solid-plans">
+    <figure><figcaption>Plan vu de dessus</figcaption><HeightPlan board={practice.board} show /><small>Face en bas</small></figure>
+    <figure>
+      <figcaption>{answers ? 'Assemblage corrigé' : 'À vous de dessiner'}</figcaption>
+      <IsometricAssembly board={practice.board} show={answers} />
+    </figure>
+  </div>
+  if (practice.kind === 'compare-plans') return <SolidPlanComparison boards={practice.boards} show={answers} />
   if (practice.kind === 'assemble-solid') return <div className="spatial-reasoning spatial-assembly-exercise">
     <div className={`spatial-assembly-layout${showDrawingExample ? ' has-example' : ''}`}>
       {showDrawingExample && <SolidAssemblyExample />}

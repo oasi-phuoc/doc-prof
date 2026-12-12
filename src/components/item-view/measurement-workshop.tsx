@@ -1,4 +1,5 @@
 import type { DrawingMark, MeasurementWorkshop } from '@/math/measurement-workshop'
+import { renderMathInstruction } from '@/components/sheet-copy'
 import './worksheet-practice.css'
 
 function Mark({ mark }: { mark: DrawingMark }) {
@@ -47,7 +48,7 @@ export function MeasurementWorkshopView({ activity, show }: { activity: Measurem
   return <div className="worksheet-practice">
     <MeasurementDrawing activity={activity} show={show} alt="Figure de l’exercice" />
     {activity.questions.map(({ prompt, solution, choices }, index) => <div className="practice-row" key={prompt}>
-      <p>{splitProducts && <b className="practice-question-number">{index + 1}. </b>}{prompt}</p>
+      <p>{splitProducts && <b className="practice-question-number">{index + 1}. </b>}{renderMathInstruction(prompt)}</p>
       {splitProducts && index === 0 ? <table className="practice-split-product-table">
         <thead><tr>{splitProducts.colors.map(({ name, fill }) => <th scope="col" key={name} style={{ backgroundColor: fill }}>{name}</th>)}</tr></thead>
         <tbody><tr>{splitProducts.expressions.map((expression, i) => <td key={splitProducts.colors[i]!.name}>
@@ -55,9 +56,8 @@ export function MeasurementWorkshopView({ activity, show }: { activity: Measurem
         </td>)}</tr></tbody>
       </table> : choices ? <ul className="practice-place-options">
         {choices.map(choice => <li key={choice}>
-          <span className="practice-place-check" aria-hidden="true">
-            {show && choice === solution && <b className="practice-correct">✓</b>}
-          </span>{choice}
+          <span className="practice-place-check" data-worksheet-checked={show && choice === solution || undefined} aria-hidden="true" />
+          {choice}
         </li>)}
       </ul> : <span className="practice-answer">{show && <b className="practice-correct">{solution}</b>}</span>}
     </div>)}
