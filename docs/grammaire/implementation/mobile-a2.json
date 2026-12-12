@@ -1,0 +1,1257 @@
+[
+  {
+    "id": "001",
+    "title": "Trois personnes se présentent",
+    "theme": "presenter",
+    "filename": "1.mp3",
+    "sha256": "151bee23205ad889cb3ab4b60c15bea256aa623b632f7bd9d1e7ae5ed487fdb1",
+    "transcriptionPage": 134,
+    "parts": [
+      {
+        "start": 31.45,
+        "end": 52.72,
+        "questions": [
+          {
+            "prompt": "Quel est le métier de Pierre ?",
+            "answer": "Il est cuisinier.",
+            "alternatives": [
+              "Il est professeur.",
+              "Il est guide."
+            ]
+          },
+          {
+            "prompt": "Quel sport Pierre adore-t-il ?",
+            "answer": "Le kayak.",
+            "alternatives": [
+              "Le vélo.",
+              "Le tennis."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-001-extrait-1.mp3",
+        "transcription": "Pierre — Bonjour, je m’appelle Pierre, je suis cuisinier et je suis fou de kayak. J’adore faire la fête, inviter des amis chez moi et aller en boîte. Je sors beaucoup avec mes amis et nous partons aussi en vacances de ski et en week-end à la mer. Moi, je ne peux pas vivre sans la fête !",
+        "sha256": "9a5a90819b4902e33826f6cf3cdda9d2611178f08a4d5219e653c63234aa7212"
+      },
+      {
+        "start": 54.23,
+        "end": 89.6,
+        "questions": [
+          {
+            "prompt": "Où Marie habite-t-elle ?",
+            "answer": "Dans une grotte.",
+            "alternatives": [
+              "Dans un chalet.",
+              "Dans un appartement."
+            ]
+          },
+          {
+            "prompt": "Quelle matière Marie enseigne-t-elle ?",
+            "answer": "La géographie.",
+            "alternatives": [
+              "La musique.",
+              "L’histoire."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-001-extrait-2.mp3",
+        "transcription": "Marie — Bonjour, je m’appelle Marie. Je suis professeur de géographie le jour et artiste la nuit. Je fais de la peinture et de la sculpture. Je vis à la campagne dans une maison très particulière : une grotte. Oui, vous avez bien entendu, une grotte. Une maison sous terre dans la montagne, c’est génial ! Pas d’électricité mais des bougies, c’est un paradis !",
+        "sha256": "989a0038c24bd47770eeb6d910f3b9db63cfb055d5edd3921f5eb134cc027ebc"
+      },
+      {
+        "start": 91.2,
+        "end": 117.889,
+        "questions": [
+          {
+            "prompt": "Pourquoi Maxence part-il en Amazonie ?",
+            "answer": "Pour filmer.",
+            "alternatives": [
+              "Pour apprendre le kayak.",
+              "Pour rendre visite à sa famille."
+            ]
+          },
+          {
+            "prompt": "Combien de mois par an passe-t-il à Paris ?",
+            "answer": "Quatre mois.",
+            "alternatives": [
+              "Six mois.",
+              "Huit mois."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-001-extrait-3.mp3",
+        "transcription": "Maxence — Bonjour, je m’appelle Maxence. Je suis réalisateur de films documentaires. Pour mon travail, je passe quatre mois par an à Paris, puis je pars huit mois dans la forêt amazonienne pour filmer. Je n’aime pas la routine, j’adore voyager et découvrir de nouveaux horizons. À Paris, je n’ai pas d’appartement, mais je vis chez des amis.",
+        "sha256": "2de6b7e239b22c69219ae1354771734ada6048a76136502a3d0a99883c84068d"
+      }
+    ]
+  },
+  {
+    "id": "004",
+    "title": "Parler des langues au Café Babel",
+    "theme": "but",
+    "filename": "4.mp3",
+    "sha256": "a12d10ab3d66cb8638c429913b181908a45a8463a6ad4c735ad93e966b8bafda",
+    "transcriptionPage": 134,
+    "parts": [
+      {
+        "start": 5.47,
+        "end": 26.85,
+        "questions": [
+          {
+            "prompt": "Pourquoi Marushka vient-elle au café ?",
+            "answer": "Pour améliorer son français.",
+            "alternatives": [
+              "Pour servir des boissons.",
+              "Pour vendre des tableaux."
+            ]
+          },
+          {
+            "prompt": "Où est-elle allée la semaine dernière ?",
+            "answer": "À une exposition.",
+            "alternatives": [
+              "À un concert.",
+              "Au cinéma."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-004-extrait-1.mp3",
+        "transcription": "Marushka — Je m’appelle Marushka et je viens ici pour améliorer mon français. J’ai suivi des cours de français, mais c’était ennuyeux. Ici, c’est convivial et j’ai rencontré deux Français. Et la semaine dernière, on est allé voir l’expo Chagall, et on a parlé français et russe.",
+        "sha256": "5ce42a3be6a450202d7c69901cda988d908a2a089a66ea57f02bc88a1d60d082"
+      },
+      {
+        "start": 28.1,
+        "end": 42.14,
+        "questions": [
+          {
+            "prompt": "Quelle langue Ayda a-t-elle parlée cette fois-ci ?",
+            "answer": "L’anglais.",
+            "alternatives": [
+              "Le turc.",
+              "L’espagnol."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-004-extrait-2.mp3",
+        "transcription": "Ayda — Je m’appelle Ayda et je suis venue trois fois au Café Babel. Mais cette fois-ci, je suis un peu déçue. Je n’ai trouvé personne pour discuter en turc. Alors j’ai discuté en anglais.",
+        "sha256": "eb682f3d659c8ac2fa924a25116ae3c4ab2d9df8de04a5d5fef4b4825996e986"
+      },
+      {
+        "start": 43.34,
+        "end": 56.881,
+        "questions": [
+          {
+            "prompt": "Dans quel pays Marc a-t-il vécu trois ans ?",
+            "answer": "Aux États-Unis.",
+            "alternatives": [
+              "Au Canada.",
+              "En Australie."
+            ]
+          },
+          {
+            "prompt": "Pourquoi vient-il au café ?",
+            "answer": "Pour garder son niveau d’anglais.",
+            "alternatives": [
+              "Pour apprendre le turc.",
+              "Pour trouver un travail."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-004-extrait-3.mp3",
+        "transcription": "Marc — Moi, c’est Marc, j’ai vécu trois ans aux États-Unis. Je viens régulièrement au Café Babel pour maintenir mon niveau d’anglais. Je trouve toujours des Américains et des Anglais sympas !",
+        "sha256": "8d3fec9da51752d03e7723f1a119171c40b511cfed251a1af3856a1d3595c0bc"
+      }
+    ]
+  },
+  {
+    "id": "006",
+    "title": "Que faut-il apporter au dîner en blanc ?",
+    "theme": "obligation",
+    "filename": "6.mp3",
+    "sha256": "97aa2d732a397b2ee8880eba758fa9523027ee04c46a3ef7a7005b5558b59d12",
+    "transcriptionPage": 134,
+    "parts": [
+      {
+        "start": 7.55,
+        "end": 95.12,
+        "questions": [
+          {
+            "prompt": "Quelle couleur faut-il porter pour ce dîner ?",
+            "answer": "Du blanc.",
+            "alternatives": [
+              "Du rouge.",
+              "Du bleu."
+            ]
+          },
+          {
+            "prompt": "Qu’est-ce qu’il faut apporter pour s’asseoir ?",
+            "answer": "Des chaises.",
+            "alternatives": [
+              "Des coussins.",
+              "Des bancs."
+            ]
+          },
+          {
+            "prompt": "Que veut dire « il faut venir en blanc » ?",
+            "answer": "Venir en blanc est obligatoire.",
+            "alternatives": [
+              "Venir en blanc est interdit.",
+              "Chacun peut choisir sa couleur."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-006-extrait-1.mp3",
+        "transcription": "Journaliste — Aujourd’hui, j’assiste à un gigantesque dîner en blanc place de la Concorde. Ce nouvel événement populaire fait fureur à Paris chaque été. Excusez-moi, monsieur, que faut-il apporter pour ce dîner ?\nHomme — Il faut apporter une table, des chaises, une bouteille, un bon dîner. Il faut venir en blanc.\nFemme — Il y a du monde partout ! Il y a dix mille personnes, paraît-il, environ cinq mille tables.\nJournaliste — Et l’idée, c’est quoi ?\nHomme — L’idée, c’est de passer une bonne soirée, tous ensemble, avec des amis. Ce sont des groupes d’amis, en fait. Donc on s’invite et puis on parle. On a tous rendez-vous, on ne sait pas où on va et puis en fait on se retrouve là et on dîne tous ensemble !\nJournaliste — Tout le monde ne peut pas y participer…\nFemme — Non ! On y participe par relation. Voilà, c’est un petit groupe qui est devenu de plus en plus grand.\nJournaliste — Mais ce n’est pas légal, tout ça…\nHomme — Ce n’est pas interdit. Et ça se passe toujours très bien. Il n’y a jamais eu de problème, donc il y a une certaine tolérance. On tolère ce moment de grande fête. On n’est contre rien, on est là juste pour dîner dans un bel endroit de Paris, un dîner élégant, un dîner fin, avec des gens qui s’amusent, voilà.",
+        "sha256": "a2043075540cd1e0e501ad6cb6bba7e9fcd2f1ce3b16eb90aa6a49d6f8535b19"
+      }
+    ]
+  },
+  {
+    "id": "008",
+    "title": "Depuis quand sont-ils amis ?",
+    "theme": "duree",
+    "filename": "8.mp3",
+    "sha256": "e77ba09ede43eb3d3a63169aeb8b5ca071371f5472e2805184f41cbf5ce9b7d1",
+    "transcriptionPage": 134,
+    "parts": [
+      {
+        "start": 9.23,
+        "end": 48.41,
+        "questions": [
+          {
+            "prompt": "Où Marion et Tristan se sont-ils rencontrés ?",
+            "answer": "Au lycée.",
+            "alternatives": [
+              "Au travail.",
+              "Dans un club de sport."
+            ]
+          },
+          {
+            "prompt": "Depuis quel âge se connaissent-ils ?",
+            "answer": "Depuis l’âge de 15 ans.",
+            "alternatives": [
+              "Depuis l’âge de 5 ans.",
+              "Depuis l’âge de 20 ans."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-008-extrait-1.mp3",
+        "transcription": "Journaliste — Bonjour Marion, pouvez-vous nous parler de votre ami Tristan ?\nMarion — Tristan est mon meilleur pote. On se connaît depuis l’âge de quinze ans. On s’est rencontrés au lycée, en seconde. On s’entend très bien. On plaisante beaucoup, on s’amuse comme des fous, on va aux fêtes ensemble. Avec lui, tout est léger, divertissant et inattendu. Cependant, tout n’est pas idyllique : Tristan et moi, nous avons tous les deux mauvais caractère et on se dispute souvent. Mais ça ne dure jamais longtemps, on se réconcilie très vite.",
+        "sha256": "e889ff2cd7d83213ab83857b2c8b6ec469736edf17e6e953a02225775e3960a7"
+      },
+      {
+        "start": 48.51,
+        "end": 88.72,
+        "questions": [
+          {
+            "prompt": "Où Agnès et Sonia se sont-elles rencontrées ?",
+            "answer": "Au travail.",
+            "alternatives": [
+              "À la gare.",
+              "Au lycée."
+            ]
+          },
+          {
+            "prompt": "Combien de fois par semaine se retrouvent-elles en général ?",
+            "answer": "Deux fois.",
+            "alternatives": [
+              "Trois fois.",
+              "Cinq fois."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-008-extrait-2.mp3",
+        "transcription": "Journaliste — Et vous, Agnès, pouvez-vous nous parler de votre relation avec Sonia ?\nAgnès — Sonia et moi, nous nous sommes rencontrées au travail. Nous nous connaissons depuis quinze ans maintenant et on nous appelle les « inséparables ». Sonia est comme une sœur pour moi, nous partageons tout : nos joies, nos soucis et nos loisirs, c’est une relation très enrichissante. Nous faisons partie d’un club de théâtre amateur et nous faisons beaucoup de randonnée ensemble dans les Alpes. En moyenne, nous nous retrouvons deux fois par semaine et nous nous téléphonons presque tous les jours.",
+        "sha256": "6343863703a1a1f15804d86434d67143caadae396ee78cb1c8726eaf75d223c1"
+      },
+      {
+        "start": 88.89,
+        "end": 129.385,
+        "questions": [
+          {
+            "prompt": "Pourquoi Stéphane a-t-il déménagé à Paris ?",
+            "answer": "Pour son travail.",
+            "alternatives": [
+              "Pour faire du bateau.",
+              "Pour suivre des cours."
+            ]
+          },
+          {
+            "prompt": "Quel loisir Loïc et Stéphane aiment-ils tous les deux ?",
+            "answer": "Faire du bateau.",
+            "alternatives": [
+              "Faire du théâtre.",
+              "Faire du ski."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-008-extrait-3.mp3",
+        "transcription": "Journaliste — Loïc, quelle est votre relation avec Stéphane ?\nLoïc — Stéphane et moi, nous nous connaissons depuis l’âge de cinq ans, ça fait donc très longtemps. On a partagé beaucoup de choses à Brest : les années d’école, le lycée, puis l’université. Après les études, Stéphane a déménagé à Paris pour son travail, alors forcément, on a un peu perdu le contact. Puis récemment, Stéphane m’a contacté par Facebook, et maintenant on communique régulièrement, par mail et par tchat aussi. Bientôt, on doit partir ensemble faire du bateau, notre passion commune. C’est quand même mieux que l’amitié virtuelle.",
+        "sha256": "8b5b6b3b4fa0b854601cd51ce07c8ddde4e95102427344ebb9ba93988ae3239b"
+      }
+    ]
+  },
+  {
+    "id": "011",
+    "title": "Une rencontre racontée au passé",
+    "theme": "imparfait-passe",
+    "filename": "11.mp3",
+    "sha256": "0e2af353219207cec0f76a5c7dc32b5f2a5b6de02701d11abdf12a7ced444d43",
+    "transcriptionPage": 134,
+    "parts": [
+      {
+        "start": 5.62,
+        "end": 98.425,
+        "questions": [
+          {
+            "prompt": "Où Sophie a-t-elle rencontré cet homme pour la première fois ?",
+            "answer": "Dans le train.",
+            "alternatives": [
+              "Au bureau.",
+              "Au restaurant."
+            ]
+          },
+          {
+            "prompt": "Que faisait l’homme quand Sophie l’a vu dans le train ?",
+            "answer": "Il lisait.",
+            "alternatives": [
+              "Il dormait.",
+              "Il écrivait."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-011-extrait-1.mp3",
+        "transcription": "Mathilde — Oh Sophie ! Ça va ? Tu as l’air en pleine forme !\nSophie — Devine ce qui m’est arrivé ! C’est incroyable ! Il y a trois mois, je suis allée à Rennes et dans le train, ma place était occupée par un homme en train de lire. J’ai commencé à protester, et quand il a levé les yeux… Le coup de foudre ! L’homme de ma vie !\nMathilde — Non ! Et tu lui as parlé ?\nSophie — Je n’ai pas osé ! Je me suis excusée et j’ai travaillé sur mon ordinateur pendant tout le trajet. J’ai vu qu’il me regardait. Et il est descendu à Rennes, lui aussi.\nMathilde — Bah ! Un de perdu, dix de retrouvés !\nSophie — Attends ! Je ne pouvais pas me sortir cet homme de la tête ! J’étais désespérée ! J’ai tout essayé pour le retrouver : les annonces, Internet, les sites de retrouvailles…\nMathilde — Pff, c’est idiot !\nSophie — Et puis il y a un mois, je suis revenue à Rennes et la comptable m’a dit : « Avant de commencer, je voudrais vous présenter notre nouveau directeur d’agence. » Tu ne vas pas me croire…\nMathilde — Non !\nSophie — Si ! C’était lui ! Eh bien, il m’a invitée à déjeuner et on s’est revus, et lui aussi est tombé amoureux dans le train. Je suis sur un petit nuage !\nMathilde — Ils sont au courant dans ton entreprise ?\nSophie — Non, pas pour l’instant. C’est notre secret.",
+        "sha256": "850e77ba4d27a9d6029846d538cb11f970552b200e6c37ded248ba4f550a3c69"
+      }
+    ]
+  },
+  {
+    "id": "016",
+    "title": "Suivre les consignes d’un menu téléphonique",
+    "theme": "imperatif",
+    "filename": "16.mp3",
+    "sha256": "f914a4c93573c569d8dc76ff8c790e63bd14941db567e494cf3cc012e76ff4dc",
+    "transcriptionPage": 135,
+    "parts": [
+      {
+        "start": 5.78,
+        "end": 32.473,
+        "questions": [
+          {
+            "prompt": "Quelle touche faut-il utiliser pour payer par carte bancaire ?",
+            "answer": "La touche 2.",
+            "alternatives": [
+              "La touche 1.",
+              "La touche 3."
+            ]
+          },
+          {
+            "prompt": "Quelle touche permet de revenir au menu principal ?",
+            "answer": "La touche étoile.",
+            "alternatives": [
+              "La touche zéro.",
+              "La touche dièse."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-016-extrait-1.mp3",
+        "transcription": "Messagerie — Bonjour. Votre crédit actuel est de quinze centimes d’euro. Pour recharger votre compte, nous vous proposons plusieurs options. Pour recharger avec un bon Eurotel, tapez un. Pour recharger avec une carte bancaire, tapez deux. Pour joindre un opérateur, tapez trois. Pour revenir au menu principal, tapez étoile.",
+        "sha256": "5326b9cbb588cfcd627666b8d16ed31c7a46a30e980fdff52d7965e139c086f7"
+      }
+    ]
+  },
+  {
+    "id": "018",
+    "title": "Trois façons de faire visiter Lille",
+    "theme": "lieux-culturels",
+    "filename": "18.mp3",
+    "sha256": "d5841997314d45aacfbf84e1fe7a4139cf9ef0c7dbd18025869a6c1bb1d1f61e",
+    "transcriptionPage": 135,
+    "parts": [
+      {
+        "start": 8.2,
+        "end": 30.92,
+        "questions": [
+          {
+            "prompt": "Depuis combien de temps Sandra fait-elle visiter Lille ?",
+            "answer": "Depuis quatre ans.",
+            "alternatives": [
+              "Depuis deux ans.",
+              "Depuis six ans."
+            ]
+          },
+          {
+            "prompt": "Qu’est-ce qu’elle montre aux visiteurs ?",
+            "answer": "Des boutiques de créateurs.",
+            "alternatives": [
+              "Des stations de métro.",
+              "Des terrains de sport."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-018-extrait-1.mp3",
+        "transcription": "Sandra — Je m’appelle Sandra, je vis à Lille, je suis greeter depuis quatre ans, et j’adore ! Je ne suis pas guide mais je connais bien Lille et je veux partager ma ville avec des touristes qui veulent voir la ville autrement. Ma spécialité ? Les boutiques de créateurs, parce que la mode branchée, ce n’est pas que Paris.",
+        "sha256": "eaf5f22941481145522e689739159a1e2e4f5580150f2d1ae90400768bd65361"
+      },
+      {
+        "start": 32.1,
+        "end": 48.83,
+        "questions": [
+          {
+            "prompt": "Quels lieux Étienne fait-il découvrir ?",
+            "answer": "Des cafés et des brasseries.",
+            "alternatives": [
+              "Des musées et des galeries.",
+              "Des parcs et des jardins."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-018-extrait-2.mp3",
+        "transcription": "Étienne — Mon nom est Étienne. Moi aussi, je suis greeter, et je propose des balades autour du centre-ville de Lille, dans les anciens bistrots oubliés et dans les brasseries artisanales. C’est une autre façon de rencontrer la ville et ses habitants, autour d’un verre, toujours sympathique.",
+        "sha256": "16e585f1ac894659fd7a2dc86b8c3e2333f524b404d3b5d6d2716ee8481fb474"
+      },
+      {
+        "start": 49.82,
+        "end": 74.929,
+        "questions": [
+          {
+            "prompt": "Comment Khaled fait-il visiter la ville ?",
+            "answer": "En métro.",
+            "alternatives": [
+              "À vélo.",
+              "En bateau."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-018-extrait-3.mp3",
+        "transcription": "Khaled — Moi, c’est Khaled. Ma passion, c’est le métro. Et avec un ticket, je fais visiter un Lille insolite, moderne, sous terre, et qui a tellement de choses à dire. Souvent, après une visite, on garde contact et je fais régulièrement des échanges avec des passionnés du métro de New York et du Caire. Un guide parle avec ses livres, un greeter avec son cœur.",
+        "sha256": "10b4ff212157f2cbe5f9163d9ec7d3ed5666155ecbe4c05345d3964cedd2bbd0"
+      }
+    ]
+  },
+  {
+    "id": "021",
+    "title": "Chercher un logement pour les vacances",
+    "theme": "logement",
+    "filename": "21.mp3",
+    "sha256": "3ce87a5c1e514f55fa7c4d54050bf9fc3a743eb5e5cb82e63a01b7e3d489aa30",
+    "transcriptionPage": 135,
+    "parts": [
+      {
+        "start": 20.05,
+        "end": 116.593,
+        "questions": [
+          {
+            "prompt": "Pourquoi Milo ne veut-il pas revivre ses vacances sur la Côte d’Azur ?",
+            "answer": "Les voisins faisaient du bruit.",
+            "alternatives": [
+              "La mer était loin.",
+              "La maison était trop petite."
+            ]
+          },
+          {
+            "prompt": "Quel logement propose-t-il à la fin ?",
+            "answer": "Un chalet au bord d’un lac.",
+            "alternatives": [
+              "Une péniche à Paris.",
+              "Une maison en Provence."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-021-extrait-1.mp3",
+        "transcription": "Sonia — Oh, regarde cette annonce pour une jolie maison en Provence : deux chambres, une grande terrasse, la mer tout près, ça te dit ?\nMilo — Oui et non. J’aime bien l’idée d’une maison provençale typique, mais ça me rappelle notre échange sur la Côte d’Azur. Les voisins étaient vraiment très bruyants : quand on était sur la terrasse, on entendait leur musique et souvent aussi leurs disputes. Ce n’était pas très reposant, tout ça. En plus, il faisait vraiment trop chaud et on devait dormir la fenêtre ouverte, avec le bruit. Et la péniche à Paris, ça te dit ?\nSonia — Voyons : quartier central, péniche coquette, une chambre, une grande terrasse. Ça a l’air sympa, tout ça, mais le quartier au bord de la Seine semble très touristique. C’est un peu comme l’année dernière, tu te souviens ? On logeait dans un bel appartement du Quartier latin, mais comme il était au rez-de-chaussée, les touristes nous regardaient par la fenêtre ! C’était drôle au début, mais après deux semaines, on en avait vraiment ras-le-bol !\nMilo — Oui, finalement, c’est vrai, nos échanges étaient géniaux. Les seuls problèmes qu’on a eus, c’était avec les voisins. Cherchons un lieu plus tranquille. Oh regarde, un chalet en montagne ! Perdu au bord d’un lac, cadre époustouflant, un vrai paradis !",
+        "sha256": "de85d2044a6b9e4dc2516fd129a2f3cd35e57cab5b077e731417d23369104333"
+      }
+    ]
+  },
+  {
+    "id": "023",
+    "title": "Raconter une expérience de bénévolat",
+    "theme": "vie-associative",
+    "filename": "23.mp3",
+    "sha256": "d9384ebd9b7c8998bd01c6868765e06bb8ef166de69b736f55bfcc90b9083d6f",
+    "transcriptionPage": 135,
+    "parts": [
+      {
+        "start": 5.22,
+        "end": 60.481,
+        "questions": [
+          {
+            "prompt": "Dans quel pays Aurélie est-elle partie comme volontaire ?",
+            "answer": "À Madagascar.",
+            "alternatives": [
+              "Au Maroc.",
+              "Au Sénégal."
+            ]
+          },
+          {
+            "prompt": "Quelle langue enseignait-elle aux enfants ?",
+            "answer": "Le français.",
+            "alternatives": [
+              "L’anglais.",
+              "L’espagnol."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-023-extrait-1.mp3",
+        "transcription": "Aurélie — Bonjour ! Je m’appelle Aurélie, je suis partie comme volontaire à Madagascar avec Enfance du Monde, et je voudrais vous faire partager cette inoubliable aventure. Ce séjour de tourisme équitable et solidaire m’a permis d’établir des relations vraies avec la population, d’échanger et de m’intégrer à la vie locale. Je travaillais dans l’école du village, où il y avait une cinquantaine d’enfants. Je leur donnais des cours de français, et l’après-midi, j’organisais des activités en français : des jeux d’équipe, du théâtre, de la cuisine. C’était formidable. Je logeais chez un professeur du village. Je partageais vraiment le mode de vie des villageois. Pendant ce séjour, j’ai appris énormément sur la culture locale et j’ai vraiment eu l’impression d’aider au développement de la communauté.",
+        "sha256": "3db2a10a9c9c34fb693570d2ea467b5fbd2e511ced48520e6a720174dced75c4"
+      }
+    ]
+  },
+  {
+    "id": "026",
+    "title": "Améliorer son CV",
+    "theme": "candidater",
+    "filename": "26.mp3",
+    "sha256": "d37e6df713efcd21a7f73d4d2f2878647a2c98f692f211433ce6d72f72bd9539",
+    "transcriptionPage": 135,
+    "parts": [
+      {
+        "start": 8.2,
+        "end": 149.401,
+        "questions": [
+          {
+            "prompt": "Combien de temps Amandine a-t-elle travaillé comme journaliste assistante ?",
+            "answer": "Un an.",
+            "alternatives": [
+              "Trois mois.",
+              "Quatre mois."
+            ]
+          },
+          {
+            "prompt": "Que conseille Pierre pour la photo du CV ?",
+            "answer": "De choisir une photo plus classique.",
+            "alternatives": [
+              "De retirer la photo.",
+              "De garder la même photo."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-026-extrait-1.mp3",
+        "transcription": "Narration — Amandine rencontre un conseiller pour l’emploi qui lui suggère des changements sur son CV.\nAmandine — Bonjour, Pierre. Alors, que pensez-vous de mon CV ?\nPierre — Bonjour Amandine. Au niveau de la présentation, il est clair, facile à lire. Cependant, sur le contenu, il y a des points à améliorer. J’ai quelques questions sur les dates d’abord, car il y a des trous. Que faites-vous depuis avril 2012 ?\nAmandine — Je cherche du travail et j’ai commencé un petit projet en freelance il y a quatre mois.\nPierre — Alors, il faut l’ajouter sur votre CV. D’autre part, qu’avez-vous fait entre 2002 et 2004 ?\nAmandine — J’étais journaliste assistante au journal Le Progrès, à Lyon.\nPierre — C’est très important, vous devez le mentionner sur votre CV ! Pendant combien de temps ?\nAmandine — J’ai été pigiste pendant trois mois, puis journaliste assistante pendant un an.\nPierre — Très bien, je l’ajoute. Un autre problème : dans la rubrique « expérience professionnelle », il faut supprimer tous vos petits boulots étudiants, animation, vendanges, etc. Ces informations ne sont pas utiles aux recruteurs.\nAmandine — D’accord, et pour mes expériences de journalisme, il y a des choses à modifier ?\nPierre — Oui, il faut ajouter des détails sur vos expériences de journalisme. Par exemple, que faisiez-vous quand vous travailliez pour le journal Aujourd’hui ?\nAmandine — Au début, je rapportais les faits divers : accidents, crimes, événements, etc. Ensuite j’ai changé de département et j’écrivais des analyses pour la rubrique société, c’était plus intéressant.\nPierre — D’accord, c’est noté. Ah, une dernière chose, Amandine : votre photo est un peu trop… euh… informelle pour un CV.\nAmandine — Ah bon ? Vous trouvez ? Pourtant je pensais que cette photo décontractée était originale !\nPierre — Oui, effectivement, très originale, mais les recruteurs sont classiques, eux ! Alors choisissez une photo plus classique, s’il vous plaît.",
+        "sha256": "5edd2246687a10e68666eee62b28a7ca483d0efc00d5e509ae6c2dd531e67405"
+      }
+    ]
+  },
+  {
+    "id": "029",
+    "title": "Répondre pendant un entretien",
+    "theme": "entretien-embauche",
+    "filename": "29.mp3",
+    "sha256": "0293ab112c5616b01ae421b5cb9818af61d4c46a0ef6446bae53e84a733ef0a7",
+    "transcriptionPage": 136,
+    "parts": [
+      {
+        "start": 5.34,
+        "end": 107.617,
+        "questions": [
+          {
+            "prompt": "Que faisait Thibaut sur Internet à 12 ans ?",
+            "answer": "Il créait des jeux.",
+            "alternatives": [
+              "Il vendait du matériel.",
+              "Il écrivait des articles."
+            ]
+          },
+          {
+            "prompt": "Dans quelle ville Thibaut a-t-il vécu enfant ?",
+            "answer": "À Hong Kong.",
+            "alternatives": [
+              "À Shanghai.",
+              "À Pékin."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-029-extrait-1.mp3",
+        "transcription": "Recruteur 1 — Votre candidature a retenu notre attention. Pourquoi avez-vous choisi l’École supérieure d’informatique de Lyon ?\nThibaut — Petit, j’étais passionné de jeux en ligne. À douze ans, je créais des jeux sur des sites gratuits, mais je voulais aller plus loin. Et c’est pour cette raison que j’ai fait de l’informatique, spécialité réseau. À l’École supérieure d’informatique de Lyon, j’ai pris la responsabilité du site de l’école et la fréquentation a été multipliée par quatre. J’ai aussi renforcé la sécurité : nous n’avons eu qu’une attaque, et en interne !\nRecruteur 2 — Je vois que vous êtes sportif.\nThibaut — Oui, je suis champion universitaire de tennis. J’aime les ordinateurs, mais je veux aussi avoir une activité physique.\nRecruteur 3 — Vous parlez bien le chinois ? Vous êtes mobile ?\nThibaut — J’ai passé les dix premières années de ma vie à Hong Kong : c’est presque ma langue maternelle ! Mais je parle aussi l’anglais couramment et je me débrouille en espagnol. Je suis tout à fait disposé à voyager.\nRecruteur 1 — À votre avis, quelles sont les qualités nécessaires pour le poste que nous proposons ?\nThibaut — La connaissance technique est indispensable, mais la patience et la ténacité sont au moins aussi importantes, et la discrétion, j’imagine !\nRecruteur 2 — Pourquoi postuler chez nous ?\nThibaut — J’ai rencontré un de vos employés lors d’un forum. Quand il m’a parlé du matériel mis à disposition et des missions à effectuer sur le réseau, j’ai été enthousiasmé.\nRecruteur 3 — Bien, monsieur, je pense que nous vous recontacterons prochainement pour passer des entretiens complémentaires.",
+        "sha256": "e0ef8652cdd80cb233cae95d39e1724c0611fad741fdca74630d4b43d0f5f928"
+      }
+    ]
+  },
+  {
+    "id": "033",
+    "title": "Décrire un logement dans un écoquartier",
+    "theme": "logement",
+    "filename": "33.mp3",
+    "sha256": "56ebed3f9715062245d25f4077e67d65a28fb635180b11ca419e97f2b7f816cf",
+    "transcriptionPage": 136,
+    "parts": [
+      {
+        "start": 9.41,
+        "end": 104.089,
+        "questions": [
+          {
+            "prompt": "Qu’est-ce que les voisins entretiennent ensemble ?",
+            "answer": "Le jardin.",
+            "alternatives": [
+              "La cuisine de Damien.",
+              "Son salon."
+            ]
+          },
+          {
+            "prompt": "À quoi sert l’eau de pluie récupérée ?",
+            "answer": "À arroser les légumes.",
+            "alternatives": [
+              "À faire du café.",
+              "À chauffer les appartements."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-033-extrait-1.mp3",
+        "transcription": "Benjamin — Alors ? Tu as déménagé ? Tu as trouvé un appartement ?\nDamien — Oui, un logement participatif dans un écoquartier.\nBenjamin — Un quoi ?\nDamien — Un logement participatif dans un écoquartier ! C’est super ! J’ai obtenu l’appartement par une amie qui connaissait quelqu’un.\nBenjamin — Euh, c’est quoi exactement ?\nDamien — C’est un logement dans une résidence avec des services en commun : la laverie, la salle des fêtes, les chambres d’amis, les jardins potagers pour produire ses propres légumes, etc. C’est très convivial.\nBenjamin — Genre communauté hippie ?\nDamien — Mais non, pas du tout ! On vit chacun chez soi, j’ai mon trois-pièces. Mais on réalise ensemble certaines choses, comme l’entretien du jardin. C’est plus économique, et puis on a des relations authentiques avec ses voisins. On ne se sent jamais seul. Tu sais, maintenant, il faut se préoccuper des énergies renouvelables. Tout est pensé pour être écologique et durable. On a installé des panneaux solaires. On récupère l’eau de pluie pour les légumes. On recycle et on va construire un garage à vélos.\nBenjamin — C’est beaucoup de travail ! Tu fais du jardinage, toi ?\nDamien — Parfaitement ! D’ailleurs, je t’invite à la prochaine fête du quartier pour venir déguster un gratin fait avec mes pommes de terre bio, sans pesticides ni produits chimiques. Tu m’en diras des nouvelles !\nBenjamin — OK ! Je veux voir comment l’écoquartier a transformé mon copain fou d’ordinateur en professionnel du jardinage.",
+        "sha256": "bed352fdc140f197699926a16f1b6cfee8542f6c22df235d2a6161f3e1db1406"
+      }
+    ]
+  },
+  {
+    "id": "036",
+    "title": "Parler du tri des déchets avec « si »",
+    "theme": "condition",
+    "filename": "36.mp3",
+    "sha256": "8990c04a502f9aa2d42e4df433ae8ea8b9793aa0bfdfd9d42be86da18549dc25",
+    "transcriptionPage": 136,
+    "parts": [
+      {
+        "start": 4.88,
+        "end": 88.993,
+        "questions": [
+          {
+            "prompt": "Dans ce dialogue, quelle poubelle est pour le verre ?",
+            "answer": "La blanche.",
+            "alternatives": [
+              "La jaune.",
+              "La verte."
+            ]
+          },
+          {
+            "prompt": "Où Léa dit-elle de rapporter les piles ?",
+            "answer": "Au magasin.",
+            "alternatives": [
+              "À la gare.",
+              "À l’école."
+            ]
+          },
+          {
+            "prompt": "« Si on ne trie pas, on ne pourra pas recycler. » Quelle partie donne la condition ?",
+            "answer": "Si on ne trie pas.",
+            "alternatives": [
+              "On ne pourra pas recycler.",
+              "Les piles sont à part."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-036-extrait-1.mp3",
+        "transcription": "Jean — Le tri, moi, je n’y comprends rien !\nLéa — C’est pourtant simple, la poubelle blanche, c’est pour le verre, la poubelle jaune, le plastique et le papier, et tout le reste va dans la poubelle verte.\nJean — Et les boîtes de conserve ?\nLéa — Avec le plastique et le papier !\nJean — Simple ! Simple ! Et les pots à confiture, hein ?\nLéa — Le pot avec le verre et le couvercle dans la poubelle jaune. Ce n’est pas compliqué, quand même !\nJean — Oui, oui. Et puis d’abord, pourquoi tu tries ?\nLéa — Parce que c’est plus… enfin c’est moins… bref, c’est mieux pour l’environnement !\nJean — Je comprends. Si on ne trie pas, on ne pourra pas recycler et on augmentera le trou de la couche d’ozone.\nLéa — Oui, à peu près. Si on ne fait pas attention aujourd’hui, on le paiera demain.\nJean — Bon, alors, les piles et le métal, c’est dans la poubelle jaune ?\nLéa — Mais non, les piles, c’est spécial ! On les rapporte au magasin.\nJean — Ah bon ? Et les ampoules en verre vont dans la poubelle blanche ?\nLéa — Euh, non. C’est aussi une exception : au magasin.\nJean — Ah ah ! Simple, tu dis ? Et les lunettes vont où, alors ?\nLéa — Sur ton nez, gros malin ! Parce que si tu les jettes, tu ne verras plus rien !",
+        "sha256": "16060b5d75fc95252e4782924bbc7d6632fb629e12a872a3cc12d56db1e31991"
+      }
+    ]
+  },
+  {
+    "id": "038",
+    "title": "Pourquoi occuper des places de stationnement ?",
+    "theme": "but",
+    "filename": "38.mp3",
+    "sha256": "e5287d70c484f5ad9645d5769f8ece024d1226921b23d92fda98a2fe16f19f2d",
+    "transcriptionPage": 136,
+    "parts": [
+      {
+        "start": 7.56,
+        "end": 55.07,
+        "questions": [
+          {
+            "prompt": "Où les personnes s’installent-elles ?",
+            "answer": "Sur des places de stationnement.",
+            "alternatives": [
+              "Dans un centre commercial.",
+              "Sur le quai d’une gare."
+            ]
+          },
+          {
+            "prompt": "Pourquoi invitent-elles les gens à s’arrêter ?",
+            "answer": "Pour discuter de la place de la voiture en ville.",
+            "alternatives": [
+              "Pour vendre des magazines.",
+              "Pour distribuer des contraventions."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-038-extrait-1.mp3",
+        "transcription": "Le PARK(ing) DAY, c’est une manifestation mondiale, citoyenne, artistique, créative, ludique. L’idée, c’est qu’on s’installe sur des places de parking de façon légale. Donc vous payez vos places de parking. Terra Eco a payé ses places de parking, je le jure. Non commerciale : on n’est pas là pour vendre des choses, des magazines, etc. On est là pour que les gens s’arrêtent, prennent un café avec nous, discutent, et puis qu’on s’interroge ensemble sur la place de la voiture dans la ville. Et l’idée, voilà, c’est de se dire : bon, la voiture, on en a un peu marre. La mobilité douce, elle n’est pas encore parfaite, donc discutons et cherchons ensemble des solutions. Donc voilà, c’est un grand moment festif, créatif, ludique.",
+        "sha256": "80862d9cea61cb2a12b4ab2a18935aac23a29be8b7afbb6b85a3ffefb26a23f1"
+      }
+    ]
+  },
+  {
+    "id": "041",
+    "title": "Comprendre les conseils du médecin",
+    "theme": "imperatif",
+    "filename": "41.mp3",
+    "sha256": "6b93a7044e7c9f62be6c9e4908e3da7bd9d8972124ffbacd598dc387245591de",
+    "transcriptionPage": 137,
+    "parts": [
+      {
+        "start": 7.69,
+        "end": 106.153,
+        "questions": [
+          {
+            "prompt": "Comment Maxime se sent-il au début ?",
+            "answer": "Il se sent fatigué.",
+            "alternatives": [
+              "Il se sent en pleine forme.",
+              "Il se sent très triste."
+            ]
+          },
+          {
+            "prompt": "Que conseille le médecin pour le repas du soir ?",
+            "answer": "De manger léger.",
+            "alternatives": [
+              "De manger plus.",
+              "De manger très vite."
+            ]
+          },
+          {
+            "prompt": "Quelle phrase du médecin est un conseil ?",
+            "answer": "Mangez doucement.",
+            "alternatives": [
+              "Et le sport ?",
+              "Bonjour, Maxime."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-041-extrait-1.mp3",
+        "transcription": "Maxime — Bonjour, docteur.\nMédecin — Bonjour Maxime, alors qu’est-ce qu’il y a ?\nMaxime — Je me sens fatigué, j’ai des problèmes de digestion et en plus j’ai pris cinq kilos en trois mois.\nMédecin — Ça fait beaucoup, effectivement. Est-ce que vous avez changé de rythme de vie récemment ?\nMaxime — J’ai changé de travail, maintenant je travaille dans l’export et je voyage beaucoup.\nMédecin — Ah, et est-ce que vous mangez équilibré ?\nMaxime — Ben, pas vraiment. Je déjeune souvent rapidement et je grignote un peu l’après-midi.\nMédecin — Et le soir, vous mangez beaucoup ?\nMaxime — Oui, parce que j’ai faim ! Je dîne plutôt copieusement.\nMédecin — Mais ce n’est pas sain du tout. Vous devez manger correctement à midi et il faut manger léger le soir.\nMaxime — Oui bon, j’essaierai.\nMédecin — Et le sport ?\nMaxime — Oui, j’adore regarder les matchs de foot.\nMédecin — Mais ce n’est pas du sport ! Vous devez faire de l’exercice pour rester en forme.\nMaxime — Mmm. Bon alors, vous avez un médicament à me prescrire ?\nMédecin — Désolé, il n’y a pas de pilule miracle pour votre problème, c’est vous qui devez trouver la solution tout seul.\nMaxime — Quoi ? Moi ? Et les médicaments, alors ?\nMédecin — Pas besoin de médicaments pour améliorer votre hygiène de vie. Mais il faut des changements radicaux : mangez doucement, ne grignotez pas, pratiquez un sport régulièrement et surtout mangez sain. Voilà la solution miracle !",
+        "sha256": "4f4dd97d89780f4442bb2ccfe21fc4dd3c8cf6727c24e47b23505a55971d2575"
+      }
+    ]
+  },
+  {
+    "id": "046",
+    "title": "Que font-ils pour se détendre ?",
+    "theme": "loisirs",
+    "filename": "46.mp3",
+    "sha256": "c5320c0e58028ab741d50dad005b90d2200c2f7604f9f087ab1f812e6b150571",
+    "transcriptionPage": 137,
+    "parts": [
+      {
+        "start": 7.78,
+        "end": 29.18,
+        "questions": [
+          {
+            "prompt": "De quel club Fred fait-il partie ?",
+            "answer": "D’un club de randonnée.",
+            "alternatives": [
+              "D’un club de tennis.",
+              "D’un club de lecture."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-046-extrait-1.mp3",
+        "transcription": "Fred — Moi, quand je veux décompresser, je me défoule. Je fais de la course à pied, de la musculation, de la natation chaque semaine. Ces activités me donnent de l’énergie et je me sens ressourcé. En plus, j’adore rencontrer du monde et je suis membre d’un club de randonnée. Rencontrer des gens sympas me fait du bien.",
+        "sha256": "1f7af04ac74f4aefd770e7ece29e31e779a2d2b2165862d3bcce883fa816e856"
+      },
+      {
+        "start": 29.32,
+        "end": 55.74,
+        "questions": [
+          {
+            "prompt": "Combien de temps Alice nage-t-elle à la piscine ?",
+            "answer": "45 minutes.",
+            "alternatives": [
+              "15 minutes.",
+              "30 minutes."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-046-extrait-2.mp3",
+        "transcription": "Alice — Ce qui me détend le plus ? Après une longue journée de travail, rien de mieux qu’une longue séance de piscine. Je nage pendant quarante-cinq minutes et je ressors détendue physiquement et mentalement. Parfois, je vais aussi à l’aquagym le matin, avant le travail, et je vois la différence : au travail, je suis plus calme, plus concentrée et beaucoup moins stressée.",
+        "sha256": "39c16db01d7ee8770d6f467e5bb6a6030c72dbfec0aa912bb8efafd68ddcac9d"
+      },
+      {
+        "start": 57.17,
+        "end": 83.329,
+        "questions": [
+          {
+            "prompt": "De quel instrument Jules joue-t-il ?",
+            "answer": "Du piano.",
+            "alternatives": [
+              "De la guitare.",
+              "Du violon."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-046-extrait-3.mp3",
+        "transcription": "Jules — Moi, je joue du piano, ça me ressource, ça me calme, et quand je joue, j’oublie tous mes problèmes. De temps en temps, je fais des séances de yoga pour me détendre. J’aime beaucoup la méditation et j’adore aussi faire de longues marches en montagne ou à la campagne. D’une manière générale, j’ai besoin d’être seul pour me ressourcer.",
+        "sha256": "a99299bb5bf31a6dd3edd4dab21a572a8d0da2f17b6c65c65f8b789101f2a65f"
+      }
+    ]
+  },
+  {
+    "id": "048",
+    "title": "Raconter un vol dans le métro",
+    "theme": "imparfait-passe",
+    "filename": "48.mp3",
+    "sha256": "d6402d26dfff45efc185f3c77686895cc2ba26cbb2385e111d0d94996b2c731d",
+    "transcriptionPage": 138,
+    "parts": [
+      {
+        "start": 10.19,
+        "end": 113.833,
+        "questions": [
+          {
+            "prompt": "Que faisait Alexis quand la jeune femme lui a parlé ?",
+            "answer": "Il lisait un livre.",
+            "alternatives": [
+              "Il regardait une vidéo.",
+              "Il téléphonait."
+            ]
+          },
+          {
+            "prompt": "Où Alexis est-il allé juste après le vol ?",
+            "answer": "Au poste de police.",
+            "alternatives": [
+              "À la banque.",
+              "Chez le serrurier."
+            ]
+          },
+          {
+            "prompt": "À qui Alexis veut-il téléphoner pour changer sa serrure ?",
+            "answer": "À un serrurier.",
+            "alternatives": [
+              "À un plombier.",
+              "À un garagiste."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-048-extrait-1.mp3",
+        "transcription": "Chafika — Bonjour Alexis ! Ben alors, tu es en retard, qu’est-ce qui t’arrive ? Tu as l’air affolé.\nAlexis — Oh là là, quelle poisse ! Devine quoi ? Je viens de me faire voler mon sac.\nChafika — Ton sac ? Mais comment c’est arrivé ?\nAlexis — J’étais dans le métro, j’avais posé mon sac devant moi, par terre, et je lisais. Une fille s’est assise en face de moi et m’a parlé du livre que je lisais.\nChafika — Elle était comment, cette fille ? Elle était louche ?\nAlexis — Non, pas du tout. Elle avait environ vingt ans, le style étudiant, mignonne, très mignonne. Charmante même.\nChafika — Ah, je vois… Et alors, comment elle a fait ?\nAlexis — Quand le métro s’est arrêté à la station, elle est descendue avec mon sac ! Et moi, je n’ai rien vu !\nChafika — Rien vu ? Comment ça, tu n’as rien vu ?\nAlexis — Ben euh, elle me souriait et je n’ai pas fait attention…\nChafika — Tu veux dire que tu étais sous le charme de la jolie voleuse ?\nAlexis — Oui bon, ça arrive, hein ! Personne n’est parfait !\nChafika — Bon, et tu avais quoi dans ton sac ?\nAlexis — Tout : ma carte d’identité, mon permis de conduire, mes clés d’appartement, mes cartes bancaires, mon téléphone portable.\nChafika — Qu’est-ce que tu as fait ?\nAlexis — Je suis allé directement au poste de police et j’ai porté plainte pour vol. J’ai fait opposition sur mes cartes bancaires et j’ai fait bloquer mon portable.\nChafika — Et pour tes clés d’appartement ?\nAlexis — Justement, je dois faire changer ma serrure dès que possible. Tu me prêtes ton portable pour appeler le serrurier ?\nChafika — Seulement si tu ne tombes pas sous le charme d’une autre dragueuse-voleuse de téléphone.\nAlexis — Je te promets que ça n’arrivera plus !",
+        "sha256": "ffe55cdc7c8159464e57f80cb9d6171a13ced8f3288dbed3dea96f5c0f71af42"
+      }
+    ]
+  },
+  {
+    "id": "055",
+    "title": "Changer l’heure d’un rendez-vous",
+    "theme": "horaires",
+    "filename": "55.mp3",
+    "sha256": "73e6d1c3f200fb93669457061b2f19a445182e8d91809133fe36e1e550283032",
+    "transcriptionPage": 138,
+    "parts": [
+      {
+        "start": 5.37,
+        "end": 39.841,
+        "questions": [
+          {
+            "prompt": "Pourquoi Xavier appelle-t-il ?",
+            "answer": "Pour changer un rendez-vous.",
+            "alternatives": [
+              "Pour envoyer une facture.",
+              "Pour demander une adresse."
+            ]
+          },
+          {
+            "prompt": "À quelle heure est le nouveau rendez-vous proposé ?",
+            "answer": "À 11 h.",
+            "alternatives": [
+              "À 9 h.",
+              "À 10 h."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-055-extrait-1.mp3",
+        "transcription": "Bonjour, ici Xavier Dupuis d’Électricité Express. Je vous appelle au sujet de la réparation de votre compteur électrique. Nous avions rendez-vous mardi 15 à 10 h, mais en fait je ne serai pas disponible ce jour-là. Est-ce que vous seriez libre mercredi 16 à 11 h ? Merci de me rappeler pour confirmer le rendez-vous. Mon numéro est le 06 20 14 15 64. Au revoir.",
+        "sha256": "df4fdc573687505c40b58b5ee05f6ba9f9eb0701cb293b5712635a92d4c692d8"
+      }
+    ]
+  },
+  {
+    "id": "057",
+    "title": "Comprendre une annonce de vol annulé",
+    "theme": "aeroport",
+    "filename": "57.mp3",
+    "sha256": "ba76778d13d5f3c08775f0828595111a672992b7b02906ea956406b011e34711",
+    "transcriptionPage": 138,
+    "parts": [
+      {
+        "start": 5.48,
+        "end": 40.37,
+        "questions": [
+          {
+            "prompt": "Pourquoi le vol est-il annulé ?",
+            "answer": "Parce qu’il neige beaucoup.",
+            "alternatives": [
+              "Parce que l’avion est en panne.",
+              "Parce qu’il y a trop de passagers."
+            ]
+          },
+          {
+            "prompt": "À quelle heure part le prochain vol ?",
+            "answer": "À 6 h 45 demain.",
+            "alternatives": [
+              "À 6 h 45 aujourd’hui.",
+              "À 16 h 45 demain."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-057-extrait-1.mp3",
+        "transcription": "Votre attention, s’il vous plaît. En raison de fortes chutes de neige, le vol AF 325 à destination de Vancouver est annulé. Le prochain vol partira demain à 6 h 45. Les passagers sont invités à se rendre au bureau d’Air France dans le hall des départs, où des tickets hôtels et restaurants seront distribués aux passagers. Nous ferons notre possible pour vous proposer d’autres vols pour Vancouver demain.",
+        "sha256": "8fecf43454a0743d9519902641075aeb042318a67de2acc84cf25201d707d11c"
+      }
+    ]
+  },
+  {
+    "id": "058",
+    "title": "Trois personnes parlent de leur travail",
+    "theme": "travail",
+    "filename": "58.mp3",
+    "sha256": "012c0ce6bb8fd125710fbb3d7498d6ddb3852e8eb4e4054132c70128f23ff3b0",
+    "transcriptionPage": 138,
+    "parts": [
+      {
+        "start": 17.61,
+        "end": 51.94,
+        "questions": [
+          {
+            "prompt": "Dans quel domaine Vincent travaille-t-il ?",
+            "answer": "Dans le textile.",
+            "alternatives": [
+              "Dans l’informatique.",
+              "Dans le cinéma."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-058-extrait-1.mp3",
+        "transcription": "Vincent — Moi, c’est Vincent, j’ai trente-deux ans, je suis responsable commercial dans une entreprise de textile. Mon patron est plutôt autoritaire, mais juste, et nous nous vouvoyons. C’est lui qui prend la majorité des décisions. J’aime travailler dans cette entreprise parce que c’est structuré, les horaires sont fixes et les réunions posent des objectifs clairs et précis. Je m’entends bien avec mes collègues, mais nous gardons des relations strictement professionnelles. On est là pour travailler, pas pour faire la conversation.",
+        "sha256": "3b8f4320a6cafae0ce1c4aae2688bbdc8cd08c5e7d52bc1c2e41ee3a066059c2"
+      },
+      {
+        "start": 53.24,
+        "end": 84.53,
+        "questions": [
+          {
+            "prompt": "Quel est le métier de Fanny ?",
+            "answer": "Elle dessine des films d’animation.",
+            "alternatives": [
+              "Elle fabrique des vêtements.",
+              "Elle recrute des employés."
+            ]
+          },
+          {
+            "prompt": "Comment les collègues de Fanny se parlent-ils ?",
+            "answer": "Ils se disent « tu ».",
+            "alternatives": [
+              "Ils se disent « vous ».",
+              "Ils se parlent seulement par écrit."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-058-extrait-2.mp3",
+        "transcription": "Fanny — Je m’appelle Fanny et j’ai vingt-huit ans. Je suis dessinatrice de films d’animation. Mon boulot est passionnant, je change souvent de société et donc de projets, alors c’est extrêmement varié. Pas le temps de m’ennuyer. Du coup, je rencontre plein de monde à chaque projet et j’ai l’habitude de travailler avec des équipes mobiles et dynamiques. L’animation est un milieu très convivial. Tout le monde se tutoie et la tenue de rigueur, c’est jean-baskets.",
+        "sha256": "91a61d6ae7c85f1386b3c12b00bacede7be6c41808c6246cb5c06ace6d6b7b13"
+      },
+      {
+        "start": 85.41,
+        "end": 111.001,
+        "questions": [
+          {
+            "prompt": "À quelle heure commence la journée de travail de Karim ?",
+            "answer": "À 9 h.",
+            "alternatives": [
+              "À 8 h.",
+              "À 10 h."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-058-extrait-3.mp3",
+        "transcription": "Karim — Et moi, c’est Karim, trente-cinq ans. Je suis responsable des ressources humaines dans une entreprise d’informatique. D’une manière générale, j’aime bien mon travail. On porte le costume-cravate, mais ça ne me dérange pas. C’est vrai, mon patron n’accepte pas les retards, c’est neuf heures, dix-huit heures, tous les jours. Mais il ne me contacte jamais le week-end ou pendant les vacances. Et ça, c’est la liberté.",
+        "sha256": "7c222bdc8fb205152bd3130d484cdb68237894a282e40cb7c06ba2ee6c9f1b3a"
+      }
+    ]
+  },
+  {
+    "id": "065",
+    "title": "Donner son avis sur un achat",
+    "theme": "comparaison",
+    "filename": "65.mp3",
+    "sha256": "94455228fcd43bc79cd17837c38f1f839ac511066100e92b258334deb2942550",
+    "transcriptionPage": 139,
+    "parts": [
+      {
+        "start": 8.92,
+        "end": 97.897,
+        "questions": [
+          {
+            "prompt": "Où Stéphanie a-t-elle acheté la robe ?",
+            "answer": "Aux enchères sur Internet.",
+            "alternatives": [
+              "Dans une boutique de quartier.",
+              "Au marché."
+            ]
+          },
+          {
+            "prompt": "À quel prix compare-t-elle le prix de la robe ?",
+            "answer": "Au prix en solde.",
+            "alternatives": [
+              "Au prix d’une veste noire.",
+              "Au prix d’un sac."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-065-extrait-1.mp3",
+        "transcription": "Stéphanie — Regarde ! Tu as vu la petite robe que j’ai achetée aux enchères sur Internet ?\nClaire — Euh, tu l’as payée cher ?\nStéphanie — Une véritable affaire ! Tu as vu la marque ? Coco de la Lune ! Je l’ai payée 99 euros, c’est moins cher qu’en solde ! C’était la dernière, j’ai fait une offre et je l’ai remportée ! Comment tu la trouves ?\nClaire — Euh, tu comptes vraiment la porter ? Enfin, je veux dire, pour sortir de chez toi ? Parce que…\nStéphanie — Parce que quoi ?\nClaire — C’est une robe qui est originale, avec ses manches de longueurs différentes et ses motifs… Mais moi, enfin, si j’étais toi, je demanderais un remboursement.\nStéphanie — Me faire rembourser ? Une Coco de la Lune à 99 euros ? Tu es folle !\nClaire — Tu peux peut-être l’échanger, tu sais, je ne suis pas certaine que le vert moutarde et le rouge soient vraiment à la mode cet hiver.\nStéphanie — Tu n’y connais rien ! Elle est superbe.\nClaire — Écoute ! Tu connais le site trocdemarques.com ? Je suis sûre que tu pourrais troquer ta robe contre une veste noire ou un sac, disons un truc passe-partout que tu pourras encore porter dans quinze jours. Ou tu pourrais la mettre au dépôt-vente du boulevard.\nStéphanie — Non, mais tu rêves ! Tu ne trouves pas que je suis stylée dans cette robe ?\nClaire — Bon, tu veux vraiment savoir ce que je pense ? Tu as l’air d’un sac dans cette robe.\nStéphanie — Un sac ? C’est la jalousie qui te fait parler ! Non mais, et toi, tu t’es regardée ?",
+        "sha256": "efbeae634554a4310ba56037b385093fc3d4350355f939759b4bf94b61672a53"
+      }
+    ]
+  },
+  {
+    "id": "068",
+    "title": "Échanger des heures de travail",
+    "theme": "quantites",
+    "filename": "68.mp3",
+    "sha256": "961fa5b727c56ac3905e93eabb9b307e40861959297576277398bee48cf915c0",
+    "transcriptionPage": 139,
+    "parts": [
+      {
+        "start": 5.51,
+        "end": 116.665,
+        "questions": [
+          {
+            "prompt": "Quel travail faut-il faire dans l’appartement ?",
+            "answer": "Refaire la plomberie.",
+            "alternatives": [
+              "Installer une porte.",
+              "Poser du carrelage."
+            ]
+          },
+          {
+            "prompt": "Combien de minutes de plomberie peut-on échanger contre quatre heures de peinture ?",
+            "answer": "240 minutes.",
+            "alternatives": [
+              "120 minutes.",
+              "60 minutes."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-068-extrait-1.mp3",
+        "transcription": "Manon — Dis donc, tu ferais bien d’aller chez le coiffeur, toi !\nClaudia — Oui, je sais… Mais tu comprends, on vient d’acheter un appartement, donc en ce moment, on est un peu juste.\nFélix — En plus, il faut refaire la plomberie et je ne suis pas vraiment bricoleur. La peinture, ça va, mais franchement, la plomberie, c’est trop compliqué !\nManon — Pourquoi vous ne faites pas du troc ?\nClaudia — Du troc ?\nManon — Oui, tu ne connais pas l’association « La Trocante » ? Tu t’inscris, tu dis ce que tu sais faire et tu échanges. Toi, Félix, tu sais peindre. Eh bien, tu proposes de faire de la peinture et tu trouves quelqu’un qui propose de la plomberie. Toi, Claudia, tu es une championne du jardinage, donc tu offres du jardinage contre de la coiffure.\nFélix — C’est bien beau, ton système, mais il faut trouver une coiffeuse qui a un jardin et un plombier qui veut refaire sa peinture. C’est pas gagné !\nManon — Attendez, je vous explique. C’est simple, une heure de temps, c’est une heure de temps pour tout le monde. D’accord ?\nClaudia — Oui.\nManon — Par exemple, tu peins une chambre en quatre heures. Eh bien, la chambre que tu as peinte par l’association te rapporte un crédit de 240 minutes-troc. Tu peux échanger ce crédit de minutes contre 240 minutes-troc de plomberie, ou 120 minutes de massage et 120 minutes de baby-sitting, etc.\nFélix — Ah oui, des massages après la peinture, j’en veux !\nClaudia — Félix, je te rappelle qu’on doit refaire la plomberie ! Et c’est un truc qui marche ?\nManon — Mes rideaux, que vous trouvez si beaux, eh bien je les ai fait faire comme ça, contre de la promenade de chiens. Et notre terrasse ?\nClaudia — Je croyais que c’était ton petit copain qui l’avait faite ?\nManon — J’y arrive. Eh bien, à l’époque où on s’est rencontrés, c’était un troqueur de services… mais c’est une autre histoire !",
+        "sha256": "c61570c282673afc89419820d3a95afa99692e18178d2bc8d0c8e7682b889f35"
+      }
+    ]
+  },
+  {
+    "id": "070",
+    "title": "Donner son avis sur le commerce équitable",
+    "theme": "opinion",
+    "filename": "70.mp3",
+    "sha256": "0e2287613f53e5cbf635670833db63a9fa46c4b2d1b8e2fc393c591a7211f57b",
+    "transcriptionPage": 140,
+    "parts": [
+      {
+        "start": 4.74,
+        "end": 38.44,
+        "questions": [
+          {
+            "prompt": "Selon Zoé, comment le commerce équitable aide-t-il les producteurs ?",
+            "answer": "Ils sont payés au juste prix.",
+            "alternatives": [
+              "Ils travaillent moins d’heures.",
+              "Ils vendent toujours près de chez eux."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-070-extrait-1.mp3",
+        "transcription": "Zoé — Je m’appelle Zoé. Moi, j’achète des vêtements et des aliments équitables depuis longtemps. Ce qui me plaît dans le commerce équitable, c’est que ce n’est pas de la charité, tout le monde y trouve son compte : les producteurs sont payés au juste prix et le consommateur a un produit de qualité. Et puis, savoir que quand je mange du chocolat, je participe à rétablir l’équilibre Nord-Sud, ça me permet à la fois d’être gourmande et d’avoir bonne conscience.",
+        "sha256": "75c03b2895950cdcfcaf8576aa12299954282ef147313092f21f60331d70241a"
+      },
+      {
+        "start": 39.54,
+        "end": 59.81,
+        "questions": [
+          {
+            "prompt": "Quand Magali pense-t-elle acheter des produits équitables ?",
+            "answer": "Quand les prix seront plus bas.",
+            "alternatives": [
+              "Quand sa famille sera plus grande.",
+              "Quand le magasin sera plus près."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-070-extrait-2.mp3",
+        "transcription": "Magali — Je m’appelle Magali. En effet, les produits équitables, c’est bien, mais honnêtement, quand on a une famille et un petit revenu, ce n’est pas envisageable. C’est peut-être le juste prix pour le producteur, mais pas encore pour le consommateur. Quand les prix seront plus bas, peut-être que j’achèterai quelques produits.",
+        "sha256": "8d5abcf9e48866ee733b5ef63662e944a23f0203d37340868fb2b28c68e57dfd"
+      },
+      {
+        "start": 60.48,
+        "end": 99.25,
+        "questions": [
+          {
+            "prompt": "À qui Louis préfère-t-il acheter ses produits bio ?",
+            "answer": "À des producteurs près de chez lui.",
+            "alternatives": [
+              "À des vendeurs sur Internet.",
+              "À des producteurs à l’étranger."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-070-extrait-3.mp3",
+        "transcription": "Louis — Je m’appelle Louis. J’achète de temps en temps du café, du thé, des bananes, mais je me pose des questions. Est-ce que ce sont vraiment des produits équitables, ou est-ce un argument commercial pour nous faire payer plus cher ? Est-ce que le producteur s’y retrouve vraiment ? Et les intermédiaires ? Parce qu’entre le champ de cacao et mon supermarché, il doit y en avoir, des intermédiaires ! Moi, je préfère acheter du bio à des producteurs locaux. Au moins, je sais d’où ça vient et comment c’est cultivé. Et en plus, c’est meilleur pour la couche d’ozone !",
+        "sha256": "48c7aeccb74f3f0b929f6d537159f66c97780ccf05fb46ca73e074e2acc2664b"
+      },
+      {
+        "start": 100.69,
+        "end": 121.249,
+        "questions": [
+          {
+            "prompt": "Pourquoi Florent ne lit-il pas les étiquettes en détail ?",
+            "answer": "Il manque de temps.",
+            "alternatives": [
+              "Il ne porte pas ses lunettes.",
+              "Les produits n’ont pas d’étiquette."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-070-extrait-4.mp3",
+        "transcription": "Florent — Je m’appelle Florent. Ce que je pense du commerce équitable ? Moi, je suis d’accord sur le principe, mais franchement, je travaille cinquante heures par semaine et je n’ai pas de temps à perdre au supermarché pour lire en détail les étiquettes, et encore moins pour aller dans des magasins spécialisés. J’avoue que si j’en prends parfois, c’est plutôt par hasard.",
+        "sha256": "e34ec0298fe5995e9d8618fad07bdfa74279510fd1a3f25e8598ecae7f89977b"
+      }
+    ]
+  },
+  {
+    "id": "072",
+    "title": "Trois avis après une exposition",
+    "theme": "opinion",
+    "filename": "72.mp3",
+    "sha256": "e6efb3f408ee58e2c90dce2259997fd13777bcf783dab3a006ba555361502dbc",
+    "transcriptionPage": 140,
+    "parts": [
+      {
+        "start": 7.39,
+        "end": 26.27,
+        "questions": [
+          {
+            "prompt": "Combien de fois Antoine est-il venu à cette exposition ?",
+            "answer": "Deux fois.",
+            "alternatives": [
+              "Une fois.",
+              "Trois fois."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-072-extrait-1.mp3",
+        "transcription": "Journaliste — Bonjour, avez-vous aimé l’exposition ?\nAntoine — Alors moi, j’ai adoré ! C’est très original ! C’est la deuxième fois que je viens. Ces lignes, ces couleurs, cette créativité ! Il faut absolument que je fasse découvrir cet artiste à mes amis.",
+        "sha256": "fa631174b3e5fae80fa6ad60f4bf11103687aa0da46974cb8f2569b23c2cc158"
+      },
+      {
+        "start": 26.58,
+        "end": 44.79,
+        "questions": [
+          {
+            "prompt": "Selon Laure, qui pourrait faire aussi bien que l’artiste ?",
+            "answer": "Un enfant de 5 ans.",
+            "alternatives": [
+              "Un autre artiste.",
+              "Un journaliste."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-072-extrait-2.mp3",
+        "transcription": "Laure — Alors moi, pas du tout. De l’art ? J’espère que vous plaisantez ! C’est infantile ! Vous voulez que je vous dise ? Un enfant de cinq ans peut en faire autant. Tenez, donnez des crayons de couleur à mon petit neveu et je suis sûre qu’il fera aussi bien. Oh, c’est une escroquerie !",
+        "sha256": "b31dcb3771ed1fb430d9affcef1125f5d3ba132b390a6b6b375a919112d95c9e"
+      },
+      {
+        "start": 46.03,
+        "end": 63.337,
+        "questions": [
+          {
+            "prompt": "Quelle impression Tania a-t-elle après l’exposition ?",
+            "answer": "Une impression étrange.",
+            "alternatives": [
+              "Une impression de joie.",
+              "Une impression d’ennui."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-072-extrait-3.mp3",
+        "transcription": "Tania — Je ne peux pas dire que j’ai détesté, non, mais ça me laisse une impression étrange. Je suis mal à l’aise devant ces personnages difformes et grossiers, mais en même temps impressionnants. Je ne crois pas que je revienne, mais c’est à voir.",
+        "sha256": "d00d2dc09b4501700a95aef8cb7914cb58e49616c50e9e0d873527f387416d15"
+      }
+    ]
+  },
+  {
+    "id": "075",
+    "title": "Proposer un restaurant pour un anniversaire",
+    "theme": "inviter",
+    "filename": "75.mp3",
+    "sha256": "7e7dcc333d56199517c53daef85588324e52cf1a9085b4676507c587373f0032",
+    "transcriptionPage": 140,
+    "parts": [
+      {
+        "start": 3.9,
+        "end": 76.129,
+        "questions": [
+          {
+            "prompt": "Pour quelle occasion les amis veulent-ils sortir ?",
+            "answer": "Pour l’anniversaire de Victor.",
+            "alternatives": [
+              "Pour la réussite d’un examen.",
+              "Pour le départ d’un collègue."
+            ]
+          },
+          {
+            "prompt": "Quelle est la particularité du dernier restaurant proposé ?",
+            "answer": "On y mange dans le noir.",
+            "alternatives": [
+              "On y mange en silence.",
+              "On y mange dehors."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-075-extrait-1.mp3",
+        "transcription": "Éléonore — J’aimerais bien qu’on aille au restaurant pour l’anniversaire de Victor. Tu as une idée ?\nBertrand — Le restaurant de fromages, ça vous dit ?\nLucie — Oh, non ! Je ne suis pas sûre que Victor veuille encore y aller. On y a dîné deux fois le mois dernier. Si on allait dans un bar à huîtres ?\nÉléonore — Beurk ! L’idée de manger un animal vivant me dégoûte.\nBertrand — J’ai une idée : le resto dans le noir. On y mange dans le noir complet !\nÉléonore — Et qu’est-ce qu’on mange ?\nBertrand — C’est la surprise ! Comme tu ne vois rien, tu dois deviner ce que tu manges. Et ce n’est pas facile. Il faut aussi que tu sois très attentif à tes gestes : utiliser la fourchette, le couteau et ton verre sans les voir, c’est tout un art !\nLucie — Mais si on sort tous ensemble, c’est pour se voir et pour parler, pas pour s’enfermer dans le noir et ne pas savoir ce qu’on mange.\nBertrand — Mais dans le noir, tu peux parler ! Et puis c’est souvent assez drôle, tu discutes avec tes voisins. Je réserve, je vous assure que c’est très bon en plus. Ah, un détail : il faut que ce soir-là vous portiez des vêtements faciles à laver, parce que quand on mange les yeux fermés, il y a parfois des accidents.",
+        "sha256": "a484a6229a0cb41acc106a711afd2eaf06fb2f2ccc48ba259ae4c06cfeffe9a0"
+      }
+    ]
+  },
+  {
+    "id": "080",
+    "title": "Annoncer le programme d’une émission",
+    "theme": "futur-simple",
+    "filename": "80.mp3",
+    "sha256": "50c640c4717794c7ac5419733f6ed0b88656ae068871d150304f50ffa4632a5e",
+    "transcriptionPage": 140,
+    "parts": [
+      {
+        "start": 4.75,
+        "end": 64.537,
+        "questions": [
+          {
+            "prompt": "Quel animal Zoé a-t-elle sculpté à l’entrée de la ville ?",
+            "answer": "Un lapin rose.",
+            "alternatives": [
+              "Une cigogne blanche.",
+              "Un chat noir."
+            ]
+          },
+          {
+            "prompt": "De quelle ville Zoé parlera-t-elle pour son exposition ?",
+            "answer": "De Berlin.",
+            "alternatives": [
+              "De Paris.",
+              "De Lille."
+            ]
+          },
+          {
+            "prompt": "Quel verbe annonce une action à venir ?",
+            "answer": "Rejoindra.",
+            "alternatives": [
+              "Connaissez.",
+              "Se trouve."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-080-extrait-1.mp3",
+        "transcription": "Zoé Schmitt nous rejoindra en fin de matinée pour notre émission « J’ai quelque chose à vous dire ». Vous ne connaissez peut-être pas le nom de Zoé Schmitt, mais vous connaissez tous son œuvre. Le gigantesque lapin rose qui se trouve à l’entrée de la ville ? C’est une de ses premières sculptures, tout comme la cigogne à tête de femme sur la place de la mairie. Zoé viendra nous parler de son œuvre et de son exposition à Berlin qui vient d’ouvrir ses portes le 12 avril dernier. Mais elle est aussi là pour nous sensibiliser au problème de l’autisme. Elle nous expliquera comment, à travers son association « La Parole cachée », elle fait découvrir la sculpture à de jeunes autistes et ce que lui apporte ce travail. Vous pourrez lui poser des questions en direct au 03 83 45 78 89 ou par Internet sur notre site. Il est 8 h 15, et tout de suite la météo.",
+        "sha256": "f55727df54ad7b68dd91a3e9839ef933039cab8a22c970420f97b8e803ef7f02"
+      }
+    ]
+  }
+]

@@ -3,6 +3,7 @@ import { normalizeEditorialBank } from '@/tcf/editorial-json.mjs'
 import { editoListeningSources } from '@/tcf/edito-listening'
 import { bonjourListening } from './bonjour-listening'
 import { communicationProgressiveListening } from './communication-progressive-listening'
+import { mobileA2Listening } from './listening-collections'
 import { GRAMMAR_CO_LEVELS, GRAMMAR_CO_THEMES, grammarCoThemeForType, type GrammarCoLevel, type GrammarCoThemeId } from './co-themes'
 import type { TcfCoComplet } from '@/tcf/types'
 
@@ -12,7 +13,7 @@ export type GrammarCoEntry = {
   audioChecked: boolean
   status: 'audio-only' | 'transcribed' | 'complete'
   transcriptionReview?: { status: 'automatic_cross_check_and_text_review'; sourceSha256: string; reading: 'parakeet' | 'whisper_fr' | 'editorial'; humanListening: false }
-  source: { uploadId: string; filename: string; sha256: string; start: number; end: number }
+  source: { uploadId: string; filename: string; sha256: string; start: number; end: number; collection?: string }
   exercise: TcfCoComplet
 }
 export const GRAMMAR_CO_BANK: GrammarCoEntry[] = [
@@ -21,6 +22,7 @@ export const GRAMMAR_CO_BANK: GrammarCoEntry[] = [
     grammarTheme ? [{ theme: grammarTheme, level, status: 'complete', audioChecked: true, source, exercise }] : []),
   ...bonjourListening,
   ...communicationProgressiveListening,
+  ...mobileA2Listening,
 ]
 export function grammarCoEntries(theme: GrammarCoThemeId, level: GrammarCoLevel, bank: readonly GrammarCoEntry[] = GRAMMAR_CO_BANK) {
   return bank.filter(entry=>{

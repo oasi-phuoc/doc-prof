@@ -182,6 +182,18 @@ export const GRAM_SUBTHEMES: GramSubtheme[] = [
     topic: 'gram-decrire',
     theoryTypeIds: ['gram-f15-theorie'],
   },
+  {
+    id: 'adverbes-maniere',
+    label: 'Les adverbes de manière',
+    topic: 'gram-decrire',
+    theoryTypeIds: [],
+  },
+  {
+    id: 'faire-infinitif',
+    label: 'Faire faire une action',
+    topic: 'gram-action',
+    theoryTypeIds: [],
+  },
 ]
 
 /** Sous-thèmes dérivés des fiches théorie (autres thèmes SCAI, PDF). */

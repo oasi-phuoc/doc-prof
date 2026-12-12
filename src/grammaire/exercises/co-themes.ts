@@ -57,6 +57,11 @@ export const GRAMMAR_CO_THEMES = [
   {id:'negation',label:'La négation ne … pas',topic:'gram-present',subId:'a8',existing:true},
   {id:'quantites',label:'Exprimer une quantité',topic:'gram-aliments',subId:'co-quantites'},
   {id:'condition',label:'Exprimer une condition',topic:'gram-avenir',subId:'co-condition'},
+  {id:'duree',label:'La durée',topic:'gram-temps',subId:'e3',existing:true},
+  {id:'imparfait-passe',label:'Imparfait ou passé composé',topic:'gram-passe',subId:'imparfait-ou-pc',existing:true},
+  {id:'obligation',label:'Verbes modaux',topic:'gram-conseiller',subId:'modaux',existing:true},
+  {id:'but',label:'Exprimer un but',topic:'gram-exprimer',subId:'k5',existing:true},
+  {id:'futur-simple',label:'Le futur simple',topic:'gram-avenir',subId:'futur-simple',existing:true},
 ] as const
 export type GrammarCoThemeId = (typeof GRAMMAR_CO_THEMES)[number]['id']
 export const GRAMMAR_CO_LEVELS = ['A1', 'A2', 'B1'] as const

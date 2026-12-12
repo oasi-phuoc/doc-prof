@@ -46,6 +46,17 @@ export function GrammarSupportPicker({ group, block, onChange }: {
 }) {
   const options = grammarSkillSupports(group)
   const current = grammarChosenSupport(block, options)
+  const groups = new Map<string, { id: string; label: string; options: { value: string; label: string }[] }>()
+  for (const { source, supports } of options) {
+    for (const support of supports) {
+      const collection = support.kind === 'audio' ? support.entry.source.collection : undefined
+      const id = collection ? `collection:${collection}` : source.type.id
+      const category = groups.get(id) ?? { id, label: collection ?? source.label, options: [] }
+      const label = collection ? `${source.label} · ${support.label.replace(`${collection} · `, '')}` : support.label
+      category.options.push({ value: grammarSupportKey(source, support), label: `${label} · ${support.level}` })
+      groups.set(id, category)
+    }
+  }
   function chooseSupport(choice: string) {
     if (!canReplaceActivitySupport(block)) return
     if (!choice) {
@@ -62,11 +73,7 @@ export function GrammarSupportPicker({ group, block, onChange }: {
     }
   }
   return <SupportBankSelect label={supportBankLabels[group.skill]} value={current ?? ''} onChange={chooseSupport}
-    groups={options.filter(({ supports }) => supports.length).map(({ source, supports }) => ({
-      id: source.type.id,
-      label: source.label,
-      options: supports.map((support) => ({ value: grammarSupportKey(source, support), label: `${support.label} · ${support.level}` })),
-    }))}>
+    groups={[...groups.values()]}>
     {group.skill !== 'CO' && <option value="">{block.grammarSnapshot?.editedInLibre && !current ? 'Sélection de la fiche' : 'Tirage automatique'}</option>}
     {group.skill === 'CO' && !current && <option value="" disabled>Choisir un audio</option>}
   </SupportBankSelect>

@@ -107,6 +107,11 @@ import { discourseDecks } from './daily/discourse'
 import { practiceDecks } from './daily/practice'
 import { foundationDecks } from './daily/foundations'
 import { bonjourDecks } from './daily/bonjour'
+import { progressiveA1 } from './progressive/a1'
+import { progressiveA2Forms } from './progressive/a2-forms'
+import { progressiveA2Sentences } from './progressive/a2-sentences'
+import { progressiveB1 } from './progressive/b1'
+import { mobileA2ServiceBank } from './progressive/mobile-a2'
 import { activityDailyBanks } from './daily-bank-aliases'
 import type { ExerciseType } from '@/math/types'
 import { assertGrammarBank } from './validation'
@@ -127,6 +132,8 @@ export const GRAMMAR_ACTIVE_BANKS = [
   ...GRAMMAR_PILOT_BANKS, ...pdfExerciseBanks,
   ...communicationDecks, ...everydayDecks, ...descriptionDecks, ...storyDecks, ...discourseDecks,
   ...foundationDecks, ...practiceDecks, ...bonjourDecks,
+  ...progressiveA1, ...progressiveA2Forms, ...progressiveA2Sentences, ...progressiveB1,
+  mobileA2ServiceBank,
 ]
 GRAMMAR_ACTIVE_BANKS.forEach(assertGrammarBank)
 
