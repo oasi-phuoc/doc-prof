@@ -1,0 +1,226 @@
+{
+  "theorie/detourees/appeler-paul": {
+    "id": "quotidien-detourees-appeler-paul",
+    "src": "/lib/images/grammaire/curriculum/sha256/50bf1a6eb4b874589e7c97773d5e0c500db8d41de780228e637b68d0a8169129.webp",
+    "sha256": "50bf1a6eb4b874589e7c97773d5e0c500db8d41de780228e637b68d0a8169129",
+    "alt": "Un homme debout parle au téléphone dans un espace d’accueil.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/50bf1a6eb4b874589e7c97773d5e0c500db8d41de780228e637b68d0a8169129.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "theorie/detourees/demander-un-verre-deau": {
+    "id": "quotidien-detourees-demander-un-verre-deau",
+    "src": "/lib/images/grammaire/curriculum/sha256/1d2f7fb6e6d262ae5b9c74e17874ccf9c87bbe81f8495d5281f3b02896de8975.webp",
+    "sha256": "1d2f7fb6e6d262ae5b9c74e17874ccf9c87bbe81f8495d5281f3b02896de8975",
+    "alt": "Une cliente parle à un serveur devant un verre et un pichet d’eau.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/1d2f7fb6e6d262ae5b9c74e17874ccf9c87bbe81f8495d5281f3b02896de8975.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "theorie/detourees/donner-un-livre-a-lina": {
+    "id": "quotidien-detourees-donner-un-livre-a-lina",
+    "src": "/lib/images/grammaire/curriculum/sha256/7c428298787e2327bfdce3dbfc5596bc53da118b1d16f25c9ef54cc714bb517c.webp",
+    "sha256": "7c428298787e2327bfdce3dbfc5596bc53da118b1d16f25c9ef54cc714bb517c",
+    "alt": "Un homme passe un livre à une femme dans une bibliothèque.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/7c428298787e2327bfdce3dbfc5596bc53da118b1d16f25c9ef54cc714bb517c.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "theorie/detourees/parler-en-francais": {
+    "id": "quotidien-detourees-parler-en-francais",
+    "src": "/lib/images/grammaire/curriculum/sha256/ea481e0e1399232d53db261d66f6db4205062584aeaee30a605f9ce3d75cb94a.webp",
+    "sha256": "ea481e0e1399232d53db261d66f6db4205062584aeaee30a605f9ce3d75cb94a",
+    "alt": "Deux adultes debout discutent devant la porte d’une salle de cours.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/ea481e0e1399232d53db261d66f6db4205062584aeaee30a605f9ce3d75cb94a.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "theorie/detourees/prendre-le-bus": {
+    "id": "quotidien-detourees-prendre-le-bus",
+    "src": "/lib/images/grammaire/curriculum/sha256/4aff10303e153bb36d96b0779e3a10d90e9d8e80653b10be521da9d94b32db86.webp",
+    "sha256": "4aff10303e153bb36d96b0779e3a10d90e9d8e80653b10be521da9d94b32db86",
+    "alt": "Une voyageuse monte dans un bus.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/4aff10303e153bb36d96b0779e3a10d90e9d8e80653b10be521da9d94b32db86.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "theorie/detourees/ranger-la-salle": {
+    "id": "quotidien-detourees-ranger-la-salle",
+    "src": "/lib/images/grammaire/curriculum/sha256/dfd0a9d0d177865a766e50571be198fb74b0002d7b3ad6bcf1b12d55b5ac6fc0.webp",
+    "sha256": "dfd0a9d0d177865a766e50571be198fb74b0002d7b3ad6bcf1b12d55b5ac6fc0",
+    "alt": "Une personne range une chaise sous une table.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/dfd0a9d0d177865a766e50571be198fb74b0002d7b3ad6bcf1b12d55b5ac6fc0.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "theorie/detourees/remplir-une-gourde": {
+    "id": "quotidien-detourees-remplir-une-gourde",
+    "src": "/lib/images/grammaire/curriculum/sha256/57b73ded7c5954ba4e070fa2c27fd9c57ecf53eb37641b27f24624f0ea306889.webp",
+    "sha256": "57b73ded7c5954ba4e070fa2c27fd9c57ecf53eb37641b27f24624f0ea306889",
+    "alt": "Une femme debout remplit sa gourde à une fontaine.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/57b73ded7c5954ba4e070fa2c27fd9c57ecf53eb37641b27f24624f0ea306889.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "theorie/detourees/venir-a-velo": {
+    "id": "quotidien-detourees-venir-a-velo",
+    "src": "/lib/images/grammaire/curriculum/sha256/42761c37d04e0ecce460135d308137a5e926f0d517676decd7d2273e766b1697.webp",
+    "sha256": "42761c37d04e0ecce460135d308137a5e926f0d517676decd7d2273e766b1697",
+    "alt": "Une personne se déplace à vélo avec un casque.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/42761c37d04e0ecce460135d308137a5e926f0d517676decd7d2273e766b1697.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "theorie/montrer-ou-on-habite": {
+    "id": "quotidien-montrer-ou-on-habite",
+    "src": "/lib/images/grammaire/curriculum/sha256/af48e7d1118f94ddde4413cae5db66faf4b9d7875714c695074d7e6c5ff1443d.webp",
+    "sha256": "af48e7d1118f94ddde4413cae5db66faf4b9d7875714c695074d7e6c5ff1443d",
+    "alt": "Une femme montre l’entrée de son immeuble à une autre femme.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/af48e7d1118f94ddde4413cae5db66faf4b9d7875714c695074d7e6c5ff1443d.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "theorie/montrer-son-sac-aux-objets-trouves": {
+    "id": "quotidien-montrer-son-sac-aux-objets-trouves",
+    "src": "/lib/images/grammaire/curriculum/sha256/5b13845d462fa9d894d23577363b8d85efbca802c9b6e0fcda594741352b608b.webp",
+    "sha256": "5b13845d462fa9d894d23577363b8d85efbca802c9b6e0fcda594741352b608b",
+    "alt": "Un voyageur montre un sac au comptoir des objets trouvés.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/5b13845d462fa9d894d23577363b8d85efbca802c9b6e0fcda594741352b608b.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "theorie/montrer-une-valise-au-comptoir": {
+    "id": "quotidien-montrer-une-valise-au-comptoir",
+    "src": "/lib/images/grammaire/curriculum/sha256/53247081c52f2ae886c0426dedc88c983f014e5f2df80afc691cdabc7f2903d8.webp",
+    "sha256": "53247081c52f2ae886c0426dedc88c983f014e5f2df80afc691cdabc7f2903d8",
+    "alt": "Une voyageuse tient sa valise près d’un agent au comptoir de la gare.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/53247081c52f2ae886c0426dedc88c983f014e5f2df80afc691cdabc7f2903d8.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "theorie/ranger-ses-cahiers-en-fin-de-cours": {
+    "id": "quotidien-ranger-ses-cahiers-en-fin-de-cours",
+    "src": "/lib/images/grammaire/curriculum/sha256/88be3d8dab6a1c144efd261f8fd5336ee3829b8c5c106be3afd2b6c27b66772f.webp",
+    "sha256": "88be3d8dab6a1c144efd261f8fd5336ee3829b8c5c106be3afd2b6c27b66772f",
+    "alt": "Une personne range ses cahiers dans un sac après le cours.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/88be3d8dab6a1c144efd261f8fd5336ee3829b8c5c106be3afd2b6c27b66772f.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "bienvenue/classe": {
+    "id": "bienvenue-classe",
+    "src": "/lib/images/grammaire/curriculum/sha256/e15670a1e362aff3e012b0228baa6f7aecb87c3b9967c25f7fd608a5d7e0ef83.webp",
+    "sha256": "e15670a1e362aff3e012b0228baa6f7aecb87c3b9967c25f7fd608a5d7e0ef83",
+    "alt": "Une apprenante interroge son enseignant devant des fournitures de classe.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/e15670a1e362aff3e012b0228baa6f7aecb87c3b9967c25f7fd608a5d7e0ef83.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "bienvenue/achats": {
+    "id": "bienvenue-achats",
+    "src": "/lib/images/grammaire/curriculum/sha256/5a4ffda009b5cead139c158eb2f43cf230b6cf70be10c097b113636727d63ced.webp",
+    "sha256": "5a4ffda009b5cead139c158eb2f43cf230b6cf70be10c097b113636727d63ced",
+    "alt": "Un client parle avec une boulangère au comptoir.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/5a4ffda009b5cead139c158eb2f43cf230b6cf70be10c097b113636727d63ced.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "bienvenue/direction": {
+    "id": "bienvenue-direction",
+    "src": "/lib/images/grammaire/curriculum/sha256/0a86db989fd8dfcd19e3b1410c873406f03884aeff10b6e95d8fe0099d0a49c7.webp",
+    "sha256": "0a86db989fd8dfcd19e3b1410c873406f03884aeff10b6e95d8fe0099d0a49c7",
+    "alt": "Une personne indique une direction à un passant qui tient un plan.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/0a86db989fd8dfcd19e3b1410c873406f03884aeff10b6e95d8fe0099d0a49c7.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  },
+  "bienvenue/parcours-pro": {
+    "id": "bienvenue-parcours-pro",
+    "src": "/lib/images/grammaire/curriculum/sha256/8155b7ea76126069fa642498f28f98ac203e7e17a11610e0335fb1216f702dca.webp",
+    "sha256": "8155b7ea76126069fa642498f28f98ac203e7e17a11610e0335fb1216f702dca",
+    "alt": "Une candidate présente ses documents à une recruteuse.",
+    "width": 704,
+    "height": 528,
+    "source": {
+      "path": "/lib/images/grammaire/curriculum/sha256/8155b7ea76126069fa642498f28f98ac203e7e17a11610e0335fb1216f702dca.webp",
+      "manifest": "docs/grammaire/implementation/bienvenue-illustrations.json",
+      "rights": "project-generated",
+      "note": "Scène originale peinte, illustrée avec les références de style TCF de la série Réussir DELF A1 et revue en paysage 4:3."
+    }
+  }
+}
