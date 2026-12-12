@@ -45440,7 +45440,7 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/bibliotheque/03-bibliotheque-inscription.webp",
-      "sha256": "1a256c73074c20f4b156cbc3f633423af4081a9aa138d3910d58afe0b27742e3",
+      "sha256": "96693abc20a4ef65f8a25b9a5eb8d3ee4a02ebcbe24c647f3cb972ba94018424",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "03 bibliotheque inscription",
@@ -45455,7 +45455,7 @@
         "comptoir",
         "bibliothèque"
       ],
-      "review_note": "Inscription redessinée dans le style peint TCF ; mains naturellement posées au comptoir et sur le sac.",
+      "review_note": "Inscription redessinée d’après les références TCF du club photo et du club musique. Les deux interlocuteurs et la carte posée sur le comptoir restent lisibles.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot060.json"
     },
     {
@@ -169797,7 +169797,7 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-      "sha256": "bcf6e7aed06287ec7edfc64a08dfd661480eea0499d04efb8441f298bfdbd15b",
+      "sha256": "dd157ee7351d8c7666d077890a69e6d59fcb0712f0154c2619adaf944a567041",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Présenter sa carte d’identité au cinéma",
@@ -169811,7 +169811,7 @@
         "spectateur",
         "contrôle"
       ],
-      "review_note": "Poignets et prise de la carte revus, appuis des deux personnages vérifiés.",
+      "review_note": "Le spectateur présente sa carte sur les doigts, paume ouverte et visible vers le haut. Les corps et les appuis sont lisibles dans le style peint des références photo et musique.",
       "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
     },
     {
