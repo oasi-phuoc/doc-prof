@@ -34,6 +34,8 @@ Les quinze lots sont accessibles dans le générateur. Les six sous-thèmes de s
 
 Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et publier un lot vérifié avant le thème suivant. La première intégration grammaticale valide l’accès au sélecteur PO et la persistance. Les sujets d’un même thème restent rattachés à cette entrée, y compris quand plusieurs sous-thèmes sont terminés.
 
+**Lot de 100 sujets A2.** Les sujets sont accessibles dans « Production orale (PO) », puis « Sujet oral ». Chaque fiche comprend une scène, deux rôles, un dialogue modèle et des critères pour le corrigé. Il reste 367 sujets A1/A2 à illustrer en Grammaire et 30 sujets illustrés à intégrer. [Registre des 100 scènes](po-illustree-a2-lot-100.json)
+
 ### [Entrer en contact](entrer-contact.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
@@ -71,7 +73,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [La phrase exclamative](exclamation.md#c4) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Intention et exclamation naturelle | — |
+| [La phrase exclamative](exclamation.md#c4) | P2 | 5 / 5 / 0 | Illustrer et intégrer les 8 autres sujets | [Médias contrôlés 2/10](po-illustree-a2-lot-100.json) · intégré 2/10 | Intention et exclamation naturelle | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
 
 ### [Parler d’une activité](activite.md)
 
@@ -86,7 +88,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Les prépositions de lieu](espace.md#e1) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Position identifiable à l’image | — |
-| [Autres prépositions et adverbes de lieu](espace.md#e6) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Repères et trajet, du point de vue du rôle | — |
+| [Autres prépositions et adverbes de lieu](espace.md#e6) | P2 | 5 / 5 / 0 | Illustrer et intégrer les 7 autres sujets | [Médias contrôlés 3/10](po-illustree-a2-lot-100.json) · intégré 3/10 | Repères et trajet, du point de vue du rôle | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
 
 ### [Se situer dans le temps](temps.md)
 
@@ -95,7 +97,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 | [Le moment](temps.md#e2) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Heure ou jour sur la fiche | — |
 | [La durée](temps.md#e3) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Durée et point de départ | — |
 | [La fréquence](temps.md#e4) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Fréquence donnée par la carte | — |
-| [La succession](temps.md#e5) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Ordre des actions | — |
+| [La succession](temps.md#e5) | P2 | 5 / 5 / 0 | Illustrer et intégrer les 5 autres sujets | [Médias contrôlés 5/10](po-illustree-a2-lot-100.json) · intégré 5/10 | Ordre des actions | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
 
 ### [Demander et proposer](demander.md)
 
@@ -112,15 +114,15 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 | [La météo](decrire.md#f4) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Phénomène visible et formulation | — |
 | [Les adjectifs qualificatifs](decrire.md#f7) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Détail visible et accord | — |
 | [Les professions](decrire.md#f8) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Métier et gestes du rôle | — |
-| [La comparaison](decrire.md#f9) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Ensemble, critère et signe de comparaison | — |
-| [Le superlatif](decrire.md#f13) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Critère et ensemble du superlatif | — |
+| [La comparaison](decrire.md#f9) | P2 | 5 / 5 / 0 | Illustrer et intégrer les 8 autres sujets | [Médias contrôlés 2/10](po-illustree-a2-lot-100.json) · intégré 2/10 | Ensemble, critère et signe de comparaison | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
+| [Le superlatif](decrire.md#f13) | P2 | 5 / 5 / 0 | Illustrer et intégrer les 7 autres sujets | [Médias contrôlés 3/10](po-illustree-a2-lot-100.json) · intégré 3/10 | Critère et ensemble du superlatif | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
 
 ### [Conseiller quelqu’un](conseiller.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Devoir et pouvoir au conditionnel](conseiller.md#f10) | P2 | 0 / 10 / 0 | Revue des visuels Santé terminée · reprendre les 2 scènes appariées | Scénarisé · médias 0/10 · intégré 0/10 | Conseil poli et relance cohérente | — |
-| [L’impératif](conseiller.md#f11) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Ordre et impératif affirmatif ou négatif | — |
+| [Devoir et pouvoir au conditionnel](conseiller.md#f10) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-lot-100.json) · intégré 10/10 | Conseil poli et relance cohérente | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
+| [L’impératif](conseiller.md#f11) | P2 | 5 / 5 / 0 | Illustrer et intégrer les 8 autres sujets | [Médias contrôlés 2/10](po-illustree-a2-lot-100.json) · intégré 2/10 | Ordre et impératif affirmatif ou négatif | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
 
 ### [Parler des aliments](aliments.md)
 
@@ -133,39 +135,39 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Imparfait ou passé composé](passe.md#imparfait-ou-pc) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Événement et décor | — |
-| [Imparfait](passe.md#imparfait) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Habitude ou état passé | — |
+| [Imparfait ou passé composé](passe.md#imparfait-ou-pc) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 3 autres sujets | [Médias contrôlés 7/10](po-illustree-a2-lot-100.json) · intégré 7/10 | Événement et décor | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
+| [Imparfait](passe.md#imparfait) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 3 autres sujets | [Médias contrôlés 7/10](po-illustree-a2-lot-100.json) · intégré 7/10 | Habitude ou état passé | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
 
 ### [Les pronoms](pronoms.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Les pronoms COD](pronoms.md#i4) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Antécédent et reprise par le COD | — |
+| [Les pronoms COD](pronoms.md#i4) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 3 autres sujets | [Médias contrôlés 7/10](po-illustree-a2-lot-100.json) · intégré 7/10 | Antécédent et reprise par le COD | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
 | [Les pronoms indéfinis](pronoms.md#i6) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Présence ou absence, référent explicite | — |
 
 ### [Parler d’une action](action.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Le présent progressif](action.md#j1) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Sujet et action en cours | — |
-| [Le passé récent](action.md#j2) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Trace de l’action récente | — |
-| [Le gérondif](action.md#j3) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Même sujet pour les deux actions | — |
+| [Le présent progressif](action.md#j1) | P2 | 5 / 5 / 0 | Illustrer et intégrer les 7 autres sujets | [Médias contrôlés 3/10](po-illustree-a2-lot-100.json) · intégré 3/10 | Sujet et action en cours | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
+| [Le passé récent](action.md#j2) | P2 | 5 / 5 / 0 | Illustrer et intégrer les 6 autres sujets | [Médias contrôlés 4/10](po-illustree-a2-lot-100.json) · intégré 4/10 | Trace de l’action récente | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
+| [Le gérondif](action.md#j3) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 4 autres sujets | [Médias contrôlés 6/10](po-illustree-a2-lot-100.json) · intégré 6/10 | Même sujet pour les deux actions | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
 
 ### [Parler de l’avenir](avenir.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Futur proche](avenir.md#futur-proche) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Projet immédiat et verbe à l’infinitif | — |
-| [Futur simple](avenir.md#futur-simple) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Repère temporel et conjugaison | — |
-| [Futur proche ou futur simple](avenir.md#futur-proche-ou-simple) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Intention de chaque formulation | — |
-| [Hypothèse sur le futur](avenir.md#hypothese-futur) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Présent après si et conséquence au futur | — |
+| [Futur simple](avenir.md#futur-simple) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 3 autres sujets | [Médias contrôlés 7/10](po-illustree-a2-lot-100.json) · intégré 7/10 | Repère temporel et conjugaison | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
+| [Futur proche ou futur simple](avenir.md#futur-proche-ou-simple) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 6 autres sujets | [Médias contrôlés 4/10](po-illustree-a2-lot-100.json) · intégré 4/10 | Intention de chaque formulation | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
+| [Hypothèse sur le futur](avenir.md#hypothese-futur) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 3 autres sujets | [Médias contrôlés 7/10](po-illustree-a2-lot-100.json) · intégré 7/10 | Présent après si et conséquence au futur | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
 
 ### [Parler des faits divers](faits.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Discours direct et indirect](faits.md#j7) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Auteur et fidélité du discours rapporté | — |
-| [Le conditionnel (emploi)](faits.md#j8) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Politesse et demande comprise | — |
+| [Le conditionnel (emploi)](faits.md#j8) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 2 autres sujets | [Médias contrôlés 8/10](po-illustree-a2-lot-100.json) · intégré 8/10 | Politesse et demande comprise | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
 | [L’hypothèse avec si](faits.md#j9) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Condition hypothétique et conséquence | — |
 | [Le conditionnel passé](faits.md#j10) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Contexte passé et conséquence irréalisée | — |
 
@@ -174,13 +176,13 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Les connecteurs](argumenter.md#k2) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Lien logique entre arguments | — |
-| [Approuver et désapprouver](argumenter.md#k1) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Avis et raison | — |
+| [Approuver et désapprouver](argumenter.md#k1) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 3 autres sujets | [Médias contrôlés 7/10](po-illustree-a2-lot-100.json) · intégré 7/10 | Avis et raison | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
 
 ### [Exprimer quelque chose](exprimer.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Exprimer la cause](exprimer.md#k3) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Cause donnée et conséquence visible | — |
-| [Exprimer le but](exprimer.md#k5) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | But distinct de la cause | — |
+| [Exprimer la cause](exprimer.md#k3) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 7 autres sujets | [Médias contrôlés 3/10](po-illustree-a2-lot-100.json) · intégré 3/10 | Cause donnée et conséquence visible | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
+| [Exprimer le but](exprimer.md#k5) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 7 autres sujets | [Médias contrôlés 3/10](po-illustree-a2-lot-100.json) · intégré 3/10 | But distinct de la cause | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
 | [Exprimer l’opposition](exprimer.md#k6) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Deux faits opposés | — |
 | [Exprimer la concession](exprimer.md#k7) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Deux faits compatibles et obstacle exprimé | — |

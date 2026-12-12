@@ -1,0 +1,1905 @@
+{
+  "lot": "Grammaire · production orale A2 · 100 sujets",
+  "sujets": [
+    {
+      "id": "gram-po-c4-08",
+      "titre": "Un concert plus bruyant que prévu",
+      "niveau": "A2",
+      "sousTheme": "c4",
+      "banque": "gram-ex-c4-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/f8f5fa009a17ea73e51ddb8953d58bb645cbf6bf38b482bb7a6497b97d748fe1.webp",
+        "alt": "Des musiciens jouent sur scène devant un public.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "f8f5fa009a17ea73e51ddb8953d58bb645cbf6bf38b482bb7a6497b97d748fe1"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/grammaire-concert-en-salle.webp"
+      }
+    },
+    {
+      "id": "gram-po-c4-09",
+      "titre": "Une salle transformée pour la fête",
+      "niveau": "A2",
+      "sousTheme": "c4",
+      "banque": "gram-ex-c4-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/95b5e03991a227936a02a70f542bc0e841c551098369c5bed451c674d7e12e35.webp",
+        "alt": "Des invités dînent et dansent dans une salle décorée pour une fête.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "95b5e03991a227936a02a70f542bc0e841c551098369c5bed451c674d7e12e35"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist2-048-diner-mariage-1.png"
+      }
+    },
+    {
+      "id": "gram-po-e6-07",
+      "titre": "Se retrouver à la sortie de la gare",
+      "niveau": "A2",
+      "sousTheme": "e6",
+      "banque": "gram-ex-e6-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/7189596d22fda322c596968b90d94ac8dbb40cf8dc236f51dd4182140f9356a3.webp",
+        "alt": "Des voyageurs attendent devant l’entrée d’une gare.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "7189596d22fda322c596968b90d94ac8dbb40cf8dc236f51dd4182140f9356a3"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist1-rdv-devant-gare.png"
+      }
+    },
+    {
+      "id": "gram-po-e6-08",
+      "titre": "Le détour pendant les travaux",
+      "niveau": "A2",
+      "sousTheme": "e6",
+      "banque": "gram-ex-e6-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/138d475a8de94e48b2d582a29a6921180500eccc33b59296e1eaae72d84bb3a0.webp",
+        "alt": "Un immeuble est en travaux derrière des barrières.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "138d475a8de94e48b2d582a29a6921180500eccc33b59296e1eaae72d84bb3a0"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/grammaire-immeuble-travaux.webp"
+      }
+    },
+    {
+      "id": "gram-po-e6-10",
+      "titre": "Guider un visiteur dans le musée",
+      "niveau": "A2",
+      "sousTheme": "e6",
+      "banque": "gram-ex-e6-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/16338fe49aba4aa7ffc502d8b9a72650775adc3f706e5e1c191fb7197f761f7e.webp",
+        "alt": "Un visiteur présente un billet à l’accueil du musée.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "16338fe49aba4aa7ffc502d8b9a72650775adc3f706e5e1c191fb7197f761f7e"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/futur-proche-04-un-visiteur-presente-son-billet-reserve-au-musee.webp"
+      }
+    },
+    {
+      "id": "gram-po-e5-06",
+      "titre": "Expliquer un ordre qui a changé",
+      "niveau": "A2",
+      "sousTheme": "e5",
+      "banque": "gram-ex-e5-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/19aa45587d8ca21a9f8a8368559e2d7a433420475059ce34421e275236a8d983.webp",
+        "alt": "Une femme présente un programme dans un centre sportif.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "19aa45587d8ca21a9f8a8368559e2d7a433420475059ce34421e275236a8d983"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/k2-03-une-femme-montre-un-programme-au-centre-sportif.webp"
+      }
+    },
+    {
+      "id": "gram-po-e5-07",
+      "titre": "Reconstituer un échange au bureau",
+      "niveau": "A2",
+      "sousTheme": "e5",
+      "banque": "gram-ex-e5-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/858a85d2ac22be62a40020b92c074d1440e30d1c0a08d4c9548f31727d723945.webp",
+        "alt": "Deux collègues échangent près d’un bureau et d’un agenda.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "858a85d2ac22be62a40020b92c074d1440e30d1c0a08d4c9548f31727d723945"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/f10-09-deux-collegues-parlent-pres-dun-bureau-et-dun-agenda.webp"
+      }
+    },
+    {
+      "id": "gram-po-e5-08",
+      "titre": "Donner les étapes du retour d’un prêt",
+      "niveau": "A2",
+      "sousTheme": "e5",
+      "banque": "gram-ex-e5-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/1f916ab18f6e21b9a66b50f0d2cd946ab8722f1ee7a74889f1c0a77e50cd8418.webp",
+        "alt": "Une lectrice pose des livres au comptoir devant une employée.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "1f916ab18f6e21b9a66b50f0d2cd946ab8722f1ee7a74889f1c0a77e50cd8418"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist2-022-retour-livres-2.png"
+      }
+    },
+    {
+      "id": "gram-po-e5-09",
+      "titre": "Préparer une salle de réunion",
+      "niveau": "A2",
+      "sousTheme": "e5",
+      "banque": "gram-ex-e5-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/9d6f716c59661d7f679693ec7bb3dd07e25f7944b63d099797f51a3201ff84fc.webp",
+        "alt": "Des collègues se réunissent autour d’une table.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "9d6f716c59661d7f679693ec7bb3dd07e25f7944b63d099797f51a3201ff84fc"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-049-1-des-collegues-discutent-autour-dune-table-de-reunion.webp"
+      }
+    },
+    {
+      "id": "gram-po-e5-10",
+      "titre": "Raconter un changement de parcours",
+      "niveau": "A2",
+      "sousTheme": "e5",
+      "banque": "gram-ex-e5-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/8578e7185c8eb59466ac6f472bef929b95f881a89a69bda794150ba0af5e32af.webp",
+        "alt": "Deux visiteurs échangent devant un tableau dans un musée.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "8578e7185c8eb59466ac6f472bef929b95f881a89a69bda794150ba0af5e32af"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/imparfait-ou-pc-06-deux-visiteurs-parlent-dun-tableau-au-musee.webp"
+      }
+    },
+    {
+      "id": "gram-po-f9-07",
+      "titre": "Comparer deux rythmes de cours",
+      "niveau": "A2",
+      "sousTheme": "f9",
+      "banque": "gram-ex-f9-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/d49e22281d1f91fc90a43b08e166c9b959636207ccfa595f0d8c50d1bd5b1e7b.webp",
+        "alt": "Deux personnes discutent autour d’un agenda au bureau.",
+        "largeur": 800,
+        "hauteur": 600,
+        "sha256": "d49e22281d1f91fc90a43b08e166c9b959636207ccfa595f0d8c50d1bd5b1e7b"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/f3-08-deux-collegues-parlent-dun-agenda-au-bureau.webp"
+      }
+    },
+    {
+      "id": "gram-po-f9-09",
+      "titre": "Prendre le moyen de transport qui convient",
+      "niveau": "A2",
+      "sousTheme": "f9",
+      "banque": "gram-ex-f9-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/32e3469b10a04f7ca517415efab9b8fb5be8a7d3d58d4e12f1594439ec7220c7.webp",
+        "alt": "Des personnes discutent d’une solution de transport.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "32e3469b10a04f7ca517415efab9b8fb5be8a7d3d58d4e12f1594439ec7220c7"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/reprises/dialogue-train-absent-prendre-bus.png"
+      }
+    },
+    {
+      "id": "gram-po-f13-06",
+      "titre": "Recommander la meilleure place pour voir",
+      "niveau": "A2",
+      "sousTheme": "f13",
+      "banque": "gram-ex-f13-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/56923f2cfe4440dfb6952b206785935c540a3eb949236ed9e1d7105302ca1c75.webp",
+        "alt": "Une scène musicale fait face à des rangées de sièges.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "56923f2cfe4440dfb6952b206785935c540a3eb949236ed9e1d7105302ca1c75"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist2-062-kiosque-groupes-musique-3.png"
+      }
+    },
+    {
+      "id": "gram-po-f13-07",
+      "titre": "Le moment le moins chargé",
+      "niveau": "A2",
+      "sousTheme": "f13",
+      "banque": "gram-ex-f13-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/dea7b88f41aedcebdf95717a9a579750f0a1b1529b72ecb50e431e3c9eef4459.webp",
+        "alt": "Une agente indique des horaires à une personne au guichet de la gare.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "dea7b88f41aedcebdf95717a9a579750f0a1b1529b72ecb50e431e3c9eef4459"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-010-1-une-agente-presente-des-horaires-au-guichet-de-la-gare.webp"
+      }
+    },
+    {
+      "id": "gram-po-f13-09",
+      "titre": "Le menu le plus pratique pour le groupe",
+      "niveau": "A2",
+      "sousTheme": "f13",
+      "banque": "gram-ex-f13-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/2010fa28b39a361a9413cb88b1c8a4ad6bf336a5a1c1eaf86512c7c176485af3.webp",
+        "alt": "Une personne s’adresse à des interlocuteurs hors cadre et montre les tables d’une salle commune.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "2010fa28b39a361a9413cb88b1c8a4ad6bf336a5a1c1eaf86512c7c176485af3"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/delf-actif/scenario-proposer-dejeuner-ensemble.png"
+      }
+    },
+    {
+      "id": "gram-po-f10-01",
+      "titre": "Au cabinet pour clarifier la suite",
+      "niveau": "A2",
+      "sousTheme": "f10",
+      "banque": "gram-ex-f10-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/d92925fbbefa8e55f4422a92fd74efd321223ca3e929c5ed824e45bd043ba215.webp",
+        "alt": "Une patiente s’entretient avec un médecin au cabinet.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "d92925fbbefa8e55f4422a92fd74efd321223ca3e929c5ed824e45bd043ba215"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-030-1-une-patiente-parle-au-medecin-avant-lexamen.webp"
+      }
+    },
+    {
+      "id": "gram-po-f10-02",
+      "titre": "Au comptoir pour vérifier l’ordonnance",
+      "niveau": "A2",
+      "sousTheme": "f10",
+      "banque": "gram-ex-f10-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/dc712a32cae23ec923c631f9c965ea6e4b34b3b6030ecfb9a3a6bee8ae0fe831.webp",
+        "alt": "Une cliente remet une feuille au comptoir d’une pharmacie.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "dc712a32cae23ec923c631f9c965ea6e4b34b3b6030ecfb9a3a6bee8ae0fe831"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      }
+    },
+    {
+      "id": "gram-po-f10-03",
+      "titre": "Un voisin ne trouve pas la cave",
+      "niveau": "A2",
+      "sousTheme": "f10",
+      "banque": "gram-ex-f10-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/e262936a6e12860673493f05759cf672d0f77ecac640a14e0aaad18146089136.webp",
+        "alt": "Deux personnes discutent dans le hall d’un immeuble.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "e262936a6e12860673493f05759cf672d0f77ecac640a14e0aaad18146089136"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist1-discussion-hall.png"
+      }
+    },
+    {
+      "id": "gram-po-f10-04",
+      "titre": "Une amie cherche où étudier",
+      "niveau": "A2",
+      "sousTheme": "f10",
+      "banque": "gram-ex-f10-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/2b2c99986bbc85aec2617a391b7c71230f62e670b459293c7e6324c75e70fd0b.webp",
+        "alt": "Deux personnes discutent à la bibliothèque.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "2b2c99986bbc85aec2617a391b7c71230f62e670b459293c7e6324c75e70fd0b"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-045-1-deux-jeunes-femmes-font-connaissance-dans-une-bibliotheque.webp"
+      }
+    },
+    {
+      "id": "gram-po-f10-05",
+      "titre": "Préparer un entretien blanc",
+      "niveau": "A2",
+      "sousTheme": "f10",
+      "banque": "gram-ex-f10-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/86d6eb4cb384b18aa7424659b7c26c3d2bbd5051dcbe86e4363e726b92c839b8.webp",
+        "alt": "Un homme tient un dossier pendant une discussion avec deux collègues.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "86d6eb4cb384b18aa7424659b7c26c3d2bbd5051dcbe86e4363e726b92c839b8"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/futur-proche-08-un-futur-collegue-tient-un-dossier-au-bureau.webp"
+      }
+    },
+    {
+      "id": "gram-po-f10-06",
+      "titre": "Un club qui organise un prêt de matériel",
+      "niveau": "A2",
+      "sousTheme": "f10",
+      "banque": "gram-ex-f10-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/1f1ced36f954d3852f2f9e5f08431e3d55315922bf0d24190d1fb29df8f11a4f.webp",
+        "alt": "Des personnes organisent le prêt d’un compas.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "1f1ced36f954d3852f2f9e5f08431e3d55315922bf0d24190d1fb29df8f11a4f"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/delf-actif/scenario-pret-compas-geometrie.png"
+      }
+    },
+    {
+      "id": "gram-po-f10-07",
+      "titre": "Une inscription à demander en avance",
+      "niveau": "A2",
+      "sousTheme": "f10",
+      "banque": "gram-ex-f10-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/6a2cce2dcc537a0196f3e362159bbfe371ceedd3e05e16e73aa0866fef9431c8.webp",
+        "alt": "Une personne vient se renseigner au centre de formation.",
+        "largeur": 1536,
+        "hauteur": 1024,
+        "sha256": "6a2cce2dcc537a0196f3e362159bbfe371ceedd3e05e16e73aa0866fef9431c8"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/modaux-06.webp"
+      }
+    },
+    {
+      "id": "gram-po-f10-08",
+      "titre": "Aider à trouver une salle accessible",
+      "niveau": "A2",
+      "sousTheme": "f10",
+      "banque": "gram-ex-f10-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/4e4336ffe3bc714199dee422587639b922de4e3a39ca18daf5d6192cdb9f6776.webp",
+        "alt": "Une soignante parle à un visiteur devant l’accueil, près des ascenseurs.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "4e4336ffe3bc714199dee422587639b922de4e3a39ca18daf5d6192cdb9f6776"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/accueil-de-lhopital-pres-ascenseur.webp"
+      }
+    },
+    {
+      "id": "gram-po-f10-10",
+      "titre": "Un collègue doit quitter la réunion tôt",
+      "niveau": "A2",
+      "sousTheme": "f10",
+      "banque": "gram-ex-f10-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/c1697077c6214d11cf21e668dd69d63267396f8a8fff41a25953413e3aabe5f6.webp",
+        "alt": "Un collègue arrive avant une réunion.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "c1697077c6214d11cf21e668dd69d63267396f8a8fff41a25953413e3aabe5f6"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-034-2-un-collegue-arrive-avant-une-reunion.webp"
+      }
+    },
+    {
+      "id": "gram-po-f11-07",
+      "titre": "Préparer le retour d’un objet de prêt",
+      "niveau": "A2",
+      "sousTheme": "f11",
+      "banque": "gram-ex-f11-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/f2a9a7d55e855366925847f029c813aa06209b7ee9b95e1c029a187d22019ec7.webp",
+        "alt": "Une personne rapporte des livres empruntés.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "f2a9a7d55e855366925847f029c813aa06209b7ee9b95e1c029a187d22019ec7"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist2-022-retour-livres-1.png"
+      }
+    },
+    {
+      "id": "gram-po-f11-09",
+      "titre": "Suite d’actions au guichet des urgences",
+      "niveau": "A2",
+      "sousTheme": "f11",
+      "banque": "gram-ex-f11-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/e112b2e27de71403c56f3f644bf8425c37cc33910326503bac4a4238712ae002.webp",
+        "alt": "Une soignante renseigne une personne près de l’accueil de l’hôpital.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "e112b2e27de71403c56f3f644bf8425c37cc33910326503bac4a4238712ae002"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/edito-harmonisation/hall-hopital.png"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-ou-pc-01",
+      "titre": "Une panne pendant la réception",
+      "niveau": "A2",
+      "sousTheme": "imparfait-ou-pc",
+      "banque": "gram-ex-imparfait-ou-pc-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/78fd36131d0271b882f34eeecbcf48869915b18da0d69efa53cae9c26ed1764e.webp",
+        "alt": "Des personnes se trouvent près d’un ascenseur en panne.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "78fd36131d0271b882f34eeecbcf48869915b18da0d69efa53cae9c26ed1764e"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/po/a2/panne-ascenseur.webp"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-ou-pc-02",
+      "titre": "Un bus manqué sous la pluie",
+      "niveau": "A2",
+      "sousTheme": "imparfait-ou-pc",
+      "banque": "gram-ex-imparfait-ou-pc-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/a6d2ec0e2874944576b881f1dee6b0689e9815d71197cae02ab36e3eac63380a.webp",
+        "alt": "Des personnes attendent près d’un arrêt de transports publics.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "a6d2ec0e2874944576b881f1dee6b0689e9815d71197cae02ab36e3eac63380a"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/edito-csc/047-attente-tram.png"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-ou-pc-03",
+      "titre": "Au parc, le gâteau est tombé",
+      "niveau": "A2",
+      "sousTheme": "imparfait-ou-pc",
+      "banque": "gram-ex-imparfait-ou-pc-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/137765110d06b251cbcabeb17439ef6fc722039b302f9f24097eec165689a34f.webp",
+        "alt": "Un groupe fête un anniversaire autour d’un pique-nique.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "137765110d06b251cbcabeb17439ef6fc722039b302f9f24097eec165689a34f"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/edito-csc/038-pique-nique-anniversaire.png"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-ou-pc-04",
+      "titre": "Un colis pendant la réunion",
+      "niveau": "A2",
+      "sousTheme": "imparfait-ou-pc",
+      "banque": "gram-ex-imparfait-ou-pc-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/09c8812b1fc2c1f36b6089e345c6f4c8a07ec44066704a84b0d7466317a1ce7e.webp",
+        "alt": "Des personnes se retrouvent autour de la remise d’un colis.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "09c8812b1fc2c1f36b6089e345c6f4c8a07ec44066704a84b0d7466317a1ce7e"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/po/a2/livraison-colis.webp"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-ou-pc-05",
+      "titre": "Quand la fenêtre s’est ouverte",
+      "niveau": "A2",
+      "sousTheme": "imparfait-ou-pc",
+      "banque": "gram-ex-imparfait-ou-pc-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/60a01dd8492ce03e1e51f01a805541b6178304a3f9f78bb6dc53cb9e78b655fc.webp",
+        "alt": "Un homme montre une fenêtre ouverte pendant un échange.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "60a01dd8492ce03e1e51f01a805541b6178304a3f9f78bb6dc53cb9e78b655fc"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/k3-02-un-homme-explique-son-geste-pres-dune-fenetre-ouverte.webp"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-ou-pc-07",
+      "titre": "Une personne retrouvée près du marché",
+      "niveau": "A2",
+      "sousTheme": "imparfait-ou-pc",
+      "banque": "gram-ex-imparfait-ou-pc-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/72d028877dacbc51238c3150ab368f5a7075c4807ba12abc841ea5c24162cec1.webp",
+        "alt": "Une cliente fait ses achats à un étal de fruits.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "72d028877dacbc51238c3150ab368f5a7075c4807ba12abc841ea5c24162cec1"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-107-1-une-cliente-fait-ses-achats-a-un-etal-de-fruits.webp"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-ou-pc-10",
+      "titre": "Un outil retrouvé après le cours",
+      "niveau": "A2",
+      "sousTheme": "imparfait-ou-pc",
+      "banque": "gram-ex-imparfait-ou-pc-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/d0726e50f95ac627d21f02a830ef522abaeef9de0797fca82f69c2a241df5d37.webp",
+        "alt": "Deux personnes bricolent près d’un établi.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "d0726e50f95ac627d21f02a830ef522abaeef9de0797fca82f69c2a241df5d37"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/bricolage-a-deux-a-letabli.webp"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-02",
+      "titre": "La cuisine avant les travaux",
+      "niveau": "A2",
+      "sousTheme": "imparfait",
+      "banque": "gram-ex-imparfait-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/1daea2d9d3ec34eab13e5b08155682c504d7bc387f86c4d0cadb6d53f8f702a7.webp",
+        "alt": "Deux personnes préparent un repas dans une cuisine.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "1daea2d9d3ec34eab13e5b08155682c504d7bc387f86c4d0cadb6d53f8f702a7"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/edito-csc/037-preparer-omelette-salade.png"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-03",
+      "titre": "Les trajets quand on était enfant",
+      "niveau": "A2",
+      "sousTheme": "imparfait",
+      "banque": "gram-ex-imparfait-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/f7c21f21e136ff40b65a94d667499e5c96f9eb3f44c1abff172af7f9782989cf.webp",
+        "alt": "Une personne roule à vélo dans un espace bordé d’arbres.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "f7c21f21e136ff40b65a94d667499e5c96f9eb3f44c1abff172af7f9782989cf"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/grammaire-randonnee-a-velo.webp"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-04",
+      "titre": "La salle l’année dernière",
+      "niveau": "A2",
+      "sousTheme": "imparfait",
+      "banque": "gram-ex-imparfait-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/bac23ef54c743b811ddb7f539a27db493296ef009e592a772fc1172e2265e058.webp",
+        "alt": "Une scène de classe réunit plusieurs élèves.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "bac23ef54c743b811ddb7f539a27db493296ef009e592a772fc1172e2265e058"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-cast-a1a2-09-2-qcm-a1-lot20-photographier-eleves.png"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-05",
+      "titre": "Les jeux qu’on faisait le mercredi",
+      "niveau": "A2",
+      "sousTheme": "imparfait",
+      "banque": "gram-ex-imparfait-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/2f83f3a02363b7b7a1f7430f62ee18ceee22dc7cabfdde818a1f1469c2a11fbc.webp",
+        "alt": "Un jeu de plateau, des pions et des boîtes sont posés sur une table.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "2f83f3a02363b7b7a1f7430f62ee18ceee22dc7cabfdde818a1f1469c2a11fbc"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/grammaire-jeux-de-societe.webp"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-07",
+      "titre": "Une journée ordinaire à l’ancien atelier",
+      "niveau": "A2",
+      "sousTheme": "imparfait",
+      "banque": "gram-ex-imparfait-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/7608493b80904151a318345e4ecc8e5b0599c8710a5f70de9d263ea52018a21e.webp",
+        "alt": "Un professionnel travaille avec ses outils dans un atelier.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "7608493b80904151a318345e4ecc8e5b0599c8710a5f70de9d263ea52018a21e"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/catalogue/metiers/carrossier.webp"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-08",
+      "titre": "Le quartier avant la nouvelle gare",
+      "niveau": "A2",
+      "sousTheme": "imparfait",
+      "banque": "gram-ex-imparfait-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/ebcc38bb5543b0e8d1d22c6d132cd068721a8b5466fc88a1db1e657568e89018.webp",
+        "alt": "La gare fait partie d’un quartier urbain.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "ebcc38bb5543b0e8d1d22c6d132cd068721a8b5466fc88a1db1e657568e89018"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-delf100-quartier-gare.png"
+      }
+    },
+    {
+      "id": "gram-po-imparfait-09",
+      "titre": "Deux souvenirs de vacances",
+      "niveau": "A2",
+      "sousTheme": "imparfait",
+      "banque": "gram-ex-imparfait-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/9e09b5ef6f8e69351bc45d79e6ee366ab0ee889d7d1972ab49b5a6e835df0dc9.webp",
+        "alt": "Deux personnes consultent des photos dans un album.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "9e09b5ef6f8e69351bc45d79e6ee366ab0ee889d7d1972ab49b5a6e835df0dc9"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist2-021-album-photo-1.png"
+      }
+    },
+    {
+      "id": "gram-po-i4-03",
+      "titre": "Les livres à rapporter",
+      "niveau": "A2",
+      "sousTheme": "i4",
+      "banque": "gram-ex-i4-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/c61891205eb0aed407d51275528f7da8b6ccb2c7a45dd645acb417c5ad05f236.webp",
+        "alt": "Une femme remet des livres à la bibliothèque.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "c61891205eb0aed407d51275528f7da8b6ccb2c7a45dd645acb417c5ad05f236"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/i4-03-une-femme-rend-des-livres-a-la-bibliotheque.webp"
+      }
+    },
+    {
+      "id": "gram-po-i4-04",
+      "titre": "Une écharpe reconnue",
+      "niveau": "A2",
+      "sousTheme": "i4",
+      "banque": "gram-ex-i4-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/1a5db3deae70d42c559278e4091053fe9ea66ecb05e5103978cc4abe4832ae8f.webp",
+        "alt": "Une femme porte une écharpe près d’un bureau d’accueil.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "1a5db3deae70d42c559278e4091053fe9ea66ecb05e5103978cc4abe4832ae8f"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/description-physique-07-une-femme-porte-une-echarpe-bleue-au-bureau-daccueil.webp"
+      }
+    },
+    {
+      "id": "gram-po-i4-05",
+      "titre": "L’affiche à vérifier",
+      "niveau": "A2",
+      "sousTheme": "i4",
+      "banque": "gram-ex-i4-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/5b7cf8f88e30427f53bbcbe1989bfd0e69b9b03fe1e14ea22a520335907bc910.webp",
+        "alt": "Deux femmes discutent près des affiches d’un cinéma.",
+        "largeur": 1200,
+        "hauteur": 800,
+        "sha256": "5b7cf8f88e30427f53bbcbe1989bfd0e69b9b03fe1e14ea22a520335907bc910"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/cinema/02-cinema-quel-film-voir.webp"
+      }
+    },
+    {
+      "id": "gram-po-i4-06",
+      "titre": "Les documents à envoyer",
+      "niveau": "A2",
+      "sousTheme": "i4",
+      "banque": "gram-ex-i4-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/ae3d25f52d514ffa213050fa14c0f2ea56e39b9dd54f9f903df5a69f06795598.webp",
+        "alt": "Deux collègues se parlent près d’un fax.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "ae3d25f52d514ffa213050fa14c0f2ea56e39b9dd54f9f903df5a69f06795598"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-042-1-deux-collegues-pres-dun-fax-et-dun-telephone.webp"
+      }
+    },
+    {
+      "id": "gram-po-i4-07",
+      "titre": "Récupérer le badge à l’accueil",
+      "niveau": "A2",
+      "sousTheme": "i4",
+      "banque": "gram-ex-i4-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/9ddc17851fdbee8264ec1a79d9230a1f78957f7f83af6fa2c8223328e6587a7f.webp",
+        "alt": "Des clés sont posées sur un badge, près d’une machine à café.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "9ddc17851fdbee8264ec1a79d9230a1f78957f7f83af6fa2c8223328e6587a7f"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist3-039-cles-badge-machine-cafe-1.png"
+      }
+    },
+    {
+      "id": "gram-po-i4-08",
+      "titre": "Inviter les bonnes personnes",
+      "niveau": "A2",
+      "sousTheme": "i4",
+      "banque": "gram-ex-i4-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/51d3d77a7926a7f4eb09e5bc2de44db2e4341d61f6efba845fda25eddf64f5d8.webp",
+        "alt": "Un petit groupe parle avec une femme dans une salle de classe.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "51d3d77a7926a7f4eb09e5bc2de44db2e4341d61f6efba845fda25eddf64f5d8"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/delf-actif/scenario-inviter-enseignante-repas-classe.png"
+      }
+    },
+    {
+      "id": "gram-po-i4-09",
+      "titre": "La photo qu’on montre au groupe",
+      "niveau": "A2",
+      "sousTheme": "i4",
+      "banque": "gram-ex-i4-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/0c9d4ad4e334404a694adf72cb49183c07f93f6aab47d6eb0d07bd1d8b3c979b.webp",
+        "alt": "Deux personnes parlent d’un portrait de famille encadré.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "0c9d4ad4e334404a694adf72cb49183c07f93f6aab47d6eb0d07bd1d8b3c979b"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/edito-csc/027-2-photo-grands-parents.png"
+      }
+    },
+    {
+      "id": "gram-po-j1-07",
+      "titre": "Appeler pendant qu’on travaille",
+      "niveau": "A2",
+      "sousTheme": "j1",
+      "banque": "gram-ex-j1-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/36a0b9b57208d2adab9d023e7bfb4293e9f69ec3086093f5d27955d88ae85f14.webp",
+        "alt": "Des collègues échangent dans un espace de travail.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "36a0b9b57208d2adab9d023e7bfb4293e9f69ec3086093f5d27955d88ae85f14"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/j7-03-une-employee-transmet-une-invitation-de-reunion.webp"
+      }
+    },
+    {
+      "id": "gram-po-j1-08",
+      "titre": "Une préparation en cuisine collective",
+      "niveau": "A2",
+      "sousTheme": "j1",
+      "banque": "gram-ex-j1-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/708fdb2cccbee82959463d720b818a8687b53eec2fc2da2cbca4307aa759b615.webp",
+        "alt": "Des personnes préparent ensemble un repas.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "708fdb2cccbee82959463d720b818a8687b53eec2fc2da2cbca4307aa759b615"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-delf2-soupe-collective.png"
+      }
+    },
+    {
+      "id": "gram-po-j1-09",
+      "titre": "En attendant l’atelier",
+      "niveau": "A2",
+      "sousTheme": "j1",
+      "banque": "gram-ex-j1-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/cb766fd96f3f026976f454e7aeb59a78ebc761fc07a2fd5b53d8b1ff37987b62.webp",
+        "alt": "Des adultes attendent et s’occupent à des tables.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "cb766fd96f3f026976f454e7aeb59a78ebc761fc07a2fd5b53d8b1ff37987b62"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist3-031-attendre-file-3.png"
+      }
+    },
+    {
+      "id": "gram-po-j2-06",
+      "titre": "Un dossier vient d’arriver à l’accueil",
+      "niveau": "A2",
+      "sousTheme": "j2",
+      "banque": "gram-ex-j2-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/d15359c1a5805450e755d56e651647b9b1a9a1eaf340065498aefab1e2d19d43.webp",
+        "alt": "Une personne se présente au centre avec un dossier.",
+        "largeur": 800,
+        "hauteur": 600,
+        "sha256": "d15359c1a5805450e755d56e651647b9b1a9a1eaf340065498aefab1e2d19d43"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/arriver-au-centre-avec-un-dossier.webp"
+      }
+    },
+    {
+      "id": "gram-po-j2-08",
+      "titre": "Le groupe sort du cours",
+      "niveau": "A2",
+      "sousTheme": "j2",
+      "banque": "gram-ex-j2-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/ab1525cbb290e8460d1560c8d71d2f8f146e2fa864531476fc533c6cf488beca.webp",
+        "alt": "Des personnes attendent près d’un établissement scolaire.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "ab1525cbb290e8460d1560c8d71d2f8f146e2fa864531476fc533c6cf488beca"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist2-attente-cour-ecole.png"
+      }
+    },
+    {
+      "id": "gram-po-j2-09",
+      "titre": "Un arrêt vient d’être déplacé",
+      "niveau": "A2",
+      "sousTheme": "j2",
+      "banque": "gram-ex-j2-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/625d0e0dd3f2d22a690140559812a4469629ed1626368df91436f6441a7634ec.webp",
+        "alt": "Deux personnes échangent à un arrêt de bus près de la mairie.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "625d0e0dd3f2d22a690140559812a4469629ed1626368df91436f6441a7634ec"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-place-mairie-20261129.png"
+      }
+    },
+    {
+      "id": "gram-po-j2-10",
+      "titre": "On vient de recevoir une réponse",
+      "niveau": "A2",
+      "sousTheme": "j2",
+      "banque": "gram-ex-j2-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/6698566e4e2f0a03a94556c3cf63f8d1a85bd7d3a5234b47c3b2307ef9c0a86b.webp",
+        "alt": "Une personne reçoit un nouveau billet de train.",
+        "largeur": 800,
+        "hauteur": 600,
+        "sha256": "6698566e4e2f0a03a94556c3cf63f8d1a85bd7d3a5234b47c3b2307ef9c0a86b"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/recevoir-un-nouveau-billet-de-train.webp"
+      }
+    },
+    {
+      "id": "gram-po-j3-01",
+      "titre": "Le trajet appris en suivant le plan",
+      "niveau": "A2",
+      "sousTheme": "j3",
+      "banque": "gram-ex-j3-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/fa6ef1b721a35eaa3af56d558af99cb1195e239d69d0d463cb1d2254c8984ce8.webp",
+        "alt": "Une personne s’oriente avec un téléphone dans une rue commerçante.",
+        "largeur": 1679,
+        "hauteur": 937,
+        "sha256": "fa6ef1b721a35eaa3af56d558af99cb1195e239d69d0d463cb1d2254c8984ce8"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/vie-quotidienne/suivre-un-itineraire-vers-les-bureaux.webp"
+      }
+    },
+    {
+      "id": "gram-po-j3-03",
+      "titre": "Vérifier une consigne en la répétant",
+      "niveau": "A2",
+      "sousTheme": "j3",
+      "banque": "gram-ex-j3-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/ab54588e56bbbb20d2b50a2c486fc94de930ddbe06b709c542a1067d3f0e71c5.webp",
+        "alt": "Un groupe écoute les consignes avant une séance de gymnastique.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "ab54588e56bbbb20d2b50a2c486fc94de930ddbe06b709c542a1067d3f0e71c5"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-037-1-un-groupe-ecoute-les-consignes-avant-un-cours-de-gym.webp"
+      }
+    },
+    {
+      "id": "gram-po-j3-05",
+      "titre": "Cuisiner en parlant avec une amie",
+      "niveau": "A2",
+      "sousTheme": "j3",
+      "banque": "gram-ex-j3-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/a04c92692a69dfd579b7ea9d37009e961729826a48dae39f44a4141aba478134.webp",
+        "alt": "Des personnes se préparent à cuisiner.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "a04c92692a69dfd579b7ea9d37009e961729826a48dae39f44a4141aba478134"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/futur-proche-03-deux-femmes-preparent-des-legumes-dans-une-cuisine.webp"
+      }
+    },
+    {
+      "id": "gram-po-j3-06",
+      "titre": "Trouver un livre en consultant le catalogue",
+      "niveau": "A2",
+      "sousTheme": "j3",
+      "banque": "gram-ex-j3-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/e99c99bc3c2d7ef6efadb8548d03f76941f464dcf409acd9c1c1b166a27a3a69.webp",
+        "alt": "Deux personnes consultent un catalogue à la bibliothèque.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "e99c99bc3c2d7ef6efadb8548d03f76941f464dcf409acd9c1c1b166a27a3a69"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/f3-07-deux-femmes-consultent-un-catalogue-a-la-bibliotheque.webp"
+      }
+    },
+    {
+      "id": "gram-po-j3-08",
+      "titre": "Rencontrer un voisin en rentrant",
+      "niveau": "A2",
+      "sousTheme": "j3",
+      "banque": "gram-ex-j3-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/3c3d18cbb26185553f499751623f8b0fd607dc1fec2f52cb1115447a672ecabb.webp",
+        "alt": "Deux voisins parlent près de boîtes aux lettres.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "3c3d18cbb26185553f499751623f8b0fd607dc1fec2f52cb1115447a672ecabb"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist1-discussion-boites-voisins.png"
+      }
+    },
+    {
+      "id": "gram-po-j3-10",
+      "titre": "Préparer un compte rendu en prenant des notes",
+      "niveau": "A2",
+      "sousTheme": "j3",
+      "banque": "gram-ex-j3-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/181d047ba0a6bea636824c0e22cd9417b4d249d85b48b064c0e125687871b71a.webp",
+        "alt": "Des collègues échangent dans un bureau de réunion.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "181d047ba0a6bea636824c0e22cd9417b4d249d85b48b064c0e125687871b71a"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/travail/reunion.webp"
+      }
+    },
+    {
+      "id": "gram-po-f10-09",
+      "titre": "Des vélos à garer à l’abri",
+      "niveau": "A2",
+      "sousTheme": "f10",
+      "banque": "gram-ex-f10-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/1ffa5f9ad66660208966b924764ac12be225d22290527eb11484afdf394eb105.webp",
+        "alt": "Deux cyclistes discutent à côté de deux espaces de stationnement pour vélos, dont un sous un abri.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "1ffa5f9ad66660208966b924764ac12be225d22290527eb11484afdf394eb105"
+      },
+      "provenance": {
+        "type": "création",
+        "chemin": "/lib/images/grammaire/po/a2/gram-po-f10-09.webp"
+      }
+    },
+    {
+      "id": "gram-po-futur-simple-01",
+      "titre": "Annoncer la prochaine ouverture",
+      "niveau": "A2",
+      "sousTheme": "futur-simple",
+      "banque": "gram-ex-futur-simple-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/c13785924108a41690f0f214c967b5a62a7737a6e98b17101a2f32e8fdf288b2.webp",
+        "alt": "Deux personnes échangent devant la porte d’un bâtiment public.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "c13785924108a41690f0f214c967b5a62a7737a6e98b17101a2f32e8fdf288b2"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/j7-02-deux-personnes-parlent-devant-une-porte-a-la-mairie.webp"
+      }
+    },
+    {
+      "id": "gram-po-futur-simple-02",
+      "titre": "Le programme du tournoi",
+      "niveau": "A2",
+      "sousTheme": "futur-simple",
+      "banque": "gram-ex-futur-simple-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/de88d0a1fd4e0119d0379824b31e3f3f82da10b46723c8a01147e5732233bf9f.webp",
+        "alt": "Des jeunes discutent dehors avec un ballon de basketball et une feuille.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "de88d0a1fd4e0119d0379824b31e3f3f82da10b46723c8a01147e5732233bf9f"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecole/29-ecole-tournoi-basketball.webp"
+      }
+    },
+    {
+      "id": "gram-po-futur-simple-05",
+      "titre": "Annoncer un déménagement",
+      "niveau": "A2",
+      "sousTheme": "futur-simple",
+      "banque": "gram-ex-futur-simple-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/3da3c3cfa2b0f8d9b14479f447b0fada8fc64ff86d9f12f8ce0a786504651dd6.webp",
+        "alt": "Deux femmes parlent près de cartons de déménagement.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "3da3c3cfa2b0f8d9b14479f447b0fada8fc64ff86d9f12f8ce0a786504651dd6"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/futur-proche-01-deux-femmes-parlent-pres-des-cartons-de-demenagement.webp"
+      }
+    },
+    {
+      "id": "gram-po-futur-simple-06",
+      "titre": "Faire un point après la visite",
+      "niveau": "A2",
+      "sousTheme": "futur-simple",
+      "banque": "gram-ex-futur-simple-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/c778d5dbb67ea1e7d69cd29db8d9b2df600a5cbb9dd0336658f9ec094d4997c6.webp",
+        "alt": "Un guide et un visiteur discutent pendant une visite.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "c778d5dbb67ea1e7d69cd29db8d9b2df600a5cbb9dd0336658f9ec094d4997c6"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/reprises/dialogue-remercier-guide-visiteur-visible.png"
+      }
+    },
+    {
+      "id": "gram-po-futur-simple-07",
+      "titre": "Qui fera quoi à la rencontre ?",
+      "niveau": "A2",
+      "sousTheme": "futur-simple",
+      "banque": "gram-ex-futur-simple-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/d903d79b29f227222502e63eb959badcf6e40447edbcc78160f46707e3e8e863.webp",
+        "alt": "Deux personnes font des projets autour d’une table.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "d903d79b29f227222502e63eb959badcf6e40447edbcc78160f46707e3e8e863"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-031-1-deux-amis-font-des-projets-autour-dune-table.webp"
+      }
+    },
+    {
+      "id": "gram-po-futur-simple-08",
+      "titre": "Un nouvel horaire dès lundi",
+      "niveau": "A2",
+      "sousTheme": "futur-simple",
+      "banque": "gram-ex-futur-simple-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/df3e96ddea3d04d79fb5823586a10a5df518c911aaec7045d7aafaea7491e404.webp",
+        "alt": "Une employée et un client parlent des horaires devant un commerce.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "df3e96ddea3d04d79fb5823586a10a5df518c911aaec7045d7aafaea7491e404"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/reprises/dialogue-horaires-magasin-client-visible.png"
+      }
+    },
+    {
+      "id": "gram-po-futur-simple-10",
+      "titre": "Des sorties selon la saison",
+      "niveau": "A2",
+      "sousTheme": "futur-simple",
+      "banque": "gram-ex-futur-simple-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/06169ea396699a8dfaf735ed519ff361f041fc1bb0b8ead09253220dc05870b6.webp",
+        "alt": "Trois amis discutent ensemble avant une sortie.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "06169ea396699a8dfaf735ed519ff361f041fc1bb0b8ead09253220dc05870b6"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-059-1-trois-amis-discutent-avant-une-sortie.webp"
+      }
+    },
+    {
+      "id": "gram-po-futur-proche-ou-simple-03",
+      "titre": "Le train va partir, le groupe arrivera le soir",
+      "niveau": "A2",
+      "sousTheme": "futur-proche-ou-simple",
+      "banque": "gram-ex-futur-proche-ou-simple-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/d9aa2a5c79b02697ae46ea70c48ced92a40ee1311cd576ed852b0b5c09b4817d.webp",
+        "alt": "Une voyageuse montre son billet avant un trajet en train.",
+        "largeur": 800,
+        "hauteur": 600,
+        "sha256": "d9aa2a5c79b02697ae46ea70c48ced92a40ee1311cd576ed852b0b5c09b4817d"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/k2-01-une-voyageuse-montre-son-billet-de-train.webp"
+      }
+    },
+    {
+      "id": "gram-po-futur-proche-ou-simple-04",
+      "titre": "Une commande immédiate et un retrait ultérieur",
+      "niveau": "A2",
+      "sousTheme": "futur-proche-ou-simple",
+      "banque": "gram-ex-futur-proche-ou-simple-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/0c87a376c8aee32a2ed78b697a6283aabe80141f6a6946ef4d9cbe726c4dd523.webp",
+        "alt": "Un client passe une commande au comptoir d’une poissonnerie.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "0c87a376c8aee32a2ed78b697a6283aabe80141f6a6946ef4d9cbe726c4dd523"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-007-1-une-commande-devant-le-comptoir-de-la-poissonnerie.webp"
+      }
+    },
+    {
+      "id": "gram-po-futur-proche-ou-simple-09",
+      "titre": "Aller voir une salle avant le cours",
+      "niveau": "A2",
+      "sousTheme": "futur-proche-ou-simple",
+      "banque": "gram-ex-futur-proche-ou-simple-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/95a7c25f94485e0ed82a7b8761aed38fd9acd8cff76ef01660451338fdca4c57.webp",
+        "alt": "Une femme porte un carnet à l’entrée d’une salle de cours.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "95a7c25f94485e0ed82a7b8761aed38fd9acd8cff76ef01660451338fdca4c57"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/e2-03-une-femme-tient-un-carnet-a-lentree-de-la-salle-de-cours.webp"
+      }
+    },
+    {
+      "id": "gram-po-futur-proche-ou-simple-10",
+      "titre": "Un changement pour la semaine prochaine",
+      "niveau": "A2",
+      "sousTheme": "futur-proche-ou-simple",
+      "banque": "gram-ex-futur-proche-ou-simple-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/58db4e5299151f5d00dce1ae7600247191c13eecb7d8e0513e4ea4b41603b195.webp",
+        "alt": "Une femme présente un planning à son groupe.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "58db4e5299151f5d00dce1ae7600247191c13eecb7d8e0513e4ea4b41603b195"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/k2-07-une-femme-montre-un-planning-a-son-groupe.webp"
+      }
+    },
+    {
+      "id": "gram-po-hypothese-futur-01",
+      "titre": "La promenade si le ciel reste clair",
+      "niveau": "A2",
+      "sousTheme": "hypothese-futur",
+      "banque": "gram-ex-hypothese-futur-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/30fdadc70301c8c0df0655569ea4fe58e9fbd97fe693e81ca854a50d41e9e6cd.webp",
+        "alt": "Des amis discutent d’une sortie à vélo.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "30fdadc70301c8c0df0655569ea4fe58e9fbd97fe693e81ca854a50d41e9e6cd"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/delf-actif/scenario-velo-et-promenade-amis.png"
+      }
+    },
+    {
+      "id": "gram-po-hypothese-futur-03",
+      "titre": "Un retard si le bus ne vient pas",
+      "niveau": "A2",
+      "sousTheme": "hypothese-futur",
+      "banque": "gram-ex-hypothese-futur-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/d0de97d4a0127d47d810d4048c3cfd76e5a4d71fb956c099f84c48c8e529246c.webp",
+        "alt": "Une personne téléphone dans un contexte de voyage.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "d0de97d4a0127d47d810d4048c3cfd76e5a4d71fb956c099f84c48c8e529246c"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/edito-csc/100-appel-voyage-train.png"
+      }
+    },
+    {
+      "id": "gram-po-hypothese-futur-04",
+      "titre": "La répétition si la salle est ouverte",
+      "niveau": "A2",
+      "sousTheme": "hypothese-futur",
+      "banque": "gram-ex-hypothese-futur-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d.webp",
+        "alt": "Des personnes se retrouvent autour d’une activité musicale.",
+        "largeur": 1280,
+        "hauteur": 960,
+        "sha256": "7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+      }
+    },
+    {
+      "id": "gram-po-hypothese-futur-05",
+      "titre": "Une visite si on trouve un créneau",
+      "niveau": "A2",
+      "sousTheme": "hypothese-futur",
+      "banque": "gram-ex-hypothese-futur-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/6f27e718eda3b990fa9621b30b537adf85bb843ee48edbaf8c4ec1e26885cd50.webp",
+        "alt": "Une personne parle au téléphone, devant un agenda.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "6f27e718eda3b990fa9621b30b537adf85bb843ee48edbaf8c4ec1e26885cd50"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/po/a1/prendre-rendez-vous-2.webp"
+      }
+    },
+    {
+      "id": "gram-po-hypothese-futur-08",
+      "titre": "Un objet de prêt si la carte est disponible",
+      "niveau": "A2",
+      "sousTheme": "hypothese-futur",
+      "banque": "gram-ex-hypothese-futur-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/97c0fb9aa07a194d1c7a5a2accea4c5dd15eea205940cc099792c339378e78df.webp",
+        "alt": "Une lectrice montre sa carte à un bibliothécaire qui lui présente un livre.",
+        "largeur": 800,
+        "hauteur": 600,
+        "sha256": "97c0fb9aa07a194d1c7a5a2accea4c5dd15eea205940cc099792c339378e78df"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/modaux-03.webp"
+      }
+    },
+    {
+      "id": "gram-po-hypothese-futur-09",
+      "titre": "Une équipe pourra commencer si tout le monde est là",
+      "niveau": "A2",
+      "sousTheme": "hypothese-futur",
+      "banque": "gram-ex-hypothese-futur-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/a5d1911be8a6a7d7f9b5e469c135a83b41bc9d040e6365d8b0d7ffee92d1b640.webp",
+        "alt": "Une entraîneuse montre un dessin du terrain à des joueurs qui l’écoutent.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "a5d1911be8a6a7d7f9b5e469c135a83b41bc9d040e6365d8b0d7ffee92d1b640"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-delf2-reunion-equipe-sportive.png"
+      }
+    },
+    {
+      "id": "gram-po-hypothese-futur-10",
+      "titre": "Finir le panneau si les photos sont prêtes",
+      "niveau": "A2",
+      "sousTheme": "hypothese-futur",
+      "banque": "gram-ex-hypothese-futur-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/e3af6020508c15e2e046842ace5e700357dc1b98fcd752949c1ac24f6bdbad36.webp",
+        "alt": "Deux personnes préparent un album de photos.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "e3af6020508c15e2e046842ace5e700357dc1b98fcd752949c1ac24f6bdbad36"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist2-021-album-photo-3.png"
+      }
+    },
+    {
+      "id": "gram-po-j8-01",
+      "titre": "Un siège près du couloir",
+      "niveau": "A2",
+      "sousTheme": "j8",
+      "banque": "gram-ex-j8-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/4ec94b6d1ac1a3fb6f9a75d2fd49e28ab5b03c572a43134999ee52f63d774216.webp",
+        "alt": "Des personnes se trouvent à bord d’un train.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "4ec94b6d1ac1a3fb6f9a75d2fd49e28ab5b03c572a43134999ee52f63d774216"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/po/a2/train.webp"
+      }
+    },
+    {
+      "id": "gram-po-j8-04",
+      "titre": "Une place pour une amie",
+      "niveau": "A2",
+      "sousTheme": "j8",
+      "banque": "gram-ex-j8-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/535cfb5407689969b0be5729f60da582e0756dc9de83d6d087158a982b5ea4a6.webp",
+        "alt": "Deux personnes parlent de billets au guichet d’une gare.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "535cfb5407689969b0be5729f60da582e0756dc9de83d6d087158a982b5ea4a6"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/po/a2/a2j-012.webp"
+      }
+    },
+    {
+      "id": "gram-po-j8-05",
+      "titre": "Un rendez-vous en visioconférence",
+      "niveau": "A2",
+      "sousTheme": "j8",
+      "banque": "gram-ex-j8-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/b7b5c5fac091e061e1a9847312ec7729657f1b7c0f84a6e91afa6945ceaec632.webp",
+        "alt": "Dans une salle de consultation, une soignante et un patient parlent face à face.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "b7b5c5fac091e061e1a9847312ec7729657f1b7c0f84a6e91afa6945ceaec632"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/grammaire/a2-120-rendez-vous-medical.webp"
+      }
+    },
+    {
+      "id": "gram-po-j8-06",
+      "titre": "Emprunter le local pour une répétition",
+      "niveau": "A2",
+      "sousTheme": "j8",
+      "banque": "gram-ex-j8-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/7e12a505fa2f8a879b69520100e34deff2b0a0a500a9a7630b36e76e421c3a7d.webp",
+        "alt": "Deux personnes discutent devant une batterie, dans un local de répétition.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "7e12a505fa2f8a879b69520100e34deff2b0a0a500a9a7630b36e76e421c3a7d"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/po/a2/a2r-010.webp"
+      }
+    },
+    {
+      "id": "gram-po-j8-07",
+      "titre": "Échanger un produit défectueux",
+      "niveau": "A2",
+      "sousTheme": "j8",
+      "banque": "gram-ex-j8-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/c580747c2e8ef985f4c620f9d5ed88c94162a36e6110b51492a307479baa5b50.webp",
+        "alt": "Un client présente une cafetière au comptoir et une vendeuse l’examine.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "c580747c2e8ef985f4c620f9d5ed88c94162a36e6110b51492a307479baa5b50"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/po/a2/appareil-defectueux.webp"
+      }
+    },
+    {
+      "id": "gram-po-j8-08",
+      "titre": "Une explication pour un formulaire",
+      "niveau": "A2",
+      "sousTheme": "j8",
+      "banque": "gram-ex-j8-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/50aeecaf3a23e304a2ee34e959f006f282f17b260f189919ba4ee8de535fd307.webp",
+        "alt": "Des personnes regardent un formulaire dans un secrétariat.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "50aeecaf3a23e304a2ee34e959f006f282f17b260f189919ba4ee8de535fd307"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/formulaire-au-secretariat.webp"
+      }
+    },
+    {
+      "id": "gram-po-j8-09",
+      "titre": "Partager les tâches à une date chargée",
+      "niveau": "A2",
+      "sousTheme": "j8",
+      "banque": "gram-ex-j8-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/80360f91b2bb3ece3d17e44acf95efd8d6f4ce78e8ac5e40dae9f0a2270bf95c.webp",
+        "alt": "Trois personnes discutent dans un salon et l’une d’elles tient un agenda ouvert.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "80360f91b2bb3ece3d17e44acf95efd8d6f4ce78e8ac5e40dae9f0a2270bf95c"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/k3-08-un-homme-montre-un-agenda-charge-chez-lui.webp"
+      }
+    },
+    {
+      "id": "gram-po-j8-10",
+      "titre": "Reporter une livraison à demain",
+      "niveau": "A2",
+      "sousTheme": "j8",
+      "banque": "gram-ex-j8-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/4687beb25d0a5b34750f70d64e7d9c56169afe737c9559ff8afe2db115f22de1.webp",
+        "alt": "Deux personnes consultent un document près d’un véhicule de livraison et de cartons.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "4687beb25d0a5b34750f70d64e7d9c56169afe737c9559ff8afe2db115f22de1"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/grammaire-emploi-organiser-livraisons.webp"
+      }
+    },
+    {
+      "id": "gram-po-k1-01",
+      "titre": "Un atelier plus tôt le matin",
+      "niveau": "A2",
+      "sousTheme": "k1",
+      "banque": "gram-ex-k1-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/16a8ccd99a5081fb8d8aa579f35324c86f51eea081ca5a8399e89a298c0e628c.webp",
+        "alt": "Deux adultes échangent près d’un vélo et d’un casque.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "16a8ccd99a5081fb8d8aa579f35324c86f51eea081ca5a8399e89a298c0e628c"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/f10-10-deux-adultes-echangent-pres-dun-velo-et-dun-casque.webp"
+      }
+    },
+    {
+      "id": "gram-po-k1-02",
+      "titre": "Des chaises en cercle ou en rang",
+      "niveau": "A2",
+      "sousTheme": "k1",
+      "banque": "gram-ex-k1-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/91ca44599698707419e5894d0b22377a1b1dd1313cb51841a46cebfd0e83c665.webp",
+        "alt": "Deux personnes discutent dans une salle avec des chaises et une table.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "91ca44599698707419e5894d0b22377a1b1dd1313cb51841a46cebfd0e83c665"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/qcm-audit/qcm-hist2-coureurs-salle-b.png"
+      }
+    },
+    {
+      "id": "gram-po-k1-03",
+      "titre": "Modifier le trajet de la sortie",
+      "niveau": "A2",
+      "sousTheme": "k1",
+      "banque": "gram-ex-k1-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/888c55a347dd02d7cbc77ade1a9647be2377f0cb9849475e399958ce35df19ab.webp",
+        "alt": "Deux femmes comparent des destinations sur une carte.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "888c55a347dd02d7cbc77ade1a9647be2377f0cb9849475e399958ce35df19ab"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-029-1-deux-femmes-comparent-des-destinations-sur-une-carte.webp"
+      }
+    },
+    {
+      "id": "gram-po-k1-04",
+      "titre": "Faire une écoute à deux",
+      "niveau": "A2",
+      "sousTheme": "k1",
+      "banque": "gram-ex-k1-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/033ccfea5db7fe61cd40354976b39d01de920153928f7365f2aac98fedac38db.webp",
+        "alt": "Deux personnes discutent près d’un écran de projection dans une salle de cours.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "033ccfea5db7fe61cd40354976b39d01de920153928f7365f2aac98fedac38db"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/reprises/dialogue-film-en-classe-enseignant-visible.png"
+      }
+    },
+    {
+      "id": "gram-po-k1-05",
+      "titre": "Organiser une pause au foyer",
+      "niveau": "A2",
+      "sousTheme": "k1",
+      "banque": "gram-ex-k1-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/51fa824d52db68cba50fabdf8d1113bb1d67e985609c06c7b70a87863229242a.webp",
+        "alt": "Des collègues discutent de l’organisation d’une salle.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "51fa824d52db68cba50fabdf8d1113bb1d67e985609c06c7b70a87863229242a"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/catalogue/actions/reunion.webp"
+      }
+    },
+    {
+      "id": "gram-po-k1-09",
+      "titre": "Proposer une activité aux nouveaux",
+      "niveau": "A2",
+      "sousTheme": "k1",
+      "banque": "gram-ex-k1-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/865562db3b6c9a1e507c0a7668c30c6281c4461ee3edbf887c9d3d319e324d27.webp",
+        "alt": "Deux personnes regardent des affiches d’activités dans un couloir.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "865562db3b6c9a1e507c0a7668c30c6281c4461ee3edbf887c9d3d319e324d27"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/po/a2/a2j-008.webp"
+      }
+    },
+    {
+      "id": "gram-po-k1-10",
+      "titre": "Acheter le matériel en une seule fois",
+      "niveau": "A2",
+      "sousTheme": "k1",
+      "banque": "gram-ex-k1-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/ff21dbb52211e38403f011eb2cf4c7131a3355a9e30d697dabb611e081e5c16d.webp",
+        "alt": "Des personnes discutent avec un vendeur près d’un étal de fruits.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "ff21dbb52211e38403f011eb2cf4c7131a3355a9e30d697dabb611e081e5c16d"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/e2-06-un-client-utilise-sa-liste-au-marche-aux-fruits.webp"
+      }
+    },
+    {
+      "id": "gram-po-k3-03",
+      "titre": "Le repas est décalé par la livraison",
+      "niveau": "A2",
+      "sousTheme": "k3",
+      "banque": "gram-ex-k3-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/dd6a46b4738ea06ceff1e5c74b47435abe3af09e2a7167267133de236fa390a0.webp",
+        "alt": "Des personnes préparent des légumes dans une cuisine collective.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "dd6a46b4738ea06ceff1e5c74b47435abe3af09e2a7167267133de236fa390a0"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/i4-06-un-homme-lave-des-legumes-dans-une-cuisine-collective.webp"
+      }
+    },
+    {
+      "id": "gram-po-k3-07",
+      "titre": "L’atelier utilise une autre salle",
+      "niveau": "A2",
+      "sousTheme": "k3",
+      "banque": "gram-ex-k3-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/2fbf446add9910ea9c1793a6116a9955f01bc5050e29bbd8a65d9ded8d376216.webp",
+        "alt": "Une personne anime une activité et demande l’attention du groupe.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "2fbf446add9910ea9c1793a6116a9955f01bc5050e29bbd8a65d9ded8d376216"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/f10-06-un-adulte-ecoute-une-formatrice-dans-une-salle-de-cours.webp"
+      }
+    },
+    {
+      "id": "gram-po-k3-09",
+      "titre": "Un objet a changé de place",
+      "niveau": "A2",
+      "sousTheme": "k3",
+      "banque": "gram-ex-k3-communication-po",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/24f47909c20ec5e11b9ae4f3401163e70c191e72816479a589d2a2f6fa1ab010.webp",
+        "alt": "Un sac et un blouson sont présents dans un échange entre deux personnes.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "24f47909c20ec5e11b9ae4f3401163e70c191e72816479a589d2a2f6fa1ab010"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/delf-actif/scenario-sac-sous-blouson-bleu.png"
+      }
+    },
+    {
+      "id": "gram-po-k5-02",
+      "titre": "Préparer un sac pour la sortie",
+      "niveau": "A2",
+      "sousTheme": "k5",
+      "banque": "gram-ex-k5-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/98a2a0c7bbdc8a333b6e8e9c36edcc3c15ca2e34a46bf14a2f402d5e1e41f1d1.webp",
+        "alt": "Des personnes préparent une sortie avec leur matériel.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "98a2a0c7bbdc8a333b6e8e9c36edcc3c15ca2e34a46bf14a2f402d5e1e41f1d1"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/grammaire/communication/k2-08-un-groupe-prepare-une-sortie-de-randonnee.webp"
+      }
+    },
+    {
+      "id": "gram-po-k5-05",
+      "titre": "Poser un bac de retour à l’entrée",
+      "niveau": "A2",
+      "sousTheme": "k5",
+      "banque": "gram-ex-k5-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/e62bfc6c14f7057119b9436e5f0f778e6e87b2de0d6ef9f9a460320f59f66619.webp",
+        "alt": "Une bibliothécaire montre un rayon à un usager.",
+        "largeur": 1448,
+        "hauteur": 1086,
+        "sha256": "e62bfc6c14f7057119b9436e5f0f778e6e87b2de0d6ef9f9a460320f59f66619"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/delf-actif/scenario-bibliotheque-volcans.png"
+      }
+    },
+    {
+      "id": "gram-po-k5-07",
+      "titre": "Préparer un exemple pour le groupe",
+      "niveau": "A2",
+      "sousTheme": "k5",
+      "banque": "gram-ex-k5-curriculum-p",
+      "etat": "intégré",
+      "image": {
+        "src": "/lib/images/grammaire/curriculum/sha256/70f04e29a3b1531f4b80635f83d5753c7d329dbf042498b2318abf3f778676db.webp",
+        "alt": "Une enseignante et une élève s’entraînent à l’oral devant le tableau.",
+        "largeur": 960,
+        "hauteur": 720,
+        "sha256": "70f04e29a3b1531f4b80635f83d5753c7d329dbf042498b2318abf3f778676db"
+      },
+      "provenance": {
+        "type": "réemploi",
+        "chemin": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-3-une-enseignante-accompagne-une-eleve-a-loral.webp"
+      }
+    }
+  ]
+}

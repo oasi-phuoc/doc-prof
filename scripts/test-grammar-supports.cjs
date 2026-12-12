@@ -144,4 +144,25 @@ const previousIdentityPage = save([{
 }]).pages[0]
 assert.deepEqual(previousIdentityPage.grammarSnapshot.questions[0].unit, previousIdentity.units[0])
 
+const illustratedA2Manifest = require('../docs/grammaire/implementation/po-illustree/po-illustree-a2-lot-100.json')
+for (const subject of illustratedA2Manifest.sujets) {
+  const bank = grammarBankFor(subject.banque, 'A2')
+  const group = grammarSkillGroups(bank.topic).find(({ skill }) => skill === 'PO')
+  const row = grammarSkillSupports(group).find(({ source }) => source.type.id === subject.banque)
+  const support = row.supports.find(candidate => candidate.id === subject.id)
+  assert(support, subject.id)
+  assert.equal(support.label, subject.titre)
+  const recipe = save([select({ ...base, topic: bank.topic, ...applyType(row.source.type) }, row, support)])
+  const { unit } = recipe.pages[0].grammarSnapshot.questions[0]
+  assert.equal(unit.id, subject.id)
+  assert.equal(unit.imageSupports.length, 1)
+  const [image] = unit.imageSupports
+  assert.equal(image.src, subject.image.src)
+  assert.equal(createHash('sha256').update(fs.readFileSync(root + '/public' + image.src)).digest('hex'), image.sha256)
+  const [question] = convertRecipe(recipe).questions
+  assert.equal(question.compatibility, 'teacher-led')
+  assert.deepEqual(question.grammarImages, unit.imageSupports)
+}
+assert.equal(new Set(illustratedA2Manifest.sujets.map(({ id }) => id)).size, 100)
+
 console.log(`Grammaire · ${GRAMMAIRE_TOPICS.length} thèmes, ${audioIds.size} audios, choix CE/PE/PO, questions et réouverture vérifiés.`)

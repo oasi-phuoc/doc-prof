@@ -66,7 +66,7 @@ function preview(text: string) {
 
 function supportTitle(unit: GrammarUnit, repeated: boolean) {
   if (unit.kind === 'scenario') return preview(unit.situation)
-  if (unit.kind === 'production' && unit.mode === 'oral' && unit.imageSupports?.length === 4) {
+  if (unit.kind === 'production' && unit.mode === 'oral' && (unit.imageSupports?.length === 4 || unit.source.partition === 'po-illustree-a2')) {
     return preview(unit.prompt.split('\n', 1)[0]!)
   }
   if (unit.kind === 'reading' && repeated) return preview(`${unit.prompt} · ${unit.text}`)

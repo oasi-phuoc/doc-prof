@@ -19,6 +19,7 @@ import subjectPronouns from './data/a2.json'
 import origins from './data/a6.json'
 import identities from './data/a1.json'
 import illustratedIdentities from './data/po-illustree-identity.json'
+import illustratedOralA2 from './data/po-illustree-a2.json'
 import nationalities from './data/a3.json'
 import families from './data/famille.json'
 import familyCompletion from './data/famille-completion.json'
@@ -119,7 +120,7 @@ import { isNegativeGrammarOrder, isProtectedGrammarCo, type GrammarBank, type Gr
 
 /** Banques graduées et historique de leurs relectures. */
 const originalBanks = [...raw, ...specialEr, ...pastContrast, ...directObjects, ...subjunctive, ...have, ...go, ...regularEr, ...ir, ...reOir, ...modals, ...reflexive, ...simpleNegation, ...otherNegations, ...addressForms, ...greetings, ...politeness, ...subjectPronouns, ...origins, ...identities, ...nationalities, ...families, ...familyCompletion,...closedQuestions,...openQuestions,...quelQuestions,...exclamations,...activities,...tonicPronouns,...locations,...directions,...locationArticles,...moments,...durations,...frequencies,...chronology,...demonstratives,...requests,...acceptances,...decriref4,...decriref5,...decriref6,...decriref7,...decriref8,...comparisons,...adjectivePosition,...superlatives,...quantityComparisons,...physicalDescriptions,...politeAdvice,...imperatives,...past0,...past1,...past2,...past3,...past4,...past5,...past6,...past7,...pronouni1,...pronouni2,...pronouni3,...pronouni5,...pronouni6,...pronouni7,...pronouni8,...pronouni9,...foodg1,...foodg2,...foodg3,...foodg4,...foodg5,...foodg6,...actionj1,...actionj2,...actionj3,...avenir0,...avenir1,...avenir2,...avenir3,...avenir4,...faitsj6,...faitsj7,...faitsj8,...faitsj9,...faitsj10,...finalk1,...finalk2,...finalk3,...finalk4,...finalk5,...finalk6,...finalk7,...finalk8,...finalk9,...finalk11,...finalk12,...finalk13,...activityDailyBanks(reflexive as GrammarBank[])] as GrammarBank[]
-export const GRAMMAR_PILOT_BANKS = banksWithWordExercises(originalBanks).map(bank =>
+const previousPilotBanks = banksWithWordExercises(originalBanks).map(bank =>
   bank.activityId === 'gram-ex-a1-po-images' && bank.level === 'A1'
     ? {
         ...bank,
@@ -128,6 +129,11 @@ export const GRAMMAR_PILOT_BANKS = banksWithWordExercises(originalBanks).map(ban
       }
     : bank,
 )
+const illustratedOralUnits: Readonly<Partial<Record<string, GrammarBank['units']>>> = illustratedOralA2 as Record<string, GrammarBank['units']>
+export const GRAMMAR_PILOT_BANKS = previousPilotBanks.map(bank => {
+  const units = bank.level === 'A2' ? illustratedOralUnits[bank.activityId] : undefined
+  return units ? { ...bank, revision: `${bank.revision}-po-illustree-1`, units: [...bank.units, ...units] } : bank
+})
 export const GRAMMAR_ACTIVE_BANKS = [
   ...GRAMMAR_PILOT_BANKS, ...pdfExerciseBanks,
   ...communicationDecks, ...everydayDecks, ...descriptionDecks, ...storyDecks, ...discourseDecks,
@@ -144,7 +150,8 @@ export function grammarBanksForType(typeId: string): GrammarBank[] {
 export function grammarBankFor(typeId: string, level: GrammarLevel, revision?: string): GrammarBank | undefined {
   const current = grammarBanksForType(typeId).find((bank) => bank.level === level)
   if (!revision || current?.revision === revision || !current) return current
-  return originalBanks.find((bank) => bank.activityId === typeId && bank.level === level && bank.revision === revision)
+  const matchesRevision = (bank: GrammarBank) => bank.activityId === typeId && bank.level === level && bank.revision === revision
+  return previousPilotBanks.find(matchesRevision) ?? originalBanks.find(matchesRevision)
 }
 export function defaultGrammarPilot(typeId: string) {
   const bank=grammarBanksForType(typeId)[0]
