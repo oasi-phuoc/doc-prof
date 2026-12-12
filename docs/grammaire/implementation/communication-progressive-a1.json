@@ -1,0 +1,2074 @@
+[
+  {
+    "id": "002",
+    "title": "À la boulangerie-pâtisserie",
+    "theme": "boulangerie",
+    "filename": "02 Demander Des Articles - 1. A La Boulangerie-Patisserie.mp3",
+    "sha256": "e4a835181c0a747099a36b3f8f8a0655f39c60825ebc4ba031b2c0024357182c",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-002-extrait-1.mp3",
+        "start": 8.96,
+        "end": 36.598,
+        "transcription": "— Madame ?\n— Bonjour madame. Je voudrais un croissant au beurre, deux pains au chocolat et une brioche au sucre, s’il vous plaît.\n— Oui, madame. Et avec ceci ?\n— Je vais prendre aussi une tarte pour six personnes.\n— Qu’est-ce que vous préférez comme tarte ? Nous avons des tartes aux pommes, aux fraises, au citron.\n— Une belle tarte aux fraises, c’est très bien.",
+        "sha256": "1e15a02cc6d973189a1df85acbf6be61df3e79cfff82d2e469902cb03005b758",
+        "questions": [
+          {
+            "prompt": "Quel fruit la cliente choisit-elle pour la tarte ?",
+            "answer": "Des fraises.",
+            "alternatives": [
+              "Des pommes.",
+              "Des citrons."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/tcf/co/scenes/grammaire/a1-137-commander-a-la-boulangerie.png"
+  },
+  {
+    "id": "003",
+    "title": "Envoyer un paquet à la poste",
+    "theme": "demarches-administratives",
+    "filename": "03 Demander Des Articles - 2. A La Poste.mp3",
+    "sha256": "c6758e46cb3faf9505b470afc3e9de20ff3648b93a0d4fc30c48bda364915114",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-003-extrait-1.mp3",
+        "start": 10.56,
+        "end": 74.371,
+        "transcription": "Bonjour monsieur. Je voudrais envoyer ce paquet aux États-Unis, s’il vous plaît. Oui, en tarif normal ou en prioritaire ? En prioritaire, s’il vous plaît. D’abord vous devez remplir cette fiche de douane. Ah oui. Contenu du paquet. Un livre de cuisine. Merci. Voilà, mademoiselle, ça fait 8,50 euros. Il vous faut autre chose ? Oui. Je voudrais aussi un carnet de timbres pour l’Europe, s’il vous plaît. Voilà, 10 timbres à 50 centimes. Ce sera tout ? Oh non. Est-ce que vous avez aussi de jolis timbres ? Oui, bien sûr. Voilà, nous avons des timbres qui représentent les principaux monuments de France. Alors donnez moi cinq jolis timbres, s’il vous plaît. Voilà. Au total cela fera 16 euros.",
+        "sha256": "8461d0d67277f128d212a5a03c0806bc936b228124d8f683b2f322d07b8f0c96",
+        "questions": [
+          {
+            "prompt": "Dans quel pays la cliente envoie-t-elle son paquet ?",
+            "answer": "Aux États-Unis.",
+            "alternatives": [
+              "En France.",
+              "En Suisse."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "004",
+    "title": "Acheter des fruits et des légumes",
+    "theme": "quantites",
+    "filename": "04 Parler Des Quantités - 1. Au Marché.mp3",
+    "sha256": "b5de481674b6e3f515b5f5a2d8125380ecb6bf14652d281066ff1d5601e8dc6b",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-004-extrait-1.mp3",
+        "start": 16.48,
+        "end": 38.113,
+        "transcription": "Bonjour madame, vous désirez ? Je voudrais un kilo de tomates Deux courgettes et un poivron vert, s’il vous plaît. Voilà, madame. Et avec ceci ? Je vais prendre aussi quatre pommes et une livre de fraises. Voilà, ce sera tout. Non, je voudrais aussi un peu de persil.",
+        "sha256": "587ad190d78cf640f3b709833876fcc140663d18e6b675100ba9a9ee567d880f",
+        "questions": [
+          {
+            "prompt": "Combien de tomates la cliente veut-elle ?",
+            "answer": "Un kilo.",
+            "alternatives": [
+              "Deux kilos.",
+              "Quatre kilos."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/e2ada7831f095abe75aa29ee5bbcf71c02b04de9b7dc78d0ddb59a32d48f1e0c.webp"
+  },
+  {
+    "id": "005",
+    "title": "Demander des quantités à l’épicerie",
+    "theme": "quantites",
+    "filename": "05 Parler Des Quantités - A L'épicerie.mp3",
+    "sha256": "8f95ddf62da0b515a8ceb34573f96afd35622c8025155a20423664d9253d3ba4",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-005-extrait-1.mp3",
+        "start": 13.6,
+        "end": 45.375,
+        "transcription": "Alors il me faut du jambon, du comté, de la crème fraîche, des oeufs. De l’eau. Bonjour monsieur, je voudrais un morceau de comté, s’il vous plaît. Voilà, monsieur. Et avec ceci, donnez-moi aussi un petit pot de crème fraîche et une douzaine d’oeufs. Voilà, ce sera tout. Non, il me faut aussi quatre tranches de jambon, s’il vous plaît. Et je vais prendre deux bouteilles d’eau plate.",
+        "sha256": "70f5a0b6acf296f4746ff04d6768f39421662f15a5e97dcbbcb1443354985162",
+        "questions": [
+          {
+            "prompt": "Combien de tranches de jambon le client demande-t-il ?",
+            "answer": "Quatre.",
+            "alternatives": [
+              "Deux.",
+              "Douze."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "006",
+    "title": "Demander le prix d’un stylo",
+    "theme": "faire-achats",
+    "filename": "06 Demander Le Prix - Dans Une Papeterie.mp3",
+    "sha256": "e0c9e21884e322683d06d648a79668cd83251bca5d430a0bd201f36775637f43",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-006-extrait-1.mp3",
+        "start": 16.24,
+        "end": 59.847,
+        "transcription": "Bonjour monsieur, je peux vous renseigner ? Oui Je voudrais des stylos à plume, s’il vous plaît. Oui. Vous voulez mettre combien ? Je ne sais pas, 40, 50 euros, ça dépend. Alors, regardez ici. Ah, ce stylo est très joli. Il fait combien ? 75 euros, monsieur. Et vous pouvez me dire le prix de ce stylo noir ? Bien sûr. Il fait 32 euros. Et ce stylo bleu-là ? Tous ces stylos sont à 47 euros. Alors je vais prendre le bleu. C’est pour offrir ? Oui, s’il vous plaît.",
+        "sha256": "9a4f2c2aa37ba2cc0d4e6ed4270abf52cc7b18474eea52d4ff44417de158fee3",
+        "questions": [
+          {
+            "prompt": "De quelle couleur est le stylo que le client choisit ?",
+            "answer": "Bleu.",
+            "alternatives": [
+              "Noir.",
+              "Vert."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "007",
+    "title": "Commander des fruits de mer",
+    "theme": "faire-achats",
+    "filename": "07 Passer Une Commande - 1. Chez Le Poisonnier.mp3",
+    "sha256": "39524b0d8e3a548a81841862dda4fc2a63c12a2cde2523ad8acd7c2266c2c596",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-007-extrait-1.mp3",
+        "start": 17.51,
+        "end": 60.16,
+        "transcription": "— Je voudrais commander un plateau de fruits de mer, s’il vous plaît.\n— Oui, madame. Pour combien de personnes ?\n— Pour six personnes.\n— Pour quel jour ?\n— Samedi en fin d’après-midi. C’est pour le dîner.\n— C’est à quel nom ?\n— Vignon. V, I, G, N, O, N.\n— Vous voulez un plateau classique à vingt euros ou un plateau mélangé à trente euros ? Dans le plateau classique, vous avez des coquillages, des huîtres, des moules. Dans le plateau mélangé, vous avez aussi des crustacés, des langoustines, du crabe, des crevettes.\n— Un plateau classique me semble très bien.",
+        "sha256": "72b51af4794d50ae029d53cef512dcf66a6efb53b6279a216075c5f91694353d",
+        "questions": [
+          {
+            "prompt": "Pour combien de personnes est la commande ?",
+            "answer": "Six personnes.",
+            "alternatives": [
+              "Deux personnes.",
+              "Quatre personnes."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "008",
+    "title": "Commander un menu au café",
+    "theme": "restaurant",
+    "filename": "08 Passer Une Commande - 2. Au Café.mp3",
+    "sha256": "f168f6844aa427c71220929650c421edec9722a6ae94ef22a5ab876964716ac9",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-008-extrait-1.mp3",
+        "start": 10.49,
+        "end": 42.136,
+        "transcription": "Monsieur, vous avez choisi ? Oui, je vais prendre un menu à 12 euros avec une soupe à l’oignon en entrée et une entrecôte au roquefort. Votre entrecôte, vous la voulez comment ? À point, s’il vous plaît. Et comme boisson ? Un demi, s’il vous plait une carafe d’eau. Ça a été ? Oui, très bien. Vous prenez un dessert, une tarte, une glace. Qu’est-ce que vous avez comme glace ? Vanille, fraises, café, chocolat, praliné. Alors, vanille, chocolat, s’il vous plaît. Un café ? Oui, un café. Et l’addition. Un café, l’addition pour la cinq.",
+        "sha256": "d036bb077d76c4d911d38d4a911bd06196a27cdd51231a032566be068664df2d",
+        "questions": [
+          {
+            "prompt": "Quelle soupe le client commande-t-il ?",
+            "answer": "Une soupe à l’oignon.",
+            "alternatives": [
+              "Une soupe à la tomate.",
+              "Une soupe aux carottes."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/3e4204364c321bf007810f3584e4ae06d2602df4dbf4275d30975033656d6c19.webp"
+  },
+  {
+    "id": "009",
+    "title": "Réserver une chambre",
+    "theme": "hotel",
+    "filename": "09 Faire Une Réservation - 1. A L'hotel.mp3",
+    "sha256": "b4041af5a3e9f72815f0fed959e51b2703e9f961a48df1ef34ccefd90ed43d41",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-009-extrait-1.mp3",
+        "start": 18.3,
+        "end": 59.585,
+        "transcription": "Hôtel du Moulin Bonjour. Bonjour monsieur, est-ce que vous avez une chambre libre pour demain soir s’il vous plaît ? Une chambre pour deux personnes. Vous préférez une chambre avec un grand lit ou deux petits lits ? Avec un grand lit, s’il vous plaît. Alors nous avons une chambre avec salle de bain et WC à 62€. Le petit déjeuner est compris ? Non monsieur, le petit déjeuner est à 8 euros par personne. Très bien, je prends la chambre. C’est à quel nom ? Au nom de Mercier. M E R C I E R Vous pouvez m’envoyer un fax ou un courriel de confirmation, s’il vous plaît ? Bien sûr, je le fais tout de suite.",
+        "sha256": "892aa0d87a51c10ecce6d42480a9e9fc1ca1a83344a43a57fb87f1bb4c64dc89",
+        "questions": [
+          {
+            "prompt": "Quel lit le client demande-t-il ?",
+            "answer": "Un grand lit.",
+            "alternatives": [
+              "Deux petits lits.",
+              "Un lit pour bébé."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "010",
+    "title": "Réserver un aller-retour",
+    "theme": "gare",
+    "filename": "10 Faire Une Réservation - 2. A La Gare.mp3",
+    "sha256": "8a29ecb6e5d548f718ffd0c9418e1aecbfb9bf41c871786f3617c4fcd34bbdeb",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-010-extrait-1.mp3",
+        "start": 9.59,
+        "end": 77.531,
+        "transcription": "Bonjour madame. Je voudrais réserver des billets de train, s’il vous plaît. Oui, monsieur. Pour quelle destination ? Eh bien, il me faudrait un aller-retour Paris-Lille, avec un départ le mercredi 15 au matin. Et un retour le vendredi 17 au soir. Je ne connais pas les horaires. Vous avez un TGV toutes les demi-heures, entre 6 h et 9 h au départ de Paris. Un départ entre 7 h 30 et 8 h, c’est parfait. 7 h 41 alors. Arrivée à Lille à 8 h 45. Attention, vous arrivez à Lille Europe, pas à Lille Flandre. D’accord. Lille Europe, ça va très bien. Pour le retour, à partir de 1 h, vous avez un TGV toutes les heures. Vers 18 h dans ce cas. 18 h 11. Arrivée à Paris-Nord à 19 h 47. Première ou seconde ? Seconde. Vous avez une réduction ? Étudiant, par exemple ? Malheureusement non. Alors, ça fait 92 euros. Vos billets sont échangeables et remboursables jusqu’au départ.",
+        "sha256": "f9e7357432a06e617a7143da51a972147acf8f41053f1d946bd4401854f24661",
+        "questions": [
+          {
+            "prompt": "Dans quelle ville le client veut-il aller ?",
+            "answer": "À Lille.",
+            "alternatives": [
+              "À Lyon.",
+              "À Strasbourg."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/55d550d5995d31dba8d783550df2cbfcf8ac081a04690f5454126d8f44459369.webp"
+  },
+  {
+    "id": "011",
+    "title": "Essayer une jupe",
+    "theme": "magasin-vetements",
+    "filename": "11 Faire Des Achats - 1. Dans Une Boutqiue De Vetements.mp3",
+    "sha256": "e4fbcef70ec6c6bb8dbf8b5c837ba60f2328c96150bb8dbcf177a8af605f20c9",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-011-extrait-1.mp3",
+        "start": 17.42,
+        "end": 73.3,
+        "transcription": "Bonjour Madame, je peux vous aider ? Non merci, je regarde. Est-ce que je peux essayer cette jupe s’il vous plaît ? Oui, madame. Les cabines sont au fond. Alors, ça va ? Non, pas vraiment. C’est trop court. Vous voulez essayer une taille au-dessus ? Oui, peut-être. Normalement I feel 38, but apparemment it’s not as grand. Je vous apporte un 40. Alors, c’est mieux. Oui. Je pense que ça va. Oui, ça va bien, c’est assez long comme ça. La couleur vous va très bien. Est-ce que vous voulez essayer un haut pour aller avec ? Euh, non merci. Ça suffit pour aujourd’hui.",
+        "sha256": "f2fca2571a78e8208957f641c34c40d2d6ca6cd5a16100ed92359f55bcd1dadf",
+        "questions": [
+          {
+            "prompt": "Pourquoi la cliente essaie-t-elle une autre taille ?",
+            "answer": "La première jupe est trop courte.",
+            "alternatives": [
+              "La première jupe est trop longue.",
+              "La première jupe est trop chère."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "012",
+    "title": "Essayer des chaussures",
+    "theme": "magasin-vetements",
+    "filename": "12 Faire Des Achats - 2. Dans Un Magasin De Chaussures.mp3",
+    "sha256": "28929f86dbcca065dd60d2e1627f1de57f8585c917ed11147d4ac092373f1fab",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-012-extrait-1.mp3",
+        "start": 12.16,
+        "end": 54.126,
+        "transcription": "Est-ce que je peux essayer les sandales qui sont dans la vitrine ? Oui madame, quelle pointure faites-vous ? Je fais du 38. Voilà ! Alors ça va ? Non c’est trop petit. Est-ce que vous avez le même modèle en 39 ? Non, désolée. Mais j’ai un autre modèle dans le même style. Vous voulez l’essayer ? Oui, pourquoi pas ? Alors ça vous plaît ? Non. Pas vraiment. Je vous remercie, je vais réfléchir.",
+        "sha256": "64a46d015018d9a6abda2db5ebbfadcfaa91f20531578df88c0cd3b089248866",
+        "questions": [
+          {
+            "prompt": "Quelle pointure la cliente demande-t-elle après l’essayage ?",
+            "answer": "39.",
+            "alternatives": [
+              "37.",
+              "40."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/tcf/co/scenes/magasins/soldes-de-chaussures.webp"
+  },
+  {
+    "id": "013",
+    "title": "Choisir un ordinateur",
+    "theme": "faire-achats",
+    "filename": "13 Hésiter - Au Magasin D'informatique.mp3",
+    "sha256": "dce9612df20ed4f02f5b0e47556afa043a3283d0430636771da32e08ee898fbe",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-013-extrait-1.mp3",
+        "start": 16.79,
+        "end": 78.89,
+        "transcription": "Bonjour Monsieur, je peux vous aider ? Oui Il me faut un ordinateur portable mais je ne sais pas vraiment lequel choisir. D’abord ça dépend du prix que vous voulez mettre. Euh... Je ne sais pas trop. C’est pour quel usage ? Professionnel, personnel ? Un peu les deux, mais plutôt personnel. Je me sers beaucoup d’internet, je stocke aussi des photos. Je crée des documents sur PowerPoint ou sur Excel. Je crois que ces deux modèles peuvent convenir. Vous voyez, ils sont tout nouveaux, avec une mémoire énorme. Celui-ci est un peu plus cher parce qu’il a plus de fonctionnalités que l’autre. J’hésite un peu. Je vous conseille celui-là. C’est un modèle qui marche très bien. Je sais que tous nos clients en sont satisfaits. Vous croyez ? Je ne suis pas sûr. Bon, je vais réfléchir. Comme vous voulez, vous pouvez retrouver tous les détails sur notre site internet.",
+        "sha256": "37180e6d4fbb32d6c6c18b26bc3fab9a94136196dafb0c11c225124907f4e99c",
+        "questions": [
+          {
+            "prompt": "Que cherche le client ?",
+            "answer": "Un ordinateur portable.",
+            "alternatives": [
+              "Une télévision.",
+              "Un téléphone."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "014",
+    "title": "Prendre rendez-vous chez le dentiste",
+    "theme": "medecin",
+    "filename": "14 Prendre Rendez-Vous - 1. Chez Le Dentiste.mp3",
+    "sha256": "96f2b819aae3f43f69303000e4dda3c3329880e62e0a2b51f04d7df39360c4f4",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-014-extrait-1.mp3",
+        "start": 23.6,
+        "end": 65.306,
+        "transcription": "Cabinet dentaire, bonjour. Bonjour madame. Je voudrais prendre rendez-vous avec le docteur Fournier, s’il vous plaît. Oui, monsieur. Quand voulez-vous venir ? Le plus tôt possible. Alors aujourd’hui à 15 h 45, ça vous convient ? C’est pas possible un peu plus tard ? Pas aujourd’hui, c’est complet. Sinon... Lundi à 18 h 30. Oui, c’est mieux lundi soir. Vous êtes monsieur Collet ? C, O, L, L, E, T. Vous avez un dossier chez nous ? Non, c’est la première fois que je viens.",
+        "sha256": "3b36f852856e15510d7ca3865487c39e307c3bc01b2bc1d014ed985c692ca675",
+        "questions": [
+          {
+            "prompt": "Quel rendez-vous le patient choisit-il ?",
+            "answer": "Lundi à 18 h 30.",
+            "alternatives": [
+              "Lundi à 15 h 45.",
+              "Aujourd’hui à 15 h 45."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "015",
+    "title": "Changer l’heure d’un rendez-vous",
+    "theme": "medecin",
+    "filename": "15 Prendre Rendez-Vous - 2. Au Cabinet Médical.mp3",
+    "sha256": "ed82ae920d29067618a84449f17bdee55c061f3253e60f3d96c05a6a81df5f2e",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-015-extrait-1.mp3",
+        "start": 12.92,
+        "end": 46.341,
+        "transcription": "Cabinet du docteur Vignon, bonjour. Bonjour madame. Je voudrais changer l’heure de mon rendez-vous avec le docteur Vignon, s’il vous plaît. Oui, vousêtes madame ? Gibert. J’avais rendez-vous mercredi 12 à 16 h 45, mais j’ai un empêchement. Je ne peux pas venir à cette heure-là. Vous voulez décommander le rendez-vous ? Mais non, je voudrais juste le repousser. Pour quand ? Le même jour, si c’est possible, mais plus tard, à partir de 18 h. 19 h, ça vous convient ? 19 h, c’est parfait. Je vous remercie.",
+        "sha256": "64984a73e128cb40cc55d0fce9ec8171b4118b3d6e999e16268eb44cb0524618",
+        "questions": [
+          {
+            "prompt": "Quelle est la nouvelle heure du rendez-vous ?",
+            "answer": "19 h.",
+            "alternatives": [
+              "18 h.",
+              "16 h 45."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/4a11b448c0578a91abd614a5f0b3ad7256a0ba2ea7e825af446acfd83849870d.webp"
+  },
+  {
+    "id": "016",
+    "title": "Acheter des tickets de métro",
+    "theme": "se-deplacer",
+    "filename": "16 Demander Des Renseignements - 1. Dans Une Station De Métro.mp3",
+    "sha256": "256ba37fd6ebb74508ad426a09b57297000a45779d6c0f8961c7624cb70bae65",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-016-extrait-1.mp3",
+        "start": 18.48,
+        "end": 65.959,
+        "transcription": "Monsieur Est-ce que je peux acheter des tickets ici ? Bien sûr madame, vous voulez un carnet ? Qu’est-ce que c’est un carnet ? Dix tickets de métro. D’accord. Un carnet alors. Pour aller à l’opéra Bastille, à quelle station est-ce que je dois descendre ? Eh bien. Vous devez descendre à la station Bastille. Euh... C’est direct ? Non, vous devez changer à Palais Royal. Il n’y a pas de bus direct. Si, vous avez le 69. Est-ce que je peux utiliser ce ticket ? Oui, madame, ce sont les mêmes tickets pour le bus et pour le métro.",
+        "sha256": "80237e12a9473d9d91ee67ccc70ce0ade4c43dbddecec6cd706503ed4a8bb100",
+        "questions": [
+          {
+            "prompt": "À quelle station la cliente doit-elle descendre ?",
+            "answer": "À Bastille.",
+            "alternatives": [
+              "À Opéra.",
+              "À Gare de Lyon."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/tcf/co/scenes/scenes-courtes/17-ville-le-metro-c-est-loin.webp"
+  },
+  {
+    "id": "017",
+    "title": "S’informer sur un stage de tennis",
+    "theme": "sport",
+    "filename": "17 Demander Des Renseignements - 2. Dans Une Association Sportive.mp3",
+    "sha256": "c1891ec4e40035fa642a4960ea891e0074c87da5391306a93942e328654af254",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-017-extrait-1.mp3",
+        "start": 10.95,
+        "end": 65.045,
+        "transcription": "Madame, je peux vous renseigner ? Bonjour monsieur. Je voudrais des renseignements sur votre association sportive, s’il vous plaît. Est-ce que vous avez une brochure ? Bien sûr, madame. Voici une brochure avec toutes nos activités. Est-ce que vous avez un site internet ? Oui, bien sûr. C’est www.sport-ville.fr Vous pouvez aussi télécharger la brochure. Est-ce que vous organisez des stages de tennis pendant les vacances ? Oui, il y a des stages d’une semaine pendant les vacances scolaires. Est-ce que je peux inscrire maintenant mes enfants au stage du mois de juillet ? Non. En fait, les inscriptions ne sont pas encore ouvertes. Je ne peux pas faire l’inscription par Internet ? Si, bien sûr. À partir du 1er juin. Vous pouvez télécharger le formulaire d’inscription. Vous devez aussi joindre un certificat médical pour chaque enfant. Merci, monsieur.",
+        "sha256": "9f4be8d539f3709f7d3e0b0df4bdc230cbc2ee56674b69c4727b3197a2b6ec82",
+        "questions": [
+          {
+            "prompt": "De quel sport parle la dame ?",
+            "answer": "Du tennis.",
+            "alternatives": [
+              "Du football.",
+              "De la natation."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "018",
+    "title": "S’informer sur une fête en ville",
+    "theme": "lieux-culturels",
+    "filename": "18 Demander Des Renseignements - 3. A L'office Du Tourisme.mp3",
+    "sha256": "ee3527f69f6b9bed15c42390363a5c22473db2c77fe505e303b2c277538ff78a",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-018-extrait-1.mp3",
+        "start": 11.65,
+        "end": 52.715,
+        "transcription": "C’est le 14 juillet demain, qu’est-ce qui se passe dans la ville ? Il y a un défilé qui commence vers 18 h. Le défilé part d’où ? Par où est-ce qu’il passe ? Alors il passe par les grandes avenues de la ville. Le point de départ est place Colbert et le point d’arrivée est devant le château. Ensuite il y a un feu d’artifice, bien sûr. Et à quelle heure est-ce que le feu d’artifice commence ? Quand la nuit tombe, vers 23 h. D’où est-ce qu’on le voit le mieux ? Je vous conseille d’aller devant le château. Je pense que vous aurez une bonne vue. Il n’y a pas de bal ? Mais si, bien sûr. Il y a un grand bal sur la place de la mairie.",
+        "sha256": "ad35ac75ae34844c73d7e2fbae0e3b16e4cc1bb414e7a99889ea56fd8d2cace8",
+        "questions": [
+          {
+            "prompt": "À quelle heure commence le feu d’artifice ?",
+            "answer": "Vers 23 h.",
+            "alternatives": [
+              "Vers 18 h.",
+              "Vers midi."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/d100e0134d5820ae7841e4c9688a07720664ec8c713efe2eacd7f1b748563de0.webp"
+  },
+  {
+    "id": "019",
+    "title": "Demander comment obtenir un visa",
+    "theme": "demarches-administratives",
+    "filename": "19 Exprimer Une Obligation - Dans Une Administration.mp3",
+    "sha256": "9b75e84ca6043eaad9dfd86f12dc89e568df4ad5e81af7a14d487aaa77235318",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-019-extrait-1.mp3",
+        "start": 17.17,
+        "end": 46.446,
+        "transcription": "Bonjour madame, je voudrais un renseignement, s’il vous plaît. Qu’est-ce que je dois faire pour obtenir un visa pour le Canada ? Vous devez aller à l’ambassade du Canada avec les papiers nécessaires. Et quel papier est-ce que je dois apporter ? On ne sait pas. Vous devez téléphoner à l’ambassade. Est-ce qu’il faut un visa pour aller du Canada aux États-Unis ? Je ne crois pas. Mais vous devez demander à l’ambassade.",
+        "sha256": "3a771cc18a9f1aae829a018dc49666bf5fa63b11a6ba0beab72a2caab4b607a8",
+        "questions": [
+          {
+            "prompt": "Quel pays l’homme veut-il visiter ?",
+            "answer": "Le Canada.",
+            "alternatives": [
+              "La France.",
+              "Le Royaume-Uni."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "020",
+    "title": "Comprendre les règles au ski",
+    "theme": "imperatif",
+    "filename": "20 Autoriser Et Interdire - Dans Une Station De Ski.mp3",
+    "sha256": "f2c8fc8e6ea8fb9819a45d0c663ec1927ea768ce6751e7b427caa06fa8535961",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-020-extrait-1.mp3",
+        "start": 16.86,
+        "end": 31.87,
+        "transcription": "— Avec cette carte, est-ce que nous pouvons prendre ces remontées mécaniques ?\n— Oui, bien sûr ! Ce forfait vous permet de prendre toutes les remontées de la station.\n— Est-ce qu’il y a des risques d’avalanche ?\n— Ah oui. Et il est strictement interdit de faire du ski hors-piste. C’est dangereux.",
+        "sha256": "882be99332f064111d7dbbd812efb417407598203915a93ca2941949c8808692",
+        "questions": [
+          {
+            "prompt": "Qu’est-ce qui est interdit dans la station ?",
+            "answer": "Skier hors des pistes.",
+            "alternatives": [
+              "Prendre les remontées.",
+              "Faire du ski sur une piste rouge."
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-020-extrait-2.mp3",
+        "start": 31.87,
+        "end": 50.3,
+        "transcription": "— Maman, est-ce que je peux prendre la piste noire ?\n— Non, mon chéri, pas question. Elle est trop difficile pour toi. Tu peux prendre la rouge, si tu veux, avec nous.\n— Est-ce que c’est autorisé de faire de la luge sur la piste verte ?\n— Oui, regarde. Tu peux faire de la luge sur la piste, là.",
+        "sha256": "26bd640c769f44eefcfd61cf0e703353a5a99f5a6e8c64e05947e881ec27844f",
+        "questions": [
+          {
+            "prompt": "Quelle piste est trop difficile pour l’enfant ?",
+            "answer": "La piste noire.",
+            "alternatives": [
+              "La piste verte.",
+              "La piste rouge."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "021",
+    "title": "Vérifier une information au bord de la mer",
+    "theme": "questions-en-classe",
+    "filename": "21 Vérifier - Dans Une Station Balnéaire.mp3",
+    "sha256": "b3d27e436a135eca3918aa5f0db8368eeb2dd392d1da028a6266e41e0ef91c95",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-021-extrait-1.mp3",
+        "start": 16.05,
+        "end": 40.751,
+        "transcription": "Sophie, tu as pris ton maillot de bain ? Oui maman ! Il y a bien une piscine pour les enfants ? Oui, regarde, elle est là-bas. Le club organise bien des cours de natation, non ? Mais oui, j’ai vu l’annonce dans l’hôtel. Tu es sûre que Sophie veut apprendre à nager ? Maman, mais oui, je veux apprendre à nager.",
+        "sha256": "3f8fb81e359e840eb66ea52bc74e7866509256010916d10be3b2a087e34414ba",
+        "questions": [
+          {
+            "prompt": "Qu’est-ce que Sophie veut apprendre ?",
+            "answer": "À nager.",
+            "alternatives": [
+              "À skier.",
+              "À danser."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/tcf/co/scenes/delf-actif/dialogue-a1-piscine-deux-interlocuteurs.png"
+  },
+  {
+    "id": "022",
+    "title": "Expliquer un problème au camping",
+    "theme": "vacances",
+    "filename": "22 Protester - Au Camping.mp3",
+    "sha256": "15a659ec7e56bffb3a820db1c4573e06fb38c7743c7007b40be46b1d2d9d217f",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-022-extrait-1.mp3",
+        "start": 15.01,
+        "end": 50.286,
+        "transcription": "Excusez-moi, mais vous annoncez dans votre publicité camping ombragé. Où est l’ombre ? Euh. Oui, nous avons eu un problème. Avec les arbres. C’est pas normal. Vous dites camping avec vue sur la mer. On voit pas la mer, qui est à 10 minutes en voiture. C’est scandaleux ! Je vais en parler au directeur. Où est-ce qu’on peut prendre une douche ? Les douches sont là-bas, madame. Vous plaisantez ? La moitié des douches sont fermées. Je ne vais pas faire la queue pendant une demi-heure en plein soleil. Je vais demander à un technicien de venir.",
+        "sha256": "fdf7018efeb7ca6f9653d18e5c1aec14b5fec0cbfcc917faf66c0368dd2690a4",
+        "questions": [
+          {
+            "prompt": "Combien de temps faut-il en voiture pour aller à la mer ?",
+            "answer": "Dix minutes.",
+            "alternatives": [
+              "Deux minutes.",
+              "Trente minutes."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "023",
+    "title": "Prévoir une balade à vélo",
+    "theme": "futur-proche",
+    "filename": "23 Exprimer Des Intentions, Des Projects - 1. Louer Des Vélos.mp3",
+    "sha256": "375089d6c0a83c54b402375c58e5044841c047959ab59cf131a00f5c0c86b09f",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-023-extrait-1.mp3",
+        "start": 18.81,
+        "end": 68.467,
+        "transcription": "Bonjour monsieur. Nous avons l’intention de louer des vélos s’il vous plaît. Oui. Vous voulez des vélos classiques ou des VTT ? Des VTT, c’est pour faire une promenade dans la forêt. Oui, vous pouvez essayer les VTT qui sont là. Vous désirez garder les vélos combien de temps ? Il existe la location à l’heure, à la demi-journée ou à la journée. Pour la journée si c’est possible. Eh bien sûr. Vous me laissez un chèque de caution de 150 euros par vélo. Je vous rends le chèque quand vous revenez. Pour la location, c’est 13 euros par vélo pour la journée. Est-ce que vous avez des antivols ? En voilà deux. Bonne promenade !",
+        "sha256": "895ac1f10e5751fb805eb8408204708411938d686b5d0cba09061bcf2eb29123",
+        "questions": [
+          {
+            "prompt": "Où les clients veulent-ils se promener ?",
+            "answer": "Dans la forêt.",
+            "alternatives": [
+              "Au bord de la mer.",
+              "Dans un centre commercial."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "024",
+    "title": "Ouvrir un compte d’épargne",
+    "theme": "demarches-administratives",
+    "filename": "24 Exprimer Des Intentions, Des Projects - 2. A La Banque.mp3",
+    "sha256": "1351c4f8e93470d0383db2fdecf8b0cd8927a9fa32db0aea8158d5feb164d1fb",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-024-extrait-1.mp3",
+        "start": 10.62,
+        "end": 50.86,
+        "transcription": "Bonjour madame, je pense ouvrir un compte d’épargne, s’il vous plaît. Oui, monsieur. Dites-moi, vous avez des projets particuliers ? Euh oui. Un jour j’achèterai une maison ou un appartement. Quand est-ce que vous pensez réaliser ce projet ? Pas tout de suite. Je dois d’abord faire des économies. Sur ce compte d’épargne. Quelle somme est-ce que vous pouvez mettre tous les mois ? 80 ou 100 euros maximum. D’accord. Mais vous savez, si vous souhaitez changer le montant, il n’y a pas de problème.",
+        "sha256": "f8b95f1228187118f00337e2271d7e941beff723efe926ff3747494612f46722",
+        "questions": [
+          {
+            "prompt": "Qu’est-ce que le client veut acheter un jour ?",
+            "answer": "Une maison ou un appartement.",
+            "alternatives": [
+              "Un vélo.",
+              "Un ordinateur."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "025",
+    "title": "Trouver un rayon dans un magasin",
+    "theme": "localisation",
+    "filename": "25 Localiser - 1. Aux Galeries Lafayette.mp3",
+    "sha256": "6120eed216b53483ba323b0a403333ba75430584df98269520faec904deb51cd",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-025-extrait-1.mp3",
+        "start": 16.43,
+        "end": 41.665,
+        "transcription": "Euh Pardon madame je cherche le rayon papeterie s’il vous plaît C’est au fond du magasin après les parapluies Où est-ce que je peux trouver un rasoir électrique ? Au rayon électroménager, monsieur, c’est au deuxième étage, à gauche, en sortant de l’escalator. Je ne vois pas les rasoirs. Ils sont derrière vous, monsieur. En bas du rayon.",
+        "sha256": "054050a47b420394f866ec3163dc84ccbcfe94a33e1037f224347477a144617e",
+        "questions": [
+          {
+            "prompt": "À quel étage se trouve le rayon électroménager ?",
+            "answer": "Au deuxième étage.",
+            "alternatives": [
+              "Au premier étage.",
+              "Au rez-de-chaussée."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/tcf/co/scenes/magasins/demander-un-rayon.webp"
+  },
+  {
+    "id": "026",
+    "title": "Trouver le chemin du château",
+    "theme": "localisation",
+    "filename": "26 Localiser - 2. A La Campagne.mp3",
+    "sha256": "a6e9f0f7be1ac5c31deddaeb29c39cd969897f296264f3e8e223d53ec8badb1b",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-026-extrait-1.mp3",
+        "start": 14.9,
+        "end": 63.608,
+        "transcription": "— Pardon monsieur, nous sommes perdus. Nous cherchons le château de Bazoches.\n— Vous prenez cette route-là, devant vous. Vous faites trois, quatre kilomètres et vous arrivez à un village qui s’appelle Villeneuve.\n— Ah oui, je vois sur la carte.\n— Vous passez devant l’église et vous prenez la deuxième rue à droite. Vous continuez jusqu’à voir un panneau « Château de Bazoches ».\n— Et c’est à droite ou à gauche ?\n— À gauche. Vous devez tourner à gauche. C’est un petit chemin qui mène au château.\n— Merci beaucoup, monsieur.",
+        "sha256": "50c2c6b92da171dc49721d2d744b39ac81ba1e1de550af0e7c237dd0d4be55b0",
+        "questions": [
+          {
+            "prompt": "Quel lieu les voyageurs cherchent-ils ?",
+            "answer": "Un château.",
+            "alternatives": [
+              "Une gare.",
+              "Un hôtel."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/d100e0134d5820ae7841e4c9688a07720664ec8c713efe2eacd7f1b748563de0.webp"
+  },
+  {
+    "id": "027",
+    "title": "Chercher un portefeuille",
+    "theme": "localisation",
+    "filename": "27 Localiser - 3. Un Objet Perdu.mp3",
+    "sha256": "35ef683d423fd6c29ac231b28767914178ac8451ec578af1c5ad7b723b733bf5",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-027-extrait-1.mp3",
+        "start": 11.08,
+        "end": 48.771,
+        "transcription": "Où est mon portefeuille ? Je le trouve plus. Il n’est pas dans ta poche ? Non. Je ne le trouve pas, j’espère que je ne l’ai pas perdu. Voyons. Quand est-ce que tu l’as sorti de ta poche la dernière fois ? Chez le fromager. Non, non, non, j’ai payé et puis j’ai mis mon portefeuille dans ma poche. Il a dû tomber dans la rue. Ou alors on te l’a volé. Je pense qu’il est tombé parce que j’ai entendu un bruit. Mais je n’ai pas fait attention. Zut. Qu’est-ce que je dois faire maintenant ? Tu dois aller au commissariat de police pour faire une déclaration de perte.",
+        "sha256": "dc4f9f67cc0111119c73641a8f6a84512592cdda22c1b6e9e031c3ba0e24127e",
+        "questions": [
+          {
+            "prompt": "Quel objet la personne cherche-t-elle ?",
+            "answer": "Son portefeuille.",
+            "alternatives": [
+              "Ses clés.",
+              "Son téléphone."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "028",
+    "title": "Poser des questions sur une maison à louer",
+    "theme": "logement",
+    "filename": "28 S'informer Par Téléphone - Une Maison A Louer.mp3",
+    "sha256": "ec124d8012c6485f7c2b1bda456c51460fb1f35d81e4f60db2926a0b8566e227",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-028-extrait-1.mp3",
+        "start": 18.73,
+        "end": 61.492,
+        "transcription": "Bonjour Monsieur. Je vous téléphone à propos d’une annonce que j’ai vue dans le journal. Vous pouvez me décrire un peu la maison que vous louez ? Oui, c’est une jolie maison ancienne, avec un petit jardin. Il y a trois chambres, une salle de séjour, deux salles de bain avec WC, et une cuisine. La cuisine est équipée ? Oui, il y a une cuisinière électrique avec un four, un réfrigérateur naturellement. Un four à micro-ondes. La maison fait combien de mètres ? Environ 90 mètres carrés. Et pour le linge de maison, est-ce qu’il y a des draps ? Non, vous devez en apporter ou en louer. Il y a un lave-linge ? Oui, il y en a un dans la cuisine.",
+        "sha256": "10e513b96fd927deaaf3e82226c7112a3c3ce0c7adc11bbf3521838328ca3d3c",
+        "questions": [
+          {
+            "prompt": "Combien de chambres a la maison ?",
+            "answer": "Trois.",
+            "alternatives": [
+              "Deux.",
+              "Quatre."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/117344bd4621dd1b772bac15a1f4ce3ba244f26067c14e88d211e4cb4da4d249.webp"
+  },
+  {
+    "id": "029",
+    "title": "Comparer des destinations de vacances",
+    "theme": "comparaison",
+    "filename": "29 Comparer - A Propos Des Vacances.mp3",
+    "sha256": "41a3f2ff6df00fd395535fe194e9fd729a87601b162d1054bce80ae46dece47e",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-029-extrait-1.mp3",
+        "start": 16.36,
+        "end": 57.443,
+        "transcription": "— Alors, qu’est-ce que tu en penses ? On va en Bretagne ou en Normandie ?\n— Moi, je préfère la Bretagne, c’est plus beau.\n— Oui, c’est vrai, c’est magnifique. Mais la Normandie aussi, et c’est moins loin.\n— Oui, mais en Bretagne, il y a plus de choses à voir.\n— En Normandie, il y a de grandes plages, et pour les enfants, c’est mieux.\n— Je ne pense pas. Sur une plus petite plage avec des rochers, les enfants jouent plus facilement.\n— Donc la Bretagne est aussi jolie que la Normandie.\n— Ah, impossible de choisir ! Alors, si on allait en Provence ?",
+        "sha256": "8a4855dd4c09783aaaf7d455b4ce1dea668c5ea701373dc5c6b5938106eac85c",
+        "questions": [
+          {
+            "prompt": "Quelle région la personne préfère-t-elle au début ?",
+            "answer": "La Bretagne.",
+            "alternatives": [
+              "La Normandie.",
+              "La Provence."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "030",
+    "title": "Décrire des objets pour une fête",
+    "theme": "adjectifs",
+    "filename": "30 Caractériser - Avant Une Fete D'anniversaire.mp3",
+    "sha256": "02435927c984521a963af65d2b742b7ac2211e2064cb9985a6c518f71c53fb09",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-030-extrait-1.mp3",
+        "start": 16.7,
+        "end": 51.853,
+        "transcription": "Quelle nappe est-ce qu’on met ? La blanche, c’est la plus jolie. Celle-ci ? Non, non, non ! Celle qui est dans le placard du bas. Quel verre est-ce que tu préfères ? Ceux qui sont dans le buffet. Sur l’étagère du haut. Je prends les assiettes qui sont au-dessous. Oui. Celles qui ont un motif bleu.",
+        "sha256": "b9b71624ffe72684ea7df6adbc7869619d658b52c19c8eb7c7c8e79da3b164de",
+        "questions": [
+          {
+            "prompt": "Quelle couleur a la nappe choisie ?",
+            "answer": "Blanche.",
+            "alternatives": [
+              "Bleue.",
+              "Verte."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/abe11f6f7b078592de63093f61b4abd4e926286c7133938101a20379d4141870.webp"
+  },
+  {
+    "id": "031",
+    "title": "Prévoir une sortie selon la météo",
+    "theme": "condition",
+    "filename": "31 Exprimer Une Condition - Le Temps Qu'il Fait.mp3",
+    "sha256": "69b5c651f7470b44cb8a18ea72866c19c780fb2ada77a900a82c0134947d9bf0",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-031-extrait-1.mp3",
+        "start": 16.72,
+        "end": 43.32,
+        "transcription": "— Qu’est-ce qu’on fait demain ? On va à la plage ?\n— Oui, s’il fait aussi beau qu’aujourd’hui, on pourra y aller.\n— Tu te baigneras ?\n— Si l’eau n’est pas trop froide, oui, bien sûr. Sinon, je resterai au soleil.\n— Si je vois Grégoire, je lui proposerai de faire un peu de bateau.\n— On ira en ville faire des courses, non ?\n— Oui, même s’il pleut, ce sera agréable.",
+        "sha256": "78ccf57b0c6ec372745e2c7e6267beabf95a13260aa153ad37bd640a4ee1b617",
+        "questions": [
+          {
+            "prompt": "Quand la personne va-t-elle se baigner ?",
+            "answer": "Si l’eau n’est pas trop froide.",
+            "alternatives": [
+              "Si la plage est vide.",
+              "S’il pleut."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/tcf/co/scenes/reprises/dialogue-projet-piscine-meteo.png"
+  },
+  {
+    "id": "032",
+    "title": "Parler du matériel de bureau",
+    "theme": "travail",
+    "filename": "32 Parler D'un Besoin - Dans Un Nouveau Bureau.mp3",
+    "sha256": "dbc312e5cead6463ad60872e8e2b36065cae40bff4fb3b6b14c3f346c967c22d",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-032-extrait-1.mp3",
+        "start": 13.99,
+        "end": 43.938,
+        "transcription": "Alors, de quoi avons-nous besoin ? Alors il nous faut deux ordinateurs portables, une photocopieuse et un fax. C’est le minimum. Tu as besoin d’un téléphone mobile ? Quelle question, bien sûr ! Tu me vois sans téléphone mobile ? Il faut aussi que nous demandions une connexion Internet à haut débit. Je passe mes journées à consulter le net. On va créer un site internet. Tu as raison. Il faut que je téléphone à Bruno, il a promis de nous aider.",
+        "sha256": "4cbd3be6ef2e719b285ca050606288d9e0260a8bb72c5a54481d82f5aebd1d1c",
+        "questions": [
+          {
+            "prompt": "De combien d’ordinateurs ont-ils besoin ?",
+            "answer": "Deux.",
+            "alternatives": [
+              "Un.",
+              "Quatre."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "033",
+    "title": "Présenter une personne dans la rue",
+    "theme": "rencontres",
+    "filename": "33 Saluer Et Présenter - Dans La Rue.mp3",
+    "sha256": "5d83ca69c280cb16c6ed28899e9eacfba2bd1edef97a6b6cbdc8573cd382c856",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-033-extrait-1.mp3",
+        "start": 16.28,
+        "end": 54.152,
+        "transcription": "Tiens, bonjour Noémie, ça fait plaisir de te voir. Ça va ? Oui bien. Merci. Et toi ? Pas mal, merci. Tu vas au travail ? Oui. Je vais prendre le bus. Au fait, vous vous connaissez ? Non. Alors, voici Léo, mon voisin. Noémie, une ancienne collègue. Bonjour. Eh bien, mon bus arrive. Je vous laisse. Bonne journée ! Au revoir à la prochaine ! Dis bonjour à Renaud de ma part !",
+        "sha256": "11dbdec48674ac13c1e2a048d67d6a4f4ee1b7a38088a915f870d260b73ea44b",
+        "questions": [
+          {
+            "prompt": "Qui est Léo ?",
+            "answer": "Le voisin.",
+            "alternatives": [
+              "Le patron.",
+              "Le frère."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/d100e0134d5820ae7841e4c9688a07720664ec8c713efe2eacd7f1b748563de0.webp"
+  },
+  {
+    "id": "034",
+    "title": "S’excuser au quotidien",
+    "theme": "politesse",
+    "filename": "34 Excuser Et S'excuser - Monsieur 'Catastrophe'.mp3",
+    "sha256": "a3e4a094e29b1a2bcc1f0f5c9bfb4e46213a8389ded2632fcbd436e041286b9d",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-034-extrait-1.mp3",
+        "start": 20.24,
+        "end": 30.7,
+        "transcription": "— Pardon, madame ! Excusez-moi, je ne vous avais pas vue !\n— Ce n’est rien, monsieur. Il n’y a pas de mal.",
+        "sha256": "dc7c40a20536fc7752f9e479bc264073cc0fa6687552f523b59db5f51538b05f",
+        "questions": [
+          {
+            "prompt": "Quel mot l’homme dit-il au début ?",
+            "answer": "Pardon.",
+            "alternatives": [
+              "Au revoir.",
+              "Bienvenue."
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-034-extrait-2.mp3",
+        "start": 33.84,
+        "end": 40.12,
+        "transcription": "— Je suis désolé d’être en retard. J’avais oublié la réunion.\n— Ce n’est pas grave, nous n’avons pas encore commencé.",
+        "sha256": "e82add35e7c28da17720c0868af3205d9ad412053819e2ba236764df0e924639",
+        "questions": [
+          {
+            "prompt": "Qu’est-ce que la personne a oublié ?",
+            "answer": "La réunion.",
+            "alternatives": [
+              "Le repas.",
+              "Le train."
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-034-extrait-3.mp3",
+        "start": 43.28,
+        "end": 49.72,
+        "transcription": "— Isabelle !\n— Oh, pardon ! Excuse-moi, je ne t’avais pas entendu.",
+        "sha256": "4252f720341dd025903bf1d8be77ac2d5d108c660525f0b5495ad97b969696b1",
+        "questions": [
+          {
+            "prompt": "Quel prénom entendez-vous ?",
+            "answer": "Isabelle.",
+            "alternatives": [
+              "Sophie.",
+              "Noémie."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "035",
+    "title": "Laisser un message à un ami",
+    "theme": "rencontres",
+    "filename": "35 Téléphoner - 1. Un Ami Téléphone.mp3",
+    "sha256": "1e8af53a507efcddea2787633ce4152e3493fd28d4280659d8459ee6c3fce618",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-035-extrait-1.mp3",
+        "start": 19.87,
+        "end": 43.102,
+        "transcription": "Bonjour madame, est-ce que je peux parler à Guillaume s’il vous plaît ? Oh, je suis désolée, Guillaume n’est pas là. Euh, je peux prendre un message ? Oui, je suis Vincent, un copain de fac. Est-ce que Guillaume peut me rappeler sur mon mobile ? Il a votre numéro ? Oui, oui. Bon d’accord, je lui dirai. Merci madame. Au revoir.",
+        "sha256": "c48716e231438297b348cb81b26ad3d90a85fbf1af114619287666a63a486775",
+        "questions": [
+          {
+            "prompt": "Qui doit rappeler Vincent ?",
+            "answer": "Guillaume.",
+            "alternatives": [
+              "La dame.",
+              "Daniel."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "036",
+    "title": "Appeler une entreprise",
+    "theme": "travail",
+    "filename": "36 Téléphoner - 2. Dans Une Enterprise.mp3",
+    "sha256": "c3fe627bd3199365c5d20e077a3e60670a9f2465371da042517ca6b6d9c9e526",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-036-extrait-1.mp3",
+        "start": 16.87,
+        "end": 41.718,
+        "transcription": "Société Réflexe, bonjour. Bonjour madame, je voudrais parler à Daniel Rodin, s’il vous plaît. Oui, monsieur, c’est de la part de qui ? De la part de Frédéric Lemaître. Ne quittez pas, je vous le passe. Je suis désolée, son poste est occupé. Vous patientez ? Vous voulez laisser un message ? Non, merci, je le rappellerai plus tard.",
+        "sha256": "c079bb43de2141ed96670c4fc83d0fcbf727d2a5564cbe0fc76a99a5f4de1c7a",
+        "questions": [
+          {
+            "prompt": "À qui le client veut-il parler ?",
+            "answer": "À Daniel Rodin.",
+            "alternatives": [
+              "À Vincent.",
+              "À Guillaume."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "037",
+    "title": "Suivre les consignes au club de gym",
+    "theme": "imperatif",
+    "filename": "37 Donner Des Instructions - 1. Au Club De Gym.mp3",
+    "sha256": "cbffd8e7eebb80ebadc8343b6fa45a606651a4ba07b29e267a7e3fa976c5c0fa",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-037-extrait-1.mp3",
+        "start": 16.87,
+        "end": 56.712,
+        "transcription": "Tendez les bras. Relâchez. C’est fatigant Soufflez Levez la jambe droite baissez-la Vous allez faire le même mouvement dix fois de suite Dix fois N’oubliez pas de souffler Voilà Ça suffit Maintenant allongez vous par terre les pieds au sol Ça fait du bien de s’allonger Je suis crevée Nous allons faire des abdominaux Oh non ! Je vais avoir des courbatures ! Mais pourquoi est-ce que vous prenez des cours de gym alors ?",
+        "sha256": "d17401e6cc95962dc1b51efa81fe1495e5a1985f499b6b86062d021e6ab5e6e3",
+        "questions": [
+          {
+            "prompt": "Combien de fois faut-il faire le même mouvement ?",
+            "answer": "Dix fois.",
+            "alternatives": [
+              "Deux fois.",
+              "Cinq fois."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "038",
+    "title": "Écouter des consignes au parc",
+    "theme": "imperatif",
+    "filename": "38 Donner Des Instructions - 2. Dans Un Jardin Public.mp3",
+    "sha256": "6a5f56aff3ec41f1960b0c4ab6db0af6ada17db975fa10b68b0a69f5dc604eab",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-038-extrait-1.mp3",
+        "start": 10.62,
+        "end": 45.74,
+        "transcription": "Jules ! Viens avec moi, nous allons au parc. Allez, va jouer. Regarde, il y a Anaïs qui veut certainement jouer avec toi. Jules ! Viens jouer avec moi ! Mets-toi là et puis je vais te lancer le ballon et tu vas l’attraper. Vas-y, lance-moi le ballon. Qu’est-ce que tu as trouvé dans le sable ? Un vieux papier ? Ne le mets pas dans ta bouche, c’est sale.",
+        "sha256": "539d9df10d57bf87468139c616240925f957f99bc36359da3b7ec33187e09b0f",
+        "questions": [
+          {
+            "prompt": "Avec quoi les enfants jouent-ils ?",
+            "answer": "Un ballon.",
+            "alternatives": [
+              "Un vélo.",
+              "Une corde."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "039",
+    "title": "Dire que l’on n’a pas fait quelque chose",
+    "theme": "negation",
+    "filename": "39 Nier - Une Mere Et Son Fils.mp3",
+    "sha256": "5fb6df8ef6a12152173af3d05b9bc212321a7db9921a3f061716218ee3071152",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-039-extrait-1.mp3",
+        "start": 14.77,
+        "end": 44.199,
+        "transcription": "Mon chéri, c’est toi qui as cassé le plat noir ? Je n’ai pas cassé le plat. Oui. Et où est-ce que tu as rangé le paquet de bonbons ? Je n’ai pas pris le paquet de bonbons ? Quels bonbons ? Il y a des bonbons ? Oh c’est bizarre, je ne trouve pas mon porte-monnaie. Où est-ce que tu as mis mon porte-monnaie ? Je n’ai pas vu ton porte-monnaie. C’est pas juste ! Tu m’accuses toujours ! Non, mais non, je ne t’accuse pas. Je te demande, tout simplement.",
+        "sha256": "2a4529566d07fa46077e017e862ad8c38b2391e208c95aa4bcfebf46bd59c4d3",
+        "questions": [
+          {
+            "prompt": "Quel objet la mère ne trouve-t-elle plus ?",
+            "answer": "Son porte-monnaie.",
+            "alternatives": [
+              "Son téléphone.",
+              "Son sac."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "040",
+    "title": "Inviter ses voisins à un apéritif",
+    "theme": "inviter",
+    "filename": "40 Inviter, Accepter, Refuser - 1. Entre Voisins.mp3",
+    "sha256": "a15ea4d84f2b633c70de298d27979719d38c8b94a46dc4a81b594c2e24148c59",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-040-extrait-1.mp3",
+        "start": 19.6,
+        "end": 47.673,
+        "transcription": "— Bonjour. Nous sommes les nouveaux locataires du cinquième étage et nous organisons un apéritif vendredi soir pour connaître nos voisins. Vous êtes libre ?\n— Oui, bonne idée ! C’est gentil de m’inviter. Avec plaisir !\n— C’est très simple, vous savez. Et vous, monsieur, vous pourrez venir ?\n— Je suis désolé, je ne serai pas là vendredi. C’est dommage, parce que votre invitation est très gentille. Une autre fois, j’espère.",
+        "sha256": "eb2fd2df89c1aeead911f0b67e9bfab7ca68b7db05c4adae2df4c483623852eb",
+        "questions": [
+          {
+            "prompt": "Quand est l’apéritif ?",
+            "answer": "Vendredi soir.",
+            "alternatives": [
+              "Samedi matin.",
+              "Dimanche midi."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "041",
+    "title": "Proposer de déjeuner ensemble",
+    "theme": "inviter",
+    "filename": "41 Inviter, Accepter, Refuser - 2. Au Travail.mp3",
+    "sha256": "c5368c29913584ee9a09a216eba574747ae900effd0fb9d9eba4e13a63af8f4a",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-041-extrait-1.mp3",
+        "start": 10.23,
+        "end": 42.109,
+        "transcription": "Tu es libre pour déjeuner aujourd’hui ? Oui avec plaisir. Je t’appelle vers midi, ça te va ? Très bien. A tout à l’heure. On y va ? Oui, d’accord. Je finis juste un rapport et j’arrive. Tu veux prendre un café ? Non, désolée. Je ne peux pas, je dois retourner à mon bureau. J’ai une réunion.",
+        "sha256": "93acad22381688266fa6c3c2a7d0700c3f18e4b60ba95245b460081887fcf4ba",
+        "questions": [
+          {
+            "prompt": "Pourquoi la collègue refuse-t-elle le café ?",
+            "answer": "Elle a une réunion.",
+            "alternatives": [
+              "Elle veut rentrer chez elle.",
+              "Elle a déjà bu un café."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/tcf/co/scenes/reprises/dialogue-b1-travail-invitation-deux-interlocuteurs.png"
+  },
+  {
+    "id": "042",
+    "title": "Demander de l’aide au bureau",
+    "theme": "travail",
+    "filename": "42 Deamnder A Quelqu'un De Faire Quelque Chose - Au Bureau.mp3",
+    "sha256": "ea2529ed6f2fbf49a9695dc00005a328a72f9576cb9a4c6b3b78849d9df00ab3",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-042-extrait-1.mp3",
+        "start": 16.56,
+        "end": 50.521,
+        "transcription": "Isabelle, s’il vous plaît, est-ce que vous pouvez prévenir Alain Sabatier que je serai un peu en retard ? Autre chose, il faudrait envoyer ce fax aujourd’hui parce que j’ai besoin d’une réponse rapide. D’accord, je m’en occupe tout de suite. Zut ! Je ne sais pas si le fax marche bien. Dis, tu peux me donner le numéro de fax de la société BNH ? Oui. Tiens, le voilà. Dis moi, ça t’ennuierait de répondre à mon téléphone quelques minutes ? Non, pas du tout. Je fais passer ce fax et je m’installe à ton bureau dans un instant.",
+        "sha256": "a9bb1155544adcc1d6bc13b4b12108d43921985ba4a4c4ce9d5793c9279c900c",
+        "questions": [
+          {
+            "prompt": "Pourquoi faut-il envoyer le fax aujourd’hui ?",
+            "answer": "Pour avoir une réponse rapide.",
+            "alternatives": [
+              "Pour réserver une salle.",
+              "Pour annoncer des vacances."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "043",
+    "title": "Préparer un pique-nique",
+    "theme": "inviter",
+    "filename": "43 Proposer - La Préparation D'un Pique-Nique.mp3",
+    "sha256": "252d3b6cebcb725f34ef8392967b4f54fd3156898313258661d25150eda446d2",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-043-extrait-1.mp3",
+        "start": 16.62,
+        "end": 49.032,
+        "transcription": "Et si on faisait un pique-nique Ah oui bonne idée On pourrait aller dans la forêt C’est magnifique à cette saison ! Ah oui, pourquoi pas ? Qu’est-ce qu’on emporte ? On pourrait prendre du jambon, du pain, des tomates. Et si on achetait des gâteaux pour le dessert ? Oui, je propose qu’on s’arrête à la pâtisserie. Et qu’est-ce que tu dirais d’une petite bouteille de rosée pour accompagner tout ça ? Bonne idée. N’oublions pas les verres et les assiettes en carton. On va mettre tout ça dans le sac à dos ?",
+        "sha256": "209a03518bec40007506712ca3d1e0c13b411bdfe03a39145cba8c099b7e8fca",
+        "questions": [
+          {
+            "prompt": "Où les personnes proposent-elles de faire le pique-nique ?",
+            "answer": "Dans la forêt.",
+            "alternatives": [
+              "À la plage.",
+              "Dans le jardin."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/tcf/co/scenes/edito-csc/038-pique-nique-anniversaire.png"
+  },
+  {
+    "id": "044",
+    "title": "Demander un produit à la pharmacie",
+    "theme": "pharmacie",
+    "filename": "44 Parler De Sa Santé - 1. A La Pharmacie.mp3",
+    "sha256": "a0d4400e69daa5dac9a29d1768754b4de23539129b0c12c830a9b204534b85eb",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-044-extrait-1.mp3",
+        "start": 17.58,
+        "end": 57.313,
+        "transcription": "Bonjour madame, je voudrais quelque chose pour la digestion, s’il vous plaît. Oui, monsieur, euh... C’est pour vous ou pour un enfant ? C’est pour moi. J’ai mangé quelque chose que je n’ai pas digéré. Vous avez de la fièvre ? Non, je ne crois pas. Voilà, je vais vous donner ceci. Vous prenez deux comprimés, deux fois par jour. Je voudrais aussi quelque chose pour le rhume, pour un enfant de six ans. Il tousse ? Oui. Il a mal à la gorge. Alors je vais vous donner un sirop qui est très efficace. Vous lui donnerez une cuillerée à soupe de sirop quatre fois par jour.",
+        "sha256": "919a16f1849e5859171cbd89bd69acad3bc773a79bcf91cf6b09e921356b49dc",
+        "questions": [
+          {
+            "prompt": "Quel âge a l’enfant dont parle le client ?",
+            "answer": "Six ans.",
+            "alternatives": [
+              "Deux ans.",
+              "Dix ans."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "045",
+    "title": "Expliquer sa chute",
+    "theme": "sante",
+    "filename": "45 Parler De Sa Santé - 2. Une Jambe Cassée.mp3",
+    "sha256": "7c6584703e88b972c5b800ab35b0c0a0d8b5b3f52799da029a8b4963364822c8",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-045-extrait-1.mp3",
+        "start": 11.02,
+        "end": 46.811,
+        "transcription": "— Oh là là, mais qu’est-ce qui vous est arrivé ?\n— Je me suis cassé la jambe.\n— Oh, ben je vois ! Comment vous avez fait ça ?\n— C’est vraiment bête. Je suis tombée dans l’escalier.\n— Dans l’escalier ?\n— Mais oui, samedi dernier. Je descendais faire mes courses. J’étais pressée, j’ai raté une marche et je me suis retrouvée à terre.\n— Oh, ma pauvre ! Si vous avez besoin d’aide, n’hésitez pas à m’appeler. Je suis là toute la journée.\n— Merci, je ne dis pas non.",
+        "sha256": "aaf033a7d10cf046e4933a9fd9c7fd24c164b63ef6a916b1205c45c0968859a6",
+        "questions": [
+          {
+            "prompt": "Où la personne est-elle tombée ?",
+            "answer": "Dans l’escalier.",
+            "alternatives": [
+              "Dans la rue.",
+              "Dans le jardin."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "046",
+    "title": "Expliquer une douleur à la cheville",
+    "theme": "medecin",
+    "filename": "46 Parler De Sa Santé - 3. Chez Le Médicin.mp3",
+    "sha256": "ff1c3e1fcf2f9f7977a7378ac7ff01e685f1d62be3943ebf4ed3717820c576cb",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-046-extrait-1.mp3",
+        "start": 9.91,
+        "end": 41.482,
+        "transcription": "Bonjour monsieur ! Alors, qu’est-ce qui ne va pas ? Ah, vous boitez ? Je me suis fait mal à la cheville. En fait, je me suis tordu la cheville en courant dans la rue. Montrez-moi votre cheville, s’il vous plaît. Ah oui, oui, elle est enflée, hein. Tournez la cheville vers moi. Posez le pied par terre. Eh bien, je pense que vous avez une grosse entorse.",
+        "sha256": "ba7bc9a759412d64a81fcb7f7e8e5d404734e568884172b31c6d19dcde8da4ff",
+        "questions": [
+          {
+            "prompt": "Où le patient a-t-il mal ?",
+            "answer": "À la cheville.",
+            "alternatives": [
+              "À l’épaule.",
+              "Au poignet."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/4a11b448c0578a91abd614a5f0b3ad7256a0ba2ea7e825af446acfd83849870d.webp"
+  },
+  {
+    "id": "047",
+    "title": "Parler de ses goûts",
+    "theme": "loisirs",
+    "filename": "47 Parler De Ses Gouts - Entre Amis.mp3",
+    "sha256": "4290033294831023dbc6c9ffc81fe062f7e953c5b67520a6c5ee058d8376fad5",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-047-extrait-1.mp3",
+        "start": 16.15,
+        "end": 47.02,
+        "transcription": "Je vais voir un spectacle de cabaret ce soir. Ça t’intéresse ? Oui j’aime bien sortir, aller au spectacle. Mais je n’aime pas beaucoup aller au cinéma, je déteste faire la queue devant le cinéma. Je préfère le théâtre. Moi aussi, j’adore le théâtre. En fait, je suis passionnée de théâtre, tu sais. Tu aimes la littérature, alors. Oui, j’aime beaucoup la littérature. Et tu aimes le cirque ? Ah non. J’ai horreur du cirque.",
+        "sha256": "f11d75ca7fe9d9147fd80d272866252770a631ceac8f3fc7bd7580f88e0c1a16",
+        "questions": [
+          {
+            "prompt": "Quel spectacle la personne n’aime-t-elle pas du tout ?",
+            "answer": "Le cirque.",
+            "alternatives": [
+              "Le théâtre.",
+              "Le cabaret."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "048",
+    "title": "Parler de son expérience de garde d’enfants",
+    "theme": "entretien-embauche",
+    "filename": "48 Parler De Son Curriculum Vitae - Une Baby-Sitter.mp3",
+    "sha256": "330b9a754c14b375e1973f5b82892445d1cc8c49cfe88f51e24c977917f1a648",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-048-extrait-1.mp3",
+        "start": 16.36,
+        "end": 69.956,
+        "transcription": "Voilà, je cherche une jeune fille pour garder mes enfants, un bébé de 5 mois et une petite fille de 4 ans. Vous vousêtes déjà occupée d’enfants ? Oui, bien sûr. Je me suis beaucoup occupée d’enfants. D’abord j’ai deux petits frères et une petite sœur, donc j’ai l’habitude. J’ai beaucoup aidé ma mère. Vous avez aussi travaillé pour d’autres familles ? Oui. J’ai fait du babysitting pour une famille allemande. Il y avait trois enfants, de neuf mois, trois ans et cinq ans et demi. Vous avez donc l’habitude des bébés ? Ah oui, bien sûr. Je sais changer les couches et donner un biberon. Et puis, je connais bien les enfants. Vous êtes libre à quel moment ? Je suis libre tous les soirs, sauf le jeudi soir, parce que j’ai un cours. Je suis disponible aussi le week-end, si vous me prévenez quelques jours à l’avance.",
+        "sha256": "24437a2ad5d0126aa8b574d083c0cc8bdafe6074b977525175e8f96e824ae3da",
+        "questions": [
+          {
+            "prompt": "Quel soir la candidate n’est-elle pas libre ?",
+            "answer": "Le jeudi.",
+            "alternatives": [
+              "Le vendredi.",
+              "Le samedi."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/05e708b2474d094ac7dcdc7ebd06ae698f4405e9fce4d80a6ad441fc648e80f4.webp"
+  },
+  {
+    "id": "049",
+    "title": "Donner son avis sur un projet",
+    "theme": "opinion",
+    "filename": "49 Demander Et Donner Son Opinion - Entre Collegues.mp3",
+    "sha256": "61e755f786c039c4b15977a5a9f038f65eb7fa0d891f967fb313fae611e37f59",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-049-extrait-1.mp3",
+        "start": 16.7,
+        "end": 61.127,
+        "transcription": "Qu’est-ce que tu penses de ce projet ? Moi je ne trouve pas que ce soit intéressant du tout. A mon avis le projet va coûter trop cher. Nous n’avons pas les moyens d’organiser cette conférence. En plus je crois que nous venons de dépenser beaucoup d’argent récemment. Tiens, Marie-Claude, j’aimerais avoir ton opinion sur la question. Oui, je pense que le projet est intéressant. Mais ce n’est pas le bon moment, en effet. Moi je suis contre ce projet. C’est ridicule de le lancer maintenant. Tiens, je viens de recevoir un courriel de François qui me parle de ce projet, il est pour apparemment.",
+        "sha256": "a62ebbe9c787429a0cc9b4ed73c35ac4b47e0714ac6120f7b2d927b11749b83c",
+        "questions": [
+          {
+            "prompt": "Pourquoi un collègue hésite-t-il à organiser la conférence ?",
+            "answer": "Elle va coûter trop cher.",
+            "alternatives": [
+              "Elle durera trop longtemps.",
+              "Elle est trop loin."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/tcf/co/scenes/travail/reunion.webp"
+  },
+  {
+    "id": "050",
+    "title": "Réagir à une surprise d’anniversaire",
+    "theme": "exclamation",
+    "filename": "50 Exprimer La Surprise - Une Fete D'anniversaire.mp3",
+    "sha256": "7f800bfe94f63cad5e4445bddde32d8df11814edd99ec60c7d6270da813abea0",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-050-extrait-1.mp3",
+        "start": 16.91,
+        "end": 53.62,
+        "transcription": "— Jane ! Oh ! Ce n’est pas possible, tu es venue !\n— Eh oui ! C’est ton anniversaire aujourd’hui, non ?\n— Oui, bien sûr. Oh, quelle bonne surprise ! Mais comment tu as su que j’organisais une fête ce soir ?\n— Ah, j’ai mes petits secrets. Non, en fait, j’ai téléphoné à Philippe et nous avons tout décidé ensemble.\n— C’est un magnifique cadeau de te voir. Je suis encore stupéfait. Tu m’avais dit que tu étais en voyage en mai.\n— Eh oui, mais je voulais te faire la surprise.\n— Eh bien, champagne !",
+        "sha256": "372cd17e5fe0266e17ac3daf59a9c62e904281a75fae4db563e628c2e15f3f59",
+        "questions": [
+          {
+            "prompt": "Quelle phrase exprime la surprise ?",
+            "answer": "Ce n’est pas possible !",
+            "alternatives": [
+              "Je ne peux pas venir.",
+              "À tout à l’heure."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/abe11f6f7b078592de63093f61b4abd4e926286c7133938101a20379d4141870.webp"
+  },
+  {
+    "id": "051",
+    "title": "Parler des projets de ses enfants",
+    "theme": "opinion",
+    "filename": "51 Exprimer La Certitude Ou L'incertitude - 1. Entre Deux Meres.mp3",
+    "sha256": "989be9a882e4c276d8ad9a981da196736814767149d9a24bf337ade4fe8476ff",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-051-extrait-1.mp3",
+        "start": 17.88,
+        "end": 54.309,
+        "transcription": "Alors, comment s’est passée la rentrée ? Bien ! Ma fille est en quatrième, mais mon fils a redoublé sa terminale. Et vous ? Eh bien, ma fille a eu le bac en juin et elle entre en fac en octobre. J’espère que tout ira bien. Elle a toujours été une bonne élève, non ? Et votre fils, Thibaut ? Oh, lui, il sait ce qu’il veut faire. Il veut travailler. Il veut être pâtissier. C’est un très beau métier. C’est vrai. Est-ce qu’il trouvera facilement du travail dans ce domaine.",
+        "sha256": "fb955d60b9fd7881ce351ef1a5e49340bd0375b6530b2d7be7627308808ef602",
+        "questions": [
+          {
+            "prompt": "Quel métier Thibaut veut-il faire ?",
+            "answer": "Pâtissier.",
+            "alternatives": [
+              "Professeur.",
+              "Menuisier."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "052",
+    "title": "Dire que l’on n’est pas certain",
+    "theme": "opinion",
+    "filename": "52 Exprimer La Certitutde Ou L'incertitude - 2. Enquete Policere.mp3",
+    "sha256": "25d7131cd6bfa4d50023de68a1fad8d8b3379cbb81546ab5f0aa806f2b5ab50d",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-052-extrait-1.mp3",
+        "start": 10.45,
+        "end": 47.2,
+        "transcription": "— Est-ce que vous pouvez me donner votre emploi du temps de lundi dernier ?\n— Euh, je ne me rappelle pas bien. Je suis resté à la maison, je crois.\n— Vous n’êtes pas sorti ?\n— Ah, si ! Je suis sorti quelques minutes pour faire une course.\n— À quelle heure précisément ?\n— Dans l’après-midi, probablement vers cinq heures trente.\n— Vous avez parlé à quelqu’un ?\n— Euh, non, je ne crois pas.\n— Vous avez entendu du bruit dans l’appartement d’à côté ?\n— [Quelques mots peu distincts.]\n— Vous n’avez pas bougé ? Vous n’avez pas téléphoné à la police ?\n— Non, je croyais que c’était juste une dispute.",
+        "sha256": "88a0c71b517054e116cd499541dda704b3c073dcfd8bd830d428f375722a908c",
+        "questions": [
+          {
+            "prompt": "Où la personne pense-t-elle avoir passé la journée ?",
+            "answer": "À la maison.",
+            "alternatives": [
+              "Au commissariat.",
+              "Au travail."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "053",
+    "title": "Décrire une personne",
+    "theme": "adjectifs",
+    "filename": "53 Décrire - Au Commissariat De Police.mp3",
+    "sha256": "453d8dc2073ba4fbd4118da8922fd657751095706d0766ef8df7aa803423c19a",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-053-extrait-1.mp3",
+        "start": 15.64,
+        "end": 52.611,
+        "transcription": "Vous pouvez décrire l’individu ? Euh... Il était assez grand, brun, il portait un anorak bleu foncé, il marchait d’une manière un peu bizarre. Il portait des lunettes ? Euh... Non, quand je l’ai vu entrer dans l’immeuble, il ne portait pas de lunettes. Mais quand il est sorti, il portait des lunettes de soleil. C’est bizarre. Vous lui avez parlé ? Euh oui, un tout petit peu. Quand il est arrivé, il m’a demandé à quel étage j’habitais. Madame Rabault.. C’est tout. Il avait un accent particulier ? Non, euh j’ai rien remarqué de spécial.",
+        "sha256": "0c4f8ec61af4a82a0a69346072a0d036de22e37d33391226df95e81c7951b966",
+        "questions": [
+          {
+            "prompt": "De quelle couleur est l’anorak ?",
+            "answer": "Bleu foncé.",
+            "alternatives": [
+              "Vert clair.",
+              "Noir."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "054",
+    "title": "Faire un compliment",
+    "theme": "politesse",
+    "filename": "54 Faire Des Compliments - Un Diner Entre Amies.mp3",
+    "sha256": "5b329a1aacd47b63e2e5c740c8a9d836414768d25aea10a700baeb35a54919d0",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-054-extrait-1.mp3",
+        "start": 15.98,
+        "end": 53.22,
+        "transcription": "— Qu’il est beau, ce collier ! D’où est-ce qu’il vient ? Ces couleurs sont magnifiques.\n— Je crois que ça vient d’Afrique. C’est un cadeau.\n— C’est splendide. Ça te va très bien.\n— Merci. Et toi, tu as toujours de belles écharpes. Je ne la connais pas, celle-là. Qu’elle est belle ! Où est-ce que tu l’as trouvée ?\n— Oh, dans une petite boutique à côté de chez moi.\n— Que tu es élégante ! Cette couleur te va bien. En plus, elle va très bien avec ton manteau.\n— Si je comprends bien, nous sommes belles, nous sommes élégantes, et nous allons certainement bien manger ce soir, car le dîner sent bon et a l’air délicieux.",
+        "sha256": "c35e2b3f880ac26430019fc075018c905f9a7c555be102acc1aae59ca270ea42",
+        "questions": [
+          {
+            "prompt": "Quel bijou est complimenté au début ?",
+            "answer": "Un collier.",
+            "alternatives": [
+              "Une bague.",
+              "Un bracelet."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "055",
+    "title": "Féliciter pour de bonnes nouvelles",
+    "theme": "fetes",
+    "filename": "55 Féliciter - Bonnes Nouvelles!.mp3",
+    "sha256": "a71c8cb291f0c4cdc9890d667cd6720bd5746c66b122aa5bfad3cec35607d723",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-055-extrait-1.mp3",
+        "start": 15.83,
+        "end": 46.132,
+        "transcription": "Vous savez, j’ai deux nouvelles à vous annoncer, bonne ou mauvaise ? De bonnes nouvelles. La première, c’est que j’ai eu mon permis de conduire. Wow, bravo, je te félicite. La deuxième, c’est que Gaspard et moi, nous allons nous marier. C’est vrai ? Tous mes vœux de bonheur, alors. Toutes mes félicitations. Tu es vraiment sûre de ta décision ?",
+        "sha256": "9a6e544f871163d625681eda8c813d85118794990fc60b3f7fc2e9ef8a05ea78",
+        "questions": [
+          {
+            "prompt": "Qu’est-ce que la personne a réussi ?",
+            "answer": "Son permis de conduire.",
+            "alternatives": [
+              "Son examen de français.",
+              "Son concours de cuisine."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/abe11f6f7b078592de63093f61b4abd4e926286c7133938101a20379d4141870.webp"
+  },
+  {
+    "id": "056",
+    "title": "Encourager après un match",
+    "theme": "sport",
+    "filename": "56 Consoler Et Encourager - Apres Un Match.mp3",
+    "sha256": "4e59bd005497f745e2099af7bed9d19cbaad1aee3c5949d3bc5b90ec773441cb",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-056-extrait-1.mp3",
+        "start": 16.6,
+        "end": 65.019,
+        "transcription": "— Quelle horreur ! J’ai mal joué, c’était terrible.\n— Mais non, tu as bien joué. Ton adversaire était plus en forme que toi, c’est tout.\n— Je suis un mauvais joueur, je vais arrêter. C’est la deuxième fois que je suis battu en un mois.\n— Mais non, t’es fou ! Tu es un bon joueur. Tu n’as pas eu de chance aujourd’hui, c’est tout. En plus, le match était mal organisé.\n— Tu n’as rien vu, j’ai horriblement mal joué !\n— Pas du tout, j’ai vu la totalité du match. Tu n’étais pas très en forme, c’est vrai. Mais ce n’est pas grave, tu vas gagner la prochaine compétition. Ce n’est pas un drame. Ça fait partie du sport, non ? Allez, du courage. Tu vas retourner à l’entraînement, travailler, te concentrer et tout ira mieux la prochaine fois.",
+        "sha256": "9c8888cf779b21df59f0fe9370f0e39cee379dbff918ef5e436dd98ee372a579",
+        "questions": [
+          {
+            "prompt": "Que conseille l’ami pour la prochaine fois ?",
+            "answer": "Retourner à l’entraînement.",
+            "alternatives": [
+              "Arrêter le sport.",
+              "Changer de club."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "057",
+    "title": "Dire ce que l’on pense d’un match",
+    "theme": "opinion",
+    "filename": "57 Critiquer - A La Sortie D'un Match.mp3",
+    "sha256": "f6299c18f551e74ad2bf5009975bb484f1a493e2bfaca4671ccbb2a0e60c3dde",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-057-extrait-1.mp3",
+        "start": 16.39,
+        "end": 53.708,
+        "transcription": "Alors, comment t’as trouvé le match ? C’était nul, quel ennui. C’est parce que Julien a changé la composition de l’équipe. C’est une véritable catastrophe. C’est vrai, ils perdent toujours, ils sont mous, passifs. En plus, ils font beaucoup de fautes. Deux cartons jaunes et un carton rouge dans la même soirée. C’est beaucoup. Et t’as vu quand Renaud a raté la remise en jeu ? J’en suis encore malade. Ils n’ont même pas marqué un but. 3 à 0. Puisqu’ils sont si mauvais, je vais arrêter d’aller voir leurs matchs.",
+        "sha256": "1e6a2e9de0f2a6a519a7a140faf5f12e687cd6402f6df808bdd17725a671d34f",
+        "questions": [
+          {
+            "prompt": "Combien de buts l’équipe a-t-elle marqués ?",
+            "answer": "Zéro.",
+            "alternatives": [
+              "Un.",
+              "Trois."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "058",
+    "title": "Dire que l’on a aimé un spectacle",
+    "theme": "exclamation",
+    "filename": "58 Exprimer L'admiration - A La Sortie D'un Spectacle.mp3",
+    "sha256": "fcf3b2a670d6b8ed43b4d027245ea5b729bee1480a6e694e3159712235acc3ae",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-058-extrait-1.mp3",
+        "start": 16.22,
+        "end": 40.829,
+        "transcription": "Alors, qu’est-ce que tu as pensé du spectacle ? Tu as aimé ? Ah oui, quel spectacle extraordinaire. C’était magnifique. Ah oui, c’était splendide. C’était remarquablement bien joué, tu ne trouves pas ? Oui, les acteurs sont excellents. Quel talent, ils savent tout faire. Je sais pas comment ils font. Ils dansent, ils chantent, ils jouent la comédie. Pourtant, ce ne sont pas des professionnels. — Comme toi.",
+        "sha256": "46bc477a3e4b72189228327ffc24a61e0b2b834ba775dc9e18c7a06250f12a8c",
+        "questions": [
+          {
+            "prompt": "Que font les artistes pendant le spectacle ?",
+            "answer": "Ils dansent, chantent et jouent la comédie.",
+            "alternatives": [
+              "Ils lisent un livre.",
+              "Ils peignent un tableau."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "059",
+    "title": "Demander le chemin dans la rue",
+    "theme": "se-deplacer",
+    "filename": "59 Activités Communicatives - 1. Trouver Son Chemin.mp3",
+    "sha256": "b99b102f71474fc72fceff5206cc657f1d47bff2098aee25faa0d282b3dfee02",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-059-extrait-1.mp3",
+        "start": 15.82,
+        "end": 71.105,
+        "transcription": "Pardon madame, je cherche la rue Jean-Mermoz, c’est par ici ? Euh... La rue Jean-Mermoz. Oui, c’est par ici, mais je ne sais pas exactement où c’est. Je crois que c’est tout droit. Oh, demandez à quelqu’un d’autre. Je suis désolée, je ne suis pas du quartier. Pardon, monsieur... Vous savez où est la rue Jean-Mermoz ? La rue Jean-Mermoz. Oui. Vous prenez tout droit. Vous allez jusqu’au boulevard. Vous traversez le boulevard. Toujours tout droit. Oui, oui. Et vous allez voir la rue Jean Mermoz sur votre gauche. Après le boulevard, c’est la première à gauche. Oui, la première. Ou la deuxième. Je ne suis pas sûr. Je crois que c’est la première. C’est loin d’ici ? Non, c’est à quelques minutes à pied. Merci, monsieur.",
+        "sha256": "63c47d8af28fb65a9bed12541ec8fa19656036867299c16c7be8425e49be8028",
+        "questions": [
+          {
+            "prompt": "Quelle rue la personne cherche-t-elle ?",
+            "answer": "La rue Jean-Mermoz.",
+            "alternatives": [
+              "La rue Victor-Hugo.",
+              "La rue de la Gare."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/d100e0134d5820ae7841e4c9688a07720664ec8c713efe2eacd7f1b748563de0.webp"
+  },
+  {
+    "id": "060",
+    "title": "Retrouver une clé de voiture",
+    "theme": "localisation",
+    "filename": "60 Activités Communicatives - 2. Ou Est Ma Clé-.mp3",
+    "sha256": "b3b534c90f274abe217b6f704f039c2ecbe469199e707c66eefb3aaa4aaf3706",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-060-extrait-1.mp3",
+        "start": 15.0,
+        "end": 85.943,
+        "transcription": "— Tanguy, tu es là ? Je ne trouve plus la clé de la voiture !\n— J’arrive, ma chérie. Elle n’est pas dans ton sac à main ?\n— Mais non ! Je viens de vider mon sac. J’ai cherché partout. Oh, c’est une catastrophe !\n— Calme-toi, Armelle. Quand est-ce que tu l’as utilisée la dernière fois ?\n— Eh bien, hier, je crois, quand je suis allée chercher les enfants à l’école.\n— Et après, qu’est-ce que tu as fait ? Tu es rentrée à la maison ? Tu as fermé la voiture avec ta clé ?\n— Oui, je crois. Oh, je suis sûre que j’ai perdu la clé.\n— Elle est tombée dans le garage à côté de la voiture. Ou alors, elle est dans la poche de ton manteau.\n— Tu as raison. Je vais chercher dans mon manteau. Non, il n’y a rien.\n— Tu as aussi regardé sur la table de l’entrée, sous les papiers ?\n— Ah oui, c’est une idée, je vais voir. Elle est bien sur la table ! Ouf, j’ai eu peur !\n— Ma chérie, je crois que ce n’est pas la première fois, non ?\n— En effet. Je suis tellement étourdie.",
+        "sha256": "cbe792b41d42c7eb82d924891505ea0cb9b0ba084db12d3a64edf54271e26cf8",
+        "questions": [
+          {
+            "prompt": "Où se trouve la clé ?",
+            "answer": "Sur la table de l’entrée.",
+            "alternatives": [
+              "Dans le sac à main.",
+              "Dans le garage."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "061",
+    "title": "Organiser un anniversaire par téléphone",
+    "theme": "fetes",
+    "filename": "61 Activités Communicatives - 3. Une Fete D'anniversaire.mp3",
+    "sha256": "acace3ad105c078b100f4f46b5933d78c5027074eccbced2adb84e71c41677f3",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-061-extrait-1.mp3",
+        "start": 21.71,
+        "end": 50.3,
+        "transcription": "— Allô, Blandine ? Bonjour, c’est Elsa. Ça va ?\n— Oui, bonjour Elsa, ça va bien, merci. Quoi de neuf ?\n— Tu sais, j’organise une grande fête pour les trente ans de Julien. Ça se passera samedi 21 juin. Est-ce que tu veux venir ? Tu seras libre ?\n— Oui, bien sûr, avec plaisir. Trente ans, c’est un anniversaire important ! Tu as invité beaucoup de monde ?\n— Tous ses copains. Il me reste à contacter son cousin Jérémy.",
+        "sha256": "a420c7a6b6fb041cb7cee07d18e5336b5d835f2cfb24eba13cb60711f8b1c556",
+        "questions": [
+          {
+            "prompt": "Quel jour Elsa organise-t-elle la fête ?",
+            "answer": "Le samedi 21 juin.",
+            "alternatives": [
+              "Le samedi 21 juillet.",
+              "Le dimanche 22 juin."
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-061-extrait-2.mp3",
+        "start": 57.68,
+        "end": 100.0,
+        "transcription": "— Allô, Jérémy ? C’est Elsa. Dis-moi, tu seras disponible le 21 juin pour l’anniversaire de Julien ?\n— Ah zut ! Non, je suis pris le 21 juin, c’est le mariage de Fanny.\n— Quel dommage ! Tant pis. Est-ce que tu veux participer au cadeau collectif ? Nous allons lui offrir un bel appareil photo. Combien est-ce que tu peux mettre ?\n— Je ne sais pas.\n— Pour l’instant, chacun a mis dix ou vingt euros.\n— Bon, d’accord pour vingt euros.\n— Et ça t’ennuierait de m’envoyer un chèque aujourd’hui ?\n— Non, pas du tout. Je le fais tout de suite.\n— Merci, c’est sympa. À bientôt, Jérémy.\n— Salut Elsa.",
+        "sha256": "98ab5123883970b5ddb47565c3e330abc08175c89c3fc4a545f11d09d975f176",
+        "questions": [
+          {
+            "prompt": "Quel cadeau Elsa propose-t-elle pour Julien ?",
+            "answer": "Un appareil photo.",
+            "alternatives": [
+              "Un téléphone.",
+              "Un livre."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/abe11f6f7b078592de63093f61b4abd4e926286c7133938101a20379d4141870.webp"
+  },
+  {
+    "id": "062",
+    "title": "Comparer les prix de deux pantalons",
+    "theme": "magasin-vetements",
+    "filename": "62 Activités Communicatives - 4. Le Pantalon N'est Pas Donné.mp3",
+    "sha256": "0c312ab2b7b0c6aaed22bd80ae43277b3159c8ff74250b50132a26d17fde8b38",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-062-extrait-1.mp3",
+        "start": 16.29,
+        "end": 95.66,
+        "transcription": "Madame, je peux vous renseigner ? Oui, je cherche un pantalon noir. Celui-ci est très joli, regardez. Il n’y a pas de prix. Il est à combien ? Il est à 90 euros, mais il est en solde à moins 30 %. Il est donc à 63 euros. Vous faites quelle taille ? Je fais du 42. Je ne l’ai plus en 42. Mais essayez-le en 40, il taille grand. Venez avec moi. Les cabines d’essayage sont au fond là-bas. Alors, ça va ? Ah non, ça ne va pas du tout. Il est beaucoup trop petit. En 42, j’ai un autre modèle, dans le même style. Mais il n’est pas en solde. Vous voulez le voir ? Peut-être, oui. C’est vrai, il est très joli. Vous pouvez me dire le prix de ce pantalon. 150 euros. Mais il est magnifique. Essayez-le. Oh, il vous va très bien. La taille est parfaite. La forme aussi. Oui, peut-être. Mais je ne le prends pas. Je vais réfléchir. Comme vous voulez, madame.",
+        "sha256": "e0e44a8bde66393c350f9df9f1a26af06ec10296947013b8a694522be7ad3bef",
+        "questions": [
+          {
+            "prompt": "Le premier pantalon coûte combien en solde ?",
+            "answer": "63 euros.",
+            "alternatives": [
+              "90 euros.",
+              "150 euros."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "063",
+    "title": "Annuler ou déplacer un rendez-vous",
+    "theme": "horaires",
+    "filename": "63 Activités Communicatives - 5. Un Emploi Du Temps Difficile.mp3",
+    "sha256": "cc0d5a2afcbb8ff1e23e745a88291a36d202330ab1af201e5c1e3b6f369dadf4",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-063-extrait-1.mp3",
+        "start": 20.04,
+        "end": 55.08,
+        "transcription": "— Cabinet du docteur Anglade, bonjour.\n— Bonjour madame. Je voudrais décommander mon rendez-vous avec le docteur Anglade, s’il vous plaît.\n— Oui, vous êtes monsieur… ?\n— Blanchet. B, L, A, N, C, H, E, T.\n— Monsieur Blanchet, oui. Vous aviez rendez-vous demain à seize heures quinze. Vous ne voulez pas changer de jour ?\n— Non, j’ai un empêchement. Je dois partir en voyage professionnel pour plusieurs semaines. Je ne sais pas quand je serai de retour. Je suis désolé.\n— C’est noté, monsieur. Votre rendez-vous est annulé.\n— Merci. Au revoir, madame.",
+        "sha256": "c81bdcf16055f0d505f523ddc830a0fdaaceb90e10645e4b255f7471c7b3b8dd",
+        "questions": [
+          {
+            "prompt": "Que fait le premier patient ?",
+            "answer": "Il annule son rendez-vous.",
+            "alternatives": [
+              "Il arrive en retard.",
+              "Il demande une visite à domicile."
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-063-extrait-2.mp3",
+        "start": 62.92,
+        "end": 99.3,
+        "transcription": "— Cabinet du docteur Anglade, bonjour.\n— Bonjour madame. Je voudrais changer mon rendez-vous avec le docteur Anglade. Est-ce que je peux le repousser à la semaine prochaine ?\n— Vous me rappelez votre nom ?\n— Oui, c’est madame Roussel. R, O, U, deux S, E, L. J’avais rendez-vous mercredi à quinze heures trente.\n— Madame Roussel, oui, je vois. Alors, quel jour pouvez-vous venir ?\n— Jeudi soir ou vendredi à partir de seize heures.\n— Eh bien, vendredi à dix-sept heures trente. Ça vous convient ?\n— Oui, très bien. Je vous remercie.",
+        "sha256": "4b0b14a17bbc0b34f97aeaaef7cd750d05b9e9efbe26c6ee2ddc7c61100b331f",
+        "questions": [
+          {
+            "prompt": "Quand est le nouveau rendez-vous de madame Roussel ?",
+            "answer": "Vendredi à 17 h 30.",
+            "alternatives": [
+              "Mercredi à 15 h 30.",
+              "Jeudi à 17 h 30."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/4a11b448c0578a91abd614a5f0b3ad7256a0ba2ea7e825af446acfd83849870d.webp"
+  },
+  {
+    "id": "064",
+    "title": "Parler d’un accident et proposer de l’aide",
+    "theme": "sante",
+    "filename": "64 Activités Communicatives - 6. Une Mauvaise Chute.mp3",
+    "sha256": "39e9669d49b7173ea48ebf9f45931914d1c3c511bdfde6e0b79b923eeb40f751",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-064-extrait-1.mp3",
+        "start": 15.75,
+        "end": 77.558,
+        "transcription": "Bonjour Jérôme ! Qu’est-ce qui vous est arrivé ? Bonjour Madame Boyer. Eh bien. Je me suis cassé le bras. Comment vous avez fait ça ? Tout simplement, en jouant avec les enfants. J’ai couru dans le jardin, je n’ai pas vu une pierre sur le chemin, j’ai glissé et je suis tombé. On m’a tout de suite transporté à l’hôpital. Et vous avez un plâtre pour combien de temps ? Au moins quatre semaines. C’était pas très commode. C’est le bras droit. Oh oui, j’imagine. Mon pauvre... Si vous avez besoin d’aide, vous pouvez m’appeler. Je peux vous faire des courses. C’est très gentil de votre part. Pour le moment, ma femme a pris une semaine de congés, car en plus, la petite est très enrhumée. Elle tousse, elle éternue, elle ne dort pas. C’est toujours comme ça. En tout cas, n’hésitez pas du tout à m’appeler. Ça ne me dérange pas. Votre femme aussi doit être très fatiguée. Je vais lui communiquer votre proposition. Je vous remercie beaucoup. Je vous en prie. C’est tout à fait normal entre voisins.",
+        "sha256": "4f891983adc93a41f20fb74d440e9a9dea746d7de6eeb4014ac9d9f9b525080d",
+        "questions": [
+          {
+            "prompt": "Qu’est-ce que Jérôme s’est cassé ?",
+            "answer": "Le bras.",
+            "alternatives": [
+              "La jambe.",
+              "Le pied."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "065",
+    "title": "Trouver la poste et envoyer un paquet",
+    "theme": "demarches-administratives",
+    "filename": "65 Activités Communicatives - 7. A La Poste.mp3",
+    "sha256": "65877d4824d39a35b31f661b00c18757070c8cb13ba13915938b3cb41c2b7f3e",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-065-extrait-1.mp3",
+        "start": 15.43,
+        "end": 29.55,
+        "transcription": "— Pardon madame. Où est-ce que je peux acheter des timbres ?\n— Vous pouvez acheter des timbres à la poste ou dans un bureau de tabac. La poste est tout près d’ici, juste là, à droite, après la librairie.\n— Merci, madame. Je vais y aller.",
+        "sha256": "5e0f73c74dfdaa1fb39939ed2310d304b16eef356caa9468bce78fcb9118e6ee",
+        "questions": [
+          {
+            "prompt": "Après quel magasin se trouve la poste ?",
+            "answer": "Après la librairie.",
+            "alternatives": [
+              "Après la pharmacie.",
+              "Après la boulangerie."
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-065-extrait-2.mp3",
+        "start": 32.36,
+        "end": 74.38,
+        "transcription": "— Bonjour monsieur. Je voudrais dix timbres, s’il vous plaît.\n— Un carnet de timbres, oui.\n— Qu’est-ce que c’est, un carnet ?\n— Justement, dix timbres. Et avec ceci ?\n— Je voudrais aussi envoyer un paquet au Maroc.\n— Il vous faut un emballage ?\n— Oui, peut-être.\n— Vous voyez, nous avons plusieurs tailles. L’emballage est déjà affranchi.\n— C’est-à-dire que c’est déjà payé ?\n— Oui, vous achetez l’emballage avec le timbre dessus.\n— Même si mon paquet est lourd ?\n— Oui, jusqu’à sept kilos.\n— Alors, je vais prendre le plus grand modèle.\n— Voilà monsieur. Il vous faut autre chose ?\n— Non merci, ce sera tout.",
+        "sha256": "b22bf73657a9b32cce7103444e2b4b45eacae5db01daf77ff7b6d583e00a30b0",
+        "questions": [
+          {
+            "prompt": "Vers quel pays le client envoie-t-il un paquet ?",
+            "answer": "Le Maroc.",
+            "alternatives": [
+              "Le Canada.",
+              "La Suisse."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "066",
+    "title": "Demander des renseignements sur un appartement",
+    "theme": "logement",
+    "filename": "66 Activités Communicatives - 8. Un Appartement A Louer.mp3",
+    "sha256": "c925e158e9e70c6c4c091fd984bbdc530f628cbed378d4ec500f1fbdadd7ccfe",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-066-extrait-1.mp3",
+        "start": 25.78,
+        "end": 105.979,
+        "transcription": "Bonjour madame, je téléphone à propos de l’appartement à louer rue Diderot. Il fait combien de mètres ? Il fait 53 mètres carrés. Il y a deux chambres, une salle de séjour, une cuisine et une salle de bain. La cuisine est équipée ? Non, elle n’est pas équipée. Il y a juste un évier et des placards. Il faut que vous apportiez un réfrigérateur et une cuisinière. Est-ce qu’il y a un balcon ? Oui, il y a un petit balcon, où vous pouvez mettre une table et deux chaises. Et le loyer est de combien ? Le loyer est de 670 euros par mois, charges comprises. D’accord. Quand est-ce que je peux visiter l’appartement ? Eh bien, quatorze heures trente, ce serait parfait. Oui. C’est le 07 99 93 88 11. Très bien. L’adresse est 31 rue Diderot. Le code est B 1784. L’appartement est au quatrième étage à gauche. Il y a un ascenseur. Merci madame. A tout à l’heure.",
+        "sha256": "61658049a4948cc6073083e0c491e2ed7a853ebceae9973704eef896a8945bb0",
+        "questions": [
+          {
+            "prompt": "Combien de chambres a l’appartement ?",
+            "answer": "Deux.",
+            "alternatives": [
+              "Trois.",
+              "Une."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/117344bd4621dd1b772bac15a1f4ce3ba244f26067c14e88d211e4cb4da4d249.webp"
+  },
+  {
+    "id": "067",
+    "title": "Demander un service à ses collègues",
+    "theme": "travail",
+    "filename": "67 Activités Communicatives - 9. Au Bureau.mp3",
+    "sha256": "9822d7d100fff68073be356c2d2f41a9162b166d7c46780f0b7a3257c9baea7f",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-067-extrait-1.mp3",
+        "start": 14.3,
+        "end": 78.576,
+        "transcription": "Sophie, je pars en réunionÇa t’ennuierait de répondre à mon téléphone ? J’attends un appel urgent d’un client D’accord Mélanie Tu me donnes les coordonnées de ton client ? Elles sont là, sur mon bureau. Sophie, est-ce que vous pourriez me préparer le dossier Lemonnier ? J’ai rendez-vous avec Madame Lemonnier dans un quart d’heure. Oui, Adrien, je vous prépare ça tout de suite. Sophie, je vais avoir besoin de vous. Je ne comprends rien à ce logiciel. Vous le connaissez mieux que moi. Vous pouvez me montrer comment ça marche ? Un instant, Thomas je ne peux pas être partout. C’est juste une petite question. Qu’est-ce que je dois faire pour déplacer ce tableau ? Alors, vous sélectionnez le tableau, vous cliquez là, et puis là. C’est facile. Ah, oui, oui, oui, c’est vrai. Vous avez raison. Finalement, la réunion est reportée car Myriam est en retard. Elle est bloquée à l’aéroport. Sophie, est-ce que le client a téléphoné ? Non ! Mais qu’est-ce que t’as ? T’as l’air de mauvaise humeur.",
+        "sha256": "2807ba7b869159f26c1f7a4c55cb8e2d6f9edc9582ab1afab5a2f7bd8795ce70",
+        "questions": [
+          {
+            "prompt": "Quel dossier Sophie doit-elle préparer ?",
+            "answer": "Le dossier Lemonnier.",
+            "alternatives": [
+              "Le dossier de la gare.",
+              "Le dossier de Myriam."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "complement-004",
+    "title": "Reconnaître une salutation courte",
+    "theme": "rencontres",
+    "filename": "PISTE_004.mp3",
+    "sha256": "d07c5f0f261e600be82ef6fcfb64d55bf4536c7cd7e96e0230b0c43a8cf8ea04",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-004-extrait-1.mp3",
+        "start": 3.67,
+        "end": 5.85,
+        "transcription": "Salut !",
+        "sha256": "28013a0b7cf783d120795bea56b313f95a1b470a6c2e9178c9bf2e204158f9f5",
+        "questions": [
+          {
+            "prompt": "Quel mot entendez-vous pour saluer ?",
+            "answer": "Salut !",
+            "alternatives": [
+              "Merci !",
+              "Pardon !"
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/897c2d23395ee85d833ff8b2e4b674b6c28b70ae33349fef46e307691537d8e5.webp"
+  },
+  {
+    "id": "complement-007",
+    "title": "Saluer et demander des nouvelles",
+    "theme": "rencontres",
+    "filename": "PISTE_007.mp3",
+    "sha256": "3f517411d6e2a14f436777c6d1bc7d30d6b767b23711344dc4a43dbb07d6565e",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-007-extrait-1.mp3",
+        "start": 4.9,
+        "end": 11.9,
+        "transcription": "— Bonjour madame Leroux. Comment allez-vous ?\n— Bien. Et vous, Paul ?\n— Ça va bien, merci.",
+        "sha256": "a9fec76b63101eb84d3f9173d34b80819b9573485dcd60b1f3cb50c26300dda4",
+        "questions": [
+          {
+            "prompt": "Comment Paul demande-t-il des nouvelles ?",
+            "answer": "Comment allez-vous ?",
+            "alternatives": [
+              "Comment tu t’appelles ?",
+              "Où allez-vous ?"
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/897c2d23395ee85d833ff8b2e4b674b6c28b70ae33349fef46e307691537d8e5.webp"
+  },
+  {
+    "id": "complement-142",
+    "title": "Demander où trouver un café",
+    "theme": "localisation",
+    "filename": "PISTE_142.mp3",
+    "sha256": "c85c128198d7993ae909557832ee92066a193e0c0c07515c0555a3442e8d4174",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-142-extrait-1.mp3",
+        "start": 4.92,
+        "end": 26.32,
+        "transcription": "— Tu connais Bordeaux ?\n— Oui, bien sûr, je connais Bordeaux. Bordeaux est célèbre pour ses monuments classés patrimoine de l’UNESCO. Une merveille !\n— Oui. Et il y a beaucoup de boutiques sympas aussi. Des cafés, des boutiques de souvenirs, des restaurants. Tu connais de bons cafés ?\n— Il y a un café sympa vers la place du Palais.",
+        "sha256": "1d5e4654f4383962d9bb0505417ff734b241bc8c0d0df444832bd325ea61dd52",
+        "questions": [
+          {
+            "prompt": "Près de quelle place est le café ?",
+            "answer": "La place du Palais.",
+            "alternatives": [
+              "La place de la Gare.",
+              "La place du Marché."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/d100e0134d5820ae7841e4c9688a07720664ec8c713efe2eacd7f1b748563de0.webp"
+  },
+  {
+    "id": "complement-160",
+    "title": "Réagir à un projet de voyage",
+    "theme": "exclamation",
+    "filename": "PISTE_160.mp3",
+    "sha256": "51f6fff41716bde4936f973e9ce5655ff076c4bd7d7c40f76c21ca56b36f4483",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-160-extrait-1.mp3",
+        "start": 4.42,
+        "end": 16.3,
+        "transcription": "— Tu vas en Espagne ?\n— Oui, dans la montagne.\n— C’est magnifique ! Quelle chance ! La campagne, le calme !\n— Tu m’accompagnes ?",
+        "sha256": "9423249644d60cade690267de6625aac6e5be4f59a32f1010c3cc9f033e4a79a",
+        "questions": [
+          {
+            "prompt": "Dans quel pays la personne va-t-elle ?",
+            "answer": "En Espagne.",
+            "alternatives": [
+              "En Italie.",
+              "En Suisse."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "complement-222",
+    "title": "Dire ce que l’on aime faire",
+    "theme": "loisirs",
+    "filename": "PISTE_222.mp3",
+    "sha256": "258b66cffbba7ca2e42ab9769ba915d08e05a9520f9ede0d0e30e0af4ae0a83e",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-222-extrait-1.mp3",
+        "start": 5,
+        "end": 15.32,
+        "transcription": "Bonjour, je m’appelle Pierre. J’adore faire du sport et jouer aux jeux vidéo. J’aime bien aller au cinéma, mais je déteste regarder la télévision.",
+        "sha256": "fd45c64f60768ed61891e6071390612771e367a02fe65c1289f7d7543a7484b3",
+        "questions": [
+          {
+            "prompt": "Qu’est-ce que Pierre déteste faire ?",
+            "answer": "Regarder la télévision.",
+            "alternatives": [
+              "Jouer aux jeux vidéo.",
+              "Aller au cinéma."
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-222-extrait-2.mp3",
+        "start": 15.65,
+        "end": 27.18,
+        "transcription": "Salut, moi c’est Annick. J’adore aller au cinéma. J’aime bien regarder la télévision, mais je n’aime pas surfer sur Internet et je déteste faire du sport.",
+        "sha256": "23cdd4c59928256328a2cb8a9702735204cdf20478b35a6bf70b17ebd8c6c690",
+        "questions": [
+          {
+            "prompt": "Qu’est-ce qu’Annick adore ?",
+            "answer": "Aller au cinéma.",
+            "alternatives": [
+              "Faire du sport.",
+              "Surfer sur Internet."
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-222-extrait-3.mp3",
+        "start": 27.69,
+        "end": 39.24,
+        "transcription": "Moi, je suis Louise. J’adore faire du sport et jouer aux jeux vidéo. J’aime bien surfer sur Internet, mais je déteste regarder la télévision.",
+        "sha256": "03bd99ef4303aa605929e554641121c8bdb4cccc76a7ea5635d90f70d45a9d04",
+        "questions": [
+          {
+            "prompt": "Qu’est-ce que Louise aime bien faire sur son ordinateur ?",
+            "answer": "Surfer sur Internet.",
+            "alternatives": [
+              "Écrire un message.",
+              "Regarder la météo."
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-222-extrait-4.mp3",
+        "start": 39.3,
+        "end": 52.03,
+        "transcription": "Bonjour, mon nom est Sylvain. Je déteste jouer aux jeux vidéo et je n’aime pas surfer sur Internet, mais j’adore jouer du piano. Et j’aime bien faire du sport.",
+        "sha256": "810852a4d97c6219367da4e5ec699a761025d33fedd2175014c7e6bd49a2a7a0",
+        "questions": [
+          {
+            "prompt": "De quel instrument Sylvain aime-t-il jouer ?",
+            "answer": "Du piano.",
+            "alternatives": [
+              "De la guitare.",
+              "Du violon."
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-222-extrait-5.mp3",
+        "start": 52.29,
+        "end": 61.22,
+        "transcription": "Coucou, c’est Manon. J’adore surfer sur Internet. J’aime bien les jeux vidéo, mais je n’aime pas aller au cinéma ou faire du sport.",
+        "sha256": "912ac39246da76b26343c0c82eb392a73e249bb631f9abdc83cb2e83208f4952",
+        "questions": [
+          {
+            "prompt": "Qui parle dans cet extrait ?",
+            "answer": "Manon.",
+            "alternatives": [
+              "Annick.",
+              "Louise."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "complement-223",
+    "title": "Proposer une sortie à vélo",
+    "theme": "inviter",
+    "filename": "PISTE_223.mp3",
+    "sha256": "0ba4a50c871185b71a211b58b7b199a1952d98718524594ee1fd2b161a3894a0",
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-223-extrait-1.mp3",
+        "start": 4.48,
+        "end": 32.7,
+        "transcription": "— Salut Nico, tu vas bien ?\n— Bonjour Élise. Ça va, merci. Et toi ?\n— Ça va très bien, merci. Est-ce que tu es libre samedi ?\n— Oui, je n’ai rien de prévu. Pourquoi ?\n— Ça te dit de faire du vélo avec Hichem, Émilie, Aude et moi ?\n— Oh oui, c’est une très bonne idée.\n— Bon, super ! Alors rendez-vous devant le Café du Canal samedi à dix heures.\n— OK. On fait un pique-nique ?\n— Oui, bonne idée.",
+        "sha256": "3aa01e0422f650de135ac3d1c816cfbb83b94af697ad1423863f3026644bb4d7",
+        "questions": [
+          {
+            "prompt": "Où est le rendez-vous ?",
+            "answer": "Devant le Café du Canal.",
+            "alternatives": [
+              "Devant la gare.",
+              "Devant le musée."
+            ]
+          }
+        ]
+      }
+    ],
+    "image": "/lib/images/grammaire/curriculum/sha256/d072f950cb6376b58cabf4e7dd9fab9c2364e8878e7c45a7471531f8ac607f48.webp"
+  }
+]

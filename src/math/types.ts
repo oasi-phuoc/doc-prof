@@ -770,6 +770,7 @@ export type MathItem = {
   solidViews?: SolidViews
   grammarWordVocab?: { id: string; label: string; image?: string; imageAlt?: string; hideImageInRecall?: boolean; clue?: string; audioSrc?: string; recall: boolean }
   grammarCoTrueFalse?: GrammarCoStatement[]
+  grammarCoTranscription?: { title: string; text: string }
   grammarCoStatementOffset?: number
   spatial?: SpatialPractice
   spatialReasoning?: import('./spatial-reasoning').SpatialReasoning

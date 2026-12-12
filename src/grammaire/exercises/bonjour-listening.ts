@@ -10,7 +10,7 @@ type DecodedRecording = {
   parts: Array<{ audio: string; start: number; end: number; transcription: string; sha256: string }>
   sourceRecording?: { filename: string; sha256: string }
   questionAudios?: number[]
-  moreQuestions?: Array<{ audio: number; question: AudioQuestion }>
+  moreQuestions?: Array<{ audio: number; question: string[] }>
 }
 const decoded = decodedRecordings as Record<string, DecodedRecording>
 type Track = readonly [
@@ -105,7 +105,7 @@ const a12: Track[] = [
     ['Quel adjectif le premier exemple dit-il pour « elle » ?', 'Patiente', 'Patient', 'Souriante']],
 ]
 
-function choice([enonce, answer, ...distractors]: AudioQuestion, sourceKey: string, audio?: number): TcfQuestion {
+function choice([enonce, answer, ...distractors]: readonly string[], sourceKey: string, audio?: number): TcfQuestion {
   return {
     sourceKey,
     enonce,

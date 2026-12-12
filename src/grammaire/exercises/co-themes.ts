@@ -48,6 +48,15 @@ export const GRAMMAR_CO_THEMES = [
   {id:'aller-venir',label:'Aller et venir',topic:'gram-present',subId:'aller-destination',existing:true},
   {id:'verbes-en-re',label:'Verbes en -re et -oir',topic:'gram-present',subId:'re-oir',existing:true},
   {id:'adjectifs',label:'Les adjectifs',topic:'gram-decrire',subId:'f7',existing:true},
+  {id:'localisation',label:'Localiser un lieu ou un objet',topic:'gram-espace',subId:'co-localisation'},
+  {id:'horaires',label:'Parler des horaires',topic:'gram-temps',subId:'co-horaires'},
+  {id:'comparaison',label:'Comparer',topic:'gram-decrire',subId:'co-comparaison'},
+  {id:'opinion',label:'Donner son avis',topic:'gram-argumenter',subId:'co-opinion'},
+  {id:'politesse',label:'S’excuser et remercier',topic:'gram-entrer-contact',subId:'co-politesse'},
+  {id:'exclamation',label:'Exprimer une réaction',topic:'gram-exclamation',subId:'co-exclamation'},
+  {id:'negation',label:'La négation ne … pas',topic:'gram-present',subId:'a8',existing:true},
+  {id:'quantites',label:'Exprimer une quantité',topic:'gram-aliments',subId:'co-quantites'},
+  {id:'condition',label:'Exprimer une condition',topic:'gram-avenir',subId:'co-condition'},
 ] as const
 export type GrammarCoThemeId = (typeof GRAMMAR_CO_THEMES)[number]['id']
 export const GRAMMAR_CO_LEVELS = ['A1', 'A2', 'B1'] as const

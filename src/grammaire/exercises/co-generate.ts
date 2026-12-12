@@ -37,10 +37,18 @@ export function buildImportedGrammarCo(config: PageConfig, rng: Rng, bank?: read
           ? 'Écoutez l’enregistrement. Cochez Vrai si la réponse proposée correspond à ce que vous entendez. Sinon, cochez Faux.'
           : 'Écoutez l’enregistrement. Pour chaque phrase, cochez Vrai ou Faux.',
         bankQuestionCap: statements.length,
-        items: [...groups].map(([src, group]) => ({
-          layout: 'text', audioSrc: src, grammarCoTrueFalse: group, hideItemNumber: true, points: group.length,
-          answer: group.map((statement) => statement.correct ? 'Vrai' : 'Faux').join(' · '),
-        })),
+        items: [...groups].map(([src, group]) => {
+          const index = audios?.indexOf(src) ?? -1
+          const raw = entry.exercise.support.transcription
+          const text = Array.isArray(raw) ? raw[index] : raw
+          const title = [entry.exercise.scene, index >= 0 ? `Document ${index + 1}` : undefined]
+            .filter(Boolean).join(' — ')
+          return {
+            layout: 'text', audioSrc: src, grammarCoTrueFalse: group, hideItemNumber: true, points: group.length,
+            ...(text ? { grammarCoTranscription: { title, text } } : {}),
+            answer: group.map((statement) => statement.correct ? 'Vrai' : 'Faux').join(' · '),
+          }
+        }),
       }
     }
   }

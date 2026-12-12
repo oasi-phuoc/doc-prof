@@ -64,6 +64,13 @@ export function collectWorksheetTranscriptions(sheets: WorksheetPage[]): Transcr
     const skipCo = domainsWithoutCoTranscription.has(sheet.domain)
     for (const block of sheet.blocks) {
       for (const item of block.items) {
+        if (item.grammarCoTranscription && item.audioSrc && !skipCo) {
+          const key = `${item.audioSrc}::${block.exerciseIndex}`
+          if (!seen.has(key)) {
+            seen.add(key)
+            out.push({ exerciseNo: block.exerciseIndex, ...item.grammarCoTranscription })
+          }
+        }
         const tcf = item.tcf
         if (!tcf || tcf.kind !== 'support') continue
         const ex = tcf.exercise

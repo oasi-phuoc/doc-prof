@@ -147,11 +147,14 @@ export function grammarCoStatements(
       .filter((answer) => answer && answer.toLocaleLowerCase('fr') !== expected.toLocaleLowerCase('fr'))
     if (!alternatives.length) return []
     return [{ id: `qcm-${index + 1}`, text, expected, alternatives, audio: question.audio }]
-  }).slice(0, MAX_STATEMENTS)
+  })
+  const available = questions.some((question) => question.audio !== undefined)
+    ? questions
+    : questions.slice(0, MAX_STATEMENTS)
 
-  const trueCount = Math.floor(questions.length / 2) + (questions.length % 2 === 1 && rng() < 0.5 ? 1 : 0)
-  const outcomes = shuffle(rng, questions.map((_, index) => index < trueCount))
-  return questions.map(({ id, text, expected, alternatives, audio }, index) => {
+  const trueCount = Math.floor(available.length / 2) + (available.length % 2 === 1 && rng() < 0.5 ? 1 : 0)
+  const outcomes = shuffle(rng, available.map((_, index) => index < trueCount))
+  return available.map(({ id, text, expected, alternatives, audio }, index) => {
     const correct = outcomes[index]!
     return {
       id, text, correct,
