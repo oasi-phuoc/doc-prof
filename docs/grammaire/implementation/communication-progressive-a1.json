@@ -1382,7 +1382,7 @@
         "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-052-extrait-1.mp3",
         "start": 10.45,
         "end": 47.2,
-        "transcription": "— Est-ce que vous pouvez me donner votre emploi du temps de lundi dernier ?\n— Euh, je ne me rappelle pas bien. Je suis resté à la maison, je crois.\n— Vous n’êtes pas sorti ?\n— Ah, si ! Je suis sorti quelques minutes pour faire une course.\n— À quelle heure précisément ?\n— Dans l’après-midi, probablement vers cinq heures trente.\n— Vous avez parlé à quelqu’un ?\n— Euh, non, je ne crois pas.\n— Vous avez entendu du bruit dans l’appartement d’à côté ?\n— [Quelques mots peu distincts.]\n— Vous n’avez pas bougé ? Vous n’avez pas téléphoné à la police ?\n— Non, je croyais que c’était juste une dispute.",
+        "transcription": "Le policier : Est-ce que vous pouvez me donner votre emploi du temps de lundi dernier ?\nThierry : Euh… je ne me rappelle pas bien. Je suis resté à la maison, je crois.\nLe policier : Vous n’êtes pas sorti ?\nThierry : Ah si ! Je suis sorti quelques minutes, pour faire une course.\nLe policier : À quelle heure, précisément ?\nThierry : Dans l’après-midi, probablement vers cinq heures et demie.\nLe policier : Vous avez parlé à quelqu’un ?\nThierry : Euh… non, je ne crois pas…\nLe policier : Vous avez entendu du bruit, dans l’appartement d’à côté ?\nThierry : Il me semble que j’ai entendu parler fort, peut-être même crier…\nLe policier : Vous n’avez pas bougé ? Vous n’avez pas téléphoné à la police ?\nThierry : Non, je croyais que c’était juste une dispute…",
         "sha256": "88a0c71b517054e116cd499541dda704b3c073dcfd8bd830d428f375722a908c",
         "questions": [
           {

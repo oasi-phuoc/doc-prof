@@ -17,6 +17,6 @@ Les annonces qui précèdent les dialogues et les longs silences ont été recou
 
 La série regroupe les 66 pistes numérotées de 02 à 67 et les six fichiers `PISTE_004`, `PISTE_007`, `PISTE_142`, `PISTE_160`, `PISTE_222` et `PISTE_223`. Chaque extrait a une question FALC et une réponse dans le corrigé. Les dialogues autonomes ont été séparés, par exemple les deux appels au cabinet médical et les cinq présentations sur les loisirs. Trente exercices reprennent des illustrations existantes adaptées à leur contexte.
 
-Les transcriptions sont issues d’une reconnaissance vocale locale suivie de corrections sur les passages ambigus. La piste 052 signale quelques mots peu distincts dans le dialogue d’enquête.
+Les transcriptions sont issues d’une reconnaissance vocale locale suivie de corrections sur les passages ambigus. La transcription de la piste 052 (« Enquête policière ») a été complétée à partir du dialogue écrit fourni par l’enseignant.
 
 [Pistes sources, thèmes, points de coupe, transcriptions et corrigés](communication-progressive-a1.json)
