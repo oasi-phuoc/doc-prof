@@ -356,7 +356,14 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     logistiqueHasWording(logistics, selectedModules, activeBlock.logistiqueBankRevision, presentation) ||
     [...activeBlock.libreItems ?? [], ...activeBlock.a5RightLibre?.items ?? []].some((item) =>
       item.logistiqueWording || item.logistiqueTable?.questions?.some((question) => question.wording)))
-  const presentations = supportsPresentation ? ([
+  const quantities = evalMode ? activeBlock.logistiqueSelection?.quantities : undefined
+  const capacitiesFor = (format?: LogistiqueFormatSelection) => logistics
+    ? logistiqueModuleCapacities(logistics, selectedModules, activeBlock.logistiqueBankRevision, format)
+    : new Map<string, number>()
+  const missingQuotas = (capacities: ReadonlyMap<string, number>) => quantities
+    ? selectedModules.filter((code) => (capacities.get(code) ?? 0) < (quantities[code] ?? 0))
+    : []
+  const availableFormats = supportsPresentation ? ([
     ...(logistics.kind === 'verification' ? [
       'qcm', 'qcm-multiple', 'vrai-faux', 'associer-textes',
       'lignes-simples', 'lignes-numerotees', 'sans-liste', 'avec-liste', 'identifier-photo', 'decrire-photo',
@@ -368,13 +375,20 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
       'frise-chronologique', 'justifier-decision', 'processus-a-completer', 'lire-graphique',
     ] as const : []),
     ...(logistics.kind === 'situation' ? ['completer-graphique', 'cas-mixte', 'plan-3d'] as const : []),
-  ] as const).map((id) => ({
-    id, label: logistiquePresentationLabels[id], capacity: [...logistiqueModuleCapacities(
-      logistics, selectedModules, activeBlock.logistiqueBankRevision, id,
-    ).values()].reduce((total, stock) => total + stock, 0),
-  })) : []
-  const availableFormats = presentations.filter(({ capacity }) => capacity > 0)
-  const selectedFormats = Array.isArray(presentation) ? presentation : []
+  ] as const).flatMap((id) => {
+    const capacities = capacitiesFor(id)
+    const capacity = [...capacities.values()].reduce((total, stock) => total + stock, 0)
+    return capacity > 0 ? [{ id, label: logistiquePresentationLabels[id], capacity, meetsQuotas: !missingQuotas(capacities).length }] : []
+  }) : []
+  const regularCapacities = supportsPresentation && !logistics.defaultPresentation ? capacitiesFor() : undefined
+  const showRegularFormat = regularCapacities && [...regularCapacities.values()].some((count) => count > 0) && !missingQuotas(regularCapacities).length
+  const showAllFormats = availableFormats.length > 0 && (!quantities || !missingQuotas(capacitiesFor('tous')).length)
+  const explicitFormats = availableFormats.map(({ id }) => id)
+  const showMultipleFormats = explicitFormats.length > 1 && (!quantities || !missingQuotas(capacitiesFor(explicitFormats)).length)
+  const singleFormats = availableFormats.filter(({ meetsQuotas }) => meetsQuotas)
+  const selectedFormats = Array.isArray(presentation)
+    ? presentation.filter((id) => availableFormats.some((format) => format.id === id))
+    : []
 
   function changeLogistiqueFormats(next?: LogistiqueFormatSelection) {
     if (!logistics || next === presentation) return
@@ -382,10 +396,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
       setFormatNotice('Déverrouillez les questions protégées avant de modifier les formats.')
       return
     }
-    const capacities = logistiqueModuleCapacities(logistics, selectedModules, activeBlock.logistiqueBankRevision, next)
-    const quantities = evalMode ? activeBlock.logistiqueSelection?.quantities : undefined
-    const missing = quantities && selectedModules.filter((code) => (capacities.get(code) ?? 0) < (quantities[code] ?? 0))
-    if (missing?.length) {
+    const capacities = capacitiesFor(next)
+    const missing = missingQuotas(capacities)
+    if (missing.length) {
       setFormatNotice(`Le stock est insuffisant pour le quota des modules ${missing.join(', ')}. Ajustez les quantités ou les formats.`)
       return
     }
@@ -753,25 +766,27 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   )}
                 </>
               )}
-              {supportsPresentation && (availableFormats.length > 0 || presentation) ? <>
-                <SelectBox label="Présentation des questions" value={Array.isArray(presentation) ? 'plusieurs' : presentation ?? 'questions'}
+              {showAllFormats || showMultipleFormats || singleFormats.length > 0 || (showRegularFormat && presentation) ? <>
+                <SelectBox label="Présentation des questions"
+                  value={Array.isArray(presentation) ? (showMultipleFormats ? 'plusieurs' : selectedFormats[0]) : presentation ?? 'questions'}
                   onChange={(value) => {
                     if (value === 'plusieurs') {
-                      const first = availableFormats.find(({ id }) => id === presentation)
-                      const starting = [first, ...availableFormats.filter(({ id }) => id !== presentation)].filter((option) => option != null)
-                      changeLogistiqueFormats(starting.slice(0, 2).map(({ id }) => id))
-                    } else changeLogistiqueFormats(value === 'tous' ? 'tous' : presentations.find(({ id }) => id === value)?.id)
+                      const first = explicitFormats.find((id) => id === presentation)
+                      const starting = first ? [first, ...explicitFormats.filter((id) => id !== first)] : explicitFormats
+                      const pair = starting.slice(0, 2)
+                      changeLogistiqueFormats(quantities && missingQuotas(capacitiesFor(pair)).length ? starting : pair)
+                    } else changeLogistiqueFormats(value === 'tous' ? 'tous' : singleFormats.find(({ id }) => id === value)?.id)
                   }}>
-                  {!logistics.defaultPresentation && <option value="questions">Questions habituelles</option>}
-                  <option value="tous">Tous les formats compatibles</option>
-                  <option value="plusieurs" disabled={availableFormats.length < 2 && !selectedFormats.length}>Plusieurs formats</option>
-                  {presentations.map(({ id, label, capacity }) => (
-                    <option key={id} value={id} disabled={!capacity}>{label}{!capacity ? ' (indisponible)' : ''}</option>
+                  {showRegularFormat && <option value="questions">Questions habituelles</option>}
+                  {showAllFormats && <option value="tous">Tous les formats compatibles</option>}
+                  {showMultipleFormats && <option value="plusieurs">Plusieurs formats</option>}
+                  {singleFormats.map(({ id, label }) => (
+                    <option key={id} value={id}>{label}</option>
                   ))}
                 </SelectBox>
-                {selectedFormats.length > 0 && <fieldset className="logistique-format-list">
+                {showMultipleFormats && selectedFormats.length > 0 && <fieldset className="logistique-format-list">
                   <legend>Formats de l’activité</legend>
-                  {presentations.filter(({ id, capacity }) => capacity || selectedFormats.includes(id)).map(({ id, label, capacity }) =>
+                  {availableFormats.map(({ id, label, capacity }) =>
                     <label key={id}>
                       <input type="checkbox" checked={selectedFormats.includes(id)}
                         disabled={selectedFormats.length === 1 && selectedFormats.includes(id)}
