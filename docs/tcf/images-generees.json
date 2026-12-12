@@ -17165,7 +17165,7 @@
         "before_sha256": "748a3e49abaf77a7fc6b7c2501543c42c79f0d1414633a27db08c7e21a5ff342",
         "sha256": "081d5668cfcc8340b46d66eb9f44fdfb4af84bafa61e17e7a63fa18dd1f6393b",
         "angles_degrees": [
-          180,
+          180.0,
           0
         ]
       },
@@ -17217,7 +17217,7 @@
         "before_sha256": "0cd6096e92fa70ec79029ba036de017272416fbcfddd9eb76fa03b1c404c42f4",
         "sha256": "0c1601218e9bc381c274da62d6567ffe4b0523fd73dcdd0e7708ba43b308bdf7",
         "angles_degrees": [
-          300,
+          300.0,
           0
         ]
       },
@@ -17344,7 +17344,7 @@
         "before_sha256": "6a123c581f0b8d979e6f6de18def6535620210acb19aa88c6038121d5af357a4",
         "sha256": "49641e5cf472668b45e0f691d0f413b1dcb148375092fa1ab3fb026d163a6cd2",
         "angles_degrees": [
-          240,
+          240.0,
           0
         ]
       },
@@ -17396,7 +17396,7 @@
         "before_sha256": "a897b3d2f6f503510fb9ee59a7bf235ef1a2c29065e4f0f2f49dace05c206c41",
         "sha256": "4ebf9c619b6f1182ae1a982235d8a29c414b79ceacede37067c7e8a2e53f69ce",
         "angles_degrees": [
-          210,
+          210.0,
           0
         ]
       },
@@ -17448,7 +17448,7 @@
         "before_sha256": "d7ee28e1f69c27734e3294af3799ffff8f3d22b4ba78d350f4f93fd63a1e69c3",
         "sha256": "2e477603b58d88e5669e8dfa62c1bb65a1739908215e1a95ad63519f96c54578",
         "angles_degrees": [
-          270,
+          270.0,
           0
         ]
       },
@@ -17500,7 +17500,7 @@
         "before_sha256": "ee0b5b5637127effffc4c9fa2054b5e3df67c4649395ad7631264e2dd3d6830e",
         "sha256": "f00ba0da7654f85d959a5224b23dc3b27b34a31d3c8f6815ed98e33130643d92",
         "angles_degrees": [
-          60,
+          60.0,
           0
         ]
       },
@@ -17552,7 +17552,7 @@
         "before_sha256": "684bd433dba5d856b14413f5ec83639ea8116aa7f00f66fc744c99b3004f6d73",
         "sha256": "c49899115db9190c883a88a022df131beea6069b029ec11430576d24ae45aecc",
         "angles_degrees": [
-          120,
+          120.0,
           0
         ]
       },
@@ -17604,7 +17604,7 @@
         "before_sha256": "d7ee28e1f69c27734e3294af3799ffff8f3d22b4ba78d350f4f93fd63a1e69c3",
         "sha256": "2e477603b58d88e5669e8dfa62c1bb65a1739908215e1a95ad63519f96c54578",
         "angles_degrees": [
-          270,
+          270.0,
           0
         ]
       },
@@ -17656,7 +17656,7 @@
         "before_sha256": "0fe44492ec60b0e3c5afb39153698bd3e47590d2231e99a1ace940b5c0bb3368",
         "sha256": "68753f195e6283f8304bbfb75e3866de92204c3bbb7f227f739140e696549594",
         "angles_degrees": [
-          330,
+          330.0,
           0
         ]
       },
@@ -17708,7 +17708,7 @@
         "before_sha256": "5386db2723b61a523ea5e69a969e59a11273f2940f6cbd9c061327c5050971b0",
         "sha256": "7fdff3a3f5b8ae246c4dfb9d2059e5739a26445fe1a2c1f36bc57f409ca99cd2",
         "angles_degrees": [
-          150,
+          150.0,
           0
         ]
       },
@@ -17760,7 +17760,7 @@
         "before_sha256": "62159bcdcb17fba61443910a6c3b70ace6e30c853226cce672d7845226f0bf1f",
         "sha256": "0c8e2ca978ba89e27082f7ad7c9d26cbc67946eb61a617a5afeaf8e9f1d86d27",
         "angles_degrees": [
-          0,
+          0.0,
           0
         ]
       },
@@ -17812,7 +17812,7 @@
         "before_sha256": "6a123c581f0b8d979e6f6de18def6535620210acb19aa88c6038121d5af357a4",
         "sha256": "49641e5cf472668b45e0f691d0f413b1dcb148375092fa1ab3fb026d163a6cd2",
         "angles_degrees": [
-          240,
+          240.0,
           0
         ]
       },
@@ -18852,7 +18852,7 @@
         "before_sha256": "0cd6096e92fa70ec79029ba036de017272416fbcfddd9eb76fa03b1c404c42f4",
         "sha256": "0c1601218e9bc381c274da62d6567ffe4b0523fd73dcdd0e7708ba43b308bdf7",
         "angles_degrees": [
-          300,
+          300.0,
           0
         ]
       },
@@ -18905,7 +18905,7 @@
         "before_sha256": "7daa7d92082b69e0bef0c8ec6659fc3100450a564c7d8a462340fef86b1bc277",
         "sha256": "ffd5f71d22ebb14c724a3772acbfa354f17775d5823e5ca770b159ab029b0dd8",
         "angles_degrees": [
-          90,
+          90.0,
           0
         ]
       },
@@ -18958,7 +18958,7 @@
         "before_sha256": "70189d955426440145ea61724dc196c37552ac405846157417b62d6185a0bb6f",
         "sha256": "bdd7d75997db009faf2ce69bc9b12657532670a1538c41d08683527eb16bb53e",
         "angles_degrees": [
-          30,
+          30.0,
           0
         ]
       },
@@ -19011,7 +19011,7 @@
         "before_sha256": "d18a0009c65e3a32fffcee508bfa012f907606d16680055a49eaf95e0ad7f35f",
         "sha256": "1f15d87455088b87723ef580301c53074b8e586819028b7afcd644d7a424df41",
         "angles_degrees": [
-          195,
+          195.0,
           180
         ]
       },
@@ -19065,7 +19065,7 @@
         "before_sha256": "c692df64210a11d53a9b2fe0b814cf481f85e0beafffb204fa2862fdc8e4b2b4",
         "sha256": "59d586168e7fd5c437f218cd4ae9a79c82ff952a76bb7838769768068fcb62ee",
         "angles_degrees": [
-          15,
+          15.0,
           180
         ]
       },
@@ -19119,7 +19119,7 @@
         "before_sha256": "f23d631520af44c0b5883b4c932520fb5347e012e2663fa07b33549bd39aa835",
         "sha256": "9ffca6ceebccfa674fe5c233e34ab1032356a477717a5d6e8a5fb7cb4e984a4b",
         "angles_degrees": [
-          225,
+          225.0,
           180
         ]
       },
@@ -19172,7 +19172,7 @@
         "before_sha256": "b76a6f1ec517195af46c132da341c82a224248aa323dd26252ea5045ad8a774a",
         "sha256": "52b567ef84c95d185de13b257a797d669d7e759f88e5d15ebbb82490a33cf64b",
         "angles_degrees": [
-          285,
+          285.0,
           180
         ]
       },
@@ -19225,7 +19225,7 @@
         "before_sha256": "1797c5e556bdcd0f5df227f6e24291a118338cf3d3d46105c13565cb7c6805b8",
         "sha256": "2d39a9be0aa5fe965709ad1e79052cf15346b875bf9c3041c80a4c04d30c8f01",
         "angles_degrees": [
-          315,
+          315.0,
           180
         ]
       },
@@ -19278,7 +19278,7 @@
         "before_sha256": "55029221420b46dfe23e737c8efb6d750037b07825368b7e6afd5ef6beb32c4b",
         "sha256": "f3f3ce0a0fd97bf9ec317ddbea59d5622c7794713ba55ef9b5654aceaf1526db",
         "angles_degrees": [
-          105,
+          105.0,
           180
         ]
       },
@@ -19331,7 +19331,7 @@
         "before_sha256": "00273c814fe60081e949c0974a72875faed1920aa6e3d89a595e31c15b5c2a48",
         "sha256": "83ca308f537697a47945d7fb7b5cf2ba96564a286a6301039c4efc1001924ee5",
         "angles_degrees": [
-          135,
+          135.0,
           180
         ]
       },
@@ -19384,7 +19384,7 @@
         "before_sha256": "0704bf7ec6686cec4f9efd1c656408e7f11ec674a5bcb3158180a27603c81082",
         "sha256": "268f57bab0c1d36c1846445e743cad2a1eeaa1761dd523682ed3425f1647ea63",
         "angles_degrees": [
-          75,
+          75.0,
           180
         ]
       },
@@ -19437,7 +19437,7 @@
         "before_sha256": "826157df5349fd59122a1205ac8f11e04952b8d2aa3f4ea0ce4ea47f79091d9f",
         "sha256": "9ab18c613d9d82105b396b1c2353762e538b2e6277c7c6ca237b89fd1450628c",
         "angles_degrees": [
-          165,
+          165.0,
           180
         ]
       },
@@ -19490,7 +19490,7 @@
         "before_sha256": "4ecf8befb8b7ee0691e34f865f5bd12f175f5ee715a6e1bb075d68489c397e67",
         "sha256": "5a4e4bfe42a0837d78b5f051e12593c37c4a1e698f5287f3cb45da7222905927",
         "angles_degrees": [
-          45,
+          45.0,
           180
         ]
       },
@@ -19556,7 +19556,7 @@
         "before_sha256": "ceff44330c76a5d685dc8e5dae553ac037b8bd09cf63dc5d88cfe3e70add82fe",
         "sha256": "0723ece687e0eab90fdacd824dcd880ce761fea91271ea951b1121d5eddce23d",
         "angles_degrees": [
-          273,
+          273.0,
           36
         ]
       },
@@ -19615,7 +19615,7 @@
         "before_sha256": "f3ca170efb75cbea84981dcd97fcfa1798b8096b4f31e5433bdcd548464cb165",
         "sha256": "8d0a3e04335a4e9fd180a761af645e64cb01de3964d607f61dc3de5b5afe8c2a",
         "angles_degrees": [
-          278,
+          278.0,
           96
         ]
       },
@@ -19674,7 +19674,7 @@
         "before_sha256": "077aa2800fb1d957ab14ce4cee757f4640e37bd5c55982e730e7810536bbf975",
         "sha256": "05d500a8bd45efa69c9e0cd18159285a92652db15544fffcbc3b2aa17751cbff",
         "angles_degrees": [
-          303,
+          303.0,
           36
         ]
       },
@@ -19917,7 +19917,7 @@
         "before_sha256": "64c544fc7046a5173be05c71809de273148f658163b94df63a4300ae7d87d9d6",
         "sha256": "411465f395b4f19dfb91de0a9b023e1ec6293de15782385c52f1a3eb1611848e",
         "angles_degrees": [
-          243,
+          243.0,
           36
         ]
       },
@@ -20049,7 +20049,7 @@
         "before_sha256": "3a0a17346b41726f6b3902884cb2f464fa4cd207fb1653c2b75f59ff7b2015ea",
         "sha256": "ea8be338956971ecc295a672f2a54f655fa3d51e005980cb18df3ad029fd4b2a",
         "angles_degrees": [
-          129,
+          129.0,
           108
         ]
       },
@@ -20108,7 +20108,7 @@
         "before_sha256": "b2a865d860dcb6f48df6f44319033dfbf1ad37cfff242c6f7a9747258d6ac910",
         "sha256": "703e625abb83d163ac8f79dd2a8ff388e3456c1db3337c73fb3c92a18bf1aee3",
         "angles_degrees": [
-          69,
+          69.0,
           108
         ]
       },
@@ -20462,7 +20462,7 @@
         "before_sha256": "3190c62ea4bb83cca6a0e6c3d15a0c19754497493692c40c9a6b096357f5170c",
         "sha256": "1004fb7670322049187ddb023bf2f063bc2f579c5986c1e7f05886edfab019bb",
         "angles_degrees": [
-          341,
+          341.0,
           132
         ]
       },
@@ -20521,7 +20521,7 @@
         "before_sha256": "092c13b833e0e3515967953e128ea1722b55dccdbc6a02ff4887c54a2cd57501",
         "sha256": "24e999c4179f966f49a377a1cc7089c87b51c98715e6cac19ce9fb80ca9c6b96",
         "angles_degrees": [
-          331,
+          331.0,
           12
         ]
       },
@@ -20580,7 +20580,7 @@
         "before_sha256": "809943ffcaf335e07ddc70db81fd4d5f14b34381c88022b1584e13d0f5d9f5a4",
         "sha256": "7ecc9aa457853c4d434c2b1e2658e599ca5fc75f61af177713e4216ffc3baa7e",
         "angles_degrees": [
-          340,
+          340.0,
           120
         ]
       },
@@ -20646,7 +20646,7 @@
         "before_sha256": "1267355a6aca220d8bb738c4db137ed255fc362ec96f2431d0505425d4828394",
         "sha256": "1d4271721ff853433e58b909703fe29ce5a1756a48da714a2e8d0ab87a5e822a",
         "angles_degrees": [
-          1,
+          1.0,
           12
         ]
       },
@@ -20823,7 +20823,7 @@
         "before_sha256": "a960b4a3f134bf42ad9fc9481f4bb87ad2796594d4423055c0f3a8661722655d",
         "sha256": "0c6ff3dae6fcc22581ff05c05199ccef018efb12f9d40112dd7bc8b84393712e",
         "angles_degrees": [
-          110,
+          110.0,
           240
         ]
       },
@@ -20882,7 +20882,7 @@
         "before_sha256": "7fc70bd1b912065dce41fc7c47cb0e85c2ffec57d62a2230dc379fd4db339cea",
         "sha256": "e25699358978cce27170ecaf7e9f6c1090ab85c7038118eff869d3169ac8cc21",
         "angles_degrees": [
-          97,
+          97.0,
           84
         ]
       },
@@ -20941,7 +20941,7 @@
         "before_sha256": "7109eb2e4d761e50522a471d0f9f2e12afe2ca4996b37f72f40201d2334d1a37",
         "sha256": "d8371fa7a436a6a7cd9cdc6333057bec2f8db3aa383930b3018f82687f3933eb",
         "angles_degrees": [
-          140,
+          140.0,
           240
         ]
       },
@@ -21000,7 +21000,7 @@
         "before_sha256": "12c6a46af2cf206c47ead96a6c34d9b4f0d33b5aa0bae4d38b75379f2adff797",
         "sha256": "ac6de55952a2b80cd3d6beee031e19dacfa35f4d4a40dc0277b5c72dc12acd86",
         "angles_degrees": [
-          312,
+          312.0,
           144
         ]
       },
@@ -21059,7 +21059,7 @@
         "before_sha256": "6f505e138bb4cd6794e081db705efae19e33746d395c1f28a8c49b2984d0b065",
         "sha256": "0234d74a48abfdf91aa01c24a9355284ff57801c25a96f185675fbc2f261b5ff",
         "angles_degrees": [
-          321,
+          321.0,
           252
         ]
       },
@@ -21118,7 +21118,7 @@
         "before_sha256": "12b95d9aa2d8d5f1bee7d5e6b8c65fca489d4517c31bdbc63b424b4176d3d285",
         "sha256": "7e03ebe8d956ce4b007c75f39910f6e4a3f414609119788f3ea6ac8ed7b1d163",
         "angles_degrees": [
-          342,
+          342.0,
           144
         ]
       },
@@ -21177,7 +21177,7 @@
         "before_sha256": "78345828fdd06080ee9363bffafbfbb3dad0427893d2222b28c138b54393cf43",
         "sha256": "7a6af29aba01f4896e508340ff9aca7cff23dc6c4ebc7622d4921787cca4f3ee",
         "angles_degrees": [
-          359,
+          359.0,
           348
         ]
       },
@@ -21236,7 +21236,7 @@
         "before_sha256": "ca058fe87acc63ba78c225f7b8364453b26f8e17301a489901c184b73b37e5ac",
         "sha256": "2b9b2b4404dacbfaf38f0ff49dcdbdeec2e0959d35897b1c458736e54ee8ed7c",
         "angles_degrees": [
-          354,
+          354.0,
           288
         ]
       },
@@ -21295,7 +21295,7 @@
         "before_sha256": "f98f62145a5d1ebed67310e029b71cc33c8ea7134312991b1651c0676e733db5",
         "sha256": "607996109241d25eb2683fd970d28e7adf61bf57906285c4bf5a995bd5d65735",
         "angles_degrees": [
-          29,
+          29.0,
           348
         ]
       },
@@ -21354,7 +21354,7 @@
         "before_sha256": "6fc335178ba63995e8c6e1e1a3b78d462aeef7867e8bb7a4d3508b43f14fd5b8",
         "sha256": "0055bc4321cfd07bc0743a5f91d3400228dfd7065a843ab906bcb65f66c4afbb",
         "angles_degrees": [
-          36,
+          36.0,
           72
         ]
       },
@@ -21472,7 +21472,7 @@
         "before_sha256": "554d78681b35afad45c3658b4163836b4105de8c3fb0ace96a23231f50f0a4bc",
         "sha256": "44303f1c6e860859caf4100fa8248706280ab9eefb00d5a131ee5f892fe0ffd7",
         "angles_degrees": [
-          66,
+          66.0,
           72
         ]
       },
@@ -21531,7 +21531,7 @@
         "before_sha256": "7fdd82181a66ab79820f1afb1b6d3008e2dbe47aff6494055a7a3fd4ac7275c8",
         "sha256": "9f380f809a6589c5168a7d076ed82716b1149b4d37db9cbef34b3e8157c1a8e7",
         "angles_degrees": [
-          10,
+          10.0,
           120
         ]
       },
@@ -21590,7 +21590,7 @@
         "before_sha256": "2c1e3b4ffcd3627639400b5a2c969e5088eb60789d8a28c9c9fbd9a8f4f4a2c9",
         "sha256": "6e96d52619652bedb8d665b4d5de22176b8e8ddb0b91f975f73190cce6e7ce57",
         "angles_degrees": [
-          31,
+          31.0,
           12
         ]
       },
@@ -21656,7 +21656,7 @@
         "before_sha256": "7708de87d6cbc14164cec217efba19574bba5bb8fec7178e0e4e2cebce9cec0d",
         "sha256": "4694ce1c0bccfc38ec8ef05c3cfdf203c9a00b4e6017b4f9e903fd25e342a474",
         "angles_degrees": [
-          275,
+          275.0,
           60
         ]
       },
@@ -42921,7 +42921,7 @@
         "before_sha256": "a897b3d2f6f503510fb9ee59a7bf235ef1a2c29065e4f0f2f49dace05c206c41",
         "sha256": "4ebf9c619b6f1182ae1a982235d8a29c414b79ceacede37067c7e8a2e53f69ce",
         "angles_degrees": [
-          210,
+          210.0,
           0
         ]
       },
@@ -42972,7 +42972,7 @@
         "before_sha256": "82fddf310a67c302233aa062b4d602412bbfb31713cdba63c3304472647ef628",
         "sha256": "2cc4b028d356e353b7fe78f929ea5eed2d556d830ddb42fe30396cd5fa5cd25b",
         "angles_degrees": [
-          345,
+          345.0,
           180
         ]
       },
@@ -43023,7 +43023,7 @@
         "before_sha256": "0fe44492ec60b0e3c5afb39153698bd3e47590d2231e99a1ace940b5c0bb3368",
         "sha256": "68753f195e6283f8304bbfb75e3866de92204c3bbb7f227f739140e696549594",
         "angles_degrees": [
-          330,
+          330.0,
           0
         ]
       },
@@ -43074,7 +43074,7 @@
         "before_sha256": "64305d75f6237af6e819d9ee12a16bf3827a3d6cc58d319db820a8dc5fb8d798",
         "sha256": "34e22c9ac3a9311c3fc802f9a9085c0762420efaa6de098f2d54a6715b5d3e68",
         "angles_degrees": [
-          255,
+          255.0,
           180
         ]
       },
@@ -43125,7 +43125,7 @@
         "before_sha256": "1797c5e556bdcd0f5df227f6e24291a118338cf3d3d46105c13565cb7c6805b8",
         "sha256": "2d39a9be0aa5fe965709ad1e79052cf15346b875bf9c3041c80a4c04d30c8f01",
         "angles_degrees": [
-          315,
+          315.0,
           180
         ]
       },
@@ -43176,7 +43176,7 @@
         "before_sha256": "64305d75f6237af6e819d9ee12a16bf3827a3d6cc58d319db820a8dc5fb8d798",
         "sha256": "34e22c9ac3a9311c3fc802f9a9085c0762420efaa6de098f2d54a6715b5d3e68",
         "angles_degrees": [
-          255,
+          255.0,
           180
         ]
       },
@@ -43610,7 +43610,7 @@
         "before_sha256": "62159bcdcb17fba61443910a6c3b70ace6e30c853226cce672d7845226f0bf1f",
         "sha256": "0c8e2ca978ba89e27082f7ad7c9d26cbc67946eb61a617a5afeaf8e9f1d86d27",
         "angles_degrees": [
-          0,
+          0.0,
           0
         ]
       },
@@ -44023,7 +44023,7 @@
         "before_sha256": "c073b1417c91f2c656a7bc0f04747d841ae4cb6f08e9e7870380b97aee4ab188",
         "sha256": "513b6b33bc42475659b325bbffe2c1a02e06a306a0b3df08a45e39bd94555182",
         "angles_degrees": [
-          225,
+          225.0,
           180
         ]
       },
@@ -44073,7 +44073,7 @@
         "before_sha256": "899b675404e7e3dc9eb83a995b30dc9ee36278288fcf7795940ce96fb622aa89",
         "sha256": "baef42e55ad9cbc927034cd41b22552a596cf91a398fbe0376402e48cf7e67f0",
         "angles_degrees": [
-          180,
+          180.0,
           0
         ]
       },
@@ -44123,7 +44123,7 @@
         "before_sha256": "b2f274431c49595d4bcc8c3b33d02ede746ccd2c9b6cdb106b609942ecce3459",
         "sha256": "dc069296579d5ca00392cec5548065588fd839bf46576f8748e4e877bd0b421a",
         "angles_degrees": [
-          285,
+          285.0,
           180
         ]
       },
@@ -44918,7 +44918,7 @@
         "before_sha256": "1aa89923e32ed43f606c071aa8b1d2bf91ce738ca66c9944bc77810caf45831c",
         "sha256": "ab7a91a9f4f91f09956203f0f86df68e3bafa03acebfc06a0ac2eee0c0b49f61",
         "angles_degrees": [
-          195,
+          195.0,
           180
         ]
       },
@@ -45168,7 +45168,7 @@
         "before_sha256": "8016262f8b494ba9e4426654979ecf8f3ae72149de5e757182bfa03b24d593d2",
         "sha256": "e731a7fbcd39cffbcccf4223af184679c10934f9d4b950f0adb3e9cd658e28be",
         "angles_degrees": [
-          345,
+          345.0,
           180
         ]
       },
@@ -52584,7 +52584,7 @@
         "before_sha256": "fa9a3bb8e1184eda17c015efe823e80824ad40733a1b80ee210520cd6cd99705",
         "sha256": "7ff0ccc0194223b9848e4b96f69ebbdd6280a7ef14fb72b69a076097e8bb84af",
         "angles_degrees": [
-          325,
+          325.0,
           300
         ]
       },
@@ -52634,7 +52634,7 @@
         "before_sha256": "37460b8f2f94bc8e9421931d5fbf34079a2be5126eb1c1b3e6dc882b1a282d7e",
         "sha256": "78b635c094d2dbf5524c8f57b81476f8e3b9bd6b0b896016f7387273129b96b2",
         "angles_degrees": [
-          305,
+          305.0,
           60
         ]
       },
@@ -52734,7 +52734,7 @@
         "before_sha256": "5d821f80ec29438279dc5dc150ce6cf956eb2920b2ff2bbff58bc7c59ec6ad9f",
         "sha256": "9188815130c4a76d1b548aa1dd2212468b315749155c9d3493acb02eb47d99ac",
         "angles_degrees": [
-          310,
+          310.0,
           120
         ]
       },
@@ -52784,7 +52784,7 @@
         "before_sha256": "5101a99f9f3a05a98004cd0f64711f5d15b479bd39d0e25981752f3b940331c0",
         "sha256": "568e1a537d2769ccd63161057db6aa546b3ed181d0757775d5d76c6306ae88c1",
         "angles_degrees": [
-          230,
+          230.0,
           240
         ]
       },
@@ -53434,7 +53434,7 @@
         "before_sha256": "7f23b07ca13cb3b35bbb5003493b1f594c8253e4c377fbb3583f669f3a81e33c",
         "sha256": "95e15075b9ea903edea4ad64d09229dc6fd7a362ea35d92dd8081eadf4371100",
         "angles_degrees": [
-          70,
+          70.0,
           120
         ]
       },
@@ -53484,7 +53484,7 @@
         "before_sha256": "ec4970aef45d2bb54ed19aba128962d509d8ca1b2819e28d31c8e3056c0943b3",
         "sha256": "90fc850e42e95223cb76b19f8889a39f0896b62154174f8d59188cd794ac715a",
         "angles_degrees": [
-          115,
+          115.0,
           300
         ]
       },
@@ -53534,7 +53534,7 @@
         "before_sha256": "8da3ae3f3e3cd52ffd5e6a191bd3b6370d9d0616b994ffe5554280cf96a70ef5",
         "sha256": "bebd3db98aa3230a535126496921e0cf5c7e67302ecefde4ab656cb993e9b170",
         "angles_degrees": [
-          95,
+          95.0,
           60
         ]
       },
@@ -53684,7 +53684,7 @@
         "before_sha256": "46f9facfbc51dc5cf65a7ef789d61cee3fe0ab594c99c58fe93864378abbada5",
         "sha256": "ab177eea974bc632e90d8089de0556c7a116f8fd61f14fb1878c65966f529224",
         "angles_degrees": [
-          100,
+          100.0,
           120
         ]
       },
@@ -53734,7 +53734,7 @@
         "before_sha256": "164e3dbad7e86c86e5374f9d62d9478451f70dbe05c0697d88b27797cec08277",
         "sha256": "048859849400a9edb202f7a7f7817bb3769e66f81fd6e25f1864a35027d6bae4",
         "angles_degrees": [
-          125,
+          125.0,
           60
         ]
       },
@@ -53834,7 +53834,7 @@
         "before_sha256": "f659cf283e1957b26cd8ab77914b94188c1e562e6fe62aa0edac56841b16ae7f",
         "sha256": "71199208f82c0e6fa9eeafb65594c7acc0bb1160d8f48b6fdef02655a0e5fb26",
         "angles_degrees": [
-          130,
+          130.0,
           120
         ]
       },
@@ -53984,7 +53984,7 @@
         "before_sha256": "30a35176577eda7e18a5503446157b931a5214672870394a4929ee75ab931da6",
         "sha256": "e2b2287e843d22db19c864cd0715a46a171f4427f7018db1c4afad562eaec35c",
         "angles_degrees": [
-          55,
+          55.0,
           300
         ]
       },
@@ -54034,7 +54034,7 @@
         "before_sha256": "2731ace5497d978e13ab7cd970b383377b5554f7776c1b120397b2b6d0e7305b",
         "sha256": "8fc1b1ab7c66b8c1a763b72d102de6af291420579315255a2f01e6d2af711f57",
         "angles_degrees": [
-          260,
+          260.0,
           240
         ]
       },
@@ -55734,7 +55734,7 @@
         "before_sha256": "ffa9bb4a02d273d149872cc955cdbce2c5758ff4d4d37d296443725fb6b66e37",
         "sha256": "1e48367ff177787169c730f799c7bbc18eb7cd9a81bb656f61acb94b59fa6ba6",
         "angles_degrees": [
-          210,
+          210.0,
           0
         ]
       },
@@ -65186,7 +65186,7 @@
         "before_sha256": "1d6909c134809a90a747f4f8c3517fb875b32fb259f3c3259d592d836e32b5d1",
         "sha256": "0be5ab41b7ebf1c763e1d8fc461d3023cc1081bd2bd486a2527ba675a7ca0471",
         "angles_degrees": [
-          5,
+          5.0,
           60
         ]
       },
@@ -65238,7 +65238,7 @@
         "before_sha256": "5aa1664aad2419a32d66ba4ccfb9237a06a9a8f42d9a39efdc645065aefabccf",
         "sha256": "fd98b6b174c8aa9a4d3f490af520671c627fa1979f7240682f3dea2429b9db97",
         "angles_degrees": [
-          10,
+          10.0,
           120
         ]
       },
@@ -65290,7 +65290,7 @@
         "before_sha256": "b6eb5074a4f1985c0994bd4e448754117263ae2fd1dc77c2557acd8fc5b4a4be",
         "sha256": "6dd893bf8ca4f081fa6524cb86a31149b97cfee4118ebee69d0b5a94cf006bc0",
         "angles_degrees": [
-          15,
+          15.0,
           180
         ]
       },
@@ -65394,7 +65394,7 @@
         "before_sha256": "1526af7ae4422d5632cd96d3df37bc8080767b76981f6b793473b57643cc289d",
         "sha256": "644d67c8a4bebd4765f90695908ea4b985bab0e30fad621c65879d91346cc820",
         "angles_degrees": [
-          30,
+          30.0,
           0
         ]
       },
@@ -65446,7 +65446,7 @@
         "before_sha256": "510f9b739f84b478e64c68ad953359ede3b202b657c95dbf09390d4cdd2ef500",
         "sha256": "024889704bb689614b12a285dbd6aa4c72259a11ce213c3ac7cc29ba8ef18d0c",
         "angles_degrees": [
-          45,
+          45.0,
           180
         ]
       },
@@ -65498,7 +65498,7 @@
         "before_sha256": "4074f354e5c2deac09325723a48bee5834976ef5b3b249657a12946f46feb8ee",
         "sha256": "6be98a0d9ca245178161d70dd5f4e75ae2ccd873a87005716fac322188b7b4d2",
         "angles_degrees": [
-          47,
+          47.0,
           204
         ]
       },
@@ -65550,7 +65550,7 @@
         "before_sha256": "69f420271499b7cb038e8a39ac0ecf9f17c46838f357dbf956a7853d8c28b5b7",
         "sha256": "79b0640896f6469f04d83cfc3eead4e06cfbdab235bf8585224b4eb2fc4dd16a",
         "angles_degrees": [
-          50,
+          50.0,
           240
         ]
       },
@@ -65654,7 +65654,7 @@
         "before_sha256": "987130af1acb7ac5d6050f52d9bd5d3578bacfadb81fc10c8c8ae8c115748860",
         "sha256": "4de47038af6b49f13271236ad1d6ef08ef996f90d8554510b19593cffca4392e",
         "angles_degrees": [
-          60,
+          60.0,
           0
         ]
       },
@@ -65758,7 +65758,7 @@
         "before_sha256": "2a82cef23a232a2a1001e8c6804bcb8af02e8c732a3fc6b41f061ab2efa3e84c",
         "sha256": "ede0ed0d39994dd88175d08827ef994cdb4a20f8c167aaf78423097ba1f51df4",
         "angles_degrees": [
-          65,
+          65.0,
           60
         ]
       },
@@ -65810,7 +65810,7 @@
         "before_sha256": "4947427e225ecb9969bf7a7483ae85dd221a86921218e5f62b8008a4d41fa6ed",
         "sha256": "bb77d7ccf7bf52dbb25bf0e98724b837d1a658cced3b5942d09fbd5447488743",
         "angles_degrees": [
-          75,
+          75.0,
           180
         ]
       },
@@ -65914,7 +65914,7 @@
         "before_sha256": "886c105461fddc21d179c9e0e5425566c65805d27d9db8fc9a3abb0ca2aece61",
         "sha256": "34fda4208036b8b75e14d8cbd826c8f3116fdc893c8cf34882e1768739c5dbd5",
         "angles_degrees": [
-          90,
+          90.0,
           0
         ]
       },
@@ -66018,7 +66018,7 @@
         "before_sha256": "a3571195a95c3a0b2b739b42b8167fd3634b3dd12d6e26f4ff384edb0a398bc3",
         "sha256": "c19f844dc05dd0eaa0ee017e964aa2d4e955c3c0ca4e802d1fa157eb796d236d",
         "angles_degrees": [
-          120,
+          120.0,
           0
         ]
       },
@@ -66070,7 +66070,7 @@
         "before_sha256": "c56cd69f12244cabbe9d372478bb106880db3edaa5ad4396d2700bdfda046f96",
         "sha256": "aebf4e35bba7aea4a9150160a61549a1d6c45070d0b72dbcb321e3652abbb1f1",
         "angles_degrees": [
-          150,
+          150.0,
           0
         ]
       },
@@ -66122,7 +66122,7 @@
         "before_sha256": "7c3a17cea87cab7b0edd0558ed46d44346287eb0abc5b575f3b9a8b815d1d885",
         "sha256": "c81cd11cb33dd3b17a04ccee267d19c7c9ee49e5ce243e3d9bc58ea078899100",
         "angles_degrees": [
-          180,
+          180.0,
           0
         ]
       },
@@ -66174,7 +66174,7 @@
         "before_sha256": "ac8581d6bc80ee55c332d3c91805b79a668d06f675e668eae7684d8dd3211036",
         "sha256": "57633e915c9f2a790b03674c2f17ab6ae8e5e79941fb9456e62da28941d176e4",
         "angles_degrees": [
-          300,
+          300.0,
           0
         ]
       },
@@ -106878,7 +106878,7 @@
         "before_sha256": null,
         "sha256": "bee170d02f40bc1d7901264ce2f2ee49d982ba42e58fc717715e2c9c00e9cd3e",
         "angles_degrees": [
-          319,
+          319.0,
           228
         ]
       },
@@ -106935,7 +106935,7 @@
         "before_sha256": null,
         "sha256": "6be7879589997b842ae6c8514d571576fe59153984ea77e337601183334f13ef",
         "angles_degrees": [
-          309,
+          309.0,
           108
         ]
       },
@@ -106992,7 +106992,7 @@
         "before_sha256": null,
         "sha256": "bb400635c268c3b4c53bc58912a95f352c61cda46731c15d9b53cd6e587ee540",
         "angles_degrees": [
-          349,
+          349.0,
           228
         ]
       },
@@ -107220,7 +107220,7 @@
         "before_sha256": null,
         "sha256": "55a6630c810bc44003d78fbc90fffa618e72cbbef1499e6a7d3e3a55e4aa419a",
         "angles_degrees": [
-          215,
+          215.0,
           60
         ]
       },
@@ -107277,7 +107277,7 @@
         "before_sha256": null,
         "sha256": "3b05bc7785086bb70a21de7502d01c618335f6d5384aeac0beebb87458674fde",
         "angles_degrees": [
-          235,
+          235.0,
           300
         ]
       },
@@ -132850,7 +132850,7 @@
         "hour": 7,
         "minute": 30,
         "angles_degrees": [
-          225,
+          225.0,
           180
         ],
         "hand_model": {
@@ -132964,7 +132964,7 @@
         "hour": 7,
         "minute": 40,
         "angles_degrees": [
-          230,
+          230.0,
           240
         ],
         "hand_model": {
@@ -133078,7 +133078,7 @@
         "hour": 7,
         "minute": 50,
         "angles_degrees": [
-          235,
+          235.0,
           300
         ],
         "hand_model": {
@@ -133192,7 +133192,7 @@
         "hour": 10,
         "minute": 50,
         "angles_degrees": [
-          325,
+          325.0,
           300
         ],
         "hand_model": {
@@ -133249,7 +133249,7 @@
         "hour": 11,
         "minute": 50,
         "angles_degrees": [
-          355,
+          355.0,
           300
         ],
         "hand_model": {
@@ -133426,11 +133426,11 @@
           0
         ],
         "start_angles": [
-          90,
+          90.0,
           0
         ],
         "end_angles": [
-          180,
+          180.0,
           0
         ],
         "hand_model": {
@@ -133493,11 +133493,11 @@
           0
         ],
         "start_angles": [
-          60,
+          60.0,
           0
         ],
         "end_angles": [
-          150,
+          150.0,
           0
         ],
         "hand_model": {
@@ -133560,11 +133560,11 @@
           0
         ],
         "start_angles": [
-          120,
+          120.0,
           0
         ],
         "end_angles": [
-          210,
+          210.0,
           0
         ],
         "hand_model": {
@@ -133627,11 +133627,11 @@
           0
         ],
         "start_angles": [
-          90,
+          90.0,
           0
         ],
         "end_angles": [
-          60,
+          60.0,
           0
         ],
         "hand_model": {
@@ -133694,11 +133694,11 @@
           30
         ],
         "start_angles": [
-          90,
+          90.0,
           0
         ],
         "end_angles": [
-          75,
+          75.0,
           180
         ],
         "hand_model": {
@@ -133761,11 +133761,11 @@
           0
         ],
         "start_angles": [
-          90,
+          90.0,
           0
         ],
         "end_angles": [
-          30,
+          30.0,
           0
         ],
         "hand_model": {
@@ -133828,11 +133828,11 @@
           0
         ],
         "start_angles": [
-          90,
+          90.0,
           0
         ],
         "end_angles": [
-          120,
+          120.0,
           0
         ],
         "hand_model": {
@@ -133895,11 +133895,11 @@
           0
         ],
         "start_angles": [
-          90,
+          90.0,
           0
         ],
         "end_angles": [
-          90,
+          90.0,
           0
         ],
         "hand_model": {
@@ -137730,7 +137730,7 @@
         "hour": 20,
         "minute": 30,
         "angles_degrees": [
-          255,
+          255.0,
           180
         ],
         "hand_model": {
@@ -137787,7 +137787,7 @@
         "hour": 21,
         "minute": 30,
         "angles_degrees": [
-          285,
+          285.0,
           180
         ],
         "hand_model": {
@@ -137844,7 +137844,7 @@
         "hour": 1,
         "minute": 0,
         "angles_degrees": [
-          30,
+          30.0,
           0
         ],
         "hand_model": {
@@ -137901,7 +137901,7 @@
         "hour": 0,
         "minute": 0,
         "angles_degrees": [
-          0,
+          0.0,
           0
         ],
         "hand_model": {
@@ -137958,7 +137958,7 @@
         "hour": 3,
         "minute": 0,
         "angles_degrees": [
-          90,
+          90.0,
           0
         ],
         "hand_model": {
@@ -138088,7 +138088,7 @@
         "hour": 12,
         "minute": 0,
         "angles_degrees": [
-          0,
+          0.0,
           0
         ],
         "hand_model": {
@@ -138158,7 +138158,7 @@
         "hour": 6,
         "minute": 0,
         "angles_degrees": [
-          180,
+          180.0,
           0
         ],
         "hand_model": {
@@ -143516,24 +143516,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            226
+            254.0,
+            241.0,
+            226.0
           ],
           [
-            254,
-            241,
-            226
+            254.0,
+            241.0,
+            226.0
           ],
           [
-            253,
-            241,
-            226
+            253.0,
+            241.0,
+            226.0
           ],
           [
-            253,
-            241,
-            226
+            253.0,
+            241.0,
+            226.0
           ]
         ],
         "reference_rgb": [
@@ -143541,7 +143541,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -143622,24 +143622,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -143647,7 +143647,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -143890,24 +143890,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            225
+            254.0,
+            241.0,
+            225.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            225
+            254.0,
+            241.0,
+            225.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -143915,7 +143915,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -144041,24 +144041,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -144066,7 +144066,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -144112,24 +144112,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -144137,7 +144137,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -144183,24 +144183,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -144208,7 +144208,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -144254,24 +144254,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -144279,7 +144279,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -144323,24 +144323,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -144348,7 +144348,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -144394,24 +144394,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -144419,7 +144419,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -144465,24 +144465,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -144490,7 +144490,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -144536,24 +144536,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -144561,7 +144561,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -144646,24 +144646,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            242,
-            224
+            254.0,
+            242.0,
+            224.0
           ],
           [
-            254,
-            242,
-            224
+            254.0,
+            242.0,
+            224.0
           ],
           [
-            254,
-            242,
-            224
+            254.0,
+            242.0,
+            224.0
           ],
           [
-            254,
-            242,
-            224
+            254.0,
+            242.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -144671,7 +144671,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -144715,24 +144715,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            239,
-            223
+            253.0,
+            239.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            239,
-            223
+            253.0,
+            239.0,
+            223.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -144740,7 +144740,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -144827,24 +144827,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -144852,7 +144852,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -145670,24 +145670,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -145695,7 +145695,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -145741,24 +145741,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -145766,7 +145766,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -148517,24 +148517,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -148542,7 +148542,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -149287,24 +149287,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ],
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ],
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ],
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -149312,7 +149312,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -149433,24 +149433,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -149458,7 +149458,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -149501,24 +149501,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -149526,7 +149526,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -149610,24 +149610,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -149635,7 +149635,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -149681,24 +149681,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -149706,7 +149706,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -149752,24 +149752,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -149777,7 +149777,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -149823,24 +149823,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            240,
-            224
+            254.0,
+            240.0,
+            224.0
           ],
           [
-            254,
-            240,
-            224
+            254.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -149848,7 +149848,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -150081,24 +150081,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -150106,7 +150106,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -151027,24 +151027,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -151052,7 +151052,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -151344,24 +151344,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            241,
-            226
+            252.0,
+            241.0,
+            226.0
           ],
           [
-            253,
-            242,
-            226
+            253.0,
+            242.0,
+            226.0
           ],
           [
-            252,
-            241,
-            226
+            252.0,
+            241.0,
+            226.0
           ],
           [
-            253,
-            241,
-            226
+            253.0,
+            241.0,
+            226.0
           ]
         ],
         "reference_rgb": [
@@ -151369,7 +151369,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -152177,24 +152177,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            240,
-            222
+            254.0,
+            240.0,
+            222.0
           ],
           [
-            254,
-            241,
-            222
+            254.0,
+            241.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -152202,7 +152202,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -152680,24 +152680,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            226
+            253.0,
+            241.0,
+            226.0
           ],
           [
-            253,
-            242,
-            226
+            253.0,
+            242.0,
+            226.0
           ],
           [
-            253,
-            241,
-            226
+            253.0,
+            241.0,
+            226.0
           ],
           [
-            253,
-            241,
-            226
+            253.0,
+            241.0,
+            226.0
           ]
         ],
         "reference_rgb": [
@@ -152705,7 +152705,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -152748,24 +152748,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -152773,7 +152773,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -153015,24 +153015,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            222
+            253.0,
+            241.0,
+            222.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            222
+            253.0,
+            241.0,
+            222.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -153040,7 +153040,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -153280,24 +153280,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -153305,7 +153305,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -153663,24 +153663,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -153688,7 +153688,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -153769,24 +153769,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -153794,7 +153794,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -154854,24 +154854,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -154879,7 +154879,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -155511,24 +155511,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            242,
-            227
+            254.0,
+            242.0,
+            227.0
           ],
           [
-            254,
-            242,
-            227
+            254.0,
+            242.0,
+            227.0
           ],
           [
-            254,
-            242,
-            227
+            254.0,
+            242.0,
+            227.0
           ],
           [
-            254,
-            242,
-            227
+            254.0,
+            242.0,
+            227.0
           ]
         ],
         "reference_rgb": [
@@ -155536,7 +155536,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -155579,24 +155579,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -155604,7 +155604,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -155647,24 +155647,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            254,
-            240,
-            224
+            254.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -155672,7 +155672,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -155715,24 +155715,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            239,
-            222
+            252.0,
+            239.0,
+            222.0
           ],
           [
-            252,
-            239,
-            223
+            252.0,
+            239.0,
+            223.0
           ],
           [
-            252,
-            239,
-            223
+            252.0,
+            239.0,
+            223.0
           ],
           [
-            252,
+            252.0,
             239.5,
-            223
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -155740,7 +155740,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -155783,24 +155783,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -155808,7 +155808,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -155851,24 +155851,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -155876,7 +155876,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -156619,24 +156619,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            225
+            254.0,
+            241.0,
+            225.0
           ],
           [
-            254,
-            241,
-            225
+            254.0,
+            241.0,
+            225.0
           ],
           [
-            254,
-            241,
-            225
+            254.0,
+            241.0,
+            225.0
           ],
           [
-            254,
-            241,
-            225
+            254.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -156644,7 +156644,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -158169,24 +158169,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -158194,7 +158194,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -158240,24 +158240,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -158265,7 +158265,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -158308,24 +158308,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -158333,7 +158333,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -158376,24 +158376,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            240,
-            222
+            254.0,
+            240.0,
+            222.0
           ],
           [
-            254,
-            240,
-            222
+            254.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            254,
-            240,
-            222
+            254.0,
+            240.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -158401,7 +158401,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -158444,24 +158444,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -158469,7 +158469,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -158512,24 +158512,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -158537,7 +158537,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -158656,24 +158656,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -158681,7 +158681,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -159081,24 +159081,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            242,
-            224
+            254.0,
+            242.0,
+            224.0
           ],
           [
-            254,
-            242,
-            224
+            254.0,
+            242.0,
+            224.0
           ],
           [
-            254,
-            242,
-            224
+            254.0,
+            242.0,
+            224.0
           ],
           [
-            254,
-            242,
-            224
+            254.0,
+            242.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -159106,7 +159106,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -159150,24 +159150,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -159175,7 +159175,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -159377,24 +159377,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            242,
-            227
+            253.0,
+            242.0,
+            227.0
           ],
           [
-            253,
-            242,
-            226
+            253.0,
+            242.0,
+            226.0
           ],
           [
-            253,
-            241,
-            226
+            253.0,
+            241.0,
+            226.0
           ],
           [
-            253,
-            241,
-            226
+            253.0,
+            241.0,
+            226.0
           ]
         ],
         "reference_rgb": [
@@ -159402,7 +159402,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -160136,24 +160136,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -160161,7 +160161,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -160551,24 +160551,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -160576,7 +160576,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -160621,24 +160621,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -160646,7 +160646,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -160689,24 +160689,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -160714,7 +160714,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -160953,24 +160953,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -160978,7 +160978,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -161367,24 +161367,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            239,
-            223
+            253.0,
+            239.0,
+            223.0
           ],
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -161392,7 +161392,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -161868,24 +161868,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            239,
-            223
+            253.0,
+            239.0,
+            223.0
           ],
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -161893,7 +161893,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -161937,24 +161937,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -161962,7 +161962,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -162236,24 +162236,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -162261,7 +162261,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -162304,24 +162304,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -162329,7 +162329,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -162410,24 +162410,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -162435,7 +162435,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -162478,24 +162478,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            240,
-            223
+            254.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -162503,7 +162503,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -162546,24 +162546,24 @@
       "background_review": {
         "median_rgb": [
           [
-            251,
-            239,
-            222
+            251.0,
+            239.0,
+            222.0
           ],
           [
-            252,
-            240,
-            222
+            252.0,
+            240.0,
+            222.0
           ],
           [
-            251,
-            239,
-            222
+            251.0,
+            239.0,
+            222.0
           ],
           [
-            252,
-            239,
-            222
+            252.0,
+            239.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -162571,7 +162571,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -162614,24 +162614,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            240,
-            222
+            252.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -162639,7 +162639,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -162682,24 +162682,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            239,
-            222
+            252.0,
+            239.0,
+            222.0
           ],
           [
-            252,
-            240,
-            222
+            252.0,
+            240.0,
+            222.0
           ],
           [
-            252,
-            239,
-            222
+            252.0,
+            239.0,
+            222.0
           ],
           [
-            252,
-            239,
-            222
+            252.0,
+            239.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -162707,7 +162707,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -162750,24 +162750,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -162775,7 +162775,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -162818,24 +162818,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -162843,7 +162843,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -162924,24 +162924,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            239,
-            222
+            252.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ],
           [
-            252,
-            239,
-            222
+            252.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -162949,7 +162949,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -162992,24 +162992,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -163017,7 +163017,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -163143,24 +163143,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -163168,7 +163168,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -163212,24 +163212,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -163237,7 +163237,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -166724,24 +166724,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -166749,7 +166749,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -166796,24 +166796,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -166821,7 +166821,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -166868,24 +166868,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -166893,7 +166893,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -166940,24 +166940,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -166965,7 +166965,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -167012,24 +167012,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ],
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ],
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ],
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -167037,7 +167037,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -167588,24 +167588,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            242,
-            224
+            254.0,
+            242.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            242,
-            224
+            254.0,
+            242.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -167613,7 +167613,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -167660,24 +167660,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -167685,7 +167685,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -167732,24 +167732,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -167757,7 +167757,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -167804,24 +167804,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -167829,7 +167829,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -168254,24 +168254,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            242,
-            224
+            253.0,
+            242.0,
+            224.0
           ],
           [
-            253,
-            242,
-            224
+            253.0,
+            242.0,
+            224.0
           ],
           [
-            253,
-            242,
-            224
+            253.0,
+            242.0,
+            224.0
           ],
           [
-            253,
-            242,
-            224
+            253.0,
+            242.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -168279,7 +168279,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -170507,24 +170507,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -170532,7 +170532,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -170663,24 +170663,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -170688,7 +170688,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -170735,24 +170735,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -170760,7 +170760,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -171768,24 +171768,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -171793,7 +171793,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -171836,24 +171836,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -171861,7 +171861,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -171904,24 +171904,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -171929,7 +171929,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -171972,24 +171972,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            225
+            254.0,
+            241.0,
+            225.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -171997,7 +171997,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -172040,24 +172040,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -172065,7 +172065,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -172396,24 +172396,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -172421,7 +172421,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -172465,24 +172465,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            226
+            253.0,
+            240.0,
+            226.0
           ],
           [
-            253,
-            240,
-            226
+            253.0,
+            240.0,
+            226.0
           ],
           [
-            253,
-            240,
-            226
+            253.0,
+            240.0,
+            226.0
           ],
           [
-            253,
-            240,
-            226
+            253.0,
+            240.0,
+            226.0
           ]
         ],
         "reference_rgb": [
@@ -172490,7 +172490,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -172534,24 +172534,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            226
+            253.0,
+            241.0,
+            226.0
           ],
           [
-            254,
-            241,
-            225
+            254.0,
+            241.0,
+            225.0
           ],
           [
-            254,
-            241,
-            225
+            254.0,
+            241.0,
+            225.0
           ],
           [
-            254,
-            241,
-            225
+            254.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -172559,7 +172559,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -172603,24 +172603,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -172628,7 +172628,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -173460,24 +173460,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -173485,7 +173485,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -173528,24 +173528,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -173553,7 +173553,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -173672,24 +173672,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            239,
-            223
+            252.0,
+            239.0,
+            223.0
           ],
           [
-            252,
-            239,
-            222
+            252.0,
+            239.0,
+            222.0
           ],
           [
-            252,
-            239,
-            222
+            252.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            239,
-            223
+            253.0,
+            239.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -173697,7 +173697,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -173740,24 +173740,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -173765,7 +173765,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -173808,24 +173808,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            254,
-            240,
-            223
+            254.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            254,
-            240,
-            222
+            254.0,
+            240.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -173833,7 +173833,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -173914,24 +173914,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            239,
-            223
+            252.0,
+            239.0,
+            223.0
           ],
           [
-            252,
-            239,
-            223
+            252.0,
+            239.0,
+            223.0
           ],
           [
-            252,
-            239,
-            223
+            252.0,
+            239.0,
+            223.0
           ],
           [
-            252,
-            239,
-            223
+            252.0,
+            239.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -173939,7 +173939,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -173982,24 +173982,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ],
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -174007,7 +174007,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -174050,24 +174050,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            239,
-            222
+            252.0,
+            239.0,
+            222.0
           ],
           [
-            252,
-            239,
-            223
+            252.0,
+            239.0,
+            223.0
           ],
           [
-            252,
-            239,
-            222
+            252.0,
+            239.0,
+            222.0
           ],
           [
-            252,
-            239,
-            223
+            252.0,
+            239.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -174075,7 +174075,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -174118,24 +174118,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -174143,7 +174143,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -174186,24 +174186,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -174211,7 +174211,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -174254,24 +174254,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -174279,7 +174279,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -174322,24 +174322,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            242,
-            227
+            253.0,
+            242.0,
+            227.0
           ],
           [
-            253,
-            242,
-            227
+            253.0,
+            242.0,
+            227.0
           ],
           [
-            253,
-            242,
-            227
+            253.0,
+            242.0,
+            227.0
           ],
           [
-            253,
-            242,
-            227
+            253.0,
+            242.0,
+            227.0
           ]
         ],
         "reference_rgb": [
@@ -174347,7 +174347,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -174390,24 +174390,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -174415,7 +174415,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -174458,24 +174458,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            242,
-            226
+            253.0,
+            242.0,
+            226.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -174483,7 +174483,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -174526,24 +174526,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -174551,7 +174551,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -174861,24 +174861,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -174886,7 +174886,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -174968,24 +174968,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -174993,7 +174993,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -175265,24 +175265,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -175290,7 +175290,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -175334,24 +175334,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            239,
-            223
+            253.0,
+            239.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -175359,7 +175359,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -175402,24 +175402,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            239,
-            223
+            252.0,
+            239.0,
+            223.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -175427,7 +175427,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -175470,24 +175470,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -175495,7 +175495,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -175538,24 +175538,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -175563,7 +175563,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -176159,24 +176159,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            239,
-            223
+            252.0,
+            239.0,
+            223.0
           ],
           [
-            252,
-            239,
-            224
+            252.0,
+            239.0,
+            224.0
           ],
           [
-            252,
-            239,
-            224
+            252.0,
+            239.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -176184,7 +176184,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -176228,24 +176228,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            224
+            254.0,
+            241.0,
+            224.0
           ],
           [
-            254,
-            241,
-            225
+            254.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -176253,7 +176253,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -180154,24 +180154,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -180179,7 +180179,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -181358,24 +181358,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            241,
-            225
+            253.0,
+            241.0,
+            225.0
           ]
         ],
         "reference_rgb": [
@@ -181383,7 +181383,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -182379,24 +182379,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -182404,7 +182404,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -182447,24 +182447,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            254,
-            241,
-            222
+            254.0,
+            241.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -182472,7 +182472,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -185036,24 +185036,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ],
           [
-            253,
-            241,
-            224
+            253.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -185061,7 +185061,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -185104,24 +185104,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ],
           [
-            252,
-            241,
-            224
+            252.0,
+            241.0,
+            224.0
           ],
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ],
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -185129,7 +185129,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -186916,24 +186916,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            241,
-            224
+            252.0,
+            241.0,
+            224.0
           ],
           [
-            252,
-            241,
-            224
+            252.0,
+            241.0,
+            224.0
           ],
           [
-            252,
-            241,
-            224
+            252.0,
+            241.0,
+            224.0
           ],
           [
-            252,
-            241,
-            224
+            252.0,
+            241.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -186941,7 +186941,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 1
+        "maximum_channel_delta": 1.0
       }
     },
     {
@@ -189395,24 +189395,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            239,
-            223
+            252.0,
+            239.0,
+            223.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -189420,7 +189420,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -189466,24 +189466,24 @@
       "background_review": {
         "median_rgb": [
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            240,
-            224
+            252.0,
+            240.0,
+            224.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ],
           [
-            252,
-            240,
-            223
+            252.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -189491,7 +189491,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -190347,24 +190347,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            241,
-            223
+            253.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -190372,7 +190372,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -190415,24 +190415,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            240,
-            223
+            254.0,
+            240.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -190440,7 +190440,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -190597,24 +190597,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -190622,7 +190622,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -190779,24 +190779,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            225
+            253.0,
+            240.0,
+            225.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ]
         ],
         "reference_rgb": [
@@ -190804,7 +190804,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -191704,24 +191704,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ],
           [
-            254,
-            241,
-            223
+            254.0,
+            241.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -191729,7 +191729,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -191775,23 +191775,23 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            241,
+            253.0,
+            241.0,
             223.5
           ]
         ],
@@ -191800,7 +191800,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
@@ -192043,24 +192043,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            239,
-            222
+            253.0,
+            239.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -192068,7 +192068,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -192114,24 +192114,24 @@
       "background_review": {
         "median_rgb": [
           [
-            254,
-            240,
-            222
+            254.0,
+            240.0,
+            222.0
           ],
           [
-            254,
-            240,
-            222
+            254.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            254,
-            240,
-            223
+            254.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -192139,7 +192139,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -192384,24 +192384,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ],
           [
-            253,
-            240,
-            222
+            253.0,
+            240.0,
+            222.0
           ]
         ],
         "reference_rgb": [
@@ -192409,7 +192409,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 3
+        "maximum_channel_delta": 3.0
       }
     },
     {
@@ -192535,24 +192535,24 @@
       "background_review": {
         "median_rgb": [
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ],
           [
-            253,
-            240,
-            224
+            253.0,
+            240.0,
+            224.0
           ],
           [
-            253,
-            240,
-            223
+            253.0,
+            240.0,
+            223.0
           ]
         ],
         "reference_rgb": [
@@ -192560,7 +192560,7 @@
           242,
           225
         ],
-        "maximum_channel_delta": 2
+        "maximum_channel_delta": 2.0
       }
     },
     {
