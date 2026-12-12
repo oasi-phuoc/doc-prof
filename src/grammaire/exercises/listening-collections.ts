@@ -2,6 +2,7 @@ import mobileTracks from '../../../docs/grammaire/implementation/mobile-a2.json'
 import type { TcfQuestion } from '@/tcf/types'
 import type { GrammarCoEntry } from './co-bank'
 import type { GrammarCoThemeId } from './co-themes'
+import { enrichListening } from './listening-review'
 
 export type ListeningTrack = {
   id: string
@@ -78,4 +79,5 @@ export function listeningCollection(tracks: readonly ListeningTrack[], collectio
 
 export const mobileA2Listening = listeningCollection(mobileTracks as ListeningTrack[], {
   uploadId: 'mobile-a2', title: 'Mobile A2', level: 'A2', groupInSelector: true,
+  enrichQuestions: enrichListening,
 })

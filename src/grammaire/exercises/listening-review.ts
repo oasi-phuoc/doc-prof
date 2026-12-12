@@ -1,4 +1,5 @@
-import reviewedExcerpts from '../../../docs/grammaire/implementation/ecoutes-a1-enrichies.json'
+import a1 from '../../../docs/grammaire/implementation/ecoutes-a1-enrichies.json'
+import mobileA2 from '../../../docs/grammaire/implementation/mobile-a2-enrichi.json'
 import type { TcfListeningImageKind, TcfQuestion, TcfQuestionQcmTexte } from '@/tcf/types'
 
 type ReviewedQuestion = readonly [
@@ -8,17 +9,18 @@ type ReviewedQuestion = readonly [
 
 type ReviewedExcerpt = {
   duration: number
-  length: 'court' | 'moyen' | 'long'
   tcfTheme: string | null
   scene: string | null
-  existingImage: TcfListeningImageKind | null
+  existingImage?: TcfListeningImageKind | null
+  existingImages?: Partial<Record<number, TcfListeningImageKind>>
+  grammarOnly?: number[]
   correctedQuestion?: ReviewedQuestion
   questions: ReviewedQuestion[]
 }
 
-const review = reviewedExcerpts as unknown as Readonly<Partial<Record<string, ReviewedExcerpt>>>
+const review = { ...a1, ...mobileA2 } as unknown as Readonly<Partial<Record<string, ReviewedExcerpt>>>
 
-export function a1ListeningReview(audio: string) {
+export function listeningReview(audio: string) {
   return review[audio]
 }
 
@@ -39,21 +41,26 @@ function reviewedQuestion(
 }
 
 /** Keep the original draw and question identifiers before adding follow-up questions. */
-export function enrichA1Listening(
+export function enrichListening(
   id: string,
   audios: readonly string[],
   existingQuestions: readonly TcfQuestion[],
 ): TcfQuestion[] {
+  const originalPositions = new Map<number, number>()
   const original = existingQuestions.map(question => {
-    const checked = a1ListeningReview(audios[(question.audio ?? 1) - 1] ?? '')
+    const audioIndex = (question.audio ?? 1) - 1
+    const position = (originalPositions.get(audioIndex) ?? 0) + 1
+    originalPositions.set(audioIndex, position)
+    const checked = listeningReview(audios[audioIndex] ?? '')
     if (!checked) return question
-    if (checked.correctedQuestion && question.sourceKey) {
+    if (position === 1 && checked.correctedQuestion && question.sourceKey) {
       return reviewedQuestion(checked.correctedQuestion, question.sourceKey, question.audio)
     }
-    return { ...question, ecoute: { qcmImage: checked.existingImage } }
+    const image = checked.existingImages?.[position] ?? (position === 1 ? checked.existingImage : null)
+    return { ...question, ecoute: { qcmImage: image ?? null } }
   })
   const additions = audios.flatMap((audio, index) =>
-    a1ListeningReview(audio)?.questions.map((question, position) =>
+    listeningReview(audio)?.questions.map((question, position) =>
       reviewedQuestion(question, `${id}-p${index + 1}-suite-${position + 1}`, audios.length > 1 ? index + 1 : undefined),
     ) ?? [],
   )

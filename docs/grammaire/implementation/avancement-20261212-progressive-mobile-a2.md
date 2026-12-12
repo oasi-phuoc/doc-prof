@@ -21,3 +21,17 @@ Le premier lot comptait 26 pistes, 43 extraits et 76 questions. Le complément a
 La piste 040, la chanson « Le Retour à la terre », reste hors de cette sélection de compréhension orale.
 
 La série écrite **Mobile A2 · Faire réparer, faire livrer, faire installer** ajoute 50 items dans **L’action → Faire faire une action**. Une situation concrète aide à comprendre qui demande le service et qui fait le travail.
+
+### Questions et réutilisation dans le TCF
+
+Les 58 extraits comprennent maintenant 392 questions, dont 269 nouvelles. Chaque nouvelle question a trois choix et un passage de la transcription qui justifie la réponse. Les questions et leurs identifiants d’origine sont conservés.
+
+| Format dans le TCF | Durée mesurée du MP3 | Extraits |
+| --- | --- | ---: |
+| Court | 15 secondes au plus | 3 |
+| Moyen | Plus de 15 secondes et jusqu’à 45 secondes | 33 |
+| Long | Plus de 45 secondes | 22 |
+
+Les 58 extraits sont disponibles en **TCF → Compréhension orale → A1–A2**, avec 387 questions de compréhension. Les cinq questions qui demandent d’analyser une forme grammaticale restent dans le parcours de grammaire. Pour un exercice à six audios courts, les trois extraits Mobile A2 peuvent être associés à trois extraits de la banque TCF.
+
+Le [registre des illustrations](mobile-a2-illustrations.csv) présente les 116 QCM dont les trois choix peuvent être illustrés et les 38 extraits qui se prêtent à une scène. Il indique les choix à dessiner, le cadrage de chaque scène et la référence de l’audio. Les QCM sont disponibles en texte. Les formats illustrés pourront être activés lorsque les images correspondantes auront été ajoutées et relues.

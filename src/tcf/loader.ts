@@ -11,7 +11,7 @@ import {
 } from './content-tags'
 import { isTcfExerciseShape, validateTcfExercise } from './validate'
 import { tcfFalcExercise, tcfFalcQuestion } from './question-wording'
-import { grammarA1ListeningForTcf } from './grammar-a1-listening'
+import { grammarListeningForTcf } from './grammar-listening'
 import type { TcfCompetence, TcfExercise, TcfNiveau, TcfQuestion, TcfTypeExercice } from './types'
 
 /**
@@ -46,7 +46,7 @@ function loadAll(): TcfExercise[] {
       out.push(tcfFalcExercise(entry))
     })
   }
-  for (const entry of grammarA1ListeningForTcf) {
+  for (const entry of grammarListeningForTcf) {
     const { errors } = validateTcfExercise(entry)
     if (errors.length) console.warn(`[TCF] ${entry.id} : ${errors.join(' ')}`)
     else out.push(tcfFalcExercise(entry))
