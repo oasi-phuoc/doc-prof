@@ -1,0 +1,34 @@
+.park-perimeter-exercise{min-width:0;print-color-adjust:exact}
+.park-perimeter-figure{width:min(100%,151mm);margin:0 auto .65em}
+.park-perimeter-figure>figcaption{margin:0 0 .3em;font-weight:750}
+.park-perimeter-plan{position:relative;isolation:isolate;aspect-ratio:3/2;outline:1px solid var(--line);container-type:inline-size}
+.park-perimeter-plan>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.park-contour-segment,.park-contour-circle{
+  position:absolute;z-index:1;background:var(--purple);box-shadow:0 0 0 1px #fff;
+}
+.park-contour-segment.is-horizontal{height:3px;transform:translateY(-50%)}
+.park-contour-segment.is-vertical{width:3px;transform:translateX(-50%)}
+.park-contour-segment.is-dashed{
+  background:none;border-block-start:2px dashed #222;box-shadow:0 -1px 0 #fff;height:0;
+}
+.park-contour-circle{aspect-ratio:1;background:none;border:3px solid var(--purple);border-radius:50%;box-sizing:border-box}
+.park-map-measure,.park-map-vertex,.park-circle-center{position:absolute;z-index:2;transform:translate(-50%,-50%)}
+.park-map-measure{
+  white-space:nowrap;border:1px solid #fff;border-radius:.3em;padding:.12em .3em;
+  background:#fffdf1;color:#171c1f;font-size:clamp(8px,2.5cqi,14px);font-weight:750;line-height:1.12;
+  box-shadow:0 1px 2px #1228;font-variant-numeric:tabular-nums;
+}
+.park-map-measure.is-corrected{color:var(--purple)}
+.park-map-vertex,.park-circle-center{background:var(--purple);color:#fff;border:1px solid #fff;border-radius:50%}
+.park-map-vertex{display:grid;place-items:center;width:1.3em;height:1.3em;font-size:clamp(7px,2.2cqi,12px);font-weight:750}
+.park-circle-center{width:5px;height:5px}
+.park-perimeter-questions{display:grid;gap:.65em 1.3em;font-size:.93em}
+.park-perimeter-questions[data-multiple]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.park-perimeter-questions[data-multiple]>div:nth-child(3){grid-column:1/-1}
+.park-perimeter-questions p{margin:0 0 .32em;line-height:1.35}
+.park-perimeter-questions p>b{color:var(--purple)}
+.park-perimeter-results{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.32em .55em;align-items:baseline}
+.park-perimeter-results>span:nth-child(odd){font-weight:650}
+.park-perimeter-results .answer-line-field{width:100%;min-width:0;margin:0;white-space:normal}
+.a5-half .park-perimeter-figure{width:min(100%,99mm)}
+.a5-half .park-perimeter-questions{gap:.35em .9em}

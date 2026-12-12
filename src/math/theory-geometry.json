@@ -408,7 +408,7 @@
         "Je multiplie le diamètre par 3,14.",
         "Si je connais le tour, je divise par 2 × 3,14 pour trouver le rayon."
       ],
-      "answer": "Le tour d’un cercle de rayon 3 cm vaut 18,84 cm avec π = 3,14.",
+      "answer": "Le tour d’un cercle de rayon 3 cm vaut environ 18,84 cm avec π ≈ 3,14.",
       "diagram": [
         [
           "Rayon",

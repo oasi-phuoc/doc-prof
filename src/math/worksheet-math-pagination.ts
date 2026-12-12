@@ -27,6 +27,7 @@ type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
   if (item.townMap) return a5 ? 365 : 530
+  if (item.parkPerimeter) return a5 ? 375 : 550
   if (item.reperageVisual) return item.reperageVisual.kind === 'axes' ? 243 : 205
   if (item.glossary?.completeTerm) return a5 ? 101 : 85
   const percentage = item.worksheetPractice?.percentage

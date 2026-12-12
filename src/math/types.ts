@@ -551,6 +551,7 @@ export type MathItem = {
   trail?: import('./reperage-games').Trail
   reperageVisual?: import('./reperage-practice').ReperageVisual
   townMap?: import('./town-map').TownMapPractice
+  parkPerimeter?: import('./park-perimeter').ParkPerimeter
   snackTable?: import('./reperage-games').SnackTable
   gridFrieze?: import('@/logique/frise').GridFrieze[]
   geometryWorkshop?: import('./geometry-workshop').Workshop

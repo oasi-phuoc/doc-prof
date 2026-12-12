@@ -16,6 +16,7 @@ import { MULTIPLICATION_DESSERT_VARIANTS, MULTIPLICATION_GRID_VARIANTS, MULTIPLI
 import { ILLUSTRATED_DIVISION, ILLUSTRATED_DIVISION_VARIANTS } from './illustrated-division'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { TOWN_MAP, TOWN_MAP_VARIANTS } from './town-map'
+import { PARK_PERIMETER, PARK_PERIMETER_VARIANTS } from './park-perimeter'
 
 export const BASE_TEN_EXCHANGES = 'nombres-echanges-base-dix'
 export const NUMBER_TAGS = 'nombres-associer-ecritures'
@@ -114,6 +115,7 @@ export const NUMERACY_VARIANTS = {
   [pictureMathTypes.dessertTrays]: MULTIPLICATION_DESSERT_VARIANTS,
   [ILLUSTRATED_DIVISION]: ILLUSTRATED_DIVISION_VARIANTS,
   [TOWN_MAP]: TOWN_MAP_VARIANTS,
+  [PARK_PERIMETER]: PARK_PERIMETER_VARIANTS,
 } as const
 export type NumeracyVariantType = keyof typeof NUMERACY_VARIANTS
 

@@ -54,6 +54,7 @@ import { tryGenerateTcmCscItems } from '@/tcm-csc/items'
 import { generateRandomDecimalColumns, tryGenerateFreeArithmetic } from './free-arithmetic'
 import { tryGenerateSpatialPractice } from './spatial-practice'
 import { TOWN_MAP, townMapItems } from './town-map'
+import { PARK_PERIMETER, parkPerimeterItems } from './park-perimeter'
 import { tryGenerateSpatialReasoning } from './spatial-reasoning'
 import { reperagePracticeItems } from './reperage-practice'
 import { tryGenerateFunctionPractice } from './function-practice'
@@ -191,6 +192,7 @@ export function generateItems(
       tryGenerateFreeArithmetic(typeId, rng, count, arithmeticRange)
   if (freeArithmetic) return normalizeDivisionLayouts(normalizeColumnLayouts(freeArithmetic))
   if (typeId === TOWN_MAP) return townMapItems(rng, difficulty, coordOptions?.numeracyVariant)
+  if (typeId === PARK_PERIMETER) return parkPerimeterItems(rng, difficulty, coordOptions?.numeracyVariant)
   const definitions = mathGlossaryCompletionBank(typeId)
   if (definitions) {
     return shuffle(rng, [...definitions]).slice(0, count).map(({ id, term, definition }) => ({

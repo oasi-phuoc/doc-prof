@@ -99,6 +99,7 @@ import { GrammarWordVocab } from './item-view/grammar-word-vocab'
 import { GrammarCoTrueFalse } from './item-view/grammar-co-true-false'
 import { SpatialPracticeView } from './item-view/spatial-practice'
 import { TownMapView } from './item-view/town-map'
+import { ParkPerimeterView } from './item-view/park-perimeter'
 import { SpatialReasoningView } from './item-view/spatial-reasoning'
 import { TableAndGraph } from './item-view/function-practice'
 import { AreaFigures, SolidViewChoices } from './item-view/geometry-practice'
@@ -620,6 +621,7 @@ export function ItemView({
           offset={item.grammarCoStatementOffset} breaks={tcfQuestionPageBreakBefore} onBreak={onToggleTcfQuestionPageBreak} />}
         {item.spatial && <SpatialPracticeView practice={item.spatial} mode={mode} />}
         {item.townMap && <TownMapView practice={item.townMap} mode={mode} />}
+        {item.parkPerimeter && <ParkPerimeterView practice={item.parkPerimeter} mode={mode} />}
         {item.spatialReasoning && <SpatialReasoningView practice={item.spatialReasoning} mode={mode} showDrawingExample={showSolidDrawingExample} />}
         {item.measureScale && <MeasurementScale scale={item.measureScale} />}
         {item.rulerSegment && <RulerSegmentFigure segment={item.rulerSegment} />}
@@ -634,7 +636,7 @@ export function ItemView({
           <CommonNumberLists kind={item.commonNumberLists} a={item.a} b={item.b} answer={item.answer} mode={mode} />}
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}
         {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} />}
-        {isStackedText && item.functionExercise?.kind !== 'table' && item.functionExercise?.kind !== 'draw' &&
+        {isStackedText && !item.townMap && !item.parkPerimeter && item.functionExercise?.kind !== 'table' && item.functionExercise?.kind !== 'draw' &&
           !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab &&
           <StackedPrompt mathInstructions={mathInstructions} item={item} mode={mode} showHelp={problemHelp} />}
         {!isProblem &&

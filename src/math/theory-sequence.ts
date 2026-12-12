@@ -4,6 +4,7 @@ import { countingTypes } from './counting'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { TOWN_MAP } from './town-map'
+import { PARK_PERIMETER } from './park-perimeter'
 import { reperageExercises } from './reperage-practice'
 import { BASE_TEN_EXCHANGES, LARGE_COLLECTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
@@ -349,7 +350,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'perimetres-parallelogramme-manquant', 'perimetres-losange-manquant', 'perimetres-trapeze-manquant',
       'perimetres-quadrilatere-manquant', 'perimetres-melange', 'mesures-perimetres-caches',
     ], 'Une même longueur peut apparaître plusieurs fois sur le contour.', 'Je pars du périmètre et je retrouve la mesure par une opération inverse.'),
-    unit('contours-composes', ['perimetres-figure-composee'], ['perimetres-composees'],
+    unit('contours-composes', ['perimetres-figure-composee'], ['perimetres-composees', PARK_PERIMETER],
       'Un trait de découpage à l’intérieur ne fait pas partie du tour.', 'Je suis le bord extérieur et je retrouve les côtés non indiqués.'),
     unit('bords-communs', ['perimetres-partage'], [geometryPractice.sharedPerimeter],
       'Le bord commun est compté deux fois dans la somme des périmètres.', 'Pour mesurer le tour de l’ensemble, je garde le bord extérieur.'),

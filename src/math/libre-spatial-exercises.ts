@@ -16,6 +16,7 @@ import {
 } from './spatial-reasoning'
 import type { MathItem, SpatialCamera } from './types'
 import { TOWN_MAP, townLandmarks, townLandmarkIds, townMapItem } from './town-map'
+import { PARK_PERIMETER, parkPerimeterItem, validParkPerimeter, type ParkPerimeter } from './park-perimeter'
 
 const TYPES = new Set([
   'figures-points-de-vue', 'figures-vues-solide', 'figures-plan-piles', 'figures-solide-depuis-vues',
@@ -25,6 +26,7 @@ const TYPES = new Set([
   'aires-perimetre-rectangle-guide', 'aires-composees-quadrillage', 'aires-perimetres-comparer',
   'reperage-plan-trajet-court', 'reperage-plan-orientation', 'reperage-plan-cases', 'reperage-plan-sion',
   TOWN_MAP,
+  PARK_PERIMETER,
   'reperage-grille-carree', 'reperage-grille-rectangulaire', 'reperage-grille-oblique', 'reperage-grille-circulaire',
   'transformations-translation-guidee', 'transformations-rotation-guidee', 'transformations-axiale-guidee',
   'transformations-centrale-guidee',
@@ -78,6 +80,29 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
       if (next.some(question => 'from' in question && question.from === question.to)) return 'Choisissez deux lieux différents.'
       return townMapItem(next)
     }, { groups, label: 'Question', title: 'Questions du plan' })
+  }
+  if (item.parkPerimeter) {
+    const practice = item.parkPerimeter
+    const field = (label: string, value: number, max = 300) => control(label, value, .01, max, false)
+    const apply = (next: ParkPerimeter) => validParkPerimeter(next) ?? parkPerimeterItem(next)
+    switch (practice.kind) {
+      case 'bassin':
+        return model([field(practice.known === 'rayon' ? 'Rayon (m)' : 'Diamètre (m)', practice.measure)],
+          ([measure]) => apply({ ...practice, measure: measure! }))
+      case 'largeur':
+        return model([field('Longueur (m)', practice.length), field('Périmètre (m)', practice.perimeter, 1200)],
+          ([length, perimeter]) => apply({ ...practice, length: length!, perimeter: perimeter! }))
+      case 'jardin':
+        return model([field('Longueur AB (m)', practice.length), field('Longueur FA (m)', practice.width),
+          field('Longueur BC (m)', practice.upperSide), field('Longueur CD (m)', practice.notch)],
+        ([length, width, upperSide, notch]) => apply({ ...practice, length: length!, width: width!, upperSide: upperSide!, notch: notch! }))
+      case 'cloture':
+        return model([field('Longueur (m)', practice.length), field('Largeur (m)', practice.width), field('Entrée (m)', practice.entrance)],
+          ([length, width, entrance]) => apply({ ...practice, length: length!, width: width!, entrance: entrance! }))
+      case 'terrain':
+        return model([field('Longueur (m)', practice.length), field('Largeur (m)', practice.width)],
+          ([length, width]) => apply({ ...practice, length: length!, width: width! }))
+    }
   }
   if (item.rulerSegment) {
     const segment = item.rulerSegment
