@@ -12,6 +12,7 @@ import { tcfScenarioGroups } from './sources'
 import { tpfPlacementExercises } from './tpf-content'
 import { tcfCeDefaultQuestionCount } from './ce-questions'
 import { TCF_LONG_DEFAULT_QUESTIONS } from './draw-series'
+import { grammarListeningGroup, isGrammarListening } from './grammar-listening'
 import type { TcfExercise, TcfNiveau } from './types'
 
 type ActivityGroup = {
@@ -34,7 +35,7 @@ function activityOptions(typeId: string, niveau: TcfNiveau, sameLevel: boolean, 
         series.set(exercise.id, tracks)
       }
     }
-    return tcfCoAudioGroups(pool).map(({ id, label, items }) => ({
+    const groups: ActivityGroup[] = tcfCoAudioGroups(pool).map(({ id, label, items }) => ({
       id, label, options: items.map((entry) => {
         // Quand la banque fournit une série de pistes du même document, les reprendre ensemble.
         const related = series.get(entry.exercise.id)?.filter((audio) => audio !== entry.audio) ?? []
@@ -45,6 +46,21 @@ function activityOptions(typeId: string, niveau: TcfNiveau, sameLevel: boolean, 
           } }
       }),
     }))
+    if (kind === 'long') {
+      const grammarGroups = new Map<string, ActivityGroup>()
+      for (const exercise of tcfBank(niveau, 'CO', 'complet', domain).filter(isGrammarListening)) {
+        const label = grammarListeningGroup(exercise)
+        const group = grammarGroups.get(label) ?? { id: label, label, options: [] }
+        group.options.push({
+          value: exercise.id,
+          label: exercise.scene || exercise.id,
+          patch: { tcfBankId: exercise.id, tcfQuestionCount: exercise.questions.length },
+        })
+        grammarGroups.set(label, group)
+      }
+      groups.push(...grammarGroups.values())
+    }
+    return groups
   }
 
   const legacy = tcfTypeByTypeId[typeId]
@@ -87,8 +103,8 @@ export function TcfActivityPicker({ typeId, niveau, sameLevel, placement, bankId
   const label = multipleTracks ? 'Premier audio de la série'
     : domain === 'tcf-csc' && competence === 'PO' ? 'Scénario' : supportBankLabels[competence]
   const audio = exercise?.competence === 'CO' ? tcfExerciseAudios(exercise)[0] : undefined
-  const candidates = exercise ? [exercise.id, resolveTcfAudioReference(audio)] : [resolveTcfAudioReference(firstAudio), bankId]
-  const selected = options.find((option) => candidates.includes(option.value))
+  const selected = options.find((option) => option.value === (exercise?.id ?? bankId))
+    ?? options.find((option) => option.value === resolveTcfAudioReference(audio ?? firstAudio))
   const defaultCount = competence === 'CE' ? tcfCeDefaultQuestionCount(domain) : TCF_LONG_DEFAULT_QUESTIONS
   const questionCount = exercise?.questions.length || normalSettings?.questionCount || defaultCount
   const maxCount = selected?.patch.tcfQuestionCount ?? Math.max(...options.map(({ patch }) => patch.tcfQuestionCount ?? 0))

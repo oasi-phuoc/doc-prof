@@ -49,7 +49,7 @@ function loadAll(): TcfExercise[] {
   for (const entry of grammarListeningForTcf) {
     const { errors } = validateTcfExercise(entry)
     if (errors.length) console.warn(`[TCF] ${entry.id} : ${errors.join(' ')}`)
-    else out.push(tcfFalcExercise(entry))
+    else out.push(entry)
   }
   return out
 }

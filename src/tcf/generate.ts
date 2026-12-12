@@ -42,6 +42,7 @@ import {
 } from './draw-series'
 import { filledForms, isTcfBaremeConsigne, resolveQuestionForm } from './formes'
 import { tcfBank, tcfExerciseAllowedAtLevel, tcfExerciseById, tcfSlotBank } from './loader'
+import { isGrammarListening } from './grammar-listening'
 import { melangerChoix } from './melanger'
 import { tcfPeSlotDefaults } from './pe-defaults'
 import { peEvaluation } from './pe-evaluation'
@@ -654,7 +655,7 @@ function finishTcfExercise(
   edited: boolean,
 ): TcfExercise | undefined {
   if (!ex) return undefined
-  ex = tcfFalcExercise(ex)
+  if (!isGrammarListening(ex)) ex = tcfFalcExercise(ex)
   if (config.domain === TCF_CSC_DOMAIN && ex.competence === 'CE') ex = refreshCscCeSupport(ex)
   if (config.domain === 'tcf-cfr' && ex.competence === 'CE' && cfrMatchingFor(ex)) {
     return { ...ex, questions: [] }
@@ -688,7 +689,15 @@ export function resolveTcfExercise(config: PageConfig, rng: Rng): TcfExercise | 
     questionCount: config.tcfQuestionCount,
     sameLevel,
   }
-  const coNumber = slot || composeOpts.audioSlots?.some(Boolean) ? tcfCoSlotNumber(config.exerciseType) : undefined
+  const coSlot = tcfCoSlotNumber(config.exerciseType)
+  if (coSlot === 3 && config.tcfAudioPickMode === 'libre' && config.tcfBankId) {
+    const pinned = tcfExerciseById(config.tcfBankId, config.domain)
+    if (isGrammarListening(pinned) && pinned.niveau === niveau) {
+      const count = Math.max(1, config.tcfQuestionCount ?? pinned.questions.length)
+      return finishTcfExercise({ ...pinned, questions: pinned.questions.slice(0, count) }, config, false)
+    }
+  }
+  const coNumber = slot || composeOpts.audioSlots?.some(Boolean) ? coSlot : undefined
   // CSC / TPF CO exercice 1 (« Événement ») : 6 audios tagués `court` + 1 Q chacune.
   if (coNumber === 1) {
     const composed =
@@ -810,7 +819,8 @@ export function tryGenerateTcfBlock(
       : undefined
   const savedConsigne = ex.consigne?.trim()
   const customConsigne = savedConsigne !== defaultCoConsigne &&
-    (config.tcfExercise != null || tpfPlacementTask(config.exerciseType) || (ex.competence === 'PO' && ex.niveau === 'A2-B1'))
+    (config.tcfExercise != null || isGrammarListening(ex) || tpfPlacementTask(config.exerciseType) ||
+      (ex.competence === 'PO' && ex.niveau === 'A2-B1'))
     ? savedConsigne
     : undefined
   // PE : la situation (« Vous allez en vacances… ») est le texte élève, pas la grille.

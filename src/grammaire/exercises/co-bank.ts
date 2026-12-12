@@ -1,9 +1,5 @@
-import rawBank from './co-bank.json'
-import { normalizeEditorialBank } from '@/tcf/editorial-json.mjs'
 import { editoListeningSources } from '@/tcf/edito-listening'
-import { bonjourListening } from './bonjour-listening'
-import { communicationProgressiveListening } from './communication-progressive-listening'
-import { mobileA2Listening } from './listening-collections'
+import { grammarListeningCollections, importedGrammarListening } from './listening-sources'
 import { GRAMMAR_CO_LEVELS, GRAMMAR_CO_THEMES, grammarCoThemeForType, type GrammarCoLevel, type GrammarCoThemeId } from './co-themes'
 import type { TcfCoComplet } from '@/tcf/types'
 
@@ -17,12 +13,10 @@ export type GrammarCoEntry = {
   exercise: TcfCoComplet
 }
 export const GRAMMAR_CO_BANK: GrammarCoEntry[] = [
-  ...normalizeEditorialBank(rawBank) as GrammarCoEntry[],
+  ...importedGrammarListening,
   ...editoListeningSources.flatMap<GrammarCoEntry>(({ exercise, level, source, grammarTheme }) =>
     grammarTheme ? [{ theme: grammarTheme, level, status: 'complete', audioChecked: true, source, exercise }] : []),
-  ...bonjourListening,
-  ...communicationProgressiveListening,
-  ...mobileA2Listening,
+  ...grammarListeningCollections,
 ]
 export function grammarCoEntries(theme: GrammarCoThemeId, level: GrammarCoLevel, bank: readonly GrammarCoEntry[] = GRAMMAR_CO_BANK) {
   return bank.filter(entry=>{
