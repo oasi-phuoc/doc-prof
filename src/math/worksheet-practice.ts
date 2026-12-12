@@ -7,6 +7,8 @@ import { arithmeticMosaics, DIVISION_MOSAIC, DIVISION_MOSAIC_COUNT, isArithmetic
 import type { Difficulty, ExerciseType, MathItem } from './types'
 import { isPercentagePractice, percentagePracticeItems, percentagePracticeTypes, type PercentagePractice } from './percentage-practice'
 import { isOperationPropertyPractice, operationPropertyItems, operationPropertyTypes, type OperationPropertyPractice } from './operation-properties'
+import { isVisualShapesPractice, visualShapesItems, visualShapesTypes, type VisualShapesPractice } from './visual-shapes'
+import { isPythagorasPractice, pythagorasItems, pythagorasTypes, type PythagorasPractice } from './pythagoras'
 import { isPowerPractice, powerPracticeItems, powerPracticeTypes, type PowerPractice } from './power-practice'
 
 export const PLACE_LARGE_NUMBERS = 'nombres-placer-entiers'
@@ -72,6 +74,8 @@ export type WorksheetPractice = {
   equalResults?: EqualResults
   percentage?: PercentagePractice
   power?: PowerPractice
+  pythagoras?: PythagorasPractice
+  visualShapes?: VisualShapesPractice
   operationProperty?: OperationPropertyPractice
   partitions?: { widths: number[]; correct: boolean; label: string; shade: number }[]
   rows?: ExerciseRow[]
@@ -740,7 +744,7 @@ const definitions = {
 } satisfies Record<string, Definition>
 
 export function isMathCardPractice(type: string): boolean {
-  return isPercentagePractice(type) || isPowerPractice(type) || isOperationPropertyPractice(type)
+  return isPercentagePractice(type) || isPowerPractice(type) || isOperationPropertyPractice(type) || isPythagorasPractice(type) || isVisualShapesPractice(type)
 }
 
 export function isWorksheetPractice(type: string): boolean {
@@ -760,11 +764,13 @@ const otherWorksheetPracticeTypes: ExerciseType[] = Object.entries(definitions).
     : id === DIVISION_MOSAIC ? DIVISION_MOSAIC_COUNT : id === PRODUCT_MOSAIC ? 15 : id === FRACTION_CHOICE_TRACK ? FRACTION_CHOICE_MAX : 12,
 }))
 
-export const worksheetPracticeTypes = [...otherWorksheetPracticeTypes, ...percentagePracticeTypes, ...powerPracticeTypes, ...operationPropertyTypes]
+export const worksheetPracticeTypes = [...otherWorksheetPracticeTypes, ...percentagePracticeTypes, ...powerPracticeTypes, ...operationPropertyTypes, ...pythagorasTypes, ...visualShapesTypes]
 
 export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty, range?: NumberRange, variant?: string): MathItem[] | undefined {
   if (isPercentagePractice(type)) return percentagePracticeItems(type, count, rng, level, variant)
   if (isOperationPropertyPractice(type)) return operationPropertyItems(type, count, rng, level, variant)
+  if (isVisualShapesPractice(type)) return visualShapesItems(type, count, rng)
+  if (isPythagorasPractice(type)) return pythagorasItems(type, count, rng, level, variant)
   if (isPowerPractice(type)) return powerPracticeItems(type, count, rng, level, variant)
   if (isArithmeticMosaic(type)) {
     const mosaics = arithmeticMosaics(type, rng, count, range)

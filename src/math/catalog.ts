@@ -6,6 +6,7 @@ import { isAreaExercise } from './area-practice'
 import { measurementSkills } from './measurement-practice'
 import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet-practice'
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
+import { PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC } from './operation-properties'
 import { PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
@@ -119,6 +120,7 @@ export const topics: Topic[] = [
   { id: 'figures', label: 'Formes', domain: 'géométrie' },
   { id: MEASUREMENT_TOPIC, label: 'Grandeurs et mesures', domain: 'géométrie' },
   { id: SHAPE_PROPERTIES_TOPIC, label: 'Propriétés des formes', domain: 'géométrie' },
+  { id: PYTHAGORAS_TOPIC, label: 'Triangles rectangles et théorème de Pythagore', domain: 'géométrie' },
   { id: 'vues-solides', label: 'Vues solides', domain: 'géométrie' },
   { id: 'conversions', label: 'Conversions d’unités', domain: 'géométrie' },
   { id: 'perimetres', label: 'Périmètres', domain: 'géométrie' },

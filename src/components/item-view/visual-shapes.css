@@ -1,0 +1,37 @@
+.visual-shapes-card, .shape-object-examples, .shape-assembly-examples {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.visual-shapes-card .measurement-drawing { margin: 0 auto; }
+.visual-shapes-card > .measurement-drawing { max-height: 104px; }
+.shape-object-question { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; text-align: center; gap: .25em; }
+.shape-object-question img,
+.shape-object-examples img { display: block; width: 100%; height: 96px; object-fit: contain; }
+.visual-shapes-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .3em;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.visual-shapes-options li { display: grid; place-items: center; align-content: center; gap: .1em; padding: .25em .15em; min-width: 0; border-radius: .3em; }
+.visual-shapes-options li > div { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .2em; max-width: 100%; min-width: 0; font-size: .83em; }
+.visual-shapes-options li > div > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.visual-shapes-options .measurement-drawing { max-height: 50px; }
+.visual-shapes-options li[data-shape-correct] { background: #efe8f8; box-shadow: inset 0 0 0 1px var(--purple); color: var(--purple); }
+.shape-object-examples, .shape-assembly-examples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4em;
+  text-align: center;
+}
+.shape-object-examples > div, .shape-assembly-examples > div { display: grid; align-items: center; gap: .18em; min-width: 0; }
+.shape-object-examples .measurement-drawing { max-height: 45px; margin: 0 auto; }
+.shape-assembly-examples .measurement-drawing { max-height: 78px; margin: 0 auto; }
+.a5-half .shape-object-question img, .a5-half .shape-object-examples img { height: 67px; }
+.a5-half .visual-shapes-card > .measurement-drawing { max-height: 69px; }
+.a5-half .visual-shapes-options .measurement-drawing { max-height: 36px; }
+.a5-half .visual-shapes-options li > div { font-size: .76em; overflow-wrap: anywhere; }
+.a5-half .shape-object-examples .measurement-drawing { max-height: 34px; }
+.a5-half .shape-assembly-examples .measurement-drawing { max-height: 55px; }

@@ -173,6 +173,16 @@ export const MATH_GLOSSARY_TOPICS = {
     ["isoler", "Isoler l’inconnue", "Transformer l’égalité pour avoir l’inconnue seule d’un côté, en gardant les mêmes solutions.", "On retire 2 aux deux membres pour trouver x."],
     ["systeme", "Système d’équations", "Plusieurs équations à vérifier en même temps. Une solution doit fonctionner dans chacune.", "Les valeurs x = 2 et y = 1 vérifient les deux égalités."],
   ],
+  pythagore: [
+    ['triangle-rectangle', 'Triangle rectangle', 'Triangle qui a un angle de 90°.', 'Un petit carré signale l’angle droit du triangle.', 'proprietes-formes/triangle-rectangle'],
+    ['hypotenuse', 'Hypoténuse', 'Côté opposé à l’angle droit. C’est le plus long côté du triangle rectangle.', 'Le côté en face du petit carré.', 'proprietes-formes/hypotenuse'],
+    ['carre', 'Carré d’un nombre', 'Produit d’un nombre par lui-même. Par exemple, 5² = 25.', 'Un carré de cinq unités de côté.', 'puissances/carre'],
+    ['angle-droit', 'Angle droit', 'Angle de 90°. Un petit carré peut le signaler.', 'Deux côtés qui se rencontrent à angle droit.', 'figures/angle-droit'],
+    ['racine', 'Racine carrée', 'Nombre positif ou nul dont le carré donne le nombre de départ. Par exemple, √25 = 5.', 'La racine carrée de 25 donne 5.', 'puissances/racine'],
+    ['theoreme', 'Théorème de Pythagore', 'Dans un triangle rectangle, le carré de l’hypoténuse vaut la somme des carrés des côtés de l’angle droit.', 'Les carrés construits sur les trois côtés.'],
+    ['reciproque', 'Réciproque de Pythagore', 'Si le carré du côté le plus long est égal à la somme des carrés des autres côtés, le triangle est rectangle.', 'Un triangle de côtés 3, 4 et 5 cm.'],
+    ['arrondi', 'Longueur arrondie', 'Valeur proche de la longueur exacte. Par exemple, √74 cm vaut environ 8,6 cm au dixième.', 'Le calcul de la racine carrée donne la longueur avant son arrondi.', 'puissances/racine'],
+  ],
   figures: [
     ["point", "Point", "Emplacement précis. On le marque par un petit point et on peut le nommer avec une lettre.", "Le point A est marqué d’un point violet."],
     ["droite", "Droite", "Ligne qui se prolonge sans fin dans les deux sens.", "Les deux flèches indiquent le prolongement de la droite."],

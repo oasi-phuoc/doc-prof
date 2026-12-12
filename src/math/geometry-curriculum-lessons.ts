@@ -1,4 +1,4 @@
-import { areaHalfCells, cubeLayers, figureContours, measureWithTwoUnits, planScale, readProtractor, reduceOnGrid, sharedPerimeter } from './geometry-curriculum-practice'
+import { areaHalfCells, cubeLayers, figureContours, measureWithTwoUnits, planScale, readProtractor, reduceOnGrid, sharedPerimeter, squareConstruction } from './geometry-curriculum-practice'
 import { areaUnitSquare, equalAreaRectangles, rhombusDiagonals, scaledArea } from './area-practice'
 import { aquariumCapacity, comparePyramid, cubicUnits, cylindricalTank, steppedSolid, triangularPrism, waterDisplacement } from './volume-workshops'
 import type { MathTheoryGeometryGuide, MathTheoryLesson } from './theory-lessons'
@@ -46,9 +46,9 @@ export const geometryCurriculumLessons = {
     steps: ['Repérez les sommets et les côtés déjà tracés.', 'Comptez les carreaux sur un côté horizontal ou vertical. Pour un côté oblique, comptez le déplacement horizontal et le déplacement vertical.', 'Pour compléter un carré, gardez des côtés égaux. Vérifiez un angle droit avec une équerre ou en faisant un quart de tour avec le déplacement.'],
     recall: 'Les lignes du quadrillage se coupent à angle droit.',
     context: 'On complète des motifs à partir de sommets donnés.',
-    examples: [['Carré droit', 'Un côté horizontal mesure 3 carreaux.', 'Le côté voisin monte de 3 carreaux.'], ['Carré tourné', 'Un côté va de 2 carreaux à droite et 1 carreau en haut.', 'Après un quart de tour, le suivant peut aller 1 carreau à gauche et 2 en haut.']],
-    illustration: 'figures-copier-theorie',
-    visualAlt: 'Une figure tracée et sa reproduction sur quadrillage à partir des déplacements.',
+    examples: [['Carré droit', 'Un côté horizontal mesure 3 carreaux.', 'Le côté voisin monte de 3 carreaux.'], ['Carré tourné', 'Un côté va de 3 carreaux à droite et 1 carreau en haut.', 'Après un quart de tour, le suivant peut aller 1 carreau à gauche et 3 en haut.']],
+    studyDiagram: squareConstruction(),
+    visualAlt: 'Deux carrés sur des quadrillages. À gauche, le premier côté est horizontal. À droite, il avance de trois cases et monte d’une case. Les sommets sont marqués par des points.',
   }),
   'grandeurs-distance': lesson({
     title: 'Comparer des longueurs et des distances',

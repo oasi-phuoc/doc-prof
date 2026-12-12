@@ -46,6 +46,18 @@ export function figureContours(order: readonly string[]): MeasurementWorkshop {
   ] }
 }
 
+export function squareConstruction(): MeasurementWorkshop {
+  const level: Point[] = [[19, 36], [37, 36], [37, 18], [19, 18]]
+  const turned: Point[] = [[95, 36], [113, 30], [107, 12], [89, 18]]
+  return { width: 144, height: 49, marks: [
+    ...grid(7, 6, 10, 6, 6), ...grid(77, 6, 10, 6, 6),
+    polygon(level, blue), polygon(turned, green),
+    line(level.slice(0, 2), { endMarks: true }), line(turned.slice(0, 2), { endMarks: true }),
+    ...level.map(([x, y]) => dot(x, y)), ...turned.map(([x, y]) => dot(x, y)),
+    label(37, 46, 'Côté horizontal'), label(107, 46, 'Côté oblique'),
+  ], questions: [] }
+}
+
 export function measureWithTwoUnits(groups: number, ratio: number): MeasurementWorkshop {
   const small = 11
   const large = small * ratio

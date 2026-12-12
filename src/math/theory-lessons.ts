@@ -3,6 +3,9 @@ import { operationPropertiesTheory } from './operation-properties-theory'
 import { geometryCurriculumLessons } from './geometry-curriculum-lessons'
 import { COMPLETE_FIGURES, SHAPE_REASONS } from './figure-construction'
 import { DESCRIPTION_WORKSHOP } from './geometry-workshop'
+import { visualShapesTheory } from './visual-shapes-theory'
+import { PYTHAGORAS_TOPIC } from './pythagoras'
+import { pythagorasTheory } from './pythagoras-theory'
 import { PRIORITIES_TOPIC } from './power-practice'
 import { COMPARISON_THEORY, COMPARISON_TOPIC } from './comparison'
 import { CHART_TOPIC, type ReadingChart } from './reading-charts'
@@ -141,6 +144,7 @@ export function additionTheoryCourse(typeId: string): MathTheoryCourse | undefin
 }
 
 const baseTheoryLessons: Record<string, MathTheoryCourse> = {
+  [PYTHAGORAS_TOPIC]: pythagorasTheory,
   [OPERATION_PROPERTIES_TOPIC]: operationPropertiesTheory,
   [CHART_TOPIC]: readingChartTheory,
   [COMPARISON_TOPIC]: {
@@ -420,7 +424,7 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     example: 'Un carré a 4 côtés de même longueur et 4 angles droits.',
     visualAlt: 'Sur un carré, un trait épais désigne un côté, un point désigne un sommet et un petit carré marque un angle droit.',
     illustration: 'figures',
-    continuation: [extra.nameShapes, extra.recognizeAngles, {
+    continuation: [extra.nameShapes, ...visualShapesTheory, extra.recognizeAngles, {
       title: 'Reconnaître deux droites',
       heading: 'Comment utiliser une équerre ?',
       goal: 'Je regarde comment les droites sont placées.',

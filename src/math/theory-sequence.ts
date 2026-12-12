@@ -28,6 +28,8 @@ import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import { PERCENTAGE_BENCHMARKS, PERCENTAGE_COLLECTION, PERCENTAGE_DISCOUNT, PERCENTAGE_GRID, PERCENTAGE_MISSING } from './percentage-practice'
 import { CHART_CHANGE, CHART_DRAW, CHART_GROUPED, CHART_PIE, CHART_SCALE, CHART_TOPIC } from './reading-chart-practice'
+import { OBJECT_SHAPES, SHAPE_ASSEMBLY } from './visual-shapes'
+import { PYTHAGORAS_CHECK, PYTHAGORAS_CONTEXT, PYTHAGORAS_EQUATION, PYTHAGORAS_GRID, PYTHAGORAS_HYPOTENUSE, PYTHAGORAS_IDENTIFY, PYTHAGORAS_LEG, PYTHAGORAS_SQUARES, PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC, PROPERTY_ARRAYS, PROPERTY_COMPENSATION, PROPERTY_DISTRIBUTION, PROPERTY_GROUPING, PROPERTY_IDENTITIES, PROPERTY_PROBLEMS, PROPERTY_SPLIT_GRID, PROPERTY_TRUE_FALSE } from './operation-properties'
 import { POWER_CUBES, POWER_MISSING, POWER_NOTATION, POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
 
@@ -263,6 +265,12 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Une figure peut être tournée tout en gardant ses propriétés.', 'Je reconnais une famille de figures en regardant son contour et ses côtés.'),
     unit('construire', ['formes-carres'], [COMPLETE_GRID_SQUARES, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP],
       'Vérifiez les angles et les déplacements sur le quadrillage.', 'Je place les sommets puis je trace les côtés.'),
+    unit('objets', ['formes-objets-quotidiens'], [OBJECT_SHAPES],
+      'Le pied du tableau ou le poteau du panneau font partie de l’objet. Suivez uniquement le bord indiqué.',
+      'Je suis le contour de la partie demandée et je compare avec une figure plane.'),
+    unit('silhouettes', ['formes-assembler-contours'], [SHAPE_ASSEMBLY],
+      'La séparation entre les pièces ne compte pas parmi les côtés extérieurs.',
+      'Pour nommer la silhouette, je suis le bord extérieur des pièces assemblées.'),
     unit('formes-tournees', ['figures-classer'], ['figures-nommer-guide'],
       'Les longueurs et les angles restent les mêmes quand je tourne une figure.', 'Je compte les côtés et je vérifie leurs longueurs et les angles.'),
     unit('proprietes', ['figures'], ['figures-proprietes'],
@@ -356,6 +364,29 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Les unités d’aire sont au carré. Les unités de volume sont au cube.', 'Entre deux unités voisines, le facteur est 100 pour une aire et 1 000 pour un volume.'),
     unit('masses-capacites', ['conversions-masses-capacites'], ['conversions-masse', 'conversions-capacite'],
       'Les kilogrammes mesurent une masse et les litres une capacité.', 'Je vérifie la grandeur à convertir, puis le rapport entre les deux unités.'),
+  ],
+  [PYTHAGORAS_TOPIC]: [
+    unit('reperer', ['pythagore-reperer-theorie'], [PYTHAGORAS_IDENTIFY],
+      'Cherchez le côté opposé à l’angle droit, quelle que soit l’orientation du dessin.',
+      'Le petit carré indique le sommet à 90°. L’hypoténuse se trouve en face.'),
+    unit('carres', ['pythagore-aires-theorie'], [PYTHAGORAS_SQUARES, PYTHAGORAS_EQUATION],
+      'L’égalité relie les carrés des longueurs. Elle s’applique quand le triangle est rectangle.',
+      'Le carré de l’hypoténuse est la somme des carrés des deux côtés qui forment l’angle droit.'),
+    unit('hypotenuse', ['pythagore-hypotenuse-theorie'], [PYTHAGORAS_HYPOTENUSE],
+      'Gardez les valeurs exactes pendant le calcul. Arrondissez le résultat seulement à la fin.',
+      'Pour calculer l’hypoténuse, j’additionne les deux carrés, puis je prends la racine carrée.'),
+    unit('cote', ['pythagore-cote-theorie'], [PYTHAGORAS_LEG],
+      'Écrivez le carré de l’hypoténuse en premier dans la soustraction.',
+      'Pour retrouver un côté de l’angle droit, je soustrais les carrés, puis je prends la racine carrée.'),
+    unit('reciproque', ['pythagore-reciproque-theorie'], [PYTHAGORAS_CHECK],
+      'Appuyez-vous sur les longueurs indiquées. Le dessin peut donner une fausse impression.',
+      'Je compare les deux valeurs exactes. Si elles sont égales, l’angle opposé au plus long côté est droit.'),
+    unit('quadrillage', ['pythagore-quadrillage-theorie'], [PYTHAGORAS_GRID],
+      'Comptez les intervalles entre les lignes du quadrillage.',
+      'Les déplacements horizontal et vertical forment les côtés de l’angle droit.'),
+    unit('situations', ['pythagore-situations-theorie'], [PYTHAGORAS_CONTEXT],
+      'Je convertis les longueurs dans la même unité avant de les mettre au carré.',
+      'Je repère l’angle droit, j’identifie la longueur cherchée et je donne la réponse avec son unité.'),
   ],
   perimetres: [
     unit('tour', ['perimetres'], ['perimetres-triangle', 'perimetres-trapeze', 'perimetres-quadrilatere', 'mesures-perimetres-segments'],

@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { mathGlossaryFigureDescription, mathGlossaryFigureSource } from '@/math/glossary-banks'
 
 import { MeasurementDrawing } from '@/components/item-view/measurement-workshop'
+import { pythagorasGlossaryDiagrams } from '@/math/pythagoras-drawings'
 import { volumeGlossaryDiagrams } from '@/math/volume-workshops'
 
 const figures = import.meta.glob<string>([
@@ -31,7 +32,7 @@ const figureHeightWithoutCaption: Readonly<Record<string, number>> = {
 export function GlossaryFigure({ id }: { id: string }) {
   const source = mathGlossaryFigureSource(id)
   const alt = mathGlossaryFigureDescription(id)
-  const diagram = volumeGlossaryDiagrams[source]
+  const diagram = volumeGlossaryDiagrams[source] ?? pythagorasGlossaryDiagrams[source]
   if (diagram) {
     return <div className="glossary-figure">
       <MeasurementDrawing activity={{ ...diagram, marks: diagram.marks.filter(mark => mark.kind !== 'text') }} show alt={alt} />

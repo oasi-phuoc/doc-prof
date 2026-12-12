@@ -2,6 +2,7 @@ import { fmt } from './column-arith'
 import { PERCENTAGE_PRODUCTS, percentageApples, percentagePracticeAnswer } from './percentage-practice'
 import { createRng } from './rng'
 import { operationPropertyAnswer, PROPERTY_JUDGMENT_FORM_COUNT } from './operation-properties'
+import { pythagorasAnswer, validTriangle } from './pythagoras'
 import { powerPracticeAnswer } from './power-practice'
 import { control, numericQuestionModel } from './libre-question-values'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
@@ -11,6 +12,9 @@ import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fraction
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
 export function withWorksheetPractice(item: MathItem, worksheetPractice: WorksheetPractice): MathItem {
+  if (worksheetPractice.pythagoras) {
+    return { ...item, worksheetPractice, answer: pythagorasAnswer(worksheetPractice.pythagoras) }
+  }
   if (worksheetPractice.operationProperty) {
     return { ...item, worksheetPractice, answer: operationPropertyAnswer(worksheetPractice.operationProperty) }
   }
@@ -32,6 +36,32 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   if (!practice) return undefined
   const model = numericQuestionModel(item)
   const update = (changes: Partial<WorksheetPractice>) => withWorksheetPractice(item, { ...practice, ...changes })
+  const pythagoras = practice.pythagoras
+  if (pythagoras) {
+    const measure = (label: string, value: number) => control(label, value, .1, 99, false)
+    const tenths = (values: number[]) => values.every(value => Math.abs(value * 10 - Math.round(value * 10)) < 1e-7)
+    const decimalError = 'Choisissez des longueurs qui ont au plus un chiffre après la virgule.'
+    switch (pythagoras.kind) {
+      case 'context':
+      case 'length':
+        return model([measure('Côté connu de l’angle droit', pythagoras.a),
+          measure(pythagoras.missing === 'leg' ? 'Hypoténuse' : 'Autre côté de l’angle droit', pythagoras.given)], ([a, given]) => {
+          if (!tenths([a!, given!])) return decimalError
+          if (pythagoras.missing === 'leg' && given! <= a!) return 'L’hypoténuse doit être plus longue que le côté connu.'
+          return update({ pythagoras: { ...pythagoras, a: a!, given: given! } })
+        })
+      case 'check':
+        return model(pythagoras.sides.map((side, i) => measure(i === 2 ? 'Plus grand côté' : `Côté ${i + 1}`, side)), ([a, b, c]) => {
+          if (!tenths([a!, b!, c!])) return decimalError
+          if (!validTriangle([a!, b!, c!])) return 'Vérifiez le plus grand côté et choisissez trois longueurs qui forment un triangle.'
+          return update({ pythagoras: { ...pythagoras, sides: [a!, b!, c!] } })
+        })
+      case 'grid':
+        return model([control('Déplacement horizontal', pythagoras.columns, 2, 9),
+          control('Déplacement vertical', pythagoras.rows, 2, 9)], ([columns, rows]) =>
+          update({ pythagoras: { ...pythagoras, columns: columns!, rows: rows!, round: !Number.isInteger(Math.hypot(columns!, rows!)) } }))
+    }
+  }
   const property = practice.operationProperty
   if (property) {
     const save = (next: typeof property) => update({ operationProperty: next })

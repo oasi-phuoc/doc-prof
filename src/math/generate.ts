@@ -1338,16 +1338,15 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
             hasSoutienOrderFilters(block)) soutienOrders.add(worksheetBlock)
       })
     }
-    const flowsWithAlgebra = (block: WorksheetBlock) => page.domain === 'algèbre' &&
+    const flowsWithMath = (block: WorksheetBlock) => isMathCardPractice(block.exerciseType) || page.domain === 'algèbre' &&
       ![CONNECT_NUMBERS, COUNT_COLLECTIONS, LARGE_COLLECTIONS, THROWING_GAME, NUMBER_RIDDLES].includes(block.exerciseType) &&
       !(block.items[0]?.numberWorkshop?.kind === 'group' && (block.items[0].numberWorkshop.circle || block.items[0].numberWorkshop.frogs)) &&
       !isMathTopicGlossary(block.exerciseType) &&
       !isMentalTable(block.exerciseType) && (!isWorksheetPractice(block.exerciseType) || isIntegerTrackPractice(block.exerciseType) ||
         isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === FRACTION_STRIPS || block.exerciseType === DECIMAL_SURFACES || block.exerciseType === 'decimaux-placer-droite' ||
-        isMathCardPractice(block.exerciseType) ||
         block.exerciseType === DECIMAL_EQUAL_RESULTS && block.items.every(item => item.worksheetPractice?.equalResults))
     const hasFullPageContent = (block: WorksheetBlock) =>
-      (!flowsWithAlgebra(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
+      (!flowsWithMath(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
       block.exerciseType === pictureMathTypes.bee || fillsPictureActivityPage(block.exerciseType) ||
       (block.problemHelp && !isGroupedProblem(block.exerciseType)) || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||

@@ -32,6 +32,7 @@ try {
 
   await test('saved topic-wide theories preserve the order of their illustrated parts', async () => {
     const sheets = openings(buildWorksheets(configs, 41))
+    const { geometryFoundationsVisuals } = await server.ssrLoadModule('/src/components/item-view/geometry-foundations-visuals.tsx')
     for (const [index, config] of configs.entries()) {
       assert.equal(typeChoicesForBlock(config.domain, config)[0].id, config.exerciseType)
       const { continuation = [], ...lesson } = mathTheoryLessons[config.topic]
@@ -56,7 +57,10 @@ try {
           assert.notEqual(mathTheory.heading, mathTheory.title)
         }
         assert(mathTheory.words.length || mathTheory.multiplicationTables)
-        if (mathTheory.illustration) await access(resolve('src/math/media/theory/falc', mathTheory.illustration + '.png'))
+        if (mathTheory.studyDiagram) assert(mathTheory.studyDiagram.marks.length > 0)
+        if (mathTheory.illustration && !mathTheory.studyDiagram && !geometryFoundationsVisuals[mathTheory.illustration]) {
+          await access(resolve('src/math/media/theory/falc', mathTheory.illustration + '.png'))
+        }
       }
     }
   })
@@ -384,16 +388,26 @@ try {
 
   await test('every geometry topic has a diagram-based workshop with reproducible questions and answers', async () => {
     const { geometryPractice } = await server.ssrLoadModule('/src/math/geometry-curriculum-practice.ts')
+    const { isPythagorasPractice, pythagorasAnswer } = await server.ssrLoadModule('/src/math/pythagoras.ts')
+    const { pythagorasDrawing } = await server.ssrLoadModule('/src/math/pythagoras-drawings.ts')
     const exercises = new Set(Object.values(geometryPractice))
     for (const { id: topic } of geometryTopics) {
-      const type = typesForTopic(topic).find(({ id }) => exercises.has(id))
+      const type = typesForTopic(topic).find(({ id }) => exercises.has(id) || isPythagorasPractice(id))
       assert(type, topic)
       const config = { ...defaultPage('géométrie'), topic, exerciseType: type.id, count: 1, columns: 1 }
       const build = seed => buildWorksheets([config], seed)[0].items[0]
       assert.deepEqual(build(41), build(41), topic)
       const signatures = new Set()
       for (let seed = 1; seed <= 16; seed++) {
-        const { measurementWorkshop: workshop, answer } = build(seed)
+        const { measurementWorkshop: workshop, worksheetPractice, answer } = build(seed)
+        const pythagoras = worksheetPractice?.pythagoras
+        if (pythagoras) {
+          const diagram = pythagorasDrawing(pythagoras)
+          assert(diagram.marks.length && diagram.width > 0 && diagram.height > 0)
+          assert.equal(answer, pythagorasAnswer(pythagoras))
+          signatures.add(JSON.stringify(diagram))
+          continue
+        }
         assert(workshop.marks.length && workshop.width > 0 && workshop.height > 0)
         assert.equal(answer, workshop.questions.map(question => question.solution).join(' · '))
         for (const { prompt, solution, choices } of workshop.questions) {

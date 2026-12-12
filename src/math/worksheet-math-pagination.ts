@@ -30,6 +30,20 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.parkPerimeter) return a5 ? 375 : 550
   if (item.reperageVisual) return item.reperageVisual.kind === 'axes' ? 243 : 205
   if (item.glossary?.completeTerm) return a5 ? 101 : 85
+  const visualShapes = item.worksheetPractice?.visualShapes
+  if (visualShapes) return a5 ? 168 : 211
+  const pythagoras = item.worksheetPractice?.pythagoras
+  if (pythagoras) {
+    switch (pythagoras.kind) {
+      case 'identify': return a5 ? 159 : 206
+      case 'equation': return a5 ? 139 : 174
+      case 'squares': return a5 ? 191 : 228
+      case 'check': return a5 ? 218 : 249
+      case 'grid': return a5 ? 243 : 272
+      case 'length': return a5 ? 217 : 254
+      case 'context': return a5 ? 214 : 231
+    }
+  }
   const percentage = item.worksheetPractice?.percentage
   if (percentage) {
     switch (percentage.kind) {

@@ -4,6 +4,7 @@ import { hiddenCubesExample, solidPlanExample } from '@/math/spatial-reasoning'
 import { RulerSegmentFigure } from './guided-practice'
 import { MeasurementScale } from './measurement-practice'
 import { MeasurementDrawing } from './measurement-workshop'
+import { AssembledShapesExample, ShapesInObjectsExamples } from './visual-shapes'
 import { SolidHeightPlan, SolidPlanComparison } from './spatial-reasoning'
 
 function drawing(activity: MeasurementWorkshop, label: string) {
@@ -15,6 +16,8 @@ const capacity = { kind: 'capacity', unit: 'mL', step: 50, tick: 5 } as const
 const duration = { kind: 'duration', unit: 'min', step: 5, tick: 3 } as const
 
 export const geometryFoundationsVisuals: Record<string, ReactNode> = {
+  'formes-objets-quotidiens': <ShapesInObjectsExamples />,
+  'formes-assembler-contours': <AssembledShapesExample />,
   'grandeurs-identifier': <div className="math-study-instruments">
     <div><strong>Balance</strong><MeasurementScale scale={mass} /></div>
     <div><strong>Verre doseur</strong><MeasurementScale scale={capacity} /></div>

@@ -6,6 +6,8 @@ import { mathInstructionLines } from '@/math/instructions'
 import { PERCENTAGE_PRODUCTS, percentageBenchmarkCalculation, percentageBenchmarks, percentageDiscount, type PercentagePractice } from '@/math/percentage-practice'
 import redApple from '@/math/media/theory/elements/pomme.png'
 import greenApple from '@/math/media/theory/elements/pomme-verte.png'
+import { VisualShapesView } from './visual-shapes'
+import { PythagorasView } from './pythagoras'
 import { OperationPropertiesView } from './operation-properties'
 import { powerNotation, powerProduct, type PowerPractice } from '@/math/power-practice'
 import cubePicture from '@/math/media/base-ten/cube.png'
@@ -475,6 +477,8 @@ function PowerPracticeView({ exercise, show }: { exercise: PowerPractice; show: 
 }
 
 export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
+  if (activity.visualShapes) return <VisualShapesView exercise={activity.visualShapes} show={show} />
+  if (activity.pythagoras) return <PythagorasView exercise={activity.pythagoras} show={show} />
   if (activity.operationProperty) return <OperationPropertiesView exercise={activity.operationProperty} show={show} />
   if (activity.power) return <PowerPracticeView exercise={activity.power} show={show} />
   if (activity.percentage) return <PercentagePracticeView exercise={activity.percentage} show={show} />

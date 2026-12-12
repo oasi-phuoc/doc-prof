@@ -1,0 +1,50 @@
+.pythagoras-card {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.pythagoras-card .measurement-drawing { max-width: 280px; max-height: 132px; margin: 0 auto; }
+.pythagoras-card:is([data-pythagoras="identify"], [data-pythagoras="grid"], [data-pythagoras="check"]) .measurement-drawing { max-height: 103px; }
+.pythagoras-card[data-pythagoras="squares"] .measurement-drawing { max-height: 150px; }
+.pythagoras-card[data-pythagoras="grid"] .measurement-drawing { border: 1px solid #b2bdc9; border-radius: .25em; }
+.pythagoras-card .measurement-drawing text { font-size: 4px; font-weight: 600; }
+.pythagoras-note { font-size: .85em; }
+.pythagoras-card[data-pythagoras="grid"] > .pythagoras-note:first-child { text-align: center; }
+.pythagoras-question { color: var(--purple); font-weight: 700; }
+.pythagoras-choices, .pythagoras-areas, .pythagoras-response {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .3em .65em;
+}
+.pythagoras-areas { justify-content: space-between; }
+.pythagoras-areas > span { white-space: nowrap; }
+.pythagoras-areas .picture-answer,
+.pythagoras-card .practice-math-fields .picture-answer {
+  border: 1px solid currentColor;
+  border-radius: .22em;
+  min-height: 1.45em;
+  min-width: 2.15em;
+}
+.pythagoras-choices > span { display: inline-flex; align-items: center; gap: .35em; }
+.pythagoras-response > .picture-answer { flex: 1 1 8em; justify-content: flex-start; min-width: 0; white-space: normal; }
+.pythagoras-work {
+  --pythagoras-grid-side: 5.5mm;
+  min-height: calc(3 * var(--pythagoras-grid-side));
+  display: grid;
+  align-content: start;
+  padding: .22em .4em;
+  border: 1px solid #c9c4d2;
+  border-radius: .2em;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(var(--pythagoras-grid-side) - 1px), #e0dce8 calc(var(--pythagoras-grid-side) - 1px) var(--pythagoras-grid-side)),
+    repeating-linear-gradient(0deg, transparent 0 calc(var(--pythagoras-grid-side) - 1px), #e0dce8 calc(var(--pythagoras-grid-side) - 1px) var(--pythagoras-grid-side));
+}
+.pythagoras-work p { margin: 0; line-height: 1.35; color: var(--math-answer-color, var(--purple)); font-weight: 600; }
+.pythagoras-work:has(p) { background: #faf7fc; }
+.pythagoras-situation-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: .45em; }
+.pythagoras-situation-layout .pythagoras-work { min-height: calc(4 * var(--pythagoras-grid-side)); }
+.a5-half .pythagoras-work { --pythagoras-grid-side: 4.7mm; }
+.a5-half .pythagoras-card .measurement-drawing { max-height: 98px; }
+.a5-half .pythagoras-card[data-pythagoras="squares"] .measurement-drawing { max-height: 115px; }
+[data-exercise-type^="math-theorie-pythagore"] .math-study-discovery .measurement-drawing { max-height: 45mm; margin: 0 auto; }
+.a5-half [data-exercise-type^="math-theorie-pythagore"] .math-study-discovery .measurement-drawing { max-height: 32mm; }
+.a5-half .pythagoras-card:is([data-pythagoras="identify"], [data-pythagoras="grid"], [data-pythagoras="check"]) .measurement-drawing { max-height: 96px; }
