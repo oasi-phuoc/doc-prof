@@ -117,10 +117,12 @@ test('le catalogue propose les types généraux et les activités d’Option Dis
 })
 
 test('le domaine Évaluation réutilise les banques des deux diplômes et garde un seul diplôme par fiche', () => {
-  const { logistiqueAccessDomains } = load(root + '/src/logistique/domains.ts')
+  const { canAccessLogistiquePq, logistiqueAccessDomains } = load(root + '/src/logistique/domains.ts')
   assert.deepEqual(logistiqueAccessDomains('logisitique-afp, logisitique-cfc, logisitique-Eva, algèbre'),
-    ['logistique-afp', 'logistique-cfc', 'logistique-eva'])
+    ['logistique-afp', 'logistique-cfc', 'logistique-eva', 'logistique-pq'])
   assert.deepEqual(logistiqueAccessDomains('algèbre'), [])
+  for (const account of ['admin', 'log']) assert.equal(canAccessLogistiquePq(account), true, account)
+  for (const account of ['full', 'partial', null]) assert.equal(canAccessLogistiquePq(account), false, String(account))
   assert.equal(catalog.logistiqueEvaluationType('CFC', 'log-afp-405-theorie').id, 'log-cfc-405-maths')
   const forEvaluation = (diploma, kind) => ({ ...config(diploma, '308', kind), domain: 'logistique-eva' })
   const afp = forEvaluation('AFP', 'maths')
