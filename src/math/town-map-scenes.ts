@@ -1,3 +1,5 @@
+import type { TownMapRelief } from './town-map-relief'
+
 // Coordinates follow the photo from its upper left corner, on a 450 × 300 board.
 export const townMapSize = { width: 450, height: 300 }
 export const townMapGrid = { columns: 9, rows: 6 }
@@ -14,7 +16,7 @@ export type TownMapScene = {
   trail: readonly TownMapPoint[]
   forest: readonly TownMapPoint[]
   markerCells: readonly [TownMapPoint, TownMapPoint, TownMapPoint, TownMapPoint, TownMapPoint]
-  relief: readonly [x: number, y: number, radiusX: number, radiusY: number, base: number, step: number]
+  relief: TownMapRelief
 }
 
 export const townMapScenes: readonly TownMapScene[] = [

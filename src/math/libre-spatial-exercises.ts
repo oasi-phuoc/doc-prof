@@ -15,7 +15,8 @@ import {
   type Board, type Camera, type ViewingSide,
 } from './spatial-reasoning'
 import type { MathItem, SpatialCamera } from './types'
-import { TOWN_MAP, townLandmarks, townLandmarkIds, townMapItem } from './town-map'
+import { TOWN_MAP, isTownMapReliefQuestion, townLandmarks, townLandmarkIds, townMapItem } from './town-map'
+import { townReliefPointIds } from './town-map-relief'
 import { PARK_PERIMETER, parkIsSquare, parkPerimeterItem, parkSideName, validParkPerimeter, type ParkPerimeter } from './park-perimeter'
 import { parkScene } from './park-perimeter-scenes'
 
@@ -58,11 +59,20 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
     }
   }
   if (item.townMap) {
-    const { questions, sceneId, presentation } = item.townMap
+    const { questions, sceneId, presentation, reliefOrder } = item.townMap
     const names = townLandmarkIds.map(id => townLandmarks[id].name)
     const controls: Bound[] = []
     const groups = questions.map(question => {
       const index = controls.length
+      if (isTownMapReliefQuestion(question)) {
+        if (question.kind === 'altitude') {
+          controls.push(choice('Point', townReliefPointIds.indexOf(question.point), townReliefPointIds))
+          return [index]
+        }
+        controls.push(choice('Premier point', townReliefPointIds.indexOf(question.from), townReliefPointIds),
+          choice('Second point', townReliefPointIds.indexOf(question.to), townReliefPointIds))
+        return [index, index + 1]
+      }
       if ('place' in question) {
         controls.push(choice('Lieu', townLandmarkIds.indexOf(question.place), names))
         return [index]
@@ -74,12 +84,17 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
     return model(controls, (values) => {
       const next = questions.map((question, index) => {
         const [first, second] = groups[index]!
+        if (isTownMapReliefQuestion(question)) {
+          const point = townReliefPointIds[values[first!]!]!
+          return question.kind === 'altitude' ? { ...question, point }
+            : { ...question, from: point, to: townReliefPointIds[values[second!]!]! }
+        }
         const place = townLandmarkIds[values[first!]!]!
         return 'place' in question ? { ...question, place }
           : { ...question, from: place, to: townLandmarkIds[values[second!]!]! }
       })
       if (next.some(question => 'from' in question && question.from === question.to)) return 'Choisissez deux lieux différents.'
-      return townMapItem(next, sceneId, presentation)
+      return townMapItem(next, sceneId, presentation, reliefOrder)
     }, { groups, label: 'Question', title: 'Questions du plan' })
   }
   if (item.parkPerimeter) {

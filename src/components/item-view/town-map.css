@@ -3,6 +3,7 @@
 .town-map-figure>figcaption{display:flex;justify-content:space-between;gap:.5em;margin:0 0 .25em;font-size:.92em}
 .town-map-figure>figcaption>span{font-weight:700;white-space:nowrap}
 .town-map-sheet{display:grid;grid-template-columns:1.35em minmax(0,1fr);grid-template-rows:1.25em auto}
+.town-map-sheet[data-relief]{display:block}
 .town-map-columns,.town-map-rows{display:grid;text-align:center;font-size:.82em;font-weight:750}
 .town-map-columns{grid-column:2;grid-template-columns:repeat(var(--town-cols),minmax(0,1fr))}
 .town-map-rows{grid-row:2;grid-template-rows:repeat(var(--town-rows),minmax(0,1fr))}
@@ -25,9 +26,17 @@
 .is-foret>.town-map-trace,.town-map-swatch.is-foret{border-top-style:dotted}
 .is-chemins>.town-map-trace,.town-map-swatch.is-chemins{border-top-style:dashed}
 .is-relief .town-map-trace,.town-map-swatch.is-relief{border-top-width:1px}
+.town-map-sheet[data-relief] .is-relief .town-map-trace,.town-map-relief-example .is-relief .town-map-trace{border-top-width:1.5px}
 .town-map-board[data-background="photo"] .town-map-trace{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 .7px #fff)}
 .town-map-altitude{position:absolute;transform:translate(-50%,-50%);padding:0 .2em;border-radius:2px;
   color:#5b3526;background:#fff9ef;font-size:.72em;font-weight:700;white-space:nowrap}
+.town-map-relief-example{width:min(100%,106mm);margin-inline:auto}
+.town-map-relief-points{position:absolute;inset:0;z-index:2;pointer-events:none}
+.town-map-relief-point{position:absolute;transform:translate(-50%,-50%);width:.6em;height:.6em;border-radius:50%;
+  background:var(--ink);border:1px solid #fff;box-shadow:0 0 0 1px var(--ink);font-size:.9em}
+.town-map-relief-point>span{position:absolute;right:.7em;top:50%;transform:translateY(-50%);padding:0 .25em;
+  line-height:1.2;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;font-weight:750}
+.town-map-relief-point[data-right]>span{right:auto;left:.7em}
 .town-map-legend{display:flex;flex-wrap:wrap;gap:.15em .9em;margin:.4em 0 0 1.35em;padding:0;list-style:none;font-size:.77em}
 .town-map-legend li{display:flex;align-items:center;gap:.35em}
 .town-map-swatch{width:1.3em}

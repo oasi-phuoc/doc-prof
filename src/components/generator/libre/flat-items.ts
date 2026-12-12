@@ -146,7 +146,7 @@ export function rerollFlatActivity(
     segments?.map(({ mm, unit }) => [mm, unit]), coordScene, symmetryFigure, gridRotation, cscTask,
     audioSrc, audioParts, metroMap?.id, metroQuestions, compositeScene, baseTen, numberLine,
     functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage, spatialReasoning, spatial,
-    sionMap, townMap && [townMap.sceneId, townMap.questions], parkPerimeter, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures, translationPractice,
+    sionMap, townMap && [townMap.sceneId, townMap.questions, townMap.reliefOrder], parkPerimeter, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures, translationPractice,
     numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, mentalPractice, aliciaVoca, vocabEntries, labels, result, counting, worksheetPractice])
   const signatures = new Set(items.map(signature))
   const sources = new Set(items.flatMap((item) => item.logistiqueSource ? [item.logistiqueSource.id] : []))

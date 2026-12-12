@@ -1,5 +1,6 @@
 import { pick, shuffle, type Rng } from './rng'
 import { mapCellCode, shortestMapPath } from './spatial-practice'
+import { TOWN_MAP_RELIEF, townMapReliefTask, townReliefPointIds, type TownMapReliefQuestion } from './town-map-relief'
 import { originalTownMap, townMapGrid, townMapScenes, townMapSize, type TownMapPoint, type TownMapScene } from './town-map-scenes'
 import type { Difficulty, MathItem, SpatialPoint } from './types'
 
@@ -9,6 +10,7 @@ export const TOWN_MAP_VARIANTS = {
   orientation: 'S’orienter avec les points cardinaux',
   trajet: 'Trouver le trajet le plus court',
   mixte: 'Mission mixte',
+  [TOWN_MAP_RELIEF]: 'Courbes de niveau et dénivelé',
 } as const
 
 export const townMapLayerLabels = {
@@ -28,6 +30,12 @@ export type TownMapPresentation = {
 
 export const townMapLayers = Object.keys(townMapLayerLabels) as TownMapLayer[]
 export const defaultTownMapPresentation: TownMapPresentation = { background: 'photo', layers: [] }
+
+export function townMapPresentationFor(presentation = defaultTownMapPresentation, relief = false): TownMapPresentation {
+  return relief && !presentation.layers.includes('relief')
+    ? { ...presentation, layers: [...presentation.layers, 'relief'] }
+    : presentation
+}
 
 export const townLandmarks = {
   cabane: { name: 'Cabane forestière', image: 'cabane' },
@@ -90,11 +98,17 @@ type TownMapTrip = { from: LandmarkId; to: LandmarkId }
 export type TownMapQuestion =
   | { kind: 'case' | 'lieu'; place: LandmarkId }
   | ({ kind: 'direction' | 'trajet' } & TownMapTrip)
+  | TownMapReliefQuestion
+
+export function isTownMapReliefQuestion(question: TownMapQuestion): question is TownMapReliefQuestion {
+  return question.kind === 'altitude' || question.kind === 'comparer-altitudes' || question.kind === 'denivele'
+}
 
 export type TownMapPractice = {
   questions: TownMapQuestion[]
   sceneId?: string
   presentation?: TownMapPresentation
+  reliefOrder?: ReadonlyArray<typeof townReliefPointIds[number]>
 }
 
 function mapDirections(from: SpatialPoint, to: SpatialPoint) {
@@ -106,7 +120,8 @@ function mapDirections(from: SpatialPoint, to: SpatialPoint) {
 
 type TownMapTask = { prompt: string; answer: string; path?: SpatialPoint[] }
 
-export function townMapTask(question: TownMapQuestion, plan = townPlan()): TownMapTask {
+export function townMapTask(question: TownMapQuestion, plan = townPlan(), reliefOrder?: TownMapPractice['reliefOrder']): TownMapTask {
+  if (isTownMapReliefQuestion(question)) return townMapReliefTask(question, plan.relief, reliefOrder)
   if ('place' in question) {
     const place = plan.byId.get(question.place)!
     const code = mapCellCode(place)
@@ -132,14 +147,27 @@ export function townMapTask(question: TownMapQuestion, plan = townPlan()): TownM
   }
 }
 
-export function townMapItem(questions: TownMapQuestion[], sceneId?: string, presentation?: TownMapPresentation): MathItem {
+export function townMapItem(questions: TownMapQuestion[], sceneId?: string, presentation?: TownMapPresentation,
+  reliefOrder?: TownMapPractice['reliefOrder']): MathItem {
   const plan = townPlan(sceneId)
-  return { layout: 'text', hideItemNumber: true, townMap: { questions, sceneId, presentation },
-    answer: questions.map(question => townMapTask(question, plan).answer).join(' · ') }
+  return { layout: 'text', hideItemNumber: true, townMap: { questions, sceneId, presentation, reliefOrder },
+    answer: questions.map(question => townMapTask(question, plan, reliefOrder).answer).join(' · ') }
 }
 
 export function townMapItems(rng: Rng, difficulty: Difficulty, variant?: string, sceneId?: string): MathItem[] {
-  const scene = sceneId && preparedTownMaps.has(sceneId) ? townPlan(sceneId) : townPlan(pick(rng, townMapScenes).id)
+  const relief = variant === TOWN_MAP_RELIEF
+  const selected = sceneId && preparedTownMaps.has(sceneId) && !(relief && sceneId === originalTownMap.id)
+  const scene = townPlan(selected ? sceneId : pick(rng, townMapScenes).id)
+  if (relief) {
+    const reliefOrder = shuffle(rng, [...townReliefPointIds])
+    const [a, b, c] = shuffle(rng, [...townReliefPointIds])
+    return [townMapItem([
+      { kind: 'altitude', point: a! },
+      { kind: 'altitude', point: b! },
+      { kind: 'comparer-altitudes', from: a!, to: c! },
+      { kind: 'denivele', from: b!, to: c! },
+    ], scene.id, undefined, reliefOrder)]
+  }
   const locations: TownMapQuestion[] = shuffle(rng, townLandmarkIds).slice(0, 6)
     .map((place, index) => ({ kind: index % 2 === 0 ? 'case' : 'lieu', place }))
   const trips = scene.places.flatMap(from => scene.places.filter(to => to !== from).map(to => ({ from, to })))

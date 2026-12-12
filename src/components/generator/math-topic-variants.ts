@@ -12,12 +12,19 @@ import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { NUMERACY_VARIANTS, type NumeracyVariantType } from '@/math/numeracy-workshop'
 import { UNDERSTAND_PROBLEM } from '@/math/problem-study'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
+import { TOWN_MAP } from '@/math/town-map'
+import { TOWN_MAP_RELIEF } from '@/math/town-map-relief'
 import type { ExerciseBlock } from '@/math/types'
 
 export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
   if (supportsComparisonAnswerFormat(type)) return [{ numeracyVariant: 'ligne' }, { numeracyVariant: 'pastilles' }]
   const numeracy = NUMERACY_VARIANTS[type as NumeracyVariantType]
-  if (numeracy) return Object.keys(numeracy).map(numeracyVariant => ({ numeracyVariant }))
+  if (numeracy) {
+    const variants = Object.keys(numeracy)
+    if (type === TOWN_MAP) return [TOWN_MAP_RELIEF, ...variants.filter(value => value !== TOWN_MAP_RELIEF)]
+      .map(numeracyVariant => ({ numeracyVariant }))
+    return variants.map(numeracyVariant => ({ numeracyVariant }))
+  }
   const workshop = WORKSHOP_VARIANTS[type as GeometryWorkshopType]
   if (workshop) return Object.keys(workshop).map(geometryWorkshopVariant => ({
     geometryWorkshopVariant,

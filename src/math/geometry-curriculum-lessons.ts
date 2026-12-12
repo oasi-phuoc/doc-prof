@@ -1,5 +1,6 @@
 import { areaHalfCells, cubeLayers, figureContours, measureWithTwoUnits, planScale, readProtractor, reduceOnGrid, sharedPerimeter, squareConstruction } from './geometry-curriculum-practice'
 import { areaUnitSquare, equalAreaRectangles, rhombusDiagonals, scaledArea } from './area-practice'
+import { townReliefIllustration } from './town-map-relief'
 import { aquariumCapacity, comparePyramid, cubicUnits, cylindricalTank, steppedSolid, triangularPrism, waterDisplacement } from './volume-workshops'
 import type { MathTheoryGeometryGuide, MathTheoryLesson } from './theory-lessons'
 
@@ -14,6 +15,7 @@ type Content = {
   visualAlt: string
   studyDiagram?: MathTheoryLesson['studyDiagram']
   illustration?: string
+  singleStudyPage?: true
 }
 
 function lesson({ recall, context, examples, ...part }: Content): MathTheoryLesson & { geometry: MathTheoryGeometryGuide } {
@@ -28,6 +30,26 @@ function lesson({ recall, context, examples, ...part }: Content): MathTheoryLess
 }
 
 export const geometryCurriculumLessons = {
+  [townReliefIllustration]: lesson({
+    title: 'Lire les courbes de niveau',
+    goal: 'Je lis deux altitudes et je calcule leur différence.',
+    words: [
+      ['Altitude', 'Hauteur d’un lieu par rapport au niveau de la mer.'],
+      ['Courbe de niveau', 'Ligne qui relie des points de même altitude.'],
+      ['Dénivelé', 'Différence d’altitude entre deux lieux.'],
+    ],
+    steps: [
+      'Suivez la courbe qui passe par le point. Lisez son altitude en mètres.',
+      'Comparez les altitudes. Le plus grand nombre indique le point le plus haut.',
+      'Pour calculer le dénivelé, soustrayez la petite altitude de la grande.',
+    ],
+    recall: 'Tous les points d’une même courbe ont la même altitude.',
+    context: 'Sur ce plan, les trois points sont placés sur des courbes de niveau.',
+    examples: [['De A à C', 'A est à 120 m. C est à 180 m. C est plus haut que A.', '180 m − 120 m = 60 m de dénivelé.']],
+    illustration: townReliefIllustration,
+    visualAlt: 'Trois courbes de niveau, à 120 m, 150 m et 180 m. A est à 120 m et C est à 180 m.',
+    singleStudyPage: true,
+  }),
   'formes-contours': lesson({
     title: 'Reconnaître un contour et un polygone',
     goal: 'Je distingue un contour fermé, une ligne ouverte et un polygone.',

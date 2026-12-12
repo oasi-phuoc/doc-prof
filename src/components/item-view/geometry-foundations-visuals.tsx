@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
 import { elapsedTime, squareUnits, type MeasurementWorkshop } from '@/math/measurement-workshop'
 import { hiddenCubesExample, solidPlanExample } from '@/math/spatial-reasoning'
+import { townReliefIllustration } from '@/math/town-map-relief'
 import { RulerSegmentFigure } from './guided-practice'
 import { MeasurementScale } from './measurement-practice'
 import { MeasurementDrawing } from './measurement-workshop'
 import { AssembledShapesExample, ShapesInObjectsExamples } from './visual-shapes'
 import { SolidHeightPlan, SolidPlanComparison } from './spatial-reasoning'
+import { TownMapReliefExample } from './town-map-layers'
 
 function drawing(activity: MeasurementWorkshop, label: string) {
   return <MeasurementDrawing activity={activity} alt={label} show />
@@ -16,6 +18,7 @@ const capacity = { kind: 'capacity', unit: 'mL', step: 50, tick: 5 } as const
 const duration = { kind: 'duration', unit: 'min', step: 5, tick: 3 } as const
 
 export const geometryFoundationsVisuals: Record<string, ReactNode> = {
+  [townReliefIllustration]: <TownMapReliefExample />,
   'formes-objets-quotidiens': <ShapesInObjectsExamples />,
   'formes-assembler-contours': <AssembledShapesExample />,
   'grandeurs-identifier': <div className="math-study-instruments">

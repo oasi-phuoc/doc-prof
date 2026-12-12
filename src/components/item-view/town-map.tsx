@@ -1,10 +1,9 @@
 import type { CSSProperties } from 'react'
 import { mapCellCode } from '@/math/spatial-practice'
-import { defaultTownMapPresentation, townMapTask, townPlan, type TownMapPractice } from '@/math/town-map'
+import { isTownMapReliefQuestion, townMapPresentationFor, townMapTask, townPlan, type TownMapPractice } from '@/math/town-map'
 import { townMapGrid, townMapImageDirectory } from '@/math/town-map-scenes'
 import type { PreviewMode, SpatialPoint } from '@/math/types'
-import { TownMapLayers, TownMapLegend } from './town-map-layers'
-import './town-map.css'
+import { TownMapLayers, TownMapLegend, TownMapReliefPoints } from './town-map-layers'
 
 const { columns, rows } = townMapGrid
 
@@ -25,40 +24,45 @@ function Route({ path }: { path: SpatialPoint[] }) {
 export function TownMapView({ practice, mode }: { practice: TownMapPractice; mode: PreviewMode }) {
   const show = mode === 'answers'
   const plan = townPlan(practice.sceneId)
-  const { background, layers, pins = true } = practice.presentation ?? defaultTownMapPresentation
-  const tasks = practice.questions.map(question => townMapTask(question, plan))
+  const relief = practice.questions.some(isTownMapReliefQuestion)
+  const { background, layers, pins = true } = townMapPresentationFor(practice.presentation, relief)
+  const tasks = practice.questions.map(question => townMapTask(question, plan, practice.reliefOrder))
   const route = tasks.find(task => task.path)?.path
   const draw = Boolean(route)
   const orientation = practice.questions.some(question => question.kind === 'direction')
   return <div className="town-map-exercise">
     <figure className="town-map-figure">
       <figcaption><strong>{plan.label}</strong><span aria-label="Le nord est en haut">↑ Nord</span></figcaption>
-      <div className="town-map-sheet" style={{ '--town-cols': columns, '--town-rows': rows } as CSSProperties}>
-        <div className="town-map-columns" aria-hidden="true">
-          {Array.from({ length: columns }, (_, x) => <span key={x}>{String.fromCharCode(65 + x)}</span>)}
-        </div>
-        <div className="town-map-rows" aria-hidden="true">
-          {Array.from({ length: rows }, (_, y) => <span key={y}>{y + 1}</span>)}
-        </div>
+      <div className="town-map-sheet" data-relief={relief || undefined} style={{ '--town-cols': columns, '--town-rows': rows } as CSSProperties}>
+        {!relief && <>
+          <div className="town-map-columns" aria-hidden="true">
+            {Array.from({ length: columns }, (_, x) => <span key={x}>{String.fromCharCode(65 + x)}</span>)}
+          </div>
+          <div className="town-map-rows" aria-hidden="true">
+            {Array.from({ length: rows }, (_, y) => <span key={y}>{y + 1}</span>)}
+          </div>
+        </>}
         <div className="town-map-board" data-background={background}>
           {background === 'photo' && <img className="town-map-photo"
             src={`${townMapImageDirectory}${plan.id === 'plan' ? 'plan.webp' : `plans/${plan.id}.webp`}`} alt={plan.description} />}
           {layers.length > 0 && <TownMapLayers scene={plan} layers={layers} />}
-          <div className="town-map-cells" aria-hidden="true">
-            {Array.from({ length: columns * rows }, (_, i) => {
-              const cell = { x: i % columns, y: Math.floor(i / columns) }
-              return <span key={i} className={draw && plan.water.has(mapCellCode(cell)) ? 'is-water' : undefined} />
-            })}
-          </div>
-          {show && route && <Route path={route} />}
-          <div className="town-map-places">
-            {plan.places.map(place => <div className="town-map-pin" key={place.id}
-              style={{ gridColumn: place.x + 1, gridRow: place.y + 1 }}>
-              {pins ? <img src={`${townMapImageDirectory}${place.image}.webp`} alt="" />
-                : <i className="town-map-dot" aria-hidden="true" />}
-              <span aria-label={`${place.name}, case ${mapCellCode(place)}`}>{place.name}</span>
-            </div>)}
-          </div>
+          {relief ? <TownMapReliefPoints relief={plan.relief} order={practice.reliefOrder} /> : <>
+            <div className="town-map-cells" aria-hidden="true">
+              {Array.from({ length: columns * rows }, (_, i) => {
+                const cell = { x: i % columns, y: Math.floor(i / columns) }
+                return <span key={i} className={draw && plan.water.has(mapCellCode(cell)) ? 'is-water' : undefined} />
+              })}
+            </div>
+            {show && route && <Route path={route} />}
+            <div className="town-map-places">
+              {plan.places.map(place => <div className="town-map-pin" key={place.id}
+                style={{ gridColumn: place.x + 1, gridRow: place.y + 1 }}>
+                {pins ? <img src={`${townMapImageDirectory}${place.image}.webp`} alt="" />
+                  : <i className="town-map-dot" aria-hidden="true" />}
+                <span aria-label={`${place.name}, case ${mapCellCode(place)}`}>{place.name}</span>
+              </div>)}
+            </div>
+          </>}
         </div>
       </div>
       {layers.length > 0 && <TownMapLegend layers={layers} />}
@@ -67,6 +71,7 @@ export function TownMapView({ practice, mode }: { practice: TownMapPractice; mod
       Avancez d’une case à la fois, par les côtés. Traversez le cours d’eau par un pont. Évitez les cases hachurées.
     </p>}
     {orientation && <p className="town-map-note">Utilisez les points cardinaux. Si le lieu est en diagonale, combinez deux directions, comme nord-est.</p>}
+    {relief && <p className="town-map-note">Suivez la courbe qui passe par chaque point pour lire son altitude en mètres.</p>}
     <ol className="town-map-questions">
       {tasks.map(({ prompt, answer, path }, index) => <li key={index} data-draw={Boolean(path) || undefined}>
         <span>{prompt}</span>
