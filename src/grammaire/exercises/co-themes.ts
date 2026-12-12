@@ -62,6 +62,9 @@ export const GRAMMAR_CO_THEMES = [
   {id:'obligation',label:'Verbes modaux',topic:'gram-conseiller',subId:'modaux',existing:true},
   {id:'but',label:'Exprimer un but',topic:'gram-exprimer',subId:'k5',existing:true},
   {id:'futur-simple',label:'Le futur simple',topic:'gram-avenir',subId:'futur-simple',existing:true},
+  {id:'telephone',label:'Au téléphone',topic:'gram-entrer-contact',subId:'co-telephone'},
+  {id:'gerondif',label:'Le gérondif',topic:'gram-action',subId:'j3',existing:true},
+  {id:'pronoms-en-y',label:'En et y',topic:'gram-pronoms',subId:'i7',existing:true},
 ] as const
 export type GrammarCoThemeId = (typeof GRAMMAR_CO_THEMES)[number]['id']
 export const GRAMMAR_CO_LEVELS = ['A1', 'A2', 'B1'] as const

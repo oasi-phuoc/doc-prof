@@ -325,6 +325,92 @@
     ]
   },
   {
+    "id": "013",
+    "title": "Deux appels avant de prendre l’avion",
+    "theme": "telephone",
+    "filename": "13.mp3",
+    "sha256": "4ea6719d5917c89d73b796eec710f9ce33b7bd32e39b1ad23d2ea0ac09918cb8",
+    "transcriptionPage": 134,
+    "parts": [
+      {
+        "start": 6.47,
+        "end": 115.35,
+        "questions": [
+          {
+            "prompt": "Avec qui Lucie veut-elle parler au début ?",
+            "answer": "Avec Jessica.",
+            "alternatives": [
+              "Avec son directeur.",
+              "Avec Jean-Michel."
+            ]
+          },
+          {
+            "prompt": "Où est Lucie pendant les appels ?",
+            "answer": "Dans la salle d’embarquement.",
+            "alternatives": [
+              "Dans un restaurant.",
+              "Dans le bureau du client."
+            ]
+          },
+          {
+            "prompt": "À quelle heure l’avion de Lucie atterrit-il ?",
+            "answer": "À 22 h 30.",
+            "alternatives": [
+              "À 20 h 30.",
+              "À 23 h 20."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-013-extrait-1.mp3",
+        "transcription": "Lucie — Ah ! Enfin, Jessica ! Ça fait des heures que j’essaie de t’appeler ! Je t’ai laissé au moins dix messages. Tu as eu mes textos ? T’es où, là ? Au restaurant ? Et alors, tu peux pas répondre ? Il n’y a pas de réseau ? Mmm… Attends, attends, j’ai un double appel ! C’est ma mère ! Je te reprends tout de suite après. Oui, maman ? Non, non, tu ne me déranges pas. Pour dimanche ? Oui, oui, oui, j’apporte le gâteau. Qu’est-ce que vous préférez ? Et Jean-Michel ? Non ! Une nouvelle copine, à son âge ? Mais il a au moins soixante ans ! Sur Internet, tu dis ? Raconte ! Ça alors ! Bon, on se rappelle. Jessica, tu es toujours là ? Jessica ? T’es toujours là ? Non, non, tu ne me déranges pas. Je suis dans la salle d’embarquement de l’aéroport. Oui. Tu as fini le dossier Vital ? Parce que j’ai eu un mail du client et il n’est pas content. D’accord ! D’accord ! Mon avion atterrit à vingt-deux heures trente, je vais l’appeler en arrivant. Non, non, non, il m’a donné son numéro de portable. Et on arrête de travailler avec la société Star. J’ai prévenu le directeur, j’ai envoyé un SMS ce matin. Et il faut aussi parler de Bruxelles. C’est très, très important ! Alors moi, je propose…\nHomme — Excusez-moi, madame, vous ne pourriez pas parler un peu moins fort ?\nLucie — Mais monsieur, je travaille, moi !\nHomme — Ah bon, vous travaillez ? Alors moi aussi, je vais travailler !",
+        "sha256": "80bc4eced53e1777b928b4052c4f75e055e74debe0be6a5698fe6f42eb72d9ea"
+      }
+    ]
+  },
+  {
+    "id": "015",
+    "title": "Dire que quelqu’un se trompe",
+    "theme": "negation",
+    "filename": "15.mp3",
+    "sha256": "2d45ef5e4965b6279f2a95f08ae052284521cbe9a85c266287bb5ebfdc681519",
+    "transcriptionPage": 135,
+    "parts": [
+      {
+        "start": 5.96,
+        "end": 40.777,
+        "questions": [
+          {
+            "prompt": "Comment s’appelle la femme ?",
+            "answer": "Audrey.",
+            "alternatives": [
+              "Clara.",
+              "Laura."
+            ]
+          },
+          {
+            "prompt": "De quelle ville vient-elle ?",
+            "answer": "De Rennes.",
+            "alternatives": [
+              "De Paris.",
+              "De Lyon."
+            ]
+          },
+          {
+            "prompt": "Que veut dire « Pas du tout » dans la réponse d’Audrey ?",
+            "answer": "Elle dit que Léo se trompe.",
+            "alternatives": [
+              "Elle dit que Léo a raison.",
+              "Elle dit qu’elle hésite."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-015-extrait-1.mp3",
+        "transcription": "Léo — Pardon, mademoiselle, on ne s’est pas déjà rencontrés quelque part ?\nAudrey — Euh, non, je ne crois pas.\nLéo — Mais si, je vous assure. Vous vous appelez bien Clara ?\nAudrey — Ah non, non, non ! Il doit y avoir erreur. Je m’appelle Audrey.\nLéo — Mais si, Audrey ! C’est moi, Léo. Vous êtes de Paris, on s’est vus l’an dernier sur cette plage !\nAudrey — Pas du tout. Je viens de Rennes et c’est la première fois que je viens dans la région.\nLéo — Alors je vous ai vue en rêve… Je peux vous offrir un verre ?\nAudrey — Désolée, mais j’attends mon copain.",
+        "sha256": "0aaf15ad63f9816f4f4f679f6449ac57e992af3b84bce521f84d8e39949786cf"
+      }
+    ]
+  },
+  {
     "id": "016",
     "title": "Suivre les consignes d’un menu téléphonique",
     "theme": "imperatif",
@@ -356,6 +442,41 @@
         "audio": "/lib/audio/grammaire/co/mobile-a2/piste-016-extrait-1.mp3",
         "transcription": "Messagerie — Bonjour. Votre crédit actuel est de quinze centimes d’euro. Pour recharger votre compte, nous vous proposons plusieurs options. Pour recharger avec un bon Eurotel, tapez un. Pour recharger avec une carte bancaire, tapez deux. Pour joindre un opérateur, tapez trois. Pour revenir au menu principal, tapez étoile.",
         "sha256": "5326b9cbb588cfcd627666b8d16ed31c7a46a30e980fdff52d7965e139c086f7"
+      }
+    ]
+  },
+  {
+    "id": "017",
+    "title": "Comprendre le dernier appel à l’aéroport",
+    "theme": "aeroport",
+    "filename": "17.mp3",
+    "sha256": "7db215a266c187f9618183e870027ec8aa96cad6240abc068be31fec1c27f1e1",
+    "transcriptionPage": 135,
+    "parts": [
+      {
+        "start": 5.58,
+        "end": 25.681,
+        "questions": [
+          {
+            "prompt": "Vers quelle ville l’avion part-il ?",
+            "answer": "Vers Casablanca.",
+            "alternatives": [
+              "Vers Paris.",
+              "Vers Genève."
+            ]
+          },
+          {
+            "prompt": "À quelle porte les passagers doivent-ils aller ?",
+            "answer": "À la porte 31.",
+            "alternatives": [
+              "À la porte 13.",
+              "À la porte 30."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-017-extrait-1.mp3",
+        "transcription": "Votre attention, s’il vous plaît. Dernier appel avant la fermeture des portes. Madame Dominique Roussel et monsieur Ahmed Charbi, passagers du vol AF 5231 à destination de Casablanca, sont invités à se rendre en porte 31 pour embarquement immédiat.",
+        "sha256": "038af6a79713835581cc5db546e32d42d215dfc866d2dbbf0a47ef2da1cf6170"
       }
     ]
   },
@@ -464,6 +585,41 @@
     ]
   },
   {
+    "id": "022",
+    "title": "Parler de ses prochaines vacances",
+    "theme": "futur-proche",
+    "filename": "22.mp3",
+    "sha256": "276624276fae1cf10fb1fb13bf3bd4d9eb95ec35847f059097263641de0f8601",
+    "transcriptionPage": 135,
+    "parts": [
+      {
+        "start": 5.46,
+        "end": 17.257,
+        "questions": [
+          {
+            "prompt": "Où la personne va-t-elle loger pendant ses prochaines vacances ?",
+            "answer": "Dans une maison en Norvège.",
+            "alternatives": [
+              "Dans un hôtel en Norvège.",
+              "Dans une maison en France."
+            ]
+          },
+          {
+            "prompt": "Quelle phrase parle des prochaines vacances ?",
+            "answer": "Je vais loger dans une maison.",
+            "alternatives": [
+              "J’étais dans un hôtel.",
+              "Des gens faisaient la fête."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-022-extrait-1.mp3",
+        "transcription": "Mes prochaines vacances ? Je vais loger dans une maison en Norvège. L’année dernière, j’étais dans un hôtel et, pas de veine, il y avait des gens qui faisaient la fête le soir.",
+        "sha256": "fe75deb59f287e18d014e73a4b1531388b0225edfdddc9edca75316766bb1395"
+      }
+    ]
+  },
+  {
     "id": "023",
     "title": "Raconter une expérience de bénévolat",
     "theme": "vie-associative",
@@ -495,6 +651,49 @@
         "audio": "/lib/audio/grammaire/co/mobile-a2/piste-023-extrait-1.mp3",
         "transcription": "Aurélie — Bonjour ! Je m’appelle Aurélie, je suis partie comme volontaire à Madagascar avec Enfance du Monde, et je voudrais vous faire partager cette inoubliable aventure. Ce séjour de tourisme équitable et solidaire m’a permis d’établir des relations vraies avec la population, d’échanger et de m’intégrer à la vie locale. Je travaillais dans l’école du village, où il y avait une cinquantaine d’enfants. Je leur donnais des cours de français, et l’après-midi, j’organisais des activités en français : des jeux d’équipe, du théâtre, de la cuisine. C’était formidable. Je logeais chez un professeur du village. Je partageais vraiment le mode de vie des villageois. Pendant ce séjour, j’ai appris énormément sur la culture locale et j’ai vraiment eu l’impression d’aider au développement de la communauté.",
         "sha256": "3db2a10a9c9c34fb693570d2ea467b5fbd2e511ced48520e6a720174dced75c4"
+      }
+    ]
+  },
+  {
+    "id": "025",
+    "title": "Suivre le programme d’un week-end sportif",
+    "theme": "vacances",
+    "filename": "25.mp3",
+    "sha256": "864050bd060287e6344dc4f5ca2d45ff39c934b86b4119439c7d15df9386ada5",
+    "transcriptionPage": 135,
+    "parts": [
+      {
+        "start": 6.34,
+        "end": 62.497,
+        "questions": [
+          {
+            "prompt": "Où les participants mangent-ils le premier jour ?",
+            "answer": "Au gîte.",
+            "alternatives": [
+              "Dans un château.",
+              "Au bord de la rivière."
+            ]
+          },
+          {
+            "prompt": "Quel sport les participants font-ils en premier le deuxième jour ?",
+            "answer": "Du VTT.",
+            "alternatives": [
+              "De l’escalade.",
+              "Du tir à l’arc."
+            ]
+          },
+          {
+            "prompt": "Quelle activité est prévue le dernier matin ?",
+            "answer": "Du rafting.",
+            "alternatives": [
+              "De l’escalade.",
+              "Du vélo."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-025-extrait-1.mp3",
+        "transcription": "Si vous avez envie de passer un week-end riche en émotions, que vous soyez seul, entre amis ou en famille, nous vous proposons un week-end sportif dans le Massif central. Le premier jour, vous arrivez directement au gîte des Charbonniers et vous mangez au gîte avec le groupe. Le deuxième jour, c’est la journée sportive avec accompagnateur. Commencez votre journée par un circuit VTT. Ensuite, vous faites de l’escalade. Après cette matinée sensationnelle, vous pique-niquez dans un château et vous faites du tir à l’arc. Le troisième jour, c’est le dernier jour. Le matin, faites du rafting dans les rapides. Puis déjeuner en groupe, puis retour. Pour plus d’informations, consultez notre site, www.naturesport.com.",
+        "sha256": "658e46855f432055e467795fc0f20d55391ca6e822c81f32fd60da2c3424107c"
       }
     ]
   },
@@ -565,6 +764,57 @@
         "audio": "/lib/audio/grammaire/co/mobile-a2/piste-029-extrait-1.mp3",
         "transcription": "Recruteur 1 — Votre candidature a retenu notre attention. Pourquoi avez-vous choisi l’École supérieure d’informatique de Lyon ?\nThibaut — Petit, j’étais passionné de jeux en ligne. À douze ans, je créais des jeux sur des sites gratuits, mais je voulais aller plus loin. Et c’est pour cette raison que j’ai fait de l’informatique, spécialité réseau. À l’École supérieure d’informatique de Lyon, j’ai pris la responsabilité du site de l’école et la fréquentation a été multipliée par quatre. J’ai aussi renforcé la sécurité : nous n’avons eu qu’une attaque, et en interne !\nRecruteur 2 — Je vois que vous êtes sportif.\nThibaut — Oui, je suis champion universitaire de tennis. J’aime les ordinateurs, mais je veux aussi avoir une activité physique.\nRecruteur 3 — Vous parlez bien le chinois ? Vous êtes mobile ?\nThibaut — J’ai passé les dix premières années de ma vie à Hong Kong : c’est presque ma langue maternelle ! Mais je parle aussi l’anglais couramment et je me débrouille en espagnol. Je suis tout à fait disposé à voyager.\nRecruteur 1 — À votre avis, quelles sont les qualités nécessaires pour le poste que nous proposons ?\nThibaut — La connaissance technique est indispensable, mais la patience et la ténacité sont au moins aussi importantes, et la discrétion, j’imagine !\nRecruteur 2 — Pourquoi postuler chez nous ?\nThibaut — J’ai rencontré un de vos employés lors d’un forum. Quand il m’a parlé du matériel mis à disposition et des missions à effectuer sur le réseau, j’ai été enthousiasmé.\nRecruteur 3 — Bien, monsieur, je pense que nous vous recontacterons prochainement pour passer des entretiens complémentaires.",
         "sha256": "e0ef8652cdd80cb233cae95d39e1724c0611fad741fdca74630d4b43d0f5f928"
+      }
+    ]
+  },
+  {
+    "id": "031",
+    "title": "Raconter une expérience de travail à l’étranger",
+    "theme": "imparfait-passe",
+    "filename": "31.mp3",
+    "sha256": "76604dd20d74ed092c41274f7e191bd28d5584bbd7dbe1d92ee0fa922e2d4790",
+    "transcriptionPage": 136,
+    "parts": [
+      {
+        "start": 8.2,
+        "end": 120.121,
+        "questions": [
+          {
+            "prompt": "Où Léa a-t-elle travaillé pendant son volontariat ?",
+            "answer": "En Chine.",
+            "alternatives": [
+              "Au Japon.",
+              "En France."
+            ]
+          },
+          {
+            "prompt": "Que faisait Léa quand son chef lui a parlé du volontariat ?",
+            "answer": "Elle faisait un stage.",
+            "alternatives": [
+              "Elle dirigeait un bureau.",
+              "Elle donnait des cours."
+            ]
+          },
+          {
+            "prompt": "Combien de temps a duré son volontariat ?",
+            "answer": "Un an.",
+            "alternatives": [
+              "Six semaines.",
+              "Deux ans."
+            ]
+          },
+          {
+            "prompt": "Quel pays Léa a-t-elle choisi pour sa nouvelle demande d’emploi ?",
+            "answer": "Le Japon.",
+            "alternatives": [
+              "La Chine.",
+              "Le Canada."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-031-extrait-1.mp3",
+        "transcription": "Narration — Léa parle de son expérience à l’étranger pour un journal étudiant.\nJournaliste — Comment as-tu connu le volontariat international en entreprise ?\nLéa — La dernière année de mes études d’ingénieur, je faisais un stage à EDF. Mon chef m’a parlé du VIE. EDF ouvrait un bureau d’études en Chine et on m’a proposé un VIE d’un an à Beijing.\nJournaliste — Qu’est-ce que cette expérience t’a apporté ?\nLéa — Vivre et travailler à l’étranger apporte une ouverture sur le monde, une plus grande tolérance, une remise en question sur ses méthodes de travail ou son mode de vie. On est plus ouvert. Au départ, Beijing a été un choc. Mais petit à petit, j’ai rencontré des gens venant de partout, de cultures différentes, et j’ai même appris un peu le chinois.\nJournaliste — Et que faisais-tu exactement ?\nLéa — Je m’occupais d’étudier l’implantation des centrales : un travail d’ingénieur, avec de nombreux déplacements.\nJournaliste — Quels sont les avantages et les inconvénients d’un travail en VIE ?\nLéa — Que des avantages ! C’est l’aventure sans les risques. On a un bon salaire, six semaines de vacances et une expérience irremplaçable. Seul inconvénient : ça ne dure qu’un an !\nJournaliste — Et par rapport à Erasmus ?\nLéa — On a une expérience d’expatriation similaire, mais le VIE, c’est un vrai travail. Ça ne s’adresse pas aux étudiants, mais aux jeunes diplômés.\nJournaliste — Et après le VIE, tu as des projets ?\nLéa — Oui, maintenant, je veux repartir vivre et travailler à l’étranger. J’ai postulé pour un travail au Japon. J’attends la réponse.",
+        "sha256": "377b865e094fd1a5908601ce4da4399361978080d2bf03afa01be779ab5dd45f"
       }
     ]
   },
@@ -725,6 +975,57 @@
     ]
   },
   {
+    "id": "044",
+    "title": "Expliquer comment on fait du sport en ville",
+    "theme": "gerondif",
+    "filename": "44.mp3",
+    "sha256": "3c20d3aa61ebec7c18ef6cc66733939af79152f11b902755cf02609b418fd8db",
+    "transcriptionPage": 137,
+    "parts": [
+      {
+        "start": 5.0,
+        "end": 113.017,
+        "questions": [
+          {
+            "prompt": "Quel objet Tristan propose-t-il pour faire du sport dans la rue ?",
+            "answer": "Un banc.",
+            "alternatives": [
+              "Une table de café.",
+              "Une poubelle."
+            ]
+          },
+          {
+            "prompt": "Combien de temps dure une séance de gym en ville ?",
+            "answer": "1 h 30.",
+            "alternatives": [
+              "30 minutes.",
+              "2 h."
+            ]
+          },
+          {
+            "prompt": "Comment le groupe s’échauffe-t-il ?",
+            "answer": "En courant et en faisant des étirements.",
+            "alternatives": [
+              "En portant des poids et en sautant.",
+              "En marchant et en faisant du vélo."
+            ]
+          },
+          {
+            "prompt": "Pourquoi le groupe fait-il des étirements à la fin ?",
+            "answer": "Pour éviter les douleurs dans les muscles.",
+            "alternatives": [
+              "Pour gagner du temps.",
+              "Pour finir par une course."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-044-extrait-1.mp3",
+        "transcription": "Animateur — Aujourd’hui, dans notre rubrique « Santé », un nouveau concept de sport urbain : la gym en ville, ou Urban Training. Tristan, dites-nous tout. Comment fonctionne la gym en ville ?\nTristan — En fait, c’est très simple. Il s’agit d’utiliser la ville comme un terrain de sport, avec l’aide d’un entraîneur professionnel. C’est-à-dire, par exemple, vous utilisez un banc public, un escalier, un trottoir pour faire de l’exercice.\nAnimateur — Alors, on utilise le mobilier urbain comme matériel de sport ?\nTristan — Oui, c’est exactement ça, on transforme la ville en un immense terrain de gym !\nAnimateur — Alors, comment se déroule une séance type ?\nTristan — Une séance type dure une heure trente. Le groupe se retrouve à un endroit donné avec un entraîneur. D’abord, il y a quinze minutes d’échauffement. On s’échauffe en courant et en faisant des étirements. Ensuite, on commence les exercices de musculation. À la fin, on refait des étirements pour éviter les courbatures.\nAnimateur — Mais dites donc, c’est très intensif, tout ça. Alors, la gym en ville, c’est seulement pour les bons sportifs ?\nTristan — Pas du tout ! Il y a des groupes de niveaux : débutants, intermédiaires et avancés.\nAnimateur — Et vous, comment avez-vous trouvé votre première séance de gym en ville ?\nTristan — C’était très convivial, amusant et original. On rencontre des gens sympas tout en faisant du sport.\nAnimateur — Vous recommandez la gym en ville à nos auditeurs ?\nTristan — Ah oui, tout à fait ! Pour quatre euros seulement, c’est une super aventure.\nAnimateur — Ah, je vois qu’il y a une séance ce soir, vous y retournez avec moi ?\nTristan — Euh… je voudrais bien, mais j’ai beaucoup de courbatures aujourd’hui.",
+        "sha256": "c78a97e2d2a77768361d3b39d6982eba6e4e6132516880449074144b6c807de2"
+      }
+    ]
+  },
+  {
     "id": "046",
     "title": "Que font-ils pour se détendre ?",
     "theme": "loisirs",
@@ -829,6 +1130,158 @@
     ]
   },
   {
+    "id": "051",
+    "title": "Trois messages pour demander un dépannage",
+    "theme": "problemes-domestiques",
+    "filename": "51.mp3",
+    "sha256": "a23758a24d0c24f628b85a962b93433dfe267eb84178f6f3cd1e3b58c2fae763",
+    "transcriptionPage": 138,
+    "parts": [
+      {
+        "start": 11.92,
+        "end": 38.7,
+        "questions": [
+          {
+            "prompt": "Où Laurie voit-elle de l’eau par terre ?",
+            "answer": "Dans sa salle de bain.",
+            "alternatives": [
+              "Dans sa cuisine.",
+              "Dans son couloir."
+            ]
+          },
+          {
+            "prompt": "Qu’est-ce que Laurie a déjà fait ?",
+            "answer": "Elle a coupé l’eau.",
+            "alternatives": [
+              "Elle a fermé la porte.",
+              "Elle a prévenu le maçon."
+            ]
+          },
+          {
+            "prompt": "Que demande Laurie à l’entreprise ?",
+            "answer": "De la rappeler dès que possible.",
+            "alternatives": [
+              "De lui envoyer une facture.",
+              "De venir la semaine prochaine."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-051-extrait-1.mp3",
+        "transcription": "Laurie — Allô ? Bonjour, ici Laurie Dufour. Je téléphone parce qu’il y a un problème dans ma salle de bain. Il y a de l’eau par terre. J’ai déjà coupé l’eau, mais ça continue de couler. Je vous remercie donc de me rappeler dès que possible au 06 76 09 23 65.",
+        "sha256": "4579eceec89896d0379500d09dab56095b88bd3ba62dbec238272a43c07ba73c"
+      },
+      {
+        "start": 40.53,
+        "end": 64.53,
+        "questions": [
+          {
+            "prompt": "Quand le maçon est-il passé ?",
+            "answer": "Il y a deux semaines.",
+            "alternatives": [
+              "Hier matin.",
+              "Il y a un mois."
+            ]
+          },
+          {
+            "prompt": "Quel document Marc n’a-t-il pas encore reçu ?",
+            "answer": "Le devis.",
+            "alternatives": [
+              "La facture.",
+              "Le contrat."
+            ]
+          },
+          {
+            "prompt": "Que veut dire « dès que possible » ?",
+            "answer": "Dès que l’entreprise peut le faire.",
+            "alternatives": [
+              "À la fin du mois.",
+              "Uniquement en fin de journée."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-051-extrait-2.mp3",
+        "transcription": "Marc — Bonjour, Marc Leclerc à l’appareil. Je vous rappelle au sujet de mon mur parce que le maçon est déjà passé il y a deux semaines, mais je n’ai pas encore reçu son devis. C’est pourquoi je vous appelle. Pourriez-vous me l’envoyer dès que possible, s’il vous plaît ? Merci d’avance.",
+        "sha256": "3d57f547a7d107f4029243e2e2028a841db1c2a567a2eb51dd49102758382e24"
+      },
+      {
+        "start": 65.73,
+        "end": 96.121,
+        "questions": [
+          {
+            "prompt": "Quel professionnel Arthur attend-il ?",
+            "answer": "Un serrurier.",
+            "alternatives": [
+              "Un maçon.",
+              "Un plombier."
+            ]
+          },
+          {
+            "prompt": "Où se trouve Arthur ?",
+            "answer": "Dehors.",
+            "alternatives": [
+              "Dans sa voiture.",
+              "Dans sa chambre."
+            ]
+          },
+          {
+            "prompt": "Dans son message, que veut dire « il n’est jamais venu » ?",
+            "answer": "Le serrurier n’est toujours pas arrivé.",
+            "alternatives": [
+              "Le serrurier est déjà reparti.",
+              "Le serrurier attend devant la porte."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-051-extrait-3.mp3",
+        "transcription": "Arthur — Allô ? Allô ? Ah, c’est encore le répondeur ! Ici Arthur Lejeune. Je vous ai appelé il y a une heure pour un dépannage de serrurerie. Vous m’avez dit que le serrurier arrivait tout de suite, mais il n’est jamais venu. À cause de vous, je suis dehors en pyjama. Faites quelque chose ! Rappelez-moi au 06 92 21 54 44 ou je vais devoir rappeler les pompiers !",
+        "sha256": "0e8101f9b645449c9bcd85650b97c90bfbfcc7751bf342f262b11879e58ee8f3"
+      }
+    ]
+  },
+  {
+    "id": "053",
+    "title": "Comparer les habitudes et les superstitions",
+    "theme": "comparaison",
+    "filename": "53.mp3",
+    "sha256": "767f5203872033a9084e98126ab787faf32a0d6f3a823660bf238119c305cf27",
+    "transcriptionPage": 138,
+    "parts": [
+      {
+        "start": 4.42,
+        "end": 94.369,
+        "questions": [
+          {
+            "prompt": "Qu’est-ce qui porte bonheur dans un exemple donné par Djamila ?",
+            "answer": "Répandre de l’eau de mer dans la maison.",
+            "alternatives": [
+              "Siffler dans la maison.",
+              "S’asseoir sur une table."
+            ]
+          },
+          {
+            "prompt": "Que donnent les amis de Djamila si elle leur offre un couteau ?",
+            "answer": "Une pièce d’un euro.",
+            "alternatives": [
+              "Un autre couteau.",
+              "Une lettre."
+            ]
+          },
+          {
+            "prompt": "Qu’est-ce qui surprend Djamila chez ses amis ?",
+            "answer": "Ils ont eux aussi des superstitions.",
+            "alternatives": [
+              "Ils ont oublié toutes leurs superstitions.",
+              "Ils refusent de parler de leurs habitudes."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-053-extrait-1.mp3",
+        "transcription": "Animateur — Bonjour. Aujourd’hui, dans notre émission, nous nous demandons si les Français sont superstitieux ou rationnels. Djamila est notre invitée. Elle est d’origine marocaine et depuis qu’elle vit en France, elle découvre les Français et leurs coutumes. Djamila, quand vous êtes arrivée en France, étiez-vous superstitieuse ?\nDjamila — Oui, j’avais des superstitions marocaines. Par exemple, s’asseoir sur une table porte malheur, siffler dans une maison aussi, mais répandre de l’eau de mer dans toute la maison porte bonheur.\nAnimateur — Et maintenant, vous croyez encore aux superstitions marocaines ?\nDjamila — Non, plus trop. Petit à petit, j’ai abandonné mes superstitions marocaines parce que mes amis français les trouvaient bizarres et moi, j’aimais l’idée de devenir cartésienne comme eux. Alors je les ai abandonnées pour devenir moi aussi car-té-sienne.\nAnimateur — Et alors ?\nDjamila — Et alors, grosse surprise : moi, je suis devenue cartésienne, mais mes amis français ont en fait plein de superstitions ! Ils ne sont pas aussi cartésiens qu’ils le croient.\nAnimateur — Par exemple ?\nDjamila — Par exemple, si je leur offre un couteau, ils me donnent une pièce d’un euro pour ne pas couper notre amitié. Pour se porter chance, ils touchent du bois en disant : « Je touche du bois. » La plupart de mes amis refusent de passer sous une échelle. Ah, et le plus drôle, c’est que mes amis me disent « merde » avant un examen parce que ça porte chance ! Ce n’est pas très rationnel, tout ça.",
+        "sha256": "9304d5e49fa926ea95e46f99b352a3661e9d0f4e3f7371a82b67d1028086ee04"
+      }
+    ]
+  },
+  {
     "id": "055",
     "title": "Changer l’heure d’un rendez-vous",
     "theme": "horaires",
@@ -860,6 +1313,49 @@
         "audio": "/lib/audio/grammaire/co/mobile-a2/piste-055-extrait-1.mp3",
         "transcription": "Bonjour, ici Xavier Dupuis d’Électricité Express. Je vous appelle au sujet de la réparation de votre compteur électrique. Nous avions rendez-vous mardi 15 à 10 h, mais en fait je ne serai pas disponible ce jour-là. Est-ce que vous seriez libre mercredi 16 à 11 h ? Merci de me rappeler pour confirmer le rendez-vous. Mon numéro est le 06 20 14 15 64. Au revoir.",
         "sha256": "df4fdc573687505c40b58b5ee05f6ba9f9eb0701cb293b5712635a92d4c692d8"
+      }
+    ]
+  },
+  {
+    "id": "056",
+    "title": "Réagir à une panne d’ordinateur",
+    "theme": "exclamation",
+    "filename": "56.mp3",
+    "sha256": "c11bd5f346305154459b5c82db41a2b4af0e0b943a0d2bf3c56430f638cb9c10",
+    "transcriptionPage": 138,
+    "parts": [
+      {
+        "start": 5.76,
+        "end": 48.289,
+        "questions": [
+          {
+            "prompt": "Qu’est-ce qui est tombé en panne ?",
+            "answer": "Son ordinateur.",
+            "alternatives": [
+              "Son téléphone.",
+              "Son imprimante."
+            ]
+          },
+          {
+            "prompt": "Qui peut l’aider à réparer la panne ?",
+            "answer": "Julien.",
+            "alternatives": [
+              "Son client.",
+              "Le directeur."
+            ]
+          },
+          {
+            "prompt": "Quelle phrase montre que la femme réagit au problème ?",
+            "answer": "Quelle galère !",
+            "alternatives": [
+              "Il est revenu de vacances.",
+              "Il y a une entreprise en face du bureau."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-056-extrait-1.mp3",
+        "transcription": "Homme — Ah là là, quelle journée !\nFemme — Ah bon, pourquoi ? Qu’est-ce qui t’arrive ?\nHomme — En fait, mon ordinateur est tombé en panne ce matin et j’ai perdu tous mes dossiers.\nFemme — Aïe, aïe, aïe ! Quelle galère ! Tous tes dossiers ?\nHomme — Oui, tous ! Et en plus, j’ai rendez-vous avec un client difficile cet après-midi et il ne va pas être content si j’annule au dernier moment…\nFemme — Ah mais tu sais, j’y pense, Julien, mon collègue, est revenu de vacances et il est très fort en informatique. Je suis sûre qu’il pourra t’aider.\nHomme — Oui, bonne idée, merci. Je l’appelle tout de suite !\nFemme — Bonne chance ! Sinon, il y a toujours la société de dépannage informatique en face du bureau.",
+        "sha256": "f5a7513b3213bcacb7d356c4fcca9ee66e8de13fd05fe334bf675f2d692c4295"
       }
     ]
   },
@@ -964,6 +1460,108 @@
         "audio": "/lib/audio/grammaire/co/mobile-a2/piste-058-extrait-3.mp3",
         "transcription": "Karim — Et moi, c’est Karim, trente-cinq ans. Je suis responsable des ressources humaines dans une entreprise d’informatique. D’une manière générale, j’aime bien mon travail. On porte le costume-cravate, mais ça ne me dérange pas. C’est vrai, mon patron n’accepte pas les retards, c’est neuf heures, dix-huit heures, tous les jours. Mais il ne me contacte jamais le week-end ou pendant les vacances. Et ça, c’est la liberté.",
         "sha256": "7c222bdc8fb205152bd3130d484cdb68237894a282e40cb7c06ba2ee6c9f1b3a"
+      }
+    ]
+  },
+  {
+    "id": "061",
+    "title": "Dire depuis quand et combien de temps",
+    "theme": "duree",
+    "filename": "61.mp3",
+    "sha256": "3ecceb47f1eabc3dfef985f2b141302e90b7e89e21b171a6af770999f3bfad86",
+    "transcriptionPage": 139,
+    "parts": [
+      {
+        "start": 4.91,
+        "end": 108.217,
+        "questions": [
+          {
+            "prompt": "Depuis combien de temps Adeline fait-elle ce métier ?",
+            "answer": "Depuis sept ans.",
+            "alternatives": [
+              "Depuis cinq ans.",
+              "Depuis dix ans."
+            ]
+          },
+          {
+            "prompt": "Combien de temps dure une séance ?",
+            "answer": "Une heure.",
+            "alternatives": [
+              "Une demi-heure.",
+              "Deux heures."
+            ]
+          },
+          {
+            "prompt": "Comment Adeline aide-t-elle une personne à trouver sa solution ?",
+            "answer": "Elle lui pose des questions.",
+            "alternatives": [
+              "Elle lui donne une solution toute faite.",
+              "Elle lui donne une note."
+            ]
+          },
+          {
+            "prompt": "Quel prix Adeline annonce-t-elle pour une heure ?",
+            "answer": "Entre 70 et 150 euros.",
+            "alternatives": [
+              "Entre 50 et 70 euros.",
+              "Entre 150 et 200 euros."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-061-extrait-1.mp3",
+        "transcription": "Arthur — Aujourd’hui, nous recevons Adeline Gaillard, cinquante ans, coach professionnelle et personnelle. Adeline, bonjour. Depuis combien de temps êtes-vous coach ?\nAdeline — Bonjour Arthur, depuis sept ans. Et je dois dire que c’est une profession passionnante parce qu’elle est très variée.\nArthur — Pourriez-vous donner une brève définition du coaching pour nos auditeurs ?\nAdeline — Le coach aide le coaché à développer ses capacités et à atteindre ses objectifs personnels ou professionnels.\nArthur — Donc, c’est un peu le spécialiste des transitions réussies ?\nAdeline — Oui, c’est un peu ça ! Un coach facilite le changement, il permet au coaché de devenir plus performant dans sa vie. Ce peut être un changement de carrière, un changement de région, un changement relationnel ou simplement un changement de perception.\nArthur — À quels domaines s’applique le coaching ?\nAdeline — À toutes les sphères de la vie : la famille, le travail, la finance, l’amour, la relation aux autres en général.\nArthur — Et comment se passe une séance de coaching ?\nAdeline — Une séance dure une heure. Le coaché parle de son problème et le coach l’aide à définir un objectif à atteindre.\nArthur — Quelle est la différence entre le coaching et le conseil, ou consulting ?\nAdeline — Une grosse différence : le coach ne trouve pas la solution à la place de son client. Non, il pose simplement des questions à son client pour l’aider à trouver lui-même sa propre solution.\nArthur — Combien coûte une séance de coaching pour les particuliers ?\nAdeline — Entre soixante-dix et cent cinquante euros par heure.\nArthur — Très bien, Adeline, merci pour toutes ces informations. Bon courage pour la suite.",
+        "sha256": "65a7254568eec2c66d4f21f556bfa8b57532c4821d15d9779b3ee68ad3598450"
+      }
+    ]
+  },
+  {
+    "id": "063",
+    "title": "Comprendre « en » dans une discussion de quartier",
+    "theme": "pronoms-en-y",
+    "filename": "63.mp3",
+    "sha256": "cdc762a85a7c5c64ccab25a6f3c3737fc3141292a77eb40975b62614ad160457",
+    "transcriptionPage": 139,
+    "parts": [
+      {
+        "start": 4.77,
+        "end": 110.497,
+        "questions": [
+          {
+            "prompt": "Où les habitants se retrouvent-ils ?",
+            "answer": "Au café.",
+            "alternatives": [
+              "À la mairie.",
+              "À la bibliothèque."
+            ]
+          },
+          {
+            "prompt": "À quelle fréquence se retrouvent-ils ?",
+            "answer": "Une fois par mois.",
+            "alternatives": [
+              "Une fois par semaine.",
+              "Deux fois par an."
+            ]
+          },
+          {
+            "prompt": "Gaëlle dit que chacun peut « en demander ». Que remplace « en » ?",
+            "answer": "De l’aide.",
+            "alternatives": [
+              "Du café.",
+              "Un logement."
+            ]
+          },
+          {
+            "prompt": "Gaëlle dit « J’en ai parlé à mes voisins ». De quoi a-t-elle parlé ?",
+            "answer": "Du projet d’association.",
+            "alternatives": [
+              "Du prix d’une randonnée.",
+              "Du départ d’un voisin."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-063-extrait-1.mp3",
+        "transcription": "Journaliste — Aujourd’hui, nous recevons Gaëlle, qui a monté à Paris une association bénévole : Quartier 20. Alors, Gaëlle, pourriez-vous nous parler de votre association ?\nGaëlle — En fait, il s’agit d’une association d’entraide de quartier destinée à tous les résidents de mon quartier.\nJournaliste — Comment ça fonctionne ?\nGaëlle — Nous nous retrouvons au café une fois par mois, et là, chacun peut proposer son aide ou en demander.\nJournaliste — Et quel type d’aide apportez-vous ?\nGaëlle — Cela dépend des besoins. Certains proposent de l’aide pour trouver un logement, du travail. D’autres proposent du soutien scolaire, des conseils de bricolage et même du conseil juridique.\nJournaliste — Combien de bénévoles y a-t-il et qui sont-ils ?\nGaëlle — Nous sommes une trentaine, plus ceux qui passent de temps en temps. Nous venons de toutes sortes d’horizons. Certains sont informaticiens, avocats, artisans et d’autres sont professeurs, assistants sociaux, employés de bureau… C’est vraiment un grand forum de compétences.\nJournaliste — Comment avez-vous monté l’association ?\nGaëlle — Uniquement par réseau ! J’ai d’abord utilisé le bouche-à-oreille dans mon quartier. J’en ai parlé à mes voisins et j’ai mis des annonces dans les petits commerces. Puis j’ai organisé la première réunion dans un café du quartier. Pour finir, j’ai créé un groupe Facebook et un autre bénévole a créé le site Internet.\nJournaliste — Et vous voulez continuer longtemps ?\nGaëlle — Oui, et grandir encore ! C’est vraiment génial, ça a transformé le quartier. Maintenant, la plupart des voisins se connaissent. On organise des groupes de sortie par affinités : théâtre, restaurant, randonnée… On a une vraie vie de quartier ! Quartier 20 a rendu le quartier plus convivial et plus citoyen.",
+        "sha256": "8719f240a8ad2a13b16680172c3e610a2b6f6fb84203551f22848b0bdda4965e"
       }
     ]
   },
@@ -1208,6 +1806,49 @@
         "audio": "/lib/audio/grammaire/co/mobile-a2/piste-075-extrait-1.mp3",
         "transcription": "Éléonore — J’aimerais bien qu’on aille au restaurant pour l’anniversaire de Victor. Tu as une idée ?\nBertrand — Le restaurant de fromages, ça vous dit ?\nLucie — Oh, non ! Je ne suis pas sûre que Victor veuille encore y aller. On y a dîné deux fois le mois dernier. Si on allait dans un bar à huîtres ?\nÉléonore — Beurk ! L’idée de manger un animal vivant me dégoûte.\nBertrand — J’ai une idée : le resto dans le noir. On y mange dans le noir complet !\nÉléonore — Et qu’est-ce qu’on mange ?\nBertrand — C’est la surprise ! Comme tu ne vois rien, tu dois deviner ce que tu manges. Et ce n’est pas facile. Il faut aussi que tu sois très attentif à tes gestes : utiliser la fourchette, le couteau et ton verre sans les voir, c’est tout un art !\nLucie — Mais si on sort tous ensemble, c’est pour se voir et pour parler, pas pour s’enfermer dans le noir et ne pas savoir ce qu’on mange.\nBertrand — Mais dans le noir, tu peux parler ! Et puis c’est souvent assez drôle, tu discutes avec tes voisins. Je réserve, je vous assure que c’est très bon en plus. Ah, un détail : il faut que ce soir-là vous portiez des vêtements faciles à laver, parce que quand on mange les yeux fermés, il y a parfois des accidents.",
         "sha256": "a484a6229a0cb41acc106a711afd2eaf06fb2f2ccc48ba259ae4c06cfeffe9a0"
+      }
+    ]
+  },
+  {
+    "id": "077",
+    "title": "Poser des questions sur un tableau",
+    "theme": "questions-ouvertes",
+    "filename": "77.mp3",
+    "sha256": "59241b44460e44b44066f4a78065cb9c3a70580e11b21e6b772dc75b50423dd4",
+    "transcriptionPage": 140,
+    "parts": [
+      {
+        "start": 14.02,
+        "end": 54.35,
+        "questions": [
+          {
+            "prompt": "Quel prix Serge dit-il au début ?",
+            "answer": "200 000.",
+            "alternatives": [
+              "20 000.",
+              "2 000."
+            ]
+          },
+          {
+            "prompt": "Quelle question Marc pose-t-il pour savoir qui est Handtington ?",
+            "answer": "Qui est-ce ?",
+            "alternatives": [
+              "Où est-ce ?",
+              "Quand est-ce ?"
+            ]
+          },
+          {
+            "prompt": "Comment s’appelle le peintre ?",
+            "answer": "Antrios.",
+            "alternatives": [
+              "Handtington.",
+              "Serge."
+            ]
+          }
+        ],
+        "audio": "/lib/audio/grammaire/co/mobile-a2/piste-077-extrait-1.mp3",
+        "transcription": "Marc — Cher ?\nSerge — Deux cent mille.\nMarc — Deux cent mille ?\nSerge — Handtington me le reprend à vingt-deux.\nMarc — Qui est-ce ?\nSerge — Handtington ?!\nMarc — Connais pas.\nSerge — Handtington ! La galerie Handtington !\nMarc — La galerie Handtington te le reprend à vingt-deux ?\nSerge — Non, pas la galerie. Lui. Handtington lui-même. Pour lui.\nMarc — Et pourquoi ce n’est pas Handtington qui l’a acheté ?\nSerge — Parce que tous ces gens ont intérêt à vendre à des particuliers. Il faut que le marché circule.\nMarc — Ouais…\nSerge — Alors ?… Tu n’es pas bien là. Regarde-le d’ici. Tu aperçois les lignes ?\nMarc — Comment s’appelle le…\nSerge — Peintre. Antrios.\nMarc — Connu ?\nSerge — Très. Très !",
+        "sha256": "adb0dea274ba9ce576a690d541c252202c772f4e328ae02e092d2ecfab03d9c9"
       }
     ]
   },

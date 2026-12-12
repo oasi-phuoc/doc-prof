@@ -14,8 +14,10 @@ Les sommaires des manuels A1 et A2–B1 ont été comparés aux thèmes et aux b
 
 Dans Grammaire, le sélecteur de compréhension orale réunit les écoutes sous **Mobile A2**, au niveau **A2**. Les pistes sont disponibles dans les thèmes qui leur correspondent, par exemple raconter au passé, exprimer la durée, donner son avis et comprendre une annonce.
 
-Le lot rassemble 26 pistes choisies parmi les 40 fichiers fournis, soit 43 extraits et 76 questions FALC avec corrigé. Les témoignages indépendants ont leur propre extrait. Les échanges qui se suivent sont conservés ensemble. Les transcriptions sont rapprochées des pages 134 à 140 du manuel. Le catalogue conserve les plages de coupe et les empreintes des fichiers. Le fichier `80.mp3` correspond à la piste 79 imprimée dans l’annexe.
+La collection rassemble 39 des 40 pistes fournies, soit 58 extraits et 123 questions FALC avec corrigé. Les témoignages indépendants ont leur propre extrait. Les échanges qui se suivent sont conservés ensemble. Les transcriptions sont vérifiées à l’aide des pages 134 à 140 du manuel. Le catalogue conserve les plages de coupe et les empreintes des fichiers. Le fichier `80.mp3` correspond à la piste 79 imprimée dans l’annexe.
 
-Les pistes 013, 015, 017, 022, 025, 031, 040, 044, 051, 053, 056, 061, 063 et 077 restent hors de cette sélection de grammaire. Parmi elles figurent un exercice de phonétique, une chanson, un extrait théâtral et des situations proches d’autres écoutes déjà retenues.
+Le premier lot comptait 26 pistes, 43 extraits et 76 questions. Le complément ajoute 13 pistes, 15 extraits et 47 questions. Les trois messages de dépannage de la piste 051 sont écoutés séparément. La piste 022 permet de distinguer le futur proche et l’imparfait en une courte écoute. La piste 077 reprend le début du dialogue d’*Art* de Yasmina Reza pour travailler les questions sur un tableau.
+
+La piste 040, la chanson « Le Retour à la terre », reste hors de cette sélection de compréhension orale.
 
 La série écrite **Mobile A2 · Faire réparer, faire livrer, faire installer** ajoute 50 items dans **L’action → Faire faire une action**. Une situation concrète aide à comprendre qui demande le service et qui fait le travail.
