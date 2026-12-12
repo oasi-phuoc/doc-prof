@@ -1,0 +1,79 @@
+[
+  {
+    "module":"100","title":"Se repérer dans le parcours du logisticien","layout":"entrepot",
+    "context":"Pour l’accueil d’un apprenti, vous suivez un colis d’outillage depuis l’arrivée au quai jusqu’à la remise au client. Un scan signale chaque passage entre deux secteurs.",
+    "stations":[["Réception","quai","Marchandise entrante"],["Stockage","rayonnage","Marchandise mise en attente"],["Préparation","atelier","Articles regroupés par commande"],["Expédition","camion","Marchandise remise au transport"]],
+    "route":"ABCD","plan":true,
+    "questions":[["Quel secteur garde les marchandises avant leur demande ?","Le stockage B."],["Numérotez les zones dans l’ordre du parcours sur le plan.","1 A, 2 B, 3 C, 4 D."],["Citez une information qui suit le colis pendant ce parcours.","Par exemple sa référence, sa quantité, le numéro de commande ou son dernier statut."]]
+  },
+  {
+    "module":"101","title":"Comparer deux organisations d’un même port","layout":"reseau",
+    "context":"Deux reconstitutions montrent le même flux de chargement. Dans la première les marchandises sont transbordées caisse par caisse. Dans la seconde un conteneur fermé regroupe les caisses et change de véhicule.",
+    "stations":[["Entrepôt ancien","quai","24 caisses réparties une à une"],["Navire ancien","bateau","Une prise par caisse"],["Terminal actuel","conteneur","24 caisses dans un seul conteneur"],["Navire actuel","bateau","Une prise pour le conteneur"]],
+    "marks":{"B":"24 prises","D":"1 prise"},
+    "questions":[["Calculez la différence de prises au chargement du navire dans ce modèle.","24 − 1 = 23 prises de moins."],["Qu’est-ce que la standardisation de l’unité de transport permet ?","Un transfert du conteneur entre modes compatibles sans manipuler individuellement les caisses au terminal."],["Pourquoi le regroupement ne supprime-t-il pas tout le travail de manutention ?","Les caisses doivent toujours être regroupées chez l’expéditeur et dégroupées chez le destinataire, sauf autre organisation."]]
+  },
+  {
+    "module":"102","title":"Distinguer les trois fonctions du site","layout":"atelier",
+    "context":"Une entreprise achète des tubes, les découpe et expédie les longueurs demandées. Les entrées fournisseurs et les sorties clients empruntent des quais distincts.",
+    "stations":[["Quai amont","quai","Tubes achetés"],["Atelier","atelier","Découpe des tubes"],["Quai aval","camion","Longueurs prêtes pour les clients"]],
+    "route":"ABC","marks":{"A":"Appro.","B":"Production","C":"Distribution"},
+    "questions":[["Associez approvisionnement, production et distribution aux trois zones.","A approvisionnement, B production, C distribution."],["Quel flux doit être organisé si les tubes arrivent en retard ?","Le flux amont d’approvisionnement. Sa perturbation peut arrêter la production."],["Quel flux prend en charge le retour d’un produit fini ?","Un flux retour distinct du flux de livraison, vers le contrôle ou la destination prévue."]]
+  },
+  {
+    "module":"103","title":"Livrer la bonne référence au bon moment","layout":"quai",
+    "context":"Le client attend 6 coffrets R10 avant midi en bon état. Trois solutions sont prêtes. Il n’y a aucun autre transport avant midi.",
+    "stations":[["Lot A","colis","6 R10 en bon état · arrivée 11 h 40"],["Lot B","colis","6 R10 en bon état · arrivée 12 h 10"],["Lot C","colis","6 R11 en bon état · arrivée 11 h 35"]],
+    "marks":{"A":"À expédier"},
+    "questions":[["Quel lot remplit les objectifs de la livraison ?","A. Référence, quantité, état et délai concordent."],["Quel objectif manque à B et quel objectif manque à C ?","B dépasse le délai. C ne correspond pas à la référence demandée."],["Un des six coffrets A est abîmé. Quel objectif n’est plus atteint ?","La qualité de la marchandise. Vérifiez un remplacement ou signalez l’impossibilité de tenir la commande complète."]]
+  },
+  {
+    "module":"104","title":"Suivre le colis et la preuve de remise","layout":"reseau",
+    "context":"Le colis part du fabricant, transite au dépôt puis va chez le client. La preuve informatique repart du client au fabricant après la remise.",
+    "stations":[["Fabricant","atelier","Prépare la marchandise"],["Dépôt","quai","Regroupe les expéditions"],["Client","client","Reçoit et confirme"]],
+    "route":"ABC","plan":true,
+    "questions":[["Nommez le flux physique représenté sur le site.","C’est le déplacement du colis de A vers B puis C."],["Tracez le parcours du colis. Indiquez dans quel sens revient la preuve de remise.","A → B → C pour le colis. L’information revient de C vers A."],["Le colis est à B mais le client reçoit par erreur une preuve de remise. Quel flux corrigez-vous ?","Le flux d’information. La marchandise n’a pas encore été remise."]]
+  },
+  {
+    "module":"105","title":"Séparer marchandises et supports","layout":"entrepot",
+    "context":"Le dépôt reçoit des cartons de biscuits, un liquide alimentaire en citerne et des palettes vides consignées. Les articles vendus au client doivent être distingués des supports qui retournent au fournisseur.",
+    "stations":[["Biscuits","colis","Emballés · en cartons"],["Liquide","vrac","En citerne · en vrac"],["Palettes","palette","Vides · consignées"],["Zone retour","quai","Reprend les supports"]],
+    "route":"CD","marks":{"A":"Colis","B":"Vrac"},
+    "questions":[["Quelle marchandise est transportée en vrac ?","B, le liquide en citerne."],["Quel élément passe de C à D et pourquoi ?","Les palettes vides sont des supports consignés. Elles repartent au fournisseur."],["Quel contrôle reste nécessaire sur A avant la mise en stock ?","Vérifiez entre autres l’état des cartons, l’identification et les exigences de stockage des biscuits."]]
+  },
+  {
+    "module":"106","title":"Trier les déchets au point de collecte","layout":"entrepot",
+    "context":"Trois déchets sortent du stock : un carton sec, un bidon avec reste de produit signalé et une batterie usagée. Les règles affichées correspondent au site de collecte utilisé.",
+    "stations":[["Carton","dechets","Papier et carton propres"],["Déchets spéciaux","vrac","Produits avec restes"],["Batteries","batterie","Collecte séparée"],["Ordures","dechets","Résiduels uniquement"]],
+    "marks":{"A":"Carton","B":"Bidon","C":"Batterie"},"plan":true,
+    "questions":[["Quel déchet nécessite de consulter l’étiquette avant la remise au collecteur ?","Le bidon avec reste de produit."],["Affectez les trois déchets sur le plan.","Carton en A, bidon en B et batterie en C."],["Le carton est imprégné du liquide du bidon. Pourquoi ne va-t-il plus en A ?","A reçoit du carton propre. Signalez la contamination et suivez la filière prévue pour ce déchet."]]
+  },
+  {
+    "module":"107","title":"Prolonger l’usage des bacs","layout":"atelier",
+    "context":"Sur 30 bacs revenus du client, 22 sont intacts, 6 sont réparables et 2 ne le sont pas. Le site privilégie la réutilisation puis la réparation avant le recyclage.",
+    "stations":[["Retour","quai","30 bacs à examiner"],["Réemploi","bacs","Bacs intacts"],["Atelier de réparation","atelier","Bacs réparables"],["Recyclage","dechets","Matière des bacs non réparables"]],
+    "marks":{"B":"22","C":"6","D":"2"},"plan":true,
+    "questions":[["Quels bacs repartent directement en service ?","Les 22 bacs intacts."],["Répartissez les 30 bacs sur le plan suivant la hiérarchie indiquée.","22 en B, 6 en C et 2 en D."],["Combien de bacs peuvent revenir en usage si 5 des 6 réparations réussissent ?","22 + 5 = 27. Trois bacs restent exclus du réemploi."]]
+  },
+  {
+    "module":"108","title":"Comparer deux circuits de valorisation","layout":"reseau",
+    "context":"Deux circuits offrent une destination autorisée pour 1 000 kg de plastique trié. Le tableau indique les masses effectivement valorisées et celles dirigées vers un autre traitement.",
+    "stations":[["Départ","dechets","1 000 kg triés"],["Filière locale","atelier","780 kg valorisés"],["Filière lointaine","conteneur","830 kg valorisés"],["Traçabilité","feuille","Preuve de destination pour chaque lot"]],
+    "marks":{"B":"78 %","C":"83 %"},
+    "questions":[["Quel circuit valorise le plus ? Calculez l’écart.","C valorise 830 − 780 = 50 kg de plus."],["Calculez les taux de valorisation.","B : 78 %. C : 83 %."],["De quelles informations supplémentaires avez-vous besoin pour comparer l’ensemble des impacts ?","Par exemple le transport, l’énergie du traitement, le devenir du résidu et les preuves de destination."]]
+  },
+  {
+    "module":"109","title":"Protéger les données au quai","layout":"bureau",
+    "context":"Une liste de livraison avec les noms et adresses doit être accessible uniquement à l’équipe chargée du trajet. Un visiteur attend près du quai et demande une copie.",
+    "stations":[["Écran public","poste","Visible du passage"],["Compte d’équipe","bureau","Accès réservé aux personnes autorisées"],["Imprimante commune","feuille","Documents accessibles au passage"],["Remise à l’équipe","quai","Vérification de l’identité du demandeur"]],
+    "route":"BD",
+    "questions":[["Quel canal utilisez-vous pour la liste et pourquoi ?","B, pour limiter l’accès aux personnes autorisées."],["Quels risques les postes A et C posent-ils ?","Le passage peut lire l’écran ou récupérer un document sans autorisation."],["Faut-il donner une copie au visiteur sur sa seule demande ?","Vérifiez son autorisation et transmettez uniquement les données nécessaires par le canal prévu."]]
+  },
+  {
+    "module":"110","title":"Piloter la circulation et la disponibilité du stock","layout":"entrepot",
+    "context":"Un opérateur déplace 4 cartons de l’adresse B à C. Le logiciel affiche encore 15 cartons en B et 9 en C. Les cartons ont la même référence et aucun autre mouvement n’a eu lieu.",
+    "stations":[["Saisie","bureau","Registre des mouvements"],["Adresse B","rayonnage","15 cartons avant transfert"],["Adresse C","rayonnage","9 cartons avant transfert"],["Préparation","atelier","Prélèvement sur la bonne adresse"]],
+    "route":"BC","marks":{"B":"11","C":"13"},"plan":true,
+    "questions":[["Quel mouvement le stock doit-il enregistrer ?","Un transfert interne de 4 cartons de B vers C."],["Indiquez les quantités après mouvement sur le plan.","15 − 4 = 11 cartons en B et 9 + 4 = 13 en C."],["Pourquoi la quantité totale n’est-elle pas suffisante pour préparer une commande ?","Le préparateur doit connaître la quantité disponible à chaque emplacement pour trouver les cartons."]]
+  }
+]

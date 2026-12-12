@@ -47,6 +47,7 @@ export type LogistiqueType = ExerciseType & {
   diploma: LogistiqueDiploma
   module: string
   kind: LogistiqueKind
+  defaultPresentation?: LogistiquePresentation
 }
 
 function prefix(diploma: LogistiqueDiploma) {
@@ -54,7 +55,7 @@ function prefix(diploma: LogistiqueDiploma) {
 }
 
 const distributionModules = distributionCurriculum.map(({ code, title }) => ({
-  code, title: `Option Distribution — ${title}`, theme: '600', year: { CFC: 3, AFP: null }, theoryOnly: true,
+  code, title: `Option Distribution — ${title}`, theme: '600', year: { CFC: 3, AFP: null }, distributionOption: true,
 }))
 const curriculumModules = [...curriculum.modules, ...distributionModules].sort((a, b) => a.code.localeCompare(b.code))
 
@@ -69,7 +70,7 @@ const subthemes = LOGISTIQUE_BANKS.flatMap(({ id: domain, diploma }) =>
       topic: `${prefix(diploma)}-theme-${theme}`,
       label: `${code} — ${title}`,
       year: year[diploma],
-      theoryOnly: 'theoryOnly' in module && module.theoryOnly,
+      distributionOption: 'distributionOption' in module && module.distributionOption === true,
     }]
   }),
 )
@@ -81,12 +82,17 @@ export const logistiqueTopics: Topic[] = LOGISTIQUE_BANKS.flatMap(({ id: domain,
   }),
 )
 
+function supportsKind(module: { distributionOption: boolean }, kind: LogistiqueKind) {
+  return !module.distributionOption || kind === 'theorie' || kind === 'situation'
+}
+
 export const logistiqueTypes: LogistiqueType[] = subthemes.flatMap((subtheme) =>
-  (subtheme.theoryOnly ? kinds.filter(({ id }) => id === 'theorie') : kinds).map((kind) => ({
+  kinds.filter(({ id }) => supportsKind(subtheme, id)).map((kind) => ({
   domain: subtheme.domain,
   diploma: subtheme.diploma,
   module: subtheme.code,
   kind: kind.id,
+  ...(subtheme.distributionOption && kind.id === 'situation' ? { defaultPresentation: 'plan-3d' as const } : {}),
   id: `${prefix(subtheme.diploma)}-${subtheme.code}-${kind.id}`,
   topic: subtheme.topic,
   label: kind.label,
@@ -131,7 +137,8 @@ export function logistiqueModules(domain: LogistiqueDomain) {
 export function logistiqueTypeForSubtheme(subthemeId: string, previousType: string) {
   const subtheme = subthemes.find(({ id }) => id === subthemeId)
   if (!subtheme) return undefined
-  const kind = subtheme.theoryOnly ? 'theorie' : logistiqueType(previousType)?.kind ?? kinds[0].id
+  const previousKind = logistiqueType(previousType)?.kind ?? kinds[0].id
+  const kind = supportsKind(subtheme, previousKind) ? previousKind : 'theorie'
   return typesById.get(`${prefix(subtheme.diploma)}-${subtheme.code}-${kind}`)
 }
 
@@ -146,11 +153,15 @@ export function isLogistiqueReferenceType(typeId: string) {
   return kind === 'objectifs-apercu' || kind === 'theorie' || kind === 'glossaire'
 }
 
+export function logistiqueModulesForKind(type: Pick<LogistiqueType, 'domain' | 'kind'>) {
+  return logistiqueModules(type.domain).filter((module) => supportsKind(module, type.kind))
+}
+
 export function validLogistiqueSelection(type: LogistiqueType, selection: unknown): boolean {
   if (selection === undefined) return true
   if (!selection || typeof selection !== 'object' || Array.isArray(selection) ||
       isLogistiqueReferenceType(type.id) || !('modules' in selection) || !Array.isArray(selection.modules)) return false
-  const allowed = new Set(logistiqueModules(type.domain).filter(({ theoryOnly }) => !theoryOnly).map(({ code }) => code))
+  const allowed = new Set(logistiqueModulesForKind(type).map(({ code }) => code))
   const modules = selection.modules
   if (modules.length > allowed.size || new Set(modules).size !== modules.length ||
       !modules.every((module) => typeof module === 'string' && allowed.has(module))) return false
@@ -166,8 +177,8 @@ export function validLogistiqueGapMode(type: LogistiqueType, mode: unknown): boo
   return mode === undefined || (type.kind === 'verification' && (mode === 'sans-liste' || mode === 'avec-liste'))
 }
 
-export function logistiquePresentationFor(block: Pick<ExerciseBlock, 'logistiquePresentation' | 'logistiqueGapMode'>) {
-  return block.logistiquePresentation ?? block.logistiqueGapMode
+export function logistiquePresentationFor(block: Pick<ExerciseBlock, 'exerciseType' | 'logistiquePresentation' | 'logistiqueGapMode'>) {
+  return block.logistiquePresentation ?? block.logistiqueGapMode ?? logistiqueType(block.exerciseType)?.defaultPresentation
 }
 
 export const logistiquePresentationLabels = {

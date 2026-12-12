@@ -1,0 +1,44 @@
+[
+  {
+    "module":"501","title":"Passer des composants au produit fini","layout":"atelier",
+    "context":"Pour assembler un kit il faut deux boîtiers et trois fixations. L’atelier possède 18 boîtiers et 21 fixations. Aucune pièce n’est endommagée.",
+    "stations":[["Boîtiers","bacs","18 unités"],["Fixations","bacs","21 unités"],["Montage","atelier","2 boîtiers et 3 fixations par kit"],["Produits finis","palette","Kits complets"]],
+    "route":"CD","marks":{"D":"7 kits"},"plan":true,
+    "questions":[["Quel composant limite le nombre de kits complets ?","Les fixations. Elles permettent 7 kits, les boîtiers 9 kits."],["Inscrivez sur le plan le nombre de kits à la sortie et calculez les restes.","7 en D. Il reste 18 − 14 = 4 boîtiers et 21 − 21 = 0 fixation."],["Combien de fixations supplémentaires faudrait-il pour utiliser tous les boîtiers ?","Pour 9 kits : 27 fixations. Il en manque 6."]]
+  },
+  {
+    "module":"502","title":"Alimenter le poste avant une rupture","layout":"atelier",
+    "context":"Le poste consomme un bac toutes les 12 minutes. Il a trois bacs pleins, dont celui utilisé à partir de maintenant. Le circuit de réapprovisionnement demande 28 min après le signal.",
+    "stations":[["Réserve","rayonnage","Bacs pleins disponibles"],["Signal","lecteur","Déclenche le circuit"],["Poste","atelier","3 bacs · 12 min par bac"],["Retour","bacs","Bacs vides repris"]],
+    "route":"BAC","plan":true,
+    "questions":[["Dans combien de minutes le poste risque-t-il de manquer de bacs ?","3 × 12 = 36 min."],["Tracez le circuit du signal au réapprovisionnement et calculez sa marge si vous l’activez maintenant.","B → A → C, puis récupération éventuelle des vides. 36 − 28 = 8 min."],["Est-il encore possible d’attendre 10 min avant de signaler ?","Non. Les bacs arriveraient après 10 + 28 = 38 min, soit 2 min après la rupture."]]
+  },
+  {
+    "module":"503","title":"Trouver le poste qui limite la ligne","layout":"atelier",
+    "context":"Toutes les pièces passent par la coupe, le montage puis le contrôle. Les trois postes travaillent en parallèle sur un flux régulier pendant deux heures, hors démarrage et arrêts.",
+    "stations":[["Coupe","atelier","45 pièces par heure"],["Montage","atelier","32 pièces par heure"],["Contrôle","lecteur","40 pièces par heure"],["Sortie","palette","Pièces terminées"]],
+    "route":"ABCD","marks":{"B":"Goulot","D":"64"},"plan":true,
+    "questions":[["Quel poste fixe la cadence maximale de la ligne ?","B, le montage, avec 32 pièces par heure."],["Tracez le flux et calculez la sortie maximale sur deux heures.","A → B → C → D. 2 × 32 = 64 pièces."],["Si le montage passe à 42 par heure, quel poste devient limitant ?","C, le contrôle, à 40 pièces par heure."]]
+  },
+  {
+    "module":"504","title":"Raccourcir le trajet des pièces","layout":"atelier",
+    "context":"Le même lot passe de la coupe au montage puis au contrôle. Le trajet actuel fait un détour par le tampon B. Un transfert direct de la coupe au montage est autorisé si le montage peut recevoir le lot.",
+    "stations":[["Coupe","atelier","A → B : 12 m. A → C : 17 m"],["Tampon","rayonnage","B → C : 14 m"],["Montage","atelier","C → D : 10 m"],["Contrôle","lecteur","Arrivée"]],
+    "route":"ACD","plan":true,
+    "questions":[["Calculez le trajet actuel via le tampon.","12 + 14 + 10 = 36 m."],["Tracez le trajet court et calculez le gain par lot.","A → C → D : 17 + 10 = 27 m. Gain de 9 m."],["Quand gardez-vous le trajet par B malgré sa longueur ?","Quand le montage ne peut pas recevoir directement le lot et que le tampon est nécessaire."]]
+  },
+  {
+    "module":"505","title":"Affecter deux commandes aux créneaux libres","layout":"atelier",
+    "context":"La commande X prend 35 min et doit être prête à 10 h 30. La commande Y prend 50 min et doit être prête à 12 h. Chaque commande occupe un créneau continu.",
+    "stations":[["Créneau A","atelier","09 h 30 à 10 h 10"],["Créneau B","atelier","10 h 15 à 10 h 45"],["Créneau C","atelier","11 h à 12 h"],["Planification","bureau","Priorité à la première échéance"]],
+    "marks":{"A":"X","C":"Y"},
+    "questions":[["Où planifiez-vous X pour tenir son échéance ?","En A, qui offre 40 min et permet de finir à 10 h 05."],["Dans quel créneau placez-vous Y et à quelle heure se termine-t-elle ?","En C, à partir de 11 h. Elle se termine à 11 h 50."],["Si X demande 45 min, quelle alerte formulez-vous ?","A est trop court, B aussi, et C est après l’échéance. Il faut adapter la planification ou l’engagement."]]
+  },
+  {
+    "module":"506","title":"Repérer un défaut dans la production","layout":"atelier",
+    "context":"La largeur cible d’une pièce est de 40 mm, tolérance ± 0,5 mm. Trois pièces ont été mesurées. Une pièce hors tolérance doit passer en zone d’isolement.",
+    "stations":[["Pièce A","produit","39,6 mm"],["Pièce B","produit","40,5 mm"],["Pièce C","produit","40,8 mm"],["Isolement","barriere","Pièce à écarter avant décision"]],
+    "route":"CD","plan":true,
+    "questions":[["Donnez l’intervalle des largeurs conformes.","De 39,5 à 40,5 mm, bornes comprises."],["Indiquez sur le plan la pièce hors tolérance et sa destination.","C mesure 40,8 mm. Envoyez-la en D."],["Pourquoi B est-elle conforme alors qu’elle dépasse la valeur cible ?","40,5 mm est exactement la borne supérieure permise."]]
+  }
+]

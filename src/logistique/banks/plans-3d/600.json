@@ -1,0 +1,177 @@
+[
+  {
+    "module":"601","title":"Préparer une commande sans oublier les unités","layout":"entrepot",
+    "context":"La commande demande 8 boîtes de vis V-02, 5 sachets E-04 et 12 rondelles R-12. La tournée commence au chariot et se termine au contrôle. Les adresses du magasin sont à sens unique A, B, C puis D.",
+    "stations":[["Allée A","rayonnage","V-02 · 25 boîtes"],["Allée B","rayonnage","R-12 · 50 pièces"],["Allée C","rayonnage","E-04 · 20 sachets"],["Contrôle D","lecteur","Quantités et références"]],
+    "route":"ABCD","marks":{"A":"8","B":"12","C":"5"},"plan":true,
+    "questions":[["Associez chaque code de la commande à son allée.","V-02 en A, R-12 en B, E-04 en C."],["Tracez la tournée. Inscrivez les quantités aux trois emplacements de prélèvement.","A : 8 boîtes. B : 12 pièces. C : 5 sachets. Fin au contrôle D."],["Le bon porte « 12 boîtes de rondelles ». Que faites-vous avant d’expédier ?","Faites clarifier l’unité. Douze pièces et douze boîtes ne représentent pas nécessairement la même quantité."]]
+  },
+  {
+    "module":"602","title":"Protéger le contenu sans surdimensionner","layout":"atelier",
+    "context":"L’objet fragile mesure 26 × 16 × 12 cm et pèse 2 kg. Son calage impose au moins 2 cm libres sur chaque face. Choisissez le plus petit emballage utilisable. Les dimensions sont intérieures.",
+    "stations":[["Boîte A","colis","28 × 20 × 16 cm · 3 kg max."],["Boîte B","colis","30 × 20 × 16 cm · 3 kg max."],["Boîte C","colis","36 × 25 × 20 cm · 4 kg max."]],
+    "marks":{"B":"30 × 20 × 16"},
+    "questions":[["Quelles dimensions minimales faut-il prévoir ?","30 × 20 × 16 cm, en ajoutant deux fois 2 cm à chaque dimension."],["Quelle boîte choisissez-vous ? Justifiez.","B. Elle respecte les dimensions et la charge. C convient aussi mais est plus grande."],["La boîte ne doit pas dépasser 3 kg en tout. Quel poids maximal reste-t-il pour le carton et le calage ?","3 − 2 = 1 kg au total pour le carton et le calage."]]
+  },
+  {
+    "module":"603","title":"Choisir le matériel avant le départ","layout":"quai",
+    "context":"La fiche d’arrimage établie par le responsable prévoit deux sangles homologuées en bon état, quatre protections d’angle et un tapis antidérapant. Vous vérifiez l’équipement disponible avant le départ.",
+    "stations":[["Palette chargée","palette","Arêtes vives"],["Kit B","bacs","Deux sangles intactes, deux protections"],["Kit C","bacs","Deux sangles intactes, quatre protections, tapis"],["Kit D","bacs","Une sangle coupée, quatre protections, tapis"]],
+    "marks":{"C":"Complet"},"plan":true,
+    "questions":[["Quel équipement manque dans B ?","Deux protections d’angle et le tapis."],["Indiquez sur le plan le kit à utiliser. Pourquoi D est-il écarté ?","C est complet. La sangle endommagée en D ne doit pas être utilisée."],["L’emplacement des points d’ancrage diffère du plan. Quelle décision prenez-vous ?","Arrêtez la préparation du départ et faites contrôler ou réviser l’arrimage selon la procédure."]]
+  },
+  {
+    "module":"604","title":"Choisir un canal pour quatre magasins","layout":"reseau",
+    "context":"Quatre magasins attendent chacun une demi-palette par jour. Le producteur peut envoyer des palettes entières à une plate-forme. L’objectif est de réduire les départs du producteur et de livrer chaque magasin tous les jours.",
+    "stations":[["Producteur","atelier","Prépare deux palettes complètes"],["Circuit direct","camion","Un départ par magasin"],["Plate-forme","depot","Fractionne et redistribue le jour même"],["Magasins","client","Quatre petits lots quotidiens"]],
+    "route":"ACD","plan":true,
+    "questions":[["Quel service du circuit indirect permet les quatre livraisons partielles ?","La plate-forme C fractionne les palettes et redistribue les lots."],["Tracez ce circuit depuis le producteur et calculez le nombre total de palettes équivalentes.","A → C → D. 4 × 0,5 = 2 palettes."],["Le site C ne fractionne plus le jour même. Quelle exigence faut-il vérifier à nouveau ?","Vérifiez si la plate-forme peut encore assurer la remise quotidienne aux quatre magasins."]]
+  },
+  {
+    "module":"605","title":"Expédier un objet avec preuve de remise","layout":"quai",
+    "context":"Un paquet de 1,5 kg doit être remis avec signature et suivi. Les offres fictives du tableau sont valables pour ses dimensions. Choisissez l’offre la moins chère qui remplit les exigences.",
+    "stations":[["Envoi éco","colis","6 CHF · sans suivi · sans signature"],["Envoi suivi","lecteur","8 CHF · suivi · sans signature"],["Envoi signé","comptoir","11 CHF · suivi et signature"],["Express signé","camion","19 CHF · suivi et signature"]],
+    "marks":{"C":"11 CHF"},
+    "questions":[["Quelle offre convient au prix minimal ?","C. Elle fournit le suivi et la signature pour 11 CHF."],["Pourquoi le suivi de B ne suffit-il pas dans ce cas ?","Le suivi ne fournit pas la signature demandée."],["Combien coûte l’option express de plus que votre choix ?","19 − 11 = 8 CHF de plus."]]
+  },
+  {
+    "module":"607","title":"Respecter l’heure limite d’un train fret","layout":"reseau",
+    "context":"La caisse est prête à 07 h 45. Le préacheminement dure 20 min et le contrôle au terminal 15 min. La caisse doit être contrôlée avant l’heure limite du train choisi.",
+    "stations":[["Dépôt","quai","Disponible à 07 h 45"],["Terminal","lecteur","20 min de trajet + 15 min de contrôle"],["Train C","rail","Limite 08 h 15 · départ 08 h 40"],["Train D","rail","Limite 09 h 00 · départ 09 h 30"]],
+    "route":"ABD","plan":true,
+    "questions":[["À quelle heure la caisse est-elle prête au terminal ?","07 h 45 + 20 min + 15 min = 08 h 20."],["Tracez le parcours et choisissez le premier train accessible.","A → B → D. Le premier train accessible est celui de 09 h 30."],["Si le contrôle dure 25 min, combien reste-t-il jusqu’à la limite du train D ?","La caisse est prête à 08 h 30. Il reste 30 min jusqu’à 09 h 00."]]
+  },
+  {
+    "module":"608","title":"Choisir une solution aérienne sous contrainte","layout":"reseau",
+    "context":"Le client a besoin d’une pièce de rechange avant 14 h. Le camion direct coûte 85 CHF. Le départ aérien du tableau est suivi de 30 min de traitement puis de 40 min de route.",
+    "stations":[["Pièce au dépôt","quai","Disponible à 07 h"],["Camion direct","camion","Remise prévue à 15 h 10"],["Vol","avion","Arrivée 12 h 35 · coût total 230 CHF"],["Client","client","Réception jusqu’à 14 h"]],
+    "route":"ACD","plan":true,
+    "questions":[["À quelle heure prévoit-on la remise par avion avec le trajet final ?","12 h 35 + 30 + 40 min = 13 h 45."],["Indiquez sur le plan le mode compatible et calculez le supplément.","A → C → D. 230 − 85 = 145 CHF de plus."],["Un retard aérien de 20 min est annoncé. Que communiquez-vous ?","Nouvelle remise à 14 h 05, après le créneau. Demandez une solution ou une adaptation du créneau."]]
+  },
+  {
+    "module":"609","title":"Vérifier le tonnage d’une barge","layout":"reseau",
+    "context":"Deux lots lourds vont au même port. La barge a une capacité de 92 t. Une partie du lot B peut rester pour la prochaine navette. Tous les éléments sont pesés en tonnes.",
+    "stations":[["Lot A","conteneur","45 t"],["Lot B","conteneur","42 t"],["Équipement embarqué","palette","8 t à compter dans la capacité"],["Barge","bateau","92 t au total"]],
+    "marks":{"A":"45 t","B":"39 t","C":"8 t","D":"92 t"},
+    "questions":[["Les deux lots et l’équipement peuvent-ils embarquer ensemble ?","45 + 42 + 8 = 95 t. La capacité est dépassée de 3 t."],["Quelle masse du lot B peut embarquer si A part en entier ?","92 − 45 − 8 = 39 t de B."],["Que doit confirmer le responsable du chargement même si le tonnage est respecté ?","Il doit confirmer l’équilibrage, la répartition et les conditions de sécurité du chargement."]]
+  },
+  {
+    "module":"610","title":"Suivre une unité de transport combiné","layout":"reseau",
+    "context":"Une caisse mobile part de l’usine. Le premier trajet routier dure 45 min, le rail 4 h et le dernier trajet routier 30 min. Chaque terminal prend 20 min pour transborder l’unité.",
+    "stations":[["Usine","atelier","Chargement initial"],["Terminal de départ","conteneur","Route vers rail"],["Terminal d’arrivée","rail","Rail vers route"],["Client","client","Déchargement final"]],
+    "route":"ABCD","plan":true,
+    "questions":[["Que transborde-t-on aux terminaux ?","La caisse mobile entière est transférée d’un mode à l’autre."],["Tracez dans l’ordre les étapes et calculez la durée totale.","A → B → C → D. 45 + 20 + 240 + 20 + 30 = 355 min, soit 5 h 55."],["Que vérifier si le trajet ferroviaire est interrompu ?","Confirmez l’heure d’arrivée révisée et la disponibilité du transport routier au terminal d’arrivée."]]
+  },
+  {
+    "module":"611","title":"Répartir le prélèvement entre deux commandes","layout":"entrepot",
+    "context":"Les commandes X et Y demandent respectivement 7 et 5 unités R-80. Le système propose de prélever en une seule fois. Le stock R-81 est voisin et ne peut pas être substitué.",
+    "stations":[["Adresse A","rayonnage","R-80 · 16 unités"],["Adresse B","rayonnage","R-81 · 20 unités"],["Bac X","bacs","7 unités R-80"],["Bac Y","bacs","5 unités R-80"]],
+    "marks":{"A":"−12","C":"+7","D":"+5"},"plan":true,
+    "questions":[["Combien retirez-vous de quelle adresse ?","12 unités R-80 en A."],["Inscrivez les quantités dans les deux bacs et vérifiez le reliquat en rayon.","C : 7. D : 5. 16 − 12 = 4 unités R-80 en A."],["Un bac porte deux étiquettes de commande. Que faites-vous avant de remplir le bac ?","Isolez le bac, vérifiez son identité et retirez l’étiquette obsolète selon la procédure."]]
+  },
+  {
+    "module":"613","title":"Analyser les remises d’une tournée","layout":"reseau",
+    "context":"Le tableau présente les remises prévues et à l’heure par secteur. Le taux global de ponctualité se calcule sur le nombre total de remises prévues. Le seuil interne est de 95 %.",
+    "stations":[["Secteur A","client","19 à l’heure sur 20"],["Secteur B","client","26 à l’heure sur 30"],["Secteur C","client","50 à l’heure sur 50"],["Contrôle","bureau","Cible : 95 %"]],
+    "marks":{"B":"4 retards","D":"95 %"},"plan":true,
+    "questions":[["Quel secteur a le plus de retards ? Quantifiez-les.","B. 30 − 26 = 4 retards."],["Repérez le secteur à examiner d’abord, puis calculez la ponctualité globale.","B est prioritaire. (19 + 26 + 50) ÷ 100 = 95 %, seuil atteint."],["Pourquoi ne faut-il pas faire la moyenne simple des trois taux de secteur ?","Les secteurs ne comptent pas le même nombre de remises. Calculez sur les volumes cumulés."]]
+  },
+  {
+    "module":"614","title":"Trouver un dépôt ouvert et compatible","layout":"reseau",
+    "context":"Il est 18 h 10. Vous devez déposer aujourd’hui un colis de 17 kg et recevoir une preuve de dépôt. Les trois lieux appliquent les règles du tableau.",
+    "stations":[["Consigne A","porte","Ouverte · 15 kg max. · reçu numérique"],["Point B","comptoir","Ferme à 18 h 30 · 20 kg max. · reçu"],["Guichet C","comptoir","Ferme à 18 h · 30 kg max. · reçu"],["Départ","camion","10 min de trajet jusqu’à B"]],
+    "route":"DB","plan":true,
+    "questions":[["Quel point est compatible et encore accessible ?","B. 17 kg ≤ 20 kg et arrivée à 18 h 20, avant fermeture."],["Tracez le trajet retenu et calculez le temps disponible sur place.","D → B. Il reste 10 min avant la fermeture."],["Le point B ne peut pas donner de reçu. Quelle exigence n’est plus remplie ?","La preuve de dépôt manque. Cherchez un point qui en fournit ou convenez d’un autre dépôt."]]
+  },
+  {
+    "module":"615","title":"Trier les envois avant leur départ","layout":"quai",
+    "context":"Le plan du centre utilise le circuit A pour les lettres du secteur Nord, B pour les lettres du secteur Sud et C pour tous les colis. Toute adresse illisible doit d’abord passer au poste D.",
+    "stations":[["Lettres Nord","bacs","Secteur Nord, format lettre"],["Lettres Sud","bacs","Secteur Sud, format lettre"],["Colis","colis","Tous secteurs"],["Contrôle d’adresse","lecteur","Renvoi vers un circuit après vérification"]],
+    "marks":{"A":"N1","B":"S2","C":"P3","D":"I4"},"plan":true,
+    "questions":[["Quel poste traite une adresse illisible avant le tri ?","D, le contrôle d’adresse."],["Placez N1 lettre Nord, S2 lettre Sud, P3 colis Sud et I4 à l’adresse illisible sur le plan.","N1 en A, S2 en B, P3 en C et I4 en D."],["I4 est reconnu comme colis Nord. Où part-il ensuite ?","Au circuit colis C, quel que soit le secteur."]]
+  },
+  {
+    "module":"616","title":"Éviter un départ avec un sac non scanné","layout":"quai",
+    "context":"Douze sacs doivent quitter le centre à 21 h. Onze scans de sortie sont synchronisés. Le sac restant a été repéré physiquement au quai mais n’a pas été enregistré. La procédure exige le rapprochement avant départ.",
+    "stations":[["Tri","convoyeur","Sacs regroupés par tournée"],["Lecture","lecteur","11 scans synchronisés"],["Aire de sortie","palette","12 sacs présents"],["Quai","quai","Départ 21 h"]],
+    "route":"ABCD","plan":true,
+    "questions":[["Quel est l’écart entre le quai et le registre ?","Un sac présent mais non enregistré."],["Indiquez sur le plan le circuit normal. Où faites-vous vérifier le sac en écart ?","A → B → C → D. Vérifiez son identifiant et son scan au poste B."],["Pourquoi compter les sacs présents ne permet-il pas de retrouver l’élément manquant dans le système ?","Le nombre seul ne donne pas l’identité du sac. Rapprochez les identifiants."]]
+  },
+  {
+    "module":"617","title":"Préparer les sacs suivant la tournée","layout":"fourgon",
+    "context":"Le fourgon est accessible uniquement par l’arrière. Il dessert d’abord le Centre, puis le Parc et enfin la Gare. Les sacs doivent sortir sans déplacement des sacs destinés aux arrêts suivants.",
+    "stations":[["Fond du fourgon","camion","Côté cabine"],["Milieu","bacs","Deuxième place"],["Portes","quai","Sortie arrière"]],
+    "marks":{"A":"Gare","B":"Parc","C":"Centre"},"plan":true,
+    "questions":[["Quels sacs doivent être accessibles en premier ?","Ceux du Centre, premier arrêt."],["Inscrivez les trois destinations dans les places sur le plan.","A Gare, B Parc, C Centre."],["Dans quel ordre chargez-vous les sacs à partir du fourgon vide ?","Gare, Parc, Centre, en gardant les sacs du premier arrêt près de la sortie."]]
+  },
+  {
+    "module":"618","title":"Séparer piétons et véhicules au dépôt","layout":"quai",
+    "context":"Le véhicule manœuvre près du quai. Un colis déborde de sa zone et oblige le piéton à prendre un raccourci. Le parcours B–D est balisé et séparé de la manœuvre.",
+    "stations":[["Manœuvre","camion","Zone véhicule"],["Entrée piétons","porte","Accès balisé"],["Raccourci","barriere","Croise la marche arrière"],["Guichet","comptoir","Arrivée du parcours piéton"]],
+    "route":"BD","plan":true,
+    "questions":[["Quel risque pose le raccourci C ?","Il place le piéton dans la zone de marche arrière du véhicule."],["Tracez le trajet piéton autorisé et nommez le point à sécuriser.","B → D. Maintenez la séparation en C et faites dégager l’obstacle selon la procédure."],["La voie balisée est elle aussi bloquée. Quelle décision prenez-vous ?","Attendez dans la zone sûre et signalez le blocage. Utilisez un itinéraire autorisé après validation."]]
+  },
+  {
+    "module":"619","title":"Évaluer les kilomètres évités sans retard","layout":"reseau",
+    "context":"Les deux trajets relient le dépôt au même client. Le créneau laisse 35 min. À consommation moyenne égale de 8 L/100 km, choisissez la solution la plus courte qui respecte le créneau.",
+    "stations":[["Dépôt","quai","Départ maintenant"],["Trajet B","camion","24 km · 30 min"],["Trajet C","camion","18 km · 34 min"],["Client","client","Réception dans 35 min au plus"]],
+    "route":"ACD",
+    "questions":[["Quel trajet retenez-vous et quelle marge reste-t-il ?","C. Il dure 34 min, soit une marge de 1 min."],["Estimez le carburant économisé par rapport à B.","(24 − 18) × 8 ÷ 100 = 0,48 L."],["Un détour ajoute 4 min à C. Quel trajet satisfait encore le délai ?","C prendrait 38 min. B prend toujours 30 min et reste compatible."]]
+  },
+  {
+    "module":"620","title":"Appliquer les règles de remise","layout":"reseau",
+    "context":"La fiche de distribution indique les autorisations pour trois colis. Aucun dépôt en lieu sûr n’est autorisé hors des cas explicitement indiqués. Les destinataires A et C sont présents.",
+    "stations":[["Destinataire A","client","Colis standard · personne présente"],["Destination B","porte","Colis signé · personne absente"],["Destinataire C","client","Remise nominative · identité confirmée"],["Dépôt","quai","Retour des envois non remis"]],
+    "marks":{"A":"Remis","B":"Avis / retour","C":"Remis","D":"Colis B"},"plan":true,
+    "questions":[["Quels colis peuvent être remis ?","A et C, en appliquant le mode de remise propre à chacun."],["Indiquez sur le plan le statut des trois colis et le mouvement de B.","A et C remis. B avis selon procédure puis retour au dépôt D."],["Un voisin propose de signer pour B. Que vérifiez-vous avant une remise à un tiers ?","Vérifiez si la procédure et les conditions de remise autorisent ce tiers. Sinon, maintenez le statut non remis."]]
+  },
+  {
+    "module":"621","title":"Traiter trois envois non distribuables","layout":"quai",
+    "context":"Vous êtes au retour de tournée. Le système indique une réexpédition validée pour le colis 17, un retour expéditeur pour le 22 et une adresse à vérifier pour le 35.",
+    "stations":[["Nouvelles adresses","lecteur","Mettre à jour et réexpédier"],["Retours","colis","Renvoyer à l’expéditeur"],["Recherches","bureau","Retenir jusqu’à décision"],["Arrivées retour","quai","Colis 17, 22 et 35"]],
+    "marks":{"A":"17","B":"22","C":"35"},"plan":true,
+    "questions":[["Quel colis ne peut pas quitter le dépôt immédiatement ?","Le 35. L’adresse est encore à vérifier."],["Placez les trois colis dans les zones appropriées du plan.","17 en A, 22 en B, 35 en C."],["Quelle donnée faut-il confirmer avant de réexpédier le 17 ?","La nouvelle destination et l’ordre de réexpédition, puis la mise à jour du suivi."]]
+  },
+  {
+    "module":"622","title":"Accepter un dépôt commercial conforme","layout":"quai",
+    "context":"L’entreprise déclare 28 colis d’un même produit postal. Les colis sont remis en trois bacs. Un code illisible peut être corrigé au contrôle avant acceptation.",
+    "stations":[["Bac A","bacs","10 colis lisibles"],["Bac B","bacs","10 colis lisibles"],["Bac C","bacs","8 colis, dont un code illisible"],["Contrôle","lecteur","Vérifie quantité et identifiants"]],
+    "marks":{"C":"Code à corriger","D":"28 colis"},"plan":true,
+    "questions":[["Le total physique est-il conforme à la déclaration ?","10 + 10 + 8 = 28, oui."],["Indiquez sur le plan quel bac demande une action et où la faire.","C doit passer au contrôle D pour le code illisible."],["Quand validez-vous le dépôt dans son ensemble ?","Après résolution et rapprochement de l’identifiant selon la procédure, pas sur la seule quantité."]]
+  },
+  {
+    "module":"623","title":"Vérifier la facture d’une tournée","layout":"bureau",
+    "context":"Le forfait de la tournée est de 30 CHF. Chaque remise avec signature ajoute 2,50 CHF. Une tentative non remise ne donne pas lieu à ce supplément. La facture affiche 47,50 CHF.",
+    "stations":[["Secteur A","client","4 remises signées"],["Secteur B","client","2 remises signées"],["Secteur C","porte","1 tentative non remise"],["Facturation","bureau","Forfait 30 CHF"]],
+    "marks":{"D":"45 CHF"},
+    "questions":[["Quel montant obtenez-vous avec les remises confirmées ?","30 + (4 + 2) × 2,50 = 45 CHF."],["D’où vient vraisemblablement l’écart avec la facture ?","L’écart de 2,50 CHF correspond à l’ajout de la tentative en C."],["Quelle pièce vérifiez-vous avant de demander la correction ?","Vérifiez le relevé des statuts de remise ou les preuves de remise et le tarif convenu."]]
+  },
+  {
+    "module":"624","title":"Préparer un envoi international contrôlé","layout":"quai",
+    "context":"La procédure de ce dossier d’export exige quatre champs concordants sur les documents et l’envoi : description, quantité, valeur et destinataire. Les autres pièces du dossier sont déjà validées.",
+    "stations":[["Colis prêt","colis","8 lampes · destinataire correct"],["Facture","feuille","8 lampes · valeur 240 CHF"],["Déclaration","bureau","6 lampes · valeur 240 CHF"],["Sortie export","quai","Dossier complet exigé"]],
+    "route":"ABCD","marks":{"C":"6 → 8"},"plan":true,
+    "questions":[["Quelle discordance bloque l’envoi ?","La déclaration C indique 6 lampes alors que le colis et la facture en indiquent 8."],["Repérez la correction sur le plan et le point où le colis doit attendre.","Corriger et vérifier C. L’envoi attend avant la sortie D."],["Pourquoi n’est-il pas suffisant de retrouver la même valeur totale ?","La quantité est une donnée distincte à contrôler. Une valeur identique ne corrige pas la discordance."]]
+  },
+  {
+    "module":"625","title":"Repérer une étiquette illisible ou mal posée","layout":"atelier",
+    "context":"Trois colis ont la bonne destination. La règle du poste impose une seule adresse visible sur une face plane et un code sans pli ni recouvrement.",
+    "stations":[["Colis A","colis","Adresse sur un angle"],["Colis B","colis","Code à plat · ancienne adresse visible"],["Colis C","colis","Une adresse lisible, code à plat"],["Réétiquetage","lecteur","Correction et contrôle de lecture"]],
+    "marks":{"A":"Reposer","B":"Masquer l’ancienne","C":"Conforme"},"plan":true,
+    "questions":[["Quel colis peut passer au contrôle final sans modification ?","C."],["Notez la correction à faire sur A et sur B.","A : poser l’étiquette à plat. B : rendre indisponible l’ancienne adresse selon la procédure."],["Que vérifiez-vous après avoir changé une étiquette ?","Vérifiez la concordance avec l’envoi et la lecture du code et de l’adresse."]]
+  },
+  {
+    "module":"626","title":"Choisir une répartition sans écraser les colis","layout":"quai",
+    "context":"Le camion offre 8 m³ utiles et une charge maximale de 1 000 kg. Les lots lourds restent au sol. Les colis fragiles ne supportent aucune charge au-dessus. Les trois lots peuvent être chargés côte à côte.",
+    "stations":[["Lot lourd","palette","3 m³ · 550 kg"],["Fragile","colis","2 m³ · 110 kg"],["Lot léger","bacs","2 m³ · 180 kg"],["Camion","camion","8 m³ utiles · 1 000 kg max."]],
+    "marks":{"A":"Au sol","B":"Sans gerbage","D":"7 m³ · 840 kg"},"plan":true,
+    "questions":[["Calculez le volume et la masse à charger.","3 + 2 + 2 = 7 m³ et 550 + 110 + 180 = 840 kg."],["Indiquez sur le plan les deux contraintes de placement qui concernent A et B.","A, lot lourd, doit être au sol. B, fragile, doit rester sans charge au-dessus."],["Peut-on ajouter un lot d’un mètre cube et de 170 kg ?","Non. Le volume atteindrait 8 m³ mais la masse 1 010 kg, soit 10 kg de trop."]]
+  },
+  {
+    "module":"627","title":"Faire revenir les supports réutilisables","layout":"quai",
+    "context":"Au retour de tournée, vous comptabilisez 14 bacs propres, 4 sales et 2 fendus. Les bacs sales sont lavables. Les bacs fendus sont hors service jusqu’à réparation ou réforme.",
+    "stations":[["Retour","quai","Total attendu : 20"],["Réemploi","bacs","Bacs propres"],["Lavage","atelier","Bacs sales à remettre en état"],["Quarantaine","barriere","Bacs fendus"]],
+    "marks":{"B":"14","C":"4","D":"2"},"plan":true,
+    "questions":[["Vérifiez le total qui revient au dépôt.","14 + 4 + 2 = 20 bacs, conforme au total prévu."],["Inscrivez sur le plan le nombre de bacs dans chaque circuit.","14 en B, 4 en C, 2 en D."],["Combien redeviennent utilisables si le lavage réussit et que rien n’est réparé ?","14 + 4 = 18 utilisables en tout. Les 2 fendus restent hors service."]]
+  }
+]

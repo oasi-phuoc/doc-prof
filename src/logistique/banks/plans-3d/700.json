@@ -1,0 +1,37 @@
+[
+  {
+    "module":"701","title":"Rapprocher le comptage des adresses","layout":"entrepot",
+    "context":"Les trois cases contiennent le même article. Vous recensez les quantités physiques de chaque case, puis vous comparez au stock informatique attendu par adresse.",
+    "stations":[["A-01-01","rayonnage","Compté 24 · système 24"],["A-01-02","rayonnage","Compté 19 · système 20"],["A-02-01","rayonnage","Compté 13 · système 12"],["Inventaire","lecteur","Les mouvements sont suspendus"]],
+    "marks":{"A":"0","B":"−1","C":"+1"},"plan":true,
+    "questions":[["Calculez les totaux physique et informatique.","24 + 19 + 13 = 56. Système : 24 + 20 + 12 = 56."],["Inscrivez les écarts par adresse sur le plan.","A : 0. B : −1. C : +1."],["Pourquoi vérifier les deux adresses si le total concorde ?","Un déplacement d’une case à l’autre peut masquer un écart global nul. Vérifiez les identifiants et les mouvements."]]
+  },
+  {
+    "module":"702","title":"Comparer deux solutions de stockage","layout":"entrepot",
+    "context":"Il faut stocker 36 palettes pendant deux mois complets. Le site interne a 30 places. Les coûts s’appliquent à chaque place occupée et à chaque mois.",
+    "stations":[["Stock interne","rayonnage","30 places à 12 CHF/mois chacune"],["Stock externe","depot","Places disponibles à 19 CHF/mois"],["Gestion","bureau","Frais fixes externes : 50 CHF une fois"]],
+    "marks":{"A":"30","B":"6"},
+    "questions":[["Combien de palettes doivent aller dehors si l’interne est rempli ?","36 − 30 = 6 palettes au stock externe."],["Calculez le coût pour deux mois, frais inclus.","30 × 12 × 2 + 6 × 19 × 2 + 50 = 998 CHF."],["Combien coûterait le tout à l’externe ? Quel est le gain du plan mixte ?","36 × 19 × 2 + 50 = 1 418 CHF. Gain de 420 CHF."]]
+  },
+  {
+    "module":"703","title":"Budgéter le personnel des postes","layout":"atelier",
+    "context":"La demi-journée couvre trois postes. Les heures indiquées sont les heures imputées par opérateur. Le tarif à l’heure est identique pour les opérateurs d’un même poste.",
+    "stations":[["Réception","quai","2 personnes × 4 h à 34 CHF/h"],["Préparation","atelier","3 personnes × 4 h à 32 CHF/h"],["Contrôle","lecteur","1 personne × 3 h à 38 CHF/h"],["Budget","bureau","Plafond : 800 CHF"]],
+    "marks":{"A":"272 CHF","B":"384 CHF","C":"114 CHF","D":"770 CHF"},
+    "questions":[["Calculez le montant imputé à chaque poste.","A : 272 CHF. B : 384 CHF. C : 114 CHF."],["Vérifiez le total et la marge disponible.","Total 770 CHF. Marge 800 − 770 = 30 CHF."],["Une heure supplémentaire au contrôle est nécessaire. Quel est le résultat budgétaire ?","770 + 38 = 808 CHF. Le budget est dépassé de 8 CHF."]]
+  },
+  {
+    "module":"704","title":"Interpréter l’occupation des emplacements","layout":"entrepot",
+    "context":"La direction fixe une limite d’exploitation de 85 % pour garder de la place en réception. Les trois secteurs ont des capacités différentes et doivent être considérés ensemble pour l’indicateur global.",
+    "stations":[["Secteur A","rayonnage","42 occupées sur 50"],["Secteur B","rayonnage","19 occupées sur 20"],["Secteur C","rayonnage","24 occupées sur 30"],["Suivi","bureau","Cible globale ≤ 85 %"]],
+    "marks":{"B":"95 %","D":"85 %"},
+    "questions":[["Quel secteur a la plus forte occupation ?","B : 19 ÷ 20 = 95 %."],["Calculez le taux global. Respecte-t-il la limite ?","(42 + 19 + 24) ÷ (50 + 20 + 30) = 85 %. Oui, exactement à la limite."],["On reçoit 4 palettes supplémentaires sans aucun départ. Quel sera le nouveau taux global ?","89 places occupées sur 100, donc 89 %."]]
+  },
+  {
+    "module":"705","title":"Estimer la rentabilité de la préparation","layout":"atelier",
+    "context":"Le site facture 9 CHF par commande préparée. Le coût variable est de 5 CHF par commande et les coûts fixes du mois sont de 1 200 CHF. Les deux secteurs ci-dessous facturent au même tarif.",
+    "stations":[["Secteur A","atelier","190 commandes"],["Secteur B","atelier","150 commandes"],["Expédition","quai","Ramène les volumes au total"],["Comptabilité","bureau","Fixes 1 200 CHF · 5 CHF par commande"]],
+    "marks":{"C":"340","D":"+160 CHF"},
+    "questions":[["Calculez le volume du mois et la marge avant les frais fixes.","190 + 150 = 340 commandes. 340 × (9 − 5) = 1 360 CHF."],["Le résultat est-il positif ?","1 360 − 1 200 = 160 CHF, résultat positif."],["À partir de combien de commandes couvre-t-on exactement les frais fixes ?","1 200 ÷ 4 = 300 commandes."]]
+  }
+]

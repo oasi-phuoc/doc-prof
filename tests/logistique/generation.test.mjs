@@ -97,7 +97,7 @@ test('compléter des places libres conserve les places occupées et signale un q
     [question], 91).missing > 0)
 })
 
-test('le catalogue propose les types généraux et la théorie des nouveaux modules Distribution', () => {
+test('le catalogue propose les types généraux et les activités d’Option Distribution', () => {
   for (const [diploma, themes, modules] of [['CFC', 9, 91], ['AFP', 7, 63]]) {
     const domain = 'logistique-' + diploma.toLowerCase()
     const topics = catalog.logistiqueTopics.filter((topic) => topic.domain === domain)
@@ -107,10 +107,10 @@ test('le catalogue propose les types généraux et la théorie des nouveaux modu
     for (const subtheme of subthemes) {
       const first = catalog.logistiqueTypeForSubtheme(subtheme.id, '')
       assert.deepEqual(catalog.logistiqueTypeChoices(subtheme.topic, first.id).map((type) => type.kind),
-        subtheme.theoryOnly ? ['theorie'] : ['objectifs-apercu', 'theorie', 'maths', 'verification', 'situation', 'glossaire'])
+        subtheme.distributionOption ? ['theorie', 'situation'] : ['objectifs-apercu', 'theorie', 'maths', 'verification', 'situation', 'glossaire'])
     }
   }
-  assert.equal(new Set(catalog.logistiqueTypes.map((type) => type.id)).size, 869)
+  assert.equal(new Set(catalog.logistiqueTypes.map((type) => type.id)).size, 880)
   for (const code of ['501', '506', '604', '612', '702', '705', '805', '807', '901', '902']) {
     assert.equal(catalog.logistiqueType(`log-afp-${code}-theorie`), undefined)
   }
@@ -1034,7 +1034,9 @@ test('les exercices des acquis couvrent tous les modules avec des questions dist
     const theory = previous.units.find((unit) => unit.module === module && unit.kind === 'theorie')
     assert(theory.blocks.some((block) => block.kind === 'heading' && block.text === theorySection), id)
   }
-  for (const { diploma, module, kind } of catalog.logistiqueTypes.filter(({ kind }) => kinds.includes(kind))) {
+  const publishedTypes = catalog.logistiqueTypes.filter(({ kind, defaultPresentation }) =>
+    kinds.includes(kind) && !defaultPresentation)
+  for (const { diploma, module, kind } of publishedTypes) {
     const relevant = added.filter((unit) => unit.module === module && unit.kind === kind && unit.approvedFor.includes(diploma))
     assert(relevant.length, `${diploma} ${module} ${kind}`)
     const page = { ...config(diploma, module, kind), count: 999 }
@@ -1288,7 +1290,7 @@ test('les neuf thèmes atteignent les cibles de banque pour chacun des modules C
     for (const unit of additions) assert(sectionsByModule.get(module).has(unit.theorySection), unit.id)
   }
   for (const type of catalog.logistiqueTypes) {
-    if (!activeThemes.has(type.module[0] + '00') || !targets[type.kind]) continue
+    if (!exerciseModules.has(type.module) || !activeThemes.has(type.module[0] + '00') || !targets[type.kind]) continue
     const page = { ...config(type.diploma, type.module, type.kind), count: 50 }
     const bank = generateLogistique(page, 20261127)
     assert(bank.bankQuestionCap >= targets[type.kind], type.id)

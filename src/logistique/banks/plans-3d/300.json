@@ -1,0 +1,86 @@
+[
+  {
+    "module": "301", "title": "Réapprovisionner le poste de montage", "layout": "atelier",
+    "context": "Le montage consomme 12 bacs par jour. Il reste 18 bacs et la prochaine livraison normale arrive dans deux jours à l’ouverture. Une livraison express peut arriver demain matin.",
+    "stations": [["Fournisseur normal","camion","Deux jours de délai"],["Réserve","rayonnage","18 bacs disponibles"],["Montage","atelier","12 bacs par jour"],["Express","colis","Conditionnement de 6 bacs"]],
+    "marks": {"B":"18","C":"24","D":"+6"},
+    "questions": [["Repérez le poste à alimenter et calculez les besoins jusqu’à la prochaine livraison.","Montage C. Il faut 24 bacs pour les deux jours."],["Quelle quantité minimale demandez-vous en express ?","24 − 18 = 6 bacs. Commandez un conditionnement au point D."],["Combien de bacs restent-ils demain soir si l’express livre à l’heure ?","18 + 6 − 24 = 0 bac."]]
+  },
+  {
+    "module": "302", "title": "Choisir une offre avec délai garanti", "layout": "bureau",
+    "context": "Vous devez acheter 40 bacs. Le délai maximal est de 3 jours et le budget de 240 CHF, transport compris. Les prix du tableau s’entendent par bac.",
+    "stations": [["Offre A","bacs","5,20 CHF + 22 CHF de port · 4 jours"],["Offre B","bacs","5,45 CHF + 12 CHF de port · 3 jours"],["Offre C","palette","5,80 CHF + 18 CHF de port · 2 jours"]],
+    "marks": {"B":"230 CHF"},
+    "questions": [["Quelle offre retenez-vous ? Vérifiez les deux contraintes.","Offre B. 40 × 5,45 + 12 = 230 CHF et 3 jours."],["Pourquoi l’offre A est-elle écartée malgré son prix ?","L’offre A coûte 230 CHF aussi, mais arrive en 4 jours. A et B sont à égalité de prix."],["Le budget tombe à 220 CHF. Que faites-vous avant de commander ?","Aucune offre ne respecte budget et délai. Demandez une offre révisée ou faites valider un autre budget."]]
+  },
+  {
+    "module": "303", "title": "Réceptionner deux palettes", "layout": "quai",
+    "context": "Deux palettes arrivent au quai. Le bordereau et les marchandises correspondent. Une fois la livraison enregistrée, les palettes peuvent être mises en stock.",
+    "stations": [["Quai","quai","Dépose sécurisée"],["Contrôle","lecteur","Quantité et état"],["Enregistrement","bureau","Valider la réception"],["Stock","rayonnage","Emplacements réservés"]],
+    "route": "ABCD", "plan": true,
+    "questions": [["Repérez la zone où vérifier la marchandise avant de valider la réception.","Le contrôle s’effectue en B, après la dépose au quai."],["Numérotez les quatre étapes sur le plan dans l’ordre de traitement.","1 A, 2 B, 3 C, 4 D."],["Une palette manque. Quelle étape doit être suspendue pour cette palette ?","Ne validez ni la réception ni la mise en stock de la palette absente. Consignez l’écart et alertez le responsable."]]
+  },
+  {
+    "module": "304", "title": "Identifier la livraison de la ligne 2", "layout": "quai",
+    "context": "Le bon indique 24 joints J-41, lot 7A, destinés à la ligne 2. Deux autres colis ont une étiquette très proche. Vous identifiez le bon colis avant le contrôle.",
+    "stations": [["Colis A","colis","J-41 · lot 7B · 24 pièces · ligne 2"],["Colis B","colis","J-41 · lot 7A · 24 pièces · ligne 2"],["Colis C","colis","J-14 · lot 7A · 24 pièces · ligne 2"]],
+    "marks": {"B":"J-41 · 7A"},
+    "questions": [["Quel colis correspond au bon ? Relevez deux indices discriminants.","B. La référence J-41 et le lot 7A concordent."],["Pourquoi la quantité à elle seule ne suffit-elle pas ?","Les trois colis contiennent 24 pièces."],["L’étiquette de B s’efface. Quelle preuve utilisez-vous avant d’affecter le colis ?","Contrôlez un identifiant lisible dans les documents ou le système et isolez le colis jusqu’à concordance."]]
+  },
+  {
+    "module": "305", "title": "Décharger par le quai attribué", "layout": "quai",
+    "context": "Un camion de 8 t attend à l’extérieur. Le quai B accepte 10 t, le quai A seulement 6 t. Le chemin piéton reste ouvert et l’aire tampon reçoit la palette du quai B.",
+    "stations": [["Quai A","quai","Limite de 6 t"],["Quai B","quai","Limite de 10 t, calage à confirmer"],["Passage piéton","barriere","Accès réservé aux piétons"],["Aire tampon","palette","Zone de dépose"]],
+    "route": "BD", "plan": true,
+    "questions": [["À quel quai positionnez-vous le camion ? Justifiez avec sa masse.","B, car 8 t ≤ 10 t. La limite d’A est dépassée."],["Tracez le mouvement du quai à la zone de dépose sur le plan.","De B à D. Le passage piéton C reste dégagé."],["Qu’attendez-vous avant de commencer le déchargement ?","Vérifiez l’immobilisation du véhicule et les autorisations selon la procédure du site."]]
+  },
+  {
+    "module": "306", "title": "Vérifier quatre supports de charge", "layout": "atelier",
+    "context": "Une charge homogène de 580 kg doit être déplacée. Le support doit être intact et autorisé pour cette masse. Le chargement ne peut pas être séparé.",
+    "stations": [["Palette A","palette","650 kg · planche fendue"],["Palette B","palette","550 kg · intacte"],["Palette C","palette","700 kg · intacte"],["Palette D","palette","500 kg · intacte"]],
+    "marks": {"C":"580 kg"},
+    "questions": [["Quel support retenez-vous ? Comparez l’état et la capacité.","C. Elle est intacte et sa capacité de 700 kg couvre les 580 kg."],["Quelle marge de charge reste-t-il ?","700 − 580 = 120 kg."],["Où placez-vous la palette A avant son remplacement ?","En zone de quarantaine ou hors service, signalée pour empêcher son utilisation."]]
+  },
+  {
+    "module": "307", "title": "Isoler une livraison abîmée", "layout": "quai",
+    "context": "Au déchargement, un carton est enfoncé et humide. Le lot est encore au quai. Le reste de la livraison présente un emballage sec et intact.",
+    "stations": [["Carton humide","colis-abime","Coin écrasé, trace d’humidité"],["Stock disponible","rayonnage","Articles libérés après contrôle"],["Zone isolée","barriere","Pour avoirs et dommages"],["Bureau réception","bureau","Bordereau et registre d’écarts"]],
+    "route": "AC", "plan": true,
+    "questions": [["Identifiez le dommage visible et la zone où mettre le colis.","A est humide et écrasé. Isolez-le en C."],["Tracez le déplacement du carton sur le plan. Que consignez-vous en D ?","A → C. Notez les faits, l’identifiant du colis et des photos si la procédure le prévoit."],["Qu’autorisez-vous pour les cartons intacts ?","Poursuivez leur contrôle séparément. Libérez-les si la procédure et leur état le permettent."]]
+  },
+  {
+    "module": "308", "title": "Rapprocher trois quantités", "layout": "quai",
+    "context": "Le système attend 144 pièces de même référence. Vous ouvrez uniquement le carton déjà entamé. Chaque carton fermé de ce lot contient 12 pièces selon son marquage.",
+    "stations": [["Pile A","colis","5 cartons fermés"],["Pile B","colis","6 cartons fermés"],["Carton C","colis","9 pièces comptées"],["Contrôle","lecteur","Attendu sur le bon : 144"]],
+    "marks": {"A":"60","B":"72","C":"9","D":"−3"},
+    "questions": [["Calculez la quantité contrôlée du lot.","5 × 12 + 6 × 12 + 9 = 141 pièces."],["Quel écart inscrivez-vous par rapport à la quantité prévue ?","141 − 144 = −3 pièces, soit trois pièces manquantes."],["Que faites-vous avant de valider l’écart ?","Recomptez, vérifiez le conditionnement et contrôlez que les cartons appartiennent à cette livraison."]]
+  },
+  {
+    "module": "309", "title": "Décider après le contrôle d’un lot", "layout": "atelier",
+    "context": "Ce plan de contrôle pédagogique prévoit 30 pièces par prélèvement. Acceptez le lot après trois prélèvements si le total ne dépasse pas 2 non-conformes. Ne concluez pas avant la fin.",
+    "stations": [["Prélèvement A","bacs","30 contrôlées, 1 non-conforme"],["Prélèvement B","bacs","30 contrôlées, 0 non-conforme"],["Prélèvement C","bacs","30 contrôlées, 2 non-conformes"],["Décision","bureau","Seuil d’acceptation : 2"]],
+    "marks": {"D":"Refus"},
+    "questions": [["Additionnez les non-conformités et prenez la décision.","1 + 0 + 2 = 3 sur 90. Le lot est refusé dans ce scénario."],["Pourquoi ne peut-on pas l’accepter après A et B ?","Le protocole de l’exercice impose les trois prélèvements."],["S’il n’y a qu’une non-conforme en C, quelle décision prenez-vous ?","Le total est 2. Le lot est accepté sous ce plan de contrôle."]]
+  },
+  {
+    "module": "310", "title": "Préparer la palette pour le stock", "layout": "entrepot",
+    "context": "La palette à mettre en stock dépasse de 8 cm et une étiquette est cachée par le film. L’emplacement est réservé. Le lot doit rester identifiable à chaque étape.",
+    "stations": [["Palette reçue","palette","Débord et étiquette masquée"],["Reconditionnement","atelier","Film et support adaptés"],["Scan","lecteur","Lire l’identifiant de la palette"],["Emplacement","rayonnage","Adresse réservée"]],
+    "route": "ABCD", "plan": true,
+    "questions": [["Quel poste traite le débord de la palette ?","B, reconditionnement. Repositionnez la charge et sécurisez-la."],["Tracez le parcours complet. Où l’identifiant est-il vérifié ?","A → B → C → D. Vérifiez l’identifiant en C avant la mise en stock."],["Le code reste illisible. Pouvez-vous valider le rangement ?","Non. Confirmez et rétablissez l’identifiant selon la procédure avant de valider l’adresse."]]
+  },
+  {
+    "module": "311", "title": "Comparer trois façons d’approvisionner", "layout": "atelier",
+    "context": "Une ligne consomme environ 30 composants tous les matins. L’usine veut limiter le stock à 45 unités. Le fournisseur local est fiable et peut livrer tous les jours.",
+    "stations": [["Livraison mensuelle","camion","600 unités par livraison"],["Livraison quotidienne","colis","30 unités chaque matin"],["Livraison hebdomadaire","palette","150 unités le lundi"]],
+    "marks": {"B":"30 / jour"},
+    "questions": [["Quel mode permet d’alimenter la ligne sans dépasser sa limite de stock ?","B, livraison quotidienne. Une livraison de 30 reste sous le plafond de 45."],["Quel risque devez-vous surveiller avec ce mode ?","Un retard peut interrompre rapidement la production. Prévoyez une mesure de secours."],["Combien pouvez-vous garder en sécurité au moment où vous recevez 30 unités ?","45 − 30 = 15 unités au maximum si la réserve est encore présente à la livraison."]]
+  },
+  {
+    "module": "312", "title": "Corriger une donnée de stockage", "layout": "entrepot",
+    "context": "Le colis R17 mesure 60 × 40 × 35 cm et pèse 16 kg. La fiche numérique indique 60 × 40 × 25 cm et 16 kg. Il reste deux emplacements de mêmes longueur et largeur utiles.",
+    "stations": [["Fiche article","bureau","Hauteur saisie : 25 cm"],["Colis mesuré","colis","Hauteur réelle : 35 cm"],["Case C","rayonnage","Hauteur utile : 30 cm"],["Case D","rayonnage","Hauteur utile : 45 cm"]],
+    "marks": {"A":"+10 cm","D":"R17"},
+    "questions": [["Quelle donnée corrigez-vous et de combien ?","La hauteur doit passer de 25 à 35 cm, soit +10 cm."],["Dans quelle case le colis entre-t-il ?","D. Il reste 45 − 35 = 10 cm de hauteur utile."],["À quoi sert de confirmer la donnée avant de créer l’adresse ?","Le système doit proposer des emplacements compatibles avec la hauteur réelle."]]
+  }
+]

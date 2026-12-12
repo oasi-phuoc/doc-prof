@@ -1,0 +1,65 @@
+[
+  {
+    "module":"201","title":"Distinguer le client interne de l’externe","layout":"atelier",
+    "context":"L’atelier demande un jeu de pièces au magasin. Le magasin livre aussi un réparateur indépendant. Déterminez qui reçoit le service dans les deux cas.",
+    "stations":[["Magasin","rayonnage","Prépare les pièces"],["Atelier de l’entreprise","atelier","Utilise les pièces sur place"],["Réparateur indépendant","client","Reçoit une commande facturée"]],
+    "marks":{"B":"Interne","C":"Externe"},
+    "questions":[["Qui est le client interne du magasin ?","B, l’atelier de la même entreprise."],["Qui est son client externe et pourquoi ?","C, le réparateur indépendant qui reçoit le service de l’entreprise."],["Quel besoin faut-il vérifier auprès des deux clients avant de préparer ?","La référence, la quantité et le moment de remise demandés, par exemple."]]
+  },
+  {
+    "module":"202","title":"Accueillir sans exposer le client au quai","layout":"quai",
+    "context":"Une cliente vient chercher une commande. Elle arrive au quai pendant une manœuvre. Le règlement prévoit l’accueil en tenue de travail adaptée et le retrait au guichet.",
+    "stations":[["Zone de manœuvre","camion","Accès client interdit"],["Entrée signalée","porte","Longe la voie piétonne"],["Guichet","comptoir","Vérification de la commande"],["Attente","client","Zone sûre pendant le retrait"]],
+    "route":"BC",
+    "questions":[["Où accueillez-vous la cliente ?","Au guichet C, après l’avoir guidée par l’entrée B."],["Donnez une phrase d’accueil adaptée à la situation.","« Bonjour, pour votre sécurité, rejoignez le guichet par l’entrée piétonne. Je vais vérifier votre commande. »"],["Pourquoi gardez-vous la tenue requise du dépôt même pour un accueil bref ?","Elle respecte les règles de sécurité du site et aide à identifier l’opérateur."]]
+  },
+  {
+    "module":"203","title":"Replanifier quatre tâches de service","layout":"bureau",
+    "context":"Il est 09 h 00. Une anomalie bloquante doit être signalée avant toute nouvelle préparation. Un client attend sa commande à 09 h 30. Le rangement des archives n’a pas d’échéance le matin.",
+    "stations":[["Anomalie","poste","Signalement : 5 min · prioritaire"],["Commande client","colis","Préparation : 15 min"],["Retrait","client","Accueil à 09 h 30"],["Archives","feuille","Rangement : 25 min · flexible"]],
+    "route":"ABCD",
+    "questions":[["Quelles tâches placez-vous avant le retrait client ?","A puis B, afin de signaler le blocage avant de préparer."],["Si la préparation reprend juste après le signalement, quand se termine-t-elle ?","09 h 00 + 5 + 15 min = 09 h 20."],["Pourquoi remettre D après le retrait au lieu de commencer les archives à 09 h 20 ?","D prend 25 min et sortirait du créneau. Le retrait est attendu à 09 h 30."]]
+  },
+  {
+    "module":"204","title":"Lire les offres pour un même besoin","layout":"reseau",
+    "context":"Un client professionnel cherche des livraisons regroupées, un délai de deux jours au maximum et aucun supplément pour le regroupement. Les trois offres correspondent au même nombre de colis.",
+    "stations":[["Offre locale","camion","1 jour · regroupement inclus"],["Offre rapide","avion","1 jour · supplément de 40 CHF"],["Offre distante","rail","3 jours · regroupement inclus"],["Client professionnel","client","Deux jours au maximum"]],
+    "route":"AD",
+    "questions":[["Quelle offre répond aux besoins annoncés ?","A. Elle respecte le délai et inclut le regroupement."],["Quel élément distingue l’offre A de B aux yeux de ce client ?","Le regroupement est inclus. B ajoute 40 CHF pour un délai annoncé identique."],["Quelle donnée demanderiez-vous pour comparer la fiabilité des trois offres ?","Par exemple le taux de livraisons réellement ponctuelles sur des commandes comparables."]]
+  },
+  {
+    "module":"205","title":"Adapter l’offre de retrait au client","layout":"bureau",
+    "context":"Le magasin propose le même produit par trois canaux. La clientèle visée travaille jusqu’à 18 h et souhaite récupérer l’article le jour même. Aucun supplément n’est prévu.",
+    "stations":[["Vente au comptoir","comptoir","Ferme à 18 h"],["Retrait en consigne","porte","Accessible jusqu’à 22 h"],["Envoi standard","camion","Livraison deux jours après"],["Communication","feuille","Information à publier"]],
+    "marks":{"B":"Accessible"},
+    "questions":[["Quel canal correspond au besoin et pourquoi ?","B. Il est disponible après 18 h le jour même."],["Quelle information mettez-vous en évidence dans la communication ?","L’horaire de retrait, la procédure d’accès et la durée de disponibilité du colis."],["Quel indicateur vérifiez-vous après lancement ?","Par exemple la part des commandes retirées après 18 h ou le nombre de commandes non retirées."]]
+  },
+  {
+    "module":"206","title":"Transmettre clairement un retard","layout":"bureau",
+    "context":"Le transporteur annonce 25 min de retard sur une arrivée prévue à 10 h. Le client attend au comptoir et l’équipe de préparation a besoin de l’heure révisée pour libérer le quai.",
+    "stations":[["Transporteur","camion","Retard de 25 min confirmé"],["Service client","bureau","Contacte le client"],["Préparation","atelier","Réserve le quai"],["Client","client","Attend la marchandise"]],
+    "marks":{"B":"10 h 25","C":"10 h 25","D":"10 h 25"},
+    "questions":[["Quelle heure annoncez-vous ?","10 h 25, en précisant qu’il s’agit de l’arrivée prévue révisée."],["Quelles personnes faut-il informer des deux côtés du service ?","Le client D et l’équipe de préparation C, via le service client B."],["Rédigez un message avec l’information et la suite prévue.","Par exemple : « Votre livraison est prévue à 10 h 25. Nous vous confirmerons sa disponibilité à l’arrivée. »"]]
+  },
+  {
+    "module":"207","title":"Vérifier la disponibilité avant de promettre","layout":"entrepot",
+    "context":"Le client demande 18 pièces pour demain. Le stock physique affiche 26 pièces, dont 10 sont réservées. Un réapprovisionnement de 6 pièces est annoncé, mais sans heure confirmée.",
+    "stations":[["Stock physique","rayonnage","26 pièces"],["Réservation","bacs","10 pièces engagées"],["Arrivage","camion","6 prévues, délai incertain"],["Avant-vente","comptoir","Besoin client : 18"]],
+    "marks":{"D":"16 confirmées"},
+    "questions":[["Combien de pièces pouvez-vous promettre sur le stock actuel ?","26 − 10 = 16 pièces."],["Pourquoi ne promettez-vous pas les 18 immédiatement ?","Il manque 2 pièces confirmées et l’arrivage n’a pas d’heure garantie."],["Quelle proposition concrète pouvez-vous faire au client ?","Proposez 16 pièces fermes et confirmez les 2 suivantes après validation de l’arrivage, ou négociez le délai."]]
+  },
+  {
+    "module":"208","title":"Contrôler le retrait au point de vente","layout":"bureau",
+    "context":"Le client se présente avec la confirmation X9, pour deux boîtes F2. Deux commandes portent le même nom de famille. Le processus de remise demande le code de commande et la vérification du contenu.",
+    "stations":[["Accueil","comptoir","Confirmation X9"],["Commande B","colis","X9 · F2 · deux boîtes"],["Commande C","colis","X6 · F2 · deux boîtes"],["Validation","lecteur","Statut remis à enregistrer"]],
+    "route":"ABD",
+    "questions":[["Quel colis remettez-vous et sur quel élément vous basez-vous ?","B. Le code X9 correspond à la confirmation."],["Après confirmation du contenu, quelle information enregistrez-vous ?","Le statut de remise de X9 selon la procédure."],["Le contenu de B est une seule boîte. Que faites-vous avant la validation ?","Arrêtez la remise complète, vérifiez l’écart et convenez de la solution avec le client."]]
+  },
+  {
+    "module":"209","title":"Orienter un retour client","layout":"quai",
+    "context":"Le client rapporte un appareil dont l’emballage a été ouvert et signale une panne. La politique du site impose le contrôle avant remise en stock, réparation ou décision commerciale.",
+    "stations":[["Accueil retour","comptoir","Référence de vente et motif"],["Contrôle","atelier","Test et état du produit"],["Stock disponible","rayonnage","Articles conformes seulement"],["Service après-vente","bureau","Suit le dossier et informe"]],
+    "route":"ABD","plan":true,
+    "questions":[["Quelle zone traite l’état de l’appareil ?","B, après enregistrement du retour en A."],["Tracez le parcours du dossier et indiquez pourquoi C n’est pas la prochaine étape.","A → B → D. La conformité de l’appareil n’est pas confirmée."],["Quelles informations transmettez-vous au client après le contrôle ?","Le résultat, la suite prévue et un délai indicatif selon la politique du site."]]
+  }
+]

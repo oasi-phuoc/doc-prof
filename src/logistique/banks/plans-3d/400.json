@@ -1,0 +1,65 @@
+[
+  {
+    "module": "401", "title": "Garder une réserve pour les jours de fermeture", "layout": "entrepot",
+    "context": "Le fournisseur n’ouvre pas pendant trois jours. Le poste filtre consomme 22 pièces par jour. Deux palettes sont utilisables et la réserve sert à éviter l’arrêt du poste.",
+    "stations": [["Palette A","palette","36 filtres conformes"],["Palette B","palette","28 filtres conformes"],["Palette C","barriere","12 filtres bloqués"],["Poste filtre","atelier","22 par jour"]],
+    "marks": {"A":"36","B":"28","D":"−2"},
+    "questions": [["Quelles palettes comptent pour la réserve disponible ?","A et B. C est bloquée, même si elle est physiquement présente."],["La réserve suffit-elle pour les trois jours ?","36 + 28 = 64. Il faut 3 × 22 = 66. Il manque 2 filtres."],["Expliquez le rôle d’un stock tampon dans cette situation.","Il sépare le rythme de consommation du rythme de livraison et évite une rupture pendant une interruption prévue."]]
+  },
+  {
+    "module": "402", "title": "Affecter des articles aux zones de stock", "layout": "entrepot",
+    "context": "Vous recevez du lait frais, une pièce de valeur et des pavés en béton. Le lait doit rester entre 2 et 6 °C. La pièce doit rester sous clé. Les pavés supportent la pluie.",
+    "stations": [["Chambre froide","froid","Réglée à 4 °C"],["Local sécurisé","porte","Accès contrôlé"],["Cour extérieure","vrac","Surface drainée"],["Couloir","barriere","Libre en permanence"]],
+    "marks": {"A":"Lait","B":"Pièce","C":"Pavés"}, "plan": true,
+    "questions": [["Repérez la zone alimentée par le froid et celle réservée aux valeurs.","A pour le froid et B pour les valeurs."],["Inscrivez Lait, Pièce et Pavés dans leurs zones sur le plan.","A : lait. B : pièce. C : pavés. D reste libre."],["La chambre froide passe à 9 °C. Quelle mesure prenez-vous ?","Isolez le lait, signalez l’écart et appliquez la procédure de contrôle de la chaîne du froid."]]
+  },
+  {
+    "module": "404", "title": "Choisir le local compatible", "layout": "entrepot",
+    "context": "La consigne du site prescrit pour cet article : emballage fermé, local sec, température entre 15 et 25 °C, zone à l’abri du soleil.",
+    "stations": [["Local A","porte","21 °C · sec · à l’ombre"],["Zone B","rayonnage","19 °C · humide · à l’ombre"],["Local C","froid","10 °C · sec · à l’ombre"],["Vitrine D","porte","23 °C · sèche · en plein soleil"]],
+    "marks": {"A":"Autorisé"}, "plan": true,
+    "questions": [["Quel local répond aux prescriptions de stockage ?","A. Il est sec, ombragé et la température est dans l’intervalle prescrit."],["Entourez cette zone sur le plan. Indiquez la prescription non respectée en B, C et D.","B est humide. C est trop froide. D est exposée au soleil."],["L’emballage arrive ouvert. Quelle mesure prenez-vous avant rangement ?","Isolez l’article et faites vérifier son état et son emballage avant de l’autoriser en stock."]]
+  },
+  {
+    "module": "405", "title": "Libérer le passage et isoler une fuite", "layout": "entrepot",
+    "context": "Le passage d’évacuation est encombré, un bidon fuit et un chariot croise l’entrée des piétons. Votre procédure demande d’alerter le responsable et de sécuriser la zone sans toucher au produit inconnu.",
+    "stations": [["Sortie","sortie-obstruee","Colis posés devant la porte"],["Fuite","fuite","Liquide inconnu au sol"],["Croisement","chariot","Visibilité réduite"],["Chemin balisé","chemin","Séparé des engins"]],
+    "marks": {"A":"Dégager","B":"Isoler","C":"Séparer"}, "plan": true,
+    "questions": [["Quels sont les trois points dangereux sur la vue 3D ?","A : sortie bloquée. B : fuite. C : conflit engin–piéton."],["Inscrivez une mesure par point A, B et C sur le plan.","Dégager A en sécurité. Isoler B et alerter. Séparer le trafic à C et utiliser D."],["Pourquoi ne faut-il pas ramasser ou essuyer le liquide sans contrôle ?","La nature et le risque du produit sont inconnus. Appliquez la procédure avec le personnel compétent."]]
+  },
+  {
+    "module": "406", "title": "Prélever selon la date de péremption", "layout": "entrepot",
+    "context": "La règle FEFO s’applique. Les dates sont de la même année. Il faut préparer 22 unités. Le lot bloqué ne peut pas être prélevé.",
+    "stations": [["Lot A","colis","15 unités · péremption 18.07 · libre"],["Lot B","colis","12 unités · péremption 12.07 · bloqué"],["Lot C","colis","11 unités · péremption 15.07 · libre"],["Lot D","colis","20 unités · péremption 25.07 · libre"]],
+    "route": "CA", "marks": {"C":"11","A":"11"},
+    "questions": [["Quel lot libre entamez-vous ?","C, dont la date du 15.07 est la plus proche parmi les lots libérés."],["Indiquez combien d’unités vous prélevez dans chaque lot utilisé.","11 dans C et 11 dans A. 11 + 11 = 22 unités."],["Pourquoi le lot B passe-t-il après la décision de contrôle ?","Son statut bloqué interdit le prélèvement malgré sa date plus proche."]]
+  },
+  {
+    "module": "407", "title": "Déplacer la palette jusqu’au poste aval", "layout": "entrepot",
+    "context": "Une palette de 420 kg doit parcourir 28 m sur un sol plat, sans être levée en hauteur. L’allée de 1,8 m accepte le transpalette du site mais pas le chariot lourd.",
+    "stations": [["Départ","palette","Palette de 420 kg"],["Transpalette","chariot","Capacité 2 000 kg · autorisé"],["Chariot lourd","chariot","Capacité 1 800 kg · allée trop étroite"],["Poste aval","atelier","Dépose au niveau du sol"]],
+    "route": "ABD", "plan": true,
+    "questions": [["Quel moyen de transport choisissez-vous ?","B. Le transpalette est autorisé dans l’allée et a la capacité requise."],["Repérez le départ et l’arrivée sur le plan et indiquez le moyen choisi.","A vers D, avec le transpalette B."],["Le poste demande ensuite une dépose à 1,8 m de hauteur. Que vérifiez-vous ?","Choisissez un moyen de levage autorisé pour cette hauteur, la charge et l’accès. Le transpalette ne suffit plus."]]
+  },
+  {
+    "module": "408", "title": "Organiser les emplacements selon la rotation", "layout": "entrepot",
+    "context": "Les articles partent tous du poste de préparation. Vous minimisez les déplacements sans modifier les distances. Les trois adresses sont compatibles avec les articles.",
+    "stations": [["Préparation","atelier","Point de départ"],["Emplacement B","rayonnage","12 m"],["Emplacement C","rayonnage","24 m"],["Emplacement D","rayonnage","48 m"]],
+    "marks": {"B":"40 / j","C":"18 / j","D":"3 / j"}, "plan": true,
+    "questions": [["Quel emplacement est le plus proche du poste de préparation ?","B, à 12 m."],["Affectez sur le plan les articles demandés 3, 18 et 40 fois par jour.","40 en B, 18 en C et 3 en D. Les prises les plus fréquentes sont les plus proches."],["Avec un aller-retour par prise, combien de mètres épargne l’article à 40 prises si on compare B à D ?","40 × 2 × (48 − 12) = 2 880 m par jour."]]
+  },
+  {
+    "module": "409", "title": "Choisir un engin suivant sa plaque", "layout": "entrepot",
+    "context": "Vous devez déposer 760 kg à 3 m de hauteur. Les capacités du tableau sont celles confirmées pour cette hauteur et ce centre de charge. Le trajet est autorisé pour les engins B et C.",
+    "stations": [["Transpalette","chariot","Levée au sol uniquement"],["Gerbeur","chariot","700 kg à 3 m"],["Chariot frontal","chariot","950 kg à 3 m"],["Destination","rayonnage","Niveau à 3 m"]],
+    "route": "CD", "plan": true,
+    "questions": [["Quel engin peut mettre la charge à l’emplacement demandé ?","C, capacité résiduelle de 950 kg à la hauteur demandée."],["Indiquez le mouvement choisi sur le plan et calculez la marge de charge.","C → D. 950 − 760 = 190 kg dans les conditions proposées."],["La charge change de centre de gravité. Que devez-vous vérifier ?","Contrôlez la capacité sur le diagramme de charges correspondant aux nouvelles conditions avant de lever."]]
+  },
+  {
+    "module": "410", "title": "Diriger trois articles vers le convoyage adapté", "layout": "atelier",
+    "context": "Vous déplacez un carton plat de 15 kg, un sachet souple de 2 kg et une caisse de 170 kg. Les limites ci-dessous sont propres à cette installation.",
+    "stations": [["Rouleaux","convoyeur","Fond rigide et plat · 30 kg max."],["Bande","convoyeur","Objets souples admis · 10 kg max."],["Ligne palettes","palette","Caisses sur support · 250 kg max."]],
+    "marks": {"A":"Carton","B":"Sachet","C":"Caisse"}, "plan": true,
+    "questions": [["Quel article nécessite le passage sur la ligne palettes ?","La caisse de 170 kg. Elle dépasse les deux autres charges maximales."],["Notez les trois affectations sur le plan.","Carton en A, sachet en B, caisse sur support en C."],["Le carton pèse finalement 32 kg. Quel circuit examinez-vous ?","C, après l’avoir installé sur un support compatible. A et B sont hors capacité."]]
+  }
+]

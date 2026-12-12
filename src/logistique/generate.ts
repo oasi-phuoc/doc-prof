@@ -158,7 +158,7 @@ const allFormats = Object.keys(logistiquePresentationLabels) as LogistiquePresen
 
 function eligibleFormats(type: LogistiqueType, selection?: LogistiqueFormatSelection): QuestionFormat[] {
   if (selection === 'tous') return [...allFormats.filter((format) => validLogistiquePresentation(type, format)), undefined]
-  return Array.isArray(selection) ? selection : [selection]
+  return Array.isArray(selection) ? selection : [selection ?? type.defaultPresentation]
 }
 
 function eligibleUnits(type: LogistiqueType, units: readonly LogistiqueUnit[], modules = [type.module], selection?: LogistiqueFormatSelection): LogistiqueUnit[] {

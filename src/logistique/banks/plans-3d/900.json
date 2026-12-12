@@ -1,0 +1,16 @@
+[
+  {
+    "module":"901","title":"Planifier un déménagement sans bloquer les expéditions","layout":"entrepot",
+    "context":"L’allée doit être prête à 13 h. Le déplacement des palettes prend 35 min. Le rayonnage peut être contrôlé de 11 h 35 à 12 h 05. Après ce contrôle, le transfert requiert l’autorisation du responsable. La dernière étape de rangement prend 15 min.",
+    "stations":[["Rayonnage neuf","rayonnage","Contrôle : 11 h 35–12 h 05"],["Autorisation","bureau","Disponible dès 12 h 10"],["Transfert","chariot","35 min"],["Rangement final","palette","15 min · fin exigée à 13 h"]],
+    "route":"ABCD","plan":true,
+    "questions":[["Pourquoi le transfert ne peut-il pas commencer au début du contrôle ?","Il faut achever le contrôle du rayonnage et obtenir l’autorisation avant de déplacer les palettes."],["Indiquez les dates de début et de fin des deux dernières étapes sur le plan.","C : 12 h 10 à 12 h 45. D : 12 h 45 à 13 h 00. L’échéance est tenue sans marge."],["Le transfert prend 10 min de plus. Quels éléments réévaluez-vous ?","La fin passe à 13 h 10. Signalez l’écart, évaluez l’impact sur les départs et convenez d’un ajustement autorisé."]]
+  },
+  {
+    "module":"902","title":"Traiter une commande de la réception à l’expédition","layout":"entrepot",
+    "context":"Le quai reçoit 30 pièces de référence F9. Quatre sont bloquées à la réception et six pièces conformes sont réservées à une autre commande. La demande urgente est de 22 pièces. Le véhicule part à 16 h.",
+    "stations":[["Réception","quai","30 pièces physiques, 4 bloquées"],["Stock","rayonnage","6 conformes déjà réservées"],["Préparation","atelier","Commande urgente de 22"],["Expédition","camion","Départ à 16 h, maximum 22"]],
+    "route":"ABCD","marks":{"A":"26 conformes","B":"20 libres","C":"Manquent 2","D":"20 à valider"},"plan":true,
+    "questions":[["Calculez les pièces conformes puis disponibles pour l’urgence.","30 − 4 = 26 conformes. 26 − 6 = 20 disponibles."],["Indiquez les quantités sur le plan et calculez l’écart à la demande.","26 conformes en A, 20 libres en B. Écart en C : 22 − 20 = 2 pièces."],["Le client accepte un envoi partiel. Décrivez la suite jusqu’au départ.","Préparez et vérifiez 20 pièces F9, documentez le reliquat de 2, confirmez-le au client puis expédiez le lot validé."]]
+  }
+]

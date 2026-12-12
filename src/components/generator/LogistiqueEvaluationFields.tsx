@@ -1,6 +1,6 @@
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { useMemo, useState } from 'react'
-import { logistiqueModules, logistiquePresentationFor, logistiquePresentationLabels, type LogistiqueType } from '@/logistique/catalog'
+import { logistiqueModulesForKind, logistiquePresentationFor, logistiquePresentationLabels, type LogistiqueType } from '@/logistique/catalog'
 import { logistiqueModuleCapacities } from '@/logistique/generate'
 import { allocateLogistiquePoints, applyLogistiqueStoryChange, initialLogistiqueStory, logistiqueBloomLevels, logistiqueDifficultyLabels, logistiqueDuration,
   logistiqueStoryQuestions, logistiqueStoryTemplates, logistiqueStoryVariant,
@@ -23,7 +23,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
 }) {
   const [theme, setTheme] = useState(type.topic)
   const [notice, setNotice] = useState('')
-  const modules = useMemo(() => logistiqueModules(type.domain).filter(({ theoryOnly }) => !theoryOnly), [type.domain])
+  const modules = useMemo(() => logistiqueModulesForKind(type), [type])
   const presentation = logistiquePresentationFor(activeBlock)
   const evaluation: LogistiqueEvaluation = activeBlock.logistiqueEvaluation ?? { mode: 'independantes' }
   const story = evaluation.mode === 'histoire' ? evaluation.story : undefined

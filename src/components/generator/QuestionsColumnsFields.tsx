@@ -762,7 +762,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       changeLogistiqueFormats(starting.slice(0, 2).map(({ id }) => id))
                     } else changeLogistiqueFormats(value === 'tous' ? 'tous' : presentations.find(({ id }) => id === value)?.id)
                   }}>
-                  <option value="questions">Questions habituelles</option>
+                  {!logistics.defaultPresentation && <option value="questions">Questions habituelles</option>}
                   <option value="tous">Tous les formats compatibles</option>
                   <option value="plusieurs" disabled={availableFormats.length < 2 && !selectedFormats.length}>Plusieurs formats</option>
                   {presentations.map(({ id, label, capacity }) => (

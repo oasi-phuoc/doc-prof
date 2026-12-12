@@ -1,0 +1,65 @@
+[
+  {
+    "module":"801","title":"Relier les scans aux emplacements","layout":"entrepot",
+    "context":"Le système attend E17 à l’adresse A-01 et E24 à B-02. Lors du passage, le terminal relève les codes affichés dans le tableau. Le déplacement ne se valide qu’après vérification de l’article et de l’adresse.",
+    "stations":[["Adresse A-01","rayonnage","Scan E17"],["Adresse B-02","rayonnage","Scan E42"],["Zone écart","barriere","Éléments à vérifier"],["Terminal","lecteur","Associations article–adresse"]],
+    "marks":{"A":"Conforme","B":"E42 ≠ E24","C":"À vérifier"},"plan":true,
+    "questions":[["Quel scan ne correspond pas à la référence attendue ?","En B-02, E42 est scanné au lieu d’E24."],["Notez le statut des adresses sur le plan. Où placez-vous un article qui doit être isolé ?","A est conforme, B est en écart. La zone d’isolement est C."],["Quels deux codes relisez-vous pour fiabiliser la correction ?","Le code article et le code d’emplacement."]]
+  },
+  {
+    "module":"802","title":"Lire les événements du suivi transport","layout":"reseau",
+    "context":"Le trajet annoncé part à 08 h et arrive avant 11 h. Le client demande s’il peut déjà aller au point de retrait. Le statut « reçu en agence » est nécessaire pour autoriser le retrait.",
+    "stations":[["Dépôt","quai","Départ confirmé à 08 h 02"],["Transit","camion","Dernière position à 10 h 15"],["Agence","comptoir","Réception non confirmée"],["Interlocuteur","bureau","Avertit le client"]],
+    "marks":{"B":"Dernier statut","C":"Non confirmé"},
+    "questions":[["Que pouvez-vous confirmer à partir du suivi ?","Le départ à 08 h 02 et le passage en transit à 10 h 15."],["Autorisez-vous déjà le retrait ? Justifiez.","Non. Le scan de réception à l’agence C manque."],["Le statut est mis à jour à 11 h 08. Quel écart annoncez-vous ?","L’envoi est reçu à l’agence avec 8 min de retard par rapport à l’heure limite de 11 h."]]
+  },
+  {
+    "module":"803","title":"Rectifier l’adresse dans le logiciel d’exploitation","layout":"entrepot",
+    "context":"Une palette P81 a été déplacée de X-01 vers X-03. L’adresse X-01 est encore affichée dans le système. Le terminal doit enregistrer un mouvement, sans créer de nouvelle entrée.",
+    "stations":[["Adresse source","rayonnage","X-01 · vide après transfert"],["Adresse cible","rayonnage","X-03 · P81 présente"],["Terminal","lecteur","Fonction transfert interne"],["Contrôle","bureau","Vérifie stock total et nouvelle adresse"]],
+    "route":"AB","plan":true,
+    "questions":[["Quelle opération utilisez-vous dans le logiciel ?","Le transfert interne de P81, de X-01 vers X-03."],["Tracez le déplacement sur le plan. Quel champ du stock doit changer ?","A → B. L’emplacement passe de X-01 à X-03."],["Pourquoi ne créez-vous pas une nouvelle entrée de P81 à X-03 ?","Une nouvelle entrée créerait un double comptage si l’adresse source reste enregistrée."]]
+  },
+  {
+    "module":"804","title":"Partager une consigne de quai avec les bonnes personnes","layout":"bureau",
+    "context":"La nouvelle procédure a une version unique que quatre opérateurs doivent pouvoir lire. Seuls deux responsables doivent pouvoir la modifier. Le stockage est dans l’espace Microsoft 365 de l’équipe.",
+    "stations":[["Copie personnelle","poste","Visible d’une seule personne"],["Espace d’équipe","bureau","Droits lecture et modification distincts"],["Courriel joint","feuille","Copie figée par destinataire"],["Affichage quai","panneau","Accès à la version en vigueur"]],
+    "marks":{"B":"Source","D":"Lien"},
+    "questions":[["Où publiez-vous le fichier de référence ?","B, dans l’espace d’équipe avec droits contrôlés."],["Donnez les droits à attribuer aux deux groupes.","Lecture pour les quatre opérateurs, modification pour les deux responsables concernés."],["Pourquoi évitez-vous plusieurs pièces jointes et quelle alternative affichez-vous au quai ?","Les versions divergent. Affichez un lien ou accès contrôlé vers la version de référence."]]
+  },
+  {
+    "module":"805","title":"Rédiger une fiche d’écart exploitable","layout":"bureau",
+    "context":"Vous créez dans Word une fiche d’écart de réception. Le contrôle a constaté deux cartons manquants pour la livraison L-906 du 12 mai. Le document doit être lisible à l’écran et imprimé.",
+    "stations":[["Notes du quai","quai","Livraison L-906, 12 mai"],["Contrôle","lecteur","Deux cartons manquants"],["Ordinateur","poste","Modèle Word du site"],["Impression","feuille","Une page avec titre et tableau"]],
+    "route":"ABCD",
+    "questions":[["Quel titre court donnez-vous au document ?","Par exemple « Écart de réception — L-906 »."],["Quels champs reprenez-vous dans un tableau pour éviter une ambiguïté ?","Date, numéro de livraison, quantité attendue, quantité reçue, écart et action, selon les données disponibles."],["Que faites-vous si la ligne d’action n’apparaît pas en impression ?","Vérifiez l’aperçu et corrigez la mise en page ou le saut de page avant diffusion."]]
+  },
+  {
+    "module":"806","title":"Calculer l’écart dans Excel sans perdre la référence","layout":"bureau",
+    "context":"Le fichier contient Adresse en A, Attendu en B, Compté en C et Écart en D. La ligne 2 correspond au rayon K2. La ligne 3 correspond au rayon K3.",
+    "stations":[["Rayon K2","rayonnage","Attendu 30 · compté 28"],["Rayon K3","rayonnage","Attendu 17 · compté 19"],["Tableur","poste","D = Compté moins Attendu"],["Rapprochement","bureau","Compare les lignes, pas seulement le total"]],
+    "marks":{"A":"−2","B":"+2","C":"=C2−B2"},
+    "questions":[["Quelle formule saisissez-vous dans D2 ?","=C2-B2, qui renvoie −2."],["Que donne la formule recopiée vers D3 ?","=C3-B3, soit 19 − 17 = +2."],["Quel filtre appliquer pour repérer ces deux lignes même si la somme des écarts est nulle ?","Filtrez la colonne Écart sur les valeurs différentes de zéro."]]
+  },
+  {
+    "module":"807","title":"Présenter le flux de réception en trois vues","layout":"bureau",
+    "context":"Vous préparez un diaporama de formation. Les trois vues doivent suivre l’ordre des opérations. Chaque diapositive reçoit un titre d’action et une illustration du poste.",
+    "stations":[["Déchargement","quai","Déposer la palette au quai"],["Contrôle","lecteur","Vérifier identité et quantité"],["Mise en stock","rayonnage","Valider la bonne adresse"]],
+    "route":"ABC",
+    "questions":[["Dans quel ordre présentez-vous les trois postes ?","A, B puis C."],["Proposez trois titres courts en reprenant les actions essentielles.","« Décharger la palette », « Contrôler la livraison », « Ranger à l’adresse validée »."],["Quel élément visuel ajoutez-vous à la vue du contrôle pour faciliter la compréhension ?","Le support de scan ou le rapprochement entre étiquette et bon, avec une légende courte."]]
+  },
+  {
+    "module":"808","title":"Organiser les notes de réception dans OneNote","layout":"bureau",
+    "context":"L’équipe partage un bloc-notes Réception. Elle souhaite retrouver facilement une note de quai par sujet et identifier l’action qui reste à effectuer.",
+    "stations":[["Bloc-notes","poste","Réception"],["Section","bureau","Contrôles du quai"],["Page","feuille","12 mai · écart L-906"],["Action","lecteur","Recompter 2 cartons"]],
+    "route":"ABCD",
+    "questions":[["Où placez-vous la note du 12 mai ?","En C, une page dans la section Contrôles du quai du bloc-notes Réception."],["Comment distinguez-vous l’action non terminée ?","Utilisez une case à cocher ou une balise de tâche et précisez la personne et le délai si connus."],["Pourquoi ne consignez-vous pas toutes les notes sur une seule page ?","Des pages par événement permettent de retrouver la date, le dossier et le suivi plus facilement."]]
+  },
+  {
+    "module":"809","title":"Prendre une décision au poste de contrôle","layout":"quai",
+    "context":"Trois colis sont sur le circuit de sortie. La règle de l’exercice impose un contrôle avant départ en cas de code illisible ou de poids au-delà de la tolérance interne de ± 0,2 kg.",
+    "stations":[["Colis A","colis","Code lisible · écart 0,1 kg"],["Colis B","colis","Code illisible · écart 0,0 kg"],["Colis C","colis","Code lisible · écart 0,4 kg"],["Poste de contrôle","lecteur","Écarts à résoudre avant départ"]],
+    "marks":{"A":"Continuer","B":"Code","C":"Peser"},"plan":true,
+    "questions":[["Quel colis peut continuer sans détour ?","A. Son code est lisible et l’écart est dans la tolérance."],["Placez les décisions sur le plan. Quels colis dirigez-vous en D ?","B et C, pour relecture du code et contrôle du poids respectivement."],["B passe après correction de son code. Que documentez-vous ?","Le contrôle réalisé, l’identifiant confirmé et le statut de remise dans le flux."]]
+  }
+]
