@@ -263,7 +263,7 @@ export function ItemView({
   const isAlgebraDraft = item.layout === 'algebra'
   /** Inline (ex. substitution) : brouillon seulement si le chip grille est branché. */
   const isInlineDraft = item.layout === 'inline' && Boolean(onToggleDraftGrid)
-  const isDraftPad = isProblem || isEquation || isGeoCalc || isAlgebraDraft || isInlineDraft
+  const isDraftPad = isProblem || isEquation || isGeoCalc || isAlgebraDraft || isInlineDraft || item.measurementWorkshop?.calculationDraft
   const isStackedText = item.layout === 'text' && !item.aliciaVoca && !item.problemStudy && !item.numberDrawing && !item.countingCase && !item.figureConstruction && !item.geometryWorkshop && !item.numberWorkshop && !item.trail && !item.snackTable && !item.illustratedArithmetic && !isProblem && !item.rectangleMeasures && !item.translationPractice && !item.sionMap && !item.cfrGuided && !item.commonNumberLists
   const isOralSelect = item.layout === 'select' && item.selectVariant === 'oral'
   const resolvedOralMode = oralAnswerMode ?? item.answerMode ?? 'qcm'
@@ -464,7 +464,7 @@ export function ItemView({
         {item.layout === 'csc-task' && <CscTaskBlock item={item} mode={mode} />}
         {item.comparison && <ComparisonActivityView activity={item.comparison} prompt={mathInstructions && item.prompt ? renderMathInstruction(item.prompt) : item.prompt} answer={item.answer} show={mode === 'answers'} />}
         {item.counting && <CountingActivityView activity={item.counting} show={mode === 'answers'} />}
-        {item.measurementWorkshop && <MeasurementWorkshopView activity={item.measurementWorkshop} show={mode === 'answers'} />}
+        {item.measurementWorkshop && <MeasurementWorkshopView activity={item.measurementWorkshop} show={mode === 'answers'} draftGrid={draftGrid} />}
         {item.worksheetPractice && <WorksheetPracticeView activity={item.worksheetPractice} show={mode === 'answers'} />}
         {item.readingChart && <ReadingChartView chart={item.readingChart} show={mode === 'answers'} />}
         {item.mentalPractice && <MentalPracticeView activity={item.mentalPractice} show={mode === 'answers'} />}

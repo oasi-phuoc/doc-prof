@@ -1,6 +1,9 @@
 import type { CSSProperties } from 'react'
 import { mathGlossaryFigureDescription, mathGlossaryFigureSource } from '@/math/glossary-banks'
 
+import { MeasurementDrawing } from '@/components/item-view/measurement-workshop'
+import { volumeGlossaryDiagrams } from '@/math/volume-workshops'
+
 const figures = import.meta.glob<string>([
   '../../math/media/glossary/*.png',
   '../../math/media/glossary/topics/*/*.webp',
@@ -27,10 +30,17 @@ const figureHeightWithoutCaption: Readonly<Record<string, number>> = {
 
 export function GlossaryFigure({ id }: { id: string }) {
   const source = mathGlossaryFigureSource(id)
+  const alt = mathGlossaryFigureDescription(id)
+  const diagram = volumeGlossaryDiagrams[source]
+  if (diagram) {
+    return <div className="glossary-figure">
+      <MeasurementDrawing activity={{ ...diagram, marks: diagram.marks.filter(mark => mark.kind !== 'text') }} show alt={alt} />
+    </div>
+  }
   const src = source.startsWith('theory/')
     ? figures[`../../math/media/theory/falc/${source.slice('theory/'.length)}.png`]
     : figures[`../../math/media/glossary/topics/${source}.webp`] ?? figures[`../../math/media/glossary/${source}.png`]
   const height = figureHeightWithoutCaption[source]
   const style = height ? { '--glossary-view-box': `inset(0 0 ${480 - height}px 0)` } as CSSProperties : undefined
-  return src && <img className="glossary-figure" src={src} alt={mathGlossaryFigureDescription(id)} width={640} height={480} style={style} />
+  return src && <img className="glossary-figure" src={src} alt={alt} width={640} height={480} style={style} />
 }

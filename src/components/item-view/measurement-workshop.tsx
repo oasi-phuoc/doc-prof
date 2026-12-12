@@ -43,10 +43,15 @@ export function MeasurementDrawing({ activity, show, alt }: {
   </svg>
 }
 
-export function MeasurementWorkshopView({ activity, show }: { activity: MeasurementWorkshop; show: boolean }) {
+export function MeasurementWorkshopView({ activity, show, draftGrid }: {
+  activity: MeasurementWorkshop
+  show: boolean
+  draftGrid: boolean
+}) {
   const { splitProducts } = activity
   return <div className="worksheet-practice">
     <MeasurementDrawing activity={activity} show={show} alt="Figure de l’exercice" />
+    {activity.calculationDraft && <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul" />}
     {activity.questions.map(({ prompt, solution, choices }, index) => <div className="practice-row" key={prompt}>
       <p>{splitProducts && <b className="practice-question-number">{index + 1}. </b>}{renderMathInstruction(prompt)}</p>
       {splitProducts && index === 0 ? <table className="practice-split-product-table">

@@ -1,3 +1,4 @@
+import { volumeWorkshops } from './volume-workshops'
 import { geometryPractice } from './geometry-curriculum-practice'
 import { COMPARISON_TOPIC } from './comparison'
 import { countingTypes } from './counting'
@@ -378,16 +379,30 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Les cubes cachés comptent aussi dans le volume.', 'Je trouve le nombre de cubes par couche, puis je multiplie par le nombre de couches.'),
     unit('couches', ['volumes-couches'], [geometryPractice.layers],
       'Additionnez les couches de tailles différentes.', 'Je compte tous les cubes, y compris dans les couches cachées.'),
-    unit('base-hauteur', ['volumes-base-hauteur'], ['volumes-pave', 'volumes-quadrilatere', 'volumes-cylindre'],
-      'Choisis une hauteur perpendiculaire à la base.', 'Le volume d’un prisme droit ou d’un cylindre vaut l’aire de la base multipliée par la hauteur.'),
+    unit('unites-cubiques', ['volumes-unites'], [volumeWorkshops.units],
+      'Le facteur entre deux unités cubiques voisines est 1 000.', 'Je multiplie vers l’unité plus petite et je divise vers l’unité plus grande.'),
+    unit('base-hauteur', ['volumes-base-hauteur'], ['volumes-pave', 'volumes-quadrilatere'],
+      'Choisissez une hauteur perpendiculaire à la base.', 'Pour un prisme droit, je multiplie l’aire de la base par la hauteur.'),
+    unit('prisme', ['volumes-prisme-base-triangulaire'], [volumeWorkshops.prism],
+      'Repérez la hauteur du triangle et celle du prisme.', 'Je multiplie l’aire de la base triangulaire par la distance entre les deux bases.'),
+    unit('cylindre', ['volumes-cylindre-depuis-diametre'], ['volumes-cylindre', volumeWorkshops.cylinder],
+      'Le rayon vaut la moitié du diamètre.', 'Je multiplie l’aire du disque de base par la hauteur.'),
     unit('cone', ['volumes-cone-theorie'], ['volumes-cone'],
-      'Multiplie l’aire de la base par la hauteur. Pour le cône, divise ce résultat par 3.', 'Je calcule l’aire du disque de base avant le volume du cône.'),
-    unit('sphere', ['volumes-sphere-theorie'], ['volumes-sphere'],
-      'Le rayon doit être élevé au cube.', 'Le volume d’une sphère vaut quatre tiers de π multiplié par le cube du rayon.'),
+      'Multipliez l’aire de la base par la hauteur, puis divisez par 3.', 'Un cône a le tiers du volume d’un cylindre de mêmes base et hauteur.'),
+    unit('pyramide', ['volumes-pyramide-carree'], [volumeWorkshops.pyramid],
+      'Mesurez la hauteur du sommet au plan de la base, à angle droit.', 'Je prends le tiers du produit de l’aire de la base par la hauteur.'),
+    unit('sphere', ['volumes-sphere-theorie'], ['volumes-sphere', volumeWorkshops.balls],
+      'Le rayon doit être élevé au cube.', 'Le volume de la boule vaut quatre tiers de π multiplié par le cube du rayon.'),
     unit('mesure-manquante', ['volumes-mesure-manquante'], [
       'volumes-cube-manquant', 'volumes-pave-manquant', 'volumes-quadrilatere-manquant',
       'volumes-cylindre-manquant', 'volumes-cone-manquant', 'volumes-melange',
     ], 'Une longueur, une aire et un volume utilisent des unités différentes.', 'Je pars de la formule du volume pour retrouver la mesure cherchée.'),
+    unit('solides-composes', ['volumes-assemblage-decoupe'], [volumeWorkshops.assembly, volumeWorkshops.cutout],
+      'Chaque partie du solide compte une seule fois.', 'J’additionne les volumes assemblés ou je retire celui de la partie découpée.'),
+    unit('contenance', ['volumes-contenance'], [volumeWorkshops.capacity],
+      'Pour la contenance, utilisez les dimensions intérieures.', 'Je convertis les cm³ en litres en divisant par 1 000.'),
+    unit('immersion', ['volumes-deplacement-eau'], [volumeWorkshops.displacement],
+      'L’objet doit être entièrement sous l’eau.', 'Le volume de l’objet est égal au volume d’eau déplacée.'),
   ],
   reperage: [
     unit('positions', ['reperage-positions-theorie'], [reperageExercises.positions, SNACK_TABLE],

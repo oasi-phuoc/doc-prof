@@ -1,5 +1,6 @@
 import { int, pick, shuffle, type Rng } from './rng'
 import { geometryPracticeDefinitions } from './geometry-curriculum-practice'
+import { volumeWorkshopDefinitions } from './volume-workshops'
 import { calcBound } from './difficulty'
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import type { Difficulty, ExerciseType, MathItem } from './types'
@@ -27,6 +28,7 @@ export type MeasurementWorkshop = {
   width: number
   height: number
   physical?: boolean
+  calculationDraft?: true
   grid?: { step: number; x: number; y: number }
   marks: DrawingMark[]
   questions: { prompt: string; solution: string; choices?: string[] }[]
@@ -497,6 +499,7 @@ type Builder = (rng: Rng, level: Difficulty) => MeasurementWorkshop
 type Definition = readonly [topic: string, label: string, instruction: string, builder: Builder]
 const definitions = {
   ...geometryPracticeDefinitions,
+  ...volumeWorkshopDefinitions,
   'grandeurs-segments-a-mesurer': ['grandeurs-mesures', 'Segments à mesurer et à comparer', 'Imprime à 100 %. Utilise une règle.', measureSegments],
   'grandeurs-petits-traits': ['grandeurs-mesures', 'Petits traits et bande unité', 'Imprime à 100 %. Reporte la longueur de la bande colorée.', unitStrip],
   'grandeurs-trace-et-mesure': ['grandeurs-mesures', 'Trace et mesure', 'Imprime à 100 %. Commence chaque segment au point donné.', drawSegments],
