@@ -11,8 +11,11 @@ import { isGroupedProblem } from './grouped-problems'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
 import { INSERT_NUMBER, insertNumberItem, normalizeIntervalItems } from './number-intervals'
 import { formatRelative } from './relative-practice'
+import { expressionPracticeEditor, expressionPracticeTypes } from './expression-practice'
+import { functionExerciseEditor, functionExerciseTypes } from './function-exercises'
 
 const TYPES = new Set([
+  ...expressionPracticeTypes, ...functionExerciseTypes,
   'nombres-groupements', 'nombres-intercaler', 'nombres-groupements-guide', 'nombres-droite-graduee',
   'problemes-addition', 'problemes-soustraction', 'problemes-add-sub', 'problemes-multiplication', 'problemes-division',
   'problemes-melange', 'problemes-donnees-utiles', 'problemes-lire-menu', 'problemes-courts-horaires',
@@ -51,6 +54,8 @@ export function problemNumberEditor(item: MathItem, numbers: NonNullable<ReturnT
 }
 
 export function textExerciseEditor(item: MathItem, type: string): MathEditorModel | undefined {
+  if (item.expressionPractice) return expressionPracticeEditor(item)
+  if (item.functionExercise) return functionExerciseEditor(item)
   const workshop = workshopValueEditor(item, type)
   if (workshop) return workshop
   const numbers = problemNumberSource(item)

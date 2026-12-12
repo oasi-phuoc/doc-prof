@@ -112,6 +112,8 @@ import { LengthUnitComparison, MenuPriceTable } from './item-view/foundations-pr
 import { BaseTenCollection, MixedBaseTenCollection } from './item-view/base-ten'
 import { FunctionValueTable, NumberLinePractice } from './item-view/number-representations'
 import { RelativeTemperature } from './item-view/relative-practice'
+import { ExpressionIllustration } from './item-view/expression-practice'
+import { FunctionExerciseVisual } from './item-view/function-exercises'
 
 const exerciseImages = import.meta.glob<string>(['../math/media/angles/*.png', '../math/media/cube-nets/*.png'], {
   eager: true,
@@ -619,11 +621,15 @@ export function ItemView({
         {item.sionMap && <><RealMapFigure data={item.sionMap} mode={mode} /><RealMapQuestions data={item.sionMap} mode={mode} /></>}
         {item.numberLine && <NumberLinePractice line={item.numberLine} />}
         {item.relativeTemperature && <RelativeTemperature temperatures={item.relativeTemperature} />}
+        {item.expressionPractice && <ExpressionIllustration practice={item.expressionPractice} mode={mode} />}
+        {item.functionExercise && <FunctionExerciseVisual exercise={item.functionExercise} mode={mode} />}
         {item.commonNumberLists && item.a != null && item.b != null &&
           <CommonNumberLists kind={item.commonNumberLists} a={item.a} b={item.b} answer={item.answer} mode={mode} />}
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}
         {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} />}
-        {isStackedText && !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab && <StackedPrompt mathInstructions={mathInstructions} item={item} mode={mode} showHelp={problemHelp} />}
+        {isStackedText && item.functionExercise?.kind !== 'table' && item.functionExercise?.kind !== 'draw' &&
+          !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab &&
+          <StackedPrompt mathInstructions={mathInstructions} item={item} mode={mode} showHelp={problemHelp} />}
         {!isProblem &&
           !isStackedText &&
           !item.bagObject && !item.illustratedArithmetic && item.layout === 'inline' &&

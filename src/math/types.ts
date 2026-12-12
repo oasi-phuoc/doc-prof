@@ -777,6 +777,8 @@ export type MathItem = {
   lengthUnits?: { a: number; b: number }
   functionPairs?: { x: number; y: number }[]
   graphPractice?: { pairs: { x: number; y: number }[]; task: 'read' | 'plot'; yStep: number }
+  expressionPractice?: import('./expression-practice').ExpressionPractice
+  functionExercise?: import('./function-exercises').FunctionExercise
   /** Segments à mesurer à taille réelle. */
   segments?: Array<{ mm: number; unit: 'mm' | 'cm'; display: string; slope?: number }>
   /** Plan de métro (TCM CFR). */

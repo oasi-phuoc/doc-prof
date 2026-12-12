@@ -17,6 +17,7 @@ import { TheoryBlockView } from './problems'
 import { AdditionTheoryView } from './addition-theory'
 import { ReadingChartView } from './reading-chart'
 import { NumberLinePractice } from './number-representations'
+import { algebraTheoryVisuals } from './algebra-theory-visuals'
 import { relativeDisplacement } from '@/math/relative-practice'
 import './worksheet-practice.css'
 
@@ -72,11 +73,13 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
     : lesson.topic === SHAPE_PROPERTIES_TOPIC && lesson.illustration === 'figures-familles' ? 'proprietes-comparer'
       : geometryTopics.some(({ id }) => id === lesson.topic) ? lesson.illustration : undefined
   const relativeLine = lesson.visualSrc ? undefined : relativeTheoryLines[lesson.illustration ?? '']
+  const algebraVisual = lesson.visualSrc ? undefined : algebraTheoryVisuals[lesson.illustration ?? '']
+  const exerciseVisual = relativeLine ? <NumberLinePractice line={relativeLine} reference /> : algebraVisual
   const showVisual = !lesson.hideVisual && Boolean(image) &&
     (Boolean(lesson.visualSrc) || lesson.illustration !== 'relatifs-signes-theorie')
   if (lesson.topic.startsWith('sante-')) return <HealthTheorySheet lesson={lesson} image={showVisual ? image : undefined} page={page} />
-  if (studyLayout || lesson.guide || lesson.subtraction || lesson.studyExplanationTables?.length || relativeLine) return <MathStudySheet lesson={lesson} image={showVisual ? image : undefined} page={studyPage}
-    visual={relativeLine && <NumberLinePractice line={relativeLine} reference />}
+  if (studyLayout || lesson.guide || lesson.subtraction || lesson.studyExplanationTables?.length || exerciseVisual) return <MathStudySheet lesson={lesson} image={showVisual ? image : undefined} page={studyPage}
+    visual={exerciseVisual}
     stepsKey={stepsKey} stepsOnSecondPage={Boolean(studyPage && (compact || !lesson.subtraction))}
     separateSummary={mathStudySummaryOnThirdPage(lesson, Boolean(compact))} />
   const { title, heading } = lesson

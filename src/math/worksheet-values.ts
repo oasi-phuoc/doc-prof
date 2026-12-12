@@ -55,6 +55,8 @@ const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>
   'expressions-substituer': [0, 20], 'expressions-evaluer-2var': [0, 20], 'expressions-evaluer-3var': [0, 20],
   'expressions-evaluer-avances': [0, 100], 'expressions-produits': [0, 20], 'expressions-reduire': [0, 20],
   'expressions-developper': [0, 20], 'expressions-factoriser': [0, 100],
+  'expressions-distribuer': [0, 20], 'expressions-double-distribuer': [0, 20],
+  'expressions-identites': [0, 20], 'expressions-factoriser-litteral': [0, 100],
   'equations-simple': [0, 100], 'equations-deux-cotes': [0, 100], 'equations-fractions': [0, 100],
 }
 

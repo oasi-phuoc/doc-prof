@@ -6639,6 +6639,83 @@ textarea.pill-input,
 .math-relative-temperature-pair figcaption { font-size: .85em; }
 .math-function-values{width:100%;border-collapse:collapse;margin-bottom:var(--ex-prompt-gap);text-align:center}
 .math-function-values :is(th,td){border:1px solid var(--line);padding:2px}
+.math-function-fill-table { table-layout: fixed; }
+.math-function-fill-table :is(th, td) { height: 1.85em; border-color: currentColor; }
+.math-function-graph {
+  display: block;
+  width: min(100%, 245px);
+  height: auto;
+  margin: 0 auto var(--ex-prompt-gap);
+  color: var(--ink);
+}
+.math-function-graph text { fill: currentColor; font-size: 9px; }
+.math-function-curve, .math-function-guides { fill: none; stroke: currentColor; }
+.math-function-curve { stroke-width: 1.7; }
+.math-function-guides { stroke-width: 1; stroke-dasharray: 3 2; }
+.math-function-point { fill: currentColor; }
+.math-expression-collection, .math-expression-sum, .math-calculation-program {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  margin-bottom: var(--ex-prompt-gap);
+}
+.math-expression-bags, .math-expression-counters, .math-expression-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .32em;
+}
+.math-expression-bag {
+  display: grid;
+  place-items: center;
+  width: 1.75em;
+  height: 2.2em;
+  border: 1.35px solid currentColor;
+  border-top: 3px double currentColor;
+  border-radius: .2em .2em .48em .48em;
+}
+.math-expression-counters { max-width: 6.5em; }
+.math-expression-counters > span {
+  box-sizing: border-box;
+  width: .64em;
+  height: .64em;
+  border: 1.4px solid currentColor;
+  border-radius: 50%;
+}
+.math-calculation-program { gap: .27em; font-size: .94em; }
+.math-calculation-program > span:nth-child(odd) {
+  border: 1px solid currentColor;
+  padding: .15em .38em;
+  text-align: center;
+  min-width: 1.35em;
+  white-space: nowrap;
+}
+.math-expression-sum { display: grid; grid-template-columns: 1fr auto 1fr; }
+.math-expression-tile {
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  width: 2em;
+  height: 2em;
+  font-size: .75em;
+  white-space: nowrap;
+}
+.math-expression-tile[data-size="0"] { width: 3.3em; height: 3.3em; }
+.math-expression-tile[data-size="1"] { width: 3.3em; }
+.math-expression-tile[data-negative] { border-style: dashed; }
+.math-expression-area {
+  border-collapse: collapse;
+  width: min(100%, 230px);
+  margin: 0 auto var(--ex-prompt-gap);
+  text-align: center;
+  table-layout: fixed;
+}
+.math-expression-area tr > :first-child { width: 1.8em; }
+.math-expression-area th { padding: .15em; font-weight: 400; }
+.math-expression-area tbody td { height: 2.25em; border: 1px solid currentColor; }
 .tcm-cfr-symmetry{width:100%}
 /* Grille 20×10 : toute la largeur utile, les cases suivent cette largeur. */
 .tcm-cfr-symmetry-svg{width:100%;max-width:none;height:auto;display:block;margin:0}

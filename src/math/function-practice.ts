@@ -1,5 +1,6 @@
 import { int, pick, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
+import { tryGenerateFunctionExercises } from './function-exercises'
 
 function tableAndGraph(rng: Rng, index: number, difficulty: Difficulty): MathItem {
   const startHour = int(rng, 7, 10)
@@ -43,7 +44,9 @@ function proportionOrAffine(rng: Rng, index: number): MathItem {
 export function tryGenerateFunctionPractice(
   typeId: string, rng: Rng, count: number, difficulty: Difficulty,
 ): MathItem[] | undefined {
-  if (typeId !== 'fonctions-graphe-tableau' && typeId !== 'fonctions-proportion-affine') return undefined
+  if (typeId !== 'fonctions-graphe-tableau' && typeId !== 'fonctions-proportion-affine') {
+    return tryGenerateFunctionExercises(typeId, rng, count, difficulty)
+  }
   const start = int(rng, 0, 1)
   const build = typeId === 'fonctions-graphe-tableau' ? tableAndGraph : proportionOrAffine
   return Array.from({ length: count }, (_, index) => build(rng, start + index, difficulty))

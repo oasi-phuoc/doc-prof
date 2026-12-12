@@ -1,4 +1,4 @@
-import { fmt } from './column-arith'
+import { fmt, gcd } from './column-arith'
 import { noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { int, pick, shuffle, type Rng } from './rng'
 import { generateTpmEvaluerBatch } from '@/tpm/evaluer'
@@ -306,7 +306,7 @@ function monomialText(coefficient: number, literal: string): string {
   return `${coefficient < 0 ? '−' : ''}${Math.abs(coefficient)}${literal}`
 }
 
-function polynomialText(terms: Array<{ coefficient: number; literal: string }>): string {
+export function polynomialText(terms: readonly { coefficient: number; literal: string }[]): string {
   const grouped = new Map<string, number>()
   terms.forEach(({ coefficient, literal }) =>
     grouped.set(literal, (grouped.get(literal) ?? 0) + coefficient),
@@ -841,7 +841,7 @@ function drawAlgebraBatch(
     case 'expressions-evaluer-2var':
       return generateEvalMultiVar(rng, count, 'two')
     case 'expressions-evaluer-3var':
-      return generateEvalMultiVar(rng, count, difficulty === 'facile' ? 'two' : 'three')
+      return generateEvalMultiVar(rng, count, 'three')
     case 'expressions-evaluer-avances':
       // Toujours des puissances / racines (pas de repli vers two/three selon le niveau).
       return generateEvalMultiVar(rng, count, 'advanced')
@@ -853,6 +853,55 @@ function drawAlgebraBatch(
       return generateDevelop(rng, count)
     case 'expressions-factoriser':
       return generateFactor(rng, count)
+    case 'expressions-distribuer':
+    case 'expressions-double-distribuer':
+    case 'expressions-identites':
+    case 'expressions-factoriser-litteral': {
+      const items = Array.from({ length: count }, (_, index) => {
+        const letter = pick(rng, ['x', 'a', 'n', 'y'])
+        const p = int(rng, 1, difficulty === 'facile' ? 4 : 8)
+        const q = int(rng, 2, 7)
+        if (exerciseType === 'expressions-distribuer') {
+          const factor = difficulty !== 'facile' && index % 3 === 0 ? -q : q
+          const constant = index % 2 ? -p : p
+          const inside = polynomialText([{ coefficient: 1, literal: letter }, { coefficient: constant, literal: '' }])
+          return algebraExpr(`${String(factor).replace('-', '−')}(${inside})`, polynomialText([
+            { coefficient: factor, literal: letter }, { coefficient: factor * constant, literal: '' },
+          ]))
+        }
+        if (exerciseType === 'expressions-double-distribuer') {
+          const a = difficulty === 'avance' ? int(rng, 2, 4) : 1
+          const b = difficulty !== 'facile' && index % 2 === 0 ? -p : p
+          const c = difficulty === 'facile' ? 1 : int(rng, 1, 3)
+          const d = index % 3 === 1 ? -q : q
+          return algebraExpr(`(${monomialText(a, letter)}${signed(b)})(${monomialText(c, letter)}${signed(d)})`, polynomialText([
+            { coefficient: a * c, literal: `${letter}²` },
+            { coefficient: a * d + b * c, literal: letter },
+            { coefficient: b * d, literal: '' },
+          ]))
+        }
+        if (exerciseType === 'expressions-identites') {
+          const a = difficulty === 'facile' ? 1 : int(rng, 1, 4)
+          const root = monomialText(a, letter)
+          const variant = index % 3
+          const prompt = variant === 2 ? `(${root} + ${p})(${root} − ${p})` : `(${root}${signed(variant === 0 ? p : -p)})²`
+          return algebraExpr(prompt, polynomialText([
+            { coefficient: a * a, literal: `${letter}²` },
+            { coefficient: variant === 0 ? 2 * a * p : variant === 1 ? -2 * a * p : 0, literal: letter },
+            { coefficient: variant === 2 ? -p * p : p * p, literal: '' },
+          ]))
+        }
+        const factor = difficulty === 'facile' ? 1 : int(rng, 2, 5)
+        const common = gcd(p, q)
+        const constant = (index % 2 === 0 ? q : -q) / common
+        const coefficient = p / common
+        return algebraExpr(polynomialText([
+          { coefficient: coefficient * factor, literal: `${letter}²` },
+          { coefficient: constant * factor, literal: letter },
+        ]), `${monomialText(factor, letter)}(${monomialText(coefficient, letter)}${signed(constant)})`)
+      })
+      return { items }
+    }
     case 'equations-simple':
       return generateEquations(rng, count, 'simple', difficulty)
     case 'equations-deux-cotes':

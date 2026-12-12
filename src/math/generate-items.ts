@@ -54,6 +54,7 @@ import { generateRandomDecimalColumns, tryGenerateFreeArithmetic } from './free-
 import { tryGenerateSpatialPractice } from './spatial-practice'
 import { tryGenerateSpatialReasoning } from './spatial-reasoning'
 import { tryGenerateFunctionPractice } from './function-practice'
+import { tryGenerateExpressionPractice } from './expression-practice'
 import { tryGenerateGeometryMeasurement } from './geometry-measurement'
 import { tryGenerateGeometryConstructions } from './geometry-constructions'
 import { tryGenerateMeasurementPractice } from './measurement-practice'
@@ -190,6 +191,8 @@ export function generateItems(
   if (spatial) return spatial
   const functionPractice = tryGenerateFunctionPractice(typeId, rng, count, difficulty)
   if (functionPractice) return functionPractice
+  const expressions = tryGenerateExpressionPractice(typeId, count, rng, difficulty)
+  if (expressions) return expressions
   const geometryMeasurement = tryGenerateGeometryMeasurement(typeId, rng, count)
   if (geometryMeasurement) return geometryMeasurement
   const constructions = tryGenerateGeometryConstructions(typeId, rng, count)

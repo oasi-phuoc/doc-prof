@@ -1035,53 +1035,88 @@
   ],
   "expressions": [
     {
+      "id": "expressions-ecriture-theorie",
+      "title": "Lire et écrire une expression algébrique",
+      "question": "Comment écrire le nombre total de jetons ?",
+      "goal": "Je peux écrire un calcul même si je ne connais pas encore tous les nombres.",
+      "word": [
+        "Expression algébrique",
+        "Un calcul écrit avec des nombres, des lettres et des opérations."
+      ],
+      "steps": [
+        "Chaque sachet contient le même nombre de jetons. Je note ce nombre x.",
+        "Trois sachets donnent x + x + x, soit 3x. Le nombre 3 est le coefficient de x.",
+        "J’ajoute les 4 jetons à côté des sachets. J’écris 3x + 4. Le terme 4 est constant.",
+        "J’écris x au lieu de 1x et −x au lieu de −1x.",
+        "Les parenthèses changent le calcul. « Ajouter 4, puis tripler » s’écrit 3(x + 4)."
+      ],
+      "answer": "Trois sachets de x jetons et 4 jetons à côté donnent 3x + 4. Tripler la somme de x et 4 donne 3(x + 4).",
+      "diagram": [
+        [
+          "Sachets",
+          "3 × x"
+        ],
+        [
+          "Jetons à côté",
+          "4"
+        ],
+        [
+          "Total",
+          "3x + 4"
+        ]
+      ]
+    },
+    {
       "id": "expressions-plusieurs-lettres",
       "title": "Calculer avec plusieurs lettres",
       "question": "Par quel nombre remplacer chaque lettre ?",
-      "goal": "Chaque lettre garde sa valeur pendant le calcul.",
+      "goal": "Je peux calculer une expression dès que je connais la valeur de chaque lettre.",
       "word": [
-        "Variable",
-        "Une lettre qui remplace un nombre."
+        "Substitution",
+        "Remplacer une lettre par la valeur indiquée."
       ],
       "steps": [
         "Je lis a = 2, b = 3 et c = 4.",
-        "Je remplace chaque lettre dans a × b + c.",
-        "Je calcule d’abord la multiplication."
+        "Dans ab + c, je remets le signe de multiplication. J’écris a × b + c.",
+        "Je remplace a par 2, b par 3 et c par 4.",
+        "Je calcule d’abord le produit 2 × 3, puis j’ajoute 4.",
+        "Je remplace une lettre de la même manière chaque fois qu’elle apparaît."
       ],
-      "answer": "a × b + c = 2 × 3 + 4 = 10.",
+      "answer": "Pour a = 2, b = 3 et c = 4, ab + c = 2 × 3 + 4 = 10. Avec les mêmes valeurs, a(b + c) = 2 × (3 + 4) = 14.",
       "diagram": [
         [
           "Valeurs",
-          "a = 2   ·   b = 3   ·   c = 4"
+          "a = 2, b = 3 et c = 4"
         ],
         [
-          "Dans le calcul",
+          "Substitution",
           "2 × 3 + 4"
         ],
         [
           "Résultat",
-          "6 + 4 = 10"
+          "10"
         ]
       ]
     },
     {
       "id": "expressions-produits-theorie",
       "title": "Simplifier un produit avec des lettres",
-      "question": "Quels nombres et quelles lettres peut-on grouper ?",
-      "goal": "Je multiplie les nombres puis je groupe les mêmes lettres.",
+      "question": "Comment simplifier 2x × 3x ?",
+      "goal": "Je multiplie les coefficients. Je regroupe les facteurs qui ont la même lettre.",
       "word": [
-        "Coefficient",
-        "Le nombre qui multiplie les lettres."
+        "Facteur",
+        "Un nombre ou une expression que je multiplie dans un produit."
       ],
       "steps": [
-        "Dans 2x × 3x, je calcule 2 × 3.",
-        "Je groupe x × x. Cela donne x².",
-        "J’écris le résultat 6x²."
+        "Dans 2x × 3x, les facteurs sont 2, x, 3 et x.",
+        "Je réordonne ces facteurs. Je calcule 2 × 3 = 6, puis x × x = x².",
+        "Si la même lettre apparaît en puissance, j’ajoute ses exposants dans le produit.",
+        "Je garde séparées les lettres différentes. Par exemple, x² × y s’écrit x²y."
       ],
-      "answer": "2x × 3x = 6x².",
+      "answer": "2x × 3x = 6x². (−2x²) × 3xy = −6x³y.",
       "diagram": [
         [
-          "Nombres",
+          "Coefficients",
           "2 × 3 = 6"
         ],
         [
@@ -1097,25 +1132,27 @@
     {
       "id": "expressions-reduction-theorie",
       "title": "Réduire une somme avec des lettres",
-      "question": "Quelles parties vont ensemble ?",
-      "goal": "Je groupe les termes qui ont les mêmes lettres.",
+      "question": "Quels termes puis-je réunir ?",
+      "goal": "Je peux réunir les termes qui ont la même partie littérale.",
       "word": [
-        "Terme",
-        "Une partie séparée par + ou −."
+        "Termes semblables",
+        "Termes qui ont les mêmes lettres avec les mêmes exposants."
       ],
       "steps": [
-        "Dans 3x + 5x − 2, je repère 3x et 5x.",
-        "J’ajoute 3 et 5. Cela donne 8x.",
-        "Je garde −2 dans l’expression."
+        "Je repère chaque terme avec son signe.",
+        "Je groupe les termes en x, les termes en x² et les nombres seuls.",
+        "Dans un groupe, j’additionne les coefficients. La partie littérale reste la même.",
+        "Deux termes opposés s’annulent. Par exemple, 2x − 2x = 0.",
+        "Je garde x et x² dans des groupes différents."
       ],
-      "answer": "3x + 5x − 2 = 8x − 2.",
+      "answer": "3x + 5x − 2 = 8x − 2. 2x² − 3x + 4 + x − 1 = 2x² − 2x + 3.",
       "diagram": [
         [
           "Termes en x",
           "3x + 5x = 8x"
         ],
         [
-          "Partie sans lettre",
+          "Terme constant",
           "−2"
         ],
         [
@@ -1126,27 +1163,29 @@
     },
     {
       "id": "expressions-developpement-theorie",
-      "title": "Développer une expression",
-      "question": "Comment enlever les parenthèses ?",
-      "goal": "Le nombre devant la parenthèse multiplie chaque terme.",
+      "title": "Développer avec la distributivité",
+      "question": "Comment développer 3(x + 4) ?",
+      "goal": "Le facteur devant la parenthèse multiplie chacun de ses termes.",
       "word": [
         "Développer",
-        "Transformer un produit en une somme."
+        "Écrire un produit sous la forme d’une somme ou d’une différence."
       ],
       "steps": [
-        "Je lis 3(x + 4).",
-        "Je multiplie x par 3.",
-        "Je multiplie aussi 4 par 3."
+        "Je repère le facteur 3 et les deux termes x et 4.",
+        "Je calcule 3 × x puis 3 × 4.",
+        "J’obtiens 3x + 12.",
+        "Si un terme ou un facteur est négatif, je calcule le signe de chaque produit.",
+        "Un signe moins devant une parenthèse revient à multiplier ses termes par −1."
       ],
-      "answer": "3(x + 4) = 3x + 12.",
+      "answer": "3(x + 4) = 3x + 12. −2(x − 3) = −2x + 6. −(x + 5) = −x − 5.",
       "diagram": [
         [
-          "Expression",
+          "Produit de départ",
           "3(x + 4)"
         ],
         [
           "Deux produits",
-          "3 × x   et   3 × 4"
+          "3 × x et 3 × 4"
         ],
         [
           "Somme",
@@ -1155,124 +1194,354 @@
       ]
     },
     {
-      "id": "expressions-factorisation-theorie",
-      "title": "Factoriser une expression",
-      "question": "Quel nombre est dans les deux termes ?",
-      "goal": "Je mets le facteur commun devant une parenthèse.",
+      "id": "expressions-double-distributivite-theorie",
+      "title": "Développer deux parenthèses",
+      "question": "Comment calculer (x + 2)(x + 3) ?",
+      "goal": "Chaque terme de la première parenthèse multiplie chaque terme de la seconde.",
       "word": [
-        "Facteur commun",
-        "Un même nombre qui multiplie chaque terme."
+        "Double distributivité",
+        "Pour deux sommes de deux termes, règle qui produit quatre multiplications."
       ],
       "steps": [
-        "6x et 9 contiennent tous les deux le facteur 3.",
-        "Je divise chaque terme par 3.",
-        "Je place 2x + 3 entre parenthèses."
+        "Je partage le rectangle de côtés x + 2 et x + 3 en quatre parties.",
+        "Les quatre aires sont x², 2x, 3x et 6.",
+        "J’additionne les quatre aires, puis je réduis 2x + 3x en 5x.",
+        "Avec une différence dans une parenthèse, j’effectue les mêmes quatre produits en tenant compte des signes."
       ],
-      "answer": "6x + 9 = 3(2x + 3).",
+      "answer": "(x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6. (x − 2)(x + 3) = x² + x − 6.",
       "diagram": [
         [
-          "Expression",
-          "6x + 9"
+          "Quatre produits",
+          "x², 2x, 3x et 6"
         ],
         [
-          "Facteur commun",
-          "3 × 2x   et   3 × 3"
+          "Aire totale",
+          "x² + 5x + 6"
+        ]
+      ]
+    },
+    {
+      "id": "expressions-factorisation-theorie",
+      "title": "Factoriser avec un facteur commun",
+      "question": "Que peut-on mettre en facteur dans 6x + 9 ?",
+      "goal": "Je transforme une somme ou une différence en produit.",
+      "word": [
+        "Facteur commun",
+        "Un nombre, une lettre ou une expression qui multiplie chacun des termes."
+      ],
+      "steps": [
+        "Je repère ce qui divise tous les termes. Les coefficients 6 et 9 sont divisibles par 3.",
+        "Je divise 6x et 9 par 3. J’obtiens 2x et 3.",
+        "J’écris le facteur commun devant la parenthèse. J’obtiens 3(2x + 3).",
+        "Si chaque terme contient la lettre x, je peux aussi mettre x en facteur.",
+        "Je développe mon résultat pour vérifier que je retrouve l’expression de départ."
+      ],
+      "answer": "6x + 9 = 3(2x + 3). 6x² − 9x = 3x(2x − 3).",
+      "diagram": [
+        [
+          "Facteur numérique",
+          "6x + 9 = 3(2x + 3)"
         ],
         [
-          "Produit",
-          "3(2x + 3)"
+          "Facteur avec une lettre",
+          "6x² − 9x = 3x(2x − 3)"
+        ]
+      ]
+    },
+    {
+      "id": "expressions-identites-theorie",
+      "title": "Utiliser les trois identités remarquables",
+      "question": "Quels produits obtient-on quand on développe (a + b)² ?",
+      "goal": "Je reconnais trois formes de produits que je peux développer ou retrouver.",
+      "word": [
+        "Identité",
+        "Égalité vraie pour toutes les valeurs autorisées des lettres."
+      ],
+      "steps": [
+        "Je lis (a + b)² comme (a + b)(a + b). Les deux produits ab s’ajoutent.",
+        "Dans (a − b)², les deux produits du milieu valent −ab. Le dernier produit vaut b².",
+        "Dans (a + b)(a − b), les produits ab et −ab s’annulent.",
+        "Je peux lire ces égalités dans l’autre sens pour factoriser."
+      ],
+      "answer": "(x + 3)² = x² + 6x + 9. (x − 3)² = x² − 6x + 9. (x + 3)(x − 3) = x² − 9.",
+      "diagram": [
+        [
+          "Carré de la somme",
+          "a² + 2ab + b²"
+        ],
+        [
+          "Carré de la différence",
+          "a² − 2ab + b²"
+        ],
+        [
+          "Différence de deux carrés",
+          "a² − b²"
+        ]
+      ],
+      "explanationTables": [
+        {
+          "introduction": "Les trois égalités se vérifient avec la double distributivité.",
+          "headers": [
+            "Produit",
+            "Forme développée"
+          ],
+          "rows": [
+            [
+              "(a + b)²",
+              "a² + 2ab + b²"
+            ],
+            [
+              "(a − b)²",
+              "a² − 2ab + b²"
+            ],
+            [
+              "(a + b)(a − b)",
+              "a² − b²"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expressions-equivalence-theorie",
+      "title": "Vérifier si deux expressions sont équivalentes",
+      "question": "Est-ce que 3(x + 2) et 3x + 2 donnent toujours le même résultat ?",
+      "goal": "Deux expressions équivalentes donnent la même valeur pour toutes les valeurs autorisées de x.",
+      "word": [
+        "Contre-exemple",
+        "Une valeur pour laquelle les deux résultats sont différents."
+      ],
+      "steps": [
+        "Je peux développer et réduire chaque expression pour les comparer.",
+        "Je développe 3(x + 2). J’obtiens 3x + 6.",
+        "Je peux vérifier que les résultats diffèrent en choisissant x = 0. J’obtiens 6 et 2.",
+        "Si un essai donne le même résultat des deux côtés, je dois encore justifier l’égalité."
+      ],
+      "answer": "3(x + 2) est équivalente à 3x + 6. Pour x = 0, 3(x + 2) vaut 6 tandis que 3x + 2 vaut 2.",
+      "diagram": [
+        [
+          "Je développe",
+          "3(x + 2) = 3x + 6"
+        ],
+        [
+          "Contre-exemple",
+          "Pour x = 0, les résultats sont 6 et 2."
         ]
       ]
     },
     {
       "id": "expressions-puissances-theorie",
       "title": "Évaluer avec des puissances et des racines",
-      "question": "Quel calcul faire après le remplacement ?",
-      "goal": "Je remplace la lettre, puis je respecte l’ordre des calculs.",
+      "question": "Comment calculer x² + √16 quand x vaut −3 ?",
+      "goal": "J’écris la substitution avant de calculer.",
       "word": [
-        "Carré",
-        "Multiplier un nombre par lui-même."
+        "Carré d’un nombre",
+        "Produit du nombre par lui-même."
       ],
       "steps": [
-        "Je lis x = 3 dans x² + √16.",
-        "Je remplace x par 3.",
-        "Je calcule 3² et √16 avant l’addition."
+        "Je remplace x par (−3). Les parenthèses indiquent que le carré porte sur tout le nombre.",
+        "Je calcule (−3)² = 9 et √16 = 4.",
+        "J’additionne 9 et 4. Je trouve 13.",
+        "Sans les parenthèses, −3² signifie −(3²), soit −9.",
+        "Dans un calcul avec une racine carrée, le nombre sous la racine doit être positif ou nul."
       ],
-      "answer": "3² + √16 = 9 + 4 = 13.",
+      "answer": "Pour x = −3, x² + √16 = (−3)² + 4 = 13. Par contre, x³ = (−3)³ = −27.",
       "diagram": [
         [
-          "Remplacer x",
-          "3² + √16"
+          "Substitution",
+          "(−3)² + √16"
         ],
         [
-          "Faire les deux calculs",
-          "3² = 9   ·   √16 = 4"
+          "Puissances et racines",
+          "9 + 4"
         ],
         [
-          "Additionner",
-          "9 + 4 = 13"
+          "Somme",
+          "13"
         ]
       ]
     }
   ],
   "fonctions": [
     {
-      "id": "fonction-retrouver-regle",
-      "title": "Retrouver la règle dans un tableau",
-      "question": "Quel calcul relie x et y ?",
-      "goal": "Je regarde le résultat quand x vaut 0 et quand x augmente.",
+      "id": "fonction-antecedent",
+      "title": "Trouver un antécédent par le calcul",
+      "question": "Quel nombre donne 7 avec la règle f(x) = 2x + 1 ?",
+      "goal": "Je pars de l’image donnée et je cherche une valeur de x qui la produit.",
       "word": [
-        "Tableau de valeurs",
-        "Les valeurs de x et les résultats de y."
+        "Antécédent",
+        "Valeur de x dont l’image est le nombre donné."
       ],
       "steps": [
-        "Pour x = 0, je lis y = 1.",
-        "Quand x augmente de 1, y augmente de 2.",
-        "Je multiplie x par 2, puis j’ajoute 1."
+        "J’écris f(x) = 7, c’est-à-dire 2x + 1 = 7.",
+        "Je soustrais 1 aux deux membres. J’obtiens 2x = 6.",
+        "Je divise par 2. J’obtiens x = 3.",
+        "Je vérifie le résultat. f(3) = 2 × 3 + 1 = 7.",
+        "Selon la fonction et la valeur demandée, il peut y avoir plusieurs antécédents ou aucun."
       ],
-      "answer": "La règle est y = 2x + 1.",
+      "answer": "Pour f(x) = 2x + 1, 3 est l’antécédent de 7. Le nombre 7 est l’image de 3.",
       "diagram": [
         [
-          "Entrées x",
-          "0     1     2     3"
+          "Équation",
+          "2x + 1 = 7"
         ],
         [
-          "Sorties y",
-          "1     3     5     7"
+          "Isoler x",
+          "2x = 6, puis x = 3"
         ],
         [
-          "Règle",
-          "y = 2x + 1"
+          "Vérifier",
+          "f(3) = 7"
+        ]
+      ]
+    },
+    {
+      "id": "fonction-completer-tableau",
+      "title": "Construire un tableau de valeurs",
+      "question": "Comment compléter la ligne f(x) ?",
+      "goal": "Chaque colonne associe une valeur de x à son image.",
+      "word": [
+        "Tableau de valeurs",
+        "Tableau qui rassemble des couples formés par une entrée et son image."
+      ],
+      "steps": [
+        "Je lis la formule f(x) = 2x + 1.",
+        "Je remplace x par le premier nombre du tableau. Si x = −1, je calcule 2 × (−1) + 1.",
+        "J’écris −1 dans la ligne f(x), sous x = −1.",
+        "Je répète le calcul pour toutes les colonnes. Je peux placer chaque couple (x ; f(x)) dans un repère."
+      ],
+      "answer": "Pour x = −1, 0, 1, 2 et 3, les images sont −1, 1, 3, 5 et 7.",
+      "diagram": [
+        [
+          "x",
+          "−1, 0, 1, 2, 3"
+        ],
+        [
+          "f(x)",
+          "−1, 1, 3, 5, 7"
+        ]
+      ]
+    },
+    {
+      "id": "fonction-retrouver-regle",
+      "title": "Retrouver la formule affine dans un tableau",
+      "question": "Quel calcul relie x et f(x) ?",
+      "goal": "Pour une fonction affine, je peux retrouver a et b à partir de deux couples distincts.",
+      "word": [
+        "Coefficient directeur",
+        "Nombre a qui indique de combien f(x) varie quand x augmente de 1."
+      ],
+      "steps": [
+        "Je sais que la formule s’écrit f(x) = ax + b.",
+        "Je prends les couples (1 ; 3) et (3 ; 7). L’écart horizontal vaut 3 − 1 = 2. L’écart vertical vaut 7 − 3 = 4.",
+        "Je calcule a en divisant l’écart vertical par l’écart horizontal. J’obtiens a = 4 ÷ 2 = 2.",
+        "J’utilise le couple (1 ; 3). Il donne 3 = 2 × 1 + b, donc b = 1.",
+        "Si le tableau donne f(0), je peux lire b directement. Je vérifie la formule avec les autres valeurs."
+      ],
+      "answer": "La formule affine est f(x) = 2x + 1. Elle donne bien f(1) = 3 et f(3) = 7.",
+      "diagram": [
+        [
+          "x",
+          "0, 1, 2, 3"
+        ],
+        [
+          "f(x)",
+          "1, 3, 5, 7"
+        ],
+        [
+          "Formule",
+          "f(x) = 2x + 1"
+        ]
+      ]
+    },
+    {
+      "id": "fonction-droite-affine",
+      "title": "Tracer une droite et lire ses coefficients",
+      "question": "Comment passer de f(x) = ax + b à un graphique ?",
+      "goal": "Une fonction affine a pour graphique une droite.",
+      "word": [
+        "Ordonnée à l’origine",
+        "Image de 0. Elle se lit à l’intersection de la droite et de l’axe vertical."
+      ],
+      "steps": [
+        "Pour tracer f(x) = x + 2, je calcule les coordonnées de deux points. Pour x = 0, je place (0 ; 2). Pour x = 2, je place (2 ; 4).",
+        "Je trace la droite qui passe par les deux points.",
+        "Dans l’autre sens, je lis b = 2 sur l’axe vertical.",
+        "Je calcule a avec les deux points. L’image augmente de 2 quand x augmente de 2, donc a = 2 ÷ 2 = 1.",
+        "Une pente positive donne une droite montante, une pente négative une droite descendante. Si a = 0, la droite est horizontale."
+      ],
+      "answer": "La droite passant par (0 ; 2) et (2 ; 4) représente f(x) = x + 2.",
+      "diagram": [
+        [
+          "Deux points",
+          "(0 ; 2) et (2 ; 4)"
+        ],
+        [
+          "Coefficient directeur",
+          "a = (4 − 2) ÷ (2 − 0) = 1"
+        ],
+        [
+          "Ordonnée à l’origine",
+          "b = 2"
         ]
       ]
     },
     {
       "id": "fonction-prix-fixes",
-      "title": "Reconnaître un prix proportionnel",
-      "question": "Que paie-t-on quand on prend zéro article ?",
-      "goal": "Je regarde s’il faut déjà payer un montant de départ.",
+      "title": "Distinguer une fonction linéaire et une fonction affine",
+      "question": "Comment les frais fixes changent-ils un tarif ?",
+      "goal": "Je distingue une quantité proportionnelle à x d’une quantité qui comprend une part fixe.",
       "word": [
-        "Frais fixes",
-        "Un montant qui reste le même."
+        "Fonction linéaire",
+        "Fonction de la forme f(x) = ax. Son graphique est une droite qui passe par l’origine."
       ],
       "steps": [
-        "À 2 CHF par article, zéro article coûte 0 CHF.",
-        "Avec des frais de 3 CHF, zéro article coûte 3 CHF.",
-        "Je compare ces deux règles."
+        "À 2 CHF par article, la formule est f(x) = 2x. Zéro article coûte 0 CHF.",
+        "À 2 CHF par article avec 3 CHF de frais fixes, la formule est g(x) = 2x + 3.",
+        "La droite de f passe par l’origine. La droite de g coupe l’axe vertical en 3.",
+        "Si les prix par unité diffèrent, je peux égaler les formules pour trouver une quantité qui donne le même prix."
       ],
-      "answer": "2x est proportionnel. 2x + 3 comprend des frais fixes.",
+      "answer": "Pour les tarifs 5x et 3x + 6, j’écris 5x = 3x + 6. Les tarifs sont égaux pour x = 3 et le prix commun est 15 CHF.",
       "diagram": [
         [
-          "Articles",
-          "0     1     2"
+          "Sans frais fixes",
+          "f(x) = 2x"
         ],
         [
-          "À 2 CHF par article",
-          "0     2     4"
+          "Avec frais fixes",
+          "g(x) = 2x + 3"
+        ]
+      ]
+    },
+    {
+      "id": "fonction-carre",
+      "title": "Étudier la fonction carré et ses antécédents",
+      "question": "Quels nombres ont 4 pour carré ?",
+      "goal": "La courbe de f(x) = x² est symétrique par rapport à l’axe vertical.",
+      "word": [
+        "Parabole",
+        "Nom de la courbe de la fonction carré."
+      ],
+      "steps": [
+        "Je calcule f(−2) = 4 et f(2) = 4. Les nombres opposés ont la même image par la fonction carré.",
+        "Pour trouver les antécédents de 4, je résous x² = 4. Je trouve −2 et 2.",
+        "Pour l’image 0, je trouve un seul antécédent. C’est 0.",
+        "Je ne trouve aucun antécédent réel pour une image négative, car un carré est toujours positif ou nul.",
+        "Avec f(x) = x² + b, je commence par retrancher b à l’image donnée."
+      ],
+      "answer": "Pour f(x) = x², le nombre 4 a deux antécédents, −2 et 2. Pour g(x) = x² + 3, ce sont les antécédents de 7.",
+      "diagram": [
+        [
+          "Image négative",
+          "Aucun antécédent réel"
         ],
         [
-          "Avec 3 CHF de frais",
-          "3     5     7"
+          "Image 0",
+          "Un antécédent, 0"
+        ],
+        [
+          "Image 4",
+          "Deux antécédents, −2 et 2"
         ]
       ]
     }

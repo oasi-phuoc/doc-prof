@@ -4,7 +4,8 @@ import type { AlgebraGiven, MathItem } from './types'
 const SHARED = new Set([
   'expressions-substituer', 'expressions-evaluer-2var', 'expressions-evaluer-3var', 'expressions-evaluer-avances',
 ])
-const SYMBOLIC = new Set(['expressions-produits', 'expressions-reduire', 'expressions-developper', 'expressions-factoriser'])
+const SYMBOLIC = new Set(['expressions-produits', 'expressions-reduire', 'expressions-developper', 'expressions-factoriser',
+  'expressions-distribuer', 'expressions-double-distribuer', 'expressions-identites', 'expressions-factoriser-litteral'])
 const EQUATIONS = new Set(['equations-simple', 'equations-deux-cotes', 'equations-fractions', 'equations-systeme', 'equations-systeme-add'])
 
 export function isSharedExpression(type: string) { return SHARED.has(type) }
@@ -194,14 +195,25 @@ export function updateSchoolAlgebra(item: MathItem, type: string, prompt: string
     const settings = SHARED.has(type)
     const result = parse(prompt, givens, settings)
     let answer = polynomialText(result)
-    if (type === 'expressions-factoriser') {
+    if (type === 'expressions-factoriser' || type === 'expressions-factoriser-litteral') {
       const terms = [...result].filter(([, coefficient]) => coefficient !== 0)
       if (!terms.every(([, coefficient]) => Number.isSafeInteger(coefficient))) {
         throw new Error('Choisissez une expression à coefficients entiers.')
       }
       const common = terms.reduce((current, [, coefficient]) => gcd(current, coefficient), 0)
-      if (common <= 1) throw new Error('Les coefficients doivent avoir un facteur commun supérieur à 1.')
-      answer = `${common}(${polynomialText(scaled(result, 1 / common))})`
+      if (type === 'expressions-factoriser-litteral') {
+        const letters = (terms[0]?.[0] ?? '').split('').filter((letter, index, all) => {
+          const count = all.slice(0, index + 1).filter(candidate => candidate === letter).length
+          return terms.every(([literal]) => literal.split(letter).length > count)
+        })
+        if (terms.length < 2 || !letters.length) throw new Error('Saisissez une somme ou une différence avec au moins une lettre commune aux termes.')
+        const reduced = terms.map(([literal, coefficient]): [string, number] =>
+          [letters.reduce((value, letter) => value.replace(letter, ''), literal), coefficient / common])
+        answer = `${polynomialText(new Map([[letters.join(''), common]]))}(${polynomialText(new Map(reduced))})`
+      } else {
+        if (common <= 1) throw new Error('Les coefficients doivent avoir un facteur commun supérieur à 1.')
+        answer = `${common}(${polynomialText(scaled(result, 1 / common))})`
+      }
     }
     return { ...item, prompt, answer, ...(settings ? { schoolGivens: givens } : {}) }
   } catch (error) {

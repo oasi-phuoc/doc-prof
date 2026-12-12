@@ -133,6 +133,18 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.layout === 'geo' && (item.calcAnswer || item.responseAnswer)) return 310
   if (item.relativeTemperature) return 216
   if (item.numberLine?.signed) return 104
+  if (item.expressionPractice) {
+    if (item.expressionPractice.kind === 'rectangle') return 155
+    if (item.expressionPractice.kind === 'tiles' || item.expressionPractice.kind === 'bags') return 145
+    if (item.expressionPractice.kind === 'program') return 132
+  }
+  if (item.functionExercise) {
+    const { kind } = item.functionExercise
+    if (kind === 'draw') return 290
+    if (kind === 'graph-image' || kind === 'graph-inverse' || kind === 'slope') return 248
+    if (kind === 'table') return 104
+    if (kind === 'prices') return 155
+  }
   if (item.layout === 'segment-measure' || item.solidViews || item.translationPractice || item.exerciseImage ||
       item.measureScale || item.layout === 'symmetry-grid' || item.figureConstruction || item.geometryWorkshop ||
       item.numberLine || item.graphPractice || item.areaFigures || item.rectangleMeasures) return 215
