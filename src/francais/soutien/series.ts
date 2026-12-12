@@ -1,6 +1,6 @@
 /**
  * Série complète Soutien FR (comme un test TCF) :
- * Générer prépare les 12 fiches du son sélectionné.
+ * Générer prépare les fiches du son sélectionné.
  */
 import type { ExerciseBlock, PageConfig } from '@/math/types'
 import type { SoutienKindId } from './kinds'
@@ -53,18 +53,14 @@ export function soutienFicheTitle(letter: SoutienLetterOption): string {
   return `Lettre ${letter.letterUpper} et les sons ${head} et ${sounds[sounds.length - 1]}`
 }
 
-/**
- * 12 pages A4 pour un son (bankId) :
- * 1 mots · 2 lettres+syllabes · 3 relier+compléter · 4 écouter+images ·
- * 5 syllabe-son · 6 phrases · 7 déterminants+dictée · 8 compter ·
- * 9 ordre · 10 lire · 11 classer mots×2 + images×2 · 12 mots mêlés.
- */
+/** Série complète avec le mémo après les mots illustrés. */
 export function buildSoutienSeriesPages(bankId: string, themeId: string): PageConfig[] {
   const b = (kind: SoutienKindId, count: number, columns = 1) =>
     block(bankId, themeId, kind, count, columns)
 
   return [
     page(bankId, themeId, 'mots', 16),
+    page(bankId, themeId, 'memo-son', 1),
     page(bankId, themeId, 'lettres', 5, 1, [b('syllabes', 3)]),
     page(bankId, themeId, 'relier', 12, 2, [b('completer', 12, 2)]),
     page(bankId, themeId, 'ecouter', 9, 3, [b('ecouter-image', 15, 5)]),

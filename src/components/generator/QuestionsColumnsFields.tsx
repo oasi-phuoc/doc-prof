@@ -260,7 +260,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const quantityId = useId()
   const [formatNotice, setFormatNotice] = useState('')
   const santeReading = Boolean(santeReadingBank(activeBlock.exerciseType))
-  if (isAcmType(activeBlock.exerciseType) ||
+  if (soutienKind === 'memo-son' || isAcmType(activeBlock.exerciseType) ||
     isSanteType(activeBlock.exerciseType) && !santeReading && !isSanteOrderType(activeBlock.exerciseType) && activeBlock.exerciseType !== SANTE_BODY_LISTEN_TYPE &&
       !santePracticeForType(activeBlock.exerciseType)) return null
   const grammarAudioOnly = isAudioOnlyGrammarCo(activeBlock.exerciseType,activeBlock.grammarCoLevel,activeBlock.grammarCoAudioId)

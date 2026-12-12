@@ -1,3 +1,4 @@
+import { soundMemoBatch } from './sound-memo'
 /** Génération par kind Soutien FR (types 1–17) — extrait de generate.ts. */
 import { pick, shuffle, type Rng } from '@/math/rng'
 import { tagged } from '@/francais/phrase-sentences'
@@ -108,6 +109,7 @@ export function genKind(
   const soundLabel = bank.id === 'e' ? 'E (« e », « eu », « œu »)' : bank.sound
 
   switch (kind) {
+    case 'memo-son': return soundMemoBatch(bank)
     case 'mots': {
       const libre =
         Boolean(options?.soutienMotsLibre) &&

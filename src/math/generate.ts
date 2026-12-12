@@ -850,7 +850,7 @@ export function buildPage(
       })
       : needsPyramidExample ? [...result.items.slice(0, 1), ...selectedItems] : selectedItems
     const sheepOnly = rawItems.length > 0 && rawItems.every(item => item.countingCase?.id === 'moutons')
-    const numbered = !isTheory && !isTopicGlossary && !isJeux && !sheepOnly && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
+    const numbered = !rawItems.some((item) => item.soundMemo) && !isTheory && !isTopicGlossary && !isJeux && !sheepOnly && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
     const exerciseIndex = numbered ? block.exerciseNo ?? exerciseCursor : 0
     if (numbered) exerciseCursor = Math.max(exerciseCursor, exerciseIndex + activityNumberSpan(block.exerciseType, rawItems))
     const glossaryBank = mathGlossaryBank(block.exerciseType)
@@ -1384,7 +1384,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
       block.exerciseType === pictureMathTypes.bee || fillsPictureActivityPage(block.exerciseType) ||
       (block.problemHelp && !isGroupedProblem(block.exerciseType)) || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
-      block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning) ||
+      block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning || item.soundMemo) ||
       (worksheet.blocks.length > 1 && isGrammaireTheoryType(block.exerciseType))
     const mathPagination = usesMathAutoPagination(page.domain)
     const mathMaxItems = mathPagination ? logisticsLayout?.mathMaxItemsByConfig?.[index] : undefined

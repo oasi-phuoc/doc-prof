@@ -39,12 +39,13 @@ function page(
   }
 }
 
-/** Fiche lettre / son — 9 pages (types 1 à 15). */
+/** Fiche lettre / son avec le mémo après les mots illustrés. */
 export function buildAlphaLetterSeriesPages(bankId: string, themeId: string): PageConfig[] {
   const b = (kind: AlphaKindId, count: number, columns = 1) =>
     block(bankId, themeId, kind, count, columns)
   return [
     page(bankId, themeId, 'mots', 9, 3),
+    page(bankId, themeId, 'memo-son', 1),
     page(bankId, themeId, 'lettres-maj', 5, 1, [b('lettres-min', 5)]),
     page(bankId, themeId, 'souligner-maj', 12, 1, [b('souligner-min', 12)]),
     page(bankId, themeId, 'ecouter', 8, 2, [b('ecouter-image', 12, 4)]),

@@ -1,3 +1,4 @@
+import { SoundMemoView } from './item-view/sound-memo'
 import { renderMathInstruction } from '@/components/sheet-copy'
 import { MeasurementWorkshopView } from './item-view/measurement-workshop'
 import { AliciaVocaView } from './item-view/alicia-voca'
@@ -488,7 +489,8 @@ export function ItemView({
         {item.reperageVisual && <ReperagePracticeGraphic visual={item.reperageVisual} mode={mode} />}
         {item.layout === 'select' && !item.problemStudy && <SelectPillsRow item={oralItem} mode={mode} />}
         {item.layout === 'theory' && (
-          item.mathTheory ? <MathTheoryView lesson={item.mathTheory} studyLayout={mathStudyLayout} studyPage={mathStudyPage}
+          item.soundMemo ? <SoundMemoView memo={item.soundMemo} />
+            : item.mathTheory ? <MathTheoryView lesson={item.mathTheory} studyLayout={mathStudyLayout} studyPage={mathStudyPage}
             compact={compactMathStudy} /> : <TheoryBlockView item={item} study={studyTheory} />
         )}
         {item.layout === 'glossary' && item.glossary ? (

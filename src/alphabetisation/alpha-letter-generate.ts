@@ -372,6 +372,7 @@ export function generateAlphaLetterKind(
       return syllabesLong(bank, rng, n, options?.columns ?? 5)
     case 'syllabes-prononcer':
       return syllabesPrononcer(bank, rng, Math.min(16, n), options?.columns ?? 2)
+    case 'memo-son':
     case 'mots':
     case 'relier':
     case 'completer':

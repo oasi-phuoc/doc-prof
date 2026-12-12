@@ -1,0 +1,160 @@
+.sound-memo {
+  --memo-accent: var(--purple, #4e6c8e);
+  --memo-light: color-mix(in srgb, var(--memo-accent) 12%, white);
+  --memo-border: color-mix(in srgb, var(--memo-accent) 45%, white);
+  --memo-ink: color-mix(in srgb, var(--memo-accent) 60%, #101722);
+  color: var(--ink, #171f28);
+  display: grid;
+  gap: 1.05em;
+  font-size: 15px;
+  line-height: 1.35;
+  min-width: 0;
+  print-color-adjust: exact;
+}
+.sound-memo p,
+.sound-memo :is(h2,h3,h4) { margin: 0; }
+.sound-memo :is(strong, .is-target) { color: var(--memo-ink); font-weight: 750; }
+.sound-memo-banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  background: var(--memo-accent);
+  color: var(--theme-on, #fff);
+}
+.sound-memo .sound-memo-sound {
+  display: flex;
+  gap: .38em;
+  align-items: center;
+  background: color-mix(in srgb, var(--memo-accent) 78%, black);
+  padding: .4em .65em;
+  font-size: 1.35em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.sound-memo-banner svg { width: 1.2em; height: 1.2em; flex: none; }
+.sound-memo-spellings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .25em .65em;
+  padding: .22em .45em;
+  font-size: 1.33em;
+  font-weight: 650;
+}
+.sound-memo-spellings small {
+  padding-left: .6em;
+  border-left: 1px solid currentColor;
+  font-size: .68em;
+  white-space: nowrap;
+}
+.sound-memo-cursive { font-family: 'Calli Playwrite', cursive; line-height: 1.5; font-weight: 400; }
+.sound-memo-cursive strong { font-weight: inherit; }
+.sound-memo-key {
+  justify-self: center;
+  display: grid;
+  grid-template-columns: minmax(5.8em, auto) 5.5em;
+  gap: .8em;
+  align-items: center;
+  min-height: 6.3em;
+  max-width: 100%;
+  margin-top: -1.05em;
+  padding: .35em .8em;
+  border: 1px solid var(--memo-accent);
+  border-top: 0;
+  border-radius: 0 0 1em 1em;
+}
+.sound-memo-key p { font-size: 1.18em; }
+.sound-memo-key img { width: 100%; height: 5.4em; object-fit: contain; }
+.sound-memo .sound-memo-section-title {
+  color: var(--memo-ink);
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  margin-bottom: .5em;
+  font-size: 1.15em;
+  line-height: 1.25;
+}
+.sound-memo-section-title::after {
+  content: '';
+  border-bottom: 1px solid var(--memo-border);
+  flex: 1;
+}
+.sound-memo-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9em;
+  gap: .9em;
+  align-items: center;
+}
+.sound-memo-rows {
+  display: grid;
+  gap: .4em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sound-memo-row {
+  display: grid;
+  grid-template-columns: 6em .5em 3.45em .5em minmax(0, 8em) 4em;
+  gap: .32em;
+  align-items: center;
+  min-height: 3.55em;
+}
+.sound-memo-puzzle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  height: 2.3em;
+}
+.sound-memo-puzzle svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sound-memo-puzzle path { fill: var(--memo-light); stroke: var(--memo-ink); stroke-width: 1.2; }
+.sound-memo-puzzle span { position: relative; font-size: 1.13em; }
+.sound-memo-puzzle span:first-of-type { transform: translateX(-.12em); }
+.sound-memo-puzzle span:last-of-type { transform: translateX(.16em); }
+.sound-memo-arrow {
+  width: 0;
+  height: 0;
+  border-block: .27em solid transparent;
+  border-inline-start: .42em solid var(--memo-border);
+}
+.sound-memo-combination {
+  display: block;
+  text-align: center;
+  border: 1px solid var(--memo-ink);
+  padding: .23em .08em;
+}
+.sound-memo-word { overflow-wrap: anywhere; }
+.sound-memo-picture { width: 100%; height: 3.45em; object-fit: contain; }
+.sound-memo-reading {
+  background: var(--memo-light);
+  border: 1px solid var(--memo-border);
+  border-radius: .85em;
+  padding: .55em .65em;
+  overflow-wrap: anywhere;
+}
+.sound-memo-reading h4 {
+  margin-bottom: .35em;
+  color: var(--memo-ink);
+  font-size: 1.1em;
+}
+.sound-memo-reading p + p { margin-top: .46em; }
+.sound-memo-reading .sound-memo-note { font-size: .9em; }
+.sound-memo-lines { display: grid; gap: .58em; }
+.sound-memo-lines span {
+  display: block;
+  height: .74em;
+  border-block: 1px solid var(--memo-border);
+}
+.a5-half .sound-memo { font-size: 10.5px; gap: .84em; }
+.a5-half .sound-memo-key { margin-top: -.84em; min-height: 5.55em; }
+.a5-half .sound-memo-key img { height: 4.6em; }
+.a5-half .sound-memo-main { grid-template-columns: minmax(0, 1fr) 9em; gap: .5em; }
+.a5-half .sound-memo-row {
+  grid-template-columns: 5.5em .4em 3.2em .4em minmax(0, 7em) 3.3em;
+  gap: .2em;
+  min-height: 3.15em;
+}
+.a5-half .sound-memo-picture { height: 3.05em; }
+.a5-half .sound-memo-lines { gap: .42em; }
+.a5-half .sound-memo-lines span { height: .65em; }

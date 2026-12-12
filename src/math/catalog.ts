@@ -1290,7 +1290,7 @@ for (const { id: topic, domain } of [...algebraTopics, ...geometryTopics]) {
   }
 }
 
-/** Soutien FR : 17 types × chaque lettre / son (thèmes Voyelles → Sons complexes). */
+/** Soutien FR, pour chaque lettre et son de la progression. */
 for (const def of allSoutienBankDefs()) {
   for (const kind of SOUTIEN_KINDS) {
     exerciseTypes.push(
@@ -1301,7 +1301,9 @@ for (const def of allSoutienBankDefs()) {
         kind.description.replace('le son', `le son ${def.sound.phoneme}`),
         kind.instruction,
         'texte',
-        { preferredColumns: kind.preferredColumns },
+        { preferredColumns: kind.preferredColumns, ...(kind.id === 'memo-son' && {
+          preferredCount: 1, maxCount: 1, supportsNumberRange: false,
+        }) },
       ),
     )
   }

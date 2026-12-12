@@ -1,4 +1,12 @@
-/** 17 types d’exercice Soutien FR — identiques pour chaque document (lettre / son). */
+export const SOUND_MEMO_KIND = {
+  id: 'memo-son',
+  label: 'Mémo du son',
+  description: 'Mot repère illustré, puzzles de lettres, syllabes à lire et lignes pour les mots de la classe.',
+  instruction: 'Lisez les combinaisons, puis les mots illustrés.',
+  preferredColumns: 1,
+} as const
+
+/** Types d’exercice Soutien FR par leçon. */
 export const SOUTIEN_KINDS = [
   {
     id: 'mots',
@@ -8,6 +16,7 @@ export const SOUTIEN_KINDS = [
     instruction: 'Observez les images et lisez les mots où l’on entend le son.',
     preferredColumns: 1 as const,
   },
+  SOUND_MEMO_KIND,
   {
     id: 'lettres',
     label: '2 · Reconnaître la lettre',

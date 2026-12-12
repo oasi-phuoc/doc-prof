@@ -2,6 +2,7 @@
  * Thèmes Soutien FR (CFR) : Voyelles, Consonnes I–III, Sons complexes.
  * Hiérarchie UI : Thème → Lettre → Son (si multi) → Type d’exercice.
  */
+import { parseSoutienType } from './kinds'
 import { E_SOUND_GRAPHEMES } from './e-sound'
 
 export type SoutienSoundOption = {
@@ -291,13 +292,8 @@ export function resolveSoutienSelection(
   const theme = soutienThemeById(topic)
   if (!theme) return null
 
-  // bankId depuis le type : soutien-{bankId}-{kind}
-  const kindMatch =
-    /-(mots|lettres|syllabes|relier|completer|ecouter-image|ecouter|syllabe-son|lettres-phrase|determinants|dictee|compter|ordre|lire|associer-image|associer-audio|mots-meles)$/.exec(
-      exerciseType,
-    )
-  if (kindMatch && exerciseType.startsWith('soutien-')) {
-    const bankId = exerciseType.slice('soutien-'.length, exerciseType.length - kindMatch[0].length)
+  const bankId = parseSoutienType(exerciseType)?.bankId
+  if (bankId) {
     const inTheme = theme.letters
       .flatMap((l) => l.sounds.map((s) => ({ letter: l, sound: s })))
       .find((x) => x.sound.bankId === bankId)

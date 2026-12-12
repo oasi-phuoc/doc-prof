@@ -3,7 +3,7 @@
  * Ordre = apparition chronologique sur la fiche (pages 1 → 9).
  * Les kinds `ecouter`, `syllabe-son`, `associer-*` réutilisent le générateur Soutien FR.
  */
-import { SOUTIEN_KINDS, type SoutienKindId } from '@/francais/soutien/kinds'
+import { SOUND_MEMO_KIND, SOUTIEN_KINDS, type SoutienKindId } from '@/francais/soutien/kinds'
 
 const sharedLetterKinds = ['relier', 'completer', 'lettres-phrase', 'determinants'] as const
 
@@ -15,6 +15,7 @@ export const ALPHA_LETTER_KINDS = [
     instruction: 'Observez les images et lisez les mots où l’on entend le son.',
     preferredColumns: 3 as const,
   },
+  SOUND_MEMO_KIND,
   {
     id: 'lettres-maj',
     label: '2 · Reconnaître la lettre (majuscules)',
@@ -128,6 +129,7 @@ export type AlphaLetterKindId = (typeof ALPHA_LETTER_KINDS)[number]['id']
 /** Délégation vers le générateur Soutien FR (même logique). */
 export const ALPHA_KIND_TO_SOUTIEN: Partial<Record<AlphaLetterKindId, SoutienKindId>> = {
   mots: 'mots',
+  'memo-son': 'memo-son',
   ecouter: 'ecouter',
   'ecouter-image': 'ecouter-image',
   'syllabe-son': 'syllabe-son',

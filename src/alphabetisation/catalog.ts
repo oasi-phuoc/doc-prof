@@ -30,6 +30,7 @@ const t = (
   instruction,
   visual: 'texte',
   preferredColumns,
+  ...(id.endsWith('-memo-son') && { preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
 })
 
 function kindsForMode(mode: 'letter' | 'special', themeId: string): Array<{
