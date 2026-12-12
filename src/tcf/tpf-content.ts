@@ -43,19 +43,19 @@ function texte(id: string, niveau: TcfPeQuestionTexte['niveau'], min: number, ma
 
 const TEXTES_COURTS = [
   texte('invitation', 'A1-A2', 40, 50,
-    'Vous organisez un pique-nique. Écrivez à un ami pour l’inviter. Indiquez le lieu, le jour et l’heure. Dites ce qu’il peut apporter et demandez-lui de confirmer.',
+    'Vous organisez un pique-nique. Écrivez à un ami pour l’inviter.\nDonnez le lieu, le jour et l’heure.\nDites ce que votre ami peut apporter.\nDemandez-lui s’il peut venir.',
     'Salut Hugo ! Samedi, je fais un pique-nique au parc près de la gare. On se retrouve à midi devant l’entrée principale. Tu peux apporter une boisson ou des fruits. Il y aura aussi quelques amis de la classe. Dis-moi si tu peux venir. À bientôt !'),
   texte('absence', 'A1-A2', 40, 50,
-    'Vous ne pouvez pas venir au cours de français demain. Écrivez à votre professeur. Expliquez votre absence, demandez ce qu’il faut préparer et dites quand vous pourrez revenir.',
+    'Vous ne pouvez pas venir au cours de français demain. Écrivez à votre professeur.\nDites pourquoi vous ne pouvez pas venir.\nDemandez ce que vous devez préparer à la maison.\nDites quand vous pourrez revenir.',
     'Bonjour Madame, je ne pourrai pas venir au cours demain parce que j’ai un rendez-vous chez le médecin. Pourriez-vous me dire quels exercices je dois préparer à la maison ? Je pense revenir jeudi matin. Merci pour votre aide et bonne journée. À jeudi, Lina.'),
 ]
 
 const REDACTIONS = [
   texte('entraide', 'A2-B1', 60, 80,
-    'Vous avez participé à une activité d’entraide dans votre quartier. Racontez ce que vous avez fait, décrivez une difficulté et expliquez pourquoi vous recommanderiez ou non cette activité.',
+    'Vous avez participé à une activité pour aider des gens dans votre quartier.\nRacontez ce que vous avez fait.\nDécrivez une difficulté que vous avez rencontrée.\nConseilleriez-vous cette activité à une autre personne ? Pourquoi ?',
     'Samedi dernier, j’ai aidé des voisins à préparer un repas pour les habitants du quartier. Au début, nous manquions de chaises et certaines personnes devaient rester debout. J’ai proposé d’en emprunter à la bibliothèque, qui nous en a prêté dix. Ensuite, tout le monde a pu s’asseoir et discuter. Je recommande cette activité parce qu’elle permet de rencontrer des personnes que l’on croise souvent sans leur parler.'),
   texte('sortie', 'A2-B1', 60, 80,
-    'Votre classe cherche une idée de sortie. Proposez un lieu, présentez deux activités possibles et expliquez pourquoi votre proposition conviendrait au groupe. Mentionnez une solution en cas de mauvais temps.',
+    'Votre classe cherche une idée de sortie.\nProposez un lieu et deux activités.\nExpliquez pourquoi votre idée convient à la classe.\nQue proposez-vous s’il fait mauvais temps ?',
     'Je propose une sortie au bord du lac vendredi prochain. Le matin, nous pourrions suivre le chemin jusqu’au port pour observer les oiseaux. Après le repas, chacun pourrait prendre une photo et la présenter à la classe. Ce lieu convient au groupe, car le bus s’arrête tout près et la promenade est gratuite. S’il pleut, nous pourrions visiter le petit musée du port, qui propose des activités à l’intérieur.'),
 ]
 
@@ -119,7 +119,7 @@ function argumentation(id: string, sujet: string, avis: string, relance: readonl
 
 const ARGUMENTATIONS = [
   argumentation('telephone',
-    'Votre école envisage d’interdire les téléphones pendant toute la journée, même à la récréation. Êtes-vous pour ou contre cette règle ?',
+    'Votre école veut interdire les téléphones toute la journée, même à la récréation. Êtes-vous pour ou contre cette règle ?',
     'Je suis contre une interdiction pendant toute la journée. Le téléphone sert à joindre sa famille. Il permet aussi de vérifier son trajet.',
     ['Et si un élève a besoin d’appeler sa famille après les cours ?', 'Il peut garder son téléphone éteint dans son sac. Il peut l’allumer à la sortie.'],
     'Par exemple, si mon bus est annulé, je peux chercher un autre trajet et prévenir ma famille.'),
@@ -129,7 +129,7 @@ const ARGUMENTATIONS = [
     ['Comment réviser avant un contrôle le lundi ?', 'On peut garder un moment pour réviser en classe le vendredi.'],
     'Par exemple, le vendredi, je peux revoir les exercices difficiles avec ma voisine de classe.'),
   argumentation('repas',
-    'La cantine propose de servir un repas végétarien chaque semaine. Êtes-vous pour ou contre cette proposition ?',
+    'La cantine propose un repas végétarien chaque semaine. Êtes-vous pour ou contre cette idée ?',
     'Je suis pour. On peut découvrir de nouveaux plats. On peut aussi manger plus de légumes.',
     ['Que peut faire la cantine pour les personnes qui hésitent ?', 'Elle peut proposer une petite portion à goûter et demander aux élèves leur avis.'],
     'Par exemple, à la cantine, je pourrais goûter un curry de légumes et dire si j’aimerais en manger à nouveau.'),

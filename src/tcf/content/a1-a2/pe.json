@@ -10,7 +10,7 @@
     "consigne": "Lisez la situation et écrivez votre message.",
     "points": 13,
     "support": {
-      "consigne": "Vous venez de jouer dans une pièce de théâtre. Vous écrivez à un ami pour lui raconter votre expérience. Vous lui parlez de l’histoire, du personnage que vous avez joué et de vos impressions avant, pendant et après le spectacle. (60 mots minimum)",
+      "consigne": "Vous avez joué dans une pièce de théâtre.\nÉcrivez à un ami pour raconter votre expérience.\nPrésentez l’histoire et votre personnage.\nDites comment vous vous êtes senti avant, pendant et après le spectacle.\nÉcrivez au moins 60 mots.",
       "nb_mots": {
         "min": 60
       },
@@ -35,7 +35,7 @@
         "objet": "Cours de cuisine",
         "texte": "Salut !\nJe vais participer à un cours de cuisine mercredi après-midi. Tu veux venir avec moi ? On va apprendre plein de recettes ! Réponds-moi vite !\nJules"
       },
-      "consigne": "Vous répondez à Jules. Vous acceptez sa proposition. Vous lui posez des questions sur le cours de cuisine (lieu, heure, prix). Vous lui proposez une autre activité à faire après le cours. (60 mots minimum)",
+      "consigne": "Répondez à Jules. Acceptez sa proposition.\nDemandez où et à quelle heure a lieu le cours de cuisine.\nDemandez aussi le prix du cours.\nProposez une autre activité après le cours.\nÉcrivez au moins 60 mots.",
       "nb_mots": {
         "min": 60
       },
@@ -55,7 +55,7 @@
     "consigne": "Lisez la situation et écrivez votre message.",
     "points": 13,
     "support": {
-      "consigne": "Ce week-end, vous êtes allé(e) voir un spectacle. Vous écrivez à un ami pour lui raconter. Vous lui dites où vous êtes allé(e), comment, avec qui et ce que vous avez vu. Vous lui dites si vous avez aimé ou non le spectacle et pourquoi. (60 mots minimum)",
+      "consigne": "Ce week-end, vous avez vu un spectacle. Racontez-le à un ami.\nDites où vous êtes allé, comment vous y êtes allé et avec qui.\nRacontez ce que vous avez vu.\nDites si le spectacle vous a plu. Expliquez pourquoi.\nÉcrivez au moins 60 mots.",
       "nb_mots": {
         "min": 60
       },
@@ -80,7 +80,7 @@
         "objet": "Cet été",
         "texte": "Salut !\nJe t’invite à venir passer une semaine chez moi à Montréal, au Canada, cet été. On pourrait faire plein d’activités ! Qu’est-ce que tu en penses ?\nÀ bientôt !\nRémi"
       },
-      "consigne": "Vous répondez à Rémi. Vous refusez sa proposition et vous vous excusez. Vous lui expliquez pourquoi vous ne pouvez pas venir. Vous lui proposez de vous voir à un autre moment. (60 mots minimum)",
+      "consigne": "Répondez à Rémi. Dites que vous ne pouvez pas venir.\nExcusez-vous.\nDites pourquoi vous ne pouvez pas venir.\nProposez un autre moment pour vous voir.\nÉcrivez au moins 60 mots.",
       "nb_mots": {
         "min": 60
       },
@@ -177,7 +177,7 @@
     "consigne": "Lisez la situation et écrivez votre message.",
     "points": 10,
     "support": {
-      "consigne": "Vous avez participé à un cours de sport dans votre club. Vous écrivez un courriel à votre meilleur(e) ami(e) pour lui raconter votre journée. Vous lui donnez vos impressions sur cette journée. (60 à 80 mots)",
+      "consigne": "Vous avez suivi un cours de sport dans votre club.\nRacontez votre journée dans un e-mail à un ami proche.\nDites ce que vous avez pensé de cette journée.\nÉcrivez entre 60 et 80 mots.",
       "nb_mots": {
         "min": 60,
         "max": 80
@@ -203,7 +203,7 @@
         "objet": "Invitation",
         "texte": "Cher Gabriel,\nJe vais bientôt me marier et je voudrais te présenter ma future femme. Je t’invite avec ta femme samedi prochain pour dîner à 20 h.\nEst-ce que vous êtes disponibles ?\nRéponds-moi vite.\nÀ bientôt\nJean-Baptiste"
       },
-      "consigne": "Vous répondez à Jean-Baptiste et vous refusez son invitation. Vous lui expliquez les raisons et vous lui proposez une autre sortie. (60 à 80 mots)",
+      "consigne": "Répondez à Jean-Baptiste. Refusez son invitation.\nExpliquez pourquoi.\nProposez une autre sortie.\nÉcrivez entre 60 et 80 mots.",
       "nb_mots": {
         "min": 60,
         "max": 80
@@ -224,7 +224,7 @@
     "consigne": "Lisez la situation et écrivez votre message.",
     "points": 13,
     "support": {
-      "consigne": "Vous êtes parti(e) en vacances pendant une semaine. Vous écrivez à un ami pour lui raconter vos vacances. Vous lui expliquez où vous êtes allé(e), avec qui et ce que vous avez fait. (60 mots minimum)",
+      "consigne": "Vous avez passé une semaine en vacances.\nÉcrivez à un ami pour raconter vos vacances.\nDites où vous êtes allé et avec qui.\nRacontez ce que vous avez fait.\nÉcrivez au moins 60 mots.",
       "nb_mots": {
         "min": 60
       },
@@ -249,7 +249,7 @@
         "objet": "Invitation",
         "texte": "Salut !\nComment ça va ?\nTu veux venir avec moi demain soir au concert du chanteur M ? Il me reste une place.\nRéponds-moi vite !\nSarah"
       },
-      "consigne": "Vous répondez à Sarah. Vous ne pouvez pas accepter son invitation. Vous vous excusez et vous lui expliquez pourquoi vous ne pouvez pas venir. Vous lui proposez une autre sortie. (60 mots minimum)",
+      "consigne": "Répondez à Sarah. Dites que vous ne pouvez pas venir.\nExcusez-vous et expliquez pourquoi.\nProposez une autre sortie.\nÉcrivez au moins 60 mots.",
       "nb_mots": {
         "min": 60
       },
@@ -269,7 +269,7 @@
     "consigne": "Lisez la situation et écrivez votre message.",
     "points": 13,
     "support": {
-      "consigne": "Le week-end dernier, vous avez fêté votre anniversaire. Vous écrivez à un ami qui n’était pas là pour lui raconter la fête. Vous lui expliquez où vous avez fait la fête, avec qui, ce que vous avez fait et ce que vous avez reçu comme cadeaux. (60 mots minimum)",
+      "consigne": "Le week-end dernier, vous avez fêté votre anniversaire.\nRacontez la fête à un ami qui n’était pas là.\nDites où vous avez fait la fête et avec qui.\nDites ce que vous avez fait.\nPrésentez les cadeaux que vous avez reçus.\nÉcrivez au moins 60 mots.",
       "nb_mots": {
         "min": 60
       },
@@ -294,7 +294,7 @@
         "objet": "Déménagement samedi",
         "texte": "Salut !\nJe déménage samedi prochain dans un nouvel appartement, à Sion. J’ai beaucoup de cartons et je n’ai pas de voiture. Tu peux venir m’aider le matin ? Après, je t’invite à manger une pizza.\nDis-moi vite !\nLéo"
       },
-      "consigne": "Vous répondez à Léo. Vous acceptez de l’aider. Vous lui posez des questions sur l’organisation (heure, adresse, ce qu’il faut apporter) et vous lui proposez une autre aide. (60 mots minimum)",
+      "consigne": "Répondez à Léo. Dites que vous acceptez de l’aider.\nDemandez l’heure, l’adresse et ce que vous devez apporter.\nProposez une autre aide.\nÉcrivez au moins 60 mots.",
       "nb_mots": {
         "min": 60
       },

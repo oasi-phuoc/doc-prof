@@ -11,7 +11,7 @@
       "email"
     ],
     "support": {
-      "consigne": "Répondez à Alice. Expliquez ce que le séjour pourrait lui apporter. Donnez-lui deux conseils pratiques avant d’accepter et terminez par une proposition d’aide.",
+      "consigne": "Répondez à Alice.\nDites ce que le séjour peut lui apporter.\nDonnez deux conseils à Alice avant qu’elle accepte.\nTerminez en lui proposant votre aide.",
       "nb_mots": {
         "min": 60,
         "max": 120
@@ -38,7 +38,7 @@
       "message"
     ],
     "support": {
-      "consigne": "Vous suivez une formation en hôtellerie. Vous avez trouvé une offre de stage du 1er juillet au 31 août. Écrivez au responsable pour présenter votre candidature, préciser votre disponibilité et demander un entretien.",
+      "consigne": "Vous suivez une formation en hôtellerie.\nUne entreprise propose un stage du 1er juillet au 31 août.\nÉcrivez au responsable pour proposer votre candidature.\nDites quand vous êtes disponible. Demandez un entretien.",
       "nb_mots": {
         "min": 60,
         "max": 120
@@ -60,7 +60,7 @@
       "email"
     ],
     "support": {
-      "consigne": "Répondez à Karim. Décrivez une tâche concrète effectuée pendant l’atelier. Expliquez pourquoi vous avez apprécié l’expérience et indiquez à qui il peut s’adresser.",
+      "consigne": "Répondez à Karim.\nDécrivez une tâche que vous avez faite pendant l’atelier.\nDites pourquoi vous avez aimé cette expérience.\nDites qui Karim peut contacter.",
       "nb_mots": {
         "min": 60,
         "max": 120
@@ -87,7 +87,7 @@
       "recit"
     ],
     "support": {
-      "consigne": "Vous êtes parti en vacances avec des amis et vous avez dû organiser le séjour ensemble. Racontez cette expérience sur le blog de votre école. Présentez le séjour, expliquez comment vous avez réparti les tâches et dites ce que vous feriez autrement une prochaine fois.",
+      "consigne": "Vous avez organisé des vacances avec des amis.\nRacontez ces vacances sur le blog de votre école.\nPrésentez le séjour. Expliquez comment vous avez partagé le travail.\nDites ce que vous feriez autrement la prochaine fois.",
       "nb_mots": {
         "min": 120,
         "max": 150
@@ -109,7 +109,7 @@
       "recit"
     ],
     "support": {
-      "consigne": "Le journal de votre école recueille des récits de fêtes de fin d’année. Racontez le déroulement de la journée, décrivez un moment auquel vous avez participé et expliquez ce qui vous a marqué.",
+      "consigne": "Le journal de votre école cherche des récits de fêtes de fin d’année.\nRacontez la journée. Décrivez un moment auquel vous avez participé.\nExpliquez ce qui vous a marqué.",
       "nb_mots": {
         "min": 120,
         "max": 150
@@ -131,7 +131,7 @@
       "recit"
     ],
     "support": {
-      "consigne": "Écrivez un billet pour le blog d’un club de voyage. Racontez un séjour dont un imprévu a changé le programme. Expliquez ce qui s’est passé, comment vous avez réagi et ce que vous conseilleriez aux autres voyageurs.",
+      "consigne": "Écrivez pour le blog d’un club de voyage.\nRacontez un séjour où vous avez dû changer vos plans.\nDites ce qui s’est passé et comment vous avez réagi.\nDonnez un conseil aux autres voyageurs.",
       "nb_mots": {
         "min": 120,
         "max": 150

@@ -10,6 +10,7 @@ import {
   type TcfCeTag,
 } from './content-tags'
 import { isTcfExerciseShape, validateTcfExercise } from './validate'
+import { tcfFalcExercise, tcfFalcQuestion } from './question-wording'
 import type { TcfCompetence, TcfExercise, TcfNiveau, TcfQuestion, TcfTypeExercice } from './types'
 
 /**
@@ -41,7 +42,7 @@ function loadAll(): TcfExercise[] {
         console.warn(`[TCF] ${path} · ${entry.id} : ${errors.join(' ')}`)
         return
       }
-      out.push(entry)
+      out.push(tcfFalcExercise(entry))
     })
   }
   return out
@@ -55,7 +56,7 @@ const cscQuestions = CSC_QUESTIONS as Readonly<Partial<Record<string, {
 const CSC_READING_BANK = new Map(BANK.flatMap((exercise) => {
   const additions = cscQuestions[exercise.id]
   if (exercise.competence !== 'CE' || exercise.niveau !== 'A0-A1' || !additions?.questions.length) return []
-  const expanded = { ...exercise, questions: [...exercise.questions, ...additions.questions],
+  const expanded = { ...exercise, questions: [...exercise.questions, ...additions.questions.map(tcfFalcQuestion)],
     ...(additions.tag ? { tags: [...exercise.tags ?? [], additions.tag] } : {}) }
   const { errors } = validateTcfExercise(expanded)
   if (errors.length) {

@@ -24,6 +24,7 @@ import {
 import { isAssociationAnnonce } from './association-documents'
 import { cfrDocumentQuestionPrompt, cfrMatchingFor, cfrReadingPair, limitCfrReadingPair } from './cfr-ce-documents'
 import { refreshCscCeSupport } from './ce-falc'
+import { tcfFalcExercise } from './question-wording'
 import { reglementExercise, TCF_REGLEMENT_INSTRUCTION, TCF_REGLEMENT_TYPE } from './ce-reglement'
 import { tcfAudioSrc } from './media'
 import { threeThemeImageSrc } from './three-themes-images'
@@ -648,6 +649,7 @@ function finishTcfExercise(
   edited: boolean,
 ): TcfExercise | undefined {
   if (!ex) return undefined
+  ex = tcfFalcExercise(ex)
   if (config.domain === TCF_CSC_DOMAIN && ex.competence === 'CE') ex = refreshCscCeSupport(ex)
   if (config.domain === 'tcf-cfr' && ex.competence === 'CE' && cfrMatchingFor(ex)) {
     return { ...ex, questions: [] }
