@@ -2,6 +2,7 @@ import { fmt } from './column-arith'
 import { moving, optimalTrips } from './mental-practice'
 import { shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
+import { control, numericQuestionModel } from './libre-question-values'
 
 export const COMPLEX_PROBLEMS = 'problemes-complexes'
 const MOVING = 'demenagement'
@@ -14,6 +15,26 @@ export type ComplexProblem = {
   cards: { label: string; lines: string[] }[]
   question: string
   crateLabels?: boolean
+  values?: number[]
+}
+
+type ComplexField = { label: string; min: number; max: number; step?: number }
+type ComplexScenario = {
+  id: string
+  title: string
+  values: number[]
+  fields: ComplexField[]
+  build: (values: number[]) => MathItem | string
+}
+
+const count = (label: string, min = 1): ComplexField => ({ label, min, max: 9999 })
+const clock = (label: string): ComplexField => ({ label: label + ' (minutes depuis minuit)', min: 0, max: 1439 })
+const money = (label: string): ComplexField => ({ label: label + ' (CHF)', min: 0, max: 9999, step: 0.05 })
+
+function scenario(title: string, values: number[], fields: (ComplexField | string)[],
+  build: ComplexScenario['build']): ComplexScenario {
+  const id = 'complexe-' + title.toLocaleLowerCase('fr-CH').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/gu, '-')
+  return { id, title, values, fields: fields.map(field => typeof field === 'string' ? count(field) : field), build }
 }
 
 function problem(title: string, asset: string, prompt: string, cards: ComplexProblem['cards'],
@@ -25,10 +46,11 @@ function problem(title: string, asset: string, prompt: string, cards: ComplexPro
 }
 
 const card = (label: string, ...lines: string[]) => ({ label, lines })
-const chf = (n: number) => fmt(n) + ' CHF'
+const cents = (n: number) => Math.round(n * 100) / 100
+const chf = (n: number) => fmt(cents(n)) + ' CHF'
 const kg = (n: number) => fmt(n) + ' kg'
 const equation = (terms: (number | string)[], result: number, unit = '') =>
-  terms.join(' ') + ' = ' + fmt(result) + (unit ? ' ' + unit : '')
+  terms.map(term => typeof term === 'number' ? fmt(term) : term).join(' ') + ' = ' + fmt(result) + (unit ? ' ' + unit : '')
 const time = (minutes: number) => Math.floor(minutes / 60) + ' h ' + String(minutes % 60).padStart(2, '0')
 
 const suppliers = [
@@ -39,21 +61,24 @@ const suppliers = [
   ['Des cônes pour la piste', 'cone', 'Rita commande des cônes pour baliser un circuit. Les fournisseurs vendent leurs lots entiers.', 'cônes', 35, 6, 16, 10, 9, 21, 4],
 ] as const
 
-const suppliersBank = suppliers.map(([title, asset, intro, unit, need, a, priceA, feeA, b, priceB, feeB]) => {
-  const lotsA = Math.ceil(need / a)
-  const lotsB = Math.ceil(need / b)
-  const costA = lotsA * priceA + feeA
-  const costB = lotsB * priceB + feeB
-  const useA = costA < costB
-  return problem(title, asset, intro, [
-    card('Besoin', fmt(need) + ' ' + unit),
-    card('Fournisseur A', a + ' par lot', chf(priceA) + ' le lot', 'Livraison ' + chf(feeA)),
-    card('Fournisseur B', b + ' par lot', chf(priceB) + ' le lot', 'Livraison ' + chf(feeB)),
-  ], 'Chez quel fournisseur faut-il acheter pour payer le moins possible, livraison comprise ? Combien de lots faut-il commander ?',
-  ['A · ' + lotsA + ' lots, soit ' + lotsA * a + ' ' + unit, equation([lotsA, '×', priceA, '+', feeA], costA, 'CHF'),
-    'B · ' + lotsB + ' lots, soit ' + lotsB * b + ' ' + unit, equation([lotsB, '×', priceB, '+', feeB], costB, 'CHF')],
-  'Il faut commander ' + (useA ? lotsA : lotsB) + ' lots chez ' + (useA ? 'A' : 'B') + ' pour ' + chf(Math.min(costA, costB)) + '.')
-})
+const suppliersBank = suppliers.map(([title, asset, intro, unit, need, a, priceA, feeA, b, priceB, feeB]) =>
+  scenario(title, [need, a, priceA, feeA, b, priceB, feeB],
+    ['Quantité nécessaire', 'Taille du lot A', money('Prix du lot A'), money('Livraison A'), 'Taille du lot B', money('Prix du lot B'), money('Livraison B')], ([need, a, priceA, feeA, b, priceB, feeB]) => {
+      const lotsA = Math.ceil(need / a)
+      const lotsB = Math.ceil(need / b)
+      const costA = cents(lotsA * priceA + feeA)
+      const costB = cents(lotsB * priceB + feeB)
+      const useA = costA < costB
+      return problem(title, asset, intro, [
+        card('Besoin', fmt(need) + ' ' + unit),
+        card('Fournisseur A', a + ' par lot', chf(priceA) + ' le lot', 'Livraison ' + chf(feeA)),
+        card('Fournisseur B', b + ' par lot', chf(priceB) + ' le lot', 'Livraison ' + chf(feeB)),
+      ], 'Chez quel fournisseur faut-il acheter pour payer le moins possible, livraison comprise ? Combien de lots faut-il commander ?',
+      ['A · ' + lotsA + ' lots, soit ' + lotsA * a + ' ' + unit, equation([lotsA, '×', priceA, '+', feeA], costA, 'CHF'),
+        'B · ' + lotsB + ' lots, soit ' + lotsB * b + ' ' + unit, equation([lotsB, '×', priceB, '+', feeB], costB, 'CHF')],
+      costA === costB ? 'Les deux fournisseurs coûtent ' + chf(costA) + '. Il faut ' + lotsA + ' lots chez A ou ' + lotsB + ' lots chez B.'
+        : 'Il faut commander ' + (useA ? lotsA : lotsB) + ' lots chez ' + (useA ? 'A' : 'B') + ' pour ' + chf(Math.min(costA, costB)) + '.')
+    }))
 
 const reserves = [
   ['Les lampes du refuge', 'lanterne', 'Le refuge prépare des lampes pour les groupes qui participent à la sortie. Le matériel défectueux est écarté, puis des lampes sont réservées aux guides.', 'lampes', 8, 9, 7, 5, 18],
@@ -63,20 +88,23 @@ const reserves = [
   ['Les bocaux pour les paniers solidaires', 'bocal', 'Louise remplit des paniers identiques. Elle retire les bocaux fêlés et réserve une partie des bocaux intacts pour la cuisine.', 'bocaux', 9, 12, 11, 16, 8],
 ] as const
 
-const reservesBank = reserves.map(([title, asset, intro, unit, boxes, per, damaged, reserve, groups]) => {
-  const initial = boxes * per
-  const available = initial - damaged - reserve
-  const share = Math.floor(available / groups)
-  const remainder = available % groups
-  return problem(title, asset, intro, [
-    card('Livraison', boxes + ' cartons', per + ' ' + unit + ' par carton'),
-    card('Tri', damaged + ' à écarter', reserve + ' à réserver'),
-    card('Répartition', groups + ' parts égales'),
-  ], 'Quelle est la plus grande quantité possible par part ? Combien en restera-t-il après la distribution ?',
-  [equation([boxes, '×', per], initial, unit), equation([initial, '−', damaged, '−', reserve], available, unit),
-    available + ' ÷ ' + groups + ' = ' + share + ', reste ' + remainder],
-  'Chaque part contient ' + share + ' ' + unit + '. Il en reste ' + remainder + '.')
-})
+const reservesBank = reserves.map(([title, asset, intro, unit, boxes, per, damaged, reserve, groups]) =>
+  scenario(title, [boxes, per, damaged, reserve, groups],
+    ['Nombre de cartons', 'Quantité par carton', count('Quantité écartée', 0), count('Quantité réservée', 0), 'Nombre de parts'], ([boxes, per, damaged, reserve, groups]) => {
+      if (damaged + reserve > boxes * per) return 'Les quantités retirées dépassent le contenu de la livraison.'
+      const initial = boxes * per
+      const available = initial - damaged - reserve
+      const share = Math.floor(available / groups)
+      const remainder = available % groups
+      return problem(title, asset, intro, [
+        card('Livraison', boxes + ' cartons', per + ' ' + unit + ' par carton'),
+        card('Tri', damaged + ' à écarter', reserve + ' à réserver'),
+        card('Répartition', groups + ' parts égales'),
+      ], 'Quelle est la plus grande quantité possible par part ? Combien en restera-t-il après la distribution ?',
+      [equation([boxes, '×', per], initial, unit), equation([initial, '−', damaged, '−', reserve], available, unit),
+        available + ' ÷ ' + groups + ' = ' + share + ', reste ' + remainder],
+      'Chaque part contient ' + share + ' ' + unit + '. Il en reste ' + remainder + '.')
+    }))
 
 const journeys = [
   ['La correspondance pour le musée', 'La classe rejoint le musée depuis son école. Le musée n’accepte plus de groupes après l’heure indiquée. Le changement de véhicule prend le temps affiché.', 8 * 60 + 4, 19, 8 * 60 + 33, 21, 8 * 60 + 8, 23, 9, 8 * 60 + 37, 19, 9 * 60],
@@ -86,28 +114,33 @@ const journeys = [
   ['Le dernier car de la journée', 'Nour doit rejoindre la gare avant la fermeture du guichet. Elle regarde les deux correspondances disponibles.', 18 * 60 + 1, 33, 18 * 60 + 44, 28, 18 * 60 + 8, 21, 11, 18 * 60 + 41, 24, 19 * 60 + 3],
 ] as const
 
-const journeysBank = journeys.map(([title, intro, startA, lengthA, nextA, endA, startB, lengthB, transfer, nextB, endB, deadline]) => {
-  const readyA = startA + lengthA + transfer
-  const readyB = startB + lengthB + transfer
-  const arrivalA = nextA + endA
-  const arrivalB = nextB + endB
-  const usableA = readyA <= nextA
-  const usableB = readyB <= nextB
-  const earliest = usableA && (!usableB || arrivalA <= arrivalB) ? 'A' : 'B'
-  const arrival = earliest === 'A' ? arrivalA : arrivalB
-  const answer = usableA || usableB
-    ? 'L’itinéraire ' + earliest + ' arrive le premier, à ' + time(arrival) + '. ' +
-      (arrival <= deadline ? 'Cette arrivée est à temps.' : 'Cette arrivée dépasse l’heure limite.')
-    : 'Les deux correspondances sont manquées.'
-  return problem(title, car, intro, [
-    card('Itinéraire A', 'Départ ' + time(startA) + ' · ' + lengthA + ' min', 'Correspondance ' + time(nextA) + ' · ' + endA + ' min'),
-    card('Itinéraire B', 'Départ ' + time(startB) + ' · ' + lengthB + ' min', 'Correspondance ' + time(nextB) + ' · ' + endB + ' min'),
-    card('Contraintes', 'Pour changer ' + transfer + ' min', 'Arrivée au plus tard à ' + time(deadline)),
-  ], 'Quel itinéraire permet d’arriver le plus tôt sans rater la correspondance ? Arrive-t-on à temps ?',
-  ['A · Prêt à ' + time(readyA) + (readyA > nextA ? ' : correspondance manquée.' : ' · arrivée à ' + time(arrivalA) + '.'),
-    'B · Prêt à ' + time(readyB) + (readyB > nextB ? ' : correspondance manquée.' : ' · arrivée à ' + time(arrivalB) + '.')],
-  answer)
-})
+const journeysBank = journeys.map(([title, intro, startA, lengthA, nextA, endA, startB, lengthB, transfer, nextB, endB, deadline]) =>
+  scenario(title, [startA, lengthA, nextA, endA, startB, lengthB, transfer, nextB, endB, deadline],
+    [clock('Départ A'), 'Durée du premier trajet A (min)', clock('Correspondance A'), 'Durée du second trajet A (min)', clock('Départ B'), 'Durée du premier trajet B (min)', 'Durée du changement (min)', clock('Correspondance B'), 'Durée du second trajet B (min)', clock('Heure limite')], ([startA, lengthA, nextA, endA, startB, lengthB, transfer, nextB, endB, deadline]) => {
+      if (nextA < startA || nextB < startB || nextA + endA >= 1440 || nextB + endB >= 1440) {
+        return 'Placez les départs, les correspondances et les arrivées dans l’ordre, le même jour.'
+      }
+      const readyA = startA + lengthA + transfer
+      const readyB = startB + lengthB + transfer
+      const arrivalA = nextA + endA
+      const arrivalB = nextB + endB
+      const usableA = readyA <= nextA
+      const usableB = readyB <= nextB
+      const earliest = usableA && (!usableB || arrivalA <= arrivalB) ? 'A' : 'B'
+      const arrival = earliest === 'A' ? arrivalA : arrivalB
+      const answer = usableA || usableB
+        ? 'L’itinéraire ' + earliest + ' arrive le premier, à ' + time(arrival) + '. ' +
+          (arrival <= deadline ? 'Cette arrivée est à temps.' : 'Cette arrivée dépasse l’heure limite.')
+        : 'Les deux correspondances sont manquées.'
+      return problem(title, car, intro, [
+        card('Itinéraire A', 'Départ ' + time(startA) + ' · ' + lengthA + ' min', 'Correspondance ' + time(nextA) + ' · ' + endA + ' min'),
+        card('Itinéraire B', 'Départ ' + time(startB) + ' · ' + lengthB + ' min', 'Correspondance ' + time(nextB) + ' · ' + endB + ' min'),
+        card('Contraintes', 'Pour changer ' + transfer + ' min', 'Arrivée au plus tard à ' + time(deadline)),
+      ], 'Quel itinéraire permet d’arriver le plus tôt sans rater la correspondance ? Arrive-t-on à temps ?',
+      ['A · Prêt à ' + time(readyA) + (readyA > nextA ? ' : correspondance manquée.' : ' · arrivée à ' + time(arrivalA) + '.'),
+        'B · Prêt à ' + time(readyB) + (readyB > nextB ? ' : correspondance manquée.' : ' · arrivée à ' + time(arrivalB) + '.')],
+      answer)
+    }))
 
 const dimensions = [
   ['Le marché sous l’abri', 'planche', 'On place des stands rectangulaires côtés alignés. Une allée est réservée sur toute la longueur. Tous les stands sont orientés de la même façon.', 'stands', 16, 12, 3, 4, 2],
@@ -117,25 +150,28 @@ const dimensions = [
   ['Organiser les palettes', 'planche', 'Dans l’entrepôt, les palettes sont posées en grille, sans se chevaucher. Le passage doit rester libre sur toute la longueur.', 'palettes', 19, 14, 3, 3, 2],
 ] as const
 
-const dimensionsBank = dimensions.map(([title, asset, intro, unit, length, width, aisle, a, b]) => {
-  const available = width - aisle
-  const columnsA = Math.floor(length / a)
-  const rowsA = Math.floor(available / b)
-  const columnsB = Math.floor(length / b)
-  const rowsB = Math.floor(available / a)
-  const totalA = columnsA * rowsA
-  const totalB = columnsB * rowsB
-  return problem(title, asset, intro, [
-    card('Espace', length + ' m × ' + width + ' m'),
-    card('Allée', aisle + ' m de large'),
-    card('Chaque emplacement', a + ' m × ' + b + ' m'),
-  ], 'Quelle orientation permet de placer le plus de ' + unit + ' ? Combien peut-on en placer ? Comparez les deux orientations.',
-  [equation([width, '−', aisle], available, 'm'),
-    'Côté de ' + a + ' m parallèle à la longueur : ' + equation([columnsA, '×', rowsA], totalA),
-    'Côté de ' + b + ' m parallèle à la longueur : ' + equation([columnsB, '×', rowsB], totalB)],
-  totalA === totalB ? 'Les deux orientations permettent de placer ' + totalA + ' ' + unit + '.'
-    : 'On peut placer ' + Math.max(totalA, totalB) + ' ' + unit + ' avec le côté de ' + (totalA > totalB ? a : b) + ' m parallèle à la longueur.')
-})
+const dimensionsBank = dimensions.map(([title, asset, intro, unit, length, width, aisle, a, b]) =>
+  scenario(title, [length, width, aisle, a, b],
+    ['Longueur disponible (m)', 'Largeur disponible (m)', 'Largeur de l’allée (m)', 'Premier côté d’un emplacement (m)', 'Deuxième côté d’un emplacement (m)'], ([length, width, aisle, a, b]) => {
+      if (aisle >= width) return 'L’allée doit être moins large que l’espace disponible.'
+      const available = width - aisle
+      const columnsA = Math.floor(length / a)
+      const rowsA = Math.floor(available / b)
+      const columnsB = Math.floor(length / b)
+      const rowsB = Math.floor(available / a)
+      const totalA = columnsA * rowsA
+      const totalB = columnsB * rowsB
+      return problem(title, asset, intro, [
+        card('Espace', length + ' m × ' + width + ' m'),
+        card('Allée', aisle + ' m de large'),
+        card('Chaque emplacement', a + ' m × ' + b + ' m'),
+      ], 'Quelle orientation permet de placer le plus de ' + unit + ' ? Combien peut-on en placer ? Comparez les deux orientations.',
+      [equation([width, '−', aisle], available, 'm'),
+        'Côté de ' + a + ' m parallèle à la longueur : ' + equation([columnsA, '×', rowsA], totalA),
+        'Côté de ' + b + ' m parallèle à la longueur : ' + equation([columnsB, '×', rowsB], totalB)],
+      totalA === totalB ? 'Les deux orientations permettent de placer ' + totalA + ' ' + unit + '.'
+        : 'On peut placer ' + Math.max(totalA, totalB) + ' ' + unit + ' avec le côté de ' + (totalA > totalB ? a : b) + ' m parallèle à la longueur.')
+    }))
 
 const budgets = [
   ['La commande de casques', 'casque-velo', 'Le club doit équiper ses nouveaux membres. Le magasin facture le même tarif par casque. Le club a aussi besoin de réparer sa pompe.', 'casques', 228, 24, 25, 4, 5, 3],
@@ -145,19 +181,22 @@ const budgets = [
   ['Les gants pour la serre', 'gant', 'Le responsable achète les paires de gants manquantes. Chaque équipe doit recevoir le même nombre de paires.', 'paires', 240, 24, 16, 4, 7, 6],
 ] as const
 
-const budgetsBank = budgets.map(([title, asset, intro, unit, budget, fee, price, groups, stock, needed]) => {
-  const gap = Math.max(0, groups * needed - stock)
-  const total = gap * price + fee
-  return problem(title, asset, intro, [
-    card('À équiper', groups + ' groupes', needed + ' ' + unit + ' par groupe'),
-    card('Stock', stock + ' ' + unit),
-    card('Achat', chf(budget) + ' de budget', chf(price) + ' par unité', chf(fee) + ' de frais fixes'),
-  ], 'Le budget couvre-t-il les achats nécessaires et les frais fixes ? Indiquez combien il reste ou combien il manque.',
-  [equation([groups, '×', needed, '−', stock], gap, unit), equation([gap, '×', price, '+', fee], total, 'CHF'),
-    equation([Math.max(budget, total), '−', Math.min(budget, total)], Math.abs(budget - total), 'CHF')],
-  total > budget ? 'Le budget ne suffit pas. Il manque ' + chf(total - budget) + '.'
-    : 'Le budget suffit. Il reste ' + chf(budget - total) + '.')
-})
+const budgetsBank = budgets.map(([title, asset, intro, unit, budget, fee, price, groups, stock, needed]) =>
+  scenario(title, [budget, fee, price, groups, stock, needed],
+    [money('Budget'), money('Frais fixes'), money('Prix par unité'), 'Nombre de groupes', count('Quantité en stock', 0), 'Quantité visée par groupe'], ([budget, fee, price, groups, stock, needed]) => {
+      const gap = Math.max(0, groups * needed - stock)
+      const total = cents(gap * price + fee)
+      return problem(title, asset, intro, [
+        card('À équiper', groups + ' groupes', needed + ' ' + unit + ' par groupe'),
+        card('Stock', stock + ' ' + unit),
+        card('Achat', chf(budget) + ' de budget', chf(price) + ' par unité', chf(fee) + ' de frais fixes'),
+      ], 'Le budget couvre-t-il les achats nécessaires et les frais fixes ? Indiquez combien il reste ou combien il manque.',
+      [gap > 0 ? equation([groups, '×', needed, '−', stock], gap, unit) : 'Le stock couvre les besoins.',
+        equation([gap, '×', price, '+', fee], total, 'CHF'),
+        equation([Math.max(budget, total), '−', Math.min(budget, total)], Math.abs(budget - total), 'CHF')],
+      total > budget ? 'Le budget ne suffit pas. Il manque ' + chf(total - budget) + '.'
+        : 'Le budget suffit. Il reste ' + chf(budget - total) + '.')
+    }))
 
 const tickets = [
   ['Le concert du conservatoire', 'carnet-croquis', 'Le conservatoire organise une sortie. Si le groupe atteint le seuil, le tarif de groupe s’applique à tous les billets, même aux enfants.', 9, 13, 19, 12, 24, 12, 16],
@@ -167,21 +206,24 @@ const tickets = [
   ['Le spectacle de marionnettes', 'couverture', 'Le théâtre doit recevoir une seule réservation pour toute la troupe. Les tarifs et le seuil sont indiqués pour les deux offres.', 10, 18, 17, 7, 24, 8, 35],
 ] as const
 
-const ticketsBank = tickets.map(([title, asset, intro, adults, children, adultPrice, childPrice, threshold, groupPrice, fee]) => {
-  const people = adults + children
-  const individual = adults * adultPrice + children * childPrice
-  const group = groupPrice * people + fee
-  const groupAvailable = people >= threshold
-  const chooseGroup = groupAvailable && group < individual
-  return problem(title, asset, intro, [
-    card('Participants', adults + ' adultes', children + ' enfants'),
-    card('Billets individuels', 'Adulte ' + chf(adultPrice), 'Enfant ' + chf(childPrice)),
-    card('Tarif de groupe', 'Dès ' + threshold + ' personnes', chf(groupPrice) + ' par personne', chf(fee) + ' de frais'),
-  ], 'Quel tarif l’organisateur devrait-il prendre pour payer le moins possible ? Vérifiez d’abord si le groupe a droit à l’offre.',
-  [equation([adults, '+', children], people, 'personnes'), equation([adults, '×', adultPrice, '+', children, '×', childPrice], individual, 'CHF'),
-    groupAvailable ? equation([people, '×', groupPrice, '+', fee], group, 'CHF') : 'Le groupe compte moins de ' + threshold + ' personnes.'],
-  'Le tarif ' + (chooseGroup ? 'de groupe' : 'individuel') + ' revient à ' + chf(chooseGroup ? group : individual) + '.')
-})
+const ticketsBank = tickets.map(([title, asset, intro, adults, children, adultPrice, childPrice, threshold, groupPrice, fee]) =>
+  scenario(title, [adults, children, adultPrice, childPrice, threshold, groupPrice, fee],
+    [count('Nombre d’adultes', 0), count('Nombre d’enfants', 0), money('Prix par adulte'), money('Prix par enfant'), 'Seuil du tarif de groupe', money('Tarif de groupe par personne'), money('Frais du tarif de groupe')], ([adults, children, adultPrice, childPrice, threshold, groupPrice, fee]) => {
+      if (adults + children === 0) return 'Prévoyez au moins une personne.'
+      const people = adults + children
+      const individual = cents(adults * adultPrice + children * childPrice)
+      const group = cents(groupPrice * people + fee)
+      const groupAvailable = people >= threshold
+      const chooseGroup = groupAvailable && group < individual
+      return problem(title, asset, intro, [
+        card('Participants', adults + ' adultes', children + ' enfants'),
+        card('Billets individuels', 'Adulte ' + chf(adultPrice), 'Enfant ' + chf(childPrice)),
+        card('Tarif de groupe', 'Dès ' + threshold + ' personnes', chf(groupPrice) + ' par personne', chf(fee) + ' de frais'),
+      ], 'Quel tarif l’organisateur devrait-il prendre pour payer le moins possible ? Vérifiez d’abord si le groupe a droit à l’offre.',
+      [equation([adults, '+', children], people, 'personnes'), equation([adults, '×', adultPrice, '+', children, '×', childPrice], individual, 'CHF'),
+        groupAvailable ? equation([people, '×', groupPrice, '+', fee], group, 'CHF') : 'Le groupe compte moins de ' + threshold + ' personnes.'],
+      'Le tarif ' + (chooseGroup ? 'de groupe' : 'individuel') + ' revient à ' + chf(chooseGroup ? group : individual) + '.')
+    }))
 
 const ingredients = [
   ['Les paniers de bienvenue', 'bocal', 'Une association fabrique des paniers identiques. Elle met de côté les objets réservés avant de commencer.', 'pots', 'sachets', 75, 80, 6, 5, 3, 2],
@@ -191,23 +233,26 @@ const ingredients = [
   ['Les lots pour le parcours à vélo', 'casque-velo', 'Le club prépare des lots pour les départs. Des casques et des lampes doivent rester en prêt au bureau.', 'casques', 'lampes', 32, 54, 6, 4, 2, 3],
 ] as const
 
-const ingredientsBank = ingredients.map(([title, asset, intro, first, second, stockA, stockB, spareA, spareB, a, b]) => {
-  const availA = stockA - spareA
-  const availB = stockB - spareB
-  const countA = Math.floor(availA / a)
-  const countB = Math.floor(availB / b)
-  const count = Math.min(countA, countB)
-  return problem(title, asset, intro, [
-    card('Stock', stockA + ' ' + first, stockB + ' ' + second),
-    card('À mettre de côté', spareA + ' ' + first, spareB + ' ' + second),
-    card('Pour un lot', a + ' ' + first, b + ' ' + second),
-  ], 'Combien de lots complets peut-on préparer au maximum ? Quelle quantité de chaque matériel restera disponible ?',
-  [equation([stockA, '−', spareA], availA, first) + ' · au plus ' + countA + ' lots',
-    equation([stockB, '−', spareB], availB, second) + ' · au plus ' + countB + ' lots',
-    equation([availA, '−', count, '×', a], availA - count * a, first),
-    equation([availB, '−', count, '×', b], availB - count * b, second)],
-  'On peut préparer ' + count + ' lots complets. Il reste ' + (availA - count * a) + ' ' + first + ' et ' + (availB - count * b) + ' ' + second + '.')
-})
+const ingredientsBank = ingredients.map(([title, asset, intro, first, second, stockA, stockB, spareA, spareB, a, b]) =>
+  scenario(title, [stockA, stockB, spareA, spareB, a, b],
+    [count('Stock de ' + first, 0), count('Stock de ' + second, 0), count('Réserve de ' + first, 0), count('Réserve de ' + second, 0), first + ' par lot', second + ' par lot'], ([stockA, stockB, spareA, spareB, a, b]) => {
+      if (spareA > stockA || spareB > stockB) return 'Chaque quantité réservée doit tenir dans le stock correspondant.'
+      const availA = stockA - spareA
+      const availB = stockB - spareB
+      const countA = Math.floor(availA / a)
+      const countB = Math.floor(availB / b)
+      const count = Math.min(countA, countB)
+      return problem(title, asset, intro, [
+        card('Stock', stockA + ' ' + first, stockB + ' ' + second),
+        card('À mettre de côté', spareA + ' ' + first, spareB + ' ' + second),
+        card('Pour un lot', a + ' ' + first, b + ' ' + second),
+      ], 'Combien de lots complets peut-on préparer au maximum ? Quelle quantité de chaque matériel restera disponible ?',
+      [equation([stockA, '−', spareA], availA, first) + ' · au plus ' + countA + ' lots',
+        equation([stockB, '−', spareB], availB, second) + ' · au plus ' + countB + ' lots',
+        equation([availA, '−', count, '×', a], availA - count * a, first),
+        equation([availB, '−', count, '×', b], availB - count * b, second)],
+      'On peut préparer ' + count + ' lots complets. Il reste ' + (availA - count * a) + ' ' + first + ' et ' + (availB - count * b) + ' ' + second + '.')
+    }))
 
 const balances = [
   ['Les planches des trois équipes', 'planche', 'Après la livraison, Noura compte les planches. Elle doit retrouver la quantité reçue par chaque équipe avec les indications du bon.', 'planches', 21, 7, 4],
@@ -217,19 +262,23 @@ const balances = [
   ['Les cônes rangés par secteur', 'cone', 'Le responsable des terrains vérifie un inventaire. Il connaît les différences entre les secteurs, mais les trois quantités sont effacées.', 'cônes', 28, 13, 9],
 ] as const
 
-const balancesBank = balances.map(([title, asset, intro, unit, a, moreB, lessC]) => {
-  const b = a + moreB
-  const c = a - lessC
-  const total = a + b + c
-  return problem(title, asset, intro, [
-    card('Total pour A, B et C', total + ' ' + unit),
-    card('Comparaison de B', moreB + ' de plus que A'),
-    card('Comparaison de C', lessC + ' de moins que A'),
-  ], 'Combien y a-t-il de ' + unit + ' dans chacun des trois groupes ? Expliquez comment vous retrouvez la quantité de A.',
-  ['Trois quantités égales à A feraient : ' + equation([total, '−', moreB, '+', lessC], 3 * a),
-    'A · ' + equation([3 * a, '÷', 3], a), 'B · ' + equation([a, '+', moreB], b), 'C · ' + equation([a, '−', lessC], c)],
-  'A a ' + a + ' ' + unit + ', B en a ' + b + ' et C en a ' + c + '.')
-})
+const balancesBank = balances.map(([title, asset, intro, unit, a, moreB, lessC]) =>
+  scenario(title, [3 * a + moreB - lessC, moreB, lessC],
+    [count('Total pour A, B et C', 0), count('Écart de B par rapport à A', 0), count('Écart de C par rapport à A', 0)], ([requestedTotal, moreB, lessC]) => {
+      const a = (requestedTotal - moreB + lessC) / 3
+      if (!Number.isInteger(a) || a < lessC) return 'Choisissez un total et des écarts qui donnent trois quantités entières et positives ou nulles.'
+      const b = a + moreB
+      const c = a - lessC
+      const total = a + b + c
+      return problem(title, asset, intro, [
+        card('Total pour A, B et C', total + ' ' + unit),
+        card('Comparaison de B', moreB + ' de plus que A'),
+        card('Comparaison de C', lessC + ' de moins que A'),
+      ], 'Combien y a-t-il de ' + unit + ' dans chacun des trois groupes ? Expliquez comment vous retrouvez la quantité de A.',
+      ['Trois quantités égales à A feraient : ' + equation([total, '−', moreB, '+', lessC], 3 * a),
+        'A · ' + equation([3 * a, '÷', 3], a), 'B · ' + equation([a, '+', moreB], b), 'C · ' + equation([a, '−', lessC], c)],
+      'A a ' + a + ' ' + unit + ', B en a ' + b + ' et C en a ' + c + '.')
+    }))
 
 const sell = [
   ['Les lampes rechargeables du marché', 'lanterne', 'Un atelier achète des lampes pour le marché. Il en retire quelques-unes car elles ne fonctionnent pas. Les lampes retirées sont déjà payées.', 'lampes', 54, 7, 6, 9, 11, 31, 25],
@@ -239,23 +288,27 @@ const sell = [
   ['L’atelier de création en bois', 'planche', 'L’atelier revend des panneaux. Il donne quelques panneaux déjà payés à un projet local et met une partie des autres en promotion.', 'panneaux', 46, 7, 15, 17, 22, 19, 51],
 ] as const
 
-const sellBank = sell.map(([title, asset, intro, unit, stock, removed, cost, discount, price, discounted, fixed]) => {
-  const normal = stock - removed - discounted
-  const revenue = normal * price + discounted * discount
-  const expense = stock * cost + fixed
-  const net = revenue - expense
-  return problem(title, asset, intro, [
-    card('Achat', stock + ' ' + unit, chf(cost) + ' par unité', 'Frais fixes ' + chf(fixed)),
-    card('Vente réduite', discounted + ' à ' + chf(discount), removed + ' sans recette'),
-    card('Vente normale', 'Le reste à ' + chf(price) + ' par unité'),
-  ], 'Après toutes les ventes, l’équipe a-t-elle un bénéfice ou une perte ? Calculez de combien.',
-  [equation([stock, '−', removed, '−', discounted], normal, unit) + ' au tarif normal',
-    equation([normal, '×', price, '+', discounted, '×', discount], revenue, 'CHF') + ' de recettes',
-    equation([stock, '×', cost, '+', fixed], expense, 'CHF') + ' de dépenses',
-    equation([revenue, '−', expense], net, 'CHF')],
-  net < 0 ? 'L’équipe perd ' + chf(-net) + '.'
-    : 'L’équipe dégage un bénéfice de ' + chf(net) + '.')
-})
+const sellBank = sell.map(([title, asset, intro, unit, stock, removed, cost, discount, price, discounted, fixed]) =>
+  scenario(title, [stock, removed, cost, discount, price, discounted, fixed],
+    ['Quantité achetée', count('Quantité sans recette', 0), money('Coût par unité'), money('Prix réduit'), money('Prix normal'), count('Quantité vendue à prix réduit', 0), money('Frais fixes')], ([stock, removed, cost, discount, price, discounted, fixed]) => {
+      if (removed + discounted > stock) return 'Les quantités retirées et vendues à prix réduit dépassent le stock.'
+      if (discount > price) return 'Le prix réduit doit être inférieur ou égal au prix normal.'
+      const normal = stock - removed - discounted
+      const revenue = cents(normal * price + discounted * discount)
+      const expense = cents(stock * cost + fixed)
+      const net = cents(revenue - expense)
+      return problem(title, asset, intro, [
+        card('Achat', stock + ' ' + unit, chf(cost) + ' par unité', 'Frais fixes ' + chf(fixed)),
+        card('Vente réduite', discounted + ' à ' + chf(discount), removed + ' sans recette'),
+        card('Vente normale', 'Le reste à ' + chf(price) + ' par unité'),
+      ], 'Après toutes les ventes, l’équipe a-t-elle un bénéfice ou une perte ? Calculez de combien.',
+      [equation([stock, '−', removed, '−', discounted], normal, unit) + ' au tarif normal',
+        equation([normal, '×', price, '+', discounted, '×', discount], revenue, 'CHF') + ' de recettes',
+        equation([stock, '×', cost, '+', fixed], expense, 'CHF') + ' de dépenses',
+        equation([revenue, '−', expense], net, 'CHF')],
+      net < 0 ? 'L’équipe perd ' + chf(-net) + '.'
+        : 'L’équipe dégage un bénéfice de ' + chf(net) + '.')
+    }))
 
 const paired = [
   ['Les caisses fragiles du musée', 'Le transporteur doit garder A et B ensemble. Les caisses peuvent être regroupées mais ne peuvent pas être ouvertes.', 100, [38, 27, 51, 34, 47, 33, 46]],
@@ -287,28 +340,71 @@ function packing(title: string, intro: string, limit: number, weights: readonly 
   }
 }
 
+function packingScenario(title: string, intro: string, limit: number, weights: readonly number[], pairs: boolean) {
+  return scenario(title, [limit, ...weights],
+    ['Charge maximale (kg)', ...weights.map((_, i) => 'Masse de la caisse ' + String.fromCharCode(65 + i) + ' (kg)')],
+    ([capacity, ...loads]) => {
+      if (loads.some(weight => weight > capacity) || pairs && loads[0]! + loads[1]! > capacity) {
+        return pairs ? 'Les caisses A et B voyagent ensemble. Vérifiez que leur masse totale et chaque autre caisse respectent la limite.'
+          : 'Chaque caisse doit pouvoir être transportée seule.'
+      }
+      return packing(title, intro, capacity, loads, pairs)
+    })
+}
+
 const scenarios = [
   ...suppliersBank, ...reservesBank, ...journeysBank, ...dimensionsBank, ...budgetsBank,
   ...ticketsBank, ...ingredientsBank, ...balancesBank, ...sellBank,
-  ...paired.map(([title, intro, limit, weights]) => packing(title, intro, limit, weights, true)),
-].map(item => ({
-  ...item, problemTemplateId: 'complexe-' + item.complexProblem!.title.toLocaleLowerCase('fr-CH')
-    .normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/gu, '-'),
-}))
+  ...paired.map(([title, intro, limit, weights]) => packingScenario(title, intro, limit, weights, true)),
+]
+
+function buildScenario(scenario: ComplexScenario, values = scenario.values, id = scenario.id): MathItem | string {
+  const next = scenario.build(values)
+  if (typeof next === 'string') return next
+  return { ...next, problemTemplateId: id, complexProblem: { ...next.complexProblem!, values } }
+}
+
+const staticItems = scenarios.map(entry => {
+  const item = buildScenario(entry)
+  if (typeof item === 'string') throw new Error(entry.title + ' · ' + item)
+  return item
+})
 
 export const complexProblemOptions = [
   { id: MOVING, label: 'Déménagement · Le moins de trajets' },
-  ...scenarios.map(({ problemTemplateId, complexProblem }) => ({ id: problemTemplateId, label: complexProblem!.title })),
+  ...scenarios.map(({ id, title }) => ({ id, label: title })),
 ]
+
+export function complexProblemValueEditor(item: MathItem) {
+  const problem = item.complexProblem
+  if (!problem) return
+  const moving = item.problemTemplateId === MOVING
+  const capacity = Number(item.prompt?.match(/maximum (\d+) kg/u)?.[1])
+  const selected = moving
+    ? packingScenario(problem.title, 'Inès et Sami doivent transporter ces ' + problem.cards.length + ' caisses.',
+      capacity, problem.cards.map(({ lines }) => Number(lines[0]?.match(/^(\d+) kg$/u)?.[1])), false)
+    : scenarios.find(({ id }) => id === item.problemTemplateId)
+  if (!selected) return
+  return numericQuestionModel(item, true)(selected.fields.map(({ label, min, max, step }, i) =>
+    ({ ...control(label, (problem.values ?? selected.values)[i]!, min, max, step === undefined), step })), values => {
+    if (values.some((value, i) => selected.fields[i]?.step && Math.abs(value * 20 - Math.round(value * 20)) > 1e-7)) {
+      return 'Saisissez les montants par pas de 0,05 CHF.'
+    }
+    return buildScenario(selected, values, item.problemTemplateId)
+  })
+}
 
 export function complexProblemItems(count: number, difficulty: Difficulty, rng: Rng, selection?: string): MathItem[] {
   const drawMoving = () => {
     const data = moving(difficulty, rng).mentalPractice
     if (data?.kind !== 'move') throw new Error('Données du déménagement manquantes.')
-    return { ...packing('Déménagement', 'Inès et Sami doivent transporter ces ' + data.weights.length + ' caisses.',
-      data.limit, data.weights), problemTemplateId: MOVING }
+    const setup = packingScenario('Déménagement', 'Inès et Sami doivent transporter ces ' + data.weights.length + ' caisses.',
+      data.limit, data.weights, false)
+    const item = buildScenario(setup, setup.values, MOVING)
+    if (typeof item === 'string') throw new Error(item)
+    return item
   }
   if (selection === MOVING) return Array.from({ length: count }, drawMoving)
-  const scenario = scenarios.find(item => item.problemTemplateId === selection)
-  return scenario ? [scenario] : shuffle(rng, [drawMoving(), ...scenarios]).slice(0, count)
+  const fixed = staticItems.find(item => item.problemTemplateId === selection)
+  return fixed ? [fixed] : shuffle(rng, [drawMoving(), ...staticItems]).slice(0, count)
 }

@@ -59,12 +59,35 @@ export function comparisonValueEditor(item: MathItem) {
   }
   if (activity.kind === 'digits' && activity.sharedDigits) {
     const digits = activity.digits.map(Number)
-    return model(digits.map((value, index) => control(`Chiffre proposé ${index + 1}`, value, 1, 9)), values => {
-      if (values.some((value, i) => i > 0 && value <= values[i - 1]!)) return 'Choisissez des chiffres distincts dans l’ordre croissant.'
-      const solution = activity.solution.map(([, unit], i) => [String(values[i]), activity.slots[i]?.[1] === '' && unit !== undefined
-        ? String(values[digits.indexOf(Number(unit))] ?? Number(unit)) : unit!])
-      const slots = activity.slots.map((row, i) => row.map((cell, j) => cell ? solution[i]![j]! : ''))
-      return update({ ...activity, digits: values.map(String), slots, solution }, solution.map(row => row.join('')).join(' < '))
+    const units = activity.slots.flatMap(([, unit], i) => unit ? [{ i, unit: Number(unit) }] : [])
+    const anchor = activity.slots.findIndex(([tens]) => Boolean(tens))
+    return numericQuestionModel(item, true)([
+      ...digits.map((value, i) => control(`Chiffre proposé ${i + 1}`, value, 1, 9)),
+      ...units.map(({ i, unit }) => control(`Unité donnée du nombre ${i + 1}`, unit, 0, 9)),
+    ], values => {
+      const replacements = values.slice(0, digits.length)
+      if (!different(replacements)) return 'Choisissez des chiffres distincts.'
+      const ordered = replacements.toSorted((a, b) => a - b).map(String)
+      const slots = activity.slots.map(([tens, unit], i) => [
+        tens ? ordered[i]! : '', unit ? String(values[digits.length + units.findIndex(entry => entry.i === i)]) : '',
+      ])
+      const solutions: string[][][] = []
+      const place = (slots: string[][], rest: string[]) => {
+        if (solutions.length > 1) return
+        const row = slots.findIndex(parts => parts.includes(''))
+        if (row < 0) {
+          const numbers = slots.map(parts => Number(parts.join('')))
+          if (numbers.every((value, i) => i === 0 || value > numbers[i - 1]!)) solutions.push(slots)
+          return
+        }
+        const column = slots[row]!.indexOf('')
+        rest.forEach((digit, i) => place(slots.with(row, slots[row]!.with(column, digit)), rest.toSpliced(i, 1)))
+      }
+      place(slots, ordered)
+      if (solutions.length !== 1) return anchor < 0 ? 'Choisissez des chiffres qui donnent une seule solution.'
+        : 'Vérifiez les unités données autour du nombre déjà complet. Il doit rester une seule solution.'
+      const solution = solutions[0]!
+      return update({ ...activity, digits: ordered, slots, solution }, solution.map(row => row.join('')).join(' < '))
     })
   }
   if (activity.kind === 'lotto') {

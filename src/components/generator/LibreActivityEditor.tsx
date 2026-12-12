@@ -3,7 +3,7 @@ import { isFishingPractice, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { decimalBoundsExerciseType } from '@/math/number-intervals'
 import { freeDecimalPlaces } from '@/math/difficulty'
 import { isGroupedProblem } from '@/math/grouped-problems'
-import { COUNT_COLLECTIONS } from '@/math/counting-collections'
+import { changeCountingCollection, COUNT_COLLECTIONS } from '@/math/counting-collections'
 import { useState } from 'react'
 import type { ExerciseBlock, MathItem, WorksheetPage } from '@/math/types'
 import type { GameTemplate } from '@/jeux/templates'
@@ -284,11 +284,11 @@ export function LibreActivityEditor({
   const editedActivityId = halfEditor?.id ?? arithmeticId
   const resizedIllustration = isFishingPractice(activeBlock.exerciseType) || activeBlock.exerciseType === SUM_BUBBLES
     ? renderedBlock?.items : undefined
-  const legacyQuantities = liveArithmetic && Boolean(activeBlock.countingCollectionQuantities)
+  const legacyQuantities = (liveArithmetic || countCollections) && Boolean(activeBlock.countingCollectionQuantities)
   const renderedQuantities = legacyQuantities ? arithmeticContent?.items : undefined
   const arithmeticItems = liveArithmetic ? identifyItems(halfEditor?.content?.items ?? resizedIllustration ??
     renderedQuantities ?? activeBlock.libreItems ?? arithmeticContent?.items ?? activeItems, editedActivityId)
-    : countCollections ? genericContent?.items ?? activeItems : activeItems
+    : countCollections ? identifyItems(halfEditor?.content?.items ?? genericContent?.items ?? activeItems, editedActivityId) : activeItems
   const logicContent = logic && (halfEditor?.content ?? logic)
   const questions = textExercise ? halfEditor?.content ?? textExercise :
     logistiqueQuestionType ? halfEditor?.content ?? { items: genericItems,
@@ -629,17 +629,37 @@ export function LibreActivityEditor({
           givens={renderedBlock?.givens}
           maxQuestions={maxQuestions}
           transient={liveArithmetic ? { fields: transientFields, write: onTransientField } : undefined}
-          onChangeQuantity={countCollections ? (key, value) => updatePage({
-            libreItems: undefined,
-            countingCollectionQuantities: { ...activeBlock.countingCollectionQuantities, [key]: value },
-          }) : undefined}
-          onRegenerate={liveArithmetic ? (id) => onRegenerateBlock?.(safeBlockIndex, halfEditor?.value, id) : undefined}
+          onChangeQuantity={countCollections ? (index, key, value) => {
+            const items = changeCountingCollection(arithmeticItems, index, { key, value })
+            if (items) editActivityItems(items, arithmeticInstruction, true)
+            else updatePage({ libreItems: undefined,
+              countingCollectionQuantities: { ...activeBlock.countingCollectionQuantities, [key]: value } })
+          } : undefined}
+          onRegenerate={countCollections ? (id) => {
+            const ids = typeof id === 'string' ? [id] : id
+            const selected = arithmeticItems.flatMap((item, index) =>
+              !item.libreLocked && item.libreId && (!ids || ids.includes(item.libreId)) ? [index] : [])
+            const seed = randomSeed()
+            const redrawn = new Set<number>()
+            const items = selected.reduce((items, index) => {
+              const collection = items[index]?.countingCase
+              const group = collection?.linkedPanel === undefined ? undefined : collection.recipes?.[0]?.key
+              if (group !== undefined) {
+                const locked = items.some(({ libreLocked, countingCase }) => libreLocked && countingCase?.recipes?.[0]?.key === group)
+                if (redrawn.has(group) || locked) return items
+                redrawn.add(group)
+              }
+              return changeCountingCollection(items, index, { seed: seed + index }) ?? items
+            }, arithmeticItems)
+            if (items !== arithmeticItems) editActivityItems(items, arithmeticInstruction, true)
+            else if (!ids && !arithmeticItems.some(item => item.libreLocked)) onRegenerateBlock?.(safeBlockIndex, halfEditor?.value)
+          } : liveArithmetic ? (id) => onRegenerateBlock?.(safeBlockIndex, halfEditor?.value, id) : undefined}
           onChangeInstruction={(libreInstruction) => {
-            if (liveArithmetic) editActivityItems(arithmeticItems, libreInstruction)
+            if (liveArithmetic || countCollections) editActivityItems(arithmeticItems, libreInstruction, countCollections)
             else updatePage({ libreInstruction, libreItems: arithmeticItems })
           }}
-          onChangeItems={(libreItems) => liveArithmetic
-            ? editActivityItems(libreItems, arithmeticInstruction)
+          onChangeItems={(libreItems) => liveArithmetic || countCollections
+            ? editActivityItems(libreItems, arithmeticInstruction, countCollections)
             : updatePage({ libreItems })}
         />
       ) : null}

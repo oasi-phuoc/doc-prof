@@ -107,6 +107,8 @@ export type CountingCollectionQuantityField = { key: string; label: string; valu
 export type CountingCase = {
   id?: string
   quantityFields?: readonly CountingCollectionQuantityField[]
+  recipes?: readonly CollectionRecipe[]
+  linkedPanel?: number
   title: string
   instructions: readonly string[]
   instructionPicture?: { icon: keyof typeof COUNT_PICTURES; alt: string }
@@ -462,6 +464,20 @@ export function countingCollectionAppleTreeCount(count: number, quantities?: Rea
 }
 
 const eggCartonSizes = [4, 6, 8, 10, 12]
+type CollectionRecipe = {
+  id: CountingCollectionTemplate
+  key: number
+  seed: number
+  index: number
+  range: Pick<NumberRange, 'min' | 'max'>
+  completionShape?: (typeof COMPLETION_SHAPES)[number]
+  pairPicture?: number
+  cardKind?: CollectionCardKind
+  groupCount?: number
+  linkedCount?: number
+  basketApple?: CollectionPictureVariant
+}
+
 type ResolveQuantity = (field: string, label: string, fallback?: number, min?: number, max?: number, step?: number, choices?: readonly number[]) => number
 
 function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity: ResolveQuantity,
@@ -837,7 +853,8 @@ export function groupCountingCollectionSupports(items: MathItem[]): MathItem[] {
   const quantityFields = cases.flatMap((entry, index) => (entry.quantityFields ?? []).map(field => cases.length === 1 ? field : {
     ...field, label: `${shoes ? 'Tapis' : 'Table'} ${index + 1} · ${field.label}`,
   }))
-  return [{ ...first, countingCase: { ...exercise, panels, questions, quantityFields }, answer: questions.map(({ answer }) => answer).join(' · ') }]
+  return [{ ...first, countingCase: { ...exercise, panels, questions, quantityFields,
+    recipes: cases.flatMap(entry => entry.recipes ?? []) }, answer: questions.map(({ answer }) => answer).join(' · ') }]
 }
 
 export function countingCollectionItems(count: number, source: Rng, templateId?: string, quantities?: Readonly<Record<string, number>>,
@@ -862,51 +879,56 @@ export function countingCollectionItems(count: number, source: Rng, templateId?:
   const cardKinds = selected?.id === 'formes' ? shuffle(rng, [...FORM_CARD_KINDS, ...FORM_CARD_KINDS])
     : selected?.id === 'verger' ? shuffle(rng, ORCHARD_FRUITS) : undefined
   const basketApple = cases.some(entry => entry.id === 'paniers') ? `basket-apple-${int(rng, 1, 10)}` as const : undefined
+  const recipes = cases.map((entry, index): CollectionRecipe => ({
+    id: entry.id, key: index + 1, index: selected ? index : 0, seed: int(rng, 1, 2 ** 31 - 2), range,
+    completionShape: completionShapes?.[index % COMPLETION_SHAPES.length], pairPicture,
+    cardKind: cardKinds?.[index % cardKinds.length], groupCount, linkedCount: linkedCards ? linkedCount : undefined,
+    basketApple: entry.id === 'paniers' ? basketApple : undefined,
+  }))
+  const variations = recipes.map(recipe => renderCountingCollection(recipe, quantities))
+  if (variations.some(items => items.length === 0)) return []
+  const items = variations.flat()
+  return groupedSupports ? groupCountingCollectionSupports(items) : items
+}
+
+function renderCountingCollection(recipe: CollectionRecipe, quantities?: Readonly<Record<string, number>>): MathItem[] {
+  const entry = countingCollectionTemplateFor(recipe.id)
+  if (!entry) return []
+  const rng = createRng(recipe.seed)
+  const { range, linkedCount } = recipe
   let incompatible = false
-  const variations = cases.map((entry, index) => {
-    const quantityFields: CountingCollectionQuantityField[] = []
-    let manual = false
-    const resolve: ResolveQuantity = (field, label, fallback, min = 1, max = 30, step = 1, choices) => {
-      const key = `${index + 1}:${entry.id}:${field}`
-      const override = quantities?.[key]
-      const explicit = typeof override === 'number' && Number.isFinite(override)
-      manual ||= explicit
-      const upper = Math.floor((max - min) / step)
-      const first = Math.max(0, Math.ceil((range.min - min) / step))
-      const last = Math.min(upper, Math.floor((range.max - min) / step))
-      if (!manual && fallback === undefined && first > last) incompatible = true
-      const generated = fallback ?? (first <= last ? min + step * int(rng, first, last) : min)
-      const requested = explicit ? override : generated
-      const value = min + step * Math.min(upper, Math.max(0, Math.round((requested - min) / step)))
-      quantityFields.push({ key, label, value, min, max: min + step * upper, ...(step > 1 && { step }), ...(choices && { choices }) })
-      return value
-    }
-    return { ...varyCountingCase(entry, rng, selected ? index : 0, resolve, range,
-      completionShapes?.[index % COMPLETION_SHAPES.length], pairPicture,
-      cardKinds?.[index % cardKinds.length], groupCount), quantityFields }
-  })
+  let manual = false
+  const quantityFields: CountingCollectionQuantityField[] = []
+  const resolve: ResolveQuantity = (field, label, fallback, min = 1, max = 30, step = 1, choices) => {
+    const key = `${recipe.key}:${recipe.id}:${field}`
+    const override = quantities?.[key]
+    const explicit = typeof override === 'number' && Number.isFinite(override)
+    manual ||= explicit
+    const upper = Math.floor((max - min) / step)
+    const first = Math.max(0, Math.ceil((range.min - min) / step))
+    const last = Math.min(upper, Math.floor((range.max - min) / step))
+    if (!manual && fallback === undefined && first > last) incompatible = true
+    const generated = fallback ?? (first <= last ? min + step * int(rng, first, last) : min)
+    const requested = explicit ? override : generated
+    const value = min + step * Math.min(upper, Math.max(0, Math.round((requested - min) / step)))
+    quantityFields.push({ key, label, value, min, max: min + step * upper, ...(step > 1 && { step }), ...(choices && { choices }) })
+    return value
+  }
+  const variation = { ...varyCountingCase(entry, rng, recipe.index, resolve, range,
+    recipe.completionShape, recipe.pairPicture, recipe.cardKind, recipe.groupCount), quantityFields, recipes: [recipe] }
   if (incompatible) return []
-  const cardCases = linkedCards ? variations.flatMap(entry => entry.panels.slice(0, linkedCount).map((part, index) => ({
-    ...entry, panels: [part], instructions: shapeTable ? entry.instructions.slice(0, linkedCount) : entry.instructions,
-    questions: index === entry.panels.length - 1 ? entry.questions : undefined,
-    quantityFields: index === 0 ? entry.quantityFields : undefined,
-  }))) : variations
-  const items = cardCases.map(entry => {
-    const { panels, ...exercise } = withPictureVariants(entry, rng, entry.id === 'paniers' ? basketApple : undefined)
-    return {
-      layout: 'text' as const, hideItemNumber: true,
-      countingCase: { ...exercise, panels: panels.map(part => placeCountingPanelImages(part, rng)) },
-      answer: [
-        ...(exercise.questions ?? []).map(question => String(question.answer)),
-        ...panels.flatMap(panel => [panel.question?.answer, panel.count, panel.draw?.count, panel.circle?.count].filter(value => value != null)),
-        ...(exercise.matching?.links ?? []),
-      ].join(' · '),
-    }
-  })
-  const positioned = items.map(item => {
-    const exercise = item.countingCase
+  const linked = linkedCount === undefined ? [variation] : variation.panels.slice(0, linkedCount).map((part, index) => ({
+    ...variation, panels: [part], linkedPanel: index,
+    instructions: recipe.id === 'tableau-de-formes' ? variation.instructions.slice(0, linkedCount) : variation.instructions,
+    questions: index === Math.min(linkedCount, variation.panels.length) - 1 ? variation.questions : undefined,
+    quantityFields: recipe.id === 'groupes-de-dix' ? quantityFields.slice(index, index + 1)
+      : index === 0 ? quantityFields : [],
+  }))
+  return linked.map(variation => {
+    const exercise = withPictureVariants(variation, rng, recipe.basketApple)
     const wide = exercise.id === 'maisons-de-la-rue' || exercise.panels.length === 1 && !isCountingCollectionCardTemplate(exercise.id)
-    const panels = exercise.panels.map(part => {
+    const panels = exercise.panels.map(source => {
+      const part = placeCountingPanelImages(source, rng)
       if (part.base || part.basket || part.circle || part.draw || part.shelf) return part
       const count = part.contents.reduce((sum, group) => sum + group.count, 0)
       if (exercise.id === 'moutons') return { ...part, scatterLayout: scatterCountingObjects(count, .83, rng, .53) }
@@ -914,7 +936,36 @@ export function countingCollectionItems(count: number, source: Rng, templateId?:
       const scatterHeight = wide ? undefined : NARROW_COUNTING_SYMBOL_HEIGHT
       return count > 1 ? { ...part, scatterLayout: scatterCountingObjects(count, wide ? 3 : 1.6, rng, scatterHeight) } : part
     })
-    return { ...item, countingCase: { ...exercise, panels } }
+    return {
+      layout: 'text', hideItemNumber: true,
+      countingCase: { ...exercise, panels },
+      answer: [
+        ...(exercise.questions ?? []).map(question => String(question.answer)),
+        ...panels.flatMap(panel => [panel.question?.answer, panel.count, panel.draw?.count, panel.circle?.count].filter(value => value != null)),
+        ...(exercise.matching?.links ?? []),
+      ].join(' · '),
+    }
   })
-  return groupedSupports ? groupCountingCollectionSupports(positioned) : positioned
+}
+
+export function changeCountingCollection(items: MathItem[], index: number, edit: { key: string; value: number } | { seed: number }) {
+  const exercise = items[index]?.countingCase
+  if (!exercise?.recipes?.length) return
+  const recipes = exercise.recipes
+  const linked = exercise.linkedPanel !== undefined
+  const isRelated = (item: MathItem) => linked && item.countingCase?.linkedPanel !== undefined &&
+    item.countingCase.recipes?.[0]?.key === recipes[0]?.key
+  const quantities = Object.fromEntries(items.flatMap((item, position) => index === position || isRelated(item)
+    ? item.countingCase?.quantityFields?.map(({ key, value }) => [key, value]) ?? [] : []))
+  if ('key' in edit) quantities[edit.key] = edit.value
+  const next = recipes.map((recipe, position) => 'key' in edit
+    ? renderCountingCollection(recipe, quantities)
+    : renderCountingCollection({ ...recipe, seed: edit.seed + position }))
+  if (next.some(group => !group.length)) return
+  const replacement = linked ? next.flat() : groupCountingCollectionSupports(next.flat())
+  return items.map((item, position) => {
+    const panel = item.countingCase?.linkedPanel
+    const updated = isRelated(item) ? replacement[panel!] : position === index ? replacement[0] : undefined
+    return updated ? { ...item, ...updated } : item
+  })
 }

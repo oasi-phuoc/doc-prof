@@ -6,6 +6,7 @@ import { pythagorasAnswer, validTriangle } from './pythagoras'
 import { powerPracticeAnswer } from './power-practice'
 import { control, numericQuestionModel } from './libre-question-values'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
+import { DECIMAL_DIGIT_PLACES, DECIMAL_PLACE_VALUE, decimalPlaceRows, readDecimalPlaceRows } from './worksheet-practice'
 import type { MathItem } from './types'
 import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fractionTrackPractice, calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, decimalCalculationPractice, decimalComparisonPractice, EQUAL_RESULTS_MAX_CARDS, EQUAL_RESULTS_MIN_CARDS, DECIMAL_SURFACE_OPERAND_MAX, DECIMAL_SURFACE_SUM_MAX, decimalSurfacePractice, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
 
@@ -34,8 +35,31 @@ export function withWorksheetPractice(item: MathItem, worksheetPractice: Workshe
 export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   const practice = item.worksheetPractice
   if (!practice) return undefined
-  const model = numericQuestionModel(item)
+  const model = numericQuestionModel(item, true)
   const update = (changes: Partial<WorksheetPractice>) => withWorksheetPractice(item, { ...practice, ...changes })
+  const digits = type === DECIMAL_PLACE_VALUE ? readDecimalPlaceRows(practice.rows) : undefined
+  if (digits) {
+    const placeNames = DECIMAL_DIGIT_PLACES.slice().reverse()
+    return model([
+      { ...control('Nombre à observer', digits.numberHundredths / 100, 0, 9999.99, false), step: 0.01 },
+      { ...control('Position du chiffre à identifier', digits.place, 0, placeNames.length - 1), options: placeNames },
+      { ...control('Nombre à écrire en centièmes', digits.fractionHundredths / 100, 0, 9999.99, false), step: 0.01 },
+      control('Nombre où placer la virgule', digits.commaDigits, 10, 9999),
+      control('Nombre de chiffres avant la virgule', digits.commaAfter, 1, 3),
+      control('Nombre auquel ajouter un zéro', digits.endingDigits),
+    ], ([decimal, place, fraction, comma, commaAfter, ending]) => {
+      const numberHundredths = Math.round(decimal! * 100)
+      const fractionHundredths = Math.round(fraction! * 100)
+      if (numberHundredths / 100 !== decimal || fractionHundredths / 100 !== fraction) return 'Saisissez au plus deux chiffres après la virgule.'
+      const number = String(numberHundredths).padStart(3, '0')
+      const sequence = String(comma)
+      const uniqueAt = (text: string, index: number) => text[index] !== undefined && text.indexOf(text[index]!) === text.lastIndexOf(text[index]!)
+      if (!uniqueAt(number, number.length - place! - 1)) return 'Choisissez une position dont le chiffre apparaît une seule fois dans le nombre.'
+      if (!uniqueAt(sequence, commaAfter!)) return 'Le chiffre des dixièmes doit apparaître une seule fois dans le nombre où placer la virgule.'
+      return update({ rows: decimalPlaceRows({ numberHundredths, place: place!, fractionHundredths,
+        commaDigits: comma!, commaAfter: commaAfter!, endingDigits: ending! }) })
+    })
+  }
   const pythagoras = practice.pythagoras
   if (pythagoras) {
     const measure = (label: string, value: number) => control(label, value, .1, 99, false)

@@ -61,7 +61,7 @@ export function ComparisonActivityView({ activity, prompt, answer, show }: {
     </div>
   }
   if (activity.kind === 'digits') return <div className="picture-order is-digit-series">
-    {!activity.sharedDigits && <p>Chiffres à placer&nbsp;: <strong>{activity.digits.join('  –  ')}</strong></p>}
+    <p>Chiffres à placer&nbsp;: <strong>{activity.digits.join('  –  ')}</strong></p>
     <div className="picture-slots picture-double-slots">
       {activity.slots.map((digits, i) => <span className="picture-digit-number" key={i}>{digits.map((digit, j) =>
         <PictureAnswer key={j} value={digit || (show ? activity.solution[i]?.[j] : undefined)} className={digit ? 'is-given' : ''} />)}</span>)}

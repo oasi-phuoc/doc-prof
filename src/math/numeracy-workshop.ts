@@ -383,15 +383,19 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
         clues: [visible, visible + 1] }
     }
     if (axis) {
-      const decimalScale = decimalLine ? (i + precisionOffset) % 2 ? 100 : 10 : undefined
+      const decimalScale = decimalLine ? range ? 10 ** (range.decimals ? range.places ?? 2 : 0)
+        : (i + precisionOffset) % 2 ? 100 : 10 : undefined
       const divisions=selected==='intervalles'?12:selected==='traits'?50:28
       const steps=selected==='intervalles'?[2,5,10,20,50,100]:selected==='traits'?[1,2,5,10,20,50]:[1,1,2,5,10,20,50,100]
-      const available = decimalScale ? (selected === 'intervalles' ? [2, 5, 10] : [1, 2, 5, 10])
-        : steps.filter(step => Math.ceil(min / step) + divisions <= Math.floor(max / step))
+      const axisSteps = decimalScale && (!range || range.decimals) ? (selected === 'intervalles' ? [2, 5, 10] : [1, 2, 5, 10]) : steps
+      const low = min * (decimalScale ?? 1)
+      const high = max * (decimalScale ?? 1)
+      const available = decimalScale && !range ? axisSteps
+        : axisSteps.filter(step => Math.ceil(low / step - 1e-9) + divisions <= Math.floor(high / step + 1e-9))
       if (!available.length) return
       const step=pick(rng,available)
-      const start = decimalScale ? decimalScale * int(rng, 1, 8) + step * int(rng, 0, 8)
-        : step * int(rng, Math.ceil(min / step), Math.floor(max / step) - divisions)
+      const start = decimalScale && !range ? decimalScale * int(rng, 1, 8) + step * int(rng, 0, 8)
+        : step * int(rng, Math.ceil(low / step - 1e-9), Math.floor(high / step + 1e-9) - divisions)
       const marks=selected==='intervalles'?shuffle(rng,[1,2,3,4,5,6,7,8,9,10]).slice(0,5).map(v=>start+v*step+int(rng,1,step-1)):
         selected==='traits'?shuffle(rng,Array.from({length:divisions-3},(_,i)=>i+2)).slice(0,5).map(v=>start+v*step):
           [start+int(rng,3,11)*step,start+int(rng,16,25)*step]

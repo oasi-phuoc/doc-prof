@@ -98,6 +98,20 @@ export function productCategory(total: number, low: number, middle: number, high
   return total <= high ? 2 : 3
 }
 
+export function editMosaicCalculation(mosaic: ProductMosaic, row: number, column: number, value: string, division: boolean) {
+  const terms = (division ? /^(\d+)\s*[÷/]\s*(\d+)$/u : /^(\d+)\s*[×x*]\s*(\d+)$/iu).exec(value.trim())
+  if (!terms) return division ? 'Saisissez une division, par exemple 24 ÷ 6.' : 'Saisissez une multiplication, par exemple 4 × 6.'
+  const a = Number(terms[1])
+  const b = Number(terms[2])
+  const total = division ? a / b : a * b
+  if (!Number.isSafeInteger(total)) return division ? 'Choisissez une division exacte, avec un diviseur supérieur à zéro.' : 'Choisissez des facteurs plus petits.'
+  const category = mosaic.middle === undefined ? total < mosaic.low ? 0 : total > mosaic.high ? 2 : 1
+    : productCategory(total, mosaic.low, mosaic.middle, mosaic.high)
+  if (category !== mosaic.values[row]?.[column]?.category) return 'Le résultat doit rester dans le même intervalle pour conserver le motif.'
+  return { ...mosaic, values: mosaic.values.map((line, y) => y === row
+    ? line.with(column, { text: `${a} ${division ? '÷' : '×'} ${b}`, category }) : line) }
+}
+
 export function arithmeticMosaics(type: string, rng: Rng, count: number, range?: NumberRange): ProductMosaic[] {
   const division = type === DIVISION_MOSAIC
   const candidates = division ? multiplicationTableProducts.map(({ left, right, total }) => ({ left: total, right, total: left }))

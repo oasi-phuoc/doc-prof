@@ -11,7 +11,7 @@ export function hasIllustratedArithmeticValues(type: string) {
 }
 
 export function illustratedArithmeticValueEditor(item: MathItem): MathEditorModel | undefined {
-  const model = numericQuestionModel(item)
+  const model = numericQuestionModel(item, true)
   const picture = item.illustratedArithmetic
   const updated = (illustratedArithmetic: IllustratedArithmetic, answer: string): Partial<MathItem> => ({ illustratedArithmetic, answer })
   if (item.additionObject && item.a != null && item.b != null) {

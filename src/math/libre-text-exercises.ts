@@ -5,7 +5,7 @@ import type { MathItem } from './types'
 import { hasEditableWorkshop, workshopValueEditor } from './libre-workshop-values'
 import { control, numericQuestionModel } from './libre-question-values'
 import { parseFrNumber } from '@/tpm/libre-parse'
-import { changeProblemNumber, problemNumberSource, problemNumberStep } from './problem-number-source'
+import { changeProblemNumbers, problemNumberSource, problemNumberStep } from './problem-number-source'
 import { isProblemStudyType } from './problem-study'
 import { isGroupedProblem } from './grouped-problems'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
@@ -14,9 +14,12 @@ import { formatRelative } from './relative-practice'
 import { expressionPracticeEditor, expressionPracticeTypes } from './expression-practice'
 import { functionExerciseEditor, functionExerciseTypes } from './function-exercises'
 import { conversionPracticeEditor, conversionPracticeTypes } from './conversion-practice'
+import { CONNECT_NUMBERS, drawingItem, drawingOutline } from './number-reading'
+import { DEFAULT_NUMBER_DRAWING, numberDrawingTemplates } from './number-drawing-templates'
+import { COMPLEX_PROBLEMS, complexProblemValueEditor } from './complex-problems'
 
 const TYPES = new Set([
-  ...expressionPracticeTypes, ...functionExerciseTypes, ...conversionPracticeTypes,
+  ...expressionPracticeTypes, ...functionExerciseTypes, ...conversionPracticeTypes, CONNECT_NUMBERS, COMPLEX_PROBLEMS,
   'nombres-groupements', 'nombres-intercaler', 'nombres-groupements-guide', 'nombres-droite-graduee',
   'problemes-addition', 'problemes-soustraction', 'problemes-add-sub', 'problemes-multiplication', 'problemes-division',
   'problemes-melange', 'problemes-donnees-utiles', 'problemes-lire-menu', 'problemes-courts-horaires',
@@ -40,15 +43,17 @@ function updatedGuided(cfrGuided: CfrGuidedPractice): Partial<MathItem> {
 export function problemNumberEditor(item: MathItem, numbers: NonNullable<ReturnType<typeof problemNumberSource>>, decimalPlaces?: number) {
   const source = decimalPlaces === undefined ? numbers
     : { ...numbers, controls: numbers.controls.map(field => ({ ...field, places: field.money && decimalPlaces > 0 ? field.places : Math.min(field.places, decimalPlaces) })) }
-  return numericQuestionModel(item)(
+  return numericQuestionModel(item, true)(
     source.controls.map(field => ({
       ...control(field.label, numbers.values[field.key]!, 0, Number.MAX_SAFE_INTEGER / 10 ** field.places, field.places === 0),
-      step: problemNumberStep(field, field.places),
+      step: problemNumberStep(field, field.places, numbers.values[field.key]),
     })),
     (values, position) => {
       const field = source.controls[position]!
-      return changeProblemNumber(item, source, field.key, values[position]!) ??
-        (field.money && field.places ? 'Saisissez un montant par pas de 0,05 CHF compatible avec le problème.' : field.places ? `Vérifiez les données du problème. Maximum ${field.places} décimale${field.places === 1 ? '' : 's'}.`
+      const changes = Object.fromEntries(source.controls.flatMap(({ key }, i) =>
+        i === position || values[i] !== source.values[key] ? [[key, values[i]!]] : []))
+      return changeProblemNumbers(item, source, changes) ??
+        (field.money && problemNumberStep(field, field.places, numbers.values[field.key]) === 0.05 ? 'Saisissez un montant par pas de 0,05 CHF compatible avec le problème.' : field.places ? `Vérifiez les données du problème. Maximum ${field.places} décimale${field.places === 1 ? '' : 's'}.`
           : 'Saisissez un entier compatible avec le problème.')
     },
   )
@@ -58,11 +63,36 @@ export function textExerciseEditor(item: MathItem, type: string): MathEditorMode
   if (item.expressionPractice) return expressionPracticeEditor(item)
   if (item.functionExercise) return functionExerciseEditor(item)
   if (item.conversionPractice) return conversionPracticeEditor(item)
+  if (item.complexProblem) return complexProblemValueEditor(item)
   const workshop = workshopValueEditor(item, type)
   if (workshop) return workshop
   const numbers = problemNumberSource(item)
   if (numbers) return problemNumberEditor(item, numbers)
   const model = numericQuestionModel(item)
+  const drawing = item.numberDrawing
+  if (drawing) {
+    const size = drawing.outline.length
+    const numbers = drawing.numbers ?? Array.from({ length: size }, (_, i) => drawing.first + i)
+    const templates = numberDrawingTemplates.map(({ name }) => name)
+    const templateIndex = numberDrawingTemplates.findIndex(({ id }) => id === drawing.id)
+    return model([
+      choice('Dessin', Math.max(0, templateIndex), templates),
+      choice('Suite de nombres', Number(Boolean(drawing.numbers)), ['Nombres qui se suivent', 'Nombres avec des sauts']),
+      control('Premier nombre', drawing.first, 1, 100 - (drawing.last - drawing.first)),
+      ...numbers.slice(1).map((number, i) => control(`Point ${i + 2}`, number, numbers[i]! + 1, (numbers[i + 2] ?? 101) - 1)),
+    ], ([template, gaps, first, ...remaining], position) => {
+      const selected = numberDrawingTemplates[template!] ?? DEFAULT_NUMBER_DRAWING
+      const outline = position === 0 && template !== templateIndex ? drawingOutline(selected) : drawing.outline
+      const resized = outline.length !== size
+      const start = Math.min(first!, 101 - outline.length - gaps!)
+      const sequence = resized || position === 1
+        ? Array.from({ length: outline.length }, (_, i) => start + i + Number(gaps && i >= Math.floor(outline.length / 2)))
+        : position === 2 ? numbers.map(number => number + first! - drawing.first) : [first!, ...remaining]
+      const { id, name } = selected
+      return drawingItem({ id, name, outline, first: sequence[0]!, last: sequence.at(-1)!,
+        numbers: sequence.some((number, i) => number !== sequence[0]! + i) ? sequence : undefined })
+    })
+  }
   if (item.baseTen) {
     const { hundreds, tens, ones } = item.baseTen
     const max = type === 'nombres-groupements' ? 29 : 9

@@ -26,7 +26,7 @@ function checkStatement(text: string, value: number) {
 export function mentalValueEditor(item: MathItem) {
   const data = item.mentalPractice
   if (!data) return undefined
-  const model = numericQuestionModel(item)
+  const model = numericQuestionModel(item, true)
   const update = (mentalPractice: MentalPractice, answer: string) => ({ mentalPractice, answer })
   if (data.kind === 'ladybugs') {
     const controls = data.leaves.flatMap(({ dividend, divisor }) =>

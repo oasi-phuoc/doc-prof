@@ -39,6 +39,9 @@ export function portraitComparisonInstruction(type: string, variant?: string) {
 }
 export const COMPARISON_ASSETS = '/lib/images/maths/comparaison/'
 export const REPLACEMENT_DIGITS = ['1', '2', '3', '4', '5'] as const
+export const REPLACEMENT_DIGITS_INSTRUCTION = 'Placez les chiffres proposés dans les cases vides. Utilisez chaque chiffre une fois. Les nombres vont du plus petit au plus grand.'
+export const LEGACY_REPLACEMENT_DIGITS_INSTRUCTION =
+  `Dans chaque série, place les chiffres ${REPLACEMENT_DIGITS.join(', ')} dans les cases vides. Utilise chaque chiffre une fois. Les nombres vont du plus petit au plus grand.`
 
 export const compareSign = (left: number, right: number) => left < right ? '<' : left > right ? '>' : '='
 

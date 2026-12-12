@@ -149,7 +149,7 @@ export function generateItems(
   const constructionsForShape = figureConstructionItems(typeId, count, rng, coordOptions?.targetShape, coordOptions?.figureCompletionVariant)
   if (constructionsForShape) return constructionsForShape
   if (typeId === 'figures-nommer') return schoolNamingFigures(count, rng)
-  if (typeId === CONNECT_NUMBERS) return numberDrawingItems(count, rng, coordOptions?.numberDrawingMode, coordOptions?.numberDrawingTemplateId)
+  if (typeId === CONNECT_NUMBERS) return numberDrawingItems(count, rng, coordOptions?.numberDrawingMode, coordOptions?.numberDrawingTemplateId, range)
   if (typeId === COUNT_COLLECTIONS) {
     const collections = countingCollectionItems(count, rng, coordOptions?.countingCollectionTemplate,
       coordOptions?.countingCollectionQuantities, range)

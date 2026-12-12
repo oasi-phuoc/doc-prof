@@ -1,5 +1,6 @@
 import { drawFractionChoiceTrack, FRACTION_CHOICE_TRACK, fractionChoiceItem } from '@/math/worksheet-practice'
 import { worksheetOperandOperation, worksheetValueError, worksheetValueKind, type WorksheetValueFields } from '@/math/worksheet-values'
+import { COUNT_COLLECTIONS } from '@/math/counting-collections'
 import { grammarPageBreakQuestionId } from '@/grammaire/curriculum/pagination'
 import { generateGrammarSelection, grammarCutIds, grammarRequestKey, grammarSelectionCount, withGrammarQuestions } from '@/grammaire/curriculum/generate'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
@@ -136,7 +137,8 @@ export function usePageConfig({
       const blocks = pageBlocks(page).map((block, blockIndex) => {
         const kind = worksheetValueKind(block)
         if (!kind || (kind === 'problem') !== problemPrecision || (operation && worksheetOperandOperation(block.exerciseType) !== operation)) return block
-        const next: ExerciseBlock = { ...block, ...fields, numberLibre: true }
+        const next: ExerciseBlock = { ...block, ...fields, numberLibre: true,
+          ...(block.exerciseType === COUNT_COLLECTIONS && { countingCollectionQuantities: undefined }) }
         const problem = worksheetValueError(next)
         if (problem) {
           skipped++
@@ -156,9 +158,15 @@ export function usePageConfig({
             'Aucun calcul ne correspond aux valeurs choisies pour cette activité.'
           return block
         }
+        if (next.libreItems?.some((item, i) => !item.libreLocked && !left[i]) ||
+          right && rightItems && right.items.some((item, i) => !item.libreLocked && !rightItems[i])) {
+          skipped++
+          firstError ??= 'La plage ne produit pas assez de questions pour cette activité.'
+          return block
+        }
         const redraw = (items: MathItem[], generated: MathItem[]) => items.map((item, i) => {
-          if (item.libreLocked) return item
-          const replacement = generated[i % generated.length]!
+          const replacement = generated[i]
+          if (item.libreLocked || !replacement) return item
           return { ...replacement, libreId: item.libreId, points: item.points }
         })
         changed = true
@@ -210,7 +218,9 @@ export function usePageConfig({
       const draw = (previous: MathItem[], count: number, localSeed: number) => {
         if (previous.every(item => item.libreLocked)) return previous
         const generated = buildPage(pageAsConfig(activeSheet, { ...next, count, libreItems: undefined }), baseSeed + localSeed, 1, seed).items
-        return previous.map((item, i) => item.libreLocked || !generated[i] ? item : { ...generated[i]!, libreId: item.libreId })
+        if (generated.some(item => item.noPoints && !item.answer)) return previous
+        return previous.map((item, i) => item.libreLocked || !generated[i] ? item
+          : { ...generated[i]!, libreId: item.libreId, points: item.points })
       }
       const localSeed = activeBlock.contentSeed ?? 0
       const right = activeBlock.a5RightLibre

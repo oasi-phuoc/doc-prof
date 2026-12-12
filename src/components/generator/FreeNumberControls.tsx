@@ -9,6 +9,7 @@ import { columnGridColumns, COLUMN_GRID_MAX, COLUMN_GRID_MIN, decimalColumnDefau
 import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureForm, divisionPictureStyle, ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import type { ExerciseBlock } from '@/math/types'
 import { worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, worksheetValueKind, worksheetValueRange, type WorksheetValueFields } from '@/math/worksheet-values'
+import { CONNECT_NUMBERS } from '@/math/number-reading'
 
 export type ApplyMathValues = (fields: WorksheetValueFields, all: boolean) => { applied: number; message: string }
 
@@ -35,10 +36,12 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
     : operation === '÷' ? ['Dividende', 'Diviseur'] : ['Facteur 1', 'Facteur 2']
   const allowsDecimals = kind !== 'integer' && kind !== 'bounded-activity'
   const collection = block.exerciseType === COUNT_COLLECTIONS
-  const inputBounds = collection || divisionPicture ? {
-    min: 1, max: collection ? COUNTING_COLLECTION_MAX : DIVISION_PICTURE_MAX_TOTAL, step: 1, inputMode: 'numeric' as const,
+  const dotDrawing = block.exerciseType === CONNECT_NUMBERS
+  const inputBounds = collection || divisionPicture || dotDrawing ? {
+    min: 1, max: collection ? COUNTING_COLLECTION_MAX : dotDrawing ? 100 : DIVISION_PICTURE_MAX_TOTAL, step: 1, inputMode: 'numeric' as const,
   }
-    : { min: 0, step: 'any', inputMode: 'decimal' as const }
+    : allowsDecimals ? { min: 0, step: 'any', inputMode: 'decimal' as const }
+      : { min: 0, step: 1, inputMode: 'numeric' as const }
   const problem = kind === 'problem'
   const swissMoney = block.exerciseType === 'problemes-argent'
   const columnDecimals = usesRandomColumnDecimals(block.exerciseType)
@@ -125,14 +128,14 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
           <label className="select-shell">
             <span>{operands[1]} min</span>
             <NumberEntry className="pill-input" inputMode={secondIntegers ? 'numeric' : 'decimal'}
-              min={decimalDivision ? 1 : capacity?.capacityMin ?? 0} max={decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
+              min={integerDivisor ? 1 : capacity?.capacityMin ?? 0} max={decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
               step={secondIntegers ? 1 : 'any'} value={fields.numberSecondMin}
               onChange={event => change({ numberSecondMin: event.currentTarget.valueAsNumber })} />
           </label>
           <label className="select-shell">
             <span>{operands[1]} max</span>
             <NumberEntry className="pill-input" inputMode={secondIntegers ? 'numeric' : 'decimal'}
-              min={decimalDivision ? 1 : capacity?.capacityMin ?? 0} max={decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
+              min={integerDivisor ? 1 : capacity?.capacityMin ?? 0} max={decimalDivision ? MAX_DECIMAL_COLUMN_DIVISOR : capacity?.capacityMax}
               step={secondIntegers ? 1 : 'any'} value={fields.numberSecondMax}
               onChange={event => change({ numberSecondMax: event.currentTarget.valueAsNumber })} />
           </label>

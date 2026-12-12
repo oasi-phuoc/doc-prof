@@ -356,7 +356,7 @@ export function normalizeChocolateDivision(picture: Extract<PictureMathActivity,
   return { ...picture, squares }
 }
 
-function mentalStrategy(a: number, b: number, subtract: boolean, round: boolean, example?: string) {
+export function mentalStrategy(a: number, b: number, subtract: boolean, round: boolean, example?: string) {
   const op = subtract ? ' − ' : ' + '
   const bridge = subtract ? a % 10 : 10 - a % 10
   const result = subtract ? a - b : a + b
@@ -701,6 +701,17 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
     if (kind === 'addBridge' || kind === 'addRound' || kind === 'subBridge' || kind === 'subRound') {
       const subtract = kind === 'subBridge' || kind === 'subRound'
       const round = kind === 'addRound' || kind === 'subRound'
+      if (range) {
+        const candidates = Array.from({ length: 90 }, (_, i) => i + 10).flatMap(a => {
+          const bridge = subtract ? a % 10 : 10 - a % 10
+          return Array.from({ length: 9 }, (_, j) => j + 1)
+            .filter(b => (round || b >= bridge) && valuesInRange(range, [a, b], [subtract ? a - b : a + b]))
+            .map(b => [a, b] as const)
+        })
+        if (!candidates.length) return noWorksheetValues()
+        const [a, b] = pick(rng, candidates)
+        return mentalStrategy(a, b, subtract, round)
+      }
       const tens = int(rng, 2, max / 10 - (subtract ? 1 : 2)) * 10
       const a = tens + (subtract ? int(rng, 2, 8) : int(rng, 4, 9))
       const b = int(rng, subtract ? round ? 7 : a % 10 + 1 : Math.max(7, 11 - a % 10), 9)

@@ -3,7 +3,7 @@ import { freeArithmeticType } from './free-arithmetic'
 import { COLUMN_MULTIPLICATION_GRID_DIGITS, DECIMAL_DIVISION_COLUMN_RANGE, decimalColumnDefaults, hasTwoDigitMultiplier, isColumnDivision, isColumnMultiplication, isDecimalColumnDivision, isDecimalColumnDivisor, isDecimalColumnMultiplication, MAX_DECIMAL_COLUMN_DIGITS, MAX_DECIMAL_COLUMN_MULTIPLIER, usesRandomColumnDecimals } from './column-arith'
 import { isGroupedProblem } from './grouped-problems'
 import { isOperationTable } from './op-table'
-import { FIND_EXTREME, NUMBER_LINE, NUMBER_SEQUENCE, SORT_NUMBERS, comparisonWorkshopVariant } from './numeracy-workshop'
+import { DECIMAL_NUMBER_LINE, FIND_EXTREME, NUMBER_LINE, NUMBER_SEQUENCE, SORT_NUMBERS, comparisonWorkshopVariant } from './numeracy-workshop'
 import { comparisonTypes } from './comparison'
 import { countingTypes } from './counting'
 import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX, COUNTING_COLLECTION_RANGE } from './counting-collections'
@@ -16,6 +16,7 @@ import { mentalTypes } from './mental-practice'
 import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
 import { REPEATED_ADDITION } from './number-representations'
 import { COMMON_NUMBER_LISTS, COMMON_NUMBER_MAX } from './common-number-lists'
+import { CONNECT_NUMBERS } from './number-reading'
 import type { ExerciseBlock } from './types'
 
 const integerTypes = new Set<string>([
@@ -23,7 +24,8 @@ const integerTypes = new Set<string>([
   'nombres-encadrer-10', 'nombres-encadrer-100', ...Object.values(comparisonTypes).filter(type => type !== comparisonTypes.digits && type !== comparisonTypes.lotto),
   'multiples-reconnaitre', 'relatifs-comparer',
   FIND_EXTREME, SORT_NUMBERS, NUMBER_LINE,
-  COUNT_COLLECTIONS,
+  COUNT_COLLECTIONS, CONNECT_NUMBERS,
+  countingTypes.matching, countingTypes.write, countingTypes.choice, countingTypes.tiles,
   countingTypes.bubbles, countingTypes.arrow, countingTypes.interval, 'nombres-intercaler',
 ])
 
@@ -89,7 +91,7 @@ export function worksheetValueKind(config: ValueConfig) {
   if (isPerimeterExercise(type) || isAreaExercise(type) || isVolumeExercise(type)) return 'measure'
   if (/^conversions-(?:longueur|masse|aire|volume|capacite|temps)$/.test(type)) return 'conversion'
   if (integerTypes.has(type) || /^(?:ranger|extremes|encadrer-10|encadrer-100)$/.test(comparisonWorkshopVariant(type, config.numeracyVariant) ?? '')) return 'integer'
-  if (['nombres-comparer', 'nombres-ranger', 'decimaux-comparer', NUMBER_SEQUENCE].includes(type)) return 'number'
+  if (['nombres-comparer', 'nombres-ranger', 'decimaux-comparer', DECIMAL_NUMBER_LINE, countingTypes.decimalArrow, NUMBER_SEQUENCE].includes(type)) return 'number'
 }
 
 export function worksheetHasResultMax(kind: ReturnType<typeof worksheetValueKind>) {
@@ -157,7 +159,10 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
       secondPlaces: secondMax ?? columnDefaults.secondPlaces,
     }
   }
-  if (!includeActivityDefaults && !config.numberLibre && /^decimaux-(?:mul|div)-ligne$/.test(type)) return undefined
+  if (!includeActivityDefaults && !config.numberLibre &&
+      (type === DECIMAL_NUMBER_LINE || type === countingTypes.decimalArrow ||
+        [countingTypes.matching, countingTypes.write, countingTypes.choice, countingTypes.tiles].some(id => id === type) ||
+        /^decimaux-(?:mul|div)-ligne$/.test(type))) return undefined
   if (type === ILLUSTRATED_DIVISION) return divisionPictureRange(config.numberLibre ? config : {
     exerciseType: type, numeracyVariant: config.numeracyVariant,
   })
@@ -183,8 +188,8 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
       ...(operation && (includeActivityDefaults || independent || isQuotientActivity || type === pictureMathTypes.chocolateDivision) &&
         { secondMin: config.numberSecondMin ?? secondMin, secondMax: config.numberSecondMax ?? secondMax }) }
   }
-  const decimalComparison = type === 'decimaux-comparer'
-  const saved = numberRangeFrom(decimalComparison ? {
+  const decimalValues = type === 'decimaux-comparer' || type === DECIMAL_NUMBER_LINE || type === countingTypes.decimalArrow
+  const saved = numberRangeFrom(decimalValues ? {
     ...config, numberDecimals: config.numberDecimals ?? true, numberDecimalPlaces: config.numberDecimalPlaces ?? 2,
   } : config)
   if (!saved && isTableMultiplication(config.exerciseType)) return MULTIPLICATION_TABLE_RANGE
@@ -199,7 +204,7 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   const defaultResultMax = operation === '×' && independent ? max * secondMax
     : operation === '÷' && independent ? max / (secondMin || 10 ** -(decimals ? saved?.secondPlaces ?? 1 : 0)) : max
   const resultMax = config.numberLibre && worksheetHasResultMax(kind) ? config.numberResultMax ?? defaultResultMax : max
-  return { min, max, decimals, places: columnDecimals ? 3 : saved?.places ?? (decimalComparison ? 2 : 1),
+  return { min, max, decimals, places: columnDecimals ? 3 : saved?.places ?? (decimalValues ? 2 : 1),
     secondPlaces: integerDivisor ? 0 : columnDecimals ? 3 : saved?.secondPlaces ?? 1, resultMax,
     ...(operation && { secondMin, secondMax }) }
 }
@@ -243,6 +248,11 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
       return `Choisissez deux nombres entiers entre 1 et ${COUNTING_COLLECTION_MAX}, avec un minimum inférieur ou égal au maximum.`
     }
     return undefined
+  }
+  if (config.exerciseType === CONNECT_NUMBERS &&
+      (!Number.isInteger(config.numberMin ?? 1) || !Number.isInteger(config.numberMax ?? 100) ||
+        (config.numberMin ?? 1) < 1 || (config.numberMax ?? 100) > 100)) {
+    return 'Choisissez deux nombres entiers entre 1 et 100.'
   }
   const decimalDivision = isDecimalColumnDivision(config.exerciseType)
   if (decimalDivision && [config.numberSecondMin, config.numberSecondMax].some(value => value !== undefined && !isDecimalColumnDivisor(value))) {

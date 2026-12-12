@@ -84,9 +84,9 @@ export function countingDotPattern(sceneIndex: number, variant?: number) {
   return { ...scene, points, start, mirrored: round % 2 === 1 }
 }
 
-function crossword(caseIndex: number) {
+function crossword(caseIndex: number, requested?: readonly number[]) {
   const rng = createRng(1069 + (caseIndex + 1) * 109231)
-  const pool = shuffle(rng, Array.from({ length: 101 }, (_, number) => number))
+  const pool = requested ?? shuffle(rng, Array.from({ length: 101 }, (_, number) => number))
   const board = new Map<string, { letter: string; across?: boolean; down?: boolean }>()
   const words: CrosswordWord[] = []
   function add(word: CrosswordWord) {
@@ -96,13 +96,13 @@ function crossword(caseIndex: number) {
       board.set(id, { ...board.get(id), letter, [word.dx ? 'across' : 'down']: true })
     }
   }
-  const initial = pool.find((number) => crosswordText(number).length === 6 + caseIndex % 4)!
+  const initial = pool.find((number) => crosswordText(number).length === 6 + caseIndex % 4) ?? pool[0]!
   add({ number: initial, word: crosswordText(initial), x: 4, y: 7, dx: 1, dy: 0 })
-  while (words.length < 8) {
+  while (words.length < (requested?.length ?? 8)) {
     const candidates: { word: CrosswordWord; score: number }[] = []
     for (const number of pool) {
       const word = crosswordText(number)
-      if (words.some((entry) => entry.number === number) || word.length > 11) continue
+      if (words.some((entry) => entry.number === number) || !requested && word.length > 11) continue
       for (const entry of words) {
         const dx = entry.dy, dy = entry.dx
         const axis = dx ? 'across' : 'down'
@@ -133,12 +133,24 @@ function crossword(caseIndex: number) {
     if (!candidates[0]) break
     add(candidates[0].word)
   }
-  const minX = Math.min(...words.map(({ x }) => x)), minY = Math.min(...words.map(({ y }) => y))
   const used = new Set(words.map(({ number }) => number))
+  const minX = Math.min(...words.map(({ x }) => x)), minY = Math.min(...words.map(({ y }) => y))
+  const placed = words.map((word) => ({ ...word, x: word.x - minX, y: word.y - minY }))
+  if (requested) {
+    const nextRow = Math.max(...placed.map(({ word, y, dy }) => y + (word.length - 1) * dy)) + 2
+    const remaining = requested.filter(number => !used.has(number))
+    remaining.forEach((number, i) => placed.push({ number, word: crosswordText(number), x: 0, y: nextRow + 2 * i, dx: 1, dy: 0 }))
+    const positions = new Map(placed.map(word => [word.number, word]))
+    return { words: requested.map(number => positions.get(number)!), bank: [...requested] }
+  }
   return {
-    words: words.map((word) => ({ ...word, x: word.x - minX, y: word.y - minY })),
+    words: placed,
     bank: shuffle(rng, [...used, ...pool.filter((n) => !used.has(n)).slice(0, 4)]),
   }
+}
+
+export function placeFrenchCountingWords(caseIndex: number, numbers: readonly number[]) {
+  return crossword(caseIndex, numbers).words
 }
 const frenchCases = new Map<number, ReturnType<typeof crossword>>()
 export function frenchCountingCase(caseIndex: number) {
@@ -212,6 +224,8 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
   const configuredKnown = DECIMAL_LINE_KNOWN_COUNTS.find(value => value === decimalLineKnownCount)
   const variants = kind === 'dots' ? shuffle(rng, Array.from({ length: DOT_COUNTING_CASES }, (_, i) => i)) : []
   const singlePuzzle = kind === 'french' || kind === 'matching'
+  const minWhole = Math.max(1, Math.ceil(range?.min ?? 1))
+  const maxWhole = Math.min(99, Math.floor(range?.max ?? 99))
   return Array.from({ length: singlePuzzle ? Math.min(1, count) : count }, (_, index) => {
     if (kind === 'dots') {
       const variant = variants[index % variants.length]!
@@ -225,14 +239,17 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
     }
     if (kind === 'matching') {
       const pairs = matchingPairCount(count)
-      const numbers = shuffle(rng, Array.from({ length: 90 }, (_, i) => i + 10)).slice(0, pairs)
+      const min = range ? minWhole : 10
+      if (maxWhole - min + 1 < pairs) return noWorksheetValues()
+      const numbers = shuffle(rng, Array.from({ length: maxWhole - min + 1 }, (_, i) => i + min)).slice(0, pairs)
       const forms = [['words', 'parts'], ['number', 'blocks'], ['parts', 'number'], ['number', 'parts'], ['words', 'number'], ['blocks', 'number']] as const
       const left = numbers.map((value, i) => ({ value, display: forms[i % forms.length]![0] }))
       const right = shuffle(rng, numbers.map((value, i) => ({ value, display: forms[i % forms.length]![1] })))
       return { ...activity({ kind, left, right }, numbers.join(' ; ')), hideItemNumber: true }
     }
     if (kind === 'bubbles' || kind === 'arrow' || kind === 'interval') {
-      const decimalScale = decimalLine ? (index + precisionOffset) % 2 ? 100 : 10 : undefined
+      const decimalScale = decimalLine ? range ? 10 ** (range.decimals ? range.places ?? 2 : 0)
+        : (index + precisionOffset) % 2 ? 100 : 10 : undefined
       const angle = angles?.[index]
       const slope = kind === 'arrow' || angle !== undefined ? 0 : [0, 0, -18, 15][index % 4]!
       const preferredStep = kind === 'interval' ? [10, 2, 5, 10][(index + intervalOffset) % 4]! : 1
@@ -242,13 +259,14 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
       const knownCount = decimalClueLine ? configuredKnown ?? int(rng, 2, 4)
         : denseBubbles ? defaultGraduations - blankCount : kind === 'interval' && index % 2 ? 3 : 2
       const graduations = decimalClueLine ? Math.max(defaultGraduations, knownCount + blankCount) : defaultGraduations
-      const min = range ? Math.ceil(range.min) : 0
-      const max = range ? Math.floor(range.max) : Infinity
+      const scale = decimalScale ?? 1
+      const min = range ? Math.ceil(range.min * scale - 1e-9) : 0
+      const max = range ? Math.floor(range.max * scale + 1e-9) : Infinity
       const step = preferredStep * (graduations - 1) <= max - min ? preferredStep
         : [5, 2, 1].find(candidate => candidate < preferredStep && candidate * (graduations - 1) <= max - min)
       if (!step) return noWorksheetValues()
-      const start = decimalScale ? int(rng, 1, 8) * decimalScale + (kind === 'arrow' ? -3 : int(rng, 0, decimalScale - 1))
-        : range ? int(rng, min, max - step * (graduations - 1))
+      const start = range ? int(rng, min, max - step * (graduations - 1))
+        : decimalScale ? int(rng, 1, 8) * decimalScale + (kind === 'arrow' ? -3 : int(rng, 0, decimalScale - 1))
         : kind === 'arrow' ? int(rng, 1, 8) * 10 - 3 : kind === 'interval' ? int(rng, 0, 16) * step : int(rng, 0, 41)
       const positions = Array.from({ length: graduations }, (_, i) => i)
       const shuffled = kind === 'arrow' ? shuffle(rng, positions.slice(1, -1).filter(i => ![3, 13, 23].includes(i)))
@@ -259,11 +277,15 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
         ...(angle === undefined ? {} : { angle }) } as const
       return activity(line, countingLineAnswer(line))
     }
-    const value = int(rng, 1, 99)
-    const swapped = value % 10 * 10 + Math.floor(value / 10)
-    const fillers = shuffle(rng, Array.from({ length: 99 }, (_, i) => i + 1)).filter((n) => n !== value && n !== swapped)
     const size = writingVariant === 'entourer' ? countingChoices(choiceCount) : 4
-    const near = swapped === value ? [] : [swapped]
+    if (maxWhole < minWhole || range && (writingVariant === 'entourer' || !writingVariant && kind === 'choice') && maxWhole - minWhole + 1 < size) {
+      return noWorksheetValues()
+    }
+    const value = int(rng, minWhole, maxWhole)
+    const swapped = value % 10 * 10 + Math.floor(value / 10)
+    const near = swapped === value || range && (swapped < minWhole || swapped > maxWhole) ? [] : [swapped]
+    const fillers = shuffle(rng, Array.from({ length: maxWhole - minWhole + 1 }, (_, i) => i + minWhole))
+      .filter(n => n !== value && !near.includes(n))
     const candidates = shuffle(rng, [value, ...near, ...fillers.slice(0, size - 1 - near.length)])
     if (writingVariant) {
       const form = writingVariant === 'entourer' ? 'choice' : 'write'

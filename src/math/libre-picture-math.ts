@@ -2,6 +2,7 @@ import { BLACKJACK_MAX_START, blackjackTarget, CHOCOLATE_BAR_MAX_STACK, CHOCOLAT
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureResult, divisionPictureStyle, ILLUSTRATED_DIVISION } from './illustrated-division'
 import type { MathItem } from './types'
+import { mentalStrategy } from './arithmetic-pictures'
 
 const editableTypes = new Set<string>([...Object.values(pictureMathTypes), ILLUSTRATED_DIVISION])
 export const hasPictureMathValues = (type: string) => editableTypes.has(type)
@@ -17,7 +18,7 @@ const field = (label: string, value: number, min = 0, max = 99) => control(label
 export function pictureMathEditor(item: MathItem) {
   const picture = item.pictureMath
   if (!picture) return
-  const model = numericQuestionModel(item, picture.kind === 'divide' && picture.form === 'crayons')
+  const model = numericQuestionModel(item, true)
   const result = (pictureMath: PictureMathActivity, answer: string) => ({ pictureMath, answer })
 
   switch (picture.kind) {
@@ -92,18 +93,14 @@ export function pictureMathEditor(item: MathItem) {
     }
     case 'decompose': {
       const subtract = picture.formula[1] === ' − '
-      const compensate = !subtract && picture.formula[7] === ' − '
+      const compensate = picture.formula[7] === (subtract ? ' + ' : ' − ')
       return model([field('Premier nombre', Number(picture.formula[0]), 10, 99),
         field(subtract ? 'Nombre à retirer' : 'Nombre à ajouter', Number(picture.formula[2]), 1, 9)], ([first, second]) => {
         const a = first!, b = second!
-        const bridge = 10 - a % 10
-        if (subtract && a % 10 !== 0) return 'Choisissez une dizaine entière pour le premier nombre.'
-        if (!subtract && !compensate && b < bridge) return 'Le deuxième nombre doit permettre d’atteindre la dizaine suivante.'
-        const formula = subtract
-          ? [a, ' − ', b, ' = ', a - 10, ' + ', 10, ' − ', b, ' = ', a - 10, ' + ', 10 - b, ' = ', a - b]
-          : [a, ' + ', b, ' = ', a, ' + ', compensate ? 10 : bridge,
-            compensate ? ' − ' : ' + ', compensate ? 10 - b : b - bridge, ' = ', a + b]
-        return result({ ...picture, formula }, String(subtract ? a - b : a + b))
+        const bridge = subtract ? a % 10 : 10 - a % 10
+        if (!compensate && b < bridge) return subtract ? 'Le nombre à retirer doit permettre d’atteindre la dizaine précédente.'
+          : 'Le nombre à ajouter doit permettre d’atteindre la dizaine suivante.'
+        return mentalStrategy(a, b, subtract, compensate, picture.example)
       })
     }
     case 'maze':

@@ -1,4 +1,4 @@
-import { COMPARISON_PORTRAIT_LIMIT, comparisonTypes as c, COMPARISON_TOPIC, portraitComparisonInstruction, REPLACEMENT_DIGITS } from './comparison'
+import { COMPARISON_PORTRAIT_LIMIT, comparisonTypes as c, COMPARISON_TOPIC, portraitComparisonInstruction, REPLACEMENT_DIGITS_INSTRUCTION } from './comparison'
 import { countingTypes as n, FRENCH_COUNTING_INSTRUCTION, MATCHING_PAIRS_DEFAULT, MATCHING_PAIRS_MAX,
   NUMBER_LINE_COUNTING_VARIANTS, NUMBER_WRITING_INSTRUCTIONS } from './counting'
 import { NUMBER_SEQUENCES_TOPIC } from './numeracy-workshop'
@@ -22,8 +22,7 @@ export const comparisonPractices = [
     'Lis les nombres. Recopie-les dans les cases, du plus petit au plus grand.', 3, 5),
   practice(c.descending, COMPARISON_TOPIC, 'Ordonner les nombres · Du plus grand au plus petit',
     'Lis les nombres. Recopie-les dans les cases, du plus grand au plus petit.', 3, 5),
-  practice(c.digits, COMPARISON_TOPIC, 'Replacer les chiffres',
-    `Dans chaque série, place les chiffres ${REPLACEMENT_DIGITS.join(', ')} dans les cases vides. Utilise chaque chiffre une fois. Les nombres vont du plus petit au plus grand.`, 5, 6),
+  practice(c.digits, COMPARISON_TOPIC, 'Replacer les chiffres', REPLACEMENT_DIGITS_INSTRUCTION, 5, 6),
   practice(c.tickets, COMPARISON_TOPIC, 'Les billets de tombola',
     'Les billets portent les nombres de 1 à 100. Écris un nombre sur chaque billet vide. Les nombres doivent aller du plus petit au plus grand.', 3, 5),
   practice(c.bricks, COMPARISON_TOPIC, 'Entourer les briques',

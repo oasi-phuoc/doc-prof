@@ -13,7 +13,7 @@ import { chartPracticeInstruction, isChartPractice } from './reading-chart-pract
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
 import { butterflyDecoyCount, butterflyFlowerCount, butterflyFlowerProducts, closestResultGroups, closestResultItems, isClosestResultPractice, isMentalTable, isOrganisedCalculation, mentalPracticeItems, mentalTypes, ORGANISED_CALCULATION_EXTRA_GAP, PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
-import { supportsComparisonAnswerFormat, comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
+import { supportsComparisonAnswerFormat, comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction, LEGACY_REPLACEMENT_DIGITS_INSTRUCTION, REPLACEMENT_DIGITS_INSTRUCTION } from './comparison'
 import { measurementPictures, measurementTypes } from './measurement-pictures'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { isMultiplicationPicturePractice, MULTIPLICATION_PICTURE_QUESTION_LIMIT, picturePracticeCapacity } from './picture-exercise-catalog'
@@ -226,8 +226,9 @@ function buildSingleBlock(
   if (config.exerciseType === countingTypes.write) {
     const variant = numberWritingVariant(config.numeracyVariant)
     return { title: fallbackTitle, instruction: NUMBER_WRITING_INSTRUCTIONS[variant],
-      items: countingItems(config.exerciseType, Math.min(config.count, type?.maxCount ?? config.count), rng,
-        undefined, undefined, variant, config.countingChoiceCount) ?? [] }
+      items: values && config.numberLibre && worksheetValueError(config) ? [noWorksheetValues()]
+        : countingItems(config.exerciseType, Math.min(config.count, type?.maxCount ?? config.count), rng,
+          undefined, range, variant, config.countingChoiceCount) ?? [] }
   }
   const rangeConfig = isDecimalColumnDivision(config.exerciseType) && values
     ? { ...config, numberSecondMin: values.secondMin, numberSecondMax: values.secondMax }
@@ -787,7 +788,12 @@ export function buildPage(
     const commonComparisonInstruction = colorBeams || ['entre', 'classer', 'ranger', 'extremes'].includes(comparisonVariant ?? '')
     const selectedItems = isLogistiqueDomain(page.domain) && result.items.length === 0 && !hasStandaloneQuestions
       ? result.items : block.exerciseType === COUNT_COLLECTIONS && libre?.items
-        ? groupCountingCollectionSupports(libre.items) : colorBeams && libre?.items
+        ? groupCountingCollectionSupports(libre.items).map((item, index) => {
+          const saved = item.countingCase
+          const fresh = result.items[index]?.countingCase
+          if (!saved || saved.recipes || !fresh?.recipes || saved.id !== fresh.id || saved.panels.length !== fresh.panels.length) return item
+          return { ...item, countingCase: { ...saved, recipes: fresh.recipes, linkedPanel: fresh.linkedPanel } }
+        }) : colorBeams && libre?.items
           ? result.items.map((item, index) => {
             const frozen = libre.items[index]
             const oldDisc = frozen?.numberWorkshop
@@ -1111,6 +1117,8 @@ export function buildPage(
             ? savedInstruction : keyDoorInstruction(keyDoorCounts(block).decoys)
         : items[0]?.pictureMath?.kind === 'thirty'
           ? blackjackInstruction(items[0].pictureMath.target, items[0].pictureMath.subtract)
+        : block.exerciseType === comparisonTypes.digits && savedInstruction === LEGACY_REPLACEMENT_DIGITS_INSTRUCTION
+          ? REPLACEMENT_DIGITS_INSTRUCTION
         : commonComparisonInstruction ? result.instruction : frogColoring || combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
         ? libre?.instruction.trim() || result.instruction : libre?.instruction ?? (
           comparisonFormat && !comparisonUsesLine && !result.instruction.includes('Entourez') ? 'Entourez le bon symbole.' : result.instruction),

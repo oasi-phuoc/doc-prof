@@ -61,6 +61,14 @@ export type PracticeTrack = {
 export type PracticeGrid = { units: number; parts: number; bands: number; given?: boolean; removed?: number; secondColor?: boolean; color?: number }
 export type FractionStrip = { parts: number; numerator: number; color: number; precolored: boolean }
 type ExerciseRow = { question: string; answer: string; response?: 'digit-place' | 'fraction' | 'decimal-comma' }
+export type DecimalPlacesPractice = {
+  numberHundredths: number
+  place: number
+  fractionHundredths: number
+  commaDigits: number
+  commaAfter: number
+  endingDigits: number
+}
 type DecimalSurfaceVariant = keyof typeof DECIMAL_SURFACE_VARIANTS
 type EqualResults = {
   cards: { text: string; result: number }[]
@@ -203,22 +211,42 @@ export function withDecimalPlaceAnswerFormats(practice: WorksheetPractice): Work
   return rows.some((entry, index) => entry !== savedRows[index]) ? { ...practice, rows } : practice
 }
 
+export function decimalPlaceRows(values: DecimalPlacesPractice): ExerciseRow[] {
+  const { numberHundredths, place, fractionHundredths, commaDigits, commaAfter, endingDigits } = values
+  const digits = String(numberHundredths).padStart(3, '0')
+  const placeIndex = digits.length - place - 1
+  const comma = String(commaDigits)
+  return [
+    { question: `Dans ${digits.slice(0, -2)},${digits.slice(-2)}, que représente le chiffre ${digits[placeIndex]} ?`,
+      answer: [...DECIMAL_DIGIT_PLACES].reverse()[place]!, response: 'digit-place' },
+    { question: `Écrivez ${decimal(fractionHundredths)} en centièmes.`, answer: `${fractionHundredths}/100`, response: 'fraction' },
+    { question: `Placez une virgule dans ${comma}. Le chiffre ${comma[commaAfter]} doit être celui des dixièmes.`,
+      answer: comma.slice(0, commaAfter) + ',' + comma.slice(commaAfter), response: 'decimal-comma' },
+    { question: `Dans ${endingDigits}, ajoutez un zéro à droite. Que représente maintenant le chiffre ${String(endingDigits).at(-1)} ?`,
+      answer: 'Dizaine', response: 'digit-place' },
+  ]
+}
+
+export function readDecimalPlaceRows(rows?: readonly ExerciseRow[]): DecimalPlacesPractice | undefined {
+  const number = rows?.[0]?.question.match(/^Dans (\d+),(\d{2}),/u)
+  const fraction = rows?.[1]?.answer.match(/^(\d+)\/100$/u)
+  const comma = decimalCommaParts(rows?.[2]?.answer ?? '')
+  const ending = rows?.[3]?.question.match(/^Dans (\d+),/u)
+  const label = decimalDigitPlace(rows?.[0]?.answer ?? '')
+  if (!number || !fraction || !comma || !ending || !label) return undefined
+  return { numberHundredths: Number(number[1]! + number[2]!), place: DECIMAL_DIGIT_PLACES.length - 1 - DECIMAL_DIGIT_PLACES.indexOf(label),
+    fractionHundredths: Number(fraction[1]), commaDigits: Number(comma.integer + comma.decimal),
+    commaAfter: comma.integer.length, endingDigits: Number(ending[1]) }
+}
+
 function decimalPlace(rng: Rng, difficulty: Difficulty): WorksheetPractice {
   const whole = String(calcBound(difficulty) - 1).length
-  const names = ['Millier', ...DECIMAL_DIGIT_PLACES].slice(4 - whole)
   const digits = shuffle(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, whole + 2)
-  const place = int(rng, whole === 4 ? 1 : 0, names.length - 1)
-  const n = digits.slice(0, whole).join('') + ',' + digits.slice(whole).join('')
-  const seq = digits.slice(0, whole).join('')
+  const place = whole + 1 - int(rng, whole === 4 ? 1 : 0, whole + 1)
+  const seq = Number(digits.slice(0, whole).join(''))
   const hundredths = int(rng, 12, calcBound(difficulty) - 1)
-  return { rows: [
-    { question: `Dans ${n}, que représente le chiffre ${digits[place]} ?`, answer: names[place]!, response: 'digit-place' },
-    { question: `Écrivez ${decimal(hundredths)} en centièmes.`, answer: `${hundredths}/100`, response: 'fraction' },
-    { question: `Placez une virgule dans ${seq}. Le chiffre ${digits[1]} doit être celui des dixièmes.`,
-      answer: seq.slice(0, 1) + ',' + seq.slice(1), response: 'decimal-comma' },
-    { question: `Dans ${seq}, ajoutez un zéro à droite. Que représente maintenant le chiffre ${seq.at(-1)} ?`,
-      answer: 'Dizaine', response: 'digit-place' },
-  ] }
+  return { rows: decimalPlaceRows({ numberHundredths: Number(digits.join('')), place,
+    fractionHundredths: hundredths, commaDigits: seq, commaAfter: 1, endingDigits: seq }) }
 }
 
 function decimalConversions(rng: Rng): WorksheetPractice {

@@ -95,17 +95,25 @@ export function reviseSavedProblemWording(item: MathItem): MathItem {
 }
 
 export function changeProblemNumber(item: MathItem, source: ProblemNumbers, key: string, value: number): MathItem | undefined {
-  const field = source.controls.find(control => control.key === key)
-  if (!field || !validProblemNumber(value, field.places) || !fitsStep(value, problemNumberStep(field, field.places))) return
-  const rebuilt = source.build({ ...source.values, [key]: value })
+  return changeProblemNumbers(item, source, { [key]: value })
+}
+
+export function changeProblemNumbers(item: MathItem, source: ProblemNumbers, changes: Values): MathItem | undefined {
+  for (const [key, value] of Object.entries(changes)) {
+    const field = source.controls.find(control => control.key === key)
+    if (!field || !validProblemNumber(value, field.places) ||
+      !fitsStep(value, problemNumberStep(field, field.places, source.values[key]))) return
+  }
+  const rebuilt = source.build({ ...source.values, ...changes })
   if (rebuilt) return { ...item, ...rebuilt }
 }
 
 export type ProblemValueBounds = { min?: number; max?: number }
 
-export function problemNumberStep(field: ProblemNumber, places: number) {
+export function problemNumberStep(field: ProblemNumber, places: number, current?: number) {
   if (!places) return 1
-  return field.money && field.places > 0 ? 0.05 : 10 ** -Math.min(places, field.places)
+  return field.money && field.places > 0 && (current === undefined || fitsStep(current, .05))
+    ? 0.05 : 10 ** -Math.min(places, field.places)
 }
 
 function fitsStep(value: number, step: number) {

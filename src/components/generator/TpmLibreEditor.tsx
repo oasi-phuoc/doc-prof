@@ -1,4 +1,4 @@
-import { FRACTION_CHOICE_TRACK, fractionChoiceTracksAreDistinct } from '@/math/worksheet-practice'
+import { DECIMAL_PLACE_VALUE, FRACTION_CHOICE_TRACK, fractionChoiceTracksAreDistinct } from '@/math/worksheet-practice'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { ActivityQuestions, QuestionLockIcon, QuestionRemoveIcon, UnlockedQuestionsRefresh } from './ActivityQuestions'
 import { updateInlineCalculation, type InlineCalculation } from '@/components/generator/libre/arithmetic'
@@ -48,7 +48,7 @@ import { DIGIT_PLACE_LABELS, availableDigitPlaces } from '@/math/digit-positions
 import { numberQuestion } from './libre/number-notation'
 import { numberSequence } from './libre/number-sequence'
 import { withWorksheetPractice } from '@/math/libre-worksheet-practice'
-import { productCategory } from '@/math/product-mosaic'
+import { DIVISION_MOSAIC, editMosaicCalculation } from '@/math/product-mosaic'
 import { buildDecompose, decomposeAnswer, decomposeError } from '@/math/decompose'
 import { algebraProblemOptions, rollAlgebraProblem } from '@/math/word-problems'
 import type { ProblemValueBounds } from '@/math/problem-number-source'
@@ -649,7 +649,7 @@ export function TpmLibreEditor({
   liveArithmetic?: boolean
   fixedTest?: boolean
   assessmentPoints?: number
-  onChangeQuantity?: (key: string, value: number) => void
+  onChangeQuantity?: (index: number, key: string, value: number) => void
   onRegenerate?: (target?: string | readonly string[]) => void
   maxQuestions?: number
   transient?: TransientArithmeticInputs
@@ -907,9 +907,9 @@ export function TpmLibreEditor({
                   <Field key={key} label={label}>
                     {choices ? <LineSelect value={String(value)} ariaLabel={label}
                       options={choices.map(choice => ({ value: String(choice), label: String(choice) }))}
-                      onChange={selected => onChangeQuantity(key, Number(selected))} /> : (
+                      onChange={selected => onChangeQuantity(index, key, Number(selected))} /> : (
                       <NumInput value={String(value)} ariaLabel={label} min={min} max={max} step={step}
-                        onCommit={next => onChangeQuantity(key, Number(next))} />
+                        onCommit={next => onChangeQuantity(index, key, Number(next))} />
                     )}
                   </Field>
                 ))}
@@ -971,6 +971,22 @@ const PCT_OPTS = [10, 20, 25, 40, 60, 75, 80].map((n) => ({
 function mathValueEditor(item: MathItem, exerciseType: string) {
   return constructionEditor(item, exerciseType) ?? textExerciseEditor(item, exerciseType) ?? spatialExerciseEditor(item, exerciseType)
 }
+
+function MosaicCalculationInput({ value, label, onCommit }: {
+  value: string; label: string; onCommit: (next: string) => string | undefined
+}) {
+  const [draft, setDraft] = useState(value)
+  const [error, setError] = useState<string>()
+  useEffect(() => setDraft(value), [value])
+  return <>
+    <input className="libre-line-input" value={draft} aria-label={label} aria-invalid={Boolean(error)}
+      onChange={event => { setDraft(event.target.value); setError(undefined) }}
+      onBlur={() => { if (draft !== value) setError(onCommit(draft)) }}
+      onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }} />
+    {error && <small className="type-hint" role="alert">{error}</small>}
+  </>
+}
+
 function MathValueFields({ model, item, transient, onChange, positions = model.controls.map((_, index) => index) }: {
   model: MathEditorModel; item: MathItem; transient?: TransientArithmeticInputs
   onChange: (item: MathItem) => void; positions?: readonly number[]
@@ -1069,9 +1085,13 @@ function renderFields(
     const editRow = (indexRow: number, changes: { question?: string; answer?: string }) => patch(index,
       withWorksheetPractice(item, { ...practice, rows: practice.rows?.map((row, i) => i === indexRow ? { ...row, ...changes } : row) }))
     const mosaic = practice.mosaic
+    const surface = practice.grids?.length && practice.track && exerciseType.startsWith('decimaux-surfaces-')
+    const editRows = !surface && !(construction && exerciseType === DECIMAL_PLACE_VALUE) && !practice.arithmeticGrid &&
+      !practice.fractionChoice && !practice.fractionTrack && !practice.fractionStrip && !practice.equalResults
     return <>
       {construction && <MathValueFields model={construction} item={item} transient={transient} onChange={next => patch(index, next)} />}
-      {!practice.arithmeticGrid && !practice.fractionChoice && !practice.fractionTrack && !practice.fractionStrip && !practice.equalResults && practice.rows?.map(({ question, answer }, i) => <details className="phrase-settings" key={i} open={!construction || undefined}>
+      {!editRows && !mosaic && construction && <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={`Corrigé ${index + 1}`} /></Field>}
+      {editRows && practice.rows?.map(({ question, answer }, i) => <details className="phrase-settings" key={i} open={!construction || undefined}>
         <summary>Énoncé et corrigé {i + 1}</summary>
         <Field label="Énoncé"><LineInput value={question} wide ariaLabel={`Énoncé ${i + 1}`}
           onChange={value => editRow(i, { question: value })} /></Field>
@@ -1079,21 +1099,18 @@ function renderFields(
           onChange={value => editRow(i, { answer: value })} /></Field>
       </details>)}
       {mosaic && 'legend' in mosaic && <details className="phrase-settings"><summary>Cases de la mosaïque</summary>
-        {mosaic.values.map((row, y) => <div className="libre-sequence-cells" key={y}>
-          {row.map(({ text, category: previousCategory }, x) => <div className="libre-sequence-cell" key={x}>
-            <LineInput value={text} ariaLabel={`Mosaïque ligne ${y + 1}, colonne ${x + 1}`} onChange={value => {
-              const factors = /^(\d+)\s*[×x*]\s*(\d+)$/u.exec(value.trim())
-              if (!factors) return
-              const total = Number(factors[1]) * Number(factors[2])
-              const category = mosaic.middle === undefined ? total < mosaic.low ? 0 : total > mosaic.high ? 2 : 1
-                : productCategory(total, mosaic.low, mosaic.middle, mosaic.high)
-              if (mosaic.middle !== undefined && category !== previousCategory) return
-              const values = mosaic.values.map((line, lineIndex) => lineIndex === y
-                ? line.map((cell, colIndex) => colIndex === x ? { text: value, category } : cell) : line)
-              patch(index, withWorksheetPractice(item, { ...practice, mosaic: { ...mosaic, values } }))
-            }} />
-          </div>)}
-        </div>)}
+        {mosaic.values.map((row, y) => <details className="phrase-settings" key={y}>
+          <summary>Ligne {y + 1}</summary>
+          <div className="libre-inline-triple">
+            {row.map(({ text }, x) => <Field label={`Colonne ${x + 1}`} key={x}>
+              <MosaicCalculationInput value={text} label={`Mosaïque ligne ${y + 1}, colonne ${x + 1}`} onCommit={value => {
+                const next = editMosaicCalculation(mosaic, y, x, value, exerciseType === DIVISION_MOSAIC)
+                if (typeof next === 'string') return next
+                patch(index, withWorksheetPractice(item, { ...practice, mosaic: next }))
+              }} />
+            </Field>)}
+          </div>
+        </details>)}
       </details>}
       {mosaic && !('legend' in mosaic) && <details className="phrase-settings"><summary>Cases de la mosaïque</summary>
         {mosaic.values.map((row, y) => <div className="libre-sequence-cells" key={y}>
@@ -1143,7 +1160,14 @@ function renderFields(
     </>
   }
   if (construction) return <>
-    <MathValueFields model={construction} item={item} transient={transient} onChange={next => patch(index, next)} />
+    <MathValueFields model={construction} item={item} transient={transient}
+      positions={item.numberDrawing ? [0, 1, 2] : undefined} onChange={next => patch(index, next)} />
+    {item.numberDrawing && <details className="phrase-settings">
+      <summary>Nombres des points</summary>
+      <MathValueFields model={construction} item={item} transient={transient}
+        positions={construction.controls.slice(3).map((_, i) => i + 3)} onChange={next => patch(index, next)} />
+    </details>}
+    {item.complexProblem && item.calcAnswer && <Field label="Calculs"><CorrigeBox value={item.calcAnswer} wide ariaLabel={`Calculs ${index + 1}`} /></Field>}
     <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={'Corrigé ' + (index + 1)} /></Field>
   </>
   if (liveArithmetic && isSchoolAlgebraExercise(exerciseType)) {
