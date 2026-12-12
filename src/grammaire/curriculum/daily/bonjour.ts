@@ -173,7 +173,7 @@ function buildLessons(level: 'A1.1' | 'A1.2', lessons: Lesson[]) {
         topic: 'gram-' + topic,
         subtheme,
         level: 'A1',
-        title: level + ' · ' + title,
+        title,
         objective: title,
         reference: 'Bonjour et bienvenue ! ' + level + ', leçon ' + (index + 1) + ', p. ' + pages + '. Adaptation et illustration originales.',
       }, [[scene, image, text, ...questions]], 'bonjour-' + code + '-l' + (index + 1)),

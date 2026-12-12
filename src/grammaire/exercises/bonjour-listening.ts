@@ -1,10 +1,18 @@
 import images from '../../../docs/grammaire/implementation/bonjour-illustrations.json'
 import recordings from '../../../docs/grammaire/implementation/bonjour-audio.json'
+import decodedRecordings from '../../../docs/grammaire/implementation/bonjour-decoupages.json'
 import type { TcfQuestion } from '@/tcf/types'
 import type { GrammarCoEntry } from './co-bank'
 import type { GrammarCoThemeId } from './co-themes'
 
 type AudioQuestion = readonly [prompt: string, answer: string, distractor1: string, distractor2: string]
+type DecodedRecording = {
+  parts: Array<{ audio: string; start: number; end: number; transcription: string; sha256: string }>
+  sourceRecording?: { filename: string; sha256: string }
+  questionAudios?: number[]
+  moreQuestions?: Array<{ audio: number; question: AudioQuestion }>
+}
+const decoded = decodedRecordings as Record<string, DecodedRecording>
 type Track = readonly [
   number: number, theme: GrammarCoThemeId, scene: keyof typeof images, title: string,
   correctionPage: number, listeningClue: string, ...questions: AudioQuestion[],
@@ -68,7 +76,7 @@ const a12: Track[] = [
   [59, 'inviter', 'a12-sortie', 'Comprendre un projet au futur proche', 126, 'Simon propose de voir un film.',
     ['Que veut faire Simon ce week-end ?', 'Voir un film.', 'Jouer au tennis.', 'Prendre le train.']],
   [62, 'inviter', 'a12-sortie', 'Entendre une acceptation', 127, 'La première personne accepte avec « Oh oui, avec plaisir ! ».',
-    ['La première personne accepte ou refuse ?', 'Elle accepte.', 'Elle refuse.', 'Elle demande un prix.']],
+    ['Quelle phrase sert à accepter une invitation ?', 'Oui, avec plaisir.', 'Désolé, je ne peux pas.', 'C’est où ?']],
   [64, 'futur-proche', 'a12-sortie', 'Entendre aller au futur proche', 127, 'La première question porte sur le week-end à venir.',
     ['Dans la première question, de quel moment parle-t-on ?', 'Ce week-end', 'Ce matin', 'La semaine dernière']],
   [67, 'questions-ouvertes', 'a12-sortie', 'Écouter des réponses de temps et de lieu', 127, 'La première réponse donne le moment : ce soir, à 20 h 30.',
@@ -97,37 +105,53 @@ const a12: Track[] = [
     ['Quel adjectif le premier exemple dit-il pour « elle » ?', 'Patiente', 'Patient', 'Souriante']],
 ]
 
-function choice([enonce, answer, ...distractors]: AudioQuestion, sourceKey: string): TcfQuestion {
+function choice([enonce, answer, ...distractors]: AudioQuestion, sourceKey: string, audio?: number): TcfQuestion {
   return {
     sourceKey,
     enonce,
     type_reponse: 'qcm_texte',
     choix: [answer, ...distractors].map((texte, index) => ({ id: String(index + 1), texte, correct: index === 0 })),
     formes: { lignes: { nb_lignes: 1, reponse_modele: answer } },
+    ...(audio ? { audio } : {}),
   }
 }
 
 function listeningEntries(code: 'a11' | 'a12', tracks: readonly Track[]): GrammarCoEntry[] {
-  const level = code === 'a11' ? 'A1.1' : 'A1.2'
   return tracks.map(([number, theme, scene, title, page, clue, ...questions]) => {
     const track = String(number).padStart(3, '0')
     const key = code + '-' + track
     const id = 'gram-co-bonjour-' + key
     const recording = (recordings as Record<string, { filename: string; duration: number; sha256: string }>)[key]
     if (!recording) throw new Error('Piste Bonjour manquante : ' + key)
+    const edition = decoded[key]
+    const parts = edition?.parts ?? []
+    const multiple = parts.length > 1
+    const support = multiple
+      ? { audios: parts.map(part => part.audio), transcription: parts.map(part => part.transcription) }
+      : {
+        audio: parts[0]?.audio ?? '/lib/audio/grammaire/co/bonjour/' + code + '/piste-' + track + '.mp3',
+        transcription: parts[0]?.transcription ?? 'Repère pour le corrigé (manuel, p. ' + page + ') : ' + clue,
+      }
+    const editedQuestions = [
+      ...questions.map((question, index) => choice(question, id + '-q' + (index + 1), edition?.questionAudios?.[index])),
+      ...((edition?.moreQuestions ?? []).map(({ question, audio }, index) => choice(question, id + '-extrait-q' + (index + 1), audio))),
+    ].sort((left, right) => (left.audio ?? 1) - (right.audio ?? 1))
     return {
       theme, level: 'A1', status: 'complete', audioChecked: true,
-      source: { uploadId: 'bonjour-et-bienvenue-' + code, filename: recording.filename, sha256: recording.sha256, start: 0, end: recording.duration },
+      source: {
+        uploadId: 'bonjour-et-bienvenue-' + code,
+        filename: edition?.sourceRecording?.filename ?? recording.filename,
+        sha256: edition?.sourceRecording?.sha256 ?? recording.sha256,
+        start: parts[0]?.start ?? 0, end: parts.at(-1)?.end ?? recording.duration,
+      },
       exercise: {
         id, niveau: 'A0-A1', competence: 'CO', type_exercice: 'complet',
-        scene: level + ' · ' + title + ' · piste ' + track,
-        consigne: 'Écoutez la piste. Puis cochez une réponse par question.',
-        support: {
-          audio: '/lib/audio/grammaire/co/bonjour/' + code + '/piste-' + track + '.mp3',
-          image: images[scene].src,
-          transcription: 'Repère pour le corrigé (manuel, p. ' + page + ') : ' + clue,
-        },
-        questions: questions.map((question, index) => choice(question, id + '-q' + (index + 1))),
+        scene: title,
+        consigne: multiple
+          ? 'Écoutez chaque extrait. Puis cochez une réponse par question.'
+          : 'Écoutez la piste. Puis cochez une réponse par question.',
+        support: { ...support, image: images[scene].src },
+        questions: editedQuestions,
       },
     }
   })

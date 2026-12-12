@@ -1,0 +1,968 @@
+{
+  "a11-020": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-1.mp3",
+        "start": 10.76,
+        "end": 21.18,
+        "transcription": "— Salut Julie, ça va ?\n— Salut Alice, ça va, et toi ?\n— Oui, ça va.",
+        "sha256": "a6e4b554b98901fd11d60512397a427ff203fb749158c3bc0d4903a09b9af712"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-2.mp3",
+        "start": 25.33,
+        "end": 37.56,
+        "transcription": "— Bonjour madame, comment allez-vous ?\n— Bonjour monsieur. Bien, merci. Et vous ?\n— Très bien, merci.",
+        "sha256": "554fc71f030f3a17975be9f315c06f575d8c1e62dd11ce055e2459a57df23968"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-3.mp3",
+        "start": 41.45,
+        "end": 54.75,
+        "transcription": "— Bonsoir madame, comment allez-vous ?\n— Bonsoir monsieur. Bien, merci. Et vous ?\n— Très bien, merci.",
+        "sha256": "ebeff1fc7d101859477a325904f16dc7c2e5a40854d73fcbedc4ac10436b3a72"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-4.mp3",
+        "start": 57.68,
+        "end": 61.37,
+        "transcription": "— Salut Marie !\n— Salut !",
+        "sha256": "ebebfdd195f27f1a1d4d0e6c9592f819b3ce26d078fabbbe41dd9b5e95ad9b22"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-5.mp3",
+        "start": 64.92,
+        "end": 69.72,
+        "transcription": "— Au revoir monsieur !\n— Au revoir madame !",
+        "sha256": "4f3e010479f918f2dcbbb69b76d2746a06a9e0678c265507b123c8b821737650"
+      }
+    ],
+    "questionAudios": [
+      1,
+      2
+    ],
+    "moreQuestions": [
+      {
+        "audio": 3,
+        "question": [
+          "Quel mot l’homme dit-il pour saluer la dame ?",
+          "Bonsoir.",
+          "Bonjour.",
+          "Au revoir."
+        ]
+      },
+      {
+        "audio": 4,
+        "question": [
+          "Quel prénom entendez-vous ?",
+          "Marie",
+          "Julie",
+          "Alice"
+        ]
+      },
+      {
+        "audio": 5,
+        "question": [
+          "Que disent les deux personnes avant de partir ?",
+          "Au revoir !",
+          "Bonjour !",
+          "Bonne nuit !"
+        ]
+      }
+    ]
+  },
+  "a11-029": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-029-extrait-1.mp3",
+        "start": 9.2,
+        "end": 24,
+        "transcription": "— Monsieur, comment on dit « student » en français, s’il vous plaît ?\n— « Un étudiant » ou « une étudiante ».\n— Merci !",
+        "sha256": "c84611762d30d2146ac925b8a28fa10f99e5648e0cdb59cf0b72689a6db278dd"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-029-extrait-2.mp3",
+        "start": 27.81,
+        "end": 52.94,
+        "transcription": "— Prenez un cahier et un stylo, et écrivez « salut ».\n— Comment ça s’écrit, s’il vous plaît ?\n— S, A, L, U, T.\n— Merci !",
+        "sha256": "b12e03ca31d40892fa01e50f9c9146a262b2e2ef0ee14182dfe3676b34b887fb"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-029-extrait-3.mp3",
+        "start": 56.73,
+        "end": 71.02,
+        "transcription": "— Écoutez et répétez, s’il vous plaît : « matin ».\n— Matin.\n— Parlez plus fort, s’il vous plaît.\n— Matin !",
+        "sha256": "6cdc07c6b2f00dfd53464188550c5c6fd241146306f585593f45b88f7977f26d"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-029-extrait-4.mp3",
+        "start": 74.85,
+        "end": 91.49,
+        "transcription": "— Travaillez en groupe, s’il vous plaît.\n— Excusez-moi, je ne comprends pas. Vous pouvez répéter, s’il vous plaît ?\n— Travaillez en groupe, s’il vous plaît. Vous comprenez ?\n— Oui, merci !",
+        "sha256": "db8b5480c8cb7c3d8c9274e71f9b9d3e72cec1f47b451facfa4534a2522efe82"
+      }
+    ],
+    "questionAudios": [
+      1
+    ],
+    "moreQuestions": [
+      {
+        "audio": 2,
+        "question": [
+          "Quels objets faut-il prendre ?",
+          "Un cahier et un stylo.",
+          "Une chaise et une table.",
+          "Un livre et une gomme."
+        ]
+      },
+      {
+        "audio": 3,
+        "question": [
+          "Quel mot l’élève doit-il répéter ?",
+          "Matin",
+          "Bonjour",
+          "Cahier"
+        ]
+      },
+      {
+        "audio": 4,
+        "question": [
+          "Comment les élèves doivent-ils travailler ?",
+          "En groupe.",
+          "Seuls.",
+          "À la maison."
+        ]
+      }
+    ]
+  },
+  "a11-034": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-034-extrait-1.mp3",
+        "start": 9.43,
+        "end": 50.156,
+        "transcription": "Dans la classe, il y a un bureau et une chaise.\nDans le sac, il y a une trousse et un cahier.\nDans la trousse, il y a un stylo et une gomme.\nDans le groupe, il y a un étudiant et une étudiante.",
+        "sha256": "57d5be4922555558c0e3f98f4037b1f1c5c22186a9c07d6d4ce2e5df840f2d7b"
+      }
+    ]
+  },
+  "a11-041": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-041-extrait-1.mp3",
+        "start": 11.98,
+        "end": 44.124,
+        "transcription": "Vous pouvez répéter.\nVous comprenez ?\nÇa va ?\nVous comprenez.\nVous pouvez répéter ?\nJe comprends.",
+        "sha256": "852e6912b0d26870951db79574033bd59ffbc00d1cca5ff8f602103191da5723"
+      }
+    ]
+  },
+  "a11-042": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-042-extrait-1.mp3",
+        "start": 9.17,
+        "end": 46.066,
+        "transcription": "Et toi ?\nÇa va.\nJe comprends.\nVous pouvez répéter ?\nVous comprenez ?\nMadame.\nMonsieur ?",
+        "sha256": "f27a307fca409093a15a94eace86d5c92f62704fe0a82e6a9ffd8c2bc982335e"
+      }
+    ]
+  },
+  "a11-045": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-1.mp3",
+        "start": 10.44,
+        "end": 31.84,
+        "transcription": "— Salut ! Comment tu t’appelles ?\n— Salut, je m’appelle Élodie Dumel. Et toi ?\n— Je m’appelle Jillian ! Tu as quel âge ?\n— J’ai 21 ans. Et toi ?\n— J’ai 24 ans.",
+        "sha256": "407c4640d785264668c4e2317bb139daf1a2ba6b4deabdd35b82868317dce62e"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-2.mp3",
+        "start": 36.55,
+        "end": 67.46,
+        "transcription": "— Bonjour, comment vous vous appelez ?\n— Bonjour, je m’appelle Lina Wang.\n— Comment ça s’écrit ?\n— L, I, N, A… W, A, N, G.\n— Vous avez quel âge ?\n— 26 ans.\n— Bien, merci.",
+        "sha256": "ddf32c88f95932d7b7bab5bd91bda0ffe9365a9b0cf7d424a1145ca0e271c065"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-3.mp3",
+        "start": 72.49,
+        "end": 82.53,
+        "transcription": "— Comment il s’appelle ?\n— Il s’appelle Tom.\n— Il a quel âge ?\n— Il a 25 ans.",
+        "sha256": "bed07534288c2507d7378124ccf5616c8477b5c99b60f2d77e39afc6cb12cae0"
+      }
+    ],
+    "questionAudios": [
+      1
+    ],
+    "moreQuestions": [
+      {
+        "audio": 2,
+        "question": [
+          "Quel âge la femme donne-t-elle ?",
+          "26 ans",
+          "24 ans",
+          "30 ans"
+        ]
+      },
+      {
+        "audio": 3,
+        "question": [
+          "Comment s’appelle la personne dont ils parlent ?",
+          "Tom",
+          "Adam",
+          "Samir"
+        ]
+      }
+    ]
+  },
+  "a11-056": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-056-extrait-1.mp3",
+        "start": 12.88,
+        "end": 38.024,
+        "transcription": "Elle s’appelle Lisa.\nNous avons vingt-trois ans.\nIls s’appellent Axel et Rémi.\nJ’ai trente ans.",
+        "sha256": "09e37e89362898a7804726cc0e79bc2ce0960032327060b42c17fde2c0c3d17b"
+      }
+    ]
+  },
+  "a11-057": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-057-extrait-1.mp3",
+        "start": 13.75,
+        "end": 43.14,
+        "transcription": "— Bonjour, je m’appelle John. Je suis américain. Tu es chinoise ?\n— Bonjour ! Oui, je suis chinoise. Je m’appelle Lili. Enchantée !\n— Je suis infirmier. Et toi ?\n— Je suis informaticienne.",
+        "sha256": "85e4f3b43e9d5e65988594f5b8f839b62a999a2d41a223b25f874b1b8e4acaa1"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-057-extrait-2.mp3",
+        "start": 49.4,
+        "end": 77.25,
+        "transcription": "— Bonjour, je m’appelle Odval. Et vous ?\n— Bonjour, je m’appelle Tufan. Enchanté ! Je suis indien. Vous êtes japonaise ?\n— Non, je suis mongole ! Je suis cuisinière. Et vous ?\n— Je suis ingénieur.",
+        "sha256": "20d18c99872d590254400d52193faf3c7032dba1ce44d8156fc3f84eee065247"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-057-extrait-3.mp3",
+        "start": 82.19,
+        "end": 97.67,
+        "transcription": "— C’est qui ?\n— C’est Nicolas. Il est serveur.\n— OK. Il est américain ?\n— Non, il est français !",
+        "sha256": "8fb5f48b563ee143da4130e4d717fcef7ded27aa35baab30cf57ddae5698dfa9"
+      }
+    ],
+    "questionAudios": [
+      1
+    ],
+    "moreQuestions": [
+      {
+        "audio": 2,
+        "question": [
+          "Quel métier la femme dit-elle exercer ?",
+          "Cuisinière",
+          "Ingénieure",
+          "Informaticienne"
+        ]
+      },
+      {
+        "audio": 3,
+        "question": [
+          "Quelle est la nationalité de Nicolas ?",
+          "Française",
+          "Américaine",
+          "Chinoise"
+        ]
+      }
+    ]
+  },
+  "a11-068": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-068-extrait-1.mp3",
+        "start": 9.8,
+        "end": 57.267,
+        "transcription": "Elle est employée.\nIl est informaticien.\nIl est cuisinier.\nIl est ingénieur.\nElle est directrice.\nIl est musicien.\nElle est journaliste.\nElle est serveuse.",
+        "sha256": "6998269d20d0070460e3bf88a3eed5669555342702a96c4244e73a07f361b246"
+      }
+    ]
+  },
+  "a11-071": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-071-extrait-1.mp3",
+        "start": 11,
+        "end": 79.819,
+        "transcription": "— Allez, allez, allez ! Oh là là, j’adore le football. Et vous, monsieur ? Vous aimez le football ?\n— Ah oui ! J’aime le football. Et j’aime aussi le badminton, la course à pied, la natation…\n— Ah, vous aimez le sport !\n— Oui, j’aime le sport. Mais je n’aime pas le basket.\n— Vous n’aimez pas le basket ! Moi, j’aime le basket. Et la randonnée, l’équitation et… et le foot ! Je m’appelle Sophie.\n— Enchanté ! Je m’appelle Khalil.\n— Khalil ! Vous êtes tunisien ?\n— Non, je ne suis pas tunisien. Je suis français.",
+        "sha256": "f8822205d71cfe4ed1aa3a3b6f4fc186fdb27d75ab6669ae1039b7432b26b513"
+      }
+    ]
+  },
+  "a11-074": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-074-extrait-1.mp3",
+        "start": 6.2,
+        "end": 52.204,
+        "transcription": "Le dessin.\nLes jeux vidéo.\nLa télé.\nLe cinéma.\nLa musique.\nLe basket.\nLe football.\nLes randonnées.",
+        "sha256": "2ea2728f3f84497eb5379fcc4f1e104f7cee836dba8a3d9cae98e9e20ad65e4e"
+      }
+    ]
+  },
+  "a11-082": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-082-extrait-1.mp3",
+        "start": 9,
+        "end": 117.316,
+        "transcription": "— Excusez-moi, monsieur. Où est l’hôtel Abalys ?\n— Je ne sais pas. Je n’habite pas à Brest.\n— Ah, madame, pardon, vous habitez à Brest ?\n— Oui, j’habite à Brest. Vous allez où ?\n— Je vais à l’hôtel Abalys.\n— L’hôtel Abalys… Vous avez l’adresse ?\n— L’adresse… Oui, c’est au 7, avenue Georges-Clemenceau. C’est loin ?\n— L’avenue Clemenceau ? Non, ce n’est pas loin. Nous sommes rue Molière.\n— Rue Molière, d’accord.\n— Après le parc, vous tournez à gauche et vous allez tout droit. À droite, vous avez la gare, un supermarché et la poste, au 5, avenue Georges-Clemenceau. Après la poste, c’est l’hôtel Abalys.\n— Je tourne à gauche, je vais tout droit… Après la poste, c’est l’hôtel. D’accord ! Merci, madame.",
+        "sha256": "13c32f54391a854b5d6e7feaf9112b9546c1e3070a9b2ebdc234d196ba154f7a"
+      }
+    ]
+  },
+  "a11-094": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-094-extrait-1.mp3",
+        "start": 10.29,
+        "end": 40.35,
+        "transcription": "— Léa, est-ce que tu as faim ?\n— Oui papa, j’ai faim. Est-ce qu’on mange du poisson ?\n— Non, nous mangeons des pâtes.\n— Super ! J’adore les pâtes ! Maman, j’ai soif.\n— Tu bois de l’eau ? Du jus d’orange ?\n— Du jus d’orange. Merci !",
+        "sha256": "da4dce9b7a018c83a3fc13d629d6b0b14e239f4e66783d6d51937c8862e788ba"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-094-extrait-2.mp3",
+        "start": 42.38,
+        "end": 81.9,
+        "transcription": "— Je vais au restaurant universitaire. C’est le restaurant pour les étudiants. Tu manges avec moi ?\n— D’accord. Tu manges une entrée et un plat ?\n— Oui, j’ai faim. Des carottes en entrée, du poulet et du riz en plat. J’aime la viande.\n— Je déteste la viande. Je mange des légumes, des courgettes.\n— Est-ce que tu bois de l’eau ?\n— Non, je n’ai pas soif.",
+        "sha256": "7b6a23dba31e227b1c4d8ba30215026652ad6869560560294342fc976b4e1a7d"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-094-extrait-3.mp3",
+        "start": 85.03,
+        "end": 105.5,
+        "transcription": "— Monsieur, un dessert ?\n— Oui, un dessert, s’il vous plaît. Est-ce que vous avez de la tarte ?\n— Non monsieur, désolé. Nous avons du gâteau.\n— Très bien.",
+        "sha256": "8a0d0ac371dfc5841d484004d8237a34996b2e62a4f3d09d54c5b2ccf5657c29"
+      }
+    ],
+    "questionAudios": [
+      1
+    ],
+    "moreQuestions": [
+      {
+        "audio": 2,
+        "question": [
+          "Qu’est-ce que la personne choisit en entrée ?",
+          "Des carottes.",
+          "Du riz.",
+          "Du poulet."
+        ]
+      },
+      {
+        "audio": 3,
+        "question": [
+          "Quel dessert le serveur propose-t-il ?",
+          "Du gâteau.",
+          "De la tarte.",
+          "Des fruits."
+        ]
+      }
+    ]
+  },
+  "a11-102": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-1.mp3",
+        "start": 9.17,
+        "end": 14.68,
+        "transcription": "— Tu manges des fruits ?\n— Oui, du raisin.",
+        "sha256": "da8d8f2c87c09bc2f3b9ab0e92a4eff53a72d283a1e1cd2b3af066ff92144803"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-2.mp3",
+        "start": 20.5,
+        "end": 27.87,
+        "transcription": "— Vous avez des légumes ?\n— Nous avons des courgettes et des poivrons.",
+        "sha256": "86057df8d5e3e6ea0e8439b1bd45cd6a8d16828b06956ac71a61dbd7852bdc05"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-3.mp3",
+        "start": 32.66,
+        "end": 37.86,
+        "transcription": "— Tu bois du thé ?\n— Non, du café.",
+        "sha256": "90a387a919688b52c9939c3cbf35a0186ba0e4898f1c3e23c4cd4a19c889114c"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-4.mp3",
+        "start": 42.75,
+        "end": 48.67,
+        "transcription": "— Tu aimes le fromage ?\n— Oui, j’adore le fromage.",
+        "sha256": "b7a3d97387d35710cddb1d2202666c199c2bd9a94512146bedce6db4d866fe58"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-5.mp3",
+        "start": 53.74,
+        "end": 60.6,
+        "transcription": "— Tu manges au restaurant italien ?\n— Oui, j’aime les pâtes.",
+        "sha256": "8a351a6c3071c63e8da8f3bc08a28974caea375ac7cfc937d2ad3138b91af62c"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-6.mp3",
+        "start": 65.82,
+        "end": 70.16,
+        "transcription": "— Est-ce que tu manges du pain au petit déjeuner ?\n— Oui.",
+        "sha256": "83ce2e445c5f0a0bb240d7766b4f98aaf3a9f485b2bc02fdb49636ff5946748c"
+      }
+    ],
+    "questionAudios": [
+      1
+    ],
+    "moreQuestions": [
+      {
+        "audio": 2,
+        "question": [
+          "Quels légumes la personne a-t-elle ?",
+          "Des courgettes et des poivrons.",
+          "Des carottes et des tomates.",
+          "Des pommes de terre."
+        ]
+      },
+      {
+        "audio": 3,
+        "question": [
+          "Que boit la personne ?",
+          "Du café.",
+          "Du thé.",
+          "De l’eau."
+        ]
+      },
+      {
+        "audio": 4,
+        "question": [
+          "Qu’est-ce que la personne adore ?",
+          "Le fromage.",
+          "Le pain.",
+          "Le poulet."
+        ]
+      },
+      {
+        "audio": 5,
+        "question": [
+          "Qu’est-ce que la personne aime manger au restaurant italien ?",
+          "Des pâtes.",
+          "Du riz.",
+          "De la soupe."
+        ]
+      },
+      {
+        "audio": 6,
+        "question": [
+          "Que mange la personne au petit-déjeuner ?",
+          "Du pain.",
+          "Du fromage.",
+          "Des courgettes."
+        ]
+      }
+    ]
+  },
+  "a11-107": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-107-extrait-1.mp3",
+        "start": 12.16,
+        "end": 49.41,
+        "transcription": "— Bonjour, madame.\n— Bonjour ! Vous avez du raisin, s’il vous plaît ?\n— Du raisin ? Bien sûr. Il coûte deux euros cinquante.\n— Et les bananes ? Elles coûtent combien ?\n— Elles coûtent trois euros le kilo.\n— Alors du raisin, et… trois bananes. Ça fait combien ?\n— Ça fait quatre euros trente-cinq, s’il vous plaît.\n— Voilà !",
+        "sha256": "ab535912155b6d05dcfcb11220e643fb917f04c9edaaf88b8f8c173c052fe7c0"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-107-extrait-2.mp3",
+        "start": 51.95,
+        "end": 83.4,
+        "transcription": "— Bonjour, je voudrais une baguette, s’il vous plaît.\n— Papa, tu achètes des croissants, s’il te plaît ?\n— Les croissants coûtent combien ?\n— Ils coûtent un euro dix.\n— Papa, un euro dix, ce n’est pas cher !\n— D’accord. Deux croissants, s’il vous plaît.\n— Alors, une baguette et deux croissants, ça fait trois euros vingt.",
+        "sha256": "be6199e8913aa5320763a3c7135e0fe2271255c23ee5d917e8df2b34587dfb59"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-107-extrait-3.mp3",
+        "start": 85.03,
+        "end": 101.74,
+        "transcription": "— Voilà monsieur, ça fait quarante-huit euros et dix centimes, s’il vous plaît. Vous payez comment ?\n— Par carte, s’il vous plaît.\n— Très bien.",
+        "sha256": "e53410ec7a512c5ffb532f48806c79ee1f74b64234e3da6a886293f09bff5f48"
+      }
+    ],
+    "questionAudios": [
+      1
+    ],
+    "moreQuestions": [
+      {
+        "audio": 2,
+        "question": [
+          "Que commande le père ?",
+          "Une baguette et deux croissants.",
+          "Deux baguettes et un croissant.",
+          "Trois croissants."
+        ]
+      },
+      {
+        "audio": 3,
+        "question": [
+          "Comment le client paie-t-il ?",
+          "Par carte.",
+          "Avec des pièces.",
+          "Avec un chèque."
+        ]
+      }
+    ]
+  },
+  "a11-115": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-1.mp3",
+        "start": 7.34,
+        "end": 12.48,
+        "transcription": "Ça fait quinze euros et quarante centimes, s’il vous plaît.",
+        "sha256": "a84d420ebfccc24330451b0627b786ebe5c7d082348aef311ab4c51248dca630"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-2.mp3",
+        "start": 17.06,
+        "end": 23.54,
+        "transcription": "— Le livre coûte combien ?\n— Il coûte dix-huit euros trente.",
+        "sha256": "657fd6d7e364df00b59c03d2fb169e6117cceded959008b6d99e5e55836bb641"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-3.mp3",
+        "start": 28.01,
+        "end": 34.5,
+        "transcription": "— Les fraises coûtent combien ?\n— Elles coûtent six euros quinze le kilo.",
+        "sha256": "235b0494c2ce612ff964f17e5f7952a9cbfd7d84469164df5200da6bdfa874d8"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-4.mp3",
+        "start": 39.04,
+        "end": 46.07,
+        "transcription": "La table ? Elle coûte soixante-quatre euros et cinquante centimes.",
+        "sha256": "1ccac66e0fed731334e049c7d209c5ecceb24835c8a0384c56683f85291ba12c"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-5.mp3",
+        "start": 50.41,
+        "end": 54.94,
+        "transcription": "Ça fait neuf euros soixante-cinq, monsieur.",
+        "sha256": "651007623f06040f86826512824d824351cd4a0185cfe86d348f05c6b1fcd6bd"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-6.mp3",
+        "start": 59.57,
+        "end": 64.38,
+        "transcription": "Le stylo coûte un euro et cinq centimes.",
+        "sha256": "1fa4efec9c91243d35b90c676c71c47cc0aba4732ffe060f9072d12d7200accd"
+      }
+    ],
+    "questionAudios": [
+      2
+    ],
+    "moreQuestions": [
+      {
+        "audio": 1,
+        "question": [
+          "Quel total entendez-vous ?",
+          "15,40 €",
+          "14,50 €",
+          "50,40 €"
+        ]
+      },
+      {
+        "audio": 3,
+        "question": [
+          "Combien coûte un kilo de fraises ?",
+          "6,15 €",
+          "16,50 €",
+          "5,60 €"
+        ]
+      },
+      {
+        "audio": 4,
+        "question": [
+          "Quel est le prix de la table ?",
+          "64,50 €",
+          "46,50 €",
+          "60,45 €"
+        ]
+      },
+      {
+        "audio": 5,
+        "question": [
+          "Quel total entendez-vous ?",
+          "9,65 €",
+          "6,95 €",
+          "19,65 €"
+        ]
+      },
+      {
+        "audio": 6,
+        "question": [
+          "Combien coûte le stylo ?",
+          "1,05 €",
+          "1,50 €",
+          "5,10 €"
+        ]
+      }
+    ]
+  },
+  "a12-001": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-001-extrait-1.mp3",
+        "start": 9.9,
+        "end": 74.083,
+        "transcription": "— Salut Sylvie ! Quelle heure est-il ? Je suis encore en retard ! Mais toi, tu es toujours à l’heure ?\n— Moi, je suis très organisée. Le matin, je me réveille tôt. Je me lève à six heures quinze. Je me lave et je m’habille. Je prends mon petit-déjeuner vers six heures quarante-cinq. À sept heures, je sors de la maison et je suis à l’heure pour le train de sept heures vingt-trois.\n— Tu te lèves à six heures quinze ? Mais c’est très tôt ! Tu n’es pas fatiguée ?\n— Non, ça va. Le soir, je me couche tôt, vers vingt-deux heures trente. Et puis le week-end, je me repose. Je me lève plus tard.\n— Waouh, tu es vraiment très bien organisée !",
+        "sha256": "86fcc9253b0db7e17378988ce2a16e714444ca835ab77899ad080e92aa2161a5"
+      }
+    ],
+    "sourceRecording": {
+      "filename": "bonjour_bienvenue_piste_002.mp3",
+      "sha256": "701f34f168b38bea21420d3c79a25d33007900ad18397d716ef09c7c78ef2868"
+    }
+  },
+  "a12-010": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-010-extrait-1.mp3",
+        "start": 3.1,
+        "end": 51.423,
+        "transcription": "Tous les matins, je sors à huit heures.\nMon mari et moi, nous sortons de la maison vers huit heures.\nLe week-end, mes enfants dorment jusqu’à onze heures.\nTu te couches à quelle heure le soir ?\nVous vous lavez avant ou après le petit-déjeuner ?\nLe dimanche après-midi, je me repose.\nTom sort après le petit-déjeuner.",
+        "sha256": "50b55710204d1597b79861340670e6f918fc284dcd164bbe014db0949ab0f904"
+      }
+    ]
+  },
+  "a12-016": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-016-extrait-1.mp3",
+        "start": 3.06,
+        "end": 111.004,
+        "transcription": "— Toi, tu es cuisinier. Transformez.\n— Moi, je suis cuisinier. Moi, je suis cuisinière.\n— Toi, tu es infirmier. Transformez.\n— Moi, je suis infirmier. Moi, je suis infirmière.\n— Toi, tu es pâtissier. Transformez.\n— Moi, je suis pâtissier. Moi, je suis pâtissière.\n— Toi, tu es poissonnier. Transformez.\n— Moi, je suis poissonnier. Moi, je suis poissonnière.\n— Toi, tu es employé. Transformez.\n— Moi, je suis employé. Moi, je suis employée.",
+        "sha256": "4734ef3ad9807a7117ff5ce79479d54b56b2a802b7c0989a4f90c8fe134d5d01"
+      }
+    ]
+  },
+  "a12-017": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-017-extrait-1.mp3",
+        "start": 11,
+        "end": 94.501,
+        "transcription": "— Allô ?\n— Bonjour, mon nom est Nicole McKinney. Je voudrais des informations sur le logement à louer. L’appartement est toujours disponible ?\n— Oui, il est disponible. Vous êtes étudiante ou vous travaillez ?\n— Je suis étudiante.\n— D’accord. Vous avez des garants ?\n— Oui, j’ai des garants.\n— Très bien.\n— L’appartement est meublé ?\n— Oui, il est meublé. Il y a une cuisine lumineuse avec une table, un beau salon avec un canapé, une grande chambre avec un lit et une armoire.\n— Je peux visiter l’appartement ce soir ? J’ai un dossier complet. Une pièce d’identité, les trois derniers bulletins de salaire et les trois dernières quittances de loyer de mes garants.\n— Oui, vous pouvez visiter l’appartement à dix-huit heures.\n— D’accord, merci. Et quelle est l’adresse ?\n— 3, rue des Amidonniers. C’est au troisième étage.\n— Merci. À ce soir.\n— À ce soir. Bonne journée.",
+        "sha256": "c0087c2bb9f670d4c0db75c8dcbc15fd057c9bb7c54bedcf2d8c4a417b767e46"
+      }
+    ]
+  },
+  "a12-030": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-030-extrait-1.mp3",
+        "start": 8,
+        "end": 92.696,
+        "transcription": "— Madame Bouchi !\n— Bonjour, docteur Corna.\n— Entrez, je vous en prie. Asseyez-vous. Alors, qu’est-ce qui vous arrive, madame Bouchi ?\n— Oh là là, docteur… Depuis hier, j’ai mal partout.\n— Vous avez mal où ?\n— J’ai mal à la tête, aux jambes, au ventre et à la gorge.\n— Je vais vous examiner. Ouvrez la bouche. Dites « Ah ».\n— Ah…\n— Vous toussez ?\n— Oui, un peu.\n— Respirez fort… Vous avez de la fièvre ?\n— Oui, j’ai de la fièvre.\n— Vous avez d’autres symptômes ?\n— Oui, j’ai le nez qui coule.\n— Vous êtes allergique à certains médicaments ?\n— Non, je n’ai pas d’allergies.\n— Quel est votre poids ?\n— Soixante-cinq kilos.\n— D’accord. Voilà votre ordonnance. Allez à la pharmacie. Demain, vous devez aller au laboratoire pour faire des analyses.",
+        "sha256": "58e84ab8f20d3415335c9334f70ef0fbdac2d9f2d9c13e252bf6e84b04935dfc"
+      }
+    ]
+  },
+  "a12-042": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-042-extrait-1.mp3",
+        "start": 3.01,
+        "end": 28.533,
+        "transcription": "Il faut boire de l’eau.\nIl faut faire du sport.\nIl faut boire du thé chaud.\nIl faut aller à l’hôpital.\nIl faut avoir une ordonnance.",
+        "sha256": "6f5fc2a68650b44cb6b8b84e68bea34ed2bd8fc1b8b977b01b8dd96c0198698a"
+      }
+    ]
+  },
+  "a12-043": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-043-extrait-1.mp3",
+        "start": 6.8,
+        "end": 95.863,
+        "transcription": "— Bonjour madame, c’est bien le service de l’état civil ici ?\n— Tout à fait. Je peux vous aider ?\n— Je viens déclarer une naissance.\n— Toutes mes félicitations ! Nous allons compléter votre livret de famille. Vous pouvez répondre aux questions du formulaire, s’il vous plaît ? Alors… Quel est votre nom ? Et votre prénom ? La date et le lieu de naissance ?\n— Je m’appelle José Tassigny. Je suis né le 19 octobre 1987 à Bruxelles.\n— D’accord. Comment s’appellent vos parents ?\n— Mon père s’appelle Maurice et ma mère Odette.\n— Vous êtes en concubinage ?\n— Non, je suis marié. Ma femme s’appelle Charlotte. Son nom de naissance est Vartant. Elle est née le 26 octobre 1986. Notre mariage était le 4 mai 2013 à Lille. Il faisait très beau !\n— Comment s’appelle votre premier enfant ?\n— Mon fils s’appelle Alexis. Il est né le 3 novembre 2017.\n— D’accord. Et ce bébé alors ?\n— Ma fille s’appelle Elena, elle est née hier à seize heures trente !",
+        "sha256": "7f81aa600c8fe823753fd1c18d8ce4fb76a596914db4d59c2e7c4e0b0257d2b5"
+      }
+    ]
+  },
+  "a12-045": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-045-extrait-1.mp3",
+        "start": 4.68,
+        "end": 16.15,
+        "transcription": "« Joyeux anniversaire, joyeux anniversaire… » Trente-cinq ans, déjà !",
+        "sha256": "6e07dfd51f3f51afff2e4d269d277984ce052759a46f266466ede17a003c0e6d"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-045-extrait-2.mp3",
+        "start": 19.85,
+        "end": 31.73,
+        "transcription": "Je suis malade. Impossible de venir à votre mariage. C’est vraiment dommage. En tout cas, je vous souhaite beaucoup de bonheur !",
+        "sha256": "1d0489aa0cccc479ac2939c2ac918aee138d756f0edf1bd749cb0a0f2ecc5f44"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-045-extrait-3.mp3",
+        "start": 35.34,
+        "end": 50.27,
+        "transcription": "Oh là là ! Une petite fille ! Bienvenue à la petite Anne-Lou. Deux kilos neuf, quel beau bébé ! Quelle bonne nouvelle ! J’ai hâte de la voir !",
+        "sha256": "ee5a44fc1b9ec7b94b3f87446a229308a5311db06d7227cd2cdd45885f0919fd"
+      }
+    ],
+    "questionAudios": [
+      1
+    ],
+    "moreQuestions": [
+      {
+        "audio": 2,
+        "question": [
+          "À quel événement la personne ne peut-elle pas aller ?",
+          "À un mariage.",
+          "À un anniversaire.",
+          "À une fête d’école."
+        ]
+      },
+      {
+        "audio": 3,
+        "question": [
+          "De quel événement parle le message ?",
+          "D’une naissance.",
+          "D’un mariage.",
+          "D’un déménagement."
+        ]
+      }
+    ]
+  },
+  "a12-050": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-050-extrait-1.mp3",
+        "start": 2.89,
+        "end": 26.862,
+        "transcription": "Faisons une pizza.\nFait de la guitare.\nFaites du ski.\nFont la fête.\nFait beaucoup de bruit.",
+        "sha256": "7a08b5020bedb0f749dea2f85c6cbf51d005e02d0eb43555ca711702198e9649"
+      }
+    ]
+  },
+  "a12-059": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-059-extrait-1.mp3",
+        "start": 9.65,
+        "end": 57.529,
+        "transcription": "— Bonjour Louise, bonjour Gabriel !\n— Salut Simon !\n— Qu’est-ce que vous faites ce week-end ? Moi, je vais voir un film au cinéma. Vous voulez venir avec moi ?\n— Qu’est-ce que tu vas voir comme film ?\n— Je vais voir « Mission impossible 7 ».\n— C’est où ?\n— C’est au cinéma Aréna, à Genève.\n— Et c’est quand ?\n— C’est samedi soir, à vingt heures trente.\n— Ah, désolée, je ne peux pas. Samedi soir, je vais dîner au restaurant avec des amis et après, nous allons danser !\n— Moi, je suis libre. Je veux bien venir avec toi, avec plaisir ! Merci pour l’invitation !",
+        "sha256": "4e6ce6d972becc930391462f5e566cba2405e6b6d6e256496ffe62d621a6813f"
+      }
+    ]
+  },
+  "a12-062": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-062-extrait-1.mp3",
+        "start": 3,
+        "end": 35.833,
+        "transcription": "Qu’est-ce que tu fais ce soir ? Tu veux venir avec moi ?\nQu’est-ce que vous faites ce week-end ? Vous voulez venir avec moi ?\nOui, avec plaisir. Bonne idée. Pourquoi pas manger au restaurant ?\nDésolé, je ne peux pas. Impossible. Je ne suis pas libre.\nC’est où ? C’est quand ? Qu’est-ce que tu vas faire ?",
+        "sha256": "a414c11b15673f69f011ad79baa3ef95dcecb71b1293d5eec9d565ad49fdcf8c"
+      }
+    ]
+  },
+  "a12-064": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-064-extrait-1.mp3",
+        "start": 2.57,
+        "end": 32.148,
+        "transcription": "Qu’est-ce que tu vas faire ce week-end ?\nDimanche, je vais faire du sport.\nCet après-midi, nous allons manger au restaurant.\nÀ quelle heure vous allez prendre un verre ?\nSamedi soir, ils vont danser en discothèque.",
+        "sha256": "4bba99d30e7039868d7a4173145d37c8440c5deafa5725f26729e9bd7ca7a780"
+      }
+    ]
+  },
+  "a12-067": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-067-extrait-1.mp3",
+        "start": 2.84,
+        "end": 35.139,
+        "transcription": "Ce soir, à vingt heures trente.\nAu théâtre national de Montréal.\nÀ la discothèque La Nuit blanche.\nDemain matin.\nSamedi ou dimanche.\nÀ dix minutes à pied du parc Floral.",
+        "sha256": "d455fd632fa738c2e4f33d0757c4df56f974eb93b2fcc61256d06984c027f9e9"
+      }
+    ]
+  },
+  "a12-069": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-069-extrait-1.mp3",
+        "start": 2.77,
+        "end": 40.34,
+        "transcription": "Je veux aller boire un café.\nTu veux venir avec moi ?\nQu’est-ce que vous voulez faire ce week-end ?\nIls veulent assister au match de foot.\nDemain, je veux aller faire du shopping.\nElle veut visiter le musée de la bande dessinée.\nCe week-end, nous voulons rester à la maison.",
+        "sha256": "ecf441d3b7454aae49309c8d381166dde596373d53a47477e0809d6a04e81a91"
+      }
+    ]
+  },
+  "a12-076": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-076-extrait-1.mp3",
+        "start": 8.82,
+        "end": 26.85,
+        "transcription": "— Saint-Michel Notre-Dame. Saint-Michel Notre-Dame.\n— Attention à la marche en descendant du train.",
+        "sha256": "a6e5b5a859073d2f7d1f51ff51dfe7410dc06132711f064dc0f1b545df3dcc8f"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-076-extrait-2.mp3",
+        "start": 28.48,
+        "end": 54.9,
+        "transcription": "Bienvenue à bord d’Orlybus. Nous partons pour l’aéroport d’Orly. Nous desservirons Orly 1, 2, 3 et Orly 4. Avez-vous validé votre titre de transport ? Vos bagages sont rangés dans les emplacements prévus ? Nous vous souhaitons un bon trajet.",
+        "sha256": "6dc25e1dccbe8b0fe9a9023ab9ee2aeff76ec4a0e16bbb9f4e50bb701e302908"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-076-extrait-3.mp3",
+        "start": 56.85,
+        "end": 88.35,
+        "transcription": "— Nous arrivons en gare d’Aix-en-Provence TGV. Attendez l’arrêt complet du train avant de descendre. Attention à l’espace entre le marchepied et le quai. TGV inOui vous souhaite une agréable journée.\n— N’oubliez pas vos affaires !",
+        "sha256": "03f332f5ec182981655d8a12457c8b51ac4914c514dd7ad7689970293470ae89"
+      },
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-076-extrait-4.mp3",
+        "start": 90.9,
+        "end": 117.6,
+        "transcription": "Nous allons bientôt décoller à destination de Bruxelles. En Belgique, le temps est nuageux et il fait quinze degrés. Pour votre sécurité, vous devez placer les bagages à main dans les coffres. Attachez votre ceinture quand le signal est allumé. Merci d’avoir choisi Air France. Nous vous souhaitons un bon vol.",
+        "sha256": "9fea58da9f1ce1edaffb2e5ab30d17d0a1094f3c1ae1e882bf9d60ef5b418698"
+      }
+    ],
+    "questionAudios": [
+      1
+    ],
+    "moreQuestions": [
+      {
+        "audio": 2,
+        "question": [
+          "Vers quel lieu le bus part-il ?",
+          "Vers l’aéroport d’Orly.",
+          "Vers la gare de Lyon.",
+          "Vers le centre-ville."
+        ]
+      },
+      {
+        "audio": 3,
+        "question": [
+          "Que faut-il attendre avant de descendre ?",
+          "L’arrêt complet du train.",
+          "L’ouverture du guichet.",
+          "Le départ du train."
+        ]
+      },
+      {
+        "audio": 4,
+        "question": [
+          "Vers quelle ville l’avion part-il ?",
+          "Bruxelles",
+          "Lyon",
+          "Genève"
+        ]
+      }
+    ]
+  },
+  "a12-077": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-077-extrait-1.mp3",
+        "start": 4.6,
+        "end": 39.744,
+        "transcription": "Attention à la marche en descendant du train.\nAssurez-vous d’avoir validé votre titre de transport.\nNous arrivons en gare d’Aix-en-Provence TGV.\nVous devez placer les bagages à main dans les coffres.\nAttachez votre ceinture quand le signal est allumé.\nEn Belgique, le temps est nuageux.",
+        "sha256": "1207efebcbff4a909eb567fd8026ec21226628e035ac46f93e60dedef59d0a78"
+      }
+    ]
+  },
+  "a12-082": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-082-extrait-1.mp3",
+        "start": 2.85,
+        "end": 34.73,
+        "transcription": "Tu dois descendre à la prochaine station.\nIl ne faut pas descendre du train.\nRangez vos bagages sous votre siège.\nVous ne devez pas téléphoner dans le wagon.\nIl faut monter à bord du train.\nNe parlez pas au conducteur du bus.",
+        "sha256": "8ac05e73602b3e651cdbed7a61c4c8301667662eb8c45e0a47604d1d9c8cca6d"
+      }
+    ]
+  },
+  "a12-084": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-084-extrait-1.mp3",
+        "start": 3.05,
+        "end": 28.59,
+        "transcription": "Je vais à Bruges.\nTu viens de Rome.\nOn va à Stuttgart.\nNous venons de Porto.\nVous venez de Londres.\nElles vont à Amsterdam.",
+        "sha256": "8c07de14660cb943ab503e96f2a9f561efe06451e8ae14d28b5de34b6a6d2873"
+      }
+    ]
+  },
+  "a12-094": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-094-extrait-1.mp3",
+        "start": 8.2,
+        "end": 82.213,
+        "transcription": "— Bonjour. Je voudrais m’inscrire à un cours de français.\n— Bonjour. D’accord. Pourquoi vous voulez apprendre le français ?\n— Je lis et j’écris en français, mais j’aimerais pouvoir parler avec mes collègues.\n— D’accord. Nous allons tester vos connaissances.\n— J’ai une attestation de niveau A2. Regardez.\n— Parfait. Vous pouvez vous inscrire.\n— Les cours commencent quand ?\n— Lundi 5 septembre. C’est un cours du soir, de dix-huit à vingt heures.\n— Très bien ! La formation coûte combien ?\n— Le prix est de deux cent cinquante euros pour quatre-vingt-quatre heures de cours.\n— Très bien. Il y a combien d’apprenants dans la classe ?\n— Quinze.\n— Parfait. Comment on fait pour s’inscrire ?\n— Il faut compléter le formulaire d’inscription.\n— Merci.\n— Vous pouvez régler par chèque ou par carte bancaire.\n— D’accord, je vais payer par chèque.\n— Merci !\n— Au revoir.",
+        "sha256": "8e3af2c527f259e66f6e22740dbc9a245b574a91947d920194021697e7ac8e9f"
+      }
+    ]
+  },
+  "a12-100": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-100-extrait-1.mp3",
+        "start": 2.73,
+        "end": 30.535,
+        "transcription": "L’enseignant écrit au tableau.\nJ’écris mon adresse sur le formulaire d’inscription.\nVous lisez des livres en français ?\nJe lis le catalogue de formation.\nIls écrivent avec un stylo noir.",
+        "sha256": "ede12abb96e427ff683c5e88c5e7d20f0112b534059b222410f45558fe0f6a5b"
+      }
+    ]
+  },
+  "a12-102": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-102-extrait-1.mp3",
+        "start": 2.86,
+        "end": 24.84,
+        "transcription": "Cette formation coûte combien ?\nIl y a combien d’heures de cours par semaine ?\nPourquoi tu étudies l’anglais ?\nLa formation commence quand ?\nComment on peut régler ?",
+        "sha256": "d1764319c058e8b5414f492ed1278d6269ca38c399806826caae0c01b974c951"
+      }
+    ]
+  },
+  "a12-110": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-110-extrait-1.mp3",
+        "start": 8.12,
+        "end": 79.355,
+        "transcription": "— Enchantée, je m’appelle Christine Storka. Je suis la directrice de l’entreprise Aidadom. Nous cherchons une aide à domicile en CDI pour aider quotidiennement les personnes âgées ou en situation de handicap. Vous avez déjà travaillé comme aide à domicile ?\n— Oui. J’ai suivi une formation pendant douze mois. J’ai obtenu mon diplôme en 2020. Je travaille à Bordeaux depuis deux ans.\n— Quelles sont vos compétences ?\n— Je sais faire le ménage. Je peux faire les courses, préparer les repas… Je connais beaucoup de recettes !\n— Quelles sont vos qualités ?\n— Je suis dynamique, calme et ponctuelle. J’arrive toujours à l’heure !\n— D’accord. Savez-vous repasser le linge ?\n— Oui, je repasse vite !\n— Parfait. Êtes-vous disponible la semaine et le week-end ?\n— Oui. Je peux travailler tôt le matin et tard le soir.\n— Merci, je vous recontacte bientôt.",
+        "sha256": "3ac7660e0df8852704bebd2d5ff3c5e7b2d502f65f6165e63ef4f1309fd1eb69"
+      }
+    ]
+  },
+  "a12-116": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-116-extrait-1.mp3",
+        "start": 2.9,
+        "end": 29.079,
+        "transcription": "Je sais parler arabe.\nIls connaissent une entreprise qui recrute.\nNous ne connaissons pas nos horaires de travail.\nVous savez travailler en équipe ?\nElles savent calmer leurs collègues.",
+        "sha256": "897f00e25c5032977c448eafa2570cd85f47716a934e7f31c93c2a1d6b29e207"
+      }
+    ]
+  },
+  "a12-121": {
+    "parts": [
+      {
+        "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-121-extrait-1.mp3",
+        "start": 2.45,
+        "end": 54.05,
+        "transcription": "— Il est patient. Transformez.\n— Elle est patiente.\n— Il est souriant. Transformez.\n— Elle est souriante.\n— Il est intelligent. Transformez.\n— Elle est intelligente.\n— Il est bavard. Transformez.\n— Elle est bavarde.",
+        "sha256": "5fd3557b5e401ecf534f1872db52a9a8074f8809050fb8e11c6b79afea857aaf"
+      }
+    ]
+  }
+}

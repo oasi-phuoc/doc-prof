@@ -341,8 +341,8 @@ export function LibreActivityEditor({
   const grammarAudioBank = (grammarAudioEntries.find(({ exercise }) => exercise.id === grammarCoSourceId)
     ?? grammarAudioEntries[0])?.exercise
   const shownGrammarStatements = grammarAudioBank && activeBlock.grammarCoFormat === 'true-false'
-    ? activeItems.find((item) => item.grammarCoTrueFalse)?.grammarCoTrueFalse : undefined
-  const grammarStatements = grammarAudioBank && shownGrammarStatements ? grammarCoStatements(grammarAudioBank) : undefined
+    ? activeItems.flatMap((item) => item.grammarCoTrueFalse ?? []) : []
+  const grammarStatements = grammarAudioBank && shownGrammarStatements.length ? grammarCoStatements(grammarAudioBank) : undefined
   const stageIndex = activeSheet?.blocks.find((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex)
     ?.items[0]?.grammarScenarioStage ?? 0
   const stage = scenario?.stages[stageIndex]

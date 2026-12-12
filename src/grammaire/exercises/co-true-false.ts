@@ -7,6 +7,7 @@ export type GrammarCoStatement = {
   proposedAnswer?: string
   correct: boolean
   evidence: string
+  audio?: number
 }
 
 const statementsByAudio = {
@@ -145,17 +146,18 @@ export function grammarCoStatements(
       .map((choice) => choice.texte.trim())
       .filter((answer) => answer && answer.toLocaleLowerCase('fr') !== expected.toLocaleLowerCase('fr'))
     if (!alternatives.length) return []
-    return [{ id: `qcm-${index + 1}`, text, expected, alternatives }]
+    return [{ id: `qcm-${index + 1}`, text, expected, alternatives, audio: question.audio }]
   }).slice(0, MAX_STATEMENTS)
 
   const trueCount = Math.floor(questions.length / 2) + (questions.length % 2 === 1 && rng() < 0.5 ? 1 : 0)
   const outcomes = shuffle(rng, questions.map((_, index) => index < trueCount))
-  return questions.map(({ id, text, expected, alternatives }, index) => {
+  return questions.map(({ id, text, expected, alternatives, audio }, index) => {
     const correct = outcomes[index]!
     return {
       id, text, correct,
       proposedAnswer: correct ? expected : pick(rng, alternatives),
       evidence: `Réponse attendue : ${expected}`,
+      ...(audio !== undefined ? { audio } : {}),
     }
   })
 }
