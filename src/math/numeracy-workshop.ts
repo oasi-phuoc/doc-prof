@@ -15,6 +15,7 @@ import type { Difficulty, MathItem } from './types'
 import { MULTIPLICATION_DESSERT_VARIANTS, MULTIPLICATION_GRID_VARIANTS, MULTIPLICATION_IMAGE_VARIANTS, pictureMathTypes } from './arithmetic-pictures'
 import { ILLUSTRATED_DIVISION, ILLUSTRATED_DIVISION_VARIANTS } from './illustrated-division'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
+import { TOWN_MAP, TOWN_MAP_VARIANTS } from './town-map'
 
 export const BASE_TEN_EXCHANGES = 'nombres-echanges-base-dix'
 export const NUMBER_TAGS = 'nombres-associer-ecritures'
@@ -112,6 +113,7 @@ export const NUMERACY_VARIANTS = {
   [pictureMathTypes.grids]: MULTIPLICATION_GRID_VARIANTS,
   [pictureMathTypes.dessertTrays]: MULTIPLICATION_DESSERT_VARIANTS,
   [ILLUSTRATED_DIVISION]: ILLUSTRATED_DIVISION_VARIANTS,
+  [TOWN_MAP]: TOWN_MAP_VARIANTS,
 } as const
 export type NumeracyVariantType = keyof typeof NUMERACY_VARIANTS
 

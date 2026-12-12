@@ -2,6 +2,7 @@ import { COMPARISON_TOPIC } from './comparison'
 import { countingTypes } from './counting'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
+import { TOWN_MAP } from './town-map'
 import { reperageExercises } from './reperage-practice'
 import { BASE_TEN_EXCHANGES, LARGE_COLLECTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
@@ -352,7 +353,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Commence par les repères donnés sur le dessin.', 'Je croise la direction et le cercle pour retrouver la case.'),
     unit('plans', ['reperage-cases-theorie'], ['reperage-plan-sion'],
       'Vérifie quelle partie du code indique la colonne et laquelle indique la ligne.', 'Je repère le lieu à l’intersection des deux indications.'),
-    unit('trajets', ['reperage-trajet-theorie'], [reperageExercises.missingArrow, GRID_TRAILS, 'reperage-itineraires'],
+    unit('trajets', ['reperage-trajet-theorie'], [reperageExercises.missingArrow, GRID_TRAILS, 'reperage-itineraires', TOWN_MAP],
       'Vérifie où le nord est indiqué avant de choisir la direction.', 'Je suis les déplacements un par un et je compare les distances dans la même unité.'),
     unit('coordonnees', ['reperage'], [reperageExercises.positiveAxes],
       'Lis le déplacement horizontal en premier.', 'Le premier nombre situe le point à gauche ou à droite. Le second le situe en bas ou en haut.'),

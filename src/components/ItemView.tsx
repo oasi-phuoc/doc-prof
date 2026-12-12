@@ -98,6 +98,7 @@ import {
 import { GrammarWordVocab } from './item-view/grammar-word-vocab'
 import { GrammarCoTrueFalse } from './item-view/grammar-co-true-false'
 import { SpatialPracticeView } from './item-view/spatial-practice'
+import { TownMapView } from './item-view/town-map'
 import { SpatialReasoningView } from './item-view/spatial-reasoning'
 import { TableAndGraph } from './item-view/function-practice'
 import { AreaFigures, SolidViewChoices } from './item-view/geometry-practice'
@@ -618,6 +619,7 @@ export function ItemView({
         {item.grammarCoTrueFalse && item.tcf?.kind !== 'audio_cadre' && <GrammarCoTrueFalse statements={item.grammarCoTrueFalse} mode={mode}
           offset={item.grammarCoStatementOffset} breaks={tcfQuestionPageBreakBefore} onBreak={onToggleTcfQuestionPageBreak} />}
         {item.spatial && <SpatialPracticeView practice={item.spatial} mode={mode} />}
+        {item.townMap && <TownMapView practice={item.townMap} mode={mode} />}
         {item.spatialReasoning && <SpatialReasoningView practice={item.spatialReasoning} mode={mode} showDrawingExample={showSolidDrawingExample} />}
         {item.measureScale && <MeasurementScale scale={item.measureScale} />}
         {item.rulerSegment && <RulerSegmentFigure segment={item.rulerSegment} />}

@@ -52,6 +52,7 @@ import { tryGenerateTcmCfrItems } from '@/tcm-cfr/items'
 import { tryGenerateTcmCscItems } from '@/tcm-csc/items'
 import { generateRandomDecimalColumns, tryGenerateFreeArithmetic } from './free-arithmetic'
 import { tryGenerateSpatialPractice } from './spatial-practice'
+import { TOWN_MAP, townMapItems } from './town-map'
 import { tryGenerateSpatialReasoning } from './spatial-reasoning'
 import { reperagePracticeItems } from './reperage-practice'
 import { tryGenerateFunctionPractice } from './function-practice'
@@ -188,6 +189,7 @@ export function generateItems(
     : arithmeticRange && (arithmeticRange.decimals || arithmeticRange.resultMax !== undefined || decimalDefaults) &&
       tryGenerateFreeArithmetic(typeId, rng, count, arithmeticRange)
   if (freeArithmetic) return normalizeDivisionLayouts(normalizeColumnLayouts(freeArithmetic))
+  if (typeId === TOWN_MAP) return townMapItems(rng, difficulty, coordOptions?.numeracyVariant)
   const spatial = reperagePracticeItems(typeId, count, rng, difficulty) ??
     tryGenerateSpatialReasoning(typeId, rng, count, difficulty) ?? tryGenerateSpatialPractice(typeId, rng, count, difficulty)
   if (spatial) return spatial

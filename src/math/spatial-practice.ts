@@ -14,8 +14,9 @@ function code({ x, y }: SpatialPoint) {
 }
 export { code as mapCellCode }
 
-function shortestPath(
+export function shortestMapPath(
   start: SpatialPoint, end: SpatialPoint, forbidden: Set<string>,
+  columns = MAP_COLUMNS, rows = MAP_ROWS,
 ): SpatialPoint[] {
   const queue = [[start]]
   const visited = new Set([code(start)])
@@ -27,7 +28,7 @@ function shortestPath(
       { x: cell.x - 1, y: cell.y }, { x: cell.x, y: cell.y - 1 },
     ]
     for (const next of neighbours) {
-      if (next.x < 0 || next.y < 0 || next.x >= MAP_COLUMNS || next.y >= MAP_ROWS) continue
+      if (next.x < 0 || next.y < 0 || next.x >= columns || next.y >= rows) continue
       const key = code(next)
       if (visited.has(key) || forbidden.has(key)) continue
       visited.add(key)
@@ -76,7 +77,7 @@ function route(scene: MapScene, rng: Rng, difficulty: Difficulty): MathItem {
   const forbidden = new Set(scene.blocked.map(([x, y]) => code({ x: x!, y: y! })))
   const candidates = scene.landmarks.flatMap((from) => scene.landmarks.flatMap((to) => {
     if (from === to) return []
-    const path = shortestPath(from, to, forbidden)
+    const path = shortestMapPath(from, to, forbidden)
     if (path.length < 2) return []
     const direct = Math.abs(from.x - to.x) + Math.abs(from.y - to.y)
     return [{ from, to, path, detour: path.length - 1 > direct }]
@@ -100,7 +101,7 @@ export function editLandmarkRoute(mapId: string, fromIndex: number, toIndex: num
   if (!scene || !from || !to || from === to) return
   if (!shortest) return directionItem(scene, from, to, verticalOnly)
   const forbidden = new Set(scene.blocked.map(([x, y]) => code({ x: x!, y: y! })))
-  const path = shortestPath(from, to, forbidden)
+  const path = shortestMapPath(from, to, forbidden)
   return path.length > 1 ? routeItem(scene, from, to, path) : undefined
 }
 

@@ -13,6 +13,7 @@ import {
   type Board, type Camera, type ViewingSide,
 } from './spatial-reasoning'
 import type { MathItem, SpatialCamera } from './types'
+import { TOWN_MAP, townLandmarks, townLandmarkIds, townMapItem } from './town-map'
 
 const TYPES = new Set([
   'figures-points-de-vue', 'figures-vues-solide', 'figures-plan-piles', 'figures-solide-depuis-vues',
@@ -20,6 +21,7 @@ const TYPES = new Set([
   'mesures-lire-segment', 'mesures-addition-longueurs', 'mesures-lire-instrument', 'mesures-etalon',
   'aires-perimetre-rectangle-guide', 'aires-composees-quadrillage', 'aires-perimetres-comparer',
   'reperage-plan-trajet-court', 'reperage-plan-orientation', 'reperage-plan-cases', 'reperage-plan-sion',
+  TOWN_MAP,
   'reperage-grille-carree', 'reperage-grille-rectangulaire', 'reperage-grille-oblique', 'reperage-grille-circulaire',
   'transformations-translation-guidee', 'transformations-rotation-guidee', 'transformations-axiale-guidee',
   'transformations-centrale-guidee',
@@ -48,6 +50,31 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
         return typeof next === 'string' ? next : { ...item, ...next }
       },
     }
+  }
+  if (item.townMap) {
+    const { questions } = item.townMap
+    const names = townLandmarkIds.map(id => townLandmarks[id].name)
+    const controls: Bound[] = []
+    const groups = questions.map(question => {
+      const index = controls.length
+      if ('place' in question) {
+        controls.push(choice('Lieu', townLandmarkIds.indexOf(question.place), names))
+        return [index]
+      }
+      controls.push(choice('Départ', townLandmarkIds.indexOf(question.from), names),
+        choice('Arrivée', townLandmarkIds.indexOf(question.to), names))
+      return [index, index + 1]
+    })
+    return model(controls, (values) => {
+      const next = questions.map((question, index) => {
+        const [first, second] = groups[index]!
+        const place = townLandmarkIds[values[first!]!]!
+        return 'place' in question ? { ...question, place }
+          : { ...question, from: place, to: townLandmarkIds[values[second!]!]! }
+      })
+      if (next.some(question => 'from' in question && question.from === question.to)) return 'Choisissez deux lieux différents.'
+      return townMapItem(next)
+    }, { groups, label: 'Question', title: 'Questions du plan' })
   }
   if (item.rulerSegment) {
     const segment = item.rulerSegment
