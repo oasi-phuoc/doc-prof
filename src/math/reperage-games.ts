@@ -10,6 +10,25 @@ const vectors: Record<Arrow, Point> = { '↑':[0,-1], '→':[1,0], '↓':[0,1], 
 export type Trail = { variant: 'pirate' | 'damier'; start: Point; steps: Arrow[]; cells: Point[]; back: Arrow[]; width: number; height: number }
 export type SnackTable = { group: 'filles' | 'garcons'; seats: string[]; visible: number; clues: string[]; goal: number }
 
+export function updateTrail(exercise: Trail, start: Point, steps: Arrow[]): MathItem | string {
+  const cells = [start]
+  for (const arrow of steps) {
+    const [x, y] = cells.at(-1)!
+    const [dx, dy] = vectors[arrow]
+    cells.push([x + dx, y + dy])
+  }
+  const board = exercise.variant === 'damier'
+  if (cells.some(([x, y]) => x < 0 || x > exercise.width - Number(board) || y < 0 || y > exercise.height - Number(board))) {
+    return 'Gardez tout le parcours dans la grille.'
+  }
+  const [x, y] = cells.at(-1)!
+  const [dx, dy] = [start[0] - x, start[1] - y]
+  if (!dx && !dy) return 'Choisissez un départ et une arrivée différents.'
+  const back: Arrow[] = [...Array<Arrow>(Math.abs(dx)).fill(dx < 0 ? '←' : '→'), ...Array<Arrow>(Math.abs(dy)).fill(dy < 0 ? '↑' : '↓')]
+  return { layout: 'text', trail: { ...exercise, start, steps, cells, back },
+    answer: board ? `Colonne ${start[0] + 1}, ligne ${start[1] + 1}.` : back.join(' ') }
+}
+
 function trail(variant: Trail['variant'], rng: Rng): Trail {
   const board = variant === 'damier'
   const width = board ? 10 : 16
@@ -37,6 +56,7 @@ function trail(variant: Trail['variant'], rng: Rng): Trail {
 
 const girls = ['Alina','Aya','Clara','Inès','Laura','Mina','Nora','Sara','Yasmin','Zoé','Éva','Lina','Sofia','Dina']
 const boys = ['Ali','Arthur','Denis','Elias','Gabriel','Ilyas','Karim','Léo','Noé','Omar','Sami','Théo','Yanis','Adam']
+export const snackNames = { filles: girls, garcons: boys }
 const clueTypes = ['left','right','between'] as const
 export function trailItems(count: number, rng: Rng, variant?: string): MathItem[] {
   return Array.from({ length: count }, () => {

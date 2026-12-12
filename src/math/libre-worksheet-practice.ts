@@ -7,12 +7,16 @@ import { powerPracticeAnswer } from './power-practice'
 import { control, numericQuestionModel } from './libre-question-values'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
 import { DECIMAL_DIGIT_PLACES, DECIMAL_PLACE_VALUE, decimalPlaceRows, readDecimalPlaceRows } from './worksheet-practice'
+import { compositeShapes, objectShapeExamples, visualShapeName, visualShapeSolution } from './visual-shapes'
 import type { MathItem } from './types'
 import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fractionTrackPractice, calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, decimalCalculationPractice, decimalComparisonPractice, EQUAL_RESULTS_MAX_CARDS, EQUAL_RESULTS_MIN_CARDS, DECIMAL_SURFACE_OPERAND_MAX, DECIMAL_SURFACE_SUM_MAX, decimalSurfacePractice, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
 
 const product = (numbers: number[]) => numbers.reduce((total, n) => total * n, 1)
 
 export function withWorksheetPractice(item: MathItem, worksheetPractice: WorksheetPractice): MathItem {
+  if (worksheetPractice.visualShapes) {
+    return { ...item, worksheetPractice, answer: visualShapeName(visualShapeSolution(worksheetPractice.visualShapes)) }
+  }
   if (worksheetPractice.pythagoras) {
     return { ...item, worksheetPractice, answer: pythagorasAnswer(worksheetPractice.pythagoras) }
   }
@@ -37,6 +41,34 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   if (!practice) return undefined
   const model = numericQuestionModel(item, true)
   const update = (changes: Partial<WorksheetPractice>) => withWorksheetPractice(item, { ...practice, ...changes })
+  const visual = practice.visualShapes
+  if (visual) {
+    const objects = Object.keys(objectShapeExamples) as (keyof typeof objectShapeExamples)[]
+    const pieces = Object.keys(compositeShapes) as (keyof typeof compositeShapes)[]
+    const all = [...new Set([...pieces, ...objects.map(id => objectShapeExamples[id].shape)])]
+    const correct = visualShapeSolution(visual)
+    const incorrect = visual.options.filter(option => option !== correct)
+    const options = (label: string, value: number, options: string[]) =>
+      ({ ...control(label, value, 0, options.length - 1), options })
+    return model([
+      visual.kind === 'object' ? options('Objet', objects.indexOf(visual.object), objects.map(id => objectShapeExamples[id].label))
+        : options('Contour assemblé', pieces.indexOf(visual.shape), pieces.map(visualShapeName)),
+      ...incorrect.map((shape, i) => options('Autre silhouette ' + (i + 1), all.indexOf(shape), all.map(visualShapeName))),
+    ], ([selection, ...distractors], position) => {
+      const next = visual.kind === 'object' ? { ...visual, object: objects[selection!]! } : { ...visual, shape: pieces[selection!]! }
+      const target = visualShapeSolution(next)
+      const wrong = distractors.map(i => all[i]!)
+      if (position > 0 && wrong[position - 1] === target) wrong[position - 1] = incorrect[position - 1]!
+      const used = new Set([target])
+      const chosen = wrong.map(candidate => {
+        const available = used.has(candidate) ? all.find(shape => !used.has(shape))! : candidate
+        used.add(available)
+        return available
+      })
+      chosen.splice(visual.options.indexOf(correct), 0, target)
+      return update({ visualShapes: { ...next, options: chosen } })
+    })
+  }
   const digits = type === DECIMAL_PLACE_VALUE ? readDecimalPlaceRows(practice.rows) : undefined
   if (digits) {
     const placeNames = DECIMAL_DIGIT_PLACES.slice().reverse()
@@ -65,20 +97,56 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
     const measure = (label: string, value: number) => control(label, value, .1, 99, false)
     const tenths = (values: number[]) => values.every(value => Math.abs(value * 10 - Math.round(value * 10)) < 1e-7)
     const decimalError = 'Choisissez des longueurs qui ont au plus un chiffre après la virgule.'
+    const angle = (turn: number) => control('Orientation du triangle (°)', turn, 0, 359)
+    const alphabet = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']
+    const labelControls = (labels: readonly string[]) => labels.map((label, index) => ({
+      ...control(index === 0 ? 'Sommet opposé à l’hypoténuse' : 'Sommet ' + (index + 1), alphabet.indexOf(label), 0, 25), options: alphabet,
+    }))
+    const labelsAt = (values: number[], labels: readonly [string, string, string], position: number) => {
+      const suffix = values.slice(-3)
+      const next = suffix.map(value => alphabet[value]!) as [string, string, string]
+      const i = position - values.length + 3
+      if (i >= 0) {
+        const duplicate = next.findIndex((label, index) => index !== i && label === next[i])
+        if (duplicate >= 0) next[duplicate] = labels[i]!
+      }
+      return next
+    }
     switch (pythagoras.kind) {
+      case 'identify':
+      case 'equation':
+        return model([measure('Premier côté de l’angle droit', pythagoras.a), measure('Second côté de l’angle droit', pythagoras.b),
+          angle(pythagoras.turn), ...labelControls(pythagoras.labels)], (values, position) => {
+          const [a, b, turn] = values
+          if (!tenths([a!, b!])) return decimalError
+          return update({ pythagoras: { ...pythagoras, a: a!, b: b!, turn: turn!, labels: labelsAt(values, pythagoras.labels, position) } })
+        })
+      case 'squares':
+        return model([measure('Côté du carré A', pythagoras.sides[0]), measure('Côté du carré B', pythagoras.sides[1])], ([a, b]) => {
+          if (!tenths([a!, b!])) return decimalError
+          const c = Math.hypot(a!, b!)
+          if (!tenths([c])) return 'Choisissez deux mesures qui donnent une hypoténuse exacte au dixième.'
+          return update({ pythagoras: { ...pythagoras, sides: [a!, b!, Math.round(c * 10) / 10] } })
+        })
       case 'context':
       case 'length':
         return model([measure('Côté connu de l’angle droit', pythagoras.a),
-          measure(pythagoras.missing === 'leg' ? 'Hypoténuse' : 'Autre côté de l’angle droit', pythagoras.given)], ([a, given]) => {
+          measure(pythagoras.missing === 'leg' ? 'Hypoténuse' : 'Autre côté de l’angle droit', pythagoras.given),
+          ...(pythagoras.kind === 'length' ? [angle(pythagoras.turn), ...labelControls(pythagoras.labels)] : [])], (values, position) => {
+          const [a, given, turn] = values
           if (!tenths([a!, given!])) return decimalError
           if (pythagoras.missing === 'leg' && given! <= a!) return 'L’hypoténuse doit être plus longue que le côté connu.'
-          return update({ pythagoras: { ...pythagoras, a: a!, given: given! } })
+          return update({ pythagoras: { ...pythagoras, a: a!, given: given!,
+            ...(pythagoras.kind === 'length' ? { turn: turn!, labels: labelsAt(values, pythagoras.labels, position) } : {}),
+          } })
         })
       case 'check':
-        return model(pythagoras.sides.map((side, i) => measure(i === 2 ? 'Plus grand côté' : `Côté ${i + 1}`, side)), ([a, b, c]) => {
+        return model([...pythagoras.sides.map((side, i) => measure(i === 2 ? 'Plus grand côté' : `Côté ${i + 1}`, side)),
+          angle(pythagoras.turn), ...labelControls(pythagoras.labels)], (values, position) => {
+          const [a, b, c, turn] = values
           if (!tenths([a!, b!, c!])) return decimalError
           if (!validTriangle([a!, b!, c!])) return 'Vérifiez le plus grand côté et choisissez trois longueurs qui forment un triangle.'
-          return update({ pythagoras: { ...pythagoras, sides: [a!, b!, c!] } })
+          return update({ pythagoras: { ...pythagoras, sides: [a!, b!, c!], turn: turn!, labels: labelsAt(values, pythagoras.labels, position) } })
         })
       case 'grid':
         return model([control('Déplacement horizontal', pythagoras.columns, 2, 9),

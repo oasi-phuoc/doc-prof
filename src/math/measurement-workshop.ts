@@ -30,6 +30,7 @@ export type MeasurementWorkshop = {
   height: number
   physical?: boolean
   calculationDraft?: true
+  values?: number[]
   areaPractice?: AreaPracticeValues
   grid?: { step: number; x: number; y: number }
   marks: DrawingMark[]
@@ -59,6 +60,7 @@ export function squareUnits(width: number, height: number): MeasurementWorkshop 
   const areaB = wholeB + 1
   const startB = corner + 2 * size, endB = startB + widthB * size
   return {
+    values: [width, height],
     width: endB + 8, height: bottom + 8, grid: { step: size, x: 0, y: 0 },
     marks: [
       text(x + width * size / 2, y - 3, 'A'), polygon(rectangle(x, y, width * size, height * size), colors[0]),
@@ -86,6 +88,7 @@ export function elapsedTime(hour: number, startMinutes: number, endMinutes: numb
   const start = `${hour} h ${startMinutes}`
   const end = `${hour + 1} h ${String(endMinutes).padStart(2, '0')}`
   return {
+    values: [hour, startMinutes, endMinutes],
     width: 124, height: 33, marks: [
       line([[9, 15], [115, 15]]),
       line([[9, 12], [9, 18]]), line([[midpoint, 12], [midpoint, 18]]), line([[115, 12], [115, 18]]),
@@ -105,11 +108,15 @@ function durationOnTimeline(rng: Rng): MeasurementWorkshop {
 
 function balanceWeights(rng: Rng): MeasurementWorkshop {
   const weights = shuffle(rng, [20, 50, 100, 200]).slice(0, 3)
-  const objectOnLeft = int(rng, 0, 1) === 0
+  return buildBalanceWeights(weights, int(rng, 0, 1) === 0)
+}
+
+export function buildBalanceWeights(weights: number[], objectOnLeft: boolean): MeasurementWorkshop {
   const objectX = objectOnLeft ? 28 : 92
   const weightsX = objectOnLeft ? 92 : 28
   const total = weights.reduce((sum, weight) => sum + weight, 0)
   return {
+    values: [...weights, Number(objectOnLeft)],
     width: 120, height: 45,
     marks: [
       polygon([[60, 23], [53, 42], [67, 42]]),
@@ -216,11 +223,14 @@ export function buildPointsAtDistance(horizontal: number, vertical?: number): Me
 function brokenRoutes(rng: Rng): MeasurementWorkshop {
   const a = pick(rng, [15, 20, 25])
   const b = pick(rng, [16, 24, 32])
+  return buildBrokenRoutes(a, b, a + b - int(rng, 4, 8))
+}
+
+export function buildBrokenRoutes(a: number, b: number, shortest: number): MeasurementWorkshop {
   const x = 15, y = 13
   const inner = [x + .6 * a, y + .8 * a] as const
   const end = [inner[0] + b, inner[1]] as const
-  const shortest = a + b - int(rng, 4, 8)
-  return { width: 119, height: 64, physical: true, marks: [
+  return { values: [a, b, shortest], width: 119, height: 64, physical: true, marks: [
     text(8, y + 1, 'A'), line([[x, y], inner, end], { endMarks: true }),
     text(8, 47, 'B'), line([[x, 46], [x + shortest - 15, 46], [x + shortest - 15, 61]], { endMarks: true }),
   ], questions: [
@@ -233,21 +243,26 @@ function floorboards(rng: Rng): MeasurementWorkshop {
   const measure = pick(rng, [1, 1.2, 1.4])
   const lengths = shuffle(rng, [25, 35, 40, 48]).map(length => Math.round(length * measure))
   const first = Math.round(25 * measure), second = Math.round(48 * measure)
-  const target = first + second
+  return buildFloorboards(lengths, first + second, lengths.map(() => 17 + int(rng, 0, 14)))
+}
+
+export function buildFloorboards(lengths: number[], target: number, starts: number[]): MeasurementWorkshop {
   const names = ['A', 'B', 'C', 'D']
+  const pairs = lengths.flatMap((length, i) => lengths.flatMap((other, j) =>
+    j > i && length + other === target ? [[i, j]] : []))
   return {
+    values: [target, ...lengths, ...starts],
     width: 119, height: 64, physical: true,
     marks: [
       text(15, 6, 'Espace'), line([[16, 10], [16 + target, 10]], { endMarks: true }),
       ...lengths.flatMap((length, i) => {
-        const x = 17 + int(rng, 0, 14), y = 18 + 11 * i
+        const x = starts[i]!, y = 18 + 11 * i
         return [text(x - 5, y + 4, names[i]!), polygon(rectangle(x, y, length, 6), colors[1])]
       }),
     ],
     questions: [
-      question('Mesure l’espace et les planches. Trouve les deux planches qui remplissent exactement l’espace.', [
-        names[lengths.indexOf(first)], names[lengths.indexOf(second)],
-      ].join(' et ') + `.   ${first} + ${second} = ${target} mm.`),
+      question('Mesure l’espace et les planches. Trouve deux planches qui remplissent exactement l’espace.', pairs.map(([i, j]) =>
+        `${names[i!]} et ${names[j!]} · ${lengths[i!]} + ${lengths[j!]} = ${target} mm.`).join(' · ')),
     ],
   }
 }
@@ -314,53 +329,62 @@ export function buildAngleComparison(angles: readonly number[], rays: readonly {
   ] }
 }
 
+export const lineRelationshipNames = ['parallèles', 'perpendiculaires', 'sécantes sans angle droit'] as const
+
 function lineRelationships(rng: Rng): MeasurementWorkshop {
-  const relationships = shuffle(rng, ['parallèles', 'perpendiculaires', 'sécantes sans angle droit', 'parallèles'])
+  const relationships = shuffle(rng, [0, 1, 2, 0])
+  return buildLineRelationships(relationships, relationships.map(() => pick(rng, [-35, -20, 15, 32])))
+}
+
+export function buildLineRelationships(relationships: number[], angles: number[]): MeasurementWorkshop {
   const labels = ['A', 'B', 'C', 'D']
   const marks = relationships.flatMap((kind, i) => {
     const x = 30 + (i % 2) * 60, y = 24 + Math.floor(i / 2) * 42
-    const angle = pick(rng, [-35, -20, 15, 32])
-    const parallel = kind === 'parallèles'
-    const alpha = parallel ? angle : angle + (kind === 'perpendiculaires' ? 90 : 51)
+    const angle = angles[i]!
+    const parallel = kind === 0
+    const alpha = parallel ? angle : angle + (kind === 1 ? 90 : 51)
     const reference = rotated([[-19, 0], [19, 0]], x, y, angle)
     const compared = parallel ? rotated([[-16, 7], [21, 7]], x, y, alpha)
       : rotated([[-16, 0], [16, 0]], x, y, alpha)
     const square = rotated([[0, 4], [4, 4], [4, 0]], x, y, angle)
     return [text(x - 21, y - 13, labels[i]!), line(reference), line(compared),
-      ...(kind === 'perpendiculaires' ? [line(square, { solution: true })] : [])]
+      ...(kind === 1 ? [line(square, { solution: true })] : [])]
   })
-  return { width: 119, height: 87, marks, questions: [
+  const right = labels.filter((_, i) => relationships[i] === 1)
+  return { values: [...relationships, ...angles], width: 119, height: 87, marks, questions: [
     question('Pour chaque paire, indique si les droites sont parallèles, perpendiculaires ou sécantes sans angle droit.',
-      relationships.map((kind, i) => `${labels[i]} · ${kind}`).join('   ')),
-    question('Vérifie avec l’équerre et marque les angles droits.', `La paire ${labels[relationships.indexOf('perpendiculaires')]} forme quatre angles droits.`),
+      relationships.map((kind, i) => `${labels[i]} · ${lineRelationshipNames[kind]}`).join('   ')),
+    question('Vérifie avec l’équerre et marque les angles droits.', right.length ? `Angles droits dans ${right.join(' et ')}.` : 'Aucun angle droit.'),
   ] }
 }
 
 function alignedPoints(rng: Rng): MeasurementWorkshop {
+  return buildAlignedPoints(pick(rng, [-1, 1]), [1, -1, 2, 1, -2, 0])
+}
+
+export function buildAlignedPoints(slope: number, points: number[]): MeasurementWorkshop {
   const step = 8
   const x = 58, y = 34
-  const slope = pick(rng, [-1, 1])
   const families = [
     { start: 'A', end: 'B', guide: [[x - 3 * step, y + 3 * step * slope], [x + 3 * step, y - 3 * step * slope]] as Point[],
       axis: [[x - 4 * step, y + 4 * step * slope], [x + 4 * step, y - 4 * step * slope]] as Point[] },
     { start: 'C', end: 'D', guide: [[x - 4 * step, y - 2 * step * slope], [x + 4 * step, y + 2 * step * slope]] as Point[],
       axis: [[x - 6 * step, y - 3 * step * slope], [x + 6 * step, y + 3 * step * slope]] as Point[] },
   ]
-  const other = [
-    ['E', x + step, y - step * slope],
-    ['F', x + 2 * step, y + step * slope],
-    ['G', x - 2 * step, y],
-  ] as const
-  return { width: 119, height: 69, grid: { step, x: x % step, y: y % step }, marks: [
+  const other = ['E', 'F', 'G'].map((label, i) => ({ label, u: points[2 * i]!, v: points[2 * i + 1]! }))
+  return { values: [slope, ...points], width: 119, height: 69, grid: { step, x: x % step, y: y % step }, marks: [
     ...families.flatMap(({ start, end, guide, axis }) => [
       line(axis, { solution: true }),
       ...guide.flatMap(([px, py], i) => [circle(px, py, .7, '#233950'), text(px + 3, py - 2, i === 0 ? start : end)]),
     ]),
-    ...other.flatMap(([label, px, py]) => [circle(px, py, .7, '#233950'), text(px + 3, py - 2, label)]),
+    ...other.flatMap(({ label, u, v }) => [
+      circle(x + u * step, y + v * slope * step, .7, '#233950'), text(x + u * step + 3, y + v * slope * step - 2, label),
+    ]),
     circle(x, y, .75, '#135b44', true), text(x + 3, y - 2, 'I', true),
   ], questions: [
     question('Trace les droites AB et CD. Écris I à leur intersection.', 'I est le point commun aux deux droites.'),
-    question('Quels points E, F et G sont sur AB ou sur CD ?', 'E est sur AB. F est sur CD. G est en dehors des deux droites.'),
+    question('Quels points E, F et G sont sur AB ou sur CD ?', other.map(({ label, u, v }) =>
+      label + (v === -u ? ' est sur AB.' : 2 * v === u ? ' est sur CD.' : ' est en dehors des deux droites.')).join(' ')),
   ] }
 }
 
@@ -368,31 +392,38 @@ function hiddenSides(rng: Rng, difficulty: Difficulty): MeasurementWorkshop {
   const square = pick(rng, [3, 4, 5])
   const width = int(rng, 2, 3), length = width + 2
   const green = length + 1
-  const redX = 70, redY = 8
-  const scale = 7
   const unit = difficulty === 'facile' ? 1 : difficulty === 'moyen' ? 10 : 100
-  return { width: 120, height: 57, marks: [
+  return buildHiddenSides(square * unit, length * unit, width * unit, green * unit)
+}
+
+export function buildHiddenSides(square: number, length: number, width: number, green: number): MeasurementWorkshop {
+  const redX = 70, redY = 8
+  const scale = Math.min(7, 39 / Math.max(square, length, width, green))
+  return { values: [square, length, width, green], width: 120, height: 57, marks: [
     polygon(rectangle(redX, redY, square * scale, square * scale), colors[1]),
     polygon(rectangle(9, 8, length * scale, width * scale), colors[3]),
-    polygon(rectangle(28, 36, green * scale, (width - 1) * scale), colors[2]),
+    polygon(rectangle(28, 36, green * scale, Math.min(14, (length + width - green) * scale)), colors[2]),
     polygon([[35, 12], [43, 8], [54, 9], [66, 5], [77, 10], [82, 18], [85, 29], [80, 39], [74, 43], [59, 44], [53, 50], [42, 45], [33, 47], [25, 41], [25, 27], [30, 19]], '#c5e5f1'),
-    text(16, 5, `${length * unit} cm`), text(16, 20, `${width * unit} cm`),
-    text(redX + square * scale + 6, redY + square * scale / 2, `${square * unit} cm`),
-    text(28 + green * scale / 2, 55, `${green * unit} cm`),
+    text(16, 5, `${format(length)} cm`), text(16, 20, `${format(width)} cm`),
+    text(redX + square * scale + 6, redY + square * scale / 2, `${format(square)} cm`),
+    text(28 + green * scale / 2, 55, `${format(green)} cm`),
   ], questions: [
-    question('Quel est le périmètre du carré orange ?', `4 × ${square * unit} = ${4 * square * unit} cm`),
-    question('Quel est le périmètre du rectangle violet ?', `2 × (${length * unit} + ${width * unit}) = ${2 * (length + width) * unit} cm`),
-    question('Le rectangle vert a le même périmètre que le violet. Quelle est sa largeur ?', `${(length + width) * unit} − ${green * unit} = ${(width - 1) * unit} cm`),
+    question('Quel est le périmètre du carré orange ?', `4 × ${format(square)} = ${format(4 * square)} cm`),
+    question('Quel est le périmètre du rectangle violet ?', `2 × (${format(length)} + ${format(width)}) = ${format(2 * (length + width))} cm`),
+    question('Le rectangle vert a le même périmètre que le violet. Quelle est sa largeur ?', `${format(length + width)} − ${format(green)} = ${format(length + width - green)} cm`),
   ] }
 }
 
 function polygonMeasures(rng: Rng): MeasurementWorkshop {
   const a = int(rng, 2, 4)
   const b = int(rng, 1, 3)
-  const x = a + 2, y = 2 * b + 1
+  return buildPolygonMeasures(a, a + 2, 2 * b + 1)
+}
+
+export function buildPolygonMeasures(a: number, x: number, y: number): MeasurementWorkshop {
   const triangle = [[9, 9], [9 + 6 * a, 9], [9, 9 + 8 * a]] as Point[]
   const rect = rectangle(56, 9, 10 * x, 10 * y)
-  return { width: 119, height: Math.max(9 + 8 * a, 9 + 10 * y) + 4, physical: true, marks: [
+  return { values: [a, x, y], width: 119, height: Math.max(9 + 8 * a, 9 + 10 * y) + 4, physical: true, marks: [
     polygon(triangle, colors[0]), text(13, 16, 'A'),
     polygon(rect, colors[1]), text(61, 16, 'B'),
   ], questions: [
@@ -425,8 +456,7 @@ function rotated(points: Point[], cx: number, cy: number, angle: number): Point[
   return points.map(([x, y]) => [cx + x * Math.cos(phi) - y * Math.sin(phi), cy + x * Math.sin(phi) + y * Math.cos(phi)])
 }
 
-function classifyFigures(rng: Rng): MeasurementWorkshop {
-  const examples: { name: string; points: Point[] }[] = [
+const quadrilaterals: { name: string; points: Point[] }[] = [
     { name: 'carré', points: rectangle(-8, -8, 16, 16) },
     { name: 'rectangle', points: rectangle(-12, -7, 24, 14) },
     { name: 'losange', points: [[-6, 0], [0, -11], [6, 0], [0, 11]] },
@@ -435,12 +465,21 @@ function classifyFigures(rng: Rng): MeasurementWorkshop {
     { name: 'cerf-volant', points: [[-7, 0], [0, -6], [7, 0], [0, 13]] },
     { name: 'flèche (cerf-volant concave)', points: [[-9, 8], [0, -12], [9, 8], [0, 3]] },
     { name: 'quadrilatère quelconque', points: [[-11, -8], [7, -9], [11, 8], [-6, 5]] },
-  ]
-  const figures = shuffle(rng, examples)
+]
+
+export const quadrilateralNames = quadrilaterals.map(({ name }) => name)
+
+function classifyFigures(rng: Rng): MeasurementWorkshop {
+  const order = shuffle(rng, quadrilaterals.map((_, i) => i))
+  return buildQuadrilateralClassification(order, order.map(() => int(rng, -27, 27)))
+}
+
+export function buildQuadrilateralClassification(order: number[], angles: number[]): MeasurementWorkshop {
+  const figures = order.map(index => quadrilaterals[index]!)
   const labels = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']
-  return { width: 119, height: 68, marks: figures.flatMap(({ points }, i) => {
+  return { values: [...order, ...angles], width: 119, height: 68, marks: figures.flatMap(({ points }, i) => {
     const x = 15 + 29.5 * (i % 4), y = 18 + 34 * Math.floor(i / 4)
-    return [polygon(rotated(points, x, y, int(rng, -27, 27)), colors[i % colors.length]), text(x, y + 15, labels[i]!)]
+    return [polygon(rotated(points, x, y, angles[i]!), colors[i % colors.length]), text(x, y + 15, labels[i]!)]
   }), questions: [
     question('Écris le nom le plus précis de chaque quadrilatère.', figures.map(({ name }, i) => `${labels[i]} · ${name}`).join('   ')),
     question('Quelle figure a quatre côtés égaux et quatre angles droits ?', `Le carré ${labels[figures.findIndex(figure => figure.name === 'carré')]}.`),
@@ -449,8 +488,12 @@ function classifyFigures(rng: Rng): MeasurementWorkshop {
 
 function areasToSort(rng: Rng): MeasurementWorkshop {
   const sizes = shuffle(rng, [[2, 2], [2, 3], [2, 4], [3, 3], [2, 5], [3, 4]])
+  return buildAreasToSort(sizes)
+}
+
+export function buildAreasToSort(sizes: number[][]): MeasurementWorkshop {
   const labels = ['A', 'B', 'C', 'D', 'E', 'F']
-  return { width: 119, height: 117, physical: true, marks: sizes.flatMap(([w, h], i) => {
+  return { values: sizes.flat(), width: 119, height: 117, physical: true, marks: sizes.flatMap(([w, h], i) => {
     const cx = i % 2 ? 88 : 30, cy = 20 + Math.floor(i / 2) * 38
     return [
       polygon(rotated(rectangle(-5 * h!, -5 * w!, 10 * h!, 10 * w!), cx, cy, i % 2 ? 10 : -12), colors[i]),
@@ -464,9 +507,13 @@ function areasToSort(rng: Rng): MeasurementWorkshop {
 }
 
 function metamorphosis(rng: Rng, level: Difficulty, variant?: number): MeasurementWorkshop {
-  const cell = 8, y = 12, x = 10
   const a = int(rng, 4, 6), b = pick(rng, [4, 6])
   const mode = variant ?? int(rng, 0, level === 'facile' ? 1 : 3)
+  return buildMetamorphosis(a, b, mode, level === 'facile' ? 1 : level === 'moyen' ? 10 : 100)
+}
+
+export function buildMetamorphosis(a: number, b: number, mode: number, areaPerCell: number): MeasurementWorkshop {
+  const cell = 8, y = 12, x = 10
   const points: Point[][] = [
     [[x + 2 * cell, y], [x + (a + 2) * cell, y], [x + a * cell, y + b * cell], [x, y + b * cell]],
     [[x + 3 * cell, y], [x + 6 * cell, y + b * cell / 2], [x + 3 * cell, y + b * cell], [x, y + b * cell / 2]],
@@ -474,7 +521,6 @@ function metamorphosis(rng: Rng, level: Difficulty, variant?: number): Measureme
     [[x, y], [x + a * cell, y + b * cell], [x, y + b * cell]],
   ]
   const width = mode === 1 ? 6 : a, height = mode === 0 ? b : b / 2
-  const areaPerCell = level === 'facile' ? 1 : level === 'moyen' ? 10 : 100
   const calculation = [width, height, ...(areaPerCell === 1 ? [] : [areaPerCell])].join(' × ')
   const base = y + b * cell
   const cutX = x + 2 * cell
@@ -488,7 +534,7 @@ function metamorphosis(rng: Rng, level: Difficulty, variant?: number): Measureme
     'Coupe à mi-hauteur. Partage la pointe en deux, puis tourne chaque morceau pour remplir un des coins.',
     'Coupe à mi-hauteur. Tourne le triangle du haut d’un demi-tour et place-le dans le coin.',
   ]
-  return { width: 130, height: base + 14, grid: { step: cell, x: x % cell, y: y % cell }, marks: [
+  return { values: [a, b, mode, areaPerCell], width: 138, height: base + 14, grid: { step: cell, x: x % cell, y: y % cell }, marks: [
     polygon(points[mode]!, '#e0eef4'), line(cut, { solution: true, dashed: true }),
     polygon(rectangle(82, y, width * cell, height * cell), 'none', true),
   ], questions: [

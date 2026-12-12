@@ -17,9 +17,12 @@ import { conversionPracticeEditor, conversionPracticeTypes } from './conversion-
 import { CONNECT_NUMBERS, drawingItem, drawingOutline } from './number-reading'
 import { DEFAULT_NUMBER_DRAWING, numberDrawingTemplates } from './number-drawing-templates'
 import { COMPLEX_PROBLEMS, complexProblemValueEditor } from './complex-problems'
+import { geometryValueEditor, hasGeometryValueEditor } from './libre-geometry-values'
+import { CHOOSE_MEASUREMENT_UNIT, COMPARE_MEASURES, measurementUnitEditor } from './measurement-practice'
 
 const TYPES = new Set([
   ...expressionPracticeTypes, ...functionExerciseTypes, ...conversionPracticeTypes, CONNECT_NUMBERS, COMPLEX_PROBLEMS,
+  CHOOSE_MEASUREMENT_UNIT, COMPARE_MEASURES,
   'nombres-groupements', 'nombres-intercaler', 'nombres-groupements-guide', 'nombres-droite-graduee',
   'problemes-addition', 'problemes-soustraction', 'problemes-add-sub', 'problemes-multiplication', 'problemes-division',
   'problemes-melange', 'problemes-donnees-utiles', 'problemes-lire-menu', 'problemes-courts-horaires',
@@ -30,7 +33,7 @@ const TYPES = new Set([
 ])
 
 export function hasEditableTextExercise(type: string): boolean {
-  return TYPES.has(type) || hasEditableWorkshop(type) || isProblemStudyType(type) || isGroupedProblem(type)
+  return TYPES.has(type) || hasEditableWorkshop(type) || hasGeometryValueEditor(type) || isProblemStudyType(type) || isGroupedProblem(type)
 }
 
 const choice = (label: string, value: number, options: readonly string[]) =>
@@ -64,6 +67,10 @@ export function textExerciseEditor(item: MathItem, type: string): MathEditorMode
   if (item.functionExercise) return functionExerciseEditor(item)
   if (item.conversionPractice) return conversionPracticeEditor(item)
   if (item.complexProblem) return complexProblemValueEditor(item)
+  const measure = measurementUnitEditor(item, type)
+  if (measure) return measure
+  const geometry = geometryValueEditor(item, type)
+  if (geometry) return geometry
   const workshop = workshopValueEditor(item, type)
   if (workshop) return workshop
   const numbers = problemNumberSource(item)

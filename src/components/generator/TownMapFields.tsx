@@ -3,7 +3,6 @@ import { townMapPresentationFor, townMapLayerLabels, townMapLayers, type TownMap
 import { TOWN_MAP_RELIEF } from '@/math/town-map-relief'
 import { originalTownMap, townMapScenes } from '@/math/town-map-scenes'
 import type { ExerciseBlock } from '@/math/types'
-import { clearLibreContentFreeze } from './page-helpers'
 import { SelectBox } from './SelectBox'
 
 export function TownMapFields({ block, updatePage }: {
@@ -26,7 +25,7 @@ export function TownMapFields({ block, updatePage }: {
 
   return <>
     <SelectBox label="Plan" value={relief && block.townMapScene === originalTownMap.id ? '' : block.townMapScene ?? ''}
-      onChange={value => updatePage({ ...clearLibreContentFreeze(), townMapScene: value || undefined })}>
+      onChange={value => updatePage({ townMapScene: value || undefined })}>
       <option value="">Aléatoire</option>
       {townMapScenes.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
       {!relief && <option value={originalTownMap.id}>Vallée d’origine</option>}

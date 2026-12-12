@@ -1,10 +1,13 @@
 import { fmt } from './column-arith'
+import { control, numericQuestionModel } from './libre-question-values'
+import { convertValue, type ConvertFamily } from '@/tpm/convert-units'
 import { calcBound } from './difficulty'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
 export const CHOOSE_MEASUREMENT_UNIT = 'grandeurs-choisir-unite'
+export const COMPARE_MEASURES = 'mesures-comparer-grandeurs'
 export const READ_MASS_SCALE = 'grandeurs-lire-balance'
 export const READ_CAPACITY_SCALE = 'grandeurs-lire-doseur'
 export const READ_DURATION_SCALE = 'grandeurs-lire-minuteur'
@@ -42,6 +45,41 @@ function chooseUnitItems(rng: Rng, count: number): MathItem[] {
   return prompts.slice(0, count).map(([prompt, answer]) => ({
     layout: 'select', prompt, answer, options: shuffle(rng, unitOptions.find(options => options.some(unit => unit === answer))!),
   }))
+}
+
+export function measurementUnitEditor(item: MathItem, type: string) {
+  const model = numericQuestionModel(item, true)
+  if (type === CHOOSE_MEASUREMENT_UNIT) {
+    const expected = unitsInContext.findIndex(([prompt, unit]) => prompt === item.prompt || unit === item.answer)
+    if (expected < 0) return
+    const numeric = /\d+(?:[.,]\d+)?/
+    const read = (text: string) => Number(text.match(numeric)?.[0]?.replace(',', '.'))
+    const choices = unitsInContext.map(([prompt]) => prompt.replace(numeric, '…').replace(/ …$/u, ''))
+    return model([
+      { ...control('Situation', expected, 0, choices.length - 1), options: choices },
+      control('Mesure à compléter', read(item.prompt ?? ''), .01, 1_000_000, false),
+    ], ([situation, amount], position) => {
+      const [prompt, answer] = unitsInContext[situation!]!
+      const value = position === 0 ? read(prompt) : amount!
+      const options = answer === item.answer ? item.options
+        : unitOptions.find(options => options.some(option => option === answer))?.slice()
+      return { prompt: prompt.replace(numeric, fmt(value)), answer, options }
+    })
+  }
+  if (type === COMPARE_MEASURES) {
+    const pair = [item.left, item.right].map(text => /^(\d+(?:[,.]\d+)?)\s+(\S+)$/u.exec(text ?? ''))
+    if (pair.some(match => !match)) return
+    const [a, b] = pair.map(match => Number(match![1]!.replace(',', '.')))
+    const from = pair[0]![2]!, to = pair[1]![2]!
+    const family: ConvertFamily = ['kg', 'g'].includes(from) ? 'poids' : ['mL', 'L'].includes(from) ? 'litre' : 'temps'
+    return model([control('Mesure de gauche (' + from + ')', a!, 0, 1_000_000, false),
+      control('Mesure de droite (' + to + ')', b!, 0, 1_000_000, false)], ([left, right]) => {
+      const converted = convertValue(left!, from, to, family)
+      if (converted == null) return 'Choisissez des unités de la même grandeur.'
+      return { left: fmt(left!) + ' ' + from, right: fmt(right!) + ' ' + to,
+        answer: Math.abs(converted - right!) < 1e-9 ? '=' : converted < right! ? '<' : '>' }
+    })
+  }
 }
 
 const quantities = [
@@ -87,7 +125,7 @@ export function tryGenerateMeasurementPractice(
     const kind = measurementScales[typeId as keyof typeof measurementScales]
     return Array.from({ length: count }, () => readMeasurement(rng, kind, difficulty))
   }
-  if (typeId !== 'mesures-lire-instrument' && typeId !== 'mesures-comparer-grandeurs') return undefined
+  if (typeId !== 'mesures-lire-instrument' && typeId !== COMPARE_MEASURES) return undefined
   const generate = typeId === 'mesures-lire-instrument' ? readMeasurement : compareMeasurement
   const start = int(rng, 0, quantities.length - 1)
   return shuffle(rng, Array.from({ length: count }, (_, index) => generate(rng, index + start, difficulty)))

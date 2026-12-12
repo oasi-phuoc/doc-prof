@@ -44,7 +44,8 @@ export function cubicUnits(amount: number, unit: 'dm' | 'm', toSmaller = true): 
   const next = unit === 'dm' ? 'cm' : 'dm'
   const project = projection(95, 54)
   const grid = Array.from({ length: 11 }, (_, i) => 13 + i * 4)
-  return { width: 150, height: 67, calculationDraft: true, marks: [
+  return {
+    values: [amount, Number(unit === 'm'), Number(toSmaller)], width: 150, height: 67, calculationDraft: true, marks: [
     text(33, 8, 'Une couche'), text(117, 8, 'Le cube entier'),
     ...grid.flatMap((x, i) => [line([[x, 13], [x, 53]]), line([[13, 13 + i * 4], [53, 13 + i * 4]])]),
     ...box(project, 30, 30, 30, blue),
@@ -67,7 +68,8 @@ export function triangularPrism(base: number, altitude: number, depth: number): 
   const w = 50, d = 33, h = 32
   const baseArea = base * altitude / 2
   const triangle: SpacePoint[] = [[0, 0, 0], [w, 0, 0], [0, 0, h]]
-  return { width: 146, height: 69, calculationDraft: true, marks: [
+  return {
+    values: [base, altitude, depth], width: 146, height: 69, calculationDraft: true, marks: [
     surface(projected(project, [[0, 0, h], [w, 0, 0], [w, d, 0], [0, d, h]]), blue),
     surface(triangle.map(project), green),
     line(projected(project, [[0, 0, 0], [0, d, 0], [w, d, 0]]), true),
@@ -85,7 +87,8 @@ export function triangularPrism(base: number, altitude: number, depth: number): 
 export function cylindricalTank(diameter: number, height: number): MeasurementWorkshop {
   const cx = 71, rx = 31, ry = 6, top = 15, bottom = 53
   const radius = diameter / 2
-  return { width: 146, height: 65, calculationDraft: true, marks: [
+  return {
+    values: [diameter, height], width: 146, height: 65, calculationDraft: true, marks: [
     surface([[cx - rx, top], [cx + rx, top], ...ellipse(cx, bottom, rx, ry, 0, Math.PI)], blue),
     surface(ellipse(cx, top, rx, ry), green),
     line(ellipse(cx, bottom, rx, ry, Math.PI, 2 * Math.PI), true),
@@ -105,7 +108,8 @@ export function comparePyramid(side: number, height: number): MeasurementWorksho
   const foot = second([w / 2, d / 2, 0]), apex = second([w / 2, d / 2, h])
   const a = second([0, 0, 0]), b = second([w, 0, 0]), c = second([w, d, 0]), e = second([0, d, 0])
   const volume = side ** 2 * height
-  return { width: 146, height: 69, calculationDraft: true, marks: [
+  return {
+    values: [side, height], width: 146, height: 69, calculationDraft: true, marks: [
     text(34, 9, 'Prisme droit'), text(113, 9, 'Pyramide'),
     ...box(first, w, d, h, blue),
     surface([a, b, apex], coral), surface([b, c, apex], coral),
@@ -127,7 +131,8 @@ export function steppedSolid(length: number, depth: number, lower: number, upper
   const top = projection(22, 56 - h1)
   const bottomVolume = length * depth * lower
   const topVolume = upperLength * depth * upper
-  return { width: 142, height: 68, calculationDraft: true, marks: [
+  return {
+    values: [length, depth, lower, upperLength, upper], width: 142, height: 68, calculationDraft: true, marks: [
     ...box(project, w, d, h1, blue), ...box(top, w2, d, h2, coral),
     text(39, 47, 'A'), text(22 + w2 / 2, 26, 'B'),
     text(20, 48, lower + ' cm', 'end'), text(20, 29, upper + ' cm', 'end'),
@@ -146,7 +151,8 @@ export function notchedSolid(length: number, depth: number, height: number, cutL
   const cut = w * cutLength / length
   const low = h * (height - cutHeight) / height
   const front: SpacePoint[] = [[0, 0, 0], [w, 0, 0], [w, 0, low], [w - cut, 0, low], [w - cut, 0, h], [0, 0, h]]
-  return { width: 146, height: 69, calculationDraft: true, marks: [
+  return {
+    values: [length, depth, height, cutLength, cutHeight], width: 146, height: 69, calculationDraft: true, marks: [
     surface(front.map(project), blue),
     surface(projected(project, [[0, 0, h], [w - cut, 0, h], [w - cut, d, h], [0, d, h]]), blue),
     surface(projected(project, [[w - cut, 0, h], [w - cut, d, h], [w - cut, d, low], [w - cut, 0, low]]), blue),
@@ -177,7 +183,8 @@ function tank(x: number, fillHeight: number, stone = false): DrawingMark[] {
 export function aquariumCapacity(length: number, depth: number, height: number, water: number): MeasurementWorkshop {
   const baseArea = length * depth
   const level = 39 * water / height
-  return { width: 140, height: 64, calculationDraft: true, marks: [
+  return {
+    values: [length, depth, height, water], width: 140, height: 64, calculationDraft: true, marks: [
     ...tank(44, level),
     line([[44, 13], [56, 6], [102, 6], [102, 45], [90, 52]]),
     line([[90, 13], [102, 6]]), line([[44, 13], [90, 13]], true),
@@ -195,7 +202,8 @@ export function aquariumCapacity(length: number, depth: number, height: number, 
 export function waterDisplacement(baseLength: number, baseWidth: number, before: number, rise: number): MeasurementWorkshop {
   const after = before + rise
   const scale = 2
-  return { width: 158, height: 65, calculationDraft: true, marks: [
+  return {
+    values: [baseLength, baseWidth, before, rise], width: 158, height: 65, calculationDraft: true, marks: [
     text(33, 8, 'Avant'), text(112, 8, 'Après immersion'),
     ...tank(10, before * scale), ...tank(89, after * scale, true),
     { kind: 'line', points: [[60, 52 - before * scale], [60, 52]], endMarks: true },
@@ -213,7 +221,8 @@ export function waterDisplacement(baseLength: number, baseWidth: number, before:
 
 export function compareBalls(radius: number): MeasurementWorkshop {
   const balls = [[30, 10, radius], [101, 20, 2 * radius]] as const
-  return { width: 144, height: 60, calculationDraft: true, marks: balls.flatMap(([x, r, value], i) => [
+  return {
+    values: [radius], width: 144, height: 60, calculationDraft: true, marks: balls.flatMap(([x, r, value], i) => [
     { kind: 'circle' as const, at: [x, 32] as Point, radius: r, outline: true, fill: i ? blue : coral },
     line(ellipse(x, 32, r, r * 0.22, Math.PI, 2 * Math.PI), true),
     line(ellipse(x, 32, r, r * 0.22, 0, Math.PI)),

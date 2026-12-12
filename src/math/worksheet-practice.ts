@@ -798,7 +798,7 @@ export function worksheetPracticeItems(type: string, count: number, rng: Rng, le
   if (isPercentagePractice(type)) return percentagePracticeItems(type, count, rng, level, variant)
   if (isOperationPropertyPractice(type)) return operationPropertyItems(type, count, rng, level, variant)
   if (isVisualShapesPractice(type)) return visualShapesItems(type, count, rng)
-  if (isPythagorasPractice(type)) return pythagorasItems(type, count, rng, level, variant)
+  if (isPythagorasPractice(type)) return pythagorasItems(type, count, rng, level, variant, range)
   if (isPowerPractice(type)) return powerPracticeItems(type, count, rng, level, variant)
   if (isArithmeticMosaic(type)) {
     const mosaics = arithmeticMosaics(type, rng, count, range)

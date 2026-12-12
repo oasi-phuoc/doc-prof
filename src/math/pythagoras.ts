@@ -1,6 +1,7 @@
 import { fmt } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseType, MathItem } from './types'
+import { noWorksheetValues, type NumberRange } from './difficulty'
 
 export const PYTHAGORAS_TOPIC = 'pythagore'
 export const PYTHAGORAS_IDENTIFY = 'pythagore-reperer-hypotenuse'
@@ -166,6 +167,72 @@ export const gridLength = (item: Extract<PythagorasPractice, { kind: 'grid' }>):
 
 const triples: TriangleSides[] = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15], [12, 16, 20], [12, 5, 13]]
 const smallTriples = triples.slice(0, 4)
+export const hasPythagorasValues = (type: string) => type === PYTHAGORAS_SQUARES || type === PYTHAGORAS_HYPOTENUSE ||
+  type === PYTHAGORAS_LEG || type === PYTHAGORAS_CHECK || type === PYTHAGORAS_GRID || type === PYTHAGORAS_CONTEXT
+
+function boundedTriangle(rng: Rng, item: PythagorasPractice, range: NumberRange): PythagorasPractice | undefined {
+  if (!('missing' in item) && !('sides' in item) && item.kind !== 'grid') return item
+  const max = Math.min(item.kind === 'grid' ? 9 : 99, range.max)
+  const scale = item.kind === 'grid' || !range.decimals || range.places === 0 ? 1 : 10
+  const low = Math.max(Math.ceil(scale * range.min - 1e-8), item.kind === 'grid' ? 2 : 1)
+  const high = Math.floor(scale * max + 1e-8)
+  const limit = range.resultMax ?? Infinity
+  if (high < low) return
+  const select = (a: number, b: number) => low <= a && a <= high && low <= b && b <= high
+  if (item.kind === 'grid') {
+    const pairs = Array.from({ length: high - low + 1 }, (_, i) => low + i).flatMap(a =>
+      Array.from({ length: high - low + 1 }, (_, i) => low + i).filter(b => Math.hypot(a, b) <= limit + 1e-8).map(b => [a, b]))
+    if (!pairs.length) return
+    const [columns, rows] = pick(rng, pairs)
+    return { ...item, columns: columns!, rows: rows!, round: !Number.isInteger(Math.hypot(columns!, rows!)) }
+  }
+  // Le triplet est calculé sur des entiers puis remis à l’échelle de la fiche.
+  const validTriples: TriangleSides[] = []
+  const leg = 'missing' in item && item.missing === 'leg'
+  const upper = Math.min(high * 2, Math.floor(scale * (item.kind === 'squares' ? Math.sqrt(limit)
+    : item.kind === 'check' || leg ? max : limit)))
+  for (let m = 2; m * m < upper; m++) {
+    for (let n = 1; n < m; n++) {
+      const x = m * m - n * n, y = 2 * m * n, z = m * m + n * n
+      for (let multiple = Math.max(1, Math.ceil(low / (leg ? Math.max(x, y) : Math.min(x, y))));
+        z * multiple <= upper; multiple++) {
+        const a = x * multiple, b = y * multiple, c = z * multiple
+        const accepted = item.kind === 'squares' || item.kind === 'check' ? select(a, b) && c <= high
+          : leg ? c <= high && (a <= limit * scale + 1e-8 && select(b, c) || b <= limit * scale + 1e-8 && select(a, c))
+            : select(a, b)
+        if (accepted) validTriples.push([a / scale, b / scale, c / scale])
+      }
+    }
+  }
+  if (item.kind === 'squares') return validTriples.length ? { ...item, sides: pick(rng, validTriples) } : undefined
+  if (item.kind === 'check') {
+    const same = triangleCheck(item.sides).right
+    if (same && validTriples.length) return { ...item, sides: pick(rng, validTriples) }
+    const a = int(rng, low, high) / scale
+    const b = int(rng, low, high) / scale
+    const c = Math.min(max, Math.max(a, b))
+    return { ...item, sides: [a, b, c] }
+  }
+  const missing = item.missing
+  if (!item.round) {
+    if (!validTriples.length) return
+    const [a, b, c] = pick(rng, validTriples)
+    if (missing === 'hypotenuse') return { ...item, a, given: b }
+    return { ...item, a: b <= limit + 1e-8 && select(a * scale, c * scale) ? a : b, given: c }
+  }
+  const cap = limit * scale
+  const candidates: [number, number][] = []
+  for (let a = low; a <= high; a++) {
+    const min = missing === 'leg' ? a + 1 : low
+    const maxGiven = Math.min(high, Math.floor(Math.sqrt((missing === 'hypotenuse' ? cap ** 2 - a ** 2 : cap ** 2 + a ** 2)) + 1e-8))
+    if (!(min <= maxGiven)) continue
+    const given = int(rng, min, maxGiven)
+    candidates.push([a / scale, given / scale])
+  }
+  if (!candidates.length) return
+  const [a, given] = pick(rng, candidates)
+  return { ...item, a, given }
+}
 
 function randomLength(rng: Rng, level: Difficulty, missing: PythagorasLength['missing'], round: boolean): PythagorasLength {
   const [a, b, c] = pick(rng, level === 'facile' ? smallTriples : triples)
@@ -180,7 +247,8 @@ function randomLength(rng: Rng, level: Difficulty, missing: PythagorasLength['mi
   return { a: a * scale / 10, given: (missing === 'hypotenuse' ? b : c) * scale / 10, missing, round }
 }
 
-export function pythagorasItems(type: keyof typeof definitions, count: number, rng: Rng, level: Difficulty, variant?: string): MathItem[] {
+export function pythagorasItems(type: keyof typeof definitions, count: number, rng: Rng, level: Difficulty, variant?: string,
+  range?: NumberRange): MathItem[] {
   const names = shuffle(rng, ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'R', 'S', 'T', 'U', 'V', 'X', 'Y', 'Z'])
   const scenes = shuffle(rng, ['ladder', 'room', 'ramp', 'mast'] as const)
   const gridPairs = shuffle(rng, [[3, 4], [6, 8], [8, 6], [4, 3], [4, 5], [6, 5], [7, 5], [8, 3]] as const)
@@ -233,6 +301,7 @@ export function pythagorasItems(type: keyof typeof definitions, count: number, r
         break
       }
     }
-    return { layout: 'picture-math', worksheetPractice: { pythagoras }, answer: pythagorasAnswer(pythagoras) }
+    const next = range ? boundedTriangle(rng, pythagoras, range) : pythagoras
+    return next ? { layout: 'picture-math', worksheetPractice: { pythagoras: next }, answer: pythagorasAnswer(next) } : noWorksheetValues()
   })
 }

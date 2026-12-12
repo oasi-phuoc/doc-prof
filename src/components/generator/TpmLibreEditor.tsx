@@ -993,16 +993,26 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
 }) {
   const drafts = model.useDrafts ? model.controls.map((_, index) => transientInput(transient, item, 'tracé-' + index)) : undefined
   const values = drafts?.map(draft => draft?.value === undefined ? null : parseFrNumber(draft.value))
+  const commit = (next: MathItem) => {
+    drafts?.forEach(draft => { if (draft?.value !== undefined) draft.write(null) })
+    onChange(next)
+  }
   return <div className="libre-inline-triple">
     {positions.map(position => {
       const { label, value, min, max, integer, options, step } = model.controls[position]!
+      const pending = drafts?.[position]
+      const pendingResult = options && pending?.value !== undefined
+        ? model.change(position, Number(pending.value), values) : undefined
       return <Field key={position} label={label}>
-        {options ? <LineSelect value={String(value)} ariaLabel={label}
+        {options ? <><LineSelect value={pending?.value ?? String(value)} ariaLabel={label}
           options={options.map((label, index) => ({ label, value: String(index) }))}
           onChange={selected => {
-            const next = model.change(position, Number(selected))
-            if (typeof next !== 'string') onChange(next)
-          }} /> : (
+            const next = model.change(position, Number(selected), values)
+            if (typeof next === 'string') pending?.write(selected)
+            else commit(next)
+          }} />
+          {typeof pendingResult === 'string' && <small className="libre-field-error" role="alert">{pendingResult}</small>}
+        </> : (
           <NumInput compact value={fmt(value)} ariaLabel={label} applyWhileTyping
             min={min} max={max} step={step ?? (integer === false ? 0.01 : 1)}
             transient={transientInput(transient, item, 'tracé-' + position)}
@@ -1014,10 +1024,7 @@ function MathValueFields({ model, item, transient, onChange, positions = model.c
               const number = parseFrNumber(raw)
               if (number == null) return
               const next = model.change(position, number, values)
-              if (typeof next !== 'string') {
-                drafts?.forEach(draft => { if (draft?.value !== undefined) draft.write(null) })
-                onChange(next)
-              }
+              if (typeof next !== 'string') commit(next)
             }} />
         )}
       </Field>

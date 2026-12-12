@@ -1023,7 +1023,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 activeBlock.exerciseType === POINT_CLOUD_WORKSHOP) && (
                 <SelectBox label="Nombre de figures"
                   value={String(workshopFigureCount(activeBlock.exerciseType, activeBlock.geometryWorkshopFigureCount))}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopFigureCount: Number(value), count: 1 })}>
+                  onChange={value => updatePage({ geometryWorkshopFigureCount: Number(value), count: 1 })}>
                   {(activeBlock.exerciseType === CIRCLE_SHAPE_WORKSHOP
                     ? Array.from({ length: 27 }, (_, i) => i + 4)
                     : Array.from({ length: 8 }, (_, i) => i + 1)).map(count => <option key={count} value={count}>{count}</option>)}

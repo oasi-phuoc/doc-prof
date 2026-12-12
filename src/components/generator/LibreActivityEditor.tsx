@@ -4,6 +4,9 @@ import { decimalBoundsExerciseType } from '@/math/number-intervals'
 import { freeDecimalPlaces } from '@/math/difficulty'
 import { isGroupedProblem } from '@/math/grouped-problems'
 import { changeCountingCollection, COUNT_COLLECTIONS } from '@/math/counting-collections'
+import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from '@/math/geometry-workshop'
+import { TOWN_MAP } from '@/math/town-map'
+import { REAL_MAP_TYPE } from '@/math/guided-practice'
 import { useState } from 'react'
 import type { ExerciseBlock, MathItem, WorksheetPage } from '@/math/types'
 import type { GameTemplate } from '@/jeux/templates'
@@ -282,7 +285,8 @@ export function LibreActivityEditor({
   const schoolVocabulary = isSchoolKind(activeBlock.exerciseType, 'lexique')
   const vocabContent = grammarWordVocab && (schoolVocabulary ? halfEditor?.content ?? grammarWordVocab : grammarWordVocab)
   const editedActivityId = halfEditor?.id ?? arithmeticId
-  const resizedIllustration = isFishingPractice(activeBlock.exerciseType) || activeBlock.exerciseType === SUM_BUBBLES
+  const resizedIllustration = isFishingPractice(activeBlock.exerciseType) ||
+    [SUM_BUBBLES, CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, TOWN_MAP, REAL_MAP_TYPE].includes(activeBlock.exerciseType)
     ? renderedBlock?.items : undefined
   const legacyQuantities = (liveArithmetic || countCollections) && Boolean(activeBlock.countingCollectionQuantities)
   const renderedQuantities = legacyQuantities ? arithmeticContent?.items : undefined

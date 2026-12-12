@@ -101,7 +101,11 @@ export function GeoBlock({
       </div>
     )
   }
-  if (item.figure && item.figureAppearance) return <NamingFigure item={item} mode={mode} />
+  if (item.figure && item.figureAppearance && !item.propertyLines) return <NamingFigure item={item} mode={mode} />
+  const geometry = <GeometryFigure type={item.figure} dims={item.dims} />
+  const figure = item.figureAppearance ? <div style={{
+    transform: `rotate(${item.figureAppearance.angle}deg) scale(${item.figureAppearance.scale})`,
+  }}>{geometry}</div> : geometry
   if (item.geoNameCard) {
     const lines = item.propertyLines ?? []
     return (
@@ -111,7 +115,7 @@ export function GeoBlock({
             {item.compositeScene ? (
               <CompositeFigure scene={item.compositeScene} />
             ) : (
-              <GeometryFigure type={item.figure} dims={item.dims} />
+              figure
             )}
           </div>
           <div className="geo-name-card-answers">
@@ -135,7 +139,7 @@ export function GeoBlock({
       {item.compositeScene ? (
         <CompositeFigure scene={item.compositeScene} />
       ) : (
-        <GeometryFigure type={item.figure} dims={item.dims} />
+        figure
       )}
       {(item.calcAnswer || item.responseAnswer) && !item.propertyLines ? (
         <div className={`draft-pad draft-pad-geo ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul">

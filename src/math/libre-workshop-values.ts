@@ -18,6 +18,8 @@ import { isWorksheetPractice } from './worksheet-practice'
 import { countingValueEditor, hasCountingValues } from './libre-counting-values'
 import { hasMentalValues, mentalValueEditor } from './libre-mental-values'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
+import { measurementWorkshopGeometryEditor } from './libre-measurement-workshops'
+import { isMeasurementWorkshop } from './measurement-workshop'
 
 const measurementTypes = new Set([
   'grandeurs-segments-a-mesurer', 'grandeurs-petits-traits', 'grandeurs-trace-et-mesure',
@@ -25,14 +27,15 @@ const measurementTypes = new Set([
 ])
 
 export function hasEditableWorkshop(type: string): boolean {
-  return measurementTypes.has(type) || isAreaExercise(type) || Object.values(pictureTypes).some((id) => id === type) ||
+  return measurementTypes.has(type) || isMeasurementWorkshop(type) || isAreaExercise(type) || Object.values(pictureTypes).some((id) => id === type) ||
     hasNumberWorkshopFields(type) || hasIllustratedArithmeticValues(type) || hasPictureMathValues(type) || hasComparisonValues(type) ||
     isWorksheetPractice(type) || hasCountingValues(type) || hasMentalValues(type) || chartExerciseTypes.some(({ id }) => id === type)
 }
 
 export function workshopValueEditor(item: MathItem, type: string): MathEditorModel | undefined {
   const illustrated = illustratedArithmeticValueEditor(item) ?? measurementPictureEditor(item) ?? pictureMathEditor(item) ??
-    comparisonValueEditor(item) ?? countingValueEditor(item) ?? worksheetPracticeValueEditor(item, type) ?? mentalValueEditor(item)
+    comparisonValueEditor(item) ?? countingValueEditor(item) ?? worksheetPracticeValueEditor(item, type) ??
+    mentalValueEditor(item) ?? measurementWorkshopGeometryEditor(item, type)
   if (illustrated) return illustrated
   const model = numericQuestionModel(item)
   const workshop = item.numberWorkshop

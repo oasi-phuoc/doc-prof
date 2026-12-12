@@ -10,6 +10,7 @@ import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureForm, divisionPictureStyle, 
 import type { ExerciseBlock } from '@/math/types'
 import { worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, worksheetValueKind, worksheetValueRange, type WorksheetValueFields } from '@/math/worksheet-values'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
+import { hasPythagorasValues } from '@/math/pythagoras'
 
 export type ApplyMathValues = (fields: WorksheetValueFields, all: boolean) => { applied: number; message: string }
 
@@ -23,6 +24,7 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   onGridColumnsChange: (columns: number) => void
 }) {
   const range = worksheetValueRange(block)!
+  const precisionOptions = hasPythagorasValues(block.exerciseType) ? decimalPlaceOptions.slice(0, 2) : decimalPlaceOptions
   const kind = worksheetValueKind(block)
   const operation = worksheetOperandOperation(block.exerciseType)
   const divisionPicture = block.exerciseType === ILLUSTRATED_DIVISION
@@ -200,7 +202,7 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
           <SelectBox label={operation ? `${operands[0]} · décimales` : separatePrecision ? 'Décimales du 1er nombre' : 'Chiffres après la virgule'}
             value={String(freeDecimalPlaces(fields.numberDecimalPlaces))}
             onChange={value => change({ numberDecimalPlaces: Number(value) })}>
-            {decimalPlaceOptions}
+            {precisionOptions}
           </SelectBox>
           {separatePrecision && !integerDivisor && <SelectBox label={operation ? `${operands[1]} · décimales` : 'Décimales du 2e nombre'}
             value={String(freeDecimalPlaces(fields.numberSecondDecimalPlaces))}

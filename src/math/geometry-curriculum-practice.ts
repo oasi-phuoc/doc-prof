@@ -27,7 +27,8 @@ function grid(x: number, y: number, columns: number, rows: number, step: number)
   ]
 }
 
-export function figureContours(order: readonly string[]): MeasurementWorkshop {
+export const contourNames = ['triangle', 'cercle', 'ouvert', 'pentagone'] as const
+export function figureContours(order: readonly (typeof contourNames)[number][]): MeasurementWorkshop {
   const shape: Record<string, (x: number) => DrawingMark> = {
     triangle: x => polygon([[x + 7, 8], [x + 25, 27], [x, 31]], green),
     cercle: x => ({ kind: 'circle', at: [x + 13, 20], radius: 11, fill: 'none', outline: true }),
@@ -35,8 +36,9 @@ export function figureContours(order: readonly string[]): MeasurementWorkshop {
     pentagone: x => polygon([[x, 17], [x + 10, 7], [x + 25, 13], [x + 23, 28], [x + 4, 31]], coral),
   }
   const letters = ['A', 'B', 'C', 'D']
-  const letter = (name: string) => letters[order.indexOf(name)]!
-  return { width: 144, height: 44, marks: order.flatMap((name, i) => [
+  const letter = (name: (typeof contourNames)[number]) => letters[order.indexOf(name)]!
+  return {
+    values: order.map(name => contourNames.indexOf(name)), width: 144, height: 44, marks: order.flatMap((name, i) => [
     shape[name]!(6 + 36 * i), label(19 + 36 * i, 40, letters[i]!),
   ]), questions: [
     answer('Quelle ligne est ouverte ?', letter('ouvert'), letters),
@@ -59,12 +61,13 @@ export function squareConstruction(): MeasurementWorkshop {
 }
 
 export function measureWithTwoUnits(groups: number, ratio: number): MeasurementWorkshop {
-  const small = 11
+  const small = Math.min(11, 138 / (groups * ratio))
   const large = small * ratio
   const start = (150 - groups * large) / 2
   const strip = (size: number, count: number, y: number, fill: string) =>
     Array.from({ length: count }, (_, i) => rectangle(start + i * size, y, size, 6, fill))
-  return { width: 150, height: 54, marks: [
+  return {
+    values: [groups, ratio], width: 150, height: 54, marks: [
     label(75, 6, 'Longueur à mesurer'),
     line([[start, 12], [start + groups * large, 12]], { endMarks: true }),
     label(75, 22, 'Avec la petite unité'),
@@ -94,7 +97,8 @@ export function readProtractor(degrees: number, fromRight: boolean): Measurement
   ])
   const base = at(fromRight ? 0 : 180, 58)
   const ray = at(fromRight ? degrees : 180 - degrees, 60)
-  return { width: 146, height: 69, marks: [
+  return {
+    values: [degrees, Number(fromRight)], width: 146, height: 69, marks: [
     arc(46), arc(42), ...ticks, ...numbers, line([at(0, 55), at(180, 55)]),
     { kind: 'line', points: [base, [x, y], ray], emphasis: true }, dot(x, y),
   ], questions: [
@@ -108,9 +112,13 @@ export function readProtractor(degrees: number, fromRight: boolean): Measurement
 function missingPile(rng: Rng): MeasurementWorkshop {
   const heights = shuffle(rng, [0, 0, 1, 1, 2, 2, 3, int(rng, 2, 4), int(rng, 1, 4)])
   const hidden = pick(rng, heights.flatMap((height, i) => height > 0 ? [i] : []))
+  return buildMissingPile(heights, hidden)
+}
+
+export function buildMissingPile(heights: number[], hidden: number): MeasurementWorkshop {
   const total = heights.reduce((sum, height) => sum + height, 0)
   const step = 13
-  return { width: 125, height: 55, marks: [
+  return { values: [...heights, hidden], width: 125, height: 55, marks: [
     label(62.5, 7, 'Total : ' + total + ' cubes'),
     ...grid(43, 12, 3, 3, step),
     ...heights.flatMap((height, index) => {
@@ -121,14 +129,16 @@ function missingPile(rng: Rng): MeasurementWorkshop {
       ]
     }),
   ], questions: [
-    answer('Combien de cases du plan sont occupées ?', '7 cases'),
+    answer('Combien de cases du plan sont occupées ?', heights.filter(Boolean).length + ' cases'),
     answer('Combien de cubes y a-t-il dans la pile marquée d’un point d’interrogation ?', String(heights[hidden]) + ' cubes'),
   ] }
 }
 
 export function planScale(scale: number, ab: number, bc: number): MeasurementWorkshop {
-  const middle = 15 + ab * 12, end = middle + bc * 12
-  return { width: 150, height: 53, marks: [
+  const step = Math.min(12, 120 / (ab + bc))
+  const middle = 15 + ab * step, end = middle + bc * step
+  return {
+    values: [scale, ab, bc], width: 150, height: 53, marks: [
     label(12, 10, 'Échelle : 1 cm représente ' + scale + ' m', 'start'),
     line([[15, 30], [middle, 30], [end, 30]]),
     ...[15, middle, end].flatMap((x, i) => [dot(x, 30, 1.2), label(x, 24, ['A', 'B', 'C'][i]!)]),
@@ -145,7 +155,8 @@ export function sharedPerimeter(a: number, b: number, h: number): MeasurementWor
   const scale = Math.min(116 / (a + b), 28 / h)
   const left = (146 - (a + b) * scale) / 2, shared = left + a * scale, right = shared + b * scale
   const top = 14, bottom = top + h * scale
-  return { width: 146, height: 56, marks: [
+  return {
+    values: [a, b, h], width: 146, height: 56, marks: [
     rectangle(left, top, a * scale, h * scale, green), rectangle(shared, top, b * scale, h * scale, blue),
     label((left + shared) / 2, 10, a + ' m'), label((shared + right) / 2, 10, b + ' m'),
     label(left - 2, (top + bottom) / 2 + 1, h + ' m', 'end'),
@@ -160,7 +171,8 @@ export function sharedPerimeter(a: number, b: number, h: number): MeasurementWor
 
 export function areaHalfCells(size: number, mirrored: boolean): MeasurementWorkshop {
   const step = 8, side = size * step, x = (114 - side) / 2, y = 8
-  return { width: 114, height: side + 25, marks: [
+  return {
+    values: [size, Number(mirrored)], width: 114, height: side + 25, marks: [
     polygon([[x, y + side], [x + side, y + side], [mirrored ? x + side : x, y]], blue),
     ...grid(x, y, size, size, step),
     label(57, y + side + 9, 'Un carreau entier vaut 1 cm².'),
@@ -174,7 +186,8 @@ export function areaHalfCells(size: number, mirrored: boolean): MeasurementWorks
 export function cubeLayers(rows: number, middle: number, upper: number): MeasurementWorkshop {
   const step = 8
   const counts = [rows * 4, middle, upper]
-  return { width: 144, height: 53, marks: [
+  return {
+    values: [rows, middle, upper], width: 144, height: Math.max(53, 21 + rows * step), marks: [
     ...counts.flatMap((count, index) => {
       const x = 4 + index * 47, y = 12
       return [
@@ -183,7 +196,7 @@ export function cubeLayers(rows: number, middle: number, upper: number): Measure
         ...grid(x, y, 4, rows, step),
       ]
     }),
-    label(72, 50, 'Une case coloriée représente un cube de 1 cm³.'),
+    label(72, Math.max(50, 18 + rows * step), 'Une case coloriée représente un cube de 1 cm³.'),
   ], questions: [
     answer('Compte les cubes de chaque couche, de bas en haut.', counts.join(' · ')),
     answer('Quel est le volume total de la construction ?', counts.join(' + ') + ' = ' + counts.reduce((sum, count) => sum + count, 0) + ' cm³'),
@@ -194,12 +207,16 @@ export function cubeLayers(rows: number, middle: number, upper: number): Measure
 function firstQuadrant(rng: Rng): MeasurementWorkshop {
   const positions = shuffle(rng, [[1, 4], [2, 5], [3, 1], [4, 2], [5, 3]] as const)
   const [a, b, c] = positions as [Point, Point, Point, ...Point[]]
+  return buildFirstQuadrant(a, b, c)
+}
+
+export function buildFirstQuadrant(a: Point, b: Point, c: Point): MeasurementWorkshop {
   const step = 9, x = 29, y = 63
   const at = ([u, v]: Point): Point => [x + step * u, y - step * v]
   const place = ([u, v]: Point, name: string, solution = false): DrawingMark[] => [
     dot(u, v, 1.25, solution), label(u + 2.5, v - 2, name, 'middle', solution),
   ]
-  return { width: 116, height: 72, marks: [
+  return { values: [...a, ...b, ...c], width: 116, height: 72, marks: [
     ...grid(x, y - step * 6, 6, 6, step),
     { kind: 'line', points: [[x, 5], [x, y], [92, y]], emphasis: true },
     line([[x - 1.5, 7], [x, 5], [x + 1.5, 7]]), line([[90, y - 1.5], [92, y], [90, y + 1.5]]),
@@ -222,7 +239,8 @@ export function reduceOnGrid(divisor: number, direction: number): MeasurementWor
   const reduced: Point[] = [[0, 0], [2, 0], [2, 1], [1, 2], [0, 2]]
   const source = reduced.map(([u, v]) => sourcePoint([u * divisor, v * divisor]))
   const target = reduced.map(targetPoint)
-  return { width: 138, height: 61, marks: [
+  return {
+    values: [divisor, direction], width: 138, height: 61, marks: [
     label(first + 21, 7, 'Figure de départ'), label(second + 21, 7, 'Figure réduite'),
     polygon(source, blue),
     ...grid(first, y, cells, cells, step), ...grid(second, y, cells, cells, step),

@@ -30,7 +30,8 @@ import { isShortProblemType } from './short-problems'
 import { comparisonOperations, isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopVariant, DECIMAL_SURFACES, isComparisonWorkshop, isNumberLineWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, numberWorkshopAnswer, THROWING_GAME } from './numeracy-workshop'
-import { COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from './geometry-workshop'
+import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from './geometry-workshop'
+import { townMapItem, townMapPresentationFor } from './town-map'
 import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
@@ -896,8 +897,29 @@ export function buildPage(
       const sanitized = item.logistiqueWording || block.exerciseType === 'decimaux-comparer' && item.layout === 'compare'
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
-      if (sanitized.townMap && block.townMapPresentation) {
-        return { ...sanitized, townMap: { ...sanitized.townMap, presentation: block.townMapPresentation } }
+      if (sanitized.townMap) {
+        const { questions, sceneId, presentation, reliefOrder } = sanitized.townMap
+        const plan = result.items[index]?.townMap?.sceneId ?? sceneId
+        return { ...sanitized, ...townMapItem(questions, plan, townMapPresentationFor(block.townMapPresentation ?? presentation, Boolean(reliefOrder)), reliefOrder) }
+      }
+      const currentWorkshop = sanitized.geometryWorkshop
+      const freshWorkshop = result.items[index]?.geometryWorkshop
+      if (libre && currentWorkshop && freshWorkshop && currentWorkshop.panels.length !== freshWorkshop.panels.length) {
+        const panels = freshWorkshop.panels.map((panel, i) => {
+          const saved = currentWorkshop.panels[i]
+          return saved ? { ...saved, position: panel.position } : panel
+        })
+        if (block.exerciseType === CIRCLE_SHAPE_WORKSHOP && !panels.some(panel => panel.selected)) {
+          const index = freshWorkshop.panels.findIndex(panel => panel.selected)
+          if (index >= 0) panels[index] = freshWorkshop.panels[index]!
+        }
+        const selected = panels.filter(panel => panel.selected).length
+        const answer = block.exerciseType === CIRCLE_SHAPE_WORKSHOP ? `${selected} figure${selected === 1 ? '' : 's'} à entourer.`
+          : block.exerciseType === POINT_CLOUD_WORKSHOP ? panels.map(panel => panel.solutionLabel).join(' · ') : sanitized.answer
+        return { ...sanitized, geometryWorkshop: { ...freshWorkshop, panels }, answer }
+      }
+      if (block.exerciseType === SHAPE_REASONS && !sanitized.shapeReasonTarget) {
+        return { ...sanitized, shapeReasonTarget: block.targetShape ?? 'square' }
       }
       if (libre && block.exerciseType === DECIMAL_PLACE_VALUE && sanitized.worksheetPractice) {
         return { ...sanitized, hideItemNumber: false, worksheetPractice: withDecimalPlaceAnswerFormats(sanitized.worksheetPractice) }

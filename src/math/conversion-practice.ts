@@ -3,6 +3,7 @@ import { fmt } from './column-arith'
 import { control, numericQuestionModel } from './libre-question-values'
 import { int, pick, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
+import { noWorksheetValues, type NumberRange } from './difficulty'
 
 const tableFamilies = {
   'conversions-tableau-longueur': 'longueur',
@@ -35,6 +36,8 @@ export const conversionPracticeTypes = [
   'conversions-carres-quadrilles', 'conversions-cubes', 'conversions-volume-capacite',
   'conversions-durees-composees', 'conversions-frise-duree', 'conversions-vitesse', 'conversions-problemes',
 ]
+export const hasConversionPracticeValues = (type: string) => Object.hasOwn(tableFamilies, type) ||
+  type === 'conversions-volume-capacite' || type === 'conversions-vitesse'
 
 const pairs = {
   longueur: [['m', 'dm'], ['cm', 'mm'], ['m', 'cm'], ['km', 'm'], ['dm', 'mm']],
@@ -197,7 +200,8 @@ export function conversionPracticeItem(practice: ConversionPractice): MathItem {
   }
 }
 
-export function tryGenerateConversionPractice(type: string, rng: Rng, count: number, difficulty: Difficulty): MathItem[] | undefined {
+export function tryGenerateConversionPractice(type: string, rng: Rng, count: number, difficulty: Difficulty,
+  range?: NumberRange): MathItem[] | undefined {
   if (!conversionPracticeTypes.includes(type)) return
   const easy = difficulty === 'facile'
   const advanced = difficulty === 'avance'
@@ -206,8 +210,24 @@ export function tryGenerateConversionPractice(type: string, rng: Rng, count: num
   return Array.from({ length: count }, (_, index) => {
     const turn = index + start
     let practice: ConversionPractice
+    const scopedValue = (factor: number, max = 999_999, places = 6) => {
+      if (!range) return undefined
+      const scale = 10 ** (range.decimals ? Math.min(places, range.places ?? 1) : 0)
+      const first = Math.max(0, Math.ceil(range.min * scale - 1e-9))
+      const last = Math.floor(Math.min(range.max, max, (range.resultMax ?? Infinity) / factor) * scale + 1e-9)
+      return first <= last ? int(rng, first, last) / scale : undefined
+    }
     if (family) {
       const choices = pairs[family]
+      if (range) {
+        const pairs = choices.flatMap(([a, b]) => [[a!, b!], [b!, a!]] as const).flatMap(([from, to]) => {
+          const item: ConversionTableData = { kind: 'table', family, from, to, value: 0 }
+          const bounds = tableBounds(item)
+          const value = scopedValue(10 ** decimalShift(convertFamilyDef(family).factor, from, to), bounds.max, bounds.places)
+          return value === undefined ? [] : [{ ...item, value }]
+        })
+        return pairs.length ? conversionPracticeItem(pick(rng, pairs)) : noWorksheetValues()
+      }
       const [first, second] = pick(rng, easy ? choices.slice(0, 2) : choices) as [string, string]
       const [from, to] = turn % 2 === 0 ? [first, second] : [second, first]
       const item: ConversionTableData = { kind: 'table', family, from, to, value: 0 }
@@ -242,8 +262,15 @@ export function tryGenerateConversionPractice(type: string, rng: Rng, count: num
       case 'conversions-volume-capacite': {
         const [first, second] = pick(rng, !advanced ? [['dm³', 'L'], ['cm³', 'mL']] : [['m³', 'L'], ['dm³', 'mL'], ['cm³', 'cL']]) as [string, string]
         const [from, to] = turn % 2 === 0 ? [first, second] : [second, first]
-        const value = easy ? int(rng, 1, 12) : int(rng, 15, 245) / 10
-        practice = { kind: 'bridge', from, to, value }
+        if (range) {
+          const combinations = [['dm³', 'L'], ['cm³', 'mL'], ['m³', 'L'], ['dm³', 'mL'], ['cm³', 'cL']]
+            .flatMap(([a, b]) => [[a!, b!], [b!, a!]] as const).flatMap(([from, to]) => {
+              const value = scopedValue(10 ** decimalShift(volumeCapacityFactors, from, to))
+              return value === undefined ? [] : [{ kind: 'bridge' as const, from, to, value }]
+            })
+          return combinations.length ? conversionPracticeItem(pick(rng, combinations)) : noWorksheetValues()
+        }
+        practice = { kind: 'bridge', from, to, value: easy ? int(rng, 1, 12) : int(rng, 15, 245) / 10 }
         break
       }
       case 'conversions-durees-composees': {
@@ -257,6 +284,13 @@ export function tryGenerateConversionPractice(type: string, rng: Rng, count: num
           duration: easy ? int(rng, 6, 12) * 5 : int(rng, 45, 150) }
         break
       case 'conversions-vitesse': {
+        if (range) {
+          const choices = [true, false].flatMap(toKmh => {
+            const value = scopedValue(toKmh ? 3.6 : 1 / 3.6)
+            return value === undefined ? [] : [{ kind: 'speed' as const, toKmh, value }]
+          })
+          return choices.length ? conversionPracticeItem(pick(rng, choices)) : noWorksheetValues()
+        }
         const metersPerSecond = easy ? int(rng, 1, 6) * 5 : advanced ? int(rng, 8, 156) / 4 : int(rng, 3, 35)
         const toKmh = turn % 2 === 0
         practice = { kind: 'speed', value: toKmh ? metersPerSecond : Number((metersPerSecond * 3.6).toFixed(2)), toKmh }

@@ -31,9 +31,14 @@ const squareCandidates = [nearSquare, longRectangle,
 
 function add([ax, ay]: Point, [bx, by]: Point): Point { return [ax + bx, ay + by] }
 
-function square([a, b]: Side, direction = 1): Point[] {
+export function squareFromSide([a, b]: Side, direction = 1): Point[] {
   const perpendicular: Point = [(a[1] - b[1]) * direction, (b[0] - a[0]) * direction]
   return [a, b, add(b, perpendicular), add(a, perpendicular)]
+}
+const square = squareFromSide
+
+export function shapeReasonChoices(target: TargetShape) {
+  return target === 'rectangle' ? rectangleCandidates : target === 'rhombus' ? rhombusCandidates : squareCandidates
 }
 
 export function figureConstructionItems(type: string, count: number, rng: Rng, target: TargetShape = 'square', variant?: FigureCompletionVariant): MathItem[] | undefined {
@@ -42,6 +47,7 @@ export function figureConstructionItems(type: string, count: number, rng: Rng, t
     return Array.from({ length: count }, (_, i) => {
       const { kind, reason } = candidates[i % candidates.length]!
       return { layout: 'geo', figure: kind, answer: reason,
+        shapeReasonTarget: target,
         figureAppearance: { color: '#303b45', scale: .93, angle: int(rng, -70, 70),
           proportion: int(rng, 50, 74) / 100, outline: true } }
     })

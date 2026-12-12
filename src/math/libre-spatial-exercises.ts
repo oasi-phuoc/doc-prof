@@ -3,8 +3,8 @@ import { MEASUREMENT_RULER } from './guided-practice'
 import { isMeasurementScaleType } from './measurement-practice'
 import { CFR_GRID, cfrPrompt, cfrSolution, transformedPoint, type CfrGuidedPractice } from './cfr-guided-practice'
 import { TRANSLATION_GRID, translatePoint } from './guided-practice'
-import type { MathEditorControl, MathEditorModel, MathEditorObjects } from './libre-constructions'
-import { mathObjects } from './libre-question-values'
+import type { MathEditorModel } from './libre-constructions'
+import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import { realMapGrid, realMapPlan } from './real-map-catalog'
 import { mapPracticeItem } from './real-map-practice'
 import {
@@ -12,7 +12,7 @@ import {
 } from './spatial-practice'
 import {
   ASSEMBLE_SOLID_PLAN, choiceLetter, COMPARE_SOLID_PLANS, COMPLETE_SOLID_PLAN, gridCode, spatialQuestionWithPayload, symbolNames, solidViewNames, solidViews, upgradeLegacySolid,
-  type Board, type Camera, type ViewingSide,
+  cubeView, type Board, type Camera, type ViewingSide,
 } from './spatial-reasoning'
 import type { MathItem, SpatialCamera } from './types'
 import { TOWN_MAP, isTownMapReliefQuestion, townLandmarks, townLandmarkIds, townMapItem } from './town-map'
@@ -36,32 +36,15 @@ const TYPES = new Set([
 
 export function isSpatialLibreExercise(type: string) { return TYPES.has(type) || isMeasurementScaleType(type) }
 
-type Bound = MathEditorControl & { min: number; max: number; integer: boolean }
-const control = (label: string, value: number, min: number, max: number, integer = true): Bound =>
-  ({ label, value, min, max, integer })
-const choice = (label: string, value: number, options: readonly string[]): Bound =>
+const choice = (label: string, value: number, options: readonly string[]) =>
   ({ ...control(label, value, 0, options.length - 1), options })
 
 export function spatialExerciseEditor(item: MathItem, type: string): MathEditorModel | undefined {
-  function model(controls: Bound[], build: (values: number[], position: number) => Partial<MathItem> | string,
-    objects?: MathEditorObjects): MathEditorModel | undefined {
-    if (controls.some(({ value }) => !Number.isFinite(value))) return
-    return {
-      controls,
-      objects,
-      change(position, value) {
-        const field = controls[position]
-        if (!field || !Number.isFinite(value) || value < field.min || value > field.max ||
-          field.integer && !Number.isInteger(value)) return 'Saisissez une valeur qui reste dans les limites de la figure.'
-        const next = build(controls.map((c, i) => i === position ? value : c.value), position)
-        return typeof next === 'string' ? next : { ...item, ...next }
-      },
-    }
-  }
+  const model = numericQuestionModel(item, true)
   if (item.townMap) {
     const { questions, sceneId, presentation, reliefOrder } = item.townMap
     const names = townLandmarkIds.map(id => townLandmarks[id].name)
-    const controls: Bound[] = []
+    const controls: ReturnType<typeof choice>[] = []
     const groups = questions.map(question => {
       const index = controls.length
       if (isTownMapReliefQuestion(question)) {
@@ -319,49 +302,62 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
         symbolNames[mark.symbol] + ' en ' + gridCode(mark)).join(' · ') }
     }, mathObjects('Symbole', 'Symboles', marks.length, 2))
   }
-  if (question.kind === 'choose-solid') {
-    return model([choice('Solide à reconnaître', question.correct, question.boards.map((_, i) => 'Solide ' + choiceLetter(i)))],
-      ([correct]) => spatialQuestionWithPayload({ ...question, correct: correct! }))
+  const piles = (board: Board, label = '') => board.flatMap((row, y) => row.map((stack, x) =>
+    control(`${label}Cubes en ${gridCode({ x, y })}`, stack.length, 0, 5)))
+  const editBoard = (board: Board, values: number[]): Board => {
+    let at = 0
+    return board.map((row, y) => row.map((stack, x) => Array.from({ length: values[at++]! }, (_, i) =>
+      stack[i] ?? stack.at(-1) ?? (question.kind === 'compare-plans' ? 'cream' : (['red', 'green', 'blue', 'yellow'] as const)[(x + y) % 4]!))))
   }
-  if (question.kind === 'compare-plans') {
-    const piles = question.boards.flatMap((board, i) => board.flatMap((row, y) => row.flatMap((pile, x) =>
-      pile.length ? [{ i, x, y, color: pile[0]!, height: pile.length }] : [])))
-    return model(piles.map(({ i, x, y, height }) => control(`Plan ${choiceLetter(i)} · pile ${gridCode({ x, y })}`, height, 1, 5)), values => {
-      const boards: [Board, Board] = [
-        question.boards[0].map(row => row.slice()),
-        question.boards[1].map(row => row.slice()),
-      ]
-      piles.forEach(({ i, x, y, color }, index) => { boards[i]![y]![x] = Array.from({ length: values[index]! }, () => color) })
-      return spatialQuestionWithPayload({ ...question, boards })
+  const empty = (board: Board) => board.every(row => row.every(stack => !stack.length))
+  const boardError = 'Gardez au moins un cube par solide.'
+  if (question.kind === 'choose-solid' || question.kind === 'compare-plans') {
+    const selected = question.kind === 'choose-solid'
+      ? [choice('Solide à reconnaître', question.correct, question.boards.map((_, i) => 'Solide ' + choiceLetter(i)))] : []
+    return model([...selected, ...question.boards.flatMap((board, i) => piles(board, 'Solide ' + choiceLetter(i) + ' · '))], values => {
+      let offset = selected.length
+      const boards = question.boards.map(board => {
+        const size = board.flat().length
+        const next = editBoard(board, values.slice(offset, offset + size))
+        offset += size
+        return next
+      })
+      if (boards.some(empty)) return boardError
+      if (question.kind === 'compare-plans') return spatialQuestionWithPayload({ ...question, boards: [boards[0]!, boards[1]!] })
+      const correct = values[0]!
+      const key = (board: Board) => JSON.stringify(question.shown.map(view => cubeView(board, view)))
+      const target = key(boards[correct]!)
+      if (boards.some((board, i) => i !== correct && key(board) === target)) return 'Une seule construction doit correspondre aux vues proposées.'
+      return spatialQuestionWithPayload({ ...question, boards, correct })
     })
   }
   if (question.kind === 'cameras') {
-    return model(question.cameras.map((camera, i) => choice('Caméra de la vue ' + choiceLetter(i), camera - 1,
-      Array.from({ length: 8 }, (_, n) => 'Caméra ' + (n + 1)))), (values, position) => {
+    const cameras = question.cameras.map((camera, i) => choice('Caméra de la vue ' + choiceLetter(i), camera - 1,
+      Array.from({ length: 8 }, (_, n) => 'Caméra ' + (n + 1))))
+    return model([...cameras, ...piles(question.board)], (values, position) => {
       const chosen = (values[position]! + 1) as Camera
-      const previous = question.cameras[position]!
-      const next = question.cameras.map((camera, i) => i === position ? chosen : camera === chosen ? previous : camera)
-      return spatialQuestionWithPayload({ ...question, cameras: next })
+      const previous = question.cameras[position]
+      const next = question.cameras.map((camera, i) => i === position ? chosen : camera === chosen && previous ? previous : camera)
+      const board = editBoard(question.board, values.slice(cameras.length))
+      return empty(board) ? boardError : spatialQuestionWithPayload({ ...question, board, cameras: next })
     })
   }
   const board = question.board
-  const piles = board.flatMap((row, y) => row.flatMap((pile, x) => pile.length ? [{ x, y, height: pile.length }] : []))
   if (question.kind === 'label-solid') {
-    return model([choice('Vue à placer en A', solidViews.indexOf(question.order[0]!), solidViews.map((view) => solidViewNames[view]))],
-      ([value]) => {
-        const first = solidViews[value!]!
-        return spatialQuestionWithPayload({ ...question, order: [first, ...question.order.filter((view) => view !== first)] })
+    const orders = question.order.map((view, i) => choice('Vue ' + choiceLetter(i), solidViews.indexOf(view), solidViews.map(view => solidViewNames[view])))
+    return model([...orders, ...piles(board)], (values, position) => {
+        const view = solidViews[values[position]!]!
+        const order = question.order.map((old, i) => i === position ? view : position < orders.length && old === view ? question.order[position]! : old)
+        const edited = editBoard(board, values.slice(orders.length))
+        return empty(edited) ? boardError : spatialQuestionWithPayload({ ...question, board: edited, order })
       })
   }
   const side = question.kind === 'side' ? choice('Côté observé', [2, 4, 6, 8].indexOf(question.side),
     ['Repère 2', 'Repère 4', 'Repère 6', 'Repère 8']) : undefined
-  const heights = piles.map(({ x, y, height }) => control('Hauteur de la pile ' + mapCellCode({ x, y }), height, 1, 5))
+  const heights = piles(board)
   return model(side ? [side, ...heights] : heights, (values) => {
-    const edited: Board = board.map((row, y) => row.map((stack, x) => {
-      const position = piles.findIndex((pile) => pile.x === x && pile.y === y)
-      if (position < 0) return stack
-      return Array.from({ length: values[position + Number(Boolean(side))]! }, (_, i) => stack[i] ?? stack.at(-1)!)
-    }))
+    const edited = editBoard(board, values.slice(Number(Boolean(side))))
+    if (empty(edited)) return boardError
     if (question.kind === 'side') return spatialQuestionWithPayload({ ...question, board: edited, side: [2, 4, 6, 8][values[0]!] as ViewingSide })
     return spatialQuestionWithPayload({ ...question, board: edited })
   })

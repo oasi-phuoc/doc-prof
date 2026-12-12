@@ -207,7 +207,7 @@ export function generateItems(
   if (functionPractice) return functionPractice
   const expressions = tryGenerateExpressionPractice(typeId, count, rng, difficulty)
   if (expressions) return expressions
-  const conversions = tryGenerateConversionPractice(typeId, rng, count, difficulty)
+  const conversions = tryGenerateConversionPractice(typeId, rng, count, difficulty, range)
   if (conversions) return conversions
   const geometryMeasurement = tryGenerateGeometryMeasurement(typeId, rng, count)
   if (geometryMeasurement) return geometryMeasurement

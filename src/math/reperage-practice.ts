@@ -115,6 +115,60 @@ function pointArea(rng: Rng, area: number): MathItem {
 
 const alignmentVectors: readonly Point[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }, { x: 1, y: -1 }]
 
+export function updatedReperageVisual(item: MathItem, type: string, visual: ReperageVisual, direction?: number): MathItem | string {
+  const question = (next: ReperageVisual, prompt: string, answer: string, options: readonly string[]) => ({
+    ...item, reperageVisual: next, prompt, answer,
+    options: [...new Set(options)].map((_, i, all) => all[(i + all.length - (item.options?.indexOf(item.answer) ?? 0) % all.length) % all.length]!),
+  })
+  if (visual.kind === 'positions') {
+    const index = direction ?? pictureDirections.findIndex(label => item.prompt?.includes(label))
+    const target = visual.neighbors[index]
+    const names = visual.neighbors.map(picture => positionPictures[picture].name)
+    if (!target || new Set([visual.center, ...visual.neighbors]).size !== 5) return 'Choisissez cinq objets différents.'
+    return question(visual, `Quel objet est ${pictureDirections[index]} de l’objet du milieu ?`, positionPictures[target].name,
+      [names[index]!, ...names.filter((_, i) => i !== index)])
+  }
+  if (visual.kind === 'arrows') {
+    const cells = [visual.cells[0]!]
+    for (const step of visual.steps) {
+      const previous = cells.at(-1)!
+      cells.push({ x: previous.x + moves[step].x, y: previous.y + moves[step].y })
+    }
+    if (cells.some(({ x, y }) => x < 0 || x >= missingArrowBoard.columns || y < 0 || y >= missingArrowBoard.rows)) {
+      return 'Le parcours doit rester dans la grille.'
+    }
+    const answer = visual.steps[visual.missing]!
+    return question({ ...visual, cells }, item.prompt ?? '', answer, [answer, ...arrows.filter(arrow => arrow !== answer)])
+  }
+  const points = visual.scene.marks
+  const positive = type === reperageExercises.positiveAxes
+  if (type === reperageExercises.alignment) {
+    if (new Set(points.map(({ x, y }) => `${x},${y}`)).size !== points.length) return 'Placez les points à quatre positions différentes.'
+    const matches = points.flatMap((_, index) => {
+      const [a, b, c] = points.filter((_, i) => i !== index)
+      return (b!.x - a!.x) * (c!.y - a!.y) === (c!.x - a!.x) * (b!.y - a!.y) ? [{ index, a, b, c }] : []
+    })
+    if (matches.length !== 1) return 'Il doit y avoir exactement trois points sur une même droite.'
+    const { index, a, b, c } = matches[0]!
+    const order = [a!, b!, c!].sort((u, v) => u.x - v.x || u.y - v.y)
+    const scene = { ...visual.scene, paths: [{ id: 'alignement', kind: 'segment' as const, points: [order[0]!, order[2]!], reveal: 'answer' as const }] }
+    const labels = points.map(mark => mark.label!)
+    return question({ ...visual, scene }, item.prompt ?? '', labels[index]!, [labels[index]!, ...labels.filter((_, i) => i !== index)])
+  }
+  const { x, y } = points[0]!
+  const next = { ...visual, scene: { ...visual.scene, showOrigin: x !== 0 || y !== 0 } }
+  if (positive) {
+    const answer = formatAxesCoord(x, y)
+    const nearby = [{ x: y, y: x }, { x: x < 8 ? x + 1 : x - 1, y }, { x, y: y < 8 ? y + 1 : y - 1 }, { x: x < 8 ? x + 1 : x - 1, y: y < 8 ? y + 1 : y - 1 }]
+    const options = [...new Set([answer, ...nearby.map(point => formatAxesCoord(point.x, point.y))])].slice(0, 4)
+    return question(next, item.prompt ?? '', answer, options)
+  }
+  const axis = x === 0 || y === 0
+  const options = axis ? axisOptions : quadrants
+  const answer = options[axis ? x === 0 && y === 0 ? 2 : y === 0 ? 0 : 1 : y > 0 ? Number(x < 0) : x < 0 ? 2 : 3]!
+  return question(next, `Où se trouve P ${formatAxesCoord(x, y)} ?`, answer, [answer, ...options.filter(option => option !== answer)])
+}
+
 function alignment(rng: Rng): MathItem {
   const center = { x: int(rng, -2, 2), y: int(rng, -2, 2) }
   const vector = pick(rng, alignmentVectors)

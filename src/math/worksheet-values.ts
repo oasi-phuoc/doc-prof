@@ -17,6 +17,8 @@ import { DIVISION_MOSAIC, PRODUCT_MOSAIC } from './product-mosaic'
 import { REPEATED_ADDITION } from './number-representations'
 import { COMMON_NUMBER_LISTS, COMMON_NUMBER_MAX } from './common-number-lists'
 import { CONNECT_NUMBERS } from './number-reading'
+import { hasPythagorasValues, PYTHAGORAS_CHECK, PYTHAGORAS_GRID } from './pythagoras'
+import { hasConversionPracticeValues } from './conversion-practice'
 import type { ExerciseBlock } from './types'
 
 const integerTypes = new Set<string>([
@@ -32,6 +34,7 @@ const integerTypes = new Set<string>([
 const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>>> = {
   'estimation-dizaine': [1, 100], 'estimation-centaine': [1, 100],
   'estimation-somme': [1, 100], 'estimation-difference': [1, 100],
+  [PYTHAGORAS_GRID]: [2, 9],
   'addition-decompose': [1, 100], 'soustraction-decompose': [1, 100],
   'addition-nombres-prioritaires': [2, 23], 'decimaux-nombres-prioritaires': [0, 1],
   [REPEATED_ADDITION]: [1, 12],
@@ -88,8 +91,9 @@ export function worksheetValueKind(config: ValueConfig) {
   if (type === ILLUSTRATED_DIVISION || Object.hasOwn(activityBounds, type)) return 'bounded-activity'
   if (freeArithmeticType(type) || /^(?:addition|soustraction)-comparer$/.test(type)) return 'operands'
   if (isOperationTable(type)) return 'table'
-  if (isPerimeterExercise(type) || isAreaExercise(type) || isVolumeExercise(type)) return 'measure'
-  if (/^conversions-(?:longueur|masse|aire|volume|capacite|temps)$/.test(type)) return 'conversion'
+  if (type === PYTHAGORAS_CHECK) return 'number'
+  if (isPerimeterExercise(type) || isAreaExercise(type) || isVolumeExercise(type) || hasPythagorasValues(type)) return 'measure'
+  if (/^conversions-(?:longueur|masse|aire|volume|capacite|temps)$/.test(type) || hasConversionPracticeValues(type)) return 'conversion'
   if (integerTypes.has(type) || /^(?:ranger|extremes|encadrer-10|encadrer-100)$/.test(comparisonWorkshopVariant(type, config.numeracyVariant) ?? '')) return 'integer'
   if (['nombres-comparer', 'nombres-ranger', 'decimaux-comparer', DECIMAL_NUMBER_LINE, countingTypes.decimalArrow, NUMBER_SEQUENCE].includes(type)) return 'number'
 }
@@ -161,6 +165,7 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   }
   if (!includeActivityDefaults && !config.numberLibre &&
       (type === DECIMAL_NUMBER_LINE || type === countingTypes.decimalArrow ||
+        hasPythagorasValues(type) || hasConversionPracticeValues(type) ||
         [countingTypes.matching, countingTypes.write, countingTypes.choice, countingTypes.tiles].some(id => id === type) ||
         /^decimaux-(?:mul|div)-ligne$/.test(type))) return undefined
   if (type === ILLUSTRATED_DIVISION) return divisionPictureRange(config.numberLibre ? config : {
@@ -204,7 +209,8 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   const defaultResultMax = operation === '×' && independent ? max * secondMax
     : operation === '÷' && independent ? max / (secondMin || 10 ** -(decimals ? saved?.secondPlaces ?? 1 : 0)) : max
   const resultMax = config.numberLibre && worksheetHasResultMax(kind) ? config.numberResultMax ?? defaultResultMax : max
-  return { min, max, decimals, places: columnDecimals ? 3 : saved?.places ?? (decimalValues ? 2 : 1),
+  return { min, max, decimals, places: hasPythagorasValues(type) ? Math.min(1, saved?.places ?? 1)
+    : columnDecimals ? 3 : saved?.places ?? (decimalValues ? 2 : 1),
     secondPlaces: integerDivisor ? 0 : columnDecimals ? 3 : saved?.secondPlaces ?? 1, resultMax,
     ...(operation && { secondMin, secondMax }) }
 }

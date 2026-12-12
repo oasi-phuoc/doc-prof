@@ -159,6 +159,12 @@ function perimeterItem(figure: PlanarMeasureFigure, dims: FigureDims, missing: b
   return geo({ prompt, figure, dims: labeled, calc: calculation, response: `${fmt(result)} ${unit}` })
 }
 
+function validTrapezoidSides(top: number, bottom: number, left: number, right: number) {
+  const difference = Math.abs(top - bottom)
+  return difference < left + right && (difference > Math.abs(left - right) + 1e-9 ||
+    difference < 1e-9 && Math.abs(left - right) < 1e-9)
+}
+
 export function editPerimeter(item: MathItem, values: PerimeterValues): MathItem | undefined {
   const figure = planarMeasureFigure(item)
   if (!figure || !item.dims) return undefined
@@ -178,8 +184,7 @@ export function editPerimeter(item: MathItem, values: PerimeterValues): MathItem
   if (figure === 'triangle' && Math.max(...dimensions) * 2 >= dimensions.reduce((sum, value) => sum + value, 0)) return undefined
   if (figure === 'trapezoid') {
     const [top, bottom, left, right] = dimensions as [number, number, number, number]
-    const difference = Math.abs(top - bottom)
-    if (difference >= left + right || difference < Math.abs(left - right) || (difference > 0 && difference === Math.abs(left - right))) return undefined
+    if (!validTrapezoidSides(top, bottom, left, right)) return undefined
   }
   return { ...item, ...perimeterItem(figure, dims, missing, given) }
 }
@@ -211,11 +216,18 @@ function periRhombus(rng: Rng, difficulty: Difficulty, missing: boolean, range?:
 }
 
 function periTrapezoid(rng: Rng, difficulty: Difficulty, missing: boolean, range?: NumberRange): MathItem {
-  const top = val(rng, difficulty, range)
-  const bottom = val(rng, difficulty, range)
-  const a = val(rng, difficulty, range)
-  const b = val(rng, difficulty, range)
-  return perimeterItem('trapezoid', { top, bottom, a, b }, missing)
+  for (let attempt = 0; attempt < 32; attempt++) {
+    const top = val(rng, difficulty, range), bottom = val(rng, difficulty, range)
+    const a = val(rng, difficulty, range), b = val(rng, difficulty, range)
+    if (top !== bottom && validTrapezoidSides(top, bottom, a, b)) {
+      return perimeterItem('trapezoid', { top, bottom, a, b }, missing)
+    }
+  }
+  const factor = 10 ** (range?.decimals ? range.places ?? 1 : 0)
+  const smallest = Math.max(1, Math.ceil((range?.min ?? 1) * factor - 1e-9))
+  if (Math.floor((range?.max ?? 100) * factor + 1e-9) <= smallest) return noWorksheetValues()
+  return perimeterItem('trapezoid', { top: smallest / factor, bottom: (smallest + 1) / factor,
+    a: (smallest + 1) / factor, b: (smallest + 1) / factor }, missing)
 }
 
 function periCircle(rng: Rng, difficulty: Difficulty, missing: boolean, range?: NumberRange): MathItem {
