@@ -1,4 +1,5 @@
 import { CHART_CHANGE, CHART_DRAW, CHART_GROUPED, CHART_PIE, CHART_SCALE, changeChart, drawChart, groupedChart, pieChart, scaleChart } from './reading-chart-practice'
+import { areaPracticeDimensions, buildAreaPractice, isAreaExercise } from './area-practice'
 import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
@@ -24,7 +25,7 @@ const measurementTypes = new Set([
 ])
 
 export function hasEditableWorkshop(type: string): boolean {
-  return measurementTypes.has(type) || Object.values(pictureTypes).some((id) => id === type) ||
+  return measurementTypes.has(type) || isAreaExercise(type) || Object.values(pictureTypes).some((id) => id === type) ||
     hasNumberWorkshopFields(type) || hasIllustratedArithmeticValues(type) || hasPictureMathValues(type) || hasComparisonValues(type) ||
     isWorksheetPractice(type) || hasCountingValues(type) || hasMentalValues(type) || chartExerciseTypes.some(({ id }) => id === type)
 }
@@ -201,6 +202,12 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
       measurementWorkshop,
       answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · '),
     })
+    const area = item.measurementWorkshop.areaPractice
+    if (area) {
+      const dimensions = areaPracticeDimensions(area.type)
+      return model(dimensions.map(([label, min, max], index) => control(label, area.values[index]!, min, max)),
+        values => updated(buildAreaPractice({ ...area, values })))
+    }
     if (type === SPLIT_PRODUCTS) {
       const size = splitProductSize(item.measurementWorkshop)
       if (!size) return undefined

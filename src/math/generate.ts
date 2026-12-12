@@ -78,6 +78,7 @@ import { parseSoutienType } from '@/francais/soutien/kinds'
 import { hasSoutienOrderFilters } from '@/francais/soutien/order-options'
 import { parseAlphaType } from '@/alphabetisation/kinds'
 import { FORMES_VOCABULARY, isMathTopicGlossary, mathGlossaryBank } from './glossary-banks'
+import { excludedShapeVocabularyIds } from './geometry-glossary-content'
 import { alphaPhraseOrderItem, tryGenerateAlphabetisationBatch } from '@/alphabetisation/generate'
 import { tryGenerateLectureBatch } from '@/francais/lecture'
 import { tryGeneratePhraseBatch } from '@/francais/phrase'
@@ -846,7 +847,13 @@ export function buildPage(
     const glossaryBank = mathGlossaryBank(block.exerciseType)
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
     const blockGenerationSeed = seed + index * BLOCK_SEED_STEP + local
-    const items = rawItems.map<MathItem>((originalItem, index) => {
+    const displayedItems = block.exerciseType === FORMES_VOCABULARY && libre
+      ? rawItems.filter(({ glossary }) => {
+        const sourceId = glossary?.sourceId ?? glossary?.figure.split('/').at(-1)
+        return sourceId == null || !excludedShapeVocabularyIds.has(sourceId)
+      })
+      : rawItems
+    const items = displayedItems.map<MathItem>((originalItem, index) => {
       if (originalItem.cscTask?.kind === 'connect-points') {
         originalItem = { ...originalItem, answer: cscConnectAnswer(originalItem.cscTask.points) }
       }

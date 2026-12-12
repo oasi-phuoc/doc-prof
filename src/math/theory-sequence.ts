@@ -1,5 +1,6 @@
 import { volumeWorkshops } from './volume-workshops'
 import { geometryPractice } from './geometry-curriculum-practice'
+import { areaExerciseTypes } from './area-practice'
 import { COMPARISON_TOPIC } from './comparison'
 import { countingTypes } from './counting'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
@@ -357,22 +358,31 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Le bord commun est compté deux fois dans la somme des périmètres.', 'Pour mesurer le tour de l’ensemble, je garde le bord extérieur.'),
   ],
   aires: [
-    unit('surface', ['aires'], ['aires-carre', 'aires-rectangle', 'aires-perimetre-rectangle-guide', measurementTypes.paint, 'mesures-aires-papiers-a-trier'],
-      'Une aire s’exprime en unités carrées, par exemple cm².', 'L’aire mesure la surface recouverte. Le périmètre mesure le tour.'),
+    unit('surface', ['aires'], ['aires-carre', 'aires-rectangle', measurementTypes.paint, 'mesures-aires-papiers-a-trier'],
+      'Une aire s’exprime en unités carrées, par exemple cm².', 'Je compte les rangées et les carreaux d’une rangée.'),
     unit('demi-carreaux', ['aires-demi-carreaux'], [geometryPractice.halfCells, measurementTypes.paper],
       'Deux demi-carreaux ont la même aire qu’un carreau entier.', 'Je compte les carreaux entiers et je divise le nombre de demi-carreaux par deux.'),
-    unit('base-hauteur', ['aires-bases-hauteurs'], ['aires-triangle', 'aires-parallelogramme', 'aires-losange'],
-      'La hauteur se mesure à angle droit par rapport à la base.', 'Je repère la base et la hauteur, puis j’applique la formule de la figure.'),
+    unit('unites', ['aires-unites-theorie'], [areaExerciseTypes.units],
+      'Vérifiez que les unités portent bien le petit ².', 'Un passage entre deux unités carrées voisines correspond à une multiplication ou une division par 100.'),
+    unit('base-hauteur', ['aires-bases-hauteurs'], [areaExerciseTypes.height, areaExerciseTypes.triangles, 'aires-triangle', 'aires-parallelogramme'],
+      'La hauteur peut se trouver à l’extérieur du triangle.', 'Je multiplie la base par la hauteur. Pour un triangle, je divise aussi par 2.'),
+    unit('losange', ['aires-losange-theorie'], ['aires-losange', areaExerciseTypes.diagonals],
+      'Je prends la longueur entière de chaque diagonale.', 'Je calcule côté × hauteur ou je multiplie les diagonales et je divise par 2.'),
     unit('trapeze', ['aires-trapeze-theorie'], ['aires-trapeze', 'aires-quadrilatere'],
-      'Repère les deux bases parallèles et la hauteur entre elles.', 'L’aire du trapèze vaut la moyenne des bases multipliée par la hauteur.'),
-    unit('disque', ['aires-disque-theorie'], ['aires-disque', 'aires-disque-manquant'],
-      'Dans π × rayon², seul le rayon est élevé au carré.', 'Je calcule le carré du rayon, puis je multiplie par π.'),
+      'Repérez les deux bases parallèles et la hauteur entre elles.', 'J’additionne les bases. Je multiplie par la hauteur et je divise par 2.'),
+    unit('disque', ['aires-disque-theorie'], ['aires-disque', areaExerciseTypes.halfDisk],
+      'Du diamètre au rayon, je divise par 2.', 'Je multiplie le rayon par lui-même, puis le résultat par π.'),
+    unit('agrandissement', ['aires-agrandissement-theorie'], [areaExerciseTypes.scale],
+      'Le changement de taille agit dans deux directions.', 'Si les longueurs sont doublées, l’aire est multipliée par 4.'),
     unit('mesure-manquante', ['aires-mesure-manquante'], [
       'aires-carre-manquant', 'aires-rectangle-manquant', 'aires-triangle-manquant', 'aires-parallelogramme-manquant',
-      'aires-losange-manquant', 'aires-trapeze-manquant', 'aires-quadrilatere-manquant', 'aires-melange',
-    ], 'Repère ce qui manque avant de choisir l’opération inverse.', 'Je pars de la formule de l’aire pour retrouver la longueur cherchée.'),
-    unit('decouper', ['aires-decouper'], ['aires-composees-quadrillage', 'mesures-aires-decompositions', 'mesures-aires-metamorphoses', 'aires-perimetres-comparer'],
-      'Compte chaque partie une seule fois et vérifie les vides.', 'Je découpe la surface en formes connues, puis je calcule leurs aires.'),
+      'aires-losange-manquant', 'aires-trapeze-manquant', 'aires-quadrilatere-manquant', 'aires-disque-manquant', 'aires-melange',
+    ], 'Repérez la figure et la mesure recherchée.', 'Je pars de la formule de l’aire pour retrouver la longueur cherchée.'),
+    unit('decouper', ['aires-decouper'], [
+      'aires-composees-quadrillage', 'mesures-aires-decompositions', 'mesures-aires-metamorphoses', areaExerciseTypes.paint,
+    ], 'Vérifiez les parties vides de la figure.', 'J’ajoute les aires des morceaux ou je retire l’aire de la partie vide.'),
+    unit('comparer', ['aires-comparer-theorie'], ['aires-perimetre-rectangle-guide', 'aires-perimetres-comparer'],
+      'Je vérifie les unités avant de donner chaque réponse.', 'L’aire mesure ce que la figure couvre. Le périmètre mesure la longueur du tour.'),
   ],
   volumes: [
     unit('cubes', ['volumes'], ['volumes-cube'],

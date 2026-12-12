@@ -2,6 +2,7 @@ import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, LEGACY_ADDITION_COLUMN, SUBT
 import { ADDITION_TABLE, ADDITION_TABLE_VARIANTS, LEGACY_ADDITION_TABLES, SUBTRACTION_TABLE, LEGACY_SUBTRACTION_TABLES, operationTableVariants } from './op-table'
 import { NUMBER_RIDDLE_MAX_QUESTIONS } from './number-riddles'
 import { measurementWorkshopTypes } from './measurement-workshop'
+import { isAreaExercise } from './area-practice'
 import { measurementSkills } from './measurement-practice'
 import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet-practice'
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
@@ -1408,7 +1409,8 @@ export function isDraftPadExercise(typeId: string): boolean {
     logistiqueType(typeId)?.kind === 'maths' ||
     typeId.startsWith('equations-') ||
     typeId.startsWith('perimetres-') ||
-    (typeId.startsWith('aires-') && typeId !== 'aires-composees-quadrillage' && typeId !== 'aires-perimetres-comparer' && typeId !== RECTANGLE_MEASURES_TYPE) ||
+    (typeId.startsWith('aires-') && !isAreaExercise(typeId) &&
+      typeId !== 'aires-composees-quadrillage' && typeId !== 'aires-perimetres-comparer' && typeId !== RECTANGLE_MEASURES_TYPE) ||
     typeId.startsWith('volumes-') ||
     // TPM : géométrie périmètre/aire, priorité, réduction, évaluation, équations.
     // Pas de grille pour ops décimales / puissances / relatifs / fractions (ex. 26, 27, 29, 30).

@@ -1,6 +1,6 @@
 import type { IllustratedGlossaryEntry } from './glossary-topics'
 
-export const planeShapeVocabulary: readonly IllustratedGlossaryEntry[] = [
+export const planeShapeGlossary: readonly IllustratedGlossaryEntry[] = [
   ['triangle', 'Triangle', 'Polygone qui a trois côtés et trois sommets.', 'Un triangle à trois côtés.', 'proprietes-formes/triangle'],
   ['triangle-scalene', 'Triangle scalène', 'Triangle dont les trois côtés ont des longueurs différentes.', 'Un triangle dont les trois côtés ont des longueurs différentes.', 'proprietes-formes/triangle'],
   ['triangle-equilateral', 'Triangle équilatéral', 'Triangle dont les trois côtés ont la même longueur.', 'Un triangle aux trois côtés égaux.', 'proprietes-formes/triangle-equilateral'],
@@ -21,6 +21,15 @@ export const planeShapeVocabulary: readonly IllustratedGlossaryEntry[] = [
   ['cercle', 'Cercle', 'Ensemble des points situés à la même distance d’un centre.', 'Un cercle.', 'proprietes-formes/cercle'],
   ['ellipse', 'Ellipse (ovale)', 'Courbe fermée, comme le bord d’un miroir ovale de forme symétrique.', 'Une ellipse plus large que haute.', 'proprietes-formes/ellipse'],
 ]
+
+export const excludedShapeVocabularyIds = new Set([
+  'quadrilatere', 'triangle-scalene', 'triangle-isocele', 'triangle-equilateral',
+  'triangle-rectangle', 'trapeze-isocele', 'trapeze-rectangle',
+])
+
+export const planeShapeVocabulary: readonly IllustratedGlossaryEntry[] = planeShapeGlossary
+  .filter(([id]) => !excludedShapeVocabularyIds.has(id))
+  .map(([id, term, definition, alt]) => [id, term, definition, alt])
 
 export const geometryGlossaryAdditions = {
   'grandeurs-mesures': [
@@ -124,14 +133,19 @@ export const geometryGlossaryAdditions = {
   aires: [
     ['surface', 'Surface', 'Partie du plan couverte par une figure. L’aire indique combien cette surface mesure.', 'La surface d’un rectangle recouverte de carrés.', 'aires/aire'],
     ['centimetre-carre', 'Centimètre carré (cm²)', 'Aire d’un carré dont chaque côté mesure 1 cm.', 'Un carré de 1 cm de côté.', 'aires/unite-carree'],
+    ['decimetre-carre', 'Décimètre carré (dm²)', 'Aire d’un carré de 1 dm de côté. Un décimètre carré contient 100 centimètres carrés.', 'Un carré partagé en unités carrées.', 'theory/conversions-surfaces-volumes'],
     ['demi-carreau', 'Demi-carreau', 'Moitié d’un carreau. La diagonale d’un carré le partage en deux triangles de même aire.', 'Plusieurs morceaux peuvent être regroupés pour compter leur aire.', 'theory/aires-decouper'],
     ['rangee', 'Rangée et colonne', 'Groupes de carreaux alignés à l’horizontale ou à la verticale. Dans un rectangle, on multiplie leurs nombres pour compter les carreaux.', 'Un rectangle rempli de rangées et de colonnes de carreaux.', 'aires/aire'],
     ['angle-droit', 'Angle droit de la hauteur', 'La hauteur est perpendiculaire à la base. Un petit carré indique l’angle droit entre elles.', 'Une hauteur est tracée à angle droit avec sa base.', 'aires/hauteur'],
+    ['diagonale', 'Diagonale', 'Segment qui relie deux sommets opposés, par exemple dans un losange.', 'Les quatre sommets d’un losange.', 'proprietes-formes/losange'],
     ['bases-trapeze', 'Grande base et petite base', 'Les deux côtés parallèles d’un trapèze. Sa hauteur est la distance perpendiculaire entre ces deux côtés.', 'Les bases d’un trapèze.', 'theory/aires-trapeze-theorie'],
     ['decomposition', 'Aire composée', 'Aire d’une figure que l’on peut découper en parties simples. On peut additionner les parties ou retrancher une partie en trop.', 'Une figure décomposée en parties plus simples.', 'theory/aires-decouper'],
     ['aire-egale', 'Figures de même aire', 'Figures qui couvrent la même quantité de surface. Déplacer les morceaux d’une figure sans les superposer conserve son aire.', 'L’aire se conserve quand on réorganise les parties.', 'theory/aires-decouper'],
     ['mesure-manquante', 'Mesure manquante', 'Dimension à retrouver à partir de l’aire et des autres dimensions connues.', 'On utilise l’aire pour retrouver une dimension.', 'theory/aires-mesure-manquante'],
     ['rayon', 'Rayon du disque', 'Longueur entre le centre et le bord du disque. Pour calculer son aire, on multiplie le rayon par lui-même puis par π.', 'Un disque et son rayon.', 'theory/aires-disque-theorie'],
+    ['diametre', 'Diamètre du disque', 'Segment qui va d’un bord à l’autre en passant par le centre. Il mesure deux fois le rayon.', 'Le diamètre passe par le centre.', 'perimetres/diametre'],
+    ['demi-disque', 'Demi-disque', 'Moitié d’un disque. Le diamètre sépare le disque en deux parties de même aire.', 'Le diamètre partage le disque en deux parties.', 'perimetres/diametre'],
+    ['agrandissement-aire', 'Aire après un agrandissement', 'Si chaque longueur est multipliée par 2, l’aire est multipliée par 4.', 'Une figure et son agrandissement.', 'transformations/agrandissement'],
     ['pi', 'Nombre π (pi)', 'Nombre dont 3,14 est une valeur approchée. Pour un disque, l’aire est π multiplié par le carré du rayon.', 'Un disque avec son rayon.', 'theory/aires-disque-theorie'],
   ],
   volumes: [
