@@ -16,11 +16,12 @@ Référentiel des médias déjà en vigueur dans `public/lib/` (importés depuis
 documents TCF sous `public/lib/images/documents/`, audios TCF sous
 `public/lib/audio/tcf/co/`). Il n’y a plus de `public/lib/tcf/`.
 
-**Deux régimes d’image distincts** — ne pas les mélanger :
+Choisir le traitement visuel selon l’usage.
 
 | Usage | Fond / décor | Objectif pédagogique |
 |---|---|---|
 | **Vocabulaire** (Soutien, Voc, Jeux, lecture) | Fond **blanc pur**, sujet isolé | Identifier un mot |
+| **Objets isolés TCF** (QCM, associations) | Fond transparent, sujet détouré | Reconnaître un objet, une couleur ou une quantité |
 | **Scènes PO TCF** (fide / DELF) | Décor quotidien en **bande dessinée réaliste** (pas photo) | Décrire une situation, jouer un rôle |
 
 ---
@@ -62,10 +63,7 @@ soutien-scolaire ; ici c’est **`/lib/…`**).
 
 ### Images CE / CO TCF
 
-Les objets et actions des CE et CO TCF **ne sont pas** rangés par série : ils
-vivent dans `public/lib/images/vocabulaire/{theme}/` (thème `actions` pour les
-personnes en action et les scènes de dialogue) et sont réutilisés d’une série à
-l’autre. Règles détaillées : skill `comprehension-orale`, section « Images des CO ».
+Pour créer ou choisir un objet isolé en CE ou CO TCF, appliquer le détourage sur fond transparent du skill [images-tcf](../images-tcf/SKILL.md). Le skill [comprehension-orale](../comprehension-orale/SKILL.md) précise la liaison des images avec les pistes et les questions.
 
 ---
 

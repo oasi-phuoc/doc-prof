@@ -1,18 +1,20 @@
-# Référence graphique CE / CO
+# Référence graphique TCF
 
-L’utilisateur a explicitement validé les images ajoutées dans le commit **`48a753d8`**. Elles constituent la référence à utiliser pour les prochaines générations et reprises. Le [registre de contrôle](recontrole-style-images.json) conserve les 35 chemins et leurs empreintes dans ce commit.
+Les images du commit **`48a753d8`** définissent le rendu peint des scènes. Le registre de contrôle conserve les 35 chemins et leurs empreintes. [Registre de contrôle](recontrole-style-images.json)
 
 - Peinture numérique semi-réaliste détaillée, volumes doux et progressifs, contours fins et discrets, couleurs naturelles chaleureuses.
-- Objets isolés sur le **même fond ivoire clair, lisse et presque uniforme** que `co834-boissons-dessinees.webp`, avec une ombre légère et des matières détaillées comme les boissons, vêtements et aliments de ce commit. Ne pas ajouter de fond jaune soutenu, de grain de papier, de toile, de vignettage ou de texture peinte dans les zones vides. La texture détaillée appartient aux objets, avec de petites ombres de contact douces.
+- Objets isolés **détourés sur fond transparent**, avec des matières détaillées et des contours nets. Les marges et les ouvertures de la silhouette sont transparentes. [Référence visuelle des objets](references/objet-detoure-tcf.webp)
 - Scènes et personnages dans le même traitement peint. Varier les visages, origines, genres, âges, morphologies et situations de handicap de façon naturelle, sans stéréotypes.
 - Illustrations de choix et scènes CE/CO : paysage **4:3 exact**, sujet entier et composition lisible. Préserver le sens de toute la réponse, les couleurs et les quantités pertinentes. Aucun montant, date, jour ou mois ; les horloges restent possibles.
 - Documents CE complets : suivre [affiches-ce.md](affiches-ce.md), en portrait ou paysage selon la lisibilité, avec le texte suisse, les horaires, dates et prix CHF de la source. Typographie géométrique proche de Century Gothic, aucun surlignage ni horloge décorative trompeuse.
 
-Pour générer ou reprendre une illustration, joindre de vraies images du commit de référence adaptées au sujet, puis comparer visuellement le résultat avant intégration. Pour les objets et tissus : `co834-boissons-dessinees.webp`, `co834-chemises-dessinees.webp` et `co834-pulls-bleus-dessines.webp`. Pour les personnages : `co834-club-musique-dessine.webp` et `co834-club-photo-dessine.webp`.
+Pour générer ou reprendre un objet isolé, joindre la [référence détourée](references/objet-detoure-tcf.webp) et exporter en PNG ou WebP avec transparence alpha. Contrôler le sujet entier et ses contours sur un fond clair et un fond sombre. Un QCM illustré garde une échelle et un cadrage cohérents entre ses choix.
+
+Pour les scènes, choisir des références qui montrent le sujet et le décor attendus. Les fichiers `co834-club-musique-dessine.webp` et `co834-club-photo-dessine.webp` montrent le traitement des personnages et des matières.
 
 À la revue d’un lot, comparer aussi les personnages de plusieurs scènes. Répartir naturellement les carnations, traits du visage, textures de cheveux, âges, tailles et corpulences dans des rôles variés. Faire apparaître les origines et nationalités quand le support les précise et qu’elles sont pertinentes, par des éléments de contexte fidèles à la source. Une nationalité ne se lit pas sur un visage. Au sein d’un trio comparant des lieux ou des positions, garder les mêmes personnages pour que le choix repose sur l’indice pédagogique.
 
-**Précision demandée le 16 novembre 2026 sur le fond des objets :** prendre la référence visuelle réelle, et non la seule consigne vague « fond crème ». Le coin supérieur gauche de la référence boissons a une médiane RGB voisine de **253, 242, 225 (`#FDF2E1`)**. Cette mesure sert de repère de teinte, sans imposer de repeindre les originaux validés ni de supprimer leurs ombres. Comparer également l’absence de grain et les trois choix côte à côte. Les trois premières compositions alimentaires au fond trop jaune sont écartées et reprises avant intégration ([reprises et mesures](correction-fonds-objets-20261116.json)).
+Les contrôles de teinte du 16 novembre 2026 documentent les anciens lots d’objets. [Archives des reprises et mesures](correction-fonds-objets-20261116.json)
 
 **Précision du 17 novembre sur les décors de scénarios et les lieux des QCM :** le sujet et tout son arrière-plan doivent garder le traitement peint des références réelles. Une palette crème et bois ne suffit pas si les meubles, tissus, murs ou lumières ont un rendu photographique ou de visualisation 3D. Joindre notamment les références `co834-club-musique-dessine.webp` et `co834-club-photo-dessine.webp` pour contrôler les volumes, contours et matières des décors ; ne pas copier leurs personnages dans un choix de localisation. Revoir les trois choix ensemble, y compris les images réutilisées. La [reprise des positions d’objets](correction-style-scenes-20261117.md) conserve les premières images et remplace leurs usages actifs.
 

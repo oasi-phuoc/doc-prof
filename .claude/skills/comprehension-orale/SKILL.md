@@ -129,20 +129,17 @@ image  /lib/images/tcf/co/scenes/{dossier-slug}/{stem-slug}.webp
 - Style : bande dessinée réaliste (comme les scènes PO) — **pas** fond blanc ;
   ne pas générer les images ici, seulement les descriptions.
 
-### Vocabulaire (QCM / associations)
+### Objets et actions (QCM et associations)
 
-**Banque objets / actions : `public/lib/images/vocabulaire/{theme}/{slug}.webp`.**
-Aucune de ces images n’est rangée par série : le même vélo, le même bus ou la même pluie
-servent à toutes les séries.
+Les banques d’objets et de scènes TCF sont réutilisables entre les séries. Pour un objet isolé, appliquer le fond transparent du skill [images-tcf](../images-tcf/SKILL.md).
 
 Dans les banques JSON, le champ `image` (choix QCM, situations, support) porte le
-**chemin absolu** : `"/lib/images/vocabulaire/transports/velo.webp"`.
+chemin absolu sous `/lib/images/`.
 
 ### Avant d’ajouter une image
 
-1. Chercher l’objet ou l’action dans `public/lib/images/vocabulaire/` (ou l’index
-   `src/jeux/vocab-images.ts`), **accents ignorés** (`echecs` = `échecs`).
-2. Si une image existe **et montre bien la même chose**, la réutiliser. Pièges vus :
+1. Chercher l’objet ou l’action dans le catalogue TCF.
+2. Vérifier le sujet, le style et le sens des mots ambigus. Pour un objet isolé, vérifier aussi le canal alpha et la netteté du détourage.
    - `billet` = billet de train ; billet de banque → `billet-de-banque` ;
    - `ballon` = ballon de baudruche ; ballon de foot → `ballon-de-football` ;
    - `telephone` = téléphone fixe ; portable → `smartphone` ;
@@ -150,15 +147,13 @@ Dans les banques JSON, le champ `image` (choix QCM, situations, support) porte l
    - horloges QCM image CE/CO : **uniquement analogiques** (`huit-heures`,
      `vingt-heures`…) — jamais `*-numerique` ni réveil numérique. Sur un cadran
      à aiguilles, 8 h et 20 h sont identiques : ne pas les opposer dans le même QCM.
-3. Sinon, créer l’image dans le bon thème (normes « Images vocabulaire » du skill
-   `medias-image-audio` : fond blanc, sujet centré, 800×600 WebP).
+3. Créer les images manquantes en suivant le skill [images-tcf](../images-tcf/SKILL.md).
    - **Slug = l’objet ou l’action** montré (`lunettes-de-natation`, `nourrir-les-animaux`),
      sans préfixe `co1-`, sans nom de série, sans lettre (`situation-a`, `meteo-b` interdits).
    - Personnes en action, scènes de dialogue (exercice `association_images`) → thème
      **`actions`** (`preter-un-stylo`, `demander-a-l-accueil`, `reunion`…).
    - Pluriel seulement s’il change ce qu’on voit (`oranges`, `billets-de-spectacle`).
-4. Régénérer l’index : `node scripts/build-vocab-images-index.mjs` (nouveau thème →
-   l’ajouter à `THEME_LABELS` dans ce script).
+4. Pour une image intégrée à la banque, suivre le skill [catalogue-images](../catalogue-images/SKILL.md) et vérifier son lien avec la question.
 
 ### Contrôles
 
@@ -169,7 +164,7 @@ Dans les banques JSON, le champ `image` (choix QCM, situations, support) porte l
   garder un seul fichier et pointer les exercices dessus.
 - Exceptions rangées dans `public/lib/images/documents/{slug}.webp` : les **documents
   propres à un sujet** (planche numérotée, plan, pictogrammes, affiche ou ticket avec
-  texte à lire). Tout objet ou action isolé va dans `vocabulaire/`.
+  texte à lire). Référencer les objets et les scènes depuis leurs banques TCF.
 
 ## Workflow agent (doc-prof)
 
