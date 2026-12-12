@@ -4,6 +4,7 @@ import type { TcfQuestion } from '@/tcf/types'
 import type { GrammarCoEntry } from './co-bank'
 import type { GrammarCoThemeId } from './co-themes'
 import { enrichListening } from './listening-review'
+import { listeningSceneSupport } from './listening-scenes'
 
 export type ListeningTrack = {
   id: string
@@ -70,7 +71,7 @@ export function listeningCollection(tracks: readonly ListeningTrack[], collectio
           ...(multiple
             ? { audios, transcription: track.parts.map(part => part.transcription) }
             : { audio: track.parts[0]!.audio, transcription: track.parts[0]!.transcription }),
-          ...(track.image ? { image: track.image } : {}),
+          ...listeningSceneSupport(audios, track.parts.map(part => part.transcription), track.image),
         },
         questions,
       },

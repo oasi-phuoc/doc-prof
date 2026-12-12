@@ -42,11 +42,13 @@ Les catégories suivent les seuils du générateur TCF. La durée est mesurée s
 
 Le tirage TCF prend une question pour un extrait court, deux pour un moyen et cinq par défaut pour un long. Les 22 séries de phrases isolées, mots seuls et montages d’énoncés servent à l’entraînement grammatical. Les 130 extraits du TCF utilisent les mêmes fichiers que Grammaire.
 
-## Illustrations à préparer
+## Illustrations des écoutes A1
 
 Le registre contient une ligne par extrait et une ligne par question dont les trois réponses se prêtent à un choix visuel. Les 187 propositions couvrent des objets, des scènes, des quantités, des positions, des couleurs et des horloges. Pour une horloge, les trois cadrans analogiques doivent être distincts. Pour une couleur, une position ou une quantité, garder le même sujet et le même cadrage. [Registre des pistes et des choix à illustrer](ecoutes-a1-illustrations.csv)
 
-Les 97 scènes proposées décrivent un échange identifiable dans un lieu et à un moment cohérents. Le registre donne la situation, les intervenants lorsque l’écoute les identifie et le chemin de l’image de contexte lorsqu’il en existe une. Une scène de support donne le contexte de l’écoute et évite de dévoiler la réponse. Les pictogrammes et les scènes de choix doivent représenter toute la réponse entendue. L’association de scénarios au TCF s’active après validation de la scène exacte et de son lien avec l’audio. [Guide des illustrations TCF](../../tcf/style-images.md)
+Les 97 scénarios disposent d’une illustration individuelle au format paysage 4:3. Le lot couvre 64 extraits de *Communication progressive A1* et 33 de *Bonjour et bienvenue*. Chaque illustration introduit le contexte de l’écoute. Les scènes ont été vérifiées avec les transcriptions et les références des fichiers MP3. Quand une piste comporte plusieurs dialogues, chaque image indique le numéro de son extrait dans la fiche Grammaire. Le TCF affiche l’image dans l’exercice de compréhension orale qui reprend cet extrait.
+
+[Registre des scènes et de leurs sources](ecoutes-a1-scenes.json) · [Guide des illustrations TCF](../../tcf/style-images.md)
 
 La banque des questions et les durées sont enregistrées dans le [registre des extraits relus](ecoutes-a1-enrichies.json).
 

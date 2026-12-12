@@ -202384,6 +202384,2334 @@
       ],
       "review_note": "La veste rouge décontractée et le jean se distinguent du costume et du short. La silhouette est cadrée de la tête aux pieds.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-002-1",
+      "label": "Une cliente à la vitrine de la boulangerie",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-002-1-une-cliente-a-la-vitrine-de-la-boulangerie.webp",
+      "source_png": "exec-f312c1b5-594d-4b7f-aec2-980dcf27a6af.png",
+      "source_sha256": "050c65762a8b2a22c4160da2baf3141bb5b3c3bcb60d2da8dd87e3659fe49598",
+      "sha256": "633e32ccc1c7e6ace7ac6d0b751ac5e1f2e1a77bbc63c6a5a45ef6c6fc118cdf",
+      "bytes": 168690,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-003-1",
+      "label": "Un colis au guichet de poste",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-003-1-un-colis-au-guichet-de-poste.webp",
+      "source_png": "exec-25da0fee-09a8-48eb-9605-5b8227ea7fc7.png",
+      "source_sha256": "c01c84ec3a4dc045c99eaed8367ce03bba47a2719bbb90d365f1729624d3a73d",
+      "sha256": "eab3c840776459288b8f375182fbde5de1656bfef315818e05e9e9a48013d92d",
+      "bytes": 145118,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-004-1",
+      "label": "Deux femmes devant un étal de maraîchage",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-004-1-deux-femmes-devant-un-etal-de-maraichage.webp",
+      "source_png": "exec-41d563a5-7d53-476f-8611-33ec9810372d.png",
+      "source_sha256": "0f389b530860654ccdea7a8f1c311817b52fd95cd01a7e933e7505199560f203",
+      "sha256": "3ce64b272d82f41546a41535846ef7da2ad45b63fd2ffe9466f89e723d48e6de",
+      "bytes": 194758,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-005-1",
+      "label": "Un client au comptoir des fromages",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-005-1-un-client-au-comptoir-des-fromages.webp",
+      "source_png": "exec-96e0baac-82e4-4e22-bc01-f2590f02d2a7.png",
+      "source_sha256": "5f2a1d2c0fcc3c1e601097af07aa4f067f04ffa429ea20a47790da953cfaf25b",
+      "sha256": "03e72fd0df1e5797bd085bda1a84891a5d45da62d80e19b8e0f5f11873375269",
+      "bytes": 195128,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-006-1",
+      "label": "Des stylos à plume au comptoir",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-006-1-des-stylos-a-plume-au-comptoir.webp",
+      "source_png": "exec-1d305bd2-473e-45fb-b31c-6188f1674cb1.png",
+      "source_sha256": "86a5f15a1299fcfb02613aca465b36b3353c9228598a1913f5255a65b5fdccef",
+      "sha256": "400447dd5d2f9048c116073091d47c9e7c3bbee7b1a1a2ee62f71d00dbdb5fe1",
+      "bytes": 155844,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-007-1",
+      "label": "Une commande devant le comptoir de la poissonnerie",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-007-1-une-commande-devant-le-comptoir-de-la-poissonnerie.webp",
+      "source_png": "exec-8d713ea7-ffc6-4c8b-9a7d-f8a6d38bec57.png",
+      "source_sha256": "de0d2684722b24f7519c1a315324f03344040d41cafa127b3ab378d2cc389f32",
+      "sha256": "0c87a376c8aee32a2ed78b697a6283aabe80141f6a6946ef4d9cbe726c4dd523",
+      "bytes": 157192,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-008-1",
+      "label": "Un serveur prend une commande à table",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-008-1-un-serveur-prend-une-commande-a-table.webp",
+      "source_png": "exec-b8ca082a-44fa-41d7-aabd-0b63ab987f55.png",
+      "source_sha256": "c8b7cb43f4591bc64e7c22f506b6596ffa74e7c0fe845a246c4968bfc170a282",
+      "sha256": "6bc14062d20673f1a45a37c0a69198101f45fecdb4a9d640de80d45666400e73",
+      "bytes": 185964,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-010-1",
+      "label": "Une agente présente des horaires au guichet de la gare",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-010-1-une-agente-presente-des-horaires-au-guichet-de-la-gare.webp",
+      "source_png": "exec-1165294a-213c-4d26-8ce7-c4275ede2d92.png",
+      "source_sha256": "8115077f2d1a7929c26063c7285e1ac3191732b12797e786c44beb9f27d55208",
+      "sha256": "dea7b88f41aedcebdf95717a9a579750f0a1b1529b72ecb50e431e3c9eef4459",
+      "bytes": 145734,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-011-1",
+      "label": "Un essayage de jupe devant les cabines",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-011-1-un-essayage-de-jupe-devant-les-cabines.webp",
+      "source_png": "exec-76c1f6ce-e4bf-4408-ad12-fd1a83b2a5c3.png",
+      "source_sha256": "80385d6d769c17c15b30bf9c457e1be613fb09bc4d76c66e2ac5753e8da06c28",
+      "sha256": "8465de35371fee7f30fef0178ac556584bd01531edbb7c4da99aac1ad450db5d",
+      "bytes": 129318,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-012-1",
+      "label": "Une cliente essaie des sandales en magasin",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-012-1-une-cliente-essaie-des-sandales-en-magasin.webp",
+      "source_png": "exec-19144665-7cef-43f8-a56c-8403cf90cf11.png",
+      "source_sha256": "faa5c4672a8096e982959ddb1e8d47e6b8ea07289791c58b15ffc8b32b00a90c",
+      "sha256": "2a5234cc417d6798581a9ff4a91d452720f1eb6f84580c174f287a64a272ecf2",
+      "bytes": 185164,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-013-1",
+      "label": "Deux portables présentés dans un magasin",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-013-1-deux-portables-presentes-dans-un-magasin.webp",
+      "source_png": "exec-d47f2694-759e-4e43-9b6c-6e9c96262aba.png",
+      "source_sha256": "e449529278993a92a4f0ec522ebe62700f056589989869516f4533897d815805",
+      "sha256": "b7a6d46d7efd949e5d07d3136a599bfb16aa816640dc1dc1a0a7bc561248f7b3",
+      "bytes": 146720,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-016-1",
+      "label": "Une voyageuse se renseigne au guichet du métro",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-016-1-une-voyageuse-se-renseigne-au-guichet-du-metro.webp",
+      "source_png": "exec-1cfddb5e-4139-402b-a5de-b53b410bfedb.png",
+      "source_sha256": "73a91044a04ff8fb311079e07e629608253eb8e2089d21b41ffd106cb3f7fa48",
+      "sha256": "6850ad750b4bdafb58efc716065335fd24380a76b5a29565043710ac2b82e2db",
+      "bytes": 125912,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-017-1",
+      "label": "Une mère se renseigne à l’accueil d’un centre sportif",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-017-1-une-mere-se-renseigne-a-laccueil-dun-centre-sportif.webp",
+      "source_png": "exec-937e285a-96bf-49fd-86a2-8cf640876e30.png",
+      "source_sha256": "0507500c19c30f557843ff6d3bda6b239fd717a0ce033e1f70e78ba9a8246c64",
+      "sha256": "6bc97fddb60fa7138867c267e82b2e9652eda8843c3740652f909e17f986c911",
+      "bytes": 155286,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-019-1",
+      "label": "Un homme se renseigne à un guichet administratif",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-019-1-un-homme-se-renseigne-a-un-guichet-administratif.webp",
+      "source_png": "exec-4fb96b54-8bb7-4562-82aa-42820324753f.png",
+      "source_sha256": "adb67d7bcac63486b35b2e0facb625228eabf98ebd71956bb5609fb99016f60f",
+      "sha256": "6c0d4c78d63b252839aa584b8fa0b6336bb32f8efe0767d9ad45fc3fd4b39ed3",
+      "bytes": 122554,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-020-1",
+      "label": "Des skieurs montrent leur forfait au télésiège",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-020-1-des-skieurs-montrent-leur-forfait-au-telesiege.webp",
+      "source_png": "exec-071bcb2a-d5a0-4c9f-a46c-7e5657b3c53e.png",
+      "source_sha256": "a19c3f9e3c00c693a49d5ba8390a6c89a1d9b278850bda7e2e08b85261e0b887",
+      "sha256": "65f1ce0560441bd6808a4730adb9bb61946ce8e8745afe3e3312e59ddd75a7a5",
+      "bytes": 173340,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-020-2",
+      "label": "Une mère et son fils au croisement des pistes",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-020-2-une-mere-et-son-fils-au-croisement-des-pistes.webp",
+      "source_png": "exec-ad8d83ee-ea59-4e31-88ac-1c11f598b847.png",
+      "source_sha256": "b70ad86e0d8cbc0f687244f542407ef9533653beed3b1f2a600d58bee33c8e10",
+      "sha256": "cb3429e71741aafb924031cc0ef4d99215e280ecb4f1b0082b7929ce3f1c6717",
+      "bytes": 198998,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-021-1",
+      "label": "Une famille près de la piscine de l’hôtel",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-021-1-une-famille-pres-de-la-piscine-de-lhotel.webp",
+      "source_png": "exec-a4472f14-1cc1-45b7-9bdc-b97cb2c1a89e.png",
+      "source_sha256": "2849cb95b090337c1e5257d7011f026eb0972d47913982258b325eb768eb710c",
+      "sha256": "18c4968c1e840fdd5b5225cac116b6ab5ff56a2e8c74e132ee4ab7e28b00ccc3",
+      "bytes": 193016,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-022-1",
+      "label": "Une cliente parle à l’accueil du camping",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-022-1-une-cliente-parle-a-laccueil-du-camping.webp",
+      "source_png": "exec-e4d38531-5453-4da2-9c99-959d92a433c3.png",
+      "source_sha256": "4038124f6c8fa067f24fa31bff27e426a517b1054d412fa19d7653b09b149eb1",
+      "sha256": "e3c649d1b3970e828d5a28d95df16389001a825023c5e08c5460ba11fc8679eb",
+      "bytes": 186792,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-023-1",
+      "label": "Deux clients se renseignent devant un loueur de vélos",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-023-1-deux-clients-se-renseignent-devant-un-loueur-de-velos.webp",
+      "source_png": "exec-639d13ac-f09c-449c-860c-7e1796423865.png",
+      "source_sha256": "1b84b92436f4dff2d8e4f2eee049fd1c834cc9fbaaab20cdf3740d84c15212c9",
+      "sha256": "9994fc92c05b90c8080c9ef898a58458918c934c4f90df52ac02faae3a1dfa48",
+      "bytes": 190938,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-024-1",
+      "label": "Un entretien avec une conseillère dans un bureau",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-024-1-un-entretien-avec-une-conseillere-dans-un-bureau.webp",
+      "source_png": "exec-a196696c-8939-441c-b7b8-7096149179ca.png",
+      "source_sha256": "db2bb486923c46ca567928862190e09d943011ae2976c1aa272629d4bc76fb61",
+      "sha256": "0f137d72cc86e566c0f0112f249b877ed80ec8347e1b4019fa42c2b19b1c5e65",
+      "bytes": 160194,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-025-1",
+      "label": "Une employée indique les rayons près d’un escalator",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-025-1-une-employee-indique-les-rayons-pres-dun-escalator.webp",
+      "source_png": "exec-871bce6a-4424-4e0c-b722-510934fc35a0.png",
+      "source_sha256": "9aca041d50b128debf7e95cf9b5395b4c89dd02798980acc98ffad28d70b963d",
+      "sha256": "1133b7dc967842f590ff427d67d9948b53f0132b5686af5332b5da1172a971f2",
+      "bytes": 142774,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-026-1",
+      "label": "Un passant oriente deux voyageurs avec une carte",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-026-1-un-passant-oriente-deux-voyageurs-avec-une-carte.webp",
+      "source_png": "exec-7217caf0-079b-4b24-8b54-9e8aab9a342e.png",
+      "source_sha256": "3dba4687fae5dc51064fa6438f800263931d7c2c9fd784ac42215a46bef0d28e",
+      "sha256": "0794a546187d9dc21402ac4f459ffb75f135ef5e3c8afbfb7336a2b026dc4c33",
+      "bytes": 201986,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-027-1",
+      "label": "Un homme vérifie sa poche pendant qu’une amie l’aide",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-027-1-un-homme-verifie-sa-poche-pendant-quune-amie-laide.webp",
+      "source_png": "exec-6ce98006-2bce-4855-bdb6-f24ecb99f5f4.png",
+      "source_sha256": "671d8f0c80966a70b54675e4359718b75df04df0d562681422a1767986aea072",
+      "sha256": "6a494bad2402d1efe62d253738a302c2b497751be236e415b1af0c31cbc39622",
+      "bytes": 176936,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-029-1",
+      "label": "Deux femmes comparent des destinations sur une carte",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-029-1-deux-femmes-comparent-des-destinations-sur-une-carte.webp",
+      "source_png": "exec-4da089b6-1b4b-4625-ad08-def48ecce289.png",
+      "source_sha256": "159ac8c1fd1a89c6de1c85c64c3dc5560cb46272942c36f91aa992ae0dfb391a",
+      "sha256": "888c55a347dd02d7cbc77ade1a9647be2377f0cb9849475e399958ce35df19ab",
+      "bytes": 168024,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-030-1",
+      "label": "Deux personnes discutent devant la table et les placards",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-030-1-deux-personnes-discutent-devant-la-table-et-les-placards.webp",
+      "source_png": "exec-e17cfdcd-e72b-43e7-a6d2-153ff625408b.png",
+      "source_sha256": "2464d6313a955dd839e380d74e4ae19fe690edc702fd3914000ea6d3412632d7",
+      "sha256": "9c2fa3a49d95f4bce10efd4bff7071efa110031a8ae8aec59f7fabd50df780cc",
+      "bytes": 180124,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-031-1",
+      "label": "Deux amis font des projets autour d’une table",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-031-1-deux-amis-font-des-projets-autour-dune-table.webp",
+      "source_png": "exec-320efc03-728c-478c-8db6-0a00918eba5d.png",
+      "source_sha256": "78a6df768bc47c4e92dae191833d11e82406511262d60e5f59932c189b5bb528",
+      "sha256": "d903d79b29f227222502e63eb959badcf6e40447edbcc78160f46707e3e8e863",
+      "bytes": 122760,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-032-1",
+      "label": "Deux collègues discutent du matériel au bureau",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-032-1-deux-collegues-discutent-du-materiel-au-bureau.webp",
+      "source_png": "exec-e42b6c85-93bc-463f-8a7e-3fced7cca39e.png",
+      "source_sha256": "f5812217fe0375349efa9fd2039ba62cdf99504e79e18ccb751b8e74105c7031",
+      "sha256": "49e587258bb4079f97501f16dfa5d283bd7ab382ebb10a512b1b1c3e128aec95",
+      "bytes": 163996,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-033-1",
+      "label": "Trois personnes font connaissance dans la rue",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-033-1-trois-personnes-font-connaissance-dans-la-rue.webp",
+      "source_png": "exec-fca47fb6-a4ec-483a-a613-7c53e2c02eb1.png",
+      "source_sha256": "0a3552a6739a427a2c0f2a48d55aff3f56d11c48252fc9d0f857e6fff657bd77",
+      "sha256": "5727280efae16f2f87c5c541fd8dd5973280713a8ee28658597bca6a18cb18d4",
+      "bytes": 205734,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-034-1",
+      "label": "Deux passants s’arrêtent pour s’excuser",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-034-1-deux-passants-sarretent-pour-sexcuser.webp",
+      "source_png": "exec-6b09861e-b6fd-4830-bd15-130ddc2f37a7.png",
+      "source_sha256": "a2ce4c2b1d77c7a6da28da48db66251b30ae6e3e70834edfdd0460e962ed2db3",
+      "sha256": "db3dff8524463204233df9688f9310dac9e860656a50182087f4a132db8fa8e2",
+      "bytes": 157594,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-034-2",
+      "label": "Un collègue arrive avant une réunion",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-034-2-un-collegue-arrive-avant-une-reunion.webp",
+      "source_png": "exec-987f2131-dbb8-44ac-afce-ff31c4fb6321.png",
+      "source_sha256": "568b8b6b6e5bddcbe488b3df9f37cccfaab4331bb7f3131e6ca82f5b145845fa",
+      "sha256": "c1697077c6214d11cf21e668dd69d63267396f8a8fff41a25953413e3aabe5f6",
+      "bytes": 163686,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-034-3",
+      "label": "Une femme se retourne quand on l’appelle",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-034-3-une-femme-se-retourne-quand-on-lappelle.webp",
+      "source_png": "exec-ebe727d5-83c2-482d-8ac8-0b58bd525a00.png",
+      "source_sha256": "a5afef5d646949431ac141d38dfee0ebf742d4b4295caa9e9ff5efd057b4f849",
+      "sha256": "9e08bd145485031516142ad2f9470326f2b0af5f40bb15e971f46a9c77fc5e60",
+      "bytes": 202828,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-037-1",
+      "label": "Un groupe écoute les consignes avant un cours de gym",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-037-1-un-groupe-ecoute-les-consignes-avant-un-cours-de-gym.webp",
+      "source_png": "exec-5eff1afc-70d7-4089-8742-0d078bfb7a54.png",
+      "source_sha256": "603fa5c6ae93f55fb4341ca47dcb2e12107c5a10c0f612b545471dcc3f454785",
+      "sha256": "ab54588e56bbbb20d2b50a2c486fc94de930ddbe06b709c542a1067d3f0e71c5",
+      "bytes": 151930,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-038-1",
+      "label": "Deux enfants jouent au ballon près d’un bac à sable",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-038-1-deux-enfants-jouent-au-ballon-pres-dun-bac-a-sable.webp",
+      "source_png": "exec-d305a7ff-cbf9-449f-815f-372c7a6afd48.png",
+      "source_sha256": "93371fe1ac5b2ed0aaa9935e57e3c798c1dd054a073bb8a5207c4e092747d83f",
+      "sha256": "5effa568b447c66cb946f6f3b5ff38992fdcddcb03a43f249d6fcaf1fddf3e83",
+      "bytes": 226872,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-039-1",
+      "label": "Une mère et son fils cherchent des objets à la maison",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-039-1-une-mere-et-son-fils-cherchent-des-objets-a-la-maison.webp",
+      "source_png": "exec-ebdce4d8-8ce7-4557-902e-35230caf4721.png",
+      "source_sha256": "25227fdaccdc6835ac643a26453997d522061d662173ef1c5e9ae768fde241c5",
+      "sha256": "841ec9fe60588524b7fda34149628cf4e1e4e35589937d74dfe803607d0f061e",
+      "bytes": 197286,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-040-1",
+      "label": "De nouveaux locataires rencontrent leurs voisins sur le palier",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-040-1-de-nouveaux-locataires-rencontrent-leurs-voisins-sur-le-palier.webp",
+      "source_png": "exec-8eae51ab-212e-40f7-b7d6-1c6b09c20354.png",
+      "source_sha256": "3ada3b57f9832e78f0f3f63f7af7348557289a9de9af9dab0257118ca5e3dc96",
+      "sha256": "8a767ceaa61ef26a417cc870dc91ab63e8c343f827ee654ef3654fb396875717",
+      "bytes": 150274,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-041-1",
+      "label": "Deux collègues discutent dans un bureau",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-041-1-deux-collegues-discutent-dans-un-bureau.webp",
+      "source_png": "exec-e810d718-b2cf-4506-8d2b-11ae58c2b4f8.png",
+      "source_sha256": "c2319327004081d3268debc34181f8b06dceb2c9e91c1cd862e1faa76addd54e",
+      "sha256": "e5bc763c6c8bf640ad1eb7ec1aaa63e9271978cff4eee3828af24313bb3d3c7a",
+      "bytes": 139138,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-042-1",
+      "label": "Deux collègues près d’un fax et d’un téléphone",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-042-1-deux-collegues-pres-dun-fax-et-dun-telephone.webp",
+      "source_png": "exec-3fef5804-90ee-483d-bd40-9c7bc1b6ccdc.png",
+      "source_sha256": "926abc0f0272798c1f45bbc5f451e76844815555bcb86ef310b3823ab0b68328",
+      "sha256": "ae3d25f52d514ffa213050fa14c0f2ea56e39b9dd54f9f903df5a69f06795598",
+      "bytes": 183114,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-043-1",
+      "label": "Deux personnes préparent un pique-nique",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-043-1-deux-personnes-preparent-un-pique-nique.webp",
+      "source_png": "exec-4b2257e2-466f-4de3-a46a-74377f0bdeae.png",
+      "source_sha256": "093a4083d95a58e671658fdb2a8301f809f985d6d5fbd1e876418d21ae46155d",
+      "sha256": "941eefa6463b4bec9e3df0c43486c44254dd48d20560cb782637ead4c1813a11",
+      "bytes": 228618,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-044-1",
+      "label": "Un client et une pharmacienne au comptoir",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-044-1-un-client-et-une-pharmacienne-au-comptoir.webp",
+      "source_png": "exec-65861334-c6df-4bce-ac1d-4867c360a573.png",
+      "source_sha256": "1aa781b62316fc12835c86fdd06e8587afd85695f6023bb196c8be6e0bc94cd2",
+      "sha256": "df5cb5daba1304b7f6f94fc6c206098190e497c10a02324b4a2dd18e3f5516d5",
+      "bytes": 124912,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-045-1",
+      "label": "Deux femmes conversent sur un banc",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-045-1-deux-femmes-conversent-sur-un-banc.webp",
+      "source_png": "exec-50bf008e-8c85-47ef-b1e0-1117b22791da.png",
+      "source_sha256": "863f5bd15cc1d671c64f4f26f83b0240ab77fcb576e11b3c96e15d21f1e33e66",
+      "sha256": "2bc6edafd1e39bc3daa4805cc58dee0b811426a4004ed916b9f690f1d2a32bed",
+      "bytes": 205598,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-046-1",
+      "label": "Un médecin examine la cheville d’un patient",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-046-1-un-medecin-examine-la-cheville-dun-patient.webp",
+      "source_png": "exec-49e0b304-36e3-4f77-a7cc-8674c3c4716a.png",
+      "source_sha256": "f2dc45a8431d510979e4b75291988cf3b1d0648759a5cfa9364baa4bac238a53",
+      "sha256": "c5c7200460bb7bc829941f855084a08897298a2425fb2f3d403ff80be546fcd2",
+      "bytes": 125752,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-047-1",
+      "label": "Deux amis discutent à une table de café",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-047-1-deux-amis-discutent-a-une-table-de-cafe.webp",
+      "source_png": "exec-117f3108-b5e1-44e2-936a-23f98ffbb120.png",
+      "source_sha256": "ac3a5a8e87f730773c9d4e1695131e3945f6f7793dc168420a16530a1cd2764b",
+      "sha256": "ec2d078e7eefaafe623333c9d959374033a7c9245484bdb8d4e9cd68ad69acca",
+      "bytes": 134016,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-048-1",
+      "label": "Deux femmes échangent autour d’une table",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-048-1-deux-femmes-echangent-autour-dune-table.webp",
+      "source_png": "exec-8902f8df-47c2-4f04-bf4a-196fdf074e69.png",
+      "source_sha256": "4cf1082841892d113d400b2ef09a0d8810c7153b41f43158189f4f13de99d037",
+      "sha256": "ff06a91b174ce9c7b65aad0e92986a48ccf2ee7def4c2543f2a6ff94b06f74e4",
+      "bytes": 183330,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-049-1",
+      "label": "Des collègues discutent autour d’une table de réunion",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-049-1-des-collegues-discutent-autour-dune-table-de-reunion.webp",
+      "source_png": "exec-8a204d38-9546-46ed-b1cc-9433381a5eac.png",
+      "source_sha256": "163f8a7acf62a64f827beea866ea509c7f9ece1c08988bcbef3752d7365e5548",
+      "sha256": "9d6f716c59661d7f679693ec7bb3dd07e25f7944b63d099797f51a3201ff84fc",
+      "bytes": 196770,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-050-1",
+      "label": "Une invitée surprise est accueillie à la porte",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-050-1-une-invitee-surprise-est-accueillie-a-la-porte.webp",
+      "source_png": "exec-3b17b36a-8c8c-4f7a-b70c-382c275c7e11.png",
+      "source_sha256": "8c633131f7e0f17b3f90d2a0feb3463553eb579bd43ae01910ca1499558b9eb7",
+      "sha256": "7595d2716cb4cef217c739cd91bbc2c3bbc549dd8395c695b249762743fb1765",
+      "bytes": 106194,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-051-1",
+      "label": "Deux parentes discutent devant un établissement scolaire",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-051-1-deux-parentes-discutent-devant-un-etablissement-scolaire.webp",
+      "source_png": "exec-0d0387ae-c1f7-4ff5-a028-1bee7c3e9f6d.png",
+      "source_sha256": "6fdb1517a0f43557940e0f86bb04b703e792f288a75d386cdf2dad26f08938c1",
+      "sha256": "1369a41355e805d6d4d1a4dd75e8eec233bd90eb99754b77fccb8f05466724f2",
+      "bytes": 177278,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-052-1",
+      "label": "Un homme prend des notes pendant un entretien",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-052-1-un-homme-prend-des-notes-pendant-un-entretien.webp",
+      "source_png": "exec-014c20fd-ddcc-444f-981d-10f9aabf2ca3.png",
+      "source_sha256": "465b3870f55669114af535d133bcdb2bfaa1b9f90012aba8b289bb18ba59d74d",
+      "sha256": "4b5c4e155d5802c11774ebf2b1b274de9bbd8f4a544963ca9a39306f477c1239",
+      "bytes": 147502,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-053-1",
+      "label": "Une femme répond aux questions d’une enquêtrice",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-053-1-une-femme-repond-aux-questions-dune-enquetrice.webp",
+      "source_png": "exec-d53e2c92-04f5-4330-918c-c3d7c0a40065.png",
+      "source_sha256": "a34444062e1c94ea705232c1ca487e256c52bc35e40758fada3339a5534c021a",
+      "sha256": "fa1341c289cc389363a5568a4e0a0792e896ddf20acab17dde44751a32759463",
+      "bytes": 144578,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-054-1",
+      "label": "Deux femmes se complimentent devant une porte",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-054-1-deux-femmes-se-complimentent-devant-une-porte.webp",
+      "source_png": "exec-cb10e2a8-a245-4bf9-8865-a482f674c2c4.png",
+      "source_sha256": "c2f218f7c24eb1abc9caad0a45fcef20ae94b5c54ce4d6a49da9136980267025",
+      "sha256": "42dcb10809bdb66ee3a161e0423f8db37ea65a67e65f93191b20e0e9f2c61304",
+      "bytes": 155336,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-055-1",
+      "label": "Une femme prend la parole devant ses proches",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-055-1-une-femme-prend-la-parole-devant-ses-proches.webp",
+      "source_png": "exec-9da76e99-47da-4521-a04c-1640c0d02316.png",
+      "source_sha256": "7d8dec1a64d634987f95345bdd3efff4dad312a77d33f7fa0d1b75ce6f751858",
+      "sha256": "b8131faea1f88506fc70e135b501622987c70cb49fbe77d9b48c8102cc4cef78",
+      "bytes": 162964,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-056-1",
+      "label": "Un ami encourage un joueur sur un banc",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-056-1-un-ami-encourage-un-joueur-sur-un-banc.webp",
+      "source_png": "exec-9fce65d1-b8d7-48cb-9006-b9491b4fa854.png",
+      "source_sha256": "2521a54dc60f820ecb6deddc3150b4fa1689bec106628445b455b0c509a1fbfd",
+      "sha256": "eb4cbb9ce6ceb8dcc97bff985316927f92438b4b5759445626b0656e7fba1bdc",
+      "bytes": 188734,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-057-1",
+      "label": "Deux supporters discutent devant un stade",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-057-1-deux-supporters-discutent-devant-un-stade.webp",
+      "source_png": "exec-72d46ec1-166b-47ed-b17d-866bd0be214f.png",
+      "source_sha256": "55e2b1805fd5e9ae89ad9f9f8b1ef9df6267e48c5b65486d97901c9b2c174b9f",
+      "sha256": "4df6fe23f91b756117070f4efa7107191d786a736bdb2310251203745ab38ef6",
+      "bytes": 199198,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-058-1",
+      "label": "Deux spectateurs échangent devant une salle de spectacle",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-058-1-deux-spectateurs-echangent-devant-une-salle-de-spectacle.webp",
+      "source_png": "exec-0356f9c3-8131-4cb5-81a1-57f32a7ded57.png",
+      "source_sha256": "b9e8722bbfa9d47fd1eee716de03352bcd0b533cb0501bb347c9fb7abb8c6f41",
+      "sha256": "ea5777ee9b092f48fb877c591846797389022ef6fe449b8f04cdf18c92cdd57c",
+      "bytes": 145150,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-059-1",
+      "label": "Un passant indique une direction dans la rue",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-059-1-un-passant-indique-une-direction-dans-la-rue.webp",
+      "source_png": "exec-40050db3-a436-4794-aabb-a049e7da5d11.png",
+      "source_sha256": "75d13ac7e2c5933df7c7ce129f47bf9c437812768dd87138b2b7ee39049f7493",
+      "sha256": "6fb01b1c95bbd82d6a2b1435be19edd602312c8f731e94f57830343431358e14",
+      "bytes": 192190,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-060-1",
+      "label": "Une recherche dans l’entrée d’un logement",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-060-1-une-recherche-dans-lentree-dun-logement.webp",
+      "source_png": "exec-5f310d99-5016-471b-ad2f-31327e8cba87.png",
+      "source_sha256": "d81850f08d79baa7fcf765032374a9d622e6818baa2385b2c304525fa027d93f",
+      "sha256": "e2dcadefd7e0537eabb2bd5c150f04bf43623543d707f3ac3ebd373cce8ec1a3",
+      "bytes": 164462,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-062-1",
+      "label": "Une cliente se renseigne devant les cabines d’essayage",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-062-1-une-cliente-se-renseigne-devant-les-cabines-dessayage.webp",
+      "source_png": "exec-d4a8cb4a-8d91-4836-adb6-faf83dddbbe5.png",
+      "source_sha256": "574eb1f1b911269e0b17edee401cb48b7b110eea0074e40a3a2760fb64442d84",
+      "sha256": "9c37a21413ea3656860d2922cca6bdf488c73340321f524326b2b48a982ad752",
+      "bytes": 101616,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-064-1",
+      "label": "Deux voisins discutent devant une maison",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-064-1-deux-voisins-discutent-devant-une-maison.webp",
+      "source_png": "exec-f00c77ed-0495-4441-b926-856537f1c638.png",
+      "source_sha256": "3b4b216e21dc3c027b9c9074d7c15b05e27cb6a0e2b99bde1096fd54e80a75c5",
+      "sha256": "3386def6cd15b55578b509f459d3ce9c795a3f04bfb0863359445ad7efd76028",
+      "bytes": 201480,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-065-1",
+      "label": "Deux passantes discutent sur le trottoir",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-065-1-deux-passantes-discutent-sur-le-trottoir.webp",
+      "source_png": "exec-3b1d7c4c-c3a2-464c-bb67-9a1bae0bbfa5.png",
+      "source_sha256": "8339533cc3a47392d810b154775cb6c1dd418c42d6ead9fdd176aeb9d0a98e82",
+      "sha256": "0c2a6b1214d1cb2c337f91edb6a85517f0e1ad322b1785e771e7f12134b012a1",
+      "bytes": 152780,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-065-2",
+      "label": "Un client compare des emballages au guichet",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-065-2-un-client-compare-des-emballages-au-guichet.webp",
+      "source_png": "exec-1bdfc2bb-5da9-4ea3-ab41-88fc6a90b2a7.png",
+      "source_sha256": "c76e7b984d131c51dbea2ef2ce31f5e6c27db181d9cfda518fd79bae779c31be",
+      "sha256": "e8411923ee4605ff5529acad5415c62784e694d9f9891dc12e9dc0adcc98e1df",
+      "bytes": 140000,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-067-1",
+      "label": "Deux collègues sollicitent une employée à son bureau",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-067-1-deux-collegues-sollicitent-une-employee-a-son-bureau.webp",
+      "source_png": "exec-85034a62-f58c-470a-9be5-d863f80e66e4.png",
+      "source_sha256": "86583755012c239b3153f929813278119ab574dcdcb6531f429456aa4859b754",
+      "sha256": "1ca05bf0fa279b18d701e6d4d6dcecedc9aec1c0074991436d13b6063cb81764",
+      "bytes": 171186,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-complement-007-1",
+      "label": "Un homme et une femme se serrent la main",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-007-1-un-homme-et-une-femme-se-serrent-la-main.webp",
+      "source_png": "exec-bc90b9d5-9a81-4977-9a5f-546a6c1372ba.png",
+      "source_sha256": "ee78e00cbe4bd261d5379f2e91aeb7db5d4eaf2a8a4aceb3d0124745c8b1056a",
+      "sha256": "3ea8da7f92e28eaefb5fd4b8cedec41c5b8e237cb925a3ff3e70dfb24055797e",
+      "bytes": 202598,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-complement-142-1",
+      "label": "Deux personnes échangent des adresses dans une rue",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-142-1-deux-personnes-echangent-des-adresses-dans-une-rue.webp",
+      "source_png": "exec-36aa67b1-fc77-4429-9ce1-07005c46d2b6.png",
+      "source_sha256": "3c9f886de402eabe34604533600dcd98b9e12144721a07fbb7f35652cf6218cb",
+      "sha256": "f65fd85e61831f0690ed9c573100eb61eddde3e42b35c86fbae65011ba27473a",
+      "bytes": 174326,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-complement-160-1",
+      "label": "Deux amis discutent près d’un sac de voyage",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-160-1-deux-amis-discutent-pres-dun-sac-de-voyage.webp",
+      "source_png": "exec-d3b6f0ec-2c8f-4455-bc6d-3f1b838cd175.png",
+      "source_sha256": "12013ab460655522e592a9e1ab6df1f0c1ab92d0840914483dbf908296cf1001",
+      "sha256": "b5d9764383da9526357c93f7e2c3a49fdfe7f47b09041faa362b2d3346a0859e",
+      "bytes": 125700,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-cp-complement-223-1",
+      "label": "Deux amis échangent près d’un canal",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-223-1-deux-amis-echangent-pres-dun-canal.webp",
+      "source_png": "exec-54b74adc-bc63-4a89-8b30-50a52c81dd78.png",
+      "source_sha256": "893b61af2a9042a766af5b657713b92c403bea3e51cdf50e3719d94b65361f86",
+      "sha256": "33bb0c714a9e4bbee2136d7db65fe922497b8002d31dfdd1c4bc222d2f25fda2",
+      "bytes": 209388,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-020-1",
+      "label": "Deux amies se saluent sur un trottoir",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-1-deux-amies-se-saluent-sur-un-trottoir.webp",
+      "source_png": "exec-89502e38-f31f-4e22-91d1-1f191b50ebcb.png",
+      "source_sha256": "830dd011363ea365104c85bbca23980ecebb62424102fa60724d5d0a6c273a3a",
+      "sha256": "f6dfc7fece266192a30fbf98c9cddfd6e2d886e529a0b92da305c797addf67e8",
+      "bytes": 164384,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-020-2",
+      "label": "Deux adultes se saluent d’une poignée de main",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-2-deux-adultes-se-saluent-dune-poignee-de-main.webp",
+      "source_png": "exec-bb1032a7-19ea-44ee-842e-230f91709775.png",
+      "source_sha256": "991c6c5b594dbb2f2ec93191597abd666a4c9e2466865d92abd0b81aeee8e4ce",
+      "sha256": "7e620ef5e636744489cee70a1e124a0fa31ebd49a73ad0d51a9161d8306fd503",
+      "bytes": 197138,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-020-3",
+      "label": "Une femme et un homme se saluent devant un café",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-3-une-femme-et-un-homme-se-saluent-devant-un-cafe.webp",
+      "source_png": "exec-992007b1-208e-4b74-914d-42fb34c20b2a.png",
+      "source_sha256": "04026e876173c8c1104762f9a072099eadd1c266820938ea462adc2a361206b8",
+      "sha256": "b94efcfb104d8043568c4f1e98495ab5679810ad63897029188c305b953f8b0e",
+      "bytes": 170176,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-020-4",
+      "label": "Deux femmes se saluent devant un bâtiment",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-4-deux-femmes-se-saluent-devant-un-batiment.webp",
+      "source_png": "exec-c24534f9-a7b0-4bce-a91a-53e836779427.png",
+      "source_sha256": "400eae6a3dcd88dacc752d6c3de271ea4f32db82129aa1040ea474c4ac2b7bb5",
+      "sha256": "0cb364889bb4dd027c3ada5424d96cc7122934091bc9bb21892afe14837a008f",
+      "bytes": 163412,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-020-5",
+      "label": "Deux personnes se disent au revoir dans la rue",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-5-deux-personnes-se-disent-au-revoir-dans-la-rue.webp",
+      "source_png": "exec-a6f10bb9-3df8-4465-902f-9bddf2072a33.png",
+      "source_sha256": "b06efd7ef7d1d845c4a6df6b15060ffc6374968ec11ed13ee1606a8cef818bbd",
+      "sha256": "86ea336ddf3c6cf60e26686b27c200a8ef9c53202f6088d13eb28f42cbbaed87",
+      "bytes": 171500,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-029-1",
+      "label": "Un élève pose une question à son professeur",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-1-un-eleve-pose-une-question-a-son-professeur.webp",
+      "source_png": "exec-1bca80d0-23b4-4a78-8b95-20139eb93d0a.png",
+      "source_sha256": "5dc5d6f478f1968293683f66991a436f03e1db6323ebe1d75603ee65c8f90a14",
+      "sha256": "3e84bfc830720b2b5cc2c4fa92719494f38c262f5370b226ec69d649daf8ac05",
+      "bytes": 145422,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-029-2",
+      "label": "Une élève présente son cahier à un professeur",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-2-une-eleve-presente-son-cahier-a-un-professeur.webp",
+      "source_png": "exec-25f542d7-b679-48c3-ad4d-d31a70947403.png",
+      "source_sha256": "730823b9a25ce465b87a5d54886f4cf3a0b3fcb7a114d3946e110cf9d151ccd2",
+      "sha256": "02c47f084799af027b327abe422981af5212799886f28c9eafb49162101e8de8",
+      "bytes": 118442,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-029-3",
+      "label": "Une enseignante accompagne une élève à l’oral",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-3-une-enseignante-accompagne-une-eleve-a-loral.webp",
+      "source_png": "exec-6775783f-9983-4aeb-a37d-efdc5cb7693b.png",
+      "source_sha256": "4f3a1a38d4d22ca5d7c4a302f65c8bf23cc284cb69f51fbc234c07923c341544",
+      "sha256": "70f04e29a3b1531f4b80635f83d5753c7d329dbf042498b2318abf3f778676db",
+      "bytes": 119044,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-029-4",
+      "label": "Un professeur s’adresse à un groupe d’adultes",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-4-un-professeur-sadresse-a-un-groupe-dadultes.webp",
+      "source_png": "exec-302374e9-0db2-4d36-83a8-1f067ae908f2.png",
+      "source_sha256": "9f232bbe1e527afdc3462d0be60f00e955802217ea6597f11b1cdd1bac4fe3ab",
+      "sha256": "5ecfa54594942d037f437c88dbf3ba49f7ec7740ce75a0b405686926be142dbd",
+      "bytes": 154996,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-045-1",
+      "label": "Deux jeunes femmes font connaissance dans une bibliothèque",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-045-1-deux-jeunes-femmes-font-connaissance-dans-une-bibliotheque.webp",
+      "source_png": "exec-71250074-ebb8-41ae-a588-1818231437fe.png",
+      "source_sha256": "5db6d7abe9ab09b31f70d60290946df15dda67e88123e84bf9b4db1be06aad14",
+      "sha256": "2b2c99986bbc85aec2617a391b7c71230f62e670b459293c7e6324c75e70fd0b",
+      "bytes": 145016,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-045-2",
+      "label": "Deux femmes font connaissance sur une allée",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-045-2-deux-femmes-font-connaissance-sur-une-allee.webp",
+      "source_png": "exec-663dda83-9bc0-46b0-ad5d-1c89dfc744d9.png",
+      "source_sha256": "2a63570fffd44541b303fd13d83c8dfde5848e999b82a45a75dbe5b4f43b1cdc",
+      "sha256": "b240ae0db333e03ae3c53a1dda49d0f51c5b866ef7740dfb9a536384a00db2e7",
+      "bytes": 187032,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-045-3",
+      "label": "Deux adultes discutent sur le trottoir",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-045-3-deux-adultes-discutent-sur-le-trottoir.webp",
+      "source_png": "exec-1b6a0ab3-2f28-48d9-bd7f-76149a920adc.png",
+      "source_sha256": "9802dfdc0c0f5e7cc37b32fb00d01ae920ad06442a8076ffbca4099b92d97116",
+      "sha256": "c3da9146dbd83e8b109d7417daf1f95c763bfaf89a0b2be41ffb53b5b85c2b79",
+      "bytes": 203016,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-057-1",
+      "label": "Deux adultes se présentent dans un parc",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-057-1-deux-adultes-se-presentent-dans-un-parc.webp",
+      "source_png": "exec-3f32b663-fb5e-411b-b44e-6a2c218421d7.png",
+      "source_sha256": "c6e47cf1ea85a126b4261402c53f203bcc5477d2b0da3febe578754df2603061",
+      "sha256": "02d7252a4b178d2be9a62cca89b134a93a4132d7e89527d243d48b496369294c",
+      "bytes": 229890,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-057-2",
+      "label": "Deux personnes font connaissance dans une cour",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-057-2-deux-personnes-font-connaissance-dans-une-cour.webp",
+      "source_png": "exec-0a8690e6-2133-4539-ac5f-ad3810fef7ad.png",
+      "source_sha256": "7e6a3bbd822d956c6294dc9c68250306ef0797c048a4ecd3deedf700e8d23ff2",
+      "sha256": "70b248b02e94cbe7fbdf904b176b88db006b2630960830d034f0c8b863f693aa",
+      "bytes": 217128,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-057-3",
+      "label": "Deux personnes parlent d’un passant sur une place",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-057-3-deux-personnes-parlent-dun-passant-sur-une-place.webp",
+      "source_png": "exec-6eb335aa-bc21-45d3-8d79-092d55040e88.png",
+      "source_sha256": "ac76c8f58872935e3aa2ae35c6d16e989d1473350f77be9ea71e186573491834",
+      "sha256": "f01a444c3226900cc1e5b57e46ab843f89ceae2afba1835ed3b9ed7536f9ed23",
+      "bytes": 201446,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-071-1",
+      "label": "Deux personnes discutent devant le téléviseur",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-071-1-deux-personnes-discutent-devant-le-televiseur.webp",
+      "source_png": "exec-1b1ea4c9-f388-4105-a9dd-dd64b532a8ff.png",
+      "source_sha256": "af238ef802fbd87452cc3a13c1ea992ec47b6c7c3a26302382fdd2da441b7534",
+      "sha256": "d969c186baf428496cb4a37d819e0afed359a5a616ff3cd4c10841715b35c533",
+      "bytes": 208066,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-082-1",
+      "label": "Une passante indique un itinéraire à un voyageur",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-082-1-une-passante-indique-un-itineraire-a-un-voyageur.webp",
+      "source_png": "exec-6e470abd-f469-4151-9740-d30b1e9b3ac5.png",
+      "source_sha256": "5629168b68510d956ae21c04b0a73e372868161f9a9193e89d24b6ba891e0ab1",
+      "sha256": "24f161c5a4f489eda078b63a9799f05e5c8fbceb94f050f7d01a60df70281bf1",
+      "bytes": 201828,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-094-1",
+      "label": "Une fille discute avec ses parents à table",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-094-1-une-fille-discute-avec-ses-parents-a-table.webp",
+      "source_png": "exec-307bc4b9-232e-44d1-890c-2aed447e4b9f.png",
+      "source_sha256": "62ecf1e09fbdf31e9273fa8b349fc03d381bf1fa7dde37f8e58322bc2b137d8c",
+      "sha256": "60f2bcee9e3a4bf372fc5f5e4751151c3912629df4ab0b25c9e2d9b897201b4a",
+      "bytes": 205998,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-094-2",
+      "label": "Deux personnes discutent devant le buffet d’un restaurant universitaire",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-094-2-deux-personnes-discutent-devant-le-buffet-dun-restaurant-universitaire.webp",
+      "source_png": "exec-3e6e84d5-8ea0-4831-baa5-a4c8e6f1d4bb.png",
+      "source_sha256": "87337169e743f86f22fc43e4609b4feb7daba1d9a52284f4514daa350619d853",
+      "sha256": "36f9350020fd5af7e67a2935ccb27198297a6a3849c6bf135d0737921622035a",
+      "bytes": 156514,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-094-3",
+      "label": "Un serveur s’adresse à un client à la terrasse",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-094-3-un-serveur-sadresse-a-un-client-a-la-terrasse.webp",
+      "source_png": "exec-2e6fd217-34b8-421a-8aaf-c66bbb863fb0.png",
+      "source_sha256": "71f3640e3e29087d4c92d781fefcecc84183b005bf3d2636630137ff227aa01c",
+      "sha256": "cf21b51e6e15a3ac4de7e5976313f0382a0035e7691bc2ee630f9e88ccc8d383",
+      "bytes": 168994,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-102-2",
+      "label": "Un client interroge un marchand de produits frais",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-102-2-un-client-interroge-un-marchand-de-produits-frais.webp",
+      "source_png": "exec-7fa8afc8-cd19-4295-ad6e-a864e1b1d334.png",
+      "source_sha256": "53f76b63bc5437503381ba00f99b8331eb8fdf39a2d106809d74eb65fb679d7f",
+      "sha256": "c7b4a54fd4f7af7150ce9092374abdec458014e3b8db627736caffc1cfb94d7d",
+      "bytes": 227188,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-107-1",
+      "label": "Une cliente fait ses achats à un étal de fruits",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-107-1-une-cliente-fait-ses-achats-a-un-etal-de-fruits.webp",
+      "source_png": "exec-a05ec5e6-31e9-4702-ad6e-cdef86f8b8db.png",
+      "source_sha256": "4b67e10c818bc63bdee08a1ad440d85bbd68794069686471acf9f833afafd92d",
+      "sha256": "72d028877dacbc51238c3150ab368f5a7075c4807ba12abc841ea5c24162cec1",
+      "bytes": 181240,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-107-2",
+      "label": "Un père et son enfant parlent à la boulangère",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-107-2-un-pere-et-son-enfant-parlent-a-la-boulangere.webp",
+      "source_png": "exec-bd8c8cd3-1602-4938-927a-34c0f6f6cd61.png",
+      "source_sha256": "d4b861872afa99ac988ed066f38542e941d36f3797f350fb57d2d4dffa383cc6",
+      "sha256": "0ef5b7451ea311a50ed68282ebb0377bac49223ebf1ebe887765ca12973bf3f6",
+      "bytes": 117866,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-107-3",
+      "label": "Un client échange avec une vendeuse à la caisse",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-107-3-un-client-echange-avec-une-vendeuse-a-la-caisse.webp",
+      "source_png": "exec-f5d3c0b8-90a9-4da0-8347-8be5c8d7ca98.png",
+      "source_sha256": "7d27b55bc170b5c75c2f469670f3cd444abfa94818a0cc2257aa8f55ad5860e8",
+      "sha256": "23603a94793d2c433bb61a24bb5c98f1cdd0a281a9537c5a027e7965ef983b14",
+      "bytes": 170870,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-115-2",
+      "label": "Un client parle à une vendeuse dans un magasin",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-115-2-un-client-parle-a-une-vendeuse-dans-un-magasin.webp",
+      "source_png": "exec-1912ccd9-6a48-41b4-80f1-5c0add20c5b6.png",
+      "source_sha256": "51786975606ad7f55c971b5d82b9ed99978dfe26ff3b4dc0f3d0df1281d86c60",
+      "sha256": "26960cee079ea3479462003d8821c9191a6bae30b0dd0bffe74702ed5d7f11dd",
+      "bytes": 113346,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-115-3",
+      "label": "Une cliente parle à un vendeur de fruits",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-115-3-une-cliente-parle-a-un-vendeur-de-fruits.webp",
+      "source_png": "exec-16dfa347-5f8e-4270-b4fe-cc581606ef3b.png",
+      "source_sha256": "44d836823b8c277a18a616508f61132fddfbc91c1dea290a97c4846e61009efc",
+      "sha256": "2701dbe692aa387d54399dca029b5b6e611cd6a9fcc50e888d35ca1e4a0a0ad7",
+      "bytes": 204374,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a11-115-4",
+      "label": "Une cliente se renseigne dans un magasin de meubles",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-115-4-une-cliente-se-renseigne-dans-un-magasin-de-meubles.webp",
+      "source_png": "exec-e2d0a718-8ad9-4ada-ab20-d735724476ee.png",
+      "source_sha256": "3b7b4445fceb3fd5d1c3a75d384ca2f442543d8bdb47c832788b193788dc9000",
+      "sha256": "ccf8826a701c2052d54a08d7dd84b07c8168fa2e51823e0ef0b0236963bbdb75",
+      "bytes": 130242,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a12-001-1",
+      "label": "Sylvie discute avec une personne qui arrive",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-001-1-sylvie-discute-avec-une-personne-qui-arrive.webp",
+      "source_png": "exec-600a86c9-f151-4a04-b530-801658dad4f8.png",
+      "source_sha256": "c4291354323d557a4c794815b53b1c441545711cc8f4af91bc0edb33fa4554a5",
+      "sha256": "874821a703bc51123d5986a176182545c2094b43c895bed0146882096ede5cee",
+      "bytes": 153908,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a12-030-1",
+      "label": "Une patiente parle au médecin avant l’examen",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-030-1-une-patiente-parle-au-medecin-avant-lexamen.webp",
+      "source_png": "exec-8570ddd6-f8f1-4387-a77a-5092a5eab23d.png",
+      "source_sha256": "94b8e95203a02c2a2b99b99b6815b5283d5c3f65158ad0c0724392d444f57112",
+      "sha256": "d92925fbbefa8e55f4422a92fd74efd321223ca3e929c5ed824e45bd043ba215",
+      "bytes": 138952,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a12-043-1",
+      "label": "Un homme parle à une agente au guichet municipal",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-043-1-un-homme-parle-a-une-agente-au-guichet-municipal.webp",
+      "source_png": "exec-cbd180db-3933-45b3-a294-408473fa84fd.png",
+      "source_sha256": "8814c48d0b4f6c523e3aef97504f4f4fa9f6e69f3861870d1dd525872d741546",
+      "sha256": "21fb685add9adc6502376e2db990ac06df9e6a81b7934e09dbcfa7e862b7a1b1",
+      "bytes": 181026,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a12-059-1",
+      "label": "Trois amis discutent avant une sortie",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-059-1-trois-amis-discutent-avant-une-sortie.webp",
+      "source_png": "exec-f14db43b-feb2-461f-b313-afc57622febb.png",
+      "source_sha256": "bae49969a747330adba552d7989cc55f2d62f6350571cf5e71b4b479fcc6da3a",
+      "sha256": "06169ea396699a8dfaf735ed519ff361f041fc1bb0b8ead09253220dc05870b6",
+      "bytes": 155990,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a12-094-1",
+      "label": "Une personne s’inscrit à l’accueil d’un centre de cours",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-094-1-une-personne-sinscrit-a-laccueil-dun-centre-de-cours.webp",
+      "source_png": "exec-cdcafb20-4c78-4f94-a153-e11501202fb1.png",
+      "source_sha256": "0bb6578be76daaeeef271471be386856dc4adab4497b9f79888b58795bdde4ac",
+      "sha256": "4ab4936137a0582d8caa54b37e91b0e75b69fab6d2ed016d9bc318c0614dc1aa",
+      "bytes": 126754,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+    },
+    {
+      "id": "co-ecoutes-a1-bb-a12-110-1",
+      "label": "Deux femmes se rencontrent pour un entretien",
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-110-1-deux-femmes-se-rencontrent-pour-un-entretien.webp",
+      "source_png": "exec-c6b58cf8-03ef-40f1-a5f6-f72838d61bda.png",
+      "source_sha256": "6b500704a602ff5708647857280dc4095e40bb9c83a37681d44676c3990743a3",
+      "sha256": "f913ee68b4254b44c6d9e74b3fa5093d450ff80bea637236706bb7113a864608",
+      "bytes": 183768,
+      "width": 960,
+      "height": 720,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "domain": "co",
+      "batch": "ecoutes-a1-20261212",
+      "gallery_types": [
+        "Scénario"
+      ],
+      "gallery_themes": [
+        "CO A1",
+        "Situations CO"
+      ],
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
     }
   ]
 }

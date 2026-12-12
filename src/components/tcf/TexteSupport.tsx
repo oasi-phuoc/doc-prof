@@ -372,30 +372,27 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
       // Audios / QR masqués sur la fiche — téléchargement via le bouton aperçu.
       return banque
     case 'complet': {
-      const sceneImages = (
-        ex.support.images?.length
-          ? ex.support.images
-          : ex.support.image
-            ? [ex.support.image]
-            : []
-      )
-        .map((src) => src.trim())
-        .filter(Boolean)
+      const { images, images_descriptions, image, image_description } = ex.support
+      const sceneImages = images?.length
+        ? images.flatMap((src, index) => src.trim() ? [{ src: src.trim(), index, alt: images_descriptions?.[index] }] : [])
+        : image?.trim() ? [{ src: image.trim(), index: 0, alt: image_description }] : []
+      const numbered = Boolean(images?.length && images_descriptions?.some(Boolean))
       return (
         <>
           {banque}
-          {sceneImages.length === 1 ? (
+          {sceneImages.length === 1 && !numbered ? (
             <TcfImage
-              src={sceneImages[0]!}
-              alt={ex.scene?.trim() || 'Scène de l’audio'}
+              src={sceneImages[0]!.src}
+              alt={sceneImages[0]!.alt || ex.scene?.trim() || 'Scène de l’audio'}
               className="tcf-image is-large"
             />
           ) : null}
-          {sceneImages.length > 1 ? (
-            <ul className={`tcf-po-images is-${Math.min(sceneImages.length, 4)}`}>
-              {sceneImages.map((src, i) => (
-                <li key={`${src}-${i}`}>
-                  <TcfImage src={src} alt={`Scène audio ${i + 1}`} />
+          {sceneImages.length > 1 || numbered && sceneImages.length > 0 ? (
+            <ul className={`tcf-po-images is-${Math.min(sceneImages.length, 4)}${numbered ? ' tcf-co-excerpt-images' : ''}`}>
+              {sceneImages.map(({ src, index, alt }) => (
+                <li key={`${src}-${index}`}>
+                  {numbered && <span className="tcf-co-excerpt-label">Extrait {index + 1}</span>}
+                  <TcfImage src={src} alt={alt || `Scène audio ${index + 1}`} />
                 </li>
               ))}
             </ul>

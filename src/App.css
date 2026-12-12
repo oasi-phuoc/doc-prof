@@ -5252,6 +5252,9 @@ img.tcf-media-frame.is-tcf-object-cutout{
 .tcf-po-images .tcf-image{height:24mm}
 .tcf-po-images.is-1{grid-template-columns:1fr}
 .tcf-po-images.is-1 .tcf-image{height:60mm}
+.tcf-co-excerpt-images.is-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tcf-co-excerpt-images.is-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tcf-co-excerpt-label{display:block;text-align:center;font-size:.84em;font-weight:650;margin-bottom:.2em}
 .tcf-trois-themes{
   gap:4mm;flex:0 0 auto;min-height:0;
   display:flex;flex-direction:column;justify-content:flex-start

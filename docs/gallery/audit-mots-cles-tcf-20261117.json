@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 11996,
-    "visually_reviewed": 8454,
+    "total": 12093,
+    "visually_reviewed": 8551,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 179,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 6612,
+      "TCF": 6709,
       "Vocabulaire": 2224,
       "Vie scolaire": 108
     }
@@ -210405,6 +210405,1791 @@
       ],
       "current_label": "Des bouquets de fleurs au comptoir",
       "current_keywords": "bouquets fleurs coupées emballages en papier acheteurs"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-002-1-une-cliente-a-la-vitrine-de-la-boulangerie.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "633e32ccc1c7e6ace7ac6d0b751ac5e1f2e1a77bbc63c6a5a45ef6c6fc118cdf",
+      "visual_label": "Une cliente à la vitrine de la boulangerie",
+      "visual_keywords": [
+        "boulangerie",
+        "viennoiseries",
+        "vitrine",
+        "boulangère",
+        "cliente",
+        "baguettes",
+        "tablier",
+        "manteau bleu"
+      ],
+      "current_label": "Une cliente à la vitrine de la boulangerie",
+      "current_keywords": "boulangerie viennoiseries vitrine boulangère cliente baguettes tablier manteau bleu"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-003-1-un-colis-au-guichet-de-poste.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "eab3c840776459288b8f375182fbde5de1656bfef315818e05e9e9a48013d92d",
+      "visual_label": "Un colis au guichet de poste",
+      "visual_keywords": [
+        "poste",
+        "guichet",
+        "colis",
+        "carton",
+        "formulaire",
+        "cliente",
+        "employé",
+        "comptoir"
+      ],
+      "current_label": "Un colis au guichet de poste",
+      "current_keywords": "poste guichet colis carton formulaire cliente employé comptoir"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-004-1-deux-femmes-devant-un-etal-de-maraichage.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "3ce64b272d82f41546a41535846ef7da2ad45b63fd2ffe9466f89e723d48e6de",
+      "visual_label": "Deux femmes devant un étal de maraîchage",
+      "visual_keywords": [
+        "marché",
+        "étal",
+        "marchande",
+        "cliente",
+        "fruits",
+        "légumes",
+        "paniers",
+        "tablier"
+      ],
+      "current_label": "Deux femmes devant un étal de maraîchage",
+      "current_keywords": "marché étal marchande cliente fruits légumes paniers tablier"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-005-1-un-client-au-comptoir-des-fromages.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "03e72fd0df1e5797bd085bda1a84891a5d45da62d80e19b8e0f5f11873375269",
+      "visual_label": "Un client au comptoir des fromages",
+      "visual_keywords": [
+        "épicerie",
+        "fromages",
+        "vitrine",
+        "comptoir",
+        "client",
+        "épicier",
+        "tablier",
+        "sac en toile"
+      ],
+      "current_label": "Un client au comptoir des fromages",
+      "current_keywords": "épicerie fromages vitrine comptoir client épicier tablier sac en toile"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-006-1-des-stylos-a-plume-au-comptoir.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "400447dd5d2f9048c116073091d47c9e7c3bbee7b1a1a2ee62f71d00dbdb5fe1",
+      "visual_label": "Des stylos à plume au comptoir",
+      "visual_keywords": [
+        "papeterie",
+        "stylos à plume",
+        "présentoir",
+        "vendeur",
+        "client",
+        "vitrine",
+        "étagère",
+        "carnets"
+      ],
+      "current_label": "Des stylos à plume au comptoir",
+      "current_keywords": "papeterie stylos à plume présentoir vendeur client vitrine étagère carnets"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-007-1-une-commande-devant-le-comptoir-de-la-poissonnerie.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "0c87a376c8aee32a2ed78b697a6283aabe80141f6a6946ef4d9cbe726c4dd523",
+      "visual_label": "Une commande devant le comptoir de la poissonnerie",
+      "visual_keywords": [
+        "poissonnerie",
+        "fruits de mer",
+        "comptoir",
+        "glace",
+        "cliente",
+        "poissonnier",
+        "tablier",
+        "vitrine"
+      ],
+      "current_label": "Une commande devant le comptoir de la poissonnerie",
+      "current_keywords": "poissonnerie fruits de mer comptoir glace cliente poissonnier tablier vitrine"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-008-1-un-serveur-prend-une-commande-a-table.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "6bc14062d20673f1a45a37c0a69198101f45fecdb4a9d640de80d45666400e73",
+      "visual_label": "Un serveur prend une commande à table",
+      "visual_keywords": [
+        "restaurant",
+        "café",
+        "serveur",
+        "client",
+        "menu",
+        "carafe",
+        "table",
+        "tablier"
+      ],
+      "current_label": "Un serveur prend une commande à table",
+      "current_keywords": "restaurant café serveur client menu carafe table tablier"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-010-1-une-agente-presente-des-horaires-au-guichet-de-la-gare.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "dea7b88f41aedcebdf95717a9a579750f0a1b1529b72ecb50e431e3c9eef4459",
+      "visual_label": "Une agente présente des horaires au guichet de la gare",
+      "visual_keywords": [
+        "gare",
+        "guichet",
+        "voyageur",
+        "agente",
+        "horaire",
+        "train",
+        "livret",
+        "sac à dos"
+      ],
+      "current_label": "Une agente présente des horaires au guichet de la gare",
+      "current_keywords": "gare guichet voyageur agente horaire train livret sac à dos"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-011-1-un-essayage-de-jupe-devant-les-cabines.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "8465de35371fee7f30fef0178ac556584bd01531edbb7c4da99aac1ad450db5d",
+      "visual_label": "Un essayage de jupe devant les cabines",
+      "visual_keywords": [
+        "magasin de vêtements",
+        "jupe",
+        "essayage",
+        "cliente",
+        "vendeuse",
+        "cabines",
+        "rideaux",
+        "portants"
+      ],
+      "current_label": "Un essayage de jupe devant les cabines",
+      "current_keywords": "magasin de vêtements jupe essayage cliente vendeuse cabines rideaux portants"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-012-1-une-cliente-essaie-des-sandales-en-magasin.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "2a5234cc417d6798581a9ff4a91d452720f1eb6f84580c174f287a64a272ecf2",
+      "visual_label": "Une cliente essaie des sandales en magasin",
+      "visual_keywords": [
+        "magasin de chaussures",
+        "sandales",
+        "essayage",
+        "cliente",
+        "vendeuse",
+        "banquette",
+        "étagères"
+      ],
+      "current_label": "Une cliente essaie des sandales en magasin",
+      "current_keywords": "magasin de chaussures sandales essayage cliente vendeuse banquette étagères"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-013-1-deux-portables-presentes-dans-un-magasin.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b7a6d46d7efd949e5d07d3136a599bfb16aa816640dc1dc1a0a7bc561248f7b3",
+      "visual_label": "Deux portables présentés dans un magasin",
+      "visual_keywords": [
+        "informatique",
+        "ordinateurs portables",
+        "vendeur",
+        "client",
+        "écrans",
+        "table",
+        "magasin"
+      ],
+      "current_label": "Deux portables présentés dans un magasin",
+      "current_keywords": "informatique ordinateurs portables vendeur client écrans table magasin"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-016-1-une-voyageuse-se-renseigne-au-guichet-du-metro.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "6850ad750b4bdafb58efc716065335fd24380a76b5a29565043710ac2b82e2db",
+      "visual_label": "Une voyageuse se renseigne au guichet du métro",
+      "visual_keywords": [
+        "métro",
+        "guichet",
+        "voyageuse",
+        "agent",
+        "vitre",
+        "station",
+        "manteau bleu"
+      ],
+      "current_label": "Une voyageuse se renseigne au guichet du métro",
+      "current_keywords": "métro guichet voyageuse agent vitre station manteau bleu"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-017-1-une-mere-se-renseigne-a-laccueil-dun-centre-sportif.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "6bc97fddb60fa7138867c267e82b2e9652eda8843c3740652f909e17f986c911",
+      "visual_label": "Une mère se renseigne à l’accueil d’un centre sportif",
+      "visual_keywords": [
+        "centre sportif",
+        "association",
+        "accueil",
+        "comptoir",
+        "employé",
+        "cliente",
+        "ballons",
+        "raquette"
+      ],
+      "current_label": "Une mère se renseigne à l’accueil d’un centre sportif",
+      "current_keywords": "centre sportif association accueil comptoir employé cliente ballons raquette"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-019-1-un-homme-se-renseigne-a-un-guichet-administratif.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "6c0d4c78d63b252839aa584b8fa0b6336bb32f8efe0767d9ad45fc3fd4b39ed3",
+      "visual_label": "Un homme se renseigne à un guichet administratif",
+      "visual_keywords": [
+        "guichet",
+        "comptoir",
+        "accueil",
+        "employée",
+        "visiteur",
+        "sac à dos",
+        "ordinateur"
+      ],
+      "current_label": "Un homme se renseigne à un guichet administratif",
+      "current_keywords": "guichet comptoir accueil employée visiteur sac à dos ordinateur"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-020-1-des-skieurs-montrent-leur-forfait-au-telesiege.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "65f1ce0560441bd6808a4730adb9bb61946ce8e8745afe3e3312e59ddd75a7a5",
+      "visual_label": "Des skieurs montrent leur forfait au télésiège",
+      "visual_keywords": [
+        "ski",
+        "remontée mécanique",
+        "télésiège",
+        "forfait",
+        "carte",
+        "neige",
+        "skieurs",
+        "agent"
+      ],
+      "current_label": "Des skieurs montrent leur forfait au télésiège",
+      "current_keywords": "ski remontée mécanique télésiège forfait carte neige skieurs agent"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-020-2-une-mere-et-son-fils-au-croisement-des-pistes.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "cb3429e71741aafb924031cc0ef4d99215e280ecb4f1b0082b7929ce3f1c6717",
+      "visual_label": "Une mère et son fils au croisement des pistes",
+      "visual_keywords": [
+        "neige",
+        "ski",
+        "mère",
+        "enfant",
+        "intersection",
+        "pistes",
+        "skieurs",
+        "panneau en bois",
+        "montagne"
+      ],
+      "current_label": "Une mère et son fils au croisement des pistes",
+      "current_keywords": "neige ski mère enfant intersection pistes skieurs panneau en bois montagne"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-021-1-une-famille-pres-de-la-piscine-de-lhotel.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "18c4968c1e840fdd5b5225cac116b6ab5ff56a2e8c74e132ee4ab7e28b00ccc3",
+      "visual_label": "Une famille près de la piscine de l’hôtel",
+      "visual_keywords": [
+        "famille",
+        "hôtel",
+        "piscine",
+        "terrasse",
+        "serviette",
+        "baignade",
+        "toboggan",
+        "vacances"
+      ],
+      "current_label": "Une famille près de la piscine de l’hôtel",
+      "current_keywords": "famille hôtel piscine terrasse serviette baignade toboggan vacances"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-022-1-une-cliente-parle-a-laccueil-du-camping.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "e3c649d1b3970e828d5a28d95df16389001a825023c5e08c5460ba11fc8679eb",
+      "visual_label": "Une cliente parle à l’accueil du camping",
+      "visual_keywords": [
+        "camping",
+        "accueil",
+        "comptoir",
+        "tentes",
+        "cliente",
+        "employé",
+        "sentier",
+        "sac à dos"
+      ],
+      "current_label": "Une cliente parle à l’accueil du camping",
+      "current_keywords": "camping accueil comptoir tentes cliente employé sentier sac à dos"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-023-1-deux-clients-se-renseignent-devant-un-loueur-de-velos.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "9994fc92c05b90c8080c9ef898a58458918c934c4f90df52ac02faae3a1dfa48",
+      "visual_label": "Deux clients se renseignent devant un loueur de vélos",
+      "visual_keywords": [
+        "location",
+        "vélo",
+        "boutique",
+        "clients",
+        "loueur",
+        "enseigne",
+        "sacs à dos"
+      ],
+      "current_label": "Deux clients se renseignent devant un loueur de vélos",
+      "current_keywords": "location vélo boutique clients loueur enseigne sacs à dos"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-024-1-un-entretien-avec-une-conseillere-dans-un-bureau.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "0f137d72cc86e566c0f0112f249b877ed80ec8347e1b4019fa42c2b19b1c5e65",
+      "visual_label": "Un entretien avec une conseillère dans un bureau",
+      "visual_keywords": [
+        "bureau",
+        "entretien",
+        "conseillère",
+        "client",
+        "table",
+        "ordinateur",
+        "dossier",
+        "fauteuil"
+      ],
+      "current_label": "Un entretien avec une conseillère dans un bureau",
+      "current_keywords": "bureau entretien conseillère client table ordinateur dossier fauteuil"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-025-1-une-employee-indique-les-rayons-pres-dun-escalator.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "1133b7dc967842f590ff427d67d9948b53f0132b5686af5332b5da1172a971f2",
+      "visual_label": "Une employée indique les rayons près d’un escalator",
+      "visual_keywords": [
+        "grand magasin",
+        "escalator",
+        "rayons",
+        "employée",
+        "client",
+        "orientation",
+        "geste"
+      ],
+      "current_label": "Une employée indique les rayons près d’un escalator",
+      "current_keywords": "grand magasin escalator rayons employée client orientation geste"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-026-1-un-passant-oriente-deux-voyageurs-avec-une-carte.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "0794a546187d9dc21402ac4f459ffb75f135ef5e3c8afbfb7336a2b026dc4c33",
+      "visual_label": "Un passant oriente deux voyageurs avec une carte",
+      "visual_keywords": [
+        "rue",
+        "voyageurs",
+        "passant",
+        "carte",
+        "orientation",
+        "village",
+        "trottoir",
+        "geste"
+      ],
+      "current_label": "Un passant oriente deux voyageurs avec une carte",
+      "current_keywords": "rue voyageurs passant carte orientation village trottoir geste"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-027-1-un-homme-verifie-sa-poche-pendant-quune-amie-laide.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "6a494bad2402d1efe62d253738a302c2b497751be236e415b1af0c31cbc39622",
+      "visual_label": "Un homme vérifie sa poche pendant qu’une amie l’aide",
+      "visual_keywords": [
+        "recherche",
+        "poche",
+        "trottoir",
+        "amis",
+        "mur",
+        "portail",
+        "blouson",
+        "quartier résidentiel"
+      ],
+      "current_label": "Un homme vérifie sa poche pendant qu’une amie l’aide",
+      "current_keywords": "recherche poche trottoir amis mur portail blouson quartier résidentiel"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-029-1-deux-femmes-comparent-des-destinations-sur-une-carte.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "888c55a347dd02d7cbc77ade1a9647be2377f0cb9849475e399958ce35df19ab",
+      "visual_label": "Deux femmes comparent des destinations sur une carte",
+      "visual_keywords": [
+        "voyage",
+        "carte",
+        "table",
+        "conversation",
+        "femmes",
+        "appareil photo",
+        "globe"
+      ],
+      "current_label": "Deux femmes comparent des destinations sur une carte",
+      "current_keywords": "voyage carte table conversation femmes appareil photo globe"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-030-1-deux-personnes-discutent-devant-la-table-et-les-placards.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "9c2fa3a49d95f4bce10efd4bff7071efa110031a8ae8aec59f7fabd50df780cc",
+      "visual_label": "Deux personnes discutent devant la table et les placards",
+      "visual_keywords": [
+        "salle à manger",
+        "table",
+        "placard",
+        "buffet",
+        "linge",
+        "vaisselle",
+        "chaises"
+      ],
+      "current_label": "Deux personnes discutent devant la table et les placards",
+      "current_keywords": "salle à manger table placard buffet linge vaisselle chaises"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-031-1-deux-amis-font-des-projets-autour-dune-table.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "d903d79b29f227222502e63eb959badcf6e40447edbcc78160f46707e3e8e863",
+      "visual_label": "Deux amis font des projets autour d’une table",
+      "visual_keywords": [
+        "conversation",
+        "amis",
+        "cuisine",
+        "table",
+        "tasses",
+        "rideaux",
+        "appartement"
+      ],
+      "current_label": "Deux amis font des projets autour d’une table",
+      "current_keywords": "conversation amis cuisine table tasses rideaux appartement"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-032-1-deux-collegues-discutent-du-materiel-au-bureau.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "49e587258bb4079f97501f16dfa5d283bd7ab382ebb10a512b1b1c3e128aec95",
+      "visual_label": "Deux collègues discutent du matériel au bureau",
+      "visual_keywords": [
+        "bureau",
+        "collègues",
+        "table",
+        "ordinateurs",
+        "classeur",
+        "armoire",
+        "sièges"
+      ],
+      "current_label": "Deux collègues discutent du matériel au bureau",
+      "current_keywords": "bureau collègues table ordinateurs classeur armoire sièges"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-033-1-trois-personnes-font-connaissance-dans-la-rue.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "5727280efae16f2f87c5c541fd8dd5973280713a8ee28658597bca6a18cb18d4",
+      "visual_label": "Trois personnes font connaissance dans la rue",
+      "visual_keywords": [
+        "présentation",
+        "rencontre",
+        "trottoir",
+        "rue",
+        "femmes",
+        "homme",
+        "manteaux"
+      ],
+      "current_label": "Trois personnes font connaissance dans la rue",
+      "current_keywords": "présentation rencontre trottoir rue femmes homme manteaux"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-034-1-deux-passants-sarretent-pour-sexcuser.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "db3dff8524463204233df9688f9310dac9e860656a50182087f4a132db8fa8e2",
+      "visual_label": "Deux passants s’arrêtent pour s’excuser",
+      "visual_keywords": [
+        "rue",
+        "passants",
+        "salutation",
+        "geste",
+        "terrasse",
+        "café",
+        "trottoir"
+      ],
+      "current_label": "Deux passants s’arrêtent pour s’excuser",
+      "current_keywords": "rue passants salutation geste terrasse café trottoir"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-034-2-un-collegue-arrive-avant-une-reunion.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "c1697077c6214d11cf21e668dd69d63267396f8a8fff41a25953413e3aabe5f6",
+      "visual_label": "Un collègue arrive avant une réunion",
+      "visual_keywords": [
+        "réunion",
+        "bureau",
+        "collègues",
+        "retard",
+        "porte",
+        "table",
+        "chaises",
+        "carnets"
+      ],
+      "current_label": "Un collègue arrive avant une réunion",
+      "current_keywords": "réunion bureau collègues retard porte table chaises carnets"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-034-3-une-femme-se-retourne-quand-on-lappelle.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "9e08bd145485031516142ad2f9470326f2b0af5f40bb15e971f46a9c77fc5e60",
+      "visual_label": "Une femme se retourne quand on l’appelle",
+      "visual_keywords": [
+        "rue",
+        "passantes",
+        "appel",
+        "surprise",
+        "geste",
+        "sac",
+        "terrasse"
+      ],
+      "current_label": "Une femme se retourne quand on l’appelle",
+      "current_keywords": "rue passantes appel surprise geste sac terrasse"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-037-1-un-groupe-ecoute-les-consignes-avant-un-cours-de-gym.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ab54588e56bbbb20d2b50a2c486fc94de930ddbe06b709c542a1067d3f0e71c5",
+      "visual_label": "Un groupe écoute les consignes avant un cours de gym",
+      "visual_keywords": [
+        "gym",
+        "cours",
+        "entraînement",
+        "salle de sport",
+        "instructrice",
+        "participants",
+        "ballons",
+        "tapis"
+      ],
+      "current_label": "Un groupe écoute les consignes avant un cours de gym",
+      "current_keywords": "gym cours entraînement salle de sport instructrice participants ballons tapis"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-038-1-deux-enfants-jouent-au-ballon-pres-dun-bac-a-sable.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "5effa568b447c66cb946f6f3b5ff38992fdcddcb03a43f249d6fcaf1fddf3e83",
+      "visual_label": "Deux enfants jouent au ballon près d’un bac à sable",
+      "visual_keywords": [
+        "parc",
+        "enfants",
+        "ballon",
+        "bac à sable",
+        "jeu",
+        "sable",
+        "adultes",
+        "banc"
+      ],
+      "current_label": "Deux enfants jouent au ballon près d’un bac à sable",
+      "current_keywords": "parc enfants ballon bac à sable jeu sable adultes banc"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-039-1-une-mere-et-son-fils-cherchent-des-objets-a-la-maison.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "841ec9fe60588524b7fda34149628cf4e1e4e35589937d74dfe803607d0f061e",
+      "visual_label": "Une mère et son fils cherchent des objets à la maison",
+      "visual_keywords": [
+        "famille",
+        "mère",
+        "fils",
+        "maison",
+        "salon",
+        "table",
+        "doute"
+      ],
+      "current_label": "Une mère et son fils cherchent des objets à la maison",
+      "current_keywords": "famille mère fils maison salon table doute"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-040-1-de-nouveaux-locataires-rencontrent-leurs-voisins-sur-le-palier.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "8a767ceaa61ef26a417cc870dc91ab63e8c343f827ee654ef3654fb396875717",
+      "visual_label": "De nouveaux locataires rencontrent leurs voisins sur le palier",
+      "visual_keywords": [
+        "voisins",
+        "palier",
+        "immeuble",
+        "carton",
+        "déménagement",
+        "escalier",
+        "porte"
+      ],
+      "current_label": "De nouveaux locataires rencontrent leurs voisins sur le palier",
+      "current_keywords": "voisins palier immeuble carton déménagement escalier porte"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-041-1-deux-collegues-discutent-dans-un-bureau.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "e5bc763c6c8bf640ad1eb7ec1aaa63e9271978cff4eee3828af24313bb3d3c7a",
+      "visual_label": "Deux collègues discutent dans un bureau",
+      "visual_keywords": [
+        "collègues",
+        "bureau",
+        "ordinateur",
+        "dossier",
+        "porte",
+        "sac de travail"
+      ],
+      "current_label": "Deux collègues discutent dans un bureau",
+      "current_keywords": "collègues bureau ordinateur dossier porte sac de travail"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-042-1-deux-collegues-pres-dun-fax-et-dun-telephone.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ae3d25f52d514ffa213050fa14c0f2ea56e39b9dd54f9f903df5a69f06795598",
+      "visual_label": "Deux collègues près d’un fax et d’un téléphone",
+      "visual_keywords": [
+        "bureau",
+        "collègues",
+        "fax",
+        "téléphone",
+        "feuilles",
+        "meuble",
+        "tableau d’affichage"
+      ],
+      "current_label": "Deux collègues près d’un fax et d’un téléphone",
+      "current_keywords": "bureau collègues fax téléphone feuilles meuble tableau d’affichage"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-043-1-deux-personnes-preparent-un-pique-nique.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "941eefa6463b4bec9e3df0c43486c44254dd48d20560cb782637ead4c1813a11",
+      "visual_label": "Deux personnes préparent un pique-nique",
+      "visual_keywords": [
+        "pique-nique",
+        "panier",
+        "nappes",
+        "table",
+        "terrasse",
+        "sac à dos",
+        "jardin"
+      ],
+      "current_label": "Deux personnes préparent un pique-nique",
+      "current_keywords": "pique-nique panier nappes table terrasse sac à dos jardin"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-044-1-un-client-et-une-pharmacienne-au-comptoir.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "df5cb5daba1304b7f6f94fc6c206098190e497c10a02324b4a2dd18e3f5516d5",
+      "visual_label": "Un client et une pharmacienne au comptoir",
+      "visual_keywords": [
+        "pharmacie",
+        "pharmacienne",
+        "client",
+        "comptoir",
+        "blouse blanche",
+        "boîtes",
+        "rayons"
+      ],
+      "current_label": "Un client et une pharmacienne au comptoir",
+      "current_keywords": "pharmacie pharmacienne client comptoir blouse blanche boîtes rayons"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-045-1-deux-femmes-conversent-sur-un-banc.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "2bc6edafd1e39bc3daa4805cc58dee0b811426a4004ed916b9f690f1d2a32bed",
+      "visual_label": "Deux femmes conversent sur un banc",
+      "visual_keywords": [
+        "banc",
+        "parc",
+        "arbres",
+        "voisines",
+        "aide",
+        "conversation",
+        "manteaux"
+      ],
+      "current_label": "Deux femmes conversent sur un banc",
+      "current_keywords": "banc parc arbres voisines aide conversation manteaux"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-046-1-un-medecin-examine-la-cheville-dun-patient.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "c5c7200460bb7bc829941f855084a08897298a2425fb2f3d403ff80be546fcd2",
+      "visual_label": "Un médecin examine la cheville d’un patient",
+      "visual_keywords": [
+        "médecin",
+        "patient",
+        "consultation",
+        "cheville",
+        "pied",
+        "cabinet",
+        "stéthoscope",
+        "table d’examen"
+      ],
+      "current_label": "Un médecin examine la cheville d’un patient",
+      "current_keywords": "médecin patient consultation cheville pied cabinet stéthoscope table d’examen"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-047-1-deux-amis-discutent-a-une-table-de-cafe.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ec2d078e7eefaafe623333c9d959374033a7c9245484bdb8d4e9cd68ad69acca",
+      "visual_label": "Deux amis discutent à une table de café",
+      "visual_keywords": [
+        "café",
+        "amis",
+        "conversation",
+        "table",
+        "verres d’eau",
+        "chaises",
+        "plante"
+      ],
+      "current_label": "Deux amis discutent à une table de café",
+      "current_keywords": "café amis conversation table verres d’eau chaises plante"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-048-1-deux-femmes-echangent-autour-dune-table.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ff06a91b174ce9c7b65aad0e92986a48ccf2ee7def4c2543f2a6ff94b06f74e4",
+      "visual_label": "Deux femmes échangent autour d’une table",
+      "visual_keywords": [
+        "entretien",
+        "conversation",
+        "femmes",
+        "table",
+        "maison",
+        "tasses",
+        "sac"
+      ],
+      "current_label": "Deux femmes échangent autour d’une table",
+      "current_keywords": "entretien conversation femmes table maison tasses sac"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-049-1-des-collegues-discutent-autour-dune-table-de-reunion.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "9d6f716c59661d7f679693ec7bb3dd07e25f7944b63d099797f51a3201ff84fc",
+      "visual_label": "Des collègues discutent autour d’une table de réunion",
+      "visual_keywords": [
+        "réunion",
+        "projet",
+        "collègues",
+        "bureau",
+        "discussion",
+        "table",
+        "verres",
+        "documents"
+      ],
+      "current_label": "Des collègues discutent autour d’une table de réunion",
+      "current_keywords": "réunion projet collègues bureau discussion table verres documents"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-050-1-une-invitee-surprise-est-accueillie-a-la-porte.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "7595d2716cb4cef217c739cd91bbc2c3bbc549dd8395c695b249762743fb1765",
+      "visual_label": "Une invitée surprise est accueillie à la porte",
+      "visual_keywords": [
+        "invitation",
+        "surprise",
+        "amis",
+        "entrée",
+        "porte ouverte",
+        "accueil",
+        "maison"
+      ],
+      "current_label": "Une invitée surprise est accueillie à la porte",
+      "current_keywords": "invitation surprise amis entrée porte ouverte accueil maison"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-051-1-deux-parentes-discutent-devant-un-etablissement-scolaire.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "1369a41355e805d6d4d1a4dd75e8eec233bd90eb99754b77fccb8f05466724f2",
+      "visual_label": "Deux parentes discutent devant un établissement scolaire",
+      "visual_keywords": [
+        "parents",
+        "école",
+        "cour",
+        "entrée",
+        "conversation",
+        "élèves",
+        "banc",
+        "vélo"
+      ],
+      "current_label": "Deux parentes discutent devant un établissement scolaire",
+      "current_keywords": "parents école cour entrée conversation élèves banc vélo"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-052-1-un-homme-prend-des-notes-pendant-un-entretien.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "4b5c4e155d5802c11774ebf2b1b274de9bbd8f4a544963ca9a39306f477c1239",
+      "visual_label": "Un homme prend des notes pendant un entretien",
+      "visual_keywords": [
+        "entretien",
+        "bureau",
+        "carnet",
+        "prise de notes",
+        "lampe",
+        "chaise",
+        "étagère",
+        "fenêtre"
+      ],
+      "current_label": "Un homme prend des notes pendant un entretien",
+      "current_keywords": "entretien bureau carnet prise de notes lampe chaise étagère fenêtre"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-053-1-une-femme-repond-aux-questions-dune-enquetrice.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "fa1341c289cc389363a5568a4e0a0792e896ddf20acab17dde44751a32759463",
+      "visual_label": "Une femme répond aux questions d’une enquêtrice",
+      "visual_keywords": [
+        "témoignage",
+        "entretien",
+        "bureau",
+        "femmes",
+        "carnet",
+        "prise de notes",
+        "table"
+      ],
+      "current_label": "Une femme répond aux questions d’une enquêtrice",
+      "current_keywords": "témoignage entretien bureau femmes carnet prise de notes table"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-054-1-deux-femmes-se-complimentent-devant-une-porte.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "42dcb10809bdb66ee3a161e0423f8db37ea65a67e65f93191b20e0e9f2c61304",
+      "visual_label": "Deux femmes se complimentent devant une porte",
+      "visual_keywords": [
+        "compliments",
+        "conversation",
+        "femmes",
+        "collier",
+        "manteau",
+        "sacs",
+        "entrée"
+      ],
+      "current_label": "Deux femmes se complimentent devant une porte",
+      "current_keywords": "compliments conversation femmes collier manteau sacs entrée"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-055-1-une-femme-prend-la-parole-devant-ses-proches.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b8131faea1f88506fc70e135b501622987c70cb49fbe77d9b48c8102cc4cef78",
+      "visual_label": "Une femme prend la parole devant ses proches",
+      "visual_keywords": [
+        "proches",
+        "salon",
+        "conversation",
+        "annonce",
+        "femme",
+        "amis",
+        "canapé",
+        "fauteuils"
+      ],
+      "current_label": "Une femme prend la parole devant ses proches",
+      "current_keywords": "proches salon conversation annonce femme amis canapé fauteuils"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-056-1-un-ami-encourage-un-joueur-sur-un-banc.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "eb4cbb9ce6ceb8dcc97bff985316927f92438b4b5759445626b0656e7fba1bdc",
+      "visual_label": "Un ami encourage un joueur sur un banc",
+      "visual_keywords": [
+        "sport",
+        "joueur",
+        "encouragement",
+        "banc",
+        "terrain",
+        "filet",
+        "raquette",
+        "déception"
+      ],
+      "current_label": "Un ami encourage un joueur sur un banc",
+      "current_keywords": "sport joueur encouragement banc terrain filet raquette déception"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-057-1-deux-supporters-discutent-devant-un-stade.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "4df6fe23f91b756117070f4efa7107191d786a736bdb2310251203745ab38ef6",
+      "visual_label": "Deux supporters discutent devant un stade",
+      "visual_keywords": [
+        "sport",
+        "supporters",
+        "stade",
+        "écharpes",
+        "sortie",
+        "parvis",
+        "spectateurs"
+      ],
+      "current_label": "Deux supporters discutent devant un stade",
+      "current_keywords": "sport supporters stade écharpes sortie parvis spectateurs"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-058-1-deux-spectateurs-echangent-devant-une-salle-de-spectacle.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ea5777ee9b092f48fb877c591846797389022ef6fe449b8f04cdf18c92cdd57c",
+      "visual_label": "Deux spectateurs échangent devant une salle de spectacle",
+      "visual_keywords": [
+        "spectateurs",
+        "salle de spectacle",
+        "sortie",
+        "entrée",
+        "salle",
+        "public",
+        "rue"
+      ],
+      "current_label": "Deux spectateurs échangent devant une salle de spectacle",
+      "current_keywords": "spectateurs salle de spectacle sortie entrée salle public rue"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-059-1-un-passant-indique-une-direction-dans-la-rue.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "6fb01b1c95bbd82d6a2b1435be19edd602312c8f731e94f57830343431358e14",
+      "visual_label": "Un passant indique une direction dans la rue",
+      "visual_keywords": [
+        "rue",
+        "orientation",
+        "itinéraire",
+        "passant",
+        "piétonne",
+        "trottoir",
+        "terrasse",
+        "geste"
+      ],
+      "current_label": "Un passant indique une direction dans la rue",
+      "current_keywords": "rue orientation itinéraire passant piétonne trottoir terrasse geste"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-060-1-une-recherche-dans-lentree-dun-logement.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "e2dcadefd7e0537eabb2bd5c150f04bf43623543d707f3ac3ebd373cce8ec1a3",
+      "visual_label": "Une recherche dans l’entrée d’un logement",
+      "visual_keywords": [
+        "entrée",
+        "maison",
+        "recherche",
+        "table",
+        "manteau",
+        "sac",
+        "porte",
+        "porte-manteau"
+      ],
+      "current_label": "Une recherche dans l’entrée d’un logement",
+      "current_keywords": "entrée maison recherche table manteau sac porte porte-manteau"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-062-1-une-cliente-se-renseigne-devant-les-cabines-dessayage.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "9c37a21413ea3656860d2922cca6bdf488c73340321f524326b2b48a982ad752",
+      "visual_label": "Une cliente se renseigne devant les cabines d’essayage",
+      "visual_keywords": [
+        "vêtements",
+        "magasin",
+        "cliente",
+        "vendeur",
+        "cabines",
+        "essayage",
+        "comptoir"
+      ],
+      "current_label": "Une cliente se renseigne devant les cabines d’essayage",
+      "current_keywords": "vêtements magasin cliente vendeur cabines essayage comptoir"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-064-1-deux-voisins-discutent-devant-une-maison.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "3386def6cd15b55578b509f459d3ce9c795a3f04bfb0863359445ad7efd76028",
+      "visual_label": "Deux voisins discutent devant une maison",
+      "visual_keywords": [
+        "voisins",
+        "conversation",
+        "trottoir",
+        "maison",
+        "porte",
+        "fenêtres",
+        "sac"
+      ],
+      "current_label": "Deux voisins discutent devant une maison",
+      "current_keywords": "voisins conversation trottoir maison porte fenêtres sac"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-065-1-deux-passantes-discutent-sur-le-trottoir.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "0c2a6b1214d1cb2c337f91edb6a85517f0e1ad322b1785e771e7f12134b012a1",
+      "visual_label": "Deux passantes discutent sur le trottoir",
+      "visual_keywords": [
+        "passantes",
+        "conversation",
+        "trottoir",
+        "manteaux",
+        "écharpe",
+        "sac jaune",
+        "fenêtres",
+        "plantes"
+      ],
+      "current_label": "Deux passantes discutent sur le trottoir",
+      "current_keywords": "passantes conversation trottoir manteaux écharpe sac jaune fenêtres plantes"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-065-2-un-client-compare-des-emballages-au-guichet.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "e8411923ee4605ff5529acad5415c62784e694d9f9891dc12e9dc0adcc98e1df",
+      "visual_label": "Un client compare des emballages au guichet",
+      "visual_keywords": [
+        "poste",
+        "guichet",
+        "emballages",
+        "boîtes",
+        "cartons",
+        "enveloppes",
+        "employé",
+        "comptoir"
+      ],
+      "current_label": "Un client compare des emballages au guichet",
+      "current_keywords": "poste guichet emballages boîtes cartons enveloppes employé comptoir"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-067-1-deux-collegues-sollicitent-une-employee-a-son-bureau.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "1ca05bf0fa279b18d701e6d4d6dcecedc9aec1c0074991436d13b6063cb81764",
+      "visual_label": "Deux collègues sollicitent une employée à son bureau",
+      "visual_keywords": [
+        "bureau partagé",
+        "travail",
+        "employée",
+        "collègues",
+        "ordinateur",
+        "dossier",
+        "table"
+      ],
+      "current_label": "Deux collègues sollicitent une employée à son bureau",
+      "current_keywords": "bureau partagé travail employée collègues ordinateur dossier table"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-007-1-un-homme-et-une-femme-se-serrent-la-main.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "3ea8da7f92e28eaefb5fd4b8cedec41c5b8e237cb925a3ff3e70dfb24055797e",
+      "visual_label": "Un homme et une femme se serrent la main",
+      "visual_keywords": [
+        "salutation",
+        "rencontre",
+        "poignée de main",
+        "trottoir",
+        "homme",
+        "femme",
+        "banc",
+        "manteau"
+      ],
+      "current_label": "Un homme et une femme se serrent la main",
+      "current_keywords": "salutation rencontre poignée de main trottoir homme femme banc manteau"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-142-1-deux-personnes-echangent-des-adresses-dans-une-rue.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "f65fd85e61831f0690ed9c573100eb61eddde3e42b35c86fbae65011ba27473a",
+      "visual_label": "Deux personnes échangent des adresses dans une rue",
+      "visual_keywords": [
+        "rue commerçante",
+        "conversation",
+        "carte",
+        "carnet",
+        "terrasse",
+        "café",
+        "piétons"
+      ],
+      "current_label": "Deux personnes échangent des adresses dans une rue",
+      "current_keywords": "rue commerçante conversation carte carnet terrasse café piétons"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-160-1-deux-amis-discutent-pres-dun-sac-de-voyage.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b5d9764383da9526357c93f7e2c3a49fdfe7f47b09041faa362b2d3346a0859e",
+      "visual_label": "Deux amis discutent près d’un sac de voyage",
+      "visual_keywords": [
+        "conversation",
+        "voyage",
+        "sac de voyage",
+        "table",
+        "chaises",
+        "tasses",
+        "maison"
+      ],
+      "current_label": "Deux amis discutent près d’un sac de voyage",
+      "current_keywords": "conversation voyage sac de voyage table chaises tasses maison"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-223-1-deux-amis-echangent-pres-dun-canal.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "33bb0c714a9e4bbee2136d7db65fe922497b8002d31dfdd1c4bc222d2f25fda2",
+      "visual_label": "Deux amis échangent près d’un canal",
+      "visual_keywords": [
+        "canal",
+        "amis",
+        "conversation",
+        "terrasse",
+        "pont",
+        "quai",
+        "sac à dos"
+      ],
+      "current_label": "Deux amis échangent près d’un canal",
+      "current_keywords": "canal amis conversation terrasse pont quai sac à dos"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-1-deux-amies-se-saluent-sur-un-trottoir.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "f6dfc7fece266192a30fbf98c9cddfd6e2d886e529a0b92da305c797addf67e8",
+      "visual_label": "Deux amies se saluent sur un trottoir",
+      "visual_keywords": [
+        "amies",
+        "salutation",
+        "rencontre",
+        "rue",
+        "terrasse",
+        "sacs",
+        "gestes"
+      ],
+      "current_label": "Deux amies se saluent sur un trottoir",
+      "current_keywords": "amies salutation rencontre rue terrasse sacs gestes"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-2-deux-adultes-se-saluent-dune-poignee-de-main.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "7e620ef5e636744489cee70a1e124a0fa31ebd49a73ad0d51a9161d8306fd503",
+      "visual_label": "Deux adultes se saluent d’une poignée de main",
+      "visual_keywords": [
+        "salutation",
+        "rencontre",
+        "poignée de main",
+        "rue",
+        "terrasse",
+        "homme",
+        "femme"
+      ],
+      "current_label": "Deux adultes se saluent d’une poignée de main",
+      "current_keywords": "salutation rencontre poignée de main rue terrasse homme femme"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-3-une-femme-et-un-homme-se-saluent-devant-un-cafe.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b94efcfb104d8043568c4f1e98495ab5679810ad63897029188c305b953f8b0e",
+      "visual_label": "Une femme et un homme se saluent devant un café",
+      "visual_keywords": [
+        "salutation",
+        "poignée de main",
+        "café",
+        "soir",
+        "terrasse",
+        "lumières"
+      ],
+      "current_label": "Une femme et un homme se saluent devant un café",
+      "current_keywords": "salutation poignée de main café soir terrasse lumières"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-4-deux-femmes-se-saluent-devant-un-batiment.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "0cb364889bb4dd027c3ada5424d96cc7122934091bc9bb21892afe14837a008f",
+      "visual_label": "Deux femmes se saluent devant un bâtiment",
+      "visual_keywords": [
+        "salutation",
+        "rencontre",
+        "geste",
+        "entrée",
+        "sacs",
+        "ville",
+        "banc"
+      ],
+      "current_label": "Deux femmes se saluent devant un bâtiment",
+      "current_keywords": "salutation rencontre geste entrée sacs ville banc"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-5-deux-personnes-se-disent-au-revoir-dans-la-rue.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "86ea336ddf3c6cf60e26686b27c200a8ef9c53202f6088d13eb28f42cbbaed87",
+      "visual_label": "Deux personnes se disent au revoir dans la rue",
+      "visual_keywords": [
+        "au revoir",
+        "passants",
+        "main levée",
+        "terrasse",
+        "rue",
+        "sacs",
+        "salutation"
+      ],
+      "current_label": "Deux personnes se disent au revoir dans la rue",
+      "current_keywords": "au revoir passants main levée terrasse rue sacs salutation"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-1-un-eleve-pose-une-question-a-son-professeur.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "3e84bfc830720b2b5cc2c4fa92719494f38c262f5370b226ec69d649daf8ac05",
+      "visual_label": "Un élève pose une question à son professeur",
+      "visual_keywords": [
+        "classe",
+        "enseignant",
+        "élève",
+        "question",
+        "tableau",
+        "bureau",
+        "sac"
+      ],
+      "current_label": "Un élève pose une question à son professeur",
+      "current_keywords": "classe enseignant élève question tableau bureau sac"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-2-une-eleve-presente-son-cahier-a-un-professeur.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "02c47f084799af027b327abe422981af5212799886f28c9eafb49162101e8de8",
+      "visual_label": "Une élève présente son cahier à un professeur",
+      "visual_keywords": [
+        "salle de classe",
+        "professeur",
+        "élève",
+        "cahier",
+        "stylo",
+        "tableau",
+        "bureau"
+      ],
+      "current_label": "Une élève présente son cahier à un professeur",
+      "current_keywords": "salle de classe professeur élève cahier stylo tableau bureau"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-3-une-enseignante-accompagne-une-eleve-a-loral.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "70f04e29a3b1531f4b80635f83d5753c7d329dbf042498b2318abf3f778676db",
+      "visual_label": "Une enseignante accompagne une élève à l’oral",
+      "visual_keywords": [
+        "enseignante",
+        "élève",
+        "classe",
+        "oral",
+        "tableau",
+        "cahier",
+        "bureau"
+      ],
+      "current_label": "Une enseignante accompagne une élève à l’oral",
+      "current_keywords": "enseignante élève classe oral tableau cahier bureau"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-4-un-professeur-sadresse-a-un-groupe-dadultes.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "5ecfa54594942d037f437c88dbf3ba49f7ec7740ce75a0b405686926be142dbd",
+      "visual_label": "Un professeur s’adresse à un groupe d’adultes",
+      "visual_keywords": [
+        "cours",
+        "professeur",
+        "adultes",
+        "classe",
+        "groupe",
+        "tables",
+        "cahiers"
+      ],
+      "current_label": "Un professeur s’adresse à un groupe d’adultes",
+      "current_keywords": "cours professeur adultes classe groupe tables cahiers"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-045-1-deux-jeunes-femmes-font-connaissance-dans-une-bibliotheque.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "2b2c99986bbc85aec2617a391b7c71230f62e670b459293c7e6324c75e70fd0b",
+      "visual_label": "Deux jeunes femmes font connaissance dans une bibliothèque",
+      "visual_keywords": [
+        "rencontre",
+        "présentation",
+        "bibliothèque",
+        "livres",
+        "étagères",
+        "sacs",
+        "femmes"
+      ],
+      "current_label": "Deux jeunes femmes font connaissance dans une bibliothèque",
+      "current_keywords": "rencontre présentation bibliothèque livres étagères sacs femmes"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-045-2-deux-femmes-font-connaissance-sur-une-allee.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b240ae0db333e03ae3c53a1dda49d0f51c5b866ef7740dfb9a536384a00db2e7",
+      "visual_label": "Deux femmes font connaissance sur une allée",
+      "visual_keywords": [
+        "présentation",
+        "rencontre",
+        "conversation",
+        "femmes",
+        "allée",
+        "arbres",
+        "terrasse"
+      ],
+      "current_label": "Deux femmes font connaissance sur une allée",
+      "current_keywords": "présentation rencontre conversation femmes allée arbres terrasse"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-045-3-deux-adultes-discutent-sur-le-trottoir.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "c3da9146dbd83e8b109d7417daf1f95c763bfaf89a0b2be41ffb53b5b85c2b79",
+      "visual_label": "Deux adultes discutent sur le trottoir",
+      "visual_keywords": [
+        "rue",
+        "terrasse",
+        "conversation",
+        "homme",
+        "femme",
+        "sacs",
+        "trottoir"
+      ],
+      "current_label": "Deux adultes discutent sur le trottoir",
+      "current_keywords": "rue terrasse conversation homme femme sacs trottoir"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-057-1-deux-adultes-se-presentent-dans-un-parc.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "02d7252a4b178d2be9a62cca89b134a93a4132d7e89527d243d48b496369294c",
+      "visual_label": "Deux adultes se présentent dans un parc",
+      "visual_keywords": [
+        "rencontre",
+        "présentation",
+        "parc",
+        "allée",
+        "arbres",
+        "banc",
+        "conversation"
+      ],
+      "current_label": "Deux adultes se présentent dans un parc",
+      "current_keywords": "rencontre présentation parc allée arbres banc conversation"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-057-2-deux-personnes-font-connaissance-dans-une-cour.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "70b248b02e94cbe7fbdf904b176b88db006b2630960830d034f0c8b863f693aa",
+      "visual_label": "Deux personnes font connaissance dans une cour",
+      "visual_keywords": [
+        "rencontre",
+        "présentation",
+        "cour",
+        "allée",
+        "banc",
+        "mur",
+        "conversation"
+      ],
+      "current_label": "Deux personnes font connaissance dans une cour",
+      "current_keywords": "rencontre présentation cour allée banc mur conversation"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-057-3-deux-personnes-parlent-dun-passant-sur-une-place.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "f01a444c3226900cc1e5b57e46ab843f89ceae2afba1835ed3b9ed7536f9ed23",
+      "visual_label": "Deux personnes parlent d’un passant sur une place",
+      "visual_keywords": [
+        "conversation",
+        "place",
+        "passant",
+        "hommes",
+        "femme",
+        "banc",
+        "arbres"
+      ],
+      "current_label": "Deux personnes parlent d’un passant sur une place",
+      "current_keywords": "conversation place passant hommes femme banc arbres"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-071-1-deux-personnes-discutent-devant-le-televiseur.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "d969c186baf428496cb4a37d819e0afed359a5a616ff3cd4c10841715b35c533",
+      "visual_label": "Deux personnes discutent devant le téléviseur",
+      "visual_keywords": [
+        "salon",
+        "télévision",
+        "téléviseur",
+        "canapé",
+        "conversation",
+        "coussins",
+        "tasses"
+      ],
+      "current_label": "Deux personnes discutent devant le téléviseur",
+      "current_keywords": "salon télévision téléviseur canapé conversation coussins tasses"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-082-1-une-passante-indique-un-itineraire-a-un-voyageur.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "24f161c5a4f489eda078b63a9799f05e5c8fbceb94f050f7d01a60df70281bf1",
+      "visual_label": "Une passante indique un itinéraire à un voyageur",
+      "visual_keywords": [
+        "itinéraire",
+        "passante",
+        "voyageur",
+        "rue",
+        "trottoir",
+        "geste",
+        "sac à dos",
+        "bâtiments"
+      ],
+      "current_label": "Une passante indique un itinéraire à un voyageur",
+      "current_keywords": "itinéraire passante voyageur rue trottoir geste sac à dos bâtiments"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-094-1-une-fille-discute-avec-ses-parents-a-table.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "60f2bcee9e3a4bf372fc5f5e4751151c3912629df4ab0b25c9e2d9b897201b4a",
+      "visual_label": "Une fille discute avec ses parents à table",
+      "visual_keywords": [
+        "famille",
+        "fille",
+        "mère",
+        "père",
+        "table",
+        "repas",
+        "assiettes",
+        "verres"
+      ],
+      "current_label": "Une fille discute avec ses parents à table",
+      "current_keywords": "famille fille mère père table repas assiettes verres"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-094-2-deux-personnes-discutent-devant-le-buffet-dun-restaurant-universitaire.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "36f9350020fd5af7e67a2935ccb27198297a6a3849c6bf135d0737921622035a",
+      "visual_label": "Deux personnes discutent devant le buffet d’un restaurant universitaire",
+      "visual_keywords": [
+        "cantine",
+        "restaurant universitaire",
+        "buffet",
+        "clients",
+        "plats",
+        "employée",
+        "vitrine"
+      ],
+      "current_label": "Deux personnes discutent devant le buffet d’un restaurant universitaire",
+      "current_keywords": "cantine restaurant universitaire buffet clients plats employée vitrine"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-094-3-un-serveur-sadresse-a-un-client-a-la-terrasse.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "cf21b51e6e15a3ac4de7e5976313f0382a0035e7691bc2ee630f9e88ccc8d383",
+      "visual_label": "Un serveur s’adresse à un client à la terrasse",
+      "visual_keywords": [
+        "restaurant",
+        "terrasse",
+        "serveur",
+        "client",
+        "menu",
+        "table",
+        "verre"
+      ],
+      "current_label": "Un serveur s’adresse à un client à la terrasse",
+      "current_keywords": "restaurant terrasse serveur client menu table verre"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-102-2-un-client-interroge-un-marchand-de-produits-frais.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "c7b4a54fd4f7af7150ce9092374abdec458014e3b8db627736caffc1cfb94d7d",
+      "visual_label": "Un client interroge un marchand de produits frais",
+      "visual_keywords": [
+        "marché",
+        "étal",
+        "fruits",
+        "légumes",
+        "vendeur",
+        "client",
+        "caisses",
+        "tablier"
+      ],
+      "current_label": "Un client interroge un marchand de produits frais",
+      "current_keywords": "marché étal fruits légumes vendeur client caisses tablier"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-107-1-une-cliente-fait-ses-achats-a-un-etal-de-fruits.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "72d028877dacbc51238c3150ab368f5a7075c4807ba12abc841ea5c24162cec1",
+      "visual_label": "Une cliente fait ses achats à un étal de fruits",
+      "visual_keywords": [
+        "marché",
+        "étal",
+        "fruits",
+        "bananes",
+        "raisin",
+        "client",
+        "vente",
+        "sac en papier"
+      ],
+      "current_label": "Une cliente fait ses achats à un étal de fruits",
+      "current_keywords": "marché étal fruits bananes raisin client vente sac en papier"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-107-2-un-pere-et-son-enfant-parlent-a-la-boulangere.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "0ef5b7451ea311a50ed68282ebb0377bac49223ebf1ebe887765ca12973bf3f6",
+      "visual_label": "Un père et son enfant parlent à la boulangère",
+      "visual_keywords": [
+        "boulangerie",
+        "père",
+        "enfant",
+        "boulangère",
+        "comptoir",
+        "tablier",
+        "étagère",
+        "lumière"
+      ],
+      "current_label": "Un père et son enfant parlent à la boulangère",
+      "current_keywords": "boulangerie père enfant boulangère comptoir tablier étagère lumière"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-107-3-un-client-echange-avec-une-vendeuse-a-la-caisse.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "23603a94793d2c433bb61a24bb5c98f1cdd0a281a9537c5a027e7965ef983b14",
+      "visual_label": "Un client échange avec une vendeuse à la caisse",
+      "visual_keywords": [
+        "épicerie",
+        "client",
+        "vendeuse",
+        "comptoir",
+        "caisse",
+        "sac",
+        "bocaux",
+        "étagère"
+      ],
+      "current_label": "Un client échange avec une vendeuse à la caisse",
+      "current_keywords": "épicerie client vendeuse comptoir caisse sac bocaux étagère"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-115-2-un-client-parle-a-une-vendeuse-dans-un-magasin.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "26960cee079ea3479462003d8821c9191a6bae30b0dd0bffe74702ed5d7f11dd",
+      "visual_label": "Un client parle à une vendeuse dans un magasin",
+      "visual_keywords": [
+        "magasin",
+        "client",
+        "vendeuse",
+        "comptoir",
+        "étagères",
+        "plantes",
+        "veste",
+        "fenêtre"
+      ],
+      "current_label": "Un client parle à une vendeuse dans un magasin",
+      "current_keywords": "magasin client vendeuse comptoir étagères plantes veste fenêtre"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-115-3-une-cliente-parle-a-un-vendeur-de-fruits.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "2701dbe692aa387d54399dca029b5b6e611cd6a9fcc50e888d35ca1e4a0a0ad7",
+      "visual_label": "Une cliente parle à un vendeur de fruits",
+      "visual_keywords": [
+        "marché",
+        "étal",
+        "fruits",
+        "fraises",
+        "baies",
+        "vendeur",
+        "cliente",
+        "auvent"
+      ],
+      "current_label": "Une cliente parle à un vendeur de fruits",
+      "current_keywords": "marché étal fruits fraises baies vendeur cliente auvent"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-115-4-une-cliente-se-renseigne-dans-un-magasin-de-meubles.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ccf8826a701c2052d54a08d7dd84b07c8168fa2e51823e0ef0b0236963bbdb75",
+      "visual_label": "Une cliente se renseigne dans un magasin de meubles",
+      "visual_keywords": [
+        "magasin de meubles",
+        "cliente",
+        "vendeur",
+        "comptoir",
+        "canapés",
+        "fauteuils",
+        "accueil"
+      ],
+      "current_label": "Une cliente se renseigne dans un magasin de meubles",
+      "current_keywords": "magasin de meubles cliente vendeur comptoir canapés fauteuils accueil"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-001-1-sylvie-discute-avec-une-personne-qui-arrive.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "874821a703bc51123d5986a176182545c2094b43c895bed0146882096ede5cee",
+      "visual_label": "Sylvie discute avec une personne qui arrive",
+      "visual_keywords": [
+        "routine",
+        "entrée",
+        "conversation",
+        "porte ouverte",
+        "manteau",
+        "maison",
+        "sacs"
+      ],
+      "current_label": "Sylvie discute avec une personne qui arrive",
+      "current_keywords": "routine entrée conversation porte ouverte manteau maison sacs"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-030-1-une-patiente-parle-au-medecin-avant-lexamen.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "d92925fbbefa8e55f4422a92fd74efd321223ca3e929c5ed824e45bd043ba215",
+      "visual_label": "Une patiente parle au médecin avant l’examen",
+      "visual_keywords": [
+        "médecin",
+        "cabinet",
+        "patiente",
+        "consultation",
+        "table d’examen",
+        "blouse",
+        "bureau"
+      ],
+      "current_label": "Une patiente parle au médecin avant l’examen",
+      "current_keywords": "médecin cabinet patiente consultation table d’examen blouse bureau"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-043-1-un-homme-parle-a-une-agente-au-guichet-municipal.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "21fb685add9adc6502376e2db990ac06df9e6a81b7934e09dbcfa7e862b7a1b1",
+      "visual_label": "Un homme parle à une agente au guichet municipal",
+      "visual_keywords": [
+        "état civil",
+        "guichet",
+        "service public",
+        "agent",
+        "usager",
+        "comptoir",
+        "ordinateur"
+      ],
+      "current_label": "Un homme parle à une agente au guichet municipal",
+      "current_keywords": "état civil guichet service public agent usager comptoir ordinateur"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-059-1-trois-amis-discutent-avant-une-sortie.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "06169ea396699a8dfaf735ed519ff361f041fc1bb0b8ead09253220dc05870b6",
+      "visual_label": "Trois amis discutent avant une sortie",
+      "visual_keywords": [
+        "amis",
+        "invitation",
+        "conversation",
+        "intérieur",
+        "entrée",
+        "sacs",
+        "porte"
+      ],
+      "current_label": "Trois amis discutent avant une sortie",
+      "current_keywords": "amis invitation conversation intérieur entrée sacs porte"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-094-1-une-personne-sinscrit-a-laccueil-dun-centre-de-cours.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "4ab4936137a0582d8caa54b37e91b0e75b69fab6d2ed016d9bc318c0614dc1aa",
+      "visual_label": "Une personne s’inscrit à l’accueil d’un centre de cours",
+      "visual_keywords": [
+        "centre de formation",
+        "inscription",
+        "accueil",
+        "agente",
+        "document",
+        "comptoir",
+        "salle de cours"
+      ],
+      "current_label": "Une personne s’inscrit à l’accueil d’un centre de cours",
+      "current_keywords": "centre de formation inscription accueil agente document comptoir salle de cours"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-110-1-deux-femmes-se-rencontrent-pour-un-entretien.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "f913ee68b4254b44c6d9e74b3fa5093d450ff80bea637236706bb7113a864608",
+      "visual_label": "Deux femmes se rencontrent pour un entretien",
+      "visual_keywords": [
+        "entretien",
+        "emploi",
+        "bureau",
+        "directrice",
+        "candidate",
+        "dossier",
+        "chaises",
+        "ordinateur"
+      ],
+      "current_label": "Deux femmes se rencontrent pour un entretien",
+      "current_keywords": "entretien emploi bureau directrice candidate dossier chaises ordinateur"
     }
   ]
 }

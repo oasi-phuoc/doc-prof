@@ -5,6 +5,7 @@ import type { TcfQuestion } from '@/tcf/types'
 import type { GrammarCoEntry } from './co-bank'
 import type { GrammarCoThemeId } from './co-themes'
 import { enrichListening } from './listening-review'
+import { listeningSceneSupport } from './listening-scenes'
 
 type AudioQuestion = readonly [prompt: string, answer: string, distractor1: string, distractor2: string]
 type DecodedRecording = {
@@ -151,7 +152,7 @@ function listeningEntries(code: 'a11' | 'a12', tracks: readonly Track[]): Gramma
         consigne: multiple
           ? 'Écoutez chaque extrait. Puis cochez une réponse par question.'
           : 'Écoutez la piste. Puis cochez une réponse par question.',
-        support: { ...support, image: images[scene].src },
+        support: { ...support, ...listeningSceneSupport(parts.map(part => part.audio), parts.map(part => part.transcription), images[scene].src) },
         questions: enrichListening(id, support.audios ?? [support.audio!], editedQuestions),
       },
     }

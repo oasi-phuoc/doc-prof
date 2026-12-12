@@ -1,0 +1,880 @@
+{
+  "version": 1,
+  "audio_listening_performed": false,
+  "review_note": "La concordance repose sur les transcriptions relues et les descriptions validées, ainsi que sur la vérification visuelle de chaque illustration individuelle.",
+  "sources": [
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-002-extrait-1.mp3",
+      "audioSha256": "1e15a02cc6d973189a1df85acbf6be61df3e79cfff82d2e469902cb03005b758",
+      "transcription": "— Madame ?\n— Bonjour madame. Je voudrais un croissant au beurre, deux pains au chocolat et une brioche au sucre, s’il vous plaît.\n— Oui, madame. Et avec ceci ?\n— Je vais prendre aussi une tarte pour six personnes.\n— Qu’est-ce que vous préférez comme tarte ? Nous avons des tartes aux pommes, aux fraises, au citron.\n— Une belle tarte aux fraises, c’est très bien.",
+      "transcriptionSha256": "53529c9011c9da1955e27608bf197f2a05eb664a1a6bf32c66064615e5db8dbf",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-002-1-une-cliente-a-la-vitrine-de-la-boulangerie.webp",
+      "imageSha256": "633e32ccc1c7e6ace7ac6d0b751ac5e1f2e1a77bbc63c6a5a45ef6c6fc118cdf",
+      "label": "Une cliente à la vitrine de la boulangerie"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-003-extrait-1.mp3",
+      "audioSha256": "8461d0d67277f128d212a5a03c0806bc936b228124d8f683b2f322d07b8f0c96",
+      "transcription": "Bonjour monsieur. Je voudrais envoyer ce paquet aux États-Unis, s’il vous plaît. Oui, en tarif normal ou en prioritaire ? En prioritaire, s’il vous plaît. D’abord vous devez remplir cette fiche de douane. Ah oui. Contenu du paquet. Un livre de cuisine. Merci. Voilà, mademoiselle, ça fait 8,50 euros. Il vous faut autre chose ? Oui. Je voudrais aussi un carnet de timbres pour l’Europe, s’il vous plaît. Voilà, 10 timbres à 50 centimes. Ce sera tout ? Oh non. Est-ce que vous avez aussi de jolis timbres ? Oui, bien sûr. Voilà, nous avons des timbres qui représentent les principaux monuments de France. Alors donnez moi cinq jolis timbres, s’il vous plaît. Voilà. Au total cela fera 16 euros.",
+      "transcriptionSha256": "840c71628675700e7618d4e6c9be32a8b515c73679ac91e0237ae39ff1efeaf7",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-003-1-un-colis-au-guichet-de-poste.webp",
+      "imageSha256": "eab3c840776459288b8f375182fbde5de1656bfef315818e05e9e9a48013d92d",
+      "label": "Un colis au guichet de poste"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-004-extrait-1.mp3",
+      "audioSha256": "587ad190d78cf640f3b709833876fcc140663d18e6b675100ba9a9ee567d880f",
+      "transcription": "Bonjour madame, vous désirez ? Je voudrais un kilo de tomates Deux courgettes et un poivron vert, s’il vous plaît. Voilà, madame. Et avec ceci ? Je vais prendre aussi quatre pommes et une livre de fraises. Voilà, ce sera tout. Non, je voudrais aussi un peu de persil.",
+      "transcriptionSha256": "0f2d462f56807994b18a51c37321df8aa47f70e877e14dc079191846f754c4d8",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-004-1-deux-femmes-devant-un-etal-de-maraichage.webp",
+      "imageSha256": "3ce64b272d82f41546a41535846ef7da2ad45b63fd2ffe9466f89e723d48e6de",
+      "label": "Deux femmes devant un étal de maraîchage"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-005-extrait-1.mp3",
+      "audioSha256": "70f5a0b6acf296f4746ff04d6768f39421662f15a5e97dcbbcb1443354985162",
+      "transcription": "Alors il me faut du jambon, du comté, de la crème fraîche, des oeufs. De l’eau. Bonjour monsieur, je voudrais un morceau de comté, s’il vous plaît. Voilà, monsieur. Et avec ceci, donnez-moi aussi un petit pot de crème fraîche et une douzaine d’oeufs. Voilà, ce sera tout. Non, il me faut aussi quatre tranches de jambon, s’il vous plaît. Et je vais prendre deux bouteilles d’eau plate.",
+      "transcriptionSha256": "1291980410f965a1ab5bd523121824c72802e49272df276c9765ffba1b00d099",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-005-1-un-client-au-comptoir-des-fromages.webp",
+      "imageSha256": "03e72fd0df1e5797bd085bda1a84891a5d45da62d80e19b8e0f5f11873375269",
+      "label": "Un client au comptoir des fromages"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-006-extrait-1.mp3",
+      "audioSha256": "9a4f2c2aa37ba2cc0d4e6ed4270abf52cc7b18474eea52d4ff44417de158fee3",
+      "transcription": "Bonjour monsieur, je peux vous renseigner ? Oui Je voudrais des stylos à plume, s’il vous plaît. Oui. Vous voulez mettre combien ? Je ne sais pas, 40, 50 euros, ça dépend. Alors, regardez ici. Ah, ce stylo est très joli. Il fait combien ? 75 euros, monsieur. Et vous pouvez me dire le prix de ce stylo noir ? Bien sûr. Il fait 32 euros. Et ce stylo bleu-là ? Tous ces stylos sont à 47 euros. Alors je vais prendre le bleu. C’est pour offrir ? Oui, s’il vous plaît.",
+      "transcriptionSha256": "82361a0ce9abf014cf4ca80d301db95a0188660831ea12869d40b795668e74ad",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-006-1-des-stylos-a-plume-au-comptoir.webp",
+      "imageSha256": "400447dd5d2f9048c116073091d47c9e7c3bbee7b1a1a2ee62f71d00dbdb5fe1",
+      "label": "Des stylos à plume au comptoir"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-007-extrait-1.mp3",
+      "audioSha256": "72b51af4794d50ae029d53cef512dcf66a6efb53b6279a216075c5f91694353d",
+      "transcription": "— Je voudrais commander un plateau de fruits de mer, s’il vous plaît.\n— Oui, madame. Pour combien de personnes ?\n— Pour six personnes.\n— Pour quel jour ?\n— Samedi en fin d’après-midi. C’est pour le dîner.\n— C’est à quel nom ?\n— Vignon. V, I, G, N, O, N.\n— Vous voulez un plateau classique à vingt euros ou un plateau mélangé à trente euros ? Dans le plateau classique, vous avez des coquillages, des huîtres, des moules. Dans le plateau mélangé, vous avez aussi des crustacés, des langoustines, du crabe, des crevettes.\n— Un plateau classique me semble très bien.",
+      "transcriptionSha256": "b1f3f4173766b690f225c6781da91007aa3013eccb4205f03b218fdef8e646f3",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-007-1-une-commande-devant-le-comptoir-de-la-poissonnerie.webp",
+      "imageSha256": "0c87a376c8aee32a2ed78b697a6283aabe80141f6a6946ef4d9cbe726c4dd523",
+      "label": "Une commande devant le comptoir de la poissonnerie"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-008-extrait-1.mp3",
+      "audioSha256": "d036bb077d76c4d911d38d4a911bd06196a27cdd51231a032566be068664df2d",
+      "transcription": "Monsieur, vous avez choisi ? Oui, je vais prendre un menu à 12 euros avec une soupe à l’oignon en entrée et une entrecôte au roquefort. Votre entrecôte, vous la voulez comment ? À point, s’il vous plaît. Et comme boisson ? Un demi, s’il vous plait une carafe d’eau. Ça a été ? Oui, très bien. Vous prenez un dessert, une tarte, une glace. Qu’est-ce que vous avez comme glace ? Vanille, fraises, café, chocolat, praliné. Alors, vanille, chocolat, s’il vous plaît. Un café ? Oui, un café. Et l’addition. Un café, l’addition pour la cinq.",
+      "transcriptionSha256": "cb14e49be3de0f79fe15326e12f9b2ba36102940c43c3ff83166d569da09b963",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-008-1-un-serveur-prend-une-commande-a-table.webp",
+      "imageSha256": "6bc14062d20673f1a45a37c0a69198101f45fecdb4a9d640de80d45666400e73",
+      "label": "Un serveur prend une commande à table"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-010-extrait-1.mp3",
+      "audioSha256": "f9e7357432a06e617a7143da51a972147acf8f41053f1d946bd4401854f24661",
+      "transcription": "Bonjour madame. Je voudrais réserver des billets de train, s’il vous plaît. Oui, monsieur. Pour quelle destination ? Eh bien, il me faudrait un aller-retour Paris-Lille, avec un départ le mercredi 15 au matin. Et un retour le vendredi 17 au soir. Je ne connais pas les horaires. Vous avez un TGV toutes les demi-heures, entre 6 h et 9 h au départ de Paris. Un départ entre 7 h 30 et 8 h, c’est parfait. 7 h 41 alors. Arrivée à Lille à 8 h 45. Attention, vous arrivez à Lille Europe, pas à Lille Flandre. D’accord. Lille Europe, ça va très bien. Pour le retour, à partir de 1 h, vous avez un TGV toutes les heures. Vers 18 h dans ce cas. 18 h 11. Arrivée à Paris-Nord à 19 h 47. Première ou seconde ? Seconde. Vous avez une réduction ? Étudiant, par exemple ? Malheureusement non. Alors, ça fait 92 euros. Vos billets sont échangeables et remboursables jusqu’au départ.",
+      "transcriptionSha256": "bbb09c3b2787b17a41b0b6e8e7fc2dc7a743df212f6e8001dc33d3230104ac74",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-010-1-une-agente-presente-des-horaires-au-guichet-de-la-gare.webp",
+      "imageSha256": "dea7b88f41aedcebdf95717a9a579750f0a1b1529b72ecb50e431e3c9eef4459",
+      "label": "Une agente présente des horaires au guichet de la gare"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-011-extrait-1.mp3",
+      "audioSha256": "f2fca2571a78e8208957f641c34c40d2d6ca6cd5a16100ed92359f55bcd1dadf",
+      "transcription": "Bonjour Madame, je peux vous aider ? Non merci, je regarde. Est-ce que je peux essayer cette jupe s’il vous plaît ? Oui, madame. Les cabines sont au fond. Alors, ça va ? Non, pas vraiment. C’est trop court. Vous voulez essayer une taille au-dessus ? Oui, peut-être. Normalement I feel 38, but apparemment it’s not as grand. Je vous apporte un 40. Alors, c’est mieux. Oui. Je pense que ça va. Oui, ça va bien, c’est assez long comme ça. La couleur vous va très bien. Est-ce que vous voulez essayer un haut pour aller avec ? Euh, non merci. Ça suffit pour aujourd’hui.",
+      "transcriptionSha256": "e33c9451290c37dab043b43020ff6e4f61b3a9692e7a8997ce4e5d09c561f1b1",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-011-1-un-essayage-de-jupe-devant-les-cabines.webp",
+      "imageSha256": "8465de35371fee7f30fef0178ac556584bd01531edbb7c4da99aac1ad450db5d",
+      "label": "Un essayage de jupe devant les cabines"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-012-extrait-1.mp3",
+      "audioSha256": "64a46d015018d9a6abda2db5ebbfadcfaa91f20531578df88c0cd3b089248866",
+      "transcription": "Est-ce que je peux essayer les sandales qui sont dans la vitrine ? Oui madame, quelle pointure faites-vous ? Je fais du 38. Voilà ! Alors ça va ? Non c’est trop petit. Est-ce que vous avez le même modèle en 39 ? Non, désolée. Mais j’ai un autre modèle dans le même style. Vous voulez l’essayer ? Oui, pourquoi pas ? Alors ça vous plaît ? Non. Pas vraiment. Je vous remercie, je vais réfléchir.",
+      "transcriptionSha256": "e9064970633a7db8864f941e38c4174c9159273fb421c8835bd3e88a773e8570",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-012-1-une-cliente-essaie-des-sandales-en-magasin.webp",
+      "imageSha256": "2a5234cc417d6798581a9ff4a91d452720f1eb6f84580c174f287a64a272ecf2",
+      "label": "Une cliente essaie des sandales en magasin"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-013-extrait-1.mp3",
+      "audioSha256": "37180e6d4fbb32d6c6c18b26bc3fab9a94136196dafb0c11c225124907f4e99c",
+      "transcription": "Bonjour Monsieur, je peux vous aider ? Oui Il me faut un ordinateur portable mais je ne sais pas vraiment lequel choisir. D’abord ça dépend du prix que vous voulez mettre. Euh... Je ne sais pas trop. C’est pour quel usage ? Professionnel, personnel ? Un peu les deux, mais plutôt personnel. Je me sers beaucoup d’internet, je stocke aussi des photos. Je crée des documents sur PowerPoint ou sur Excel. Je crois que ces deux modèles peuvent convenir. Vous voyez, ils sont tout nouveaux, avec une mémoire énorme. Celui-ci est un peu plus cher parce qu’il a plus de fonctionnalités que l’autre. J’hésite un peu. Je vous conseille celui-là. C’est un modèle qui marche très bien. Je sais que tous nos clients en sont satisfaits. Vous croyez ? Je ne suis pas sûr. Bon, je vais réfléchir. Comme vous voulez, vous pouvez retrouver tous les détails sur notre site internet.",
+      "transcriptionSha256": "ffce1dcf86257b1f792cbaeeacc9a9a4a291d63f3026e429ed9a1528dfb69e1e",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-013-1-deux-portables-presentes-dans-un-magasin.webp",
+      "imageSha256": "b7a6d46d7efd949e5d07d3136a599bfb16aa816640dc1dc1a0a7bc561248f7b3",
+      "label": "Deux portables présentés dans un magasin"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-016-extrait-1.mp3",
+      "audioSha256": "80237e12a9473d9d91ee67ccc70ce0ade4c43dbddecec6cd706503ed4a8bb100",
+      "transcription": "Monsieur Est-ce que je peux acheter des tickets ici ? Bien sûr madame, vous voulez un carnet ? Qu’est-ce que c’est un carnet ? Dix tickets de métro. D’accord. Un carnet alors. Pour aller à l’opéra Bastille, à quelle station est-ce que je dois descendre ? Eh bien. Vous devez descendre à la station Bastille. Euh... C’est direct ? Non, vous devez changer à Palais Royal. Il n’y a pas de bus direct. Si, vous avez le 69. Est-ce que je peux utiliser ce ticket ? Oui, madame, ce sont les mêmes tickets pour le bus et pour le métro.",
+      "transcriptionSha256": "c111056bfe4e799d12f3ce44c567a7986af51c100b8e447fc299ebfd9f3373d5",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-016-1-une-voyageuse-se-renseigne-au-guichet-du-metro.webp",
+      "imageSha256": "6850ad750b4bdafb58efc716065335fd24380a76b5a29565043710ac2b82e2db",
+      "label": "Une voyageuse se renseigne au guichet du métro"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-017-extrait-1.mp3",
+      "audioSha256": "9f4be8d539f3709f7d3e0b0df4bdc230cbc2ee56674b69c4727b3197a2b6ec82",
+      "transcription": "Madame, je peux vous renseigner ? Bonjour monsieur. Je voudrais des renseignements sur votre association sportive, s’il vous plaît. Est-ce que vous avez une brochure ? Bien sûr, madame. Voici une brochure avec toutes nos activités. Est-ce que vous avez un site internet ? Oui, bien sûr. C’est www.sport-ville.fr Vous pouvez aussi télécharger la brochure. Est-ce que vous organisez des stages de tennis pendant les vacances ? Oui, il y a des stages d’une semaine pendant les vacances scolaires. Est-ce que je peux inscrire maintenant mes enfants au stage du mois de juillet ? Non. En fait, les inscriptions ne sont pas encore ouvertes. Je ne peux pas faire l’inscription par Internet ? Si, bien sûr. À partir du 1er juin. Vous pouvez télécharger le formulaire d’inscription. Vous devez aussi joindre un certificat médical pour chaque enfant. Merci, monsieur.",
+      "transcriptionSha256": "0b335e8f31f01511e7ec6b84e5b3bb89a588981b7b2208e49a17472bab9ca76e",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-017-1-une-mere-se-renseigne-a-laccueil-dun-centre-sportif.webp",
+      "imageSha256": "6bc97fddb60fa7138867c267e82b2e9652eda8843c3740652f909e17f986c911",
+      "label": "Une mère se renseigne à l’accueil d’un centre sportif"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-019-extrait-1.mp3",
+      "audioSha256": "3a771cc18a9f1aae829a018dc49666bf5fa63b11a6ba0beab72a2caab4b607a8",
+      "transcription": "Bonjour madame, je voudrais un renseignement, s’il vous plaît. Qu’est-ce que je dois faire pour obtenir un visa pour le Canada ? Vous devez aller à l’ambassade du Canada avec les papiers nécessaires. Et quel papier est-ce que je dois apporter ? On ne sait pas. Vous devez téléphoner à l’ambassade. Est-ce qu’il faut un visa pour aller du Canada aux États-Unis ? Je ne crois pas. Mais vous devez demander à l’ambassade.",
+      "transcriptionSha256": "66743e77e3a1c64b1233acd5ab9899e541a8df294a798c55d27794e27a527246",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-019-1-un-homme-se-renseigne-a-un-guichet-administratif.webp",
+      "imageSha256": "6c0d4c78d63b252839aa584b8fa0b6336bb32f8efe0767d9ad45fc3fd4b39ed3",
+      "label": "Un homme se renseigne à un guichet administratif"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-020-extrait-1.mp3",
+      "audioSha256": "882be99332f064111d7dbbd812efb417407598203915a93ca2941949c8808692",
+      "transcription": "— Avec cette carte, est-ce que nous pouvons prendre ces remontées mécaniques ?\n— Oui, bien sûr ! Ce forfait vous permet de prendre toutes les remontées de la station.\n— Est-ce qu’il y a des risques d’avalanche ?\n— Ah oui. Et il est strictement interdit de faire du ski hors-piste. C’est dangereux.",
+      "transcriptionSha256": "de8bf6c73964e88ab372614f827f1c8c22fa14b715e1e0797a7525d6bb8e6fd8",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-020-1-des-skieurs-montrent-leur-forfait-au-telesiege.webp",
+      "imageSha256": "65f1ce0560441bd6808a4730adb9bb61946ce8e8745afe3e3312e59ddd75a7a5",
+      "label": "Des skieurs montrent leur forfait au télésiège"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-020-extrait-2.mp3",
+      "audioSha256": "26bd640c769f44eefcfd61cf0e703353a5a99f5a6e8c64e05947e881ec27844f",
+      "transcription": "— Maman, est-ce que je peux prendre la piste noire ?\n— Non, mon chéri, pas question. Elle est trop difficile pour toi. Tu peux prendre la rouge, si tu veux, avec nous.\n— Est-ce que c’est autorisé de faire de la luge sur la piste verte ?\n— Oui, regarde. Tu peux faire de la luge sur la piste, là.",
+      "transcriptionSha256": "a3cabd864b8ea0128c533e698c9b1dd1550bdea9cbb6d6c4cde3aaf4886d3a43",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-020-2-une-mere-et-son-fils-au-croisement-des-pistes.webp",
+      "imageSha256": "cb3429e71741aafb924031cc0ef4d99215e280ecb4f1b0082b7929ce3f1c6717",
+      "label": "Une mère et son fils au croisement des pistes"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-021-extrait-1.mp3",
+      "audioSha256": "3f8fb81e359e840eb66ea52bc74e7866509256010916d10be3b2a087e34414ba",
+      "transcription": "Sophie, tu as pris ton maillot de bain ? Oui maman ! Il y a bien une piscine pour les enfants ? Oui, regarde, elle est là-bas. Le club organise bien des cours de natation, non ? Mais oui, j’ai vu l’annonce dans l’hôtel. Tu es sûre que Sophie veut apprendre à nager ? Maman, mais oui, je veux apprendre à nager.",
+      "transcriptionSha256": "edc1177d497c7066c93acdc5c32e519b316f6fdf61d4ad53f489c50055b8ec8c",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-021-1-une-famille-pres-de-la-piscine-de-lhotel.webp",
+      "imageSha256": "18c4968c1e840fdd5b5225cac116b6ab5ff56a2e8c74e132ee4ab7e28b00ccc3",
+      "label": "Une famille près de la piscine de l’hôtel"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-022-extrait-1.mp3",
+      "audioSha256": "fdf7018efeb7ca6f9653d18e5c1aec14b5fec0cbfcc917faf66c0368dd2690a4",
+      "transcription": "Excusez-moi, mais vous annoncez dans votre publicité camping ombragé. Où est l’ombre ? Euh. Oui, nous avons eu un problème. Avec les arbres. C’est pas normal. Vous dites camping avec vue sur la mer. On voit pas la mer, qui est à 10 minutes en voiture. C’est scandaleux ! Je vais en parler au directeur. Où est-ce qu’on peut prendre une douche ? Les douches sont là-bas, madame. Vous plaisantez ? La moitié des douches sont fermées. Je ne vais pas faire la queue pendant une demi-heure en plein soleil. Je vais demander à un technicien de venir.",
+      "transcriptionSha256": "a2f5a5e42931bca69fc9af31a3f836d620663ac9dbdffc2d44822a661847583d",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-022-1-une-cliente-parle-a-laccueil-du-camping.webp",
+      "imageSha256": "e3c649d1b3970e828d5a28d95df16389001a825023c5e08c5460ba11fc8679eb",
+      "label": "Une cliente parle à l’accueil du camping"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-023-extrait-1.mp3",
+      "audioSha256": "895ac1f10e5751fb805eb8408204708411938d686b5d0cba09061bcf2eb29123",
+      "transcription": "Bonjour monsieur. Nous avons l’intention de louer des vélos s’il vous plaît. Oui. Vous voulez des vélos classiques ou des VTT ? Des VTT, c’est pour faire une promenade dans la forêt. Oui, vous pouvez essayer les VTT qui sont là. Vous désirez garder les vélos combien de temps ? Il existe la location à l’heure, à la demi-journée ou à la journée. Pour la journée si c’est possible. Eh bien sûr. Vous me laissez un chèque de caution de 150 euros par vélo. Je vous rends le chèque quand vous revenez. Pour la location, c’est 13 euros par vélo pour la journée. Est-ce que vous avez des antivols ? En voilà deux. Bonne promenade !",
+      "transcriptionSha256": "0c7aac4bc28c0ca2fe6a7781f8de6323b8fc4f3b046c3c88cdeb1ae0987e5d73",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-023-1-deux-clients-se-renseignent-devant-un-loueur-de-velos.webp",
+      "imageSha256": "9994fc92c05b90c8080c9ef898a58458918c934c4f90df52ac02faae3a1dfa48",
+      "label": "Deux clients se renseignent devant un loueur de vélos"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-024-extrait-1.mp3",
+      "audioSha256": "f8b95f1228187118f00337e2271d7e941beff723efe926ff3747494612f46722",
+      "transcription": "Bonjour madame, je pense ouvrir un compte d’épargne, s’il vous plaît. Oui, monsieur. Dites-moi, vous avez des projets particuliers ? Euh oui. Un jour j’achèterai une maison ou un appartement. Quand est-ce que vous pensez réaliser ce projet ? Pas tout de suite. Je dois d’abord faire des économies. Sur ce compte d’épargne. Quelle somme est-ce que vous pouvez mettre tous les mois ? 80 ou 100 euros maximum. D’accord. Mais vous savez, si vous souhaitez changer le montant, il n’y a pas de problème.",
+      "transcriptionSha256": "71e07b5c1ae6b2feb0f1cd698b099f7661cac85f7811c7f976ebe9027bb84675",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-024-1-un-entretien-avec-une-conseillere-dans-un-bureau.webp",
+      "imageSha256": "0f137d72cc86e566c0f0112f249b877ed80ec8347e1b4019fa42c2b19b1c5e65",
+      "label": "Un entretien avec une conseillère dans un bureau"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-025-extrait-1.mp3",
+      "audioSha256": "054050a47b420394f866ec3163dc84ccbcfe94a33e1037f224347477a144617e",
+      "transcription": "Euh Pardon madame je cherche le rayon papeterie s’il vous plaît C’est au fond du magasin après les parapluies Où est-ce que je peux trouver un rasoir électrique ? Au rayon électroménager, monsieur, c’est au deuxième étage, à gauche, en sortant de l’escalator. Je ne vois pas les rasoirs. Ils sont derrière vous, monsieur. En bas du rayon.",
+      "transcriptionSha256": "183b07f4cb7960b8f2856d2653b12da57bed2bf1de1ea4898bd6c033590afd1d",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-025-1-une-employee-indique-les-rayons-pres-dun-escalator.webp",
+      "imageSha256": "1133b7dc967842f590ff427d67d9948b53f0132b5686af5332b5da1172a971f2",
+      "label": "Une employée indique les rayons près d’un escalator"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-026-extrait-1.mp3",
+      "audioSha256": "50c2c6b92da171dc49721d2d744b39ac81ba1e1de550af0e7c237dd0d4be55b0",
+      "transcription": "— Pardon monsieur, nous sommes perdus. Nous cherchons le château de Bazoches.\n— Vous prenez cette route-là, devant vous. Vous faites trois, quatre kilomètres et vous arrivez à un village qui s’appelle Villeneuve.\n— Ah oui, je vois sur la carte.\n— Vous passez devant l’église et vous prenez la deuxième rue à droite. Vous continuez jusqu’à voir un panneau « Château de Bazoches ».\n— Et c’est à droite ou à gauche ?\n— À gauche. Vous devez tourner à gauche. C’est un petit chemin qui mène au château.\n— Merci beaucoup, monsieur.",
+      "transcriptionSha256": "ceb63a437c28ae0a721ae9e159e79f72d7834bdbd767774dc2c0a2ed5ea404b4",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-026-1-un-passant-oriente-deux-voyageurs-avec-une-carte.webp",
+      "imageSha256": "0794a546187d9dc21402ac4f459ffb75f135ef5e3c8afbfb7336a2b026dc4c33",
+      "label": "Un passant oriente deux voyageurs avec une carte"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-027-extrait-1.mp3",
+      "audioSha256": "dc4f9f67cc0111119c73641a8f6a84512592cdda22c1b6e9e031c3ba0e24127e",
+      "transcription": "Où est mon portefeuille ? Je le trouve plus. Il n’est pas dans ta poche ? Non. Je ne le trouve pas, j’espère que je ne l’ai pas perdu. Voyons. Quand est-ce que tu l’as sorti de ta poche la dernière fois ? Chez le fromager. Non, non, non, j’ai payé et puis j’ai mis mon portefeuille dans ma poche. Il a dû tomber dans la rue. Ou alors on te l’a volé. Je pense qu’il est tombé parce que j’ai entendu un bruit. Mais je n’ai pas fait attention. Zut. Qu’est-ce que je dois faire maintenant ? Tu dois aller au commissariat de police pour faire une déclaration de perte.",
+      "transcriptionSha256": "0abbf56692a9265d9c63147f8b97ba825ecb83e4e7fa34bb7e9c29ed5eab0565",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-027-1-un-homme-verifie-sa-poche-pendant-quune-amie-laide.webp",
+      "imageSha256": "6a494bad2402d1efe62d253738a302c2b497751be236e415b1af0c31cbc39622",
+      "label": "Un homme vérifie sa poche pendant qu’une amie l’aide"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-029-extrait-1.mp3",
+      "audioSha256": "8a4855dd4c09783aaaf7d455b4ce1dea668c5ea701373dc5c6b5938106eac85c",
+      "transcription": "— Alors, qu’est-ce que tu en penses ? On va en Bretagne ou en Normandie ?\n— Moi, je préfère la Bretagne, c’est plus beau.\n— Oui, c’est vrai, c’est magnifique. Mais la Normandie aussi, et c’est moins loin.\n— Oui, mais en Bretagne, il y a plus de choses à voir.\n— En Normandie, il y a de grandes plages, et pour les enfants, c’est mieux.\n— Je ne pense pas. Sur une plus petite plage avec des rochers, les enfants jouent plus facilement.\n— Donc la Bretagne est aussi jolie que la Normandie.\n— Ah, impossible de choisir ! Alors, si on allait en Provence ?",
+      "transcriptionSha256": "2fd32b77f31c53294fa106bf23833ee01a75f96164933f733ac29c16369c1177",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-029-1-deux-femmes-comparent-des-destinations-sur-une-carte.webp",
+      "imageSha256": "888c55a347dd02d7cbc77ade1a9647be2377f0cb9849475e399958ce35df19ab",
+      "label": "Deux femmes comparent des destinations sur une carte"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-030-extrait-1.mp3",
+      "audioSha256": "b9b71624ffe72684ea7df6adbc7869619d658b52c19c8eb7c7c8e79da3b164de",
+      "transcription": "Quelle nappe est-ce qu’on met ? La blanche, c’est la plus jolie. Celle-ci ? Non, non, non ! Celle qui est dans le placard du bas. Quel verre est-ce que tu préfères ? Ceux qui sont dans le buffet. Sur l’étagère du haut. Je prends les assiettes qui sont au-dessous. Oui. Celles qui ont un motif bleu.",
+      "transcriptionSha256": "4d84a23a3ff7220586176d4c0ce913d77b4156a9db88a485383a4d2e7dfd9cac",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-030-1-deux-personnes-discutent-devant-la-table-et-les-placards.webp",
+      "imageSha256": "9c2fa3a49d95f4bce10efd4bff7071efa110031a8ae8aec59f7fabd50df780cc",
+      "label": "Deux personnes discutent devant la table et les placards"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-031-extrait-1.mp3",
+      "audioSha256": "78ccf57b0c6ec372745e2c7e6267beabf95a13260aa153ad37bd640a4ee1b617",
+      "transcription": "— Qu’est-ce qu’on fait demain ? On va à la plage ?\n— Oui, s’il fait aussi beau qu’aujourd’hui, on pourra y aller.\n— Tu te baigneras ?\n— Si l’eau n’est pas trop froide, oui, bien sûr. Sinon, je resterai au soleil.\n— Si je vois Grégoire, je lui proposerai de faire un peu de bateau.\n— On ira en ville faire des courses, non ?\n— Oui, même s’il pleut, ce sera agréable.",
+      "transcriptionSha256": "79ad42a146d15d532fc64ccd81cdfe85ce0febb2b6d4f83b1b017b5dc2aa9e99",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-031-1-deux-amis-font-des-projets-autour-dune-table.webp",
+      "imageSha256": "d903d79b29f227222502e63eb959badcf6e40447edbcc78160f46707e3e8e863",
+      "label": "Deux amis font des projets autour d’une table"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-032-extrait-1.mp3",
+      "audioSha256": "4cbd3be6ef2e719b285ca050606288d9e0260a8bb72c5a54481d82f5aebd1d1c",
+      "transcription": "Alors, de quoi avons-nous besoin ? Alors il nous faut deux ordinateurs portables, une photocopieuse et un fax. C’est le minimum. Tu as besoin d’un téléphone mobile ? Quelle question, bien sûr ! Tu me vois sans téléphone mobile ? Il faut aussi que nous demandions une connexion Internet à haut débit. Je passe mes journées à consulter le net. On va créer un site internet. Tu as raison. Il faut que je téléphone à Bruno, il a promis de nous aider.",
+      "transcriptionSha256": "0557c0af82114433c65f1ad027c28f19cebe34a3bfc8b39c5351ede745d6ec56",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-032-1-deux-collegues-discutent-du-materiel-au-bureau.webp",
+      "imageSha256": "49e587258bb4079f97501f16dfa5d283bd7ab382ebb10a512b1b1c3e128aec95",
+      "label": "Deux collègues discutent du matériel au bureau"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-033-extrait-1.mp3",
+      "audioSha256": "11dbdec48674ac13c1e2a048d67d6a4f4ee1b7a38088a915f870d260b73ea44b",
+      "transcription": "Tiens, bonjour Noémie, ça fait plaisir de te voir. Ça va ? Oui bien. Merci. Et toi ? Pas mal, merci. Tu vas au travail ? Oui. Je vais prendre le bus. Au fait, vous vous connaissez ? Non. Alors, voici Léo, mon voisin. Noémie, une ancienne collègue. Bonjour. Eh bien, mon bus arrive. Je vous laisse. Bonne journée ! Au revoir à la prochaine ! Dis bonjour à Renaud de ma part !",
+      "transcriptionSha256": "a1206067ea1dd8da508997fc76f2ca0cb78f97b2233562b1bd79cd811cce4b0b",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-033-1-trois-personnes-font-connaissance-dans-la-rue.webp",
+      "imageSha256": "5727280efae16f2f87c5c541fd8dd5973280713a8ee28658597bca6a18cb18d4",
+      "label": "Trois personnes font connaissance dans la rue"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-034-extrait-1.mp3",
+      "audioSha256": "dc7c40a20536fc7752f9e479bc264073cc0fa6687552f523b59db5f51538b05f",
+      "transcription": "— Pardon, madame ! Excusez-moi, je ne vous avais pas vue !\n— Ce n’est rien, monsieur. Il n’y a pas de mal.",
+      "transcriptionSha256": "c3268715a6ebb36b10661b9104c65b93d37ebefcd07d4220aaadd933026a79af",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-034-1-deux-passants-sarretent-pour-sexcuser.webp",
+      "imageSha256": "db3dff8524463204233df9688f9310dac9e860656a50182087f4a132db8fa8e2",
+      "label": "Deux passants s’arrêtent pour s’excuser"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-034-extrait-2.mp3",
+      "audioSha256": "e82add35e7c28da17720c0868af3205d9ad412053819e2ba236764df0e924639",
+      "transcription": "— Je suis désolé d’être en retard. J’avais oublié la réunion.\n— Ce n’est pas grave, nous n’avons pas encore commencé.",
+      "transcriptionSha256": "be29797b1fdf0ac81a08c85832a0bbce41aed1b433c9b81498b9e5886ec3d75b",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-034-2-un-collegue-arrive-avant-une-reunion.webp",
+      "imageSha256": "c1697077c6214d11cf21e668dd69d63267396f8a8fff41a25953413e3aabe5f6",
+      "label": "Un collègue arrive avant une réunion"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-034-extrait-3.mp3",
+      "audioSha256": "4252f720341dd025903bf1d8be77ac2d5d108c660525f0b5495ad97b969696b1",
+      "transcription": "— Isabelle !\n— Oh, pardon ! Excuse-moi, je ne t’avais pas entendu.",
+      "transcriptionSha256": "b6cfe22a731a1ed02316322bea436a2c9458fa23ed3201cda76f621436dc3b5e",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-034-3-une-femme-se-retourne-quand-on-lappelle.webp",
+      "imageSha256": "9e08bd145485031516142ad2f9470326f2b0af5f40bb15e971f46a9c77fc5e60",
+      "label": "Une femme se retourne quand on l’appelle"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-037-extrait-1.mp3",
+      "audioSha256": "d17401e6cc95962dc1b51efa81fe1495e5a1985f499b6b86062d021e6ab5e6e3",
+      "transcription": "Tendez les bras. Relâchez. C’est fatigant Soufflez Levez la jambe droite baissez-la Vous allez faire le même mouvement dix fois de suite Dix fois N’oubliez pas de souffler Voilà Ça suffit Maintenant allongez vous par terre les pieds au sol Ça fait du bien de s’allonger Je suis crevée Nous allons faire des abdominaux Oh non ! Je vais avoir des courbatures ! Mais pourquoi est-ce que vous prenez des cours de gym alors ?",
+      "transcriptionSha256": "5d08de5e731ea79081b78227a7ea75917b58d2cd4c938bba2bb687cc1775a9e4",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-037-1-un-groupe-ecoute-les-consignes-avant-un-cours-de-gym.webp",
+      "imageSha256": "ab54588e56bbbb20d2b50a2c486fc94de930ddbe06b709c542a1067d3f0e71c5",
+      "label": "Un groupe écoute les consignes avant un cours de gym"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-038-extrait-1.mp3",
+      "audioSha256": "539d9df10d57bf87468139c616240925f957f99bc36359da3b7ec33187e09b0f",
+      "transcription": "Jules ! Viens avec moi, nous allons au parc. Allez, va jouer. Regarde, il y a Anaïs qui veut certainement jouer avec toi. Jules ! Viens jouer avec moi ! Mets-toi là et puis je vais te lancer le ballon et tu vas l’attraper. Vas-y, lance-moi le ballon. Qu’est-ce que tu as trouvé dans le sable ? Un vieux papier ? Ne le mets pas dans ta bouche, c’est sale.",
+      "transcriptionSha256": "360404b11cb1eb2c875f2edb5aed318a467bebdedc75ccf75cae3a8a57402a49",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-038-1-deux-enfants-jouent-au-ballon-pres-dun-bac-a-sable.webp",
+      "imageSha256": "5effa568b447c66cb946f6f3b5ff38992fdcddcb03a43f249d6fcaf1fddf3e83",
+      "label": "Deux enfants jouent au ballon près d’un bac à sable"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-039-extrait-1.mp3",
+      "audioSha256": "2a4529566d07fa46077e017e862ad8c38b2391e208c95aa4bcfebf46bd59c4d3",
+      "transcription": "Mon chéri, c’est toi qui as cassé le plat noir ? Je n’ai pas cassé le plat. Oui. Et où est-ce que tu as rangé le paquet de bonbons ? Je n’ai pas pris le paquet de bonbons ? Quels bonbons ? Il y a des bonbons ? Oh c’est bizarre, je ne trouve pas mon porte-monnaie. Où est-ce que tu as mis mon porte-monnaie ? Je n’ai pas vu ton porte-monnaie. C’est pas juste ! Tu m’accuses toujours ! Non, mais non, je ne t’accuse pas. Je te demande, tout simplement.",
+      "transcriptionSha256": "711cdf1570d061cc7623cf8389e019c355532744b279d205673558cd313f305f",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-039-1-une-mere-et-son-fils-cherchent-des-objets-a-la-maison.webp",
+      "imageSha256": "841ec9fe60588524b7fda34149628cf4e1e4e35589937d74dfe803607d0f061e",
+      "label": "Une mère et son fils cherchent des objets à la maison"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-040-extrait-1.mp3",
+      "audioSha256": "eb2fd2df89c1aeead911f0b67e9bfab7ca68b7db05c4adae2df4c483623852eb",
+      "transcription": "— Bonjour. Nous sommes les nouveaux locataires du cinquième étage et nous organisons un apéritif vendredi soir pour connaître nos voisins. Vous êtes libre ?\n— Oui, bonne idée ! C’est gentil de m’inviter. Avec plaisir !\n— C’est très simple, vous savez. Et vous, monsieur, vous pourrez venir ?\n— Je suis désolé, je ne serai pas là vendredi. C’est dommage, parce que votre invitation est très gentille. Une autre fois, j’espère.",
+      "transcriptionSha256": "36296f72e0ae68dbb44691cd0c63ff1ebd3be39ecde06f14907e49e7ed905cd5",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-040-1-de-nouveaux-locataires-rencontrent-leurs-voisins-sur-le-palier.webp",
+      "imageSha256": "8a767ceaa61ef26a417cc870dc91ab63e8c343f827ee654ef3654fb396875717",
+      "label": "De nouveaux locataires rencontrent leurs voisins sur le palier"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-041-extrait-1.mp3",
+      "audioSha256": "93acad22381688266fa6c3c2a7d0700c3f18e4b60ba95245b460081887fcf4ba",
+      "transcription": "Tu es libre pour déjeuner aujourd’hui ? Oui avec plaisir. Je t’appelle vers midi, ça te va ? Très bien. A tout à l’heure. On y va ? Oui, d’accord. Je finis juste un rapport et j’arrive. Tu veux prendre un café ? Non, désolée. Je ne peux pas, je dois retourner à mon bureau. J’ai une réunion.",
+      "transcriptionSha256": "89a918d9e0af92a9a8a659895c92c286ba39dad4a359639f3150e2d2f3043006",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-041-1-deux-collegues-discutent-dans-un-bureau.webp",
+      "imageSha256": "e5bc763c6c8bf640ad1eb7ec1aaa63e9271978cff4eee3828af24313bb3d3c7a",
+      "label": "Deux collègues discutent dans un bureau"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-042-extrait-1.mp3",
+      "audioSha256": "a9bb1155544adcc1d6bc13b4b12108d43921985ba4a4c4ce9d5793c9279c900c",
+      "transcription": "Isabelle, s’il vous plaît, est-ce que vous pouvez prévenir Alain Sabatier que je serai un peu en retard ? Autre chose, il faudrait envoyer ce fax aujourd’hui parce que j’ai besoin d’une réponse rapide. D’accord, je m’en occupe tout de suite. Zut ! Je ne sais pas si le fax marche bien. Dis, tu peux me donner le numéro de fax de la société BNH ? Oui. Tiens, le voilà. Dis moi, ça t’ennuierait de répondre à mon téléphone quelques minutes ? Non, pas du tout. Je fais passer ce fax et je m’installe à ton bureau dans un instant.",
+      "transcriptionSha256": "cb73bfb19c43f74d33cabd43d1b2c26fd0331542a47e46a761361da6b3e2099b",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-042-1-deux-collegues-pres-dun-fax-et-dun-telephone.webp",
+      "imageSha256": "ae3d25f52d514ffa213050fa14c0f2ea56e39b9dd54f9f903df5a69f06795598",
+      "label": "Deux collègues près d’un fax et d’un téléphone"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-043-extrait-1.mp3",
+      "audioSha256": "209a03518bec40007506712ca3d1e0c13b411bdfe03a39145cba8c099b7e8fca",
+      "transcription": "Et si on faisait un pique-nique Ah oui bonne idée On pourrait aller dans la forêt C’est magnifique à cette saison ! Ah oui, pourquoi pas ? Qu’est-ce qu’on emporte ? On pourrait prendre du jambon, du pain, des tomates. Et si on achetait des gâteaux pour le dessert ? Oui, je propose qu’on s’arrête à la pâtisserie. Et qu’est-ce que tu dirais d’une petite bouteille de rosée pour accompagner tout ça ? Bonne idée. N’oublions pas les verres et les assiettes en carton. On va mettre tout ça dans le sac à dos ?",
+      "transcriptionSha256": "6626c4d7e99cdc7c97b36ca110e369901cf85705750f34ff73e2c2a71052a4ce",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-043-1-deux-personnes-preparent-un-pique-nique.webp",
+      "imageSha256": "941eefa6463b4bec9e3df0c43486c44254dd48d20560cb782637ead4c1813a11",
+      "label": "Deux personnes préparent un pique-nique"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-044-extrait-1.mp3",
+      "audioSha256": "919a16f1849e5859171cbd89bd69acad3bc773a79bcf91cf6b09e921356b49dc",
+      "transcription": "Bonjour madame, je voudrais quelque chose pour la digestion, s’il vous plaît. Oui, monsieur, euh... C’est pour vous ou pour un enfant ? C’est pour moi. J’ai mangé quelque chose que je n’ai pas digéré. Vous avez de la fièvre ? Non, je ne crois pas. Voilà, je vais vous donner ceci. Vous prenez deux comprimés, deux fois par jour. Je voudrais aussi quelque chose pour le rhume, pour un enfant de six ans. Il tousse ? Oui. Il a mal à la gorge. Alors je vais vous donner un sirop qui est très efficace. Vous lui donnerez une cuillerée à soupe de sirop quatre fois par jour.",
+      "transcriptionSha256": "4afc06d5f8424d0ed85ce64febb3865ab28295e5a236a67bc5d036fb6dc320f9",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-044-1-un-client-et-une-pharmacienne-au-comptoir.webp",
+      "imageSha256": "df5cb5daba1304b7f6f94fc6c206098190e497c10a02324b4a2dd18e3f5516d5",
+      "label": "Un client et une pharmacienne au comptoir"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-045-extrait-1.mp3",
+      "audioSha256": "aaf033a7d10cf046e4933a9fd9c7fd24c164b63ef6a916b1205c45c0968859a6",
+      "transcription": "— Oh là là, mais qu’est-ce qui vous est arrivé ?\n— Je me suis cassé la jambe.\n— Oh, ben je vois ! Comment vous avez fait ça ?\n— C’est vraiment bête. Je suis tombée dans l’escalier.\n— Dans l’escalier ?\n— Mais oui, samedi dernier. Je descendais faire mes courses. J’étais pressée, j’ai raté une marche et je me suis retrouvée à terre.\n— Oh, ma pauvre ! Si vous avez besoin d’aide, n’hésitez pas à m’appeler. Je suis là toute la journée.\n— Merci, je ne dis pas non.",
+      "transcriptionSha256": "f297324ff502298523fa6842f604b4a080ecdd5cbf84f5b5430ae8009ca039f3",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-045-1-deux-femmes-conversent-sur-un-banc.webp",
+      "imageSha256": "2bc6edafd1e39bc3daa4805cc58dee0b811426a4004ed916b9f690f1d2a32bed",
+      "label": "Deux femmes conversent sur un banc"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-046-extrait-1.mp3",
+      "audioSha256": "ba7bc9a759412d64a81fcb7f7e8e5d404734e568884172b31c6d19dcde8da4ff",
+      "transcription": "Bonjour monsieur ! Alors, qu’est-ce qui ne va pas ? Ah, vous boitez ? Je me suis fait mal à la cheville. En fait, je me suis tordu la cheville en courant dans la rue. Montrez-moi votre cheville, s’il vous plaît. Ah oui, oui, elle est enflée, hein. Tournez la cheville vers moi. Posez le pied par terre. Eh bien, je pense que vous avez une grosse entorse.",
+      "transcriptionSha256": "3e5b35148b81ac04cc53130ddd617e8178586795f052fb9225553c8da6b64040",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-046-1-un-medecin-examine-la-cheville-dun-patient.webp",
+      "imageSha256": "c5c7200460bb7bc829941f855084a08897298a2425fb2f3d403ff80be546fcd2",
+      "label": "Un médecin examine la cheville d’un patient"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-047-extrait-1.mp3",
+      "audioSha256": "f11d75ca7fe9d9147fd80d272866252770a631ceac8f3fc7bd7580f88e0c1a16",
+      "transcription": "Je vais voir un spectacle de cabaret ce soir. Ça t’intéresse ? Oui j’aime bien sortir, aller au spectacle. Mais je n’aime pas beaucoup aller au cinéma, je déteste faire la queue devant le cinéma. Je préfère le théâtre. Moi aussi, j’adore le théâtre. En fait, je suis passionnée de théâtre, tu sais. Tu aimes la littérature, alors. Oui, j’aime beaucoup la littérature. Et tu aimes le cirque ? Ah non. J’ai horreur du cirque.",
+      "transcriptionSha256": "4d1dd288b1b2e23ccef019a6bdaafcdb8f8642952a69425197de0f5dfc9376ba",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-047-1-deux-amis-discutent-a-une-table-de-cafe.webp",
+      "imageSha256": "ec2d078e7eefaafe623333c9d959374033a7c9245484bdb8d4e9cd68ad69acca",
+      "label": "Deux amis discutent à une table de café"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-048-extrait-1.mp3",
+      "audioSha256": "24437a2ad5d0126aa8b574d083c0cc8bdafe6074b977525175e8f96e824ae3da",
+      "transcription": "Voilà, je cherche une jeune fille pour garder mes enfants, un bébé de 5 mois et une petite fille de 4 ans. Vous vousêtes déjà occupée d’enfants ? Oui, bien sûr. Je me suis beaucoup occupée d’enfants. D’abord j’ai deux petits frères et une petite sœur, donc j’ai l’habitude. J’ai beaucoup aidé ma mère. Vous avez aussi travaillé pour d’autres familles ? Oui. J’ai fait du babysitting pour une famille allemande. Il y avait trois enfants, de neuf mois, trois ans et cinq ans et demi. Vous avez donc l’habitude des bébés ? Ah oui, bien sûr. Je sais changer les couches et donner un biberon. Et puis, je connais bien les enfants. Vous êtes libre à quel moment ? Je suis libre tous les soirs, sauf le jeudi soir, parce que j’ai un cours. Je suis disponible aussi le week-end, si vous me prévenez quelques jours à l’avance.",
+      "transcriptionSha256": "8368622654c19eba9e85e24d8da894e3f7e22110b9414b51f27d4f1dc30f74f1",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-048-1-deux-femmes-echangent-autour-dune-table.webp",
+      "imageSha256": "ff06a91b174ce9c7b65aad0e92986a48ccf2ee7def4c2543f2a6ff94b06f74e4",
+      "label": "Deux femmes échangent autour d’une table"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-049-extrait-1.mp3",
+      "audioSha256": "a62ebbe9c787429a0cc9b4ed73c35ac4b47e0714ac6120f7b2d927b11749b83c",
+      "transcription": "Qu’est-ce que tu penses de ce projet ? Moi je ne trouve pas que ce soit intéressant du tout. A mon avis le projet va coûter trop cher. Nous n’avons pas les moyens d’organiser cette conférence. En plus je crois que nous venons de dépenser beaucoup d’argent récemment. Tiens, Marie-Claude, j’aimerais avoir ton opinion sur la question. Oui, je pense que le projet est intéressant. Mais ce n’est pas le bon moment, en effet. Moi je suis contre ce projet. C’est ridicule de le lancer maintenant. Tiens, je viens de recevoir un courriel de François qui me parle de ce projet, il est pour apparemment.",
+      "transcriptionSha256": "63bdb320c083856b1a6d780c0028309a39912e29f04d1b5168d19ef70f1c109e",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-049-1-des-collegues-discutent-autour-dune-table-de-reunion.webp",
+      "imageSha256": "9d6f716c59661d7f679693ec7bb3dd07e25f7944b63d099797f51a3201ff84fc",
+      "label": "Des collègues discutent autour d’une table de réunion"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-050-extrait-1.mp3",
+      "audioSha256": "372cd17e5fe0266e17ac3daf59a9c62e904281a75fae4db563e628c2e15f3f59",
+      "transcription": "— Jane ! Oh ! Ce n’est pas possible, tu es venue !\n— Eh oui ! C’est ton anniversaire aujourd’hui, non ?\n— Oui, bien sûr. Oh, quelle bonne surprise ! Mais comment tu as su que j’organisais une fête ce soir ?\n— Ah, j’ai mes petits secrets. Non, en fait, j’ai téléphoné à Philippe et nous avons tout décidé ensemble.\n— C’est un magnifique cadeau de te voir. Je suis encore stupéfait. Tu m’avais dit que tu étais en voyage en mai.\n— Eh oui, mais je voulais te faire la surprise.\n— Eh bien, champagne !",
+      "transcriptionSha256": "a789003a06db3f6bb077fd9120c86eb26f3995795ac6693b8f8f9a7410d2ff76",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-050-1-une-invitee-surprise-est-accueillie-a-la-porte.webp",
+      "imageSha256": "7595d2716cb4cef217c739cd91bbc2c3bbc549dd8395c695b249762743fb1765",
+      "label": "Une invitée surprise est accueillie à la porte"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-051-extrait-1.mp3",
+      "audioSha256": "fb955d60b9fd7881ce351ef1a5e49340bd0375b6530b2d7be7627308808ef602",
+      "transcription": "Alors, comment s’est passée la rentrée ? Bien ! Ma fille est en quatrième, mais mon fils a redoublé sa terminale. Et vous ? Eh bien, ma fille a eu le bac en juin et elle entre en fac en octobre. J’espère que tout ira bien. Elle a toujours été une bonne élève, non ? Et votre fils, Thibaut ? Oh, lui, il sait ce qu’il veut faire. Il veut travailler. Il veut être pâtissier. C’est un très beau métier. C’est vrai. Est-ce qu’il trouvera facilement du travail dans ce domaine.",
+      "transcriptionSha256": "d1f7cefc403d16d61cfce43c1e30e3177bff8436f37e62d89fc75e01a79ae2d5",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-051-1-deux-parentes-discutent-devant-un-etablissement-scolaire.webp",
+      "imageSha256": "1369a41355e805d6d4d1a4dd75e8eec233bd90eb99754b77fccb8f05466724f2",
+      "label": "Deux parentes discutent devant un établissement scolaire"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-052-extrait-1.mp3",
+      "audioSha256": "88a0c71b517054e116cd499541dda704b3c073dcfd8bd830d428f375722a908c",
+      "transcription": "Le policier : Est-ce que vous pouvez me donner votre emploi du temps de lundi dernier ?\nThierry : Euh… je ne me rappelle pas bien. Je suis resté à la maison, je crois.\nLe policier : Vous n’êtes pas sorti ?\nThierry : Ah si ! Je suis sorti quelques minutes, pour faire une course.\nLe policier : À quelle heure, précisément ?\nThierry : Dans l’après-midi, probablement vers cinq heures et demie.\nLe policier : Vous avez parlé à quelqu’un ?\nThierry : Euh… non, je ne crois pas…\nLe policier : Vous avez entendu du bruit, dans l’appartement d’à côté ?\nThierry : Il me semble que j’ai entendu parler fort, peut-être même crier…\nLe policier : Vous n’avez pas bougé ? Vous n’avez pas téléphoné à la police ?\nThierry : Non, je croyais que c’était juste une dispute…",
+      "transcriptionSha256": "0d0f9a98fd429d0605c1e57c17281ea18a001ab5945675601364a4d2e34b0671",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-052-1-un-homme-prend-des-notes-pendant-un-entretien.webp",
+      "imageSha256": "4b5c4e155d5802c11774ebf2b1b274de9bbd8f4a544963ca9a39306f477c1239",
+      "label": "Un homme prend des notes pendant un entretien"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-053-extrait-1.mp3",
+      "audioSha256": "0c4f8ec61af4a82a0a69346072a0d036de22e37d33391226df95e81c7951b966",
+      "transcription": "Vous pouvez décrire l’individu ? Euh... Il était assez grand, brun, il portait un anorak bleu foncé, il marchait d’une manière un peu bizarre. Il portait des lunettes ? Euh... Non, quand je l’ai vu entrer dans l’immeuble, il ne portait pas de lunettes. Mais quand il est sorti, il portait des lunettes de soleil. C’est bizarre. Vous lui avez parlé ? Euh oui, un tout petit peu. Quand il est arrivé, il m’a demandé à quel étage j’habitais. Madame Rabault.. C’est tout. Il avait un accent particulier ? Non, euh j’ai rien remarqué de spécial.",
+      "transcriptionSha256": "848062e347ad11775706a66ce2e46e62040aa5427f4442a01633277ce97e29dd",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-053-1-une-femme-repond-aux-questions-dune-enquetrice.webp",
+      "imageSha256": "fa1341c289cc389363a5568a4e0a0792e896ddf20acab17dde44751a32759463",
+      "label": "Une femme répond aux questions d’une enquêtrice"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-054-extrait-1.mp3",
+      "audioSha256": "c35e2b3f880ac26430019fc075018c905f9a7c555be102acc1aae59ca270ea42",
+      "transcription": "— Qu’il est beau, ce collier ! D’où est-ce qu’il vient ? Ces couleurs sont magnifiques.\n— Je crois que ça vient d’Afrique. C’est un cadeau.\n— C’est splendide. Ça te va très bien.\n— Merci. Et toi, tu as toujours de belles écharpes. Je ne la connais pas, celle-là. Qu’elle est belle ! Où est-ce que tu l’as trouvée ?\n— Oh, dans une petite boutique à côté de chez moi.\n— Que tu es élégante ! Cette couleur te va bien. En plus, elle va très bien avec ton manteau.\n— Si je comprends bien, nous sommes belles, nous sommes élégantes, et nous allons certainement bien manger ce soir, car le dîner sent bon et a l’air délicieux.",
+      "transcriptionSha256": "8325195adc3184e4e4bfea67f8ccaac924fa2467d5451669605024a7cd0a9126",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-054-1-deux-femmes-se-complimentent-devant-une-porte.webp",
+      "imageSha256": "42dcb10809bdb66ee3a161e0423f8db37ea65a67e65f93191b20e0e9f2c61304",
+      "label": "Deux femmes se complimentent devant une porte"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-055-extrait-1.mp3",
+      "audioSha256": "9a6e544f871163d625681eda8c813d85118794990fc60b3f7fc2e9ef8a05ea78",
+      "transcription": "Vous savez, j’ai deux nouvelles à vous annoncer, bonne ou mauvaise ? De bonnes nouvelles. La première, c’est que j’ai eu mon permis de conduire. Wow, bravo, je te félicite. La deuxième, c’est que Gaspard et moi, nous allons nous marier. C’est vrai ? Tous mes vœux de bonheur, alors. Toutes mes félicitations. Tu es vraiment sûre de ta décision ?",
+      "transcriptionSha256": "51e31579fb6faee3128c592674e2f723b64242c65bb0d8063f9c7a937d8e9e71",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-055-1-une-femme-prend-la-parole-devant-ses-proches.webp",
+      "imageSha256": "b8131faea1f88506fc70e135b501622987c70cb49fbe77d9b48c8102cc4cef78",
+      "label": "Une femme prend la parole devant ses proches"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-056-extrait-1.mp3",
+      "audioSha256": "9c8888cf779b21df59f0fe9370f0e39cee379dbff918ef5e436dd98ee372a579",
+      "transcription": "— Quelle horreur ! J’ai mal joué, c’était terrible.\n— Mais non, tu as bien joué. Ton adversaire était plus en forme que toi, c’est tout.\n— Je suis un mauvais joueur, je vais arrêter. C’est la deuxième fois que je suis battu en un mois.\n— Mais non, t’es fou ! Tu es un bon joueur. Tu n’as pas eu de chance aujourd’hui, c’est tout. En plus, le match était mal organisé.\n— Tu n’as rien vu, j’ai horriblement mal joué !\n— Pas du tout, j’ai vu la totalité du match. Tu n’étais pas très en forme, c’est vrai. Mais ce n’est pas grave, tu vas gagner la prochaine compétition. Ce n’est pas un drame. Ça fait partie du sport, non ? Allez, du courage. Tu vas retourner à l’entraînement, travailler, te concentrer et tout ira mieux la prochaine fois.",
+      "transcriptionSha256": "97fbc52169f5d2efd8b47627072e5b19555784d4ecaec307c85181dabc383338",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-056-1-un-ami-encourage-un-joueur-sur-un-banc.webp",
+      "imageSha256": "eb4cbb9ce6ceb8dcc97bff985316927f92438b4b5759445626b0656e7fba1bdc",
+      "label": "Un ami encourage un joueur sur un banc"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-057-extrait-1.mp3",
+      "audioSha256": "1e6a2e9de0f2a6a519a7a140faf5f12e687cd6402f6df808bdd17725a671d34f",
+      "transcription": "Alors, comment t’as trouvé le match ? C’était nul, quel ennui. C’est parce que Julien a changé la composition de l’équipe. C’est une véritable catastrophe. C’est vrai, ils perdent toujours, ils sont mous, passifs. En plus, ils font beaucoup de fautes. Deux cartons jaunes et un carton rouge dans la même soirée. C’est beaucoup. Et t’as vu quand Renaud a raté la remise en jeu ? J’en suis encore malade. Ils n’ont même pas marqué un but. 3 à 0. Puisqu’ils sont si mauvais, je vais arrêter d’aller voir leurs matchs.",
+      "transcriptionSha256": "9f4b7a8092205724d699e920f26a6558806affbb08a81302fbbe42839d607e2e",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-057-1-deux-supporters-discutent-devant-un-stade.webp",
+      "imageSha256": "4df6fe23f91b756117070f4efa7107191d786a736bdb2310251203745ab38ef6",
+      "label": "Deux supporters discutent devant un stade"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-058-extrait-1.mp3",
+      "audioSha256": "46bc477a3e4b72189228327ffc24a61e0b2b834ba775dc9e18c7a06250f12a8c",
+      "transcription": "Alors, qu’est-ce que tu as pensé du spectacle ? Tu as aimé ? Ah oui, quel spectacle extraordinaire. C’était magnifique. Ah oui, c’était splendide. C’était remarquablement bien joué, tu ne trouves pas ? Oui, les acteurs sont excellents. Quel talent, ils savent tout faire. Je sais pas comment ils font. Ils dansent, ils chantent, ils jouent la comédie. Pourtant, ce ne sont pas des professionnels. — Comme toi.",
+      "transcriptionSha256": "30cb19db3faa4fe19ae36bfea6b2a1f0bc811a7c940eb0d2cb842bbb96608357",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-058-1-deux-spectateurs-echangent-devant-une-salle-de-spectacle.webp",
+      "imageSha256": "ea5777ee9b092f48fb877c591846797389022ef6fe449b8f04cdf18c92cdd57c",
+      "label": "Deux spectateurs échangent devant une salle de spectacle"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-059-extrait-1.mp3",
+      "audioSha256": "63c47d8af28fb65a9bed12541ec8fa19656036867299c16c7be8425e49be8028",
+      "transcription": "Pardon madame, je cherche la rue Jean-Mermoz, c’est par ici ? Euh... La rue Jean-Mermoz. Oui, c’est par ici, mais je ne sais pas exactement où c’est. Je crois que c’est tout droit. Oh, demandez à quelqu’un d’autre. Je suis désolée, je ne suis pas du quartier. Pardon, monsieur... Vous savez où est la rue Jean-Mermoz ? La rue Jean-Mermoz. Oui. Vous prenez tout droit. Vous allez jusqu’au boulevard. Vous traversez le boulevard. Toujours tout droit. Oui, oui. Et vous allez voir la rue Jean Mermoz sur votre gauche. Après le boulevard, c’est la première à gauche. Oui, la première. Ou la deuxième. Je ne suis pas sûr. Je crois que c’est la première. C’est loin d’ici ? Non, c’est à quelques minutes à pied. Merci, monsieur.",
+      "transcriptionSha256": "dd2f14d940da368a9c8538fa6ebc9e39f15a09ca15f43f391dd3841c057ec340",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-059-1-un-passant-indique-une-direction-dans-la-rue.webp",
+      "imageSha256": "6fb01b1c95bbd82d6a2b1435be19edd602312c8f731e94f57830343431358e14",
+      "label": "Un passant indique une direction dans la rue"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-060-extrait-1.mp3",
+      "audioSha256": "cbe792b41d42c7eb82d924891505ea0cb9b0ba084db12d3a64edf54271e26cf8",
+      "transcription": "— Tanguy, tu es là ? Je ne trouve plus la clé de la voiture !\n— J’arrive, ma chérie. Elle n’est pas dans ton sac à main ?\n— Mais non ! Je viens de vider mon sac. J’ai cherché partout. Oh, c’est une catastrophe !\n— Calme-toi, Armelle. Quand est-ce que tu l’as utilisée la dernière fois ?\n— Eh bien, hier, je crois, quand je suis allée chercher les enfants à l’école.\n— Et après, qu’est-ce que tu as fait ? Tu es rentrée à la maison ? Tu as fermé la voiture avec ta clé ?\n— Oui, je crois. Oh, je suis sûre que j’ai perdu la clé.\n— Elle est tombée dans le garage à côté de la voiture. Ou alors, elle est dans la poche de ton manteau.\n— Tu as raison. Je vais chercher dans mon manteau. Non, il n’y a rien.\n— Tu as aussi regardé sur la table de l’entrée, sous les papiers ?\n— Ah oui, c’est une idée, je vais voir. Elle est bien sur la table ! Ouf, j’ai eu peur !\n— Ma chérie, je crois que ce n’est pas la première fois, non ?\n— En effet. Je suis tellement étourdie.",
+      "transcriptionSha256": "12e6be00599b2d7d374846ff2ba8e035994e88a1a8c2f6a37599d3d37205d383",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-060-1-une-recherche-dans-lentree-dun-logement.webp",
+      "imageSha256": "e2dcadefd7e0537eabb2bd5c150f04bf43623543d707f3ac3ebd373cce8ec1a3",
+      "label": "Une recherche dans l’entrée d’un logement"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-062-extrait-1.mp3",
+      "audioSha256": "e0e44a8bde66393c350f9df9f1a26af06ec10296947013b8a694522be7ad3bef",
+      "transcription": "Madame, je peux vous renseigner ? Oui, je cherche un pantalon noir. Celui-ci est très joli, regardez. Il n’y a pas de prix. Il est à combien ? Il est à 90 euros, mais il est en solde à moins 30 %. Il est donc à 63 euros. Vous faites quelle taille ? Je fais du 42. Je ne l’ai plus en 42. Mais essayez-le en 40, il taille grand. Venez avec moi. Les cabines d’essayage sont au fond là-bas. Alors, ça va ? Ah non, ça ne va pas du tout. Il est beaucoup trop petit. En 42, j’ai un autre modèle, dans le même style. Mais il n’est pas en solde. Vous voulez le voir ? Peut-être, oui. C’est vrai, il est très joli. Vous pouvez me dire le prix de ce pantalon. 150 euros. Mais il est magnifique. Essayez-le. Oh, il vous va très bien. La taille est parfaite. La forme aussi. Oui, peut-être. Mais je ne le prends pas. Je vais réfléchir. Comme vous voulez, madame.",
+      "transcriptionSha256": "121fd241180ac21003aab0986c8ae1f01b2a5eefcc340ac38cb9b335d2e3841b",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-062-1-une-cliente-se-renseigne-devant-les-cabines-dessayage.webp",
+      "imageSha256": "9c37a21413ea3656860d2922cca6bdf488c73340321f524326b2b48a982ad752",
+      "label": "Une cliente se renseigne devant les cabines d’essayage"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-064-extrait-1.mp3",
+      "audioSha256": "4f891983adc93a41f20fb74d440e9a9dea746d7de6eeb4014ac9d9f9b525080d",
+      "transcription": "Bonjour Jérôme ! Qu’est-ce qui vous est arrivé ? Bonjour Madame Boyer. Eh bien. Je me suis cassé le bras. Comment vous avez fait ça ? Tout simplement, en jouant avec les enfants. J’ai couru dans le jardin, je n’ai pas vu une pierre sur le chemin, j’ai glissé et je suis tombé. On m’a tout de suite transporté à l’hôpital. Et vous avez un plâtre pour combien de temps ? Au moins quatre semaines. C’était pas très commode. C’est le bras droit. Oh oui, j’imagine. Mon pauvre... Si vous avez besoin d’aide, vous pouvez m’appeler. Je peux vous faire des courses. C’est très gentil de votre part. Pour le moment, ma femme a pris une semaine de congés, car en plus, la petite est très enrhumée. Elle tousse, elle éternue, elle ne dort pas. C’est toujours comme ça. En tout cas, n’hésitez pas du tout à m’appeler. Ça ne me dérange pas. Votre femme aussi doit être très fatiguée. Je vais lui communiquer votre proposition. Je vous remercie beaucoup. Je vous en prie. C’est tout à fait normal entre voisins.",
+      "transcriptionSha256": "e4929ca6d9e8b41110da074708128b4eaa09e8e2d0a8172617a2f209bd4624a1",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-064-1-deux-voisins-discutent-devant-une-maison.webp",
+      "imageSha256": "3386def6cd15b55578b509f459d3ce9c795a3f04bfb0863359445ad7efd76028",
+      "label": "Deux voisins discutent devant une maison"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-065-extrait-1.mp3",
+      "audioSha256": "5e0f73c74dfdaa1fb39939ed2310d304b16eef356caa9468bce78fcb9118e6ee",
+      "transcription": "— Pardon madame. Où est-ce que je peux acheter des timbres ?\n— Vous pouvez acheter des timbres à la poste ou dans un bureau de tabac. La poste est tout près d’ici, juste là, à droite, après la librairie.\n— Merci, madame. Je vais y aller.",
+      "transcriptionSha256": "ad57f0fc7ef686c3250f6d919f28d7ab14b13aaff5e989e5744dd81f3bba0f12",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-065-1-deux-passantes-discutent-sur-le-trottoir.webp",
+      "imageSha256": "0c2a6b1214d1cb2c337f91edb6a85517f0e1ad322b1785e771e7f12134b012a1",
+      "label": "Deux passantes discutent sur le trottoir"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-065-extrait-2.mp3",
+      "audioSha256": "b22bf73657a9b32cce7103444e2b4b45eacae5db01daf77ff7b6d583e00a30b0",
+      "transcription": "— Bonjour monsieur. Je voudrais dix timbres, s’il vous plaît.\n— Un carnet de timbres, oui.\n— Qu’est-ce que c’est, un carnet ?\n— Justement, dix timbres. Et avec ceci ?\n— Je voudrais aussi envoyer un paquet au Maroc.\n— Il vous faut un emballage ?\n— Oui, peut-être.\n— Vous voyez, nous avons plusieurs tailles. L’emballage est déjà affranchi.\n— C’est-à-dire que c’est déjà payé ?\n— Oui, vous achetez l’emballage avec le timbre dessus.\n— Même si mon paquet est lourd ?\n— Oui, jusqu’à sept kilos.\n— Alors, je vais prendre le plus grand modèle.\n— Voilà monsieur. Il vous faut autre chose ?\n— Non merci, ce sera tout.",
+      "transcriptionSha256": "0232054b1077ae57aefc7b6e4881179467c0abe4cbbfd837ef339447f41aec20",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-065-2-un-client-compare-des-emballages-au-guichet.webp",
+      "imageSha256": "e8411923ee4605ff5529acad5415c62784e694d9f9891dc12e9dc0adcc98e1df",
+      "label": "Un client compare des emballages au guichet"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-067-extrait-1.mp3",
+      "audioSha256": "2807ba7b869159f26c1f7a4c55cb8e2d6f9edc9582ab1afab5a2f7bd8795ce70",
+      "transcription": "Sophie, je pars en réunionÇa t’ennuierait de répondre à mon téléphone ? J’attends un appel urgent d’un client D’accord Mélanie Tu me donnes les coordonnées de ton client ? Elles sont là, sur mon bureau. Sophie, est-ce que vous pourriez me préparer le dossier Lemonnier ? J’ai rendez-vous avec Madame Lemonnier dans un quart d’heure. Oui, Adrien, je vous prépare ça tout de suite. Sophie, je vais avoir besoin de vous. Je ne comprends rien à ce logiciel. Vous le connaissez mieux que moi. Vous pouvez me montrer comment ça marche ? Un instant, Thomas je ne peux pas être partout. C’est juste une petite question. Qu’est-ce que je dois faire pour déplacer ce tableau ? Alors, vous sélectionnez le tableau, vous cliquez là, et puis là. C’est facile. Ah, oui, oui, oui, c’est vrai. Vous avez raison. Finalement, la réunion est reportée car Myriam est en retard. Elle est bloquée à l’aéroport. Sophie, est-ce que le client a téléphoné ? Non ! Mais qu’est-ce que t’as ? T’as l’air de mauvaise humeur.",
+      "transcriptionSha256": "cfdaf6b5c2d01aa1939bfd7ba3f40bbcc6a712646f2b5907ed35901fc56b6b02",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-067-1-deux-collegues-sollicitent-une-employee-a-son-bureau.webp",
+      "imageSha256": "1ca05bf0fa279b18d701e6d4d6dcecedc9aec1c0074991436d13b6063cb81764",
+      "label": "Deux collègues sollicitent une employée à son bureau"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-007-extrait-1.mp3",
+      "audioSha256": "a9fec76b63101eb84d3f9173d34b80819b9573485dcd60b1f3cb50c26300dda4",
+      "transcription": "— Bonjour madame Leroux. Comment allez-vous ?\n— Bien. Et vous, Paul ?\n— Ça va bien, merci.",
+      "transcriptionSha256": "0bd63e2b13e36c78a14442e88943ce8e41fa252bfb5803d35b8fe062c2bf7436",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-007-1-un-homme-et-une-femme-se-serrent-la-main.webp",
+      "imageSha256": "3ea8da7f92e28eaefb5fd4b8cedec41c5b8e237cb925a3ff3e70dfb24055797e",
+      "label": "Un homme et une femme se serrent la main"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-142-extrait-1.mp3",
+      "audioSha256": "1d5e4654f4383962d9bb0505417ff734b241bc8c0d0df444832bd325ea61dd52",
+      "transcription": "— Tu connais Bordeaux ?\n— Oui, bien sûr, je connais Bordeaux. Bordeaux est célèbre pour ses monuments classés patrimoine de l’UNESCO. Une merveille !\n— Oui. Et il y a beaucoup de boutiques sympas aussi. Des cafés, des boutiques de souvenirs, des restaurants. Tu connais de bons cafés ?\n— Il y a un café sympa vers la place du Palais.",
+      "transcriptionSha256": "9351c4023f7879bdd44c51fca8d8dccd677f7f7571ce06b2e9dcf2a3bbc26475",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-142-1-deux-personnes-echangent-des-adresses-dans-une-rue.webp",
+      "imageSha256": "f65fd85e61831f0690ed9c573100eb61eddde3e42b35c86fbae65011ba27473a",
+      "label": "Deux personnes échangent des adresses dans une rue"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-160-extrait-1.mp3",
+      "audioSha256": "9423249644d60cade690267de6625aac6e5be4f59a32f1010c3cc9f033e4a79a",
+      "transcription": "— Tu vas en Espagne ?\n— Oui, dans la montagne.\n— C’est magnifique ! Quelle chance ! La campagne, le calme !\n— Tu m’accompagnes ?",
+      "transcriptionSha256": "1a9f99f4991ff03b93758b6ecfcab6a5e809db0b947611e9483f81a102f37759",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-160-1-deux-amis-discutent-pres-dun-sac-de-voyage.webp",
+      "imageSha256": "b5d9764383da9526357c93f7e2c3a49fdfe7f47b09041faa362b2d3346a0859e",
+      "label": "Deux amis discutent près d’un sac de voyage"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/communication-progressive-a1/piste-complement-223-extrait-1.mp3",
+      "audioSha256": "3aa01e0422f650de135ac3d1c816cfbb83b94af697ad1423863f3026644bb4d7",
+      "transcription": "— Salut Nico, tu vas bien ?\n— Bonjour Élise. Ça va, merci. Et toi ?\n— Ça va très bien, merci. Est-ce que tu es libre samedi ?\n— Oui, je n’ai rien de prévu. Pourquoi ?\n— Ça te dit de faire du vélo avec Hichem, Émilie, Aude et moi ?\n— Oh oui, c’est une très bonne idée.\n— Bon, super ! Alors rendez-vous devant le Café du Canal samedi à dix heures.\n— OK. On fait un pique-nique ?\n— Oui, bonne idée.",
+      "transcriptionSha256": "497511804c0a6d67bd5128db41a484937ec2c15c593ca394a6a64b410b39d37f",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-223-1-deux-amis-echangent-pres-dun-canal.webp",
+      "imageSha256": "33bb0c714a9e4bbee2136d7db65fe922497b8002d31dfdd1c4bc222d2f25fda2",
+      "label": "Deux amis échangent près d’un canal"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-1.mp3",
+      "audioSha256": "a6e4b554b98901fd11d60512397a427ff203fb749158c3bc0d4903a09b9af712",
+      "transcription": "— Salut Julie, ça va ?\n— Salut Alice, ça va, et toi ?\n— Oui, ça va.",
+      "transcriptionSha256": "22607833c1c7ca542c5a4553cc9f29e07f5f3b89746b523aa2b3163b3af413a4",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-1-deux-amies-se-saluent-sur-un-trottoir.webp",
+      "imageSha256": "f6dfc7fece266192a30fbf98c9cddfd6e2d886e529a0b92da305c797addf67e8",
+      "label": "Deux amies se saluent sur un trottoir"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-2.mp3",
+      "audioSha256": "554fc71f030f3a17975be9f315c06f575d8c1e62dd11ce055e2459a57df23968",
+      "transcription": "— Bonjour madame, comment allez-vous ?\n— Bonjour monsieur. Bien, merci. Et vous ?\n— Très bien, merci.",
+      "transcriptionSha256": "78d3a5b643997154ba7f9063c10166c382426fd22bf03d1192dc0b10870bab56",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-2-deux-adultes-se-saluent-dune-poignee-de-main.webp",
+      "imageSha256": "7e620ef5e636744489cee70a1e124a0fa31ebd49a73ad0d51a9161d8306fd503",
+      "label": "Deux adultes se saluent d’une poignée de main"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-3.mp3",
+      "audioSha256": "ebeff1fc7d101859477a325904f16dc7c2e5a40854d73fcbedc4ac10436b3a72",
+      "transcription": "— Bonsoir madame, comment allez-vous ?\n— Bonsoir monsieur. Bien, merci. Et vous ?\n— Très bien, merci.",
+      "transcriptionSha256": "b395c9f955da00b61efccfc8a21868811f4d6bd8e34ab7d40125f10505272a2c",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-3-une-femme-et-un-homme-se-saluent-devant-un-cafe.webp",
+      "imageSha256": "b94efcfb104d8043568c4f1e98495ab5679810ad63897029188c305b953f8b0e",
+      "label": "Une femme et un homme se saluent devant un café"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-4.mp3",
+      "audioSha256": "ebebfdd195f27f1a1d4d0e6c9592f819b3ce26d078fabbbe41dd9b5e95ad9b22",
+      "transcription": "— Salut Marie !\n— Salut !",
+      "transcriptionSha256": "2f99ffa36e28122d06108c6386aa07ccdba1158befc528534988cdd79ff94953",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-4-deux-femmes-se-saluent-devant-un-batiment.webp",
+      "imageSha256": "0cb364889bb4dd027c3ada5424d96cc7122934091bc9bb21892afe14837a008f",
+      "label": "Deux femmes se saluent devant un bâtiment"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-020-extrait-5.mp3",
+      "audioSha256": "4f3e010479f918f2dcbbb69b76d2746a06a9e0678c265507b123c8b821737650",
+      "transcription": "— Au revoir monsieur !\n— Au revoir madame !",
+      "transcriptionSha256": "9682cafe207729f71d5ab0c538eb37fa9f7d9e66906d5dcfbe159c939546ad0f",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-5-deux-personnes-se-disent-au-revoir-dans-la-rue.webp",
+      "imageSha256": "86ea336ddf3c6cf60e26686b27c200a8ef9c53202f6088d13eb28f42cbbaed87",
+      "label": "Deux personnes se disent au revoir dans la rue"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-029-extrait-1.mp3",
+      "audioSha256": "c84611762d30d2146ac925b8a28fa10f99e5648e0cdb59cf0b72689a6db278dd",
+      "transcription": "— Monsieur, comment on dit « student » en français, s’il vous plaît ?\n— « Un étudiant » ou « une étudiante ».\n— Merci !",
+      "transcriptionSha256": "cd07f142d922045bb58943442d302fe4a0dfb5e6a74f85eeeffc9fd1034560e3",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-1-un-eleve-pose-une-question-a-son-professeur.webp",
+      "imageSha256": "3e84bfc830720b2b5cc2c4fa92719494f38c262f5370b226ec69d649daf8ac05",
+      "label": "Un élève pose une question à son professeur"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-029-extrait-2.mp3",
+      "audioSha256": "b12e03ca31d40892fa01e50f9c9146a262b2e2ef0ee14182dfe3676b34b887fb",
+      "transcription": "— Prenez un cahier et un stylo, et écrivez « salut ».\n— Comment ça s’écrit, s’il vous plaît ?\n— S, A, L, U, T.\n— Merci !",
+      "transcriptionSha256": "bbd264a7cdb2490c44c4d11886ce77b0f087d73a1d3e8c8c4410f4bbf4b7903c",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-2-une-eleve-presente-son-cahier-a-un-professeur.webp",
+      "imageSha256": "02c47f084799af027b327abe422981af5212799886f28c9eafb49162101e8de8",
+      "label": "Une élève présente son cahier à un professeur"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-029-extrait-3.mp3",
+      "audioSha256": "6cdc07c6b2f00dfd53464188550c5c6fd241146306f585593f45b88f7977f26d",
+      "transcription": "— Écoutez et répétez, s’il vous plaît : « matin ».\n— Matin.\n— Parlez plus fort, s’il vous plaît.\n— Matin !",
+      "transcriptionSha256": "11459c0ea3c3e14fd0308329553ac069e9c2b4f4364556a3d2aa34aab907d59e",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-3-une-enseignante-accompagne-une-eleve-a-loral.webp",
+      "imageSha256": "70f04e29a3b1531f4b80635f83d5753c7d329dbf042498b2318abf3f778676db",
+      "label": "Une enseignante accompagne une élève à l’oral"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-029-extrait-4.mp3",
+      "audioSha256": "db8b5480c8cb7c3d8c9274e71f9b9d3e72cec1f47b451facfa4534a2522efe82",
+      "transcription": "— Travaillez en groupe, s’il vous plaît.\n— Excusez-moi, je ne comprends pas. Vous pouvez répéter, s’il vous plaît ?\n— Travaillez en groupe, s’il vous plaît. Vous comprenez ?\n— Oui, merci !",
+      "transcriptionSha256": "a361322e81089751d00326db017f6ff5a41e950f997d53fa297ca3e8189ab11e",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-029-4-un-professeur-sadresse-a-un-groupe-dadultes.webp",
+      "imageSha256": "5ecfa54594942d037f437c88dbf3ba49f7ec7740ce75a0b405686926be142dbd",
+      "label": "Un professeur s’adresse à un groupe d’adultes"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-1.mp3",
+      "audioSha256": "407c4640d785264668c4e2317bb139daf1a2ba6b4deabdd35b82868317dce62e",
+      "transcription": "— Salut ! Comment tu t’appelles ?\n— Salut, je m’appelle Élodie Dumel. Et toi ?\n— Je m’appelle Jillian ! Tu as quel âge ?\n— J’ai 21 ans. Et toi ?\n— J’ai 24 ans.",
+      "transcriptionSha256": "67a0e8ba513ca3f8c924398f7a388c2e356e3e326cbb40ad7c9743929b7ac5a5",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-045-1-deux-jeunes-femmes-font-connaissance-dans-une-bibliotheque.webp",
+      "imageSha256": "2b2c99986bbc85aec2617a391b7c71230f62e670b459293c7e6324c75e70fd0b",
+      "label": "Deux jeunes femmes font connaissance dans une bibliothèque"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-2.mp3",
+      "audioSha256": "ddf32c88f95932d7b7bab5bd91bda0ffe9365a9b0cf7d424a1145ca0e271c065",
+      "transcription": "— Bonjour, comment vous vous appelez ?\n— Bonjour, je m’appelle Lina Wang.\n— Comment ça s’écrit ?\n— L, I, N, A… W, A, N, G.\n— Vous avez quel âge ?\n— 26 ans.\n— Bien, merci.",
+      "transcriptionSha256": "194ca17561a95af86f7a49679b4385f64ff15cc098ea188d7d5b50fd56296cbc",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-045-2-deux-femmes-font-connaissance-sur-une-allee.webp",
+      "imageSha256": "b240ae0db333e03ae3c53a1dda49d0f51c5b866ef7740dfb9a536384a00db2e7",
+      "label": "Deux femmes font connaissance sur une allée"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-3.mp3",
+      "audioSha256": "bed07534288c2507d7378124ccf5616c8477b5c99b60f2d77e39afc6cb12cae0",
+      "transcription": "— Comment il s’appelle ?\n— Il s’appelle Tom.\n— Il a quel âge ?\n— Il a 25 ans.",
+      "transcriptionSha256": "24e6e5a2a824032315921ef95a04d43ab8e4dc75e93720418608ee26f5b20f3b",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-045-3-deux-adultes-discutent-sur-le-trottoir.webp",
+      "imageSha256": "c3da9146dbd83e8b109d7417daf1f95c763bfaf89a0b2be41ffb53b5b85c2b79",
+      "label": "Deux adultes discutent sur le trottoir"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-057-extrait-1.mp3",
+      "audioSha256": "85e4f3b43e9d5e65988594f5b8f839b62a999a2d41a223b25f874b1b8e4acaa1",
+      "transcription": "— Bonjour, je m’appelle John. Je suis américain. Tu es chinoise ?\n— Bonjour ! Oui, je suis chinoise. Je m’appelle Lili. Enchantée !\n— Je suis infirmier. Et toi ?\n— Je suis informaticienne.",
+      "transcriptionSha256": "735c1d72efd5b2e566fb2b4edaa251ca66ffeff0c41b1e00469728f42e2dad85",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-057-1-deux-adultes-se-presentent-dans-un-parc.webp",
+      "imageSha256": "02d7252a4b178d2be9a62cca89b134a93a4132d7e89527d243d48b496369294c",
+      "label": "Deux adultes se présentent dans un parc"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-057-extrait-2.mp3",
+      "audioSha256": "20d18c99872d590254400d52193faf3c7032dba1ce44d8156fc3f84eee065247",
+      "transcription": "— Bonjour, je m’appelle Odval. Et vous ?\n— Bonjour, je m’appelle Tufan. Enchanté ! Je suis indien. Vous êtes japonaise ?\n— Non, je suis mongole ! Je suis cuisinière. Et vous ?\n— Je suis ingénieur.",
+      "transcriptionSha256": "6f41712bac80f6a0360fc70d537ec0be11345c576e2290ea7e9d1d063caff517",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-057-2-deux-personnes-font-connaissance-dans-une-cour.webp",
+      "imageSha256": "70b248b02e94cbe7fbdf904b176b88db006b2630960830d034f0c8b863f693aa",
+      "label": "Deux personnes font connaissance dans une cour"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-057-extrait-3.mp3",
+      "audioSha256": "8fb5f48b563ee143da4130e4d717fcef7ded27aa35baab30cf57ddae5698dfa9",
+      "transcription": "— C’est qui ?\n— C’est Nicolas. Il est serveur.\n— OK. Il est américain ?\n— Non, il est français !",
+      "transcriptionSha256": "1a74b2a75af72517e93b2344a8a9137931b4a1810b6278fb376c17b36cc8ef24",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-057-3-deux-personnes-parlent-dun-passant-sur-une-place.webp",
+      "imageSha256": "f01a444c3226900cc1e5b57e46ab843f89ceae2afba1835ed3b9ed7536f9ed23",
+      "label": "Deux personnes parlent d’un passant sur une place"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-071-extrait-1.mp3",
+      "audioSha256": "f8822205d71cfe4ed1aa3a3b6f4fc186fdb27d75ab6669ae1039b7432b26b513",
+      "transcription": "— Allez, allez, allez ! Oh là là, j’adore le football. Et vous, monsieur ? Vous aimez le football ?\n— Ah oui ! J’aime le football. Et j’aime aussi le badminton, la course à pied, la natation…\n— Ah, vous aimez le sport !\n— Oui, j’aime le sport. Mais je n’aime pas le basket.\n— Vous n’aimez pas le basket ! Moi, j’aime le basket. Et la randonnée, l’équitation et… et le foot ! Je m’appelle Sophie.\n— Enchanté ! Je m’appelle Khalil.\n— Khalil ! Vous êtes tunisien ?\n— Non, je ne suis pas tunisien. Je suis français.",
+      "transcriptionSha256": "f24d5371a665e44a406db184344b128e7e28631968143ef3b26db5bc10f74965",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-071-1-deux-personnes-discutent-devant-le-televiseur.webp",
+      "imageSha256": "d969c186baf428496cb4a37d819e0afed359a5a616ff3cd4c10841715b35c533",
+      "label": "Deux personnes discutent devant le téléviseur"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-082-extrait-1.mp3",
+      "audioSha256": "13c32f54391a854b5d6e7feaf9112b9546c1e3070a9b2ebdc234d196ba154f7a",
+      "transcription": "— Excusez-moi, monsieur. Où est l’hôtel Abalys ?\n— Je ne sais pas. Je n’habite pas à Brest.\n— Ah, madame, pardon, vous habitez à Brest ?\n— Oui, j’habite à Brest. Vous allez où ?\n— Je vais à l’hôtel Abalys.\n— L’hôtel Abalys… Vous avez l’adresse ?\n— L’adresse… Oui, c’est au 7, avenue Georges-Clemenceau. C’est loin ?\n— L’avenue Clemenceau ? Non, ce n’est pas loin. Nous sommes rue Molière.\n— Rue Molière, d’accord.\n— Après le parc, vous tournez à gauche et vous allez tout droit. À droite, vous avez la gare, un supermarché et la poste, au 5, avenue Georges-Clemenceau. Après la poste, c’est l’hôtel Abalys.\n— Je tourne à gauche, je vais tout droit… Après la poste, c’est l’hôtel. D’accord ! Merci, madame.",
+      "transcriptionSha256": "60fdafd5eaf968316c3aebada0893d3993aba21a0fc4dc595dc1ef0aa794a332",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-082-1-une-passante-indique-un-itineraire-a-un-voyageur.webp",
+      "imageSha256": "24f161c5a4f489eda078b63a9799f05e5c8fbceb94f050f7d01a60df70281bf1",
+      "label": "Une passante indique un itinéraire à un voyageur"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-094-extrait-1.mp3",
+      "audioSha256": "da4dce9b7a018c83a3fc13d629d6b0b14e239f4e66783d6d51937c8862e788ba",
+      "transcription": "— Léa, est-ce que tu as faim ?\n— Oui papa, j’ai faim. Est-ce qu’on mange du poisson ?\n— Non, nous mangeons des pâtes.\n— Super ! J’adore les pâtes ! Maman, j’ai soif.\n— Tu bois de l’eau ? Du jus d’orange ?\n— Du jus d’orange. Merci !",
+      "transcriptionSha256": "f6e8ac16eac3e931a681037cbe01e951ec444f154f521b9edce47b7fabe51e26",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-094-1-une-fille-discute-avec-ses-parents-a-table.webp",
+      "imageSha256": "60f2bcee9e3a4bf372fc5f5e4751151c3912629df4ab0b25c9e2d9b897201b4a",
+      "label": "Une fille discute avec ses parents à table"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-094-extrait-2.mp3",
+      "audioSha256": "7b6a23dba31e227b1c4d8ba30215026652ad6869560560294342fc976b4e1a7d",
+      "transcription": "— Je vais au restaurant universitaire. C’est le restaurant pour les étudiants. Tu manges avec moi ?\n— D’accord. Tu manges une entrée et un plat ?\n— Oui, j’ai faim. Des carottes en entrée, du poulet et du riz en plat. J’aime la viande.\n— Je déteste la viande. Je mange des légumes, des courgettes.\n— Est-ce que tu bois de l’eau ?\n— Non, je n’ai pas soif.",
+      "transcriptionSha256": "3fc75d2f0deb272ff1c56e4797504f7f52fd6a13a7906c96bd3a9dcd8996d660",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-094-2-deux-personnes-discutent-devant-le-buffet-dun-restaurant-universitaire.webp",
+      "imageSha256": "36f9350020fd5af7e67a2935ccb27198297a6a3849c6bf135d0737921622035a",
+      "label": "Deux personnes discutent devant le buffet d’un restaurant universitaire"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-094-extrait-3.mp3",
+      "audioSha256": "8a0d0ac371dfc5841d484004d8237a34996b2e62a4f3d09d54c5b2ccf5657c29",
+      "transcription": "— Monsieur, un dessert ?\n— Oui, un dessert, s’il vous plaît. Est-ce que vous avez de la tarte ?\n— Non monsieur, désolé. Nous avons du gâteau.\n— Très bien.",
+      "transcriptionSha256": "5f9752da5325b7ab367ac564467a95c79890c67657340c2926b6d967042917f0",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-094-3-un-serveur-sadresse-a-un-client-a-la-terrasse.webp",
+      "imageSha256": "cf21b51e6e15a3ac4de7e5976313f0382a0035e7691bc2ee630f9e88ccc8d383",
+      "label": "Un serveur s’adresse à un client à la terrasse"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-102-extrait-2.mp3",
+      "audioSha256": "86057df8d5e3e6ea0e8439b1bd45cd6a8d16828b06956ac71a61dbd7852bdc05",
+      "transcription": "— Vous avez des légumes ?\n— Nous avons des courgettes et des poivrons.",
+      "transcriptionSha256": "269d9411339011d7012bd41b66a8714637b1d9d62d8c586ad80b4bb292a2aba5",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-102-2-un-client-interroge-un-marchand-de-produits-frais.webp",
+      "imageSha256": "c7b4a54fd4f7af7150ce9092374abdec458014e3b8db627736caffc1cfb94d7d",
+      "label": "Un client interroge un marchand de produits frais"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-107-extrait-1.mp3",
+      "audioSha256": "ab535912155b6d05dcfcb11220e643fb917f04c9edaaf88b8f8c173c052fe7c0",
+      "transcription": "— Bonjour, madame.\n— Bonjour ! Vous avez du raisin, s’il vous plaît ?\n— Du raisin ? Bien sûr. Il coûte deux euros cinquante.\n— Et les bananes ? Elles coûtent combien ?\n— Elles coûtent trois euros le kilo.\n— Alors du raisin, et… trois bananes. Ça fait combien ?\n— Ça fait quatre euros trente-cinq, s’il vous plaît.\n— Voilà !",
+      "transcriptionSha256": "2f721b1271cb79844b63601bb2a623ea9ac1ccbb7b868ea2d4420a4b665bf546",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-107-1-une-cliente-fait-ses-achats-a-un-etal-de-fruits.webp",
+      "imageSha256": "72d028877dacbc51238c3150ab368f5a7075c4807ba12abc841ea5c24162cec1",
+      "label": "Une cliente fait ses achats à un étal de fruits"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-107-extrait-2.mp3",
+      "audioSha256": "be6199e8913aa5320763a3c7135e0fe2271255c23ee5d917e8df2b34587dfb59",
+      "transcription": "— Bonjour, je voudrais une baguette, s’il vous plaît.\n— Papa, tu achètes des croissants, s’il te plaît ?\n— Les croissants coûtent combien ?\n— Ils coûtent un euro dix.\n— Papa, un euro dix, ce n’est pas cher !\n— D’accord. Deux croissants, s’il vous plaît.\n— Alors, une baguette et deux croissants, ça fait trois euros vingt.",
+      "transcriptionSha256": "5a7bb31e419ffe10eb7c9b925da22e9f35d3d33feb483712857b09cf99fef71c",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-107-2-un-pere-et-son-enfant-parlent-a-la-boulangere.webp",
+      "imageSha256": "0ef5b7451ea311a50ed68282ebb0377bac49223ebf1ebe887765ca12973bf3f6",
+      "label": "Un père et son enfant parlent à la boulangère"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-107-extrait-3.mp3",
+      "audioSha256": "e53410ec7a512c5ffb532f48806c79ee1f74b64234e3da6a886293f09bff5f48",
+      "transcription": "— Voilà monsieur, ça fait quarante-huit euros et dix centimes, s’il vous plaît. Vous payez comment ?\n— Par carte, s’il vous plaît.\n— Très bien.",
+      "transcriptionSha256": "60204c137952c6352980c03d1b548f225e177b30ed07c0a718a4e0a79019cfd7",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-107-3-un-client-echange-avec-une-vendeuse-a-la-caisse.webp",
+      "imageSha256": "23603a94793d2c433bb61a24bb5c98f1cdd0a281a9537c5a027e7965ef983b14",
+      "label": "Un client échange avec une vendeuse à la caisse"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-2.mp3",
+      "audioSha256": "657fd6d7e364df00b59c03d2fb169e6117cceded959008b6d99e5e55836bb641",
+      "transcription": "— Le livre coûte combien ?\n— Il coûte dix-huit euros trente.",
+      "transcriptionSha256": "16f96a905f0acd6e6aa5befebcdb2fdc19b476f6d4b03a7894a799097e213b98",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-115-2-un-client-parle-a-une-vendeuse-dans-un-magasin.webp",
+      "imageSha256": "26960cee079ea3479462003d8821c9191a6bae30b0dd0bffe74702ed5d7f11dd",
+      "label": "Un client parle à une vendeuse dans un magasin"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-3.mp3",
+      "audioSha256": "235b0494c2ce612ff964f17e5f7952a9cbfd7d84469164df5200da6bdfa874d8",
+      "transcription": "— Les fraises coûtent combien ?\n— Elles coûtent six euros quinze le kilo.",
+      "transcriptionSha256": "4174699ee3f86ddc6972e84ffa7f31cf439ca56d450c1d71f2fd9087f9aca03d",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-115-3-une-cliente-parle-a-un-vendeur-de-fruits.webp",
+      "imageSha256": "2701dbe692aa387d54399dca029b5b6e611cd6a9fcc50e888d35ca1e4a0a0ad7",
+      "label": "Une cliente parle à un vendeur de fruits"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a11/piste-115-extrait-4.mp3",
+      "audioSha256": "1ccac66e0fed731334e049c7d209c5ecceb24835c8a0384c56683f85291ba12c",
+      "transcription": "La table ? Elle coûte soixante-quatre euros et cinquante centimes.",
+      "transcriptionSha256": "cbbf7f4543804ed5b5e456d1fe24040abb0124473076189aef1d99de8b6851c5",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-115-4-une-cliente-se-renseigne-dans-un-magasin-de-meubles.webp",
+      "imageSha256": "ccf8826a701c2052d54a08d7dd84b07c8168fa2e51823e0ef0b0236963bbdb75",
+      "label": "Une cliente se renseigne dans un magasin de meubles"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-001-extrait-1.mp3",
+      "audioSha256": "86fcc9253b0db7e17378988ce2a16e714444ca835ab77899ad080e92aa2161a5",
+      "transcription": "— Salut Sylvie ! Quelle heure est-il ? Je suis encore en retard ! Mais toi, tu es toujours à l’heure ?\n— Moi, je suis très organisée. Le matin, je me réveille tôt. Je me lève à six heures quinze. Je me lave et je m’habille. Je prends mon petit-déjeuner vers six heures quarante-cinq. À sept heures, je sors de la maison et je suis à l’heure pour le train de sept heures vingt-trois.\n— Tu te lèves à six heures quinze ? Mais c’est très tôt ! Tu n’es pas fatiguée ?\n— Non, ça va. Le soir, je me couche tôt, vers vingt-deux heures trente. Et puis le week-end, je me repose. Je me lève plus tard.\n— Waouh, tu es vraiment très bien organisée !",
+      "transcriptionSha256": "6bcfb87a1d7c65a60fbcbcc3212eab3eabe7a58f93602d41324b925c4109ed9a",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-001-1-sylvie-discute-avec-une-personne-qui-arrive.webp",
+      "imageSha256": "874821a703bc51123d5986a176182545c2094b43c895bed0146882096ede5cee",
+      "label": "Sylvie discute avec une personne qui arrive"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-030-extrait-1.mp3",
+      "audioSha256": "58e84ab8f20d3415335c9334f70ef0fbdac2d9f2d9c13e252bf6e84b04935dfc",
+      "transcription": "— Madame Bouchi !\n— Bonjour, docteur Corna.\n— Entrez, je vous en prie. Asseyez-vous. Alors, qu’est-ce qui vous arrive, madame Bouchi ?\n— Oh là là, docteur… Depuis hier, j’ai mal partout.\n— Vous avez mal où ?\n— J’ai mal à la tête, aux jambes, au ventre et à la gorge.\n— Je vais vous examiner. Ouvrez la bouche. Dites « Ah ».\n— Ah…\n— Vous toussez ?\n— Oui, un peu.\n— Respirez fort… Vous avez de la fièvre ?\n— Oui, j’ai de la fièvre.\n— Vous avez d’autres symptômes ?\n— Oui, j’ai le nez qui coule.\n— Vous êtes allergique à certains médicaments ?\n— Non, je n’ai pas d’allergies.\n— Quel est votre poids ?\n— Soixante-cinq kilos.\n— D’accord. Voilà votre ordonnance. Allez à la pharmacie. Demain, vous devez aller au laboratoire pour faire des analyses.",
+      "transcriptionSha256": "d7b2b62470b3a04e5bb4b5488838dc0b94f28699512c8b5b3a7f2a088d7a6be2",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-030-1-une-patiente-parle-au-medecin-avant-lexamen.webp",
+      "imageSha256": "d92925fbbefa8e55f4422a92fd74efd321223ca3e929c5ed824e45bd043ba215",
+      "label": "Une patiente parle au médecin avant l’examen"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-043-extrait-1.mp3",
+      "audioSha256": "7f81aa600c8fe823753fd1c18d8ce4fb76a596914db4d59c2e7c4e0b0257d2b5",
+      "transcription": "— Bonjour madame, c’est bien le service de l’état civil ici ?\n— Tout à fait. Je peux vous aider ?\n— Je viens déclarer une naissance.\n— Toutes mes félicitations ! Nous allons compléter votre livret de famille. Vous pouvez répondre aux questions du formulaire, s’il vous plaît ? Alors… Quel est votre nom ? Et votre prénom ? La date et le lieu de naissance ?\n— Je m’appelle José Tassigny. Je suis né le 19 octobre 1987 à Bruxelles.\n— D’accord. Comment s’appellent vos parents ?\n— Mon père s’appelle Maurice et ma mère Odette.\n— Vous êtes en concubinage ?\n— Non, je suis marié. Ma femme s’appelle Charlotte. Son nom de naissance est Vartant. Elle est née le 26 octobre 1986. Notre mariage était le 4 mai 2013 à Lille. Il faisait très beau !\n— Comment s’appelle votre premier enfant ?\n— Mon fils s’appelle Alexis. Il est né le 3 novembre 2017.\n— D’accord. Et ce bébé alors ?\n— Ma fille s’appelle Elena, elle est née hier à seize heures trente !",
+      "transcriptionSha256": "f588af56edf328ebce78e79e864cb732359452e1189053d8bafd24620793dd68",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-043-1-un-homme-parle-a-une-agente-au-guichet-municipal.webp",
+      "imageSha256": "21fb685add9adc6502376e2db990ac06df9e6a81b7934e09dbcfa7e862b7a1b1",
+      "label": "Un homme parle à une agente au guichet municipal"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-059-extrait-1.mp3",
+      "audioSha256": "4e6ce6d972becc930391462f5e566cba2405e6b6d6e256496ffe62d621a6813f",
+      "transcription": "— Bonjour Louise, bonjour Gabriel !\n— Salut Simon !\n— Qu’est-ce que vous faites ce week-end ? Moi, je vais voir un film au cinéma. Vous voulez venir avec moi ?\n— Qu’est-ce que tu vas voir comme film ?\n— Je vais voir « Mission impossible 7 ».\n— C’est où ?\n— C’est au cinéma Aréna, à Genève.\n— Et c’est quand ?\n— C’est samedi soir, à vingt heures trente.\n— Ah, désolée, je ne peux pas. Samedi soir, je vais dîner au restaurant avec des amis et après, nous allons danser !\n— Moi, je suis libre. Je veux bien venir avec toi, avec plaisir ! Merci pour l’invitation !",
+      "transcriptionSha256": "0c8484158b4e3747369b83f6c21441e1fbbb5e75c9326b178189d9c9f177a8e7",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-059-1-trois-amis-discutent-avant-une-sortie.webp",
+      "imageSha256": "06169ea396699a8dfaf735ed519ff361f041fc1bb0b8ead09253220dc05870b6",
+      "label": "Trois amis discutent avant une sortie"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-094-extrait-1.mp3",
+      "audioSha256": "8e3af2c527f259e66f6e22740dbc9a245b574a91947d920194021697e7ac8e9f",
+      "transcription": "— Bonjour. Je voudrais m’inscrire à un cours de français.\n— Bonjour. D’accord. Pourquoi vous voulez apprendre le français ?\n— Je lis et j’écris en français, mais j’aimerais pouvoir parler avec mes collègues.\n— D’accord. Nous allons tester vos connaissances.\n— J’ai une attestation de niveau A2. Regardez.\n— Parfait. Vous pouvez vous inscrire.\n— Les cours commencent quand ?\n— Lundi 5 septembre. C’est un cours du soir, de dix-huit à vingt heures.\n— Très bien ! La formation coûte combien ?\n— Le prix est de deux cent cinquante euros pour quatre-vingt-quatre heures de cours.\n— Très bien. Il y a combien d’apprenants dans la classe ?\n— Quinze.\n— Parfait. Comment on fait pour s’inscrire ?\n— Il faut compléter le formulaire d’inscription.\n— Merci.\n— Vous pouvez régler par chèque ou par carte bancaire.\n— D’accord, je vais payer par chèque.\n— Merci !\n— Au revoir.",
+      "transcriptionSha256": "0db5f83dbaf7b8812c9c22df12dea2b1c2748447e48ac7346648509c61a9e06c",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-094-1-une-personne-sinscrit-a-laccueil-dun-centre-de-cours.webp",
+      "imageSha256": "4ab4936137a0582d8caa54b37e91b0e75b69fab6d2ed016d9bc318c0614dc1aa",
+      "label": "Une personne s’inscrit à l’accueil d’un centre de cours"
+    },
+    {
+      "audio": "/lib/audio/grammaire/co/bonjour/a12/piste-110-extrait-1.mp3",
+      "audioSha256": "3ac7660e0df8852704bebd2d5ff3c5e7b2d502f65f6165e63ef4f1309fd1eb69",
+      "transcription": "— Enchantée, je m’appelle Christine Storka. Je suis la directrice de l’entreprise Aidadom. Nous cherchons une aide à domicile en CDI pour aider quotidiennement les personnes âgées ou en situation de handicap. Vous avez déjà travaillé comme aide à domicile ?\n— Oui. J’ai suivi une formation pendant douze mois. J’ai obtenu mon diplôme en 2020. Je travaille à Bordeaux depuis deux ans.\n— Quelles sont vos compétences ?\n— Je sais faire le ménage. Je peux faire les courses, préparer les repas… Je connais beaucoup de recettes !\n— Quelles sont vos qualités ?\n— Je suis dynamique, calme et ponctuelle. J’arrive toujours à l’heure !\n— D’accord. Savez-vous repasser le linge ?\n— Oui, je repasse vite !\n— Parfait. Êtes-vous disponible la semaine et le week-end ?\n— Oui. Je peux travailler tôt le matin et tard le soir.\n— Merci, je vous recontacte bientôt.",
+      "transcriptionSha256": "e13c8a2d5be3e76356975205975c1d212a6f1d68246ef14932def7bcd6af2601",
+      "image": "/lib/images/tcf/co/scenes/ecoutes-a1/bb-a12-110-1-deux-femmes-se-rencontrent-pour-un-entretien.webp",
+      "imageSha256": "f913ee68b4254b44c6d9e74b3fa5093d450ff80bea637236706bb7113a864608",
+      "label": "Deux femmes se rencontrent pour un entretien"
+    }
+  ]
+}
