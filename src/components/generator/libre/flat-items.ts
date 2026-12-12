@@ -139,14 +139,14 @@ export function rerollFlatActivity(
     logique, figure, dims, grammarWordVocab, fracShape, opTable, countIcons, segments, coordScene,
     symmetryFigure, gridRotation, cscTask, audioSrc, audioParts, metroMap, metroQuestions, compositeScene,
     baseTen, numberLine, functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage,
-    spatialReasoning, spatial, sionMap, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures,
+    spatialReasoning, spatial, sionMap, parkPerimeter, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures,
     translationPractice, numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, mentalPractice, aliciaVoca, vocabEntries, labels, result, counting, worksheetPractice,
   }: MathItem) => JSON.stringify([layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
     logique?.id, figure, dims, grammarWordVocab?.id, fracShape, opTable, countIcons,
     segments?.map(({ mm, unit }) => [mm, unit]), coordScene, symmetryFigure, gridRotation, cscTask,
     audioSrc, audioParts, metroMap?.id, metroQuestions, compositeScene, baseTen, numberLine,
     functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage, spatialReasoning, spatial,
-    sionMap, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures, translationPractice,
+    sionMap, parkPerimeter, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures, translationPractice,
     numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, mentalPractice, aliciaVoca, vocabEntries, labels, result, counting, worksheetPractice])
   const signatures = new Set(items.map(signature))
   const sources = new Set(items.flatMap((item) => item.logistiqueSource ? [item.logistiqueSource.id] : []))

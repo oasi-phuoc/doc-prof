@@ -592,6 +592,7 @@ function buildSingleBlock(
       blackjackTarget: config.blackjackTarget, blackjackCards: config.blackjackCards,
       additionMentalVariant: config.additionMentalVariant,
       numeracyVariant: config.numeracyVariant,
+      parkPerimeterScene: config.parkPerimeterScene,
       divisionWithRemainder: config.divisionWithRemainder,
       repeatedAdditionCardCount: config.repeatedAdditionCardCount,
       additionColumnVariant: config.additionColumnVariant,

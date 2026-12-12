@@ -16,7 +16,8 @@ import {
 } from './spatial-reasoning'
 import type { MathItem, SpatialCamera } from './types'
 import { TOWN_MAP, townLandmarks, townLandmarkIds, townMapItem } from './town-map'
-import { PARK_PERIMETER, parkPerimeterItem, validParkPerimeter, type ParkPerimeter } from './park-perimeter'
+import { PARK_PERIMETER, parkIsSquare, parkPerimeterItem, parkSideName, validParkPerimeter, type ParkPerimeter } from './park-perimeter'
+import { parkScene } from './park-perimeter-scenes'
 
 const TYPES = new Set([
   'figures-points-de-vue', 'figures-vues-solide', 'figures-plan-piles', 'figures-solide-depuis-vues',
@@ -90,6 +91,8 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
         return model([field(practice.known === 'rayon' ? 'Rayon (m)' : 'Diamètre (m)', practice.measure)],
           ([measure]) => apply({ ...practice, measure: measure! }))
       case 'largeur':
+        if (parkIsSquare(practice)) return model([field('Périmètre (m)', practice.perimeter, 1200)],
+          ([perimeter]) => apply({ ...practice, perimeter: perimeter! }))
         return model([field('Longueur (m)', practice.length), field('Périmètre (m)', practice.perimeter, 1200)],
           ([length, perimeter]) => apply({ ...practice, length: length!, perimeter: perimeter! }))
       case 'jardin':
@@ -97,11 +100,32 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
           field('Longueur BC (m)', practice.upperSide), field('Longueur CD (m)', practice.notch)],
         ([length, width, upperSide, notch]) => apply({ ...practice, length: length!, width: width!, upperSide: upperSide!, notch: notch! }))
       case 'cloture':
+        if (parkIsSquare(practice)) return model([field('Côté (m)', practice.length), field('Entrée (m)', practice.entrance)],
+          ([side, entrance]) => apply({ ...practice, length: side!, width: side!, entrance: entrance! }))
         return model([field('Longueur (m)', practice.length), field('Largeur (m)', practice.width), field('Entrée (m)', practice.entrance)],
           ([length, width, entrance]) => apply({ ...practice, length: length!, width: width!, entrance: entrance! }))
       case 'terrain':
+        if (parkIsSquare(practice)) return model([field('Côté (m)', practice.length)],
+          ([side]) => apply({ ...practice, length: side!, width: side! }))
         return model([field('Longueur (m)', practice.length), field('Largeur (m)', practice.width)],
           ([length, width]) => apply({ ...practice, length: length!, width: width! }))
+      case 'compose':
+        return model([field('Pas horizontal (m)', practice.horizontal, 50), field('Pas vertical (m)', practice.vertical, 50)],
+          ([horizontal, vertical]) => apply({ ...practice, horizontal: horizontal!, vertical: vertical! }))
+      case 'polygone': {
+        const scene = parkScene(practice.sceneId)
+        if (scene?.kind !== 'polygone') return
+        return model(practice.measures.map((length, slot) => {
+          const names = scene.slots.flatMap((assignment, index) => assignment === slot ? [parkSideName(index, scene.points.length)] : [])
+          return field(`${names.length === 1 ? 'Côté' : 'Côtés'} ${names.join(', ')} (m)`, length)
+        }), measures => apply({ ...practice, measures }))
+      }
+      case 'partage':
+        return model([field('Longueur A (m)', practice.lengthA), field('Longueur B (m)', practice.lengthB),
+          field('Côté commun (m)', practice.width)],
+        ([lengthA, lengthB, width]) => apply({ ...practice, lengthA: lengthA!, lengthB: lengthB!, width: width! }))
+      case 'demi-cercle':
+        return model([field('Diamètre (m)', practice.diameter)], ([diameter]) => apply({ ...practice, diameter: diameter! }))
     }
   }
   if (item.rulerSegment) {

@@ -370,9 +370,9 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'perimetres-parallelogramme-manquant', 'perimetres-losange-manquant', 'perimetres-trapeze-manquant',
       'perimetres-quadrilatere-manquant', 'perimetres-melange', 'mesures-perimetres-caches',
     ], 'Une même longueur peut apparaître plusieurs fois sur le contour.', 'Je pars du périmètre et je retrouve la mesure par une opération inverse.'),
-    unit('contours-composes', ['perimetres-figure-composee'], ['perimetres-composees', PARK_PERIMETER],
+    unit('contours-composes', ['perimetres-figure-composee'], ['perimetres-composees'],
       'Un trait de découpage à l’intérieur ne fait pas partie du tour.', 'Je suis le bord extérieur et je retrouve les côtés non indiqués.'),
-    unit('bords-communs', ['perimetres-partage'], [geometryPractice.sharedPerimeter],
+    unit('bords-communs', ['perimetres-partage'], [geometryPractice.sharedPerimeter, PARK_PERIMETER],
       'Le bord commun est compté deux fois dans la somme des périmètres.', 'Pour mesurer le tour de l’ensemble, je garde le bord extérieur.'),
   ],
   aires: [

@@ -1220,6 +1220,7 @@ export type ExerciseBlock = {
   realMapRows?: number
   realMapNotation?: RealMapSettings['notation']
   realMapQuestionCount?: number
+  parkPerimeterScene?: string
   /** Formulaire grammaire / TPF : cases lettre à la place des traits. */
   formulaireLetterGrid?: boolean
   /**

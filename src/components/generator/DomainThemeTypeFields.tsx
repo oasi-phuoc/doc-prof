@@ -21,6 +21,8 @@ import { COMPLEX_PROBLEMS, complexProblemOptions } from '@/math/complex-problems
 import { groupedProblemOperationFilter, groupedProblemOperations, groupedProblemOptions, groupedProblemQuestionLimit, isGroupedProblemSource,
   problemFamilyDefaultCount, problemSelectionForOperations } from '@/math/grouped-problems'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
+import { PARK_PERIMETER } from '@/math/park-perimeter'
+import { parkScenesForVariant } from '@/math/park-perimeter-scenes'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, countingCollectionTemplateFor } from '@/math/counting-collections'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, isDecimalClueLine, isNumberLineWorkshop, NUMBER_SEQUENCE, SEQUENCE_STEP_DISPLAYS, sequenceStepLimit, type NumeracyVariantType, type SequenceStepDisplay } from '@/math/numeracy-workshop'
@@ -515,6 +517,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   ? 'blocs' : activeBlock.numeracyVariant ?? (isNumberLineWorkshop(activeBlock.exerciseType) ? 'fleches' : Object.keys(numeracyVariants)[0])}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), numeracyVariant: value,
                     ...(activeBlock.exerciseType === ILLUSTRATED_DIVISION && { numberSecondMin: undefined, numberSecondMax: undefined }),
+                    ...(activeBlock.exerciseType === PARK_PERIMETER &&
+                      !parkScenesForVariant(value).some(({ id }) => id === activeBlock.parkPerimeterScene) && { parkPerimeterScene: undefined }),
                   })}>
                   {Object.entries(numeracyVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>

@@ -22,6 +22,8 @@ import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/mat
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
 import { GENEVA_MAP_ID, mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, realMapPlans } from '@/math/real-map-catalog'
 import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
+import { PARK_PERIMETER } from '@/math/park-perimeter'
+import { parkScenesForVariant } from '@/math/park-perimeter-scenes'
 import { isLogistiqueReferenceType, logistiquePresentationFor, logistiquePresentationLabels,
   logistiqueTheoryOptionLabels, logistiqueTheoryOptions, logistiqueType } from '@/logistique/catalog'
 import { logistiqueHasFalc, logistiqueHasSummary, logistiqueHasTheoryOption, logistiqueHasWording, logistiqueModuleCapacities } from '@/logistique/generate'
@@ -402,6 +404,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     })
   }
   const mapPlan = activeBlock.exerciseType === REAL_MAP_TYPE ? realMapPlan(activeBlock.realMapId) : undefined
+  const parkPlans = activeBlock.exerciseType === PARK_PERIMETER ? parkScenesForVariant(activeBlock.numeracyVariant) : undefined
+  const selectedParkPlan = parkPlans?.find(({ id }) => id === activeBlock.parkPerimeterScene)
   return (
     <>
               <div className="activity-settings-pair activity-quantity-fields">
@@ -702,6 +706,11 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 </SelectBox>
                 </>
               )}
+              {parkPlans && <SelectBox label="Plan" value={selectedParkPlan?.id ?? ''}
+                onChange={value => updatePage({ ...clearLibreContentFreeze(), parkPerimeterScene: value || undefined })}>
+                <option value="">Aléatoire</option>
+                {parkPlans.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+              </SelectBox>}
               {mapPlan && (
                 <>
                   <SelectBox label="Série de plans" value={mapPlan.family} onChange={(family) => {
