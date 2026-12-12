@@ -355,6 +355,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     exercise.id === (activeBlock.grammarCoAudioId ?? activeBlock.tcfExercise?.id)) ?? grammarCoAudios[0]
   const availableTrueFalse = selectedGrammarCoAudio ? grammarCoStatements(selectedGrammarCoAudio.exercise).length : 0
   const placementTask = activePage.domain === 'tpf' ? tpfPlacementTask(activeBlock.exerciseType) : undefined
+  const subthemeField = !mixedActivity && (isGrammaireDomain || logisticsDomain) && subthemes.length > 1 ? (
+    <SelectBox label="Sous-thème" value={subthemeId ?? subthemes[0]!.id} onChange={changeSubtheme}>
+      {subthemes.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
+    </SelectBox>
+  ) : null
   return (
     <>
               {showDocumentPoints && (
@@ -406,6 +411,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
               </div>
               <div className="activity-settings-pair">
+              {logisticsDomain && subthemeField}
               {activePage.domain === 'acm' ? (
                 <AcmActivityPicker
                   key={`${pageIndex}:${safeBlockIndex}:${activeBlock.topic}`}
@@ -623,7 +629,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {Array.from({ length: FRENCH_COUNTING_CASES }, (_, i) => <option key={i} value={i}>Grille {i + 1}</option>)}
                 </SelectBox>
               )}
-              {!hasVariant && <SelectBox label="Variante" disabled>
+              {!logisticsDomain && !interview && !hasVariant && <SelectBox label="Variante" disabled>
                 <option value="">Aucune variante</option>
               </SelectBox>}
               </div>
@@ -666,19 +672,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   ))}
                 </SelectBox>
               ) : null}
-              {!mixedActivity && (isGrammaireDomain || logisticsDomain) && subthemes.length > 1 ? (
-                <SelectBox
-                  label="Sous-thème"
-                  value={subthemeId ?? subthemes[0]!.id}
-                  onChange={changeSubtheme}
-                >
-                  {subthemes.map((sub) => (
-                    <option value={sub.id} key={sub.id}>
-                      {sub.label}
-                    </option>
-                  ))}
-                </SelectBox>
-              ) : null}
+              {!logisticsDomain && subthemeField}
               {(isSoutienFr || isAlphabetisation) &&
               soutienSelection &&
               soutienSelection.letter.sounds.length > 1 ? (
