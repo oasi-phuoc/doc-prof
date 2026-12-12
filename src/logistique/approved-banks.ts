@@ -465,6 +465,7 @@ import { reviewLogistiqueObjectivesWording } from './banks/objectifs-formulation
 import { reviewLogistiqueVerificationWording } from './banks/verification-formulations-v027'
 import { reviewLogistiqueTransportDigitalWording } from './banks/transport-numerique-formulations-v038'
 import { logistiqueHazardPictogramExercises } from './banks/pictogrammes-sgh-exercices-v039'
+import { LOGISTIQUE_PLANS_3D_REVISION, logistiquePilotes3D } from './banks/pilotes-3d-v149'
 import type { LogistiquePair } from './matching'
 import type { LogistiqueChoice } from './choices'
 import type { LogistiqueExerciseTable } from './tables'
@@ -1777,6 +1778,11 @@ const diagramCoveragePublication: LogistiquePublication = {
   units: operationsPhotoChoicesPublication.units.map(completeLogistiqueDiagrams),
 }
 
+const spatialPilotsPublication: LogistiquePublication = {
+  revision: LOGISTIQUE_PLANS_3D_REVISION,
+  units: [...diagramCoveragePublication.units, ...logistiquePilotes3D],
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -2005,6 +2011,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   illustratedFalcPublication,
   operationsPhotoChoicesPublication,
   diagramCoveragePublication,
+  spatialPilotsPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

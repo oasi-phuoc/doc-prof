@@ -198,6 +198,7 @@ export const logistiquePresentationLabels = {
   'classer-photos': 'Classement de photos',
   'qcm-photos': 'QCM à choix illustrés',
   'cas-mixte': 'Cas mixte',
+  'plan-3d': 'Plans 3D',
 } as const satisfies Record<LogistiquePresentation, string>
 
 export function isLogistiquePhotoPresentation(value: unknown): value is LogistiquePhotoPresentation {
@@ -205,7 +206,7 @@ export function isLogistiquePhotoPresentation(value: unknown): value is Logistiq
 }
 
 export function validLogistiquePresentation(type: LogistiqueType, presentation: unknown): boolean {
-  if (presentation === 'cas-mixte') return type.kind === 'situation'
+  if (presentation === 'cas-mixte' || presentation === 'plan-3d') return type.kind === 'situation'
   if (isLogistiquePhotoPresentation(presentation) || isLogistiqueVisualPresentation(presentation)) return type.kind === 'verification'
   if (isLogistiqueTablePresentation(presentation)) return type.kind === 'verification' || type.kind === 'situation' ||
     (type.kind === 'maths' && (presentation === 'tableau-donnees' || presentation === 'tableau-dates'))

@@ -291,7 +291,8 @@ function height(item: MathItem, a5: boolean, scale: number): number {
       const format = question.kind === 'calcul' ? (a5 ? 97 : 154) + 19 * Math.max(0, lineCount(question.calculation, width) - 2)
         : question.kind === 'choix' ? 24 + 14 * Math.max(0, ...question.options.map((option) => lineCount(option, width * .27) - 1)) : 0
       const compactFigure = question.figure?.compact
-      const figureHeight = compactFigure === true ? (a5 ? 77 : 120) : (a5 ? (compactFigure === 'a5' ? 131 : 160) : 210)
+      const figureHeight = table.presentation === 'plan-3d' && a5 ? 140
+        : compactFigure === true ? (a5 ? 77 : 120) : (a5 ? (compactFigure === 'a5' ? 131 : 160) : 210)
       const figure = question.figure ? figureHeight + lineCount(question.figure.caption, width) * 16 : 0
       const criteria = question.assessment
         ? 6 + 16 * lineCount(question.assessment.criteria.map(({ label, points }) => `${points} pt ${label}`).join(' · '), width)
@@ -404,10 +405,11 @@ export function splitLogistiquePages(
       if (table?.questions) {
         const { questions } = table
         const mixed = table.presentation === 'cas-mixte'
+        const isPlan = table.presentation === 'plan-3d'
         const compact = mixed || isLogistiqueChartPresentation(table.presentation)
         const scale = a5 ? Math.min(fontScale, compact ? 1 : 1.125) : fontScale
         const limit = budget(0, a5 ? Math.min(fontScale, compact ? 1 : 1.25) : fontScale) - (a5 ? 66 : 55)
-        const a5Continuation = limit + (mixed ? 90 : 40) - (questions.some(({ assessment }) => assessment) ? 32 : 0)
+        const a5Continuation = limit + (isPlan ? 120 : mixed ? 90 : 40) - (questions.some(({ assessment }) => assessment) ? 32 : 0)
         const fragments: TheoryLayoutSlice[] = []
         const separateSupport = a5 && table.supportOnce &&
           height(sliceLogistiqueTable(item, table, { start: 0, end: 1 }), a5, scale) > limit

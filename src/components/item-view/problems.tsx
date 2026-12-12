@@ -835,7 +835,8 @@ export function StackedPrompt({ item, mode, showHelp = false, mathInstructions =
     const offset = item.logistiqueSubquestionOffset ?? 0
     const continuation = item.logistiqueTable.supportOnce && (offset > 0 || !item.logistiqueTable.rows.length)
     return (
-      <div className={`prompt-stack${questions ? ' logistique-document-exercise' : ''}${item.logistiqueTable.presentation === 'cas-mixte' ? ' logistique-mixed-case' : ''}`}>
+      <div className={`prompt-stack${questions ? ' logistique-document-exercise' : ''}${item.logistiqueTable.presentation === 'cas-mixte' ? ' logistique-mixed-case' : ''}`}
+        data-logistique-presentation={item.logistiqueTable.presentation}>
         {continuation ? <p className="prompt-stack-text">{item.logistiqueTable.title}</p> : <>
           <LogistiqueIllustratedPrompt item={item} mode={mode}>
             <p className="prompt-stack-text">{prompt}</p>

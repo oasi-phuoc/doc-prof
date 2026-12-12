@@ -367,7 +367,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
       'tableau-comparaison', 'tableau-classement', 'tableau-ordre', 'lire-document', 'corriger-erreurs',
       'frise-chronologique', 'justifier-decision', 'processus-a-completer', 'lire-graphique',
     ] as const : []),
-    ...(logistics.kind === 'situation' ? ['completer-graphique', 'cas-mixte'] as const : []),
+    ...(logistics.kind === 'situation' ? ['completer-graphique', 'cas-mixte', 'plan-3d'] as const : []),
   ] as const).map((id) => ({
     id, label: logistiquePresentationLabels[id], capacity: [...logistiqueModuleCapacities(
       logistics, selectedModules, activeBlock.logistiqueBankRevision, id,

@@ -2401,6 +2401,11 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .a5-half .logistique-document-figure[data-logistique-compact="true"] img{max-height:62px}
 .a5-half .logistique-document-figure[data-logistique-compact="a5"] img{max-height:116px}
 .logistique-document-figure + .answer-line-field.filled{white-space:pre-line}
+[data-logistique-presentation="plan-3d"] .logistique-exercise-table :is(th,td){padding:2px 6px}
+[data-logistique-presentation="plan-3d"] .logistique-document-figure{width:min(100%,400px)}
+[data-logistique-presentation="plan-3d"] .logistique-document-figure img{max-height:163px}
+.a5-half [data-logistique-presentation="plan-3d"] .logistique-document-figure{width:min(100%,310px)}
+.a5-half [data-logistique-presentation="plan-3d"] .logistique-document-figure img{max-height:125px}
 .mode-toggle-block>b,.custom-header-form>b{font-size:calc(13px * var(--app-font-scale, 1))}
 .mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:#f4f2ef}
 .mode-toggle button{border:0;border-radius:9px;padding:10px 8px;background:transparent;color:var(--muted);font-size:calc(13px * var(--app-font-scale, 1));font-weight:700}

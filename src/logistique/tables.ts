@@ -6,7 +6,7 @@ import type { LogistiqueQuestionImage, LogistiqueResponseLines, MathItem } from 
 export type LogistiqueTablePresentation =
   | 'tableau-donnees' | 'tableau-dates' | 'tableau-comparaison' | 'tableau-classement' | 'tableau-ordre'
   | 'lire-document' | 'corriger-erreurs' | 'justifier-decision' | 'frise-chronologique' | 'cas-mixte' | 'processus-a-completer'
-  | 'lire-graphique' | 'completer-graphique'
+  | 'lire-graphique' | 'completer-graphique' | 'plan-3d'
 export type LogistiqueTableCell = string | { answer: string }
 type LogistiqueDocumentFigure = { src: string; alt: string; caption: string; correctionSrc?: string; compact?: true | 'a5' }
 const documentFigurePath = /^\/assets\/logistique\/\d{3}\/\d{3}\/commun\/[a-z0-9-]+-(?:schema|photo)-v\d+\.webp$/
@@ -71,7 +71,7 @@ export function isLogistiqueChartPresentation(value: unknown): value is 'lire-gr
 }
 
 export function isLogistiqueDocumentPresentation(value: unknown): boolean {
-  return value === 'lire-document' || value === 'corriger-erreurs' || value === 'justifier-decision' || value === 'cas-mixte' || value === 'lire-graphique'
+  return value === 'lire-document' || value === 'corriger-erreurs' || value === 'justifier-decision' || value === 'cas-mixte' || value === 'lire-graphique' || value === 'plan-3d'
 }
 
 export function logistiqueCasePoints(table?: LogistiqueExerciseTable): number | undefined {
