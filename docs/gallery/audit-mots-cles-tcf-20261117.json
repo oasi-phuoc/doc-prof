@@ -63184,7 +63184,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-      "sha256": "672a6d04399519aacfd9c72692fd826ab266a4b6fde5f209caf4a1bb5104958e",
+      "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Au cours de tennis",
@@ -63200,7 +63200,7 @@
         "joueur",
         "tennis"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Une seule main tient la raquette, la monitrice indique la prise avec un geste distinct.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot035.json"
     },
     {
@@ -66308,7 +66308,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co306-baignade-dessinee.webp",
-      "sha256": "a51bf42655b59fe6d0ba1fbadaf73563d62ebe6138018feab20b010c968f3ec8",
+      "sha256": "15cb04d145f4cd931e098225dcc89afaa7657e99ca6d39b7ed4b85b8a251ec9b",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "La baignade",
@@ -66322,7 +66322,7 @@
         "baignent",
         "mer"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "Paume ouverte et coude au repos pendant la conversation. Matières et volumes adoucis dans la scène de baignade.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot040.json"
     },
     {
@@ -156336,7 +156336,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-cast-lot2-15-1-qcm-delf2-premiers-secours.png",
-      "sha256": "0541b8a651338d73238e4b1a188cf913f1d8c0c33c9d98c60f5db2f77adacecf",
+      "sha256": "0ed30f4d929db56444f9acf48db1dcf21673c5541ab488299bea29aa0f566c9f",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un atelier de premiers secours avec mannequin",
@@ -156347,7 +156347,7 @@
       "visual_keywords": [
         "atelier de premiers secours avec mannequin"
       ],
-      "review_note": "Les personnes ont de nouveaux visages et tenues. Le mannequin d’entraînement et la conduite accompagnée restent lisibles grâce aux gestes et aux accessoires.",
+      "review_note": "Bras tendus sous les épaules au-dessus du mannequin et paume de l’instructrice lisible.",
       "visual_review_register": "docs/tcf/reprise-personnages-20261127.json"
     },
     {
@@ -163347,7 +163347,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-1.png",
-      "sha256": "5c14e685723b09bf00320a9b47b4b1fed09d97ae6be25aeac2bf17cbbe0a4e6b",
+      "sha256": "a1bad3ee9a58d929b5a4a556629501e1e0bbe8dc3fee13259ff5248975de5a14",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Remettre les gros sacs au chauffeur à l’avant",
@@ -163361,7 +163361,7 @@
         "bagages",
         "porte avant"
       ],
-      "review_note": "À l’entrée avant du bus, les deux sacs reposent sur la plateforme près du chauffeur.",
+      "review_note": "La voyageuse tient l’anse et le chauffeur soutient le sac devant son poste, avec des mains distinctes.",
       "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
     },
     {
@@ -168794,7 +168794,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png",
-      "sha256": "1b06524e2a3606103f93de4b80d822c2c04d9ef3d927ed4f5ed9de8cb6a06b58",
+      "sha256": "67453cc8456feee49291e3ccd5f433eaa41a83268724613b8164f115ca9fddcb",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Gymnastique acrobatique dans un gymnase",
@@ -168808,7 +168808,7 @@
         "gymnase",
         "adolescentes"
       ],
-      "review_note": "Les quatre mêmes adolescentes, mêmes vêtements et pose au sol anatomiquement stable, sont désormais dans un vrai gymnase avec tapis, espaliers et fenêtres hautes. La cuisine et les tables de restaurant sont retirées. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "review_note": "Deux paumes en appui, pouces vers l’intérieur et bras dans l’axe des épaules.",
       "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
     },
     {
@@ -169293,7 +169293,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-2.png",
-      "sha256": "3002ddb23d8b20320cf8f0dfedcee2807f571fd026c293341d9fcd0f9c234c1c",
+      "sha256": "6f5ebed2519f56bb911b87f93e38854ae08bc015f15edd72ef71f7f79997845f",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Une adolescente pratique le ballet",
@@ -169306,7 +169306,7 @@
         "danse",
         "adolescente"
       ],
-      "review_note": "Adolescente fictive à peau brune et cheveux bouclés, tenue et pointes de ballet adaptées, dans une salle avec barre et miroir. Posture d’équilibre lisible, sans matériel ni appui renversé de gymnastique. Fichier individuel 4:3 et style peint TCF vérifiés.",
+      "review_note": "Bras et poignets ajustés dans une arabesque, avec une barre de danse et un mur uni.",
       "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
     },
     {
@@ -181676,7 +181676,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/cfr/cours-de-danse-065c.webp",
-      "sha256": "9266ab0a66eb8ac1b1233ba6f94d9f9c1924ec20afb3239870164a9c780fa9fe",
+      "sha256": "c028a3a5a974508b1e79b77e200e664609e466f9f95bf67ef8611de73705d0c7",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "",
@@ -181689,7 +181689,7 @@
         "cours",
         "danse"
       ],
-      "review_note": "ImageGen, rangée 1, colonne 3 de exec-7ac78f1d-bfe4-426e-a991-c6dc7e0d372f.png. Contenu contrôlé pour le choix de réponse.",
+      "review_note": "Bras souples et mains orientées vers le sol pendant un pas guidé par le professeur.",
       "source_sha256": "28bcec836a810d4645b5a0e416a6d1fe27dcaf91e70f651d84737fa0705194c8"
     },
     {
@@ -182514,7 +182514,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/cfr/jeu-dehors-074c.webp",
-      "sha256": "4a16d701f7edbe46a48a79f2cf87042aad68117e05b22dbb5654a628859f0f8a",
+      "sha256": "779faa13de40f47d0e8dd6d56ab710b134aa97f88620a54f2af2d11711eed42a",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "",
@@ -182527,7 +182527,7 @@
         "jeu",
         "dehors"
       ],
-      "review_note": "ImageGen, rangée 4, colonne 3 de exec-65f02d54-9c25-41dd-b448-69a8135f2562.png. Contenu contrôlé pour le choix de réponse.",
+      "review_note": "Poignets et bras redessinés dans le lancer et la réception du disque, avec les deux mêmes amies.",
       "source_sha256": "c97c7acd335335558539727c54a706f13049c8015e352bfc8645a66ad2e69ab1"
     },
     {
@@ -182975,7 +182975,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/cfr/nage-libre-en-piscine-065a.webp",
-      "sha256": "c4e1930346541294c501dfdd279995f6dc18508b3cfcf705d656ed25f4c19c30",
+      "sha256": "012d92cb6b7049802619d5962fd96e04013af9f0f9201402fe7da171c747e477",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "",
@@ -182989,7 +182989,7 @@
         "libre",
         "piscine"
       ],
-      "review_note": "ImageGen, rangée 1, colonne 1 de exec-7ac78f1d-bfe4-426e-a991-c6dc7e0d372f.png. Contenu contrôlé pour le choix de réponse.",
+      "review_note": "Retour du bras et main orientée vers l’eau. Le nageur seul conserve l’indice de nage libre.",
       "source_sha256": "28bcec836a810d4645b5a0e416a6d1fe27dcaf91e70f651d84737fa0705194c8"
     },
     {
@@ -183127,7 +183127,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/cfr/partie-de-billard-065b.webp",
-      "sha256": "17a6b7241a3c3b758b23c86760190f2a55382281842ff1f93d9d178163418458",
+      "sha256": "64a127e1cedd967e8cacceff9320be8c9d04d871d37f5c59e4a1d440905d487a",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "",
@@ -183140,7 +183140,7 @@
         "partie",
         "billard"
       ],
-      "review_note": "ImageGen, rangée 1, colonne 2 de exec-7ac78f1d-bfe4-426e-a991-c6dc7e0d372f.png. Contenu contrôlé pour le choix de réponse.",
+      "review_note": "Prise fermée de la main d’appui et alignement du poignet avec la queue de billard.",
       "source_sha256": "28bcec836a810d4645b5a0e416a6d1fe27dcaf91e70f651d84737fa0705194c8"
     },
     {

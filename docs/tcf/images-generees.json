@@ -17749,27 +17749,34 @@
       "character_diversity_plan": "Une monitrice de tennis adulte noire d’environ trente-cinq ans, cheveux en tresses attachées, et un élève jeune adulte d’origine est-asiatique de dix-huit ans aux cheveux noirs lisses courts. Garder la démonstration de prise de raquette, le panier de balles et le filet. Mains et gestes simples et naturels.",
       "regenerated_for_user_character_diversity": true,
       "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-      "source_png": "/workspace/generated_images/exec-817bd636-98b7-472c-876d-4149b6e56e14.png",
+      "source_png": "/workspace/generated_images/exec-2003a0f6-c474-490e-92cc-2d5d9dffe546.png",
       "status": "visually_reviewed",
       "domain": "co",
       "batch": "active-audios-834",
-      "review_note": "Contrôle visuel individuel : illustration dessinée chaleureuse, format natif 4:3, concept entier reconnaissable, sans texte ni montant ni date. Correspond au sens du choix et au support rapproché. Personnages renouvelés : visages, coiffures, carnations, âges et silhouettes variés dans le lot ; actions préservées, représentation sans stéréotype.",
+      "review_note": "Une seule main tient la raquette, la monitrice indique la prise avec un geste distinct.",
       "width": 1280,
       "height": 960,
       "aspect_ratio": "4:3",
-      "source_sha256": "fee9043812520c2aed4605dd52957dd80b7faae5927080f59b4a126d477ff943",
-      "sha256": "672a6d04399519aacfd9c72692fd826ab266a4b6fde5f209caf4a1bb5104958e",
-      "bytes": 214234,
+      "source_sha256": "1f90c97e74248e78953c12c395da2bb65998cba68565c1208907c04b75609b43",
+      "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e",
+      "bytes": 292846,
       "style_review": {
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "reference": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
         "review_note": "Comparaison visuelle avec les objets et scènes du commit 48a753d8 : modelé peint semi-réaliste et trait fin compatibles. La validation du format reste distincte.",
-        "user_approved_reference": false
+        "user_approved_reference": false,
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
       },
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
       "reference_images": []
     },
     {
@@ -32327,6 +32334,7 @@
       ],
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "references": [
@@ -32338,13 +32346,14 @@
           "bank": "src/tcf/content/a1-a2/co.json"
         }
       ],
-      "source_png": "/workspace/generated_images/exec-30b8587d-80ce-463b-a133-a55243bd380c.png",
+      "source_png": "/workspace/generated_images/exec-39392c34-7e55-4d07-b8bf-13044edbade4.png",
       "status": "visually_reviewed",
-      "review_note": "Deux adultes aux nouveaux visages et origines différentes se baignent dans une mer calme ; quatre mains cohérentes, corps immergés sans membres ajoutés, style peint proche du club photo. Contrôle individuel puis par trio : natif paysage exact 4:3, aucune date ni montant.",
+      "review_note": "Paume ouverte et coude au repos pendant la conversation. Matières et volumes adoucis dans la scène de baignade.",
       "style_review": {
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ],
         "review_note": "Comparaison visuelle aux références du commit 48a753d8 : trait fin discret, volumes doux, détails peints et couleurs naturelles. Deux adultes aux nouveaux visages et origines différentes se baignent dans une mer calme ; quatre mains cohérentes, corps immergés sans membres ajoutés, style peint proche du club photo."
@@ -32352,9 +32361,9 @@
       "width": 1280,
       "height": 960,
       "aspect_ratio": "4:3",
-      "source_sha256": "1278e2c6676e27dd56e48ddb87a11ecb85aa9b652c11b95ebcb2e133f9985527",
-      "sha256": "a51bf42655b59fe6d0ba1fbadaf73563d62ebe6138018feab20b010c968f3ec8",
-      "bytes": 184216,
+      "source_sha256": "1b6ce3b6125f30a0fb23f87e4d19fd8724c9a4266d7f3396613dc2ba7df4577d",
+      "sha256": "15cb04d145f4cd931e098225dcc89afaa7657e99ca6d39b7ed4b85b8a251ec9b",
+      "bytes": 212280,
       "domain": "co",
       "batch": "active-audios-834",
       "gallery_types": [],
@@ -171979,10 +171988,10 @@
       "label": "Un atelier de premiers secours avec mannequin",
       "path": "/lib/images/tcf/qcm-audit/qcm-cast-lot2-15-1-qcm-delf2-premiers-secours.png",
       "prompt": "Edit this native 4:3 geography and dialogue comprehension illustration, 1448 by 1086. Same painted European educational picture, with warm matte gouache-like painting, crisp illustrative edges, realistic proportions and perspective, subdued warmth. Start from this exact illustration for its setting, layout, activity and composition. Replace the young participants with an ensemble of young and middle-aged adults: a short stocky East Asian man with shaven head, black round glasses, heather-orange sweater and navy chinos; a tall dark-skinned woman with a close natural afro wearing a sky blue collared long sleeve shirt and charcoal trousers; and for a third person only when already depicted, a middle-aged fair-skinned slim woman with long red hair in a low ponytail, freckles and plum denim jacket. Preserve the correct number and roles, exactly the current actions and teaching objects, as well as the whole setting. Keep training mannequin, car or soup pot as in the supplied choice. Replace existing faces, physiques, hair and clothes thoroughly. Keep age of the participants appropriate to the original roles. Keep the setting, framing, objects, labels or signs in their exact places, gaze and interaction. Ensure natural fingers and believable occlusion and feet. One complete image only.",
-      "source_png": "/workspace/generated_images/exec-e879238c-da17-439a-a481-74f2e9682bd9.png",
-      "source_sha256": "0541b8a651338d73238e4b1a188cf913f1d8c0c33c9d98c60f5db2f77adacecf",
-      "sha256": "0541b8a651338d73238e4b1a188cf913f1d8c0c33c9d98c60f5db2f77adacecf",
-      "bytes": 2658825,
+      "source_png": "/workspace/generated_images/exec-9bdc3f9b-4a23-4f22-9dcc-66e3df35d46a.png",
+      "source_sha256": "0ed30f4d929db56444f9acf48db1dcf21673c5541ab488299bea29aa0f566c9f",
+      "sha256": "0ed30f4d929db56444f9acf48db1dcf21673c5541ab488299bea29aa0f566c9f",
+      "bytes": 2668560,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -172000,7 +172009,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "review_note": "Les personnes ont de nouveaux visages et tenues. Le mannequin d’entraînement et la conduite accompagnée restent lisibles grâce aux gestes et aux accessoires.",
+      "review_note": "Bras tendus sous les épaules au-dessus du mannequin et paume de l’instructrice lisible.",
       "style_review": {
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
@@ -186655,10 +186664,10 @@
       "label": "Remettre les gros sacs au chauffeur à l’avant",
       "path": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-1.png",
       "prompt": "A single matte educational TCF scene (native 1448×1086 PNG, landscape 4:3). Use style reference only for painted softness, line, natural hues and warm light. All people and objects from scratch with novel distinct body types and grounded feet. Do not transfer the particular people or decorations, landscape or activities from the reference. Exactly the scene here, no extra labels, numbers, dialogue, logos or decorative writing. Le chauffeur reçoit les gros sacs à l’avant de l’autocar, juste à côté de la porte avant. Les sacs reposent sur une plateforme d’accueil stable, pas sur les jambes du chauffeur. Driver at the front entrance of parked unbranded bus, distinct short older light-skinned man with gray brushed side hair and green lanyard, tip up off driver's seat beside natural platform, receives two large pale coral and navy duffel bags on a stable luggage shelf at chest height. Visible steps and rail, no torso entanglement and his feet on vehicle platform. One adult passthrough traveler only if essential, far in frame and holds total weight normally.",
-      "source_png": "/workspace/generated_images/exec-dfaa1cb4-c5a1-4deb-aeb1-03f52c096231.png",
-      "source_sha256": "5c14e685723b09bf00320a9b47b4b1fed09d97ae6be25aeac2bf17cbbe0a4e6b",
-      "sha256": "5c14e685723b09bf00320a9b47b4b1fed09d97ae6be25aeac2bf17cbbe0a4e6b",
-      "bytes": 2542733,
+      "source_png": "/workspace/generated_images/exec-5da76058-a403-4cfc-bf37-94de6d23c8be.png",
+      "source_sha256": "a1bad3ee9a58d929b5a4a556629501e1e0bbe8dc3fee13259ff5248975de5a14",
+      "sha256": "a1bad3ee9a58d929b5a4a556629501e1e0bbe8dc3fee13259ff5248975de5a14",
+      "bytes": 2410833,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -186668,17 +186677,19 @@
       "batch": "historique-lot02-preparation",
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "style_references": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
       ],
-      "review_note": "À l’entrée avant du bus, les deux sacs reposent sur la plateforme près du chauffeur.",
+      "review_note": "La voyageuse tient l’anse et le chauffeur soutient le sac devant son poste, avec des mains distinctes.",
       "style_review": {
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -194088,10 +194099,10 @@
       "label": "Gymnastique acrobatique dans un gymnase",
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png",
       "prompt": "Une seule image individuelle PNG natif 1448×1086 paysage 4:3 exact, style peint mat semi-réaliste TCF. REPRENDRE EXACTEMENT les quatre adolescentes, leurs vêtements, leur tapis et leur pose anatomiquement correcte de la PREMIÈRE référence : Myriam en appui renversé, deux mains sur le tapis et jambes alignées ; sa copine la stabilise au bassin ; deux autres attendent. CHANGER COMPLÈTEMENT LE DÉCOR : vrai GYMNASE SCOLAIRE spacieux de la deuxième référence, sol sportif avec quelques lignes, grandes fenêtres hautes, espaliers et matériel de gymnastique discret. Supprimer totalement cuisine, casseroles, comptoir, tables, chaises de restaurant, nappes et fleurs. Aucun restaurant ni porte de cuisine dans le nouvel arrière-plan. Corps complets, pas de membre supplémentaire ou pied occulté. Aucun prix, date, chiffre de score ni marque. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
-      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-044-myriam-sport-1-20261128.png",
-      "source_sha256": "1b06524e2a3606103f93de4b80d822c2c04d9ef3d927ed4f5ed9de8cb6a06b58",
-      "sha256": "1b06524e2a3606103f93de4b80d822c2c04d9ef3d927ed4f5ed9de8cb6a06b58",
-      "bytes": 2380222,
+      "source_png": "/workspace/generated_images/exec-1c1db180-25a8-4c76-9034-145b6e18157d.png",
+      "source_sha256": "67453cc8456feee49291e3ccd5f433eaa41a83268724613b8164f115ca9fddcb",
+      "sha256": "67453cc8456feee49291e3ccd5f433eaa41a83268724613b8164f115ca9fddcb",
+      "bytes": 2505194,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -194101,18 +194112,20 @@
       "batch": "historique-lot03-preparation",
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "style_references": [
-        "/lib/images/tcf/co/bg/gymnase.webp"
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
         "docs/tcf/lots-images-20261124/rejected-sources-20261128/qcm-hist3-044-myriam-sport-1-d259e89f84dc8fa5084870d68496824c0947039dc5b1e0aa14397ce8ba6e25d1.png",
         "/lib/images/tcf/co/bg/gymnase.webp"
       ],
-      "review_note": "Les quatre mêmes adolescentes, mêmes vêtements et pose au sol anatomiquement stable, sont désormais dans un vrai gymnase avec tapis, espaliers et fenêtres hautes. La cuisine et les tables de restaurant sont retirées. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "review_note": "Deux paumes en appui, pouces vers l’intérieur et bras dans l’axe des épaules.",
       "style_review": {
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/co/bg/gymnase.webp"
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -195256,10 +195269,10 @@
       "label": "Une adolescente pratique le ballet",
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-2.png",
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Myriam, adolescente de 17 ans de taille moyenne à peau brune, visage ovale, cheveux bouclés attachés. Tenue spécifique à chaque activité. Poser les membres et les appuis de manière réaliste. Elle pratique le ballet dans une salle avec barre et miroir, dans une position de danse naturelle. Myriam est l’adolescente fictive à peau brune et cheveux bouclés. Adapter tenue, chaussures, matériel et geste au ballet ou tennis. Aucun appui renversé ni matériel acrobatique conservé. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La première référence donne le style et les visages ; adapter entièrement les vêtements, chaussures et accessoires à la nouvelle activité ou profession. Ne conserver aucun équipement incompatible de l’autre choix.",
-      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-044-myriam-sport-2-20261128.png",
-      "source_sha256": "3002ddb23d8b20320cf8f0dfedcee2807f571fd026c293341d9fcd0f9c234c1c",
-      "sha256": "3002ddb23d8b20320cf8f0dfedcee2807f571fd026c293341d9fcd0f9c234c1c",
-      "bytes": 1968012,
+      "source_png": "/workspace/generated_images/exec-972e7916-0697-47a9-86df-ee9ad48169ab.png",
+      "source_sha256": "6f5ebed2519f56bb911b87f93e38854ae08bc015f15edd72ef71f7f79997845f",
+      "sha256": "6f5ebed2519f56bb911b87f93e38854ae08bc015f15edd72ef71f7f79997845f",
+      "bytes": 2685000,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -195269,17 +195282,19 @@
       "batch": "historique-lot03-preparation",
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "style_references": [
-        "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png"
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
         "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png"
       ],
-      "review_note": "Adolescente fictive à peau brune et cheveux bouclés, tenue et pointes de ballet adaptées, dans une salle avec barre et miroir. Posture d’équilibre lisible, sans matériel ni appui renversé de gymnastique. Fichier individuel 4:3 et style peint TCF vérifiés.",
+      "review_note": "Bras et poignets ajustés dans une arabesque, avec une barre de danse et un mur uni.",
       "style_review": {
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png"
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
