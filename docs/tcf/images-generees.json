@@ -32328,8 +32328,9 @@
       "id": "co306-baignade-dessinee",
       "label": "La baignade",
       "path": "/lib/images/tcf/qcm-audit/co306-baignade-dessinee.webp",
-      "prompt": "Transformer complètement la référence de club photo en UNE SCÈNE DE BAIGNADE EN MER. Deux nouveaux personnages fictifs adultes, différents de ceux de la référence : une femme canadienne de 35 ans à peau claire, cheveux roux courts bouclés et maillot vert, et un homme égyptien de 44 ans au visage carré, cheveux noirs courts et maillot bleu. Ils se baignent dans une mer calme turquoise près d’une plage : corps dans l’eau jusqu’à la taille, sourires détendus, gestes naturels, jambes suggérées sous l’eau claire. Deux bras et deux mains chacun, proportions cohérentes. Évoquer la baignade relaxante, pas une compétition de natation. Garder le style de dessin peint semi-réaliste de la référence : visages dessinés aux traits fins, volumes doux, couleurs naturelles, pas de photo, de 3D ou de contour épais. Aucun appareil photo, intérieur de cours ou ancien personnage conservé. FORMAT PAYSAGE EXACT 4:3, 1448 de large, 1086 de haut, personnages et plage avec marge. Aucun texte, chiffre, marque, prix, date, jour ou mois.",
+      "prompt": "Illustration individuelle au format paysage 4:3, dans le style peint semi-réaliste du club musique et du club photo. Deux adultes se baignent dans une baie près d’une plage avec quelques palmiers. La femme aux cheveux roux bouclés porte un maillot vert olive et effleure l’eau du bout des doigts. L’homme aux cheveux bruns porte un haut de baignade bleu marine. Les avant-bras suivent naturellement les épaules et l’eau masque les jambes. Peindre les visages, les vêtements et les vagues avec le même modelé doux, des contours discrets et une lumière mate. Aucun texte.",
       "referenced_image_paths": [
+        "/workspace/doc-prof/public/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/workspace/doc-prof/public/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
@@ -32346,9 +32347,9 @@
           "bank": "src/tcf/content/a1-a2/co.json"
         }
       ],
-      "source_png": "/workspace/generated_images/exec-39392c34-7e55-4d07-b8bf-13044edbade4.png",
+      "source_png": "/workspace/generated_images/exec-71c7b521-6c13-4b0c-be90-54ea586e31be.png",
       "status": "visually_reviewed",
-      "review_note": "Paume ouverte et coude au repos pendant la conversation. Matières et volumes adoucis dans la scène de baignade.",
+      "review_note": "Reprise après retour utilisateur, à partir du club musique et du club photo. Modelé doux des visages, lumière diffuse et palette naturelle jusque dans les reflets de la mer. Les bras suivent le mouvement de la baignade et la main visible effleure l’eau.",
       "style_review": {
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
@@ -32356,14 +32357,14 @@
           "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ],
-        "review_note": "Comparaison visuelle aux références du commit 48a753d8 : trait fin discret, volumes doux, détails peints et couleurs naturelles. Deux adultes aux nouveaux visages et origines différentes se baignent dans une mer calme ; quatre mains cohérentes, corps immergés sans membres ajoutés, style peint proche du club photo."
+        "review_note": "Reprise après retour utilisateur, à partir du club musique et du club photo. Modelé doux des visages, lumière diffuse et palette naturelle jusque dans les reflets de la mer. Les bras suivent le mouvement de la baignade et la main visible effleure l’eau."
       },
       "width": 1280,
       "height": 960,
       "aspect_ratio": "4:3",
-      "source_sha256": "1b6ce3b6125f30a0fb23f87e4d19fd8724c9a4266d7f3396613dc2ba7df4577d",
-      "sha256": "15cb04d145f4cd931e098225dcc89afaa7657e99ca6d39b7ed4b85b8a251ec9b",
-      "bytes": 212280,
+      "source_sha256": "ea64a47229e9aa1723c4e109da32bfd574a0eac44efea7889ee0dbd99627cc28",
+      "sha256": "31a265538d5e36851dc750c42b748af485f337af5efd66057a3784be8e07a9e4",
+      "bytes": 238650,
       "domain": "co",
       "batch": "active-audios-834",
       "gallery_types": [],

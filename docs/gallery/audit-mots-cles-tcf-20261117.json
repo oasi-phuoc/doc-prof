@@ -66308,7 +66308,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co306-baignade-dessinee.webp",
-      "sha256": "15cb04d145f4cd931e098225dcc89afaa7657e99ca6d39b7ed4b85b8a251ec9b",
+      "sha256": "31a265538d5e36851dc750c42b748af485f337af5efd66057a3784be8e07a9e4",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "La baignade",
@@ -66322,7 +66322,7 @@
         "baignent",
         "mer"
       ],
-      "review_note": "Paume ouverte et coude au repos pendant la conversation. Matières et volumes adoucis dans la scène de baignade.",
+      "review_note": "Reprise après retour utilisateur, à partir du club musique et du club photo. Modelé doux des visages, lumière diffuse et palette naturelle jusque dans les reflets de la mer. Les bras suivent le mouvement de la baignade et la main visible effleure l’eau.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot040.json"
     },
     {
