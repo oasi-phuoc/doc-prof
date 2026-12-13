@@ -7,7 +7,6 @@ interface ImportMetaEnv {
   /** Domaines du compte admin (peut inclure tpm). */
   readonly VITE_ACCESS_DOMAINS_ADMIN?: string
   /** Liste de domaines FULL (virgules). Source de vérité : variable Vercel, telle quelle. */
-  readonly VITE_ACCESS_DOMAINS_FULL?: string
   /** Liste de domaines séparés par des virgules (ex. algèbre,géométrie). */
   readonly VITE_ACCESS_DOMAINS_PARTIAL?: string
   /** Origine de l’API fiches (Cloudflare Worker), sans slash final. */

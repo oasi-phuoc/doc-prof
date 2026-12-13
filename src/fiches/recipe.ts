@@ -1,7 +1,8 @@
 import { canAccessLogistiquePq, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { readAccessAccount } from '@/access'
 import { ficheUsesLogistiquePq } from '@/logistique-pq/access'
-import { ficheUsesAlicia } from '@/alicia/access'
+import { canAccessAlicia, ficheUsesAlicia } from '@/alicia/access'
+import { fullRecipeAllowed } from '@/fiches/full-access'
 import { normalizeLegacyAcmBlock } from '@/acm/catalog'
 import { normalizeLegacySanteBlock } from '@/sante/catalog'
 import { freezeLogistiquePages, validLogistiquePages } from '@/logistique/recipe'
@@ -221,7 +222,8 @@ export function parseStagedFiche(value: unknown): StagedFiche | null {
   const recipe = parseFicheRecipe(value.recipe)
   const account = readAccessAccount()
   if (!recipe || (!canAccessLogistiquePq(account) && ficheUsesLogistiquePq(value.recipe)) ||
-    (account !== 'admin' && ficheUsesAlicia(value.recipe))) return null
+    (!canAccessAlicia(account) && ficheUsesAlicia(value.recipe)) ||
+    (account === 'full' && !fullRecipeAllowed(value.recipe))) return null
   const activity = value.activity
   const pageIndex = isRecord(activity) ? activity.pageIndex : undefined
   const blockIndex = isRecord(activity) ? activity.blockIndex : undefined

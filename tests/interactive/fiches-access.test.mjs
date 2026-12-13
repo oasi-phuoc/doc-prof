@@ -61,7 +61,12 @@ try {
       return { status: response.status, body: await response.json() }
     } }
   }
-  const data = (...domains) => ({ name: 'Fiche de vérification', recipe: { ...template, libreMode: false, libreSnapshot: null, pages: domains.map(domain => ({ ...template.pages[0], domain })) } })
+  const data = (...domains) => ({ name: 'Fiche de vérification', recipe: {
+    ...template, libreMode: false, libreSnapshot: null,
+    pages: domains.map(domain => ({
+      ...template.pages[0], domain, topic: 'soustraction', exerciseType: 'soustraction-ligne', libreItems: undefined,
+    })),
+  } })
 
   async function activateOwner(h, domains, { email = 'fiche-access@admin.vs.ch', account = 'partial' } = {}) {
     const credentials = { email, password: 'Temoin-2026!' }
@@ -86,12 +91,10 @@ try {
     assert.deepEqual(new Set(domainsForAccount('partial')), new Set(['algèbre','géométrie','alphabetisation']))
   })
 
-  await test('an old full domain configuration retains its selection and gains the TCF/TCM tests', async () => {
-    const { domainsForAccount } = await clientAccess('algèbre,tcm-csc')
-    assert.deepEqual(new Set(domainsForAccount('full')), new Set(['algèbre', ...tests]))
-    assert(!domainsForAccount('full').includes('tpf'))
-    assert(!domainsForAccount('full').includes('tpm'))
-    assert(domainsForAccount('admin').includes('tpf'))
+  await test('Full accède au catalogue hors Logistique malgré une ancienne configuration', async () => {
+    const { domainsForAccount, ACCESS_DOMAIN_OPTIONS } = await clientAccess('algèbre,logistique-cfc')
+    assert.deepEqual(domainsForAccount('full'), ACCESS_DOMAIN_OPTIONS.map(({ id }) => id)
+      .filter(domain => !domain.startsWith('logistique-')))
   })
 
   for (const configured of [undefined, 'algèbre']) {
@@ -165,7 +168,9 @@ try {
     try {
       assert.equal((await h.request('POST', '/fiches', data('algèbre'))).status, 201)
       assert.equal((await h.request('POST', '/fiches', data('algèbre', ...tests))).status, 201)
-      assert.equal((await h.request('POST', '/fiches', data('grammaire'))).status, 403)
+      for (const domain of ['grammaire', 'tpm', 'tpf', 'alicia']) {
+        assert.equal((await h.request('POST', '/fiches', data(domain))).status, 201, domain)
+      }
     } finally { h.close() }
   })
 
@@ -184,14 +189,20 @@ try {
     } finally { h.close() }
   })
 
-  await test('full cannot use a mixed worksheet to gain a domain outside its permissions', async () => {
-    const h = harness('algèbre')
+  await test('Full ne peut ni enregistrer ni consulter les fiches contenant le thème Additions', async () => {
+    const h = harness('algèbre,logistique-pq')
     try {
-      const restricted = await h.request('POST', '/fiches', data('tcf-csc', 'tpf'), 'admin')
-      assert.equal(restricted.status, 201)
+      const mixed = data('algèbre', 'tpf')
+      Object.assign(mixed.recipe.pages[0], { topic: 'addition', exerciseType: 'addition-ligne' })
+      const pq = data('logistique-pq')
+      Object.assign(pq.recipe.pages[0], { topic: 'logistique-pq-entretien', exerciseType: 'logistique-pq-entretien-methode' })
+      for (const body of [mixed, pq]) {
+        const restricted = await h.request('POST', '/fiches', body, 'admin')
+        assert.equal(restricted.status, 201)
+        assert.equal((await h.request('POST', '/fiches', body)).status, 403)
+        assert.equal((await h.request('PUT', `/fiches/${restricted.body.fiche.id}`, data('tcf-csc'))).status, 403)
+      }
       assert.deepEqual((await h.request('GET')).body.fiches, [])
-      assert.equal((await h.request('POST', '/fiches', data('tcf-csc', 'tpf'))).status, 403)
-      assert.equal((await h.request('PUT', `/fiches/${restricted.body.fiche.id}`, data('tcf-csc'))).status, 403)
     } finally { h.close() }
   })
 
@@ -203,7 +214,9 @@ try {
       const legacyId = legacy.body.fiche.id
 
       const owner = await activateOwner(h, ['algèbre', 'grammaire'])
-      const personal = await h.request('POST', '/fiches', data('algèbre', 'grammaire'), owner)
+      const restricted = data('algèbre', 'grammaire')
+      Object.assign(restricted.recipe.pages[0], { topic: 'addition', exerciseType: 'addition-ligne' })
+      const personal = await h.request('POST', '/fiches', restricted, owner)
       assert.equal(personal.status, 201)
       const personalId = personal.body.fiche.id
 
@@ -289,7 +302,7 @@ try {
     try {
       const owner = await activateOwner(h, ['algèbre', 'tpf'])
       const base = data('algèbre')
-      const restrictedBlock = { ...base.recipe.pages[0], domain: 'tpf' }
+      const restrictedBlock = { ...base.recipe.pages[0], topic: 'addition', exerciseType: 'addition-ligne' }
       const recipes = [
         { ...base.recipe, libreMode: true, libreSnapshot: [restrictedBlock] },
         { ...base.recipe, pages: [{ ...base.recipe.pages[0], extraBlocks: [restrictedBlock] }] },

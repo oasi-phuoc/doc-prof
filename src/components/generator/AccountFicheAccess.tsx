@@ -89,7 +89,7 @@ export function AccountFicheAccess({ onAuthError }: { onAuthError: (error: Fiche
                   <div className="fiches-row-text">
                     <strong>{fiche.name}</strong>
                     <span>{fiche.domains.map((domain) => ACCESS_DOMAIN_OPTIONS.find((option) => option.id === domain)?.label ?? domain).join(' · ')}</span>
-                    {!fiche.fullDomainAccess && <span>Au moins un domaine est réservé.</span>}
+                    {!fiche.fullDomainAccess && <span>Un domaine ou un thème est réservé.</span>}
                     {!fiche.personal && fiche.fullDomainAccess && <span>Déjà accessible au compte Full.</span>}
                     {fiche.personal && fiche.sharedWithFull && fiche.fullDomainAccess && <span>Partagée en lecture.</span>}
                   </div>

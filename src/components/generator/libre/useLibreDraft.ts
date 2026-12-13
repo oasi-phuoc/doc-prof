@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Domain } from '@/math/types'
 import { parseFicheRecipe } from '@/fiches/recipe'
+import { readAccessAccount } from '@/access'
+import { fullRecipeAllowed } from '@/fiches/full-access'
 import { ALICIA_DOMAIN, ficheUsesAlicia } from '@/alicia/access'
 import { readSessionUser } from '@/fiches/session'
 import { isLogistiqueDomain } from '@/logistique/catalog'
@@ -33,7 +35,8 @@ function usableSnapshot(draft: LibreDraft, owner: string | undefined, allowed: r
     const recipe = parseFicheRecipe({ version: 1, ...snapshot.revision, libreMode: snapshot.libreMode })
     if (!recipe || !recipe.pages.every(({ domain }) => allowed.includes(domain)) ||
       (recipe.libreSnapshot && !recipe.libreSnapshot.every(({ domain }) => allowed.includes(domain))) ||
-      (!allowed.includes(ALICIA_DOMAIN) && ficheUsesAlicia(recipe))) return
+      (!allowed.includes(ALICIA_DOMAIN) && ficheUsesAlicia(recipe)) ||
+      (readAccessAccount() === 'full' && !fullRecipeAllowed(recipe))) return
     if (draft.worksheet.startsWith('fiche-') &&
       (draft.worksheet !== `fiche-${snapshot.fiche?.id}` || typeof snapshot.fiche?.name !== 'string')) return
     if (snapshot.previewMode !== undefined && snapshot.previewMode !== 'student' && snapshot.previewMode !== 'answers') return

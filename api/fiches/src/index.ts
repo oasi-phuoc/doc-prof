@@ -2,7 +2,8 @@ import { FICHE_BODY_MAX_CHARS, validLibreMetadata, validLibreRaster } from '../.
 import { validLogistiqueCataloguePages } from '../../../src/logistique/catalog'
 import { canAccessLogistiquePq, canonicalLogistiqueDomain, isLogistiquePqDomain, logistiqueAccessDomains, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '../../../src/logistique/domains'
 import { ficheUsesLogistiquePq } from '../../../src/logistique-pq/access'
-import { ALICIA_DOMAIN, ficheUsesAlicia } from '../../../src/alicia/access'
+import { ALICIA_DOMAIN, canAccessAlicia, ficheUsesAlicia } from '../../../src/alicia/access'
+import { FULL_RESTRICTED_TOPIC, fullDomainAllowed, fullRecipeAllowed } from '../../../src/fiches/full-access'
 import { createPersonalAccount, handleAccounts, logistiqueSession, parsePersonalDomains, personalUser, safeEqual, type AccountsEnv } from './accounts'
 import { handleCompetitionRequest, type CompetitionEnv } from './competition'
 export { ClassroomCompetitionRoom } from './competition'
@@ -24,26 +25,10 @@ interface Env extends CompetitionEnv, AccountsEnv {
   ACCESS_FULL?: string
   ACCESS_PARTIAL?: string
   ACCESS_DOMAINS_ADMIN?: string
-  ACCESS_DOMAINS_FULL?: string
   ACCESS_DOMAINS_PARTIAL?: string
 }
 
 type Account = 'admin' | 'full' | 'partial' | 'log'
-
-const FULL_TEST_DOMAINS = ['tcf-csc', 'tcf-cfr', 'tcf-b1', 'tcm-csc', 'tcm-cfr'] as const
-
-const ADMIN_ONLY = new Set([
-  ALICIA_DOMAIN,
-  'tpf',
-  'tcf-csc',
-  'tcf-cfr',
-  'tcf-b1',
-  'tcf',
-  'tcm-csc',
-  'tcm-cfr',
-  'tpm',
-  'tcm',
-])
 
 function migrateTpmToken(value: string): string {
   if (value === 'tpm-csc' || value.startsWith('tpm-csc-') || value.startsWith('tpm-csc_')) {
@@ -187,10 +172,6 @@ function parseDomainCsv(raw: string | undefined): string[] {
   return out
 }
 
-function regularDomains(): string[] {
-  return ALL_DOMAINS.filter((domain) => !ADMIN_ONLY.has(domain))
-}
-
 function partialDomains(env: Env): Set<string> {
   const domains = parseDomainCsv(env.ACCESS_DOMAINS_PARTIAL)
   return new Set(['algèbre', 'géométrie', 'alphabetisation', ...domains])
@@ -201,10 +182,7 @@ function allowedDomains(account: Account, env: Env): Set<string> {
     const fromEnv = parseDomainCsv(env.ACCESS_DOMAINS_ADMIN)
     return new Set(fromEnv.length > 0 ? [...ALL_DOMAINS, ...fromEnv] : ALL_DOMAINS)
   }
-  if (account === 'full') {
-    const fromEnv = parseDomainCsv(env.ACCESS_DOMAINS_FULL)
-    return new Set([...(fromEnv.length > 0 ? fromEnv : regularDomains()), ...FULL_TEST_DOMAINS])
-  }
+  if (account === 'full') return new Set(ALL_DOMAINS.filter(fullDomainAllowed))
   if (account === 'log') return new Set(logistiqueAccessDomains(env.ACCESS_DOMAINS_LOG))
   return partialDomains(env)
 }
@@ -213,15 +191,17 @@ function canAccess(account: Account, domains: string[], env: Env, personalDomain
   if (domains.length === 0) return false
   const allowed = personalDomains ?? allowedDomains(account, env)
   return domains.every((domain) => {
-    if (domain === ALICIA_DOMAIN) return account === 'admin'
+    if (account === 'full' && !fullDomainAllowed(domain)) return false
+    if (domain === ALICIA_DOMAIN) return canAccessAlicia(account)
     if (isLogistiquePqDomain(domain)) return canAccessLogistiquePq(account)
     return account === 'admin' && !personalDomains ? domain.length > 0 && domain.length < 40 : allowed.has(domain)
   })
 }
 
 function canAccessRecipe(account: Account, recipe: unknown): boolean {
-  return (account === 'admin' || !ficheUsesAlicia(recipe)) &&
-    (canAccessLogistiquePq(account) || !ficheUsesLogistiquePq(recipe))
+  return (canAccessAlicia(account) || !ficheUsesAlicia(recipe)) &&
+    (canAccessLogistiquePq(account) || !ficheUsesLogistiquePq(recipe)) &&
+    (account !== 'full' || fullRecipeAllowed(recipe))
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -287,7 +267,9 @@ type FicheListRow = FicheRow & {
   recipe_domains: string
 }
 
-type FicheAccessRow = Pick<FicheListRow, 'id' | 'name' | 'domains' | 'owner_id' | 'shared_with_full' | 'recipe_domains'>
+type FicheAccessRow = Pick<FicheListRow, 'id' | 'name' | 'domains' | 'owner_id' | 'shared_with_full' | 'recipe_domains'> & {
+  recipe_has_addition?: number
+}
 
 function ficheDomains(row: Pick<FicheRow, 'domains'>): string[] {
   return (JSON.parse(row.domains) as string[]).map(migrateTpmToken)
@@ -306,7 +288,7 @@ function toClient(row: FicheRow, domains: string[], readOnly: boolean) {
 }
 
 // Le contenu d’un instantané ou d’un exercice ajouté peut dépasser les domaines enregistrés.
-const FICHE_RECIPE_DOMAINS = `(
+const FICHE_RECIPE_BLOCKS = `
   WITH pages AS (
     SELECT item.value
     FROM json_each('["$.pages","$.libreSnapshot"]') AS section
@@ -318,13 +300,26 @@ const FICHE_RECIPE_DOMAINS = `(
     SELECT extra.value FROM pages
     JOIN json_each(pages.value, '$.extraBlocks') AS extra
     WHERE extra.type = 'object'
-  )
+  )`
+
+const FICHE_RECIPE_DOMAINS = `(
+  ${FICHE_RECIPE_BLOCKS}
   SELECT json_group_array(DISTINCT json_extract(value, '$.domain'))
   FROM blocks WHERE json_type(value, '$.domain') IS NOT NULL
 )`
 
+const FICHE_RECIPE_HAS_ADDITION = `(
+  ${FICHE_RECIPE_BLOCKS}
+  SELECT EXISTS(SELECT 1 FROM blocks WHERE json_extract(value, '$.topic') = '${FULL_RESTRICTED_TOPIC}'
+    OR (COALESCE(json_extract(value, '$.topic'), '') = '' AND (
+      json_extract(value, '$.exerciseType') IN ('addition', 'math-theorie-addition')
+      OR json_extract(value, '$.exerciseType') GLOB 'addition-*'
+      OR json_extract(value, '$.exerciseType') GLOB 'math-theorie-addition-*'
+    )))
+)`
+
 const FICHE_ACCESS_COLUMNS = `id, name, domains, owner_id, shared_with_full,
-  CASE WHEN owner_id IS NOT NULL THEN ${FICHE_RECIPE_DOMAINS} ELSE '[]' END AS recipe_domains`
+  ${FICHE_RECIPE_DOMAINS} AS recipe_domains, ${FICHE_RECIPE_HAS_ADDITION} AS recipe_has_addition`
 
 function sharedFicheDomains(row: FicheAccessRow, domains: string[]): string[] | null {
   const recipeDomains = JSON.parse(row.recipe_domains) as unknown[]
@@ -366,7 +361,7 @@ function toFicheAccess(row: FicheAccessRow, env: Env) {
     domains,
     personal: row.owner_id !== null,
     sharedWithFull: row.shared_with_full === 1,
-    fullDomainAccess: scope !== null && canAccess('full', scope, env),
+    fullDomainAccess: scope !== null && canAccess('full', scope, env) && row.recipe_has_addition !== 1,
   }
 }
 
@@ -397,7 +392,7 @@ async function handleFicheAccess(request: Request, parts: string[], env: Env): P
   if (body.sharedWithFull) {
     if (existing.owner_id === null) return reply(400, { error: 'Cette fiche appartient déjà au catalogue partagé.' })
     if (!toFicheAccess(existing, env).fullDomainAccess) {
-      return reply(400, { error: 'Le compte Full ne peut pas accéder à tous les domaines de cette fiche.' })
+      return reply(400, { error: 'Cette fiche contient un domaine ou un thème masqué pour le compte Full.' })
     }
   }
 
@@ -405,6 +400,7 @@ async function handleFicheAccess(request: Request, parts: string[], env: Env): P
     ? await env.DB.prepare(
       `UPDATE fiches SET shared_with_full = 1
        WHERE id = ? AND owner_id IS NOT NULL AND domains = ? AND ${FICHE_RECIPE_DOMAINS} = ?
+         AND NOT ${FICHE_RECIPE_HAS_ADDITION}
        RETURNING ${FICHE_ACCESS_COLUMNS}`,
     ).bind(id, existing.domains, existing.recipe_domains).first<FicheAccessRow>()
     : await env.DB.prepare(
@@ -538,7 +534,7 @@ export default {
         if (isResponse(parsed)) return parsed
         if (user) parsed.recipe.savedBy = `${user.givenName} ${user.familyName}`
         const domains = domainsOf(parsed.recipe)
-        if (!canAccess(account, domains, env, personalDomains)) {
+        if (!canAccess(account, domains, env, personalDomains) || !canAccessRecipe(account, parsed.recipe)) {
           return json(request, 403, { error: 'Ce compte ne peut pas enregistrer cette fiche.' })
         }
         const id = crypto.randomUUID()
@@ -589,7 +585,7 @@ export default {
         if (isResponse(parsed)) return parsed
         if (user) parsed.recipe.savedBy = `${user.givenName} ${user.familyName}`
         const domains = domainsOf(parsed.recipe)
-        if (!canAccess(account, domains, env, personalDomains)) {
+        if (!canAccess(account, domains, env, personalDomains) || !canAccessRecipe(account, parsed.recipe)) {
           return json(request, 403, { error: 'Ce compte ne peut pas enregistrer cette fiche.' })
         }
         const now = new Date().toISOString()

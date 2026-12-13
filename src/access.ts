@@ -2,7 +2,8 @@ import { readLogistiqueDomains, readSessionUser } from '@/fiches/session'
 import { clearAccessPassword, readAccessPassword } from '@/fiches/password'
 import { canAccessLogistiquePq, canonicalLogistiqueDomain, isLogistiquePqDomain, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import type { Domain } from '@/math/types'
-import { ALICIA_DOMAIN } from '@/alicia/access'
+import { ALICIA_DOMAIN, canAccessAlicia } from '@/alicia/access'
+import { fullDomainAllowed } from '@/fiches/full-access'
 
 /**
  * Comptes d’accès (le mot de passe détermine le rôle).
@@ -48,11 +49,6 @@ export const ADMIN_ONLY_DOMAIN_OPTIONS: readonly { id: Domain; label: string }[]
   { id: 'tpm', label: 'TPM' },
 ]
 
-export const ADMIN_ONLY_DOMAINS: readonly Domain[] = [ALICIA_DOMAIN, ...ADMIN_ONLY_DOMAIN_OPTIONS.map((d) => d.id)]
-
-/** Accès TCF / TCM garanti au compte full, y compris avec une ancienne liste env. */
-const FULL_TEST_DOMAINS: readonly Domain[] = ['tcf-csc', 'tcf-cfr', 'tcf-b1', 'tcm-csc', 'tcm-cfr']
-
 /** Tous les domaines des droits d’accès, y compris les fiches historiques. */
 export const ACCESS_DOMAIN_OPTIONS: readonly { id: Domain; label: string }[] = [
   { id: ALICIA_DOMAIN, label: 'Alicia' },
@@ -62,7 +58,6 @@ export const ACCESS_DOMAIN_OPTIONS: readonly { id: Domain; label: string }[] = [
 
 export const ACTIVE_DOMAIN_OPTIONS = ACCESS_DOMAIN_OPTIONS.filter(({ id }) => id !== 'vocabulaire')
 
-const REGULAR_DOMAIN_IDS: Domain[] = REGULAR_DOMAIN_OPTIONS.map((d) => d.id)
 const ALL_DOMAIN_IDS: Domain[] = ACCESS_DOMAIN_OPTIONS.map((d) => d.id)
 
 /** Alias ASCII / variantes acceptées dans les listes d’env. */
@@ -150,14 +145,11 @@ export function parseAccessDomainList(raw: string | undefined): Domain[] {
 }
 
 /**
- * Domaines FULL / PARTIAL (`VITE_ACCESS_DOMAINS_*`, ou `ACCESS_DOMAINS_*` au build).
- * - **full** : liste configurée (défaut : domaines réguliers), plus TCF / TCM CSC et CFR.
- * - **partial** : `VITE_ACCESS_DOMAINS_PARTIAL` (défaut algèbre + géométrie).
+ * Full utilise le catalogue avec ses exclusions. Partial conserve les domaines configurés.
  */
 function domainsFromEnv(account: 'full' | 'partial'): Domain[] {
   if (account === 'full') {
-    const fromEnv = parseDomainList(import.meta.env.VITE_ACCESS_DOMAINS_FULL, [])
-    return [...new Set([...(fromEnv.length > 0 ? fromEnv : REGULAR_DOMAIN_IDS), ...FULL_TEST_DOMAINS])]
+    return ALL_DOMAIN_IDS.filter(fullDomainAllowed)
   }
   return [...new Set<Domain>(['algèbre', 'géométrie', 'alphabetisation', ...parseDomainList(import.meta.env.VITE_ACCESS_DOMAINS_PARTIAL, [])])]
 }
@@ -230,7 +222,9 @@ export function domainsForAccount(account: AccessAccount | null): Domain[] {
     : account === 'log' ? readLogistiqueDomains()
     : domainsFromEnv(account)
   if (account === 'log' && domains.length === 0) return []
-  const permitted: Domain[] = account === 'admin' ? [...domains, ALICIA_DOMAIN] : domains.filter(domain => domain !== ALICIA_DOMAIN)
+  const permitted: Domain[] = account === 'admin' ? [...domains, ALICIA_DOMAIN]
+    : domains.filter(domain => (domain !== ALICIA_DOMAIN || canAccessAlicia(account)) &&
+      (account !== 'full' || fullDomainAllowed(domain)))
   return orderDomains(canAccessLogistiquePq(account)
     ? [...permitted, LOGISTIQUE_PQ_DOMAIN]
     : permitted.filter((domain) => !isLogistiquePqDomain(domain)))

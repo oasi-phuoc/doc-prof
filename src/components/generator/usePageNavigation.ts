@@ -16,6 +16,7 @@ import {
 import { santeLevelForMenu, santeMenuLevels, santeTypeMenuChoices, typeMenuChoicesForBlock } from '@/components/generator/generator-derived'
 import { applyType, isOralComprehensionExercise, isProblemExercise } from '@/components/generator/page-helpers'
 import { readingSeries, type ReadingSeriesSelection } from '@/components/generator/reading-series'
+import { isAdditionActivity } from '@/fiches/full-access'
 import { mathTopicVariants } from '@/components/generator/math-topic-variants'
 import {
   defaultPage,
@@ -571,6 +572,7 @@ export function usePageNavigation({
   }, [activePage.domain, activeBlock.topic, activeBlock.exerciseType])
 
   function changeTopic(topic: string, typeId?: string) {
+    if (accessAccount === 'full' && isAdditionActivity({ topic })) return
     if (activePage.domain === 'tpf' && worksheets.some((sheet) => sheet.domain === 'tpf' && tpfPlacementTask(sheet.exerciseType))) {
       const index = worksheets.findIndex((sheet) => sheet.domain === 'tpf' && sheet.topic === topic &&
         (typeId == null || sheet.exerciseType === typeId))

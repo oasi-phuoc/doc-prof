@@ -85,6 +85,7 @@ import {
   type InstitutionalHeader,
 } from '@/components/math/PrintDocumentChrome'
 import { defaultPage, exerciseTypeById, topicsForDomain } from '@/math/catalog'
+import { isAdditionActivity } from '@/fiches/full-access'
 import { joinCalliLines } from '@/calligraphie/defaults'
 import { isSocieteCoType } from '@/societe/types'
 import { phraseSelection } from '@/francais/phrase-options'
@@ -465,6 +466,7 @@ export function GeneratorPage({
   const logistiqueItemsOnSheet = useMemo(() => selectedWorksheets[0] && isLogistiqueDomain(selectedWorksheets[0].domain)
     ? selectedWorksheets.flatMap((sheet) => sheet.items) : undefined, [selectedWorksheets])
   const available = topicsForDomain(activePage.domain, activeBlock.exerciseType)
+    .filter(({ id }) => accessAccount !== 'full' || !isAdditionActivity({ topic: id }))
   const typeChoices = typeMenuChoicesForBlock(activePage.domain, activeBlock)
   const firstExerciseNo = exerciseStartIndex(pages, pageIndex)
   const sheetTotalPoints = useMemo(

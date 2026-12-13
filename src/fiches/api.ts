@@ -6,7 +6,8 @@ import { readAccessAccount, resolveAccountFromPassword } from '@/access'
 import { readSessionUser } from '@/fiches/session'
 import { canAccessLogistiquePq, isLogistiquePqDomain } from '@/logistique/domains'
 import { ficheUsesLogistiquePq } from '@/logistique-pq/access'
-import { ALICIA_DOMAIN, ficheUsesAlicia } from '@/alicia/access'
+import { ALICIA_DOMAIN, canAccessAlicia, ficheUsesAlicia } from '@/alicia/access'
+import { fullDomainAllowed, fullRecipeAllowed } from '@/fiches/full-access'
 
 export class FichesApiError extends Error {
   readonly code: 'config' | 'password' | 'unauthorized' | 'logistique-session' | 'forbidden' | 'network' | 'validation' | 'missing'
@@ -46,7 +47,8 @@ function parseSaved(value: unknown): SavedFiche | null {
   if (!recipe) return null
   const account = readAccessAccount()
   if (!canAccessLogistiquePq(account) && (value.domains.some(isLogistiquePqDomain) || ficheUsesLogistiquePq(value.recipe))) return null
-  if (account !== 'admin' && (value.domains.includes(ALICIA_DOMAIN) || ficheUsesAlicia(value.recipe))) return null
+  if (!canAccessAlicia(account) && (value.domains.includes(ALICIA_DOMAIN) || ficheUsesAlicia(value.recipe))) return null
+  if (account === 'full' && (value.domains.some(domain => !fullDomainAllowed(domain)) || !fullRecipeAllowed(value.recipe))) return null
   return {
     id: value.id,
     name: value.name,
