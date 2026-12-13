@@ -422,13 +422,13 @@
       "source_png": "/workspace/generated_images/exec-eba4e3f8-2f50-465d-a475-518058fe63fa.png",
       "source_bytes_preserved": true,
       "previous_image": "/lib/images/tcf/co/scenes/vie-quotidienne/les-nouvelles-1.webp",
-      "previous_image_sha256": "b6c76e7146f626c05bbf68d46a35c74372bcf03887139ea4f413e11d795eebca",
+      "previous_image_sha256": "70fef7afd6e3ebc023671ac45e3fdbfe20ff67d7d3962f46c127ff5843e75bb6",
       "reference": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
       "reference_sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538",
       "reference_images": [
         {
           "path": "/lib/images/tcf/co/scenes/vie-quotidienne/les-nouvelles-1.webp",
-          "sha256": "b6c76e7146f626c05bbf68d46a35c74372bcf03887139ea4f413e11d795eebca",
+          "sha256": "70fef7afd6e3ebc023671ac45e3fdbfe20ff67d7d3962f46c127ff5843e75bb6",
           "role": "content"
         },
         {
@@ -1486,7 +1486,7 @@
       "image": "/lib/images/tcf/co/scenes/reprises/dialogue-kate-photos-voyage-en-pied.png",
       "image_sha256": "da1a142a0bf88f9ebd70123c852a8b940cd7e0af0c6f64bb556d4ed5d3242348",
       "previous_image": "/lib/images/tcf/co/scenes/vie-quotidienne/les-nouvelles-1.webp",
-      "previous_image_sha256": "b6c76e7146f626c05bbf68d46a35c74372bcf03887139ea4f413e11d795eebca",
+      "previous_image_sha256": "70fef7afd6e3ebc023671ac45e3fdbfe20ff67d7d3962f46c127ff5843e75bb6",
       "action": "replace_framing",
       "visual_review": "Kate et son amie sont entières sur leurs sièges ; photographie de voyage sur le téléphone, scène de retour au café et non séjour actuel. Quatre chaussures et table de côté.",
       "gender_review": {

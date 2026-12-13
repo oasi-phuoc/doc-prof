@@ -851,7 +851,7 @@
       "transcription": "Il est génial, ton nouvel aspirateur ! Oui, je l'ai acheté sur Internet. Et pas cher en plus. Ah oui ? Combien il t'a coûté ? 78 euros. Oh super ! Je vais acheter le même.",
       "sourceSha256": "17997ba387cb857b85373528a9bae8596bbc37000bb1c3a67e50403ad4c84273",
       "image": "/lib/images/tcf/qcm-audit/co-personnages-20261112-55.png",
-      "imageSha256": "2cc9d58c235bf20a8f4da85385c557105fe2e25a8463695098fdaeeb18c701a1",
+      "imageSha256": "8edb907e49786db5df1ddda10216a4fc19de9005aa555943c339731535ab6d59",
       "themes": [
         "achats"
       ],
@@ -6243,7 +6243,7 @@
     {
       "id": "audio-aspirateur",
       "image": "/lib/images/tcf/qcm-audit/co-personnages-20261112-55.png",
-      "sha256": "2cc9d58c235bf20a8f4da85385c557105fe2e25a8463695098fdaeeb18c701a1",
+      "sha256": "8edb907e49786db5df1ddda10216a4fc19de9005aa555943c339731535ab6d59",
       "themes": [
         "achats"
       ],

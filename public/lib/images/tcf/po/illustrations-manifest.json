@@ -1858,14 +1858,14 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "5f35fae0aa5c35a0a19a35cad433111b0bdb15186b51397138be34bdc013c407",
+      "sha256": "d2b28f812eacdf436cf39c3a6d18813629ba00a2cace0936cf0a08ef6a41c480",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "76427532a23b427d9294e27ad1495d4612dbe000dcc4fdfd6d6b08b49610d93f",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "5f35fae0aa5c35a0a19a35cad433111b0bdb15186b51397138be34bdc013c407",
+      "style_revision": "20261213-tcf",
       "style_references": [
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ]
     },
     {
@@ -2848,14 +2848,14 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "a68bae19d4a952e0c48b0a3fb1ebb2b147078bf3cbd6eda267847771fae82a81",
+      "sha256": "56b85b34dd57a75fadc060be5b5b38df6b1f8a2dc7cf17875539fb4cd9cbaf76",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "5865d7f75ccda6591da8d4728ea859dade7cd3a1e8ab548d6da1bd6b9b9822f0",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "a68bae19d4a952e0c48b0a3fb1ebb2b147078bf3cbd6eda267847771fae82a81",
+      "style_revision": "20261213-tcf",
       "style_references": [
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ]
     },
     {
@@ -2877,14 +2877,14 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "82c599fc737655f709566afebe2c6075711fbc7f7154aecf9c13b8df98c93893",
+      "sha256": "48d0c12a8d0b6f751c27d2ccdeb8a5beb050020a04a34f1b25a34b072303d860",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "f7a387511a93b460389b1b0f7f3dd035bd11aa13915fd71e53af86b9d7aec7c1",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "82c599fc737655f709566afebe2c6075711fbc7f7154aecf9c13b8df98c93893",
+      "style_revision": "20261213-tcf",
       "style_references": [
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ]
     },
     {
@@ -2906,14 +2906,14 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "16ae846fb294911db653b0a23fa20765617ebd37b8e290c77d3f4d364efe820f",
+      "sha256": "887df012a45bd03fe0cc29dc696cddc79cd77a35972ed1851dfb3ef1d9f8f016",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "282dc2bc498515422dd895fd51bf9c7454616c8c08e47fb3388a5fb731c990a3",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "16ae846fb294911db653b0a23fa20765617ebd37b8e290c77d3f4d364efe820f",
+      "style_revision": "20261213-tcf",
       "style_references": [
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ]
     },
     {
@@ -2935,14 +2935,14 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "69f5591d2d59180b9813e7e3f29a438753df1d9008acf0f2aae37506cb09c2d5",
+      "sha256": "fa5d6889a906cb32d99b5a2b42d01a454361423da82f5f78801c77e37327a691",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "d1cb4403f4f8e5942e11a74cbfb607fdb4ff072d51551776a0c251ed982a160c",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "69f5591d2d59180b9813e7e3f29a438753df1d9008acf0f2aae37506cb09c2d5",
+      "style_revision": "20261213-tcf",
       "style_references": [
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ]
     },
     {

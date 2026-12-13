@@ -12,7 +12,7 @@
       "situation": "s1",
       "dialogue": 1,
       "image": "/lib/images/tcf/co/scenes/magasins/les-achats-1.webp",
-      "sha256": "a149e1743797a416638ed296d45c0dad667d6e48c177413c942d5d98eee5e904",
+      "sha256": "df56910cbb0e4a4a33d55c438c96948c1165c7dd90469f0ba8fc1a7131acb3cd",
       "source_batch": "active-audios-834",
       "review_note": "Deux sacs comparables vert/noir ; la cliente pose la main sur le vert, comme dans le dialogue."
     },
@@ -22,7 +22,7 @@
       "situation": "s2",
       "dialogue": 2,
       "image": "/lib/images/tcf/co/scenes/magasins/les-achats-2.webp",
-      "sha256": "206e3c9f6124be97d8f1e44d61da773a77722273e678004ef7d34dbc1ed188e9",
+      "sha256": "5058a17f4e5ae57d21ad7108505748d14697d52433697f0d520274f3f2bf7b51",
       "source_batch": "active-audios-834",
       "review_note": "Aspirateur neuf montré à un ami, ordinateur affichant l’appareil sans texte ni montant."
     },
@@ -32,7 +32,7 @@
       "situation": "s3",
       "dialogue": 3,
       "image": "/lib/images/tcf/co/scenes/magasins/les-achats-3.webp",
-      "sha256": "45f40654efef6c21f483c857de0e2b0a3c1e57750e573a24c0a25668c58c3cba",
+      "sha256": "ad54b987fa9170052b1e75882f008f33c180a6277f9a0268b6e67cf5efe1ed20",
       "source_batch": "active-audios-834",
       "review_note": "Crème brune grumeleuse, personne inquiète et aide au fouet ; il s’agit d’aider à cuisiner, sans gâteau."
     },
@@ -13872,15 +13872,15 @@
       "id": "co834-scene-achats-1",
       "label": "Choisir le sac vert plutôt que le sac noir",
       "path": "/lib/images/tcf/co/scenes/magasins/les-achats-1.webp",
-      "source_png": "/workspace/generated_images/exec-aaad9388-b083-4369-99a2-22f1b8bf55ca.png",
+      "source_png": "/workspace/generated_images/exec-f93b6467-d0d6-4a29-8988-d89087f81855.png",
       "prompt": "RECOMPOSER L’ILLUSTRATION FOURNIE EN PAYSAGE EXACT 4:3, quatre de large pour trois de haut. Préserver le style DESSINÉ CE/CO de référence, semi-réaliste aux contours fins, couleurs chaleureuses et ombres douces. La composition doit garder TOUS les personnages et tous les éléments utiles de la scène sans les étirer ni les rogner. Adapter naturellement le décor au nouveau cadre 4:3. Les personnages ont exactement deux bras et deux mains et des gestes anatomiquement corrects. Ne pas changer l’action, le lieu ni le sens de la scène. Aucun texte lisible, aucune lettre, aucun chiffre, aucun montant, aucune date, aucun jour ni mois, aucun logo, aucun signe de correction. Scène à conserver : Choisir le sac vert plutôt que le sac noir. Vérification de sens : Deux sacs comparables vert/noir ; la cliente pose la main sur le vert, comme dans le dialogue.",
-      "review_note": "Scène recomposée en 4:3, sans étirement ni découpe des éléments utiles. Deux sacs comparables vert/noir ; la cliente pose la main sur le vert, comme dans le dialogue.",
+      "review_note": "Prise du rabat du sac vert et anatomie de la main vérifiées ; rendu peint harmonisé avec la série.",
       "kind": "scene",
       "exercise": "tcf-a2-sb-co-4",
       "dialogue": 1,
-      "source_sha256": "f4f87e2430808cbb496819c3497695c764d092362bd8f6bb2147c88f0c32f50d",
-      "sha256": "a149e1743797a416638ed296d45c0dad667d6e48c177413c942d5d98eee5e904",
-      "bytes": 193446,
+      "source_sha256": "31db263de33d2c86bdf9b19144050046eb829f9609bbfc640f02be2dbd4fa13c",
+      "sha256": "df56910cbb0e4a4a33d55c438c96948c1165c7dd90469f0ba8fc1a7131acb3cd",
+      "bytes": 237254,
       "status": "visually_reviewed",
       "domain": "co",
       "batch": "active-audios-834",
@@ -13909,26 +13909,33 @@
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "reference": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
         "review_note": "Comparaison visuelle avec les objets et scènes du commit 48a753d8 : modelé peint semi-réaliste et trait fin compatibles. La validation du format reste distincte.",
-        "user_approved_reference": false
+        "user_approved_reference": false,
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
       },
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
       "reference_images": []
     },
     {
       "id": "co834-scene-achats-2",
       "label": "Montrer un nouvel aspirateur acheté en ligne",
       "path": "/lib/images/tcf/co/scenes/magasins/les-achats-2.webp",
-      "source_png": "/workspace/generated_images/exec-3b4bbe22-c99a-4730-bbc3-0a555e25837f.png",
+      "source_png": "/workspace/generated_images/exec-a690bbe9-423f-425e-8ee3-06ef7f15b12f.png",
       "prompt": "RECOMPOSER L’ILLUSTRATION FOURNIE EN PAYSAGE EXACT 4:3, quatre de large pour trois de haut. Préserver le style DESSINÉ CE/CO de référence, semi-réaliste aux contours fins, couleurs chaleureuses et ombres douces. La composition doit garder TOUS les personnages et tous les éléments utiles de la scène sans les étirer ni les rogner. Adapter naturellement le décor au nouveau cadre 4:3. Les personnages ont exactement deux bras et deux mains et des gestes anatomiquement corrects. Ne pas changer l’action, le lieu ni le sens de la scène. Aucun texte lisible, aucune lettre, aucun chiffre, aucun montant, aucune date, aucun jour ni mois, aucun logo, aucun signe de correction. Scène à conserver : Montrer un nouvel aspirateur acheté en ligne. Vérification de sens : Aspirateur neuf montré à un ami, ordinateur affichant l’appareil sans texte ni montant.",
-      "review_note": "Scène recomposée en 4:3, sans étirement ni découpe des éléments utiles. Aspirateur neuf montré à un ami, ordinateur affichant l’appareil sans texte ni montant.",
+      "review_note": "Position assise et geste de présentation revus, les deux bras de chaque interlocuteur sont distincts. Achat en ligne et aspirateur restent lisibles.",
       "kind": "scene",
       "exercise": "tcf-a2-sb-co-4",
       "dialogue": 2,
-      "source_sha256": "1b91d907cc4fd6219ebe7cf3274de14de6eb79da4489c6a94540336c554c3d2e",
-      "sha256": "206e3c9f6124be97d8f1e44d61da773a77722273e678004ef7d34dbc1ed188e9",
-      "bytes": 258422,
+      "source_sha256": "752f3383897151f660d380ceba921f393d2ba4d1c19a452dd3c2aac3ad20fa8f",
+      "sha256": "5058a17f4e5ae57d21ad7108505748d14697d52433697f0d520274f3f2bf7b51",
+      "bytes": 305318,
       "status": "visually_reviewed",
       "domain": "co",
       "batch": "active-audios-834",
@@ -13957,26 +13964,33 @@
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "reference": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
         "review_note": "Comparaison visuelle avec les objets et scènes du commit 48a753d8 : modelé peint semi-réaliste et trait fin compatibles. La validation du format reste distincte.",
-        "user_approved_reference": false
+        "user_approved_reference": false,
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
       },
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
       "reference_images": []
     },
     {
       "id": "co834-scene-achats-3",
       "label": "Aider à refaire une crème au chocolat ratée",
       "path": "/lib/images/tcf/co/scenes/magasins/les-achats-3.webp",
-      "source_png": "/workspace/generated_images/exec-c127cbd9-8da3-4ef9-9ce4-9777b40c9f1e.png",
+      "source_png": "/workspace/generated_images/exec-1d3f6844-a3de-4dba-980f-60f464f163c5.png",
       "prompt": "RECOMPOSER L’ILLUSTRATION FOURNIE EN PAYSAGE EXACT 4:3, quatre de large pour trois de haut. Préserver le style DESSINÉ CE/CO de référence, semi-réaliste aux contours fins, couleurs chaleureuses et ombres douces. La composition doit garder TOUS les personnages et tous les éléments utiles de la scène sans les étirer ni les rogner. Adapter naturellement le décor au nouveau cadre 4:3. Les personnages ont exactement deux bras et deux mains et des gestes anatomiquement corrects. Ne pas changer l’action, le lieu ni le sens de la scène. Aucun texte lisible, aucune lettre, aucun chiffre, aucun montant, aucune date, aucun jour ni mois, aucun logo, aucun signe de correction. Scène à conserver : Aider à refaire une crème au chocolat ratée. Vérification de sens : Crème brune grumeleuse, personne inquiète et aide au fouet ; il s’agit d’aider à cuisiner, sans gâteau.",
-      "review_note": "Scène recomposée en 4:3, sans étirement ni découpe des éléments utiles. Crème brune grumeleuse, personne inquiète et aide au fouet ; il s’agit d’aider à cuisiner, sans gâteau.",
+      "review_note": "Prises du fouet, du manche et de la cuillère éclaircies ; les deux adultes et la crème au chocolat restent lisibles.",
       "kind": "scene",
       "exercise": "tcf-a2-sb-co-4",
       "dialogue": 3,
-      "source_sha256": "55c9964245f477432f1da638fa42a5ce5607f1cd222960b4e7abad1c0d654dbd",
-      "sha256": "45f40654efef6c21f483c857de0e2b0a3c1e57750e573a24c0a25668c58c3cba",
-      "bytes": 223316,
+      "source_sha256": "5846f29e5ad282e7a1d9953a0e127f529e7d0dc8b9c2f9e5eae16d049c5980d2",
+      "sha256": "ad54b987fa9170052b1e75882f008f33c180a6277f9a0268b6e67cf5efe1ed20",
+      "bytes": 248368,
       "status": "visually_reviewed",
       "domain": "co",
       "batch": "active-audios-834",
@@ -14005,11 +14019,18 @@
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "reference": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
         "review_note": "Comparaison visuelle avec les objets et scènes du commit 48a753d8 : modelé peint semi-réaliste et trait fin compatibles. La validation du format reste distincte.",
-        "user_approved_reference": false
+        "user_approved_reference": false,
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
       },
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
       "reference_images": []
     },
     {
@@ -66117,8 +66138,8 @@
       "label": "Illustration existante : 47 ecole chercher livre de mathematiques",
       "domain": "ce-co",
       "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "9aa614a25e6259265d55632c5ec38d431a1c78932e3981abd07b4a798ce9c7b3",
-      "bytes": 356946,
+      "sha256": "1c175221436f81a7eb3b58c85ef530f931f723d09eca0588350e1d69e07e7d05",
+      "bytes": 293768,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -66127,18 +66148,23 @@
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "retention_review_date": "2026-11-07",
-      "review_note": "Inspection visuelle : illustration en couleur à volumes nuancés et contours fins, cadre entier lisible, pas de montant ni date ou jour/mois lisible ; format paysage 4:3 exact. Original conservé sans retouche.",
+      "review_note": "Prises séparées sur la fermeture et le bord du sac ; visages et décor harmonisés.",
       "retained_source_commit": "86bdb206469128dedcea124af117e372ce662417",
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
-      "reference_images": []
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "reference_images": [],
+      "source_sha256": "0bde7ed41e36673abbb4f4c84de0b9f3679090069d1e3af14aee115ef178a1ea",
+      "source_png": "/workspace/generated_images/exec-2074487b-af12-4749-ae5d-d8bab3d4968a.png"
     },
     {
       "id": "retained-20261107-bcb8e3512ee1",
@@ -66639,8 +66665,8 @@
       "label": "Illustration existante : 06 ecole menu de la cantine",
       "domain": "ce-co",
       "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "fc000b769d635e0c64795cbf55d2f9427e05fb3dccff077c4e40fb115303bc81",
-      "bytes": 371406,
+      "sha256": "f772e25759307e43abf8da612c3065fab71c225f344d2e2e39e83081a83c7541",
+      "bytes": 277716,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -66649,18 +66675,23 @@
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "retention_review_date": "2026-11-07",
-      "review_note": "Inspection visuelle : illustration en couleur à volumes nuancés et contours fins, cadre entier lisible, pas de montant ni date ou jour/mois lisible ; format paysage 4:3 exact. Original conservé sans retouche.",
+      "review_note": "Visages et lumière repris, index indiquant la glace et prise du plateau vérifiés.",
       "retained_source_commit": "86bdb206469128dedcea124af117e372ce662417",
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
-      "reference_images": []
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "reference_images": [],
+      "source_sha256": "20355dfca4f5ca88b73c7aefaf6153aa3d4e9e4ae358b6cfaff02b51203b36f8",
+      "source_png": "/workspace/generated_images/exec-511345e8-50a2-4007-897f-613c899a60df.png"
     },
     {
       "id": "retained-20261107-55dadafdcff7",
@@ -66726,8 +66757,8 @@
       "label": "Illustration existante : 10 ecole nouveau telephone",
       "domain": "ce-co",
       "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "ee90e9e0aafcd7275363a3ecd8916d7735ba3125d7712cd552799ae3ee7be775",
-      "bytes": 309900,
+      "sha256": "2365b44610d65c4a331fcaf600f1115796ad7fc07026d717f5b28426a8f76283",
+      "bytes": 222228,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -66736,18 +66767,23 @@
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "retention_review_date": "2026-11-07",
-      "review_note": "Inspection visuelle : illustration en couleur à volumes nuancés et contours fins, cadre entier lisible, pas de montant ni date ou jour/mois lisible ; format paysage 4:3 exact. Original conservé sans retouche.",
+      "review_note": "Prise du téléphone et mains en appui sur les genoux vérifiées ; rendu peint harmonisé.",
       "retained_source_commit": "86bdb206469128dedcea124af117e372ce662417",
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
-      "reference_images": []
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "reference_images": [],
+      "source_sha256": "27c6a4a14abec50a7f643172010ec789528b99df91b78ff76f79a64333c44983",
+      "source_png": "/workspace/generated_images/exec-a720622a-f572-4d64-bff8-cb0635021d90.png"
     },
     {
       "id": "retained-20261107-c113d970ab37",
@@ -66823,8 +66859,8 @@
       "label": "Illustration existante : 15 ecole aller au cours de dessin",
       "domain": "ce-co",
       "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "a8a0a5edb601ec6d6694ffbdab16dd501ab0953599d06f142c93cc8b2fe1a856",
-      "bytes": 316574,
+      "sha256": "0ebd1e56e7abff483b80dcaf0a839d702ab676bba934175de6d844565751b5d1",
+      "bytes": 243250,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -66833,18 +66869,23 @@
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "retention_review_date": "2026-11-07",
-      "review_note": "Inspection visuelle : illustration en couleur à volumes nuancés et contours fins, cadre entier lisible, pas de montant ni date ou jour/mois lisible ; format paysage 4:3 exact. Original conservé sans retouche.",
+      "review_note": "Geste d’orientation et prise du carton à dessin revus ; style peint harmonisé.",
       "retained_source_commit": "86bdb206469128dedcea124af117e372ce662417",
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
-      "reference_images": []
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "reference_images": [],
+      "source_sha256": "a1df8cfc12042bc8d722be61a52b9cd3c37c3ba4e9bdf9a9413e5ebc2f9dcf81",
+      "source_png": "/workspace/generated_images/exec-4a1be379-e909-49db-bff0-2f90721e27e7.png"
     },
     {
       "id": "retained-20261107-11bf25055ef6",
@@ -66881,8 +66922,8 @@
       "label": "Illustration existante : 22 ecole menu viande au restaurant",
       "domain": "ce-co",
       "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "72afa4371dcf1bf29d210af51d83abfb34cc926cd9c365e8ae86cfeb5d06c59e",
-      "bytes": 331630,
+      "sha256": "6fdf1208e39d116663fc88310184fc6f03d42cf1ba438a3ff8855fa40c962f80",
+      "bytes": 203352,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -66891,18 +66932,23 @@
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "retention_review_date": "2026-11-07",
-      "review_note": "Inspection visuelle : illustration en couleur à volumes nuancés et contours fins, cadre entier lisible, pas de montant ni date ou jour/mois lisible ; format paysage 4:3 exact. Original conservé sans retouche.",
+      "review_note": "Prise du plateau et orientation de la paume vérifiées ; rendu peint harmonisé.",
       "retained_source_commit": "86bdb206469128dedcea124af117e372ce662417",
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
-      "reference_images": []
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "reference_images": [],
+      "source_sha256": "db453fc1c19a5ce8bae3b8db1ce30a9eb498a964881b0962e45d5b456aa3e5fa",
+      "source_png": "/workspace/generated_images/exec-5b97b955-83da-4fc7-8312-7322957d2488.png"
     },
     {
       "id": "retained-20261107-36daf51190e3",
@@ -66910,8 +66956,8 @@
       "label": "Illustration existante : 23 ecole professeure d histoire",
       "domain": "ce-co",
       "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "7684d2c87a8ab5b835f890226e4e7a29b0a6a684517f62c541a7cd578516c974",
-      "bytes": 318174,
+      "sha256": "3837ed85916cd00fd72be48187022d0fe2a146601c8f3f70d93036dd55dc3b54",
+      "bytes": 253540,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -66920,18 +66966,23 @@
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "retention_review_date": "2026-11-07",
-      "review_note": "Inspection visuelle : illustration en couleur à volumes nuancés et contours fins, cadre entier lisible, pas de montant ni date ou jour/mois lisible ; format paysage 4:3 exact. Original conservé sans retouche.",
+      "review_note": "Geste de reconnaissance et prises des livres revus dans le style peint TCF.",
       "retained_source_commit": "86bdb206469128dedcea124af117e372ce662417",
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
-      "reference_images": []
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "reference_images": [],
+      "source_sha256": "51cc0d7404ed389022ebc031525a50779dc28ace4aa4377aadc1756ff60a0664",
+      "source_png": "/workspace/generated_images/exec-19c4a52c-212e-4105-9917-349504d6228e.png"
     },
     {
       "id": "retained-20261107-f81b8423e3f9",
@@ -67432,8 +67483,8 @@
       "label": "Illustration existante : 52 ecole frites a la cantine",
       "domain": "ce-co",
       "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "a18be029374a1767c12ca100a164597a873ef0abdcb8ecad885b4c34084b1f3b",
-      "bytes": 338284,
+      "sha256": "dc48654387f377a887ca4f4c737c7e41201b3c1badd215359f68e094e56504ba",
+      "bytes": 282406,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -67442,18 +67493,23 @@
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "retention_review_date": "2026-11-07",
-      "review_note": "Inspection visuelle : illustration en couleur à volumes nuancés et contours fins, cadre entier lisible, pas de montant ni date ou jour/mois lisible ; format paysage 4:3 exact. Original conservé sans retouche.",
+      "review_note": "Visages et décor harmonisés, deux plateaux avec frites et glace et prises des frites vérifiés.",
       "retained_source_commit": "86bdb206469128dedcea124af117e372ce662417",
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
-      "reference_images": []
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "reference_images": [],
+      "source_sha256": "fcba1248f4214da86f4a15feeed88a5cc980204e0163a4282733e2f786480a84",
+      "source_png": "/workspace/generated_images/exec-fa90308a-6d60-4f95-aecd-936a6ef2fd68.png"
     },
     {
       "id": "retained-20261107-c94c62c6676f",
@@ -67490,8 +67546,8 @@
       "label": "Illustration existante : 54 ecole absence au cours de natation",
       "domain": "ce-co",
       "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "496b12bd4abe80c2862bfd00d27ee14992616beb36dd78531088fee2c6a5ae9c",
-      "bytes": 303766,
+      "sha256": "25e6e1897748edff4aa3fa2f748c02867975ff7e3c08cd85860542ad0b25a66b",
+      "bytes": 272588,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -67500,18 +67556,23 @@
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "retention_review_date": "2026-11-07",
-      "review_note": "Inspection visuelle : illustration en couleur à volumes nuancés et contours fins, cadre entier lisible, pas de montant ni date ou jour/mois lisible ; format paysage 4:3 exact. Original conservé sans retouche.",
+      "review_note": "Paume ouverte, cahier, calculatrice et lieu conservés dans le style peint TCF.",
       "retained_source_commit": "86bdb206469128dedcea124af117e372ce662417",
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
-      "reference_images": []
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "reference_images": [],
+      "source_sha256": "87deaed1fd636b7d313165fbc1f857517b58428034b87bbea9b80c905a33129f",
+      "source_png": "/workspace/generated_images/exec-b07d296f-1332-4274-a4bc-f74493b803ce.png"
     },
     {
       "id": "retained-20261107-1d2778627d0b",
@@ -67548,8 +67609,8 @@
       "label": "Illustration existante : les nouvelles 1",
       "domain": "ce-co",
       "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "b6c76e7146f626c05bbf68d46a35c74372bcf03887139ea4f413e11d795eebca",
-      "bytes": 364500,
+      "sha256": "70fef7afd6e3ebc023671ac45e3fdbfe20ff67d7d3962f46c127ff5843e75bb6",
+      "bytes": 342016,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -67558,17 +67619,20 @@
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "retention_review_date": "2026-11-07",
-      "review_note": "Inspection visuelle : illustration en couleur à volumes nuancés et contours fins, cadre entier lisible, pas de montant ni date ou jour/mois lisible ; format paysage 4:3 exact. Original conservé sans retouche.",
+      "review_note": "Prise et orientation du téléphone vérifiées ; la photo de voyage et le décor du café sont conservés.",
       "retained_source_commit": "86bdb206469128dedcea124af117e372ce662417",
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
       "reference_images": [],
       "scenario_replacements": [
         {
@@ -67579,7 +67643,9 @@
           "register": "docs/tcf/cadrages-finaux-20261115.json",
           "action": "replace_framing"
         }
-      ]
+      ],
+      "source_sha256": "188bf3751bdda51e24891f3fd2f890affca91b39998520b7ae00f01cc33b8ed1",
+      "source_png": "/workspace/generated_images/exec-9a579ddd-f3a0-4520-b069-94d21419216d.png"
     },
     {
       "id": "retained-20261107-5c17ad2ead9b",
@@ -67723,8 +67789,8 @@
       "label": "Illustration existante : 26 ecole oublier livre mathematiques",
       "domain": "ce-co",
       "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "7af5b36b6f34894a8b31f4f8070dcbae5cca26f3ffab388824369a837830ea95",
-      "bytes": 314198,
+      "sha256": "85b7ead8e8e82d1e03dcea7f1c3b71f76491ad96e9f54996a31b21117bf3ae86",
+      "bytes": 319218,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -67733,17 +67799,20 @@
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "retention_review_date": "2026-11-07",
-      "review_note": "Inspection visuelle : illustration en couleur à volumes nuancés et contours fins, cadre entier lisible, pas de montant ni date ou jour/mois lisible ; format paysage 4:3 exact. Original conservé sans retouche.",
+      "review_note": "Le manuel repose sur le devant de la main et le sac reste ouvert ; visages harmonisés.",
       "retained_source_commit": "86bdb206469128dedcea124af117e372ce662417",
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
       "reference_images": [],
       "scenario_replacements": [
         {
@@ -67751,7 +67820,9 @@
           "register": "docs/tcf/validation-directe-scenes-20261115.json",
           "action": "replace_existing"
         }
-      ]
+      ],
+      "source_sha256": "11d47df0d8ed3b24d9f7e3d4f4eb76dc1861e511346299f13beb0d70edf0f219",
+      "source_png": "/workspace/generated_images/exec-75af54d2-3e1d-46e9-aeab-eb0118edd22a.png"
     },
     {
       "id": "retained-20261107-b67400302760",
@@ -67759,8 +67830,8 @@
       "label": "Illustration existante : 27 ecole proposer manger cantine",
       "domain": "ce-co",
       "generation_method": "existing-illustration-retained-after-review",
-      "sha256": "49c9b28c2eec3401165e5d785f96bbe370fdb494800c1685762fea1aa80262d8",
-      "bytes": 343418,
+      "sha256": "a9ca86c48118becd1569e4cc672d6abc4cfc0ab4b6f68fe8413d32babd42b09d",
+      "bytes": 218660,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -67769,18 +67840,23 @@
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "retention_review_date": "2026-11-07",
-      "review_note": "Inspection visuelle : illustration en couleur à volumes nuancés et contours fins, cadre entier lisible, pas de montant ni date ou jour/mois lisible ; format paysage 4:3 exact. Original conservé sans retouche.",
+      "review_note": "Paume ouverte et prise des cahiers vérifiées ; lumière et visages harmonisés.",
       "retained_source_commit": "86bdb206469128dedcea124af117e372ce662417",
       "gallery_types": [],
       "gallery_themes": [],
-      "style_references": [],
-      "reference_images": []
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "reference_images": [],
+      "source_sha256": "aed60bb7d5b05c1bcbb865067f5b9f91d2db1a318ec86bc66a074e2830ab74cd",
+      "source_png": "/workspace/generated_images/exec-3b89d8e7-4343-44c2-89bf-563f21b3a994.png"
     },
     {
       "id": "retained-20261107-d92ceab736a9",
@@ -75333,10 +75409,10 @@
       "label": "les-achats-2",
       "path": "/lib/images/tcf/qcm-audit/co-personnages-20261112-55.png",
       "prompt": "Refaire la première scène en renouvelant complètement les personnages. La seconde référence sert au rendu peint semi-réaliste doux, contours fins, volumes naturels, couleurs chaudes ; pas de manga. FORMAT PAYSAGE EXACTEMENT 4:3, marges et objets entiers. Deux amis dans un salon : homme blanc de 65 ans, cheveux gris courts, barbe fournie, polo bleu, assis dans un fauteuil roulant manuel correctement construit et visible ; homme du Moyen-Orient de 35 ans, crâne rasé et moustache fine, cardigan moutarde, assis sur le canapé. Le premier montre fièrement son NOUVEL ASPIRATEUR ROUGE à son ami qui l'admire. Aspirateur traîneau entier au premier plan avec tuyau flexible raccordé et tête de brosse au sol. Sur une table, ordinateur portable montrant uniquement une petite photo de ce même aspirateur sur fond neutre, aucun texte/prix. Aucun autre appareil aspirateur. Mains et roues plausibles, objets sans chevauchement gênant. Aucun chiffre, montant, date, jour, mois, logo, bulle ou écriture.",
-      "source_png": "/workspace/doc-prof/public/lib/images/tcf/qcm-audit/co-personnages-20261112-55.png",
-      "source_sha256": "036275321ba9818afbc9c0608f72618cb3200ab6613822567f4e49e0c383e89a",
-      "sha256": "036275321ba9818afbc9c0608f72618cb3200ab6613822567f4e49e0c383e89a",
-      "bytes": 2924110,
+      "source_png": "/workspace/generated_images/exec-06b7a1e3-1501-4c0e-aca1-fb0fe1177d1b.png",
+      "source_sha256": "8edb907e49786db5df1ddda10216a4fc19de9005aa555943c339731535ab6d59",
+      "sha256": "8edb907e49786db5df1ddda10216a4fc19de9005aa555943c339731535ab6d59",
+      "bytes": 2885009,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -75345,20 +75421,20 @@
       "batch": "reprise-20261106-objets-inclus",
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "style_references": [
-        "/lib/images/tcf/co/scenes/magasins/les-achats-2.webp",
-        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
         "/lib/images/tcf/co/scenes/magasins/les-achats-2.webp",
         "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
       ],
-      "review_note": "Deux amis d’âges différents, homme âgé aux cheveux gris en fauteuil manuel et homme moustachu au cardigan moutarde ; aspirateur rouge entier et même modèle sur ordinateur, sans prix. Contrôle individuel de l’original généré : paysage exact 4:3, peinture douce, contours fins, volumes et proportions cohérents, sans écriture, montants ni dates.",
+      "review_note": "Geste de présentation et appuis des bras revus. L’aspirateur neuf apparaît au sol et sur l’écran ; l’éclairage et le décor sont harmonisés.",
       "style_review": {
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
-          "/lib/images/tcf/co/scenes/magasins/les-achats-2.webp",
-          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "original_bytes_preserved": true,
@@ -106396,10 +106472,10 @@
       "label": "Comparer les billets après une erreur de place",
       "path": "/lib/images/tcf/co/scenes/delf-actif/scenario-a2-erreur-place-reservee.png",
       "prompt": "Create one single coherent educational scene in native landscape 4:3 (1448 by 1086 pixels), edge-to-edge, not a square, no borders or panels. Match the attached approved ClairFLE reference closely: carefully drawn warm semi-realistic editorial illustration, softly painted natural textures, subtle precise outlines, believable anatomy and objects, gentle daylight, warm cream and muted colours, expressive but realistic faces. No 3D render, no flat cartoon, no photorealistic photograph. Use NEW characters different from the reference. Inclusive, varied people, no caricatures or nationality stereotypes. Show all foreground people from head through shoes with comfortable margins and all useful objects fully visible. No speech bubbles, no captions, no legible text, no numbers, clock, calendar, date, monetary amount, logo or watermark. The image illustrates the described audio situation faithfully; don't invent a different outcome. Inside a neutral passenger carriage, a FEMALE traveller explicitly addressed as Madame, around 45 with medium-brown skin, short dark hair with a silver streak, a plum buttoned blouse, navy trousers and simple flat shoes, has just realised she is in the wrong reserved seat and begins politely rising from it. She holds her own small paper ticket in one hand and looks apologetically toward the person whose viewpoint is the camera. The OTHER traveller remains entirely OUT OF FRAME because their gender isn't specified; only their plain small ticket is visible in a natural anonymous hand at the near foreground edge as they show it for comparison. TWO separate tickets are clearly visible, one belonging to each person, with a few generic unlettered graphic blocks and no readable seat numbers, text, dates, amounts or QR code. No glasses on the woman because she says she doesn't have them. The vacated seat is clear, no aggressive argument or invented vehicle route. Show the woman's entire useful body and shoes and the complete seat; the first-person ticket hand is an intentional viewpoint prop, not a cropped second identifiable character.",
-      "source_png": "/workspace/doc-prof/public/lib/images/tcf/co/scenes/delf-actif/scenario-a2-erreur-place-reservee.png",
-      "source_sha256": "e244aa7b8eb64b8a68f7d866b02cee53d594f09c5713b5eae08923c6a8881a50",
-      "sha256": "e244aa7b8eb64b8a68f7d866b02cee53d594f09c5713b5eae08923c6a8881a50",
-      "bytes": 2464279,
+      "source_png": "/workspace/generated_images/exec-34904ac2-92c5-44d2-9a18-6a399c77a0de.png",
+      "source_sha256": "4389cd540813a65a767fe2227e6f9870a9eeafc196308010ad9330f69d3f957f",
+      "sha256": "4389cd540813a65a767fe2227e6f9870a9eeafc196308010ad9330f69d3f957f",
+      "bytes": 2466413,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -106414,16 +106490,18 @@
       ],
       "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "review_note": "Voyageuse femme conforme à Madame se levant après une erreur, sans lunettes. Deux billets distincts sans numéro ni montant ; autre voyageur hors cadre, seul son billet apparaît depuis le point de vue du spectateur.",
+      "review_note": "Le billet au premier plan est soutenu par la paume ouverte et visible comme au cinéma ; prise du second billet et appuis de la voyageuse vérifiés.",
       "style_review": {
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
         "references": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
           "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
@@ -206569,10 +206647,10 @@
       "id": "co-ecoutes-a1-cp-complement-160-1",
       "label": "Deux amis discutent près d’un sac de voyage",
       "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-complement-160-1-deux-amis-discutent-pres-dun-sac-de-voyage.webp",
-      "source_png": "exec-d3b6f0ec-2c8f-4455-bc6d-3f1b838cd175.png",
-      "source_sha256": "12013ab460655522e592a9e1ab6df1f0c1ab92d0840914483dbf908296cf1001",
-      "sha256": "b5d9764383da9526357c93f7e2c3a49fdfe7f47b09041faa362b2d3346a0859e",
-      "bytes": 125700,
+      "source_png": "/workspace/generated_images/exec-144ecf7a-bc8d-4962-ba88-8a1d47070d59.png",
+      "source_sha256": "e2585ba4bed1f6b8b84ad322e24f1c2e35603156cf770c92dace5c273f5f1d00",
+      "sha256": "8573a9bb486c99f9b0046e66c93bddaf2553e3cf005a9a4ea373836d23a1816c",
+      "bytes": 181904,
       "width": 960,
       "height": 720,
       "aspect_ratio": "4:3",
@@ -206587,7 +206665,11 @@
         "CO A1",
         "Situations CO"
       ],
-      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json"
+      "visual_review_register": "docs/grammaire/implementation/ecoutes-a1-scenes.json",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ]
     },
     {
       "id": "co-ecoutes-a1-cp-complement-223-1",
