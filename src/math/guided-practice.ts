@@ -1,5 +1,5 @@
 import { columnItem, fmt } from './column-arith'
-import { int, type Rng } from './rng'
+import { int, shuffle, type Rng } from './rng'
 import { realMapGrid, realMapPlan } from './real-map-catalog'
 import { mapPracticeItem } from './real-map-practice'
 import { isCfrGuidedType, tryGenerateCfrGuided } from './cfr-guided-practice'
@@ -12,6 +12,7 @@ export const ADDITION_CARRY_TYPE = 'addition-retenue-guidee'
 export const SUBTRACTION_EXCHANGE_TYPE = 'soustraction-echange-guide'
 export const RULER_SEGMENT_TYPE = 'mesures-lire-segment'
 export const MEASUREMENT_RULER = 'grandeurs-lire-regle'
+export const RULER_QUESTIONS_PER_SHEET = 6
 export const RECTANGLE_MEASURES_TYPE = 'aires-perimetre-rectangle-guide'
 export const TRANSLATION_PRACTICE_TYPE = 'transformations-translation-guidee'
 export const REAL_MAP_TYPE = 'reperage-plan-sion'
@@ -42,25 +43,39 @@ function additionWithCarry(rng: Rng, difficulty: Difficulty, index: number): Mat
   }
 }
 
+export function rulerSegmentCalculation(startMm: number, endMm: number, unit: 'cm' | 'mm'): string {
+  const divisor = unit === 'cm' ? 10 : 1
+  return `${fmt(endMm / divisor)} − ${fmt(startMm / divisor)} = ${fmt((endMm - startMm) / divisor)} ${unit}.`
+}
+
 function measureSegment(rng: Rng, difficulty: Difficulty, index: number): MathItem {
   const guided = index === 0
   const unit = difficulty === 'avance' ? 'mm' : 'cm'
   const startCm = guided && difficulty === 'facile' ? 0 : guided ? int(rng, 1, 2) : int(rng, 3, 5)
   const startMm = startCm * 10 + (unit === 'mm' ? int(rng, 1, 4) : 0)
   const endMm = (startCm + int(rng, 2, 4)) * 10 + (unit === 'mm' ? int(rng, 5, 9) : 0)
-  const divisor = unit === 'cm' ? 10 : 1
-  const start = fmt(startMm / divisor)
-  const end = fmt(endMm / divisor)
-  const length = fmt((endMm - startMm) / divisor)
-
   return {
     layout: 'text',
     rulerSegment: { startMm, endMm, guided },
     prompt: guided
       ? `Lisez les graduations sous les deux points.\nCalculez la longueur en ${unit}.`
       : `Écrivez la longueur du segment en ${unit}.`,
-    answer: `${end} − ${start} = ${length} ${unit}.`,
+    answer: rulerSegmentCalculation(startMm, endMm, unit),
   }
+}
+
+function readGraduations(rng: Rng, count: number): MathItem[] {
+  const firstUnit = int(rng, 0, 1)
+  const units = shuffle(rng, Array.from({ length: count }, (_, index) =>
+    (index + firstUnit) % 2 === 0 ? 'cm' as const : 'mm' as const))
+  return units.map((unit, index) => {
+    const startMm = int(rng, 0, 58)
+    const endMm = startMm + int(rng, 12, Math.min(55, 100 - startMm))
+    return {
+      layout: 'text', rulerSegment: { startMm, endMm, unit, guided: index === 0 },
+      answer: rulerSegmentCalculation(startMm, endMm, unit),
+    }
+  })
 }
 
 export function subtractionExchangeItem(a: number, b: number, guided: boolean): MathItem {
@@ -135,7 +150,8 @@ export function tryGenerateGuidedPractice(
   if (typeId === ADDITION_CARRY_TYPE) {
     return Array.from({ length: count }, (_, index) => additionWithCarry(rng, difficulty, index))
   }
-  if (typeId === RULER_SEGMENT_TYPE || typeId === MEASUREMENT_RULER) {
+  if (typeId === MEASUREMENT_RULER) return readGraduations(rng, count)
+  if (typeId === RULER_SEGMENT_TYPE) {
     return Array.from({ length: count }, (_, index) => measureSegment(rng, difficulty, index))
   }
   if (typeId === SUBTRACTION_EXCHANGE_TYPE) {

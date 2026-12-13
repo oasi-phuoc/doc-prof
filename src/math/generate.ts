@@ -2,7 +2,9 @@ import { withMathObjectQuantities } from './object-quantities'
 import { ALICIA_DOMAIN } from '@/alicia/access'
 import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
-import { buildSplitProducts, isMeasurementWorkshop, measurementWorkshopItems, SPLIT_PRODUCTS, splitProductSize } from './measurement-workshop'
+import { buildSplitProducts, buildUnitStrip, isMeasurementWorkshop, MEASURE_UNIT_STRIP, measurementWorkshopItems,
+  SPLIT_PRODUCTS, splitProductSize, UNIT_STRIPS_PER_SHEET, unitStripValues } from './measurement-workshop'
+import { geometryPractice, measureWithTwoUnits, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildContours, CONTOURS_PER_SHEET, contourValues, FIGURE_CONTOURS } from './geometry-contours'
 import { SCHOOL_NAMING_COUNT, SCHOOL_NAMING_INK } from './figures-school'
 import { isShapeAnswerExercise, OBJECT_SHAPES, SHAPE_ANSWER_FORMATS, shapeAnswerColumns,
@@ -52,7 +54,7 @@ import { BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADD
 import { isProblemStudyType, READ_PROBLEM, readProblemPrompt, UNDERSTAND_PROBLEM } from './problem-study'
 import { COLUMN_GRID_GAP } from './activity-spacing'
 import { GENEVA_MAP_ID } from './real-map-catalog'
-import { REAL_MAP_TYPE } from './guided-practice'
+import { MEASUREMENT_RULER, REAL_MAP_TYPE, RULER_QUESTIONS_PER_SHEET } from './guided-practice'
 import { mapPracticeItem } from './real-map-practice'
 import { splitLogistiquePages, type LogistiquePageLayout } from '@/logistique/pagination'
 import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTypeForDomain } from '@/logistique/catalog'
@@ -747,6 +749,12 @@ export function buildPage(
       block.libreItems.every(item => !item.worksheetPractice?.equalResults)
     const outdatedInstruction =
       oldSuperpositionInstruction ||
+      block.exerciseType === MEASURE_UNIT_STRIP &&
+        /^Imprimez? à 100 %\.\s+Reportez? la longueur de la bande colorée\.$/u.test(savedInstruction ?? '') ||
+      block.exerciseType === geometryPractice.units &&
+        savedInstruction === 'Comparez les deux bandes. Comptez les unités de chaque taille.' ||
+      block.exerciseType === MEASUREMENT_RULER &&
+        savedInstruction === 'Lisez la règle dessinée. Calculez la longueur de chaque segment.' ||
       isShapeAnswerExercise(block.exerciseType) && (
         (Object.keys(SHAPE_ANSWER_FORMATS) as ShapeAnswerFormat[]).some(format =>
           savedInstruction === shapeAnswerInstruction(block.exerciseType, format)) ||
@@ -886,7 +894,16 @@ export function buildPage(
         return sourceId == null || !excludedShapeVocabularyIds.has(sourceId)
       })
       : rawItems
+    const firstWorkshop = displayedItems[0]?.measurementWorkshop
+    const sharedUnitLengths = block.exerciseType === geometryPractice.units && firstWorkshop
+      ? twoUnitWorkshopData(firstWorkshop)?.lengths : undefined
     const items = displayedItems.map<MathItem>((originalItem, index) => {
+      if (block.exerciseType === MEASUREMENT_RULER && originalItem.rulerSegment && !originalItem.rulerSegment.unit) {
+        const unit = originalItem.prompt?.includes('en mm.') || originalItem.answer.endsWith(' mm.') ? 'mm' : 'cm'
+        const oldPrompt = /^(?:Lisez les graduations sous les deux points\.\s+Calculez|Écrivez) la longueur (?:du segment )?en (?:cm|mm)\.$/u
+        originalItem = { ...originalItem, rulerSegment: { ...originalItem.rulerSegment, unit },
+          prompt: oldPrompt.test(originalItem.prompt ?? '') ? undefined : originalItem.prompt }
+      }
       const shapePractice = originalItem.worksheetPractice?.visualShapes
       if (isShapeAnswerExercise(block.exerciseType) && shapePractice && shapePractice.kind !== 'assembly') {
         const visualShapes = withShapeAnswerFormat(shapePractice, block.shapeAnswerFormat ?? 'texte')
@@ -896,6 +913,22 @@ export function buildPage(
           !originalItem.measurementWorkshop.questions[0]?.choiceTable) {
         const measurementWorkshop = buildContours(contourValues(originalItem.measurementWorkshop))
         originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
+      }
+      const workshop = originalItem.measurementWorkshop
+      if (workshop && block.exerciseType === MEASURE_UNIT_STRIP && workshop.unitStrip?.variant !== index) {
+        const sizes = unitStripValues(workshop)
+        if (sizes) {
+          const measurementWorkshop = buildUnitStrip(...sizes, index)
+          originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
+        }
+      }
+      if (workshop && sharedUnitLengths && block.exerciseType === geometryPractice.units) {
+        const data = twoUnitWorkshopData(workshop)
+        if (data && (!workshop.twoUnits || data.index !== index ||
+            data.lengths[0] !== sharedUnitLengths[0] || data.lengths[1] !== sharedUnitLengths[1])) {
+          const measurementWorkshop = measureWithTwoUnits(sharedUnitLengths, data.multiple, index)
+          originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
+        }
       }
       if (block.exerciseType === 'figures-nommer' && originalItem.figureAppearance) {
         originalItem = { ...originalItem, figureAppearance: { ...originalItem.figureAppearance, color: SCHOOL_NAMING_INK } }
@@ -1318,7 +1351,7 @@ function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextP
 export function worksheetActivityCanContinue(type: string): boolean {
   return isWorksheetPractice(type) || isMeasurementWorkshop(type) || chartExerciseTypes.some(entry => entry.id === type) || isFalcProblem(type) || Object.values<string>(mentalTypes).includes(type) || Boolean(picturePracticeCapacity(type, false)) ||
     isMathTopicGlossary(type) || isProblemStudyType(type) || isNumberWorkshop(type) || isIllustratedArithmetic(type) || isConfigurableArithmeticLine(type) ||
-    isGeometryWorkshop(type) || isFigureConstructionType(type) ||
+    isGeometryWorkshop(type) || isFigureConstructionType(type) || type === MEASUREMENT_RULER ||
     [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, SIDE_VIEW, TOP_VIEW,
       'nombres-groupements', 'figures-nommer'].includes(type)
 }
@@ -1334,6 +1367,8 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   const type = block.exerciseType
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
   if (type === FIGURE_CONTOURS) return a5 ? 1 : CONTOURS_PER_SHEET
+  if (type === MEASURE_UNIT_STRIP || type === geometryPractice.units) return a5 ? 1 : UNIT_STRIPS_PER_SHEET
+  if (type === MEASUREMENT_RULER) return a5 ? RULER_QUESTIONS_PER_SHEET / 2 : RULER_QUESTIONS_PER_SHEET
   if (type === SUPERPOSITION_WORKSHOP) return a5 ? 1 : 2
   if (block.items.some(item => item.worksheetPractice?.priority)) return 4
   if (type === DECIMAL_PLACE_VALUE) return a5 ? 1 : DECIMAL_PLACE_PAGE_CAPACITY

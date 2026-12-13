@@ -1,5 +1,6 @@
 import { GrammarCoTrueFalse } from '@/components/item-view/grammar-co-true-false'
 import { FractionChoiceTracks } from '@/components/item-view/worksheet-practice'
+import { TwoUnitReferences } from '@/components/item-view/measurement-workshop'
 import { fillsPictureActivityPage, SUBTRACTION_MENTAL, isMentalArithmetic, isPicturePyramid, mentalArithmeticSettings } from '@/math/arithmetic-pictures'
 import { MentalTable } from '@/components/item-view/mental-practice'
 import { isMentalTable, isOrganisedCalculation } from '@/math/mental-practice'
@@ -604,6 +605,9 @@ export function WorksheetSheet({
               </header>
               )}
               {continuedSlice && sharedCollectionInstructions}
+              {block.items[0]?.measurementWorkshop?.twoUnits && (
+                <TwoUnitReferences lengths={block.items[0].measurementWorkshop.twoUnits.lengths} />
+              )}
               {block.document ? (
                 <div className={`exercise-document is-${block.document.kind}`}>
                   {block.document.title ? <p className="exercise-document-title">{block.document.title}</p> : null}

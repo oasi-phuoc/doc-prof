@@ -1,5 +1,5 @@
 import { int, pick, shuffle, type Rng } from './rng'
-import { geometryPracticeDefinitions } from './geometry-curriculum-practice'
+import { geometryPractice, geometryPracticeDefinitions, twoUnitMeasurements } from './geometry-curriculum-practice'
 import { CONTOURS_PER_SHEET, FIGURE_CONTOURS } from './geometry-contours'
 import { areaPracticeDefinitions, type AreaPracticeValues } from './area-practice'
 import { volumeWorkshopDefinitions } from './volume-workshops'
@@ -12,6 +12,8 @@ export const SPLIT_PRODUCTS = 'multiplication-rectangle-decoupe'
 export const MEASURE_SQUARE_UNITS = 'grandeurs-carreaux'
 export const MEASURE_ELAPSED_TIME = 'grandeurs-durees'
 export const BALANCE_WEIGHTS = 'grandeurs-masses-equilibre'
+export const MEASURE_UNIT_STRIP = 'grandeurs-petits-traits'
+export const UNIT_STRIPS_PER_SHEET = 2
 const splitProductColors = [
   { name: 'Rouge', plural: 'rouges', fill: '#f3b6ac' },
   { name: 'Bleu', plural: 'bleues', fill: '#a8cee8' },
@@ -38,6 +40,8 @@ export type MeasurementWorkshop = {
   marks: DrawingMark[]
   questions: { prompt: string; solution: string; choices?: string[]; choiceTable?: { letters: string[]; checked: string[] } }[]
   splitProducts?: { colors: SplitProductColors; expressions: [string, string] }
+  unitStrip?: { variant: number; labels: [string, string] }
+  twoUnits?: { lengths: [number, number]; multiple: number; index: number }
 }
 
 const line = (points: Point[], options: Partial<Omit<Extract<DrawingMark, { points: Point[] }>, 'kind' | 'points'>> = {}): DrawingMark =>
@@ -159,22 +163,45 @@ export function buildMeasuredSegments(sizes: readonly number[], starts: readonly
   ] }
 }
 
-function unitStrip(rng: Rng): MeasurementWorkshop {
+function unitStrip(rng: Rng, _level: Difficulty, index: number): MeasurementWorkshop {
   const unit = pick(rng, [12, 14, 15, 16, 18])
   const [a, b] = shuffle(rng, [3, 4, 5, 6]).slice(0, 2) as [number, number]
-  return buildUnitStrip(unit, a, b)
+  return buildUnitStrip(unit, a, b, index)
 }
 
-export function buildUnitStrip(unit: number, a: number, b: number): MeasurementWorkshop {
+const unitStripColors = ['#ec9c9a', ...colors]
+const unitStripLabels = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+export function unitStripValues(activity: MeasurementWorkshop): [unit: number, first: number, second: number] | undefined {
+  type Stroke = Extract<DrawingMark, { points: Point[] }>
+  const band = activity.marks.find((mark): mark is Stroke => mark.kind === 'polygon')
+  const segments = activity.marks.filter((mark): mark is Stroke => mark.kind === 'line')
+  if (!band || band.points.length < 2 || segments.length !== 2 || segments.some(mark => mark.points.length !== 2)) return undefined
+  const length = (mark: { points: Point[] }) => mark.points[1]![0] - mark.points[0]![0]
+  const unit = length(band)
+  const a = length(segments[0]!) / unit, b = length(segments[1]!) / unit
+  return unit > 0 && a > 0 && b > 0 && Number.isInteger(a) && Number.isInteger(b) ? [unit, a, b] : undefined
+}
+
+export function buildUnitStrip(unit: number, a: number, b: number, variant = 0): MeasurementWorkshop {
+  const offset = variant * 2 % unitStripLabels.length
+  const first = unitStripLabels[offset]!, second = unitStripLabels[offset + 1]!
   const start = Math.min(15, 115 - Math.max(a, b) * unit)
-  return { width: 119, height: 38, physical: true, marks: [
-    text(22, 6, 'Bande unité'), polygon(rectangle(12, 9, unit, 4), '#ec9c9a'),
-    text(start - 6, 23, 'A'), line([[start, 22], [start + a * unit, 22]], { endMarks: true }),
-    text(start - 6, 33, 'B'), line([[start, 32], [start + b * unit, 32]], { endMarks: true }),
-  ], questions: [
-    question('Reporte la bande unité sur les segments. Combien de bandes couvrent A ? Et B ?', `A = ${a} bandes · B = ${b} bandes`),
-    question('Combien de bandes séparent les deux longueurs ?', String(Math.abs(a - b))),
-  ] }
+  return {
+    width: 119, height: 38, physical: true, unitStrip: { variant, labels: [first, second] },
+    marks: [
+      text(22, 6, 'Bande unité'), polygon(rectangle(12, 9, unit, 4), unitStripColors[variant % unitStripColors.length]),
+      text(start - 6, 23, first), line([[start, 22], [start + a * unit, 22]], { endMarks: true }),
+      text(start - 6, 33, second), line([[start, 32], [start + b * unit, 32]], { endMarks: true }),
+    ],
+    questions: [
+      question(`Combien de bandes couvrent ${first} ?`, String(a)),
+      question(`Combien de bandes couvrent ${second} ?`, String(b)),
+      variant % 2 === 0
+        ? question('Combien de bandes séparent les deux longueurs ?', String(Math.abs(a - b)))
+        : question(`Combien de bandes couvrent ${first} et ${second} en tout ?`, String(a + b)),
+    ],
+  }
 }
 
 function drawSegments(rng: Rng): MeasurementWorkshop {
@@ -545,14 +572,14 @@ export function buildMetamorphosis(a: number, b: number, mode: number, areaPerCe
   ] }
 }
 
-type Builder = (rng: Rng, level: Difficulty) => MeasurementWorkshop
+type Builder = (rng: Rng, level: Difficulty, index: number) => MeasurementWorkshop
 type Definition = readonly [topic: string, label: string, instruction: string, builder: Builder]
 const definitions = {
   ...geometryPracticeDefinitions,
   ...areaPracticeDefinitions,
   ...volumeWorkshopDefinitions,
   'grandeurs-segments-a-mesurer': ['grandeurs-mesures', 'Segments à mesurer et à comparer', 'Imprime à 100 %. Utilise une règle.', measureSegments],
-  'grandeurs-petits-traits': ['grandeurs-mesures', 'Petits traits et bande unité', 'Imprime à 100 %. Reporte la longueur de la bande colorée.', unitStrip],
+  [MEASURE_UNIT_STRIP]: ['grandeurs-mesures', 'Petits traits et bande unité', '', unitStrip],
   'grandeurs-trace-et-mesure': ['grandeurs-mesures', 'Trace et mesure', 'Imprime à 100 %. Commence chaque segment au point donné.', drawSegments],
   'grandeurs-sur-la-ligne': ['grandeurs-mesures', 'Sur la ligne', 'Imprime à 100 %. Place les points à la bonne distance.', pointsAtDistance],
   'grandeurs-comparer-trajets': ['grandeurs-mesures', 'Deux lignes brisées', 'Imprime à 100 %. Compare les longueurs des trajets.', brokenRoutes],
@@ -573,8 +600,11 @@ const definitions = {
 } satisfies Record<string, Definition>
 
 export const measurementWorkshopTypes: ExerciseType[] = Object.entries(definitions).map(([id, [topic, label, instruction]]) => ({
-  id, topic, label, description: instruction, instruction, visual: 'geo',
-  supportsNumberRange: false, preferredColumns: 1, preferredCount: id === FIGURE_CONTOURS ? CONTOURS_PER_SHEET : 1, maxCount: 8,
+  id, topic, label, description: id === MEASURE_UNIT_STRIP ? 'Mesurez et comparez deux segments avec une bande unité.' : instruction,
+  instruction, visual: 'geo', supportsNumberRange: false, preferredColumns: 1,
+  preferredCount: id === FIGURE_CONTOURS ? CONTOURS_PER_SHEET
+    : id === MEASURE_UNIT_STRIP || id === geometryPractice.units ? UNIT_STRIPS_PER_SHEET : 1,
+  maxCount: 8,
 }))
 
 export function isMeasurementWorkshop(type: string): boolean {
@@ -585,10 +615,10 @@ export function measurementWorkshopItems(type: string, count: number, rng: Rng, 
   if (!isMeasurementWorkshop(type)) return undefined
   const [, , , build] = definitions[type as keyof typeof definitions]
   const variants = shuffle(rng, [0, 1, 2, 3])
-  return Array.from({ length: Math.min(count, 8) }, (_, index) => {
-    const measurementWorkshop = type === 'mesures-aires-metamorphoses'
-      ? metamorphosis(rng, level, variants[index % variants.length])
-      : build(rng, level)
+  const size = Math.min(count, 8)
+  const workshops = type === geometryPractice.units ? twoUnitMeasurements(rng, size) : Array.from({ length: size }, (_, index) =>
+    type === 'mesures-aires-metamorphoses' ? metamorphosis(rng, level, variants[index % variants.length]) : build(rng, level, index))
+  return workshops.map(measurementWorkshop => {
     return { layout: 'picture-math', hideItemNumber: true, measurementWorkshop,
       answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
   })

@@ -7901,6 +7901,15 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .worksheet-diagram-png[data-diagram-width-mm] { object-fit: fill; }
 .worksheet-diagram-png.coord-grid[data-diagram-fit] { max-width: 100%; height: auto !important; }
 .math-ruler-segment { display: block; max-width: none; font-size: 13px; }
+.math-ruler-measurement {
+  display: grid; grid-template-columns: minmax(0, 1fr) 4em 1.8em; align-items: center; gap: .5em;
+}
+.math-ruler-measurement .math-ruler-segment { width: 100%; max-width: 113mm; height: auto; }
+.math-ruler-answer {
+  display: grid; place-items: center; width: 100%; min-height: 1.85em;
+  border: 1px solid var(--math-answer-color, var(--purple)); border-radius: 2px;
+}
+.math-ruler-answer strong { color: var(--math-answer-color, var(--purple)); }
 .math-ruler-segment text, .math-ruler-end { fill: currentColor; }
 .math-ruler-guide, .math-ruler-end { color: #174a7e; }
 .math-ruler-guide { stroke: currentColor; }

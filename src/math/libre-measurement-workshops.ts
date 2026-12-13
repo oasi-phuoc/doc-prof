@@ -1,6 +1,8 @@
 import { numericQuestionModel, control } from './libre-question-values'
+import { lcm } from './column-arith'
 import { areaHalfCells, buildFirstQuadrant, buildMissingPile, cubeLayers,
-  geometryPractice, measureWithTwoUnits, planScale, readProtractor, reduceOnGrid, sharedPerimeter } from './geometry-curriculum-practice'
+  geometryPractice, measureWithTwoUnits, planScale, readProtractor, reduceOnGrid, sharedPerimeter,
+  TWO_UNITS_MAX_LENGTH, TWO_UNITS_MAX_REFERENCE_LENGTH, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildContours, contourBank, contourValues } from './geometry-contours'
 import { BALANCE_WEIGHTS, buildAlignedPoints, buildAreasToSort, buildBalanceWeights, buildBrokenRoutes, buildFloorboards,
   buildHiddenSides, buildLineRelationships, buildMetamorphosis, buildPolygonMeasures, buildQuadrilateralClassification,
@@ -28,7 +30,6 @@ const choice = (label: string, options: readonly string[]): Field => ({ label, o
 const length = (name: string, unit = 'cm', max = 999) => field(name + ' (' + unit + ')', .01, max, false)
 const labels = (workshop: MeasurementWorkshop, unit: string) => workshop.marks.flatMap(mark =>
   mark.kind === 'text' && mark.text.endsWith(' ' + unit) ? [Number(mark.text.slice(0, -unit.length - 1).replace(',', '.'))] : [])
-const answers = (workshop: MeasurementWorkshop) => workshop.questions.map(({ solution }) => Number(solution))
 const letters = (count: number) => Array.from({ length: count }, (_, i) => String.fromCharCode(65 + i))
 
 function replaceChoice(values: number[], position: number, previous: number[]) {
@@ -38,12 +39,6 @@ function replaceChoice(values: number[], position: number, previous: number[]) {
 }
 
 const setups: Partial<Record<string, Setup>> = {
-  [geometryPractice.units]: {
-    fields: [field('Nombre de grandes unités', 1, 12), field('Petites unités dans une grande', 2, 12)],
-    build: ([groups, ratio]) => groups! * ratio! <= 36 ? measureWithTwoUnits(groups!, ratio!)
-      : 'Gardez au plus 36 petites unités pour que les bandes restent lisibles.',
-    recover: saved => answers(saved).slice(1),
-  },
   [geometryPractice.protractor]: {
     fields: [field('Mesure de l’angle (°)', 5, 175), choice('Côté du zéro', ['À gauche', 'À droite'])],
     build: ([degrees, right]) => readProtractor(degrees!, Boolean(right)),
@@ -294,6 +289,26 @@ const setups: Partial<Record<string, Setup>> = {
 export function measurementWorkshopGeometryEditor(item: MathItem, type: string) {
   const activity = item.measurementWorkshop
   if (!activity) return
+  if (type === geometryPractice.units) {
+    const data = twoUnitWorkshopData(activity)
+    if (!data) return
+    const { lengths, multiple, index } = data
+    const step = lcm(...lengths)
+    const editsReferences = index === 0
+    const controls = [control('Longueur à mesurer (mm)', step * multiple, 1, TWO_UNITS_MAX_LENGTH)]
+    if (editsReferences) controls.push(
+      control('Longueur de l’unité A (mm)', lengths[0], 1, TWO_UNITS_MAX_REFERENCE_LENGTH),
+      control('Longueur de l’unité B (mm)', lengths[1], 1, TWO_UNITS_MAX_REFERENCE_LENGTH),
+    )
+    return numericQuestionModel(item, true)(controls, ([length, first, second]) => {
+      const units: [number, number] = editsReferences ? [first!, second!] : lengths
+      const commonLength = lcm(...units)
+      if (units[0] === units[1]) return 'Choisissez deux unités de longueurs différentes.'
+      if (commonLength > TWO_UNITS_MAX_LENGTH) return 'Choisissez des unités qui couvrent une même longueur entière sur la fiche.'
+      const workshop = measureWithTwoUnits(units, Math.round(length! / commonLength), index)
+      return { measurementWorkshop: workshop, answer: workshop.questions.map(({ solution }) => solution).join(' · ') }
+    })
+  }
   if (type === geometryPractice.contours) {
     const values = contourValues(activity)
     if (![4, 5].includes(values.length) || values.some(value => !contourBank[value])) return

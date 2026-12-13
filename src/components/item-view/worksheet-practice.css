@@ -12,8 +12,18 @@
   line-height: 1;
   color: white;
 }
-.contour-practice { border: 1px solid #d6d4da; border-radius: 6px; padding: .65em .85em; break-inside: avoid; }
-.contour-practice .measurement-drawing { margin-block: 0; }
+:is(.contour-practice, .unit-strip-practice) {
+  border: 1px solid #d6d4da; border-radius: 6px; padding: .65em .85em; break-inside: avoid;
+}
+:is(.contour-practice, .unit-strip-practice, .measurement-unit-references) .measurement-drawing { margin-block: 0; }
+:is(.unit-strip-practice, .measurement-unit-references) .measurement-drawing { print-color-adjust: exact; }
+.unit-strip-instruction { margin: 0; }
+.unit-strip-practice .practice-row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75em; }
+.unit-strip-practice .practice-answer {
+  display: grid; place-items: center; box-sizing: border-box;
+  width: 2.2em; height: 2.2em; border: 1px solid var(--math-answer-color, var(--purple)); border-radius: 2px;
+}
+.a5-half .unit-strip-practice { padding-inline: .35em; }
 .practice-letter-table { width: 100%; max-width: 30rem; margin-inline: auto; text-align: center; table-layout: fixed; border-collapse: collapse; }
 .practice-letter-table :is(th, td) { border: 0; padding: .05em 0; }
 .practice-letter-table .practice-place-check { vertical-align: middle; }

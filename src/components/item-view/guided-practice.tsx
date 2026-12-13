@@ -1,6 +1,7 @@
 import { columnItem, fmt } from '@/math/column-arith'
 import { ADDITION_CARRY_TYPE, RULER_SEGMENT_TYPE, SUBTRACTION_EXCHANGE_TYPE, subtractionExchangeItem } from '@/math/guided-practice'
-import type { MathItem } from '@/math/types'
+import { renderMathInstruction } from '@/components/sheet-copy'
+import type { MathItem, PreviewMode } from '@/math/types'
 import { ColumnOp } from './columns'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
 
@@ -10,9 +11,10 @@ const rulerWidthMm = 113
 const rulerHeight = 70
 const rulerX = (millimetres: number) => 16 + rulerUnitsPerMm * millimetres
 
-export function RulerSegmentFigure({ segment, showPositions = false }: {
+export function RulerSegmentFigure({ segment, showPositions = false, fullWidth = false }: {
   segment: NonNullable<MathItem['rulerSegment']>
   showPositions?: boolean
+  fullWidth?: boolean
 }) {
   const { startMm, endMm, guided } = segment
   const start = rulerX(startMm)
@@ -21,8 +23,9 @@ export function RulerSegmentFigure({ segment, showPositions = false }: {
     <RasterDiagram
       className="math-ruler-segment"
       viewBox={`0 0 ${rulerUnitsPerMm * rulerWidthMm} ${rulerHeight}`}
-      width={`${rulerWidthMm}mm`}
-      height={`${rulerHeight / rulerUnitsPerMm}mm`}
+      width={fullWidth ? '100%' : `${rulerWidthMm}mm`}
+      height={fullWidth ? undefined : `${rulerHeight / rulerUnitsPerMm}mm`}
+      fit={fullWidth}
       role="img"
       aria-label={`Sur la règle, le segment part de ${fmt(startMm / 10)} cm et arrive à ${fmt(endMm / 10)} cm.`}
     >
@@ -53,6 +56,25 @@ export function RulerSegmentFigure({ segment, showPositions = false }: {
       ))}
     </RasterDiagram>
   )
+}
+
+export function RulerMeasurementRow({ segment, prompt, mode }: {
+  segment: NonNullable<MathItem['rulerSegment']>
+  prompt?: string
+  mode: PreviewMode
+}) {
+  const { startMm, endMm, unit } = segment
+  const length = fmt((endMm - startMm) / (unit === 'cm' ? 10 : 1))
+  return <>
+    {prompt && <p className="prompt-stack-text">{renderMathInstruction(prompt)}</p>}
+    <div className="math-ruler-measurement">
+      <RulerSegmentFigure segment={segment} fullWidth />
+      <span className="math-ruler-answer" aria-label={mode === 'answers' ? `${length} ${unit}` : `Réponse en ${unit}`}>
+        {mode === 'answers' && <strong>{length}</strong>}
+      </span>
+      <span>{unit}</span>
+    </div>
+  </>
 }
 
 const carryExample: MathItem = {

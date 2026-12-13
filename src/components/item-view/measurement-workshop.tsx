@@ -1,4 +1,5 @@
 import type { DrawingMark, MeasurementWorkshop } from '@/math/measurement-workshop'
+import { twoUnitReferences } from '@/math/geometry-curriculum-practice'
 import { renderMathInstruction } from '@/components/sheet-copy'
 import './worksheet-practice.css'
 
@@ -44,15 +45,26 @@ export function MeasurementDrawing({ activity, show, alt }: {
   </svg>
 }
 
+export function TwoUnitReferences({ lengths }: { lengths: [number, number] }) {
+  return <div className="measurement-unit-references">
+    <MeasurementDrawing activity={twoUnitReferences(lengths)} show={false} alt="Bandes de référence A et B" />
+  </div>
+}
+
 export function MeasurementWorkshopView({ activity, show, draftGrid }: {
   activity: MeasurementWorkshop
   show: boolean
   draftGrid: boolean
 }) {
-  const { splitProducts } = activity
+  const { splitProducts, unitStrip, twoUnits } = activity
   const letterTables = activity.questions.some(({ choiceTable }) => choiceTable)
-  return <div className={`worksheet-practice${letterTables ? ' contour-practice' : ''}`}>
-    <MeasurementDrawing activity={activity} show={show} alt="Figure de l’exercice" />
+  const stripExercise = unitStrip || twoUnits
+  return <div className={`worksheet-practice${letterTables ? ' contour-practice' : ''}${stripExercise ? ' unit-strip-practice' : ''}`}>
+    {unitStrip && <p className="unit-strip-instruction">{renderMathInstruction(
+      `Reportez la longueur de la bande colorée sur les segments ${unitStrip.labels[0]} et ${unitStrip.labels[1]}.`,
+    )}</p>}
+    <MeasurementDrawing activity={activity} show={show} alt={twoUnits ? 'Bande à mesurer' : unitStrip
+      ? `Bande unité et segments ${unitStrip.labels.join(' et ')}` : 'Figure de l’exercice'} />
     {activity.calculationDraft && <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul" />}
     {activity.questions.map(({ prompt, solution, choices, choiceTable }, index) => <div className="practice-row" key={prompt}>
       <p>{splitProducts && <b className="practice-question-number">{index + 1}. </b>}{renderMathInstruction(prompt)}</p>

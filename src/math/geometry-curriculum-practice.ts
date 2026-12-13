@@ -1,5 +1,6 @@
 import type { DrawingMark, MeasurementWorkshop } from './measurement-workshop'
 import { drawContours, FIGURE_CONTOURS } from './geometry-contours'
+import { lcm } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
 
 type Point = readonly [number, number]
@@ -40,25 +41,68 @@ export function squareConstruction(): MeasurementWorkshop {
   ], questions: [] }
 }
 
-export function measureWithTwoUnits(groups: number, ratio: number): MeasurementWorkshop {
-  const small = Math.min(11, 138 / (groups * ratio))
-  const large = small * ratio
-  const start = (150 - groups * large) / 2
-  const strip = (size: number, count: number, y: number, fill: string) =>
-    Array.from({ length: count }, (_, i) => rectangle(start + i * size, y, size, 6, fill))
+export const TWO_UNITS_MAX_LENGTH = 108
+export const TWO_UNITS_MAX_REFERENCE_LENGTH = 87
+const referenceColors = [blue, green]
+const measuredStripColors = [coral, '#dcd1e9']
+const referencePairs: [number, number][] = [[6, 8], [6, 9], [8, 12], [10, 15], [12, 18], [12, 16], [10, 20], [8, 16]]
+
+export function twoUnitTheoryDiagram(): MeasurementWorkshop {
+  const strips = (size: number, count: number, y: number, fill: string) =>
+    Array.from({ length: count }, (_, i) => rectangle(31 + i * size, y, size, 6, fill))
   return {
-    values: [groups, ratio], width: 150, height: 54, marks: [
-    label(75, 6, 'Longueur à mesurer'),
-    line([[start, 12], [start + groups * large, 12]], { endMarks: true }),
-    label(75, 22, 'Avec la petite unité'),
-    ...strip(small, groups * ratio, 26, blue),
-    label(75, 42, 'Avec la grande unité'),
-    ...strip(large, groups, 46, green),
-  ], questions: [
-    answer('Combien de petites unités mesurent cette longueur ?', String(groups * ratio)),
-    answer('Combien de grandes unités mesurent cette longueur ?', String(groups)),
-    answer('Combien de petites unités font une grande unité ?', String(ratio)),
-  ] }
+    width: 150, height: 54, marks: [
+      label(75, 6, 'Longueur à mesurer'),
+      line([[31, 12], [119, 12]], { endMarks: true }),
+      label(75, 22, 'Avec la petite unité'), ...strips(11, 8, 26, blue),
+      label(75, 42, 'Avec la grande unité'), ...strips(22, 4, 46, green),
+    ],
+    questions: [],
+  }
+}
+
+export function twoUnitReferences(lengths: [number, number]): MeasurementWorkshop {
+  return {
+    width: 119, height: 20, physical: true,
+    marks: lengths.flatMap((size, index) => {
+      const y = 2 + index * 9
+      return [label(5, y + 4, index === 0 ? 'Unité A' : 'Unité B', 'start'),
+        rectangle(27, y, size, 6, referenceColors[index])]
+    }),
+    questions: [],
+  }
+}
+
+export function measureWithTwoUnits(lengths: [number, number], multiple: number, index = 0): MeasurementWorkshop {
+  const [unitA, unitB] = lengths
+  const step = lcm(unitA, unitB)
+  const fittedMultiple = Math.max(1, Math.min(Math.floor(TWO_UNITS_MAX_LENGTH / step), multiple))
+  const length = step * fittedMultiple
+  return {
+    twoUnits: { lengths, multiple: fittedMultiple, index }, width: 119, height: 12, physical: true,
+    marks: [rectangle(5, 3, length, 6, measuredStripColors[index % measuredStripColors.length])],
+    questions: [
+      answer('Combien d’unités A mesurent cette longueur ?', String(length / unitA)),
+      answer('Combien d’unités B mesurent cette longueur ?', String(length / unitB)),
+    ],
+  }
+}
+
+export function twoUnitMeasurements(rng: Rng, count: number): MeasurementWorkshop[] {
+  const lengths = pick(rng, referencePairs)
+  const step = lcm(...lengths)
+  const multiples = shuffle(rng, Array.from({ length: Math.floor(TWO_UNITS_MAX_LENGTH / step) }, (_, index) => index + 1)
+    .filter(multiple => multiple * step >= 32))
+  return Array.from({ length: count }, (_, index) => measureWithTwoUnits(lengths, multiples[index % multiples.length]!, index))
+}
+
+export function twoUnitWorkshopData(workshop: MeasurementWorkshop) {
+  if (workshop.twoUnits) return workshop.twoUnits
+  const [multiple, ratio] = workshop.values ?? []
+  if (!multiple || !ratio) return undefined
+  const unitA = Math.max(1, Math.min(11, Math.floor(TWO_UNITS_MAX_LENGTH / (multiple * ratio)),
+    Math.floor(TWO_UNITS_MAX_REFERENCE_LENGTH / ratio)))
+  return { lengths: [unitA, unitA * ratio] as [number, number], multiple, index: 0 }
 }
 
 export function readProtractor(degrees: number, fromRight: boolean): MeasurementWorkshop {
@@ -247,11 +291,8 @@ export const geometryPractice = {
 
 export const geometryPracticeDefinitions = {
   [geometryPractice.contours]: ['figures', 'Contours ouverts et polygones', 'Observez les contours. Cochez ou écrivez vos réponses.', drawContours],
-  [geometryPractice.units]: ['grandeurs-mesures', 'Une longueur, deux unités', 'Comparez les deux bandes. Comptez les unités de chaque taille.',
-    (rng: Rng) => {
-      const ratio = int(rng, 2, 3)
-      return measureWithTwoUnits(int(rng, 2, ratio === 3 ? 4 : 6), ratio)
-    }],
+  [geometryPractice.units]: ['grandeurs-mesures', 'Une longueur, deux unités', 'Mesurez chaque longueur avec les unités A et B.',
+    (rng: Rng) => twoUnitMeasurements(rng, 1)[0]!],
   [geometryPractice.protractor]: ['proprietes-formes', 'Lire un rapporteur', 'Suivez le côté de l’angle placé sur le rapporteur. Choisissez la graduation qui commence à 0°.',
     (rng: Rng) => readProtractor(int(rng, 3, 15) * 10, int(rng, 0, 1) === 1)],
   [geometryPractice.piles]: ['vues-solides', 'Retrouver une pile de cubes', 'Les nombres indiquent la hauteur des piles. Une case avec 0 est vide.', missingPile],

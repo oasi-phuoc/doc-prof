@@ -4,7 +4,7 @@ import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, sequenceValues, squareCollection, SQUARE_COLLECTION_MAX_SIDE, type NumberWorkshop } from './numeracy-workshop'
-import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasuredSegments, buildPointsAtDistance, buildSplitProducts, buildUnitStrip, SPLIT_PRODUCTS, splitProductSize, type MeasurementWorkshop } from './measurement-workshop'
+import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasuredSegments, buildPointsAtDistance, buildSplitProducts, buildUnitStrip, MEASURE_UNIT_STRIP, SPLIT_PRODUCTS, splitProductSize, unitStripValues, type MeasurementWorkshop } from './measurement-workshop'
 import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, buildSkiChart, chartExerciseTypes, type ReadingChart } from './reading-charts'
 import { numberRiddle } from './number-riddles'
 import { createRng } from './rng'
@@ -22,7 +22,7 @@ import { measurementWorkshopGeometryEditor } from './libre-measurement-workshops
 import { isMeasurementWorkshop } from './measurement-workshop'
 
 const measurementTypes = new Set([
-  'grandeurs-segments-a-mesurer', 'grandeurs-petits-traits', 'grandeurs-trace-et-mesure',
+  'grandeurs-segments-a-mesurer', MEASURE_UNIT_STRIP, 'grandeurs-trace-et-mesure',
   'grandeurs-sur-la-ligne', 'figures-comparer-angles', 'mesures-aires-decompositions', SPLIT_PRODUCTS,
 ])
 
@@ -225,14 +225,16 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
         values => new Set(values).size !== values.length ? 'Utilisez quatre longueurs différentes pour pouvoir les classer.'
           : updated(buildMeasuredSegments(values, starts)), mathObjects('Segment', 'Segments', lengths.length))
     }
-    if (type === 'grandeurs-petits-traits' && lengths.length === 2) {
-      const strip = marks.find(mark => mark.kind === 'polygon')
-      if (!strip || strip.kind !== 'polygon') return undefined
-      const unit = strip.points[1]![0] - strip.points[0]![0]
+    if (type === MEASURE_UNIT_STRIP) {
+      const values = unitStripValues(item.measurementWorkshop)
+      if (!values) return undefined
+      const [unit, first, second] = values
+      const { variant, labels } = item.measurementWorkshop.unitStrip ?? { variant: 0, labels: ['A', 'B'] }
       return model([control('Longueur de la bande unité (mm)', unit, 1, 30),
-        ...lengths.map((value, index) => control(`Nombre de bandes pour ${'AB'[index]}`, value / unit, 1, 10))], ([length, a, b]) =>
+        control(`Nombre de bandes pour ${labels[0]}`, first, 1, 10),
+        control(`Nombre de bandes pour ${labels[1]}`, second, 1, 10)], ([length, a, b]) =>
         Math.max(a!, b!) * length! > 108 ? 'Les segments doivent tenir à leur taille réelle sur la fiche.'
-          : updated(buildUnitStrip(length!, a!, b!)))
+          : updated(buildUnitStrip(length!, a!, b!, variant)))
     }
     if (type === 'grandeurs-trace-et-mesure' && lengths.length === 3) {
       return model(lengths.map((value, index) => control(`Longueur ${['AB', 'CD', 'EF'][index]} (mm)`, value, 1, 100)),

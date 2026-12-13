@@ -1,4 +1,4 @@
-import { areaHalfCells, cubeLayers, measureWithTwoUnits, planScale, readProtractor, reduceOnGrid, sharedPerimeter, squareConstruction } from './geometry-curriculum-practice'
+import { areaHalfCells, cubeLayers, planScale, readProtractor, reduceOnGrid, sharedPerimeter, squareConstruction, twoUnitTheoryDiagram } from './geometry-curriculum-practice'
 import { buildContours } from './geometry-contours'
 import { areaUnitSquare, equalAreaRectangles, rhombusDiagonals, scaledArea } from './area-practice'
 import { townReliefIllustration } from './town-map-relief'
@@ -97,7 +97,7 @@ export const geometryCurriculumLessons = {
     recall: 'La longueur de l’objet reste la même si on change d’unité.',
     context: 'Une même bande est mesurée avec deux unités de taille différente.',
     examples: [['Petite unité', 'Sept petites unités ne couvrent pas toute la longueur.', 'Il en faut 8.'], ['Grande unité', 'Une grande unité mesure autant que deux petites unités.', '8 ÷ 2 = 4 grandes unités.']],
-    studyDiagram: measureWithTwoUnits(4, 2),
+    studyDiagram: twoUnitTheoryDiagram(),
     visualAlt: 'Le même segment est couvert par huit petites unités ou quatre grandes unités.',
   }),
   'grandeurs-regle': lesson({

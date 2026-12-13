@@ -38,7 +38,9 @@ export const geometryFoundationsVisuals: Record<string, ReactNode> = {
       ))}
     </div>
   </div>,
-  'grandeurs-regle': <RulerSegmentFigure segment={{ startMm: 20, endMm: 75, guided: true }} showPositions />,
+  'grandeurs-regle': <div className="math-study-ruler">
+    <RulerSegmentFigure segment={{ startMm: 20, endMm: 75, guided: true }} showPositions fullWidth />
+  </div>,
   'grandeurs-superposition': drawing({
     width: 86, height: 34, questions: [],
     marks: [

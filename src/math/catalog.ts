@@ -50,6 +50,7 @@ import {
   MEASUREMENT_RULER,
   REAL_MAP_TYPE,
   RECTANGLE_MEASURES_TYPE,
+  RULER_QUESTIONS_PER_SHEET,
   RULER_SEGMENT_TYPE,
   SUBTRACTION_EXCHANGE_TYPE,
   TRANSLATION_PRACTICE_TYPE,
@@ -966,7 +967,9 @@ export const exerciseTypes: ExerciseType[] = [
   t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures', 'Reconnaître des figures de mêmes dimensions par déplacement ou retournement.', 2, 4),
-  t(MEASUREMENT_RULER, MEASUREMENT_TOPIC, 'Lire les deux graduations', 'Mesurer un segment qui peut commencer après le zéro de la règle.', 'Lisez la règle dessinée. Calculez la longueur de chaque segment.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
+  t(MEASUREMENT_RULER, MEASUREMENT_TOPIC, 'Lire les graduations', 'Mesurer un segment qui peut commencer après le zéro de la règle.', 'Écrivez la longueur de chaque segment dans l’unité indiquée.', 'geo', {
+    preferredColumns: 1, preferredCount: RULER_QUESTIONS_PER_SHEET, maxCount: RULER_QUESTIONS_PER_SHEET, supportsNumberRange: false,
+  }),
   t('mesures-segments', 'conversions', 'Mesurer des segments à la règle', 'Mesurer des segments à taille réelle puis comparer leurs longueurs.', 'Imprimez à 100 %, puis mesurez chaque segment et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
   t(RULER_SEGMENT_TYPE, 'conversions', 'Lire un segment sur une règle', 'Calculer une longueur avec les deux graduations d’une règle dessinée.', 'Trouvez la longueur de chaque segment.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(LENGTH_PRACTICE, 'conversions', 'Additionner des cm et des mm', 'Convertir en millimètres puis additionner deux longueurs.', 'Calculez chaque longueur totale en mm.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),

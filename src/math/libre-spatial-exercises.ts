@@ -1,8 +1,7 @@
 import { fmt } from './column-arith'
-import { MEASUREMENT_RULER } from './guided-practice'
+import { MEASUREMENT_RULER, rulerSegmentCalculation, TRANSLATION_GRID, translatePoint } from './guided-practice'
 import { isMeasurementScaleType } from './measurement-practice'
 import { CFR_GRID, cfrPrompt, cfrSolution, transformedPoint, type CfrGuidedPractice } from './cfr-guided-practice'
-import { TRANSLATION_GRID, translatePoint } from './guided-practice'
 import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import { realMapGrid, realMapPlan } from './real-map-catalog'
@@ -128,13 +127,15 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
   }
   if (item.rulerSegment) {
     const segment = item.rulerSegment
-    const mm = (item.prompt ?? '').includes('en mm')
-    const ratio = mm ? 1 : 10
-    return model([control('Départ sur la règle (mm)', segment.startMm, 0, 99),
-      control('Arrivée sur la règle (mm)', segment.endMm, 1, 100)], ([startMm, endMm]) => {
+    const unit = segment.unit ?? ((item.prompt ?? '').includes('en mm') ? 'mm' : 'cm')
+    const fields = [control('Départ sur la règle (mm)', segment.startMm, 0, 99),
+      control('Arrivée sur la règle (mm)', segment.endMm, 1, 100)]
+    return model(segment.unit ? [...fields, { ...control('Unité de réponse', Number(unit === 'mm'), 0, 1),
+      options: ['cm', 'mm'] }] : fields, ([startMm, endMm, choice]) => {
       if (startMm! >= endMm!) return 'Placez l’arrivée après le départ sur la règle.'
-      const answer = `${fmt(endMm! / ratio)} − ${fmt(startMm! / ratio)} = ${fmt((endMm! - startMm!) / ratio)} ${mm ? 'mm' : 'cm'}.`
-      return { rulerSegment: { ...segment, startMm: startMm!, endMm: endMm! }, answer }
+      const nextUnit = choice == null ? unit : choice === 0 ? 'cm' : 'mm'
+      const rulerSegment = { ...segment, startMm: startMm!, endMm: endMm!, ...(segment.unit && { unit: nextUnit }) }
+      return { rulerSegment, answer: rulerSegmentCalculation(rulerSegment.startMm, rulerSegment.endMm, nextUnit) }
     })
   }
   if (item.lengthPractice) {

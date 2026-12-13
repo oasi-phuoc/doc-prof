@@ -25,6 +25,12 @@
   gap: var(--addition-gap);
 }
 
+.math-study-discovery:has(figure + .math-study-context):has(.math-study-ruler) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.math-study-ruler .math-ruler-segment { width: 100%; height: auto; }
+
 .math-study-discovery figure > img {
   display: block;
   width: 100%;

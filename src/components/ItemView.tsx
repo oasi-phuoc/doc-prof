@@ -105,7 +105,7 @@ import { SpatialReasoningView } from './item-view/spatial-reasoning'
 import { TableAndGraph } from './item-view/function-practice'
 import { AreaFigures, SolidViewChoices } from './item-view/geometry-practice'
 import { MeasurementScale, MeasurementUnitChoice } from './item-view/measurement-practice'
-import { RulerSegmentFigure } from './item-view/guided-practice'
+import { RulerMeasurementRow, RulerSegmentFigure } from './item-view/guided-practice'
 import { CfrGuidedView } from './item-view/cfr-guided'
 import { RectangleMeasuresPractice, TranslationPractice } from './item-view/guided-geometry'
 import { RealMapFigure, RealMapQuestions } from './item-view/real-map'
@@ -266,7 +266,7 @@ export function ItemView({
   /** Inline (ex. substitution) : brouillon seulement si le chip grille est branché. */
   const isInlineDraft = item.layout === 'inline' && Boolean(onToggleDraftGrid)
   const isDraftPad = isProblem || isEquation || isGeoCalc || isAlgebraDraft || isInlineDraft || item.measurementWorkshop?.calculationDraft
-  const isStackedText = item.layout === 'text' && !item.aliciaVoca && !item.problemStudy && !item.numberDrawing && !item.countingCase && !item.figureConstruction && !item.geometryWorkshop && !item.numberWorkshop && !item.trail && !item.snackTable && !item.illustratedArithmetic && !isProblem && !item.rectangleMeasures && !item.translationPractice && !item.sionMap && !item.cfrGuided && !item.commonNumberLists
+  const isStackedText = item.layout === 'text' && !item.aliciaVoca && !item.problemStudy && !item.numberDrawing && !item.countingCase && !item.figureConstruction && !item.geometryWorkshop && !item.numberWorkshop && !item.trail && !item.snackTable && !item.illustratedArithmetic && !isProblem && !item.rectangleMeasures && !item.translationPractice && !item.sionMap && !item.cfrGuided && !item.commonNumberLists && !item.rulerSegment?.unit
   const isOralSelect = item.layout === 'select' && item.selectVariant === 'oral'
   const resolvedOralMode = oralAnswerMode ?? item.answerMode ?? 'qcm'
   const oralItem = isOralSelect ? { ...item, answerMode: resolvedOralMode } : item
@@ -629,7 +629,9 @@ export function ItemView({
         {item.parkPerimeter && <ParkPerimeterView practice={item.parkPerimeter} mode={mode} />}
         {item.spatialReasoning && <SpatialReasoningView practice={item.spatialReasoning} mode={mode} showDrawingExample={showSolidDrawingExample} />}
         {item.measureScale && <MeasurementScale scale={item.measureScale} />}
-        {item.rulerSegment && <RulerSegmentFigure segment={item.rulerSegment} />}
+        {item.rulerSegment && (item.rulerSegment.unit
+          ? <RulerMeasurementRow segment={item.rulerSegment} prompt={item.prompt} mode={mode} />
+          : <RulerSegmentFigure segment={item.rulerSegment} />)}
         {item.conversionPractice && <ConversionPracticeVisual item={item} mode={mode} />}
         {item.rectangleMeasures && <RectangleMeasuresPractice rectangle={item.rectangleMeasures} mode={mode} />}
         {item.translationPractice && <TranslationPractice practice={item.translationPractice} mode={mode} />}
