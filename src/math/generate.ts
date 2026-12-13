@@ -5,6 +5,7 @@ import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, buildUnitStrip, isMeasurementWorkshop, MEASURE_UNIT_STRIP, measurementWorkshopItems,
   SPLIT_PRODUCTS, splitProductSize, UNIT_STRIPS_PER_SHEET, unitStripValues } from './measurement-workshop'
 import { geometryPractice, measureWithTwoUnits, twoUnitWorkshopData } from './geometry-curriculum-practice'
+import { buildMeasuredSegments, MEASURE_SEGMENTS, measuredSegmentLengths, SEGMENT_FIGURES_PER_SHEET } from './measured-segments'
 import { buildContours, CONTOURS_PER_SHEET, contourValues, FIGURE_CONTOURS } from './geometry-contours'
 import { SCHOOL_NAMING_COUNT, SCHOOL_NAMING_INK } from './figures-school'
 import { isShapeAnswerExercise, OBJECT_SHAPES, SHAPE_ANSWER_FORMATS, shapeAnswerColumns,
@@ -749,6 +750,8 @@ export function buildPage(
       block.libreItems.every(item => !item.worksheetPractice?.equalResults)
     const outdatedInstruction =
       oldSuperpositionInstruction ||
+      block.exerciseType === MEASURE_SEGMENTS &&
+        /^Imprimez? à 100 %\.\s+Utilisez? une règle\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === MEASURE_UNIT_STRIP &&
         /^Imprimez? à 100 %\.\s+Reportez? la longueur de la bande colorée\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === geometryPractice.units &&
@@ -915,6 +918,20 @@ export function buildPage(
         originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
       }
       const workshop = originalItem.measurementWorkshop
+      if (workshop && block.exerciseType === MEASURE_SEGMENTS && !workshop.measuredSegments) {
+        const lengths = measuredSegmentLengths(workshop)
+        if (lengths) {
+          const first = result.items[0]?.measurementWorkshop?.measuredSegments
+          const alternative = index % 2 !== 0
+          const options = result.items[index]?.measurementWorkshop?.measuredSegments ?? {
+            seed: blockGenerationSeed + index * 7919,
+            unit: (first?.unit === 'cm') !== alternative ? 'cm' as const : 'mm' as const,
+            descending: Boolean(first?.descending) !== alternative,
+          }
+          const measurementWorkshop = buildMeasuredSegments(lengths, options)
+          originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
+        }
+      }
       if (workshop && block.exerciseType === MEASURE_UNIT_STRIP && workshop.unitStrip?.variant !== index) {
         const sizes = unitStripValues(workshop)
         if (sizes) {
@@ -1367,6 +1384,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   const type = block.exerciseType
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
   if (type === FIGURE_CONTOURS) return a5 ? 1 : CONTOURS_PER_SHEET
+  if (type === MEASURE_SEGMENTS) return a5 ? 1 : SEGMENT_FIGURES_PER_SHEET
   if (type === MEASURE_UNIT_STRIP || type === geometryPractice.units) return a5 ? 1 : UNIT_STRIPS_PER_SHEET
   if (type === MEASUREMENT_RULER) return a5 ? RULER_QUESTIONS_PER_SHEET / 2 : RULER_QUESTIONS_PER_SHEET
   if (type === SUPERPOSITION_WORKSHOP) return a5 ? 1 : 2

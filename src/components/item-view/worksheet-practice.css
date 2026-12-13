@@ -24,6 +24,18 @@
   width: 2.2em; height: 2.2em; border: 1px solid var(--math-answer-color, var(--purple)); border-radius: 2px;
 }
 .a5-half .unit-strip-practice { padding-inline: .35em; }
+.measured-segments-practice { break-inside: avoid; }
+.measured-segments-practice > p { margin: 0; }
+.measured-segments-practice .measurement-drawing { margin-block: 0; print-color-adjust: exact; }
+.measured-segments-frame { fill: none; stroke: #a3a1aa; stroke-width: .35; }
+.measured-segment-answer { fill: #fff; stroke-width: .5; }
+.measurement-drawing .measured-segment-result { font-weight: 700; }
+.measured-segment-ranking, .measured-segment-ranking > span { display: flex; align-items: center; gap: .45em; }
+.measured-segment-ranking { color: var(--math-answer-color, var(--purple)); }
+.measured-segment-rank {
+  display: grid; place-items: center; width: 1.9em; height: 1.9em;
+  border: 1px solid currentColor; border-radius: 2px; font-weight: 700;
+}
 .practice-letter-table { width: 100%; max-width: 30rem; margin-inline: auto; text-align: center; table-layout: fixed; border-collapse: collapse; }
 .practice-letter-table :is(th, td) { border: 0; padding: .05em 0; }
 .practice-letter-table .practice-place-check { vertical-align: middle; }

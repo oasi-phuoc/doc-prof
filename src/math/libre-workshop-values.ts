@@ -4,7 +4,8 @@ import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, sequenceValues, squareCollection, SQUARE_COLLECTION_MAX_SIDE, type NumberWorkshop } from './numeracy-workshop'
-import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasuredSegments, buildPointsAtDistance, buildSplitProducts, buildUnitStrip, MEASURE_UNIT_STRIP, SPLIT_PRODUCTS, splitProductSize, unitStripValues, type MeasurementWorkshop } from './measurement-workshop'
+import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildPointsAtDistance, buildSplitProducts, buildUnitStrip, MEASURE_UNIT_STRIP, SPLIT_PRODUCTS, splitProductSize, unitStripValues, type MeasurementWorkshop } from './measurement-workshop'
+import { buildMeasuredSegments, MAX_MEASURED_SEGMENT_MM, MEASURE_SEGMENTS, measuredSegmentLengths, segmentLabels } from './measured-segments'
 import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, buildSkiChart, chartExerciseTypes, type ReadingChart } from './reading-charts'
 import { numberRiddle } from './number-riddles'
 import { createRng } from './rng'
@@ -22,7 +23,7 @@ import { measurementWorkshopGeometryEditor } from './libre-measurement-workshops
 import { isMeasurementWorkshop } from './measurement-workshop'
 
 const measurementTypes = new Set([
-  'grandeurs-segments-a-mesurer', MEASURE_UNIT_STRIP, 'grandeurs-trace-et-mesure',
+  MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, 'grandeurs-trace-et-mesure',
   'grandeurs-sur-la-ligne', 'figures-comparer-angles', 'mesures-aires-decompositions', SPLIT_PRODUCTS,
 ])
 
@@ -198,7 +199,7 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
     }, mathObjects('Nombre', 'Nombres', workshop.options.length))
   }
   if (item.measurementWorkshop) {
-    const { marks, width } = item.measurementWorkshop
+    const { marks } = item.measurementWorkshop
     const segments = marks.flatMap(mark => mark.kind === 'line' && mark.points.length === 2 ? [mark] : [])
     const lengths = segments.map(({ points }) => points[1]![0] - points[0]![0])
     const updated = (measurementWorkshop: MeasurementWorkshop): Partial<MathItem> => ({
@@ -219,11 +220,13 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
         control('Colonnes de droite', right, 1, 28 - left)], ([height, first, second]) =>
         updated(buildSplitProducts(height!, first!, second!, item.measurementWorkshop?.splitProducts?.colors)))
     }
-    if (type === 'grandeurs-segments-a-mesurer' && lengths.length === 4) {
-      const starts = segments.map(({ points }) => points[0]![0])
-      return model(lengths.map((value, index) => control(`Longueur ${'ABCD'[index]} (mm)`, value, 1, width - 6 - starts[index]!)),
+    if (type === MEASURE_SEGMENTS) {
+      const values = measuredSegmentLengths(item.measurementWorkshop)
+      if (!values) return undefined
+      const { seed, unit, descending } = item.measurementWorkshop.measuredSegments ?? { seed: 1, unit: 'mm', descending: false }
+      return model(values.map((value, index) => control(`Longueur ${segmentLabels[index]} (mm)`, value, 1, MAX_MEASURED_SEGMENT_MM)),
         values => new Set(values).size !== values.length ? 'Utilisez quatre longueurs différentes pour pouvoir les classer.'
-          : updated(buildMeasuredSegments(values, starts)), mathObjects('Segment', 'Segments', lengths.length))
+          : updated(buildMeasuredSegments(values, { seed, unit, descending })), mathObjects('Segment', 'Segments', values.length))
     }
     if (type === MEASURE_UNIT_STRIP) {
       const values = unitStripValues(item.measurementWorkshop)

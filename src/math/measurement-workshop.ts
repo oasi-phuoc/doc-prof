@@ -3,6 +3,7 @@ import { geometryPractice, geometryPracticeDefinitions, twoUnitMeasurements } fr
 import { CONTOURS_PER_SHEET, FIGURE_CONTOURS } from './geometry-contours'
 import { areaPracticeDefinitions, type AreaPracticeValues } from './area-practice'
 import { volumeWorkshopDefinitions } from './volume-workshops'
+import { MEASURE_SEGMENTS, measuredSegmentFigures, SEGMENT_FIGURES_PER_SHEET, type MeasuredSegments } from './measured-segments'
 import { calcBound } from './difficulty'
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import type { Difficulty, ExerciseType, MathItem } from './types'
@@ -24,7 +25,7 @@ const splitProductColors = [
 ] as const
 type SplitProductColors = readonly [typeof splitProductColors[number], typeof splitProductColors[number]]
 export type DrawingMark =
-  | { kind: 'line' | 'polygon'; points: Point[]; fill?: string; endMarks?: boolean; dashed?: boolean; solution?: boolean; emphasis?: boolean }
+  | { kind: 'line' | 'polygon'; points: Point[]; fill?: string; stroke?: string; endMarks?: boolean; dashed?: boolean; solution?: boolean; emphasis?: boolean }
   | { kind: 'text'; at: Point; text: string; align?: 'start' | 'middle' | 'end'; solution?: boolean }
   | { kind: 'circle'; at: Point; radius: number; fill?: string; solution?: boolean; outline?: boolean }
   | { kind: 'path'; at: Point; d: string; solution?: boolean }
@@ -42,6 +43,7 @@ export type MeasurementWorkshop = {
   splitProducts?: { colors: SplitProductColors; expressions: [string, string] }
   unitStrip?: { variant: number; labels: [string, string] }
   twoUnits?: { lengths: [number, number]; multiple: number; index: number }
+  measuredSegments?: MeasuredSegments
 }
 
 const line = (points: Point[], options: Partial<Omit<Extract<DrawingMark, { points: Point[] }>, 'kind' | 'points'>> = {}): DrawingMark =>
@@ -141,26 +143,6 @@ export function buildBalanceWeights(weights: number[], objectOnLeft: boolean): M
       question('La balance est en équilibre. Quelle est la masse de l’objet ?', `L’objet a la même masse que les poids réunis. Il a une masse de ${total} g.`),
     ],
   }
-}
-
-function measureSegments(rng: Rng): MeasurementWorkshop {
-  const sizes = shuffle(rng, [35, 50, 65, 80])
-  return buildMeasuredSegments(sizes, sizes.map(() => int(rng, 15, 29)))
-}
-
-export function buildMeasuredSegments(sizes: readonly number[], starts: readonly number[]): MeasurementWorkshop {
-  const labels = ['A', 'B', 'C', 'D']
-  const marks = sizes.flatMap((size, index) => {
-    const x = starts[index]!, y = 9 + index * 9
-    return [text(x - 5, y + 1, labels[index]!), line([[x, y], [x + size, y]], { endMarks: true })]
-  })
-  const ordered = labels.slice().sort((a, b) => sizes[labels.indexOf(a)]! - sizes[labels.indexOf(b)]!)
-  return { width: 119, height: 43, physical: true, marks, questions: [
-    question('Mesure chaque segment en millimètres.', labels.map((label, i) => label + ' = ' + sizes[i] + ' mm').join(' · ')),
-    question('Range les segments du plus court au plus long.', ordered.join(' < ')),
-    question('Combien de centimètres le plus long mesure-t-il de plus que le plus court ?',
-      `${format((Math.max(...sizes) - Math.min(...sizes)) / 10)} cm`),
-  ] }
 }
 
 function unitStrip(rng: Rng, _level: Difficulty, index: number): MeasurementWorkshop {
@@ -578,7 +560,7 @@ const definitions = {
   ...geometryPracticeDefinitions,
   ...areaPracticeDefinitions,
   ...volumeWorkshopDefinitions,
-  'grandeurs-segments-a-mesurer': ['grandeurs-mesures', 'Segments à mesurer et à comparer', 'Imprime à 100 %. Utilise une règle.', measureSegments],
+  [MEASURE_SEGMENTS]: ['grandeurs-mesures', 'Segments à mesurer et à comparer', '', (rng: Rng) => measuredSegmentFigures(rng, 1)[0]!],
   [MEASURE_UNIT_STRIP]: ['grandeurs-mesures', 'Petits traits et bande unité', '', unitStrip],
   'grandeurs-trace-et-mesure': ['grandeurs-mesures', 'Trace et mesure', 'Imprime à 100 %. Commence chaque segment au point donné.', drawSegments],
   'grandeurs-sur-la-ligne': ['grandeurs-mesures', 'Sur la ligne', 'Imprime à 100 %. Place les points à la bonne distance.', pointsAtDistance],
@@ -600,10 +582,12 @@ const definitions = {
 } satisfies Record<string, Definition>
 
 export const measurementWorkshopTypes: ExerciseType[] = Object.entries(definitions).map(([id, [topic, label, instruction]]) => ({
-  id, topic, label, description: id === MEASURE_UNIT_STRIP ? 'Mesurez et comparez deux segments avec une bande unité.' : instruction,
+  id, topic, label, description: id === MEASURE_UNIT_STRIP ? 'Mesurez et comparez deux segments avec une bande unité.'
+    : id === MEASURE_SEGMENTS ? 'Mesurez et comparez quatre segments à la règle.' : instruction,
   instruction, visual: 'geo', supportsNumberRange: false, preferredColumns: 1,
   preferredCount: id === FIGURE_CONTOURS ? CONTOURS_PER_SHEET
-    : id === MEASURE_UNIT_STRIP || id === geometryPractice.units ? UNIT_STRIPS_PER_SHEET : 1,
+    : id === MEASURE_UNIT_STRIP || id === geometryPractice.units ? UNIT_STRIPS_PER_SHEET
+      : id === MEASURE_SEGMENTS ? SEGMENT_FIGURES_PER_SHEET : 1,
   maxCount: 8,
 }))
 
@@ -616,8 +600,10 @@ export function measurementWorkshopItems(type: string, count: number, rng: Rng, 
   const [, , , build] = definitions[type as keyof typeof definitions]
   const variants = shuffle(rng, [0, 1, 2, 3])
   const size = Math.min(count, 8)
-  const workshops = type === geometryPractice.units ? twoUnitMeasurements(rng, size) : Array.from({ length: size }, (_, index) =>
-    type === 'mesures-aires-metamorphoses' ? metamorphosis(rng, level, variants[index % variants.length]) : build(rng, level, index))
+  const workshops = type === geometryPractice.units ? twoUnitMeasurements(rng, size)
+    : type === MEASURE_SEGMENTS ? measuredSegmentFigures(rng, size)
+      : Array.from({ length: size }, (_, index) => type === 'mesures-aires-metamorphoses'
+        ? metamorphosis(rng, level, variants[index % variants.length]) : build(rng, level, index))
   return workshops.map(measurementWorkshop => {
     return { layout: 'picture-math', hideItemNumber: true, measurementWorkshop,
       answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
