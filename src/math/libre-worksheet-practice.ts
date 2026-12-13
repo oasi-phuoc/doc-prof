@@ -7,7 +7,8 @@ import { powerPracticeAnswer } from './power-practice'
 import { control, numericQuestionModel } from './libre-question-values'
 import { LINE_DECIMAL_SCALE, lineFields, lineValueField, readLineFields } from './libre-number-line'
 import { DECIMAL_DIGIT_PLACES, DECIMAL_PLACE_VALUE, decimalPlaceRows, readDecimalPlaceRows } from './worksheet-practice'
-import { compositeShapes, objectShapeExamples, visualShapeName, visualShapeSolution } from './visual-shapes'
+import { compositeShapes, objectShapeExamples, visualShapeName, visualShapeSolution, vocabularyShapes } from './visual-shapes'
+import { shapeVocabularyPrompts } from './shape-vocabulary-prompts'
 import type { MathItem } from './types'
 import { fractionStripPractice, fractionChoiceAxis, fractionChoiceItem, fractionTrackPractice, calculationPlacementRows, completePriorityGrid, crossedNumberAnswer, crossedNumberGrid, decimalCalculationPractice, decimalComparisonPractice, EQUAL_RESULTS_MAX_CARDS, EQUAL_RESULTS_MIN_CARDS, DECIMAL_SURFACE_OPERAND_MAX, DECIMAL_SURFACE_SUM_MAX, decimalSurfacePractice, integerTrackLabels, isIntegerTrackPractice, largeNumberPlacementRows, type PracticeTrack, type WorksheetPractice } from './worksheet-practice'
 
@@ -45,17 +46,29 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
   if (visual) {
     const objects = Object.keys(objectShapeExamples) as (keyof typeof objectShapeExamples)[]
     const pieces = Object.keys(compositeShapes) as (keyof typeof compositeShapes)[]
-    const all = [...new Set([...pieces, ...objects.map(id => objectShapeExamples[id].shape)])]
+    const all = [...new Set([...pieces, ...objects.map(id => objectShapeExamples[id].shape), ...vocabularyShapes, ...visual.options])]
+    const vocabularyChoices = visual.kind === 'vocabulary' ? [...new Set([...vocabularyShapes, visual.shape])] : vocabularyShapes
     const correct = visualShapeSolution(visual)
     const incorrect = visual.options.filter(option => option !== correct)
     const options = (label: string, value: number, options: string[]) =>
       ({ ...control(label, value, 0, options.length - 1), options })
     return model([
-      visual.kind === 'object' ? options('Objet', objects.indexOf(visual.object), objects.map(id => objectShapeExamples[id].label))
-        : options('Contour assemblé', pieces.indexOf(visual.shape), pieces.map(visualShapeName)),
+      visual.kind === 'object'
+        ? options('Objet', objects.indexOf(visual.object), objects.map(id => objectShapeExamples[id].label))
+        : visual.kind === 'assembly'
+          ? options('Contour assemblé', pieces.indexOf(visual.shape), pieces.map(visualShapeName))
+          : options('Forme à reconnaître', vocabularyChoices.findIndex(shape => shape === visual.shape), vocabularyChoices.map(visualShapeName)),
       ...incorrect.map((shape, i) => options('Autre silhouette ' + (i + 1), all.indexOf(shape), all.map(visualShapeName))),
     ], ([selection, ...distractors], position) => {
-      const next = visual.kind === 'object' ? { ...visual, object: objects[selection!]! } : { ...visual, shape: pieces[selection!]! }
+      let next: typeof visual
+      if (visual.kind === 'object') {
+        next = { ...visual, object: objects[selection!]! }
+      } else if (visual.kind === 'assembly') {
+        next = { ...visual, shape: pieces[selection!]! }
+      } else {
+        const shape = vocabularyShapes[selection!]
+        next = shape && shape !== visual.shape ? { ...visual, shape, prompt: shapeVocabularyPrompts[shape][0]! } : visual
+      }
       const target = visualShapeSolution(next)
       const wrong = distractors.map(i => all[i]!)
       if (position > 0 && wrong[position - 1] === target) wrong[position - 1] = incorrect[position - 1]!

@@ -13,6 +13,7 @@ import { HEX_COLOR } from '@/components/generator/theme'
 import { normalizeLegacyArithmeticVariant } from '@/math/column-arith'
 import { normalizeLegacyOperationTable } from '@/math/op-table'
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from '@/math/number-intervals'
+import { COMPARISON_BOUNDS, LEGACY_COMPARISON_HUNDREDS_BOUNDS } from '@/math/numeracy-workshop'
 import { PRIORITIES_EXERCISE, PRIORITIES_THEORY, PRIORITIES_TOPIC } from '@/math/power-practice'
 import { normalizeLegacyMentalBlock, normalizeLegacyPyramidBlock } from '@/math/arithmetic-pictures'
 import type { Domain, PageConfig } from '@/math/types'
@@ -123,6 +124,9 @@ function migrateArithmeticSettings<T extends import('@/math/types').ExerciseBloc
   const migrated = normalizeLegacyOperationTable(normalizeLegacyArithmeticVariant(normalizeLegacyMentalBlock(normalizeLegacyPyramidBlock(block))))
   if (migrated.exerciseType === PRIORITIES_EXERCISE || migrated.exerciseType === PRIORITIES_THEORY) {
     return { ...migrated, topic: PRIORITIES_TOPIC }
+  }
+  if (migrated.exerciseType === LEGACY_COMPARISON_HUNDREDS_BOUNDS) {
+    return { ...migrated, exerciseType: COMPARISON_BOUNDS, numeracyVariant: 'encadrer-100' }
   }
   return migrated.exerciseType === DECIMAL_TENTH_BOUNDS
     ? { ...migrated, exerciseType: DECIMAL_UNIT_BOUNDS, numeracyVariant: 'dixieme' }

@@ -36,6 +36,8 @@ export const NUMBER_PLACEMENT_MAX_QUESTIONS = 6
 export const COMPARISON_NUMBER_COUNTS = [2, 3, 4, 5, 6, 7, 8] as const
 export const SORT_NUMBERS = `${COMPARISON_WORKSHOP}-ranger`
 export const FIND_EXTREME = `${COMPARISON_WORKSHOP}-extremes`
+export const COMPARISON_BOUNDS = `${COMPARISON_WORKSHOP}-encadrer-10`
+export const LEGACY_COMPARISON_HUNDREDS_BOUNDS = `${COMPARISON_WORKSHOP}-encadrer-100`
 const COMBINE_DIGITS_INSTRUCTION = 'Utilise chacune des neuf cartes une fois. Compose trois nombres qui se suivent.'
 const FROG_COLORING_INSTRUCTION = 'Colorie chaque mouche avec la couleur de sa grenouille.'
 export const FROG_COLORS = [
@@ -68,7 +70,7 @@ export const sequenceStepLimit = (difficulty: Difficulty, range?: NumberRange) =
   Math.min(100, Math.floor((range ? Math.floor(range.max) - Math.ceil(range.min) : calcBound(difficulty)) / (NUMBER_SEQUENCE_LENGTH - 1)))
 export const COMPARISON_WORKSHOP_EXERCISES = {
   faisceaux: 'Faisceaux de couleurs', place: 'Chaque nombre à sa place', combine: 'Combiner des chiffres',
-  'encadrer-10': 'Encadrer par 10', 'encadrer-100': 'Encadrer par 100',
+  'encadrer-10': 'Encadrer', 'encadrer-100': 'Encadrer par 100',
   grenouilles: 'Les grenouilles ont faim', entre: 'Un nombre entre deux',
   classer: 'Nombres à classer', ranger: 'Ranger les nombres', extremes: 'Plus petit ou plus grand',
 } as const
@@ -109,6 +111,7 @@ export const NUMERACY_VARIANTS = {
   [countingTypes.write]: NUMBER_WRITING_VARIANTS,
   [SORT_NUMBERS]: { croissant: 'Du plus petit au plus grand', decroissant: 'Du plus grand au plus petit' },
   [FIND_EXTREME]: { petit: 'Le plus petit', grand: 'Le plus grand' },
+  [COMPARISON_BOUNDS]: { 'encadrer-10': 'Par 10', 'encadrer-100': 'Par 100' },
   [comparisonTypes.girls]: portraitComparisonVariants,
   [comparisonTypes.bricks]: selectionComparisonVariants,
   [comparisonTypes.bags]: selectionComparisonVariants,
@@ -153,6 +156,7 @@ export function comparisonWorkshopExercise(variant: string) {
 
 export function comparisonWorkshopVariant(type: string, variant?: string) {
   if (type === COMPARISON_WORKSHOP) return variant ?? 'faisceaux'
+  if (type === COMPARISON_BOUNDS && variant === 'encadrer-100') return variant
   if (!type.startsWith(`${COMPARISON_WORKSHOP}-`)) return undefined
   const key = type.slice(COMPARISON_WORKSHOP.length + 1)
   // Le catalogue ne propose plus les nombres tachés. Les fiches enregistrées gardent leur rendu.

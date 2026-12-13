@@ -20,7 +20,7 @@ import { pictureMathTypes } from './arithmetic-pictures'
 import { mentalTypes } from './mental-practice'
 import { BALANCE_WEIGHTS, MEASURE_ELAPSED_TIME, MEASURE_SQUARE_UNITS, SPLIT_PRODUCTS } from './measurement-workshop'
 import { MEASUREMENT_TOPIC, measurementTypes } from './measurement-pictures'
-import { CHOOSE_MEASUREMENT_UNIT, READ_CAPACITY_SCALE, READ_DURATION_SCALE, READ_MASS_SCALE } from './measurement-practice'
+import { CHOOSE_MEASUREMENT_UNIT, READ_CAPACITY_SCALE, READ_DURATION_SCALE } from './measurement-practice'
 import { MEASUREMENT_RULER } from './guided-practice'
 import { ASSEMBLE_SOLID, ASSEMBLE_SOLID_PLAN, CAMERA_VIEWS, CHOOSE_SOLID, COMPARE_SOLID_PLANS, COMPLETE_SOLID_PLAN, DRAW_SOLID_VIEWS, LABEL_SOLID_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
 import { FRACTION_STRIPS } from './fraction-exercises'
@@ -302,7 +302,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
     ], 'Pour mesurer directement sur une feuille, imprimez-la à 100 %.', 'Avec une règle, je fais la différence entre les deux graduations.'),
     unit('distances', ['grandeurs-distance'], [measurementTypes.petanque, measurementTypes.beach, 'grandeurs-comparer-trajets'],
       'Un trajet peut être plus long que la distance en ligne droite.', 'Je mesure chaque partie d’un trajet et j’ajoute les longueurs.'),
-    unit('masse', ['grandeurs-masse'], [READ_MASS_SCALE, BALANCE_WEIGHTS],
+    unit('masse', ['grandeurs-masse'], [BALANCE_WEIGHTS, measurementTypes.dough, measurementTypes.weights],
       'Sur le cadran, comptez les espaces entre les traits.', 'La balance me donne la masse. Je l’écris en g ou en kg.'),
     unit('contenance', ['grandeurs-contenance'], [measurementTypes.liquid, READ_CAPACITY_SCALE],
       'Comparez les hauteurs de liquide dans des récipients identiques.', 'Le verre doseur permet de lire la quantité, par exemple en mL.'),

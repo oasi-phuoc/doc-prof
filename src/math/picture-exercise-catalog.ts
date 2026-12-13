@@ -33,12 +33,8 @@ export const comparisonPractices = [
     'Le nombre indique combien de noix contient chaque sac. Lis la phrase. Colorie tous les sacs qui conviennent.', 3, 4),
   practice(c.lotto, COMPARISON_TOPIC, 'Loto particulier',
     'Lis les nombres proposés. Pour chaque carte, écris les nombres dans les cases qui conviennent. Écris les autres dans la dernière case.', 1),
-  practice(g.dough, COMPARISON_TOPIC, 'Bonne pâte',
-    'Sur chaque balance, le plateau de la forme la plus lourde descend. Observe les balances et réponds.', 2, 6),
   practice(g.seesaw, COMPARISON_TOPIC, 'Les balançoires',
     'Regarde les balançoires. La personne la plus lourde est en bas. Qui fait monter les deux autres ?', 1),
-  practice(g.weights, COMPARISON_TOPIC, 'Les balances',
-    'Lis les indices. Classe les formes de la plus lourde à la plus légère. Écris le rang sous chaque forme.', 1),
 ]
 
 export const countingPractices = [
@@ -125,6 +121,10 @@ export const measurementPractices = [
     'Regarde les six tableaux. Cherche le tableau où il y a moins de rouge que de blanc. Écris son numéro.', 1),
   practice(g.petanque, MEASUREMENT_TOPIC, 'La pétanque', PETANQUE_INSTRUCTION, PETANQUE_DEFAULT_BALLS, PETANQUE_MAX_BALLS),
   practice(g.beach, MEASUREMENT_TOPIC, 'La plage', BEACH_INSTRUCTION, BEACH_DEFAULT_SWIMMERS, BEACH_MAX_SWIMMERS),
+  practice(g.dough, MEASUREMENT_TOPIC, 'La bonne pâte',
+    'Sur chaque balance, le plateau de la forme la plus lourde descend. Observe les balances et réponds.', 2, 6),
+  practice(g.weights, MEASUREMENT_TOPIC, 'Les balances',
+    'Lis les indices. Classe les formes de la plus lourde à la plus légère. Écris le rang sous chaque forme.', 1),
   practice(g.liquid, MEASUREMENT_TOPIC, 'Tous ces récipients', 'Les quatre récipients sont identiques. Entoure celui qui contient le moins d’eau. Classe ensuite les récipients du plus rempli au moins rempli.', 1),
 ]
 
