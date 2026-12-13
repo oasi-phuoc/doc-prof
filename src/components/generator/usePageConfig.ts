@@ -1,6 +1,7 @@
 import { drawFractionChoiceTrack, FRACTION_CHOICE_TRACK, fractionChoiceItem } from '@/math/worksheet-practice'
 import { worksheetOperandOperation, worksheetValueError, worksheetValueKind, type WorksheetValueFields } from '@/math/worksheet-values'
 import { COUNT_COLLECTIONS } from '@/math/counting-collections'
+import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { grammarPageBreakQuestionId } from '@/grammaire/curriculum/pagination'
 import { generateGrammarSelection, grammarCutIds, grammarRequestKey, grammarSelectionCount, withGrammarQuestions } from '@/grammaire/curriculum/generate'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
@@ -457,11 +458,15 @@ export function usePageConfig({
     const resizePictureComparison = isPortraitComparison(activeBlock.exerciseType) || activeBlock.exerciseType === comparisonTypes.parcels
     const problemLimit = groupedProblemQuestionLimit(activeBlock.exerciseType, activeBlock.problemSelection)
     const fractionChoice = activeBlock.exerciseType === FRACTION_CHOICE_TRACK
-    const resizesAppliedItems = fractionChoice || santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
+    const singleMeasurement = isSingleMeasurementScene(activeBlock.exerciseType)
+    if (singleMeasurement && count !== undefined && activeBlock.a5RightLibre && !patch.exerciseType) {
+      patch = { ...patch, a5RightLibre: { ...activeBlock.a5RightLibre, count } }
+    }
+    const resizesAppliedItems = !singleMeasurement && (fractionChoice || santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
       inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
       isAlphaWordGridProfile(editorProfile) || editorProfile === 'logique-visuelle' || editorProfile === 'mots-dans-l-ordre' ||
       editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno' || editorProfile === 'vocabulaire-illustre' ||
-      resizeMathAssessment && activeBlock.libreItems?.length === activeBlock.count
+      resizeMathAssessment && activeBlock.libreItems?.length === activeBlock.count)
     if (resizesAppliedItems && count != null && patch.libreItems === undefined) {
       const lists = [activeBlock.libreItems ?? [], (doubleA5 ? activeBlock.a5RightLibre?.items : undefined) ?? []]
       const locked = Math.max(...lists.map((items) => items.filter(({ libreLocked }) => libreLocked).length))

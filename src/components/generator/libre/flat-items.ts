@@ -12,6 +12,7 @@ import { ALL_OPERATIONS_PROBLEMS, isGroupedProblem, singleProblemOperation } fro
 import { createRng } from '@/math/rng'
 import { POINTS_ON_LINES } from '@/math/points-on-lines'
 import { buildFloorboardPuzzle, FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
+import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import type { ExerciseBlock, MathItem, PageConfig } from '@/math/types'
 
@@ -84,7 +85,8 @@ export function rerollFlatActivity(
   const pageSeed = seed + pageIndex * 7919 + blockIndex * 10007
   const localSeed = right ? block.contentSeedTwin ?? block.contentSeed ?? 0 : block.contentSeed ?? 0
   const old = buildPage(pageAsConfig(page, { ...block, count: rightLibre?.count ?? block.count, libreItems: currentItems, libreInstruction: instruction }), pageSeed + localSeed, 1, seed)
-  const items = identifyItems([POINTS_ON_LINES, FLOORBOARD_PUZZLE].includes(block.exerciseType) ? old.items : currentItems ?? old.items, activityId)
+  const singleMeasurement = isSingleMeasurementScene(block.exerciseType)
+  const items = identifyItems(singleMeasurement || [POINTS_ON_LINES, FLOORBOARD_PUZZLE].includes(block.exerciseType) ? old.items : currentItems ?? old.items, activityId)
   const targeted = typeof target === 'string' ? new Set([target]) : target ? new Set(target) : null
   const eligible = (item: MathItem) => !item.libreLocked && (targeted
     ? Boolean(item.libreId && targeted.has(item.libreId))
@@ -108,7 +110,7 @@ export function rerollFlatActivity(
 
   const groupedProblem = isCfrProblemExercise(block.exerciseType)
   const countingPuzzle = items[0]?.counting
-  const wholePuzzle = groupedProblem || block.exerciseType === countingTypes.matching || block.exerciseType === countingTypes.french
+  const wholePuzzle = groupedProblem || block.exerciseType === countingTypes.matching || block.exerciseType === countingTypes.french || singleMeasurement
   const template = pageAsConfig(page, {
     ...block, count: wholePuzzle ? rightLibre?.count ?? block.count : Math.max(items.length * 2, 6),
     countingFrenchCase: countingPuzzle?.kind === 'french'

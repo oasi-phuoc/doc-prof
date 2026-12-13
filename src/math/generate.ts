@@ -9,6 +9,8 @@ import { buildMeasuredSegments, MEASURE_SEGMENTS, measuredSegmentLengths, SEGMEN
 import { restoreDrawnSegments, TRACE_SEGMENTS, TRACE_FIGURES_PER_SHEET } from './trace-segments'
 import { POINT_FIGURES_PER_SHEET, POINTS_ON_LINES, restorePointsOnLines } from './points-on-lines'
 import { FLOORBOARD_PUZZLE } from './floorboard-puzzle'
+import { PETANQUE } from './petanque'
+import { BEACH } from './beach'
 import { removePrintScaleInstruction } from './instructions'
 import { buildContours, CONTOURS_PER_SHEET, contourValues, FIGURE_CONTOURS } from './geometry-contours'
 import { SCHOOL_NAMING_COUNT, SCHOOL_NAMING_INK } from './figures-school'
@@ -25,7 +27,7 @@ import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
 import { butterflyDecoyCount, butterflyFlowerCount, butterflyFlowerProducts, closestResultGroups, closestResultItems, isClosestResultPractice, isMentalTable, isOrganisedCalculation, mentalPracticeItems, mentalTypes, ORGANISED_CALCULATION_EXTRA_GAP, PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
 import { supportsComparisonAnswerFormat, comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction, LEGACY_REPLACEMENT_DIGITS_INSTRUCTION, REPLACEMENT_DIGITS_INSTRUCTION } from './comparison'
-import { measurementPictures, measurementTypes } from './measurement-pictures'
+import { isSingleMeasurementScene, measurementPictures, measurementSceneItem, measurementTypes } from './measurement-pictures'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { CHOOSE_MEASUREMENT_UNIT } from './measurement-practice'
 import { isMultiplicationPicturePractice, MULTIPLICATION_PICTURE_QUESTION_LIMIT, picturePracticeCapacity } from './picture-exercise-catalog'
@@ -696,7 +698,7 @@ function isInfoPageType(typeId: string): boolean {
 
 function isUnnumberedExercise(typeId: string): boolean {
   return [REAL_MAP_TYPE, COMPLETE_GRID_SQUARES, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, COPY_FIGURES_WORKSHOP,
-    measurementTypes.weights, countingTypes.french, countingTypes.matching].includes(typeId) ||
+    PETANQUE, BEACH, measurementTypes.weights, countingTypes.french, countingTypes.matching].includes(typeId) ||
     isInfoPageType(typeId)
 }
 
@@ -760,6 +762,8 @@ export function buildPage(
         /^Commencez? chaque segment au point donné\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === POINTS_ON_LINES && savedInstruction === 'Place les points à la bonne distance.' ||
       block.exerciseType === FLOORBOARD_PUZZLE && /^Mesurez? les longueurs avec une règle\.$/u.test(savedInstruction ?? '') ||
+      block.exerciseType === PETANQUE && /^Le petit point rouge est le cochonnet\./u.test(savedInstruction ?? '') ||
+      block.exerciseType === BEACH && /^Mesurez? chaque distance entre les deux points noirs\.\s+Écri(?:s|vez) les lettres dans l[’']ordre/u.test(savedInstruction ?? '') ||
       block.exerciseType === MEASURE_UNIT_STRIP &&
         /^Reportez? la longueur de la bande colorée\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === geometryPractice.units &&
@@ -856,7 +860,9 @@ export function buildPage(
     const multiplicationPictures = isMultiplicationPicturePractice(block.exerciseType)
     const columnGrid = hasAdjustableColumnGrid(block.exerciseType)
     const colorIntervals = isNumberLineWorkshop(block.exerciseType) && block.numeracyVariant === 'intervalles'
-    const rawItems = columnGrid ? resizeColumnGrids(selectedItems, columnGridColumns(block.additionColumnDigits, block.exerciseType))
+    const rawItems = isSingleMeasurementScene(block.exerciseType) && result.items[0]
+      ? [measurementSceneItem(selectedItems[0], result.items[0], block.count)]
+      : columnGrid ? resizeColumnGrids(selectedItems, columnGridColumns(block.additionColumnDigits, block.exerciseType))
       : isColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(selectedItems, COLUMN_DIVISION_GRID_DIGITS, COLUMN_DIVIDEND_GRID_DIGITS)
       : isDecimalColumnDivision(block.exerciseType) ? normalizeDivisionLayouts(libre ? selectedItems.map((item, index) =>
         restoreDecimalColumnDivision(item) ?? {
@@ -1269,7 +1275,7 @@ export function buildPage(
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
       sourceQuestionCount: items.length,
-      columns: block.exerciseType === CHOOSE_MEASUREMENT_UNIT ? 1
+      columns: block.exerciseType === CHOOSE_MEASUREMENT_UNIT || isSingleMeasurementScene(block.exerciseType) ? 1
         : isShapeAnswerExercise(block.exerciseType) ? shapeAnswerColumns(block.shapeAnswerFormat)
         : block.exerciseType === DECIMAL_SURFACES || isMathCardPractice(block.exerciseType) ? block.columns
         : isCrossedNumbers(block.exerciseType) || items.some(item => item.worksheetPractice?.priority) ? 2

@@ -4,6 +4,7 @@ import { keyDoorAnswer, keyDoorPuzzle, type KeyDoorPuzzle, type KeyDoorSettings 
 import { FISHING_DIVISION, FISHING_MULTIPLICATION, SUBTRACTION_TARGETS } from './illustrated-arithmetic'
 import { mentalTypes } from './mental-practice'
 import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
+import { PETANQUE } from './petanque'
 import type { DivisionPicture } from './illustrated-division'
 import type { Difficulty, ExerciseBlock, MathItem } from './types'
 
@@ -73,7 +74,7 @@ export const multiplicationImageForm = (variant?: string): MultiplicationImageFo
 
 export function fillsPictureActivityPage(type: string): boolean {
   return type === pictureMathTypes.paths || type === pictureMathTypes.keys || type === pictureMathTypes.pirates ||
-    type === SUBTRACTION_TARGETS || type === SHEEP_PEN_SUBTRACTION ||
+    type === SUBTRACTION_TARGETS || type === SHEEP_PEN_SUBTRACTION || type === PETANQUE ||
     type === FISHING_MULTIPLICATION || type === FISHING_DIVISION || type === mentalTypes.butterfly || type === mentalTypes.ladybugs
 }
 

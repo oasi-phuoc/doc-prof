@@ -14,6 +14,8 @@ import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
 import { BRICK_ROW_COUNTS, comparisonSelectionSize, comparisonTypes, SELECTION_COLUMN_COUNTS, SELECTION_ROW_COUNTS } from '@/math/comparison'
 import { DOUGH_BALANCE_COUNTS, doughBalanceCount, measurementTypes } from '@/math/measurement-pictures'
+import { PETANQUE, PETANQUE_MIN_BALLS, petanqueBallCount } from '@/math/petanque'
+import { BEACH, BEACH_MIN_SWIMMERS, beachSwimmerCount } from '@/math/beach'
 import { COLOR_BEAMS_MAX_NUMBERS, COLOR_BEAMS_MIN_NUMBERS, colorBeamsNumberCount, colorBeamsVariant, COMPARISON_NUMBER_COUNTS, comparisonNumberCount, comparisonWorkshopVariant, NUMBER_RIDDLES, THROWING_GAME } from '@/math/numeracy-workshop'
 import { APPLE_TREE_MIN, COUNT_COLLECTIONS, countingCollectionAppleTreeCount, countingCollectionBowlCount, countingCollectionQuestionLimit, isCountingCollectionSupportTemplate } from '@/math/counting-collections'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
@@ -269,8 +271,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const countsAppleTrees = activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'pommier-le-plus-charge'
   const countsBowls = activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'bols-de-confettis'
   const countsPairs = activeBlock.exerciseType === countingTypes.matching
+  const countsPetanque = activeBlock.exerciseType === PETANQUE
+  const countsBeach = activeBlock.exerciseType === BEACH
   const isClosest = isClosestResultPractice(activeBlock.exerciseType)
-  const questionMin = isClosest ? MIN_CLOSEST_QUESTIONS : countsAppleTrees ? APPLE_TREE_MIN : isTransform ? 3
+  const questionMin = countsPetanque ? PETANQUE_MIN_BALLS : countsBeach ? BEACH_MIN_SWIMMERS : isClosest ? MIN_CLOSEST_QUESTIONS : countsAppleTrees ? APPLE_TREE_MIN : isTransform ? 3
     : activeBlock.exerciseType === 'tcm-csc-ex14' || countsGroups || countsBowls || countsPairs ? 2
       : problemFamilyMinimumCount(activeBlock.exerciseType, activeBlock.problemSelection)
   const countsSupports = activeBlock.exerciseType === COUNT_COLLECTIONS && isCountingCollectionSupportTemplate(activeBlock.countingCollectionTemplate)
@@ -454,7 +458,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               <div className="select-shell" data-control-help>
                 <div className="help-field-heading">
                   <label htmlFor={quantityId}>
-                    {activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Droites' : isClosest ? 'Calculs' : countsPairs ? 'Paires' : countsBowls ? 'Bols' : countsDiscs ? 'Disques' : countsAppleTrees ? 'Pommiers' : countsSupports ? (countsRugs ? 'Tapis' : 'Tables') : countsGroups ? 'Groupes' : grammarSituations?'SITUATIONS':isTransform
+                    {countsPetanque ? 'Boules' : countsBeach ? 'Nageuses' : activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Droites' : isClosest ? 'Calculs' : countsPairs ? 'Paires' : countsBowls ? 'Bols' : countsDiscs ? 'Disques' : countsAppleTrees ? 'Pommiers' : countsSupports ? (countsRugs ? 'Tapis' : 'Tables') : countsGroups ? 'Groupes' : grammarSituations?'SITUATIONS':isTransform
                       ? 'Sommets'
                       : isReperage
                         ? 'Questions'
@@ -471,7 +475,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   aria-describedby={quantityHelp ? `${quantityId}-help` : undefined}
                   className={`pill-input${questionsInputOverflow ? ' is-overflow' : ''}`}
                   aria-label={
-                    activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Nombre de droites' : isClosest ? 'Nombre de calculs' : countsPairs ? 'Nombre de paires' : countsBowls ? 'Nombre de bols' : countsDiscs ? 'Nombre de disques' : countsAppleTrees ? 'Nombre de pommiers' : countsSupports ? (countsRugs ? 'Nombre de tapis' : 'Nombre de tables') : countsGroups ? 'Nombre de groupes' : isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
+                    countsPetanque ? 'Nombre de boules' : countsBeach ? 'Nombre de nageuses' : activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Nombre de droites' : isClosest ? 'Nombre de calculs' : countsPairs ? 'Nombre de paires' : countsBowls ? 'Nombre de bols' : countsDiscs ? 'Nombre de disques' : countsAppleTrees ? 'Nombre de pommiers' : countsSupports ? (countsRugs ? 'Nombre de tapis' : 'Nombre de tables') : countsGroups ? 'Nombre de groupes' : isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
                       ? 'Nombre de lignes'
                       : isSoutienMotsCount
                         ? 'Nombre de mots'
@@ -489,7 +493,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   min={questionMin}
                   max={maxQuestions}
                   step={1}
-                  value={isClosest ? closestQuestionCount(activeBlock.count)
+                  value={countsPetanque ? petanqueBallCount(activeBlock.count) : countsBeach ? beachSwimmerCount(activeBlock.count) : isClosest ? closestQuestionCount(activeBlock.count)
                     : countsPairs ? matchingPairCount(activeBlock.count) : santeReading ? Math.min(activeBlock.tcfExercise?.questions.length ?? activeBlock.count, maxQuestions)
                     : countsBowls ? countingCollectionBowlCount(activeBlock.count)
                     : countsAppleTrees ? countingCollectionAppleTreeCount(activeBlock.count, activeBlock.countingCollectionQuantities)

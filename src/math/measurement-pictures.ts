@@ -1,10 +1,12 @@
 import { int, shuffle, type Rng } from './rng'
 import type { MathItem } from './types'
+import { drawPetanque, PETANQUE, petanqueBallCount, petanqueItem, type PetanqueBoard } from './petanque'
+import { BEACH, beachItem, beachSwimmerCount, drawBeach, type BeachBoard } from './beach'
 
 export const MEASUREMENT_TOPIC = 'grandeurs-mesures'
 export const measurementTypes = {
-  petanque: 'grandeurs-petanque',
-  beach: 'grandeurs-plage',
+  petanque: PETANQUE,
+  beach: BEACH,
   liquid: 'grandeurs-recipients',
   paper: 'comparaison-aire-papier',
   dough: 'comparaison-balance-pate',
@@ -27,7 +29,9 @@ type ShapeComparison = { left: string; right: string; heavier: string }
 type DoughQuestion = { variant: DoughVariant; comparisons: ShapeComparison[]; choices: string[]; order: string[] }
 
 export type MeasurementPicture =
+  | PetanqueBoard
   | { kind: 'petanque'; balls: { color: string; name: string; x: number; y: number; distance: number }[] }
+  | BeachBoard
   | { kind: 'beach'; children: { label: string; distance: number; shore: number }[]; order: string[] }
   | { kind: 'liquid'; heights: number[]; order: string[] }
   | { kind: 'paper'; mirror?: boolean; pair?: [number, number] }
@@ -36,6 +40,17 @@ export type MeasurementPicture =
   | { kind: 'paint'; pictures: number[]; answer: number }
   | { kind: 'seesaw'; names: string[]; pairs: { left: string; right: string; heavier: string }[] }
   | { kind: 'weights'; order: string[]; choices?: string[]; comparisons: { left: string; right: string; heavier: boolean }[] }
+
+export const isSingleMeasurementScene = (type: string) => type === BEACH || type === PETANQUE
+
+export function measurementSceneItem(previous: MathItem | undefined, generated: MathItem, count: number) {
+  const saved = previous?.measurement
+  const fresh = generated.measurement
+  const picture = saved?.kind === fresh?.kind && saved && ('slots' in saved || 'swimmers' in saved) ? saved : fresh
+  if (picture?.kind === 'petanque' && 'slots' in picture) return petanqueItem({ ...picture, ballCount: petanqueBallCount(count) }, previous)
+  if (picture?.kind === 'beach' && 'swimmers' in picture) return beachItem({ ...picture, swimmerCount: beachSwimmerCount(count) }, previous)
+  return generated
+}
 
 export const volumeLabels = ['A', 'B', 'C', 'D', 'E']
 // Les sommets se trouvent sur un quadrillage de 3 × 3. La même géométrie sert au corrigé.
@@ -57,7 +72,6 @@ export function paperFigureArea(index: number): number {
   }, 0)) / 2
 }
 
-const colors = [['#bd8405', 'jaune'], ['#087baf', 'bleue'], ['#328922', 'verte'], ['#7847ad', 'violette']] as const
 export const weightShapes = ['disque', 'carré', 'triangle', 'croix', 'cœur']
 const rankingShapes = [...weightShapes, 'étoile']
 const doughShapes = [...rankingShapes, 'losange']
@@ -74,25 +88,12 @@ export function measurementPictures(type: string, count: number, rng: Rng, varia
   const entry = Object.entries(measurementTypes).find(([, id]) => id === type)
   if (!entry) return
   const kind = entry[0] as keyof typeof measurementTypes
+  if (kind === 'petanque') return [drawPetanque(count, rng)]
+  if (kind === 'beach') return [drawBeach(count, rng)]
   const templates = kind === 'weights' ? shuffle(rng, weightTemplates) : weightTemplates
   return Array.from({ length: count }, (_, index) => {
     function item(measurement: MeasurementPicture, answer: string): MathItem {
       return { layout: 'measurement-picture', measurement, answer }
-    }
-    if (kind === 'petanque') {
-      const distances = shuffle(rng, [54, 57, 60, 63].map((n) => n + int(rng, 0, 2)))
-      const balls = colors.map(([color, name], i) => {
-        const angle = [3.37, 3, 2.53, 1.83][i]!
-        const distance = distances[i]!
-        return { color, name, distance, x: 82 + Math.cos(angle) * distance, y: 17 + Math.sin(angle) * distance }
-      })
-      return item({ kind, balls }, balls.find(({ distance }) => distance === Math.min(...distances))!.name)
-    }
-    if (kind === 'beach') {
-      const distances = shuffle(rng, [22, 28, 34, 41, 48].map((n) => n + int(rng, 0, 3)))
-      const children = distances.map((distance, i) => ({ label: volumeLabels[i]!, distance, shore: [74, 69, 70, 77, 72][i]! }))
-      const order = [...children].sort((a, b) => a.distance - b.distance).map(({ label }) => label)
-      return item({ kind, children, order }, order.join(' · '))
     }
     if (kind === 'liquid') {
       const heights = shuffle(rng, [22, 40, 62, 84].map((n) => n + int(rng, 0, 8)))

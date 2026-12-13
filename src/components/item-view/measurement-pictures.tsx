@@ -1,4 +1,7 @@
 import { doughVariants, paperFigures, volumeLabels, type MeasurementPicture } from '@/math/measurement-pictures'
+import { petanqueAnswers, petanqueBalls, type PetanqueBoard } from '@/math/petanque'
+import { beachRanking, beachSwimmers, type BeachBoard } from '@/math/beach'
+import { BEACH_ASPECT, BEACH_ASSETS, beachPhoto, beachShoreAt } from '@/math/beach-photos'
 import { PictureAnswer, PictureSprite } from './picture-elements'
 
 type Point = readonly [number, number]
@@ -58,37 +61,72 @@ function ShapeAnswerTable({ choices, show, order, answer }: {
   </table>
 }
 
-export function MeasurementPictureView({ activity, show, answer }: { activity: MeasurementPicture; show: boolean; answer: string }) {
-  if (activity.kind === 'petanque') return <div className="picture-measure">
-    <svg className="picture-petanque" viewBox="0 0 96 90" role="img" aria-label="Quatre boules reliées au cochonnet par des segments">
-      {activity.balls.map(({ color, name, x, y, distance }) => <g key={name}>
-        <line x1={x} y1={y} x2="82" y2="17" stroke={color} strokeWidth=".55" />
-        <circle cx={x} cy={y} r="3.5" fill={color} stroke="#292933" strokeWidth=".35" />
-        <path d={`M${x - 3} ${y - 1}q4 -1 5 3`} stroke="white" strokeWidth=".45" fill="none" />
-        <text x={x + 3} y={y + 6} fontSize="3.4">{name}{show && ` · ${distance} mm`}</text>
-      </g>)}<circle cx="82" cy="17" r="1.9" fill="#cf393c" />
-    </svg>
-    <p>La boule gagnante est <PictureAnswer value={show ? answer : undefined} />.</p>
+const ballImage = '/lib/images/maths/collections/comprendre-probleme/bille.webp'
+const ballHues = [0, 150, -95, 72, 182, -145, 112, -35]
+
+function PetanqueView({ board, show }: { board: PetanqueBoard; show: boolean }) {
+  const [closest, farthest] = petanqueAnswers(board)
+  const fromRight = board.corner % 2 === 1
+  const fromBottom = board.corner >= 2
+  const position = (x: number, y: number) => ({ left: `${fromRight ? 100 - x : x}%`, top: `${fromBottom ? 100 - y : y}%` })
+  return <div className="picture-petanque">
+    <div className="picture-petanque-field" role="group" aria-label="Terrain de pétanque">
+      <div className="picture-petanque-area">
+        <span className="picture-petanque-target" role="img" aria-label="Point rouge" style={position(0, 0)} />
+        {petanqueBalls(board).map(({ x, y, label }, i) => <div key={label} className="picture-petanque-ball" style={position(x, y)}>
+          <img src={ballImage} alt="" style={{ filter: `hue-rotate(${ballHues[i]}deg)` }} />
+          <span>{label}</span>
+        </div>)}
+      </div>
+    </div>
+    <div className="picture-petanque-answers">
+      <span>Quelle boule est la plus proche ?</span><PictureAnswer value={show ? closest : undefined} label="Boule la plus proche" />
+      <span>Quelle boule est la plus éloignée ?</span><PictureAnswer value={show ? farthest : undefined} label="Boule la plus éloignée" />
+    </div>
   </div>
-  if (activity.kind === 'beach') return <div className="picture-measure">
-    <svg className="picture-beach" viewBox="0 0 105 89" role="img" aria-label="Cinq segments entre les enfants A à E et le rivage">
-      <path d="M0 0h105v89H0Z" fill="#fff0c6" />
-      <path d="M0 0h82Q78 4 74 10T69 26Q67 34 70 42T77 58Q78 65 72 74T66 89H0Z" fill="#d8f2f9" />
-      {activity.children.map(({ label, distance, shore }, i) => {
-        const y = 10 + i * 16, left = shore - distance
-        return <g key={label}>
-          <path d={`M${left - 10} ${y + 3}q4 2 8 0m-8 2q4 2 8 0`} stroke="#6eafc5" fill="none" strokeWidth=".5" />
-          <ellipse cx={left - 6} cy={y + 1} rx="3.6" ry="1.8" fill={['#d98024','#316c90','#2c9267','#ae5276','#685196'][i]} />
-          <circle cx={left - 6} cy={y - 1.4} r="1.4" fill={['#bc785c','#724a40','#dfa983','#edc099','#914f38'][i]} />
-          <text x={left - 9} y={y - 4} fontSize="3.5">{label}</text>
-          <line x1={left} y1={y} x2={shore} y2={y} stroke="#262631" strokeWidth=".35" />
-          <circle cx={left} cy={y} r=".75" /><circle cx={shore} cy={y} r=".75" />
-          {show && <text x={(left + shore) / 2} y={y - 2} fontSize="3.2" textAnchor="middle">{distance} mm</text>}
-        </g>
+}
+
+function BeachView({ board, show }: { board: BeachBoard; show: boolean }) {
+  const { descending } = board
+  const photo = beachPhoto(board.beach)
+  const [photoX, photoY, frameWidth, frameHeight] = photo.crop
+  const rotationScale = frameWidth / (frameHeight * BEACH_ASPECT)
+  return <div className="picture-beach">
+    <div className="picture-beach-field" style={{ aspectRatio: BEACH_ASPECT }} role="group" aria-label="Plage vue de haut avec les nageuses et leurs segments de mesure">
+      <div className="picture-beach-photo" style={{ left: `${-100 * photoX / frameWidth}%`, top: `${-100 * photoY / frameHeight}%`,
+        width: `${100 / frameWidth}%`, height: `${100 / frameHeight}%` }}>
+        <img src={`${BEACH_ASSETS}plage-${board.beach}.webp`} alt="" title={photo.credit}
+          style={photo.rotation ? { width: `${100 * rotationScale}%`, height: `${100 / rotationScale}%`, rotate: `${photo.rotation}deg` }
+            : photo.mirror ? { scale: '-1 1' } : undefined} />
+      </div>
+      {beachSwimmers(board).map(({ label, distance, picture, y }) => {
+        const shore = beachShoreAt(photo, y)
+        return <div key={label} className="picture-beach-lane" style={{ top: `${y}%` }}>
+          <span className="picture-beach-segment" style={{ left: `${shore}%`, width: `${distance}%` }} />
+          <span className="picture-beach-swimmer" style={{ left: `${shore + distance}%` }}>
+            <img src={`${BEACH_ASSETS}nageuse-${String(picture).padStart(2, '0')}.webp`} alt="" />
+            <b>{label}</b>
+          </span>
+        </div>
       })}
-    </svg>
-    {rankedLine(activity.order, show)}
+    </div>
+    <table className="picture-beach-rank">
+      <thead><tr><th scope="col">{descending ? 'La plus éloignée' : 'La plus proche'}</th>
+        <th scope="col">{descending ? 'La plus proche' : 'La plus éloignée'}</th></tr></thead>
+      <tbody><tr><td colSpan={2}><div className="picture-beach-boxes">
+        {beachRanking(board).map((label, i) => <span key={i}>
+          {i > 0 && <b>{descending ? '>' : '<'}</b>}
+          <PictureAnswer value={show ? label : undefined} label={`Place ${i + 1}`} />
+        </span>)}
+      </div></td></tr></tbody>
+    </table>
+    <p><strong>Classez</strong> les filles {descending ? 'de la plus éloignée à la plus proche' : 'de la plus proche à la plus éloignée'} du rivage.</p>
   </div>
+}
+
+export function MeasurementPictureView({ activity, show, answer }: { activity: MeasurementPicture; show: boolean; answer: string }) {
+  if (activity.kind === 'petanque') return 'slots' in activity ? <PetanqueView board={activity} show={show} /> : null
+  if (activity.kind === 'beach') return 'swimmers' in activity ? <BeachView board={activity} show={show} /> : null
   if (activity.kind === 'liquid') return <div className="picture-measure">
     <div className="picture-vessels">{activity.heights.map((height, i) => <figure key={i} className={show && activity.order.at(-1) === volumeLabels[i] ? 'is-solution' : ''}>
       <svg viewBox="0 0 44 76" role="img" aria-label={`Récipient ${volumeLabels[i]}`}>

@@ -5,6 +5,8 @@ import { freeDecimalPlaces } from '@/math/difficulty'
 import { isGroupedProblem } from '@/math/grouped-problems'
 import { changeCountingCollection, COUNT_COLLECTIONS } from '@/math/counting-collections'
 import { FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
+import { PETANQUE } from '@/math/petanque'
+import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from '@/math/geometry-workshop'
 import { TOWN_MAP } from '@/math/town-map'
 import { REAL_MAP_TYPE } from '@/math/guided-practice'
@@ -293,8 +295,9 @@ export function LibreActivityEditor({
   const renderedQuantities = legacyQuantities ? arithmeticContent?.items : undefined
   const legacyFloorboard = activeBlock.exerciseType === FLOORBOARD_PUZZLE &&
     activeBlock.libreItems?.some(item => !item.measurementWorkshop?.floorboardPuzzle)
+  const singleMeasurement = isSingleMeasurementScene(activeBlock.exerciseType)
   const arithmeticItems = liveArithmetic ? identifyItems(halfEditor?.content?.items ?? resizedIllustration ??
-    renderedQuantities ?? (legacyFloorboard ? arithmeticContent?.items : activeBlock.libreItems) ?? arithmeticContent?.items ?? activeItems, editedActivityId)
+    renderedQuantities ?? (legacyFloorboard || singleMeasurement ? arithmeticContent?.items : activeBlock.libreItems) ?? arithmeticContent?.items ?? activeItems, editedActivityId)
     : countCollections ? identifyItems(halfEditor?.content?.items ?? genericContent?.items ?? activeItems, editedActivityId) : activeItems
   const logicContent = logic && (halfEditor?.content ?? logic)
   const questions = textExercise ? halfEditor?.content ?? textExercise :
@@ -316,7 +319,7 @@ export function LibreActivityEditor({
   const soutienPhraseContent = soutienPhrases && (halfEditor?.content ?? soutienPhrases)
   const audioSeries = audioOrderContent && (halfEditor?.content ?? audioOrderContent)
   const savedArithmeticInstruction = removePrintScaleInstruction(activeBlock.libreInstruction)
-  const migratedArithmeticInstruction = legacyFloorboard || savedArithmeticInstruction !== activeBlock.libreInstruction
+  const migratedArithmeticInstruction = legacyFloorboard || singleMeasurement || savedArithmeticInstruction !== activeBlock.libreInstruction
     ? arithmeticContent?.instruction : undefined
   const arithmeticInstruction = halfEditor?.content?.instruction ?? migratedArithmeticInstruction ?? savedArithmeticInstruction ?? genericContent?.instruction ??
     activeSheet?.blocks[safeBlockIndex]?.instruction ?? ''
@@ -380,7 +383,7 @@ export function LibreActivityEditor({
         items: identifyItems(twin.content.items.map((item) => ({ ...item, libreId: undefined })), twin.id),
       } } : {}),
       ...(breaks ? { tcfPageBreakAfter: items.map(({ libreId }) => breaks.has(libreId)) } : {}),
-      ...(newCount !== undefined ? { count: newCount } : !halfEditor && (!isTpmLike || mathAssessment === 'custom' && arithmeticItems.length === activeBlock.count) &&
+      ...(newCount !== undefined ? { count: newCount } : !singleMeasurement && !halfEditor && (!isTpmLike || mathAssessment === 'custom' && arithmeticItems.length === activeBlock.count) &&
         !keepCount && count !== activeBlock.count ? { count } : {}),
     }
     if (patch.count !== undefined && patch.count > activeBlock.count) increaseQuestions(patch)
@@ -634,10 +637,10 @@ export function LibreActivityEditor({
           problemBounds={activeBlock.numberLibre && isGroupedProblem(activeBlock.exerciseType) &&
             (activeBlock.numberMin != null || activeBlock.numberMax != null)
             ? { min: activeBlock.numberMin, max: activeBlock.numberMax } : undefined}
-          instruction={isNumberLibreDomain && !activeBlock.libreInstruction ? mathInstructionLines(arithmeticInstruction).join('\n') : arithmeticInstruction}
+          instruction={isNumberLibreDomain && !activeBlock.libreInstruction && activeBlock.exerciseType !== PETANQUE ? mathInstructionLines(arithmeticInstruction).join('\n') : arithmeticInstruction}
           items={arithmeticItems}
           givens={renderedBlock?.givens}
-          maxQuestions={maxQuestions}
+          maxQuestions={singleMeasurement ? 1 : maxQuestions}
           transient={liveArithmetic ? { fields: transientFields, write: onTransientField } : undefined}
           onChangeQuantity={countCollections ? (index, key, value) => {
             const items = changeCountingCollection(arithmeticItems, index, { key, value })

@@ -1,5 +1,7 @@
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import { paperFigureArea, paperFigures, volumeLabels, type MeasurementPicture } from './measurement-pictures'
+import { petanqueBalls, petanqueItem, validPetanqueSlots } from './petanque'
+import { BEACH_PHOTO_COUNT, beachItem, beachSwimmers } from './beach'
 import type { MathItem } from './types'
 
 const option = (label: string, index: number, options: readonly string[]) =>
@@ -20,23 +22,31 @@ export function measurementPictureEditor(item: MathItem) {
   const distinct = (values: number[]) => new Set(values).size === values.length
 
   switch (picture.kind) {
-    case 'petanque':
-      return model(picture.balls.map(({ name, distance }) => control(`Distance · boule ${name} (mm)`, distance, 25, 72)), (values) => {
-        if (!distinct(values)) return 'Choisissez des distances différentes.'
-        const balls = picture.balls.map((ball, index) => {
-          const distance = values[index]!
-          const angle = Math.atan2(ball.y - 17, ball.x - 82)
-          return { ...ball, distance, x: 82 + Math.cos(angle) * distance, y: 17 + Math.sin(angle) * distance }
-        })
-        return result({ ...picture, balls }, balls.reduce((a, b) => a.distance < b.distance ? a : b).name)
-      }, mathObjects('Boule', 'Boules', picture.balls.length))
-    case 'beach':
-      return model(picture.children.map(({ label, distance, shore }) => control(`Distance · ${label} (mm)`, distance, 8, shore - 12)), (values) => {
-        if (!distinct(values)) return 'Choisissez des distances différentes.'
-        const children = picture.children.map((child, index) => ({ ...child, distance: values[index]! }))
-        const order = children.toSorted((a, b) => a.distance - b.distance).map(({ label }) => label)
-        return result({ ...picture, children, order }, order.join(' · '))
-      }, mathObjects('Enfant', 'Enfants', picture.children.length))
+    case 'petanque': {
+      if (!('slots' in picture)) return
+      const balls = petanqueBalls(picture)
+      return model(balls.flatMap(({ label, x, y }) => [control(`Boule ${label} · Position horizontale (%)`, x, 2, 98),
+        control(`Boule ${label} · Position verticale (%)`, y, 2, 98)]), (values, field) => {
+        const i = Math.floor(field / 2)
+        const { index } = balls[i]!
+        const slots = picture.slots.with(index, { ...picture.slots[index]!, x: values[i * 2]!, y: values[i * 2 + 1]! })
+        if (!validPetanqueSlots(slots)) return 'Espacez les boules. Gardez une boule près du point rouge et une boule vers le coin opposé.'
+        return petanqueItem({ ...picture, slots }, item)
+      }, mathObjects('Boule', 'Boules', balls.length, 2))
+    }
+    case 'beach': {
+      if (!('swimmers' in picture)) return
+      const swimmers = beachSwimmers(picture)
+      return model([
+        option('Sens du classement', Number(picture.descending), ['De la plus proche à la plus éloignée', 'De la plus éloignée à la plus proche']),
+        option('Vue de plage', picture.beach - 1, Array.from({ length: BEACH_PHOTO_COUNT }, (_, i) => `Plage ${i + 1}`)),
+        ...swimmers.map(({ label, distance }) => control(`Distance · nageuse ${label} (%)`, distance, 8, 55)),
+      ], ([descending, beach, ...distances]) => {
+        const next = picture.swimmers.map((swimmer, i) => ({ ...swimmer, distance: distances[i] ?? swimmer.distance }))
+        if (!distinct(next.map(({ distance }) => distance))) return 'Choisissez des distances différentes.'
+        return beachItem({ ...picture, descending: Boolean(descending), beach: beach! + 1, swimmers: next }, item)
+      })
+    }
     case 'liquid':
       return model(picture.heights.map((height, i) => control(`Niveau du récipient ${volumeLabels[i]} (%)`, height, 0, 100)), (heights) => {
         if (!distinct(heights)) return 'Choisissez des niveaux différents.'

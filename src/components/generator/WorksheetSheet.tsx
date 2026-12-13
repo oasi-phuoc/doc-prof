@@ -3,6 +3,7 @@ import { FractionChoiceTracks } from '@/components/item-view/worksheet-practice'
 import { TraceSegmentExample, TwoUnitReferences } from '@/components/item-view/measurement-workshop'
 import { TRACE_SEGMENTS } from '@/math/trace-segments'
 import { POINTS_ON_LINES } from '@/math/points-on-lines'
+import { PETANQUE } from '@/math/petanque'
 import { fillsPictureActivityPage, SUBTRACTION_MENTAL, isMentalArithmetic, isPicturePyramid, mentalArithmeticSettings } from '@/math/arithmetic-pictures'
 import { MentalTable } from '@/components/item-view/mental-practice'
 import { isMentalTable, isOrganisedCalculation } from '@/math/mental-practice'
@@ -585,7 +586,8 @@ export function WorksheetSheet({
                   {sharedCollectionInstructions || (instructionText && numberWorkshop?.kind === 'group' && numberWorkshop.frogs ? (
                     <IllustratedCountingInstructions math={mathInstruction} lines={[instructionText]} />
                   ) : instructionText ? (
-                    <p className="exercise-instruction">{mathInstruction ? renderMathInstruction(instructionText) : renderSheetCopy(instructionText, true)}</p>
+                    <p className="exercise-instruction">{mathInstruction && block.exerciseType !== PETANQUE
+                      ? renderMathInstruction(instructionText) : renderSheetCopy(instructionText, true)}</p>
                   ) : null)}
                   {cscCopy?.example ? <p className="csc-decompose-example">{cscCopy.example}</p> : null}
                   {isMentalArithmetic(block.exerciseType) && (mentalExample

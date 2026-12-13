@@ -3,6 +3,8 @@ import { countingTypes as n, FRENCH_COUNTING_INSTRUCTION, MATCHING_PAIRS_DEFAULT
   NUMBER_LINE_COUNTING_VARIANTS, NUMBER_WRITING_INSTRUCTIONS } from './counting'
 import { NUMBER_SEQUENCES_TOPIC } from './numeracy-workshop'
 import { measurementTypes as g, MEASUREMENT_TOPIC } from './measurement-pictures'
+import { PETANQUE_DEFAULT_BALLS, PETANQUE_INSTRUCTION, PETANQUE_MAX_BALLS } from './petanque'
+import { BEACH_DEFAULT_SWIMMERS, BEACH_INSTRUCTION, BEACH_MAX_SWIMMERS } from './beach'
 import { beeMazeInstruction, blackjackInstruction, feederInstruction, pictureMathTypes as p } from './arithmetic-pictures'
 import { keyDoorInstruction } from './key-doors'
 import type { ExerciseType } from './types'
@@ -121,8 +123,8 @@ export const measurementPractices = [
     'Regarde les deux formes vertes. Quelle forme utilise le plus de papier ? Si elles utilisent autant de papier, écris-le. Explique ta réponse.', 1),
   practice(g.paint, 'aires', 'Les peintures',
     'Regarde les six tableaux. Cherche le tableau où il y a moins de rouge que de blanc. Écris son numéro.', 1),
-  practice(g.petanque, MEASUREMENT_TOPIC, 'La pétanque', 'Le petit point rouge est le cochonnet. Compare les longueurs des ficelles avec ta règle. La boule la plus proche gagne. Quelle boule a gagné ?', 1),
-  practice(g.beach, MEASUREMENT_TOPIC, 'La plage', 'Mesure chaque distance entre les deux points noirs. Écris les lettres dans l’ordre, de l’enfant le plus proche du rivage au plus éloigné.', 1),
+  practice(g.petanque, MEASUREMENT_TOPIC, 'La pétanque', PETANQUE_INSTRUCTION, PETANQUE_DEFAULT_BALLS, PETANQUE_MAX_BALLS),
+  practice(g.beach, MEASUREMENT_TOPIC, 'La plage', BEACH_INSTRUCTION, BEACH_DEFAULT_SWIMMERS, BEACH_MAX_SWIMMERS),
   practice(g.liquid, MEASUREMENT_TOPIC, 'Tous ces récipients', 'Les quatre récipients sont identiques. Entoure celui qui contient le moins d’eau. Classe ensuite les récipients du plus rempli au moins rempli.', 1),
 ]
 
@@ -145,6 +147,7 @@ const a5Capacity: Readonly<Record<string, number>> = {
 }
 
 export function picturePracticeCapacity(exerciseType: string, a5: boolean): number | undefined {
+  if (exerciseType === g.petanque || exerciseType === g.beach) return 1
   if (exerciseType === p.multiplicationImages && !a5) return 3
   if (exerciseType === p.dessertTrays && !a5) return 4
   const type = picturePracticeById.get(exerciseType)

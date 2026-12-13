@@ -247,7 +247,7 @@
   flex: 1 1 0;
   min-height: 0;
 }
-.sheet-body > [data-fill-picture-page] .exercise-item:is(.layout-picture-math, .layout-text, .layout-inline) {
+.sheet-body > [data-fill-picture-page] .exercise-item:is(.layout-picture-math, .layout-text, .layout-inline, .layout-measurement-picture) {
   flex: 1 1 0;
   align-self: stretch;
   align-items: stretch;
@@ -817,8 +817,58 @@
 .picture-parasol { width: calc(min(var(--tile-columns), var(--tile-rows)) * var(--tile-side) * .63); aspect-ratio: 1; position: absolute; top: 50%; left: 50%; translate: -50% -50%; background: conic-gradient(#fcd42e 0 45deg, #4da881 45deg 90deg, #fcd42e 90deg 135deg, #4da881 135deg 180deg, #fcd42e 180deg 225deg, #4da881 225deg 270deg, #fcd42e 270deg 315deg, #4da881 315deg); border: 1px solid #654d44; clip-path: polygon(50% 0,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0 50%,15% 15%); }
 .picture-measure { display: grid; justify-items: start; gap: 2mm; }
 .picture-measure p, .picture-dough p { margin: 0; }
-.picture-petanque { width: min(100%, 96mm); }
-.picture-beach { width: min(100%, 105mm); }
+.picture-petanque {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 2.5mm;
+  width: 100%; min-height: 0; print-color-adjust: exact;
+}
+.picture-petanque-field { position: relative; outline: 1px solid var(--line); border-radius: 2mm; }
+.picture-petanque-area { position: absolute; inset: 50px; }
+.picture-petanque-target, .picture-petanque-ball { position: absolute; translate: -50% -50%; }
+.picture-petanque-target { width: 9px; height: 9px; border-radius: 50%; background: #cf393c; }
+.picture-petanque-ball { width: 9mm; height: 9mm; }
+.picture-petanque-ball img { display: block; width: 100%; height: 100%; }
+.picture-petanque-ball::after {
+  content: ''; position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+  width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--ink);
+}
+.picture-petanque-ball span { display: block; text-align: center; font-weight: 700; }
+.picture-petanque-answers {
+  display: grid; grid-template-columns: max-content 8mm; align-items: center; justify-content: start;
+  gap: 1.5mm 4mm;
+}
+.picture-petanque-answers .picture-answer { width: 8mm; height: 8mm; border: 1px solid var(--purple); border-radius: .7mm; }
+.a5-half .picture-petanque-ball { width: 7.5mm; height: 7.5mm; }
+.picture-beach { display: grid; width: 100%; gap: 2mm; }
+.picture-beach-field { position: relative; overflow: hidden; border-radius: 1.25mm; print-color-adjust: exact; }
+.picture-beach-photo { position: absolute; }
+.picture-beach-photo img {
+  display: block; width: 100%; height: 100%; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  filter: saturate(.86) contrast(.92);
+}
+.picture-beach-lane { position: absolute; width: 100%; }
+.picture-beach-segment, .picture-beach-swimmer { position: absolute; }
+.picture-beach-segment { height: 1px; translate: 0 -50%; background: #1d2026; box-shadow: 0 0 0 .55px #fff; }
+.picture-beach-segment::before, .picture-beach-segment::after {
+  content: ''; position: absolute; z-index: 1; top: 50%; left: 0; translate: -50% -50%;
+  width: 5px; height: 5px; border-radius: 50%; background: #111; box-shadow: 0 0 0 .7px #fff;
+}
+.picture-beach-segment::after { left: 100%; }
+.picture-beach-swimmer { width: 14mm; height: 14mm; translate: -50% -50%; }
+.picture-beach-swimmer img { display: block; width: 100%; height: 100%; }
+.picture-beach-swimmer b {
+  position: absolute; top: 50%; left: 90%; translate: 0 -50%; padding: 0 .28em; line-height: 1.15;
+  border-radius: 2px; background: #fff; color: #161923;
+}
+.picture-beach-rank { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--line); }
+.picture-beach-rank th { padding: .2em .55em; text-align: left; font-weight: 600; }
+.picture-beach-rank th:last-child { text-align: right; }
+.picture-beach-rank td { padding: .3em .55em; border-top: 1px solid var(--line); }
+.picture-beach-boxes { display: flex; align-items: center; justify-content: space-between; gap: .25em; }
+.picture-beach-boxes > span { display: inline-flex; align-items: center; gap: .25em; }
+.picture-beach-boxes .picture-answer { width: 8mm; height: 8mm; border: 1px solid var(--purple); border-radius: .7mm; }
+.picture-beach p { margin: 0; }
+.a5-half .picture-beach-swimmer { width: 11mm; height: 11mm; }
+.a5-half .picture-beach-boxes .picture-answer { min-width: 0; width: 6mm; height: 6mm; }
 .picture-vessels, .picture-green-shapes, .picture-scale-row, .picture-paint-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; width: 100%; }
 .picture-vessels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .picture-measure figure, .picture-paint-grid figure { margin: 0; text-align: center; }
