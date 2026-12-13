@@ -258,6 +258,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     logistiqueGapMode: undefined,
     logistiquePresentation: undefined,
     logistiqueWordingMode: undefined,
+    logistiquePqInterviewSubject: prev?.exerciseType === type.id ? prev.logistiquePqInterviewSubject : undefined,
     topic: type.topic,
     track: type.track,
     ...(isSoutienOrder ? { verbGroup: (wasSoutienOrder ? prev?.verbGroup : undefined) ?? 'mixte' }

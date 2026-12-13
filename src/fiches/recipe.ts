@@ -1,6 +1,7 @@
-import { canAccessLogistiquePq, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
+import { canAccessLogistiquePq, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { readAccessAccount } from '@/access'
 import { ficheUsesLogistiquePq } from '@/logistique-pq/access'
+import { normalizeLogistiquePqBlock } from '@/logistique-pq/catalog'
 import { canAccessAlicia, ficheUsesAlicia } from '@/alicia/access'
 import { fullRecipeAllowed } from '@/fiches/full-access'
 import { normalizeLegacyAcmBlock } from '@/acm/catalog'
@@ -142,6 +143,7 @@ function migratePage(page: PageConfig): PageConfig {
       exerciseType: migrateDomainToken(block.exerciseType),
     }
     if (page.domain === 'algèbre') return migrateArithmeticSettings(migrated)
+    if (page.domain === LOGISTIQUE_PQ_DOMAIN) return normalizeLogistiquePqBlock(migrated)
     if (page.domain === 'santé') return normalizeLegacySanteBlock(migrated)
     return page.domain === 'gattegno' ? normalizeLegacyPhraseBlock(migrated)
       : page.domain === 'grammaire' ? normalizeGrammarCoBlock(migrated)
@@ -156,6 +158,7 @@ function migratePage(page: PageConfig): PageConfig {
     extraBlocks: extra,
   }
   if (migrated.domain === 'algèbre') return migrateArithmeticSettings(migrated)
+  if (migrated.domain === LOGISTIQUE_PQ_DOMAIN) return normalizeLogistiquePqBlock(migrated)
   if (migrated.domain === 'vie-scolaire') return normalizeSchoolPage(migrated)
   if (migrated.domain === 'santé') return normalizeLegacySanteBlock(migrated)
   return migrated.domain === 'gattegno' ? normalizeLegacyPhraseBlock(migrated)

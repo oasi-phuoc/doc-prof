@@ -5,6 +5,8 @@ import { DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRA
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, comparisonWorkshopVariant, NUMBER_PLACEMENT_MAX_QUESTIONS } from '@/math/numeracy-workshop'
 import { isLogistiqueReferenceType, logistiquePresentationFor, logistiqueType } from '@/logistique/catalog'
 import { logistiqueModuleCapacities } from '@/logistique/generate'
+import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
+import { logistiquePqExerciseType, logistiquePqInterviewDocuments, logistiquePqInterviewSubject } from '@/logistique-pq/catalog'
 import { isOralComprehensionExercise } from '@/components/generator/page-helpers'
 import { grammarEligibleCount } from '@/grammaire/curriculum/generate'
 import { maxQuestionsFor } from '@/components/generator/generator-derived'
@@ -293,7 +295,12 @@ const alphaWordBankCap = (soutienKind === 'dictee-mots' || soutienKind === 'ordr
   ? Math.max(1, Math.min(baseMaxQuestions, bankQuestionCap)) : undefined
 const audioSeriesCap = soutienBank && audioOrderKind(soutienKind) ? Math.max(1, defaultAudioOrderCapacity(soutienBank, soutienKind)) : undefined
 const santePractice = santePracticeForType(activeBlock.exerciseType)
-const maxQuestions = (logisticsCap === undefined ? undefined : Math.max(1, logisticsCap))
+const pqMaxQuestions = activePage.domain === LOGISTIQUE_PQ_DOMAIN
+  ? logistiquePqInterviewDocuments.has(activeBlock.exerciseType)
+    ? logistiquePqInterviewSubject(activeBlock.exerciseType, activeBlock.logistiquePqInterviewSubject).questions.length
+    : logistiquePqExerciseType(activeBlock.exerciseType)?.maxCount
+  : undefined
+const maxQuestions = pqMaxQuestions ?? (logisticsCap === undefined ? undefined : Math.max(1, logisticsCap))
   ?? (santeReadingBank(activeBlock.exerciseType) ? bankQuestionCap : undefined)
   ?? (isSanteOrderType(activeBlock.exerciseType) ? Math.max(1, bankQuestionCap ?? 20) : undefined)
   ?? (activeBlock.exerciseType === BODY_GAME_TYPE ? BODY_GAME_QUESTION_COUNT : undefined)

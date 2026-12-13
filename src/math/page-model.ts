@@ -6,6 +6,8 @@ import { LARGE_COLLECTIONS, numberWorkshopAnswer, squareCollection } from './num
 import { decimalColumnDefaults, isDecimalColumnDivision } from './column-arith'
 import { FORMES_VOCABULARY, LEGACY_SHAPE_FAMILY_THEORY, mathGlossaryBank } from './glossary-banks'
 import { POINT_CLOUD_WORKSHOP } from './geometry-workshop'
+import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
+import { normalizeLogistiquePqBlock } from '@/logistique-pq/catalog'
 import type { ExerciseBlock, MathItem, PageConfig } from './types'
 
 export function blockFromPage(page: PageConfig): ExerciseBlock {
@@ -25,6 +27,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     logistiqueGapMode: page.logistiqueGapMode,
     logistiquePresentation: page.logistiquePresentation,
     logistiqueWordingMode: page.logistiqueWordingMode,
+    logistiquePqInterviewSubject: page.logistiquePqInterviewSubject,
     topic: page.topic,
     exerciseType: page.exerciseType,
     etreTheoryLayout: page.etreTheoryLayout,
@@ -256,6 +259,7 @@ function singleSquareCollection(items: MathItem[] | undefined): MathItem[] | und
 
 export function pageBlocks(page: PageConfig): ExerciseBlock[] {
   const blocks = [blockFromPage(page), ...(page.extraBlocks ?? [])]
+  if (page.domain === LOGISTIQUE_PQ_DOMAIN) return blocks.map(normalizeLogistiquePqBlock)
   if (page.domain === 'géométrie') return blocks.map(block => {
     if (block.exerciseType === LEGACY_SHAPE_FAMILY_THEORY) return {
       ...block, exerciseType: FORMES_VOCABULARY, count: mathGlossaryBank(FORMES_VOCABULARY)!.length, columns: 1,
@@ -291,6 +295,7 @@ export function pageBlocks(page: PageConfig): ExerciseBlock[] {
 export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig {
   return { ...page, ...block, correctionInstruction: block.correctionInstruction, countingFrenchCase: block.countingFrenchCase, countingCollectionTemplate: block.countingCollectionTemplate, logistiqueBankRevision: block.logistiqueBankRevision, logistiqueTheoryView: block.logistiqueTheoryView, logistiqueSelection: block.logistiqueSelection, logistiqueEvaluation: block.logistiqueEvaluation, logistiqueGapMode: block.logistiqueGapMode, logistiquePresentation: block.logistiquePresentation, logistiqueWordingMode: block.logistiqueWordingMode, phraseCategories: block.phraseCategories, phraseImageLabels:block.phraseImageLabels, phraseImageShownCategories:block.phraseImageShownCategories, phraseSentenceType:block.phraseSentenceType, phraseVoice:block.phraseVoice, grammarCoLevel: block.grammarCoLevel, grammarCoAudioId: block.grammarCoAudioId,
     grammarCoFormat: block.grammarCoFormat, grammarCoStatementSelection: block.grammarCoStatementSelection,
+    logistiquePqInterviewSubject: block.logistiquePqInterviewSubject,
     societeCoStatements: block.societeCoStatements,
     societeSupportId: block.societeSupportId,
     grammarVocabRecall: block.grammarVocabRecall, completionPresentation: block.completionPresentation,

@@ -1,22 +1,16 @@
 import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
-import type { ExerciseType, Topic, WorksheetDocument } from '@/math/types'
+import type { ExerciseBlock, ExerciseType, Topic, WorksheetDocument } from '@/math/types'
 import { distributionSubjects } from './distribution'
-import { logistiquePqExpertDocument, logistiquePqExpertGuide } from './expert-guide'
+import { logistiquePqExpertDocument } from './expert-guide'
 import { gestionSubjects } from './gestion'
 import { preparationSubjects } from './preparation-commandes'
 import { receptionSubjects } from './reception'
 import type { InterviewSubject } from './types'
 import { LOGISTIQUE_PQ_SITUATIONS_TOPIC, workInterviewTask, workSituationTasks, workTaskDocuments } from './work-situations'
 
-const topic = 'logistique-pq-entretien'
-const methodId = 'logistique-pq-entretien-methode'
+const legacyInterviewTopic = 'logistique-pq-entretien'
 
-export const LOGISTIQUE_PQ_TOPICS: Topic[] = [
-  { id: topic, label: 'Entretien', domain: LOGISTIQUE_PQ_DOMAIN },
-  { id: LOGISTIQUE_PQ_SITUATIONS_TOPIC, label: 'Situations de travail', domain: LOGISTIQUE_PQ_DOMAIN },
-]
-
-const method: InterviewSubject = {
+const method: Omit<InterviewSubject, 'focus'> = {
   id: 'methode',
   label: 'Méthode et questions communes',
   questions: [
@@ -44,96 +38,113 @@ const posts = [
   { number: 'IV', label: 'Distribution des marchandises', subjects: distributionSubjects },
 ] as const
 
-export const logistiquePqPosts = posts.map(({ number, label, subjects }) => ({
-  id: number,
-  label: `${number} · ${label}`,
-  subjects: subjects.map((subject, index) => ({
-    ...subject,
-    id: `${topic}-${subject.id}`,
-    label: `${number}.${index + 1} ${subject.label}`,
-  })),
+export const LOGISTIQUE_PQ_TOPICS: Topic[] = posts.map(({ number, label }) => ({
+  id: `logistique-pq-sta-${number.toLowerCase()}`,
+  label: `STA ${number} · ${label}`,
+  domain: LOGISTIQUE_PQ_DOMAIN,
 }))
 
-function exerciseType(subject: InterviewSubject, description: string, instruction: string): ExerciseType {
-  return {
-    id: subject.id,
-    topic,
-    label: subject.label,
-    description,
-    instruction,
-    visual: 'texte',
-    preferredColumns: 1,
-    preferredCount: subject.questions.length,
-    maxCount: subject.questions.length,
-    supportsNumberRange: false,
-  }
-}
-
-export const logistiquePqMethod = { ...method, id: methodId }
-
-export const logistiquePqMethodDocument: WorksheetDocument = {
-  kind: 'written',
+const interviewIntroduction: WorksheetDocument = {
+  ...workTaskDocuments([workInterviewTask])[0]!,
   title: 'Déroulement de l’entretien',
   text: [
-    '1. [[b]]Accueil.[[/b]] Après la pratique, les deux experts vous accueillent. « Bonjour. Nous allons parler de votre travail. L’entretien dure 7,5 minutes. »',
-    '2. [[b]]Rôles des experts.[[/b]] Pour la simulation, l’expert 1 mène l’échange. L’expert 2 écoute, prend des notes et peut poser des questions. Les deux évaluent l’entretien.',
-    '3. [[b]]Confirmation du choix.[[/b]] Vous annoncez votre sujet. L’expert reprend votre choix. « Vous avez choisi le contrôle détaillé, c’est bien cela ? » Vous confirmez.',
-    '4. [[b]]Échange sur la pratique.[[/b]] Expliquez votre travail en cinq points à l’aide des questions 1 à 5. Les experts vous posent des questions ouvertes et peuvent aborder d’autres sujets de la même situation.',
-    '5. [[b]]Clôture.[[/b]] L’expert annonce la fin de l’entretien et vous remercie.',
+    '1. [[b]]Choisissez[[/b]] un thème principal lié au travail pratique que vous venez de terminer.',
+    '2. [[b]]Décrivez[[/b]] votre démarche, [[b]]justifiez[[/b]] vos décisions et [[b]]reliez[[/b]]-les à d’autres compétences du plan de formation.',
+    '3. [[b]]Répondez[[/b]] aux questions ouvertes des deux experts. Ils peuvent aborder certains autres thèmes selon vos réponses.',
+    'L’entretien a lieu après la pratique et dure 7 min 30 s.',
   ].join('\n'),
 }
 
-const workSituations = posts.map(({ number, label }) => {
-  const tasks = [...workSituationTasks[number], workInterviewTask]
+function referenceType(id: string, topic: string, label: string, instruction: string): ExerciseType {
   return {
-    type: {
-      id: `${LOGISTIQUE_PQ_SITUATIONS_TOPIC}-${number.toLowerCase()}`,
-      topic: LOGISTIQUE_PQ_SITUATIONS_TOPIC,
-      label: `STA ${number} · ${label}`,
-      description: 'Étapes du travail pratique prescrit pour le CFC Logistique, orientation Stockage.',
-      instruction: 'Réalisez les tâches dans l’ordre indiqué.',
-      visual: 'texte',
-      preferredColumns: 1,
-      preferredCount: 1,
-      maxCount: 1,
-      supportsNumberRange: false,
-    } satisfies ExerciseType,
+    id, topic, label, description: label, instruction, visual: 'texte',
+    preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false,
+  }
+}
+
+const stations = posts.map(({ number, label, subjects }, index) => {
+  const topic = LOGISTIQUE_PQ_TOPICS[index]!.id
+  const interview: ExerciseType = {
+    ...referenceType(`${topic}-entretien`, topic, 'Entretien professionnel',
+      'Répondez à voix haute à partir de votre travail pratique.'),
+    preferredCount: subjects[0]!.questions.length,
+    maxCount: Math.max(method.questions.length, ...subjects.map(subject => subject.questions.length)),
+  }
+  const practicalTasks = workSituationTasks[number]
+  const practical = practicalTasks.map((task) => {
+    const type = referenceType(`${topic}-${task.id}`, topic, task.title, task.summary)
+    const [document, ...details] = workTaskDocuments([task])
+    return { type, document: document!, details }
+  })
+
+  // Les fiches complètes de l’ancien catalogue restent disponibles à l’identique lors de leur réouverture.
+  const legacyWork = {
+    type: referenceType(`${LOGISTIQUE_PQ_SITUATIONS_TOPIC}-${number.toLowerCase()}`, topic,
+      `STA ${number} · ${label}`, 'Réalisez les tâches dans l’ordre indiqué.'),
     document: {
       kind: 'written',
       title: 'Tâches à réaliser',
-      text: tasks.map(({ summary }, index) => `${index + 1}. ${summary}`).join('\n'),
+      text: [...practicalTasks, workInterviewTask].map(({ summary }, i) => `${i + 1}. ${summary}`).join('\n'),
     } satisfies WorksheetDocument,
-    details: workTaskDocuments(tasks),
+    details: workTaskDocuments([...practicalTasks, workInterviewTask]),
   }
+
+  const documents: WorksheetDocument[] = [
+    interviewIntroduction,
+    {
+      kind: 'written',
+      title: 'Thèmes principaux',
+      interviewThemes: subjects.map(({ label, focus }) => ({ label, focus })),
+      text: `Guide ASFL SVBL · Procédure de qualification CFC, orientation Stockage, § 3.1, p. ${index === 0 ? 3 : index === 3 ? 5 : 4}.`,
+    },
+    { ...logistiquePqExpertDocument, title: 'Guide de l’expert' },
+  ]
+
+  return { interview, subjects, practical, documents, legacyWork }
 })
 
-export const logistiquePqStandaloneDocuments = new Map<string, WorksheetDocument>([
-  [logistiquePqExpertGuide.id, logistiquePqExpertDocument],
-  ...workSituations.map(({ type, document }): [string, WorksheetDocument] => [type.id, document]),
-])
+export const LOGISTIQUE_PQ_EXERCISE_TYPES = stations.flatMap(({ practical, interview }) =>
+  [...practical.map(({ type }) => type), interview])
 
-export const logistiquePqWorkDetails = new Map(workSituations.map(({ type, details }) => [type.id, details]))
+const referenceExercises = stations.flatMap(({ practical, legacyWork }) => [...practical, legacyWork])
+const legacyTypes = new Map(stations.map(({ legacyWork: { type } }) => [type.id, type]))
+const interviews = new Map(stations.map(station => [station.interview.id, station]))
 
-export const LOGISTIQUE_PQ_EXERCISE_TYPES: ExerciseType[] = [
-  exerciseType(
-    logistiquePqMethod,
-    'Préparer l’entretien professionnel du TPP de logistique CFC, orientation Stockage.',
-    'Entraînez-vous à voix haute. Les questions communes s’appliquent aux quatre postes.',
-  ),
-  logistiquePqExpertGuide,
-  ...logistiquePqPosts.flatMap(({ label, subjects }) => subjects.map((subject) =>
-    exerciseType(
-      subject,
-      label,
-      'Répondez à voix haute à partir de votre travail pratique. Justifiez vos choix, expliquez vos contrôles et proposez une amélioration.',
-    ),
-  )),
-  ...workSituations.map(({ type }) => type),
-]
+export const logistiquePqStandaloneDocuments = new Map(referenceExercises.map(({ type, document }) => [type.id, document]))
+export const logistiquePqWorkDetails = new Map(referenceExercises.map(({ type, details }) => [type.id, details]))
 
-const questionsByType = new Map([logistiquePqMethod, ...logistiquePqPosts.flatMap(({ subjects }) => subjects)]
-  .map(({ id, questions }) => [id, questions]))
+export const logistiquePqInterviewDocuments = new Map(stations.map(({ interview, documents }) => [interview.id, documents]))
 
-export function logistiquePqQuestions(type: string) {
-  return questionsByType.get(type) ?? logistiquePqMethod.questions
+export function logistiquePqExerciseType(id: string): ExerciseType | undefined {
+  return LOGISTIQUE_PQ_EXERCISE_TYPES.find(type => type.id === id) ?? legacyTypes.get(id)
+}
+
+export function logistiquePqInterviewSubjects(type: string) {
+  const station = interviews.get(type)
+  return station ? [...station.subjects, method] : undefined
+}
+
+export function logistiquePqInterviewSubject(type: string, subject?: string) {
+  const station = interviews.get(type)
+  return subject === method.id ? method
+    : station?.subjects.find(({ id }) => id === subject) ?? station?.subjects[0] ?? method
+}
+
+export function normalizeLogistiquePqBlock<T extends ExerciseBlock>(block: T): T {
+  const { exerciseType } = block
+  const legacyWork = legacyTypes.get(exerciseType)
+  if (legacyWork) return { ...block, topic: legacyWork.topic }
+
+  if (!exerciseType.startsWith(`${legacyInterviewTopic}-`)) return block
+  const subjectId = exerciseType.slice(legacyInterviewTopic.length + 1)
+  const station = stations.find(({ subjects }) => subjects.some(({ id }) => id === subjectId))
+  if (!station && subjectId !== method.id && subjectId !== 'guide-expert') return block
+  const interview = (station ?? stations[0]!).interview
+  return {
+    ...block,
+    topic: interview.topic,
+    exerciseType: interview.id,
+    logistiquePqInterviewSubject: station ? subjectId : method.id,
+    count: subjectId === 'guide-expert' ? method.questions.length : block.count,
+  }
 }

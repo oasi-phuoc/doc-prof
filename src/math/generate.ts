@@ -37,7 +37,7 @@ import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique
 import { subtractionTheoryForType, updateSavedSubtractionTheory } from './subtraction-theory'
 import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
 import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
-import { logistiquePqWorkDetails } from '@/logistique-pq/catalog'
+import { logistiquePqInterviewDocuments, logistiquePqInterviewSubject, logistiquePqWorkDetails } from '@/logistique-pq/catalog'
 import { LOGISTIQUE_PQ_WORK_TITLE } from '@/logistique-pq/work-situations'
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
@@ -1852,24 +1852,31 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       return
     }
     if (page.domain === LOGISTIQUE_PQ_DOMAIN) {
+      const configs = pageBlocks(page)
       worksheet.blocks.forEach((block, sourceBlockIndex) => {
         const workDetails = logistiquePqWorkDetails.get(block.exerciseType)
-        if (workDetails && block.document) {
-          const documents = [block.document, ...workDetails]
-          documents.forEach((document, part) => {
-            out.push({
-              ...worksheet,
-              title: LOGISTIQUE_PQ_WORK_TITLE,
-              columns: 1,
-              blocks: [{ ...block, sourceBlockIndex, columns: 1, document,
-                instruction: part === 0 ? block.instruction : '', items: [] }],
-              items: [],
-              configIndex: index,
-              isContinuation: sourceBlockIndex > 0 || part > 0,
-            })
+        const interviewDocuments = logistiquePqInterviewDocuments.get(block.exerciseType)
+        const documents = workDetails && block.document ? [block.document, ...workDetails] : interviewDocuments
+        const station = topicById[configs[sourceBlockIndex]?.topic ?? page.topic]?.label
+        documents?.forEach((document, part) => {
+          out.push({
+            ...worksheet,
+            title: workDetails ? LOGISTIQUE_PQ_WORK_TITLE : 'Entretien professionnel · Stockage',
+            columns: 1,
+            blocks: [{
+              ...block, sourceBlockIndex, columns: 1, document, items: [],
+              title: interviewDocuments ? station ?? 'Entretien professionnel' : block.title,
+              instruction: workDetails && part === 0 ? block.instruction : '',
+            }],
+            items: [],
+            configIndex: index,
+            isContinuation: sourceBlockIndex > 0 || part > 0,
           })
-          return
-        }
+        })
+        if (workDetails) return
+        const questionTitle = interviewDocuments
+          ? `Questions · ${logistiquePqInterviewSubject(block.exerciseType, configs[sourceBlockIndex]?.logistiquePqInterviewSubject).label}`
+          : block.title
         const contentCount = block.items.length || (block.document ? 1 : 0)
         for (let offset = 0; offset < contentCount; offset += LOGISTIQUE_PQ_QUESTIONS_PER_PAGE) {
           const items = block.items.slice(offset, offset + LOGISTIQUE_PQ_QUESTIONS_PER_PAGE)
@@ -1878,7 +1885,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
             columns: 1,
             blocks: [{
               ...block,
-              title: offset === 0 ? block.title : `${block.title} (suite)`,
+              title: offset === 0 ? questionTitle : `${questionTitle} (suite)`,
               document: offset === 0 ? block.document : undefined,
               sourceBlockIndex,
               itemOffset: offset,
@@ -1888,7 +1895,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
             }],
             items,
             configIndex: index,
-            isContinuation: sourceBlockIndex > 0 || offset > 0,
+            isContinuation: sourceBlockIndex > 0 || offset > 0 || Boolean(interviewDocuments),
           })
         }
       })

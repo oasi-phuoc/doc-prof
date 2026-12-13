@@ -3,7 +3,8 @@ import type { InterviewSubject } from './types'
 export const receptionSubjects: readonly InterviewSubject[] = [
   {
     id: 'preparation-reception',
-    label: 'Préparation de la réception et planification des ressources',
+    label: 'Préparation de la réception des marchandises et planification des ressources',
+    focus: 'Personnel, espace de réception et de stockage intermédiaire, équipements de protection individuelle (EPI) et moyens de manutention.',
     questions: [
       ['Quelle réception avez-vous préparée et quelles informations vous ont aidé à organiser le travail ?', 'Précisez le type de livraison, les volumes, le créneau et les contraintes de manutention.'],
       ['Dans quel ordre avez-vous préparé l’arrivée du véhicule, les personnes et le matériel ?', 'Distinguez ce qui se prépare en amont et ce qui se vérifie juste avant le déchargement.'],
@@ -43,7 +44,8 @@ export const receptionSubjects: readonly InterviewSubject[] = [
   },
   {
     id: 'identification-dechargement',
-    label: 'Identification des marchandises et déchargement',
+    label: 'Identification des marchandises à la réception et au déchargement',
+    focus: 'Identification, bulletin de livraison, commande, documents de transport dont la lettre de voiture CMR, déchargement, moyens de manutention, supports de charge et EPI.',
     questions: [
       ['Quelle livraison avez-vous identifiée et quel a été votre premier contrôle au quai ?', 'Situez le véhicule, la livraison et les premières vérifications de sécurité et d’identification.'],
       ['Quelles informations du bulletin de livraison vous ont permis de retrouver la commande ?', 'Citez les références, l’expéditeur ou le fournisseur, le destinataire et les identifiants de livraison.'],
@@ -84,6 +86,7 @@ export const receptionSubjects: readonly InterviewSubject[] = [
   {
     id: 'controle-sommaire-palettes',
     label: 'Contrôle sommaire et échange de palettes',
+    focus: 'Comparaison du bulletin de livraison avec la commande, quantité et état des marchandises, supports de charge et échanges (standard, contre bon ou en compte courant), bulletin d’emballage, corrections du bulletin et formalités douanières.',
     questions: [
       ['Sur quelle livraison avez-vous effectué le contrôle sommaire et quelles décisions dépendaient de ce contrôle ?', 'Décrivez les unités reçues, leur état apparent et l’acceptation, la réserve ou le signalement selon le cas.'],
       ['Comment avez-vous rapproché le bulletin de livraison et la commande ?', 'Expliquez la comparaison des références, des unités de mesure et des quantités annoncées.'],
@@ -124,6 +127,7 @@ export const receptionSubjects: readonly InterviewSubject[] = [
   {
     id: 'controle-detaille',
     label: 'Contrôle détaillé',
+    focus: 'Quantité et état, corrections du bulletin et relevé des écarts, constat de dégâts, zones bloquée, qualité et de transfert, avaries, marchandises dangereuses et indicateurs de basculement, de chocs et de température.',
     questions: [
       ['Quelle marchandise avez-vous contrôlée en détail et quels éléments n’étaient pas vérifiables au quai ?', 'Expliquez les contrôles d’article, de quantité et d’état effectués après le contrôle visuel des unités.'],
       ['Comment avez-vous organisé le comptage et le rapprochement avec les documents ?', 'Vérifiez la référence, l’unité de comptage et le contenu effectivement reçu.'],

@@ -630,7 +630,18 @@ export function WorksheetSheet({
               )}
               {block.document ? (
                 <div className={`exercise-document is-${block.document.kind}`}>
-                  {block.document.title ? <p className="exercise-document-title">{block.document.title}</p> : null}
+                  {block.document.title && (!interview || !showBlockTitle || block.document.title !== blockHeading)
+                    ? <p className="exercise-document-title">{block.document.title}</p> : null}
+                  {block.document.interviewThemes && (
+                    <table className="pq-interview-themes" aria-label="Thèmes principaux de l’entretien">
+                      {block.document.interviewThemes.map(({ label, focus }, index) => (
+                        <tbody key={label}>
+                          <tr><th scope="rowgroup" colSpan={2}>Thème principal {index + 1} · {label}</th></tr>
+                          <tr><th scope="row">Focus</th><td>{focus}</td></tr>
+                        </tbody>
+                      ))}
+                    </table>
+                  )}
                   {block.document.actions && (
                     <ol className="pq-work-actions" start={(block.document.actionOffset ?? 0) + 1}>
                       {block.document.actions.map(({ text, image }) => (
@@ -645,7 +656,7 @@ export function WorksheetSheet({
                     </ol>
                   )}
                   {block.document.kind === 'written' || mode === 'answers' ? (
-                    <p className="exercise-document-text">{renderSheetCopy(block.document.text, block.exerciseType.startsWith('logistique-pq-situations-'))}</p>
+                    <p className="exercise-document-text">{renderSheetCopy(block.document.text, interview)}</p>
                   ) : (
                     <p className="exercise-document-listen">Écoutez le dialogue. La transcription figure au corrigé.</p>
                   )}

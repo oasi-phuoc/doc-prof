@@ -4,6 +4,7 @@ export const preparationSubjects: readonly InterviewSubject[] = [
   {
     id: 'preparation-groupee',
     label: 'Planification et préparation groupée des commandes',
+    focus: 'Planification et exécution du prélèvement, utilisation du terminal mobile de saisie (MDE), étiquetage des contenants et application du FIFO.',
     questions: [
       ['Quelles commandes avez-vous préparées ensemble et pour quelle raison les avez-vous regroupées ?', 'Situez les délais, les zones, le volume et la possibilité de garder chaque commande identifiable.'],
       ['Comment avez-vous choisi l’ordre des commandes avant de commencer ?', 'Tenez compte des heures de départ, des priorités et des besoins particuliers des produits.'],
@@ -43,7 +44,8 @@ export const preparationSubjects: readonly InterviewSubject[] = [
   },
   {
     id: 'emballage-etiquetage',
-    label: 'Emballage, préparation de l’expédition et étiquetage',
+    label: 'Emballage des marchandises, préparation de l’expédition et étiquetage',
+    focus: 'Choix des matériaux, emballage des articles selon les consignes et étiquetage pour l’expédition.',
     questions: [
       ['Quels articles avez-vous emballés et quelles exigences ont guidé votre choix ?', 'Situez le contenu, la destination, les particularités et les consignes d’emballage applicables.'],
       ['Comment avez-vous choisi la taille, la résistance et le type d’emballage ?', 'Tenez compte des dimensions, du poids, des sollicitations du transport et du besoin de calage.'],
@@ -84,6 +86,7 @@ export const preparationSubjects: readonly InterviewSubject[] = [
   {
     id: 'demandes-clients',
     label: 'Réception et traitement des demandes des clients',
+    focus: 'Compréhension, prise en charge et suivi des demandes, correction des erreurs et documentation.',
     questions: [
       ['Quelle demande client avez-vous reçue et comment avez-vous compris ce que le client attendait ?', 'Situez la commande, le canal, le problème ou la demande et le résultat souhaité.'],
       ['Quelles questions posez-vous lorsqu’un client signale seulement que sa livraison est incorrecte ?', 'Demandez la référence, les articles concernés, les quantités, la nature de l’écart et les preuves utiles.'],

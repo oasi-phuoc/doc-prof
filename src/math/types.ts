@@ -1106,6 +1106,7 @@ export type ExerciseBlock = {
   logistiqueGapMode?: LogistiqueGapMode
   logistiquePresentation?: LogistiqueFormatSelection
   logistiqueWordingMode?: import('@/logistique/wording').LogistiqueWordingMode
+  logistiquePqInterviewSubject?: string
   topic: string
   exerciseType: string
   etreTheoryLayout?: import('@/grammaire/theory/etre-layout').EtreTheoryLayout
@@ -1525,6 +1526,7 @@ export type WorksheetDocument = {
   title?: string
   text: string
   audioSrc?: string
+  interviewThemes?: readonly { label: string; focus: string }[]
   actionOffset?: number
   actions?: readonly {
     text: string

@@ -4,6 +4,7 @@ export const distributionSubjects: readonly InterviewSubject[] = [
   {
     id: 'preparation-expedition',
     label: 'Préparation pour l’expédition',
+    focus: 'Contrôle de l’unité d’expédition, étiquetage, préparation des documents de livraison et saisie des données d’expédition.',
     questions: [
       ['Quelle unité avez-vous préparée pour l’expédition et que devait-elle permettre de livrer ?', 'Présentez l’envoi, la destination, le nombre d’unités et les contraintes du service.'],
       ['Quels contrôles ont confirmé que l’unité pouvait être remise au transporteur ?', 'Vérifiez le contenu prévu, l’intégrité, la stabilité, l’identification et les exigences de transport.'],
@@ -44,6 +45,7 @@ export const distributionSubjects: readonly InterviewSubject[] = [
   {
     id: 'remise-guichet',
     label: 'Remise au guichet',
+    focus: 'Remise au client, traitement des documents de livraison et précautions liées aux marchandises dangereuses.',
     questions: [
       ['Quelle marchandise avez-vous remise au guichet et comment avez-vous retrouvé la commande ?', 'Présentez la situation et les références qui ont permis d’identifier le retrait.'],
       ['Comment vérifiez-vous que la personne au guichet peut retirer cette marchandise ?', 'Appliquez les vérifications d’identité, de mandat ou de justificatif prévues, selon le retrait.'],
@@ -84,6 +86,7 @@ export const distributionSubjects: readonly InterviewSubject[] = [
   {
     id: 'regroupement-chargement',
     label: 'Regroupement et chargement',
+    focus: 'Regroupement des unités, sécurisation de la nouvelle unité et du chargement, sangles d’arrimage, plan de chargement et remise de l’unité.',
     questions: [
       ['Quelles unités avez-vous regroupées et pourquoi pouvaient-elles former une même unité de chargement ?', 'Décrivez les destinations, la compatibilité, le support, les dimensions et la stabilité.'],
       ['Quelles informations du plan de chargement avez-vous utilisées pour décider de l’ordre ?', 'Reliez les arrêts, les accès, les positions, les masses et les consignes affichées au véhicule.'],
@@ -123,7 +126,8 @@ export const distributionSubjects: readonly InterviewSubject[] = [
   },
   {
     id: 'courrier-colis',
-    label: 'Préparation et distribution du courrier et des colis',
+    label: 'Préparation et distribution des envois de courrier et de colis',
+    focus: 'Préparation du courrier et des colis pour la distribution et établissement des justificatifs de livraison.',
     questions: [
       ['Quels envois avez-vous préparés et quelles règles ont déterminé leur mode de distribution ?', 'Présentez les types d’envois, les adresses, les délais et les services demandés.'],
       ['Quelles données d’adresse vérifiez-vous avant de trier un courrier ou un colis ?', 'Lisez le destinataire, la voie, le numéro, le NPA, la localité et toute indication nécessaire.'],
@@ -164,6 +168,7 @@ export const distributionSubjects: readonly InterviewSubject[] = [
   {
     id: 'gestion-dechets',
     label: 'Gestion des déchets',
+    focus: 'Tri des marchandises pour un traitement adapté et remise aux prestataires externes.',
     questions: [
       ['Quels déchets avez-vous pris en charge et à quelle étape du travail ont-ils été produits ?', 'Présentez leur origine et distinguez les matériaux, les volumes et les éventuelles particularités.'],
       ['Comment avez-vous distingué les supports réutilisables des emballages à évacuer ?', 'Vérifiez l’état, les critères de réemploi et la filière prévue pour chaque support.'],

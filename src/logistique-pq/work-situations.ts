@@ -5,6 +5,7 @@ export const LOGISTIQUE_PQ_WORK_TITLE = 'Travail pratique prescrit · Stockage C
 
 type WorkAction = NonNullable<WorksheetDocument['actions']>[number]
 type WorkTask = {
+  id: string
   title: string
   summary: string
   actions: readonly WorkAction[]
@@ -38,6 +39,7 @@ const waste = '100/106/commun/log-106-tri-photo-v002'
 export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly WorkTask[]> = {
   I: [
     {
+      id: 'dechargement-controle-global',
       title: 'Déchargement et contrôle global',
       summary: 'Déchargez les marchandises et effectuez un contrôle global.',
       actions: [
@@ -73,6 +75,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
       references: 'a2.5, a4.1, c1.3 à c1.7, c2.1 à c2.6, c2.11 pour le constat de dégâts, et g1.1.',
     },
     {
+      id: 'controle-detaille',
       title: 'Contrôle détaillé',
       summary: 'Effectuez un contrôle détaillé.',
       actions: [
@@ -90,6 +93,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
       references: 'c2.7, c2.10, c2.11, c2.13, g1.6 et g1.7.',
     },
     {
+      id: 'preparation-entreposage',
       title: 'Préparation à l’entreposage',
       summary: 'Préparez les marchandises pour l’entreposage.',
       actions: [
@@ -107,6 +111,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
       references: 'c3.1 à c3.4, c4.1 et c4.2, c5.4, g1.4, g1.5, g1.8 et g2.3.',
     },
     {
+      id: 'etiquetage-enregistrement',
       title: 'Étiquetage et enregistrement',
       summary: 'Étiquetez et enregistrez les marchandises.',
       actions: [
@@ -126,6 +131,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
   ],
   II: [
     {
+      id: 'entreposage-gestion-stock',
       title: 'Entreposage et gestion du stock',
       summary: 'Entreposez les marchandises et gérez le stock.',
       actions: [
@@ -143,6 +149,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
       references: 'a2.5, c4.1 à c4.5, c5.4, g2.3 à g2.9, g2.11 et g2.12.',
     },
     {
+      id: 'controle-stocks-inventaire',
       title: 'Contrôle des stocks et inventaire',
       summary: 'Contrôlez les stocks et réalisez l’inventaire.',
       actions: [
@@ -160,6 +167,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
       references: 'b5.2 et b5.3, c6.1 à c6.4, g3.1 à g3.3.',
     },
     {
+      id: 'donnees-ruptures',
       title: 'Données de base et ruptures de stock',
       summary: 'Gérez les données de base et traitez les ruptures de stock.',
       actions: [
@@ -179,6 +187,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
   ],
   III: [
     {
+      id: 'planification-preparation-groupee',
       title: 'Planification et préparation groupée',
       summary: 'Planifiez les commandes et préparez-les par groupes.',
       actions: [
@@ -196,6 +205,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
       references: 'a1.2, a2.3, d1.1 et d1.2, h1.1 à h1.8, h3.1, h3.2 et h3.11.',
     },
     {
+      id: 'emballage-expedition-etiquetage',
       title: 'Emballage, expédition et étiquetage',
       summary: 'Emballez les marchandises, préparez-les pour l’expédition et étiquetez-les.',
       actions: [
@@ -213,6 +223,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
       references: 'd1.3 à d1.7, d2.1 à d2.3, h2.1 et h2.2.',
     },
     {
+      id: 'demandes-commandes-clients',
       title: 'Demandes et commandes des clients',
       summary: 'Prenez en charge les demandes des clients et documentez les commandes.',
       actions: [
@@ -232,6 +243,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
   ],
   IV: [
     {
+      id: 'controle-expedition-palettes',
       title: 'Contrôle et expédition des palettes',
       summary: 'Contrôlez et expédiez les palettes.',
       actions: [
@@ -249,6 +261,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
       references: 'd1.4 à d1.7, d2.1 à d2.4, d3.3 à d3.5, d5.4 et h2.1.',
     },
     {
+      id: 'arrimage-chargement',
       title: 'Arrimage et sécurisation du chargement',
       summary: 'Arrimez et sécurisez le chargement.',
       actions: [
@@ -266,6 +279,7 @@ export const workSituationTasks: Record<'I' | 'II' | 'III' | 'IV', readonly Work
       references: 'd3.3 à d3.5, d4.1 à d4.4, h2.3 à h2.5.',
     },
     {
+      id: 'elimination-marchandises',
       title: 'Élimination correcte des marchandises',
       summary: 'Éliminez les marchandises selon les consignes de tri.',
       actions: [
@@ -309,6 +323,7 @@ export function workTaskDocuments(tasks: readonly WorkTask[]): WorksheetDocument
 }
 
 export const workInterviewTask: WorkTask = {
+  id: 'entretien',
   title: 'Entretien professionnel',
   summary: 'Participez à l’entretien professionnel.',
   actions: [

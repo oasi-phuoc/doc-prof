@@ -31,13 +31,31 @@
   text-align: left;
 }
 
-.is-logistique-pq [data-exercise-type="logistique-pq-entretien-guide-expert"] .sheet-num-li + .sheet-num-li,
-.is-logistique-pq [data-exercise-type^="logistique-pq-situations-"] .sheet-num-li + .sheet-num-li {
+.is-logistique-pq .exercise-document .sheet-num-li + .sheet-num-li {
   margin-top: 10px;
 }
 
-[data-exercise-type="logistique-pq-entretien-guide-expert"] .sheet-num-text > strong:first-child {
-  display: block;
+.pq-interview-themes {
+  width: 100%;
+  margin: 10px 0;
+  border-collapse: collapse;
+  font-size: 11pt;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.pq-interview-themes :is(th, td) {
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.pq-interview-themes th[scope="rowgroup"] {
+  background: color-mix(in srgb, var(--purple) 10%, white);
+}
+
+.pq-interview-themes th[scope="row"] {
+  width: 4.4em;
 }
 
 .pq-work-actions {

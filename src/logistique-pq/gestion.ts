@@ -4,6 +4,7 @@ export const gestionSubjects: readonly InterviewSubject[] = [
   {
     id: 'mise-en-stock',
     label: 'Préparation à la mise en stock et mise en stock',
+    focus: 'Regroupement des marchandises, gestion de la zone de transfert et utilisation des EPI.',
     questions: [
       ['Quelles marchandises avez-vous mises en stock et de quelles informations aviez-vous besoin pour commencer ?', 'Précisez les références, les unités, les statuts et les contraintes de stockage.'],
       ['Qu’est-ce qui vous permet de savoir qu’une unité peut quitter la zone de transfert ?', 'Vérifiez que le contrôle est terminé, que le statut l’autorise et que la destination est connue.'],
@@ -44,6 +45,7 @@ export const gestionSubjects: readonly InterviewSubject[] = [
   {
     id: 'inventaire',
     label: 'Contrôle des stocks et inventaire',
+    focus: 'Identification et traitement des écarts, contrôle des dates limites de consommation (DLC).',
     questions: [
       ['Quel stock avez-vous contrôlé et comment avez-vous préparé le comptage ?', 'Situez la zone, les références et les unités, puis décrivez la gestion des mouvements pendant le comptage.'],
       ['Comment vérifiez-vous qu’un relevé concerne le bon article, le bon emplacement et le bon lot ?', 'Faites correspondre les codes physiques et les identifiants utilisés pour l’inventaire.'],
@@ -84,6 +86,7 @@ export const gestionSubjects: readonly InterviewSubject[] = [
   {
     id: 'comportement-attitudes',
     label: 'Comportement et attitudes',
+    focus: 'Ergonomie, utilisation et rangement corrects des moyens auxiliaires.',
     questions: [
       ['Quelle manutention avez-vous effectuée et quels gestes ont réduit votre effort ?', 'Situez le poids, la hauteur et le trajet. Décrivez les adaptations concrètes.'],
       ['Quels indices vous ont amené à déplacer une charge avec une aide plutôt qu’à la porter seul ?', 'Évaluez prise, encombrement, poids, parcours et répétition, selon les consignes.'],
@@ -124,6 +127,7 @@ export const gestionSubjects: readonly InterviewSubject[] = [
   {
     id: 'calcul-des-charges',
     label: 'Calculs des charges',
+    focus: 'Charge totale, charge au sol et charge par alvéole.',
     questions: [
       ['Présentez un placement pour lequel vous avez dû vérifier une charge. Quelles limites devaient être respectées ?', 'Identifiez le support, l’alvéole, les niveaux concernés, le sol et les informations affichées.'],
       ['Quelles masses faut-il additionner pour connaître la charge réelle d’une unité palettisée ?', 'Ajoutez le contenu et la tare des supports et emballages si les masses de départ sont nettes.'],

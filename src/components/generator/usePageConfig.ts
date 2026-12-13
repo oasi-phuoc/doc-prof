@@ -458,11 +458,13 @@ export function usePageConfig({
     const resizePictureComparison = isPortraitComparison(activeBlock.exerciseType) || activeBlock.exerciseType === comparisonTypes.parcels
     const problemLimit = groupedProblemQuestionLimit(activeBlock.exerciseType, activeBlock.problemSelection)
     const fractionChoice = activeBlock.exerciseType === FRACTION_CHOICE_TRACK
+    const replacesPqQuestions = patch.logistiquePqInterviewSubject !== undefined &&
+      patch.logistiquePqInterviewSubject !== activeBlock.logistiquePqInterviewSubject
     const singleMeasurement = isSingleMeasurementScene(activeBlock.exerciseType)
     if (singleMeasurement && count !== undefined && activeBlock.a5RightLibre && !patch.exerciseType) {
       patch = { ...patch, a5RightLibre: { ...activeBlock.a5RightLibre, count } }
     }
-    const resizesAppliedItems = !singleMeasurement && (fractionChoice || santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
+    const resizesAppliedItems = !singleMeasurement && !replacesPqQuestions && (fractionChoice || santeQuestionItems || glossaryBank || resizePictureComparison || problemLimit !== undefined ||
       inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
       isAlphaWordGridProfile(editorProfile) || editorProfile === 'logique-visuelle' || editorProfile === 'mots-dans-l-ordre' ||
       editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno' || editorProfile === 'vocabulaire-illustre' ||

@@ -62,9 +62,7 @@ import { worksheetValueRange } from '@/math/worksheet-values'
 import { REPEATED_ADDITION, REPEATED_ADDITION_MAX_CARDS, repeatedAdditionCardLimit } from '@/math/number-representations'
 import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueSubthemes, logistiqueType, logistiqueTypeForDomain, logistiqueTypeForSubtheme, type LogistiqueDiploma } from '@/logistique/catalog'
 import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
-import { logistiquePqMethod, logistiquePqPosts } from '@/logistique-pq/catalog'
-import { logistiquePqExpertGuide } from '@/logistique-pq/expert-guide'
-import { LOGISTIQUE_PQ_SITUATIONS_TOPIC } from '@/logistique-pq/work-situations'
+import { logistiquePqExerciseType, logistiquePqInterviewSubject, logistiquePqInterviewSubjects } from '@/logistique-pq/catalog'
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
@@ -243,11 +241,13 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     comparisonFormat || workshopVariants || isReperageFormes(activeBlock.exerciseType) ||
     [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, COMPLETE_FIGURES, SHAPE_REASONS,
       DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
-  const currentProblemSource = isGroupedProblemSource(activeBlock.exerciseType) ? exerciseTypeById[activeBlock.exerciseType] : undefined
+  const isPq = activePage.domain === LOGISTIQUE_PQ_DOMAIN
+  const currentExercise = isPq ? logistiquePqExerciseType(activeBlock.exerciseType)
+    : isGroupedProblemSource(activeBlock.exerciseType) ? exerciseTypeById[activeBlock.exerciseType] : undefined
   const visibleTypeChoices = activePage.domain === 'santé'
     ? santeTypeMenuChoices(typeChoices, activeBlock.exerciseType, santeMenuLevel)
-    : currentProblemSource && !typeChoices.some(({ id }) => id === currentProblemSource.id)
-      ? [currentProblemSource, ...typeChoices] : typeChoices
+    : currentExercise && !typeChoices.some(({ id }) => id === currentExercise.id)
+      ? [currentExercise, ...typeChoices] : typeChoices
   const santePractice = santePracticeForType(activeBlock.exerciseType)
   const definitionFormat = santeDefinitionFormatFor(activeBlock.santeDefinitionFormat)
   const diagramFormat = activeBlock.santeDiagramFormat ?? 'texte'
@@ -302,11 +302,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     return true
   }
   const logisticsDomain = isLogistiqueDomain(activePage.domain)
-  const workSituation = activePage.domain === LOGISTIQUE_PQ_DOMAIN && activeBlock.topic === LOGISTIQUE_PQ_SITUATIONS_TOPIC
-  const interview = activePage.domain === LOGISTIQUE_PQ_DOMAIN && !workSituation
-  const interviewPost = interview ? logistiquePqPosts.find(({ subjects }) =>
-    subjects.some(({ id }) => id === activeBlock.exerciseType)) : undefined
-  const interviewSupport = activeBlock.exerciseType === logistiquePqExpertGuide.id ? logistiquePqExpertGuide : logistiquePqMethod
+  const interviewSubjects = isPq ? logistiquePqInterviewSubjects(activeBlock.exerciseType) : undefined
   const dedicatedEvaluation = activePage.domain === LOGISTIQUE_EVALUATION_DOMAIN
   const logisticsSubthemes = logisticsDomain ? logistiqueSubthemes(activeBlock.topic) : []
   const logisticsType = logistiqueType(activeBlock.exerciseType)
@@ -402,7 +398,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   ),
                 )}
               </SelectBox>
-              {mixedActivity || isTpmLike || frenchAssessment || (available.length < 2 && !interview && activePage.domain !== ALICIA_DOMAIN) ? (
+              {mixedActivity || isTpmLike || frenchAssessment || (available.length < 2 && activePage.domain !== ALICIA_DOMAIN) ? (
                 <SelectBox label={isTcf ? 'Compétence' : 'Thème'} disabled value={activeBlock.topic} onChange={changeTopic}>
                   <option value={activeBlock.topic}>{available.find(({ id }) => id === activeBlock.topic)?.label ?? activeBlock.topic}</option>
                 </SelectBox>
@@ -432,17 +428,17 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     if (type && value !== activeBlock.exerciseType) updatePage(applyType(type, activeBlock))
                   }}
                 />
-              ) : isTpmLike || frenchAssessment || (interview && !interviewPost) || visibleTypeChoices.length <= 1 && !grammarSkill ? (
+              ) : isTpmLike || frenchAssessment || visibleTypeChoices.length <= 1 && !grammarSkill ? (
                 <SelectBox label={isTcf ? 'Exercice' : 'Type d’exercice'} disabled value={activeBlock.exerciseType}>
                   <option value={activeBlock.exerciseType}>{tcfMenuLabel(activeBlock.exerciseType, tcfNiveau) ?? exerciseTypeById[activeBlock.exerciseType]?.label ?? activeBlock.exerciseType}</option>
                 </SelectBox>
               ) : (
               <SelectBox
-                label={workSituation ? 'Situation de travail' : interview ? 'Sujet de l’entretien' : isTcf ? 'Exercice' : 'Type d’exercice'}
+                label={isTcf ? 'Exercice' : 'Type d’exercice'}
                 value={grammarSkill?.menuType.id ?? activeBlock.exerciseType}
                 onChange={(value) => {
                   const groupedType = isGrammaireDomain ? grammarTypeForMenu(activeBlock.topic, value, gramSubtheme?.id) : undefined
-                  const type = groupedType ?? exerciseTypeById[value]
+                  const type = groupedType ?? exerciseTypeById[value] ?? (isPq ? logistiquePqExerciseType(value) : undefined)
                   if (!type || type.id === activeBlock.exerciseType || value === grammarSkill?.menuType.id) return
                   if (placementTask && tpfPlacementTask(value)) {
                     changeTopic(type.topic, value)
@@ -498,7 +494,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   updatePage(patch)
                 }}
               >
-                {(interviewPost?.subjects ?? visibleTypeChoices)
+                {visibleTypeChoices
                   .filter((type) => !isTcf || tcfSlotShownInMenu(type.id, tcfNiveau))
                   .map((type) => {
                     const pending = logisticsDomain && logistiqueEligibleCount(type.id) === 0
@@ -644,7 +640,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {Array.from({ length: FRENCH_COUNTING_CASES }, (_, i) => <option key={i} value={i}>Grille {i + 1}</option>)}
                 </SelectBox>
               )}
-              {!logisticsDomain && !interview && !hasVariant && <SelectBox label="Variante" disabled>
+              {!logisticsDomain && !isPq && !hasVariant && <SelectBox label="Variante" disabled>
                 <option value="">Aucune variante</option>
               </SelectBox>}
               </div>
@@ -731,15 +727,21 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   </div>
                 </div>
               ) : null}
-              {interview && (
-                <SelectBox label="Support ou poste de travail" value={interviewPost?.id ?? interviewSupport.id} onChange={(value) => {
-                  const subjectId = logistiquePqPosts.find(({ id }) => id === value)?.subjects[0]?.id ?? value
-                  const type = exerciseTypeById[subjectId]
-                  if (type && type.id !== activeBlock.exerciseType) updatePage(applyType(type, activeBlock))
-                }}>
-                  <option value={logistiquePqMethod.id}>{logistiquePqMethod.label}</option>
-                  <option value={logistiquePqExpertGuide.id}>{logistiquePqExpertGuide.label}</option>
-                  {logistiquePqPosts.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+              {interviewSubjects && (
+                <SelectBox label="Thème des questions"
+                  value={logistiquePqInterviewSubject(activeBlock.exerciseType, activeBlock.logistiquePqInterviewSubject).id}
+                  onChange={(value) => {
+                    const subject = interviewSubjects.find(({ id }) => id === value)
+                    if (!subject || subject.id === activeBlock.logistiquePqInterviewSubject) return
+                    if ((activeBlock.libreItems?.length || activeBlock.a5RightLibre?.items.length) &&
+                      !window.confirm('Changer le thème remplacera les questions modifiées. Continuer ?')) return
+                    updatePage({
+                      ...clearLibreContentFreeze(),
+                      logistiquePqInterviewSubject: subject.id,
+                      count: subject.questions.length,
+                    })
+                  }}>
+                  {interviewSubjects.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                 </SelectBox>
               )}
               {isTcf && !isReglement && (showTcfBank || onChooseAssessmentActivity) && <TcfActivityPicker
