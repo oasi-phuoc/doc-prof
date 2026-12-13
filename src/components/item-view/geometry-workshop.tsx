@@ -82,21 +82,30 @@ function plot(panel: WorkshopPanel, solved: boolean, answerColor?: string) {
     })
   }
   panel.points?.forEach((point,i) => {
-    fillCircle(point,panel.letterPoints ? .95 : 1.35,panel.color ?? '#243044')
-    if (panel.letterPoints) {
+    const label = panel.pointLabels?.[i] ?? (panel.letterPoints ? String.fromCharCode(65 + i) : undefined)
+    fillCircle(point,label ? .95 : 1.35,panel.color ?? '#243044')
+    if (label) {
       ctx.font = 'bold 4.1px sans-serif'
       ctx.fillStyle = '#21364e'
-      ctx.fillText(String.fromCharCode(65+i),point[0]+1.8,point[1]-1.6)
+      ctx.fillText(label,point[0]+1.8,point[1]-1.6)
     }
   })
   return canvas.toDataURL()
 }
 
-function GeometryPanel({ panel, solved, answerColor }: { panel: WorkshopPanel; solved: boolean; answerColor?: string }) {
+function GeometryPanel({ panel, solved, answerColor, superposition }: {
+  panel: WorkshopPanel; solved: boolean; answerColor?: string; superposition?: boolean
+}) {
   const src = useMemo(() => plot(panel,solved,answerColor), [panel,solved,answerColor])
-  return <figure data-selected={solved && panel.selected || undefined}>
-    {panel.label && <figcaption>{panel.label}</figcaption>}
+  const candidate = superposition && panel.selected !== undefined
+  return <figure data-selected={solved && panel.selected || undefined} data-square-cloud={panel.background ? true : undefined}
+    style={panel.background ? { backgroundColor: panel.background } : undefined}>
+    {panel.label && !candidate && <figcaption>{panel.label}</figcaption>}
     {src && <img src={src} alt={panel.points ? 'Points à relier ou à suivre' : 'Figure à observer'} />}
+    {candidate && <figcaption className="workshop-superposition-option">
+      <span>{panel.label}</span>
+      <span className="practice-place-check" aria-hidden data-worksheet-checked={solved && panel.selected || undefined} />
+    </figcaption>}
     {panel.choice !== undefined && <div className="workshop-choices">
       {[true,false].map(choice => <span key={String(choice)}><i aria-hidden data-worksheet-checked={solved && choice === panel.choice || undefined} />{choice ? 'oui' : 'non'}</span>)}
     </div>}
@@ -106,6 +115,7 @@ function GeometryPanel({ panel, solved, answerColor }: { panel: WorkshopPanel; s
 
 export function GeometryWorkshopView({ workshop, mode, part, answerColor }: { workshop: Workshop; mode: PreviewMode; answerColor?: string; part?: 'figures' | 'clues' }) {
   const solved = mode === 'answers'
+  const superposition = workshop.superposition || workshop.panels[0]?.label === 'Modèle' && workshop.panels[1]?.selected !== undefined
   if (workshop.copyGrid) {
     return <div className="copy-grid-workshop">
       {workshop.panels.map(({ label, paths, solution, pathColors }, panel) => <figure key={panel}>
@@ -124,14 +134,15 @@ export function GeometryWorkshopView({ workshop, mode, part, answerColor }: { wo
     const columns = workshop.columns
     const rows = workshop.scattered.rows
     return <div className="outline-search" role="group" aria-label="Figures à entourer">
-      {workshop.panels.map(({ position, paths, closed, color, selected }, index) => {
+      {workshop.panels.map(({ position, paths, closed, color, fill, outline, selected }, index) => {
         const [x, y] = position!
         const style = { left: `${x}%`, top: `${y}%`, width: `${88 / columns}%`, height: `${88 / rows}%` }
         return <svg key={index} className="outline-search-figure" style={style}
           viewBox="0 0 100 100" role="img" aria-label={solved && selected ? 'Figure à entourer' : 'Figure à observer'}>
           {paths?.map((path, pathIndex) => {
             const Tag = closed ? 'polygon' : 'polyline'
-            return <Tag key={pathIndex} points={path.map(([x, y]) => `${x},${y}`).join(' ')} stroke={color} />
+            return <Tag key={pathIndex} points={path.map(([x, y]) => `${x},${y}`).join(' ')}
+              stroke={outline === false ? 'none' : color} fill={closed ? fill ?? 'none' : 'none'} fillOpacity={outline !== false && fill ? .23 : undefined} />
           })}
           {solved && selected && <circle className="outline-search-answer" cx="50" cy="50" r="47" />}
         </svg>
@@ -140,10 +151,13 @@ export function GeometryWorkshopView({ workshop, mode, part, answerColor }: { wo
   }
   return <div className="geometry-workshop" data-size={workshop.plotSize}
     data-fill-page={workshop.fillPage || undefined}
+    data-superposition={superposition || undefined}
     style={{ '--workshop-columns': workshop.columns,
       '--workshop-rows': Math.ceil(workshop.panels.length / workshop.columns) } as CSSProperties}>
     {part !== 'clues' && <div className="geometry-workshop-panels">
-      {workshop.panels.map((panel,i) => <GeometryPanel key={i} panel={panel} solved={solved} answerColor={answerColor} />)}
+      {workshop.panels.map((panel,i) => <GeometryPanel key={i} panel={panel} solved={solved}
+        superposition={superposition}
+        answerColor={workshop.mosaic ? undefined : answerColor} />)}
     </div>}
     {part !== 'figures' && workshop.clues && <table>
       <thead><tr><th scope="col">Description</th><th scope="col">Lettre</th></tr></thead>

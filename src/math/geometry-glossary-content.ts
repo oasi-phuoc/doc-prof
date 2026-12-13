@@ -22,14 +22,17 @@ export const planeShapeGlossary: readonly IllustratedGlossaryEntry[] = [
   ['ellipse', 'Ellipse (ovale)', 'Courbe fermée, comme le bord d’un miroir ovale de forme symétrique.', 'Une ellipse plus large que haute.', 'proprietes-formes/ellipse'],
 ]
 
-export const excludedShapeVocabularyIds = new Set([
-  'quadrilatere', 'triangle-scalene', 'triangle-isocele', 'triangle-equilateral',
-  'triangle-rectangle', 'trapeze-isocele', 'trapeze-rectangle',
-])
+const shapeVocabularyIds = [
+  'carre', 'rectangle', 'triangle', 'losange', 'cercle', 'ellipse', 'trapeze', 'pentagone', 'hexagone',
+  'parallelogramme', 'fleche', 'cerf-volant',
+]
 
-export const planeShapeVocabulary: readonly IllustratedGlossaryEntry[] = planeShapeGlossary
-  .filter(([id]) => !excludedShapeVocabularyIds.has(id))
-  .map(([id, term, definition, alt]) => [id, term, definition, alt])
+export const excludedShapeVocabularyIds = new Set(planeShapeGlossary.flatMap(([id]) => shapeVocabularyIds.includes(id) ? [] : [id]))
+
+export const planeShapeVocabulary: readonly IllustratedGlossaryEntry[] = shapeVocabularyIds.map(id => {
+  const [, term, definition, alt] = planeShapeGlossary.find(([shape]) => shape === id)!
+  return [id, id === 'ellipse' ? 'Ovale' : id === 'fleche' ? 'Fer de lance' : term, definition, alt]
+})
 
 export const geometryGlossaryAdditions = {
   'grandeurs-mesures': [

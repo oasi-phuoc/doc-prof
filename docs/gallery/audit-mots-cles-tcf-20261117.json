@@ -4,19 +4,19 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 12158,
-    "visually_reviewed": 8616,
+    "total": 12269,
+    "visually_reviewed": 8727,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 1590,
       "Gattegno": 225,
       "Grammaire": 179,
+      "Identité visuelle": 1590,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 6774,
-      "Vocabulaire": 2224,
-      "Vie scolaire": 108
+      "TCF": 6885,
+      "Vie scolaire": 108,
+      "Vocabulaire": 2224
     }
   },
   "images": [
@@ -213219,6 +213219,1765 @@
       ],
       "current_label": "Dans le métro, une femme est assise derrière un lecteur",
       "current_keywords": "métro banquettes derrière voyageurs livre sac dossier"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-bouton.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "1c7951ddcaf2cbc4087b816f3ebda1573676da8a9f7b9396cf021c3b358e0c85",
+      "visual_label": "Bouton bleu à quatre trous",
+      "visual_keywords": [
+        "bouton",
+        "couture",
+        "quatre trous",
+        "cercle",
+        "rond",
+        "bleu"
+      ],
+      "current_label": "Bouton bleu à quatre trous",
+      "current_keywords": "bouton couture quatre trous cercle rond bleu"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-couvercle.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "6bb65a6180afdb9060b8ebd12fe6d3ac0a3a6f79a97cf7ab2aa690924184007c",
+      "visual_label": "Couvercle de bocal rouge",
+      "visual_keywords": [
+        "couvercle",
+        "bocal",
+        "métal",
+        "cercle",
+        "rond",
+        "rouge"
+      ],
+      "current_label": "Couvercle de bocal rouge",
+      "current_keywords": "couvercle bocal métal cercle rond rouge"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-disque-compact.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "333d84040cd225c36d59bc20aabbbd6a95cff28bd54e7dbe55fa0b81dc55105e",
+      "visual_label": "Disque compact aux reflets colorés",
+      "visual_keywords": [
+        "disque",
+        "cd",
+        "disque compact",
+        "reflets",
+        "cercle",
+        "rond"
+      ],
+      "current_label": "Disque compact aux reflets colorés",
+      "current_keywords": "disque cd disque compact reflets cercle rond"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-disque-de-coton.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "f79f1eb41a46d9b06628d922444b6806678558afea2e5af496561bd9cbdb8a6e",
+      "visual_label": "Disque de coton blanc",
+      "visual_keywords": [
+        "coton",
+        "disque",
+        "cercle",
+        "rond",
+        "blanc"
+      ],
+      "current_label": "Disque de coton blanc",
+      "current_keywords": "coton disque cercle rond blanc"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-horloge.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "0422356707ccff188397f5185f63199d50ae900a4c74054288c255c2f5230566",
+      "visual_label": "Horloge murale au cadran rond",
+      "visual_keywords": [
+        "horloge",
+        "cadran",
+        "cercle",
+        "heures",
+        "aiguilles",
+        "bleu"
+      ],
+      "current_label": "Horloge murale au cadran rond",
+      "current_keywords": "horloge cadran cercle heures aiguilles bleu"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-piece.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "9888d7150daaafc6412d9c223395554a6c7cb0414d7f004083a9f7a6e583bafa",
+      "visual_label": "Pièce dorée avec un arbre gravé",
+      "visual_keywords": [
+        "pièce",
+        "monnaie",
+        "arbre",
+        "doré",
+        "cercle",
+        "rond"
+      ],
+      "current_label": "Pièce dorée avec un arbre gravé",
+      "current_keywords": "pièce monnaie arbre doré cercle rond"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-trivet.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "121194a53a4815e129152fdf878f0fb1a443edb788e9ef13f22344cb82fd1c26",
+      "visual_label": "Dessous-de-plat rond en bois",
+      "visual_keywords": [
+        "dessous-de-plat",
+        "bois",
+        "ajouré",
+        "cercle",
+        "rond"
+      ],
+      "current_label": "Dessous-de-plat rond en bois",
+      "current_keywords": "dessous-de-plat bois ajouré cercle rond"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-broche-fer-de-lance.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "5e95245a7988ff187c10c13e46815735dbeaa36f99df7a38d0053aa5b32e6c7f",
+      "visual_label": "Broche violette en forme de pointe",
+      "visual_keywords": [
+        "broche",
+        "bijou",
+        "pointe",
+        "fer de lance",
+        "violet",
+        "doré"
+      ],
+      "current_label": "Broche violette en forme de pointe",
+      "current_keywords": "broche bijou pointe fer de lance violet doré"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-decoration-feutrine.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "f67fea1d8d8969b1608a8e0ca9b829c24cf847823ddbfd9b6ec10ea1bc2b9c8b",
+      "visual_label": "Pointe décorative en feutre vert",
+      "visual_keywords": [
+        "pointe",
+        "feutrine",
+        "fer de lance",
+        "vert"
+      ],
+      "current_label": "Pointe décorative en feutre vert",
+      "current_keywords": "pointe feutrine fer de lance vert"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-marque-page-carton.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "17bd915fc7036d0875d26f708649c021e740db3334b28c54b5aa38cbb3015708",
+      "visual_label": "Pointe en carton orange",
+      "visual_keywords": [
+        "pointe",
+        "carton",
+        "fer de lance",
+        "orange"
+      ],
+      "current_label": "Pointe en carton orange",
+      "current_keywords": "pointe carton fer de lance orange"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-marque-page-fer-de-lance.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "362f50477d5d6078e49f713a19228e3630eaf4bb456102d34252a7f2e9a599cc",
+      "visual_label": "Pointe de papier à fleurs",
+      "visual_keywords": [
+        "papier",
+        "pointe",
+        "fer de lance",
+        "fleur",
+        "bleu",
+        "rose"
+      ],
+      "current_label": "Pointe de papier à fleurs",
+      "current_keywords": "papier pointe fer de lance fleur bleu rose"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-tangram-fer-de-lance.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "2b9a3cec2a3ef4a19e7d7d5f352434e9c67038dab34334937470c207e9ba6e2b",
+      "visual_label": "Pièce de puzzle bleue en pointe",
+      "visual_keywords": [
+        "puzzle",
+        "pièce en bois",
+        "pointe",
+        "fer de lance",
+        "bleu"
+      ],
+      "current_label": "Pièce de puzzle bleue en pointe",
+      "current_keywords": "puzzle pièce en bois pointe fer de lance bleu"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-biscuit-hexagonal.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "fd3a425077886f6425b020caf2e709079d1594182341e6ea55a7c0f62ce619ca",
+      "visual_label": "Biscuit à six côtés",
+      "visual_keywords": [
+        "biscuit",
+        "gâteau",
+        "hexagone",
+        "six côtés",
+        "doré"
+      ],
+      "current_label": "Biscuit à six côtés",
+      "current_keywords": "biscuit gâteau hexagone six côtés doré"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-boite.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "47d6ca6114b28bfc8ad042b6ee713c3929398e1e6ae25934ce1f0eb508002b23",
+      "visual_label": "Boîte en bois à six côtés",
+      "visual_keywords": [
+        "boîte",
+        "couvercle",
+        "bois",
+        "hexagone",
+        "six côtés"
+      ],
+      "current_label": "Boîte en bois à six côtés",
+      "current_keywords": "boîte couvercle bois hexagone six côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-carreau-hexagonal.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "5065343cd83bbc265528d0ef8dce13d8f11e5a072e94a8ae67ef76a2b815b759",
+      "visual_label": "Carreau à six côtés orné de fleurs",
+      "visual_keywords": [
+        "carreau",
+        "fleurs",
+        "hexagone",
+        "six côtés",
+        "vert"
+      ],
+      "current_label": "Carreau à six côtés orné de fleurs",
+      "current_keywords": "carreau fleurs hexagone six côtés vert"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-crayon-gros-plan.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "0c2f64da9321c2f1a5657d07d6e86bfc2a589d6f8ef975566ab6e7244375e38c",
+      "visual_label": "Gros plan sur le bout d’un crayon jaune",
+      "visual_keywords": [
+        "crayon",
+        "mine",
+        "bois",
+        "crayon jaune",
+        "hexagone",
+        "six côtés"
+      ],
+      "current_label": "Gros plan sur le bout d’un crayon jaune",
+      "current_keywords": "crayon mine bois crayon jaune hexagone six côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-dessous-de-verre-hexagonal.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "e0cc54e666688cff66c46a0b29f1926dee6eaa87055980cd2983116b0a541aaf",
+      "visual_label": "Dessous de verre en bois à six côtés",
+      "visual_keywords": [
+        "dessous de verre",
+        "bois",
+        "hexagone",
+        "six côtés"
+      ],
+      "current_label": "Dessous de verre en bois à six côtés",
+      "current_keywords": "dessous de verre bois hexagone six côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-ecrou.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "c7fc7faaa2b61919cab87f9a762b44902f08d76bbf043408d2b2badfd1fae55f",
+      "visual_label": "Écrou métallique à six côtés",
+      "visual_keywords": [
+        "écrou",
+        "métal",
+        "trou",
+        "filetage",
+        "hexagone",
+        "six côtés"
+      ],
+      "current_label": "Écrou métallique à six côtés",
+      "current_keywords": "écrou métal trou filetage hexagone six côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-sous-plat.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "11649ddd388e567333e98a2c76f8c7a4d67062b6d4470267479b43b3cfc9d8a7",
+      "visual_label": "Dessous-de-plat métallique à six côtés",
+      "visual_keywords": [
+        "dessous-de-plat",
+        "métal",
+        "ajouré",
+        "hexagone",
+        "six côtés"
+      ],
+      "current_label": "Dessous-de-plat métallique à six côtés",
+      "current_keywords": "dessous-de-plat métal ajouré hexagone six côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-bijou-de-cerf-volant.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "d979e52615684c70fcf1e13647c0e62b6cbfdc0ec1ae0f5e818f73242d9d7ae4",
+      "visual_label": "Pendentif bleu à quatre pointes",
+      "visual_keywords": [
+        "pendentif",
+        "bijou",
+        "bleu",
+        "cerf-volant",
+        "quatre côtés"
+      ],
+      "current_label": "Pendentif bleu à quatre pointes",
+      "current_keywords": "pendentif bijou bleu cerf-volant quatre côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-piece-cerf-volant.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "869ee7e2c3a726b50a6c4fc31d7104fed50852f8e4f473fc3b59c751bab3a101",
+      "visual_label": "Pièce de puzzle verte à quatre côtés",
+      "visual_keywords": [
+        "puzzle",
+        "bois",
+        "vert",
+        "cerf-volant",
+        "quatre côtés"
+      ],
+      "current_label": "Pièce de puzzle verte à quatre côtés",
+      "current_keywords": "puzzle bois vert cerf-volant quatre côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-piece-papier.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "3d274cc3c5a72bd5c5f67119b82ae5521d40ce68fd23b337b92605ad9cf6389f",
+      "visual_label": "Pièce de papier bleu à quatre côtés",
+      "visual_keywords": [
+        "papier",
+        "bleu",
+        "cerf-volant",
+        "quatre côtés"
+      ],
+      "current_label": "Pièce de papier bleu à quatre côtés",
+      "current_keywords": "papier bleu cerf-volant quatre côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-voile-de-cerf-volant.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "80230c64b205806343eca70ac4640cf395b34ef97f323aef053445d36170b835",
+      "visual_label": "Cerf-volant corail et bleu",
+      "visual_keywords": [
+        "cerf-volant",
+        "voile",
+        "queue",
+        "corail",
+        "bleu"
+      ],
+      "current_label": "Cerf-volant corail et bleu",
+      "current_keywords": "cerf-volant voile queue corail bleu"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-assiette-a-huit-cotes.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "771d980ce78073cf73fecc5e95a750a34db0ca754d6d86722999bfd8d93124e7",
+      "visual_label": "Assiette blanche à huit côtés",
+      "visual_keywords": [
+        "assiette",
+        "vaisselle",
+        "blanc",
+        "octogone",
+        "huit côtés"
+      ],
+      "current_label": "Assiette blanche à huit côtés",
+      "current_keywords": "assiette vaisselle blanc octogone huit côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-boite-octogonale.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "99ac01f494e4c11cde1b519a304a0570aa61442bad25f1512c81341a67cc55a8",
+      "visual_label": "Boîte verte à huit côtés",
+      "visual_keywords": [
+        "boîte",
+        "couvercle",
+        "vert",
+        "octogone",
+        "huit côtés"
+      ],
+      "current_label": "Boîte verte à huit côtés",
+      "current_keywords": "boîte couvercle vert octogone huit côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-cadre-en-bois.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "41deab6d924cf97be6972be73c7888f0ebb9ab86086835908ba47aab1af5513a",
+      "visual_label": "Cadre en bois à huit côtés",
+      "visual_keywords": [
+        "cadre",
+        "bois",
+        "octogone",
+        "huit côtés"
+      ],
+      "current_label": "Cadre en bois à huit côtés",
+      "current_keywords": "cadre bois octogone huit côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-cadre-metal.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "e3fe9eefb9e548c6fb29c5e440098ccf7d7feab8407fe6b7ba9d2fab3de7daf3",
+      "visual_label": "Cadre métallique à huit côtés",
+      "visual_keywords": [
+        "cadre",
+        "métal",
+        "argenté",
+        "octogone",
+        "huit côtés"
+      ],
+      "current_label": "Cadre métallique à huit côtés",
+      "current_keywords": "cadre métal argenté octogone huit côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-carreau.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "a3c7366fd9f16d87c59c08f1f2dcc8c0bc2ed0bc0b48b968cefa0fc48ec65fc5",
+      "visual_label": "Carreau de sol blanc à huit côtés",
+      "visual_keywords": [
+        "carreau",
+        "céramique",
+        "blanc",
+        "octogone",
+        "huit côtés"
+      ],
+      "current_label": "Carreau de sol blanc à huit côtés",
+      "current_keywords": "carreau céramique blanc octogone huit côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-dessous-de-plat.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "1221f0ccdd406ef73290da0562e2caf7aad18f7ea64d7a12ed7ac9ec19565800",
+      "visual_label": "Dessous-de-plat en liège à huit côtés",
+      "visual_keywords": [
+        "dessous-de-plat",
+        "liège",
+        "octogone",
+        "huit côtés"
+      ],
+      "current_label": "Dessous-de-plat en liège à huit côtés",
+      "current_keywords": "dessous-de-plat liège octogone huit côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-jeton.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ea1e39c49dbb8760fe3d144432acb17097cf7d8b2079e625d94832816e3c08c7",
+      "visual_label": "Jeton de jeu orange à huit côtés",
+      "visual_keywords": [
+        "jeton",
+        "jeu",
+        "bois",
+        "orange",
+        "octogone",
+        "huit côtés"
+      ],
+      "current_label": "Jeton de jeu orange à huit côtés",
+      "current_keywords": "jeton jeu bois orange octogone huit côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-panneau-stop.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ebe821aae7acdfffed706b5b569ba49c5f2c6bc8bd0e5d47d450bddf5b281af9",
+      "visual_label": "Panneau STOP rouge",
+      "visual_keywords": [
+        "stop",
+        "panneau",
+        "signalisation",
+        "rouge",
+        "octogone",
+        "huit côtés"
+      ],
+      "current_label": "Panneau STOP rouge",
+      "current_keywords": "stop panneau signalisation rouge octogone huit côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-badge-ovale.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "7e56bfac40d7f60a57f979130896ad14bc1cf42379ab1283bb333b7b20989712",
+      "visual_label": "Badge ovale bleu clair",
+      "visual_keywords": [
+        "badge",
+        "ovale",
+        "bleu"
+      ],
+      "current_label": "Badge ovale bleu clair",
+      "current_keywords": "badge ovale bleu"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-cadre.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "d6a998a95a9de25bbedf1fb1d84edd0283b5987b43ce4274b9544c5c2876dfaa",
+      "visual_label": "Cadre ovale en bois",
+      "visual_keywords": [
+        "cadre",
+        "bois",
+        "ovale",
+        "brun"
+      ],
+      "current_label": "Cadre ovale en bois",
+      "current_keywords": "cadre bois ovale brun"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-galet.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "cd71a896c1b1286a88ba5fe8c443c9d8af1d21bc1952eb3d2dd735c5605e2218",
+      "visual_label": "Galet ovale gris",
+      "visual_keywords": [
+        "galet",
+        "pierre",
+        "ovale",
+        "gris"
+      ],
+      "current_label": "Galet ovale gris",
+      "current_keywords": "galet pierre ovale gris"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-miroir-ovale.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "4db715d4458e36167affbca281c89421a681e513627c237fc24e72e27cd8cdd4",
+      "visual_label": "Miroir ovale à cadre en bois",
+      "visual_keywords": [
+        "miroir",
+        "cadre",
+        "bois",
+        "ovale"
+      ],
+      "current_label": "Miroir ovale à cadre en bois",
+      "current_keywords": "miroir cadre bois ovale"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-plaque.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "8256d561f03941d33643524fdf6ab78c94145207bd7dbc90b05f3d745c43a0c2",
+      "visual_label": "Plaque ovale en métal bleu",
+      "visual_keywords": [
+        "plaque",
+        "métal",
+        "bleu",
+        "ovale"
+      ],
+      "current_label": "Plaque ovale en métal bleu",
+      "current_keywords": "plaque métal bleu ovale"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-plateau-ovale.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "8283b898bc84c178ddf659404af33880fdecf9831e931cf69550daca37fb280c",
+      "visual_label": "Plat ovale en céramique claire",
+      "visual_keywords": [
+        "plat",
+        "vaisselle",
+        "céramique",
+        "ovale",
+        "beige"
+      ],
+      "current_label": "Plat ovale en céramique claire",
+      "current_keywords": "plat vaisselle céramique ovale beige"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-savon.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "04f8f5f5f09938ad68f717cc8371ec3f4424bc85e6b10adb916cbd35530d6838",
+      "visual_label": "Savon ovale rose",
+      "visual_keywords": [
+        "savon",
+        "rose",
+        "ovale"
+      ],
+      "current_label": "Savon ovale rose",
+      "current_keywords": "savon rose ovale"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-carreau-incline.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "bcdf22bbd3645496cfce8b209f4c4efadf05f9dc4b0090abe465b919b0ccb312",
+      "visual_label": "Carreau incliné vert d’eau",
+      "visual_keywords": [
+        "carreau",
+        "céramique",
+        "parallélogramme",
+        "vert"
+      ],
+      "current_label": "Carreau incliné vert d’eau",
+      "current_keywords": "carreau céramique parallélogramme vert"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-gomme-inclinee.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "1ed5c5abee261c37d4031c870e53c53ace5e993ddd5d943a20a9b32bae50b8d6",
+      "visual_label": "Gomme rose et blanche inclinée",
+      "visual_keywords": [
+        "gomme",
+        "école",
+        "parallélogramme",
+        "rose",
+        "blanc"
+      ],
+      "current_label": "Gomme rose et blanche inclinée",
+      "current_keywords": "gomme école parallélogramme rose blanc"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-piece-carton.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "20bb35e4f380f551b4ed46e743e022f95a46eda06076109addde3224f2180cf5",
+      "visual_label": "Pièce de carton inclinée",
+      "visual_keywords": [
+        "carton",
+        "brun",
+        "parallélogramme"
+      ],
+      "current_label": "Pièce de carton inclinée",
+      "current_keywords": "carton brun parallélogramme"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-piece-en-bois-inclinee.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b38dde16116a9ab0b3cfc6833d5523190184fcb1c8ab06bf56b41021912dc809",
+      "visual_label": "Pièce en bois de tangram inclinée",
+      "visual_keywords": [
+        "tangram",
+        "puzzle",
+        "bois",
+        "parallélogramme"
+      ],
+      "current_label": "Pièce en bois de tangram inclinée",
+      "current_keywords": "tangram puzzle bois parallélogramme"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-savon-incline.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "6697932fa8fe580e2fde79a0f35270bef830d957ba8177cb36891571088f96d0",
+      "visual_label": "Savon violet taillé en biais",
+      "visual_keywords": [
+        "savon",
+        "violet",
+        "parallélogramme"
+      ],
+      "current_label": "Savon violet taillé en biais",
+      "current_keywords": "savon violet parallélogramme"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-biscuit.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "8c1cbdb5050331ada006bd9621f5ffc0227739f2ad72d6e36b37674f67639d57",
+      "visual_label": "Biscuit doré à cinq côtés",
+      "visual_keywords": [
+        "biscuit",
+        "goûter",
+        "pentagone",
+        "cinq côtés",
+        "doré"
+      ],
+      "current_label": "Biscuit doré à cinq côtés",
+      "current_keywords": "biscuit goûter pentagone cinq côtés doré"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-boite-pentagonale.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "596621517bccf1accad4c757361ce685ea8ab12191bd44842229a5b71c4de647",
+      "visual_label": "Boîte à bijoux à cinq côtés",
+      "visual_keywords": [
+        "boîte",
+        "bijoux",
+        "couvercle",
+        "bleu",
+        "vert",
+        "pentagone",
+        "cinq côtés"
+      ],
+      "current_label": "Boîte à bijoux à cinq côtés",
+      "current_keywords": "boîte bijoux couvercle bleu vert pentagone cinq côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-carreau.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "c201d09ce87b919d9ad28f55ebac56233440ffb840a51d62cdfbb3c451f7f1ca",
+      "visual_label": "Carreau ocre à cinq côtés",
+      "visual_keywords": [
+        "carreau",
+        "ocre",
+        "pentagone",
+        "cinq côtés"
+      ],
+      "current_label": "Carreau ocre à cinq côtés",
+      "current_keywords": "carreau ocre pentagone cinq côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-emporte-piece-pentagonal.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "f00d71c8f9814f95c5e29163ce5c1a6ba61eeb6f8065484264524102634e0ea3",
+      "visual_label": "Emporte-pièce à cinq côtés",
+      "visual_keywords": [
+        "emporte-pièce",
+        "cuisine",
+        "métal",
+        "pentagone",
+        "cinq côtés"
+      ],
+      "current_label": "Emporte-pièce à cinq côtés",
+      "current_keywords": "emporte-pièce cuisine métal pentagone cinq côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-patch-maison.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "94a7f6c1e6d9f50e8d6213369b214cd8501ec6cea7fc0a27af2a42723bdad412",
+      "visual_label": "Écusson en forme de maison",
+      "visual_keywords": [
+        "écusson",
+        "couture",
+        "tissu",
+        "maison",
+        "ocre",
+        "pentagone",
+        "cinq côtés"
+      ],
+      "current_label": "Écusson en forme de maison",
+      "current_keywords": "écusson couture tissu maison ocre pentagone cinq côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-sous-verre-pentagonal.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "0f0ff202bd69d4991fb027712ebca276e6752bc63b49cb9453d773f9cf4eb23c",
+      "visual_label": "Dessous de verre en pierre à cinq côtés",
+      "visual_keywords": [
+        "dessous de verre",
+        "pierre",
+        "beige",
+        "pentagone",
+        "cinq côtés"
+      ],
+      "current_label": "Dessous de verre en pierre à cinq côtés",
+      "current_keywords": "dessous de verre pierre beige pentagone cinq côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rectangle-barre-chocolat.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "3ab88323e9526340f8a4815fbe02f81a222a8429133c538c6bd7c7626e6f2519",
+      "visual_label": "Tablette rectangulaire de chocolat noir",
+      "visual_keywords": [
+        "chocolat",
+        "tablette",
+        "chocolat noir",
+        "six carrés",
+        "rectangle"
+      ],
+      "current_label": "Tablette rectangulaire de chocolat noir",
+      "current_keywords": "chocolat tablette chocolat noir six carrés rectangle"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rectangle-carte.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "b31b36b643a3cbd8658a8600f7e91f32b5602dbbb4f6a2e9efd7f158d595041c",
+      "visual_label": "Carte orange rectangulaire",
+      "visual_keywords": [
+        "carte",
+        "orange",
+        "rectangle"
+      ],
+      "current_label": "Carte orange rectangulaire",
+      "current_keywords": "carte orange rectangle"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rectangle-enveloppe.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "72003a5905151e08cb588b5a0ea44035198de4169c287f98b0a61f5a4a7059bd",
+      "visual_label": "Enveloppe kraft fermée",
+      "visual_keywords": [
+        "enveloppe",
+        "courrier",
+        "rectangulaire",
+        "rectangle",
+        "brun"
+      ],
+      "current_label": "Enveloppe kraft fermée",
+      "current_keywords": "enveloppe courrier rectangulaire rectangle brun"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rectangle-livre.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "0181bafa97186fed9e3413139c93bf8bcf81afb3e243661cebde0b48a61ccc66",
+      "visual_label": "Livre fermé à couverture bleue",
+      "visual_keywords": [
+        "livre",
+        "couverture",
+        "bleu",
+        "rectangulaire",
+        "rectangle"
+      ],
+      "current_label": "Livre fermé à couverture bleue",
+      "current_keywords": "livre couverture bleu rectangulaire rectangle"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rectangle-panneau-solaire.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "1e8628e6a9663845656ac3979fd30218af58b8c272dd656bb4fcfae1178fa78b",
+      "visual_label": "Panneau solaire bleu rectangulaire",
+      "visual_keywords": [
+        "panneau solaire",
+        "cellules",
+        "bleu",
+        "rectangle"
+      ],
+      "current_label": "Panneau solaire bleu rectangulaire",
+      "current_keywords": "panneau solaire cellules bleu rectangle"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rectangle-tableau-blanc.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "4691eb2308df05449c1a12eeaae29b358aa5d8ada43ec2ceef26db6826d0bef4",
+      "visual_label": "Tableau blanc rectangulaire",
+      "visual_keywords": [
+        "tableau",
+        "école",
+        "rectangle",
+        "blanc"
+      ],
+      "current_label": "Tableau blanc rectangulaire",
+      "current_keywords": "tableau école rectangle blanc"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-biscuit.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "cbd59f0b07c2dd613854a85f9bbd2ff2a78b2cf3f47eca5b4d42749007eef1e5",
+      "visual_label": "Biscuit doré en losange",
+      "visual_keywords": [
+        "biscuit",
+        "losange",
+        "doré"
+      ],
+      "current_label": "Biscuit doré en losange",
+      "current_keywords": "biscuit losange doré"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-carreau-losange.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "884eced77e33ae9735b32fdd98abab90d288edb982bca5bae5ebeb6b24bf4bd1",
+      "visual_label": "Carreau en forme de losange terre cuite",
+      "visual_keywords": [
+        "carreau",
+        "céramique",
+        "losange",
+        "orange"
+      ],
+      "current_label": "Carreau en forme de losange terre cuite",
+      "current_keywords": "carreau céramique losange orange"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-panneau-losange.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "0ce35cf5ba423077edf7d658ecfb6e017fe331ec39138c414b627c551f97c1df",
+      "visual_label": "Panneau jaune en forme de losange",
+      "visual_keywords": [
+        "panneau",
+        "jaune",
+        "noir",
+        "losange",
+        "signalisation"
+      ],
+      "current_label": "Panneau jaune en forme de losange",
+      "current_keywords": "panneau jaune noir losange signalisation"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-piece-tangram.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "a63f2512522961e224062152e18e558791d1fbbfceffd0f128e63fb058965ec6",
+      "visual_label": "Pièce de jeu bleue en losange",
+      "visual_keywords": [
+        "jeu",
+        "puzzle",
+        "losange",
+        "bleu"
+      ],
+      "current_label": "Pièce de jeu bleue en losange",
+      "current_keywords": "jeu puzzle losange bleu"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-ardoise.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "58a05c414e802f81ce99b73629146e25a7d509ebeee7aea0d49fa44de00b4477",
+      "visual_label": "Ardoise carrée à cadre en bois",
+      "visual_keywords": [
+        "ardoise",
+        "tableau",
+        "bois",
+        "noir",
+        "carré"
+      ],
+      "current_label": "Ardoise carrée à cadre en bois",
+      "current_keywords": "ardoise tableau bois noir carré"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-biscuit.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "db87132765bcce670fda7a19e25883446ebcab4c4418413b06f9bb9a09bb556b",
+      "visual_label": "Biscuit carré au beurre",
+      "visual_keywords": [
+        "biscuit",
+        "carré",
+        "doré",
+        "petits trous"
+      ],
+      "current_label": "Biscuit carré au beurre",
+      "current_keywords": "biscuit carré doré petits trous"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-carreau-de-faience.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "2326cce8f163d5344e5f6f8240f73122a4c2af252a6c47f8abb4beaae4f85143",
+      "visual_label": "Carreau carré turquoise",
+      "visual_keywords": [
+        "carreau",
+        "faïence",
+        "céramique",
+        "turquoise",
+        "carré"
+      ],
+      "current_label": "Carreau carré turquoise",
+      "current_keywords": "carreau faïence céramique turquoise carré"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-dessous-de-verre.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "92a75756d1ef3dde7b92363f7c7d629122ae8703705ddec8f1e06ae3c4ef17fe",
+      "visual_label": "Dessous de verre carré en pierre claire",
+      "visual_keywords": [
+        "dessous de verre",
+        "pierre",
+        "carré",
+        "beige"
+      ],
+      "current_label": "Dessous de verre carré en pierre claire",
+      "current_keywords": "dessous de verre pierre carré beige"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-echiquier.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "8af76124fce6318ceefb2680325b9137aa4e9e269cdb078d07a07cc52a172489",
+      "visual_label": "Échiquier carré en bois",
+      "visual_keywords": [
+        "échiquier",
+        "échecs",
+        "damier",
+        "carré",
+        "bois"
+      ],
+      "current_label": "Échiquier carré en bois",
+      "current_keywords": "échiquier échecs damier carré bois"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-gaufre.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "59acf82b51c22d21139c235fffb41fd28bc33e219b481a03d5a95da23cf605a3",
+      "visual_label": "Gaufre carrée",
+      "visual_keywords": [
+        "gaufre",
+        "doré",
+        "carré",
+        "cuisine"
+      ],
+      "current_label": "Gaufre carrée",
+      "current_keywords": "gaufre doré carré cuisine"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-note-adhesive.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "a4eba55fa6fe26c14b336061d12e45c6f7c766cd1a46ac4fb52f94af32b5e718",
+      "visual_label": "Papier adhésif jaune de forme carrée",
+      "visual_keywords": [
+        "papier",
+        "adhésif",
+        "note",
+        "jaune",
+        "carré"
+      ],
+      "current_label": "Papier adhésif jaune de forme carrée",
+      "current_keywords": "papier adhésif note jaune carré"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-serviette.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "910ff8d2a749f87dab0d70e78d05ca96e775f4ef726bca2bce5f562cb7c5c1cf",
+      "visual_label": "Serviette de table carrée framboise",
+      "visual_keywords": [
+        "serviette",
+        "tissu",
+        "framboise",
+        "carré",
+        "rose"
+      ],
+      "current_label": "Serviette de table carrée framboise",
+      "current_keywords": "serviette tissu framboise carré rose"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-emporte-piece.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "6661e698835a26fa0e4909013bebf8865773b4c38bc9f7ea853e8b16d1b3f6a6",
+      "visual_label": "Emporte-pièce métallique en trapèze",
+      "visual_keywords": [
+        "emporte-pièce",
+        "métal",
+        "trapèze"
+      ],
+      "current_label": "Emporte-pièce métallique en trapèze",
+      "current_keywords": "emporte-pièce métal trapèze"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-panier-trapeze.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "fb882d78bea3569fc42962175e5ac2de7e79719b6da826ac930c1b43bba92279",
+      "visual_label": "Panier en osier à face évasée",
+      "visual_keywords": [
+        "panier",
+        "osier",
+        "tressage",
+        "beige",
+        "trapèze"
+      ],
+      "current_label": "Panier en osier à face évasée",
+      "current_keywords": "panier osier tressage beige trapèze"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-sac.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "4e2ed7c1a77b673f82c08299e51803b52b653102a7360e6dc4f0139bba3be08e",
+      "visual_label": "Sac à main bleu à face en trapèze",
+      "visual_keywords": [
+        "sac à main",
+        "poignée",
+        "bleu",
+        "trapèze"
+      ],
+      "current_label": "Sac à main bleu à face en trapèze",
+      "current_keywords": "sac à main poignée bleu trapèze"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-tuile.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "3e1ba8466d9f9c936053ae2f8e52b69645c304b49e11d5cc7e9cc3550e5ec45f",
+      "visual_label": "Tuile orange en trapèze",
+      "visual_keywords": [
+        "tuile",
+        "terre cuite",
+        "orange",
+        "trapèze"
+      ],
+      "current_label": "Tuile orange en trapèze",
+      "current_keywords": "tuile terre cuite orange trapèze"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-tuile-trapeze.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "c8d0a6a2dbb5c093d41e9e1bf0fb3192171b55ac43584ed71b8e9a4a1f6688a9",
+      "visual_label": "Plaque de bois trapézoïdale",
+      "visual_keywords": [
+        "plaque",
+        "bois",
+        "trapèze",
+        "brun"
+      ],
+      "current_label": "Plaque de bois trapézoïdale",
+      "current_keywords": "plaque bois trapèze brun"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-cracker.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "398e95bfc0d536c4ca21dc912fd4e6cf6215061c05776cabc190073eb3f70607",
+      "visual_label": "Cracker triangulaire doré",
+      "visual_keywords": [
+        "cracker",
+        "biscuit",
+        "triangle",
+        "doré"
+      ],
+      "current_label": "Cracker triangulaire doré",
+      "current_keywords": "cracker biscuit triangle doré"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-ecusson.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "2edf83b6d20238060fe191d0b435765b17be96e104812dd9475ef8b9493c48a8",
+      "visual_label": "Écusson triangulaire en tissu bleu",
+      "visual_keywords": [
+        "écusson",
+        "tissu",
+        "couture",
+        "triangle",
+        "bleu"
+      ],
+      "current_label": "Écusson triangulaire en tissu bleu",
+      "current_keywords": "écusson tissu couture triangle bleu"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-equerre.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "8f380b02aacd99cf60fa8ca71f09bdef6e0380ce938e8bc654bc3fb131ea4de0",
+      "visual_label": "Équerre triangulaire orangée",
+      "visual_keywords": [
+        "équerre",
+        "géométrie",
+        "triangle",
+        "angle droit",
+        "orange",
+        "école"
+      ],
+      "current_label": "Équerre triangulaire orangée",
+      "current_keywords": "équerre géométrie triangle angle droit orange école"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-fanion.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "6a0a64ee0ea2813d66d0d0f9035325298e33305e9d307b36ca3de6eb8173e61c",
+      "visual_label": "Fanion triangulaire vert",
+      "visual_keywords": [
+        "fanion",
+        "drapeau",
+        "tissu",
+        "vert",
+        "triangle"
+      ],
+      "current_label": "Fanion triangulaire vert",
+      "current_keywords": "fanion drapeau tissu vert triangle"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-panneau-triangulaire.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "cc35e5a900cd680536817b70fffcfb14df12d9dc070ebd416d07944300c9c966",
+      "visual_label": "Panneau de danger triangulaire",
+      "visual_keywords": [
+        "panneau",
+        "signalisation",
+        "danger",
+        "triangle",
+        "rouge",
+        "point d’exclamation"
+      ],
+      "current_label": "Panneau de danger triangulaire",
+      "current_keywords": "panneau signalisation danger triangle rouge point d’exclamation"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-pierre.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ed27a747265088f4247d1315f19a9fd1b5fa8c8cac0f051761cc69a75733ccf7",
+      "visual_label": "Pierre polie triangulaire verte",
+      "visual_keywords": [
+        "pierre",
+        "polie",
+        "triangle",
+        "vert"
+      ],
+      "current_label": "Pierre polie triangulaire verte",
+      "current_keywords": "pierre polie triangle vert"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-sandwich.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "a99efa65081c5839c7fb5db3fcf3755cf98b3793f147b2ec01e485750c0c298b",
+      "visual_label": "Sandwich découpé en triangle",
+      "visual_keywords": [
+        "sandwich",
+        "pain",
+        "triangle",
+        "salade",
+        "tomate"
+      ],
+      "current_label": "Sandwich découpé en triangle",
+      "current_keywords": "sandwich pain triangle salade tomate"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-biscuit.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "78aaa3e74f992d2c73b99e56fb4e27c24a08e698b0ffab7248976be7a75fc01e",
+      "visual_label": "Biscuit rond et doré",
+      "visual_keywords": [
+        "biscuit",
+        "goûter",
+        "cercle",
+        "rond",
+        "doré"
+      ],
+      "current_label": "Biscuit rond et doré",
+      "current_keywords": "biscuit goûter cercle rond doré"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-emporte-piece.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "1fff226be4efd8d9824051bb057dcd8be0814047011d5cb6ce64d5ab227411ee",
+      "visual_label": "Emporte-pièce en forme de pointe",
+      "visual_keywords": [
+        "emporte-pièce",
+        "métal",
+        "pointe",
+        "fer de lance"
+      ],
+      "current_label": "Emporte-pièce en forme de pointe",
+      "current_keywords": "emporte-pièce métal pointe fer de lance"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-papier-colore.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "7990e9b665f1a2e26f792a6a27965e22bd9396d92cd5d87e127d403b37bda1e9",
+      "visual_label": "Décoration de papier mauve en pointe",
+      "visual_keywords": [
+        "décoration",
+        "papier",
+        "pointe",
+        "fer de lance",
+        "mauve",
+        "bleu"
+      ],
+      "current_label": "Décoration de papier mauve en pointe",
+      "current_keywords": "décoration papier pointe fer de lance mauve bleu"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-pendentif.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "f8ddbf72e716077758ff5ed85964e05a92e2013a8f338d899d66950d1c7ea61f",
+      "visual_label": "Pendentif en pierre bleue en forme de pointe",
+      "visual_keywords": [
+        "pendentif",
+        "bijou",
+        "pierre",
+        "bleu",
+        "doré",
+        "pointe",
+        "fer de lance"
+      ],
+      "current_label": "Pendentif en pierre bleue en forme de pointe",
+      "current_keywords": "pendentif bijou pierre bleu doré pointe fer de lance"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-savon.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "89d365e2ad0cbf0c20aeb7803f0c0661853e927263accc80d6bf120a88754ebe",
+      "visual_label": "Savon orange en forme de pointe",
+      "visual_keywords": [
+        "savon",
+        "orange",
+        "pointe",
+        "fer de lance"
+      ],
+      "current_label": "Savon orange en forme de pointe",
+      "current_keywords": "savon orange pointe fer de lance"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-cadre.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "136bd43736e6fe39a06e8fc6a16f9494364b713335e8d8d3619734c9fde2b002",
+      "visual_label": "Cadre clair en bois à six côtés",
+      "visual_keywords": [
+        "cadre",
+        "bois",
+        "beige",
+        "hexagone",
+        "six côtés"
+      ],
+      "current_label": "Cadre clair en bois à six côtés",
+      "current_keywords": "cadre bois beige hexagone six côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-biscuit.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "36d433c918834a005c94c1a0421a5d836d0c847011a32bc995977ca00e63d6c7",
+      "visual_label": "Biscuit au glaçage bleu en forme de cerf-volant",
+      "visual_keywords": [
+        "biscuit",
+        "glaçage",
+        "bleu",
+        "cerf-volant",
+        "quatre côtés"
+      ],
+      "current_label": "Biscuit au glaçage bleu en forme de cerf-volant",
+      "current_keywords": "biscuit glaçage bleu cerf-volant quatre côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-jouet.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "6e29a3aaad5f8fefdf51054ed86645a702c7d2096efade46c7829c2c668a8c89",
+      "visual_label": "Pièce de jeu rose en forme de cerf-volant",
+      "visual_keywords": [
+        "jouet",
+        "pièce",
+        "rose",
+        "cerf-volant",
+        "quatre côtés"
+      ],
+      "current_label": "Pièce de jeu rose en forme de cerf-volant",
+      "current_keywords": "jouet pièce rose cerf-volant quatre côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-aimant.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "6962e4f5a8b2eaabcf956b3b6d34f3823b5ee733c46beb1499c4fc558af5850e",
+      "visual_label": "Aimant fleuri à contour trapézoïdal",
+      "visual_keywords": [
+        "aimant",
+        "décoration",
+        "céramique",
+        "fleurs",
+        "trapèze",
+        "jaune",
+        "bleu",
+        "vert"
+      ],
+      "current_label": "Aimant fleuri à contour trapézoïdal",
+      "current_keywords": "aimant décoration céramique fleurs trapèze jaune bleu vert"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-miroir.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "26811700a06d268dc52220f467a18b71fa01fa07b4846bb89525c8c5bfa61b9c",
+      "visual_label": "Miroir à quatre côtés en forme de cerf-volant",
+      "visual_keywords": [
+        "miroir",
+        "cadre",
+        "bois",
+        "cerf-volant",
+        "quatre côtés"
+      ],
+      "current_label": "Miroir à quatre côtés en forme de cerf-volant",
+      "current_keywords": "miroir cadre bois cerf-volant quatre côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-emporte-piece.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "9a48478228baf79ea406780941c3f74a661374a7d9d7cb36a7ad8ecf2251f2a3",
+      "visual_label": "Emporte-pièce cuivré à huit côtés",
+      "visual_keywords": [
+        "emporte-pièce",
+        "métal",
+        "cuivré",
+        "octogone",
+        "huit côtés"
+      ],
+      "current_label": "Emporte-pièce cuivré à huit côtés",
+      "current_keywords": "emporte-pièce métal cuivré octogone huit côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-biscuit.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "c4c764c483667cfaeade2b2e5d8de10f5f4403425fa22c148087e6d773f47a00",
+      "visual_label": "Biscuit à côtés inclinés",
+      "visual_keywords": [
+        "biscuit",
+        "cracker",
+        "petits trous",
+        "doré",
+        "parallélogramme"
+      ],
+      "current_label": "Biscuit à côtés inclinés",
+      "current_keywords": "biscuit cracker petits trous doré parallélogramme"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-etiquette.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "f4ab3a28f4192918fd15944e4382fe57273c9e7f5d897de987c5304414685493",
+      "visual_label": "Étiquette de carton découpée en biais",
+      "visual_keywords": [
+        "étiquette",
+        "carton",
+        "beige",
+        "parallélogramme"
+      ],
+      "current_label": "Étiquette de carton découpée en biais",
+      "current_keywords": "étiquette carton beige parallélogramme"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-miroir.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "9f5eab2c5e42f5c1b627abf613f1f4275dbed8d09bf2f6aff99f9ffc13a3b57a",
+      "visual_label": "Miroir incliné au cadre coloré",
+      "visual_keywords": [
+        "miroir",
+        "cadre",
+        "parallélogramme",
+        "rouge",
+        "vert",
+        "jaune",
+        "bleu"
+      ],
+      "current_label": "Miroir incliné au cadre coloré",
+      "current_keywords": "miroir cadre parallélogramme rouge vert jaune bleu"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-serviette.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "e4d9d6a81524603d49b71298ab5ec85c24a29c4cbf3528d072bb362d50ef9c49",
+      "visual_label": "Tissu bleu à carreaux découpé en biais",
+      "visual_keywords": [
+        "tissu",
+        "serviette",
+        "carreaux",
+        "bleu",
+        "parallélogramme"
+      ],
+      "current_label": "Tissu bleu à carreaux découpé en biais",
+      "current_keywords": "tissu serviette carreaux bleu parallélogramme"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-jeton.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ed39de0f495f490da0e2eec344a246539a9b215299adfc7ee90c189e5706fb1d",
+      "visual_label": "Jeton vert à cinq côtés",
+      "visual_keywords": [
+        "jeton",
+        "jeu",
+        "vert",
+        "pentagone",
+        "cinq côtés"
+      ],
+      "current_label": "Jeton vert à cinq côtés",
+      "current_keywords": "jeton jeu vert pentagone cinq côtés"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-ardoise.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "da2ce418d25e94ef8af15eb93e0caefe58d74c2a359c1ffad78d4bcf93be5fb7",
+      "visual_label": "Étiquette en ardoise en forme de losange",
+      "visual_keywords": [
+        "étiquette",
+        "ardoise",
+        "trou",
+        "gris",
+        "losange"
+      ],
+      "current_label": "Étiquette en ardoise en forme de losange",
+      "current_keywords": "étiquette ardoise trou gris losange"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-bracelet.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "2377fcb7ecd9e7235bfe4f0c0f6d1c7b030ec2c5806c90efe5f270cae033ff28",
+      "visual_label": "Bracelet avec une plaque en losange bleu",
+      "visual_keywords": [
+        "bracelet",
+        "bijou",
+        "plaque",
+        "bleu",
+        "losange"
+      ],
+      "current_label": "Bracelet avec une plaque en losange bleu",
+      "current_keywords": "bracelet bijou plaque bleu losange"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-couture.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "e3758d9d8143f032cb33a19fd6a4888cba98934f555557cb84baf26e882d0edd",
+      "visual_label": "Écusson ocre en losange",
+      "visual_keywords": [
+        "écusson",
+        "broderie",
+        "couture",
+        "ocre",
+        "losange"
+      ],
+      "current_label": "Écusson ocre en losange",
+      "current_keywords": "écusson broderie couture ocre losange"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-jeton.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "f3236b5137c9ff5535fdbedf58716918e7764a4eefbbaab0655604b3b872c96c",
+      "visual_label": "Jeton en bois bleu en losange",
+      "visual_keywords": [
+        "jeton",
+        "bois",
+        "jeu",
+        "bleu",
+        "losange"
+      ],
+      "current_label": "Jeton en bois bleu en losange",
+      "current_keywords": "jeton bois jeu bleu losange"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-miroir.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "41a1ecee8f3f8931fc970c268deba2d882bc673488363d22103220dc2eb897e0",
+      "visual_label": "Miroir à cadre doré en losange",
+      "visual_keywords": [
+        "miroir",
+        "cadre",
+        "doré",
+        "losange"
+      ],
+      "current_label": "Miroir à cadre doré en losange",
+      "current_keywords": "miroir cadre doré losange"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-carte-papier.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "392ef0a77d3a9089766c4961dd4827ac5ce5b46054f924fd4afe03fe4bf14c3b",
+      "visual_label": "Carte bleue de forme carrée",
+      "visual_keywords": [
+        "carte",
+        "papier",
+        "bleu",
+        "carré"
+      ],
+      "current_label": "Carte bleue de forme carrée",
+      "current_keywords": "carte papier bleu carré"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-couture.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "ca9a05dfe1766ee9a383a91ace9d2299342e348ac1ef5666f6946095e3c8735d",
+      "visual_label": "Échantillon de tissu mauve de forme carrée",
+      "visual_keywords": [
+        "tissu",
+        "couture",
+        "mauve",
+        "carré"
+      ],
+      "current_label": "Échantillon de tissu mauve de forme carrée",
+      "current_keywords": "tissu couture mauve carré"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-ardoise.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "9e73d0259d0f213831deb922d70b9a76b86057e682ab0cd53240fa8e60f0805a",
+      "visual_label": "Ardoise bleue en trapèze",
+      "visual_keywords": [
+        "ardoise",
+        "tableau",
+        "cadre",
+        "bois",
+        "bleu",
+        "trapèze"
+      ],
+      "current_label": "Ardoise bleue en trapèze",
+      "current_keywords": "ardoise tableau cadre bois bleu trapèze"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-bougie.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "bf1d93df55ade0d541ab0e3ade784943b36fb610c4b5bd78d0e81f778e7fd765",
+      "visual_label": "Bougie claire en trapèze",
+      "visual_keywords": [
+        "bougie",
+        "mèche",
+        "ivoire",
+        "trapèze"
+      ],
+      "current_label": "Bougie claire en trapèze",
+      "current_keywords": "bougie mèche ivoire trapèze"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-coussin.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "fa339813dcece471ef06824593a5fe883d4a4cc0157e9121f4285a70c1c8b2e2",
+      "visual_label": "Coussin vert en trapèze",
+      "visual_keywords": [
+        "coussin",
+        "couture",
+        "vert",
+        "trapèze"
+      ],
+      "current_label": "Coussin vert en trapèze",
+      "current_keywords": "coussin couture vert trapèze"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-pochette.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "21620302d4c481fe816c17c009a8c5d18fc5368d0aad33aa13db0c1c7bc4bca5",
+      "visual_label": "Pochette de tissu beige en trapèze",
+      "visual_keywords": [
+        "pochette",
+        "trousse",
+        "fermeture",
+        "tissu",
+        "beige",
+        "trapèze"
+      ],
+      "current_label": "Pochette de tissu beige en trapèze",
+      "current_keywords": "pochette trousse fermeture tissu beige trapèze"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-carreau.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "bd5d2773d23e6301f80f6eab7c164cba0915079cf71ad36c008f499f05e52999",
+      "visual_label": "Carreau de mosaïque triangulaire bleu foncé",
+      "visual_keywords": [
+        "carreau",
+        "mosaïque",
+        "céramique",
+        "bleu",
+        "triangle"
+      ],
+      "current_label": "Carreau de mosaïque triangulaire bleu foncé",
+      "current_keywords": "carreau mosaïque céramique bleu triangle"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-pendentif.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "7d0f8694dabca88a75a8bd5e2bd167af13d0623c1a88b21639f81606bf1d4152",
+      "visual_label": "Médaillon ovale en pierre verte",
+      "visual_keywords": [
+        "médaillon",
+        "pendentif",
+        "bijou",
+        "vert",
+        "ovale",
+        "doré"
+      ],
+      "current_label": "Médaillon ovale en pierre verte",
+      "current_keywords": "médaillon pendentif bijou vert ovale doré"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/grandeurs-mesures/mesure-feu-vert.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "17710f2ee2e8596f2b69691ac443736530768b97c0e90552fb080c5b118088b9",
+      "visual_label": "Feu de circulation au vert",
+      "visual_keywords": [
+        "feu de circulation",
+        "feu vert",
+        "signalisation",
+        "vert"
+      ],
+      "current_label": "Feu de circulation au vert",
+      "current_keywords": "feu de circulation feu vert signalisation vert"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/grandeurs-mesures/mesure-route-entre-villages.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "c84cc53c48034c65862f6be22d475241a82684f63c245b9cf960f9cedf968818",
+      "visual_label": "Diorama de deux villages reliés par une route",
+      "visual_keywords": [
+        "route",
+        "villages",
+        "maisons",
+        "clochers",
+        "champs",
+        "diorama",
+        "vert"
+      ],
+      "current_label": "Diorama de deux villages reliés par une route",
+      "current_keywords": "route villages maisons clochers champs diorama vert"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/grandeurs-mesures/mesure-sac-de-farine.webp",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "sha256": "21f739156200ea25c37ba432528e21f2d3565ed639c325f9d564f16f62c28a79",
+      "visual_label": "Sac de farine en papier avec des épis de blé",
+      "visual_keywords": [
+        "sac",
+        "farine",
+        "blé",
+        "épis",
+        "papier",
+        "beige"
+      ],
+      "current_label": "Sac de farine en papier avec des épis de blé",
+      "current_keywords": "sac farine blé épis papier beige"
     }
   ]
 }

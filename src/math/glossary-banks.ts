@@ -5,6 +5,7 @@ export const LEGACY_ALGEBRA_GLOSSARY = 'glossaire-algebre-mots'
 export const LEGACY_GEOMETRY_GLOSSARY = 'glossaire-geometrie-mots'
 export const MATH_TOPIC_GLOSSARY_PREFIX = 'math-glossaire-'
 export const FORMES_VOCABULARY = MATH_TOPIC_GLOSSARY_PREFIX + 'vocabulaire-formes'
+export const LEGACY_SHAPE_FAMILY_THEORY = 'math-theorie-figures-formes'
 
 export type GlossaryEntry = {
   id: string

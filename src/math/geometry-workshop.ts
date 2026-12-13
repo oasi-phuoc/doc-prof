@@ -1,6 +1,8 @@
 import type { MathItem } from './types'
 import { int, pick, shuffle, type Rng } from './rng'
 import { squareConstellations } from './square-constellations'
+import { geometryMosaics } from './geometry-mosaics'
+import { schoolNamedPolygons } from './figures-school'
 
 export const RIGHT_ANGLE_WORKSHOP = 'figures-atelier-angles-droits'
 export const CIRCLE_SHAPE_WORKSHOP = 'figures-entourer'
@@ -14,7 +16,6 @@ export const SYMMETRY_WORKSHOP = 'transformations-atelier-symetrie'
 export const WORKSHOP_VARIANTS = {
   [RIGHT_ANGLE_WORKSHOP]: { voir: 'À vue d’œil', reperer: 'Marquer les angles droits', robot: 'Les virages du robot', tracer: 'Tracer un angle droit' },
   [CIRCLE_SHAPE_WORKSHOP]: { rectangles: 'Rectangles', carres: 'Carrés', parmi: 'Carrés parmi les rectangles', triangles: 'Triangles rectangles', cercles: 'Cercles' },
-  [POINT_CLOUD_WORKSHOP]: { carres: 'Constellations de carrés', rectangles: 'Nuage de rectangles' },
   [SUPERPOSITION_WORKSHOP]: { formes: 'Figures superposables', retourner: 'Retournements' },
   [SYMMETRY_WORKSHOP]: { voir: 'Y a-t-il un axe ?', tracer: 'Tracer les axes sur un quadrillage' },
 } as const
@@ -31,9 +32,12 @@ export type WorkshopPanel = {
   closed?: boolean
   fill?: string
   color?: string
+  outline?: boolean
+  background?: string
   grid?: number
   points?: WorkshopPath
   letterPoints?: boolean
+  pointLabels?: readonly string[]
   mark?: { kind: 'right' | 'turn'; path: WorkshopPath; indices: number[] }
   target?: WorkshopPoint
   solution?: readonly WorkshopPath[]
@@ -51,11 +55,13 @@ export type Workshop = {
   scattered?: { rows: number }
   fillPage?: boolean
   copyGrid?: boolean
+  superposition?: true
+  mosaic?: true
   variant?: string
 }
 
 export function isGeometryWorkshop(type: string): boolean {
-  return Object.hasOwn(WORKSHOP_VARIANTS, type) || [MOSAIC_WORKSHOP, DESCRIPTION_WORKSHOP, COPY_FIGURES_WORKSHOP].includes(type)
+  return Object.hasOwn(WORKSHOP_VARIANTS, type) || [MOSAIC_WORKSHOP, DESCRIPTION_WORKSHOP, COPY_FIGURES_WORKSHOP, POINT_CLOUD_WORKSHOP].includes(type)
 }
 
 export function transformWorkshopPath(path: WorkshopPath, angle = 0, scale = 1, center: WorkshopPoint = [50, 50], reflect = false): WorkshopPoint[] {
@@ -119,6 +125,11 @@ export function squaresOrRectangles(points: WorkshopPath, onlySquare: boolean): 
   return [...solutions.values()]
 }
 
+export function isSquareCloud(points: WorkshopPath, squares: readonly WorkshopPath[]) {
+  const used = new Set(squares.flat().map(String))
+  return squares.length === 3 && points.some(point => !used.has(String(point)))
+}
+
 function instruction(type: string, variant?: string): string {
   switch (type) {
     case RIGHT_ANGLE_WORKSHOP:
@@ -129,17 +140,15 @@ function instruction(type: string, variant?: string): string {
         default: return 'Regarde chaque angle. Coche « oui » si tu penses que c’est un angle droit. Sinon, coche « non ».'
       }
     case CIRCLE_SHAPE_WORKSHOP:
-      if (variant === 'cercles') return 'Entoure les cercles. Observe bien la forme et vérifie que le contour est fermé.'
-      if (variant === 'parmi') return 'Regarde les rectangles. Entoure ceux qui sont aussi des carrés.'
-      return 'Entoure ' + (variant === 'carres' ? 'les carrés.' : variant === 'triangles' ? 'les triangles rectangles.' : 'les rectangles.')
+      if (variant === 'cercles') return 'Entourez les cercles.\nVérifiez que le contour est fermé et bien rond.'
+      if (variant === 'parmi') return 'Observez les rectangles.\nEntourez ceux qui sont aussi des carrés.'
+      return 'Entourez ' + (variant === 'carres' ? 'les carrés.' : variant === 'triangles' ? 'les triangles rectangles.' : 'les rectangles.')
     case DESCRIPTION_WORKSHOP: return 'Lis chaque description. Écris la lettre de la figure qui correspond.'
-    case POINT_CLOUD_WORKSHOP:
-      return variant === 'rectangles' ? 'Relie quatre points pour dessiner un rectangle. Trouve tous les rectangles de chaque constellation.' :
-        'Relie des points pour trouver tous les carrés. Deux carrés peuvent partager des points.'
+    case POINT_CLOUD_WORKSHOP: return 'Reliez quatre points pour tracer un carré.\nTrouvez les trois carrés dans chaque nuage.\nCertains points ne servent pas.'
     case COPY_FIGURES_WORKSHOP: return 'Recopie les six figures dans le quadrillage. Pose chaque sommet sur un croisement. Espace les figures.'
     case SUPERPOSITION_WORKSHOP:
-      return variant === 'retourner' ? 'Entoure les figures rouges que tu dois retourner pour les superposer à la figure bleue.' :
-        'Entoure les figures rouges que tu peux superposer à la figure bleue. Tu peux tourner ou retourner les figures.'
+      return variant === 'retourner' ? 'Cochez les figures que vous devez retourner pour les superposer au modèle.\nAlignez aussi les repères 1 et 2.' :
+        'Cochez les figures de la même forme et de la même taille que le modèle.\nVous pouvez les tourner ou les retourner.'
     case SYMMETRY_WORKSHOP:
       return variant === 'tracer' ? 'Trace à la règle les axes de symétrie des figures qui en ont. Utilise un miroir pour vérifier.' :
         'À vue d’œil, est-ce que la figure a un axe de symétrie ? Coche « oui » ou « non ».'
@@ -147,7 +156,7 @@ function instruction(type: string, variant?: string): string {
   }
 }
 
-function workshop(type: string, variant: string | undefined, rng: Rng, index: number): Workshop {
+function workshop(type: string, variant: string | undefined, rng: Rng): Workshop {
   if (type === RIGHT_ANGLE_WORKSHOP) {
     if (variant === 'robot') {
       const templates: WorkshopPath[] = [
@@ -201,19 +210,6 @@ function workshop(type: string, variant: string | undefined, rng: Rng, index: nu
       label, paths: [transform(shape,int(rng,-65,65))], closed: true,
     })), clues: shuffle(rng,labelled).map(({ clue, label }) => ({ text: clue, answer: label })) }
   }
-  if (type === SUPERPOSITION_WORKSHOP) {
-    const flip = variant === 'retourner'
-    const source = (flip ? [triangle, irregular, rightTrap] : [rectangle,right,parallelogram,irregular])[index % (flip ? 3 : 4)]!
-    const flags = shuffle(rng, [true, false, true, false, false])
-    return { columns: 3, panels: [
-      { label: 'Modèle', paths: [transform(source)], grid: flip ? undefined : 10, closed: true, fill: blue },
-      ...flags.map((selected,i) => {
-        const changed = flip || selected ? source : source.map(([x,y]) => [x*(i%2 ? .8 : 1.19),y] as WorkshopPoint)
-        return { label: String.fromCharCode(65+i), paths: [transform(changed,int(rng,-90,90),1,[50,50],flip ? selected : i%2 === 0)],
-          closed: true, fill: '#ef806d', selected }
-      }),
-    ] }
-  }
   const symmetricArrow: WorkshopPath = [[0,-32],[28,23],[0,8],[-28,23]]
   const data: { path: WorkshopPath; axes: WorkshopPath[] }[] = [
     { path: square, axes: [[[-30,0],[30,0]],[[0,-30],[0,30]],[[-30,-30],[30,30]],[[-30,30],[30,-30]]] },
@@ -232,11 +228,21 @@ function workshop(type: string, variant: string | undefined, rng: Rng, index: nu
 }
 
 export function workshopFigureCount(type: string, count?: number) {
-  const outlineSearch = type === CIRCLE_SHAPE_WORKSHOP
-  const minimum = outlineSearch ? 4 : 1
-  const maximum = outlineSearch ? 30 : 8
-  const preferred = outlineSearch ? 12 : type === POINT_CLOUD_WORKSHOP ? 4 : 3
-  return Math.min(maximum, Math.max(minimum, count != null && Number.isFinite(count) ? Math.round(count) : preferred))
+  const preferred = type === POINT_CLOUD_WORKSHOP ? 4 : 3
+  return Math.min(8, Math.max(1, count != null && Number.isFinite(count) ? Math.round(count) : preferred))
+}
+
+const SEARCH_COLUMNS = 4
+const SEARCH_ROWS = 5
+export const SHAPE_SEARCH_CAPACITY = SEARCH_COLUMNS * SEARCH_ROWS
+
+export function shapeSearchCounts(total = SHAPE_SEARCH_CAPACITY, selected?: number, distractors?: number) {
+  const bounded = (value: number | undefined, fallback: number, min: number, max: number) =>
+    Math.min(max, Math.max(min, value != null && Number.isFinite(value) ? Math.round(value) : fallback))
+  const defaultTotal = bounded(total, SHAPE_SEARCH_CAPACITY, 1, SHAPE_SEARCH_CAPACITY)
+  const correct = bounded(selected, Math.round(defaultTotal / 3), 1, SHAPE_SEARCH_CAPACITY)
+  const decoys = bounded(distractors, defaultTotal - correct, 0, SHAPE_SEARCH_CAPACITY - correct)
+  return { correct, decoys }
 }
 
 function oval(ratio: number, angle = 360): WorkshopPoint[] {
@@ -246,51 +252,91 @@ function oval(ratio: number, angle = 360): WorkshopPoint[] {
   })
 }
 
-type SearchShape = { path: WorkshopPath; selected: boolean; closed: boolean }
+const superpositionModels: readonly WorkshopPath[] = [
+  square, rectangle, triangle, rhombus, oval(1), oval(.66), trapezoid, parallelogram,
+  ...Object.values(schoolNamedPolygons).map(path => path.map(([x, y]): WorkshopPoint => [x * 27, y * 27])),
+]
 
-export function searchShapes(variant?: string) {
-  const polygon = (path: WorkshopPath, selected: boolean): SearchShape => ({ path, selected, closed: true })
-  const alternatives = variant === 'cercles'
-    ? [polygon(oval(.94), false), polygon(oval(.87), false), polygon(oval(.91), false),
-        { path: oval(1, 322), closed: false, selected: false }, polygon(oval(1, 180), false)]
-    : (variant === 'triangles' ? [triangle, equilateral]
-      : variant === 'parmi' ? [rectangle]
-      : variant === 'carres' ? [rectangle, trapezoid, rhombus, parallelogram, rightTrap]
-      : [trapezoid, rhombus, parallelogram, rightTrap]).map(path => polygon(path, false))
-  const targets = variant === 'cercles' ? [oval(1)]
-    : variant === 'triangles' ? [right, rightIso]
-    : variant === 'carres' || variant === 'parmi' ? [square] : [square, rectangle]
-  return [...targets.map(path => polygon(path, true)), ...alternatives]
+function superpositionModel(source: WorkshopPath, variant: string | undefined, rng: Rng): Workshop {
+  const flip = variant === 'retourner'
+  const scale = int(rng, 68, 113) / 100
+  const marks: WorkshopPath = [[-8, -8], [8, -3]]
+  const pointLabels = flip ? ['1', '2'] : undefined
+  const flags = shuffle(rng, [true, false, true, false, false])
+  const reference: WorkshopPanel = {
+    label: 'Modèle', paths: [transform(source, 0, scale)], scale, grid: flip ? undefined : 10, closed: true, fill: blue,
+    points: flip ? transform(marks, 0, scale) : undefined, pointLabels,
+  }
+  return { columns: 3, superposition: true, panels: [reference, ...flags.map((selected, i) => {
+    const shape = flip || selected ? source : source.map(([x, y]): WorkshopPoint => [x * (i % 2 ? .8 : 1.19), y])
+    const angle = int(rng, -90, 90)
+    const reflect = flip ? selected : i % 2 === 0
+    return { label: String.fromCharCode(65 + i), angle, paths: [transform(shape, angle, scale, [50, 50], reflect)],
+      closed: true, fill: '#ef806d', selected, points: flip ? transform(marks, angle, scale, [50, 50], reflect) : undefined, pointLabels }
+  })] }
 }
 
-function outlineSearch(variant: string | undefined, count: number, rng: Rng): MathItem {
-  const selectedCount = Math.max(1, Math.round(count / 3))
+type SearchShape = { path: WorkshopPath; selected: boolean; closed: boolean; name?: string }
+const searchPolygon = (path: WorkshopPath, selected: boolean, name?: string): SearchShape => ({ path, selected, closed: true, name })
+
+const circleSearchShapes: SearchShape[] = [
+  searchPolygon(oval(1), true, 'Cercle'),
+  searchPolygon(oval(.94), false), searchPolygon(oval(.87), false), searchPolygon(oval(.91), false),
+  { path: oval(1, 322), closed: false, selected: false, name: 'Arc ouvert' },
+  searchPolygon(oval(1, 180), false, 'Demi-disque'),
+  ...Array.from({ length: 44 }, (_, i) => {
+    const percent = 24 + i * 1.5
+    return { path: oval(1, percent * 3.6), closed: false, selected: false, name: `Arc ouvert (${percent} %)` }
+  }),
+  ...Array.from({ length: 22 }, (_, i) => searchPolygon([[0, 0], ...oval(1, 67 + i * 10)], false, `Secteur ${i + 1}`)),
+  ...Array.from({ length: 12 }, (_, i) => searchPolygon(oval(.51 + i * .03), false, `Ovale ${i + 1}`)),
+  ...Array.from({ length: 16 }, (_, i) => {
+    const path = oval(.72 + (i % 4) * .05).slice(0, -1).map(([x, y], j): WorkshopPoint => {
+      const angle = Math.PI * j / 36
+      const distortion = 1 + (.13 + Math.floor(i / 4) * .025) * Math.sin(angle * 3 + i / 4) + .09 * Math.cos(2 * angle)
+      return [x * distortion, y * distortion]
+    })
+    return searchPolygon(path, false, `Flaque ${i + 1}`)
+  }),
+]
+
+export function searchShapes(variant?: string) {
+  if (variant === 'cercles') return circleSearchShapes
+  const alternatives = (variant === 'triangles' ? [triangle, equilateral]
+      : variant === 'parmi' ? [rectangle]
+      : variant === 'carres' ? [rectangle, trapezoid, rhombus, parallelogram, rightTrap]
+      : [trapezoid, rhombus, parallelogram, rightTrap]).map(path => searchPolygon(path, false))
+  const targets = variant === 'triangles' ? [right, rightIso]
+    : variant === 'carres' || variant === 'parmi' ? [square] : [square, rectangle]
+  return [...targets.map(path => searchPolygon(path, true)), ...alternatives]
+}
+
+function outlineSearch(variant: string | undefined, counts: ReturnType<typeof shapeSearchCounts>, rng: Rng): MathItem {
+  const { correct, decoys } = counts
   const available = searchShapes(variant)
   const targets = available.filter(shape => shape.selected)
-  const alternatives = available.filter(shape => !shape.selected)
+  const alternatives = shuffle(rng, available.filter(shape => !shape.selected))
   const shapes = shuffle(rng, [
-    ...Array.from({ length: selectedCount }, () => pick(rng, targets)),
-    ...Array.from({ length: count - selectedCount }, (_, index) => alternatives[index % alternatives.length]!),
+    ...Array.from({ length: correct }, () => pick(rng, targets)),
+    ...Array.from({ length: decoys }, (_, index) => alternatives[index % alternatives.length]!),
   ])
-  const columns = Math.min(4, Math.ceil(Math.sqrt(count * .75))) as Workshop['columns']
-  const rows = Math.ceil(count / columns)
-  let index = 0
-  const panels = Array.from({ length: rows }, (_, row) => {
-    const inRow = Math.floor(count / rows) + Number(row < count % rows)
-    return Array.from({ length: inRow }, (_, col): WorkshopPanel => {
-      const shape = shapes[index++]!
-      const { path, selected, closed } = shape
-      const color = pick(rng, tones)
-      const position: WorkshopPoint = [(col + .5 + int(rng, -6, 6) / 100) * 100 / inRow, (row + .5 + int(rng, -6, 6) / 100) * 100 / rows]
-      const angle = int(rng, -160, 160), scale = int(rng, 78, 117) / 100
-      return {
-        selected, closed, color, position, shape: available.indexOf(shape), angle, scale,
-        paths: [transform(path, angle, scale)],
-      }
-    })
-  }).flat()
-  return { layout: 'text', hideItemNumber: true, geometryWorkshop: { columns, panels, scattered: { rows }, variant: variant ?? 'rectangles' },
-    answer: selectedCount + (selectedCount === 1 ? ' figure à entourer.' : ' figures à entourer.') }
+  const slots = shuffle(rng, Array.from({ length: SHAPE_SEARCH_CAPACITY }, (_, i) => i)).slice(0, shapes.length).sort((a, b) => a - b)
+  const panels = shapes.map((shape, i): WorkshopPanel => {
+    const { path, selected, closed } = shape
+    const slot = slots[i]!
+    const position: WorkshopPoint = [(slot % SEARCH_COLUMNS + .5) * 100 / SEARCH_COLUMNS,
+      (Math.floor(slot / SEARCH_COLUMNS) + .5) * 100 / SEARCH_ROWS]
+    const color = pick(rng, tones)
+    const appearance = closed ? int(rng, 0, 2) : 0
+    const angle = int(rng, -180, 180), scale = int(rng, 65, 118) / 100
+    return { selected, closed, color, position, shape: available.indexOf(shape), angle, scale,
+      outline: appearance !== 1, fill: appearance ? color : undefined,
+      paths: [transform(path, angle, scale)],
+    }
+  })
+  return { layout: 'text', hideItemNumber: true,
+    geometryWorkshop: { columns: SEARCH_COLUMNS, panels, scattered: { rows: SEARCH_ROWS }, variant: variant ?? 'rectangles' },
+    answer: correct + (correct === 1 ? ' figure à entourer.' : ' figures à entourer.') }
 }
 
 const mosaicPalettes = [
@@ -299,48 +345,50 @@ const mosaicPalettes = [
   [['vert', green], ['rouge', '#e0837a'], ['bleu', blue]],
 ] as const
 
-function coloringMosaics(count: number, rng: Rng) {
+export function restoreShapeSearch(saved: Workshop, fresh: Workshop): Workshop {
+  if (saved.variant !== fresh.variant) return fresh
+  const correct = saved.panels.filter(panel => panel.selected)
+  const decoys = saved.panels.filter(panel => !panel.selected)
+  if (saved.columns === fresh.columns && saved.scattered?.rows === fresh.scattered?.rows &&
+    saved.panels.length === fresh.panels.length && correct.length === fresh.panels.filter(panel => panel.selected).length) return saved
+  return { ...fresh, panels: fresh.panels.map(panel => {
+    const former = (panel.selected ? correct : decoys).shift()
+    return former ? { ...former, position: panel.position } : panel
+  }) }
+}
+
+function coloringMosaics(rng: Rng) {
   const [squares, rectangles, triangles] = pick(rng, mosaicPalettes)
-  const tiles: WorkshopPath[] = [
-    [[8,18],[35,18],[35,45],[8,45]], [[35,18],[67,18],[67,45],[35,45]],
-    [[67,18],[91,45],[67,45]], [[8,45],[35,45],[8,72]], [[8,72],[35,45],[35,72]],
-    [[35,45],[67,45],[67,72],[35,72]], [[67,45],[91,45],[91,72],[67,72]],
-    [[15,72],[67,72],[40,96]], [[67,72],[91,72],[91,96],[67,96]],
-  ]
-  const colors = [squares[1], rectangles[1], triangles[1], triangles[1], triangles[1],
-    rectangles[1], rectangles[1], triangles[1], squares[1]]
-  const geometryWorkshop: Workshop = { columns: count === 1 ? 1 : 2, fillPage: true, panels:
-    Array.from({ length: count }, () => {
-      const angle = int(rng, -48, 48)
-      const mirrored = rng() < .5
-      return { closed: true,
-        paths: tiles.map(path => transform(path.map(([x,y]) => [x - 50, y - 55]), angle, .82, [50,50], mirrored)),
-        solutionFill: colors }
+  const colors = { square: squares[1], rectangle: rectangles[1], triangle: triangles[1] }
+  const geometryWorkshop: Workshop = { columns: 1, fillPage: true, mosaic: true, panels:
+    shuffle(rng, geometryMosaics).slice(0, 2).map(tiles => {
+      const angle = int(rng, -32, 32), mirrored = rng() < .5
+      const paths = tiles.map(({ path }) => transform(path, angle, 1, [0, 0], mirrored))
+      const xs = paths.flatMap(path => path.map(([x]) => x)), ys = paths.flatMap(path => path.map(([, y]) => y))
+      const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys)
+      const size = 88 / Math.max(right - left, bottom - top)
+      return { closed: true, paths: paths.map(path => path.map(([x, y]): WorkshopPoint =>
+        [50 + (x - (left + right) / 2) * size, 50 + (y - (top + bottom) / 2) * size])),
+      solutionFill: tiles.map(({ family }) => colors[family]) }
     }),
   }
   const instructions = [
-    `Colorie les carrés en ${squares[0]}.`,
-    `Colorie les autres rectangles en ${rectangles[0]}.`,
-    `Colorie les triangles en ${triangles[0]}.`,
+    `Coloriez les carrés en ${squares[0]}.`,
+    `Coloriez les autres rectangles en ${rectangles[0]}.`,
+    `Coloriez les triangles en ${triangles[0]}.`,
   ]
   const item: MathItem = { layout: 'text', hideItemNumber: true, geometryWorkshop, answer: instructions.join(' ') }
   return { instruction: instructions.join('\n'), items: [item] }
 }
 
-function constellationSheet(count: number, rng: Rng, rectangles: boolean): MathItem {
-  const rectangleCloud: WorkshopPath = [
-    [12,16],[38,16],[62,16],[86,16],[12,39],[38,39],[86,39],[16,66],
-    [39,66],[62,39],[76,58],[12,82],[38,82],[62,82],[86,82],[62,58],
-  ]
-  const templates = rectangles
-    ? Array.from({ length: count }, (): WorkshopPath => [...rectangleCloud, [int(rng, 54, 70), int(rng, 46, 54)]])
-    : shuffle(rng, squareConstellations).slice(0, count)
-  const panels = templates.map(template => {
+function constellationSheet(count: number, rng: Rng): MathItem {
+  const backgrounds = shuffle(rng, ['#edf5fb', '#f7edf6', '#eef6e8', '#f9f0e3', '#fff7d9', '#f0edfa', '#e4f5f2', '#fae9e7'])
+  const panels = shuffle(rng, squareConstellations).slice(0, count).map((template, i) => {
     const points = varyPointCloud(template, rng)
-    const solution = squaresOrRectangles(points, !rectangles)
-    return { points, solution, closed: true, solutionLabel: `${solution.length} ${rectangles ? 'rectangles' : 'carrés'}` }
+    const solution = squaresOrRectangles(points, true)
+    return { points, solution, closed: true, background: backgrounds[i], solutionLabel: '3 carrés' }
   })
-  return { layout: 'text', hideItemNumber: true, geometryWorkshop: { columns: count === 1 ? 1 : 2, panels, fillPage: true, variant: rectangles ? 'rectangles' : 'carres' },
+  return { layout: 'text', hideItemNumber: true, geometryWorkshop: { columns: count === 1 ? 1 : 2, panels, fillPage: true, variant: 'carres' },
     answer: panels.map(({ solutionLabel }) => solutionLabel).join(' · ') }
 }
 
@@ -362,18 +410,21 @@ function copyOnGrid(rng: Rng): MathItem {
   ] }, answer: 'Les six figures reproduites dans le corrigé.' }
 }
 
-export function geometryWorkshopItems(type: string, count: number, rng: Rng, variant?: string, figureCount?: number): { instruction: string; items: MathItem[] } | undefined {
+export function geometryWorkshopItems(type: string, count: number, rng: Rng, variant?: string, figureCount?: number,
+  searchCounts?: ReturnType<typeof shapeSearchCounts>): { instruction: string; items: MathItem[] } | undefined {
   if (!isGeometryWorkshop(type)) return undefined
-  if (type === MOSAIC_WORKSHOP) return coloringMosaics(workshopFigureCount(type, figureCount), rng)
+  if (type === MOSAIC_WORKSHOP) return coloringMosaics(rng)
   if (type === COPY_FIGURES_WORKSHOP) return { instruction: instruction(type, variant), items: [copyOnGrid(rng)] }
   if (type === POINT_CLOUD_WORKSHOP) return {
-    instruction: instruction(type, variant), items: [constellationSheet(workshopFigureCount(type, figureCount), rng, variant === 'rectangles')],
+    instruction: instruction(type, variant), items: [constellationSheet(workshopFigureCount(type, figureCount), rng)],
   }
   if (type === CIRCLE_SHAPE_WORKSHOP) return {
-    instruction: instruction(type, variant), items: [outlineSearch(variant, workshopFigureCount(type, figureCount), rng)],
+    instruction: instruction(type, variant), items: [outlineSearch(variant, searchCounts ?? shapeSearchCounts(figureCount), rng)],
   }
+  const models = type === SUPERPOSITION_WORKSHOP ? shuffle(rng, superpositionModels) : undefined
   return { instruction: instruction(type, variant), items: Array.from({ length: count }, (_, index) => {
-    const geometryWorkshop = { ...workshop(type, variant, rng, index), variant }
+    const activity = models ? superpositionModel(models[index % models.length]!, variant, rng) : workshop(type, variant, rng)
+    const geometryWorkshop = { ...activity, variant }
     const keys = geometryWorkshop.panels.flatMap(panel => panel.selected ? [panel.label] :
       panel.choice !== undefined ? [panel.choice ? 'oui' : 'non'] : [])
     return { layout: 'text', geometryWorkshop, answer: geometryWorkshop.clues?.map(clue => clue.answer).join(' · ') ||

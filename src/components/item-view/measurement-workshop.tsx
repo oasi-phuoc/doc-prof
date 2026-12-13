@@ -8,6 +8,7 @@ function Mark({ mark }: { mark: DrawingMark }) {
       : 'outline' in mark && mark.outline ? 'measurement-outline' : undefined
   if (mark.kind === 'text') return <text className={className} x={mark.at[0]} y={mark.at[1]} textAnchor={mark.align ?? 'middle'}>{mark.text}</text>
   if (mark.kind === 'circle') return <circle className={className} cx={mark.at[0]} cy={mark.at[1]} r={mark.radius} fill={mark.fill} />
+  if (mark.kind === 'path') return <path className={className} d={mark.d} transform={`translate(${mark.at.join(' ')})`} fill="none" />
   const points = mark.points.map(([x, y]) => `${x},${y}`).join(' ')
   if (mark.kind === 'polygon') return <polygon className={className} points={points} fill={mark.fill} />
   const ends = mark.endMarks ? [0, mark.points.length - 1] : []
@@ -49,16 +50,26 @@ export function MeasurementWorkshopView({ activity, show, draftGrid }: {
   draftGrid: boolean
 }) {
   const { splitProducts } = activity
-  return <div className="worksheet-practice">
+  const letterTables = activity.questions.some(({ choiceTable }) => choiceTable)
+  return <div className={`worksheet-practice${letterTables ? ' contour-practice' : ''}`}>
     <MeasurementDrawing activity={activity} show={show} alt="Figure de l’exercice" />
     {activity.calculationDraft && <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul" />}
-    {activity.questions.map(({ prompt, solution, choices }, index) => <div className="practice-row" key={prompt}>
+    {activity.questions.map(({ prompt, solution, choices, choiceTable }, index) => <div className="practice-row" key={prompt}>
       <p>{splitProducts && <b className="practice-question-number">{index + 1}. </b>}{renderMathInstruction(prompt)}</p>
       {splitProducts && index === 0 ? <table className="practice-split-product-table">
         <thead><tr>{splitProducts.colors.map(({ name, fill }) => <th scope="col" key={name} style={{ backgroundColor: fill }}>{name}</th>)}</tr></thead>
         <tbody><tr>{splitProducts.expressions.map((expression, i) => <td key={splitProducts.colors[i]!.name}>
           {show && <b className="practice-correct">{expression}</b>}
         </td>)}</tr></tbody>
+      </table> : choiceTable ? <table className="practice-letter-table" aria-label={prompt}>
+        <thead><tr>{choiceTable.letters.map(letter => <th scope="col" key={letter}>{letter}</th>)}</tr></thead>
+        <tbody><tr>{choiceTable.letters.map(letter => {
+          const checked = show && choiceTable.checked.includes(letter)
+          return <td key={letter}>
+            <span className="practice-place-check" data-worksheet-checked={checked || undefined}
+              role="img" aria-label={checked ? 'Case cochée' : 'Case vide'} />
+          </td>
+        })}</tr></tbody>
       </table> : choices ? <ul className="practice-place-options">
         {choices.map(choice => <li key={choice}>
           <span className="practice-place-check" data-worksheet-checked={show && choice === solution || undefined} aria-hidden="true" />

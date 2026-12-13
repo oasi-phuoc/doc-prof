@@ -1,4 +1,5 @@
 import { fmt } from '@/math/column-arith'
+import { schoolNamedPolygons } from '@/math/figures-school'
 import { FigureMeasure as L, MeasuredDiagram } from './MeasuredDiagram'
 import type { Figure, FigureDims } from '@/math/types'
 
@@ -17,6 +18,9 @@ const ALL: Figure[] = [
   'sphere',
   'oval',
   'pentagon',
+  'hexagon',
+  'dart',
+  'kite',
 ]
 
 function u(dims?: FigureDims) {
@@ -627,6 +631,8 @@ export function GeometryFigure({ type, dims, fill }: { type?: Figure; dims?: Fig
         )}
 
         {type === 'oval' && <ellipse cx="130" cy="95" rx="78" ry="48" />}
+        {(type === 'hexagon' || type === 'dart' || type === 'kite') &&
+          <polygon points={schoolNamedPolygons[type].map(([x, y]) => `${130 + 67 * x},${95 + 67 * y}`).join(' ')} />}
 
         {type === 'pentagon' && (
           <>

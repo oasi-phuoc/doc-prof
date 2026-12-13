@@ -104,7 +104,7 @@ import { ParkPerimeterView } from './item-view/park-perimeter'
 import { SpatialReasoningView } from './item-view/spatial-reasoning'
 import { TableAndGraph } from './item-view/function-practice'
 import { AreaFigures, SolidViewChoices } from './item-view/geometry-practice'
-import { MeasurementScale } from './item-view/measurement-practice'
+import { MeasurementScale, MeasurementUnitChoice } from './item-view/measurement-practice'
 import { RulerSegmentFigure } from './item-view/guided-practice'
 import { CfrGuidedView } from './item-view/cfr-guided'
 import { RectangleMeasuresPractice, TranslationPractice } from './item-view/guided-geometry'
@@ -487,7 +487,9 @@ export function ItemView({
         {item.problemStudy && <ProblemStudyView item={item} study={item.problemStudy} mode={mode} format={problemChoiceFormat} />}
         {item.frise && <LogicFrieze frise={item.frise} mode={mode} palette={frisePalette} />}
         {item.reperageVisual && <ReperagePracticeGraphic visual={item.reperageVisual} mode={mode} />}
-        {item.layout === 'select' && !item.problemStudy && <SelectPillsRow item={oralItem} mode={mode} />}
+        {item.layout === 'select' && !item.problemStudy && (item.selectVariant === 'measurement-unit'
+          ? <MeasurementUnitChoice item={item} show={mode === 'answers'} />
+          : <SelectPillsRow item={oralItem} mode={mode} />)}
         {item.layout === 'theory' && (
           item.soundMemo ? <SoundMemoView memo={item.soundMemo} />
             : item.mathTheory ? <MathTheoryView lesson={item.mathTheory} studyLayout={mathStudyLayout} studyPage={mathStudyPage}

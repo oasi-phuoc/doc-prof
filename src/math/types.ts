@@ -76,6 +76,9 @@ export type Figure =
   | 'sphere'
   | 'oval'
   | 'pentagon'
+  | 'hexagon'
+  | 'dart'
+  | 'kite'
 
 export type Layout =
   | 'comparison-activity'
@@ -602,7 +605,8 @@ export type MathItem = {
   letterGridPurpose?: 'reading' | 'circle'
   letterGridFont?: 'script' | 'cursive'
   /** Variante de rendu pour les QCM (orale empilée, cartes vocabulaire). */
-  selectVariant?: 'pills' | 'oral' | 'cards'
+  selectVariant?: 'pills' | 'oral' | 'cards' | 'measurement-unit'
+  measurementUnitSituation?: string
   /** Bloc de théorie grammaticale (fiche lecture seule). */
   theoryBlock?: GrammarTheoryBlock
   soundMemo?: import('@/francais/soutien/sound-memo').SoundMemo
@@ -1178,6 +1182,10 @@ export type ExerciseBlock = {
   reperageVariant?: string
   geometryWorkshopVariant?: string
   geometryWorkshopFigureCount?: number
+  geometryWorkshopCorrectCount?: number
+  geometryWorkshopDecoyCount?: number
+  shapeAnswerFormat?: import('./visual-shapes').ShapeAnswerFormat
+  vocabularyShape?: import('./visual-shapes').VocabularyShape
   figureCompletionVariant?: import('./figure-construction').FigureCompletionVariant
   friseMode?: import('@/logique/frise').FriseMode
   targetShape?: import('./figure-construction').TargetShape

@@ -1,6 +1,24 @@
 import { fmt } from '@/math/column-arith'
+import { measurementUnitImage } from '@/math/measurement-practice'
 import type { MathItem } from '@/math/types'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
+import { WorksheetImage } from '@/components/WorksheetImage'
+
+export function MeasurementUnitChoice({ item, show }: { item: MathItem; show: boolean }) {
+  const illustration = measurementUnitImage(item)
+  return <div className="measurement-unit-card">
+    {illustration && <WorksheetImage {...illustration} />}
+    <div>
+      <p>{item.prompt}</p>
+      <ul className="measurement-unit-options" aria-label="Unités proposées">
+        {item.options?.map(unit => <li key={unit}>
+          <span className="practice-place-check" data-worksheet-checked={show && unit === item.answer || undefined} aria-hidden="true" />
+          <span>{unit}</span>
+        </li>)}
+      </ul>
+    </div>
+  </div>
+}
 
 export function MeasurementScale({ scale }: { scale: NonNullable<MathItem['measureScale']> }) {
   const ticks = Array.from({ length: 9 }, (_, index) => index)

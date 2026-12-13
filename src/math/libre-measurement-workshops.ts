@@ -1,6 +1,7 @@
 import { numericQuestionModel, control } from './libre-question-values'
-import { areaHalfCells, buildFirstQuadrant, buildMissingPile, contourNames, cubeLayers, figureContours,
+import { areaHalfCells, buildFirstQuadrant, buildMissingPile, cubeLayers,
   geometryPractice, measureWithTwoUnits, planScale, readProtractor, reduceOnGrid, sharedPerimeter } from './geometry-curriculum-practice'
+import { buildContours, contourBank, contourValues } from './geometry-contours'
 import { BALANCE_WEIGHTS, buildAlignedPoints, buildAreasToSort, buildBalanceWeights, buildBrokenRoutes, buildFloorboards,
   buildHiddenSides, buildLineRelationships, buildMetamorphosis, buildPolygonMeasures, buildQuadrilateralClassification,
   elapsedTime, lineRelationshipNames, MEASURE_ELAPSED_TIME, MEASURE_SQUARE_UNITS, quadrilateralNames, squareUnits,
@@ -37,13 +38,6 @@ function replaceChoice(values: number[], position: number, previous: number[]) {
 }
 
 const setups: Partial<Record<string, Setup>> = {
-  [geometryPractice.contours]: {
-    fields: letters(4).map(letter => choice('Contour ' + letter, ['Triangle', 'Cercle', 'Ligne ouverte', 'Pentagone'])),
-    build: values => new Set(values).size === values.length ? figureContours(values.map(i => contourNames[i]!))
-      : 'Attribuez un contour différent à chaque lettre.',
-    recover: ({ marks }) => marks.flatMap(mark => mark.kind === 'line' ? [2] : mark.kind === 'circle' ? [1]
-      : mark.kind === 'polygon' ? [mark.points.length === 3 ? 0 : 3] : []),
-  },
   [geometryPractice.units]: {
     fields: [field('Nombre de grandes unités', 1, 12), field('Petites unités dans une grande', 2, 12)],
     build: ([groups, ratio]) => groups! * ratio! <= 36 ? measureWithTwoUnits(groups!, ratio!)
@@ -299,8 +293,26 @@ const setups: Partial<Record<string, Setup>> = {
 
 export function measurementWorkshopGeometryEditor(item: MathItem, type: string) {
   const activity = item.measurementWorkshop
+  if (!activity) return
+  if (type === geometryPractice.contours) {
+    const values = contourValues(activity)
+    if (![4, 5].includes(values.length) || values.some(value => !contourBank[value])) return
+    const names = contourBank.map(({ name }) => name)
+    return numericQuestionModel(item, true)(letters(values.length).map((letter, index) => ({
+      ...control('Contour ' + letter, values[index]!, 0, names.length - 1), options: names,
+    })), (next, position) => {
+      const ordered = replaceChoice(next, position, values)
+      const families = ordered.map(index => contourBank[index]!.family)
+      if (families.filter(family => family === 'open').length !== 1 || !families.includes('curved') ||
+        !families.some(family => family === 'convex' || family === 'concave')) {
+        return 'Gardez une ligne ouverte, un contour courbe fermé et au moins un polygone.'
+      }
+      const measurementWorkshop = buildContours(ordered)
+      return { measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
+    })
+  }
   const setup = setups[type]
-  if (!activity || !setup) return
+  if (!setup) return
   const values = activity.values ?? setup.recover?.(activity)
   if (!values || values.length < setup.fields.length || values.some(value => !Number.isFinite(value))) return
   let previous = values.slice(0, setup.fields.length)
@@ -311,9 +323,8 @@ export function measurementWorkshopGeometryEditor(item: MathItem, type: string) 
   return numericQuestionModel(item, true)(setup.fields.map((field, i) => 'options' in field
     ? { ...control(field.label, previous[i]!, 0, field.options.length - 1), options: field.options }
     : control(field.label, previous[i]!, field.min, field.max, field.integer)), (next, position) => {
-    const sharedChoices = type === geometryPractice.contours || type === 'figures-familles-quadrilateres' && position < 8
-    const ordered = sharedChoices ? replaceChoice(next.slice(0, type === geometryPractice.contours ? 4 : 8), position, previous) : next
-    const inputs = type === 'figures-familles-quadrilateres' && position < 8 ? [...ordered, ...next.slice(8)] : ordered
+    const inputs = type === 'figures-familles-quadrilateres' && position < 8
+      ? [...replaceChoice(next.slice(0, 8), position, previous), ...next.slice(8)] : next
     const workshop = setup.build(inputs, position)
     if (typeof workshop === 'string') return workshop
     return { measurementWorkshop: workshop, answer: workshop.questions.map(({ solution }) => solution).join(' · ') }

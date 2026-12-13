@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { fmt } from '@/math/column-arith'
 import { elapsedTime, squareUnits, type MeasurementWorkshop } from '@/math/measurement-workshop'
 import { hiddenCubesExample, solidPlanExample } from '@/math/spatial-reasoning'
 import { townReliefIllustration } from '@/math/town-map-relief'
@@ -21,10 +22,21 @@ export const geometryFoundationsVisuals: Record<string, ReactNode> = {
   [townReliefIllustration]: <TownMapReliefExample />,
   'formes-objets-quotidiens': <ShapesInObjectsExamples />,
   'formes-assembler-contours': <AssembledShapesExample />,
-  'grandeurs-identifier': <div className="math-study-instruments">
-    <div><strong>Balance</strong><MeasurementScale scale={mass} /></div>
-    <div><strong>Verre doseur</strong><MeasurementScale scale={capacity} /></div>
-    <div><strong>Minuteur</strong><MeasurementScale scale={duration} /></div>
+  'grandeurs-identifier': <div className="math-study-measurement-overview">
+    <div>
+      <strong>Règle graduée</strong>
+      <RulerSegmentFigure segment={{ startMm: 0, endMm: 60, guided: false }} />
+      <span>Le segment mesure 6 cm.</span>
+    </div>
+    <div className="math-study-instruments">
+      {([['Balance', mass], ['Verre doseur', capacity], ['Minuteur', duration]] as const).map(([name, scale]) => (
+        <div key={name}>
+          <strong>{name}</strong>
+          <MeasurementScale scale={scale} />
+          <span>{fmt(scale.tick * scale.step)} {scale.unit}</span>
+        </div>
+      ))}
+    </div>
   </div>,
   'grandeurs-regle': <RulerSegmentFigure segment={{ startMm: 20, endMm: 75, guided: true }} showPositions />,
   'grandeurs-superposition': drawing({

@@ -41,6 +41,8 @@ import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyType, sha
 import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRACTICE } from './fundamental-practice'
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
 import { ALGEBRA_GLOSSARY, FORMES_VOCABULARY, GEOMETRY_GLOSSARY, LEGACY_ALGEBRA_GLOSSARY, LEGACY_GEOMETRY_GLOSSARY, MATH_TOPIC_GLOSSARY_PREFIX, isMathTopicGlossary, mathGlossaryBank, mathGlossaryCompletionType } from './glossary-banks'
+import { SCHOOL_NAMING_COUNT } from './figures-school'
+import { SHAPE_ASSEMBLY } from './visual-shapes'
 import { CFR_GUIDED_TYPES } from './cfr-guided-practice'
 import { ASSEMBLE_SOLID, ASSEMBLE_SOLID_PLAN, CAMERA_VIEWS, COMPARE_SOLID_PLANS, COMPLETE_SOLID_PLAN, DRAW_SOLID_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
 import {
@@ -918,7 +920,8 @@ export const exerciseTypes: ExerciseType[] = [
   t('equations-systeme', 'equations', 'Systèmes (substitution)', 'Deux équations, deux inconnues.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
   t('equations-systeme-add', 'equations', 'Systèmes (addition)', 'Combinaison linéaire.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
 
-  t('figures-nommer', 'figures', 'Nommer des figures', 'Reconnaître des figures planes de plusieurs tailles et couleurs.', 'Écris le nom de chaque figure.', 'geo', { preferredColumns: 2, preferredCount: 10 }),
+  t('figures-nommer', 'figures', 'Nommer des figures', 'Reconnaître des figures planes de différentes tailles et orientations.', 'Écrivez le nom de chaque figure.', 'geo',
+    { preferredColumns: 2, preferredCount: SCHOOL_NAMING_COUNT, maxCount: SCHOOL_NAMING_COUNT }),
   t(SHAPE_REASONS, SHAPE_PROPERTIES_TOPIC, 'Justifier la forme', 'Expliquer pourquoi une figure ne correspond pas à une forme choisie.',
     '', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 16, supportsNumberRange: false }),
   t(COMPLETE_GRID_SQUARES, 'figures', 'Compléter des carrés sur le quadrillage', 'Tracer les trois côtés manquants de sept carrés.',
@@ -962,7 +965,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('figures-angles', SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître des angles aigus, droits et obtus dans différentes orientations.', 'Indiquez si chaque angle est aigu, droit ou obtus.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
-  geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures', 'Reconnaître des figures de mêmes dimensions par déplacement ou retournement.', 4, 4),
+  geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures', 'Reconnaître des figures de mêmes dimensions par déplacement ou retournement.', 2, 4),
   t(MEASUREMENT_RULER, MEASUREMENT_TOPIC, 'Lire les deux graduations', 'Mesurer un segment qui peut commencer après le zéro de la règle.', 'Lisez la règle dessinée. Calculez la longueur de chaque segment.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('mesures-segments', 'conversions', 'Mesurer des segments à la règle', 'Mesurer des segments à taille réelle puis comparer leurs longueurs.', 'Imprimez à 100 %, puis mesurez chaque segment et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
   t(RULER_SEGMENT_TYPE, 'conversions', 'Lire un segment sur une règle', 'Calculer une longueur avec les deux graduations d’une règle dessinée.', 'Trouvez la longueur de chaque segment.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
@@ -1380,6 +1383,8 @@ const JEUX_CARD_TYPE_IDS = [
   'jeux-dominos',
 ] as const
 
+const hiddenFigureTypes = new Set([SHAPE_ASSEMBLY, 'figures-patrons-cube', 'figures-points-de-vue', mathGlossaryCompletionType('figures')])
+
 export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[] {
   if (topic.startsWith('calli-')) {
     const mots = exerciseTypeById['calli-mots']
@@ -1396,7 +1401,8 @@ export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[
       .filter((type): type is ExerciseType => Boolean(type))
       .map((type) => ({ ...type, topic }))
   }
-  const choices = exerciseTypes.filter((type) => type.topic === topic && (track == null || type.track === track))
+  const choices = exerciseTypes.filter((type) => type.topic === topic && (track == null || type.track === track) &&
+    (topic !== 'figures' || !hiddenFigureTypes.has(type.id)))
   const units = track == null && Object.hasOwn(mathTheoryUnitsByTopic, topic) ? mathTheoryUnitsByTopic[topic] : undefined
   if (!units) return choices
 
@@ -1405,7 +1411,7 @@ export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[
   // La théorie intégrale conserve son identifiant pour les fiches enregistrées.
   const topicChoices = [...ordered, ...choices.filter(({ id }) => id !== `${MATH_THEORY_PREFIX}${topic}` && !orderedIds.has(id))]
   if (geometryTopics.some(({ id }) => id === topic)) {
-    const review = (id: string) => isMathTopicGlossary(id) || id === mathGlossaryCompletionType(topic)
+    const review = (id: string) => (id !== FORMES_VOCABULARY && isMathTopicGlossary(id)) || id === mathGlossaryCompletionType(topic)
     return [...topicChoices.filter(({ id }) => !review(id)), ...topicChoices.filter(({ id }) => review(id))]
   }
   if (topic === 'problemes') {

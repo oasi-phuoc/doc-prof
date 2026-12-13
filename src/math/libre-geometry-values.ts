@@ -1,6 +1,6 @@
 import { arrows, GRID_TRAILS, snackNames, SNACK_TABLE, updateTrail } from './reperage-games'
 import { isGeometryWorkshop, CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, POINT_CLOUD_WORKSHOP,
-  RIGHT_ANGLE_WORKSHOP, searchShapes, squaresOrRectangles, transformWorkshopPath,
+  RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, isSquareCloud, searchShapes, squaresOrRectangles, transformWorkshopPath,
   type Workshop, type WorkshopPanel, type WorkshopPath, type WorkshopPoint } from './geometry-workshop'
 import { pictureDirections, positionPictures, missingArrowBoard, reperageExercises, updatedReperageVisual } from './reperage-practice'
 import { mathGlossaryCompletionBank } from './glossary-banks'
@@ -28,7 +28,6 @@ function workshopEditor(item: MathItem, activity: Workshop, type: string) {
   const { panels } = activity
   const n = panels.length
   if (type === POINT_CLOUD_WORKSHOP) {
-    const onlySquare = activity.variant ? activity.variant !== 'rectangles' : !panels[0]?.solutionLabel?.includes('rectangle')
     const controls = panels.flatMap((panel, index) => panel.points?.flatMap(([x, y], i) => [
       control(`Constellation ${index + 1} · point ${i + 1} · X`, x, 3, 97),
       control(`Constellation ${index + 1} · point ${i + 1} · Y`, y, 3, 97),
@@ -41,12 +40,12 @@ function workshopEditor(item: MathItem, activity: Workshop, type: string) {
           values[groups[i]![position * 2]!]!, values[groups[i]![position * 2 + 1]!]!,
         ])
         if (new Set(points.map(String)).size !== points.length) return undefined
-        const solution = squaresOrRectangles(points, onlySquare)
-        if (!solution.length) return undefined
-        return { ...panel, points, solution, solutionLabel: `${solution.length} ${onlySquare ? 'carré' : 'rectangle'}${solution.length > 1 ? 's' : ''}` }
+        const solution = squaresOrRectangles(points, true)
+        if (!isSquareCloud(points, solution)) return undefined
+        return { ...panel, points, solution, solutionLabel: '3 carrés' }
       })
       return updated.every(panel => panel !== undefined) ? update(updated, updated.map(panel => panel.solutionLabel).join(' · '))
-        : 'Gardez des points distincts et au moins une figure à trouver par constellation.'
+        : 'Gardez des points distincts, trois carrés possibles et au moins un point inutilisé dans chaque nuage.'
     }, { label: 'Constellation', title: 'Constellations', groups })
   }
   if (type === COPY_FIGURES_WORKSHOP && panels[0]?.paths) {
@@ -74,20 +73,24 @@ function workshopEditor(item: MathItem, activity: Workshop, type: string) {
     const shapes = searchShapes(activity.variant)
     const name = (index: number) => {
       const shape = shapes[index]!
+      if (shape.name) return shape.name.replace('.', ',')
       const noun = activity.variant === 'cercles' ? shape.selected ? 'Cercle' : shape.closed ? 'Contour fermé' : 'Contour ouvert'
         : shape.path.length === 3 ? shape.selected ? 'Triangle rectangle' : 'Autre triangle' : shape.selected ? 'Forme attendue' : 'Autre quadrilatère'
       return `${noun} ${index + 1}`
     }
+    const available = panels.map(panel => shapes.flatMap((shape, index) => shape.selected === Boolean(panel.selected) ? [index] : []))
     return model(panels.flatMap((panel, i) => [
-      choice('Forme ' + (i + 1), panel.shape!, shapes.map((_, index) => name(index))),
+      choice('Forme ' + (i + 1), available[i]!.indexOf(panel.shape!), available[i]!.map(name)),
       control('Rotation (°)', panel.angle ?? 0, -180, 180),
       control('Taille (%)', Math.round((panel.scale ?? 1) * 100), 55, 125),
     ]), (values, position) => {
       const i = Math.floor(position / 3)
-      const [shape, angle, size] = values.slice(i * 3, i * 3 + 3)
+      const [choiceIndex, angle, size] = values.slice(i * 3, i * 3 + 3)
+      const shape = available[i]![choiceIndex!]!
       const { path, selected, closed } = shapes[shape!]!
       const scale = size! / 100
-      const next = panels.with(i, { ...panels[i], shape, angle, scale, selected, closed, paths: [transformWorkshopPath(path, angle, scale)] })
+      const next = panels.with(i, { ...panels[i], shape, angle, scale, selected, closed, paths: [transformWorkshopPath(path, angle, scale)],
+        ...(!closed && { fill: undefined, outline: true }) })
       const total = next.filter(panel => panel.selected).length
       if (!total) return 'Gardez au moins une figure à entourer.'
       return update(next, `${total} figure${total === 1 ? '' : 's'} à entourer.`)
@@ -125,11 +128,28 @@ function workshopEditor(item: MathItem, activity: Workshop, type: string) {
       return update(panels.map(panel => ({ ...panel, label: swap(panel.label!) })), clues.map(clue => clue.answer).join(' · '), clues)
     })
   }
-  return model(panels.map((panel, i) => panel.grid
+  const modelScale = panels[0]?.scale ?? 1
+  const radius = type === SUPERPOSITION_WORKSHOP ? Math.max(1, ...panels.flatMap(panel =>
+    panel.paths?.flatMap(path => path.map(([x, y]) => Math.hypot(x - 50, y - 50))) ?? [])) : undefined
+  const modelSizeControl = radius === undefined ? [] : [
+    control('Taille du modèle (%)', Math.round(modelScale * 100), 50, Math.min(125, Math.floor(47 * modelScale * 100 / radius))),
+  ]
+  return model([...modelSizeControl, ...panels.map((panel, i) => panel.grid
     ? choice(`Orientation de la figure ${i + 1}`, (panel.angle ?? 0) / 90, ['Départ', 'Quart de tour', 'Demi-tour', 'Trois quarts de tour'])
-    : control(`Orientation de la figure ${i + 1} (°)`, panel.angle ?? 0, -180, 180)), (values, i) => {
+    : control(`Orientation de la figure ${i + 1} (°)`, panel.angle ?? 0, -180, 180))], (values, position) => {
+    if (modelSizeControl.length && position === 0) {
+      const scale = values[0]! / 100
+      const ratio = scale / modelScale
+      const resize = (path: WorkshopPath) => path.map(([x, y]): WorkshopPoint =>
+        [50 + (x - 50) * ratio, 50 + (y - 50) * ratio])
+      return update(panels.map((panel, i) => ({
+        ...panel, scale: i === 0 ? scale : panel.scale,
+        paths: panel.paths?.map(resize), points: panel.points && resize(panel.points),
+      })))
+    }
+    const i = position - modelSizeControl.length
     const panel = panels[i]!
-    const angle = values[i]! * (panel.grid ? 90 : 1)
+    const angle = values[position]! * (panel.grid ? 90 : 1)
     const rotate = (path: WorkshopPath) => transformWorkshopPath(path.map(([x, y]) => [x - 50, y - 50]), angle - (panel.angle ?? 0))
     const marks = [
       ...(panel.paths ?? []), ...(panel.solution ?? []), ...(panel.points ? [panel.points] : []), ...(panel.target ? [[panel.target]] : []),

@@ -1,5 +1,6 @@
 import { volumeWorkshops } from './volume-workshops'
 import { geometryPractice } from './geometry-curriculum-practice'
+import { FORMES_VOCABULARY } from './glossary-banks'
 import { areaExerciseTypes } from './area-practice'
 import { COMPARISON_TOPIC } from './comparison'
 import { countingTypes } from './counting'
@@ -29,7 +30,7 @@ import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import { PERCENTAGE_BENCHMARKS, PERCENTAGE_COLLECTION, PERCENTAGE_DISCOUNT, PERCENTAGE_GRID, PERCENTAGE_MISSING } from './percentage-practice'
 import { CHART_CHANGE, CHART_DRAW, CHART_GROUPED, CHART_PIE, CHART_SCALE, CHART_TOPIC } from './reading-chart-practice'
-import { OBJECT_SHAPES, SHAPE_ASSEMBLY } from './visual-shapes'
+import { OBJECT_SHAPES, SHAPE_ASSEMBLY, SHAPE_VOCABULARY_PRACTICE } from './visual-shapes'
 import { PYTHAGORAS_CHECK, PYTHAGORAS_CONTEXT, PYTHAGORAS_EQUATION, PYTHAGORAS_GRID, PYTHAGORAS_HYPOTENUSE, PYTHAGORAS_IDENTIFY, PYTHAGORAS_LEG, PYTHAGORAS_SQUARES, PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC, PROPERTY_ARRAYS, PROPERTY_COMPENSATION, PROPERTY_DISTRIBUTION, PROPERTY_GROUPING, PROPERTY_IDENTITIES, PROPERTY_PROBLEMS, PROPERTY_SPLIT_GRID, PROPERTY_TRUE_FALSE } from './operation-properties'
 import { POWER_CUBES, POWER_MISSING, POWER_NOTATION, POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
@@ -260,10 +261,8 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Si le problème demande une longueur, elle doit être positive. Une équation au carré peut avoir deux solutions.', 'Je distingue la valeur d’une racine carrée et les solutions d’une équation au carré.'),
   ],
   figures: [
-    unit('contours', ['formes-contours'], [geometryPractice.contours],
+    unit('contours', ['formes-contours'], [geometryPractice.contours, FORMES_VOCABULARY, 'figures-nommer', CIRCLE_SHAPE_WORKSHOP, SHAPE_VOCABULARY_PRACTICE],
       'Vérifiez que le contour est fermé et composé de segments.', 'Je reconnais un polygone en suivant le bord de la figure.'),
-    unit('formes', ['figures-familles'], ['figures-nommer', CIRCLE_SHAPE_WORKSHOP],
-      'Une figure peut être tournée tout en gardant ses propriétés.', 'Je reconnais une famille de figures en regardant son contour et ses côtés.'),
     unit('construire', ['formes-carres'], [COMPLETE_GRID_SQUARES, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP],
       'Vérifiez les angles et les déplacements sur le quadrillage.', 'Je place les sommets puis je trace les côtés.'),
     unit('objets', ['formes-objets-quotidiens'], [OBJECT_SHAPES],

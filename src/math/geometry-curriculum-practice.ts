@@ -1,4 +1,5 @@
 import type { DrawingMark, MeasurementWorkshop } from './measurement-workshop'
+import { drawContours, FIGURE_CONTOURS } from './geometry-contours'
 import { int, pick, shuffle, type Rng } from './rng'
 
 type Point = readonly [number, number]
@@ -25,27 +26,6 @@ function grid(x: number, y: number, columns: number, rows: number, step: number)
     ...Array.from({ length: columns + 1 }, (_, i) => line([[x + step * i, y], [x + step * i, y + rows * step]])),
     ...Array.from({ length: rows + 1 }, (_, i) => line([[x, y + step * i], [x + columns * step, y + step * i]])),
   ]
-}
-
-export const contourNames = ['triangle', 'cercle', 'ouvert', 'pentagone'] as const
-export function figureContours(order: readonly (typeof contourNames)[number][]): MeasurementWorkshop {
-  const shape: Record<string, (x: number) => DrawingMark> = {
-    triangle: x => polygon([[x + 7, 8], [x + 25, 27], [x, 31]], green),
-    cercle: x => ({ kind: 'circle', at: [x + 13, 20], radius: 11, fill: 'none', outline: true }),
-    ouvert: x => line([[x + 2, 10], [x + 24, 18], [x + 21, 29], [x + 2, 32], [x + 3, 21]]),
-    pentagone: x => polygon([[x, 17], [x + 10, 7], [x + 25, 13], [x + 23, 28], [x + 4, 31]], coral),
-  }
-  const letters = ['A', 'B', 'C', 'D']
-  const letter = (name: (typeof contourNames)[number]) => letters[order.indexOf(name)]!
-  return {
-    values: order.map(name => contourNames.indexOf(name)), width: 144, height: 44, marks: order.flatMap((name, i) => [
-    shape[name]!(6 + 36 * i), label(19 + 36 * i, 40, letters[i]!),
-  ]), questions: [
-    answer('Quelle ligne est ouverte ?', letter('ouvert'), letters),
-    answer('Quels dessins sont des polygones ?', order.flatMap((name, i) =>
-      name === 'triangle' || name === 'pentagone' ? [letters[i]!] : []).join(' et ')),
-    answer('Combien de côtés a le polygone ' + letter('pentagone') + ' ?', '5 côtés'),
-  ] }
 }
 
 export function squareConstruction(): MeasurementWorkshop {
@@ -253,7 +233,7 @@ export function reduceOnGrid(divisor: number, direction: number): MeasurementWor
 }
 
 export const geometryPractice = {
-  contours: 'figures-contours-polygones',
+  contours: FIGURE_CONTOURS,
   units: 'grandeurs-deux-unites',
   protractor: 'figures-lire-rapporteur',
   piles: 'vues-solides-pile-manquante',
@@ -266,8 +246,7 @@ export const geometryPractice = {
 } as const
 
 export const geometryPracticeDefinitions = {
-  [geometryPractice.contours]: ['figures', 'Contours ouverts et polygones', 'Observez les contours. Cochez ou écrivez vos réponses.',
-    (rng: Rng) => figureContours(shuffle(rng, ['triangle', 'cercle', 'ouvert', 'pentagone']))],
+  [geometryPractice.contours]: ['figures', 'Contours ouverts et polygones', 'Observez les contours. Cochez ou écrivez vos réponses.', drawContours],
   [geometryPractice.units]: ['grandeurs-mesures', 'Une longueur, deux unités', 'Comparez les deux bandes. Comptez les unités de chaque taille.',
     (rng: Rng) => {
       const ratio = int(rng, 2, 3)

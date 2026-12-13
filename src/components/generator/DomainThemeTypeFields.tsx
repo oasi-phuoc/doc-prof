@@ -26,7 +26,9 @@ import { parkScenesForVariant } from '@/math/park-perimeter-scenes'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, countingCollectionTemplateFor } from '@/math/counting-collections'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, isDecimalClueLine, isNumberLineWorkshop, NUMBER_SEQUENCE, SEQUENCE_STEP_DISPLAYS, sequenceStepLimit, type NumeracyVariantType, type SequenceStepDisplay } from '@/math/numeracy-workshop'
-import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
+import { CIRCLE_SHAPE_WORKSHOP, POINT_CLOUD_WORKSHOP, SHAPE_SEARCH_CAPACITY, shapeSearchCounts, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
+import { isShapeAnswerExercise, SHAPE_ANSWER_FORMATS, SHAPE_VOCABULARY_PRACTICE, shapeAnswerColumns,
+  visualShapeName, vocabularyShapes, type ShapeAnswerFormat, type VocabularyShape } from '@/math/visual-shapes'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticVariants, pictureMathTypes } from '@/math/arithmetic-pictures'
 import { isSchoolColumn, schoolColumnVariants } from '@/math/column-arith'
@@ -229,6 +231,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const compareOperations = comparisonOperations(activeBlock.exerciseType)
   const comparisonFormat = supportsComparisonAnswerFormat(activeBlock.exerciseType)
   const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType]
+  const shapeCounts = shapeSearchCounts(activeBlock.geometryWorkshopFigureCount,
+    activeBlock.geometryWorkshopCorrectCount, activeBlock.geometryWorkshopDecoyCount)
   const schoolColumn = isSchoolColumn(activeBlock.exerciseType)
   const operationTable = isOperationTable(activeBlock.exerciseType)
   const mentalArithmetic = isMentalArithmetic(activeBlock.exerciseType)
@@ -575,8 +579,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
               {workshopVariants && (
                 <SelectBox label="Variante" value={activeBlock.geometryWorkshopVariant ?? Object.keys(workshopVariants)[0]}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value,
-                    ...(activeBlock.exerciseType === SUPERPOSITION_WORKSHOP ? { count: value === 'retourner' ? 3 : 4 } : {}) })}>
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value })}>
                   {Object.entries(workshopVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
@@ -1013,14 +1016,43 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   </div>
                 </div>
               </>}
-              {(activeBlock.exerciseType === CIRCLE_SHAPE_WORKSHOP || activeBlock.exerciseType === MOSAIC_WORKSHOP ||
-                activeBlock.exerciseType === POINT_CLOUD_WORKSHOP) && (
-                <SelectBox label="Nombre de figures"
+              {activeBlock.exerciseType === CIRCLE_SHAPE_WORKSHOP && <>
+                <SelectBox label="Bonnes formes" value={String(shapeCounts.correct)} onChange={value => {
+                  const correct = Number(value)
+                  updatePage({ count: 1, geometryWorkshopCorrectCount: correct,
+                    geometryWorkshopDecoyCount: Math.min(shapeCounts.decoys, SHAPE_SEARCH_CAPACITY - correct) })
+                }}>
+                  {Array.from({ length: SHAPE_SEARCH_CAPACITY }, (_, i) => i + 1).map(count => <option key={count} value={count}>{count}</option>)}
+                </SelectBox>
+                <SelectBox label="Leurres" value={String(shapeCounts.decoys)} onChange={value => {
+                  const decoys = Number(value)
+                  updatePage({ count: 1, geometryWorkshopCorrectCount: Math.min(shapeCounts.correct, SHAPE_SEARCH_CAPACITY - decoys),
+                    geometryWorkshopDecoyCount: decoys })
+                }}>
+                  {Array.from({ length: SHAPE_SEARCH_CAPACITY }, (_, i) => <option key={i} value={i}>{i}</option>)}
+                </SelectBox>
+              </>}
+              {activeBlock.exerciseType === POINT_CLOUD_WORKSHOP && (
+                <SelectBox label="Nuages de points"
                   value={String(workshopFigureCount(activeBlock.exerciseType, activeBlock.geometryWorkshopFigureCount))}
                   onChange={value => updatePage({ geometryWorkshopFigureCount: Number(value), count: 1 })}>
-                  {(activeBlock.exerciseType === CIRCLE_SHAPE_WORKSHOP
-                    ? Array.from({ length: 27 }, (_, i) => i + 4)
-                    : Array.from({ length: 8 }, (_, i) => i + 1)).map(count => <option key={count} value={count}>{count}</option>)}
+                  {Array.from({ length: 8 }, (_, i) => i + 1).map(count => <option key={count} value={count}>{count}</option>)}
+                </SelectBox>
+              )}
+              {isShapeAnswerExercise(activeBlock.exerciseType) && (
+                <SelectBox label="Format" value={activeBlock.shapeAnswerFormat ?? 'texte'} onChange={value => {
+                  const format = value as ShapeAnswerFormat
+                  updatePage({ shapeAnswerFormat: format, columns: shapeAnswerColumns(format) })
+                }}>
+                  {Object.entries(SHAPE_ANSWER_FORMATS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === SHAPE_VOCABULARY_PRACTICE && (
+                <SelectBox label="Forme" value={activeBlock.vocabularyShape ?? 'all'} onChange={value => {
+                  updatePage({ ...clearLibreContentFreeze(), vocabularyShape: value === 'all' ? undefined : value as VocabularyShape })
+                }}>
+                  <option value="all">Toutes les formes</option>
+                  {vocabularyShapes.map(shape => <option key={shape} value={shape}>{visualShapeName(shape)}</option>)}
                 </SelectBox>
               )}
               {isConfigurableArithmeticLine(activeBlock.exerciseType) && activeBlock.numeracyVariant !== 'trous' && <>

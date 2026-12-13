@@ -4,6 +4,7 @@
 }
 .visual-shapes-card .measurement-drawing { margin: 0 auto; }
 .visual-shapes-card > .measurement-drawing { max-height: 104px; }
+.shape-vocabulary-question { margin: 0; line-height: 1.35; }
 .shape-object-question { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; text-align: center; gap: .25em; }
 .shape-object-question img,
 .shape-object-examples img { display: block; width: 100%; height: 96px; object-fit: contain; }
@@ -19,6 +20,13 @@
 .visual-shapes-options li > div { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .2em; max-width: 100%; min-width: 0; font-size: .83em; }
 .visual-shapes-options li > div > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .visual-shapes-options .measurement-drawing { max-height: 50px; }
+.visual-shapes-card[data-object-shape-format="texte"] .visual-shapes-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.visual-shapes-card[data-object-shape-format="texte"] .visual-shapes-options li { justify-items: start; }
+.visual-shapes-card[data-object-shape-format="image"] .visual-shapes-options .measurement-drawing { max-height: 27px; }
+.visual-shapes-card[data-object-shape-format="image"] .shape-object-question { grid-template-columns: 1fr; }
+.visual-shapes-card[data-object-shape-format="image"] .shape-object-question img { height: 80px; }
+.visual-shapes-card[data-object-shape-format] .visual-shapes-options li > div { flex-wrap: nowrap; justify-content: flex-start; }
+.visual-shapes-card[data-object-shape-format] .practice-place-check { flex: none; }
 .visual-shapes-options li[data-shape-correct] { background: #efe8f8; box-shadow: inset 0 0 0 1px var(--purple); color: var(--purple); }
 .shape-object-examples, .shape-assembly-examples {
   display: grid;
@@ -32,6 +40,8 @@
 .a5-half .shape-object-question img, .a5-half .shape-object-examples img { height: 67px; }
 .a5-half .visual-shapes-card > .measurement-drawing { max-height: 69px; }
 .a5-half .visual-shapes-options .measurement-drawing { max-height: 36px; }
+.a5-half .visual-shapes-card[data-object-shape-format="image"] .shape-object-question img { height: 56px; }
+.a5-half .visual-shapes-card[data-object-shape-format="image"] .visual-shapes-options .measurement-drawing { max-height: 22px; }
 .a5-half .visual-shapes-options li > div { font-size: .76em; overflow-wrap: anywhere; }
 .a5-half .shape-object-examples .measurement-drawing { max-height: 34px; }
 .a5-half .shape-assembly-examples .measurement-drawing { max-height: 55px; }

@@ -26,11 +26,14 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
+  if (item.selectVariant === 'measurement-unit') return a5 ? 82 : 96
   if (item.townMap) return a5 ? 365 : 530
   if (item.parkPerimeter) return a5 ? 375 : 550
   if (item.reperageVisual) return item.reperageVisual.kind === 'axes' ? 243 : 205
   if (item.glossary?.completeTerm) return a5 ? 101 : 85
   const visualShapes = item.worksheetPractice?.visualShapes
+  if (visualShapes?.kind === 'vocabulary') return a5 ? 123 : 146
+  if (visualShapes?.kind === 'object') return a5 ? 142 : 186
   if (visualShapes) return a5 ? 168 : 211
   const pythagoras = item.worksheetPractice?.pythagoras
   if (pythagoras) {

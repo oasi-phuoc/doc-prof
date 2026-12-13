@@ -208834,6 +208834,2448 @@
       ],
       "source_png": "exec-3c7158c6-4fd3-4e49-a7e1-6ddad1397903.png",
       "source_sha256": "c8c53ab07373741991df2b6e0ac3a1d7d5e097557e86c6113dc0593bb3ff622a"
+    },
+    {
+      "id": "geometrie-formes-circle-bouton",
+      "label": "Bouton bleu à quatre trous",
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-bouton.webp",
+      "sha256": "1c7951ddcaf2cbc4087b816f3ebda1573676da8a9f7b9396cf021c3b358e0c85",
+      "width": 800,
+      "height": 600,
+      "bytes": 34966,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-03ed994c-da8d-4f9b-8bb0-4a74441da31f.png",
+      "source_sha256": "e60a477d1df4095ba069b643088b563cc0e03900dc50853a377bc19fb9b641a6"
+    },
+    {
+      "id": "geometrie-formes-circle-couvercle",
+      "label": "Couvercle de bocal rouge",
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-couvercle.webp",
+      "sha256": "6bb65a6180afdb9060b8ebd12fe6d3ac0a3a6f79a97cf7ab2aa690924184007c",
+      "width": 800,
+      "height": 600,
+      "bytes": 30432,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-519726a6-71d7-4443-9f76-b7e62d306523.png",
+      "source_sha256": "c286e6d6a0dd02eaa37b4050d7933b1e667ba1d6d24ffcd45d2784c6821a298f"
+    },
+    {
+      "id": "geometrie-formes-circle-disque-compact",
+      "label": "Disque compact aux reflets colorés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-disque-compact.webp",
+      "sha256": "333d84040cd225c36d59bc20aabbbd6a95cff28bd54e7dbe55fa0b81dc55105e",
+      "width": 800,
+      "height": 600,
+      "bytes": 28830,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-f29c6dd3-0fb4-4c59-bac2-d77e2ad1d333.png",
+      "source_sha256": "59d0a255961b78d7c35d1e8d0c476af36517dac276e4be62723421740d1f6662"
+    },
+    {
+      "id": "geometrie-formes-circle-disque-de-coton",
+      "label": "Disque de coton blanc",
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-disque-de-coton.webp",
+      "sha256": "f79f1eb41a46d9b06628d922444b6806678558afea2e5af496561bd9cbdb8a6e",
+      "width": 800,
+      "height": 600,
+      "bytes": 41700,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-661fb079-7f3e-4834-aca6-51759390b3fc.png",
+      "source_sha256": "b059cdf5a555f3a6576daf9ba2ab77103bcb03374cf56ee28506ecea5481c203"
+    },
+    {
+      "id": "geometrie-formes-circle-horloge",
+      "label": "Horloge murale au cadran rond",
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-horloge.webp",
+      "sha256": "0422356707ccff188397f5185f63199d50ae900a4c74054288c255c2f5230566",
+      "width": 800,
+      "height": 600,
+      "bytes": 31446,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-c742b27e-86ef-4499-8c8b-84238c3d5a17.png",
+      "source_sha256": "4a2895305e900988ea30976a252017fd2c4f885b1f9cf991f95b9ab02b252e2f"
+    },
+    {
+      "id": "geometrie-formes-circle-piece",
+      "label": "Pièce dorée avec un arbre gravé",
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-piece.webp",
+      "sha256": "9888d7150daaafc6412d9c223395554a6c7cb0414d7f004083a9f7a6e583bafa",
+      "width": 800,
+      "height": 600,
+      "bytes": 73576,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-610c54db-3eb0-4159-af6e-591bcdb6dbb7.png",
+      "source_sha256": "de8e030483ef14f7a3daeaeed7297caaa25d252d2000a31d42a547b830767e45"
+    },
+    {
+      "id": "geometrie-formes-circle-trivet",
+      "label": "Dessous-de-plat rond en bois",
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-trivet.webp",
+      "sha256": "121194a53a4815e129152fdf878f0fb1a443edb788e9ef13f22344cb82fd1c26",
+      "width": 800,
+      "height": 600,
+      "bytes": 57014,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-3f79ac31-77c0-43cf-bfc4-53c96d3d644a.png",
+      "source_sha256": "02bd53423edec1c31eee2472abf4230f61baa76b2421c542e3af54d6a9ee4824"
+    },
+    {
+      "id": "geometrie-formes-dart-broche-fer-de-lance",
+      "label": "Broche violette en forme de pointe",
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-broche-fer-de-lance.webp",
+      "sha256": "5e95245a7988ff187c10c13e46815735dbeaa36f99df7a38d0053aa5b32e6c7f",
+      "width": 800,
+      "height": 600,
+      "bytes": 29768,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-497337de-ca93-4c8a-a1b8-061a6a1ea66d.png",
+      "source_sha256": "13fc34de9193c4e20437ee0d857eadd7e2e52fd4af971cf3450b43dd2d56d197"
+    },
+    {
+      "id": "geometrie-formes-dart-decoration-feutrine",
+      "label": "Pointe décorative en feutre vert",
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-decoration-feutrine.webp",
+      "sha256": "f67fea1d8d8969b1608a8e0ca9b829c24cf847823ddbfd9b6ec10ea1bc2b9c8b",
+      "width": 800,
+      "height": 600,
+      "bytes": 36630,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-8f0af0af-d62b-49f5-90f8-db613e790a25.png",
+      "source_sha256": "d68975151991742da97f011fecf846886fe7aa9a31965f4a4bc1263287692539"
+    },
+    {
+      "id": "geometrie-formes-dart-marque-page-carton",
+      "label": "Pointe en carton orange",
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-marque-page-carton.webp",
+      "sha256": "17bd915fc7036d0875d26f708649c021e740db3334b28c54b5aa38cbb3015708",
+      "width": 800,
+      "height": 600,
+      "bytes": 19020,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-1bd742f1-44bb-4be3-b7fd-283d4491dd26.png",
+      "source_sha256": "810e4aaed2c2f4021b79a5716711438705a2e9244e75ef92c72fdbd0d8754600"
+    },
+    {
+      "id": "geometrie-formes-dart-marque-page-fer-de-lance",
+      "label": "Pointe de papier à fleurs",
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-marque-page-fer-de-lance.webp",
+      "sha256": "362f50477d5d6078e49f713a19228e3630eaf4bb456102d34252a7f2e9a599cc",
+      "width": 800,
+      "height": 600,
+      "bytes": 37496,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-24befdb0-e4c3-406b-a5dd-6977ef8094c0.png",
+      "source_sha256": "6715845396d4f4194fb4e7ee59d7a15bfcb5d6617e38b9f4399bcbe305514f34"
+    },
+    {
+      "id": "geometrie-formes-dart-tangram-fer-de-lance",
+      "label": "Pièce de puzzle bleue en pointe",
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-tangram-fer-de-lance.webp",
+      "sha256": "2b9a3cec2a3ef4a19e7d7d5f352434e9c67038dab34334937470c207e9ba6e2b",
+      "width": 800,
+      "height": 600,
+      "bytes": 35360,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-e3811f09-f1b2-41cc-92fa-b565521857a5.png",
+      "source_sha256": "8d0b6343be85dc2423e98de2cde25e93f5fd4ab8145aa442a031c040aec90170"
+    },
+    {
+      "id": "geometrie-formes-hexagon-biscuit-hexagonal",
+      "label": "Biscuit à six côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-biscuit-hexagonal.webp",
+      "sha256": "fd3a425077886f6425b020caf2e709079d1594182341e6ea55a7c0f62ce619ca",
+      "width": 800,
+      "height": 600,
+      "bytes": 68820,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-91c646ae-16b7-4656-a788-3218821cd281.png",
+      "source_sha256": "8f70b353bd3c1ba3ad7941d78f4060c5b26443c0887c9b6e0a059f3a690a05ae"
+    },
+    {
+      "id": "geometrie-formes-hexagon-boite",
+      "label": "Boîte en bois à six côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-boite.webp",
+      "sha256": "47d6ca6114b28bfc8ad042b6ee713c3929398e1e6ae25934ce1f0eb508002b23",
+      "width": 800,
+      "height": 600,
+      "bytes": 47770,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-e0478c0d-e77b-4376-b50d-167b853237c7.png",
+      "source_sha256": "d0c883d624e1e25e1ac6bac2d1a67b5a51e1aa71d4f8ac82203c5246466e034c"
+    },
+    {
+      "id": "geometrie-formes-hexagon-carreau-hexagonal",
+      "label": "Carreau à six côtés orné de fleurs",
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-carreau-hexagonal.webp",
+      "sha256": "5065343cd83bbc265528d0ef8dce13d8f11e5a072e94a8ae67ef76a2b815b759",
+      "width": 800,
+      "height": 600,
+      "bytes": 38406,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-a7307f58-cf95-4653-a39d-31f3ce652e9d.png",
+      "source_sha256": "8353ca1208f92ff17ce5de834acc40e3e1415f56b918c8aef973f0046c703a49"
+    },
+    {
+      "id": "geometrie-formes-hexagon-crayon-gros-plan",
+      "label": "Gros plan sur le bout d’un crayon jaune",
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-crayon-gros-plan.webp",
+      "sha256": "0c2f64da9321c2f1a5657d07d6e86bfc2a589d6f8ef975566ab6e7244375e38c",
+      "width": 800,
+      "height": 600,
+      "bytes": 84242,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-6658d2f6-ca37-46b4-9467-dad3178f02e5.png",
+      "source_sha256": "2690ac0a6fc1d5ddf16cb02840f268eee7fd2b6ec60f404f1b4e3c10a44fb529"
+    },
+    {
+      "id": "geometrie-formes-hexagon-dessous-de-verre-hexagonal",
+      "label": "Dessous de verre en bois à six côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-dessous-de-verre-hexagonal.webp",
+      "sha256": "e0cc54e666688cff66c46a0b29f1926dee6eaa87055980cd2983116b0a541aaf",
+      "width": 800,
+      "height": 600,
+      "bytes": 41964,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-db91f648-af7e-46af-b596-e35b475931b1.png",
+      "source_sha256": "368ed79c89ea9b39fd78c3c42a04dd6dc8426839f3ec8730542608a781dab364"
+    },
+    {
+      "id": "geometrie-formes-hexagon-ecrou",
+      "label": "Écrou métallique à six côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-ecrou.webp",
+      "sha256": "c7fc7faaa2b61919cab87f9a762b44902f08d76bbf043408d2b2badfd1fae55f",
+      "width": 800,
+      "height": 600,
+      "bytes": 40288,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-65b7c1d7-6cfb-4344-aea0-8e3e3f9d7f31.png",
+      "source_sha256": "293fd354c52ac90d95e312599c6f8320ec69c4f9892da4ee050f867e7a8cd901"
+    },
+    {
+      "id": "geometrie-formes-hexagon-sous-plat",
+      "label": "Dessous-de-plat métallique à six côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-sous-plat.webp",
+      "sha256": "11649ddd388e567333e98a2c76f8c7a4d67062b6d4470267479b43b3cfc9d8a7",
+      "width": 800,
+      "height": 600,
+      "bytes": 54870,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-b45b17a8-d0ec-4571-87c6-cf9ff2c4977c.png",
+      "source_sha256": "fd6501d2b1bd3047d67dd44b9bc3e907e2bcd55dd731c0a46c0dab4b95e66b2e"
+    },
+    {
+      "id": "geometrie-formes-kite-bijou-de-cerf-volant",
+      "label": "Pendentif bleu à quatre pointes",
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-bijou-de-cerf-volant.webp",
+      "sha256": "d979e52615684c70fcf1e13647c0e62b6cbfdc0ec1ae0f5e818f73242d9d7ae4",
+      "width": 800,
+      "height": 600,
+      "bytes": 13456,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-52227b28-e175-4eec-9868-df8ecb8244b3.png",
+      "source_sha256": "6132ae4b4bc2c1d81fcc7bdb94e331dc26c5b7e6a1e7e5f263b8e5a25a9f2590"
+    },
+    {
+      "id": "geometrie-formes-kite-piece-cerf-volant",
+      "label": "Pièce de puzzle verte à quatre côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-piece-cerf-volant.webp",
+      "sha256": "869ee7e2c3a726b50a6c4fc31d7104fed50852f8e4f473fc3b59c751bab3a101",
+      "width": 800,
+      "height": 600,
+      "bytes": 19062,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-ef1d8fdc-b320-46f9-ba36-c7493afe775d.png",
+      "source_sha256": "c1aa377ddc106a8b0c55fccb719ee9a9d35c2a1bfde5e6c04483d141af42ed0d"
+    },
+    {
+      "id": "geometrie-formes-kite-piece-papier",
+      "label": "Pièce de papier bleu à quatre côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-piece-papier.webp",
+      "sha256": "3d274cc3c5a72bd5c5f67119b82ae5521d40ce68fd23b337b92605ad9cf6389f",
+      "width": 800,
+      "height": 600,
+      "bytes": 18076,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-a5b19f64-fc9e-431e-8755-29e2a2615c6a.png",
+      "source_sha256": "6a0cc2045d912256c1c844c2cdc9ddc579a88945aa6f1015a613b703f47b653a"
+    },
+    {
+      "id": "geometrie-formes-kite-voile-de-cerf-volant",
+      "label": "Cerf-volant corail et bleu",
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-voile-de-cerf-volant.webp",
+      "sha256": "80230c64b205806343eca70ac4640cf395b34ef97f323aef053445d36170b835",
+      "width": 800,
+      "height": 600,
+      "bytes": 18760,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-129345e6-c7e3-4f00-b9bb-44c083e409d2.png",
+      "source_sha256": "94c9b98e9f332e0b08fc54f0499c23167d1afdaad8f77b3ce36ad681b659e58f"
+    },
+    {
+      "id": "geometrie-formes-octagon-assiette-a-huit-cotes",
+      "label": "Assiette blanche à huit côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-assiette-a-huit-cotes.webp",
+      "sha256": "771d980ce78073cf73fecc5e95a750a34db0ca754d6d86722999bfd8d93124e7",
+      "width": 800,
+      "height": 600,
+      "bytes": 24036,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-82c23f54-984e-43b8-a8a2-8d41c9dd16d7.png",
+      "source_sha256": "1b921f729a94767267471d8fb67360d9a6782b68b76ba14a6fc389d8fbf9606b"
+    },
+    {
+      "id": "geometrie-formes-octagon-boite-octogonale",
+      "label": "Boîte verte à huit côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-boite-octogonale.webp",
+      "sha256": "99ac01f494e4c11cde1b519a304a0570aa61442bad25f1512c81341a67cc55a8",
+      "width": 800,
+      "height": 600,
+      "bytes": 24158,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-a4e895a0-901b-4432-8d79-9a2d09dd771e.png",
+      "source_sha256": "987ba60a9ae5b67d60c1a7e3b152adbbd35b4339b2378bb3f13526c950ef9502"
+    },
+    {
+      "id": "geometrie-formes-octagon-cadre-en-bois",
+      "label": "Cadre en bois à huit côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-cadre-en-bois.webp",
+      "sha256": "41deab6d924cf97be6972be73c7888f0ebb9ab86086835908ba47aab1af5513a",
+      "width": 800,
+      "height": 600,
+      "bytes": 34318,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-eb7e4bf0-0bbe-4295-a39b-33324f284a4a.png",
+      "source_sha256": "1b25ea14354ae831d75a1e88f3c29e08baccb6d16a792a2019eb5e862e8e0bdc"
+    },
+    {
+      "id": "geometrie-formes-octagon-cadre-metal",
+      "label": "Cadre métallique à huit côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-cadre-metal.webp",
+      "sha256": "e3fe9eefb9e548c6fb29c5e440098ccf7d7feab8407fe6b7ba9d2fab3de7daf3",
+      "width": 800,
+      "height": 600,
+      "bytes": 26902,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-ebe3c698-c97f-40e8-85cf-8e9693957ca7.png",
+      "source_sha256": "0a58ab3e86072c062eb2e9424b689b899105a3d5e5f5e2cc4903c79db0261dea"
+    },
+    {
+      "id": "geometrie-formes-octagon-carreau",
+      "label": "Carreau de sol blanc à huit côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-carreau.webp",
+      "sha256": "a3c7366fd9f16d87c59c08f1f2dcc8c0bc2ed0bc0b48b968cefa0fc48ec65fc5",
+      "width": 800,
+      "height": 600,
+      "bytes": 19672,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-f2fbdb21-0e60-487a-aee0-84ba4e65aea1.png",
+      "source_sha256": "2a530124db7d175f607661fe43847aa03c78d9271579fb9bb7e04fa1dc90ef99"
+    },
+    {
+      "id": "geometrie-formes-octagon-dessous-de-plat",
+      "label": "Dessous-de-plat en liège à huit côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-dessous-de-plat.webp",
+      "sha256": "1221f0ccdd406ef73290da0562e2caf7aad18f7ea64d7a12ed7ac9ec19565800",
+      "width": 800,
+      "height": 600,
+      "bytes": 93146,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-cd79b049-1d81-4ed5-805f-35478482d46c.png",
+      "source_sha256": "d7cec830505678bf4e066a472ed0642d81e79e68e4782668f1829abbbaf01597"
+    },
+    {
+      "id": "geometrie-formes-octagon-jeton",
+      "label": "Jeton de jeu orange à huit côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-jeton.webp",
+      "sha256": "ea1e39c49dbb8760fe3d144432acb17097cf7d8b2079e625d94832816e3c08c7",
+      "width": 800,
+      "height": 600,
+      "bytes": 39808,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-4ab066ae-9655-474b-9712-6b2d2baca133.png",
+      "source_sha256": "4e577b29084942d49379635d5801588193fe60ce3d54416e39e70a4fdb64b6e4"
+    },
+    {
+      "id": "geometrie-formes-octagon-panneau-stop",
+      "label": "Panneau STOP rouge",
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-panneau-stop.webp",
+      "sha256": "ebe821aae7acdfffed706b5b569ba49c5f2c6bc8bd0e5d47d450bddf5b281af9",
+      "width": 800,
+      "height": 600,
+      "bytes": 31802,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-dc8abb69-3a36-4ce1-94f3-a8a4abf71870.png",
+      "source_sha256": "85e0ac16d3908e147c1d9f0ac0f9ae7bc6ed063064ffa2b318b228207862f879"
+    },
+    {
+      "id": "geometrie-formes-oval-badge-ovale",
+      "label": "Badge ovale bleu clair",
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-badge-ovale.webp",
+      "sha256": "7e56bfac40d7f60a57f979130896ad14bc1cf42379ab1283bb333b7b20989712",
+      "width": 800,
+      "height": 600,
+      "bytes": 23568,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-891ee298-ddf0-463c-80e7-2a7b36253d50.png",
+      "source_sha256": "f7016edb098ebbe0e5b53fb94706fab16b2a897ef90d0dc3f3d818a12acea3f7"
+    },
+    {
+      "id": "geometrie-formes-oval-cadre",
+      "label": "Cadre ovale en bois",
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-cadre.webp",
+      "sha256": "d6a998a95a9de25bbedf1fb1d84edd0283b5987b43ce4274b9544c5c2876dfaa",
+      "width": 800,
+      "height": 600,
+      "bytes": 30774,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-eefaa9cf-c997-4bd6-9e7b-024e9a84ca2a.png",
+      "source_sha256": "e01fc8e7ec4a473bdf1a0c6e2184ecc4e38a435bc38b037cec0edd8d9faf54a1"
+    },
+    {
+      "id": "geometrie-formes-oval-galet",
+      "label": "Galet ovale gris",
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-galet.webp",
+      "sha256": "cd71a896c1b1286a88ba5fe8c443c9d8af1d21bc1952eb3d2dd735c5605e2218",
+      "width": 800,
+      "height": 600,
+      "bytes": 86496,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-b47be283-4ab8-4868-bd80-d2d96c169f75.png",
+      "source_sha256": "d2b2f370f0ae5a02bc77a87ef5b5e46c45d6868abbcd9b30edc22526ce1c831c"
+    },
+    {
+      "id": "geometrie-formes-oval-miroir-ovale",
+      "label": "Miroir ovale à cadre en bois",
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-miroir-ovale.webp",
+      "sha256": "4db715d4458e36167affbca281c89421a681e513627c237fc24e72e27cd8cdd4",
+      "width": 800,
+      "height": 600,
+      "bytes": 16026,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-c882824c-d77a-485b-b6db-d1abfc268964.png",
+      "source_sha256": "ba6dca523a6684f750ca7235dbbf971b601b5eeece06639a5cb18c967308c34c"
+    },
+    {
+      "id": "geometrie-formes-oval-plaque",
+      "label": "Plaque ovale en métal bleu",
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-plaque.webp",
+      "sha256": "8256d561f03941d33643524fdf6ab78c94145207bd7dbc90b05f3d745c43a0c2",
+      "width": 800,
+      "height": 600,
+      "bytes": 26390,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-59a4f2ea-8512-4b65-852b-6d8538965dd6.png",
+      "source_sha256": "b776149e3d397110c8fdf6add90aa5614bd6cd3a01c441755de9027f8248b4b3"
+    },
+    {
+      "id": "geometrie-formes-oval-plateau-ovale",
+      "label": "Plat ovale en céramique claire",
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-plateau-ovale.webp",
+      "sha256": "8283b898bc84c178ddf659404af33880fdecf9831e931cf69550daca37fb280c",
+      "width": 800,
+      "height": 600,
+      "bytes": 26736,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-9f990dde-e9dd-492f-b2eb-86b39d3b09c5.png",
+      "source_sha256": "07b60fd3d0859d3f5ead0ebc899f2145c5b3c2da1ab10ffddf9ea30abdc8499f"
+    },
+    {
+      "id": "geometrie-formes-oval-savon",
+      "label": "Savon ovale rose",
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-savon.webp",
+      "sha256": "04f8f5f5f09938ad68f717cc8371ec3f4424bc85e6b10adb916cbd35530d6838",
+      "width": 800,
+      "height": 600,
+      "bytes": 28314,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-f5c6c31d-d091-4980-ba48-3da573361e82.png",
+      "source_sha256": "ac1027cc7b658b3486ab15a6c693c8c8b6ec17c013aa944e1c8eea8d1900a7e2"
+    },
+    {
+      "id": "geometrie-formes-parallelogram-carreau-incline",
+      "label": "Carreau incliné vert d’eau",
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-carreau-incline.webp",
+      "sha256": "bcdf22bbd3645496cfce8b209f4c4efadf05f9dc4b0090abe465b919b0ccb312",
+      "width": 800,
+      "height": 600,
+      "bytes": 15716,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-3c202dfd-168f-44d8-b415-5d426772754f.png",
+      "source_sha256": "9e237b5a60e6c61dc9d3efc760365a794fca8a60083681cd5175d947d8f56a02"
+    },
+    {
+      "id": "geometrie-formes-parallelogram-gomme-inclinee",
+      "label": "Gomme rose et blanche inclinée",
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-gomme-inclinee.webp",
+      "sha256": "1ed5c5abee261c37d4031c870e53c53ace5e993ddd5d943a20a9b32bae50b8d6",
+      "width": 800,
+      "height": 600,
+      "bytes": 12330,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-673e9487-21c0-48df-9293-336fe0d4a9d5.png",
+      "source_sha256": "095ae5675e028fc4329cffd91abdbf8598b40223b9ab86fab1aa0b1ce4f38719"
+    },
+    {
+      "id": "geometrie-formes-parallelogram-piece-carton",
+      "label": "Pièce de carton inclinée",
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-piece-carton.webp",
+      "sha256": "20bb35e4f380f551b4ed46e743e022f95a46eda06076109addde3224f2180cf5",
+      "width": 800,
+      "height": 600,
+      "bytes": 30458,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-d4101590-37f4-4f2a-8e08-06d7f86a214b.png",
+      "source_sha256": "cb1da442ec5a8b3b900f329264971530139065057686e77c71578f545b7d8035"
+    },
+    {
+      "id": "geometrie-formes-parallelogram-piece-en-bois-inclinee",
+      "label": "Pièce en bois de tangram inclinée",
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-piece-en-bois-inclinee.webp",
+      "sha256": "b38dde16116a9ab0b3cfc6833d5523190184fcb1c8ab06bf56b41021912dc809",
+      "width": 800,
+      "height": 600,
+      "bytes": 16526,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-8334be1a-d351-4884-bf22-95f13cffe6ee.png",
+      "source_sha256": "32571f7cb1387dcf1859695e7145221730237677823009f38e9109d85c1ceabc"
+    },
+    {
+      "id": "geometrie-formes-parallelogram-savon-incline",
+      "label": "Savon violet taillé en biais",
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-savon-incline.webp",
+      "sha256": "6697932fa8fe580e2fde79a0f35270bef830d957ba8177cb36891571088f96d0",
+      "width": 800,
+      "height": 600,
+      "bytes": 26856,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-e2fe9b7f-969c-4bf9-9c94-7bd5d509d96b.png",
+      "source_sha256": "5d25d038ca150db53ede4edb031ea9f3443470f6bf9aa385b5555a74ad1e8ec0"
+    },
+    {
+      "id": "geometrie-formes-pentagon-biscuit",
+      "label": "Biscuit doré à cinq côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-biscuit.webp",
+      "sha256": "8c1cbdb5050331ada006bd9621f5ffc0227739f2ad72d6e36b37674f67639d57",
+      "width": 800,
+      "height": 600,
+      "bytes": 68640,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-cd7c56c8-2e41-4065-a385-5d03341a9396.png",
+      "source_sha256": "f992712197bb7e3f1d3f0742280046b352b91e149b20e9761db6953249a49f14"
+    },
+    {
+      "id": "geometrie-formes-pentagon-boite-pentagonale",
+      "label": "Boîte à bijoux à cinq côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-boite-pentagonale.webp",
+      "sha256": "596621517bccf1accad4c757361ce685ea8ab12191bd44842229a5b71c4de647",
+      "width": 800,
+      "height": 600,
+      "bytes": 22516,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-2d835f2e-7e39-40c8-9c80-86b148277822.png",
+      "source_sha256": "4952e654f27eb04423d3adbc3a1d0ed9a656be458fb8ebf720a7bbf61d7bcc13"
+    },
+    {
+      "id": "geometrie-formes-pentagon-carreau",
+      "label": "Carreau ocre à cinq côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-carreau.webp",
+      "sha256": "c201d09ce87b919d9ad28f55ebac56233440ffb840a51d62cdfbb3c451f7f1ca",
+      "width": 800,
+      "height": 600,
+      "bytes": 32514,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-5d7d55f0-a518-4076-8fc3-0a8bbfbc073a.png",
+      "source_sha256": "ebe372306a35480b418934bcb1fbe7ca10f27ebd356e8cc48cf5be0712ffa597"
+    },
+    {
+      "id": "geometrie-formes-pentagon-emporte-piece-pentagonal",
+      "label": "Emporte-pièce à cinq côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-emporte-piece-pentagonal.webp",
+      "sha256": "f00d71c8f9814f95c5e29163ce5c1a6ba61eeb6f8065484264524102634e0ea3",
+      "width": 800,
+      "height": 600,
+      "bytes": 27124,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-6affe0f6-337e-43a0-914b-89a8a02d801a.png",
+      "source_sha256": "c1feaa1c19ed3f40224f0ce98c57efcb8e18df759858fd4e3454f40a246dcf16"
+    },
+    {
+      "id": "geometrie-formes-pentagon-patch-maison",
+      "label": "Écusson en forme de maison",
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-patch-maison.webp",
+      "sha256": "94a7f6c1e6d9f50e8d6213369b214cd8501ec6cea7fc0a27af2a42723bdad412",
+      "width": 800,
+      "height": 600,
+      "bytes": 48494,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-63a2dce4-8732-4e96-a039-b114c1168717.png",
+      "source_sha256": "721768914d89a47449df761c06ec87bd672928c5e75ed294195ca44bc0987db4"
+    },
+    {
+      "id": "geometrie-formes-pentagon-sous-verre-pentagonal",
+      "label": "Dessous de verre en pierre à cinq côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-sous-verre-pentagonal.webp",
+      "sha256": "0f0ff202bd69d4991fb027712ebca276e6752bc63b49cb9453d773f9cf4eb23c",
+      "width": 800,
+      "height": 600,
+      "bytes": 44100,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-552f5e0d-eed1-41af-9e91-861ae24d95a5.png",
+      "source_sha256": "521d8c6c9545c5ce81a9490703eae276c9a82b54f74edea594e0da772690f72f"
+    },
+    {
+      "id": "geometrie-formes-rectangle-barre-chocolat",
+      "label": "Tablette rectangulaire de chocolat noir",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rectangle-barre-chocolat.webp",
+      "sha256": "3ab88323e9526340f8a4815fbe02f81a222a8429133c538c6bd7c7626e6f2519",
+      "width": 800,
+      "height": 600,
+      "bytes": 24284,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-01a145ed-50aa-4069-9373-192b110de928.png",
+      "source_sha256": "69ce90eef4cfb21ba56f591eec5a62831dcaf2e30f3c93897cdabeb5c6ffc809"
+    },
+    {
+      "id": "geometrie-formes-rectangle-carte",
+      "label": "Carte orange rectangulaire",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rectangle-carte.webp",
+      "sha256": "b31b36b643a3cbd8658a8600f7e91f32b5602dbbb4f6a2e9efd7f158d595041c",
+      "width": 800,
+      "height": 600,
+      "bytes": 27192,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-15cdfcd1-4124-4c34-b0a6-7d23bdd81b8f.png",
+      "source_sha256": "324c87f4ad358f897736db9192ee8cf4a35e5ab80e9b8ea3e943e56fbe099edf"
+    },
+    {
+      "id": "geometrie-formes-rectangle-enveloppe",
+      "label": "Enveloppe kraft fermée",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rectangle-enveloppe.webp",
+      "sha256": "72003a5905151e08cb588b5a0ea44035198de4169c287f98b0a61f5a4a7059bd",
+      "width": 800,
+      "height": 600,
+      "bytes": 30142,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-8b58abe1-8b5f-4bd6-a438-dc04993aa285.png",
+      "source_sha256": "2da0aeba07191186374cbf41b0fff556f42a51d84e69ad078767c92bce4a5911"
+    },
+    {
+      "id": "geometrie-formes-rectangle-livre",
+      "label": "Livre fermé à couverture bleue",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rectangle-livre.webp",
+      "sha256": "0181bafa97186fed9e3413139c93bf8bcf81afb3e243661cebde0b48a61ccc66",
+      "width": 800,
+      "height": 600,
+      "bytes": 18350,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-8e176dc4-0e57-4034-bc5e-f2a4e2026a13.png",
+      "source_sha256": "11f6a9e279a491670e43a8230891cb43a53d78e4f97bfb31b3dc363707ae9bd9"
+    },
+    {
+      "id": "geometrie-formes-rectangle-panneau-solaire",
+      "label": "Panneau solaire bleu rectangulaire",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rectangle-panneau-solaire.webp",
+      "sha256": "1e8628e6a9663845656ac3979fd30218af58b8c272dd656bb4fcfae1178fa78b",
+      "width": 800,
+      "height": 600,
+      "bytes": 26378,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-c45b9b03-4517-49fa-a947-3ac5ccca7f0a.png",
+      "source_sha256": "cae8ead2b921ef2072d66b731ba30cd8961e36f382512488ec871d3601aac788"
+    },
+    {
+      "id": "geometrie-formes-rectangle-tableau-blanc",
+      "label": "Tableau blanc rectangulaire",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rectangle-tableau-blanc.webp",
+      "sha256": "4691eb2308df05449c1a12eeaae29b358aa5d8ada43ec2ceef26db6826d0bef4",
+      "width": 800,
+      "height": 600,
+      "bytes": 12654,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-43423fb3-fc39-457e-bfef-0040f89fe401.png",
+      "source_sha256": "2cc012d83e32d3b82503f569cc7d70e125a91bdd01a827ece8dc448f348964fd"
+    },
+    {
+      "id": "geometrie-formes-rhombus-biscuit",
+      "label": "Biscuit doré en losange",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-biscuit.webp",
+      "sha256": "cbd59f0b07c2dd613854a85f9bbd2ff2a78b2cf3f47eca5b4d42749007eef1e5",
+      "width": 800,
+      "height": 600,
+      "bytes": 26792,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-420a065f-da8c-4e2f-bb9c-710c2fff3cb4.png",
+      "source_sha256": "a4cd7985c315f2874d54c99b8d1062440aebd6a7b2bc5714c7cefdb7825f48cc"
+    },
+    {
+      "id": "geometrie-formes-rhombus-carreau-losange",
+      "label": "Carreau en forme de losange terre cuite",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-carreau-losange.webp",
+      "sha256": "884eced77e33ae9735b32fdd98abab90d288edb982bca5bae5ebeb6b24bf4bd1",
+      "width": 800,
+      "height": 600,
+      "bytes": 12040,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-9853c074-9192-49fe-94e1-e8604b2be4aa.png",
+      "source_sha256": "f18d1031cf23aaa4913b2ca091523a30cd36eff8111ef380c400013528b213af"
+    },
+    {
+      "id": "geometrie-formes-rhombus-panneau-losange",
+      "label": "Panneau jaune en forme de losange",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-panneau-losange.webp",
+      "sha256": "0ce35cf5ba423077edf7d658ecfb6e017fe331ec39138c414b627c551f97c1df",
+      "width": 800,
+      "height": 600,
+      "bytes": 22626,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-af86be4b-14e9-433b-8807-3f919acce822.png",
+      "source_sha256": "ed983abad45a415e9eb8d59cd4f7a22025376cb2ec6557bf9917a19ecec60925"
+    },
+    {
+      "id": "geometrie-formes-rhombus-piece-tangram",
+      "label": "Pièce de jeu bleue en losange",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-piece-tangram.webp",
+      "sha256": "a63f2512522961e224062152e18e558791d1fbbfceffd0f128e63fb058965ec6",
+      "width": 800,
+      "height": 600,
+      "bytes": 26646,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-909c14fb-6443-4440-a56b-d4b2cb673ad9.png",
+      "source_sha256": "a64395b4b905b150627793f6368880f33f6d8f08eeec0e2fa0288c9b289ee780"
+    },
+    {
+      "id": "geometrie-formes-square-ardoise",
+      "label": "Ardoise carrée à cadre en bois",
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-ardoise.webp",
+      "sha256": "58a05c414e802f81ce99b73629146e25a7d509ebeee7aea0d49fa44de00b4477",
+      "width": 800,
+      "height": 600,
+      "bytes": 29122,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-01a234d5-6682-4ae3-b10b-c15e224c7764.png",
+      "source_sha256": "cf7d3f4700449ea9c38634ec562740caf00d39f0a77fc620a5ccb6b36382dc06"
+    },
+    {
+      "id": "geometrie-formes-square-biscuit",
+      "label": "Biscuit carré au beurre",
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-biscuit.webp",
+      "sha256": "db87132765bcce670fda7a19e25883446ebcab4c4418413b06f9bb9a09bb556b",
+      "width": 800,
+      "height": 600,
+      "bytes": 81226,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-21059d4b-42a2-43f6-b96f-83a384d72d64.png",
+      "source_sha256": "4be614fb88fa1480ed9ee46b2315e995629a5da527ce0d3be79526e965485342"
+    },
+    {
+      "id": "geometrie-formes-square-carreau-de-faience",
+      "label": "Carreau carré turquoise",
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-carreau-de-faience.webp",
+      "sha256": "2326cce8f163d5344e5f6f8240f73122a4c2af252a6c47f8abb4beaae4f85143",
+      "width": 800,
+      "height": 600,
+      "bytes": 20468,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-8c61b0fc-1264-423c-9004-8ce6704f34cf.png",
+      "source_sha256": "2a46eed7aa40535abc96285ad9377fe06daa52ea33a3b9ec557121c5b7036ad0"
+    },
+    {
+      "id": "geometrie-formes-square-dessous-de-verre",
+      "label": "Dessous de verre carré en pierre claire",
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-dessous-de-verre.webp",
+      "sha256": "92a75756d1ef3dde7b92363f7c7d629122ae8703705ddec8f1e06ae3c4ef17fe",
+      "width": 800,
+      "height": 600,
+      "bytes": 32312,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-bad31b18-66a3-4b47-979f-1d7db40b0b42.png",
+      "source_sha256": "0269aae3bab0b3b7718ce3cba7b166c264b77842ce93527a39fe4e735c073d43"
+    },
+    {
+      "id": "geometrie-formes-square-echiquier",
+      "label": "Échiquier carré en bois",
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-echiquier.webp",
+      "sha256": "8af76124fce6318ceefb2680325b9137aa4e9e269cdb078d07a07cc52a172489",
+      "width": 800,
+      "height": 600,
+      "bytes": 36828,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-155428f5-7646-410b-8e00-e75e59586a27.png",
+      "source_sha256": "3e9371ecb8dfd32d934796eb073cc52fafedf5246869eded9a3e5ccb7bedb7d9"
+    },
+    {
+      "id": "geometrie-formes-square-gaufre",
+      "label": "Gaufre carrée",
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-gaufre.webp",
+      "sha256": "59acf82b51c22d21139c235fffb41fd28bc33e219b481a03d5a95da23cf605a3",
+      "width": 800,
+      "height": 600,
+      "bytes": 84132,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-fe2eb2a6-f559-4ce2-944a-24a964eb2e17.png",
+      "source_sha256": "b1b5f7d4cc2c060a289974c9210e461f1aa63ef283cbb954b0b81e962e0eee9a"
+    },
+    {
+      "id": "geometrie-formes-square-note-adhesive",
+      "label": "Papier adhésif jaune de forme carrée",
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-note-adhesive.webp",
+      "sha256": "a4eba55fa6fe26c14b336061d12e45c6f7c766cd1a46ac4fb52f94af32b5e718",
+      "width": 800,
+      "height": 600,
+      "bytes": 21060,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-7ab16fe5-1481-474f-998d-67bc385c9724.png",
+      "source_sha256": "fe904cacf928f8556c44596e4e19f7ac38c75c0345a8776dc072ff030406aa3e"
+    },
+    {
+      "id": "geometrie-formes-square-serviette",
+      "label": "Serviette de table carrée framboise",
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-serviette.webp",
+      "sha256": "910ff8d2a749f87dab0d70e78d05ca96e775f4ef726bca2bce5f562cb7c5c1cf",
+      "width": 800,
+      "height": 600,
+      "bytes": 52722,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-4dd0f9ac-a831-47d7-8d66-d81aab17bac9.png",
+      "source_sha256": "0fe5e7ce8c6129913c75a503e9f2838475f5000d1d0d043f9a4f046e44baf9e7"
+    },
+    {
+      "id": "geometrie-formes-trapezoid-emporte-piece",
+      "label": "Emporte-pièce métallique en trapèze",
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-emporte-piece.webp",
+      "sha256": "6661e698835a26fa0e4909013bebf8865773b4c38bc9f7ea853e8b16d1b3f6a6",
+      "width": 800,
+      "height": 600,
+      "bytes": 28440,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-6884c7f3-07d9-47ab-95b2-009755cdae92.png",
+      "source_sha256": "3456818d06910e2fb73e2c1dd75e29edd5a3a5b84159dff1be6d0a27072f4f78"
+    },
+    {
+      "id": "geometrie-formes-trapezoid-panier-trapeze",
+      "label": "Panier en osier à face évasée",
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-panier-trapeze.webp",
+      "sha256": "fb882d78bea3569fc42962175e5ac2de7e79719b6da826ac930c1b43bba92279",
+      "width": 800,
+      "height": 600,
+      "bytes": 63822,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-e47aa006-4e6e-4989-b136-659c809c9feb.png",
+      "source_sha256": "894151df07331321ca9f4c000f21111d620445c074c05a5be16b7100ef222eef"
+    },
+    {
+      "id": "geometrie-formes-trapezoid-sac",
+      "label": "Sac à main bleu à face en trapèze",
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-sac.webp",
+      "sha256": "4e2ed7c1a77b673f82c08299e51803b52b653102a7360e6dc4f0139bba3be08e",
+      "width": 800,
+      "height": 600,
+      "bytes": 27238,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-98e5d6d5-6c24-4bf4-823e-aac69eb6f301.png",
+      "source_sha256": "d39e9f094f55d3d82774dcb127980c7a9840eb37cd06161875d99891374e445e"
+    },
+    {
+      "id": "geometrie-formes-trapezoid-tuile",
+      "label": "Tuile orange en trapèze",
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-tuile.webp",
+      "sha256": "3e1ba8466d9f9c936053ae2f8e52b69645c304b49e11d5cc7e9cc3550e5ec45f",
+      "width": 800,
+      "height": 600,
+      "bytes": 54258,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-a6971ec0-b5d2-46b4-8a12-9cdd52b19695.png",
+      "source_sha256": "0334536b2788d296609f303f77b09c1c3f7492ee4cb4e488a09c77f20dc1b787"
+    },
+    {
+      "id": "geometrie-formes-trapezoid-tuile-trapeze",
+      "label": "Plaque de bois trapézoïdale",
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-tuile-trapeze.webp",
+      "sha256": "c8d0a6a2dbb5c093d41e9e1bf0fb3192171b55ac43584ed71b8e9a4a1f6688a9",
+      "width": 800,
+      "height": 600,
+      "bytes": 22460,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-508a4cf5-aefa-4b1b-b9b3-a9e63bff61fd.png",
+      "source_sha256": "db3956954dda9dfeaf7f273176f166ce722e0b813f864a5d33fa6047bad7279d"
+    },
+    {
+      "id": "geometrie-formes-triangle-cracker",
+      "label": "Cracker triangulaire doré",
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-cracker.webp",
+      "sha256": "398e95bfc0d536c4ca21dc912fd4e6cf6215061c05776cabc190073eb3f70607",
+      "width": 800,
+      "height": 600,
+      "bytes": 56956,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-7d342a24-c8df-4b1e-9542-99ce2b267b0b.png",
+      "source_sha256": "8cc508f12f071597ee7ea238c5be18bb7614a1f4a459649682e416d574dbefee"
+    },
+    {
+      "id": "geometrie-formes-triangle-ecusson",
+      "label": "Écusson triangulaire en tissu bleu",
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-ecusson.webp",
+      "sha256": "2edf83b6d20238060fe191d0b435765b17be96e104812dd9475ef8b9493c48a8",
+      "width": 800,
+      "height": 600,
+      "bytes": 68566,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-1523a018-b9d6-4c30-8923-31f0b57c7e74.png",
+      "source_sha256": "d37c6bb8c8580cf537350f0b2db70fb2b7db696ca7a97cf9544b8f088989cc32"
+    },
+    {
+      "id": "geometrie-formes-triangle-equerre",
+      "label": "Équerre triangulaire orangée",
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-equerre.webp",
+      "sha256": "8f380b02aacd99cf60fa8ca71f09bdef6e0380ce938e8bc654bc3fb131ea4de0",
+      "width": 800,
+      "height": 600,
+      "bytes": 22496,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-a85a2f46-eef6-4812-bfec-bd64e3e53ba3.png",
+      "source_sha256": "570ed4b9c3f101bac657b25cf827d2e293c567ffe31e0586c0250bc393a59875"
+    },
+    {
+      "id": "geometrie-formes-triangle-fanion",
+      "label": "Fanion triangulaire vert",
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-fanion.webp",
+      "sha256": "6a0a64ee0ea2813d66d0d0f9035325298e33305e9d307b36ca3de6eb8173e61c",
+      "width": 800,
+      "height": 600,
+      "bytes": 50414,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-dd45db82-43ab-407c-994f-b3f27f884fb0.png",
+      "source_sha256": "f3fd9286ef39ea7beda8a9638c6ad944f50ffdfe9c72fc9e6ce6d40df7a7c130"
+    },
+    {
+      "id": "geometrie-formes-triangle-panneau-triangulaire",
+      "label": "Panneau de danger triangulaire",
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-panneau-triangulaire.webp",
+      "sha256": "cc35e5a900cd680536817b70fffcfb14df12d9dc070ebd416d07944300c9c966",
+      "width": 800,
+      "height": 600,
+      "bytes": 33162,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-d1c204d2-08bf-4f32-84ab-86524475c1a5.png",
+      "source_sha256": "8986da52bca21b29855d6cedf967f695b2be15d4ad2c357f5cff01a0032cd480"
+    },
+    {
+      "id": "geometrie-formes-triangle-pierre",
+      "label": "Pierre polie triangulaire verte",
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-pierre.webp",
+      "sha256": "ed27a747265088f4247d1315f19a9fd1b5fa8c8cac0f051761cc69a75733ccf7",
+      "width": 800,
+      "height": 600,
+      "bytes": 42226,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-8f4192f3-30ec-477a-b742-e70fb0adf81f.png",
+      "source_sha256": "cc54aa70daa77ac39742cf2bc326c145cb92a8a263e007e75e0a1d482c873823"
+    },
+    {
+      "id": "geometrie-formes-triangle-sandwich",
+      "label": "Sandwich découpé en triangle",
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-sandwich.webp",
+      "sha256": "a99efa65081c5839c7fb5db3fcf3755cf98b3793f147b2ec01e485750c0c298b",
+      "width": 800,
+      "height": 600,
+      "bytes": 84380,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-54df8e40-6ce6-4371-84a0-52c6eeba9180.png",
+      "source_sha256": "93d892672cd18295b25ddf974842c9a6f71480dc9cc1f1a6735edda0b4a40e41"
+    },
+    {
+      "id": "geometrie-formes-circle-biscuit",
+      "label": "Biscuit rond et doré",
+      "path": "/lib/images/tcf/catalogue/objets/formes/circle-biscuit.webp",
+      "sha256": "78aaa3e74f992d2c73b99e56fb4e27c24a08e698b0ffab7248976be7a75fc01e",
+      "width": 800,
+      "height": 600,
+      "bytes": 74158,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-94107536-aff8-4b89-98b0-df9cbdc26bd1.png",
+      "source_sha256": "8a6e64b692b239f76a4d288c9caf565085390e45ec008b6e8e91dc79be8de0a5"
+    },
+    {
+      "id": "geometrie-formes-dart-emporte-piece",
+      "label": "Emporte-pièce en forme de pointe",
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-emporte-piece.webp",
+      "sha256": "1fff226be4efd8d9824051bb057dcd8be0814047011d5cb6ce64d5ab227411ee",
+      "width": 800,
+      "height": 600,
+      "bytes": 31648,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-85c9aab7-92a1-4e52-a6c1-7b5e52e7e8dd.png",
+      "source_sha256": "0e95b1ee286ff39c4b331bdc57d0b2f79ec8b616424cbf7c3d6165ffcf2c3b96"
+    },
+    {
+      "id": "geometrie-formes-dart-papier-colore",
+      "label": "Décoration de papier mauve en pointe",
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-papier-colore.webp",
+      "sha256": "7990e9b665f1a2e26f792a6a27965e22bd9396d92cd5d87e127d403b37bda1e9",
+      "width": 800,
+      "height": 600,
+      "bytes": 26140,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-2cbb456d-16dd-4004-97a7-1c140df69e47.png",
+      "source_sha256": "9d8c1fad24b020975875ae17aa4099efe36b3ccf7565232edb2994163ebbb580"
+    },
+    {
+      "id": "geometrie-formes-dart-pendentif",
+      "label": "Pendentif en pierre bleue en forme de pointe",
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-pendentif.webp",
+      "sha256": "f8ddbf72e716077758ff5ed85964e05a92e2013a8f338d899d66950d1c7ea61f",
+      "width": 800,
+      "height": 600,
+      "bytes": 40344,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-5063d969-055e-43ac-a232-1e8894395ab2.png",
+      "source_sha256": "e06dbebbe656f1d9eace35645b985585fee23d32b472c3e485203ce74e410828"
+    },
+    {
+      "id": "geometrie-formes-dart-savon",
+      "label": "Savon orange en forme de pointe",
+      "path": "/lib/images/tcf/catalogue/objets/formes/dart-savon.webp",
+      "sha256": "89d365e2ad0cbf0c20aeb7803f0c0661853e927263accc80d6bf120a88754ebe",
+      "width": 800,
+      "height": 600,
+      "bytes": 36700,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-de7bfa05-95f6-47b9-8df7-156ee76162d0.png",
+      "source_sha256": "f26ebd518d1c00b849a73ba5469c53c14f3de3b132e4892af2db97559f3de57f"
+    },
+    {
+      "id": "geometrie-formes-hexagon-cadre",
+      "label": "Cadre clair en bois à six côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/hexagon-cadre.webp",
+      "sha256": "136bd43736e6fe39a06e8fc6a16f9494364b713335e8d8d3619734c9fde2b002",
+      "width": 800,
+      "height": 600,
+      "bytes": 37150,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-2b9201c1-0bc6-47e7-9638-da4bf939472f.png",
+      "source_sha256": "38637fe994b266a01fb7b26426eed0d62cde016204c6b2b8e7533bad56427e96"
+    },
+    {
+      "id": "geometrie-formes-kite-biscuit",
+      "label": "Biscuit au glaçage bleu en forme de cerf-volant",
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-biscuit.webp",
+      "sha256": "36d433c918834a005c94c1a0421a5d836d0c847011a32bc995977ca00e63d6c7",
+      "width": 800,
+      "height": 600,
+      "bytes": 22402,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-08246a49-ad28-4d0f-aad1-cb560369999c.png",
+      "source_sha256": "9ed01534f5443a913fb0790542bc26d96dfe66738dfec199fd7da599a225322b"
+    },
+    {
+      "id": "geometrie-formes-kite-jouet",
+      "label": "Pièce de jeu rose en forme de cerf-volant",
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-jouet.webp",
+      "sha256": "6e29a3aaad5f8fefdf51054ed86645a702c7d2096efade46c7829c2c668a8c89",
+      "width": 800,
+      "height": 600,
+      "bytes": 17256,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-73839461-9bd3-4d4c-a15c-00702e442701.png",
+      "source_sha256": "ed4abdd00b3d7e6f335a0bd27c3deeedb637562d2f1036e8b50135e26d795dea"
+    },
+    {
+      "id": "geometrie-formes-trapezoid-aimant",
+      "label": "Aimant fleuri à contour trapézoïdal",
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-aimant.webp",
+      "sha256": "6962e4f5a8b2eaabcf956b3b6d34f3823b5ee733c46beb1499c4fc558af5850e",
+      "width": 800,
+      "height": 600,
+      "bytes": 51532,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-8f5666c3-6b84-4985-9eaa-2d1b58e66ad7.png",
+      "source_sha256": "9920149d60b2f56ef99e0c0bbc1016407a221d893d98ff2a4397177c7c986477"
+    },
+    {
+      "id": "geometrie-formes-kite-miroir",
+      "label": "Miroir à quatre côtés en forme de cerf-volant",
+      "path": "/lib/images/tcf/catalogue/objets/formes/kite-miroir.webp",
+      "sha256": "26811700a06d268dc52220f467a18b71fa01fa07b4846bb89525c8c5bfa61b9c",
+      "width": 800,
+      "height": 600,
+      "bytes": 20982,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-a812e1b2-4b36-4494-b6b3-6b93acabd757.png",
+      "source_sha256": "747e78508acbdd7e8af6db214a0691b8f249a7f4ed39028148ae195de0823858"
+    },
+    {
+      "id": "geometrie-formes-octagon-emporte-piece",
+      "label": "Emporte-pièce cuivré à huit côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/octagon-emporte-piece.webp",
+      "sha256": "9a48478228baf79ea406780941c3f74a661374a7d9d7cb36a7ad8ecf2251f2a3",
+      "width": 800,
+      "height": 600,
+      "bytes": 28016,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-3b6f09fc-a730-42ca-892e-09195e81fdf9.png",
+      "source_sha256": "5520ed1dbbacefda43362f5d5c8380957fc2f936142c47a5de06a804758d5433"
+    },
+    {
+      "id": "geometrie-formes-parallelogram-biscuit",
+      "label": "Biscuit à côtés inclinés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-biscuit.webp",
+      "sha256": "c4c764c483667cfaeade2b2e5d8de10f5f4403425fa22c148087e6d773f47a00",
+      "width": 800,
+      "height": 600,
+      "bytes": 48156,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-061d259c-d613-4fe1-9721-bcf9afb1957e.png",
+      "source_sha256": "4f9f1fc53fdd17999396e0e0bc9611af6c3974d992c635fe14d8ccd467bdd5ff"
+    },
+    {
+      "id": "geometrie-formes-parallelogram-etiquette",
+      "label": "Étiquette de carton découpée en biais",
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-etiquette.webp",
+      "sha256": "f4ab3a28f4192918fd15944e4382fe57273c9e7f5d897de987c5304414685493",
+      "width": 800,
+      "height": 600,
+      "bytes": 16296,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-b4f4fb47-be6e-450c-ba66-ba7ef24ad485.png",
+      "source_sha256": "3bf6af9344420e751dd4b29ca10d87eda44424d84189e623dd98607c72ab8cb2"
+    },
+    {
+      "id": "geometrie-formes-parallelogram-miroir",
+      "label": "Miroir incliné au cadre coloré",
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-miroir.webp",
+      "sha256": "9f5eab2c5e42f5c1b627abf613f1f4275dbed8d09bf2f6aff99f9ffc13a3b57a",
+      "width": 800,
+      "height": 600,
+      "bytes": 30768,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-8ea946e4-e059-4968-a6c7-3de016ebc413.png",
+      "source_sha256": "7da3ed79e737bfe213b4af196f29410c41a50234bb1e5aa3e3adcef080531701"
+    },
+    {
+      "id": "geometrie-formes-parallelogram-serviette",
+      "label": "Tissu bleu à carreaux découpé en biais",
+      "path": "/lib/images/tcf/catalogue/objets/formes/parallelogram-serviette.webp",
+      "sha256": "e4d9d6a81524603d49b71298ab5ec85c24a29c4cbf3528d072bb362d50ef9c49",
+      "width": 800,
+      "height": 600,
+      "bytes": 60944,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-dcca4cd5-9dbd-4c0d-b07b-d4fe2a2334d8.png",
+      "source_sha256": "0ff78b6348399dd994c00db83256de19bb8d0d8cde39b96f5e970d3a57a3ce7a"
+    },
+    {
+      "id": "geometrie-formes-pentagon-jeton",
+      "label": "Jeton vert à cinq côtés",
+      "path": "/lib/images/tcf/catalogue/objets/formes/pentagon-jeton.webp",
+      "sha256": "ed39de0f495f490da0e2eec344a246539a9b215299adfc7ee90c189e5706fb1d",
+      "width": 800,
+      "height": 600,
+      "bytes": 25056,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-0d450e8d-0e86-403a-ba0f-e9cd06b8893e.png",
+      "source_sha256": "251412b6b1d1ce0cea216178f3e005f17faece166a7a2c2d026bf4bdf0fe70bc"
+    },
+    {
+      "id": "geometrie-formes-rhombus-ardoise",
+      "label": "Étiquette en ardoise en forme de losange",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-ardoise.webp",
+      "sha256": "da2ce418d25e94ef8af15eb93e0caefe58d74c2a359c1ffad78d4bcf93be5fb7",
+      "width": 800,
+      "height": 600,
+      "bytes": 23226,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-c9db0b57-5809-41eb-8e88-b2bd84baba01.png",
+      "source_sha256": "1d6c9a1c6181aa4cedcc2b3cb9a723f3012e1ac0a78497ccc3590c1be96ff71e"
+    },
+    {
+      "id": "geometrie-formes-rhombus-bracelet",
+      "label": "Bracelet avec une plaque en losange bleu",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-bracelet.webp",
+      "sha256": "2377fcb7ecd9e7235bfe4f0c0f6d1c7b030ec2c5806c90efe5f270cae033ff28",
+      "width": 800,
+      "height": 600,
+      "bytes": 39760,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-6d46e6d7-635e-4751-8d46-0839b411894b.png",
+      "source_sha256": "e8266d48b8e81928615f944555578e4eb0cf7403643370644e660824af7f65bd"
+    },
+    {
+      "id": "geometrie-formes-rhombus-couture",
+      "label": "Écusson ocre en losange",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-couture.webp",
+      "sha256": "e3758d9d8143f032cb33a19fd6a4888cba98934f555557cb84baf26e882d0edd",
+      "width": 800,
+      "height": 600,
+      "bytes": 33068,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-a7ec17ad-83fd-49ef-8d3f-68728c8622d8.png",
+      "source_sha256": "5b356fe5a0744c1715746284fd333da809f84f568da22a0b9d3351483ebd9d85"
+    },
+    {
+      "id": "geometrie-formes-rhombus-jeton",
+      "label": "Jeton en bois bleu en losange",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-jeton.webp",
+      "sha256": "f3236b5137c9ff5535fdbedf58716918e7764a4eefbbaab0655604b3b872c96c",
+      "width": 800,
+      "height": 600,
+      "bytes": 24410,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-89bc29dc-80c2-4bce-a116-14d96ee999ac.png",
+      "source_sha256": "678f79a5bdf15bca478eb0c77113eef3de6fc3c716c2e41dd6b26dbf4cdcc7ff"
+    },
+    {
+      "id": "geometrie-formes-rhombus-miroir",
+      "label": "Miroir à cadre doré en losange",
+      "path": "/lib/images/tcf/catalogue/objets/formes/rhombus-miroir.webp",
+      "sha256": "41a1ecee8f3f8931fc970c268deba2d882bc673488363d22103220dc2eb897e0",
+      "width": 800,
+      "height": 600,
+      "bytes": 30134,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-59dad763-15e5-4921-a745-cfc36bc6b0be.png",
+      "source_sha256": "183f94dce4cf5c75b6d443c69bbfd74d5985749881fa621420b017e52f6368db"
+    },
+    {
+      "id": "geometrie-formes-square-carte-papier",
+      "label": "Carte bleue de forme carrée",
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-carte-papier.webp",
+      "sha256": "392ef0a77d3a9089766c4961dd4827ac5ce5b46054f924fd4afe03fe4bf14c3b",
+      "width": 800,
+      "height": 600,
+      "bytes": 26320,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-5c0ca68c-9c2c-47cd-9b69-56868826a9d8.png",
+      "source_sha256": "24b3011c5e1fd240773d7f0f1ff5e761a3b424ef5ffc81d0807624fe1a868b2e"
+    },
+    {
+      "id": "geometrie-formes-square-couture",
+      "label": "Échantillon de tissu mauve de forme carrée",
+      "path": "/lib/images/tcf/catalogue/objets/formes/square-couture.webp",
+      "sha256": "ca9a05dfe1766ee9a383a91ace9d2299342e348ac1ef5666f6946095e3c8735d",
+      "width": 800,
+      "height": 600,
+      "bytes": 83138,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-dc031f8f-d591-47ea-a552-bd36a0e544c0.png",
+      "source_sha256": "2f7acd8c62fa0cbf9ec2cf54ce9bb31833d4435f0a75cb427663c8f12538c687"
+    },
+    {
+      "id": "geometrie-formes-trapezoid-ardoise",
+      "label": "Ardoise bleue en trapèze",
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-ardoise.webp",
+      "sha256": "9e73d0259d0f213831deb922d70b9a76b86057e682ab0cd53240fa8e60f0805a",
+      "width": 800,
+      "height": 600,
+      "bytes": 26440,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-b59d1197-7133-496a-96a4-7042adfe451f.png",
+      "source_sha256": "76edd64ffc67632e04780f17889e7a755414b38d665830f199cbf6e7478463b3"
+    },
+    {
+      "id": "geometrie-formes-trapezoid-bougie",
+      "label": "Bougie claire en trapèze",
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-bougie.webp",
+      "sha256": "bf1d93df55ade0d541ab0e3ade784943b36fb610c4b5bd78d0e81f778e7fd765",
+      "width": 800,
+      "height": 600,
+      "bytes": 22418,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-cd4705b0-bc84-49c2-b0fb-43fe91baa0ef.png",
+      "source_sha256": "9b1531dbdbfc3612771d641b6714393c4c3297e20e98670ec0486abeb17ce852"
+    },
+    {
+      "id": "geometrie-formes-trapezoid-coussin",
+      "label": "Coussin vert en trapèze",
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-coussin.webp",
+      "sha256": "fa339813dcece471ef06824593a5fe883d4a4cc0157e9121f4285a70c1c8b2e2",
+      "width": 800,
+      "height": 600,
+      "bytes": 57108,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-7d7f28ec-5be8-4f08-9f35-0b13f60624b1.png",
+      "source_sha256": "a83f5e953b4c82dc3c2f1e4d9b80b4fe3fbe490fd9dd0f2350b44b1c2e1c5480"
+    },
+    {
+      "id": "geometrie-formes-trapezoid-pochette",
+      "label": "Pochette de tissu beige en trapèze",
+      "path": "/lib/images/tcf/catalogue/objets/formes/trapezoid-pochette.webp",
+      "sha256": "21620302d4c481fe816c17c009a8c5d18fc5368d0aad33aa13db0c1c7bc4bca5",
+      "width": 800,
+      "height": 600,
+      "bytes": 50494,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-f081a558-4b79-4580-9b36-2fda3d596abd.png",
+      "source_sha256": "90df7183ab1e113fa451ffe8210a8b58263fe7e53a9ddf1714350028d924d77c"
+    },
+    {
+      "id": "geometrie-formes-triangle-carreau",
+      "label": "Carreau de mosaïque triangulaire bleu foncé",
+      "path": "/lib/images/tcf/catalogue/objets/formes/triangle-carreau.webp",
+      "sha256": "bd5d2773d23e6301f80f6eab7c164cba0915079cf71ad36c008f499f05e52999",
+      "width": 800,
+      "height": 600,
+      "bytes": 36228,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-0bdda891-b67f-45d9-8f6f-d29d7bd100d4.png",
+      "source_sha256": "d055b6a47b28ce73f75ab05abd52cb4c0e439ddbcdc006345e9c5371a1127a04"
+    },
+    {
+      "id": "geometrie-formes-oval-pendentif",
+      "label": "Médaillon ovale en pierre verte",
+      "path": "/lib/images/tcf/catalogue/objets/formes/oval-pendentif.webp",
+      "sha256": "7d0f8694dabca88a75a8bd5e2bd167af13d0623c1a88b21639f81606bf1d4152",
+      "width": 800,
+      "height": 600,
+      "bytes": 34220,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Figures"
+      ],
+      "source_png": "exec-a565250e-8147-4d80-8e2e-c85b13e41c43.png",
+      "source_sha256": "249ce78810d22f43f7becb29784b64b08e82e043ab024c6ef69451832d60d89d"
+    },
+    {
+      "id": "geometrie-formes-mesure-feu-vert",
+      "label": "Feu de circulation au vert",
+      "path": "/lib/images/tcf/catalogue/objets/grandeurs-mesures/mesure-feu-vert.webp",
+      "sha256": "17710f2ee2e8596f2b69691ac443736530768b97c0e90552fb080c5b118088b9",
+      "width": 800,
+      "height": 600,
+      "bytes": 16308,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures"
+      ],
+      "source_png": "exec-566eebc8-bcdf-4250-88ec-103833f7fa3c.png",
+      "source_sha256": "4944853ed804710990b1f0f29a6715af0dfe153dfe5931b530fbdac7b974a8bf"
+    },
+    {
+      "id": "geometrie-formes-mesure-route-entre-villages",
+      "label": "Diorama de deux villages reliés par une route",
+      "path": "/lib/images/tcf/catalogue/objets/grandeurs-mesures/mesure-route-entre-villages.webp",
+      "sha256": "c84cc53c48034c65862f6be22d475241a82684f63c245b9cf960f9cedf968818",
+      "width": 800,
+      "height": 600,
+      "bytes": 86364,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures"
+      ],
+      "source_png": "exec-47b9105f-4b56-4683-9dee-bb0cd5730b98.png",
+      "source_sha256": "50b5f601f26a49cb10d49ef35b6534ffd70f5d739996f79460f50abf251dccd9"
+    },
+    {
+      "id": "geometrie-formes-mesure-sac-de-farine",
+      "label": "Sac de farine en papier avec des épis de blé",
+      "path": "/lib/images/tcf/catalogue/objets/grandeurs-mesures/mesure-sac-de-farine.webp",
+      "sha256": "21f739156200ea25c37ba432528e21f2d3565ed639c325f9d564f16f62c28a79",
+      "width": 800,
+      "height": 600,
+      "bytes": 31286,
+      "aspect_ratio": "4:3",
+      "domain": "géométrie",
+      "batch": "geometrie-formes-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures"
+      ],
+      "source_png": "exec-d3241834-b054-4964-bfa5-5d1cc1c80c7a.png",
+      "source_sha256": "81b4be488e09edcaff3707cf277db6cc84e92ad56640fe1e0de5d7ff052d104e"
     }
   ]
 }

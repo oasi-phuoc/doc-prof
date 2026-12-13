@@ -1,4 +1,5 @@
 import { NumberEntry } from '@/components/generator/NumberEntry'
+import { CHOOSE_MEASUREMENT_UNIT } from '@/math/measurement-practice'
 import { countingTypes, matchingPairCount } from '@/math/counting'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isMultiplicationPicturePractice } from '@/math/picture-exercise-catalog'
@@ -316,7 +317,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const sizesPyramid = isPicturePyramid(activeBlock.exerciseType)
   const beeSize = beeMazeSize(activeBlock.beeColumns, activeBlock.beeRows)
   const pathSize = subtractionPathSize(activeBlock.subtractionPathColumns, activeBlock.subtractionPathRows)
-  const hasFixedMathColumns = countsBubbles || countsChainLoops || countsKeysAndDoors || sizesBeeMaze || sizesSubtractionPath || sizesPyramid ||
+  const hasFixedMathColumns = activeBlock.exerciseType === CHOOSE_MEASUREMENT_UNIT ||
+    countsBubbles || countsChainLoops || countsKeysAndDoors || sizesBeeMaze || sizesSubtractionPath || sizesPyramid ||
     countsFishingDecoys || [PICTURE_ADDITIONS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, pictureMathTypes.multiplicationImages,
       pictureMathTypes.dessertTrays, pictureMathTypes.chocolate, pictureMathTypes.chocolateDivision,
       ILLUSTRATED_DIVISION, 'multiplication-addition-iteree'].includes(activeBlock.exerciseType) ||

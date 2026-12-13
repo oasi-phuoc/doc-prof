@@ -1,0 +1,698 @@
+{
+  "circle-biscuit": {
+    "shape": "circle",
+    "image": "tcf/catalogue/objets/formes/circle-biscuit.webp",
+    "label": "Biscuit rond",
+    "part": "Le bord du biscuit"
+  },
+  "circle-bouton": {
+    "shape": "circle",
+    "image": "tcf/catalogue/objets/formes/circle-bouton.webp",
+    "label": "Bouton",
+    "part": "Le bord extérieur du bouton"
+  },
+  "circle-couvercle": {
+    "shape": "circle",
+    "image": "tcf/catalogue/objets/formes/circle-couvercle.webp",
+    "label": "Couvercle de bocal",
+    "part": "Le bord du couvercle"
+  },
+  "circle-disque-compact": {
+    "shape": "circle",
+    "image": "tcf/catalogue/objets/formes/circle-disque-compact.webp",
+    "label": "Disque",
+    "part": "Le bord extérieur du disque"
+  },
+  "circle-disque-de-coton": {
+    "shape": "circle",
+    "image": "tcf/catalogue/objets/formes/circle-disque-de-coton.webp",
+    "label": "Disque de coton",
+    "part": "Le bord du coton"
+  },
+  "circle-euro": {
+    "shape": "circle",
+    "image": "tcf/co/qcm/mobile-a2/detoures/euro.webp",
+    "label": "Pièce d’un euro",
+    "part": "Le bord de la pièce"
+  },
+  "circle-horloge": {
+    "shape": "circle",
+    "image": "tcf/catalogue/objets/formes/circle-horloge.webp",
+    "label": "Horloge murale",
+    "part": "Le bord du cadran"
+  },
+  "circle-montre": {
+    "shape": "circle",
+    "image": "tcf/co/qcm/mobile-a2/detoures/montre.webp",
+    "label": "Montre",
+    "part": "Le bord du cadran"
+  },
+  "circle-piece": {
+    "shape": "circle",
+    "image": "tcf/catalogue/objets/formes/circle-piece.webp",
+    "label": "Pièce de monnaie",
+    "part": "Le bord de la pièce"
+  },
+  "circle-pizza": {
+    "shape": "circle",
+    "image": "tcf/co/qcm/ecoutes-a1/extra-pizza-une-pizza.webp",
+    "label": "Pizza",
+    "part": "Le bord de la pizza"
+  },
+  "circle-trivet": {
+    "shape": "circle",
+    "image": "tcf/catalogue/objets/formes/circle-trivet.webp",
+    "label": "Dessous-de-plat en bois",
+    "part": "Le bord du dessous-de-plat"
+  },
+  "dart-broche-fer-de-lance": {
+    "shape": "dart",
+    "image": "tcf/catalogue/objets/formes/dart-broche-fer-de-lance.webp",
+    "label": "Broche décorative",
+    "part": "Le bord extérieur de la broche"
+  },
+  "dart-decoration-feutrine": {
+    "shape": "dart",
+    "image": "tcf/catalogue/objets/formes/dart-decoration-feutrine.webp",
+    "label": "Décoration en feutrine",
+    "part": "Le bord de la décoration"
+  },
+  "dart-emporte-piece": {
+    "shape": "dart",
+    "image": "tcf/catalogue/objets/formes/dart-emporte-piece.webp",
+    "label": "Emporte-pièce",
+    "part": "Le bord extérieur de l’emporte-pièce"
+  },
+  "dart-marque-page-carton": {
+    "shape": "dart",
+    "image": "tcf/catalogue/objets/formes/dart-marque-page-carton.webp",
+    "label": "Décoration en carton",
+    "part": "Le bord de la pièce"
+  },
+  "dart-marque-page-fer-de-lance": {
+    "shape": "dart",
+    "image": "tcf/catalogue/objets/formes/dart-marque-page-fer-de-lance.webp",
+    "label": "Marque-page décoratif",
+    "part": "Le bord de la pointe en papier"
+  },
+  "dart-papier-colore": {
+    "shape": "dart",
+    "image": "tcf/catalogue/objets/formes/dart-papier-colore.webp",
+    "label": "Décoration en papier",
+    "part": "Le contour du papier"
+  },
+  "dart-pendentif": {
+    "shape": "dart",
+    "image": "tcf/catalogue/objets/formes/dart-pendentif.webp",
+    "label": "Pendentif",
+    "part": "Le bord de la pierre taillée"
+  },
+  "dart-savon": {
+    "shape": "dart",
+    "image": "tcf/catalogue/objets/formes/dart-savon.webp",
+    "label": "Savon",
+    "part": "Le bord du savon"
+  },
+  "dart-tangram-fer-de-lance": {
+    "shape": "dart",
+    "image": "tcf/catalogue/objets/formes/dart-tangram-fer-de-lance.webp",
+    "label": "Pièce de puzzle",
+    "part": "Le bord de la pièce"
+  },
+  "hexagon-biscuit-hexagonal": {
+    "shape": "hexagon",
+    "image": "tcf/catalogue/objets/formes/hexagon-biscuit-hexagonal.webp",
+    "label": "Biscuit",
+    "part": "Le bord du biscuit"
+  },
+  "hexagon-boite": {
+    "shape": "hexagon",
+    "image": "tcf/catalogue/objets/formes/hexagon-boite.webp",
+    "label": "Boîte en bois",
+    "part": "Le bord du couvercle"
+  },
+  "hexagon-cadre": {
+    "shape": "hexagon",
+    "image": "tcf/catalogue/objets/formes/hexagon-cadre.webp",
+    "label": "Cadre",
+    "part": "Le bord extérieur du cadre"
+  },
+  "hexagon-carreau-hexagonal": {
+    "shape": "hexagon",
+    "image": "tcf/catalogue/objets/formes/hexagon-carreau-hexagonal.webp",
+    "label": "Carreau de ciment",
+    "part": "Le bord du carreau"
+  },
+  "hexagon-crayon-gros-plan": {
+    "shape": "hexagon",
+    "image": "tcf/catalogue/objets/formes/hexagon-crayon-gros-plan.webp",
+    "label": "Crayon",
+    "part": "Le bord du bout du crayon"
+  },
+  "hexagon-dessous-de-verre-hexagonal": {
+    "shape": "hexagon",
+    "image": "tcf/catalogue/objets/formes/hexagon-dessous-de-verre-hexagonal.webp",
+    "label": "Dessous de verre en bois",
+    "part": "Le bord du dessous de verre"
+  },
+  "hexagon-ecrou": {
+    "shape": "hexagon",
+    "image": "tcf/catalogue/objets/formes/hexagon-ecrou.webp",
+    "label": "Écrou en métal",
+    "part": "Le bord extérieur de l’écrou"
+  },
+  "hexagon-sous-plat": {
+    "shape": "hexagon",
+    "image": "tcf/catalogue/objets/formes/hexagon-sous-plat.webp",
+    "label": "Dessous-de-plat en métal",
+    "part": "Le bord du dessous-de-plat"
+  },
+  "kite-bijou-de-cerf-volant": {
+    "shape": "kite",
+    "image": "tcf/catalogue/objets/formes/kite-bijou-de-cerf-volant.webp",
+    "label": "Pendentif",
+    "part": "Le bord de la pierre"
+  },
+  "kite-biscuit": {
+    "shape": "kite",
+    "image": "tcf/catalogue/objets/formes/kite-biscuit.webp",
+    "label": "Biscuit décoré",
+    "part": "Le bord du biscuit"
+  },
+  "kite-jouet": {
+    "shape": "kite",
+    "image": "tcf/catalogue/objets/formes/kite-jouet.webp",
+    "label": "Pièce en caoutchouc",
+    "part": "Le bord de la pièce"
+  },
+  "kite-miroir": {
+    "shape": "kite",
+    "image": "tcf/catalogue/objets/formes/kite-miroir.webp",
+    "label": "Petit miroir",
+    "part": "Le bord extérieur du miroir"
+  },
+  "kite-piece-cerf-volant": {
+    "shape": "kite",
+    "image": "tcf/catalogue/objets/formes/kite-piece-cerf-volant.webp",
+    "label": "Pièce de jeu",
+    "part": "Le bord de la pièce"
+  },
+  "kite-piece-papier": {
+    "shape": "kite",
+    "image": "tcf/catalogue/objets/formes/kite-piece-papier.webp",
+    "label": "Pièce en papier",
+    "part": "Le bord du papier"
+  },
+  "kite-voile-de-cerf-volant": {
+    "shape": "kite",
+    "image": "tcf/catalogue/objets/formes/kite-voile-de-cerf-volant.webp",
+    "label": "Cerf-volant en toile",
+    "part": "Le bord de la voile"
+  },
+  "octagon-assiette-a-huit-cotes": {
+    "shape": "octagon",
+    "image": "tcf/catalogue/objets/formes/octagon-assiette-a-huit-cotes.webp",
+    "label": "Assiette blanche",
+    "part": "Le bord extérieur de l’assiette"
+  },
+  "octagon-boite-octogonale": {
+    "shape": "octagon",
+    "image": "tcf/catalogue/objets/formes/octagon-boite-octogonale.webp",
+    "label": "Boîte à thé",
+    "part": "Le bord extérieur du couvercle"
+  },
+  "octagon-cadre-en-bois": {
+    "shape": "octagon",
+    "image": "tcf/catalogue/objets/formes/octagon-cadre-en-bois.webp",
+    "label": "Cadre en bois",
+    "part": "Le bord extérieur du cadre"
+  },
+  "octagon-cadre-metal": {
+    "shape": "octagon",
+    "image": "tcf/catalogue/objets/formes/octagon-cadre-metal.webp",
+    "label": "Cadre en métal",
+    "part": "Le bord extérieur du cadre"
+  },
+  "octagon-carreau": {
+    "shape": "octagon",
+    "image": "tcf/catalogue/objets/formes/octagon-carreau.webp",
+    "label": "Carreau de sol",
+    "part": "Le bord du carreau"
+  },
+  "octagon-dessous-de-plat": {
+    "shape": "octagon",
+    "image": "tcf/catalogue/objets/formes/octagon-dessous-de-plat.webp",
+    "label": "Dessous-de-plat en liège",
+    "part": "Le bord du dessous-de-plat"
+  },
+  "octagon-emporte-piece": {
+    "shape": "octagon",
+    "image": "tcf/catalogue/objets/formes/octagon-emporte-piece.webp",
+    "label": "Emporte-pièce",
+    "part": "Le bord extérieur de l’emporte-pièce"
+  },
+  "octagon-jeton": {
+    "shape": "octagon",
+    "image": "tcf/catalogue/objets/formes/octagon-jeton.webp",
+    "label": "Jeton de jeu",
+    "part": "Le bord du jeton"
+  },
+  "octagon-panneau-stop": {
+    "shape": "octagon",
+    "image": "tcf/catalogue/objets/formes/octagon-panneau-stop.webp",
+    "label": "Panneau STOP",
+    "part": "Le bord rouge du panneau"
+  },
+  "oval-badge-ovale": {
+    "shape": "oval",
+    "image": "tcf/catalogue/objets/formes/oval-badge-ovale.webp",
+    "label": "Badge bleu clair",
+    "part": "Le contour du badge"
+  },
+  "oval-cadre": {
+    "shape": "oval",
+    "image": "tcf/catalogue/objets/formes/oval-cadre.webp",
+    "label": "Cadre en bois",
+    "part": "Le bord extérieur du cadre"
+  },
+  "oval-galet": {
+    "shape": "oval",
+    "image": "tcf/catalogue/objets/formes/oval-galet.webp",
+    "label": "Galet",
+    "part": "Le bord du galet"
+  },
+  "oval-miroir-ovale": {
+    "shape": "oval",
+    "image": "tcf/catalogue/objets/formes/oval-miroir-ovale.webp",
+    "label": "Miroir à cadre en bois",
+    "part": "Le bord extérieur du miroir"
+  },
+  "oval-pendentif": {
+    "shape": "oval",
+    "image": "tcf/catalogue/objets/formes/oval-pendentif.webp",
+    "label": "Médaillon",
+    "part": "Le bord extérieur du médaillon"
+  },
+  "oval-plaque": {
+    "shape": "oval",
+    "image": "tcf/catalogue/objets/formes/oval-plaque.webp",
+    "label": "Plaque de porte",
+    "part": "Le bord de la plaque"
+  },
+  "oval-plateau-ovale": {
+    "shape": "oval",
+    "image": "tcf/catalogue/objets/formes/oval-plateau-ovale.webp",
+    "label": "Plateau en céramique",
+    "part": "Le bord extérieur du plateau"
+  },
+  "oval-savon": {
+    "shape": "oval",
+    "image": "tcf/catalogue/objets/formes/oval-savon.webp",
+    "label": "Savon",
+    "part": "Le bord du savon vu du dessus"
+  },
+  "parallelogram-biscuit": {
+    "shape": "parallelogram",
+    "image": "tcf/catalogue/objets/formes/parallelogram-biscuit.webp",
+    "label": "Biscuit",
+    "part": "Le bord du biscuit"
+  },
+  "parallelogram-carreau-incline": {
+    "shape": "parallelogram",
+    "image": "tcf/catalogue/objets/formes/parallelogram-carreau-incline.webp",
+    "label": "Carreau de mosaïque",
+    "part": "Le bord du carreau"
+  },
+  "parallelogram-etiquette": {
+    "shape": "parallelogram",
+    "image": "tcf/catalogue/objets/formes/parallelogram-etiquette.webp",
+    "label": "Étiquette en carton",
+    "part": "Le bord de l’étiquette"
+  },
+  "parallelogram-gomme-inclinee": {
+    "shape": "parallelogram",
+    "image": "tcf/catalogue/objets/formes/parallelogram-gomme-inclinee.webp",
+    "label": "Gomme bicolore",
+    "part": "Le bord de la grande face de la gomme"
+  },
+  "parallelogram-miroir": {
+    "shape": "parallelogram",
+    "image": "tcf/catalogue/objets/formes/parallelogram-miroir.webp",
+    "label": "Miroir",
+    "part": "Le bord du miroir"
+  },
+  "parallelogram-piece-carton": {
+    "shape": "parallelogram",
+    "image": "tcf/catalogue/objets/formes/parallelogram-piece-carton.webp",
+    "label": "Pièce en carton",
+    "part": "Le bord de la pièce"
+  },
+  "parallelogram-piece-en-bois-inclinee": {
+    "shape": "parallelogram",
+    "image": "tcf/catalogue/objets/formes/parallelogram-piece-en-bois-inclinee.webp",
+    "label": "Pièce d’un puzzle",
+    "part": "Le bord de la pièce en bois"
+  },
+  "parallelogram-savon-incline": {
+    "shape": "parallelogram",
+    "image": "tcf/catalogue/objets/formes/parallelogram-savon-incline.webp",
+    "label": "Savon découpé",
+    "part": "Le contour du savon"
+  },
+  "parallelogram-serviette": {
+    "shape": "parallelogram",
+    "image": "tcf/catalogue/objets/formes/parallelogram-serviette.webp",
+    "label": "Serviette",
+    "part": "Le bord de la serviette"
+  },
+  "pentagon-biscuit": {
+    "shape": "pentagon",
+    "image": "tcf/catalogue/objets/formes/pentagon-biscuit.webp",
+    "label": "Biscuit au beurre",
+    "part": "Le bord du biscuit"
+  },
+  "pentagon-boite-pentagonale": {
+    "shape": "pentagon",
+    "image": "tcf/catalogue/objets/formes/pentagon-boite-pentagonale.webp",
+    "label": "Boîte à bijoux",
+    "part": "Le bord extérieur du couvercle"
+  },
+  "pentagon-carreau": {
+    "shape": "pentagon",
+    "image": "tcf/catalogue/objets/formes/pentagon-carreau.webp",
+    "label": "Carreau de couleur",
+    "part": "Le bord du carreau"
+  },
+  "pentagon-emporte-piece-pentagonal": {
+    "shape": "pentagon",
+    "image": "tcf/catalogue/objets/formes/pentagon-emporte-piece-pentagonal.webp",
+    "label": "Emporte-pièce",
+    "part": "Le bord extérieur de l’emporte-pièce"
+  },
+  "pentagon-jeton": {
+    "shape": "pentagon",
+    "image": "tcf/catalogue/objets/formes/pentagon-jeton.webp",
+    "label": "Jeton vert",
+    "part": "Le bord du jeton"
+  },
+  "pentagon-patch-maison": {
+    "shape": "pentagon",
+    "image": "tcf/catalogue/objets/formes/pentagon-patch-maison.webp",
+    "label": "Écusson en tissu",
+    "part": "Le contour de la maison sur l’écusson"
+  },
+  "pentagon-sous-verre-pentagonal": {
+    "shape": "pentagon",
+    "image": "tcf/catalogue/objets/formes/pentagon-sous-verre-pentagonal.webp",
+    "label": "Dessous de verre",
+    "part": "Le bord du dessous de verre"
+  },
+  "rectangle-barre-chocolat": {
+    "shape": "rectangle",
+    "image": "tcf/catalogue/objets/formes/rectangle-barre-chocolat.webp",
+    "label": "Tablette de chocolat",
+    "part": "Le bord de la tablette"
+  },
+  "rectangle-billet-avion": {
+    "shape": "rectangle",
+    "image": "tcf/co/qcm/mobile-a2/detoures/extension573-billet-avion.webp",
+    "label": "Billet d’avion",
+    "part": "Le bord du billet"
+  },
+  "rectangle-carte": {
+    "shape": "rectangle",
+    "image": "tcf/catalogue/objets/formes/rectangle-carte.webp",
+    "label": "Carte de bibliothèque",
+    "part": "Le bord de la carte"
+  },
+  "rectangle-carte-identite": {
+    "shape": "rectangle",
+    "image": "tcf/co/qcm/mobile-a2/detoures/vocab-carte-identite.webp",
+    "label": "Carte d’identité",
+    "part": "Le bord de la carte"
+  },
+  "rectangle-enveloppe": {
+    "shape": "rectangle",
+    "image": "tcf/catalogue/objets/formes/rectangle-enveloppe.webp",
+    "label": "Enveloppe",
+    "part": "Le bord de l’enveloppe"
+  },
+  "rectangle-livre": {
+    "shape": "rectangle",
+    "image": "tcf/catalogue/objets/formes/rectangle-livre.webp",
+    "label": "Livre fermé",
+    "part": "Le bord de la couverture"
+  },
+  "rectangle-panneau-solaire": {
+    "shape": "rectangle",
+    "image": "tcf/catalogue/objets/formes/rectangle-panneau-solaire.webp",
+    "label": "Panneau solaire",
+    "part": "Le bord du panneau"
+  },
+  "rectangle-passeport": {
+    "shape": "rectangle",
+    "image": "tcf/co/qcm/mobile-a2/detoures/passeport.webp",
+    "label": "Passeport",
+    "part": "Le bord de la couverture"
+  },
+  "rectangle-smartphone": {
+    "shape": "rectangle",
+    "image": "tcf/co/qcm/mobile-a2/detoures/smartphone.webp",
+    "label": "Téléphone",
+    "part": "Le bord de l’écran"
+  },
+  "rectangle-tableau-blanc": {
+    "shape": "rectangle",
+    "image": "tcf/catalogue/objets/formes/rectangle-tableau-blanc.webp",
+    "label": "Tableau blanc",
+    "part": "Le bord de la surface blanche"
+  },
+  "rhombus-ardoise": {
+    "shape": "rhombus",
+    "image": "tcf/catalogue/objets/formes/rhombus-ardoise.webp",
+    "label": "Étiquette en ardoise",
+    "part": "Le bord de l’étiquette"
+  },
+  "rhombus-biscuit": {
+    "shape": "rhombus",
+    "image": "tcf/catalogue/objets/formes/rhombus-biscuit.webp",
+    "label": "Biscuit au miel",
+    "part": "Le bord du biscuit"
+  },
+  "rhombus-bracelet": {
+    "shape": "rhombus",
+    "image": "tcf/catalogue/objets/formes/rhombus-bracelet.webp",
+    "label": "Bracelet",
+    "part": "Le bord de la plaque bleue"
+  },
+  "rhombus-carreau-losange": {
+    "shape": "rhombus",
+    "image": "tcf/catalogue/objets/formes/rhombus-carreau-losange.webp",
+    "label": "Carreau terre cuite",
+    "part": "Le bord du carreau"
+  },
+  "rhombus-couture": {
+    "shape": "rhombus",
+    "image": "tcf/catalogue/objets/formes/rhombus-couture.webp",
+    "label": "Écusson brodé",
+    "part": "Le bord de l’écusson"
+  },
+  "rhombus-jeton": {
+    "shape": "rhombus",
+    "image": "tcf/catalogue/objets/formes/rhombus-jeton.webp",
+    "label": "Jeton",
+    "part": "Le bord du jeton en bois"
+  },
+  "rhombus-miroir": {
+    "shape": "rhombus",
+    "image": "tcf/catalogue/objets/formes/rhombus-miroir.webp",
+    "label": "Miroir",
+    "part": "Le bord du miroir"
+  },
+  "rhombus-panneau-losange": {
+    "shape": "rhombus",
+    "image": "tcf/catalogue/objets/formes/rhombus-panneau-losange.webp",
+    "label": "Panneau jaune",
+    "part": "Le bord extérieur du panneau"
+  },
+  "rhombus-piece-tangram": {
+    "shape": "rhombus",
+    "image": "tcf/catalogue/objets/formes/rhombus-piece-tangram.webp",
+    "label": "Pièce de jeu",
+    "part": "Le bord de la pièce"
+  },
+  "square-ardoise": {
+    "shape": "square",
+    "image": "tcf/catalogue/objets/formes/square-ardoise.webp",
+    "label": "Ardoise",
+    "part": "Le bord de l’ardoise"
+  },
+  "square-biscuit": {
+    "shape": "square",
+    "image": "tcf/catalogue/objets/formes/square-biscuit.webp",
+    "label": "Biscuit",
+    "part": "Le bord du biscuit"
+  },
+  "square-carreau": {
+    "shape": "square",
+    "image": "maths/collections/problemes-illustres/carreau.webp",
+    "label": "Carreau",
+    "part": "Le bord de la face du dessus"
+  },
+  "square-carreau-de-faience": {
+    "shape": "square",
+    "image": "tcf/catalogue/objets/formes/square-carreau-de-faience.webp",
+    "label": "Carreau de faïence",
+    "part": "Le bord du carreau"
+  },
+  "square-carte-papier": {
+    "shape": "square",
+    "image": "tcf/catalogue/objets/formes/square-carte-papier.webp",
+    "label": "Carte",
+    "part": "Le bord de la carte"
+  },
+  "square-couture": {
+    "shape": "square",
+    "image": "tcf/catalogue/objets/formes/square-couture.webp",
+    "label": "Échantillon de tissu",
+    "part": "Le bord du tissu"
+  },
+  "square-dessous-de-verre": {
+    "shape": "square",
+    "image": "tcf/catalogue/objets/formes/square-dessous-de-verre.webp",
+    "label": "Dessous de verre",
+    "part": "Le bord du dessous de verre"
+  },
+  "square-echiquier": {
+    "shape": "square",
+    "image": "tcf/catalogue/objets/formes/square-echiquier.webp",
+    "label": "Échiquier",
+    "part": "Le bord de l’échiquier"
+  },
+  "square-gaufre": {
+    "shape": "square",
+    "image": "tcf/catalogue/objets/formes/square-gaufre.webp",
+    "label": "Gaufre",
+    "part": "Le bord de la gaufre"
+  },
+  "square-note-adhesive": {
+    "shape": "square",
+    "image": "tcf/catalogue/objets/formes/square-note-adhesive.webp",
+    "label": "Papier pour une note",
+    "part": "Le bord du papier"
+  },
+  "square-serviette": {
+    "shape": "square",
+    "image": "tcf/catalogue/objets/formes/square-serviette.webp",
+    "label": "Serviette de table",
+    "part": "Le bord de la serviette pliée"
+  },
+  "trapezoid-aimant": {
+    "shape": "trapezoid",
+    "image": "tcf/catalogue/objets/formes/trapezoid-aimant.webp",
+    "label": "Aimant décoratif",
+    "part": "Le bord de l’aimant"
+  },
+  "trapezoid-ardoise": {
+    "shape": "trapezoid",
+    "image": "tcf/catalogue/objets/formes/trapezoid-ardoise.webp",
+    "label": "Ardoise",
+    "part": "Le bord de l’ardoise"
+  },
+  "trapezoid-bougie": {
+    "shape": "trapezoid",
+    "image": "tcf/catalogue/objets/formes/trapezoid-bougie.webp",
+    "label": "Bougie décorative",
+    "part": "Le bord de la cire, sous la mèche"
+  },
+  "trapezoid-coussin": {
+    "shape": "trapezoid",
+    "image": "tcf/catalogue/objets/formes/trapezoid-coussin.webp",
+    "label": "Coussin",
+    "part": "Le bord du coussin vu du dessus"
+  },
+  "trapezoid-emporte-piece": {
+    "shape": "trapezoid",
+    "image": "tcf/catalogue/objets/formes/trapezoid-emporte-piece.webp",
+    "label": "Emporte-pièce",
+    "part": "Le bord extérieur de l’emporte-pièce"
+  },
+  "trapezoid-panier-trapeze": {
+    "shape": "trapezoid",
+    "image": "tcf/catalogue/objets/formes/trapezoid-panier-trapeze.webp",
+    "label": "Panier en osier",
+    "part": "Le contour de la grande face du panier"
+  },
+  "trapezoid-pochette": {
+    "shape": "trapezoid",
+    "image": "tcf/catalogue/objets/formes/trapezoid-pochette.webp",
+    "label": "Pochette en tissu",
+    "part": "Le bord extérieur de la pochette"
+  },
+  "trapezoid-sac": {
+    "shape": "trapezoid",
+    "image": "tcf/catalogue/objets/formes/trapezoid-sac.webp",
+    "label": "Sac à main",
+    "part": "Le contour de la grande face sous les anses"
+  },
+  "trapezoid-tuile": {
+    "shape": "trapezoid",
+    "image": "tcf/catalogue/objets/formes/trapezoid-tuile.webp",
+    "label": "Tuile",
+    "part": "Le bord de la tuile"
+  },
+  "trapezoid-tuile-trapeze": {
+    "shape": "trapezoid",
+    "image": "tcf/catalogue/objets/formes/trapezoid-tuile-trapeze.webp",
+    "label": "Plaque de bois",
+    "part": "Le bord de la plaque"
+  },
+  "triangle-carreau": {
+    "shape": "triangle",
+    "image": "tcf/catalogue/objets/formes/triangle-carreau.webp",
+    "label": "Carreau de mosaïque",
+    "part": "Le bord du carreau"
+  },
+  "triangle-cracker": {
+    "shape": "triangle",
+    "image": "tcf/catalogue/objets/formes/triangle-cracker.webp",
+    "label": "Cracker",
+    "part": "Le bord du cracker"
+  },
+  "triangle-ecusson": {
+    "shape": "triangle",
+    "image": "tcf/catalogue/objets/formes/triangle-ecusson.webp",
+    "label": "Écusson",
+    "part": "Le bord de l’écusson"
+  },
+  "triangle-equerre": {
+    "shape": "triangle",
+    "image": "tcf/catalogue/objets/formes/triangle-equerre.webp",
+    "label": "Équerre",
+    "part": "Le contour extérieur de l’équerre"
+  },
+  "triangle-fanion": {
+    "shape": "triangle",
+    "image": "tcf/catalogue/objets/formes/triangle-fanion.webp",
+    "label": "Fanion",
+    "part": "Le bord du fanion"
+  },
+  "triangle-panneau-triangulaire": {
+    "shape": "triangle",
+    "image": "tcf/catalogue/objets/formes/triangle-panneau-triangulaire.webp",
+    "label": "Panneau de danger",
+    "part": "Le bord extérieur du panneau"
+  },
+  "triangle-pierre": {
+    "shape": "triangle",
+    "image": "tcf/catalogue/objets/formes/triangle-pierre.webp",
+    "label": "Pierre",
+    "part": "Le bord de la pierre polie"
+  },
+  "triangle-sandwich": {
+    "shape": "triangle",
+    "image": "tcf/catalogue/objets/formes/triangle-sandwich.webp",
+    "label": "Sandwich",
+    "part": "Le bord de la tranche de pain du dessus"
+  }
+}

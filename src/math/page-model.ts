@@ -4,6 +4,8 @@ import { CHOCOLATE_PORTION_MAX, normalizeLegacyDessertBlock, pictureMathTypes } 
 import { CONNECT_NUMBERS, NUMBER_DRAWING_COUNT } from './number-reading'
 import { LARGE_COLLECTIONS, numberWorkshopAnswer, squareCollection } from './numeracy-workshop'
 import { decimalColumnDefaults, isDecimalColumnDivision } from './column-arith'
+import { FORMES_VOCABULARY, LEGACY_SHAPE_FAMILY_THEORY, mathGlossaryBank } from './glossary-banks'
+import { POINT_CLOUD_WORKSHOP } from './geometry-workshop'
 import type { ExerciseBlock, MathItem, PageConfig } from './types'
 
 export function blockFromPage(page: PageConfig): ExerciseBlock {
@@ -82,6 +84,10 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     reperageVariant: page.reperageVariant,
     geometryWorkshopVariant: page.geometryWorkshopVariant,
     geometryWorkshopFigureCount: page.geometryWorkshopFigureCount,
+    geometryWorkshopCorrectCount: page.geometryWorkshopCorrectCount,
+    geometryWorkshopDecoyCount: page.geometryWorkshopDecoyCount,
+    shapeAnswerFormat: page.shapeAnswerFormat,
+    vocabularyShape: page.vocabularyShape,
     figureCompletionVariant: page.figureCompletionVariant,
     friseMode: page.friseMode,
     targetShape: page.targetShape,
@@ -249,6 +255,16 @@ function singleSquareCollection(items: MathItem[] | undefined): MathItem[] | und
 
 export function pageBlocks(page: PageConfig): ExerciseBlock[] {
   const blocks = [blockFromPage(page), ...(page.extraBlocks ?? [])]
+  if (page.domain === 'géométrie') return blocks.map(block => {
+    if (block.exerciseType === LEGACY_SHAPE_FAMILY_THEORY) return {
+      ...block, exerciseType: FORMES_VOCABULARY, count: mathGlossaryBank(FORMES_VOCABULARY)!.length, columns: 1,
+      libreItems: undefined, libreInstruction: undefined, a5RightLibre: undefined,
+    }
+    if (block.exerciseType === POINT_CLOUD_WORKSHOP && block.geometryWorkshopVariant === 'rectangles') {
+      return { ...block, geometryWorkshopVariant: undefined, libreInstruction: undefined, a5RightLibre: undefined }
+    }
+    return block
+  })
   if (page.domain !== 'algèbre') return blocks
   return blocks.map(block => {
     if (block.exerciseType === countingTypes.dots) return restoreNumberDrawing(block)

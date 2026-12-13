@@ -5,6 +5,7 @@ import { calcBound } from './difficulty'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseType, MathItem } from './types'
+import measurementUnitObjects from './measurement-unit-objects.json'
 
 export const CHOOSE_MEASUREMENT_UNIT = 'grandeurs-choisir-unite'
 export const COMPARE_MEASURES = 'mesures-comparer-grandeurs'
@@ -28,42 +29,70 @@ export const measurementSkills: ExerciseType[] = [
   { id: READ_CAPACITY_SCALE, label: 'Lire un verre doseur', instruction: 'Regardez le niveau du liquide. Écrivez la quantité avec son unité.', preferredCount: 3, maxCount: 4 },
   { id: READ_DURATION_SCALE, label: 'Lire un minuteur', instruction: 'Regardez l’aiguille. Écrivez la durée avec son unité.', preferredCount: 3, maxCount: 4 },
 ].map(type => ({ ...type, description: type.instruction, topic: MEASUREMENT_TOPIC,
-  visual: 'texte', preferredColumns: 2, supportsNumberRange: false }))
+  visual: 'texte', preferredColumns: type.id === CHOOSE_MEASUREMENT_UNIT ? 1 : 2, supportsNumberRange: false }))
 
-const unitsInContext = [
-  ['Une clé mesure 6 …', 'cm'], ['Le trajet entre deux villages mesure 8 …', 'km'],
-  ['Un sac de farine pèse 1 …', 'kg'], ['Un petit sachet de sucre pèse 5 …', 'g'],
-  ['Une bouteille peut contenir 1 …', 'L'], ['Une cuillère peut contenir 5 …', 'mL'],
-  ['La pause dure 15 …', 'min'], ['Un feu reste vert 30 …', 's'],
-] as const
 const unitOptions: readonly (readonly string[])[] = [['cm', 'kg', 'mL', 'min'], ['km', 'g', 'L', 's']]
+const unitFamilies = [
+  { label: 'Longueur', units: ['cm', 'km'] }, { label: 'Masse', units: ['g', 'kg'] },
+  { label: 'Contenance', units: ['mL', 'L'] }, { label: 'Durée', units: ['s', 'min'] },
+]
+const familyOf = (unit: string) => unitFamilies.findIndex(family => family.units.includes(unit))
+const optionsFor = (unit: string) => unitOptions.find(options => options.includes(unit))!
+const formerSituations = [
+  { image: 'tcf/catalogue/objets/grandeurs-mesures/mesure-route-entre-villages.webp', label: 'Trajet entre deux villages',
+    questions: [{ prompt: 'Le trajet entre deux villages mesure 8 …', unit: 'km' }] },
+  { image: 'maths/collections/problemes-illustres/actions/addition/sofia-fait-une-pause-et-boit-sur-le-banc-026-2.webp', label: 'Pause sur un banc',
+    questions: [{ prompt: 'La pause dure 15 …', unit: 'min' }] },
+]
+const previousObjectByUnit: Record<string, string> = {
+  cm: 'Clé', km: 'Trajet entre deux villages', kg: 'Sac de farine', g: 'Sachet de sucre',
+  L: 'Bouteille d’eau', mL: 'Cuillère', min: 'Pause sur un banc', s: 'Feu de circulation',
+}
+const questionsForObject = ({ image, label, questions }: typeof measurementUnitObjects[number]) =>
+  questions.map(({ prompt, unit }) => ({ id: image + '#' + unit, image, label, prompt, unit }))
+const objectQuestions = measurementUnitObjects.map(questionsForObject)
+const unitQuestions = [...objectQuestions.flat(), ...formerSituations.flatMap(questionsForObject)]
+const questionById = new Map(unitQuestions.map(question => [question.id, question]))
+
+function unitQuestionFor(item: MathItem) {
+  return questionById.get(item.measurementUnitSituation ?? '') ??
+    unitQuestions.find(question => question.unit === item.answer && question.label === previousObjectByUnit[item.answer])
+}
+
+export function measurementUnitImage(item: MathItem) {
+  const context = unitQuestionFor(item)
+  return context && { src: '/lib/images/' + context.image, alt: context.label }
+}
 
 function chooseUnitItems(rng: Rng, count: number): MathItem[] {
-  // Les quatre grandeurs sont présentes avant les variantes plus fines.
-  const pairs = shuffle(rng, [0, 2, 4, 6].map(index => shuffle(rng, [unitsInContext[index]!, unitsInContext[index + 1]!])))
-  const prompts = [0, 1].flatMap(index => pairs.map(pair => pair[index]!))
-  return prompts.slice(0, count).map(([prompt, answer]) => ({
-    layout: 'select', prompt, answer, options: shuffle(rng, unitOptions.find(options => options.some(unit => unit === answer))!),
+  const candidates = shuffle(rng, objectQuestions).map(questions => pick(rng, questions))
+  const firstOfEachFamily = shuffle(rng, unitFamilies.map((_, family) =>
+    candidates.find(question => familyOf(question.unit) === family)!))
+  const selected = [...firstOfEachFamily, ...candidates.filter(question => !firstOfEachFamily.includes(question))].slice(0, count)
+  return shuffle(rng, selected).map(({ id, prompt, unit }) => ({
+    layout: 'select', selectVariant: 'measurement-unit', measurementUnitSituation: id, prompt, answer: unit,
+    options: shuffle(rng, optionsFor(unit)),
   }))
 }
 
 export function measurementUnitEditor(item: MathItem, type: string) {
   const model = numericQuestionModel(item, true)
   if (type === CHOOSE_MEASUREMENT_UNIT) {
-    const expected = unitsInContext.findIndex(([prompt, unit]) => prompt === item.prompt || unit === item.answer)
+    const current = unitQuestionFor(item)
+    const expected = unitQuestions.findIndex(question => question.id === current?.id)
     if (expected < 0) return
     const numeric = /\d+(?:[.,]\d+)?/
     const read = (text: string) => Number(text.match(numeric)?.[0]?.replace(',', '.'))
-    const choices = unitsInContext.map(([prompt]) => prompt.replace(numeric, '…').replace(/ …$/u, ''))
+    const choices = unitQuestions.map(({ label, unit }) => label + ' · ' + unitFamilies[familyOf(unit)]!.label)
     return model([
       { ...control('Situation', expected, 0, choices.length - 1), options: choices },
       control('Mesure à compléter', read(item.prompt ?? ''), .01, 1_000_000, false),
     ], ([situation, amount], position) => {
-      const [prompt, answer] = unitsInContext[situation!]!
+      const { id, prompt, unit } = unitQuestions[situation!]!
+      const previousPrompt = position === 0 ? prompt : item.prompt ?? prompt
       const value = position === 0 ? read(prompt) : amount!
-      const options = answer === item.answer ? item.options
-        : unitOptions.find(options => options.some(option => option === answer))?.slice()
-      return { prompt: prompt.replace(numeric, fmt(value)), answer, options }
+      const options = unit === item.answer ? item.options : [...optionsFor(unit)]
+      return { prompt: previousPrompt.replace(numeric, fmt(value)), answer: unit, options, measurementUnitSituation: id }
     })
   }
   if (type === COMPARE_MEASURES) {

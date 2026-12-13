@@ -1,25 +1,45 @@
 import type { DrawingMark, MeasurementWorkshop } from './measurement-workshop'
 import { shuffle, type Rng } from './rng'
 import type { ExerciseType, MathItem } from './types'
+import { schoolNamedPolygons } from './figures-school'
+import objectShapeBank from './object-shape-bank.json'
+import { shapeVocabularyPrompts } from './shape-vocabulary-prompts'
 
 export const OBJECT_SHAPES = 'figures-formes-des-objets'
 export const SHAPE_ASSEMBLY = 'figures-assembler-silhouettes'
+export const SHAPE_VOCABULARY_PRACTICE = 'figures-vocabulaire'
 
 const names = {
   circle: 'Cercle', rectangle: 'Rectangle', square: 'Carré', triangle: 'Triangle',
   octagon: 'Octogone', kite: 'Cerf-volant', parallelogram: 'Parallélogramme',
+  oval: 'Ovale', rhombus: 'Losange', trapezoid: 'Trapèze', pentagon: 'Pentagone', hexagon: 'Hexagone', dart: 'Fer de lance',
 } as const
 type Shape = keyof typeof names
+type ObjectShape = { image: string; label: string; part: string; shape: Shape }
 type Point = readonly [number, number]
 
-export const objectShapeExamples = {
-  clock: { image: 'vocabulaire/heure-horloge/horloge.webp', label: 'Horloge', part: 'Le bord du cadran', shape: 'circle' },
-  board: { image: 'vocabulaire/ecole-bureau/tableau-blanc.webp', label: 'Tableau', part: 'Le bord de la surface blanche', shape: 'rectangle' },
-  sign: { image: 'vocabulaire/transports/panneau-stop.webp', label: 'Panneau STOP', part: 'Le bord de la face rouge', shape: 'octagon' },
-  kite: { image: 'vocabulaire/loisirs/cerf-volant.webp', label: 'Cerf-volant', part: 'Le bord de la toile', shape: 'kite' },
-  setSquare: { image: 'tcf/catalogue/objets/ecole/equerre.webp', label: 'Équerre', part: 'Le contour extérieur', shape: 'triangle' },
-  tile: { image: 'maths/collections/problemes-illustres/carreau.webp', label: 'Carreau', part: 'Le bord de la face du dessus', shape: 'square' },
-} as const satisfies Record<string, { image: string; label: string; part: string; shape: Shape }>
+const cutoutObjects = objectShapeBank as Record<string, ObjectShape>
+const originalExamples = {
+  clock: 'circle-horloge', board: 'rectangle-tableau-blanc', sign: 'octagon-panneau-stop',
+  kite: 'kite-voile-de-cerf-volant', setSquare: 'triangle-equerre', tile: 'square-carreau',
+} satisfies Record<string, keyof typeof objectShapeBank>
+export const objectShapeExamples: Record<string, ObjectShape> = {
+  ...cutoutObjects,
+  ...Object.fromEntries(Object.entries(originalExamples).map(([alias, id]) => [alias, cutoutObjects[id]!])),
+}
+
+export const SHAPE_ANSWER_FORMATS = { texte: 'QCM texte', image: 'QCM image', phrase: 'Phrase' } as const
+export type ShapeAnswerFormat = keyof typeof SHAPE_ANSWER_FORMATS
+export type VocabularyShape = keyof typeof shapeVocabularyPrompts
+export const vocabularyShapes = Object.keys(shapeVocabularyPrompts) as VocabularyShape[]
+const SHAPE_CHOICE_COUNT = 6
+
+export const isShapeAnswerExercise = (type: string) => type === OBJECT_SHAPES || type === SHAPE_VOCABULARY_PRACTICE
+export const shapeAnswerColumns = (format?: ShapeAnswerFormat) => format === 'image' ? 3 : 2
+export function shapeAnswerInstruction(type: string, format?: ShapeAnswerFormat) {
+  const response = format === 'phrase' ? 'Écrivez une phrase pour nommer la forme.' : 'Cochez la forme qui correspond.'
+  return (type === OBJECT_SHAPES ? 'Observez la partie indiquée sur chaque objet.' : 'Lisez chaque question.') + '\n' + response
+}
 
 export const compositeShapes = {
   square: { parts: [[[0, 0], [3, 0], [3, 3]], [[0, 0], [3, 3], [0, 3]]], contour: [[0, 0], [3, 0], [3, 3], [0, 3]] },
@@ -29,19 +49,23 @@ export const compositeShapes = {
 } satisfies Record<string, { parts: Point[][]; contour: Point[] }>
 
 export type VisualShapesPractice =
-  | { kind: 'object'; object: keyof typeof objectShapeExamples; options: Shape[] }
+  | { kind: 'object'; object: string; options: Shape[]; format?: ShapeAnswerFormat }
+  | { kind: 'vocabulary'; prompt: string; shape: Shape; options: Shape[]; format: ShapeAnswerFormat }
   | { kind: 'assembly'; shape: keyof typeof compositeShapes; options: Shape[] }
 
 export const visualShapesTypes: ExerciseType[] = [
   { id: OBJECT_SHAPES, label: 'Retrouver des formes dans les objets',
-    instruction: 'Observez la partie indiquée sur chaque objet. Cochez la figure qui correspond à son contour.' },
+    instruction: shapeAnswerInstruction(OBJECT_SHAPES) },
+  { id: SHAPE_VOCABULARY_PRACTICE, label: 'S’entraîner au vocabulaire des formes',
+    instruction: shapeAnswerInstruction(SHAPE_VOCABULARY_PRACTICE) },
   { id: SHAPE_ASSEMBLY, label: 'Assembler des pièces et reconnaître le contour',
     instruction: 'Observez les deux pièces réunies. Suivez le contour extérieur, puis cochez la silhouette obtenue.' },
-].map(type => ({ ...type, topic: 'figures', description: type.instruction, visual: 'texte', preferredCount: type.id === OBJECT_SHAPES ? 6 : 4,
-  preferredColumns: 2, maxCount: type.id === OBJECT_SHAPES ? 6 : 4, supportsNumberRange: false }))
+].map(type => ({ ...type, topic: 'figures', description: type.instruction, visual: 'texte', preferredCount: isShapeAnswerExercise(type.id) ? 6 : 4,
+  preferredColumns: 2, maxCount: type.id === SHAPE_VOCABULARY_PRACTICE ? 10 : type.id === OBJECT_SHAPES ? 6 : 4,
+  supportsNumberRange: false }))
 
 export function isVisualShapesPractice(type: string) {
-  return type === OBJECT_SHAPES || type === SHAPE_ASSEMBLY
+  return isShapeAnswerExercise(type) || type === SHAPE_ASSEMBLY
 }
 
 export function visualShapeSolution(item: VisualShapesPractice) {
@@ -50,26 +74,60 @@ export function visualShapeSolution(item: VisualShapesPractice) {
 
 export const visualShapeName = (shape: Shape) => names[shape]
 
-export function visualShapesItems(type: string, count: number, rng: Rng): MathItem[] {
-  const objects = shuffle(rng, Object.keys(objectShapeExamples) as Extract<VisualShapesPractice, { kind: 'object' }>['object'][])
+function answerOptions(correct: Shape, rng: Rng): Shape[] {
+  const alternatives = shuffle(rng, (Object.keys(names) as Shape[]).filter(shape => shape !== correct)).slice(0, SHAPE_CHOICE_COUNT - 1)
+  return shuffle(rng, [correct, ...alternatives])
+}
+
+function objectQuestions(count: number, rng: Rng, format: ShapeAnswerFormat): VisualShapesPractice[] {
+  const byShape = new Map<Shape, string[]>()
+  for (const [id, { shape }] of Object.entries(cutoutObjects)) {
+    const objects = byShape.get(shape) ?? []
+    objects.push(id)
+    byShape.set(shape, objects)
+  }
+  const groups = shuffle(rng, [...byShape.values()].map(ids => shuffle(rng, ids)))
+  const objects = [...groups.map(ids => ids[0]!), ...shuffle(rng, groups.flatMap(ids => ids.slice(1)))].slice(0, count)
+  return objects.map(object => ({ kind: 'object', object, options: answerOptions(objectShapeExamples[object]!.shape, rng), format }))
+}
+
+export function withShapeAnswerFormat(practice: Exclude<VisualShapesPractice, { kind: 'assembly' }>, format: ShapeAnswerFormat) {
+  const correct = visualShapeSolution(practice)
+  const choices = [...new Set([...practice.options, correct])]
+  const extraChoices = (Object.keys(names) as Shape[]).filter(shape => !choices.includes(shape)).slice(0, Math.max(0, SHAPE_CHOICE_COUNT - choices.length))
+  return { ...practice, format, options: [...choices, ...extraChoices] }
+}
+
+function vocabularyQuestions(count: number, rng: Rng, format: ShapeAnswerFormat, selected?: VocabularyShape): VisualShapesPractice[] {
+  const prompts = selected && Object.hasOwn(shapeVocabularyPrompts, selected)
+    ? shuffle(rng, shapeVocabularyPrompts[selected]).map(prompt => ({ shape: selected, prompt }))
+    : shuffle(rng, vocabularyShapes).map(shape => ({ shape, prompt: shuffle(rng, shapeVocabularyPrompts[shape])[0]! }))
+  return prompts.slice(0, count).map(({ shape, prompt }) => ({ kind: 'vocabulary', shape, format,
+    prompt, options: answerOptions(shape, rng),
+  }))
+}
+
+export function visualShapesItems(type: string, count: number, rng: Rng, format: ShapeAnswerFormat = 'texte', selected?: VocabularyShape): MathItem[] {
   const assemblies = shuffle(rng, Object.keys(compositeShapes) as Extract<VisualShapesPractice, { kind: 'assembly' }>['shape'][])
   const choices = (correct: Shape, pool: readonly Shape[]) => shuffle(rng, [
     correct, ...shuffle(rng, pool.filter(shape => shape !== correct)).slice(0, 2),
   ])
   const items: VisualShapesPractice[] = type === OBJECT_SHAPES
-    ? objects.slice(0, count).map(object => ({ kind: 'object', object, options: choices(objectShapeExamples[object].shape,
-      ['rectangle', 'triangle', 'circle', 'square', 'octagon', 'kite']) }))
-    : assemblies.slice(0, count).map(shape => ({ kind: 'assembly', shape, options: choices(shape, assemblies) }))
+    ? objectQuestions(count, rng, format)
+    : type === SHAPE_VOCABULARY_PRACTICE ? vocabularyQuestions(count, rng, format, selected)
+      : assemblies.slice(0, count).map(shape => ({ kind: 'assembly', shape, options: choices(shape, assemblies) }))
   return items.map(visualShapes => ({ layout: 'picture-math', worksheetPractice: { visualShapes },
     answer: visualShapeName(visualShapeSolution(visualShapes)) }))
 }
 
-const shapeContours: Partial<Record<Shape, Point[]>> = {
+const shapeContours: Partial<Record<Shape, readonly Point[]>> = {
   ...Object.fromEntries(Object.entries(compositeShapes).map(([shape, { contour }]) => [shape, contour])),
   octagon: [[0, 2], [2, 0], [5, 0], [7, 2], [7, 5], [5, 7], [2, 7], [0, 5]],
-  kite: [[2, 0], [4, 2], [2, 5], [0, 2]],
+  ...schoolNamedPolygons,
+  rhombus: [[0, -1], [.65, 0], [0, 1], [-.65, 0]],
+  trapezoid: [[-5, 0], [5, 0], [9, 6], [-9, 6]],
 }
-function fitted(points: Point[], width: number, height: number, margin: number) {
+function fitted(points: readonly Point[], width: number, height: number, margin: number) {
   const xs = points.map(([x]) => x), ys = points.map(([, y]) => y)
   const left = Math.min(...xs), top = Math.min(...ys)
   const w = Math.max(...xs) - left, h = Math.max(...ys) - top
@@ -82,7 +140,8 @@ export function shapeSilhouette(shape: Shape): MeasurementWorkshop {
   const points = shapeContours[shape]
   const mark: DrawingMark = points
     ? { kind: 'polygon', points: points.map(fitted(points, width, height, 3)), fill: '#e9e2f2' }
-    : { kind: 'circle', at: [20, 15.5], radius: 12.5, fill: '#e9e2f2', outline: true }
+    : shape === 'oval' ? { kind: 'path', at: [0, 0], d: 'M 3 15.5 A 17 10 0 1 0 37 15.5 A 17 10 0 1 0 3 15.5 Z' }
+      : { kind: 'circle', at: [20, 15.5], radius: 12.5, fill: '#e9e2f2', outline: true }
   return { width, height, marks: [mark], questions: [] }
 }
 

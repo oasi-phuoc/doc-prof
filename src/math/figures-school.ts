@@ -18,6 +18,21 @@ const NAMES: { figure: Figure; answer: string; dims?: FigureDims }[] = [
   { figure: 'oval', answer: 'ovale' },
 ]
 
+const NAMING_FORMS = [
+  ['square', 'carré'], ['rectangle', 'rectangle'], ['triangle', 'triangle'], ['rhombus', 'losange'],
+  ['circle', 'cercle'], ['oval', 'ovale'], ['trapezoid', 'trapèze'], ['pentagon', 'pentagone'],
+  ['hexagon', 'hexagone'], ['parallelogram', 'parallélogramme'], ['dart', 'fer de lance'], ['kite', 'cerf-volant'],
+] as const satisfies readonly (readonly [Figure, string])[]
+
+export const SCHOOL_NAMING_COUNT = NAMING_FORMS.length
+export const SCHOOL_NAMING_INK = '#333333'
+export const schoolNamedPolygons = {
+  pentagon: [[0, -1], [.95, -.31], [.59, .81], [-.59, .81], [-.95, -.31]],
+  hexagon: [[-1, 0], [-.5, -.866], [.5, -.866], [1, 0], [.5, .866], [-.5, .866]],
+  dart: [[0, -1.05], [1, .72], [0, .24], [-1, .72]],
+  kite: [[0, -1], [.8, -.35], [0, 1], [-.8, -.35]],
+} as const
+
 function lines(rows: Line[]): MathItem['propertyLines'] {
   return rows
 }
@@ -173,29 +188,28 @@ export function tryGenerateFigure(typeId: string, index: number): MathItem | nul
 }
 
 export function schoolFigureChoices(typeId: string): { label: string; item: MathItem }[] {
-  const names = typeId === 'figures-nommer'
-  if (!names && typeId !== 'figures-proprietes') return []
-  return (names ? NAMES : PROPERTIES).map((_, index) => {
+  if (typeId === 'figures-nommer') return NAMING_FORMS.map(([figure, answer]) => ({ label: answer, item: { layout: 'geo', figure, answer } }))
+  if (typeId !== 'figures-proprietes') return []
+  return PROPERTIES.map((_, index) => {
     const item = tryGenerateFigure(typeId, index)!
     return { label: item.propertyLines?.[0]?.answer ?? item.answer, item }
   })
 }
 
-const shapeColors = ['#efbf58', '#e897bb', '#8abe81', '#da836e', '#80bdcf', '#a4b958', '#9280bd', '#e9a359']
-
-export type FigureAppearance = { color: string; scale: number; angle: number; proportion: number; outline?: boolean }
+export type FigureAppearance = { color: string; scale: number; angle: number; proportion: number; outline?: boolean; offsetX?: number; offsetY?: number }
 
 export function schoolNamingFigures(count: number, rng: Rng): MathItem[] {
-  const colors = shuffle(rng, shapeColors)
-  const scale = shuffle(rng, [.38, .53, .67, .76, .86, .98])
-  const indices = shuffle(rng, NAMES.map((_, index) => index))
-  return Array.from({ length: count }, (_, index) => ({
-    ...tryGenerateFigure('figures-nommer', indices[index % indices.length]!)!,
+  const scales = shuffle(rng, [.48, .53, .57, .61, .65, .7, .74, .78, .82, .86, .9, .94])
+  const outlines = shuffle(rng, NAMING_FORMS.map((_, index) => index < NAMING_FORMS.length / 2))
+  return shuffle(rng, NAMING_FORMS).slice(0, count).map(([figure, answer], index) => ({
+    layout: 'geo', figure, answer,
     figureAppearance: {
-      color: colors[index % colors.length]!,
-      scale: scale[index % scale.length]!,
-      angle: int(rng, -70, 70),
-      proportion: int(rng, 34, 78) / 100,
+      color: SCHOOL_NAMING_INK,
+      scale: scales[index]!,
+      angle: int(rng, -170, 170),
+      proportion: int(rng, 49, 75) / 100,
+      outline: outlines[index],
+      offsetX: int(rng, -18, 18), offsetY: int(rng, -18, 18),
     },
   }))
 }

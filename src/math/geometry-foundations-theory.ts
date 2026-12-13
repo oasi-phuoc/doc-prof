@@ -22,7 +22,7 @@ export const measurementTheoryParts = [
         ['Durée', 'Minuteur', 's ou min'], ['Aire', 'Quadrillage', 'cm²']],
     }],
     example: 'Une clé mesure 6 cm. Un sac de farine a une masse de 1 kg. Une pause dure 15 min.',
-    visualAlt: 'Une balance, un verre doseur et un minuteur.',
+    visualAlt: 'Une règle mesure un segment de 6 cm. En dessous, une balance indique 1,5 kg, un verre doseur 250 mL et un minuteur 15 min.',
   },
   {
     illustration: 'grandeurs-masse',

@@ -12,6 +12,34 @@
   line-height: 1;
   color: white;
 }
+.contour-practice { border: 1px solid #d6d4da; border-radius: 6px; padding: .65em .85em; break-inside: avoid; }
+.contour-practice .measurement-drawing { margin-block: 0; }
+.practice-letter-table { width: 100%; max-width: 30rem; margin-inline: auto; text-align: center; table-layout: fixed; border-collapse: collapse; }
+.practice-letter-table :is(th, td) { border: 0; padding: .05em 0; }
+.practice-letter-table .practice-place-check { vertical-align: middle; }
+.measurement-unit-card {
+  display: grid;
+  grid-template-columns: clamp(68px, 23%, 150px) minmax(0, 1fr);
+  align-items: center;
+  gap: .8em;
+  border: 1px solid #d6d4da;
+  border-radius: 6px;
+  padding: .5em .65em;
+  break-inside: avoid;
+}
+.measurement-unit-card img { display: block; width: 100%; height: 67px; object-fit: contain; }
+.measurement-unit-card p { margin: 0 0 .55em; }
+.measurement-unit-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .35em;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.measurement-unit-options li { display: flex; align-items: center; gap: .35em; }
+.measurement-unit-options .practice-place-check { flex: none; }
+.a5-half .measurement-unit-card img { height: 48px; }
 [data-exercise-type="decimaux-valeur-chiffres"] .exercise-item.layout-picture-math {
   border: 1px solid #d6d4da !important;
   border-radius: 6px;
@@ -221,7 +249,7 @@
 .practice-split-product-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
 .practice-split-product-table :is(th, td) { height: 1.8em; padding: .1em .4em; border: 1px solid #8996a5; print-color-adjust: exact; }
 .measurement-drawing.is-physical { width: auto; max-width: none; flex: none; }
-.measurement-drawing line, .measurement-drawing polygon, .measurement-drawing polyline { stroke: #30455a; stroke-width: .34; }
+.measurement-drawing :is(line, polygon, polyline, path) { stroke: #30455a; stroke-width: .34; }
 .measurement-drawing .measurement-outline { stroke: #30455a; stroke-width: .34; }
 .measurement-drawing .measurement-emphasis polyline { stroke-width: .7; }
 .measurement-drawing text { font: 3.25px system-ui, sans-serif; fill: #16283a; }

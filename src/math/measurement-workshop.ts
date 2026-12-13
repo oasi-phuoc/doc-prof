@@ -1,5 +1,6 @@
 import { int, pick, shuffle, type Rng } from './rng'
 import { geometryPracticeDefinitions } from './geometry-curriculum-practice'
+import { CONTOURS_PER_SHEET, FIGURE_CONTOURS } from './geometry-contours'
 import { areaPracticeDefinitions, type AreaPracticeValues } from './area-practice'
 import { volumeWorkshopDefinitions } from './volume-workshops'
 import { calcBound } from './difficulty'
@@ -24,6 +25,7 @@ export type DrawingMark =
   | { kind: 'line' | 'polygon'; points: Point[]; fill?: string; endMarks?: boolean; dashed?: boolean; solution?: boolean; emphasis?: boolean }
   | { kind: 'text'; at: Point; text: string; align?: 'start' | 'middle' | 'end'; solution?: boolean }
   | { kind: 'circle'; at: Point; radius: number; fill?: string; solution?: boolean; outline?: boolean }
+  | { kind: 'path'; at: Point; d: string; solution?: boolean }
 
 export type MeasurementWorkshop = {
   width: number
@@ -34,7 +36,7 @@ export type MeasurementWorkshop = {
   areaPractice?: AreaPracticeValues
   grid?: { step: number; x: number; y: number }
   marks: DrawingMark[]
-  questions: { prompt: string; solution: string; choices?: string[] }[]
+  questions: { prompt: string; solution: string; choices?: string[]; choiceTable?: { letters: string[]; checked: string[] } }[]
   splitProducts?: { colors: SplitProductColors; expressions: [string, string] }
 }
 
@@ -572,7 +574,7 @@ const definitions = {
 
 export const measurementWorkshopTypes: ExerciseType[] = Object.entries(definitions).map(([id, [topic, label, instruction]]) => ({
   id, topic, label, description: instruction, instruction, visual: 'geo',
-  supportsNumberRange: false, preferredColumns: 1, preferredCount: 1, maxCount: 8,
+  supportsNumberRange: false, preferredColumns: 1, preferredCount: id === FIGURE_CONTOURS ? CONTOURS_PER_SHEET : 1, maxCount: 8,
 }))
 
 export function isMeasurementWorkshop(type: string): boolean {

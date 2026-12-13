@@ -817,10 +817,14 @@ lessonsByIllustration.set('arrondir-dizaine-centaine', {
   singleStudyPage: true,
 })
 
+const archivedFigureUnits = new Set(['silhouettes', 'patrons', 'point-de-vue'])
+
 const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(Object.entries(mathTheorySequence).map(([topic, plan]) => [
   topic,
   plan.map(({ id, lessons, exercises, warning, takeaway, targetTopic }, index) => {
-    const numeral = targetTopic === PRIORITIES_TOPIC ? 'I' : theoryNumerals[index] ?? String(index + 1)
+    // La planche de vocabulaire occupe la place de la théorie II des figures.
+    const lessonIndex = topic === 'figures' && index > 0 ? index + 1 : index
+    const numeral = targetTopic === PRIORITIES_TOPIC ? 'I' : theoryNumerals[lessonIndex] ?? String(lessonIndex + 1)
     const numberStudy = topic === 'nombres' && (id === 'numeration' || id === 'pair') ? id === 'numeration' ? 'place-value' : 'parity' : undefined
     const parts: MathTheoryLesson[] = numberStudy ? ([1, 2] as const).map(page => ({
       title: lessonsByIllustration.get(lessons[0]!)!.title,
@@ -848,6 +852,7 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
 const archivedTheoryIds = new Set([
   ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY,
   ...ARCHIVED_CONVERSION_THEORIES,
+  ...[...archivedFigureUnits].map(id => `${MATH_THEORY_PREFIX}figures-${id}`),
 ])
 const archivedTheoryUnits: MathTheoryUnit[] = [
   ...Object.values(theoryUnitsBySourceTopic).flat().filter(({ id }) => archivedTheoryIds.has(id)),

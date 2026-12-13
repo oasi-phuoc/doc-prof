@@ -1,4 +1,5 @@
-import { areaHalfCells, cubeLayers, figureContours, measureWithTwoUnits, planScale, readProtractor, reduceOnGrid, sharedPerimeter, squareConstruction } from './geometry-curriculum-practice'
+import { areaHalfCells, cubeLayers, measureWithTwoUnits, planScale, readProtractor, reduceOnGrid, sharedPerimeter, squareConstruction } from './geometry-curriculum-practice'
+import { buildContours } from './geometry-contours'
 import { areaUnitSquare, equalAreaRectangles, rhombusDiagonals, scaledArea } from './area-practice'
 import { townReliefIllustration } from './town-map-relief'
 import { aquariumCapacity, comparePyramid, cubicUnits, cylindricalTank, steppedSolid, triangularPrism, waterDisplacement } from './volume-workshops'
@@ -58,7 +59,7 @@ export const geometryCurriculumLessons = {
     recall: 'Un segment est droit et relie deux points.',
     context: 'On compare quatre tracés sur une feuille.',
     examples: [['Ligne ouverte', 'Le tracé C a deux extrémités séparées.', 'C est une ligne ouverte.'], ['Polygones', 'A et D ont un contour fermé formé uniquement de segments.', 'A est un triangle. D est un pentagone.']],
-    studyDiagram: figureContours(['triangle', 'cercle', 'ouvert', 'pentagone']),
+    studyDiagram: buildContours([0, 1, 2, 3]),
     visualAlt: 'A : triangle. B : cercle. C : ligne brisée ouverte. D : pentagone.',
   }),
   'formes-carres': lesson({

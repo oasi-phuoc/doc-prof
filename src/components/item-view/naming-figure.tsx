@@ -1,6 +1,6 @@
 import { useMemo, type CSSProperties } from 'react'
 import { GeometryFigure } from '@/components/math/GeometryFigure'
-import type { FigureAppearance } from '@/math/figures-school'
+import { schoolNamedPolygons, type FigureAppearance } from '@/math/figures-school'
 import type { Figure, FigureDims, MathItem, PreviewMode } from '@/math/types'
 import './naming-figure.css'
 
@@ -15,7 +15,7 @@ function rasterFigure(figure: Figure, dims: FigureDims | undefined, style: Figur
   const ctx = canvas.getContext('2d')
   if (!ctx) return undefined
   ctx.fillStyle = style.color
-  ctx.translate(BOX / 2, BOX / 2)
+  ctx.translate(BOX / 2 + (style.offsetX ?? 0), BOX / 2 + (style.offsetY ?? 0))
   ctx.rotate(style.angle * Math.PI / 180)
   const half = BOX * .36 * style.scale
   const high = half * style.proportion
@@ -35,13 +35,14 @@ function rasterFigure(figure: Figure, dims: FigureDims | undefined, style: Figur
       else if (dims?.triangleKind === 'right') polygon([[-1, -.7], [-1, .7], [1, .7]])
       else polygon([[-1, .64], [.88, .45], [.48, -.82]])
       break
-    case 'rhombus': polygon([[0, -.92], [1, 0], [0, .92], [-1, 0]]); break
+    case 'rhombus': polygon([[0, -.65], [1, 0], [0, .65], [-1, 0]]); break
     case 'parallelogram': polygon([[-.6, -.65], [1, -.65], [.6, .65], [-1, .65]]); break
     case 'trapezoid': polygon([[-.55, -.64], [.55, -.64], [1, .64], [-1, .64]]); break
+    case 'pentagon': case 'hexagon': case 'dart': case 'kite': polygon(schoolNamedPolygons[figure]); break
     default: return undefined
   }
   if (style.outline) {
-    ctx.lineWidth = 4
+    ctx.lineWidth = style.offsetX === undefined ? 4 : 6
     ctx.strokeStyle = style.color
     ctx.stroke()
   } else ctx.fill()
@@ -53,7 +54,7 @@ export function NamingFigure({ item, mode }: { item: MathItem; mode: PreviewMode
   const src = useMemo(() => item.figure && rasterFigure(item.figure, item.dims, style),
     [item.figure, item.dims, style])
   const solved = mode === 'answers'
-  return <div className="naming-figure" data-shape-reason={style.outline || undefined} style={{ '--naming-color': style.color } as CSSProperties}>
+  return <div className="naming-figure" data-shape-reason={Boolean(item.shapeReasonTarget) || undefined} style={{ '--naming-color': style.color } as CSSProperties}>
     <div className="naming-figure-picture">
       {src ? <img src={src} alt="Figure à nommer" width={BOX} height={BOX} />
         : <div style={{ transform: `scale(${Math.max(.52, style.scale)})` }}>
