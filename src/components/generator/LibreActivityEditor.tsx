@@ -1,9 +1,10 @@
-import { mathInstructionLines } from '@/math/instructions'
+import { mathInstructionLines, removePrintScaleInstruction } from '@/math/instructions'
 import { isFishingPractice, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { decimalBoundsExerciseType } from '@/math/number-intervals'
 import { freeDecimalPlaces } from '@/math/difficulty'
 import { isGroupedProblem } from '@/math/grouped-problems'
 import { changeCountingCollection, COUNT_COLLECTIONS } from '@/math/counting-collections'
+import { FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
 import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from '@/math/geometry-workshop'
 import { TOWN_MAP } from '@/math/town-map'
 import { REAL_MAP_TYPE } from '@/math/guided-practice'
@@ -290,8 +291,10 @@ export function LibreActivityEditor({
     ? renderedBlock?.items : undefined
   const legacyQuantities = (liveArithmetic || countCollections) && Boolean(activeBlock.countingCollectionQuantities)
   const renderedQuantities = legacyQuantities ? arithmeticContent?.items : undefined
+  const legacyFloorboard = activeBlock.exerciseType === FLOORBOARD_PUZZLE &&
+    activeBlock.libreItems?.some(item => !item.measurementWorkshop?.floorboardPuzzle)
   const arithmeticItems = liveArithmetic ? identifyItems(halfEditor?.content?.items ?? resizedIllustration ??
-    renderedQuantities ?? activeBlock.libreItems ?? arithmeticContent?.items ?? activeItems, editedActivityId)
+    renderedQuantities ?? (legacyFloorboard ? arithmeticContent?.items : activeBlock.libreItems) ?? arithmeticContent?.items ?? activeItems, editedActivityId)
     : countCollections ? identifyItems(halfEditor?.content?.items ?? genericContent?.items ?? activeItems, editedActivityId) : activeItems
   const logicContent = logic && (halfEditor?.content ?? logic)
   const questions = textExercise ? halfEditor?.content ?? textExercise :
@@ -312,7 +315,10 @@ export function LibreActivityEditor({
   const wordSearches = wordSearchContent && (halfEditor?.content ?? wordSearchContent)
   const soutienPhraseContent = soutienPhrases && (halfEditor?.content ?? soutienPhrases)
   const audioSeries = audioOrderContent && (halfEditor?.content ?? audioOrderContent)
-  const arithmeticInstruction = halfEditor?.content?.instruction ?? activeBlock.libreInstruction ?? genericContent?.instruction ??
+  const savedArithmeticInstruction = removePrintScaleInstruction(activeBlock.libreInstruction)
+  const migratedArithmeticInstruction = legacyFloorboard || savedArithmeticInstruction !== activeBlock.libreInstruction
+    ? arithmeticContent?.instruction : undefined
+  const arithmeticInstruction = halfEditor?.content?.instruction ?? migratedArithmeticInstruction ?? savedArithmeticInstruction ?? genericContent?.instruction ??
     activeSheet?.blocks[safeBlockIndex]?.instruction ?? ''
   const savedAcm = activeBlock.libreItems?.find((item) => item.acm && item.acmStepOffset === undefined)
   const acm = liveAcm ? savedAcm?.acm ?? getAcmActivity(activeBlock.exerciseType) : undefined

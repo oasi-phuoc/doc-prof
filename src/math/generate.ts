@@ -6,6 +6,10 @@ import { buildSplitProducts, buildUnitStrip, isMeasurementWorkshop, MEASURE_UNIT
   SPLIT_PRODUCTS, splitProductSize, UNIT_STRIPS_PER_SHEET, unitStripValues } from './measurement-workshop'
 import { geometryPractice, measureWithTwoUnits, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildMeasuredSegments, MEASURE_SEGMENTS, measuredSegmentLengths, SEGMENT_FIGURES_PER_SHEET } from './measured-segments'
+import { restoreDrawnSegments, TRACE_SEGMENTS, TRACE_FIGURES_PER_SHEET } from './trace-segments'
+import { POINT_FIGURES_PER_SHEET, POINTS_ON_LINES, restorePointsOnLines } from './points-on-lines'
+import { FLOORBOARD_PUZZLE } from './floorboard-puzzle'
+import { removePrintScaleInstruction } from './instructions'
 import { buildContours, CONTOURS_PER_SHEET, contourValues, FIGURE_CONTOURS } from './geometry-contours'
 import { SCHOOL_NAMING_COUNT, SCHOOL_NAMING_INK } from './figures-school'
 import { isShapeAnswerExercise, OBJECT_SHAPES, SHAPE_ANSWER_FORMATS, shapeAnswerColumns,
@@ -743,7 +747,7 @@ export function buildPage(
       block.libreItems.length < result.items.length
     const comparisonFormat = supportsComparisonAnswerFormat(block.exerciseType)
     const comparisonUsesLine = block.numeracyVariant !== 'pastilles'
-    const savedInstruction = block.libreInstruction
+    const savedInstruction = isTheory ? block.libreInstruction : removePrintScaleInstruction(block.libreInstruction)
     const oldSuperpositionInstruction = block.exerciseType === SUPERPOSITION_WORKSHOP &&
       /^(?:Entoure les figures rouges que tu dois retourner|Entoure les figures rouges que tu peux superposer)/u.test(savedInstruction ?? '')
     const legacyEqualResults = block.exerciseType === DECIMAL_EQUAL_RESULTS && block.libreItems?.length &&
@@ -751,9 +755,13 @@ export function buildPage(
     const outdatedInstruction =
       oldSuperpositionInstruction ||
       block.exerciseType === MEASURE_SEGMENTS &&
-        /^Imprimez? à 100 %\.\s+Utilisez? une règle\.$/u.test(savedInstruction ?? '') ||
+        /^Utilisez? une règle\.$/u.test(savedInstruction ?? '') ||
+      block.exerciseType === TRACE_SEGMENTS &&
+        /^Commencez? chaque segment au point donné\.$/u.test(savedInstruction ?? '') ||
+      block.exerciseType === POINTS_ON_LINES && savedInstruction === 'Place les points à la bonne distance.' ||
+      block.exerciseType === FLOORBOARD_PUZZLE && /^Mesurez? les longueurs avec une règle\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === MEASURE_UNIT_STRIP &&
-        /^Imprimez? à 100 %\.\s+Reportez? la longueur de la bande colorée\.$/u.test(savedInstruction ?? '') ||
+        /^Reportez? la longueur de la bande colorée\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === geometryPractice.units &&
         savedInstruction === 'Comparez les deux bandes. Comptez les unités de chaque taille.' ||
       block.exerciseType === MEASUREMENT_RULER &&
@@ -870,6 +878,10 @@ export function buildPage(
       : isFishingPractice(block.exerciseType) ? selectedItems.slice(0, 1).map(item =>
         block.exerciseType === FISHING_MULTIPLICATION && item.illustratedArithmetic?.kind !== 'fishing' && result.items[0]
           ? { ...result.items[0], libreId: item.libreId, libreLocked: item.libreLocked, points: item.points } : item)
+      : block.exerciseType === FLOORBOARD_PUZZLE ? selectedItems.slice(0, 1).map(item =>
+        item.measurementWorkshop?.floorboardPuzzle || !result.items[0] ? item : {
+          ...item, measurementWorkshop: result.items[0].measurementWorkshop, answer: result.items[0].answer,
+        })
       : multiplicationPictures ? selectedItems.slice(0, MULTIPLICATION_PICTURE_QUESTION_LIMIT)
       : isClosestResultPractice(block.exerciseType) ? closestResultItems(selectedItems, result.items, block.count, block.closestDecoyCount)
       : integerTrack || isArithmeticMosaic(block.exerciseType) ? selectedItems.map((item, i) => {
@@ -918,6 +930,16 @@ export function buildPage(
         originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
       }
       const workshop = originalItem.measurementWorkshop
+      if (workshop && block.exerciseType === TRACE_SEGMENTS && !workshop.drawnSegments) {
+        const measurementWorkshop = restoreDrawnSegments(workshop, result.items[index]?.measurementWorkshop?.drawnSegments)
+        if (measurementWorkshop !== workshop) originalItem = { ...originalItem, measurementWorkshop,
+          answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
+      }
+      if (workshop && block.exerciseType === POINTS_ON_LINES && !workshop.pointDistances) {
+        const settings = result.items[index]?.measurementWorkshop?.pointDistances ?? result.items[0]?.measurementWorkshop?.pointDistances
+        const measurementWorkshop = restorePointsOnLines(workshop, settings)
+        originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
+      }
       if (workshop && block.exerciseType === MEASURE_SEGMENTS && !workshop.measuredSegments) {
         const lengths = measuredSegmentLengths(workshop)
         if (lengths) {
@@ -1219,10 +1241,10 @@ export function buildPage(
         (!savedInstruction || savedInstruction === previousSquirrelInstruction || savedInstruction === squirrelInstruction())
         ? squirrelInstruction(items[0].mentalPractice.trail)
         : block.exerciseType === pictureMathTypes.bee && items[0]?.pictureMath?.kind === 'bee'
-        ? block.libreInstruction ?? beeMazeInstruction(items[0].pictureMath.beeTargetMax)
+        ? savedInstruction ?? beeMazeInstruction(items[0].pictureMath.beeTargetMax)
         : block.exerciseType === pictureMathTypes.birds
-          ? block.libreInstruction && !isFeederDefaultInstruction(block.libreInstruction)
-            ? block.libreInstruction : feederInstruction(feederDecoyCount(block.feederDecoyCount))
+          ? savedInstruction && !isFeederDefaultInstruction(savedInstruction)
+            ? savedInstruction : feederInstruction(feederDecoyCount(block.feederDecoyCount))
         : isFishingPractice(block.exerciseType) && items[0]?.illustratedArithmetic?.kind === 'fishing'
           ? (() => {
             const { operation, decoyCount } = items[0].illustratedArithmetic
@@ -1385,6 +1407,8 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
   if (type === FIGURE_CONTOURS) return a5 ? 1 : CONTOURS_PER_SHEET
   if (type === MEASURE_SEGMENTS) return a5 ? 1 : SEGMENT_FIGURES_PER_SHEET
+  if (type === TRACE_SEGMENTS) return a5 ? 1 : TRACE_FIGURES_PER_SHEET
+  if (type === POINTS_ON_LINES) return a5 ? 1 : POINT_FIGURES_PER_SHEET
   if (type === MEASURE_UNIT_STRIP || type === geometryPractice.units) return a5 ? 1 : UNIT_STRIPS_PER_SHEET
   if (type === MEASUREMENT_RULER) return a5 ? RULER_QUESTIONS_PER_SHEET / 2 : RULER_QUESTIONS_PER_SHEET
   if (type === SUPERPOSITION_WORKSHOP) return a5 ? 1 : 2
@@ -1609,6 +1633,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           const slice = {
             ...block,
             ...headingForSlice(block, offset, block.items),
+            ...([TRACE_SEGMENTS, POINTS_ON_LINES].includes(block.exerciseType) && { instruction: block.instruction }),
             sourceBlockIndex,
             itemOffset: offset,
             document: offset === 0 ? block.document : undefined,

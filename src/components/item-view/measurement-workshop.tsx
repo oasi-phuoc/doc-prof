@@ -1,6 +1,7 @@
 import type { DrawingMark, MeasurementWorkshop } from '@/math/measurement-workshop'
 import { twoUnitReferences } from '@/math/geometry-curriculum-practice'
-import { SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH } from '@/math/measured-segments'
+import { SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH, segmentColors } from '@/math/measured-segments'
+import { traceSegmentExample, traceSegmentNames } from '@/math/trace-segments'
 import { renderMathInstruction } from '@/components/sheet-copy'
 import './worksheet-practice.css'
 
@@ -8,11 +9,13 @@ function Mark({ mark }: { mark: DrawingMark }) {
   const className = mark.solution ? 'measurement-solution'
     : 'emphasis' in mark && mark.emphasis ? 'measurement-emphasis'
       : 'outline' in mark && mark.outline ? 'measurement-outline' : undefined
-  if (mark.kind === 'text') return <text className={className} x={mark.at[0]} y={mark.at[1]} textAnchor={mark.align ?? 'middle'}>{mark.text}</text>
+  if (mark.kind === 'text') return <text className={className} x={mark.at[0]} y={mark.at[1]} textAnchor={mark.align ?? 'middle'}
+    style={mark.fill ? { fill: mark.fill } : undefined}>{mark.text}</text>
   if (mark.kind === 'circle') return <circle className={className} cx={mark.at[0]} cy={mark.at[1]} r={mark.radius} fill={mark.fill} />
   if (mark.kind === 'path') return <path className={className} d={mark.d} transform={`translate(${mark.at.join(' ')})`} fill="none" />
   const points = mark.points.map(([x, y]) => `${x},${y}`).join(' ')
-  if (mark.kind === 'polygon') return <polygon className={className} points={points} fill={mark.fill} />
+  if (mark.kind === 'polygon') return <polygon className={className} points={points} fill={mark.fill}
+    style={mark.stroke ? { stroke: mark.stroke } : undefined} />
   const ends = mark.endMarks ? [0, mark.points.length - 1] : []
   const stroke = mark.stroke ? { stroke: mark.stroke } : undefined
   return <g className={className}>
@@ -39,7 +42,8 @@ export function MeasurementDrawing({ activity, show, alt }: {
       style={activity.physical ? { width: width + 'mm', height: height + 'mm' }
         : splitProducts ? { width: `min(100%, ${width * 8}px)` } : undefined}
       viewBox={`0 0 ${width} ${height}`} role="img" aria-label={alt}>
-      {measuredSegments && <rect className="measured-segments-frame" x=".25" y=".25" width={width - .5} height={height - .5} rx="1.5" />}
+      {(measuredSegments || activity.drawnSegments) && <rect className={measuredSegments ? 'measured-segments-frame' : 'drawn-segments-frame'}
+        x=".25" y=".25" width={width - .5} height={height - .5} rx="1.5" />}
       {grid && <g className="measurement-grid">
         {axis(grid.x, width, grid.step).map(x => <line key={'x' + x} x1={x} y1="0" x2={x} y2={height} />)}
         {axis(grid.y, height, grid.step).map(y => <line key={'y' + y} x1="0" y1={y} x2={width} y2={y} />)}
@@ -85,12 +89,54 @@ function MeasuredSegmentsView({ activity, show }: { activity: MeasurementWorksho
   </div>
 }
 
+export function TraceSegmentExample() {
+  return <figure className="trace-segment-example">
+    <figcaption>
+      <strong>Exemple · XY = 4 cm</strong>
+      <p>Placez le 0 de la règle sur X. Marquez Y à 4 cm, puis reliez les deux points.</p>
+    </figcaption>
+    <MeasurementDrawing activity={traceSegmentExample} show alt="Le point X est sur le zéro de la règle et le point Y est sur 4 cm." />
+  </figure>
+}
+
+function DrawnSegmentsView({ activity, show }: { activity: MeasurementWorkshop; show: boolean }) {
+  const points = activity.drawnSegments!.segments.map(({ startsAtSecond }, i) => traceSegmentNames[i]![Number(startsAtSecond)])
+  return <div className="worksheet-practice drawn-segments-practice">
+    <MeasurementDrawing activity={activity} show={show}
+      alt={show ? 'Exemple de tracé des quatre segments' : `Points de départ ${points.join(', ')}`} />
+    <ul className="drawn-segments-lengths">
+      {activity.questions.map(({ prompt }, i) => <li key={i} style={{ borderColor: segmentColors[i] }}>{prompt}</li>)}
+    </ul>
+  </div>
+}
+
+function PointsOnLinesView({ activity, show }: { activity: MeasurementWorkshop; show: boolean }) {
+  const [first, second, distance] = activity.questions
+  const { crossing, lines } = activity.pointDistances!
+  return <div className="worksheet-practice points-on-lines-practice">
+    {[first, second].map(task => <p key={task!.prompt}>{renderMathInstruction(task!.prompt)}</p>)}
+    <MeasurementDrawing activity={activity} show={show}
+      alt={crossing ? `Les droites ${lines[0]} et ${lines[1]} se croisent en O.` : `La droite ${lines[0]} passe par O.`} />
+    <div className="practice-row">
+      <p>{distance!.prompt}</p>
+      <span className="practice-answer">{show && <b className="practice-correct">{distance!.solution}</b>}</span>
+    </div>
+  </div>
+}
+
 export function MeasurementWorkshopView({ activity, show, draftGrid }: {
   activity: MeasurementWorkshop
   show: boolean
   draftGrid: boolean
 }) {
   if (activity.measuredSegments) return <MeasuredSegmentsView activity={activity} show={show} />
+  if (activity.drawnSegments) return <DrawnSegmentsView activity={activity} show={show} />
+  if (activity.pointDistances) return <PointsOnLinesView activity={activity} show={show} />
+  if (activity.floorboardPuzzle) return <div className="floorboard-practice">
+    <MeasurementDrawing activity={activity} show={show} alt={show
+      ? `Plancher avec une ouverture noire. ${activity.questions[0]?.solution}`
+      : 'Plancher avec une ouverture noire. Les planches proposées sont en dessous, dans différentes orientations.'} />
+  </div>
   const { splitProducts, unitStrip, twoUnits } = activity
   const letterTables = activity.questions.some(({ choiceTable }) => choiceTable)
   const stripExercise = unitStrip || twoUnits

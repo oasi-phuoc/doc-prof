@@ -4,8 +4,11 @@ import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, sequenceValues, squareCollection, SQUARE_COLLECTION_MAX_SIDE, type NumberWorkshop } from './numeracy-workshop'
-import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildPointsAtDistance, buildSplitProducts, buildUnitStrip, MEASURE_UNIT_STRIP, SPLIT_PRODUCTS, splitProductSize, unitStripValues, type MeasurementWorkshop } from './measurement-workshop'
+import { buildAngleComparison, buildAreaCutout, buildSplitProducts, buildUnitStrip, MEASURE_UNIT_STRIP, SPLIT_PRODUCTS, splitProductSize, unitStripValues, type MeasurementWorkshop } from './measurement-workshop'
 import { buildMeasuredSegments, MAX_MEASURED_SEGMENT_MM, MEASURE_SEGMENTS, measuredSegmentLengths, segmentLabels } from './measured-segments'
+import { buildDrawnSegments, restoreDrawnSegments, TRACE_SEGMENTS, traceSegmentNames, traceUnitBounds, traceUnitFactors } from './trace-segments'
+import { buildPointsOnLines, restorePointsOnLines, POINTS_ON_LINES, POINT_DISTANCE_MIN, POINT_DISTANCE_MAX_CROSS, POINT_DISTANCE_MAX_STRAIGHT } from './points-on-lines'
+import { buildFloorboardPuzzle, floorboardPuzzle, FLOORBOARD_PUZZLE, FLOORBOARD_MAX_CORRECT, FLOORBOARD_MAX_DISTRACTORS } from './floorboard-puzzle'
 import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, buildSkiChart, chartExerciseTypes, type ReadingChart } from './reading-charts'
 import { numberRiddle } from './number-riddles'
 import { createRng } from './rng'
@@ -23,8 +26,8 @@ import { measurementWorkshopGeometryEditor } from './libre-measurement-workshops
 import { isMeasurementWorkshop } from './measurement-workshop'
 
 const measurementTypes = new Set([
-  MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, 'grandeurs-trace-et-mesure',
-  'grandeurs-sur-la-ligne', 'figures-comparer-angles', 'mesures-aires-decompositions', SPLIT_PRODUCTS,
+  MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, TRACE_SEGMENTS,
+  POINTS_ON_LINES, 'figures-comparer-angles', 'mesures-aires-decompositions', SPLIT_PRODUCTS,
 ])
 
 export function hasEditableWorkshop(type: string): boolean {
@@ -200,8 +203,6 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
   }
   if (item.measurementWorkshop) {
     const { marks } = item.measurementWorkshop
-    const segments = marks.flatMap(mark => mark.kind === 'line' && mark.points.length === 2 ? [mark] : [])
-    const lengths = segments.map(({ points }) => points[1]![0] - points[0]![0])
     const updated = (measurementWorkshop: MeasurementWorkshop): Partial<MathItem> => ({
       measurementWorkshop,
       answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · '),
@@ -239,17 +240,41 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
         Math.max(a!, b!) * length! > 108 ? 'Les segments doivent tenir à leur taille réelle sur la fiche.'
           : updated(buildUnitStrip(length!, a!, b!, variant)))
     }
-    if (type === 'grandeurs-trace-et-mesure' && lengths.length === 3) {
-      return model(lengths.map((value, index) => control(`Longueur ${['AB', 'CD', 'EF'][index]} (mm)`, value, 1, 100)),
-        ([ab, cd, ef]) => updated(buildDrawnSegments(ab!, cd!, ef!)), mathObjects('Segment', 'Segments', lengths.length))
+    if (type === TRACE_SEGMENTS) {
+      const data = restoreDrawnSegments(item.measurementWorkshop).drawnSegments
+      if (!data) return undefined
+      return model(data.segments.map(({ lengthMm, unit }, index) => {
+        const [min, max] = traceUnitBounds[unit]
+        return control(`Longueur ${traceSegmentNames[index]} (${unit})`, lengthMm / traceUnitFactors[unit], min, max, false)
+      }),
+      values => {
+        const segments = data.segments.map((task, index) =>
+          ({ ...task, lengthMm: values[index]! * traceUnitFactors[task.unit] }))
+        if (segments.some(task => task.unit === 'mm' && !Number.isInteger(task.lengthMm - .5))) {
+          return 'En millimètres, choisissez une longueur qui se termine par ,5.'
+        }
+        return updated(buildDrawnSegments({ ...data, segments }))
+      }, mathObjects('Segment', 'Segments', data.segments.length))
     }
-    if (type === 'grandeurs-sur-la-ligne') {
-      const positions = marks.flatMap(mark => mark.kind === 'circle' && mark.solution ? [mark.at] : [])
-      const [a, b, c, d] = positions
-      if (!a || !b) return undefined
-      return model([control('Distance de O à A (mm)', (b[0] - a[0]) / 2, 1, 50),
-        ...(c && d ? [control('Distance de O à C (mm)', (d[1] - c[1]) / 2, 1, 28)] : [])], ([horizontal, vertical]) =>
-        updated(buildPointsAtDistance(horizontal!, vertical)))
+    if (type === POINTS_ON_LINES) {
+      const pointDistances = restorePointsOnLines(item.measurementWorkshop).pointDistances!
+      const { crossing, points, distances, rotation } = pointDistances
+      const max = crossing ? POINT_DISTANCE_MAX_CROSS : POINT_DISTANCE_MAX_STRAIGHT
+      return model([
+        { ...control('Variante', Number(crossing), 0, 1), options: ['Une droite', 'Deux droites'] },
+        ...points.map((point, i) => control(`Distance de O à ${point} (mm)`, distances[i]!, POINT_DISTANCE_MIN, max)),
+      ], ([variant, first, second]) => {
+        const nextMax = variant ? POINT_DISTANCE_MAX_CROSS : POINT_DISTANCE_MAX_STRAIGHT
+        return updated(buildPointsOnLines({ ...pointDistances, crossing: Boolean(variant), rotation: rotation || 30,
+          distances: [Math.min(first!, nextMax), Math.min(second!, nextMax)] }))
+      })
+    }
+    if (type === FLOORBOARD_PUZZLE) {
+      const puzzle = item.measurementWorkshop.floorboardPuzzle ?? floorboardPuzzle(createRng(27)).floorboardPuzzle!
+      return model([
+        control('Nombre de planches correctes', puzzle.correctCount, 1, FLOORBOARD_MAX_CORRECT),
+        control('Nombre de leurres', puzzle.distractorCount, 0, FLOORBOARD_MAX_DISTRACTORS),
+      ], ([correctCount, distractorCount]) => updated(buildFloorboardPuzzle({ ...puzzle, correctCount: correctCount!, distractorCount: distractorCount! })))
     }
     if (type === 'figures-comparer-angles') {
       const rays = marks.flatMap(mark => mark.kind === 'line' && mark.points.length === 3 ? [mark.points] : [])

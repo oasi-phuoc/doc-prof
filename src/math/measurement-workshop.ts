@@ -4,6 +4,9 @@ import { CONTOURS_PER_SHEET, FIGURE_CONTOURS } from './geometry-contours'
 import { areaPracticeDefinitions, type AreaPracticeValues } from './area-practice'
 import { volumeWorkshopDefinitions } from './volume-workshops'
 import { MEASURE_SEGMENTS, measuredSegmentFigures, SEGMENT_FIGURES_PER_SHEET, type MeasuredSegments } from './measured-segments'
+import { drawSegments, TRACE_SEGMENTS, TRACE_FIGURES_PER_SHEET, type DrawnSegments } from './trace-segments'
+import { pointsAtDistance, POINTS_ON_LINES, POINT_FIGURES_PER_SHEET, type PointsOnLines } from './points-on-lines'
+import { FLOORBOARD_INSTRUCTION, FLOORBOARD_PUZZLE, floorboardPuzzle, type FloorboardPuzzle } from './floorboard-puzzle'
 import { calcBound } from './difficulty'
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import type { Difficulty, ExerciseType, MathItem } from './types'
@@ -26,7 +29,7 @@ const splitProductColors = [
 type SplitProductColors = readonly [typeof splitProductColors[number], typeof splitProductColors[number]]
 export type DrawingMark =
   | { kind: 'line' | 'polygon'; points: Point[]; fill?: string; stroke?: string; endMarks?: boolean; dashed?: boolean; solution?: boolean; emphasis?: boolean }
-  | { kind: 'text'; at: Point; text: string; align?: 'start' | 'middle' | 'end'; solution?: boolean }
+  | { kind: 'text'; at: Point; text: string; align?: 'start' | 'middle' | 'end'; fill?: string; solution?: boolean }
   | { kind: 'circle'; at: Point; radius: number; fill?: string; solution?: boolean; outline?: boolean }
   | { kind: 'path'; at: Point; d: string; solution?: boolean }
 
@@ -44,6 +47,9 @@ export type MeasurementWorkshop = {
   unitStrip?: { variant: number; labels: [string, string] }
   twoUnits?: { lengths: [number, number]; multiple: number; index: number }
   measuredSegments?: MeasuredSegments
+  drawnSegments?: DrawnSegments
+  pointDistances?: PointsOnLines
+  floorboardPuzzle?: FloorboardPuzzle
 }
 
 const line = (points: Point[], options: Partial<Omit<Extract<DrawingMark, { points: Point[] }>, 'kind' | 'points'>> = {}): DrawingMark =>
@@ -186,51 +192,6 @@ export function buildUnitStrip(unit: number, a: number, b: number, variant = 0):
   }
 }
 
-function drawSegments(rng: Rng): MeasurementWorkshop {
-  const length = pick(rng, [6, 7, 8, 9])
-  const shorter = pick(rng, [25, 32, 45])
-  return buildDrawnSegments(length * 10, shorter, 100)
-}
-
-export function buildDrawnSegments(ab: number, cd: number, ef: number): MeasurementWorkshop {
-  return { width: 119, height: 65, physical: true, marks: [
-    circle(12, 20, .65, '#233950'), text(12, 16, 'A'),
-    circle(12, 40, .65, '#233950'), text(12, 36, 'C'),
-    circle(12, 60, .65, '#233950'), text(12, 56, 'E'),
-    line([[12, 20], [12 + ab, 20]], { solution: true, endMarks: true }),
-    line([[12, 40], [12 + cd, 40]], { solution: true, endMarks: true }),
-    line([[12, 60], [12 + ef, 60]], { solution: true, endMarks: true }),
-    text(12 + ab, 16, 'B', true), text(12 + cd, 36, 'D', true), text(12 + ef, 56, 'F', true),
-  ], questions: [
-    question(`Trace à droite de chaque point.   AB = ${format(ab / 100)} dm · CD = ${cd} mm · EF = ${format(ef / 100)} dm.`,
-      `AB = ${format(ab / 10)} cm · CD = ${format(cd / 10)} cm · EF = ${format(ef / 10)} cm`),
-  ] }
-}
-
-function pointsAtDistance(rng: Rng, level: Difficulty): MeasurementWorkshop {
-  const horizontal = pick(rng, [20, 25, 30, 35])
-  const vertical = pick(rng, [15, 20, 25])
-  return buildPointsAtDistance(horizontal, level !== 'facile' ? vertical : undefined)
-}
-
-export function buildPointsAtDistance(horizontal: number, vertical?: number): MeasurementWorkshop {
-  const x = 59, y = 34
-  const cross = vertical !== undefined
-  const points: { x: number; y: number; label: string }[] = [
-    { x: x - horizontal, y, label: 'A' }, { x: x + horizontal, y, label: 'B' },
-    ...(cross ? [{ x, y: y - vertical, label: 'C' }, { x, y: y + vertical, label: 'D' }] : []),
-  ]
-  return { width: 119, height: cross ? 69 : 49, physical: true, marks: [
-    line([[6, y], [113, y]]), text(113, y - 3, 'd'),
-    ...(cross ? [line([[x, 4], [x, 65]]), text(x + 4, 6, 'e')] : []),
-    circle(x, y, .7, '#233950'), text(x + 4, y - 3, 'O'),
-    ...points.flatMap(point => [circle(point.x, point.y, .7, '#135b44', true), text(point.x + (cross && point.x === x ? 5 : 0), point.y - 3, point.label, true)]),
-  ], questions: [
-    question(`Sur d, place A à ${format(horizontal / 10)} cm à gauche de O. Place B à la même distance à droite de O.`, `AB = ${format(2 * horizontal / 10)} cm.`),
-    ...(cross ? [question(`Sur e, place C et D à ${vertical} mm de O. Mets C au-dessus de O.`, `C au-dessus de O. D au-dessous. CD = ${2 * vertical} mm.`)] : []),
-  ] }
-}
-
 function brokenRoutes(rng: Rng): MeasurementWorkshop {
   const a = pick(rng, [15, 20, 25])
   const b = pick(rng, [16, 24, 32])
@@ -248,34 +209,6 @@ export function buildBrokenRoutes(a: number, b: number, shortest: number): Measu
     question('Mesure les deux lignes brisées. Quelle est la plus longue ?', `A = ${a + b} mm · B = ${shortest} mm. A est la plus longue.`),
     question('De combien dois-tu prolonger la plus courte pour obtenir la même longueur ?', `${a + b - shortest} mm`),
   ] }
-}
-
-function floorboards(rng: Rng): MeasurementWorkshop {
-  const measure = pick(rng, [1, 1.2, 1.4])
-  const lengths = shuffle(rng, [25, 35, 40, 48]).map(length => Math.round(length * measure))
-  const first = Math.round(25 * measure), second = Math.round(48 * measure)
-  return buildFloorboards(lengths, first + second, lengths.map(() => 17 + int(rng, 0, 14)))
-}
-
-export function buildFloorboards(lengths: number[], target: number, starts: number[]): MeasurementWorkshop {
-  const names = ['A', 'B', 'C', 'D']
-  const pairs = lengths.flatMap((length, i) => lengths.flatMap((other, j) =>
-    j > i && length + other === target ? [[i, j]] : []))
-  return {
-    values: [target, ...lengths, ...starts],
-    width: 119, height: 64, physical: true,
-    marks: [
-      text(15, 6, 'Espace'), line([[16, 10], [16 + target, 10]], { endMarks: true }),
-      ...lengths.flatMap((length, i) => {
-        const x = starts[i]!, y = 18 + 11 * i
-        return [text(x - 5, y + 4, names[i]!), polygon(rectangle(x, y, length, 6), colors[1])]
-      }),
-    ],
-    questions: [
-      question('Mesure l’espace et les planches. Trouve deux planches qui remplissent exactement l’espace.', pairs.map(([i, j]) =>
-        `${names[i!]} et ${names[j!]} · ${lengths[i!]} + ${lengths[j!]} = ${target} mm.`).join(' · ')),
-    ],
-  }
 }
 
 function splitProducts(rng: Rng, difficulty: Difficulty): MeasurementWorkshop {
@@ -562,10 +495,10 @@ const definitions = {
   ...volumeWorkshopDefinitions,
   [MEASURE_SEGMENTS]: ['grandeurs-mesures', 'Segments à mesurer et à comparer', '', (rng: Rng) => measuredSegmentFigures(rng, 1)[0]!],
   [MEASURE_UNIT_STRIP]: ['grandeurs-mesures', 'Petits traits et bande unité', '', unitStrip],
-  'grandeurs-trace-et-mesure': ['grandeurs-mesures', 'Trace et mesure', 'Imprime à 100 %. Commence chaque segment au point donné.', drawSegments],
-  'grandeurs-sur-la-ligne': ['grandeurs-mesures', 'Sur la ligne', 'Imprime à 100 %. Place les points à la bonne distance.', pointsAtDistance],
-  'grandeurs-comparer-trajets': ['grandeurs-mesures', 'Deux lignes brisées', 'Imprime à 100 %. Compare les longueurs des trajets.', brokenRoutes],
-  'grandeurs-mesurer-plancher': ['grandeurs-mesures', 'Planches pour le plancher', 'Imprime à 100 %. Mesure les longueurs avec une règle.', floorboards],
+  [TRACE_SEGMENTS]: ['grandeurs-mesures', 'Trace et mesure', 'Tracez la longueur de chaque segment.', drawSegments],
+  [POINTS_ON_LINES]: ['grandeurs-mesures', 'Sur les lignes', 'Placez les points à la bonne distance.', pointsAtDistance],
+  'grandeurs-comparer-trajets': ['grandeurs-mesures', 'Deux lignes brisées', 'Compare les longueurs des trajets.', brokenRoutes],
+  [FLOORBOARD_PUZZLE]: ['grandeurs-mesures', 'Planches pour le plancher', FLOORBOARD_INSTRUCTION, floorboardPuzzle],
   [MEASURE_SQUARE_UNITS]: ['grandeurs-mesures', 'Compter les carreaux et les demi-carreaux', 'Un carreau entier couvre 1 cm². Deux demi-carreaux font un carreau entier.', areaInSquares],
   [MEASURE_ELAPSED_TIME]: ['grandeurs-mesures', 'Calculer la durée d’un trajet', 'Lisez les heures sur la frise. Calculez le temps qui passe.', durationOnTimeline],
   [BALANCE_WEIGHTS]: ['grandeurs-mesures', 'Trouver la masse sur une balance en équilibre', 'Observez la balance. Lisez les masses des poids en grammes.', balanceWeights],
@@ -574,9 +507,9 @@ const definitions = {
   'figures-points-et-intersection': [SHAPE_PROPERTIES_TOPIC, 'Points alignés et intersection', 'Trace les droites à la règle.', alignedPoints],
   'figures-familles-quadrilateres': [SHAPE_PROPERTIES_TOPIC, 'Classer les quadrilatères', 'Observe les longueurs des côtés, les angles et les côtés parallèles.', classifyFigures],
   'mesures-perimetres-caches': ['perimetres', 'Périmètres sous le nuage', 'Utilise les longueurs données pour répondre.', hiddenSides],
-  'mesures-perimetres-segments': ['perimetres', 'Mesurer le périmètre à la règle', 'Imprime à 100 %. Mesure le contour de chaque figure.', polygonMeasures],
-  'mesures-aires-decompositions': ['aires', 'Décompositions', 'Imprime à 100 %. Tous les angles de la figure sont droits.', cutout],
-  'mesures-aires-papiers-a-trier': ['aires', 'Papiers à trier', 'Imprime à 100 %. Les figures sont des rectangles.', areasToSort],
+  'mesures-perimetres-segments': ['perimetres', 'Mesurer le périmètre à la règle', 'Mesure le contour de chaque figure.', polygonMeasures],
+  'mesures-aires-decompositions': ['aires', 'Décompositions', 'Tous les angles de la figure sont droits.', cutout],
+  'mesures-aires-papiers-a-trier': ['aires', 'Papiers à trier', 'Les figures sont des rectangles.', areasToSort],
   'mesures-aires-metamorphoses': ['aires', 'Métamorphoses', 'Découpe ou déplace des parties de la figure pour former un rectangle.', metamorphosis],
   [SPLIT_PRODUCTS]: ['multiplication', 'Calculs organisés sur un quadrillage', 'Utilisez les deux rectangles pour décomposer le produit.', splitProducts],
 } satisfies Record<string, Definition>
@@ -587,8 +520,10 @@ export const measurementWorkshopTypes: ExerciseType[] = Object.entries(definitio
   instruction, visual: 'geo', supportsNumberRange: false, preferredColumns: 1,
   preferredCount: id === FIGURE_CONTOURS ? CONTOURS_PER_SHEET
     : id === MEASURE_UNIT_STRIP || id === geometryPractice.units ? UNIT_STRIPS_PER_SHEET
-      : id === MEASURE_SEGMENTS ? SEGMENT_FIGURES_PER_SHEET : 1,
-  maxCount: 8,
+      : id === MEASURE_SEGMENTS ? SEGMENT_FIGURES_PER_SHEET
+        : id === TRACE_SEGMENTS ? TRACE_FIGURES_PER_SHEET
+          : id === POINTS_ON_LINES ? POINT_FIGURES_PER_SHEET : 1,
+  maxCount: id === FLOORBOARD_PUZZLE ? 1 : 8,
 }))
 
 export function isMeasurementWorkshop(type: string): boolean {
@@ -599,7 +534,7 @@ export function measurementWorkshopItems(type: string, count: number, rng: Rng, 
   if (!isMeasurementWorkshop(type)) return undefined
   const [, , , build] = definitions[type as keyof typeof definitions]
   const variants = shuffle(rng, [0, 1, 2, 3])
-  const size = Math.min(count, 8)
+  const size = type === FLOORBOARD_PUZZLE ? 1 : Math.min(count, 8)
   const workshops = type === geometryPractice.units ? twoUnitMeasurements(rng, size)
     : type === MEASURE_SEGMENTS ? measuredSegmentFigures(rng, size)
       : Array.from({ length: size }, (_, index) => type === 'mesures-aires-metamorphoses'

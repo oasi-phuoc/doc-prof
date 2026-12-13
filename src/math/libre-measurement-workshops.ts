@@ -4,7 +4,7 @@ import { areaHalfCells, buildFirstQuadrant, buildMissingPile, cubeLayers,
   geometryPractice, measureWithTwoUnits, planScale, readProtractor, reduceOnGrid, sharedPerimeter,
   TWO_UNITS_MAX_LENGTH, TWO_UNITS_MAX_REFERENCE_LENGTH, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildContours, contourBank, contourValues } from './geometry-contours'
-import { BALANCE_WEIGHTS, buildAlignedPoints, buildAreasToSort, buildBalanceWeights, buildBrokenRoutes, buildFloorboards,
+import { BALANCE_WEIGHTS, buildAlignedPoints, buildAreasToSort, buildBalanceWeights, buildBrokenRoutes,
   buildHiddenSides, buildLineRelationships, buildMetamorphosis, buildPolygonMeasures, buildQuadrilateralClassification,
   elapsedTime, lineRelationshipNames, MEASURE_ELAPSED_TIME, MEASURE_SQUARE_UNITS, quadrilateralNames, squareUnits,
   type DrawingMark, type MeasurementWorkshop } from './measurement-workshop'
@@ -127,19 +127,6 @@ const setups: Partial<Record<string, Setup>> = {
       const distance = (points: (typeof a)[number][], i: number) =>
         Math.round(Math.hypot(points[i + 1]![0] - points[i]![0], points[i + 1]![1] - points[i]![1]))
       return a && b ? [distance(a, 0), distance(a, 1), distance(b, 0) + distance(b, 1)] : []
-    },
-  },
-  'grandeurs-mesurer-plancher': {
-    fields: [field('Longueur de l’espace (mm)', 5, 102), ...letters(4).map(label => field('Longueur de la planche ' + label + ' (mm)', 2, 85))],
-    build: ([target, ...values]) => {
-      const boards = values.slice(0, 4)
-      return boards.some((a, i) => boards.slice(i + 1).some(b => a + b === target))
-        ? buildFloorboards(boards, target!, [17, 22, 25, 30]) : 'Deux planches doivent pouvoir remplir exactement l’espace.'
-    },
-    recover: saved => {
-      const target = saved.marks.find((mark): mark is Polygon => mark.kind === 'line' && Boolean(mark.endMarks))
-      return target ? [target.points[1]![0] - target.points[0]![0],
-        ...saved.marks.flatMap(mark => mark.kind === 'polygon' ? [mark.points[1]![0] - mark.points[0]![0]] : [])] : []
     },
   },
   'figures-droites-a-comparer': {

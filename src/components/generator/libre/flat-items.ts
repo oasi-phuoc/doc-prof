@@ -10,6 +10,8 @@ import { buildPage } from '@/math/generate'
 import { countingTypes, nextFrenchCountingCase } from '@/math/counting'
 import { ALL_OPERATIONS_PROBLEMS, isGroupedProblem, singleProblemOperation } from '@/math/grouped-problems'
 import { createRng } from '@/math/rng'
+import { POINTS_ON_LINES } from '@/math/points-on-lines'
+import { buildFloorboardPuzzle, FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import type { ExerciseBlock, MathItem, PageConfig } from '@/math/types'
 
@@ -82,7 +84,7 @@ export function rerollFlatActivity(
   const pageSeed = seed + pageIndex * 7919 + blockIndex * 10007
   const localSeed = right ? block.contentSeedTwin ?? block.contentSeed ?? 0 : block.contentSeed ?? 0
   const old = buildPage(pageAsConfig(page, { ...block, count: rightLibre?.count ?? block.count, libreItems: currentItems, libreInstruction: instruction }), pageSeed + localSeed, 1, seed)
-  const items = identifyItems(currentItems ?? old.items, activityId)
+  const items = identifyItems([POINTS_ON_LINES, FLOORBOARD_PUZZLE].includes(block.exerciseType) ? old.items : currentItems ?? old.items, activityId)
   const targeted = typeof target === 'string' ? new Set([target]) : target ? new Set(target) : null
   const eligible = (item: MathItem) => !item.libreLocked && (targeted
     ? Boolean(item.libreId && targeted.has(item.libreId))
@@ -163,6 +165,9 @@ export function rerollFlatActivity(
   const mixedConversions = block.exerciseType === 'tpm-conversions-mixte'
   const mixedProportions = block.exerciseType === 'tpm-proportion-kg'
   const matchingExercise = (item: MathItem, candidate: MathItem) => {
+    if (block.exerciseType === POINTS_ON_LINES) {
+      return candidate.measurementWorkshop?.pointDistances?.crossing === item.measurementWorkshop?.pointDistances?.crossing
+    }
     if (candidate.problemTemplateId !== item.problemTemplateId && problemTemplates?.has(candidate.problemTemplateId)) return false
     const clues = item.worksheetPractice?.priority?.printed
     if (clues) return candidate.worksheetPractice?.priority?.printed.join(',') !== clues.join(',')
@@ -197,8 +202,12 @@ export function rerollFlatActivity(
     problemTemplates?.add(replacement.problemTemplateId)
     const practice = replacement.worksheetPractice
     const count = item.worksheetPractice?.equalResults?.count
+    const floorboard = replacement.measurementWorkshop?.floorboardPuzzle
+    const currentFloorboard = item.measurementWorkshop?.floorboardPuzzle
+    const floorboardWorkshop = floorboard && currentFloorboard && buildFloorboardPuzzle({ ...currentFloorboard, seed: floorboard.seed })
     return {
       ...replacement,
+      ...(floorboardWorkshop && { measurementWorkshop: floorboardWorkshop, answer: floorboardWorkshop.questions[0]!.solution }),
       ...(practice?.equalResults && count !== undefined && {
         worksheetPractice: { ...practice, equalResults: { ...practice.equalResults, count } },
       }),

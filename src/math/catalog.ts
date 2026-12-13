@@ -970,7 +970,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(MEASUREMENT_RULER, MEASUREMENT_TOPIC, 'Lire les graduations', 'Mesurer un segment qui peut commencer après le zéro de la règle.', 'Écrivez la longueur de chaque segment dans l’unité indiquée.', 'geo', {
     preferredColumns: 1, preferredCount: RULER_QUESTIONS_PER_SHEET, maxCount: RULER_QUESTIONS_PER_SHEET, supportsNumberRange: false,
   }),
-  t('mesures-segments', 'conversions', 'Mesurer des segments à la règle', 'Mesurer des segments à taille réelle puis comparer leurs longueurs.', 'Imprimez à 100 %, puis mesurez chaque segment et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
+  t('mesures-segments', 'conversions', 'Mesurer des segments à la règle', 'Mesurer des segments à taille réelle puis comparer leurs longueurs.', 'Mesurez chaque segment et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
   t(RULER_SEGMENT_TYPE, 'conversions', 'Lire un segment sur une règle', 'Calculer une longueur avec les deux graduations d’une règle dessinée.', 'Trouvez la longueur de chaque segment.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(LENGTH_PRACTICE, 'conversions', 'Additionner des cm et des mm', 'Convertir en millimètres puis additionner deux longueurs.', 'Calculez chaque longueur totale en mm.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('conversions-longueur', 'conversions', 'Longueurs', 'km, hm, dam, m, dm, cm, mm.', 'Convertissez.', 'ligne', { preferredColumns: 2 }),

@@ -12,7 +12,7 @@ export const MAX_MEASURED_SEGMENT_MM = 100
 export const SEGMENT_ANSWER_WIDTH = 15
 export const SEGMENT_ANSWER_HEIGHT = 8
 export const segmentLabels = ['A', 'B', 'C', 'D'] as const
-const colors = ['#a62e45', '#225f94', '#247053', '#72459b']
+export const segmentColors = ['#a62e45', '#225f94', '#247053', '#72459b'] as const
 const width = 124
 const height = 61
 
@@ -116,7 +116,7 @@ export function buildMeasuredSegments(lengths: readonly number[], options: Optio
   const placed = placeSegments(lengths, createRng(seed))
   const measured = (length: number, inUnit: 'cm' | 'mm') => String(inUnit === 'cm' ? length / 10 : length).replace('.', ',')
   const answers = placed.map(({ answer }, i) => ({
-    at: answer, label: segmentLabels[i]!, color: colors[i]!, value: measured(lengths[i]!, unit),
+    at: answer, label: segmentLabels[i]!, color: segmentColors[i]!, value: measured(lengths[i]!, unit),
   }))
   const order = lengths.map((_, i) => i).sort((a, b) =>
     descending ? lengths[b]! - lengths[a]! : lengths[a]! - lengths[b]!).map(i => segmentLabels[i]!)
@@ -125,7 +125,7 @@ export function buildMeasuredSegments(lengths: readonly number[], options: Optio
   return {
     width, height, physical: true, values: [...lengths],
     marks: placed.flatMap(({ start, end, label }, i) => [
-      { kind: 'line' as const, points: [start, end], stroke: colors[i], endMarks: true },
+      { kind: 'line' as const, points: [start, end], stroke: segmentColors[i], endMarks: true },
       { kind: 'text' as const, at: [label[0], label[1] + 1] as Point, text: segmentLabels[i]! },
     ]),
     measuredSegments: { ...options, answers, order },

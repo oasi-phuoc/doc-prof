@@ -1,6 +1,8 @@
 import { GrammarCoTrueFalse } from '@/components/item-view/grammar-co-true-false'
 import { FractionChoiceTracks } from '@/components/item-view/worksheet-practice'
-import { TwoUnitReferences } from '@/components/item-view/measurement-workshop'
+import { TraceSegmentExample, TwoUnitReferences } from '@/components/item-view/measurement-workshop'
+import { TRACE_SEGMENTS } from '@/math/trace-segments'
+import { POINTS_ON_LINES } from '@/math/points-on-lines'
 import { fillsPictureActivityPage, SUBTRACTION_MENTAL, isMentalArithmetic, isPicturePyramid, mentalArithmeticSettings } from '@/math/arithmetic-pictures'
 import { MentalTable } from '@/components/item-view/mental-practice'
 import { isMentalTable, isOrganisedCalculation } from '@/math/mental-practice'
@@ -605,6 +607,9 @@ export function WorksheetSheet({
               </header>
               )}
               {continuedSlice && sharedCollectionInstructions}
+              {continuedSlice && [TRACE_SEGMENTS, POINTS_ON_LINES].includes(block.exerciseType) && instructionText &&
+                <p className="exercise-instruction">{renderMathInstruction(instructionText)}</p>}
+              {block.exerciseType === TRACE_SEGMENTS && <TraceSegmentExample />}
               {block.items[0]?.measurementWorkshop?.twoUnits && (
                 <TwoUnitReferences lengths={block.items[0].measurementWorkshop.twoUnits.lengths} />
               )}

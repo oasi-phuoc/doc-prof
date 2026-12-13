@@ -34,6 +34,14 @@ const address = new RegExp(`(?<!\\p{L})(${Object.keys(pronouns).join('|')})(?!\\
 const keepCase = (word: string, replacement: string) =>
   word[0] === word[0]?.toUpperCase() ? replacement[0]!.toUpperCase() + replacement.slice(1) : replacement
 
+export function removePrintScaleInstruction(instruction?: string): string | undefined {
+  const cleaned = instruction
+    ?.replace(/(^|[.!?\n][ \t]*)Imprimez?\s+à\s+100\s*%\s*,\s*puis\s+(\p{L})/giu,
+      (_, prefix: string, letter: string) => prefix + letter.toLocaleUpperCase('fr'))
+    .replace(/(^|[.!?\n][ \t]*)(?:\*\*)?Imprimez?(?:\*\*)?\s+à\s+100\s*%(?:\*\*)?(?:\.(?:\*\*)?|(?=\n|$))[ \t]*/giu, '$1')
+  return cleaned === instruction ? instruction : cleaned?.trim()
+}
+
 export function mathInstructionLines(text: string): string[] {
   const formal = text
     .replace(command, (_, prefix: string, markup: string, word: string) =>
