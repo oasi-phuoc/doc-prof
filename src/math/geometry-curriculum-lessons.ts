@@ -12,7 +12,7 @@ type Content = {
   steps: string[]
   recall: string
   context: string
-  examples: readonly [string, string, string][]
+  examples: readonly [string, string, string, MathTheoryGeometryGuide['examples'][number]['ruler']?][]
   visualAlt: string
   studyDiagram?: MathTheoryLesson['studyDiagram']
   illustration?: string
@@ -25,7 +25,7 @@ function lesson({ recall, context, examples, ...part }: Content): MathTheoryLess
     example: '',
     geometry: {
       objectives: [part.goal], recall, context,
-      examples: examples.map(([label, text, calculation]) => ({ label, text, calculation })),
+      examples: examples.map(([label, text, calculation, ruler]) => ({ label, text, calculation, ...(ruler && { ruler }) })),
     },
   }
 }
@@ -106,15 +106,18 @@ export const geometryCurriculumLessons = {
     words: [['Graduation', 'Trait qui repère une valeur sur la règle.'], ['Millimètre (mm)', 'Dixième de centimètre.'], ['Centimètre (cm)', 'Longueur de dix millimètres.']],
     steps: [
       'Je place la règle le long du segment.',
-      'Quand je peux, je place le zéro sous le premier point. Je lis la longueur sous le deuxième point.',
-      'Si je commence après 0, je lis les deux graduations. Je retire la plus petite de la plus grande.',
+      'Je place le 0 sous le point de départ.',
+      'Je lis la longueur sous le point d’arrivée.',
       'Pour tracer 4 cm, je marque un point à 0 et un autre à 4 cm. Je relie les deux points.',
     ],
     recall: 'Entre 0 et 1 cm, il y a dix intervalles de 1 mm.',
-    context: 'On veut couper une bande à la bonne longueur, même avec une règle dont le bord est abîmé.',
-    examples: [['Départ à zéro', 'L’extrémité tombe trois petits traits après le 5.', '5 cm et 3 mm = 53 mm.'], ['Départ décalé', 'Une extrémité est sur 2 cm et l’autre sur 7,5 cm.', '7,5 cm − 2 cm = 5,5 cm.']],
+    context: 'Le segment commence au 0. Il arrive au trait de 5,5 cm.',
+    examples: [
+      ['Départ à zéro', 'Je lis 5,5 cm à l’arrivée.', 'Le segment mesure 5,5 cm.', { startMm: 0, endMm: 55, guided: true }],
+      ['Départ décalé', 'Je pars de 2 cm. J’arrive à 7,5 cm. Je soustrais le départ.', '7,5 cm − 2 cm = 5,5 cm.', { startMm: 20, endMm: 75, guided: true }],
+    ],
     illustration: 'grandeurs-regle',
-    visualAlt: 'Sur la règle graduée, le segment part de 2 cm et arrive à 7,5 cm.',
+    visualAlt: 'Sur la règle graduée, le segment part de 0 et arrive à 5,5 cm.',
   }),
   'grandeurs-contenance': lesson({
     title: 'Comparer des quantités de liquide',

@@ -968,7 +968,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures', 'Reconnaître des figures de mêmes dimensions par déplacement ou retournement.', 2, 4),
-  t(MEASUREMENT_RULER, MEASUREMENT_TOPIC, 'Lire les graduations', 'Mesurer un segment qui peut commencer après le zéro de la règle.', 'Écrivez la longueur de chaque segment dans l’unité indiquée.', 'geo', {
+  t(MEASUREMENT_RULER, MEASUREMENT_TOPIC, 'Lire les graduations', 'Lisez la longueur en mm, cm ou dm sur une règle de 10, 20 ou 30 cm.', 'Écrivez la longueur de chaque segment dans l’unité indiquée.', 'geo', {
     preferredColumns: 1, preferredCount: RULER_QUESTIONS_PER_SHEET, maxCount: RULER_QUESTIONS_PER_SHEET, supportsNumberRange: false,
   }),
   t('mesures-segments', 'conversions', 'Mesurer des segments à la règle', 'Mesurer des segments à taille réelle puis comparer leurs longueurs.', 'Mesurez chaque segment et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),

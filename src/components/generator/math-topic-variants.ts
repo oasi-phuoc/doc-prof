@@ -28,7 +28,7 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
   const workshop = WORKSHOP_VARIANTS[type as GeometryWorkshopType]
   if (workshop) return Object.keys(workshop).map(geometryWorkshopVariant => ({
     geometryWorkshopVariant,
-    ...(type === SUPERPOSITION_WORKSHOP ? { count: geometryWorkshopVariant === 'retourner' ? 3 : 4 } : {}),
+    ...(type === SUPERPOSITION_WORKSHOP ? { count: 2 } : {}),
   }))
   switch (type) {
     case COUNT_COLLECTIONS:

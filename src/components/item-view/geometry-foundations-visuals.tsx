@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import { fmt } from '@/math/column-arith'
 import { elapsedTime, squareUnits, type MeasurementWorkshop } from '@/math/measurement-workshop'
 import { hiddenCubesExample, solidPlanExample } from '@/math/spatial-reasoning'
 import { townReliefIllustration } from '@/math/town-map-relief'
+import { RasterDiagram } from '@/components/math/RasterDiagram'
 import { RulerSegmentFigure } from './guided-practice'
 import { MeasurementScale } from './measurement-practice'
 import { MeasurementDrawing } from './measurement-workshop'
@@ -16,30 +16,46 @@ function drawing(activity: MeasurementWorkshop, label: string) {
 
 const mass = { kind: 'mass', unit: 'kg', step: 0.5, tick: 3 } as const
 const capacity = { kind: 'capacity', unit: 'mL', step: 50, tick: 5 } as const
-const duration = { kind: 'duration', unit: 'min', step: 5, tick: 3 } as const
+function DurationClock() {
+  return <div className="math-study-duration-clock">
+    <span>Départ<br /><strong>10 h</strong></span>
+    <RasterDiagram viewBox="0 0 100 100" role="img" aria-label="L’aiguille des minutes va du 12 au 3. Il passe 15 minutes.">
+      <circle cx="50" cy="50" r="47" fill="#fff" stroke="#30455a" strokeWidth="2" />
+      <path d="M50 22 A28 28 0 0 1 78 50 L50 50 Z" fill="#e2ddf6" />
+      <path d="M50 22 A28 28 0 0 1 77 43 M73 39 L77 44 L81 39" fill="none" stroke="#533987" strokeWidth="2.5" />
+      <path d="M50 50 V24" stroke="#30455a" strokeWidth="2.5" strokeDasharray="3 2" />
+      <path d="M35 40 L50 50 H76" fill="none" stroke="#30455a" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="50" cy="50" r="3" fill="#30455a" />
+      <g fill="#26394b" textAnchor="middle" fontSize="12" fontWeight="700">
+        <text x="50" y="18">12</text><text x="87" y="54">3</text>
+        <text x="50" y="91">6</text><text x="13" y="54">9</text>
+      </g>
+    </RasterDiagram>
+    <span>Fin<br /><strong>10 h 15</strong></span>
+  </div>
+}
+
+const instruments = [
+  { name: 'Règle graduée', quantity: 'Longueur', units: 'cm, m', example: '6 cm',
+    image: <RulerSegmentFigure segment={{ startMm: 0, endMm: 60, guided: false }} fullWidth /> },
+  { name: 'Balance', quantity: 'Masse (poids)', units: 'g, kg', example: '1,5 kg', image: <MeasurementScale scale={mass} /> },
+  { name: 'Verre doseur', quantity: 'Contenance', units: 'mL, L', example: '250 mL', image: <MeasurementScale scale={capacity} /> },
+  { name: 'Minuteur', quantity: 'Durée', units: 's, min', example: '15 min', image: <DurationClock /> },
+]
 
 export const geometryFoundationsVisuals: Record<string, ReactNode> = {
   [townReliefIllustration]: <TownMapReliefExample />,
   'formes-objets-quotidiens': <ShapesInObjectsExamples />,
   'formes-assembler-contours': <AssembledShapesExample />,
-  'grandeurs-identifier': <div className="math-study-measurement-overview">
-    <div>
-      <strong>Règle graduée</strong>
-      <RulerSegmentFigure segment={{ startMm: 0, endMm: 60, guided: false }} />
-      <span>Le segment mesure 6 cm.</span>
-    </div>
-    <div className="math-study-instruments">
-      {([['Balance', mass], ['Verre doseur', capacity], ['Minuteur', duration]] as const).map(([name, scale]) => (
-        <div key={name}>
-          <strong>{name}</strong>
-          <MeasurementScale scale={scale} />
-          <span>{fmt(scale.tick * scale.step)} {scale.unit}</span>
-        </div>
-      ))}
-    </div>
-  </div>,
+  'grandeurs-identifier': <table className="math-study-measurement-overview">
+    <thead><tr><th scope="col">Instrument</th><th scope="col">Ce que je mesure</th><th scope="col">Unités</th><th scope="col">Exemple</th></tr></thead>
+    <tbody>{instruments.map(({ name, quantity, units, example, image }) => <tr key={name}>
+      <th scope="row">{name}</th><td>{quantity}</td><td><strong>{units}</strong></td>
+      <td>{image}<strong>{example}</strong></td>
+    </tr>)}</tbody>
+  </table>,
   'grandeurs-regle': <div className="math-study-ruler">
-    <RulerSegmentFigure segment={{ startMm: 20, endMm: 75, guided: true }} showPositions fullWidth />
+    <RulerSegmentFigure segment={{ startMm: 0, endMm: 55, guided: true }} showPositions fullWidth />
   </div>,
   'grandeurs-superposition': drawing({
     width: 86, height: 34, questions: [],

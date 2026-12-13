@@ -4,7 +4,8 @@ export const measurementTheoryParts = [
   {
     illustration: 'grandeurs-identifier',
     title: 'Choisir ce que je mesure',
-    heading: 'Comment choisir l’instrument et l’unité ?',
+    heading: 'Pour choisir l’instrument et l’unité, regardez ce que vous voulez mesurer.',
+    studyContextAboveVisual: true,
     goal: 'Je reconnais la grandeur que je veux mesurer.',
     words: [['Grandeur', 'Ce que je peux mesurer. Par exemple la longueur ou la masse.'],
       ['Unité de mesure', 'Le repère choisi pour donner une mesure. Par exemple le cm.']],
@@ -14,15 +15,8 @@ export const measurementTheoryParts = [
       'Je choisis une unité adaptée. Pour la clé, je prends les centimètres.',
       'J’écris 6 cm. Je donne le nombre et son unité.',
     ],
-    studyExplanationTables: [{
-      introduction: 'Je choisis selon ce que je veux mesurer.',
-      headers: ['Grandeur', 'Instrument', 'Unité possible'],
-      widths: [31, 37, 32],
-      rows: [['Longueur', 'Règle', 'cm'], ['Masse', 'Balance', 'g ou kg'], ['Quantité de liquide', 'Verre doseur', 'mL'],
-        ['Durée', 'Minuteur', 's ou min'], ['Aire', 'Quadrillage', 'cm²']],
-    }],
-    example: 'Une clé mesure 6 cm. Un sac de farine a une masse de 1 kg. Une pause dure 15 min.',
-    visualAlt: 'Une règle mesure un segment de 6 cm. En dessous, une balance indique 1,5 kg, un verre doseur 250 mL et un minuteur 15 min.',
+    example: '',
+    visualAlt: 'Une règle indique 6 cm, une balance 1,5 kg et un verre doseur 250 mL. Le minuteur mesure 15 min, de 10 h à 10 h 15.',
   },
   {
     illustration: 'grandeurs-masse',

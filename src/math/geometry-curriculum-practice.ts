@@ -43,9 +43,10 @@ export function squareConstruction(): MeasurementWorkshop {
 
 export const TWO_UNITS_MAX_LENGTH = 108
 export const TWO_UNITS_MAX_REFERENCE_LENGTH = 87
+export const TWO_UNITS_PER_SHEET = 4
 const referenceColors = [blue, green]
-const measuredStripColors = [coral, '#dcd1e9']
-const referencePairs: [number, number][] = [[6, 8], [6, 9], [8, 12], [10, 15], [12, 18], [12, 16], [10, 20], [8, 16]]
+const measuredStripColors = [coral, '#dcd1e9', '#c7e0d3', '#efd677']
+const referencePairs: [number, number][] = [[6, 8], [6, 9], [8, 12], [6, 12], [9, 18], [12, 24], [10, 20], [8, 16]]
 
 export function twoUnitTheoryDiagram(): MeasurementWorkshop {
   const strips = (size: number, count: number, y: number, fill: string) =>
@@ -62,12 +63,14 @@ export function twoUnitTheoryDiagram(): MeasurementWorkshop {
 }
 
 export function twoUnitReferences(lengths: [number, number]): MeasurementWorkshop {
+  const sideBySide = lengths.every(length => length <= 32)
   return {
-    width: 119, height: 20, physical: true,
+    width: 119, height: sideBySide ? 11 : 20, physical: true,
     marks: lengths.flatMap((size, index) => {
-      const y = 2 + index * 9
-      return [label(5, y + 4, index === 0 ? 'Unité A' : 'Unité B', 'start'),
-        rectangle(27, y, size, 6, referenceColors[index])]
+      const x = sideBySide ? index * 58 : 0
+      const y = sideBySide ? 2 : 2 + index * 9
+      return [label(x + 5, y + 4, index === 0 ? 'Unité A' : 'Unité B', 'start'),
+        rectangle(x + 27, y, size, 6, referenceColors[index])]
     }),
     questions: [],
   }
@@ -82,8 +85,8 @@ export function measureWithTwoUnits(lengths: [number, number], multiple: number,
     twoUnits: { lengths, multiple: fittedMultiple, index }, width: 119, height: 12, physical: true,
     marks: [rectangle(5, 3, length, 6, measuredStripColors[index % measuredStripColors.length])],
     questions: [
-      answer('Combien d’unités A mesurent cette longueur ?', String(length / unitA)),
-      answer('Combien d’unités B mesurent cette longueur ?', String(length / unitB)),
+      answer('Combien d’unités A ?', String(length / unitA)),
+      answer('Combien d’unités B ?', String(length / unitB)),
     ],
   }
 }
@@ -91,9 +94,9 @@ export function measureWithTwoUnits(lengths: [number, number], multiple: number,
 export function twoUnitMeasurements(rng: Rng, count: number): MeasurementWorkshop[] {
   const lengths = pick(rng, referencePairs)
   const step = lcm(...lengths)
-  const multiples = shuffle(rng, Array.from({ length: Math.floor(TWO_UNITS_MAX_LENGTH / step) }, (_, index) => index + 1)
-    .filter(multiple => multiple * step >= 32))
-  return Array.from({ length: count }, (_, index) => measureWithTwoUnits(lengths, multiples[index % multiples.length]!, index))
+  const multiples = shuffle(rng, Array.from({ length: Math.floor(TWO_UNITS_MAX_LENGTH / step) }, (_, index) => index + 1))
+  return multiples.slice(0, Math.min(count, TWO_UNITS_PER_SHEET))
+    .map((multiple, index) => measureWithTwoUnits(lengths, multiple, index))
 }
 
 export function twoUnitWorkshopData(workshop: MeasurementWorkshop) {

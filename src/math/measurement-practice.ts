@@ -24,16 +24,16 @@ export function isMeasurementScaleType(id: string) {
 }
 
 export const measurementSkills: ExerciseType[] = [
-  { id: CHOOSE_MEASUREMENT_UNIT, label: 'Choisir une unité', instruction: 'Cochez l’unité adaptée à chaque mesure.', preferredCount: 6, maxCount: 8 },
+  { id: CHOOSE_MEASUREMENT_UNIT, label: 'Choisir une unité', instruction: 'Cochez la bonne unité.', preferredCount: 5, maxCount: 8 },
   { id: READ_MASS_SCALE, label: 'Lire une balance', instruction: 'Lisez le cadran. Écrivez la masse avec son unité.', preferredCount: 3, maxCount: 4 },
   { id: READ_CAPACITY_SCALE, label: 'Lire un verre doseur', instruction: 'Regardez le niveau du liquide. Écrivez la quantité avec son unité.', preferredCount: 3, maxCount: 4 },
   { id: READ_DURATION_SCALE, label: 'Lire un minuteur', instruction: 'Regardez l’aiguille. Écrivez la durée avec son unité.', preferredCount: 3, maxCount: 4 },
 ].map(type => ({ ...type, description: type.instruction, topic: MEASUREMENT_TOPIC,
   visual: 'texte', preferredColumns: type.id === CHOOSE_MEASUREMENT_UNIT ? 1 : 2, supportsNumberRange: false }))
 
-const unitOptions: readonly (readonly string[])[] = [['cm', 'kg', 'mL', 'min'], ['km', 'g', 'L', 's']]
+const unitOptions: readonly (readonly string[])[] = [['cm', 'kg', 'mL', 'min'], ['km', 'g', 'L', 's'], ['m', 'kg', 'L', 'min']]
 const unitFamilies = [
-  { label: 'Longueur', units: ['cm', 'km'] }, { label: 'Masse', units: ['g', 'kg'] },
+  { label: 'Longueur', units: ['cm', 'm', 'km'] }, { label: 'Poids', units: ['g', 'kg'] },
   { label: 'Contenance', units: ['mL', 'L'] }, { label: 'Durée', units: ['s', 'min'] },
 ]
 const familyOf = (unit: string) => unitFamilies.findIndex(family => family.units.includes(unit))
@@ -48,8 +48,17 @@ const previousObjectByUnit: Record<string, string> = {
   cm: 'Clé', km: 'Trajet entre deux villages', kg: 'Sac de farine', g: 'Sachet de sucre',
   L: 'Bouteille d’eau', mL: 'Cuillère', min: 'Pause sur un banc', s: 'Feu de circulation',
 }
-const questionsForObject = ({ image, label, questions }: typeof measurementUnitObjects[number]) =>
-  questions.map(({ prompt, unit }) => ({ id: image + '#' + unit, image, label, prompt, unit }))
+type MeasurementUnitObject = {
+  image: string
+  illustration?: string
+  label: string
+  questions: { prompt: string; unit: string; dimension?: string }[]
+}
+const questionsForObject = ({ image, illustration, label, questions }: MeasurementUnitObject) =>
+  questions.map(({ prompt, unit, dimension }, index) => ({
+    id: image + '#' + unit + (questions.findIndex(question => question.unit === unit) === index ? '' : '#' + dimension),
+    image, illustration, label, prompt, unit, dimension,
+  }))
 const objectQuestions = measurementUnitObjects.map(questionsForObject)
 const unitQuestions = [...objectQuestions.flat(), ...formerSituations.flatMap(questionsForObject)]
 const questionById = new Map(unitQuestions.map(question => [question.id, question]))
@@ -61,14 +70,21 @@ function unitQuestionFor(item: MathItem) {
 
 export function measurementUnitImage(item: MathItem) {
   const context = unitQuestionFor(item)
-  return context && { src: '/lib/images/' + context.image, alt: context.label }
+  return context && {
+    src: '/lib/images/' + (context.illustration ?? context.image),
+    previousSrc: '/lib/images/' + context.image,
+    alt: context.label,
+  }
 }
 
 function chooseUnitItems(rng: Rng, count: number): MathItem[] {
-  const candidates = shuffle(rng, objectQuestions).map(questions => pick(rng, questions))
-  const firstOfEachFamily = shuffle(rng, unitFamilies.map((_, family) =>
-    candidates.find(question => familyOf(question.unit) === family)!))
-  const selected = [...firstOfEachFamily, ...candidates.filter(question => !firstOfEachFamily.includes(question))].slice(0, count)
+  const available = shuffle(rng, [...objectQuestions])
+  const selected = shuffle(rng, unitFamilies.map((_, index) => index)).slice(0, count).map(family => {
+    const index = available.findIndex(questions => questions.some(question => familyOf(question.unit) === family))
+    const [questions] = available.splice(index, 1)
+    return pick(rng, questions!.filter(question => familyOf(question.unit) === family))
+  })
+  selected.push(...available.slice(0, count - selected.length).map(questions => pick(rng, questions)))
   return shuffle(rng, selected).map(({ id, prompt, unit }) => ({
     layout: 'select', selectVariant: 'measurement-unit', measurementUnitSituation: id, prompt, answer: unit,
     options: shuffle(rng, optionsFor(unit)),
@@ -83,7 +99,8 @@ export function measurementUnitEditor(item: MathItem, type: string) {
     if (expected < 0) return
     const numeric = /\d+(?:[.,]\d+)?/
     const read = (text: string) => Number(text.match(numeric)?.[0]?.replace(',', '.'))
-    const choices = unitQuestions.map(({ label, unit }) => label + ' · ' + unitFamilies[familyOf(unit)]!.label)
+    const choices = unitQuestions.map(({ label, unit, dimension }) => label + ' · ' +
+      (dimension ?? unitFamilies[familyOf(unit)]!.label))
     return model([
       { ...control('Situation', expected, 0, choices.length - 1), options: choices },
       control('Mesure à compléter', read(item.prompt ?? ''), .01, 1_000_000, false),

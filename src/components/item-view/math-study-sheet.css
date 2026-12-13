@@ -30,6 +30,7 @@
 }
 
 .math-study-ruler .math-ruler-segment { width: 100%; height: auto; }
+.math-study-sheet .math-study-examples[data-ruler-examples] { grid-template-columns: minmax(0, 1fr); }
 
 .math-study-discovery figure > img {
   display: block;
@@ -41,10 +42,23 @@
 .math-study-side-illustrations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; text-align: center; }
 .math-study-side-illustrations img { display: block; width: 100%; height: 30mm; object-fit: contain; }
 .a5-half .math-study-side-illustrations img { height: 21mm; }
-.math-study-instruments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2mm; text-align: center; }
-.math-study-discovery:has(.math-study-measurement-overview) { grid-template-columns: minmax(0, 1fr); }
-.math-study-measurement-overview { display: grid; gap: 2mm; text-align: center; }
-.math-study-measurement-overview .math-ruler-segment { max-width: 100%; height: auto; margin-inline: auto; }
+.math-study-discovery[data-context-above] { display: grid; gap: var(--addition-gap); }
+.math-study-measurement-overview { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.math-study-measurement-overview :is(th, td) { border: 1px solid #bec9d2; padding: 1mm 1.5mm; vertical-align: middle; }
+.math-study-measurement-overview thead th { background: #eef2f7; text-align: left; }
+.math-study-measurement-overview thead th:nth-child(1) { width: 23%; }
+.math-study-measurement-overview thead th:nth-child(2) { width: 22%; }
+.math-study-measurement-overview thead th:nth-child(3) { width: 13%; }
+.math-study-measurement-overview tbody th { text-align: left; }
+.math-study-measurement-overview td:last-child { text-align: center; }
+.math-study-measurement-overview .math-ruler-segment { width: 100%; height: auto; margin: 0 auto; }
+.math-study-measurement-overview .math-scale :is(svg,.worksheet-diagram-png) { width: 100%; height: 18mm; }
+.math-study-duration-clock { display: grid; grid-template-columns: 1fr 17mm 1fr; align-items: center; gap: .5mm; font-size: .78em; }
+.math-study-duration-clock :is(svg,.worksheet-diagram-png) { width: 100%; display: block; }
+.a5-half .math-study-measurement-overview { font-size: .86em; }
+.a5-half .math-study-measurement-overview :is(th, td) { padding-inline: .8mm; }
+.a5-half .math-study-measurement-overview .math-scale :is(svg,.worksheet-diagram-png) { height: 14mm; }
+.a5-half .math-study-duration-clock { grid-template-columns: 1fr 12mm 1fr; }
 
 .math-study-discovery-example{margin-top:.25em;text-align:center}
 

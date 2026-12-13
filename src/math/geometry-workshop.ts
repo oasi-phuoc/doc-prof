@@ -147,7 +147,7 @@ function instruction(type: string, variant?: string): string {
     case POINT_CLOUD_WORKSHOP: return 'Reliez quatre points pour tracer un carré.\nTrouvez les trois carrés dans chaque nuage.\nCertains points ne servent pas.'
     case COPY_FIGURES_WORKSHOP: return 'Recopie les six figures dans le quadrillage. Pose chaque sommet sur un croisement. Espace les figures.'
     case SUPERPOSITION_WORKSHOP:
-      return variant === 'retourner' ? 'Cochez les figures que vous devez retourner pour les superposer au modèle.\nAlignez aussi les repères 1 et 2.' :
+      return variant === 'retourner' ? 'Cochez les figures à retourner pour les superposer au modèle.\nAlignez les croix de même forme.' :
         'Cochez les figures de la même forme et de la même taille que le modèle.\nVous pouvez les tourner ou les retourner.'
     case SYMMETRY_WORKSHOP:
       return variant === 'tracer' ? 'Trace à la règle les axes de symétrie des figures qui en ont. Utilise un miroir pour vérifier.' :
@@ -256,23 +256,24 @@ const superpositionModels: readonly WorkshopPath[] = [
   square, rectangle, triangle, rhombus, oval(1), oval(.66), trapezoid, parallelogram,
   ...Object.values(schoolNamedPolygons).map(path => path.map(([x, y]): WorkshopPoint => [x * 27, y * 27])),
 ]
+const superpositionColors = ['#f29b69', '#e994a8', '#e8c759', '#aa96d5', '#94c88b'] as const
 
 function superpositionModel(source: WorkshopPath, variant: string | undefined, rng: Rng): Workshop {
   const flip = variant === 'retourner'
   const scale = int(rng, 68, 113) / 100
   const marks: WorkshopPath = [[-8, -8], [8, -3]]
-  const pointLabels = flip ? ['1', '2'] : undefined
   const flags = shuffle(rng, [true, false, true, false, false])
   const reference: WorkshopPanel = {
     label: 'Modèle', paths: [transform(source, 0, scale)], scale, grid: flip ? undefined : 10, closed: true, fill: blue,
-    points: flip ? transform(marks, 0, scale) : undefined, pointLabels,
+    points: flip ? transform(marks, 0, scale) : undefined,
   }
+  const fills = shuffle(rng, [...superpositionColors])
   return { columns: 3, superposition: true, panels: [reference, ...flags.map((selected, i) => {
     const shape = flip || selected ? source : source.map(([x, y]): WorkshopPoint => [x * (i % 2 ? .8 : 1.19), y])
     const angle = int(rng, -90, 90)
     const reflect = flip ? selected : i % 2 === 0
     return { label: String.fromCharCode(65 + i), angle, paths: [transform(shape, angle, scale, [50, 50], reflect)],
-      closed: true, fill: '#ef806d', selected, points: flip ? transform(marks, angle, scale, [50, 50], reflect) : undefined, pointLabels }
+      closed: true, fill: fills[i], selected, points: flip ? transform(marks, angle, scale, [50, 50], reflect) : undefined }
   })] }
 }
 

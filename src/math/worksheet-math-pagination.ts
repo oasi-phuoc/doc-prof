@@ -26,7 +26,7 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
-  if (item.selectVariant === 'measurement-unit') return a5 ? 82 : 96
+  if (item.selectVariant === 'measurement-unit') return a5 ? 79 : 115
   if (item.townMap) return a5 ? 365 : 530
   if (item.parkPerimeter) return a5 ? 375 : 550
   if (item.reperageVisual) return item.reperageVisual.kind === 'axes' ? 243 : 205
@@ -242,6 +242,7 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
         const item = block.items[end]
         const example = item?.pictureMath?.kind === 'pyramid' && item.pictureMath.example
         const row = block.items.slice(end, end + (example ? 1 : columns))
+        if (!paper.a5 && item?.selectVariant === 'measurement-unit' && end - start + row.length > 5) break
         if (pendingItems + end - start + row.length > (paper.maxItems ?? Infinity)) break
         if (portraits && pendingPortraits + end - start + row.length > COMPARISON_PORTRAIT_LIMIT) break
         if (fractionTracks && pendingFractionTracks + end - start + row.length > FRACTION_TRACK_PAGE_CAPACITY) break

@@ -1,22 +1,23 @@
 import { columnItem, fmt } from '@/math/column-arith'
-import { ADDITION_CARRY_TYPE, RULER_SEGMENT_TYPE, SUBTRACTION_EXCHANGE_TYPE, subtractionExchangeItem } from '@/math/guided-practice'
+import { ADDITION_CARRY_TYPE, RULER_SEGMENT_TYPE, rulerUnitInMm, SUBTRACTION_EXCHANGE_TYPE, subtractionExchangeItem } from '@/math/guided-practice'
 import { renderMathInstruction } from '@/components/sheet-copy'
 import type { MathItem, PreviewMode } from '@/math/types'
 import { ColumnOp } from './columns'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
 
-const millimetreTicks = Array.from({ length: 101 }, (_, index) => index)
 const rulerUnitsPerMm = 3.4
 const rulerWidthMm = 113
 const rulerHeight = 70
-const rulerX = (millimetres: number) => 16 + rulerUnitsPerMm * millimetres
 
 export function RulerSegmentFigure({ segment, showPositions = false, fullWidth = false }: {
   segment: NonNullable<MathItem['rulerSegment']>
   showPositions?: boolean
   fullWidth?: boolean
 }) {
-  const { startMm, endMm, guided } = segment
+  const { startMm, endMm, guided, rulerLengthCm = 10 } = segment
+  const maxMm = 10 * rulerLengthCm
+  const rulerX = (millimetres: number) => 16 + 340 * millimetres / maxMm
+  const millimetreTicks = Array.from({ length: maxMm + 1 }, (_, index) => index)
   const start = rulerX(startMm)
   const end = rulerX(endMm)
   return (
@@ -35,8 +36,9 @@ export function RulerSegmentFigure({ segment, showPositions = false, fullWidth =
         const wholeCm = mm % 10 === 0
         return (
           <g key={mm}>
-            <line x1={x} x2={x} y1="32" y2={wholeCm ? 49 : mm % 5 === 0 ? 43 : 39} stroke="currentColor" />
-            {wholeCm && <text x={x} y="62" textAnchor="middle">{mm / 10}</text>}
+            <line x1={x} x2={x} y1="32" y2={wholeCm ? 49 : mm % 5 === 0 ? 43 : 39} stroke="currentColor"
+              strokeWidth={wholeCm ? 1 : rulerLengthCm === 30 ? .45 : .7} />
+            {wholeCm && <text x={x} y="62" textAnchor="middle" fontSize={rulerLengthCm === 30 ? 9 : rulerLengthCm === 20 ? 11 : 13}>{mm / 10}</text>}
           </g>
         )
       })}
@@ -47,7 +49,8 @@ export function RulerSegmentFigure({ segment, showPositions = false, fullWidth =
           <line className="math-ruler-guide" x1={x} x2={x} y1="21" y2="37" strokeDasharray="2 2" />
           <circle className="math-ruler-end" cx={x} cy="21" r="2.7" />
           {guided && (
-            <text className="math-ruler-label" x={x + (index === 0 ? 10 : 0)} y="12" textAnchor="middle">
+            <text className="math-ruler-label" x={showPositions ? Math.max(48, Math.min(x, 332)) : x + (index === 0 ? 10 : 0)}
+              y="12" textAnchor="middle">
               {index === 0 ? 'Départ' : 'Arrivée'}
               {showPositions && ` à ${fmt((index === 0 ? startMm : endMm) / 10)} cm`}
             </text>
@@ -64,7 +67,7 @@ export function RulerMeasurementRow({ segment, prompt, mode }: {
   mode: PreviewMode
 }) {
   const { startMm, endMm, unit } = segment
-  const length = fmt((endMm - startMm) / (unit === 'cm' ? 10 : 1))
+  const length = fmt((endMm - startMm) / rulerUnitInMm[unit ?? 'cm'])
   return <>
     {prompt && <p className="prompt-stack-text">{renderMathInstruction(prompt)}</p>}
     <div className="math-ruler-measurement">

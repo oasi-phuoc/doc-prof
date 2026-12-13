@@ -24,7 +24,7 @@ import { mathTheorySequence } from './theory-sequence'
 import { geometryTheoryDetails } from './geometry-theory-content'
 import { measurementTheoryParts, solidPlanTheoryParts } from './geometry-foundations-theory'
 import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyLesson, shapePropertyType, shapeStudies } from './shape-properties'
-import type { Figure, FigureDims } from './types'
+import type { Figure, FigureDims, MathItem } from './types'
 import { additionTheoryContent } from './addition-theory-content'
 import { additionIntroduction } from './addition-theory-introduction'
 
@@ -41,7 +41,12 @@ export type MathTheoryGeometryGuide = {
   objectives: readonly string[]
   recall: string
   context: string
-  examples: readonly { label: string; text: string; calculation: string }[]
+  examples: readonly {
+    label: string
+    text: string
+    calculation: string
+    ruler?: NonNullable<MathItem['rulerSegment']>
+  }[]
 }
 
 export type MathTheoryGuideDetails = {
@@ -60,6 +65,7 @@ export type MathTheoryLesson = {
   steps: string[]
   example: string
   exampleInDiscovery?: true
+  studyContextAboveVisual?: true
   studyExplanationTables?: MathTheoryExplanationTable[]
   studyPractice?: Extract<import('@/francais/grammar-theory').GrammarTheoryBlock, { kind: 'practice' }>
   studyTakeaway?: string

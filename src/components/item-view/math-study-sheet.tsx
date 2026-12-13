@@ -10,6 +10,7 @@ import { MathStudyWords } from './math-study-words'
 import { SubtractionColumn, SubtractionObjectRow } from './subtraction'
 import { TheoryBlockView } from './problems'
 import { TheoryRichText } from './theory-marks'
+import { RulerSegmentFigure } from './guided-practice'
 import './math-study-sheet.css'
 
 type Lesson = NonNullable<MathItem['mathTheory']>
@@ -49,7 +50,8 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
   const recall = geometry?.recall ?? subtraction?.recall
   const warning = subtraction?.warning ?? guide?.warning
   const takeaway = subtraction?.takeaway ?? guide?.takeaway ?? lesson.studyTakeaway ?? lesson.steps.at(-1)
-  const examples: readonly SubtractionTheoryExample[] = subtraction?.examples ?? geometry?.examples ?? []
+  const examples: readonly (SubtractionTheoryExample & { ruler?: NonNullable<MathItem['rulerSegment']> })[] =
+    subtraction?.examples ?? geometry?.examples ?? []
   const reading = lesson.example.trim().split(/(?<=[.!?])\s+/u).filter(Boolean)
   const plain = lesson.stepNumbering !== 'circle'
   const showImages = !lesson.hideVisual
@@ -74,10 +76,15 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
   const sections: { title: string; content: ReactNode }[] = []
   const discoveryExample = lesson.exampleInDiscovery && reading.length
     ? reading.map((text, index) => <p className="math-study-calculation" key={index}>{highlight(text)}</p>) : undefined
+  const discoveryContext = (context || recall) && <div className="math-study-context">
+    {context && <p>{highlight(context)}</p>}
+    {recall && <p>{recall}</p>}
+  </div>
   if (context || recall || discovery || discoveryExample) sections.push({
     title: 'Je découvre',
     content: (
-      <div className="math-study-discovery">
+      <div className="math-study-discovery" data-context-above={lesson.studyContextAboveVisual || undefined}>
+        {lesson.studyContextAboveVisual && discoveryContext}
         {showImages && objectStages ? <div className="math-study-object-stages">
           {objectStages.map(({ group, text }) => <figure key={text}>
             <SubtractionObjectRow {...group} transparent />
@@ -87,10 +94,7 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
           {discoveryExample && <figcaption className="math-study-discovery-example">{discoveryExample}</figcaption>}
         </figure>}
         {!discovery && discoveryExample}
-        {(context || recall) && <div className="math-study-context">
-          {context && <p>{highlight(context)}</p>}
-          {recall && <p>{recall}</p>}
-        </div>}
+        {!lesson.studyContextAboveVisual && discoveryContext}
       </div>
     ),
   })
@@ -124,12 +128,15 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
   if (examples.length) sections.push({
     title: 'J’utilise',
     content: (
-      <div className="addition-theory-examples math-study-examples">
+      <div className="addition-theory-examples math-study-examples" data-ruler-examples={examples.some(example => example.ruler) || undefined}>
         {examples.map((example) => (
           <div key={example.label}>
             <h4>{example.label}</h4>
             {showImages && example.objects && <SubtractionObjectRow {...example.objects} transparent />}
             {showImages && example.column && <SubtractionColumn numbers={example.column} />}
+            {showImages && example.ruler && <div className="math-study-ruler">
+              <RulerSegmentFigure segment={example.ruler} showPositions fullWidth />
+            </div>}
             <p>{example.text}</p>
             <p className="math-study-calculation">{example.calculation}</p>
           </div>

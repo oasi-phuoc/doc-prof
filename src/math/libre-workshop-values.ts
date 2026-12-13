@@ -7,7 +7,7 @@ import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWor
 import { buildAngleComparison, buildAreaCutout, buildSplitProducts, buildUnitStrip, MEASURE_UNIT_STRIP, SPLIT_PRODUCTS, splitProductSize, unitStripValues, type MeasurementWorkshop } from './measurement-workshop'
 import { buildMeasuredSegments, MAX_MEASURED_SEGMENT_MM, MEASURE_SEGMENTS, measuredSegmentLengths, segmentLabels } from './measured-segments'
 import { buildDrawnSegments, restoreDrawnSegments, TRACE_SEGMENTS, traceSegmentNames, traceUnitBounds, traceUnitFactors } from './trace-segments'
-import { buildPointsOnLines, restorePointsOnLines, POINTS_ON_LINES, POINT_DISTANCE_MIN, POINT_DISTANCE_MAX_CROSS, POINT_DISTANCE_MAX_STRAIGHT } from './points-on-lines'
+import { buildPointsOnLines, restorePointsOnLines, POINTS_ON_LINES, POINT_DISTANCE_MIN, POINT_DISTANCE_MIN_CROSS, POINT_DISTANCE_MAX_CROSS, POINT_DISTANCE_MAX_STRAIGHT } from './points-on-lines'
 import { buildFloorboardPuzzle, floorboardPuzzle, FLOORBOARD_PUZZLE, FLOORBOARD_MAX_CORRECT, FLOORBOARD_MAX_DISTRACTORS } from './floorboard-puzzle'
 import { BROKEN_LINES, BROKEN_LINE_MAX_SEGMENTS, BROKEN_LINE_MIN_SEGMENTS, buildBrokenLines, drawBrokenLines } from './broken-lines'
 import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, buildSkiChart, chartExerciseTypes, type ReadingChart } from './reading-charts'
@@ -225,10 +225,11 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
     if (type === MEASURE_SEGMENTS) {
       const values = measuredSegmentLengths(item.measurementWorkshop)
       if (!values) return undefined
-      const { seed, unit, descending } = item.measurementWorkshop.measuredSegments ?? { seed: 1, unit: 'mm', descending: false }
+      const settings = item.measurementWorkshop.measuredSegments ?? { seed: 1, unit: 'mm' as const, descending: false }
+      const { width } = item.measurementWorkshop
       return model(values.map((value, index) => control(`Longueur ${segmentLabels[index]} (mm)`, value, 1, MAX_MEASURED_SEGMENT_MM)),
         values => new Set(values).size !== values.length ? 'Utilisez quatre longueurs différentes pour pouvoir les classer.'
-          : updated(buildMeasuredSegments(values, { seed, unit, descending })), mathObjects('Segment', 'Segments', values.length))
+          : updated(buildMeasuredSegments(values, { ...settings, width })), mathObjects('Segment', 'Segments', values.length))
     }
     if (type === MEASURE_UNIT_STRIP) {
       const values = unitStripValues(item.measurementWorkshop)
@@ -254,7 +255,7 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
         if (segments.some(task => task.unit === 'mm' && !Number.isInteger(task.lengthMm - .5))) {
           return 'En millimètres, choisissez une longueur qui se termine par ,5.'
         }
-        return updated(buildDrawnSegments({ ...data, segments }))
+        return updated(buildDrawnSegments({ ...data, segments }, item.measurementWorkshop!.width))
       }, mathObjects('Segment', 'Segments', data.segments.length))
     }
     if (type === POINTS_ON_LINES) {
@@ -263,11 +264,13 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
       const max = crossing ? POINT_DISTANCE_MAX_CROSS : POINT_DISTANCE_MAX_STRAIGHT
       return model([
         { ...control('Variante', Number(crossing), 0, 1), options: ['Une droite', 'Deux droites'] },
-        ...points.map((point, i) => control(`Distance de O à ${point} (mm)`, distances[i]!, POINT_DISTANCE_MIN, max)),
+        ...points.map((point, i) => control(`Distance de O à ${point} (mm)`, distances[i]!,
+          crossing ? POINT_DISTANCE_MIN_CROSS : POINT_DISTANCE_MIN, max)),
       ], ([variant, first, second]) => {
         const nextMax = variant ? POINT_DISTANCE_MAX_CROSS : POINT_DISTANCE_MAX_STRAIGHT
+        const nextMin = variant ? POINT_DISTANCE_MIN_CROSS : POINT_DISTANCE_MIN
         return updated(buildPointsOnLines({ ...pointDistances, crossing: Boolean(variant), rotation: rotation || 30,
-          distances: [Math.min(first!, nextMax), Math.min(second!, nextMax)] }))
+          distances: [Math.max(nextMin, Math.min(first!, nextMax)), Math.max(nextMin, Math.min(second!, nextMax))] }))
       })
     }
     if (type === FLOORBOARD_PUZZLE) {

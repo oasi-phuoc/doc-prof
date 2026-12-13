@@ -1,9 +1,9 @@
 import { int, pick, shuffle, type Rng } from './rng'
-import { geometryPractice, geometryPracticeDefinitions, twoUnitMeasurements } from './geometry-curriculum-practice'
+import { geometryPractice, geometryPracticeDefinitions, TWO_UNITS_PER_SHEET, twoUnitMeasurements } from './geometry-curriculum-practice'
 import { CONTOURS_PER_SHEET, FIGURE_CONTOURS } from './geometry-contours'
 import { areaPracticeDefinitions, type AreaPracticeValues } from './area-practice'
 import { volumeWorkshopDefinitions } from './volume-workshops'
-import { MEASURE_SEGMENTS, measuredSegmentFigures, SEGMENT_FIGURES_PER_SHEET, type MeasuredSegments } from './measured-segments'
+import { MEASURE_SEGMENTS, MEASURE_SEGMENTS_INSTRUCTION, measuredSegmentFigures, SEGMENT_FIGURES_PER_SHEET, type MeasuredSegments } from './measured-segments'
 import { drawSegments, TRACE_SEGMENTS, TRACE_FIGURES_PER_SHEET, type DrawnSegments } from './trace-segments'
 import { pointsAtDistance, POINTS_ON_LINES, POINT_FIGURES_PER_SHEET, type PointsOnLines } from './points-on-lines'
 import { FLOORBOARD_INSTRUCTION, FLOORBOARD_PUZZLE, floorboardPuzzle, type FloorboardPuzzle } from './floorboard-puzzle'
@@ -153,9 +153,10 @@ export function buildBalanceWeights(weights: number[], objectOnLeft: boolean): M
   }
 }
 
-function unitStrip(rng: Rng, _level: Difficulty, index: number): MeasurementWorkshop {
-  const unit = pick(rng, [12, 14, 15, 16, 18])
-  const [a, b] = shuffle(rng, [3, 4, 5, 6]).slice(0, 2) as [number, number]
+const availableStripUnits = [11, 12, 13, 14, 15, 16, 17, 18]
+
+function unitStrip(rng: Rng, index: number, unit: number): MeasurementWorkshop {
+  const [a, b] = shuffle(rng, [3, 4, 5, 6].filter(amount => amount * unit <= 105)).slice(0, 2) as [number, number]
   return buildUnitStrip(unit, a, b, index)
 }
 
@@ -180,7 +181,7 @@ export function buildUnitStrip(unit: number, a: number, b: number, variant = 0):
   return {
     width: 119, height: 38, physical: true, unitStrip: { variant, labels: [first, second] },
     marks: [
-      text(22, 6, 'Bande unité'), polygon(rectangle(12, 9, unit, 4), unitStripColors[variant % unitStripColors.length]),
+      text(22, 6, 'Bande unité'), polygon(rectangle(12, 9, unit, 4), unitStripColors[(variant + unit) % unitStripColors.length]),
       text(start - 6, 23, first), line([[start, 22], [start + a * unit, 22]], { endMarks: true }),
       text(start - 6, 33, second), line([[start, 32], [start + b * unit, 32]], { endMarks: true }),
     ],
@@ -476,9 +477,12 @@ const definitions = {
   ...geometryPracticeDefinitions,
   ...areaPracticeDefinitions,
   ...volumeWorkshopDefinitions,
-  [MEASURE_SEGMENTS]: ['grandeurs-mesures', 'Segments à mesurer et à comparer', '', (rng: Rng) => measuredSegmentFigures(rng, 1)[0]!],
-  [MEASURE_UNIT_STRIP]: ['grandeurs-mesures', 'Petits traits et bande unité', '', unitStrip],
-  [TRACE_SEGMENTS]: ['grandeurs-mesures', 'Trace et mesure', 'Tracez la longueur de chaque segment.', drawSegments],
+  [MEASURE_SEGMENTS]: ['grandeurs-mesures', 'Segments à mesurer et à comparer', MEASURE_SEGMENTS_INSTRUCTION,
+    (rng: Rng) => measuredSegmentFigures(rng, 1)[0]!],
+  [MEASURE_UNIT_STRIP]: ['grandeurs-mesures', 'Petits traits et bande unité', '',
+    (rng, _level, index) => unitStrip(rng, index, pick(rng, availableStripUnits))],
+  [TRACE_SEGMENTS]: ['grandeurs-mesures', 'Trace et mesure', 'Tracez la longueur de chaque segment.',
+    (rng, _level, _index, compact) => drawSegments(rng, compact)],
   [POINTS_ON_LINES]: ['grandeurs-mesures', 'Sur les lignes', 'Placez les points à la bonne distance.', pointsAtDistance],
   [BROKEN_LINES]: ['grandeurs-mesures', 'Deux lignes brisées', BROKEN_LINES_INSTRUCTION,
     (rng: Rng, _level: Difficulty, _index: number, compact: boolean) => drawBrokenLines(rng, compact)],
@@ -503,11 +507,12 @@ export const measurementWorkshopTypes: ExerciseType[] = Object.entries(definitio
     : id === MEASURE_SEGMENTS ? 'Mesurez et comparez quatre segments à la règle.' : instruction,
   instruction, visual: 'geo', supportsNumberRange: false, preferredColumns: 1,
   preferredCount: id === FIGURE_CONTOURS ? CONTOURS_PER_SHEET
-    : id === MEASURE_UNIT_STRIP || id === geometryPractice.units ? UNIT_STRIPS_PER_SHEET
+    : id === geometryPractice.units ? TWO_UNITS_PER_SHEET
+      : id === MEASURE_UNIT_STRIP ? UNIT_STRIPS_PER_SHEET
       : id === MEASURE_SEGMENTS ? SEGMENT_FIGURES_PER_SHEET
         : id === TRACE_SEGMENTS ? TRACE_FIGURES_PER_SHEET
           : id === POINTS_ON_LINES ? POINT_FIGURES_PER_SHEET : 1,
-  maxCount: id === FLOORBOARD_PUZZLE ? 1 : 8,
+  maxCount: id === FLOORBOARD_PUZZLE ? 1 : id === geometryPractice.units ? TWO_UNITS_PER_SHEET : 8,
 }))
 
 export function isMeasurementWorkshop(type: string): boolean {
@@ -520,7 +525,8 @@ export function measurementWorkshopItems(type: string, count: number, rng: Rng, 
   const variants = shuffle(rng, [0, 1, 2, 3])
   const size = type === FLOORBOARD_PUZZLE ? 1 : Math.min(count, 8)
   const workshops = type === geometryPractice.units ? twoUnitMeasurements(rng, size)
-    : type === MEASURE_SEGMENTS ? measuredSegmentFigures(rng, size)
+    : type === MEASURE_UNIT_STRIP ? shuffle(rng, [...availableStripUnits]).slice(0, size).map((unit, index) => unitStrip(rng, index, unit))
+    : type === MEASURE_SEGMENTS ? measuredSegmentFigures(rng, size, compact)
       : Array.from({ length: size }, (_, index) => type === 'mesures-aires-metamorphoses'
         ? metamorphosis(rng, level, variants[index % variants.length]) : build(rng, level, index, compact))
   return workshops.map(measurementWorkshop => {

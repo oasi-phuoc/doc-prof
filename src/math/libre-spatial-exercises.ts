@@ -1,5 +1,5 @@
 import { fmt } from './column-arith'
-import { MEASUREMENT_RULER, rulerSegmentCalculation, TRANSLATION_GRID, translatePoint } from './guided-practice'
+import { MEASUREMENT_RULER, RULER_ANSWER_UNITS, RULER_LENGTHS_CM, rulerSegmentCalculation, TRANSLATION_GRID, translatePoint } from './guided-practice'
 import { isMeasurementScaleType } from './measurement-practice'
 import { CFR_GRID, cfrPrompt, cfrSolution, transformedPoint, type CfrGuidedPractice } from './cfr-guided-practice'
 import type { MathEditorModel } from './libre-constructions'
@@ -128,13 +128,20 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
   if (item.rulerSegment) {
     const segment = item.rulerSegment
     const unit = segment.unit ?? ((item.prompt ?? '').includes('en mm') ? 'mm' : 'cm')
-    const fields = [control('Départ sur la règle (mm)', segment.startMm, 0, 99),
-      control('Arrivée sur la règle (mm)', segment.endMm, 1, 100)]
-    return model(segment.unit ? [...fields, { ...control('Unité de réponse', Number(unit === 'mm'), 0, 1),
-      options: ['cm', 'mm'] }] : fields, ([startMm, endMm, choice]) => {
+    const rulerLength = segment.rulerLengthCm ?? 10
+    const maxMm = rulerLength * 10
+    const fields = [control('Départ sur la règle (mm)', segment.startMm, 0, maxMm - 1),
+      control('Arrivée sur la règle (mm)', segment.endMm, 1, maxMm)]
+    return model(segment.unit ? [...fields,
+      { ...control('Unité de réponse', RULER_ANSWER_UNITS.indexOf(unit), 0, 2), options: [...RULER_ANSWER_UNITS] },
+      { ...control('Longueur de la règle', RULER_LENGTHS_CM.indexOf(rulerLength), 0, 2), options: RULER_LENGTHS_CM.map(cm => cm + ' cm') },
+    ] : fields, ([startMm, endMm, choice, size]) => {
       if (startMm! >= endMm!) return 'Placez l’arrivée après le départ sur la règle.'
-      const nextUnit = choice == null ? unit : choice === 0 ? 'cm' : 'mm'
-      const rulerSegment = { ...segment, startMm: startMm!, endMm: endMm!, ...(segment.unit && { unit: nextUnit }) }
+      const nextUnit = choice == null ? unit : RULER_ANSWER_UNITS[choice]!
+      const rulerLengthCm = size == null ? undefined : RULER_LENGTHS_CM[size]!
+      if (rulerLengthCm && endMm! > rulerLengthCm * 10) return 'Placez l’arrivée avant la fin de la règle.'
+      const rulerSegment = { ...segment, startMm: startMm!, endMm: endMm!,
+        ...(segment.unit && { unit: nextUnit, rulerLengthCm }) }
       return { rulerSegment, answer: rulerSegmentCalculation(rulerSegment.startMm, rulerSegment.endMm, nextUnit) }
     })
   }

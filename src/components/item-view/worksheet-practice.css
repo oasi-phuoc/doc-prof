@@ -18,16 +18,38 @@
 :is(.contour-practice, .unit-strip-practice, .measurement-unit-references) .measurement-drawing { margin-block: 0; }
 :is(.unit-strip-practice, .measurement-unit-references) .measurement-drawing { print-color-adjust: exact; }
 .unit-strip-instruction { margin: 0; }
-.unit-strip-practice .practice-row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75em; }
+.unit-strip-questions { display: grid; grid-template-columns: fit-content(calc(100% - 3em)) auto; justify-content: start; gap: .35em .75em; }
+.unit-strip-questions .practice-row { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
 .unit-strip-practice .practice-answer {
   display: grid; place-items: center; box-sizing: border-box;
   width: 2.2em; height: 2.2em; border: 1px solid var(--math-answer-color, var(--purple)); border-radius: 2px;
 }
 .a5-half .unit-strip-practice { padding-inline: .35em; }
-.measured-segments-practice { break-inside: avoid; }
+.unit-strip-practice[data-two-units] { gap: .25em .65em; padding-block: .2em; }
+.worksheet-sheet:not(.a5-half) .unit-strip-practice[data-two-units] {
+  grid-template-columns: 119mm minmax(0, 1fr);
+  align-items: center;
+}
+.unit-strip-practice[data-two-units] .practice-answer { width: 1.8em; height: 1.55em; }
+:is(.measured-segments-practice, .drawn-segments-practice, .points-on-lines-practice) {
+  break-inside: avoid;
+  border: 1px solid #d6d4da;
+  border-radius: 6px;
+  padding: .45em .55em;
+}
 .measured-segments-practice > p { margin: 0; }
+.measured-segments-practice { font-size: .9em; line-height: 1.2; gap: .25em; padding-block: .3em; }
 .measured-segments-practice .measurement-drawing { margin-block: 0; print-color-adjust: exact; }
-:is(.measured-segments-frame, .drawn-segments-frame) { fill: none; stroke: #a3a1aa; stroke-width: .35; }
+.measured-segments-practice :is(.measured-segments-order, .measured-segments-difference) {
+  display: flex; align-items: center; flex-wrap: wrap; column-gap: .65em;
+}
+.measured-segments-difference p { flex: 1 1 75%; }
+.measured-segments-difference { padding-block-start: 15px; }
+.practice-measure-response { display: inline-flex; align-items: center; gap: .35em; }
+.measured-segments-difference .practice-answer {
+  display: grid; place-items: center; width: 3em; min-height: 1.65em;
+  border: 1px solid var(--math-answer-color, var(--purple)); border-radius: 2px;
+}
 .measured-segment-answer { fill: #fff; stroke-width: .5; }
 .measurement-drawing .measured-segment-result { font-weight: 700; }
 .measured-segment-ranking, .measured-segment-ranking > span { display: flex; align-items: center; gap: .45em; }
@@ -42,7 +64,7 @@
 }
 .trace-segment-example p { margin: .15em 0 0; }
 :is(.trace-segment-example, .drawn-segments-practice) .measurement-drawing { margin-block: 0; print-color-adjust: exact; }
-.drawn-segments-practice { break-inside: avoid; }
+.drawn-segments-practice { align-content: start; }
 .drawn-segments-practice .measurement-drawing :is(circle, text).measurement-solution { stroke: none; }
 .drawn-segments-practice .measurement-drawing .measurement-solution polyline { stroke-width: .42; }
 .drawn-segments-lengths {
@@ -50,14 +72,33 @@
   gap: .4em; list-style: none; padding: 0; margin: 0; font-variant-numeric: tabular-nums;
 }
 .drawn-segments-lengths > li {
-  padding: .2em .3em; border: 1.5px solid var(--ink); border-radius: 4px;
+  padding: .2em .3em; border: 1.5px solid var(--segment-color); border-radius: 4px;
+  background: color-mix(in srgb, var(--segment-color) 19%, white); print-color-adjust: exact;
   text-align: center; font-weight: 600;
 }
 .a5-half .drawn-segments-lengths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.points-on-lines-practice { break-inside: avoid; }
+.points-on-lines-practice { align-content: start; gap: .25em; padding-block: .3em; }
 .points-on-lines-practice > p { margin: 0; }
 .points-on-lines-practice .measurement-drawing { margin-block: 0; print-color-adjust: exact; }
 .points-on-lines-practice .measurement-drawing circle.measurement-solution { stroke: none; }
+.sheet-body:not(:has(> .exercise-block ~ .exercise-block)) >
+.exercise-block:is([data-exercise-type="grandeurs-trace-et-mesure"], [data-exercise-type="grandeurs-sur-la-ligne"]) {
+  display: flex; flex-direction: column; flex: 1 1 0; min-height: 0;
+}
+.sheet-body :is([data-exercise-type="grandeurs-trace-et-mesure"], [data-exercise-type="grandeurs-sur-la-ligne"]) .exercise-grid {
+  flex: 1 1 0; min-height: 0; align-content: stretch; grid-auto-rows: 1fr;
+}
+[data-exercise-type="grandeurs-sur-la-ligne"] .exercise-grid:has(.exercise-item + .exercise-item) {
+  grid-template-rows: minmax(min-content, .8fr) minmax(min-content, 1.2fr);
+}
+:is([data-exercise-type="grandeurs-trace-et-mesure"], [data-exercise-type="grandeurs-sur-la-ligne"]) .exercise-item {
+  align-self: stretch; align-items: stretch;
+}
+:is([data-exercise-type="grandeurs-trace-et-mesure"], [data-exercise-type="grandeurs-sur-la-ligne"]) .item-content {
+  display: flex; flex-direction: column;
+}
+:is(.drawn-segments-practice, .points-on-lines-practice) { flex: 1 1 auto; }
+.a5-half :is(.measured-segments-practice, .drawn-segments-practice, .points-on-lines-practice) { padding-inline: 1mm; }
 .floorboard-practice { break-inside: avoid; print-color-adjust: exact; }
 .floorboard-practice .measurement-drawing .measurement-solution { stroke-width: .55; }
 .broken-lines-practice { break-inside: avoid; gap: 1.5mm; }
@@ -73,15 +114,15 @@
 .practice-letter-table .practice-place-check { vertical-align: middle; }
 .measurement-unit-card {
   display: grid;
-  grid-template-columns: clamp(68px, 23%, 150px) minmax(0, 1fr);
+  grid-template-columns: clamp(45mm, 28%, 53mm) minmax(0, 1fr);
   align-items: center;
   gap: .8em;
   border: 1px solid #d6d4da;
   border-radius: 6px;
-  padding: .5em .65em;
+  padding: .27em .65em;
   break-inside: avoid;
 }
-.measurement-unit-card img { display: block; width: 100%; height: 67px; object-fit: contain; }
+.measurement-unit-card img { display: block; width: 100%; height: 25mm; object-fit: contain; }
 .measurement-unit-card p { margin: 0 0 .55em; }
 .measurement-unit-options {
   display: grid;
@@ -93,7 +134,8 @@
 }
 .measurement-unit-options li { display: flex; align-items: center; gap: .35em; }
 .measurement-unit-options .practice-place-check { flex: none; }
-.a5-half .measurement-unit-card img { height: 48px; }
+.a5-half .measurement-unit-card { grid-template-columns: 29mm minmax(0, 1fr); }
+.a5-half .measurement-unit-card img { height: 15mm; }
 [data-exercise-type="decimaux-valeur-chiffres"] .exercise-item.layout-picture-math {
   border: 1px solid #d6d4da !important;
   border-radius: 6px;

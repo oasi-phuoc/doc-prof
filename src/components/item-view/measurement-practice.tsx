@@ -2,12 +2,16 @@ import { fmt } from '@/math/column-arith'
 import { measurementUnitImage } from '@/math/measurement-practice'
 import type { MathItem } from '@/math/types'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
-import { WorksheetImage } from '@/components/WorksheetImage'
+import { WorksheetImage, useWorksheetImageSources } from '@/components/WorksheetImage'
 
 export function MeasurementUnitChoice({ item, show }: { item: MathItem; show: boolean }) {
   const illustration = measurementUnitImage(item)
+  const sources = useWorksheetImageSources()
   return <div className="measurement-unit-card">
-    {illustration && <WorksheetImage {...illustration} />}
+    {illustration && <WorksheetImage
+      src={sources[illustration.previousSrc] && !sources[illustration.src] ? illustration.previousSrc : illustration.src}
+      alt={illustration.alt}
+    />}
     <div>
       <p>{item.prompt}</p>
       <ul className="measurement-unit-options" aria-label="Unités proposées">

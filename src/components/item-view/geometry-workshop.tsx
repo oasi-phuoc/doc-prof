@@ -5,7 +5,7 @@ import './geometry-workshop.css'
 
 const solutions = ['#188052','#7651a4','#b65c1c','#12758f','#b83f68']
 
-function plot(panel: WorkshopPanel, solved: boolean, answerColor?: string) {
+function plot(panel: WorkshopPanel, solved: boolean, answerColor: string | undefined, superpositionSize: number | undefined) {
   if (typeof document === 'undefined') return undefined
   const canvas = document.createElement('canvas')
   canvas.width = 600
@@ -13,6 +13,12 @@ function plot(panel: WorkshopPanel, solved: boolean, answerColor?: string) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return undefined
   ctx.scale(6,6)
+  if (superpositionSize) {
+    const scale = 100 / superpositionSize
+    ctx.translate(50, 50)
+    ctx.scale(scale, scale)
+    ctx.translate(-50, -50)
+  }
   ctx.lineJoin = 'round'
   const path = (points: WorkshopPath, closed = false) => {
     ctx.beginPath()
@@ -82,6 +88,19 @@ function plot(panel: WorkshopPanel, solved: boolean, answerColor?: string) {
     })
   }
   panel.points?.forEach((point,i) => {
+    if (superpositionSize) {
+      const [x, y] = point
+      const color = '#21364e'
+      const radius = 1.8
+      if (i % 2 === 0) {
+        line([[x-radius,y],[x+radius,y]],color,false,1)
+        line([[x,y-radius],[x,y+radius]],color,false,1)
+      } else {
+        line([[x-radius,y-radius],[x+radius,y+radius]],color,false,1)
+        line([[x-radius,y+radius],[x+radius,y-radius]],color,false,1)
+      }
+      return
+    }
     const label = panel.pointLabels?.[i] ?? (panel.letterPoints ? String.fromCharCode(65 + i) : undefined)
     fillCircle(point,label ? .95 : 1.35,panel.color ?? '#243044')
     if (label) {
@@ -93,15 +112,17 @@ function plot(panel: WorkshopPanel, solved: boolean, answerColor?: string) {
   return canvas.toDataURL()
 }
 
-function GeometryPanel({ panel, solved, answerColor, superposition }: {
-  panel: WorkshopPanel; solved: boolean; answerColor?: string; superposition?: boolean
+function GeometryPanel({ panel, solved, answerColor, superpositionSize }: {
+  panel: WorkshopPanel; solved: boolean; answerColor?: string; superpositionSize?: number
 }) {
-  const src = useMemo(() => plot(panel,solved,answerColor), [panel,solved,answerColor])
-  const candidate = superposition && panel.selected !== undefined
+  const src = useMemo(() => plot(panel,solved,answerColor,superpositionSize), [panel,solved,answerColor,superpositionSize])
+  const candidate = superpositionSize !== undefined && panel.selected !== undefined
   return <figure data-selected={solved && panel.selected || undefined} data-square-cloud={panel.background ? true : undefined}
     style={panel.background ? { backgroundColor: panel.background } : undefined}>
     {panel.label && !candidate && <figcaption>{panel.label}</figcaption>}
-    {src && <img src={src} alt={panel.points ? 'Points à relier ou à suivre' : 'Figure à observer'} />}
+    {src && <img src={src} alt={panel.points
+      ? superpositionSize ? 'Figure avec deux croix' : 'Points à relier ou à suivre'
+      : 'Figure à observer'} />}
     {candidate && <figcaption className="workshop-superposition-option">
       <span>{panel.label}</span>
       <span className="practice-place-check" aria-hidden data-worksheet-checked={solved && panel.selected || undefined} />
@@ -116,6 +137,9 @@ function GeometryPanel({ panel, solved, answerColor, superposition }: {
 export function GeometryWorkshopView({ workshop, mode, part, answerColor }: { workshop: Workshop; mode: PreviewMode; answerColor?: string; part?: 'figures' | 'clues' }) {
   const solved = mode === 'answers'
   const superposition = workshop.superposition || workshop.panels[0]?.label === 'Modèle' && workshop.panels[1]?.selected !== undefined
+  const superpositionSize = superposition ? Math.max(70, ...workshop.panels.flatMap(({ paths }) =>
+    (paths ?? []).flatMap(path => path.map(([x, y]) => 2 * Math.max(Math.abs(x - 50), Math.abs(y - 50)) + 6)),
+  )) : undefined
   if (workshop.copyGrid) {
     return <div className="copy-grid-workshop">
       {workshop.panels.map(({ label, paths, solution, pathColors }, panel) => <figure key={panel}>
@@ -156,7 +180,7 @@ export function GeometryWorkshopView({ workshop, mode, part, answerColor }: { wo
       '--workshop-rows': Math.ceil(workshop.panels.length / workshop.columns) } as CSSProperties}>
     {part !== 'clues' && <div className="geometry-workshop-panels">
       {workshop.panels.map((panel,i) => <GeometryPanel key={i} panel={panel} solved={solved}
-        superposition={superposition}
+        superpositionSize={superpositionSize}
         answerColor={workshop.mosaic ? undefined : answerColor} />)}
     </div>}
     {part !== 'figures' && workshop.clues && <table>

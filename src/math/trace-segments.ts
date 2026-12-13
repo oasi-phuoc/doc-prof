@@ -14,7 +14,7 @@ export const TRACE_FIGURES_PER_SHEET = 2
 export const traceSegmentNames = ['AB', 'CD', 'EF', 'GH'] as const
 export const traceUnitFactors = { mm: 1, cm: 10, dm: 100 } as const
 export const traceUnitBounds = { mm: [.5, 12.5], cm: [.1, 12.5], dm: [.01, 1.25] } as const
-const width = 128, height = 68
+export const traceDrawingWidth = (compact: boolean) => compact ? 128 : 164
 
 function placement(length: number, angle: number, [x, y]: Point): Placement {
   const u = Math.cos(angle), v = Math.sin(angle)
@@ -26,7 +26,7 @@ function placement(length: number, angle: number, [x, y]: Point): Placement {
   }
 }
 
-function randomPlacement(length: number, rng: Rng): Placement | undefined {
+function randomPlacement(length: number, width: number, height: number, rng: Rng): Placement | undefined {
   const angle = int(rng, 0, 359) * Math.PI / 180
   const relative = placement(length, angle, [0, 0])
   const points = Object.values(relative)
@@ -43,14 +43,14 @@ function tooCloseToSegment([x, y]: Point, { start: [ax, ay], end: [bx, by] }: Pl
   return Math.hypot(x - ax - t * dx, y - ay - t * dy) < 2
 }
 
-function placeSegments(segments: SegmentToDraw[], rng: Rng): Placement[] {
+function placeSegments(segments: SegmentToDraw[], width: number, height: number, rng: Rng): Placement[] {
   const indices = segments.map((_, index) => index).sort((a, b) => segments[b]!.lengthMm - segments[a]!.lengthMm)
   for (let attempt = 0; attempt < 4; attempt++) {
     const placed = new Map<number, Placement>()
     for (const index of indices) {
       const length = segments[index]!.lengthMm
       for (let tries = 0; tries < 55; tries++) {
-        const candidate = randomPlacement(length, rng)
+        const candidate = randomPlacement(length, width, height, rng)
         if (!candidate) continue
         const points = Object.values(candidate)
         const clear = [...placed.values()].every(other => {
@@ -69,16 +69,19 @@ function placeSegments(segments: SegmentToDraw[], rng: Rng): Placement[] {
   }
 
   // Un tracé oblique reste possible pour quatre segments de 125 mm dans une fiche personnalisée.
-  return segments.map(({ lengthMm }, index) => placement(lengthMm, Math.PI / 10, [lengthMm < 8 ? 9 : 4, 7 + 7 * index]))
+  return segments.map(({ lengthMm }, index) => width === traceDrawingWidth(true)
+    ? placement(lengthMm, Math.PI / 10, [lengthMm < 8 ? 9 : 4, 7 + 7 * index])
+    : placement(lengthMm, 0, [lengthMm < 8 ? 9 : 6, 8 + 11 * index]))
 }
 
 export function traceSegmentValue(task: SegmentToDraw): string {
   return fmt(task.lengthMm / traceUnitFactors[task.unit])
 }
 
-export function buildDrawnSegments(drawnSegments: DrawnSegments): MeasurementWorkshop {
+export function buildDrawnSegments(drawnSegments: DrawnSegments, width = traceDrawingWidth(false)): MeasurementWorkshop {
   const { segments, seed } = drawnSegments
-  const placed = placeSegments(segments, createRng(seed))
+  const height = width === traceDrawingWidth(true) ? 68 : 50
+  const placed = placeSegments(segments, width, height, createRng(seed))
   const questions = segments.map((task, i) => {
     const name = traceSegmentNames[i]!
     const first = name[Number(task.startsAtSecond)]
@@ -108,13 +111,13 @@ function randomLength(unit: Unit, rng: Rng) {
   return int(rng, 20, 125)
 }
 
-export function drawSegments(rng: Rng) {
+export function drawSegments(rng: Rng, compact = false) {
   const units = shuffle(rng, ['mm', 'cm', 'dm', pick<Unit>(rng, ['mm', 'cm', 'dm'])] as const)
   const starts = shuffle(rng, [false, true, int(rng, 0, 1) === 1, int(rng, 0, 1) === 1])
   return buildDrawnSegments({
     seed: int(rng, 1, 1_000_000),
     segments: units.map((unit, index) => ({ unit, lengthMm: randomLength(unit, rng), startsAtSecond: starts[index]! })),
-  })
+  }, traceDrawingWidth(compact))
 }
 
 export function restoreDrawnSegments(workshop: MeasurementWorkshop, generated?: DrawnSegments) {

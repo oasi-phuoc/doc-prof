@@ -215,7 +215,7 @@ export function generateItems(
   if (constructions) return constructions
   const measurements = tryGenerateMeasurementPractice(typeId, rng, count, difficulty)
   if (measurements) return measurements
-  const guidedPractice = tryGenerateGuidedPractice(typeId, rng, count, difficulty, coordOptions?.realMap)
+  const guidedPractice = tryGenerateGuidedPractice(typeId, rng, count, difficulty, coordOptions?.realMap, coordOptions?.numeracyVariant)
   if (guidedPractice) return guidedPractice
   const fundamentalPractice = tryGenerateFundamentalPractice(typeId, rng, count, difficulty)
   if (fundamentalPractice) return fundamentalPractice

@@ -779,7 +779,7 @@ export type MathItem = {
   spatial?: SpatialPractice
   spatialReasoning?: import('./spatial-reasoning').SpatialReasoning
   measureScale?: { kind: 'mass' | 'capacity' | 'duration'; unit: string; step: number; tick: number }
-  rulerSegment?: { startMm: number; endMm: number; guided: boolean; unit?: 'cm' | 'mm' }
+  rulerSegment?: { startMm: number; endMm: number; guided: boolean; unit?: 'mm' | 'cm' | 'dm'; rulerLengthCm?: 10 | 20 | 30 }
   conversionPractice?: import('./conversion-practice').ConversionPractice
   additionCarryPractice?: 'guided' | 'independent'
   subtractionExchange?: { guided: boolean; digits: string[] }

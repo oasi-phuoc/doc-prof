@@ -1,6 +1,7 @@
 import type { DrawingMark, MeasurementWorkshop } from '@/math/measurement-workshop'
 import { twoUnitReferences } from '@/math/geometry-curriculum-practice'
-import { SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH, segmentColors } from '@/math/measured-segments'
+import { measuredSegmentDifferencePrompt, SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH, segmentColors } from '@/math/measured-segments'
+import type { CSSProperties } from 'react'
 import { traceSegmentExample, traceSegmentNames } from '@/math/trace-segments'
 import { renderMathInstruction } from '@/components/sheet-copy'
 import { PictureAnswer } from './picture-elements'
@@ -43,8 +44,6 @@ export function MeasurementDrawing({ activity, show, alt }: {
       style={activity.physical ? { width: width + 'mm', height: height + 'mm' }
         : splitProducts ? { width: `min(100%, ${width * 8}px)` } : undefined}
       viewBox={`0 0 ${width} ${height}`} role="img" aria-label={alt}>
-      {(measuredSegments || activity.drawnSegments) && <rect className={measuredSegments ? 'measured-segments-frame' : 'drawn-segments-frame'}
-        x=".25" y=".25" width={width - .5} height={height - .5} rx="1.5" />}
       {grid && <g className="measurement-grid">
         {axis(grid.x, width, grid.step).map(x => <line key={'x' + x} x1={x} y1="0" x2={x} y2={height} />)}
         {axis(grid.y, height, grid.step).map(y => <line key={'y' + y} x1="0" y1={y} x2={width} y2={y} />)}
@@ -67,12 +66,13 @@ export function TwoUnitReferences({ lengths }: { lengths: [number, number] }) {
 }
 
 function MeasuredSegmentsView({ activity, show }: { activity: MeasurementWorkshop; show: boolean }) {
-  const { descending, order } = activity.measuredSegments!
-  const [measure, ranking, difference] = activity.questions
+  const { descending, order, unit } = activity.measuredSegments!
+  const [, ranking, difference] = activity.questions
+  const differenceUnit = unit === 'cm' ? 'mm' : 'cm'
   return <div className="worksheet-practice measured-segments-practice">
-    <p>{renderMathInstruction(measure!.prompt)}</p>
+    <p>Mesures en <strong>{unit}</strong></p>
     <MeasurementDrawing activity={activity} show={show} alt="Segments A, B, C et D avec leurs cases de réponse" />
-    <div className="practice-row">
+    <div className="practice-row measured-segments-order">
       <p>{renderMathInstruction(ranking!.prompt)}</p>
       <div className="measured-segment-ranking">
         {order.map((label, index) => (
@@ -83,9 +83,12 @@ function MeasuredSegmentsView({ activity, show }: { activity: MeasurementWorksho
         ))}
       </div>
     </div>
-    <div className="practice-row">
-      <p>{difference!.prompt}</p>
-      <span className="practice-answer">{show && <b className="practice-correct">{difference!.solution}</b>}</span>
+    <div className="practice-row measured-segments-difference">
+      <p>{measuredSegmentDifferencePrompt(differenceUnit)}</p>
+      <span className="practice-measure-response">
+        <span className="practice-answer">{show && <b className="practice-correct">{difference!.solution.split(' ')[0]}</b>}</span>
+        {differenceUnit}
+      </span>
     </div>
   </div>
 }
@@ -103,18 +106,18 @@ export function TraceSegmentExample() {
 function DrawnSegmentsView({ activity, show }: { activity: MeasurementWorkshop; show: boolean }) {
   const points = activity.drawnSegments!.segments.map(({ startsAtSecond }, i) => traceSegmentNames[i]![Number(startsAtSecond)])
   return <div className="worksheet-practice drawn-segments-practice">
+    <ul className="drawn-segments-lengths">
+      {activity.questions.map(({ prompt }, i) => <li key={i} style={{ '--segment-color': segmentColors[i] } as CSSProperties}>{prompt}</li>)}
+    </ul>
     <MeasurementDrawing activity={activity} show={show}
       alt={show ? 'Exemple de tracé des quatre segments' : `Points de départ ${points.join(', ')}`} />
-    <ul className="drawn-segments-lengths">
-      {activity.questions.map(({ prompt }, i) => <li key={i} style={{ borderColor: segmentColors[i] }}>{prompt}</li>)}
-    </ul>
   </div>
 }
 
 function PointsOnLinesView({ activity, show }: { activity: MeasurementWorkshop; show: boolean }) {
   const [first, second, distance] = activity.questions
   const { crossing, lines } = activity.pointDistances!
-  return <div className="worksheet-practice points-on-lines-practice">
+  return <div className="worksheet-practice points-on-lines-practice" data-crossing={crossing || undefined}>
     {[first, second].map(task => <p key={task!.prompt}>{renderMathInstruction(task!.prompt)}</p>)}
     <MeasurementDrawing activity={activity} show={show}
       alt={crossing ? `Les droites ${lines[0]} et ${lines[1]} se croisent en O.` : `La droite ${lines[0]} passe par O.`} />
@@ -157,14 +160,7 @@ export function MeasurementWorkshopView({ activity, show, draftGrid }: {
   const { splitProducts, unitStrip, twoUnits } = activity
   const letterTables = activity.questions.some(({ choiceTable }) => choiceTable)
   const stripExercise = unitStrip || twoUnits
-  return <div className={`worksheet-practice${letterTables ? ' contour-practice' : ''}${stripExercise ? ' unit-strip-practice' : ''}`}>
-    {unitStrip && <p className="unit-strip-instruction">{renderMathInstruction(
-      `Reportez la longueur de la bande colorée sur les segments ${unitStrip.labels[0]} et ${unitStrip.labels[1]}.`,
-    )}</p>}
-    <MeasurementDrawing activity={activity} show={show} alt={twoUnits ? 'Bande à mesurer' : unitStrip
-      ? `Bande unité et segments ${unitStrip.labels.join(' et ')}` : 'Figure de l’exercice'} />
-    {activity.calculationDraft && <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul" />}
-    {activity.questions.map(({ prompt, solution, choices, choiceTable }, index) => <div className="practice-row" key={prompt}>
+  const questions = activity.questions.map(({ prompt, solution, choices, choiceTable }, index) => <div className="practice-row" key={prompt}>
       <p>{splitProducts && <b className="practice-question-number">{index + 1}. </b>}{renderMathInstruction(prompt)}</p>
       {splitProducts && index === 0 ? <table className="practice-split-product-table">
         <thead><tr>{splitProducts.colors.map(({ name, fill }) => <th scope="col" key={name} style={{ backgroundColor: fill }}>{name}</th>)}</tr></thead>
@@ -186,6 +182,15 @@ export function MeasurementWorkshopView({ activity, show, draftGrid }: {
           {choice}
         </li>)}
       </ul> : <span className="practice-answer">{show && <b className="practice-correct">{solution}</b>}</span>}
-    </div>)}
+    </div>)
+  return <div className={`worksheet-practice${letterTables ? ' contour-practice' : ''}${stripExercise ? ' unit-strip-practice' : ''}`}
+    data-two-units={Boolean(twoUnits) || undefined}>
+    {unitStrip && <p className="unit-strip-instruction">{renderMathInstruction(
+      `Reportez la longueur de la bande colorée sur les segments ${unitStrip.labels[0]} et ${unitStrip.labels[1]}.`,
+    )}</p>}
+    <MeasurementDrawing activity={activity} show={show} alt={twoUnits ? 'Bande à mesurer' : unitStrip
+      ? `Bande unité et segments ${unitStrip.labels.join(' et ')}` : 'Figure de l’exercice'} />
+    {activity.calculationDraft && <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de calcul" />}
+    {stripExercise ? <div className="unit-strip-questions">{questions}</div> : questions}
   </div>
 }
