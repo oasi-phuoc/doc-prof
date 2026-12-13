@@ -116,6 +116,7 @@ import { progressiveA2Sentences } from './progressive/a2-sentences'
 import { progressiveB1 } from './progressive/b1'
 import { mobileA2ServiceBank } from './progressive/mobile-a2'
 import { activityDailyBanks } from './daily-bank-aliases'
+import { harmosBanks } from './harmos'
 import type { ExerciseType } from '@/math/types'
 import { assertGrammarBank } from './validation'
 import { isNegativeGrammarOrder, isProtectedGrammarCo, type GrammarBank, type GrammarLevel } from './types'
@@ -150,6 +151,7 @@ export const GRAMMAR_ACTIVE_BANKS = [
   ...foundationDecks, ...practiceDecks, ...bonjourDecks,
   ...progressiveA1, ...progressiveA2Forms, ...progressiveA2Sentences, ...progressiveB1,
   mobileA2ServiceBank,
+  ...harmosBanks,
 ]
 GRAMMAR_ACTIVE_BANKS.forEach(assertGrammarBank)
 

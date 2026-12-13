@@ -46,6 +46,7 @@ export function validGrammarUnit(value: unknown): value is GrammarUnit {
     !value.imageSupports.every(validGrammarImage)||!unique(value.imageSupports.map(s=>s.id))||!unique(value.imageSupports.map(s=>s.src)))) return false
   if(value.orderScope!==undefined&&(value.kind!=='order'||value.orderScope!=='noun-group'||value.tokenUnit!==undefined))return false
   if (value.tokenUnit!==undefined && (value.kind!=='order'||value.tokenUnit!=='clause')) return false
+  if (value.showTokenCategories !== undefined && (value.kind !== 'order' || value.showTokenCategories !== false)) return false
   if (value.kind==='scenario') return validGrammarScenario(value)
   if (value.kind==='personal-gap') return text(value.information)&&text(value.task)&&rubric(value.rubric)&&
     value.prompt.split('___').length===2&&value.options===undefined

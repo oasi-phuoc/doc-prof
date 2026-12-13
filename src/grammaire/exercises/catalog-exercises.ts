@@ -23,6 +23,7 @@ import { GRAMMAR_CO_THEMES, grammarCoTypeId } from './co-themes'
 import { GRAMMAR_NEW_PILOT_TYPES, grammarBanksForType } from '../curriculum/registry'
 import { grammarCoSubthemes, hasGrammarCoTheme } from './co-bank'
 import { grammarScenarioFor } from './parcours'
+import { harmosSubthemes } from '../theory/harmos'
 
 /** Sous-thèmes dérivés des fiches théorie (PDF / notions hors conjugaison listée). */
 function theoryDerivedSubthemes(): Array<{
@@ -32,7 +33,7 @@ function theoryDerivedSubthemes(): Array<{
   theoryTypeIds: string[]
 }> {
   const coveredTheory = new Set<string>()
-  for (const s of GRAM_SUBTHEMES) {
+  for (const s of [...GRAM_SUBTHEMES, ...harmosSubthemes]) {
     for (const t of s.theoryTypeIds) coveredTheory.add(t)
   }
   const knownIds = new Set(GRAM_SUBTHEMES.map((s) => s.id))
@@ -52,7 +53,7 @@ function theoryDerivedSubthemes(): Array<{
   return out
 }
 
-export const ALL_GRAM_SUBTHEMES = [...GRAM_SUBTHEMES, ...theoryDerivedSubthemes(), ...grammarCoSubthemes(), ...wordVocabSubthemes]
+export const ALL_GRAM_SUBTHEMES = [...GRAM_SUBTHEMES, ...harmosSubthemes, ...theoryDerivedSubthemes(), ...grammarCoSubthemes(), ...wordVocabSubthemes]
 
 /** Ordre du menu « Sous-thème » — Se présenter. */
 const SE_PRESENTER_SUBORDER = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'famille'] as const

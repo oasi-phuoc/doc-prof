@@ -46,7 +46,7 @@ export type GrammarUnit = BaseUnit & (
   | { kind: 'form'; task: string; fields: GrammarFormField[]; rubric: GrammarCriterion[] }
   | { kind: 'correct'; error?: { segmentId: 'prompt'; start: number; end: number; text: string } }
   | ({ kind: 'transform'; directiveDisplay?: 'heading' } & ({ targetSubject: string; directive?: never } | { directive: string; targetSubject?: never }))
-  | { kind: 'order'; tokenUnit?: 'clause'; orderScope?: 'noun-group'; tokens: Array<{ id: string; text: string; category: PhraseCategory }> }
+  | { kind: 'order'; tokenUnit?: 'clause'; orderScope?: 'noun-group'; showTokenCategories?: false; tokens: Array<{ id: string; text: string; category: PhraseCategory }> }
   | { kind: 'match'; pairs: Array<{ id: string; left: string; right: string; sourceId: string }> }
   | { kind: 'reading'; genre: string; text: string; questions: GrammarReadingQuestion[]; supportLayout?: 'image-left' }
   | { kind: 'production'; mode: 'written' | 'oral'; task: string; rubric: Array<{id: string; label: string}>; writeLines: number }
@@ -116,7 +116,7 @@ export function isContextualGrammarMatch(typeId: string): boolean {
 
 /** Noun groups and complete chronological clauses have no sentence-polarity filters. */
 export function grammarOrderHasSentenceFilters(units: GrammarUnit[]): boolean {
-  return !units.every(u=>u.kind==='order'&&(u.tokenUnit==='clause'||u.orderScope==='noun-group'))
+  return !units.every(u=>u.kind==='order'&&(u.tokenUnit==='clause'||u.orderScope==='noun-group'||u.showTokenCategories===false))
 }
 
 export function isNegativeGrammarOrder(unit: GrammarUnit): boolean {

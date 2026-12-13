@@ -7416,6 +7416,7 @@ textarea.pill-input,
 .exercise-item.layout-grammar { position: relative; }
 .grammar-question { min-width: 0; break-inside: avoid; }
 .grammar-question p { margin: 0 0 2mm; }
+.grammar-question .grammar-stimulus { white-space: pre-line; }
 .grammar-answer-inline { display: inline-block; min-width: 22mm; min-height: 1em; border-bottom: 1px solid var(--purple); color: var(--purple); text-align: center; margin: 0 .2em; }
 .grammar-comparison-gap .grammar-answer-inline { min-width: 55mm; }
 .grammar-comparison-gap-a2 .grammar-answer-inline { min-width: 90mm; }
@@ -7449,7 +7450,7 @@ textarea.pill-input,
 .grammar-reading-image-left .grammar-support-images { margin: 0; }
 .grammar-reading-image-left .grammar-support-image img { max-height: 36mm; }
 .grammar-written-response { display: flex; align-items: flex-end; gap: 2mm; min-width: 0; }
-.grammar-written-response .answer-line-field { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 8mm; min-height: 8mm; }
+.grammar-written-response .answer-line-field { flex: 1 1 auto; min-width: 0; white-space: pre-line; overflow-wrap: anywhere; line-height: 8mm; min-height: 8mm; }
 .grammar-written-response .grammar-verb-hint { flex: 0 0 auto; padding-bottom: 1mm; }
 .grammar-target-subject strong { color: var(--purple); }
 .grammar-two-lines .grammar-written-response .answer-line-field,

@@ -5,6 +5,7 @@ import { grammarCoSubthemes } from './exercises/co-bank'
 import { wordVocabTypeId } from './exercises/word-vocab'
 import { grammarCoTypeId } from './exercises/co-themes'
 import { grammarScenarios } from './exercises/parcours'
+import { harmosTopics } from './curriculum/harmos/bank'
 
 export const GRAMMAIRE_DOMAIN = 'grammaire' as const
 
@@ -28,6 +29,9 @@ export const GRAMMAIRE_TOPICS: Topic[] = [
   { id: 'gram-faits', label: 'Parler des faits divers', domain: 'grammaire' },
   { id: 'gram-argumenter', label: 'S’expliquer et argumenter', domain: 'grammaire' },
   { id: 'gram-exprimer', label: 'Exprimer quelque chose', domain: 'grammaire' },
+  { id: harmosTopics.phrase, label: 'La phrase et la ponctuation', domain: 'grammaire' },
+  { id: harmosTopics.fonctions, label: 'Les fonctions dans la phrase', domain: 'grammaire' },
+  { id: harmosTopics.classes, label: 'Les classes grammaticales', domain: 'grammaire' },
 ]
 
 /** Types « Théorie » (fiches FALC) — une entrée par fiche de src/grammaire/theory. */

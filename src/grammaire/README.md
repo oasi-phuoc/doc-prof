@@ -37,6 +37,12 @@ Au 21 novembre 2026, Se présenter comporte 37 offres pilotes sur 40 : pronoms, 
 
 Les sources éditoriales, les relectures et les commandes de reconstruction sont documentées dans le [dossier de construction](../../scripts/grammar_curriculum/README.md).
 
+## Programme HarmoS de la 5H à la 9H
+
+Dans Grammaire, les exercices portent leur année scolaire dans le menu **Type d’exercice**. Ils sont rangés sous **La phrase et la ponctuation**, **Les fonctions dans la phrase** et **Les classes grammaticales**. Chaque sous-thème propose un rappel avec un exemple et des règles courtes.
+
+Les 281 activités disposent chacune de 50 questions, avec réponse et explication. Les documents fournis servent à relever les compétences et les séries d’entraînement. Les phrases et les corrigés sont rédigés pour ClairFLE. Le niveau A1, A2 ou B1 indique la difficulté de lecture dans le générateur. L’indication 5H à 9H correspond à l’année scolaire du programme. [Banques HarmoS](curriculum/harmos/index.ts)
+
 ## Types d’exercice (kinds)
 
 Les types affichés sont les banques disponibles pour le sous-thème. Les anciennes catégories restent reconnues pour les activités d’introduction existantes. Les nouvelles banques regroupent QCM et réponse inline ; la communication ajoute « Lire une situation », « Écrire une phrase utile » et « Dire une phrase utile ».

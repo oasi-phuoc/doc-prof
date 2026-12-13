@@ -17,6 +17,7 @@ import { avenirDocs } from './avenir'
 import { faitsDocs } from './faits'
 import { argumenterDocs } from './argumenter'
 import { exprimerDocs } from './exprimer'
+import { harmosTheoryDocs } from './harmos'
 
 export const GRAMMAIRE_THEORY_DOCS: GrammaireTheoryDoc[] = [
   ...sePresenterDocs,
@@ -37,6 +38,7 @@ export const GRAMMAIRE_THEORY_DOCS: GrammaireTheoryDoc[] = [
   ...faitsDocs,
   ...argumenterDocs,
   ...exprimerDocs,
+  ...harmosTheoryDocs,
 ]
 
 export const theoryDocByTypeId: Record<string, GrammaireTheoryDoc> = Object.fromEntries(

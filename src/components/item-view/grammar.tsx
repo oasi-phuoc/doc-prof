@@ -27,7 +27,7 @@ export function GrammarQuestionView({ question:q, mode }: {question:GrammarQuest
     {!illustrated && <GrammarImageSupports supports={u.imageSupports}/>}
     {u.cue?<p className="grammar-cue">{u.cue}</p>:null}
     {u.kind==='completion'?<>
-      <p><Sentence text={u.prompt} answer={corrected?u.answers[0]:undefined} givenVerb={u.givenVerb} countryGender={u.countryGender} agreementHint={u.agreementHint}/></p>
+      <p className="grammar-stimulus"><Sentence text={u.prompt} answer={corrected?u.answers[0]:undefined} givenVerb={u.givenVerb} countryGender={u.countryGender} agreementHint={u.agreementHint}/></p>
       {q.presentation==='choice'?<ul className="grammar-choices" aria-label="Propositions">
         {q.options?.map((option,index)=><li key={option.id}><span className="grammar-choice-box" aria-hidden="true" data-worksheet-checked={corrected&&u.answers.includes(option.text) || undefined} /> <b>{String.fromCharCode(65+index)}.</b> {option.text}</li>)}
       </ul>:null}
@@ -38,8 +38,8 @@ export function GrammarQuestionView({ question:q, mode }: {question:GrammarQuest
         <ol>{u.pairs.map((pair,index)=><li key={pair.id}><Sentence text={pair.left} answer={corrected?pair.right:undefined}/>{corrected?<strong className="grammar-match-answer"> → {String.fromCharCode(65+(q.rightOptions?.findIndex(o=>o.id===pair.id)??0))}</strong>:<span className="grammar-match-slot" aria-label={`Lettre de la réponse ${index+1}`}>→ ___</span>}</li>)}</ol>
         <ol type="A">{q.rightOptions?.map((o,index)=><li key={o.id}><b className="grammar-match-option-letter">{String.fromCharCode(65+index)}.</b> {o.text}</li>)}</ol>
       </div>
-    </>:u.kind==='order'?<PhraseOrderBlock item={{layout:'phrase-order',answer:u.answers[0]!,responseAnswer:u.answers[0],responseVerb:u.givenVerb}} tokens={grammarOrderDisplayTokens(q)} mode={mode} colorTokens={u.tokenUnit!=='clause'&&u.source.typeId!=='gram-ex-f11-curriculum-o'}/>:<>
-      <p>{corrected&&q.libreSegmentShown&&u.kind==='correct'&&u.error?<><GrammarTextHints text={u.prompt.slice(0,u.error.start)}/><mark>{u.error.text}</mark><GrammarTextHints text={u.prompt.slice(u.error.end)}/></>:<GrammarTextHints text={u.prompt}/>}</p>
+    </>:u.kind==='order'?<PhraseOrderBlock item={{layout:'phrase-order',answer:u.answers[0]!,responseAnswer:u.answers[0],responseVerb:u.givenVerb}} tokens={grammarOrderDisplayTokens(q)} mode={mode} colorTokens={u.showTokenCategories!==false&&u.tokenUnit!=='clause'&&u.source.typeId!=='gram-ex-f11-curriculum-o'}/>:<>
+      <p className="grammar-stimulus">{corrected&&q.libreSegmentShown&&u.kind==='correct'&&u.error?<><GrammarTextHints text={u.prompt.slice(0,u.error.start)}/><mark>{u.error.text}</mark><GrammarTextHints text={u.prompt.slice(u.error.end)}/></>:<GrammarTextHints text={u.prompt}/>}</p>
       {u.kind==='transform'&&u.directiveDisplay!=='heading'?u.targetSubject?<p className="grammar-target-subject">Sujet à utiliser : <strong>{u.targetSubject}</strong></p>:<p className="grammar-transform-directive"><GrammarTextHints text={u.directive??''}/></p>:null}
       <div className="grammar-written-response">
         <span className={`answer-line-field${corrected?' filled':''}`}>{corrected?u.answers.join(' / '):'\u00a0'}</span>
