@@ -67,7 +67,7 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
   items: readonly T[]
   question: (item: T, index: number) => {
     id?: string | number
-    number?: number
+    number?: number | string
     locked?: boolean
     toggleLock?: () => void
     actions?: QuestionActions

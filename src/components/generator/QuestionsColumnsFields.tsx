@@ -458,7 +458,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               <div className="select-shell" data-control-help>
                 <div className="help-field-heading">
                   <label htmlFor={quantityId}>
-                    {countsPetanque ? 'Boules' : countsBeach ? 'Nageuses' : activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Droites' : isClosest ? 'Calculs' : countsPairs ? 'Paires' : countsBowls ? 'Bols' : countsDiscs ? 'Disques' : countsAppleTrees ? 'Pommiers' : countsSupports ? (countsRugs ? 'Tapis' : 'Tables') : countsGroups ? 'Groupes' : grammarSituations?'SITUATIONS':isTransform
+                    {countsPetanque ? 'Boules' : countsBeach ? 'Personnes' : activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Droites' : isClosest ? 'Calculs' : countsPairs ? 'Paires' : countsBowls ? 'Bols' : countsDiscs ? 'Disques' : countsAppleTrees ? 'Pommiers' : countsSupports ? (countsRugs ? 'Tapis' : 'Tables') : countsGroups ? 'Groupes' : grammarSituations?'SITUATIONS':isTransform
                       ? 'Sommets'
                       : isReperage
                         ? 'Questions'
@@ -475,7 +475,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   aria-describedby={quantityHelp ? `${quantityId}-help` : undefined}
                   className={`pill-input${questionsInputOverflow ? ' is-overflow' : ''}`}
                   aria-label={
-                    countsPetanque ? 'Nombre de boules' : countsBeach ? 'Nombre de nageuses' : activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Nombre de droites' : isClosest ? 'Nombre de calculs' : countsPairs ? 'Nombre de paires' : countsBowls ? 'Nombre de bols' : countsDiscs ? 'Nombre de disques' : countsAppleTrees ? 'Nombre de pommiers' : countsSupports ? (countsRugs ? 'Nombre de tapis' : 'Nombre de tables') : countsGroups ? 'Nombre de groupes' : isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
+                    countsPetanque ? 'Nombre de boules' : countsBeach ? 'Nombre de personnes' : activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Nombre de droites' : isClosest ? 'Nombre de calculs' : countsPairs ? 'Nombre de paires' : countsBowls ? 'Nombre de bols' : countsDiscs ? 'Nombre de disques' : countsAppleTrees ? 'Nombre de pommiers' : countsSupports ? (countsRugs ? 'Nombre de tapis' : 'Nombre de tables') : countsGroups ? 'Nombre de groupes' : isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
                       ? 'Nombre de lignes'
                       : isSoutienMotsCount
                         ? 'Nombre de mots'

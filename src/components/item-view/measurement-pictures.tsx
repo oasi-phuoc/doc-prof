@@ -1,6 +1,6 @@
 import { doughVariants, paperFigures, volumeLabels, type MeasurementPicture } from '@/math/measurement-pictures'
 import { petanqueAnswers, petanqueBalls, type PetanqueBoard } from '@/math/petanque'
-import { beachRanking, beachSwimmers, type BeachBoard } from '@/math/beach'
+import { beachPortrait, beachRanking, beachSwimmers, type BeachBoard } from '@/math/beach'
 import { BEACH_ASSETS, beachShoreAt } from '@/math/beach-landscapes'
 import { PictureAnswer, PictureSprite } from './picture-elements'
 
@@ -89,14 +89,14 @@ function PetanqueView({ board, show }: { board: PetanqueBoard; show: boolean }) 
 function BeachView({ board, show }: { board: BeachBoard; show: boolean }) {
   const { descending } = board
   return <div className="picture-beach">
-    <div className="picture-beach-field" role="group" aria-label="Plage vue de haut avec les nageuses et leurs segments de mesure">
+    <div className="picture-beach-field" role="group" aria-label="Plage vue de haut avec les personnes et leurs segments de mesure">
       <img className="picture-beach-landscape" src={`${BEACH_ASSETS}plage-${board.beach}.webp`} alt="" />
       {beachSwimmers(board).map(({ label, distance, picture, y }) => {
         const shore = beachShoreAt(board.beach, y)
         return <div key={label} className="picture-beach-lane" style={{ top: `${y}%` }}>
           <span className="picture-beach-segment" style={{ left: `${shore}%`, width: `${distance}%` }} />
           <span className="picture-beach-swimmer" style={{ left: `${shore + distance}%` }}>
-            <img src={`${BEACH_ASSETS}nageuse-${String(picture).padStart(2, '0')}.webp`} alt="" />
+            <img src={BEACH_ASSETS + beachPortrait(picture).file} alt="" />
             <b>{label}</b>
           </span>
         </div>
@@ -112,7 +112,7 @@ function BeachView({ board, show }: { board: BeachBoard; show: boolean }) {
         </span>)}
       </div></td></tr></tbody>
     </table>
-    <p><strong>Classez</strong> les filles {descending ? 'de la plus éloignée à la plus proche' : 'de la plus proche à la plus éloignée'} du rivage.</p>
+    <p><strong>Classez</strong> les personnes {descending ? 'de la plus éloignée à la plus proche' : 'de la plus proche à la plus éloignée'} du rivage.</p>
   </div>
 }
 

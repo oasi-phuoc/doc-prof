@@ -849,7 +849,7 @@
   width: 5px; height: 5px; border-radius: 50%; background: #111; box-shadow: 0 0 0 .7px #fff;
 }
 .picture-beach-segment::after { left: 100%; }
-.picture-beach-swimmer { width: 14mm; height: 14mm; translate: -50% -50%; }
+.picture-beach-swimmer { width: 16mm; height: 16mm; translate: -50% -50%; }
 .picture-beach-swimmer img { display: block; width: 100%; height: 100%; }
 .picture-beach-swimmer b {
   position: absolute; top: 50%; left: 90%; translate: 0 -50%; padding: 0 .28em; line-height: 1.15;
@@ -863,7 +863,7 @@
 .picture-beach-boxes > span { display: inline-flex; align-items: center; gap: .25em; }
 .picture-beach-boxes .picture-answer { width: 8mm; height: 8mm; border: 1px solid var(--purple); border-radius: .7mm; }
 .picture-beach p { margin: 0; }
-.a5-half .picture-beach-swimmer { width: 11mm; height: 11mm; }
+.a5-half .picture-beach-swimmer { width: 12mm; height: 12mm; }
 .a5-half .picture-beach { gap: 1mm; }
 .a5-half .picture-beach-rank :is(th, td) { padding-block: .16em; }
 .a5-half .picture-beach-boxes .picture-answer { min-width: 0; width: 6mm; height: 6mm; }

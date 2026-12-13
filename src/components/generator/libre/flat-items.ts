@@ -13,6 +13,7 @@ import { createRng } from '@/math/rng'
 import { POINTS_ON_LINES } from '@/math/points-on-lines'
 import { buildFloorboardPuzzle, FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
 import { BROKEN_LINES, buildBrokenLines } from '@/math/broken-lines'
+import { BEACH, drawBeach } from '@/math/beach'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import type { ExerciseBlock, MathItem, PageConfig } from '@/math/types'
@@ -85,7 +86,11 @@ export function rerollFlatActivity(
   const instruction = right ? rightLibre?.instruction : block.libreInstruction
   const pageSeed = seed + pageIndex * 7919 + blockIndex * 10007
   const localSeed = right ? block.contentSeedTwin ?? block.contentSeed ?? 0 : block.contentSeed ?? 0
-  const old = buildPage(pageAsConfig(page, { ...block, count: rightLibre?.count ?? block.count, libreItems: currentItems, libreInstruction: instruction }), pageSeed + localSeed, 1, seed)
+  const oldConfig = pageAsConfig(page, {
+    ...block, count: rightLibre?.count ?? block.count, libreItems: currentItems, libreInstruction: instruction,
+    ...(block.exerciseType === BEACH && { contentSeed: 0 }),
+  })
+  const old = buildPage(oldConfig, pageSeed + localSeed, 1, seed)
   const singleMeasurement = isSingleMeasurementScene(block.exerciseType)
   const items = identifyItems(singleMeasurement || [POINTS_ON_LINES, FLOORBOARD_PUZZLE, BROKEN_LINES].includes(block.exerciseType)
     ? old.items : currentItems ?? old.items, activityId)
@@ -120,9 +125,13 @@ export function rerollFlatActivity(
     libreItems: undefined, libreInstruction: undefined,
   })
   const vocab = profile === 'vocabulaire-illustre'
-  const raw = vocab ? undefined : buildPage(template, pageSeed + newSeed, 1, seed)
+  const previousBeach = items[0]?.measurement
+  const freshBeach = block.exerciseType === BEACH && previousBeach?.kind === 'beach' && 'swimmers' in previousBeach
+    ? drawBeach(previousBeach.swimmerCount, createRng(pageSeed + newSeed), previousBeach.group, previousBeach.beach) : undefined
+  const raw = vocab || freshBeach ? undefined : buildPage(template, pageSeed + newSeed, 1, seed)
   const schoolVocab = isSchoolKind(block.exerciseType, 'lexique')
-  let generated = vocab ? illustratedVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall)) : raw?.items ?? []
+  let generated = freshBeach ? [freshBeach] : vocab
+    ? illustratedVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall)) : raw?.items ?? []
   if (isSharedExpression(block.exerciseType)) {
     const givens = old.blocks[0]?.givens ?? []
     const nextGivens = raw?.blocks[0]?.givens ?? []

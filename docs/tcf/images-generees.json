@@ -211276,6 +211276,466 @@
       ],
       "source_png": "exec-d3241834-b054-4964-bfa5-5d1cc1c80c7a.png",
       "source_sha256": "81b4be488e09edcaff3707cf277db6cc84e92ad56640fe1e0de5d7ff052d104e"
+    },
+    {
+      "id": "geometrie-plage-nageuse-01",
+      "label": "Nageuse aux cheveux bouclés sur une bouée orange et crème",
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-01.webp",
+      "sha256": "ff0838b984fa7c434be6f6df796a8be8a9db7183138e4c100a25ce92e2f276f6",
+      "width": 640,
+      "height": 640,
+      "bytes": 32716,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-eb5bf327-9f8d-4859-b835-da1195951755.png",
+      "source_sha256": "c6d56a1b8e5b042de1177178ece476794ab2c422df9741cdf5996ca90064e435"
+    },
+    {
+      "id": "geometrie-plage-nageuse-02",
+      "label": "Nageuse aux torsades dans une bouée vert menthe",
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-02.webp",
+      "sha256": "4ee79d38fe3a8231104c9ca5e200bec62e6bc2d5acb94a634aff3a7bf8cfaf1d",
+      "width": 640,
+      "height": 640,
+      "bytes": 32504,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-c662b20e-3a70-4d94-9c44-d5e49057fcea.png",
+      "source_sha256": "f7c83b2900e8eddb98e8ef3fde2acb25a817cb55ce41c8293da93ff4e2cf8e85"
+    },
+    {
+      "id": "geometrie-plage-nageuse-03",
+      "label": "Nageuse à longue tresse blonde sur une bouée lilas",
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-03.webp",
+      "sha256": "525dcd6eb4426d20ddc1839b28aa53d6fa7e0a693306df81a2046ed9ac1ee20a",
+      "width": 640,
+      "height": 640,
+      "bytes": 31052,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-9ca9b3af-5c32-44fc-bcff-2a2bcc514b74.png",
+      "source_sha256": "fa77945655177d527b97bb17790ad380fb0a17218992fe86abc67d523dc33a13"
+    },
+    {
+      "id": "geometrie-plage-nageuse-04",
+      "label": "Nageuse blonde aux cheveux courts sur une bouée jaune",
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-04.webp",
+      "sha256": "bbe8061b7ae71fad574cfc1802cc5054a82897f3c0b32f8744ee618c97f9e644",
+      "width": 640,
+      "height": 640,
+      "bytes": 28222,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-da4fa94d-bff0-41de-a0da-23a0f34d5055.png",
+      "source_sha256": "98623f5307e1c27f09772fc45e01cd63c1bf5aae4e06e0259597ea2bbdc2d14a"
+    },
+    {
+      "id": "geometrie-plage-nageuse-05",
+      "label": "Nageuse aux cheveux noirs sur une bouée bleu ciel et ivoire",
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-05.webp",
+      "sha256": "5fa814b1a747be26315a4893b82d446b0145b0b48fad9fb6626008eaf58eb651",
+      "width": 640,
+      "height": 640,
+      "bytes": 30952,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-47f99997-3547-4fcf-88a0-646a3b796c62.png",
+      "source_sha256": "91c96ab840e100b20b32c42bfd45accac3689b6434c6f892d062bcacea600144"
+    },
+    {
+      "id": "geometrie-plage-nageuse-06",
+      "label": "Nageuse en maillot orange sur une bouée framboise et crème",
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-06.webp",
+      "sha256": "43a1a5fca97ff5cc1c4e24ae7ea240943b3f6c12591ae7f745984c6ebbebd57f",
+      "width": 640,
+      "height": 640,
+      "bytes": 31936,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-4699071c-845b-4546-8f2e-59c4cf1d2f80.png",
+      "source_sha256": "c88c125990509f4bdeaafba65e13d06509c35e214f19b02159fd3b5fdcd18a0e"
+    },
+    {
+      "id": "geometrie-plage-nageuse-07",
+      "label": "Nageuse blonde sur une bouée rose corail",
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-07.webp",
+      "sha256": "cc225fb57b5bf482cd32f4393eb345fa93704c375318dabf31a72cbfcfa92307",
+      "width": 640,
+      "height": 640,
+      "bytes": 28336,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-85f0f9bc-00f8-418f-a393-a6d5e9bd2f85.png",
+      "source_sha256": "b613d0b62f0d4465e881dd9f1e9b8a28dda2dc52eb192b31915fc950bb4fae83"
+    },
+    {
+      "id": "geometrie-plage-nageuse-08",
+      "label": "Nageuse rousse sur une bouée turquoise",
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-08.webp",
+      "sha256": "36ca0d17efa85b3e7cb875cb420896de372e767ea34870ae867f05807acde7e5",
+      "width": 640,
+      "height": 640,
+      "bytes": 32468,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-e180bb83-91df-4148-b1e2-a45e2ba9cf23.png",
+      "source_sha256": "c29422642aa6fb4a97b26d66d1884425d6681b54d21fc3343899345c977943e9"
+    },
+    {
+      "id": "geometrie-plage-nageuse-09",
+      "label": "Nageuse aux tresses sur une bouée indigo et crème",
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-09.webp",
+      "sha256": "62fbb3ddfdfc79a8e37dd3d67e05f5c5898552417946674162ef3307e63aa37d",
+      "width": 640,
+      "height": 640,
+      "bytes": 31000,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-be1c9e4e-5e34-4181-95ab-bace4afa917c.png",
+      "source_sha256": "944aa8f1bf36be9b0ffb0a5d972f6b5529ffa907cef067d3b343b8bff01ed658"
+    },
+    {
+      "id": "geometrie-plage-nageuse-10",
+      "label": "Nageuse blonde à coupe courte sur une bouée rose et ivoire",
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-10.webp",
+      "sha256": "b3150e735bdc58115652ef62d388fedbc20ba95cfa417127c46ff70880fea507",
+      "width": 640,
+      "height": 640,
+      "bytes": 29080,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-f789bad6-b30e-4cb5-8320-9843ed781f0a.png",
+      "source_sha256": "d17dbdebce86db36fa6cc1c0627711b0d15b27dc194686f4f25e224e6ab290e1"
+    },
+    {
+      "id": "geometrie-plage-nageur-01",
+      "label": "Nageur en short bleu pétrole sur une bouée orange et crème",
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-01.webp",
+      "sha256": "f8bd22f528918253f7815d308bb6c04b8d614a3d9a2a9009b8b086b9ee3a30a8",
+      "width": 640,
+      "height": 640,
+      "bytes": 31392,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-d814c3bb-4241-4dc2-b9ae-35c3e8faeec2.png",
+      "source_sha256": "3921d2f426d7913f8a173dc86b51c03d781cec2c6bef9d538848291a95714900"
+    },
+    {
+      "id": "geometrie-plage-nageur-02",
+      "label": "Nageur aux cheveux en torsades sur une bouée vert menthe",
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-02.webp",
+      "sha256": "506cb99ac5aafb172a1fb714e179ccbf7aedb0ba72c033d75eaf2a52139d07fc",
+      "width": 640,
+      "height": 640,
+      "bytes": 29812,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-be17f2fa-371b-4fd1-af6f-a31a27ec39d0.png",
+      "source_sha256": "b111165b854574cdc13544c70de6d8d3a5a245393f5437730aaea99b86a352aa"
+    },
+    {
+      "id": "geometrie-plage-nageur-03",
+      "label": "Nageur aux cheveux ondulés sur une bouée lilas",
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-03.webp",
+      "sha256": "57d61edafae6fde52e9f8ed7bda62dc75fa787b71740c7f7e7f16175affa3288",
+      "width": 640,
+      "height": 640,
+      "bytes": 33742,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-0c828f4b-a204-4a2e-8377-ece05bc9c72f.png",
+      "source_sha256": "74180d42bd98be470cd6a4a5a62a7759f7af7e29f21eece492bab945a2fdc367"
+    },
+    {
+      "id": "geometrie-plage-nageur-04",
+      "label": "Nageur en short bleu marine sur une bouée jaune",
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-04.webp",
+      "sha256": "ed0fe54b8523301580bf07952aa1db0543b6ddc3fd22b5cd5e56848125183224",
+      "width": 640,
+      "height": 640,
+      "bytes": 30426,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-f1196a1d-4cdc-4420-9351-4c70a8bc1976.png",
+      "source_sha256": "0e9c8c3b289cd697d3d6789b62fc7ec7668d8bb5f1f102d3b8082e37ab17379d"
+    },
+    {
+      "id": "geometrie-plage-nageur-05",
+      "label": "Nageur en short rouge sur une bouée bleu ciel et ivoire",
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-05.webp",
+      "sha256": "a8bf19826ef3a83ac6001e5efc82a126bdc6e7ba13f7d737f01f4dc595637a29",
+      "width": 640,
+      "height": 640,
+      "bytes": 29806,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-7bbe7595-05c7-43c1-b4cf-f80fa671834e.png",
+      "source_sha256": "152deb2d1dcf55e30fd4d9ff5ec4f8c06f542567f958c164fcf3bfd09ef3efb4"
+    },
+    {
+      "id": "geometrie-plage-nageur-06",
+      "label": "Nageur en short orange sur une bouée framboise et crème",
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-06.webp",
+      "sha256": "d907b0609a68222c2ea305e417fbd4f9e0d5ebd638cf9dbe7b64ec8ed93b22ca",
+      "width": 640,
+      "height": 640,
+      "bytes": 25398,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-69c25cf4-9a91-49fc-ae98-dbc8ecaa8406.png",
+      "source_sha256": "786ec524a7d9e0a942ec4f7f7de94d5b175fc1e40b01fd2b03213b50c1e7c3f6"
+    },
+    {
+      "id": "geometrie-plage-nageur-07",
+      "label": "Nageur en short vert d’eau sur une bouée corail",
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-07.webp",
+      "sha256": "5940cf5ef87c0ea53e5c0b51bc510c1509348a1f394d1b55d19f2b090d8025ac",
+      "width": 640,
+      "height": 640,
+      "bytes": 27958,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-dc9e6cb2-4092-4257-9cda-148db695e0f2.png",
+      "source_sha256": "08c99d96cdb48cee8861435e9677be55c445a9551698a952d27b9dbbaeedc2d4"
+    },
+    {
+      "id": "geometrie-plage-nageur-08",
+      "label": "Nageur roux sur une bouée turquoise",
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-08.webp",
+      "sha256": "7a7935c350c39963baa52b48201d188388211e53f21b89096db7e141cd20cf11",
+      "width": 640,
+      "height": 640,
+      "bytes": 29638,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-91f4a8a0-9ab6-4210-9b17-9d1ee9dc5e62.png",
+      "source_sha256": "3e6872f6b59ee8f7a27c251c318129a0fb8280f26eda52d838d13d3181370006"
+    },
+    {
+      "id": "geometrie-plage-nageur-09",
+      "label": "Nageur aux cheveux tressés sur une bouée indigo et crème",
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-09.webp",
+      "sha256": "77898e364fdfb8df1347dd0d083a067d23aa44102df388f4518f4d7beabcc71d",
+      "width": 640,
+      "height": 640,
+      "bytes": 33670,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-2170d381-6a97-4f17-9517-7fd894ceaa65.png",
+      "source_sha256": "bbd9f9fbe52214667866030647581e38875b0fb57b69286093fab030eab73fc0"
+    },
+    {
+      "id": "geometrie-plage-nageur-10",
+      "label": "Nageur en short cobalt sur une bouée rose et ivoire",
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-10.webp",
+      "sha256": "7897e573d068a707b79c5b0718e9ce6ceb195eaa83f3178a876ef7364f913a75",
+      "width": 640,
+      "height": 640,
+      "bytes": 33690,
+      "aspect_ratio": "1:1",
+      "domain": "géométrie",
+      "batch": "geometrie-plage-portraits-20261213",
+      "original_bytes_preserved": false,
+      "status": "visually_reviewed",
+      "gallery_types": [
+        "Personnage"
+      ],
+      "gallery_themes": [
+        "Grandeurs et mesures",
+        "Sport et loisirs"
+      ],
+      "source_png": "exec-3c7de28a-e9ec-47bb-879e-f04614090d08.png",
+      "source_sha256": "f8bbf348b4b50598d8a78c35c194da5390f1b75eaf887d891f8f5307bf585d8c"
     }
   ]
 }

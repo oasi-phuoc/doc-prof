@@ -4,14 +4,14 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 12269,
-    "visually_reviewed": 8727,
+    "total": 12289,
+    "visually_reviewed": 8747,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
       "Gattegno": 225,
       "Grammaire": 179,
-      "Identité visuelle": 1590,
+      "Identité visuelle": 1610,
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 6885,
@@ -214978,6 +214978,403 @@
       ],
       "current_label": "Sac de farine en papier avec des épis de blé",
       "current_keywords": "sac farine blé épis papier beige"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-01.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ff0838b984fa7c434be6f6df796a8be8a9db7183138e4c100a25ce92e2f276f6",
+      "visual_label": "Nageuse aux cheveux bouclés sur une bouée orange et crème",
+      "visual_keywords": [
+        "nageuse",
+        "bouée",
+        "bouée gonflable",
+        "orange",
+        "crème",
+        "cheveux bouclés",
+        "chignon",
+        "maillot deux pièces",
+        "bleu pétrole",
+        "vue de dessus"
+      ],
+      "current_label": "Nageuse aux cheveux bouclés sur une bouée orange et crème",
+      "current_keywords": "nageuse bouée bouée gonflable orange crème cheveux bouclés chignon maillot deux pièces bleu pétrole vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-02.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4ee79d38fe3a8231104c9ca5e200bec62e6bc2d5acb94a634aff3a7bf8cfaf1d",
+      "visual_label": "Nageuse aux torsades dans une bouée vert menthe",
+      "visual_keywords": [
+        "nageuse",
+        "bouée",
+        "bouée gonflable",
+        "vert menthe",
+        "torsades",
+        "maillot deux pièces",
+        "mauve",
+        "vue de dessus"
+      ],
+      "current_label": "Nageuse aux torsades dans une bouée vert menthe",
+      "current_keywords": "nageuse bouée bouée gonflable vert menthe torsades maillot deux pièces mauve vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-03.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "525dcd6eb4426d20ddc1839b28aa53d6fa7e0a693306df81a2046ed9ac1ee20a",
+      "visual_label": "Nageuse à longue tresse blonde sur une bouée lilas",
+      "visual_keywords": [
+        "nageuse",
+        "bouée",
+        "bouée gonflable",
+        "lilas",
+        "tresse",
+        "cheveux blonds",
+        "maillot deux pièces",
+        "corail",
+        "vue de dessus"
+      ],
+      "current_label": "Nageuse à longue tresse blonde sur une bouée lilas",
+      "current_keywords": "nageuse bouée bouée gonflable lilas tresse cheveux blonds maillot deux pièces corail vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-04.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bbe8061b7ae71fad574cfc1802cc5054a82897f3c0b32f8744ee618c97f9e644",
+      "visual_label": "Nageuse blonde aux cheveux courts sur une bouée jaune",
+      "visual_keywords": [
+        "nageuse",
+        "bouée",
+        "bouée gonflable",
+        "jaune",
+        "cheveux blonds",
+        "cheveux courts",
+        "maillot deux pièces",
+        "bleu marine",
+        "vue de dessus"
+      ],
+      "current_label": "Nageuse blonde aux cheveux courts sur une bouée jaune",
+      "current_keywords": "nageuse bouée bouée gonflable jaune cheveux blonds cheveux courts maillot deux pièces bleu marine vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-05.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5fa814b1a747be26315a4893b82d446b0145b0b48fad9fb6626008eaf58eb651",
+      "visual_label": "Nageuse aux cheveux noirs sur une bouée bleu ciel et ivoire",
+      "visual_keywords": [
+        "nageuse",
+        "bouée",
+        "bouée gonflable",
+        "bleu ciel",
+        "ivoire",
+        "cheveux noirs",
+        "queue de cheval",
+        "maillot deux pièces",
+        "rouge",
+        "vue de dessus"
+      ],
+      "current_label": "Nageuse aux cheveux noirs sur une bouée bleu ciel et ivoire",
+      "current_keywords": "nageuse bouée bouée gonflable bleu ciel ivoire cheveux noirs queue de cheval maillot deux pièces rouge vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-06.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "43a1a5fca97ff5cc1c4e24ae7ea240943b3f6c12591ae7f745984c6ebbebd57f",
+      "visual_label": "Nageuse en maillot orange sur une bouée framboise et crème",
+      "visual_keywords": [
+        "nageuse",
+        "bouée",
+        "bouée gonflable",
+        "framboise",
+        "crème",
+        "cheveux crépus",
+        "maillot deux pièces",
+        "orange",
+        "vue de dessus"
+      ],
+      "current_label": "Nageuse en maillot orange sur une bouée framboise et crème",
+      "current_keywords": "nageuse bouée bouée gonflable framboise crème cheveux crépus maillot deux pièces orange vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-07.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cc225fb57b5bf482cd32f4393eb345fa93704c375318dabf31a72cbfcfa92307",
+      "visual_label": "Nageuse blonde sur une bouée rose corail",
+      "visual_keywords": [
+        "nageuse",
+        "bouée",
+        "bouée gonflable",
+        "rose corail",
+        "cheveux blonds",
+        "maillot deux pièces",
+        "vert",
+        "vue de dessus"
+      ],
+      "current_label": "Nageuse blonde sur une bouée rose corail",
+      "current_keywords": "nageuse bouée bouée gonflable rose corail cheveux blonds maillot deux pièces vert vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-08.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "36ca0d17efa85b3e7cb875cb420896de372e767ea34870ae867f05807acde7e5",
+      "visual_label": "Nageuse rousse sur une bouée turquoise",
+      "visual_keywords": [
+        "nageuse",
+        "bouée",
+        "bouée gonflable",
+        "turquoise",
+        "cheveux roux",
+        "maillot deux pièces",
+        "violet",
+        "vue de dessus"
+      ],
+      "current_label": "Nageuse rousse sur une bouée turquoise",
+      "current_keywords": "nageuse bouée bouée gonflable turquoise cheveux roux maillot deux pièces violet vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-09.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "62fbb3ddfdfc79a8e37dd3d67e05f5c5898552417946674162ef3307e63aa37d",
+      "visual_label": "Nageuse aux tresses sur une bouée indigo et crème",
+      "visual_keywords": [
+        "nageuse",
+        "bouée",
+        "bouée gonflable",
+        "indigo",
+        "crème",
+        "tresses",
+        "maillot deux pièces",
+        "jaune",
+        "vue de dessus"
+      ],
+      "current_label": "Nageuse aux tresses sur une bouée indigo et crème",
+      "current_keywords": "nageuse bouée bouée gonflable indigo crème tresses maillot deux pièces jaune vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageuse-10.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b3150e735bdc58115652ef62d388fedbc20ba95cfa417127c46ff70880fea507",
+      "visual_label": "Nageuse blonde à coupe courte sur une bouée rose et ivoire",
+      "visual_keywords": [
+        "nageuse",
+        "bouée",
+        "bouée gonflable",
+        "rose",
+        "ivoire",
+        "cheveux blonds",
+        "cheveux courts",
+        "maillot deux pièces",
+        "bleu",
+        "vue de dessus"
+      ],
+      "current_label": "Nageuse blonde à coupe courte sur une bouée rose et ivoire",
+      "current_keywords": "nageuse bouée bouée gonflable rose ivoire cheveux blonds cheveux courts maillot deux pièces bleu vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-01.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f8bd22f528918253f7815d308bb6c04b8d614a3d9a2a9009b8b086b9ee3a30a8",
+      "visual_label": "Nageur en short bleu pétrole sur une bouée orange et crème",
+      "visual_keywords": [
+        "nageur",
+        "bouée",
+        "bouée gonflable",
+        "orange",
+        "crème",
+        "cheveux bouclés",
+        "short de bain",
+        "bleu pétrole",
+        "vue de dessus"
+      ],
+      "current_label": "Nageur en short bleu pétrole sur une bouée orange et crème",
+      "current_keywords": "nageur bouée bouée gonflable orange crème cheveux bouclés short de bain bleu pétrole vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-02.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "506cb99ac5aafb172a1fb714e179ccbf7aedb0ba72c033d75eaf2a52139d07fc",
+      "visual_label": "Nageur aux cheveux en torsades sur une bouée vert menthe",
+      "visual_keywords": [
+        "nageur",
+        "bouée",
+        "bouée gonflable",
+        "vert menthe",
+        "torsades",
+        "short de bain",
+        "mauve",
+        "vue de dessus"
+      ],
+      "current_label": "Nageur aux cheveux en torsades sur une bouée vert menthe",
+      "current_keywords": "nageur bouée bouée gonflable vert menthe torsades short de bain mauve vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-03.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "57d61edafae6fde52e9f8ed7bda62dc75fa787b71740c7f7e7f16175affa3288",
+      "visual_label": "Nageur aux cheveux ondulés sur une bouée lilas",
+      "visual_keywords": [
+        "nageur",
+        "bouée",
+        "bouée gonflable",
+        "lilas",
+        "cheveux ondulés",
+        "short de bain",
+        "corail",
+        "vue de dessus"
+      ],
+      "current_label": "Nageur aux cheveux ondulés sur une bouée lilas",
+      "current_keywords": "nageur bouée bouée gonflable lilas cheveux ondulés short de bain corail vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-04.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ed0fe54b8523301580bf07952aa1db0543b6ddc3fd22b5cd5e56848125183224",
+      "visual_label": "Nageur en short bleu marine sur une bouée jaune",
+      "visual_keywords": [
+        "nageur",
+        "bouée",
+        "bouée gonflable",
+        "jaune",
+        "cheveux noirs",
+        "cheveux ondulés",
+        "short de bain",
+        "bleu marine",
+        "vue de dessus"
+      ],
+      "current_label": "Nageur en short bleu marine sur une bouée jaune",
+      "current_keywords": "nageur bouée bouée gonflable jaune cheveux noirs cheveux ondulés short de bain bleu marine vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-05.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a8bf19826ef3a83ac6001e5efc82a126bdc6e7ba13f7d737f01f4dc595637a29",
+      "visual_label": "Nageur en short rouge sur une bouée bleu ciel et ivoire",
+      "visual_keywords": [
+        "nageur",
+        "bouée",
+        "bouée gonflable",
+        "bleu ciel",
+        "ivoire",
+        "cheveux noirs",
+        "short de bain",
+        "rouge",
+        "vue de dessus"
+      ],
+      "current_label": "Nageur en short rouge sur une bouée bleu ciel et ivoire",
+      "current_keywords": "nageur bouée bouée gonflable bleu ciel ivoire cheveux noirs short de bain rouge vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-06.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d907b0609a68222c2ea305e417fbd4f9e0d5ebd638cf9dbe7b64ec8ed93b22ca",
+      "visual_label": "Nageur en short orange sur une bouée framboise et crème",
+      "visual_keywords": [
+        "nageur",
+        "bouée",
+        "bouée gonflable",
+        "framboise",
+        "crème",
+        "cheveux courts",
+        "short de bain",
+        "orange",
+        "vue de dessus"
+      ],
+      "current_label": "Nageur en short orange sur une bouée framboise et crème",
+      "current_keywords": "nageur bouée bouée gonflable framboise crème cheveux courts short de bain orange vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-07.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5940cf5ef87c0ea53e5c0b51bc510c1509348a1f394d1b55d19f2b090d8025ac",
+      "visual_label": "Nageur en short vert d’eau sur une bouée corail",
+      "visual_keywords": [
+        "nageur",
+        "bouée",
+        "bouée gonflable",
+        "corail",
+        "cheveux noirs",
+        "short de bain",
+        "vert d’eau",
+        "vue de dessus"
+      ],
+      "current_label": "Nageur en short vert d’eau sur une bouée corail",
+      "current_keywords": "nageur bouée bouée gonflable corail cheveux noirs short de bain vert d’eau vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-08.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7a7935c350c39963baa52b48201d188388211e53f21b89096db7e141cd20cf11",
+      "visual_label": "Nageur roux sur une bouée turquoise",
+      "visual_keywords": [
+        "nageur",
+        "bouée",
+        "bouée gonflable",
+        "turquoise",
+        "cheveux roux",
+        "cheveux bouclés",
+        "short de bain",
+        "violet",
+        "vue de dessus"
+      ],
+      "current_label": "Nageur roux sur une bouée turquoise",
+      "current_keywords": "nageur bouée bouée gonflable turquoise cheveux roux cheveux bouclés short de bain violet vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-09.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "77898e364fdfb8df1347dd0d083a067d23aa44102df388f4518f4d7beabcc71d",
+      "visual_label": "Nageur aux cheveux tressés sur une bouée indigo et crème",
+      "visual_keywords": [
+        "nageur",
+        "bouée",
+        "bouée gonflable",
+        "indigo",
+        "crème",
+        "tresses",
+        "short de bain",
+        "jaune",
+        "vue de dessus"
+      ],
+      "current_label": "Nageur aux cheveux tressés sur une bouée indigo et crème",
+      "current_keywords": "nageur bouée bouée gonflable indigo crème tresses short de bain jaune vue de dessus"
+    },
+    {
+      "path": "/lib/images/maths/collections/mesures/plage/nageur-10.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7897e573d068a707b79c5b0718e9ce6ceb195eaa83f3178a876ef7364f913a75",
+      "visual_label": "Nageur en short cobalt sur une bouée rose et ivoire",
+      "visual_keywords": [
+        "nageur",
+        "bouée",
+        "bouée gonflable",
+        "rose",
+        "ivoire",
+        "cheveux ondulés",
+        "short de bain",
+        "bleu cobalt",
+        "vue de dessus"
+      ],
+      "current_label": "Nageur en short cobalt sur une bouée rose et ivoire",
+      "current_keywords": "nageur bouée bouée gonflable rose ivoire cheveux ondulés short de bain bleu cobalt vue de dessus"
     }
   ]
 }

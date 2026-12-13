@@ -1,7 +1,7 @@
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import { paperFigureArea, paperFigures, volumeLabels, type MeasurementPicture } from './measurement-pictures'
 import { petanqueBalls, petanqueItem, validPetanqueSlots } from './petanque'
-import { beachItem, beachSwimmers } from './beach'
+import { BEACH_GROUPS, beachItem, beachPortrait, beachPortraits, beachSwimmers, beachWithGroup, type BeachGroup } from './beach'
 import { BEACH_LANDSCAPE_COUNT } from './beach-landscapes'
 import type { MathItem } from './types'
 
@@ -38,15 +38,33 @@ export function measurementPictureEditor(item: MathItem) {
     case 'beach': {
       if (!('swimmers' in picture)) return
       const swimmers = beachSwimmers(picture)
+      const groups = Object.keys(BEACH_GROUPS) as BeachGroup[]
+      const available = swimmers.map(({ picture: id }, i) => beachPortraits.filter(candidate =>
+        candidate === id || !swimmers.some((other, j) => j !== i && other.picture === candidate)))
       return model([
         option('Sens du classement', Number(picture.descending), ['De la plus proche à la plus éloignée', 'De la plus éloignée à la plus proche']),
         option('Vue de plage', picture.beach - 1, Array.from({ length: BEACH_LANDSCAPE_COUNT }, (_, i) => `Plage ${i + 1}`)),
-        ...swimmers.map(({ label, distance }) => control(`Distance · nageuse ${label} (%)`, distance, 8, 55)),
-      ], ([descending, beach, ...distances]) => {
-        const next = picture.swimmers.map((swimmer, i) => ({ ...swimmer, distance: distances[i] ?? swimmer.distance }))
-        if (!distinct(next.map(({ distance }) => distance))) return 'Choisissez des distances différentes.'
-        return beachItem({ ...picture, descending: Boolean(descending), beach: beach! + 1, swimmers: next }, item)
-      })
+        option('Tirage', groups.indexOf(picture.group ?? 'nageuses'), Object.values(BEACH_GROUPS)),
+        ...swimmers.flatMap((swimmer, i) => [
+          option('Illustration', available[i]!.indexOf(swimmer.picture), available[i]!.map(id => beachPortrait(id).label)),
+          control('Distance au rivage (%)', swimmer.distance, 8, 55),
+          control('Décalage vertical (%)', swimmer.offset, -2, 2),
+        ]),
+      ], (values, field) => {
+        if (field === 0) return beachItem({ ...picture, descending: Boolean(values[0]) }, item)
+        if (field === 1) return beachItem({ ...picture, beach: values[1]! + 1 }, item)
+        if (field === 2) return beachItem(beachWithGroup(picture, groups[values[2]!]!), item)
+        const i = Math.floor((field - 3) / 3)
+        const [portrait, distance, offset] = values.slice(3 + i * 3, 6 + i * 3)
+        if (swimmers.some((other, j) => j !== i && other.distance === distance)) return 'Choisissez des distances différentes.'
+        const previous = picture.swimmers[i]!
+        const selected = available[i]![portrait!]!
+        const next = picture.swimmers.map((swimmer, j) => j === i
+          ? { picture: selected, distance: distance!, offset: offset! }
+          : { ...swimmer, picture: swimmer.picture === selected ? previous.picture : swimmer.picture,
+            distance: swimmer.distance === distance ? previous.distance : swimmer.distance })
+        return beachItem({ ...picture, swimmers: next }, item)
+      }, { ...mathObjects('Personne', 'Personnes', swimmers.length, 3, 3), labels: swimmers.map(({ label }) => label) })
     }
     case 'liquid':
       return model(picture.heights.map((height, i) => control(`Niveau du récipient ${volumeLabels[i]} (%)`, height, 0, 100)), (heights) => {

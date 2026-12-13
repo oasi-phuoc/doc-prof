@@ -24,7 +24,7 @@ export type MathEditorControl = {
   integer?: boolean
   step?: number
 }
-export type MathEditorObjects = { label: string; title: string; groups: number[][] }
+export type MathEditorObjects = { label: string; title: string; groups: number[][]; labels?: readonly string[] }
 export type MathEditorModel = {
   controls: MathEditorControl[]
   change: (position: number, value: number, drafts?: ReadonlyArray<number | null>) => MathItem | string

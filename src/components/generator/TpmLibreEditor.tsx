@@ -854,13 +854,13 @@ export function TpmLibreEditor({
         {sharedFields?.length ? <MathValueFields model={objectModel} item={onlyItem} positions={sharedFields}
           transient={transient} onChange={next => patch(0, next)} /> : null}
         <ActivityQuestions items={objects.groups} objects={objects}
-          className="libre-item-list is-tpm" question={() => ({})}>
+          className="libre-item-list is-tpm" question={(_, index) => ({ number: objects.labels?.[index] })}>
           {(positions, index) => {
             const picture = onlyItem.illustratedArithmetic
             const pair = picture?.kind === 'bubbles' || picture?.kind === 'fishing' ? picture.sums[index] : undefined
             return <li className="libre-item-card">
               <div className="libre-item-body">
-                <b>{objects.label} {index + 1}</b>
+                <b>{objects.label} {objects.labels?.[index] ?? index + 1}</b>
                 <MathValueFields model={objectModel} item={onlyItem} positions={positions}
                   transient={transient} onChange={next => patch(0, next)} />
                 {pair ? <Field label="Résultat"><CorrigeBox value={fmt(matchingArithmeticTotal(...pair, picture?.kind === 'fishing' ? picture.operation : undefined))}
