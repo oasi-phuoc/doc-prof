@@ -7527,6 +7527,17 @@ textarea.pill-input,
 .a5-half .grammar-production-illustrated-oral[data-oral-corrected] h3 { margin-bottom: 1mm; }
 .a5-half .grammar-production-illustrated-oral .grammar-rubric li { margin-block: .5mm; }
 .a5-half .grammar-production-illustrated-oral[data-oral-corrected] .grammar-support-image img { max-height: 29mm; }
+.a5-half .grammar-production-sequence[data-oral-corrected] {
+  --grammar-sequence-columns: 4;
+  font-size: 9.5pt;
+  line-height: 1.32;
+}
+.a5-half .grammar-production-sequence[data-oral-corrected] .grammar-support-images { gap: 1.5mm; }
+.a5-half .grammar-production-sequence[data-oral-corrected] .grammar-support-image { margin: 0; }
+.a5-half .grammar-production-sequence[data-oral-corrected] .grammar-support-image img { max-height: 25mm; }
+.a5-half .grammar-production-sequence[data-oral-corrected] .grammar-production-model { line-height: 1.24; }
+.a5-half .grammar-production-sequence[data-oral-corrected] p,
+.a5-half .grammar-production-sequence[data-oral-corrected] .grammar-rubric li { margin-block: .6mm; }
 .grammar-production-portrait .grammar-support-image { margin: 0; }
 /* Two reference images leave room for the facts, task and full writing area. */
 .grammar-production-paired-images .grammar-support-image img { max-height: 28mm; }

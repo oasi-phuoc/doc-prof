@@ -89,9 +89,9 @@ export function assertGrammarBank(bank: GrammarBank): void {
   const fail = () => { throw new GrammarCurriculumError('GRAMMAR_BANK_INVALID',`Banque grammaticale invalide : ${bank.activityId}.`) }
   const documentSet = bank.presentations.includes('document-set')
   const illustratedOralSet = bank.level === 'A2' && bank.presentations.length === 1 &&
-    bank.presentations[0] === 'open-oral' && bank.units.every(unit =>
-      unit.kind === 'production' && unit.mode === 'oral' &&
-      unit.source.partition === 'po-illustree-a2' && unit.imageSupports?.length === 1)
+    bank.presentations[0] === 'open-oral' && Array.isArray(bank.units) && bank.units.every(unit =>
+      unit?.kind === 'production' && unit.mode === 'oral' &&
+      unit.source?.partition === 'po-illustree-a2' && unit.imageSupports?.length === 1)
   const minimumUnits = bank.fixedDocument || illustratedOralSet ? 1 : documentSet ? 20 : 50
   if (bank.schemaVersion!==1 || !text(bank.revision) || !text(bank.activityId) || !['A1','A2','B1'].includes(bank.level) ||
     !Array.isArray(bank.units) || bank.units.length<minimumUnits || !bank.units.every(validGrammarUnit) || !unique(bank.units.map(u=>u.id))) fail()

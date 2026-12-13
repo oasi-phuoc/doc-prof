@@ -27,7 +27,7 @@ function VerifiedImage({support,zoom,alt=support.alt}:{support:GrammarImageSuppo
 export function GrammarImageSupports({supports,zoom=false}:{supports?:GrammarImageSupport[];zoom?:boolean}) {
   if(!supports?.length)return null
   const sequence = supports.length === 4
-  return <div className="grammar-support-images" style={{gridTemplateColumns:`repeat(${sequence ? 2 : supports.length}, minmax(0, 1fr))`}}>
+  return <div className="grammar-support-images" style={{gridTemplateColumns:`repeat(${sequence ? 'var(--grammar-sequence-columns, 2)' : supports.length}, minmax(0, 1fr))`}}>
     {supports.map((support, index) => {
       const image = currentGrammarImageSupport(support)
       return <figure className="grammar-support-image" data-support-id={image.id} key={image.id + ':' + image.sha256}>
