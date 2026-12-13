@@ -3594,5 +3594,1101 @@
       "kind": "production",
       "mode": "oral"
     }
+  ],
+  "gram-ex-a1-po-images": [
+    {
+      "id": "gram-po-a1-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Bienvenue à l’atelier de poterie\nRôle A. Vous êtes Léa, apprentie fleuriste. Vous venez découvrir l’atelier de poterie.\nRôle B. Vous animez l’atelier. Accueillez la nouvelle participante et proposez-lui une place.",
+      "task": "Observez les quatre images. Décrivez deux étapes dans l’ordre.\nJouez l’échange. Donnez votre prénom et un élément de votre rôle.",
+      "answers": [
+        "Dans l’atelier de poterie, la nouvelle participante pose son sac sur le banc près de la porte. L’animatrice tend une carte de prénom à la participante qui vient d’arriver. La personne se présente au groupe. La participante s’assoit devant un tour de potier. Son sac est par terre près du tabouret.",
+        "A — Bonjour, je m’appelle Léa. Je suis apprentie fleuriste.\nB — Bienvenue, Léa. Vous pouvez prendre cette place."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "Deux étapes décrites dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et répondent selon leur rôle."
+        },
+        {
+          "id": "langue",
+          "label": "Donnez votre prénom et un élément de votre rôle."
+        }
+      ],
+      "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a1-po-images",
+        "position": 53,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-a1-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/9a7ecf4368abb4cc9e8b955064376d534e03f1a4ef6e0314164d8afbc32cfdf0.webp",
+          "sha256": "9a7ecf4368abb4cc9e8b955064376d534e03f1a4ef6e0314164d8afbc32cfdf0",
+          "alt": "Dans l’atelier de poterie, la nouvelle participante pose son sac sur le banc près de la porte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Plan déjà vérifié de la série."
+          }
+        },
+        {
+          "id": "gram-po-a1-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/269c208c0309b21064517f4e802eeaf92a9e89ea148b06c8f53f25e5baf119eb.webp",
+          "sha256": "269c208c0309b21064517f4e802eeaf92a9e89ea148b06c8f53f25e5baf119eb",
+          "alt": "L’animatrice tend une carte de prénom à la participante qui vient d’arriver.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Plan déjà vérifié de la série."
+          }
+        },
+        {
+          "id": "gram-po-a1-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/40bb64613d85fb83e7b170cc9ecbd455502ca5880da479c8cd38d7596afaa8f2.webp",
+          "sha256": "40bb64613d85fb83e7b170cc9ecbd455502ca5880da479c8cd38d7596afaa8f2",
+          "alt": "La personne se présente au groupe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/7721c703985cfac76927a15482f8e1edd944ea96558dd219d77a9f990592295a.webp",
+          "sha256": "7721c703985cfac76927a15482f8e1edd944ea96558dd219d77a9f990592295a",
+          "alt": "La participante s’assoit devant un tour de potier. Son sac est par terre près du tabouret.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Plan déjà vérifié de la série."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a1-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Se présenter au club de lecture\nRôle A. Vous vous appelez Luca. Vous aimez lire des romans en italien.\nRôle B. Vous accueillez Luca au club. Montrez la chaise libre et demandez dans quelle langue il lit.",
+      "task": "Observez les quatre images. Décrivez deux étapes dans l’ordre.\nJouez l’échange. Donnez votre nom et un goût simple.",
+      "answers": [
+        "Un adulte arrive avec un livre. Le groupe lui fait de la place. Il montre son livre et se présente. Il s’assoit près d’une lectrice.",
+        "A — Bonjour, je m’appelle Luca. J’aime les romans.\nB — Bienvenue. Dans quelle langue lisez-vous ?\nA — Je lis en italien."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "Deux étapes décrites dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et répondent selon leur rôle."
+        },
+        {
+          "id": "langue",
+          "label": "Donnez votre nom et un goût simple."
+        }
+      ],
+      "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a1-po-images",
+        "position": 54,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-a1-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/7bfa8fa36835ca752b153c28d64e78ab87f6a3cac21d584588addbc81bf2e734.webp",
+          "sha256": "7bfa8fa36835ca752b153c28d64e78ab87f6a3cac21d584588addbc81bf2e734",
+          "alt": "Un adulte arrive avec un livre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/130d8c19040da2c1d021356143c53d7e663a0c28e0676aac1528a300c954bee1.webp",
+          "sha256": "130d8c19040da2c1d021356143c53d7e663a0c28e0676aac1528a300c954bee1",
+          "alt": "Le groupe lui fait de la place.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/a1a79d0eed55e39e131371dda931ab03d8ff2a866b44b0b5efb47e4bc7cded07.webp",
+          "sha256": "a1a79d0eed55e39e131371dda931ab03d8ff2a866b44b0b5efb47e4bc7cded07",
+          "alt": "Il montre son livre et se présente.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/baee5bf56816a9564911a20501364d1d46c6098519a7763128439f54a349b119.webp",
+          "sha256": "baee5bf56816a9564911a20501364d1d46c6098519a7763128439f54a349b119",
+          "alt": "Il s’assoit près d’une lectrice.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a1-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un premier jour au bureau partagé\nRôle A. Vous vous appelez Nora. Votre poste est près de la fenêtre.\nRôle B. Vous vous appelez Diane. Accueillez votre nouvelle collègue et demandez-lui où elle s’installe.",
+      "task": "Observez les quatre images. Décrivez deux étapes dans l’ordre.\nJouez l’échange. Présentez-vous et demandez le prénom de la collègue.",
+      "answers": [
+        "Une personne découvre son poste. Elle rencontre sa voisine de table. Elle indique le poste qu’elle occupe. Les deux échangent une carte simple.",
+        "A — Bonjour, je suis Nora. Je travaille près de la fenêtre. Comment vous appelez-vous ?\nB — Je m’appelle Diane. Bienvenue !"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "Deux étapes décrites dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et répondent selon leur rôle."
+        },
+        {
+          "id": "langue",
+          "label": "Présentez-vous et demandez le prénom de la collègue."
+        }
+      ],
+      "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a1-po-images",
+        "position": 55,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-a1-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/94cb7f852baeeda110df4b1c4520eeac592a06210bb6674877e1bdfdbdf90bfe.webp",
+          "sha256": "94cb7f852baeeda110df4b1c4520eeac592a06210bb6674877e1bdfdbdf90bfe",
+          "alt": "Une personne découvre son poste.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/5da51812d43a3021ac1c6a6398617c36bfbc435bb883cf935c6a34af83b36f57.webp",
+          "sha256": "5da51812d43a3021ac1c6a6398617c36bfbc435bb883cf935c6a34af83b36f57",
+          "alt": "Elle rencontre sa voisine de table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/a51cda6c7ccda4dbd38142baabdba6fd228267bea997b5f3f9d25fa2d3f0a9dd.webp",
+          "sha256": "a51cda6c7ccda4dbd38142baabdba6fd228267bea997b5f3f9d25fa2d3f0a9dd",
+          "alt": "Elle indique le poste qu’elle occupe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/39683e2e0adf8f1a848d9ddb1503fa9562d601495a2aeb8bcf6f7a4aca218921.webp",
+          "sha256": "39683e2e0adf8f1a848d9ddb1503fa9562d601495a2aeb8bcf6f7a4aca218921",
+          "alt": "Les deux échangent une carte simple.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a1-06",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un correspondant en visioconférence\nRôle A. Vous êtes Alex. Vous habitez à Lausanne et vous appelez votre correspondant.\nRôle B. Vous vous appelez Eli et vous habitez à Sion. Présentez-vous à Alex.",
+      "task": "Observez les quatre images. Décrivez deux étapes dans l’ordre.\nJouez l’échange. Présentez votre personnage en deux phrases.",
+      "answers": [
+        "Un élève touche l’écran sombre de sa tablette pour lancer l’appel. L’autre apparaît à l’écran. L’élève se présente face à sa tablette. Son correspondant est visible à l’écran. Le premier salue en quittant l’appel.",
+        "A — Bonjour, je m’appelle Alex. J’habite à Lausanne. Et toi ?\nB — Moi, c’est Eli. J’habite à Sion."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "Deux étapes décrites dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et répondent selon leur rôle."
+        },
+        {
+          "id": "langue",
+          "label": "Présentez votre personnage en deux phrases."
+        }
+      ],
+      "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a1-po-images",
+        "position": 56,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-a1-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5f94fe6526770764627056f03d4ccc70219c7d054eb3547b9ef4f3c95b866953.webp",
+          "sha256": "5f94fe6526770764627056f03d4ccc70219c7d054eb3547b9ef4f3c95b866953",
+          "alt": "Un élève touche l’écran sombre de sa tablette pour lancer l’appel.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Plan déjà vérifié de la série."
+          }
+        },
+        {
+          "id": "gram-po-a1-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/8c80cad8b458b40daf0b3403ad179aac201d9dd954872e53b7f95ff8895cd015.webp",
+          "sha256": "8c80cad8b458b40daf0b3403ad179aac201d9dd954872e53b7f95ff8895cd015",
+          "alt": "L’autre apparaît à l’écran.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/6037075457406df1d94ea0f40844174a79b2f31aad1bf81ce6de00cc212220f3.webp",
+          "sha256": "6037075457406df1d94ea0f40844174a79b2f31aad1bf81ce6de00cc212220f3",
+          "alt": "L’élève se présente face à sa tablette. Son correspondant est visible à l’écran.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Plan déjà vérifié de la série."
+          }
+        },
+        {
+          "id": "gram-po-a1-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/e2a0e7702ac9dee975ffb3942635823ff7ddf833f04e50371fe7aa5918fbb1ad.webp",
+          "sha256": "e2a0e7702ac9dee975ffb3942635823ff7ddf833f04e50371fe7aa5918fbb1ad",
+          "alt": "Le premier salue en quittant l’appel.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a1-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Confirmer qui on attend\nRôle A. Votre invitation est au nom de Milo Renaud. Vérifiez que vous êtes à la bonne porte.\nRôle B. Vous êtes à l’entrée de la salle. Le nom Milo Renaud figure sur votre liste.",
+      "task": "Observez les quatre images. Décrivez deux étapes dans l’ordre.\nJouez l’échange. Donnez le nom et vérifiez qu’il correspond à l’invitation.",
+      "answers": [
+        "Une personne avec son invitation arrive devant une salle et croise l’agent qui tient la liste. L’agente consulte sa liste. La personne dit son nom. L’agente l’invite à entrer.",
+        "A — Bonjour, je m’appelle Milo Renaud. C’est bien ici ?\nB — Oui, votre nom est sur la liste. Vous pouvez entrer."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "Deux étapes décrites dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et répondent selon leur rôle."
+        },
+        {
+          "id": "langue",
+          "label": "Donnez le nom et vérifiez qu’il correspond à l’invitation."
+        }
+      ],
+      "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a1-po-images",
+        "position": 57,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-a1-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/357f77e397efb4e2ebb3edb6716762583ba7264be141e2a099db329e711d2076.webp",
+          "sha256": "357f77e397efb4e2ebb3edb6716762583ba7264be141e2a099db329e711d2076",
+          "alt": "Une personne avec son invitation arrive devant une salle et croise l’agent qui tient la liste.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Plan déjà vérifié de la série."
+          }
+        },
+        {
+          "id": "gram-po-a1-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/3d64dd0f3c4fa072424719c02637d257b9aefc85641d50f2a5ab13d03cf71109.webp",
+          "sha256": "3d64dd0f3c4fa072424719c02637d257b9aefc85641d50f2a5ab13d03cf71109",
+          "alt": "L’agente consulte sa liste.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/7dcc40f2cea06c4359adeeb7eb1132749a81e1a6ea1baa6f2c7702f750758506.webp",
+          "sha256": "7dcc40f2cea06c4359adeeb7eb1132749a81e1a6ea1baa6f2c7702f750758506",
+          "alt": "La personne dit son nom.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/fe93233ca25db805e34d9de96a7cc7c3cbab9393bb0ffdb32ea035f0eb6bc78b.webp",
+          "sha256": "fe93233ca25db805e34d9de96a7cc7c3cbab9393bb0ffdb32ea035f0eb6bc78b",
+          "alt": "L’agente l’invite à entrer.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a1-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Faire équipe à la ludothèque\nRôle A. Vous vous appelez Zoé. Demandez le prénom et l’âge de votre partenaire de jeu.\nRôle B. Vous vous appelez Amir. Vous avez vingt ans. Vous voulez essayer le jeu bleu.",
+      "task": "Observez les quatre images. Décrivez deux étapes dans l’ordre.\nJouez l’échange. Présentez un personnage, puis demandez l’âge fictif de l’autre.",
+      "answers": [
+        "Deux participants désignent le même jeu sur une étagère de la ludothèque. Une animatrice leur tend des cartes. Elles se présentent. Elles s’assoient côte à côte.",
+        "A — Bonjour, moi, c’est Zoé. Comment tu t’appelles ? Tu as quel âge ?\nB — Je m’appelle Amir et j’ai vingt ans. On joue ensemble ?"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "Deux étapes décrites dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et répondent selon leur rôle."
+        },
+        {
+          "id": "langue",
+          "label": "Présentez un personnage, puis demandez l’âge fictif de l’autre."
+        }
+      ],
+      "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a1-po-images",
+        "position": 58,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-a1-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/59204c0c93391e864b79e8ecc84abb64a9df8396f4fcb71cf662dc11a117b617.webp",
+          "sha256": "59204c0c93391e864b79e8ecc84abb64a9df8396f4fcb71cf662dc11a117b617",
+          "alt": "Deux participants désignent le même jeu sur une étagère de la ludothèque.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Plan déjà vérifié de la série."
+          }
+        },
+        {
+          "id": "gram-po-a1-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/e10f4fc102808560a2e0304f5ae74ae4d8f4198f24a29e238ac9267dbb11fd3e.webp",
+          "sha256": "e10f4fc102808560a2e0304f5ae74ae4d8f4198f24a29e238ac9267dbb11fd3e",
+          "alt": "Une animatrice leur tend des cartes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/c68230d0a33ca3a2fb6bbfe6c585acaf68e6f8a33eff831403a8bf2bd0786a29.webp",
+          "sha256": "c68230d0a33ca3a2fb6bbfe6c585acaf68e6f8a33eff831403a8bf2bd0786a29",
+          "alt": "Elles se présentent.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/91e228118fd25c224611ad51278257243e363303014b67210c9e4e2389e04f53.webp",
+          "sha256": "91e228118fd25c224611ad51278257243e363303014b67210c9e4e2389e04f53",
+          "alt": "Elles s’assoient côte à côte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a1-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une première répétition musicale\nRôle A. Vous êtes Karim. Vous jouez de la guitare et vous venez répéter avec le groupe.\nRôle B. Vous faites partie du groupe. Accueillez Karim et montrez-lui la place libre.",
+      "task": "Observez les quatre images. Décrivez deux étapes dans l’ordre.\nJouez l’échange. Dites votre prénom et de quel instrument vous jouez.",
+      "answers": [
+        "Une personne portant un étui arrive. Les musiciens lui font signe. Elle montre l’instrument qu’elle joue. Elle prend sa place.",
+        "A — Bonjour, je m’appelle Karim et je joue de la guitare.\nB — Bienvenue, Karim. Tu peux t’asseoir ici."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "Deux étapes décrites dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et répondent selon leur rôle."
+        },
+        {
+          "id": "langue",
+          "label": "Dites votre prénom et de quel instrument vous jouez."
+        }
+      ],
+      "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a1-po-images",
+        "position": 59,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-a1-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/c082b1ea7a6dd06a267caf0b1556cb81acf7d9842ed8a8ae2ca75b293a2abffa.webp",
+          "sha256": "c082b1ea7a6dd06a267caf0b1556cb81acf7d9842ed8a8ae2ca75b293a2abffa",
+          "alt": "Une personne portant un étui arrive.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/b78bacfc88063058d9287d7ae5d3662441c29cac5f920b66e24e703c3f857501.webp",
+          "sha256": "b78bacfc88063058d9287d7ae5d3662441c29cac5f920b66e24e703c3f857501",
+          "alt": "Les musiciens lui font signe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/d478cc16ff2ec3f1067b7bba4f6f4434daf6d3372391bca8818d9836670080ea.webp",
+          "sha256": "d478cc16ff2ec3f1067b7bba4f6f4434daf6d3372391bca8818d9836670080ea",
+          "alt": "Elle montre l’instrument qu’elle joue.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a1-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/06d651ec067357d8c3f545d0aed3d4cc894f16b08c8830de5a23c59ef50ac8b8.webp",
+          "sha256": "06d651ec067357d8c3f545d0aed3d4cc894f16b08c8830de5a23c59ef50ac8b8",
+          "alt": "Elle prend sa place.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a1-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    }
+  ],
+  "gram-ex-a6-curriculum-p": [
+    {
+      "id": "gram-po-a6-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Deux nouvelles stagiaires\nRôle A. Vous êtes Ana. Vous venez de Porto et habitez à Sion.\nRôle B. Vous êtes Célia. Vous venez de Lyon et habitez à Martigny.",
+      "task": "Observez les quatre images. Décrivez deux étapes dans l’ordre.\nJouez l’échange. Dites d’où vous venez et dans quelle ville vous vivez maintenant.",
+      "answers": [
+        "Deux femmes arrivent à un cours. La formatrice ouvre une carte. Chacune indique sa ville de départ. Elles prennent place au même bureau.",
+        "A — Je viens de Porto et j’habite à Sion. Et toi ?\nB — Je viens de Lyon et j’habite à Martigny."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "Deux étapes décrites dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et répondent selon leur rôle."
+        },
+        {
+          "id": "langue",
+          "label": "Dites d’où vous venez et dans quelle ville vous vivez maintenant."
+        }
+      ],
+      "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a6-curriculum-p",
+        "position": 50,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-a6-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/de40a58ab06845f37b077740538777c17ce28691cf86d8fe3cd1ee8c1e61ec4d.webp",
+          "sha256": "de40a58ab06845f37b077740538777c17ce28691cf86d8fe3cd1ee8c1e61ec4d",
+          "alt": "Deux femmes arrivent à un cours.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/d455cf6979baf57d406b069b3b1fab4a0b5749900cdc43c6611decbff2cd2690.webp",
+          "sha256": "d455cf6979baf57d406b069b3b1fab4a0b5749900cdc43c6611decbff2cd2690",
+          "alt": "La formatrice ouvre une carte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/98365769501780b08f359c9a27bcf8289a9f00e5fb1584651240411ce9f93303.webp",
+          "sha256": "98365769501780b08f359c9a27bcf8289a9f00e5fb1584651240411ce9f93303",
+          "alt": "Chacune indique sa ville de départ.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/bbdc1d76c3a7cd853f5a79e9ee4f93bdf6a65326ff783ebae44ddb2cd03338dc.webp",
+          "sha256": "bbdc1d76c3a7cd853f5a79e9ee4f93bdf6a65326ff783ebae44ddb2cd03338dc",
+          "alt": "Elles prennent place au même bureau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un retour de voyage depuis le Canada\nRôle A. Vous êtes Malik. Votre vol est parti de Montréal, au Canada.\nRôle B. Vous retrouvez Malik à l’aéroport. Demandez d’où il arrive et de quelle ville est parti son vol.",
+      "task": "Observez les quatre images. Décrivez deux étapes dans l’ordre.\nJouez l’échange. Employez « Je viens du Canada » avec une autre information vraie du rôle.",
+      "answers": [
+        "Un voyageur retrouve un ami face au hall des arrivées. Il montre son étiquette de bagage de rôle. Il indique son point de départ sur le plan. Ils sortent avec la valise.",
+        "A — Salut, tu arrives d’où ?\nB — Je viens du Canada. Mon vol est parti de Montréal."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "Deux étapes décrites dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et répondent selon leur rôle."
+        },
+        {
+          "id": "langue",
+          "label": "Employez « Je viens du Canada » avec une autre information vraie du rôle."
+        }
+      ],
+      "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a6-curriculum-p",
+        "position": 51,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-a6-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/395dbb57f0c90141a68dc9714cfa3d76445f01a87e03013c155bddf964c7626f.webp",
+          "sha256": "395dbb57f0c90141a68dc9714cfa3d76445f01a87e03013c155bddf964c7626f",
+          "alt": "Un voyageur retrouve un ami face au hall des arrivées.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/83f42a3744271add42a23e31d2b99055e6e226376ec82872769f0ab844c742a3.webp",
+          "sha256": "83f42a3744271add42a23e31d2b99055e6e226376ec82872769f0ab844c742a3",
+          "alt": "Il montre son étiquette de bagage de rôle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/332fa8cfd6778a9c4fe7e0c135ee4e95416e77ded468d72c24c67e0598865a3a.webp",
+          "sha256": "332fa8cfd6778a9c4fe7e0c135ee4e95416e77ded468d72c24c67e0598865a3a",
+          "alt": "Il indique son point de départ sur le plan.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/ce8931fedb456d2353d8d14aeae7c09ebbb94332cea947d3201abe73897fa52e.webp",
+          "sha256": "ce8931fedb456d2353d8d14aeae7c09ebbb94332cea947d3201abe73897fa52e",
+          "alt": "Ils sortent avec la valise.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une invitée arrive d’Italie\nRôle A. Vous êtes Sofia. Vous arrivez d’Italie et retrouvez Léa à la gare.\nRôle B. Vous êtes Léa. Après l’accueil, vous allez au centre-ville.",
+      "task": "Observez les quatre images. Décrivez deux étapes dans l’ordre.\nJouez l’échange. Dites d’où arrive l’invitée et demandez où va son amie.",
+      "answers": [
+        "Une invitée descend d’un train. Une connaissance l’attend au bout du quai. L’invitée montre l’Italie sur le plan de la fiche. Elles rejoignent la sortie.",
+        "A — Bonjour Sofia, tu arrives d’où ?\nB — J’arrive d’Italie. Et toi, tu vas où ?\nA — Je vais au centre-ville."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "Deux étapes décrites dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et répondent selon leur rôle."
+        },
+        {
+          "id": "langue",
+          "label": "Dites d’où arrive l’invitée et demandez où va son amie."
+        }
+      ],
+      "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a6-curriculum-p",
+        "position": 52,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-a6-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/103266db7e0942b85d98f8504fb99272756afd26d1b510dca03f686815696f39.webp",
+          "sha256": "103266db7e0942b85d98f8504fb99272756afd26d1b510dca03f686815696f39",
+          "alt": "Une invitée descend d’un train.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/f800563c1fbb9ea1c68dbbf45711b924423d42a852e6299bcf725370cb183c47.webp",
+          "sha256": "f800563c1fbb9ea1c68dbbf45711b924423d42a852e6299bcf725370cb183c47",
+          "alt": "Une connaissance l’attend au bout du quai.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/0b3d3ec280248ad38088e2b8f8b89eab3d0dd3ab346d70697e468b67209765f1.webp",
+          "sha256": "0b3d3ec280248ad38088e2b8f8b89eab3d0dd3ab346d70697e468b67209765f1",
+          "alt": "L’invitée montre l’Italie sur le plan de la fiche.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/597bd31741c6a39d48d2865c610641a36adeee17464e631d7e94cf2c0eb17d42.webp",
+          "sha256": "597bd31741c6a39d48d2865c610641a36adeee17464e631d7e94cf2c0eb17d42",
+          "alt": "Elles rejoignent la sortie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une lettre venue du Brésil\nRôle A. Vous recevez une lettre du Brésil. La personne qui écrit habite à Recife.\nRôle B. Vous cherchez à savoir de quel pays et de quelle ville vient la lettre.",
+      "task": "Observez les quatre images. Décrivez deux étapes dans l’ordre.\nJouez l’échange. Utilisez « du Brésil » à propos de la lettre ou de son auteur.",
+      "answers": [
+        "Une personne reçoit une enveloppe. Elle montre la carte de son correspondant. Le binôme localise le Brésil. La personne place l’enveloppe près de la carte.",
+        "A — D’où vient cette lettre ?\nB — Elle vient du Brésil.\nA — De quelle ville ?\nB — De Recife."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "Deux étapes décrites dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et répondent selon leur rôle."
+        },
+        {
+          "id": "langue",
+          "label": "Utilisez « du Brésil » à propos de la lettre ou de son auteur."
+        }
+      ],
+      "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a6-curriculum-p",
+        "position": 53,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-a6-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/d1bca90e9f56f21dde1f20a4822439a8a260cff163464ee4012c37baff2a6b0f.webp",
+          "sha256": "d1bca90e9f56f21dde1f20a4822439a8a260cff163464ee4012c37baff2a6b0f",
+          "alt": "Une personne reçoit une enveloppe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/7edf7fbcb68f11bd47f27e62d2dcc4326eec747cad01b7b2b5146460593baadb.webp",
+          "sha256": "7edf7fbcb68f11bd47f27e62d2dcc4326eec747cad01b7b2b5146460593baadb",
+          "alt": "Elle montre la carte de son correspondant.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/c0ccf2200d528a04d2b1edb38d84dac7bbb2e402b5d77aea7a8b26711e510221.webp",
+          "sha256": "c0ccf2200d528a04d2b1edb38d84dac7bbb2e402b5d77aea7a8b26711e510221",
+          "alt": "Le binôme localise le Brésil.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/74b71c16c0f640ba533d7cf2d510077e025e1d7174f2c5a9e9e0ce56af390301.webp",
+          "sha256": "74b71c16c0f640ba533d7cf2d510077e025e1d7174f2c5a9e9e0ce56af390301",
+          "alt": "La personne place l’enveloppe près de la carte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un échange entre la France et la Suisse\nRôle A. Vous êtes Hugo. Vous venez d’Annecy, en France.\nRôle B. Vous êtes Inès. Vous venez de Genève, en Suisse.",
+      "task": "Observez les quatre images. Décrivez deux étapes dans l’ordre.\nJouez l’échange. Présentez les deux provenances avec « de ».",
+      "answers": [
+        "Deux personnes montrent chacune une carte de rôle à l’entrée d’un atelier. L’une pointe une ville française sur un plan. L’autre montre une ville suisse. Elles se présentent.",
+        "A — Bonjour, je m’appelle Hugo. Je viens d’Annecy. Et vous ?\nB — Je m’appelle Inès et je viens de Genève."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "Deux étapes décrites dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et répondent selon leur rôle."
+        },
+        {
+          "id": "langue",
+          "label": "Présentez les deux provenances avec « de »."
+        }
+      ],
+      "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a6-curriculum-p",
+        "position": 54,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-a6-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/cef1ef4124f8d9c06730e511fbcd61fcf0d71ebf728b31e87b9ced37e8a9c3a8.webp",
+          "sha256": "cef1ef4124f8d9c06730e511fbcd61fcf0d71ebf728b31e87b9ced37e8a9c3a8",
+          "alt": "Deux personnes montrent chacune une carte de rôle à l’entrée d’un atelier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/b3ba5b68212730baca69cc4cccf09abe840a2cad0d278f654c96072ca54bc79f.webp",
+          "sha256": "b3ba5b68212730baca69cc4cccf09abe840a2cad0d278f654c96072ca54bc79f",
+          "alt": "L’une pointe une ville française sur un plan.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/7474f85a053825e1854c2db3288d926996bc6640013b836cefed8021ea29dea4.webp",
+          "sha256": "7474f85a053825e1854c2db3288d926996bc6640013b836cefed8021ea29dea4",
+          "alt": "L’autre montre une ville suisse.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        },
+        {
+          "id": "gram-po-a6-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/3e5d96152097c2f310279d8fe1ff1503b2c619dd773432ce7ab23de8505a5979.webp",
+          "sha256": "3e5d96152097c2f310279d8fe1ff1503b2c619dd773432ce7ab23de8505a5979",
+          "alt": "Elles se présentent.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-a6-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a6-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    }
   ]
 }

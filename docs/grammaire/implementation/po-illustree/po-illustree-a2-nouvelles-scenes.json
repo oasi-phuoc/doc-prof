@@ -1,0 +1,1716 @@
+{
+  "lot": "Production orale · nouvelles scènes A2",
+  "referencesDeStyle": [
+    "/lib/images/tcf/co/qcm/ecoutes-a1/040-c-plage-sans-rochers.webp",
+    "/lib/images/tcf/po/a2/bibliotheque.webp",
+    "/lib/images/tcf/po/a2/bus.webp",
+    "/lib/images/tcf/po/a2/club.webp",
+    "/lib/images/tcf/po/a2/cafe.webp"
+  ],
+  "sujets": [
+    {
+      "id": "gram-po-e3-01",
+      "niveau": "A2",
+      "titre": "Une activité commencée en septembre",
+      "banque": "gram-ex-e3-curriculum-p",
+      "sousTheme": "e3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e3-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/400a859a20fa4270cdd25916be62f704fb22ea471f1be7ac80602085f4d19012.webp",
+          "sha256": "400a859a20fa4270cdd25916be62f704fb22ea471f1be7ac80602085f4d19012",
+          "alt": "Deux adultes dansent devant un calendrier ouvert et des affiches de plusieurs séances.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-e3-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e3-02",
+      "niveau": "A2",
+      "titre": "Une attente avant le tram",
+      "banque": "gram-ex-e3-curriculum-p",
+      "sousTheme": "e3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e3-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/87f6f30b317cb02918bb13b3911452995f519e3cc3178142cb0bd2b60e57f8d9.webp",
+          "sha256": "87f6f30b317cb02918bb13b3911452995f519e3cc3178142cb0bd2b60e57f8d9",
+          "alt": "Deux personnes patientent à un quai en regardant une horloge et la fiche de départ.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-e3-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e3-03",
+      "niveau": "A2",
+      "titre": "Une exposition fermée depuis lundi",
+      "banque": "gram-ex-e3-curriculum-p",
+      "sousTheme": "e3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e3-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/ccd5d6458c4a7a94859a6c3044f6fa1f2a210dbb82445e357130964f69768018.webp",
+          "sha256": "ccd5d6458c4a7a94859a6c3044f6fa1f2a210dbb82445e357130964f69768018",
+          "alt": "Devant une porte fermée, un visiteur montre un calendrier à une agente.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-e3-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e3-04",
+      "niveau": "A2",
+      "titre": "Un atelier a duré deux heures",
+      "banque": "gram-ex-e3-curriculum-p",
+      "sousTheme": "e3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e3-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/2f7e71e2b14891e5353be757d46e5c085d171bd0cd357e41df42d540c06f79d8.webp",
+          "sha256": "2f7e71e2b14891e5353be757d46e5c085d171bd0cd357e41df42d540c06f79d8",
+          "alt": "Deux participants rangent des outils à côté d’une horloge. L’un montre sa fiche de début et de fin.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-e3-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e3-07",
+      "niveau": "A2",
+      "titre": "Deux pauses de longueurs différentes",
+      "banque": "gram-ex-e3-curriculum-p",
+      "sousTheme": "e3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e3-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/c45956faf1a5568e27c54e18c3a56e63d23b5f5236227de358a066dd75389abb.webp",
+          "sha256": "c45956faf1a5568e27c54e18c3a56e63d23b5f5236227de358a066dd75389abb",
+          "alt": "Deux collègues comparent une horloge et un planning sur une petite table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-e3-07.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i4-01",
+      "niveau": "A2",
+      "titre": "Rendre un parapluie emprunté",
+      "banque": "gram-ex-i4-communication-po",
+      "sousTheme": "i4",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i4-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1909dffbc25a8e8dcabcdcfe7ea616f5eb0da9712d5b882578fb6466219d1e1a.webp",
+          "sha256": "1909dffbc25a8e8dcabcdcfe7ea616f5eb0da9712d5b882578fb6466219d1e1a",
+          "alt": "Une personne et sa voisine se font face avec un parapluie plié.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-i4-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i4-10",
+      "niveau": "A2",
+      "titre": "Une enveloppe déjà ouverte",
+      "banque": "gram-ex-i4-communication-po",
+      "sousTheme": "i4",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i4-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/9754651df43de88b5c241a9d4444bde44e47f987e370349438f2dc5967a0d6ad.webp",
+          "sha256": "9754651df43de88b5c241a9d4444bde44e47f987e370349438f2dc5967a0d6ad",
+          "alt": "Deux personnes regardent une enveloppe ouverte sur le bureau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-i4-10.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i6-01",
+      "niveau": "A2",
+      "titre": "Qui attend encore à l’accueil ?",
+      "banque": "gram-ex-i6-curriculum-p",
+      "sousTheme": "i6",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i6-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b6f0bfdf264646573eef053954d3f5788e548a3aa9979c072965f40a2eb511b9.webp",
+          "sha256": "b6f0bfdf264646573eef053954d3f5788e548a3aa9979c072965f40a2eb511b9",
+          "alt": "Un agent regarde une chaise occupée et deux sièges vides dans un hall.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-i6-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i6-03",
+      "niveau": "A2",
+      "titre": "Distribuer le matériel à chacun",
+      "banque": "gram-ex-i6-curriculum-p",
+      "sousTheme": "i6",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i6-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/2e364718458d5033a0f783ce19eda8a34a7372f357016ac00c99c494215a901a.webp",
+          "sha256": "2e364718458d5033a0f783ce19eda8a34a7372f357016ac00c99c494215a901a",
+          "alt": "Une animatrice tient des enveloppes devant trois personnes autour d’une table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-i6-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i6-04",
+      "niveau": "A2",
+      "titre": "Des réponses différentes au groupe",
+      "banque": "gram-ex-i6-curriculum-p",
+      "sousTheme": "i6",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i6-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/a7a6fe1bcf51011f0eef64e7aecc27c219097f4cef60a646a158be39d6137c55.webp",
+          "sha256": "a7a6fe1bcf51011f0eef64e7aecc27c219097f4cef60a646a158be39d6137c55",
+          "alt": "Plusieurs personnes lèvent une carte, d’autres gardent les mains sur la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-i6-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i6-05",
+      "niveau": "A2",
+      "titre": "Quelqu’un a laissé un carnet",
+      "banque": "gram-ex-i6-curriculum-p",
+      "sousTheme": "i6",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i6-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/4d8de5b919a82041224c84217b4acee26aa96d6c5d2ee2fc3adabcfddb922707.webp",
+          "sha256": "4d8de5b919a82041224c84217b4acee26aa96d6c5d2ee2fc3adabcfddb922707",
+          "alt": "Deux collègues trouvent un carnet fermé sur un bureau vide.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-i6-05.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i6-06",
+      "niveau": "A2",
+      "titre": "Rien dans le tiroir indiqué",
+      "banque": "gram-ex-i6-curriculum-p",
+      "sousTheme": "i6",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i6-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/4ac9c93b0462fefeed6d91953dbb688c7015369a3e771d3383b25869d7499c50.webp",
+          "sha256": "4ac9c93b0462fefeed6d91953dbb688c7015369a3e771d3383b25869d7499c50",
+          "alt": "Une personne ouvre un tiroir vide et son ami montre un autre tiroir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-i6-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i6-08",
+      "niveau": "A2",
+      "titre": "Des choix dans le réfrigérateur partagé",
+      "banque": "gram-ex-i6-curriculum-p",
+      "sousTheme": "i6",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i6-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/d7b22e02fafd5284b28ccae295e51bfb9a4adfbc290fd833840b4659d3242376.webp",
+          "sha256": "d7b22e02fafd5284b28ccae295e51bfb9a4adfbc290fd833840b4659d3242376",
+          "alt": "Deux colocataires regardent plusieurs plats et une étagère vide.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-i6-08.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i6-09",
+      "niveau": "A2",
+      "titre": "Un objet différent pour chaque équipe",
+      "banque": "gram-ex-i6-curriculum-p",
+      "sousTheme": "i6",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i6-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/41c4c27043d29affbfd013cd8947eac9b1a02cc1707aa12c309d240bdb59f1c2.webp",
+          "sha256": "41c4c27043d29affbfd013cd8947eac9b1a02cc1707aa12c309d240bdb59f1c2",
+          "alt": "Deux responsables tiennent des sacs qu’ils remettent à deux groupes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-i6-09.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i6-10",
+      "niveau": "A2",
+      "titre": "Personne dans la salle au premier étage",
+      "banque": "gram-ex-i6-curriculum-p",
+      "sousTheme": "i6",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i6-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8a45acca4bc4febe8eabbdde29a657ae923f55f7a38b5a31a37a2d96cfb3ce98.webp",
+          "sha256": "8a45acca4bc4febe8eabbdde29a657ae923f55f7a38b5a31a37a2d96cfb3ce98",
+          "alt": "Une visiteuse ouvre une porte vide pendant qu’un agent montre le plan.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-i6-10.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-06",
+      "niveau": "A2",
+      "titre": "Un prêt exceptionnel à la médiathèque",
+      "banque": "gram-ex-modaux-communication-po",
+      "sousTheme": "modaux",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-modaux-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b9ddd5ce74fbc676604773327522c84a8ad7818a886ff439800c6bf0deaf3f93.webp",
+          "sha256": "b9ddd5ce74fbc676604773327522c84a8ad7818a886ff439800c6bf0deaf3f93",
+          "alt": "Une bibliothécaire montre deux dates possibles à un usager avec un livre épais.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-modaux-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-07",
+      "niveau": "A2",
+      "titre": "Avant de commencer le bénévolat",
+      "banque": "gram-ex-modaux-communication-po",
+      "sousTheme": "modaux",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-modaux-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b5eebd096fbcf2ba5949707289ee29a30b257fe99f8bc1e9837982da3ce1eeb8.webp",
+          "sha256": "b5eebd096fbcf2ba5949707289ee29a30b257fe99f8bc1e9837982da3ce1eeb8",
+          "alt": "Une responsable montre une liste de tâches et un badge à un bénévole.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-modaux-07.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-08",
+      "niveau": "A2",
+      "titre": "Ne pas pouvoir imprimer tout de suite",
+      "banque": "gram-ex-modaux-communication-po",
+      "sousTheme": "modaux",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-modaux-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/041ae18e8c0714f34637056afac5d031e652b462e1e84a49a0ab8eda91064f7c.webp",
+          "sha256": "041ae18e8c0714f34637056afac5d031e652b462e1e84a49a0ab8eda91064f7c",
+          "alt": "Un usager regarde l’imprimante en panne. Une collègue indique le bureau voisin.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-modaux-08.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-09",
+      "niveau": "A2",
+      "titre": "Partager une salle de travail",
+      "banque": "gram-ex-modaux-communication-po",
+      "sousTheme": "modaux",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-modaux-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/77d802e459f76bb3e43d94d82ea8717c8bedd1c358e0e3ad7925b8fa504807d9.webp",
+          "sha256": "77d802e459f76bb3e43d94d82ea8717c8bedd1c358e0e3ad7925b8fa504807d9",
+          "alt": "Deux personnes regardent un planning avec des créneaux qui se recouvrent.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-modaux-09.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-10",
+      "niveau": "A2",
+      "titre": "Demander l’autorisation d’un aménagement",
+      "banque": "gram-ex-modaux-communication-po",
+      "sousTheme": "modaux",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-modaux-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5069052180d79007471c1443fa43cff782b47428a3af7ccfc35d0afddb760cb9.webp",
+          "sha256": "5069052180d79007471c1443fa43cff782b47428a3af7ccfc35d0afddb760cb9",
+          "alt": "Une personne montre un pupitre haut au responsable d’un atelier et indique un plan de travail plus bas.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-modaux-10.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-imparfait-ou-pc-06",
+      "niveau": "A2",
+      "titre": "La lumière s’est rallumée au théâtre",
+      "banque": "gram-ex-imparfait-ou-pc-communication-po",
+      "sousTheme": "imparfait-ou-pc",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-imparfait-ou-pc-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/96e8befb9575040ac15d67ba7ee6be5a44c69686f30ef84e3733a7b3bae3b109.webp",
+          "sha256": "96e8befb9575040ac15d67ba7ee6be5a44c69686f30ef84e3733a7b3bae3b109",
+          "alt": "Des spectateurs se tournent vers la salle alors qu’une lampe s’allume.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-imparfait-ou-pc-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-imparfait-ou-pc-08",
+      "niveau": "A2",
+      "titre": "Un appel pendant la préparation du repas",
+      "banque": "gram-ex-imparfait-ou-pc-communication-po",
+      "sousTheme": "imparfait-ou-pc",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-imparfait-ou-pc-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/717b2a4c57e372cb85a9d1d9fa5174fd2521a941bec1794260fd7255d243be9b.webp",
+          "sha256": "717b2a4c57e372cb85a9d1d9fa5174fd2521a941bec1794260fd7255d243be9b",
+          "alt": "Deux colocataires se tiennent dans une cuisine, l’un avec un téléphone et l’autre avec un saladier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-imparfait-ou-pc-08.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-imparfait-ou-pc-09",
+      "niveau": "A2",
+      "titre": "Le vent a plié le panneau",
+      "banque": "gram-ex-imparfait-ou-pc-communication-po",
+      "sousTheme": "imparfait-ou-pc",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-imparfait-ou-pc-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/0ae30fd27b61be4694129faf7162ff06478057066d388a8b16479db86cb616ff.webp",
+          "sha256": "0ae30fd27b61be4694129faf7162ff06478057066d388a8b16479db86cb616ff",
+          "alt": "Un groupe d’exposants relève un panneau au fond d’une cour, près d’une table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-imparfait-ou-pc-09.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-imparfait-01",
+      "niveau": "A2",
+      "titre": "Le marché d’autrefois",
+      "banque": "gram-ex-imparfait-curriculum-p",
+      "sousTheme": "imparfait",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-imparfait-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f86f8baf325404c0fca3253067c8efbc82d21e152e711641c15087c69ce4da88.webp",
+          "sha256": "f86f8baf325404c0fca3253067c8efbc82d21e152e711641c15087c69ce4da88",
+          "alt": "Une personne âgée montre un album du marché à une apprentie sur un banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-imparfait-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-imparfait-06",
+      "niveau": "A2",
+      "titre": "Le village pendant l’hiver",
+      "banque": "gram-ex-imparfait-curriculum-p",
+      "sousTheme": "imparfait",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-imparfait-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8364a0cc01941c4023b091692d0823ffc877f62e96e0acf3d22e3dc6ca246492.webp",
+          "sha256": "8364a0cc01941c4023b091692d0823ffc877f62e96e0acf3d22e3dc6ca246492",
+          "alt": "Une personne présente une photo enneigée près d’une fenêtre ouverte sur une rue actuelle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-imparfait-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-imparfait-10",
+      "niveau": "A2",
+      "titre": "L’ancien horaire du club",
+      "banque": "gram-ex-imparfait-curriculum-p",
+      "sousTheme": "imparfait",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-imparfait-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/2cabaccc5444ca703d5811059f2e4b4c633342e812f1f0839dc243154182ace9.webp",
+          "sha256": "2cabaccc5444ca703d5811059f2e4b4c633342e812f1f0839dc243154182ace9",
+          "alt": "Devant le local, une responsable regarde avec un ancien membre deux calendriers.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-imparfait-10.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k3-01",
+      "niveau": "A2",
+      "titre": "La salle est fermée pour des travaux",
+      "banque": "gram-ex-k3-communication-po",
+      "sousTheme": "k3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k3-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/ef08884167b7ed4f6da2f3fdeb0a35bd328082604ddb7e6e05f0e4a3d1723512.webp",
+          "sha256": "ef08884167b7ed4f6da2f3fdeb0a35bd328082604ddb7e6e05f0e4a3d1723512",
+          "alt": "Une personne arrive devant une barrière et voit des outils dans le couloir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k3-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k3-02",
+      "niveau": "A2",
+      "titre": "Le bus repart presque vide",
+      "banque": "gram-ex-k3-communication-po",
+      "sousTheme": "k3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k3-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/86bf74b55c17c9fe814a74091e13630839afc9c573c351bcf4800034979f675f.webp",
+          "sha256": "86bf74b55c17c9fe814a74091e13630839afc9c573c351bcf4800034979f675f",
+          "alt": "Une agente parle à des usagers devant deux véhicules, l’un barré en arrière-plan.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k3-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k3-04",
+      "niveau": "A2",
+      "titre": "La sortie a lieu à l’intérieur",
+      "banque": "gram-ex-k3-communication-po",
+      "sousTheme": "k3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k3-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/7f23c0f6acc5e54fb6359b8e9a59bae8b6c00a1733d6aed61ac5d9a955c4205b.webp",
+          "sha256": "7f23c0f6acc5e54fb6359b8e9a59bae8b6c00a1733d6aed61ac5d9a955c4205b",
+          "alt": "Deux adultes observent une cour mouillée et portent du matériel vers une salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k3-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k3-06",
+      "niveau": "A2",
+      "titre": "Le groupe a choisi des petits cartons",
+      "banque": "gram-ex-k3-communication-po",
+      "sousTheme": "k3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k3-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/914b5bd01be4e88dbce0a605dc87c9e679a38e6334036c7b14bb216c1ef88ac0.webp",
+          "sha256": "914b5bd01be4e88dbce0a605dc87c9e679a38e6334036c7b14bb216c1ef88ac0",
+          "alt": "Deux collègues comparent un escalier étroit et des cartons.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k3-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k3-08",
+      "niveau": "A2",
+      "titre": "Une équipe est arrivée en avance",
+      "banque": "gram-ex-k3-communication-po",
+      "sousTheme": "k3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k3-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1e3214225959e8c8a21e86f02e0afc433d318fe78167252bf86d0f723ffbe7f7.webp",
+          "sha256": "1e3214225959e8c8a21e86f02e0afc433d318fe78167252bf86d0f723ffbe7f7",
+          "alt": "Des personnes attendent près d’un portail encore fermé.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k3-08.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k3-10",
+      "niveau": "A2",
+      "titre": "Un groupe a choisi le retour à pied",
+      "banque": "gram-ex-k3-communication-po",
+      "sousTheme": "k3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k3-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/dada87e226bae2159949662cd2ddf191409029c9ed9ca5968bd3f8adc0871340.webp",
+          "sha256": "dada87e226bae2159949662cd2ddf191409029c9ed9ca5968bd3f8adc0871340",
+          "alt": "Deux amis regardent une rue fermée à la circulation et un chemin piéton.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k3-10.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k5-01",
+      "niveau": "A2",
+      "titre": "Installer un repère devant le cours",
+      "banque": "gram-ex-k5-curriculum-p",
+      "sousTheme": "k5",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k5-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/c4b343b525da5a92041f736042da204db096a24fabe50ae0353a2413656f13bd.webp",
+          "sha256": "c4b343b525da5a92041f736042da204db096a24fabe50ae0353a2413656f13bd",
+          "alt": "Deux personnes placent un chevalet avec pictogramme près d’une porte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k5-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k5-03",
+      "niveau": "A2",
+      "titre": "Aménager un coin pour écrire",
+      "banque": "gram-ex-k5-curriculum-p",
+      "sousTheme": "k5",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k5-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1625d2f982a1e7380727a25e68ae20524e3afe2a55ae68d55a53c1986b1a11af.webp",
+          "sha256": "1625d2f982a1e7380727a25e68ae20524e3afe2a55ae68d55a53c1986b1a11af",
+          "alt": "Une animatrice rapproche une table d’une fenêtre avec une lampe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k5-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k5-04",
+      "niveau": "A2",
+      "titre": "Appeler l’accueil avant le déplacement",
+      "banque": "gram-ex-k5-curriculum-p",
+      "sousTheme": "k5",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k5-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/23a6b36625322eda2852a125bf01cfca7b841f6b8ad6eb05de241e562578488b.webp",
+          "sha256": "23a6b36625322eda2852a125bf01cfca7b841f6b8ad6eb05de241e562578488b",
+          "alt": "Une personne ouvre un annuaire et téléphone depuis l’entrée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k5-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k5-06",
+      "niveau": "A2",
+      "titre": "Déplacer le panneau vers l’ascenseur",
+      "banque": "gram-ex-k5-curriculum-p",
+      "sousTheme": "k5",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k5-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/36125fcaa3fe72e3837a9fb143d26732f14fc0968b8b7d6532263f10ae63dd63.webp",
+          "sha256": "36125fcaa3fe72e3837a9fb143d26732f14fc0968b8b7d6532263f10ae63dd63",
+          "alt": "Deux adultes comparent la visibilité d’un panneau à deux endroits.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k5-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k5-08",
+      "niveau": "A2",
+      "titre": "Faire un essai avant la réunion",
+      "banque": "gram-ex-k5-curriculum-p",
+      "sousTheme": "k5",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k5-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/346b398c00c4e841c4f9d2586d32a7a2a391543385ad2d4d35b7364ca2193fc3.webp",
+          "sha256": "346b398c00c4e841c4f9d2586d32a7a2a391543385ad2d4d35b7364ca2193fc3",
+          "alt": "Deux collègues testent une chaise et un projecteur dans une salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k5-08.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k5-10",
+      "niveau": "A2",
+      "titre": "Garder une table libre près de la porte",
+      "banque": "gram-ex-k5-curriculum-p",
+      "sousTheme": "k5",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k5-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/2acaca41ea3b834c160d9acf129611d5d376d31244a80d41a94d9ec44aef3850.webp",
+          "sha256": "2acaca41ea3b834c160d9acf129611d5d376d31244a80d41a94d9ec44aef3850",
+          "alt": "Deux animateurs disposent des tables en laissant un espace proche de l’entrée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k5-10.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c4-06",
+      "niveau": "A2",
+      "titre": "Un montage enfin réussi",
+      "banque": "gram-ex-c4-curriculum-p",
+      "sousTheme": "c4",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-c4-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f0ed6a9dc61a8c0d77d118a57dd76ec6db5565a6ae10d216c25dd3b06a3a974d.webp",
+          "sha256": "f0ed6a9dc61a8c0d77d118a57dd76ec6db5565a6ae10d216c25dd3b06a3a974d",
+          "alt": "Deux adultes regardent une étagère montée droite à côté de pièces encore éparses.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-c4-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c4-07",
+      "niveau": "A2",
+      "titre": "La vue depuis le sommet",
+      "banque": "gram-ex-c4-curriculum-p",
+      "sousTheme": "c4",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-c4-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/62daafee7ad54fb1ebd74b08a0976dfbfc43bbc1a4491d71a0750e29ef964182.webp",
+          "sha256": "62daafee7ad54fb1ebd74b08a0976dfbfc43bbc1a4491d71a0750e29ef964182",
+          "alt": "Deux randonneuses s’arrêtent au belvédère et découvrent le paysage.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-c4-07.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e6-06",
+      "niveau": "A2",
+      "titre": "Deux chemins vers le même guichet",
+      "banque": "gram-ex-e6-curriculum-p",
+      "sousTheme": "e6",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e6-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/4584d332b4feffb206c829f4b1ddc1a100d21eb0aab041af0d6bdd7aa8c4afd0.webp",
+          "sha256": "4584d332b4feffb206c829f4b1ddc1a100d21eb0aab041af0d6bdd7aa8c4afd0",
+          "alt": "Un agent montre un plan avec un escalier proche et un ascenseur plus loin.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-e6-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e6-09",
+      "niveau": "A2",
+      "titre": "Déplacer le rendez-vous sous l’abri",
+      "banque": "gram-ex-e6-curriculum-p",
+      "sousTheme": "e6",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e6-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/021119faa75e6b0c81047baf0f1a6b3d8c1e99f9d7c4b1f6978dc612e06078b4.webp",
+          "sha256": "021119faa75e6b0c81047baf0f1a6b3d8c1e99f9d7c4b1f6978dc612e06078b4",
+          "alt": "Deux amis regardent un banc mouillé puis un abri près du kiosque.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-e6-09.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f9-06",
+      "niveau": "A2",
+      "titre": "Comparer l’accès à deux salles",
+      "banque": "gram-ex-f9-curriculum-p",
+      "sousTheme": "f9",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-f9-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/db2200f8020c29acdfd88f9ac5cdb19ab30bf44c64065e5721aa306c81249d56.webp",
+          "sha256": "db2200f8020c29acdfd88f9ac5cdb19ab30bf44c64065e5721aa306c81249d56",
+          "alt": "Deux personnes observent une porte large et un passage étroit depuis le même hall.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-f9-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f9-08",
+      "niveau": "A2",
+      "titre": "Deux ateliers, deux avantages",
+      "banque": "gram-ex-f9-curriculum-p",
+      "sousTheme": "f9",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-f9-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/52b2a42d9499a9c0b35f38a799108efb4c2ee2709eb99f2748f33d3d67f1ffb7.webp",
+          "sha256": "52b2a42d9499a9c0b35f38a799108efb4c2ee2709eb99f2748f33d3d67f1ffb7",
+          "alt": "Un conseiller présente un atelier près du centre et un autre sur un second plan.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-f9-08.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f9-10",
+      "niveau": "A2",
+      "titre": "Deux repas au même prix",
+      "banque": "gram-ex-f9-curriculum-p",
+      "sousTheme": "f9",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-f9-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/c579e52e6504226e76c04b7f04dcea8d2313c442a97b458783518ff417d8e176.webp",
+          "sha256": "c579e52e6504226e76c04b7f04dcea8d2313c442a97b458783518ff417d8e176",
+          "alt": "Une employée montre deux plateaux différents au comptoir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-f9-10.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f13-08",
+      "niveau": "A2",
+      "titre": "Le parcours le plus simple selon le rôle",
+      "banque": "gram-ex-f13-curriculum-p",
+      "sousTheme": "f13",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-f13-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/98d061d603658b2598332155ae5f9924fcbe7fa51f246af1c8dcb46e6efdcc21.webp",
+          "sha256": "98d061d603658b2598332155ae5f9924fcbe7fa51f246af1c8dcb46e6efdcc21",
+          "alt": "Deux personnes examinent trois circuits sur un plan avec bancs et ascenseurs.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-f13-08.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f13-10",
+      "niveau": "A2",
+      "titre": "Choisir la séance la moins chère",
+      "banque": "gram-ex-f13-curriculum-p",
+      "sousTheme": "f13",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-f13-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/bed73823fcf3f4bf76186a4f6fb61592828b3ffddde600edd10fe9a0c87c0ae7.webp",
+          "sha256": "bed73823fcf3f4bf76186a4f6fb61592828b3ffddde600edd10fe9a0c87c0ae7",
+          "alt": "Deux amis regardent trois affiches avec horaires. Les prix figurent sur la fiche.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-f13-10.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f11-08",
+      "niveau": "A2",
+      "titre": "Former deux sous-groupes selon la place",
+      "banque": "gram-ex-f11-curriculum-p",
+      "sousTheme": "f11",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-f11-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/0ff93fb55a366d8f73f3dfaad1d9ea6d3d4cf7f62b335832b6f82cd39b12111e.webp",
+          "sha256": "0ff93fb55a366d8f73f3dfaad1d9ea6d3d4cf7f62b335832b6f82cd39b12111e",
+          "alt": "Une animatrice montre deux espaces de travail et des sièges.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-f11-08.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f11-10",
+      "niveau": "A2",
+      "titre": "Mettre en place l’espace d’un atelier",
+      "banque": "gram-ex-f11-curriculum-p",
+      "sousTheme": "f11",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-f11-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b4d97b773bcb1eeca7fb15d44a50be21aa493058d392cc2765d2fcd9994cac1c.webp",
+          "sha256": "b4d97b773bcb1eeca7fb15d44a50be21aa493058d392cc2765d2fcd9994cac1c",
+          "alt": "Deux bénévoles regardent un passage encombré de cartons près d’une sortie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-f11-10.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-simple-03",
+      "niveau": "A2",
+      "titre": "Organiser une collecte demain",
+      "banque": "gram-ex-futur-simple-curriculum-p",
+      "sousTheme": "futur-simple",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-futur-simple-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/561317003d9f98eca26b80fad61804367ccc1b5175a4a457d3c958dba63e7a83.webp",
+          "sha256": "561317003d9f98eca26b80fad61804367ccc1b5175a4a457d3c958dba63e7a83",
+          "alt": "Des bénévoles préparent des caisses et un calendrier sur une table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-futur-simple-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-simple-04",
+      "niveau": "A2",
+      "titre": "Une salle à aménager",
+      "banque": "gram-ex-futur-simple-curriculum-p",
+      "sousTheme": "futur-simple",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-futur-simple-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/980afa91a92460366802456f70e124732b8f434b7b71a8e0329c59061f19224f.webp",
+          "sha256": "980afa91a92460366802456f70e124732b8f434b7b71a8e0329c59061f19224f",
+          "alt": "Deux collègues regardent une pièce vide et un plan.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-futur-simple-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-simple-09",
+      "niveau": "A2",
+      "titre": "Après les vacances, un cours différent",
+      "banque": "gram-ex-futur-simple-curriculum-p",
+      "sousTheme": "futur-simple",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-futur-simple-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/991c9cfafdbcaf425664707ecd022da77ad984f265149c0aa95732ba62ef5631.webp",
+          "sha256": "991c9cfafdbcaf425664707ecd022da77ad984f265149c0aa95732ba62ef5631",
+          "alt": "Une personne renseigne une autre devant un calendrier de salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-futur-simple-09.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-ou-simple-02",
+      "niveau": "A2",
+      "titre": "On commence ici, la suite est en juin",
+      "banque": "gram-ex-futur-proche-ou-simple-curriculum-p",
+      "sousTheme": "futur-proche-ou-simple",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-futur-proche-ou-simple-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/232d478296cafaa440c97b10b54c8679e4335c07ff330fcc0630018475dc584d.webp",
+          "sha256": "232d478296cafaa440c97b10b54c8679e4335c07ff330fcc0630018475dc584d",
+          "alt": "Une animatrice tient un pinceau devant un calendrier et des chevalets.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-futur-proche-ou-simple-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-ou-simple-05",
+      "niveau": "A2",
+      "titre": "Préparer aujourd’hui la fête du mois prochain",
+      "banque": "gram-ex-futur-proche-ou-simple-curriculum-p",
+      "sousTheme": "futur-proche-ou-simple",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-futur-proche-ou-simple-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f6001e38ff0639736f9b0d2c643ecb29bb0e582220b1990389b0f1cf674b76c0.webp",
+          "sha256": "f6001e38ff0639736f9b0d2c643ecb29bb0e582220b1990389b0f1cf674b76c0",
+          "alt": "Des bénévoles comptent des chaises près d’un programme en papier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-futur-proche-ou-simple-05.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-ou-simple-08",
+      "niveau": "A2",
+      "titre": "Une salle qu’on va fermer bientôt",
+      "banque": "gram-ex-futur-proche-ou-simple-curriculum-p",
+      "sousTheme": "futur-proche-ou-simple",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-futur-proche-ou-simple-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/986459f9509b0baa26be1a8cae40e9641a67542f3d31483e45bf6c2c6f7c968a.webp",
+          "sha256": "986459f9509b0baa26be1a8cae40e9641a67542f3d31483e45bf6c2c6f7c968a",
+          "alt": "Une agente tient des clés près d’un groupe encore dans la salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-futur-proche-ou-simple-08.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-hypothese-futur-06",
+      "niveau": "A2",
+      "titre": "Un atelier dehors si le matériel est prêt",
+      "banque": "gram-ex-hypothese-futur-curriculum-p",
+      "sousTheme": "hypothese-futur",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-hypothese-futur-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/9e3413f2accafb5da5b19831bd73c78f2e9e62619b3dca2acf297420decd6321.webp",
+          "sha256": "9e3413f2accafb5da5b19831bd73c78f2e9e62619b3dca2acf297420decd6321",
+          "alt": "Une animatrice regarde des cartons fermés et une cour.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-hypothese-futur-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-hypothese-futur-07",
+      "niveau": "A2",
+      "titre": "Commander plus de plats selon le nombre",
+      "banque": "gram-ex-hypothese-futur-curriculum-p",
+      "sousTheme": "hypothese-futur",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-hypothese-futur-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b0dd3ac5cbc9b22a7797c105dba24bf17f8c62e0a3400c018ac661735d256186.webp",
+          "sha256": "b0dd3ac5cbc9b22a7797c105dba24bf17f8c62e0a3400c018ac661735d256186",
+          "alt": "Deux adultes consultent une liste de rôles près des plateaux.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-hypothese-futur-07.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k1-06",
+      "niveau": "A2",
+      "titre": "Choisir une destination de groupe",
+      "banque": "gram-ex-k1-curriculum-p",
+      "sousTheme": "k1",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k1-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/6457cea20c444a6a1fc0827b9d309b67fd7be2fc68fa1d1e982f78e16a915f82.webp",
+          "sha256": "6457cea20c444a6a1fc0827b9d309b67fd7be2fc68fa1d1e982f78e16a915f82",
+          "alt": "Trois personnes discutent de deux affiches sport et musée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k1-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k1-08",
+      "niveau": "A2",
+      "titre": "Laisser les objets sur une même table",
+      "banque": "gram-ex-k1-curriculum-p",
+      "sousTheme": "k1",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k1-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/596be1468175d101874539d0db85db192686739c1638e90a3d7c252cf42c4953.webp",
+          "sha256": "596be1468175d101874539d0db85db192686739c1638e90a3d7c252cf42c4953",
+          "alt": "Deux bénévoles regardent plusieurs boîtes et deux tables.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-k1-08.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d3-02",
+      "niveau": "A2",
+      "titre": "Une sortie pour des goûts différents",
+      "banque": "gram-ex-d3-curriculum-p",
+      "sousTheme": "d3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-d3-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f7880372411ef957d6ea6333a578fd48393ed0685cb95674a900e3364039063f.webp",
+          "sha256": "f7880372411ef957d6ea6333a578fd48393ed0685cb95674a900e3364039063f",
+          "alt": "Quatre personnes regardent les prospectus d’un concert et d’un musée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-d3-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d3-03",
+      "niveau": "A2",
+      "titre": "Donner les places sur la photo",
+      "banque": "gram-ex-d3-curriculum-p",
+      "sousTheme": "d3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-d3-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/381d46246b8be4f5fd7d8299f605ffaa7da1debfc1e43bd72c5965bf41847cd1.webp",
+          "sha256": "381d46246b8be4f5fd7d8299f605ffaa7da1debfc1e43bd72c5965bf41847cd1",
+          "alt": "Une photographe montre l’endroit où chaque personne va se placer.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-d3-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d3-05",
+      "niveau": "A2",
+      "titre": "Prendre du matériel pour l’équipe",
+      "banque": "gram-ex-d3-curriculum-p",
+      "sousTheme": "d3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-d3-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1663ebf49bdba89267fae7f93e1ccef6fe4800006cdcd644db9b6e9f77a80c4b.webp",
+          "sha256": "1663ebf49bdba89267fae7f93e1ccef6fe4800006cdcd644db9b6e9f77a80c4b",
+          "alt": "À l’entrée d’un gymnase, une personne tient plusieurs dossards devant deux groupes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-d3-05.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d3-06",
+      "niveau": "A2",
+      "titre": "Un choix de partenaire au musée",
+      "banque": "gram-ex-d3-curriculum-p",
+      "sousTheme": "d3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-d3-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/3322979468ec15bed23eaf64b2641ba096c5e2148e541676e62056146faed174.webp",
+          "sha256": "3322979468ec15bed23eaf64b2641ba096c5e2148e541676e62056146faed174",
+          "alt": "Un groupe se réunit près de l’entrée et se sépare par affinités.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-d3-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d3-07",
+      "niveau": "A2",
+      "titre": "Une invitation et une comparaison",
+      "banque": "gram-ex-d3-curriculum-p",
+      "sousTheme": "d3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-d3-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/6118a4a371c0e07406373d5166801e2a4a88b078ef03a51f9c29bcdf3315a8cf.webp",
+          "sha256": "6118a4a371c0e07406373d5166801e2a4a88b078ef03a51f9c29bcdf3315a8cf",
+          "alt": "Deux amis sont devant une affiche d’activité. L’un tient deux places et l’autre un agenda.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-d3-07.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d3-08",
+      "niveau": "A2",
+      "titre": "Le matériel est chez une amie",
+      "banque": "gram-ex-d3-curriculum-p",
+      "sousTheme": "d3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-d3-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/cb34ec12bd6dab255620912ebd8aa6081d2c9d1307b130e53ba0a3bd98bd4afc.webp",
+          "sha256": "cb34ec12bd6dab255620912ebd8aa6081d2c9d1307b130e53ba0a3bd98bd4afc",
+          "alt": "Une personne cherche un papier dans un sac pendant qu’un collègue lui montre une adresse fictive.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-d3-08.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d3-09",
+      "niveau": "A2",
+      "titre": "Choisir pour un groupe absent",
+      "banque": "gram-ex-d3-curriculum-p",
+      "sousTheme": "d3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-d3-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/7d1d60ba57bafadb0931f9b5fc7bfe94e7769326e6d1bbe1104ad3f858a41088.webp",
+          "sha256": "7d1d60ba57bafadb0931f9b5fc7bfe94e7769326e6d1bbe1104ad3f858a41088",
+          "alt": "Deux responsables parlent devant des casiers et une fiche décrivant quatre personnes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-d3-09.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d3-10",
+      "niveau": "A2",
+      "titre": "Organiser les trajets après l’atelier",
+      "banque": "gram-ex-d3-curriculum-p",
+      "sousTheme": "d3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-d3-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/971823201e332c45ac9132410a9e48b3b785fa0a9f866b71e670128e395d86be.webp",
+          "sha256": "971823201e332c45ac9132410a9e48b3b785fa0a9f866b71e670128e395d86be",
+          "alt": "Des personnes se regroupent autour d’un plan avec deux destinations.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-d3-10.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j1-06",
+      "niveau": "A2",
+      "titre": "Trois tâches à l’atelier",
+      "banque": "gram-ex-j1-communication-po",
+      "sousTheme": "j1",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-j1-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8424e16c577f9582a1731d035daab50dfd1b698e1306075b5c4e952532580c9b.webp",
+          "sha256": "8424e16c577f9582a1731d035daab50dfd1b698e1306075b5c4e952532580c9b",
+          "alt": "Une personne tient une planche, une autre mesure et une troisième dessine un repère.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-j1-06.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j2-07",
+      "niveau": "A2",
+      "titre": "Après l’atelier, les outils sont rangés",
+      "banque": "gram-ex-j2-curriculum-p",
+      "sousTheme": "j2",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-j2-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/e09a8787b658a5fcabd9c86755958a1676d892c4e9b3c71d17c7048ed084630b.webp",
+          "sha256": "e09a8787b658a5fcabd9c86755958a1676d892c4e9b3c71d17c7048ed084630b",
+          "alt": "Deux personnes se tiennent près de tiroirs fermés et d’une table vide.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-j2-07.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j3-02",
+      "niveau": "A2",
+      "titre": "Apprendre les mots en dessinant",
+      "banque": "gram-ex-j3-curriculum-p",
+      "sousTheme": "j3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-j3-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/35a3ab87393adb2f23b6f1a467ec891f52d2e96bf6a1bfd89d6bc3e049334eeb.webp",
+          "sha256": "35a3ab87393adb2f23b6f1a467ec891f52d2e96bf6a1bfd89d6bc3e049334eeb",
+          "alt": "Deux élèves dessinent un objet à partir d’une fiche de vocabulaire.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-j3-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j3-09",
+      "niveau": "A2",
+      "titre": "Se repérer en regardant les pictogrammes",
+      "banque": "gram-ex-j3-curriculum-p",
+      "sousTheme": "j3",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-j3-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b95ac30a8082b1c0af1f6fa47e16e77ea4107cfee246ac8835aa184a78075607.webp",
+          "sha256": "b95ac30a8082b1c0af1f6fa47e16e77ea4107cfee246ac8835aa184a78075607",
+          "alt": "Une visiteuse suit du regard une série de pictogrammes du hall, accompagnée d’une amie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a2/gram-po-j3-09.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+            "rights": "project-generated",
+            "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+          }
+        }
+      ]
+    }
+  ]
+}

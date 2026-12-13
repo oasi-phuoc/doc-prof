@@ -38,7 +38,9 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 **Entrer en contact.** Les 30 sujets A1 déjà illustrés sont intégrés. Ils couvrent le tutoiement et le vouvoiement, les salutations et les remerciements. Chaque sujet conserve ses quatre images dans l’ordre du cahier. [Sujets et médias](entrer-contact.md)
 
-**Avancement du lot suivant.** 35 des 367 sujets ont un support TCF vérifié. Le lot associe 33 sujets à des visuels du catalogue et confirme deux séquences déjà actives dans les modaux. Il reste 332 sujets à illustrer, dont 261 en A1 et 71 en A2. [Registre des réemplois](po-illustree-reemplois.json)
+**Avancement du lot suivant.** 35 des 367 sujets ont un support TCF vérifié. Le lot associe 33 sujets à des visuels du catalogue et confirme deux séquences déjà actives dans les modaux. [Registre des réemplois](po-illustree-reemplois.json)
+
+**Révision des scènes TCF.** Les 112 illustrations sont intégrées et vérifiées. Le lot ajoute 71 scènes A2, 21 plans de « Qui suis-je ? » et 20 plans de « Dire sa provenance ». Il reste 249 sujets à illustrer, tous en A1. [Qui suis-je ?](po-illustree-a1-medias.json) · [Dire sa provenance](po-illustree-a6-medias.json) · [Scènes A2](po-illustree-a2-nouvelles-scenes.json) · [Référence TCF des scènes](../../../../public/lib/images/tcf/co/qcm/ecoutes-a1/040-c-plage-sans-rochers.webp)
 
 ### [Entrer en contact](entrer-contact.md)
 
@@ -52,8 +54,8 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Qui suis-je ?](se-presenter.md#a1) | P2 | 10 / 0 / 0 | Produire les 21 plans manquants, puis vérifier et intégrer les sept autres séries | [Médias contrôlés 3/10](po-illustree-a1-medias.json) · intégré 3/10 | Quatre plans dans l’ordre, sélection, réouverture, zoom mobile, saut de page réversible et corrigé A4 vérifiés | [Commits des médias](https://github.com/oasi-phuoc/doc-prof/commits/main/docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json) · [intégration](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-identity.json) |
-| [Dire sa provenance](se-presenter.md#a6) | P2 | 10 / 0 / 0 | Après Qui suis-je ? · produire puis vérifier les dix séries | Banque comparée · rôles rédigés · médias 0/10 · intégré 0/10 | Lieu explicite et contraction | — |
+| [Qui suis-je ?](se-presenter.md#a1) | P2 | 10 / 0 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a1-medias.json) · intégré 10/10 | Quatre plans dans l’ordre, sélection, réouverture, PDF élève et corrigé en A4 et A5 | [Registre des médias](po-illustree-a1-medias.json) |
+| [Dire sa provenance](se-presenter.md#a6) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 5 sujets restants | [Médias contrôlés 5/10](po-illustree-a6-medias.json) · intégré 5/10 | Lieu explicite et contraction | [Registre des médias](po-illustree-a6-medias.json) |
 | [Adjectifs de nationalité](se-presenter.md#a3) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 9 sujets restants | [Médias contrôlés 1/10](po-illustree-reemplois.json) · intégré 1/10 | Accords et nationalité donnée par le rôle | [Registre des réemplois](po-illustree-reemplois.json) |
 | [Parler de sa famille](se-presenter.md#famille) | P2 | 10 / 0 / 0 | Après les adjectifs · produire puis vérifier les dix séries | Banque comparée · rôles rédigés · médias 0/10 · intégré 0/10 | Liens et possessifs explicites | — |
 
@@ -61,7 +63,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Verbes modaux](present.md#modaux) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 8 sujets restants | [Médias contrôlés 2/10](po-illustree-reemplois.json) · intégré 2/10 | Cardinalité et continuité des séries existantes | [Registre des réemplois](po-illustree-reemplois.json) |
+| [Verbes modaux](present.md#modaux) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 3 sujets restants | [Médias contrôlés 7/10](po-illustree-a2-nouvelles-scenes.json) · intégré 7/10 | Cardinalité et continuité des séries existantes | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 | [Aller](present.md#aller-destination) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Destination et relance | — |
 | [Verbes pronominaux](present.md#pronominaux) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Sujet, ordre et emploi de se | — |
 
@@ -77,14 +79,14 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [La phrase exclamative](exclamation.md#c4) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 7 sujets restants | [Médias contrôlés 3/10](po-illustree-reemplois.json) · [Lot précédent](po-illustree-a2-lot-100.json) · intégré 3/10 | Intention et exclamation naturelle | [Registre des réemplois](po-illustree-reemplois.json) |
+| [La phrase exclamative](exclamation.md#c4) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 5 sujets restants | [Médias contrôlés 5/10](po-illustree-a2-nouvelles-scenes.json) · intégré 5/10 | Intention et exclamation naturelle | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 
 ### [Parler d’une activité](activite.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Faire une activité](activite.md#d1) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 9 sujets restants | [Médias contrôlés 1/10](po-illustree-reemplois.json) · intégré 1/10 | Faire de ou jouer à/de | [Registre des réemplois](po-illustree-reemplois.json) |
-| [Les pronoms toniques](activite.md#d3) | P2 | 0 / 10 / 0 | Illustrer et vérifier les 8 sujets restants | [Médias contrôlés 2/10](po-illustree-reemplois.json) · intégré 2/10 | Référent des pronoms toniques | [Registre des réemplois](po-illustree-reemplois.json) |
+| [Les pronoms toniques](activite.md#d3) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Référent des pronoms toniques | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 | [Les verbes pronominaux](activite.md#d2) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Étapes et actions pronominales | — |
 
 ### [Se situer dans l’espace](espace.md)
@@ -92,14 +94,14 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Les prépositions de lieu](espace.md#e1) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Position identifiable à l’image | — |
-| [Autres prépositions et adverbes de lieu](espace.md#e6) | P2 | 5 / 5 / 0 | Illustrer et intégrer les 7 autres sujets | [Médias contrôlés 3/10](po-illustree-a2-lot-100.json) · intégré 3/10 | Repères et trajet, du point de vue du rôle | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
+| [Autres prépositions et adverbes de lieu](espace.md#e6) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 5 sujets restants | [Médias contrôlés 5/10](po-illustree-a2-nouvelles-scenes.json) · intégré 5/10 | Repères et trajet, du point de vue du rôle | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 
 ### [Se situer dans le temps](temps.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Le moment](temps.md#e2) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Heure ou jour sur la fiche | — |
-| [La durée](temps.md#e3) | P2 | 0 / 10 / 0 | Illustrer et vérifier les 5 sujets restants | [Médias contrôlés 5/10](po-illustree-reemplois.json) · intégré 5/10 | Durée et point de départ | [Registre des réemplois](po-illustree-reemplois.json) |
+| [La durée](temps.md#e3) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Durée et point de départ | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 | [La fréquence](temps.md#e4) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Fréquence donnée par la carte | — |
 | [La succession](temps.md#e5) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 4 sujets restants | [Médias contrôlés 6/10](po-illustree-reemplois.json) · [Lot précédent](po-illustree-a2-lot-100.json) · intégré 6/10 | Ordre des actions | [Registre des réemplois](po-illustree-reemplois.json) |
 
@@ -118,15 +120,15 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 | [La météo](decrire.md#f4) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Phénomène visible et formulation | — |
 | [Les adjectifs qualificatifs](decrire.md#f7) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Détail visible et accord | — |
 | [Les professions](decrire.md#f8) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Métier et gestes du rôle | — |
-| [La comparaison](decrire.md#f9) | P2 | 5 / 5 / 0 | Illustrer et intégrer les 8 autres sujets | [Médias contrôlés 2/10](po-illustree-a2-lot-100.json) · intégré 2/10 | Ensemble, critère et signe de comparaison | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
-| [Le superlatif](decrire.md#f13) | P2 | 5 / 5 / 0 | Illustrer et intégrer les 7 autres sujets | [Médias contrôlés 3/10](po-illustree-a2-lot-100.json) · intégré 3/10 | Critère et ensemble du superlatif | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
+| [La comparaison](decrire.md#f9) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 5 sujets restants | [Médias contrôlés 5/10](po-illustree-a2-nouvelles-scenes.json) · intégré 5/10 | Ensemble, critère et signe de comparaison | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
+| [Le superlatif](decrire.md#f13) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 5 sujets restants | [Médias contrôlés 5/10](po-illustree-a2-nouvelles-scenes.json) · intégré 5/10 | Critère et ensemble du superlatif | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 
 ### [Conseiller quelqu’un](conseiller.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Devoir et pouvoir au conditionnel](conseiller.md#f10) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-lot-100.json) · intégré 10/10 | Conseil poli et relance cohérente | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
-| [L’impératif](conseiller.md#f11) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 7 sujets restants | [Médias contrôlés 3/10](po-illustree-reemplois.json) · [Lot précédent](po-illustree-a2-lot-100.json) · intégré 3/10 | Ordre et impératif affirmatif ou négatif | [Registre des réemplois](po-illustree-reemplois.json) |
+| [L’impératif](conseiller.md#f11) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 5 sujets restants | [Médias contrôlés 5/10](po-illustree-a2-nouvelles-scenes.json) · intégré 5/10 | Ordre et impératif affirmatif ou négatif | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 
 ### [Parler des aliments](aliments.md)
 
@@ -139,32 +141,32 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Imparfait ou passé composé](passe.md#imparfait-ou-pc) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 3 autres sujets | [Médias contrôlés 7/10](po-illustree-a2-lot-100.json) · intégré 7/10 | Événement et décor | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
-| [Imparfait](passe.md#imparfait) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 3 autres sujets | [Médias contrôlés 7/10](po-illustree-a2-lot-100.json) · intégré 7/10 | Habitude ou état passé | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
+| [Imparfait ou passé composé](passe.md#imparfait-ou-pc) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Événement et décor | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
+| [Imparfait](passe.md#imparfait) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Habitude ou état passé | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 
 ### [Les pronoms](pronoms.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Les pronoms COD](pronoms.md#i4) | P2 | 0 / 10 / 0 | Illustrer et vérifier les 2 sujets restants | [Médias contrôlés 8/10](po-illustree-reemplois.json) · [Lot précédent](po-illustree-a2-lot-100.json) · intégré 8/10 | Antécédent et reprise par le COD | [Registre des réemplois](po-illustree-reemplois.json) |
-| [Les pronoms indéfinis](pronoms.md#i6) | P2 | 0 / 10 / 0 | Illustrer et vérifier les 8 sujets restants | [Médias contrôlés 2/10](po-illustree-reemplois.json) · intégré 2/10 | Présence ou absence, référent explicite | [Registre des réemplois](po-illustree-reemplois.json) |
+| [Les pronoms COD](pronoms.md#i4) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Antécédent et reprise par le COD | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
+| [Les pronoms indéfinis](pronoms.md#i6) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Présence ou absence, référent explicite | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 
 ### [Parler d’une action](action.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Le présent progressif](action.md#j1) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 6 sujets restants | [Médias contrôlés 4/10](po-illustree-reemplois.json) · [Lot précédent](po-illustree-a2-lot-100.json) · intégré 4/10 | Sujet et action en cours | [Registre des réemplois](po-illustree-reemplois.json) |
-| [Le passé récent](action.md#j2) | P2 | 5 / 5 / 0 | Illustrer et intégrer les 6 autres sujets | [Médias contrôlés 4/10](po-illustree-a2-lot-100.json) · intégré 4/10 | Trace de l’action récente | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
-| [Le gérondif](action.md#j3) | P2 | 0 / 10 / 0 | Illustrer et vérifier les 2 sujets restants | [Médias contrôlés 8/10](po-illustree-reemplois.json) · [Lot précédent](po-illustree-a2-lot-100.json) · intégré 8/10 | Même sujet pour les deux actions | [Registre des réemplois](po-illustree-reemplois.json) |
+| [Le présent progressif](action.md#j1) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 5 sujets restants | [Médias contrôlés 5/10](po-illustree-a2-nouvelles-scenes.json) · intégré 5/10 | Sujet et action en cours | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
+| [Le passé récent](action.md#j2) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 5 sujets restants | [Médias contrôlés 5/10](po-illustree-a2-nouvelles-scenes.json) · intégré 5/10 | Trace de l’action récente | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
+| [Le gérondif](action.md#j3) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Même sujet pour les deux actions | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 
 ### [Parler de l’avenir](avenir.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Futur proche](avenir.md#futur-proche) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 9 sujets restants | [Médias contrôlés 1/10](po-illustree-reemplois.json) · intégré 1/10 | Projet immédiat et verbe à l’infinitif | [Registre des réemplois](po-illustree-reemplois.json) |
-| [Futur simple](avenir.md#futur-simple) | P2 | 0 / 10 / 0 | Illustrer et intégrer les 3 autres sujets | [Médias contrôlés 7/10](po-illustree-a2-lot-100.json) · intégré 7/10 | Repère temporel et conjugaison | [Intégration du lot](https://github.com/oasi-phuoc/doc-prof/commits/main/src/grammaire/curriculum/data/po-illustree-a2.json) |
-| [Futur proche ou futur simple](avenir.md#futur-proche-ou-simple) | P2 | 0 / 10 / 0 | Illustrer et vérifier les 3 sujets restants | [Médias contrôlés 7/10](po-illustree-reemplois.json) · [Lot précédent](po-illustree-a2-lot-100.json) · intégré 7/10 | Intention de chaque formulation | [Registre des réemplois](po-illustree-reemplois.json) |
-| [Hypothèse sur le futur](avenir.md#hypothese-futur) | P2 | 0 / 10 / 0 | Illustrer et vérifier les 2 sujets restants | [Médias contrôlés 8/10](po-illustree-reemplois.json) · [Lot précédent](po-illustree-a2-lot-100.json) · intégré 8/10 | Présent après si et conséquence au futur | [Registre des réemplois](po-illustree-reemplois.json) |
+| [Futur simple](avenir.md#futur-simple) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Repère temporel et conjugaison | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
+| [Futur proche ou futur simple](avenir.md#futur-proche-ou-simple) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Intention de chaque formulation | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
+| [Hypothèse sur le futur](avenir.md#hypothese-futur) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Présent après si et conséquence au futur | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 
 ### [Parler des faits divers](faits.md)
 
@@ -180,13 +182,13 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Les connecteurs](argumenter.md#k2) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Lien logique entre arguments | — |
-| [Approuver et désapprouver](argumenter.md#k1) | P2 | 0 / 10 / 0 | Illustrer et vérifier les 2 sujets restants | [Médias contrôlés 8/10](po-illustree-reemplois.json) · [Lot précédent](po-illustree-a2-lot-100.json) · intégré 8/10 | Avis et raison | [Registre des réemplois](po-illustree-reemplois.json) |
+| [Approuver et désapprouver](argumenter.md#k1) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Avis et raison | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 
 ### [Exprimer quelque chose](exprimer.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Exprimer la cause](exprimer.md#k3) | P2 | 0 / 10 / 0 | Illustrer et vérifier les 6 sujets restants | [Médias contrôlés 4/10](po-illustree-reemplois.json) · [Lot précédent](po-illustree-a2-lot-100.json) · intégré 4/10 | Cause donnée et conséquence visible | [Registre des réemplois](po-illustree-reemplois.json) |
-| [Exprimer le but](exprimer.md#k5) | P2 | 0 / 10 / 0 | Illustrer et vérifier les 6 sujets restants | [Médias contrôlés 4/10](po-illustree-reemplois.json) · [Lot précédent](po-illustree-a2-lot-100.json) · intégré 4/10 | But distinct de la cause | [Registre des réemplois](po-illustree-reemplois.json) |
+| [Exprimer la cause](exprimer.md#k3) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Cause donnée et conséquence visible | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
+| [Exprimer le but](exprimer.md#k5) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | But distinct de la cause | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 | [Exprimer l’opposition](exprimer.md#k6) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Deux faits opposés | — |
 | [Exprimer la concession](exprimer.md#k7) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Deux faits compatibles et obstacle exprimé | — |

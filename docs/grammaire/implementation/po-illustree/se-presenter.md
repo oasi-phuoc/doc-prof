@@ -57,24 +57,24 @@ En A1, chaque ligne donne quatre fichiers à produire ou à vérifier dans l’o
 
 **Critères d’observation.** L’élève donne le prénom demandé et un renseignement simple, adapte sa formule à la situation et écoute la réponse de l’autre personne. Il est possible de dire « Je suis… », « Je m’appelle… » ou « Moi, c’est… » selon le rôle.
 
-**Dans le générateur.** Les sujets « Un binôme pour le cours », « Un nouveau badge d’équipe » et « Se présenter à une nouvelle voisine » sont disponibles dans **Grammaire → Se présenter → Production orale (PO) → Sujet oral**. Chaque sujet affiche quatre images numérotées. Le corrigé propose une description, un dialogue et trois critères d’observation. [Banque illustrée A1](../../../../src/grammaire/curriculum/data/po-illustree-identity.json)
+**Dans le générateur.** Les dix sujets sont disponibles dans **Grammaire → Se présenter → Production orale (PO) → Sujet oral**. Chaque sujet affiche quatre images numérotées. Le corrigé propose une description, un dialogue et trois critères d’observation. [Registre des médias](po-illustree-a1-medias.json)
 
-**Images vérifiées.** Trois séries complètes et sept plans de séries en cours. Il reste vingt et un plans à créer. Les entrées en cours du registre précisent les plans manquants. [Registre des médias et descriptions](po-illustree-a1-medias.json)
+**Images vérifiées.** Les dix séries de quatre plans sont complètes. [Registre des médias et descriptions](po-illustree-a1-medias.json)
 
 | Sujet | Images disponibles dans l’ordre | À produire |
 | --- | --- | --- |
-| Bienvenue à l’atelier de poterie | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-01-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-01-02.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-01-04.webp) | 3 |
+| Bienvenue à l’atelier de poterie | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-01-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-01-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-01-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-01-04.webp) | Série complète |
 | Un binôme pour le cours | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-02-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-02-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-02-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-02-04.webp) | Série complète |
 | Un nouveau badge d’équipe | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-03-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-03-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-03-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-03-04.webp) | Série complète |
-| Se présenter au club de lecture | — | 1 · 2 · 3 · 4 |
-| Un premier jour au bureau partagé | — | 1 · 2 · 3 · 4 |
-| Un correspondant en visioconférence | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-06-01.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-06-03.webp) | 2 · 4 |
-| Confirmer qui on attend | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-07-01.webp) | 2 · 3 · 4 |
-| Faire équipe à la ludothèque | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-08-01.webp) | 2 · 3 · 4 |
-| Une première répétition musicale | — | 1 · 2 · 3 · 4 |
+| Se présenter au club de lecture | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-04-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-04-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-04-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-04-04.webp) | Série complète |
+| Un premier jour au bureau partagé | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-05-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-05-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-05-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-05-04.webp) | Série complète |
+| Un correspondant en visioconférence | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-06-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-06-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-06-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-06-04.webp) | Série complète |
+| Confirmer qui on attend | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-07-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-07-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-07-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-07-04.webp) | Série complète |
+| Faire équipe à la ludothèque | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-08-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-08-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-08-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-08-04.webp) | Série complète |
+| Une première répétition musicale | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-09-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-09-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-09-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-09-04.webp) | Série complète |
 | Se présenter à une nouvelle voisine | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-10-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-10-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-10-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-a1-10-04.webp) | Série complète |
 
-**Continuité des séries à terminer.** Repartir des plans indiqués dans le tableau. Garder le lieu et le cadrage qui rendent le geste lisible, les accessoires et les personnes d’un plan à l’autre.
+**Continuité des séries.** Les personnages, leurs vêtements et les accessoires permettent de suivre les quatre plans dans l’ordre.
 
 | Sujet | Repères pour les images restantes |
 | --- | --- |

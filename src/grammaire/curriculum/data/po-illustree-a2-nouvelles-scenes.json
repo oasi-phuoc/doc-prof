@@ -1,0 +1,3619 @@
+{
+  "existing": {
+    "gram-ex-i4-communication-po": [
+      {
+        "id": "gram-po-i4-01",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Rendre un parapluie emprunté\nRôle A. Vous avez emprunté le parapluie de votre voisine. Vous le lui rendez.\nRôle B. Votre voisin vous rapporte le parapluie. Demandez s’il en aura encore besoin.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Nommez l’objet une fois puis dites « Je le rends » ou une phrase naturelle du même type.",
+        "answers": [
+          "Une personne et sa voisine se font face avec un parapluie plié.",
+          "A — Voici ton parapluie. Je te le rends.\nB — Merci. Tu en auras encore besoin ?"
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Nommez l’objet une fois puis dites « Je le rends » ou une phrase naturelle du même type."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+          "typeId": "gram-ex-i4-communication-po",
+          "position": 58,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-i4-01-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/1909dffbc25a8e8dcabcdcfe7ea616f5eb0da9712d5b882578fb6466219d1e1a.webp",
+            "sha256": "1909dffbc25a8e8dcabcdcfe7ea616f5eb0da9712d5b882578fb6466219d1e1a",
+            "alt": "Une personne et sa voisine se font face avec un parapluie plié.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-i4-01.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-i4-10",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Une enveloppe déjà ouverte\nRôle A. Vous trouvez une enveloppe ouverte sur le bureau. Demandez à votre collègue s’il l’a ouverte.\nRôle B. Vous avez ouvert l’enveloppe ce matin pour lire le courrier.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Interrogez le partenaire en utilisant le pronom « l’ » puis répondez.",
+        "answers": [
+          "Deux personnes regardent une enveloppe ouverte sur le bureau.",
+          "A — Tu vois cette enveloppe ? Tu l’as ouverte ?\nB — Oui, je l’ai ouverte ce matin."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Interrogez le partenaire en utilisant le pronom « l’ » puis répondez."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+          "typeId": "gram-ex-i4-communication-po",
+          "position": 59,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-i4-10-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/9754651df43de88b5c241a9d4444bde44e47f987e370349438f2dc5967a0d6ad.webp",
+            "sha256": "9754651df43de88b5c241a9d4444bde44e47f987e370349438f2dc5967a0d6ad",
+            "alt": "Deux personnes regardent une enveloppe ouverte sur le bureau.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-i4-10.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-imparfait-ou-pc-communication-po": [
+      {
+        "id": "gram-po-imparfait-ou-pc-06",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "La lumière s’est rallumée au théâtre\nRôle A. Vous étiez assis dans le noir au théâtre. Racontez ce qui a changé.\nRôle B. Vous avez vu une lampe s’allumer à côté de la scène. Demandez ce qui se passait juste avant.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Situez le moment et dites ce qui a changé.",
+        "answers": [
+          "Des spectateurs se tournent vers la salle alors qu’une lampe s’allume.",
+          "A — On attendait dans le noir quand la lumière s’est rallumée.\nB — Oui, la lampe près de la scène s’est allumée d’un coup."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Situez le moment et dites ce qui a changé."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/passe.md",
+          "typeId": "gram-ex-imparfait-ou-pc-communication-po",
+          "position": 57,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-imparfait-ou-pc-06-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/96e8befb9575040ac15d67ba7ee6be5a44c69686f30ef84e3733a7b3bae3b109.webp",
+            "sha256": "96e8befb9575040ac15d67ba7ee6be5a44c69686f30ef84e3733a7b3bae3b109",
+            "alt": "Des spectateurs se tournent vers la salle alors qu’une lampe s’allume.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-imparfait-ou-pc-06.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-imparfait-ou-pc-08",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Un appel pendant la préparation du repas\nRôle A. Vous prépariez une salade pendant que votre colocataire mettait la table.\nRôle B. Le téléphone a sonné au milieu de la préparation. Vous avez répondu.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Décrivez la situation et rapportez l’arrivée de l’appel.",
+        "answers": [
+          "Deux colocataires se tiennent dans une cuisine, l’un avec un téléphone et l’autre avec un saladier.",
+          "A — Je préparais la salade quand le téléphone a sonné.\nB — Je mettais la table. J’ai répondu."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Décrivez la situation et rapportez l’arrivée de l’appel."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/passe.md",
+          "typeId": "gram-ex-imparfait-ou-pc-communication-po",
+          "position": 58,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-imparfait-ou-pc-08-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/717b2a4c57e372cb85a9d1d9fa5174fd2521a941bec1794260fd7255d243be9b.webp",
+            "sha256": "717b2a4c57e372cb85a9d1d9fa5174fd2521a941bec1794260fd7255d243be9b",
+            "alt": "Deux colocataires se tiennent dans une cuisine, l’un avec un téléphone et l’autre avec un saladier.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-imparfait-ou-pc-08.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-imparfait-ou-pc-09",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Le vent a plié le panneau\nRôle A. Vous installiez une table dans la cour avec les autres exposants.\nRôle B. Une rafale a plié le panneau. Vous l’avez relevé ensemble.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Racontez les préparatifs, puis ce qui a déplacé le panneau.",
+        "answers": [
+          "Un groupe d’exposants relève un panneau au fond d’une cour, près d’une table.",
+          "A — On installait la table quand un coup de vent a plié le panneau.\nB — Oui, on l’a relevé ensemble."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Racontez les préparatifs, puis ce qui a déplacé le panneau."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/passe.md",
+          "typeId": "gram-ex-imparfait-ou-pc-communication-po",
+          "position": 59,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-imparfait-ou-pc-09-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/0ae30fd27b61be4694129faf7162ff06478057066d388a8b16479db86cb616ff.webp",
+            "sha256": "0ae30fd27b61be4694129faf7162ff06478057066d388a8b16479db86cb616ff",
+            "alt": "Un groupe d’exposants relève un panneau au fond d’une cour, près d’une table.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-imparfait-ou-pc-09.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-imparfait-curriculum-p": [
+      {
+        "id": "gram-po-imparfait-01",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Le marché d’autrefois\nRôle A. Vous montrez un album. Autrefois, vous alliez au marché chaque samedi et achetiez des légumes.\nRôle B. Vous observez les photos. Demandez ce que votre partenaire faisait au marché chaque semaine.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Décrivez ce qu’on faisait au marché chaque semaine.",
+        "answers": [
+          "Une personne âgée montre un album du marché à une apprentie sur un banc.",
+          "A — Qu’est-ce que vous faisiez au marché autrefois ?\nB — Chaque samedi, j’y allais et j’achetais des légumes."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Décrivez ce qu’on faisait au marché chaque semaine."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/passe.md",
+          "typeId": "gram-ex-imparfait-curriculum-p",
+          "position": 57,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-imparfait-01-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/f86f8baf325404c0fca3253067c8efbc82d21e152e711641c15087c69ce4da88.webp",
+            "sha256": "f86f8baf325404c0fca3253067c8efbc82d21e152e711641c15087c69ce4da88",
+            "alt": "Une personne âgée montre un album du marché à une apprentie sur un banc.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-imparfait-01.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-imparfait-06",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Le village pendant l’hiver\nRôle A. Vous montrez une photo ancienne. En hiver, il neigeait souvent et les voisins dégageaient le chemin.\nRôle B. Demandez quel temps il faisait et ce que les voisins faisaient quand il neigeait.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Décrivez le temps qu’il faisait et un usage du village.",
+        "answers": [
+          "Une personne présente une photo enneigée près d’une fenêtre ouverte sur une rue actuelle.",
+          "A — Quel temps faisait-il en hiver ?\nB — Il neigeait souvent. Les voisins dégageaient ensemble le chemin."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Décrivez le temps qu’il faisait et un usage du village."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/passe.md",
+          "typeId": "gram-ex-imparfait-curriculum-p",
+          "position": 58,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-imparfait-06-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/8364a0cc01941c4023b091692d0823ffc877f62e96e0acf3d22e3dc6ca246492.webp",
+            "sha256": "8364a0cc01941c4023b091692d0823ffc877f62e96e0acf3d22e3dc6ca246492",
+            "alt": "Une personne présente une photo enneigée près d’une fenêtre ouverte sur une rue actuelle.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-imparfait-06.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-imparfait-10",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "L’ancien horaire du club\nRôle A. Vous êtes l’ancienne responsable du club. Il ouvrait à dix-sept heures le mercredi.\nRôle B. Vous étiez membre. Vous retrouviez vos amis à dix-huit heures.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites à quelle heure ils ouvraient auparavant et quand les membres se retrouvaient.",
+        "answers": [
+          "Devant le local, une responsable regarde avec un ancien membre deux calendriers.",
+          "A — À quelle heure ouvrait le club avant ?\nB — Il ouvrait à dix-sept heures. Nous nous retrouvions à dix-huit heures."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Dites à quelle heure ils ouvraient auparavant et quand les membres se retrouvaient."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/passe.md",
+          "typeId": "gram-ex-imparfait-curriculum-p",
+          "position": 59,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-imparfait-10-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/2cabaccc5444ca703d5811059f2e4b4c633342e812f1f0839dc243154182ace9.webp",
+            "sha256": "2cabaccc5444ca703d5811059f2e4b4c633342e812f1f0839dc243154182ace9",
+            "alt": "Devant le local, une responsable regarde avec un ancien membre deux calendriers.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-imparfait-10.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-k3-communication-po": [
+      {
+        "id": "gram-po-k3-01",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "La salle est fermée pour des travaux\nRôle A. Vous arrivez au cours mais la salle est barrée. Demandez pourquoi.\nRôle B. Des travaux de peinture empêchent d’entrer. Le cours a lieu à l’étage.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez la fermeture à un nouvel arrivant.",
+        "answers": [
+          "Une personne arrive devant une barrière et voit des outils dans le couloir.",
+          "A — Pourquoi la salle est-elle fermée ?\nB — Elle est fermée parce qu’on repeint les murs. Le cours a lieu à l’étage."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez la fermeture à un nouvel arrivant."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+          "typeId": "gram-ex-k3-communication-po",
+          "position": 64,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k3-01-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/ef08884167b7ed4f6da2f3fdeb0a35bd328082604ddb7e6e05f0e4a3d1723512.webp",
+            "sha256": "ef08884167b7ed4f6da2f3fdeb0a35bd328082604ddb7e6e05f0e4a3d1723512",
+            "alt": "Une personne arrive devant une barrière et voit des outils dans le couloir.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k3-01.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-k3-02",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Le bus repart presque vide\nRôle A. Vous devez prendre le bus et remarquez que les voyageurs ont changé de véhicule.\nRôle B. Le premier véhicule est tombé en panne. Les voyageurs ont pris le bus suivant.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez le changement à partir du motif donné par le rôle.",
+        "answers": [
+          "Une agente parle à des usagers devant deux véhicules, l’un barré en arrière-plan.",
+          "A — Pourquoi le bus repart-il presque vide ?\nB — Les voyageurs sont montés dans l’autre bus parce que le premier est tombé en panne."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez le changement à partir du motif donné par le rôle."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+          "typeId": "gram-ex-k3-communication-po",
+          "position": 65,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k3-02-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/86bf74b55c17c9fe814a74091e13630839afc9c573c351bcf4800034979f675f.webp",
+            "sha256": "86bf74b55c17c9fe814a74091e13630839afc9c573c351bcf4800034979f675f",
+            "alt": "Une agente parle à des usagers devant deux véhicules, l’un barré en arrière-plan.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k3-02.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-k3-04",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "La sortie a lieu à l’intérieur\nRôle A. Vous deviez organiser une activité dans la cour. Demandez pourquoi on entre dans la salle.\nRôle B. Le sol de la cour est glissant à cause de la pluie. Vous emmenez le matériel à l’intérieur.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez le changement en employant « à cause de » ou « parce que ».",
+        "answers": [
+          "Deux adultes observent une cour mouillée et portent du matériel vers une salle.",
+          "A — Pourquoi doit-on changer de lieu ?\nB — À cause de la pluie. La cour est glissante, alors on va dans la salle."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez le changement en employant « à cause de » ou « parce que »."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+          "typeId": "gram-ex-k3-communication-po",
+          "position": 66,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k3-04-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/7f23c0f6acc5e54fb6359b8e9a59bae8b6c00a1733d6aed61ac5d9a955c4205b.webp",
+            "sha256": "7f23c0f6acc5e54fb6359b8e9a59bae8b6c00a1733d6aed61ac5d9a955c4205b",
+            "alt": "Deux adultes observent une cour mouillée et portent du matériel vers une salle.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k3-04.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-k3-06",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Le groupe a choisi des petits cartons\nRôle A. Vous voulez monter des cartons au premier étage. Demandez pourquoi les grands cartons restent en bas.\nRôle B. L’escalier est étroit. Les petits cartons passent plus facilement.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez le choix du matériel.",
+        "answers": [
+          "Deux collègues comparent un escalier étroit et des cartons.",
+          "A — Pourquoi prendre les petits cartons ?\nB — Parce que l’escalier est étroit. Ils passent plus facilement."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez le choix du matériel."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+          "typeId": "gram-ex-k3-communication-po",
+          "position": 67,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k3-06-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/914b5bd01be4e88dbce0a605dc87c9e679a38e6334036c7b14bb216c1ef88ac0.webp",
+            "sha256": "914b5bd01be4e88dbce0a605dc87c9e679a38e6334036c7b14bb216c1ef88ac0",
+            "alt": "Deux collègues comparent un escalier étroit et des cartons.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k3-06.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-k3-08",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Une équipe est arrivée en avance\nRôle A. Vous arrivez avec votre équipe. Vous avez pris le premier bus et arrivez vingt minutes en avance.\nRôle B. Le portail est fermé. Il ouvre dans vingt minutes.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez l’avance et indiquez l’effet concret.",
+        "answers": [
+          "Des personnes attendent près d’un portail encore fermé.",
+          "A — On est en avance parce qu’on a pris le premier bus.\nB — Alors on attend ici. Le portail ouvre dans vingt minutes."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez l’avance et indiquez l’effet concret."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+          "typeId": "gram-ex-k3-communication-po",
+          "position": 68,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k3-08-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/1e3214225959e8c8a21e86f02e0afc433d318fe78167252bf86d0f723ffbe7f7.webp",
+            "sha256": "1e3214225959e8c8a21e86f02e0afc433d318fe78167252bf86d0f723ffbe7f7",
+            "alt": "Des personnes attendent près d’un portail encore fermé.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k3-08.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-k3-10",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Un groupe a choisi le retour à pied\nRôle A. Vous comptiez rentrer en bus. Vous voyez que la rue est barrée.\nRôle B. Les bus ne passent plus à cet arrêt. Proposez le chemin piéton.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites pour quelle raison le trajet a changé.",
+        "answers": [
+          "Deux amis regardent une rue fermée à la circulation et un chemin piéton.",
+          "A — Pourquoi est-ce qu’on rentre à pied ?\nB — La rue est barrée, donc le bus ne passe plus. Prenons le chemin piéton."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Dites pour quelle raison le trajet a changé."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+          "typeId": "gram-ex-k3-communication-po",
+          "position": 69,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k3-10-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/dada87e226bae2159949662cd2ddf191409029c9ed9ca5968bd3f8adc0871340.webp",
+            "sha256": "dada87e226bae2159949662cd2ddf191409029c9ed9ca5968bd3f8adc0871340",
+            "alt": "Deux amis regardent une rue fermée à la circulation et un chemin piéton.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k3-10.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-k5-curriculum-p": [
+      {
+        "id": "gram-po-k5-01",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Installer un repère devant le cours\nRôle A. Vous aidez à installer un chevalet avec le dessin du cours devant une porte.\nRôle B. Les nouveaux élèves ont du mal à trouver la salle. Expliquez le but du chevalet.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez dans quel but elles installent le repère.",
+        "answers": [
+          "Deux personnes placent un chevalet avec pictogramme près d’une porte.",
+          "A — Pourquoi mettons-nous le chevalet ici ?\nB — Pour que les nouveaux élèves trouvent la salle."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez dans quel but elles installent le repère."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+          "typeId": "gram-ex-k5-curriculum-p",
+          "position": 64,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k5-01-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/c4b343b525da5a92041f736042da204db096a24fabe50ae0353a2413656f13bd.webp",
+            "sha256": "c4b343b525da5a92041f736042da204db096a24fabe50ae0353a2413656f13bd",
+            "alt": "Deux personnes placent un chevalet avec pictogramme près d’une porte.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k5-01.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-k5-03",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Aménager un coin pour écrire\nRôle A. Vous cherchez un coin pour écrire et préparez une table près de la fenêtre.\nRôle B. Vous apportez une lampe. Expliquez le résultat recherché.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez pourquoi l’espace a été choisi en indiquant le résultat recherché.",
+        "answers": [
+          "Une animatrice rapproche une table d’une fenêtre avec une lampe.",
+          "A — Pourquoi choisis-tu ce coin près de la fenêtre ?\nB — Pour avoir assez de lumière. J’ajoute une lampe pour qu’on puisse lire le soir."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez pourquoi l’espace a été choisi en indiquant le résultat recherché."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+          "typeId": "gram-ex-k5-curriculum-p",
+          "position": 65,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k5-03-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/1625d2f982a1e7380727a25e68ae20524e3afe2a55ae68d55a53c1986b1a11af.webp",
+            "sha256": "1625d2f982a1e7380727a25e68ae20524e3afe2a55ae68d55a53c1986b1a11af",
+            "alt": "Une animatrice rapproche une table d’une fenêtre avec une lampe.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k5-03.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-k5-04",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Appeler l’accueil avant le déplacement\nRôle A. Avant de vous déplacer, vous voulez savoir quelle entrée est ouverte.\nRôle B. Vous répondez à l’accueil. L’entrée accessible est à droite du bâtiment.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites ce qu’elle cherche à obtenir avec cet appel.",
+        "answers": [
+          "Une personne ouvre un annuaire et téléphone depuis l’entrée.",
+          "A — J’appelle pour savoir quelle entrée est ouverte.\nB — Passez par l’entrée à droite du bâtiment."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Dites ce qu’elle cherche à obtenir avec cet appel."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+          "typeId": "gram-ex-k5-curriculum-p",
+          "position": 66,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k5-04-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/23a6b36625322eda2852a125bf01cfca7b841f6b8ad6eb05de241e562578488b.webp",
+            "sha256": "23a6b36625322eda2852a125bf01cfca7b841f6b8ad6eb05de241e562578488b",
+            "alt": "Une personne ouvre un annuaire et téléphone depuis l’entrée.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k5-04.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-k5-06",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Déplacer le panneau vers l’ascenseur\nRôle A. Vous déplacez un panneau près de l’ascenseur pour qu’il soit vu dès la sortie.\nRôle B. Vous proposez en plus un pictogramme à l’entrée du hall.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez le but du déplacement puis proposez un autre repère.",
+        "answers": [
+          "Deux adultes comparent la visibilité d’un panneau à deux endroits.",
+          "A — On déplace le panneau pour qu’il soit visible dès la sortie de l’ascenseur.\nB — Bonne idée. Mettons aussi un pictogramme à l’entrée du hall."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez le but du déplacement puis proposez un autre repère."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+          "typeId": "gram-ex-k5-curriculum-p",
+          "position": 67,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k5-06-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/36125fcaa3fe72e3837a9fb143d26732f14fc0968b8b7d6532263f10ae63dd63.webp",
+            "sha256": "36125fcaa3fe72e3837a9fb143d26732f14fc0968b8b7d6532263f10ae63dd63",
+            "alt": "Deux adultes comparent la visibilité d’un panneau à deux endroits.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k5-06.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-k5-08",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Faire un essai avant la réunion\nRôle A. Vous faites un essai pour vérifier la visibilité de l’écran depuis le dernier rang.\nRôle B. Vous réglez le projecteur. Demandez où placer la chaise de test.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Formulez le but de l’essai et faites préciser une action.",
+        "answers": [
+          "Deux collègues testent une chaise et un projecteur dans une salle.",
+          "A — On fait un essai pour voir si l’écran est lisible depuis le fond.\nB — Où dois-je placer la chaise pour faire le test ?"
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Formulez le but de l’essai et faites préciser une action."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+          "typeId": "gram-ex-k5-curriculum-p",
+          "position": 68,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k5-08-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/346b398c00c4e841c4f9d2586d32a7a2a391543385ad2d4d35b7364ca2193fc3.webp",
+            "sha256": "346b398c00c4e841c4f9d2586d32a7a2a391543385ad2d4d35b7364ca2193fc3",
+            "alt": "Deux collègues testent une chaise et un projecteur dans une salle.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k5-08.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-k5-10",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Garder une table libre près de la porte\nRôle A. Vous gardez libre une table près de la porte pour accueillir les nouveaux participants.\nRôle B. Vous placez les chaises. Demandez où laisser l’espace pour circuler.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Donnez le but de l’organisation et répondez à la question du partenaire.",
+        "answers": [
+          "Deux animateurs disposent des tables en laissant un espace proche de l’entrée.",
+          "A — Je garde cette table libre pour accueillir les nouveaux.\nB — D’accord. Où est-ce qu’on garde un passage pour circuler ?"
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Donnez le but de l’organisation et répondez à la question du partenaire."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+          "typeId": "gram-ex-k5-curriculum-p",
+          "position": 69,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k5-10-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/2acaca41ea3b834c160d9acf129611d5d376d31244a80d41a94d9ec44aef3850.webp",
+            "sha256": "2acaca41ea3b834c160d9acf129611d5d376d31244a80d41a94d9ec44aef3850",
+            "alt": "Deux animateurs disposent des tables en laissant un espace proche de l’entrée.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k5-10.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-c4-curriculum-p": [
+      {
+        "id": "gram-po-c4-06",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Un montage enfin réussi\nRôle A. Vous venez de monter une étagère. Une planche était difficile à mettre en place.\nRôle B. Vous avez aidé à tenir la planche. Réagissez en voyant le meuble terminé.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Exprimez le soulagement, puis expliquez ce qui a été difficile.",
+        "answers": [
+          "Deux adultes regardent une étagère montée droite à côté de pièces encore éparses.",
+          "A — Enfin, elle est montée ! La dernière planche était difficile à placer.\nB — Quel soulagement ! Elle est bien droite."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Exprimez le soulagement, puis expliquez ce qui a été difficile."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exclamation.md",
+          "typeId": "gram-ex-c4-curriculum-p",
+          "position": 63,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-c4-06-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/f0ed6a9dc61a8c0d77d118a57dd76ec6db5565a6ae10d216c25dd3b06a3a974d.webp",
+            "sha256": "f0ed6a9dc61a8c0d77d118a57dd76ec6db5565a6ae10d216c25dd3b06a3a974d",
+            "alt": "Deux adultes regardent une étagère montée droite à côté de pièces encore éparses.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-c4-06.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-c4-07",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "La vue depuis le sommet\nRôle A. Vous découvrez le lac en arrivant au belvédère. La vue du lac vous surprend.\nRôle B. Vous voyez les montagnes derrière le lac. Réagissez à la découverte.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Faites une exclamation, puis dites ce qui vous surprend le plus.",
+        "answers": [
+          "Deux randonneuses s’arrêtent au belvédère et découvrent le paysage.",
+          "A — Quelle vue ! Je ne pensais pas voir le lac d’ici.\nB — Et regarde comme les montagnes sont proches !"
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Faites une exclamation, puis dites ce qui vous surprend le plus."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/exclamation.md",
+          "typeId": "gram-ex-c4-curriculum-p",
+          "position": 64,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-c4-07-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/62daafee7ad54fb1ebd74b08a0976dfbfc43bbc1a4491d71a0750e29ef964182.webp",
+            "sha256": "62daafee7ad54fb1ebd74b08a0976dfbfc43bbc1a4491d71a0750e29ef964182",
+            "alt": "Deux randonneuses s’arrêtent au belvédère et découvrent le paysage.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-c4-07.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-e6-curriculum-p": [
+      {
+        "id": "gram-po-e6-06",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Deux chemins vers le même guichet\nRôle A. Vous devez rejoindre le guichet et souhaitez éviter les escaliers.\nRôle B. L’ascenseur est au fond à droite. Montez d’un étage puis tournez à gauche.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Comparez les trajets et indiquez une route en trois étapes.",
+        "answers": [
+          "Un agent montre un plan avec un escalier proche et un ascenseur plus loin.",
+          "A — Quel chemin dois-je prendre pour éviter les escaliers ?\nB — Allez au fond à droite. Prenez l’ascenseur jusqu’au premier. Puis tournez à gauche."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Comparez les trajets et indiquez une route en trois étapes."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/espace.md",
+          "typeId": "gram-ex-e6-curriculum-p",
+          "position": 53,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-e6-06-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/4584d332b4feffb206c829f4b1ddc1a100d21eb0aab041af0d6bdd7aa8c4afd0.webp",
+            "sha256": "4584d332b4feffb206c829f4b1ddc1a100d21eb0aab041af0d6bdd7aa8c4afd0",
+            "alt": "Un agent montre un plan avec un escalier proche et un ascenseur plus loin.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-e6-06.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-e6-09",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Déplacer le rendez-vous sous l’abri\nRôle A. Votre rendez-vous est près d’un banc. Le banc est mouillé.\nRôle B. Vous voyez un abri à côté du kiosque, de l’autre côté du chemin.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez le nouveau lieu en vous appuyant sur des repères.",
+        "answers": [
+          "Deux amis regardent un banc mouillé puis un abri près du kiosque.",
+          "A — Le banc est mouillé. Où est-ce qu’on peut attendre ?\nB — De l’autre côté du chemin, sous l’abri à côté du kiosque."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez le nouveau lieu en vous appuyant sur des repères."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/espace.md",
+          "typeId": "gram-ex-e6-curriculum-p",
+          "position": 54,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-e6-09-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/021119faa75e6b0c81047baf0f1a6b3d8c1e99f9d7c4b1f6978dc612e06078b4.webp",
+            "sha256": "021119faa75e6b0c81047baf0f1a6b3d8c1e99f9d7c4b1f6978dc612e06078b4",
+            "alt": "Deux amis regardent un banc mouillé puis un abri près du kiosque.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-e6-09.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-f9-curriculum-p": [
+      {
+        "id": "gram-po-f9-06",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Comparer l’accès à deux salles\nRôle A. Vous devez transporter une grande caisse. La salle A est proche mais son passage est étroit.\nRôle B. La salle B est plus loin. Sa porte est plus large.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Comparez deux critères et expliquez le choix.",
+        "answers": [
+          "Deux personnes observent une porte large et un passage étroit depuis le même hall.",
+          "A — La salle A est plus proche, mais son passage est étroit.\nB — La salle B est plus loin, mais la porte est plus large. On peut y faire passer la caisse."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Comparez deux critères et expliquez le choix."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+          "typeId": "gram-ex-f9-curriculum-p",
+          "position": 52,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-f9-06-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/db2200f8020c29acdfd88f9ac5cdb19ab30bf44c64065e5721aa306c81249d56.webp",
+            "sha256": "db2200f8020c29acdfd88f9ac5cdb19ab30bf44c64065e5721aa306c81249d56",
+            "alt": "Deux personnes observent une porte large et un passage étroit depuis le même hall.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-f9-06.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-f9-08",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Deux ateliers, deux avantages\nRôle A. L’atelier du centre est à dix minutes et coûte vingt francs.\nRôle B. L’autre atelier est à trente minutes et coûte dix francs. Vous préférez économiser.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Comparez trajet et coût fournis par les rôles, puis choisissez.",
+        "answers": [
+          "Un conseiller présente un atelier près du centre et un autre sur un second plan.",
+          "A — Le premier atelier est plus proche. Il coûte vingt francs.\nB — Le second est plus loin, mais moins cher. Je préfère le second."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Comparez trajet et coût fournis par les rôles, puis choisissez."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+          "typeId": "gram-ex-f9-curriculum-p",
+          "position": 53,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-f9-08-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/52b2a42d9499a9c0b35f38a799108efb4c2ee2709eb99f2748f33d3d67f1ffb7.webp",
+            "sha256": "52b2a42d9499a9c0b35f38a799108efb4c2ee2709eb99f2748f33d3d67f1ffb7",
+            "alt": "Un conseiller présente un atelier près du centre et un autre sur un second plan.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-f9-08.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-f9-10",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Deux repas au même prix\nRôle A. Les deux menus sont au même prix. Le premier a un grand bol de soupe.\nRôle B. Le deuxième a un petit bol de soupe et une salade. Vous préférez varier.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites ce qui est identique et comparez les quantités visibles.",
+        "answers": [
+          "Une employée montre deux plateaux différents au comptoir.",
+          "A — Les deux repas coûtent le même prix, mais il y a plus de soupe dans le premier.\nB — Le second a moins de soupe, mais il y a aussi une salade. Je choisis le second."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Dites ce qui est identique et comparez les quantités visibles."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+          "typeId": "gram-ex-f9-curriculum-p",
+          "position": 54,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-f9-10-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/c579e52e6504226e76c04b7f04dcea8d2313c442a97b458783518ff417d8e176.webp",
+            "sha256": "c579e52e6504226e76c04b7f04dcea8d2313c442a97b458783518ff417d8e176",
+            "alt": "Une employée montre deux plateaux différents au comptoir.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-f9-10.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-f13-curriculum-p": [
+      {
+        "id": "gram-po-f13-08",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Le parcours le plus simple selon le rôle\nRôle A. Vous cherchez le parcours avec le moins d’effort. Les trois chemins durent dix, quinze et vingt minutes.\nRôle B. Le premier a des escaliers. Le deuxième a un ascenseur. Le troisième a une pente.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Comparez les critères, puis recommandez le circuit le plus simple.",
+        "answers": [
+          "Deux personnes examinent trois circuits sur un plan avec bancs et ascenseurs.",
+          "A — Quel parcours est le plus facile ?\nB — Le deuxième. Il est moins rapide que le premier, mais c’est le seul avec un ascenseur."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Comparez les critères, puis recommandez le circuit le plus simple."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+          "typeId": "gram-ex-f13-curriculum-p",
+          "position": 53,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-f13-08-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/98d061d603658b2598332155ae5f9924fcbe7fa51f246af1c8dcb46e6efdcc21.webp",
+            "sha256": "98d061d603658b2598332155ae5f9924fcbe7fa51f246af1c8dcb46e6efdcc21",
+            "alt": "Deux personnes examinent trois circuits sur un plan avec bancs et ascenseurs.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-f13-08.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-f13-10",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Choisir la séance la moins chère\nRôle A. Les séances coûtent huit francs le matin, dix l’après-midi et douze le soir.\nRôle B. Vous êtes disponible le matin et le soir. Confirmez le choix qui vous convient.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Comparez les trois options et demandez si le choix convient à l’autre.",
+        "answers": [
+          "Deux amis regardent trois affiches avec horaires. Les prix figurent sur la fiche.",
+          "A — La séance du matin est la moins chère. Est-ce que l’horaire te convient ?\nB — Oui. Je suis libre le matin."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Comparez les trois options et demandez si le choix convient à l’autre."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/decrire.md",
+          "typeId": "gram-ex-f13-curriculum-p",
+          "position": 54,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-f13-10-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/bed73823fcf3f4bf76186a4f6fb61592828b3ffddde600edd10fe9a0c87c0ae7.webp",
+            "sha256": "bed73823fcf3f4bf76186a4f6fb61592828b3ffddde600edd10fe9a0c87c0ae7",
+            "alt": "Deux amis regardent trois affiches avec horaires. Les prix figurent sur la fiche.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-f13-10.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-f11-curriculum-p": [
+      {
+        "id": "gram-po-f11-08",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Former deux sous-groupes selon la place\nRôle A. Vous animez un atelier. Le premier groupe s’assoit autour de la table. Le second travaille près de la fenêtre.\nRôle B. On vous a attribué le second groupe. Vérifiez où votre groupe doit s’installer.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Donnez des consignes à plusieurs personnes et corrigez une confusion.",
+        "answers": [
+          "Une animatrice montre deux espaces de travail et des sièges.",
+          "A — Asseyez-vous ici si vous êtes dans le premier groupe. Le deuxième groupe, allez près de la fenêtre.\nB — Nous sommes dans le deuxième groupe. On va bien près de la fenêtre ?"
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Donnez des consignes à plusieurs personnes et corrigez une confusion."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/conseiller.md",
+          "typeId": "gram-ex-f11-curriculum-p",
+          "position": 53,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-f11-08-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/0ff93fb55a366d8f73f3dfaad1d9ea6d3d4cf7f62b335832b6f82cd39b12111e.webp",
+            "sha256": "0ff93fb55a366d8f73f3dfaad1d9ea6d3d4cf7f62b335832b6f82cd39b12111e",
+            "alt": "Une animatrice montre deux espaces de travail et des sièges.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-f11-08.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-f11-10",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Mettre en place l’espace d’un atelier\nRôle A. Vous organisez le rangement. Placez les cartons contre le mur avant de déplacer les chaises.\nRôle B. Vous voyez des cartons près de la sortie. Vérifiez ce qui doit rester libre.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Donnez un ordre de rangement et signalez ce qu’il faut laisser libre.",
+        "answers": [
+          "Deux bénévoles regardent un passage encombré de cartons près d’une sortie.",
+          "A — Rangez d’abord les cartons contre le mur, puis déplacez les chaises.\nB — D’accord, nous laissons le passage de la sortie libre."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Donnez un ordre de rangement et signalez ce qu’il faut laisser libre."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/conseiller.md",
+          "typeId": "gram-ex-f11-curriculum-p",
+          "position": 54,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-f11-10-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/b4d97b773bcb1eeca7fb15d44a50be21aa493058d392cc2765d2fcd9994cac1c.webp",
+            "sha256": "b4d97b773bcb1eeca7fb15d44a50be21aa493058d392cc2765d2fcd9994cac1c",
+            "alt": "Deux bénévoles regardent un passage encombré de cartons près d’une sortie.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-f11-10.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-futur-simple-curriculum-p": [
+      {
+        "id": "gram-po-futur-simple-03",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Organiser une collecte demain\nRôle A. Vous organisez une collecte demain. Vous apporterez les caisses vides.\nRôle B. Votre groupe placera les caisses à gauche de la porte dès le matin.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites qui apportera les caisses et où le groupe les placera.",
+        "answers": [
+          "Des bénévoles préparent des caisses et un calendrier sur une table.",
+          "A — Demain, j’apporterai les caisses.\nB — Nous les placerons à gauche de la porte."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Dites qui apportera les caisses et où le groupe les placera."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+          "typeId": "gram-ex-futur-simple-curriculum-p",
+          "position": 67,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-futur-simple-03-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/561317003d9f98eca26b80fad61804367ccc1b5175a4a457d3c958dba63e7a83.webp",
+            "sha256": "561317003d9f98eca26b80fad61804367ccc1b5175a4a457d3c958dba63e7a83",
+            "alt": "Des bénévoles préparent des caisses et un calendrier sur une table.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-futur-simple-03.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-futur-simple-04",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Une salle à aménager\nRôle A. Vous aménagerez une salle. Les tables seront près du mur.\nRôle B. Le passage au milieu restera libre et les chaises seront près de la fenêtre.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites où iront les meubles et ce qui restera libre.",
+        "answers": [
+          "Deux collègues regardent une pièce vide et un plan.",
+          "A — Les tables iront le long du mur.\nB — On placera les chaises près de la fenêtre. Le passage au milieu restera libre."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Dites où iront les meubles et ce qui restera libre."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+          "typeId": "gram-ex-futur-simple-curriculum-p",
+          "position": 68,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-futur-simple-04-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/980afa91a92460366802456f70e124732b8f434b7b71a8e0329c59061f19224f.webp",
+            "sha256": "980afa91a92460366802456f70e124732b8f434b7b71a8e0329c59061f19224f",
+            "alt": "Deux collègues regardent une pièce vide et un plan.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-futur-simple-04.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-futur-simple-09",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Après les vacances, un cours différent\nRôle A. Vous animez un cours. Après les vacances, il aura lieu dans la petite salle.\nRôle B. Vous participez au cours. Demandez ce que vous devrez apporter.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez comment changera le cours et ce que les élèves apporteront.",
+        "answers": [
+          "Une personne renseigne une autre devant un calendrier de salle.",
+          "A — Après les vacances, le cours aura lieu dans la petite salle.\nB — Que devrons-nous apporter ?\nA — Vous apporterez votre cahier."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez comment changera le cours et ce que les élèves apporteront."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+          "typeId": "gram-ex-futur-simple-curriculum-p",
+          "position": 69,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-futur-simple-09-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/991c9cfafdbcaf425664707ecd022da77ad984f265149c0aa95732ba62ef5631.webp",
+            "sha256": "991c9cfafdbcaf425664707ecd022da77ad984f265149c0aa95732ba62ef5631",
+            "alt": "Une personne renseigne une autre devant un calendrier de salle.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-futur-simple-09.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-futur-proche-ou-simple-curriculum-p": [
+      {
+        "id": "gram-po-futur-proche-ou-simple-02",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "On commence ici, la suite est en juin\nRôle A. L’atelier de peinture commence maintenant. Donnez la première action.\nRôle B. Les œuvres seront présentées en juin. Demandez quand le public les verra.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Distinguez ce qui va commencer et ce que le groupe présentera plus tard.",
+        "answers": [
+          "Une animatrice tient un pinceau devant un calendrier et des chevalets.",
+          "A — Nous allons commencer avec un dessin.\nB — Et quand le public verra-t-il les œuvres ?\nA — On les présentera en juin."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Distinguez ce qui va commencer et ce que le groupe présentera plus tard."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+          "typeId": "gram-ex-futur-proche-ou-simple-curriculum-p",
+          "position": 67,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-futur-proche-ou-simple-02-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/232d478296cafaa440c97b10b54c8679e4335c07ff330fcc0630018475dc584d.webp",
+            "sha256": "232d478296cafaa440c97b10b54c8679e4335c07ff330fcc0630018475dc584d",
+            "alt": "Une animatrice tient un pinceau devant un calendrier et des chevalets.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-futur-proche-ou-simple-02.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-futur-proche-ou-simple-05",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Préparer aujourd’hui la fête du mois prochain\nRôle A. Vous préparez la fête. Vous allez compter les chaises maintenant.\nRôle B. La fête aura lieu le mois prochain. Vous installerez les tables le jour même.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Distinguez les gestes immédiats des tâches prévues le mois prochain.",
+        "answers": [
+          "Des bénévoles comptent des chaises près d’un programme en papier.",
+          "A — On va compter les chaises tout de suite.\nB — Le mois prochain, on installera les tables le jour de la fête."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Distinguez les gestes immédiats des tâches prévues le mois prochain."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+          "typeId": "gram-ex-futur-proche-ou-simple-curriculum-p",
+          "position": 68,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-futur-proche-ou-simple-05-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/f6001e38ff0639736f9b0d2c643ecb29bb0e582220b1990389b0f1cf674b76c0.webp",
+            "sha256": "f6001e38ff0639736f9b0d2c643ecb29bb0e582220b1990389b0f1cf674b76c0",
+            "alt": "Des bénévoles comptent des chaises près d’un programme en papier.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-futur-proche-ou-simple-05.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-futur-proche-ou-simple-08",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Une salle qu’on va fermer bientôt\nRôle A. Vous êtes agente. La salle va fermer dans cinq minutes. Elle rouvrira demain à huit heures.\nRôle B. Vous devez récupérer vos affaires. Demandez quand vous pourrez revenir.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Annoncez la fermeture imminente puis l’heure de réouverture.",
+        "answers": [
+          "Une agente tient des clés près d’un groupe encore dans la salle.",
+          "A — La salle va fermer dans cinq minutes.\nB — Quand pourrai-je revenir ?\nA — Elle rouvrira demain à huit heures."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Annoncez la fermeture imminente puis l’heure de réouverture."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+          "typeId": "gram-ex-futur-proche-ou-simple-curriculum-p",
+          "position": 69,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-futur-proche-ou-simple-08-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/986459f9509b0baa26be1a8cae40e9641a67542f3d31483e45bf6c2c6f7c968a.webp",
+            "sha256": "986459f9509b0baa26be1a8cae40e9641a67542f3d31483e45bf6c2c6f7c968a",
+            "alt": "Une agente tient des clés près d’un groupe encore dans la salle.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-futur-proche-ou-simple-08.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-hypothese-futur-curriculum-p": [
+      {
+        "id": "gram-po-hypothese-futur-06",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Un atelier dehors si le matériel est prêt\nRôle A. Vous aimeriez faire l’atelier dans la cour. Il faut recevoir le matériel avant midi.\nRôle B. Si le matériel n’arrive pas à temps, vous ferez l’atelier dans la petite salle.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites ce que le groupe fera si le matériel arrive à temps.",
+        "answers": [
+          "Une animatrice regarde des cartons fermés et une cour.",
+          "A — Si le matériel arrive avant midi, nous ferons l’atelier dehors.\nB — Sinon, on s’installera dans la petite salle."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Dites ce que le groupe fera si le matériel arrive à temps."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+          "typeId": "gram-ex-hypothese-futur-curriculum-p",
+          "position": 68,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-hypothese-futur-06-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/9e3413f2accafb5da5b19831bd73c78f2e9e62619b3dca2acf297420decd6321.webp",
+            "sha256": "9e3413f2accafb5da5b19831bd73c78f2e9e62619b3dca2acf297420decd6321",
+            "alt": "Une animatrice regarde des cartons fermés et une cour.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-hypothese-futur-06.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-hypothese-futur-07",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Commander plus de plats selon le nombre\nRôle A. Vous avez prévu vingt repas. Le groupe pourrait accueillir cinq autres personnes.\nRôle B. Si ces cinq personnes viennent, proposez de commander cinq repas supplémentaires.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez comment changera la commande si d’autres personnes viennent.",
+        "answers": [
+          "Deux adultes consultent une liste de rôles près des plateaux.",
+          "A — Si cinq autres personnes viennent, que commandera-t-on ?\nB — On commandera cinq repas de plus, donc vingt-cinq en tout."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez comment changera la commande si d’autres personnes viennent."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+          "typeId": "gram-ex-hypothese-futur-curriculum-p",
+          "position": 69,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-hypothese-futur-07-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/b0dd3ac5cbc9b22a7797c105dba24bf17f8c62e0a3400c018ac661735d256186.webp",
+            "sha256": "b0dd3ac5cbc9b22a7797c105dba24bf17f8c62e0a3400c018ac661735d256186",
+            "alt": "Deux adultes consultent une liste de rôles près des plateaux.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-hypothese-futur-07.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-k1-curriculum-p": [
+      {
+        "id": "gram-po-k1-06",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Choisir une destination de groupe\nRôle A. Vous préférez sortir au musée parce que la météo annonce de la pluie.\nRôle B. Vous préférez la randonnée si la météo s’améliore.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Réagissez à un avis selon votre carte avec un argument simple.",
+        "answers": [
+          "Trois personnes discutent de deux affiches sport et musée.",
+          "A — Je préfère le musée, parce qu’il va pleuvoir.\nB — Je comprends. S’il fait beau, je préfère la randonnée."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Réagissez à un avis selon votre carte avec un argument simple."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/argumenter.md",
+          "typeId": "gram-ex-k1-curriculum-p",
+          "position": 68,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k1-06-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/6457cea20c444a6a1fc0827b9d309b67fd7be2fc68fa1d1e982f78e16a915f82.webp",
+            "sha256": "6457cea20c444a6a1fc0827b9d309b67fd7be2fc68fa1d1e982f78e16a915f82",
+            "alt": "Trois personnes discutent de deux affiches sport et musée.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k1-06.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-k1-08",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Laisser les objets sur une même table\nRôle A. Vous pensez qu’il est plus facile de retrouver les boîtes si tout reste sur une seule table.\nRôle B. Vous proposez de mettre les boîtes prêtes sur la deuxième table pour éviter les mélanges.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites si vous approuvez et expliquez pourquoi l’autre table peut aider.",
+        "answers": [
+          "Deux bénévoles regardent plusieurs boîtes et deux tables.",
+          "A — Je préfère tout laisser sur la même table.\nB — Je ne suis pas du même avis. Sur l’autre table, on verra quelles boîtes sont prêtes."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Dites si vous approuvez et expliquez pourquoi l’autre table peut aider."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/argumenter.md",
+          "typeId": "gram-ex-k1-curriculum-p",
+          "position": 69,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-k1-08-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/596be1468175d101874539d0db85db192686739c1638e90a3d7c252cf42c4953.webp",
+            "sha256": "596be1468175d101874539d0db85db192686739c1638e90a3d7c252cf42c4953",
+            "alt": "Deux bénévoles regardent plusieurs boîtes et deux tables.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-k1-08.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-j1-communication-po": [
+      {
+        "id": "gram-po-j1-06",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Trois tâches à l’atelier\nRôle A. Vous tenez une planche pendant que Nora prend les mesures.\nRôle B. Vous tracez un repère pendant qu’Alex tient la planche. Expliquez le partage.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Décrivez deux actions simultanées en précisant qui les fait.",
+        "answers": [
+          "Une personne tient une planche, une autre mesure et une troisième dessine un repère.",
+          "A — Je tiens la planche pendant que Nora mesure.\nB — Et moi, je trace le repère pendant que tu tiens la planche."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Décrivez deux actions simultanées en précisant qui les fait."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/action.md",
+          "typeId": "gram-ex-j1-communication-po",
+          "position": 54,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-j1-06-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/8424e16c577f9582a1731d035daab50dfd1b698e1306075b5c4e952532580c9b.webp",
+            "sha256": "8424e16c577f9582a1731d035daab50dfd1b698e1306075b5c4e952532580c9b",
+            "alt": "Une personne tient une planche, une autre mesure et une troisième dessine un repère.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-j1-06.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-j2-curriculum-p": [
+      {
+        "id": "gram-po-j2-07",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Après l’atelier, les outils sont rangés\nRôle A. Vous avez rangé les tournevis dans le premier tiroir.\nRôle B. Vous avez rangé les pinces dans le second. Vérifiez que la table est libre.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez ce qui vient d’être rangé et qui s’en est chargé.",
+        "answers": [
+          "Deux personnes se tiennent près de tiroirs fermés et d’une table vide.",
+          "A — Je viens de ranger les tournevis dans le premier tiroir.\nB — Moi, je viens de ranger les pinces dans le second. La table est libre."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez ce qui vient d’être rangé et qui s’en est chargé."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/action.md",
+          "typeId": "gram-ex-j2-curriculum-p",
+          "position": 54,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-j2-07-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/e09a8787b658a5fcabd9c86755958a1676d892c4e9b3c71d17c7048ed084630b.webp",
+            "sha256": "e09a8787b658a5fcabd9c86755958a1676d892c4e9b3c71d17c7048ed084630b",
+            "alt": "Deux personnes se tiennent près de tiroirs fermés et d’une table vide.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-j2-07.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ],
+    "gram-ex-j3-curriculum-p": [
+      {
+        "id": "gram-po-j3-02",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Apprendre les mots en dessinant\nRôle A. Vous apprenez le mot « arrosoir ». Vous dessinez l’objet, puis vous dites son nom.\nRôle B. Votre partenaire vous montre son dessin. Demandez comment le dessin l’aide à retenir le mot.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites comment le dessin les aide à mémoriser des mots.",
+        "answers": [
+          "Deux élèves dessinent un objet à partir d’une fiche de vocabulaire.",
+          "A — Comment est-ce que tu retiens le mot ?\nB — J’apprends le mot en dessinant l’arrosoir, puis en disant son nom."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Dites comment le dessin les aide à mémoriser des mots."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/action.md",
+          "typeId": "gram-ex-j3-curriculum-p",
+          "position": 58,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-j3-02-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/35a3ab87393adb2f23b6f1a467ec891f52d2e96bf6a1bfd89d6bc3e049334eeb.webp",
+            "sha256": "35a3ab87393adb2f23b6f1a467ec891f52d2e96bf6a1bfd89d6bc3e049334eeb",
+            "alt": "Deux élèves dessinent un objet à partir d’une fiche de vocabulaire.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-j3-02.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gram-po-j3-09",
+        "kind": "production",
+        "mode": "oral",
+        "writeLines": 0,
+        "prompt": "Se repérer en regardant les pictogrammes\nRôle A. Vous cherchez l’accueil dans un hall. Vous voyez un pictogramme avec un i.\nRôle B. Vous accompagnez la visiteuse. Demandez comment elle a trouvé le chemin.",
+        "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez comment elle trouve l’accueil.",
+        "answers": [
+          "Une visiteuse suit du regard une série de pictogrammes du hall, accompagnée d’une amie.",
+          "A — Comment as-tu trouvé l’accueil ?\nB — En suivant les pictogrammes dans le hall. Le i indique le bureau d’information."
+        ],
+        "rubric": [
+          {
+            "id": "observation",
+            "label": "Une action ou un objet de la scène est mentionné."
+          },
+          {
+            "id": "interaction",
+            "label": "Les deux personnes parlent et répondent selon leur rôle."
+          },
+          {
+            "id": "langue",
+            "label": "Expliquez comment elle trouve l’accueil."
+          }
+        ],
+        "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+        "source": {
+          "path": "docs/grammaire/implementation/po-illustree/action.md",
+          "typeId": "gram-ex-j3-curriculum-p",
+          "position": 59,
+          "partition": "po-illustree-a2"
+        },
+        "imageSupports": [
+          {
+            "id": "gram-po-j3-09-01",
+            "src": "/lib/images/grammaire/curriculum/sha256/b95ac30a8082b1c0af1f6fa47e16e77ea4107cfee246ac8835aa184a78075607.webp",
+            "sha256": "b95ac30a8082b1c0af1f6fa47e16e77ea4107cfee246ac8835aa184a78075607",
+            "alt": "Une visiteuse suit du regard une série de pictogrammes du hall, accompagnée d’une amie.",
+            "width": 1200,
+            "height": 900,
+            "source": {
+              "path": "/lib/images/grammaire/po/a2/gram-po-j3-09.webp",
+              "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+              "rights": "project-generated",
+              "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "additional": [
+    {
+      "schemaVersion": 1,
+      "revision": "po-tcf-20261213",
+      "activityId": "gram-ex-e3-curriculum-p",
+      "subthemeId": "e3",
+      "topic": "gram-temps",
+      "level": "A2",
+      "label": "Sujet oral",
+      "objective": "Interagir et réemployer les formes étudiées à partir d’une scène.",
+      "editorialStatus": "reviewed",
+      "review": {
+        "reviewer": "ClairFLE",
+        "date": "2026-12-13",
+        "humanReview": "pending",
+        "note": "Consignes et supports contrôlés."
+      },
+      "presentations": [
+        "open-oral"
+      ],
+      "instructions": {
+        "open-oral": "Observez l’image et jouez le dialogue."
+      },
+      "units": [
+        {
+          "id": "gram-po-e3-01",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Une activité commencée en septembre\nRôle A. Vous venez essayer le cours de danse. Demandez depuis quand votre partenaire danse ici et combien de temps dure un cours.\nRôle B. Vous dansez ici depuis septembre. Chaque cours dure une heure.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites depuis quand les personnes pratiquent et pendant combien de temps dure chaque séance.",
+          "answers": [
+            "Deux adultes dansent devant un calendrier ouvert et des affiches de plusieurs séances.",
+            "A — Depuis quand est-ce que tu danses ici ?\nB — Depuis septembre. On danse pendant une heure à chaque cours."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Dites depuis quand les personnes pratiquent et pendant combien de temps dure chaque séance."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/temps.md",
+            "typeId": "gram-ex-e3-curriculum-p",
+            "position": 0,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-e3-01-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/400a859a20fa4270cdd25916be62f704fb22ea471f1be7ac80602085f4d19012.webp",
+              "sha256": "400a859a20fa4270cdd25916be62f704fb22ea471f1be7ac80602085f4d19012",
+              "alt": "Deux adultes dansent devant un calendrier ouvert et des affiches de plusieurs séances.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-e3-01.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-e3-02",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Une attente avant le tram\nRôle A. Vous attendez le tram depuis dix minutes. Demandez quand il part.\nRôle B. Le prochain tram part dans trois minutes. Vous venez d’arriver.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Distinguez le temps déjà passé et le temps avant le prochain départ.",
+          "answers": [
+            "Deux personnes patientent à un quai en regardant une horloge et la fiche de départ.",
+            "A — J’attends depuis dix minutes. Quand est-ce que le tram part ?\nB — Il part dans trois minutes."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Distinguez le temps déjà passé et le temps avant le prochain départ."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/temps.md",
+            "typeId": "gram-ex-e3-curriculum-p",
+            "position": 1,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-e3-02-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/87f6f30b317cb02918bb13b3911452995f519e3cc3178142cb0bd2b60e57f8d9.webp",
+              "sha256": "87f6f30b317cb02918bb13b3911452995f519e3cc3178142cb0bd2b60e57f8d9",
+              "alt": "Deux personnes patientent à un quai en regardant une horloge et la fiche de départ.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-e3-02.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-e3-03",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Une exposition fermée depuis lundi\nRôle A. Vous voulez visiter une exposition et trouvez la porte fermée. Demandez depuis quand elle est fermée.\nRôle B. L’exposition est fermée depuis lundi. Elle rouvrira dans deux jours.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Précisez le début de la fermeture et le nombre de jours encore prévus sur le rôle.",
+          "answers": [
+            "Devant une porte fermée, un visiteur montre un calendrier à une agente.",
+            "A — Depuis quand est-ce fermé ?\nB — Depuis lundi. L’exposition rouvrira dans deux jours."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Précisez le début de la fermeture et le nombre de jours encore prévus sur le rôle."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/temps.md",
+            "typeId": "gram-ex-e3-curriculum-p",
+            "position": 2,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-e3-03-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/ccd5d6458c4a7a94859a6c3044f6fa1f2a210dbb82445e357130964f69768018.webp",
+              "sha256": "ccd5d6458c4a7a94859a6c3044f6fa1f2a210dbb82445e357130964f69768018",
+              "alt": "Devant une porte fermée, un visiteur montre un calendrier à une agente.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-e3-03.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-e3-04",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Un atelier a duré deux heures\nRôle A. Vous avez commencé l’atelier à quatorze heures. Demandez quand vous avez fini.\nRôle B. Vous avez fini à seize heures. Vous rangez les outils.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Racontez pendant combien de temps l’atelier a duré.",
+          "answers": [
+            "Deux participants rangent des outils à côté d’une horloge. L’un montre sa fiche de début et de fin.",
+            "A — On a commencé à quatorze heures. Quand a-t-on terminé ?\nB — À seize heures. L’atelier a duré deux heures."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Racontez pendant combien de temps l’atelier a duré."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/temps.md",
+            "typeId": "gram-ex-e3-curriculum-p",
+            "position": 3,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-e3-04-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/2f7e71e2b14891e5353be757d46e5c085d171bd0cd357e41df42d540c06f79d8.webp",
+              "sha256": "2f7e71e2b14891e5353be757d46e5c085d171bd0cd357e41df42d540c06f79d8",
+              "alt": "Deux participants rangent des outils à côté d’une horloge. L’un montre sa fiche de début et de fin.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-e3-04.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-e3-07",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Deux pauses de longueurs différentes\nRôle A. Votre pause dure quinze minutes. Demandez l’heure et la durée de la prochaine pause de votre collègue.\nRôle B. Votre prochaine pause commence à onze heures et dure trente minutes.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Comparez combien de temps chaque pause dure et quand commence la prochaine.",
+          "answers": [
+            "Deux collègues comparent une horloge et un planning sur une petite table.",
+            "A — Ma pause dure quinze minutes. Et la tienne ?\nB — Je fais une pause de trente minutes à onze heures."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Comparez combien de temps chaque pause dure et quand commence la prochaine."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/temps.md",
+            "typeId": "gram-ex-e3-curriculum-p",
+            "position": 4,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-e3-07-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/c45956faf1a5568e27c54e18c3a56e63d23b5f5236227de358a066dd75389abb.webp",
+              "sha256": "c45956faf1a5568e27c54e18c3a56e63d23b5f5236227de358a066dd75389abb",
+              "alt": "Deux collègues comparent une horloge et un planning sur une petite table.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-e3-07.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "revision": "po-tcf-20261213",
+      "activityId": "gram-ex-i6-curriculum-p",
+      "subthemeId": "i6",
+      "topic": "gram-pronoms",
+      "level": "A2",
+      "label": "Sujet oral",
+      "objective": "Interagir et réemployer les formes étudiées à partir d’une scène.",
+      "editorialStatus": "reviewed",
+      "review": {
+        "reviewer": "ClairFLE",
+        "date": "2026-12-13",
+        "humanReview": "pending",
+        "note": "Consignes et supports contrôlés."
+      },
+      "presentations": [
+        "open-oral"
+      ],
+      "instructions": {
+        "open-oral": "Observez l’image et jouez le dialogue."
+      },
+      "units": [
+        {
+          "id": "gram-po-i6-01",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Qui attend encore à l’accueil ?\nRôle A. Vous êtes d’astreinte à l’accueil. Vérifiez les deux espaces d’attente.\nRôle B. Une personne attend dans le hall. La petite salle est vide.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Vérifiez s’il reste quelqu’un et distinguez un autre espace où il n’y a personne.",
+          "answers": [
+            "Un agent regarde une chaise occupée et deux sièges vides dans un hall.",
+            "A — Est-ce qu’il y a encore quelqu’un qui attend ?\nB — Oui, quelqu’un attend dans le hall. Il n’y a personne dans la petite salle."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Vérifiez s’il reste quelqu’un et distinguez un autre espace où il n’y a personne."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+            "typeId": "gram-ex-i6-curriculum-p",
+            "position": 0,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-i6-01-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/b6f0bfdf264646573eef053954d3f5788e548a3aa9979c072965f40a2eb511b9.webp",
+              "sha256": "b6f0bfdf264646573eef053954d3f5788e548a3aa9979c072965f40a2eb511b9",
+              "alt": "Un agent regarde une chaise occupée et deux sièges vides dans un hall.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-i6-01.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-i6-03",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Distribuer le matériel à chacun\nRôle A. Vous distribuez une enveloppe à chacun des trois participants. Une enveloppe de secours reste sur la table.\nRôle B. Vous participez à une formation. Demandez si tout le monde reçoit une enveloppe et s’il en reste une.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez ce que chacun reçoit et s’il reste quelque chose.",
+          "answers": [
+            "Une animatrice tient des enveloppes devant trois personnes autour d’une table.",
+            "A — Chacun reçoit-il une enveloppe ?\nB — Oui, j’en donne une à chacun. Il en reste une sur la table."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Expliquez ce que chacun reçoit et s’il reste quelque chose."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+            "typeId": "gram-ex-i6-curriculum-p",
+            "position": 1,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-i6-03-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/2e364718458d5033a0f783ce19eda8a34a7372f357016ac00c99c494215a901a.webp",
+              "sha256": "2e364718458d5033a0f783ce19eda8a34a7372f357016ac00c99c494215a901a",
+              "alt": "Une animatrice tient des enveloppes devant trois personnes autour d’une table.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-i6-03.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-i6-04",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Des réponses différentes au groupe\nRôle A. Vous demandez qui veut commencer. Trois participants lèvent une carte. Les autres préfèrent attendre.\nRôle B. Décrivez le choix de plusieurs personnes en vous appuyant sur les cartes.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Décrivez ce que plusieurs personnes ont choisi.",
+          "answers": [
+            "Plusieurs personnes lèvent une carte, d’autres gardent les mains sur la table.",
+            "A — Qu’est-ce que plusieurs personnes ont choisi ?\nB — Plusieurs ont choisi de commencer. D’autres préfèrent attendre."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Décrivez ce que plusieurs personnes ont choisi."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+            "typeId": "gram-ex-i6-curriculum-p",
+            "position": 2,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-i6-04-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/a7a6fe1bcf51011f0eef64e7aecc27c219097f4cef60a646a158be39d6137c55.webp",
+              "sha256": "a7a6fe1bcf51011f0eef64e7aecc27c219097f4cef60a646a158be39d6137c55",
+              "alt": "Plusieurs personnes lèvent une carte, d’autres gardent les mains sur la table.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-i6-04.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-i6-05",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Quelqu’un a laissé un carnet\nRôle A. Vous voyez un carnet fermé sur un bureau vide. Vous ne savez pas à qui il appartient.\nRôle B. Vous avez vu quelqu’un travailler à cette place. Vous allez demander si cette personne reconnaît le carnet.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites ce que vous savez et demandez si quelqu’un le reconnaît.",
+          "answers": [
+            "Deux collègues trouvent un carnet fermé sur un bureau vide.",
+            "A — Quelqu’un a laissé un carnet. Tu le reconnais ?\nB — Non, mais je vais demander à la personne qui travaillait ici."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Dites ce que vous savez et demandez si quelqu’un le reconnaît."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+            "typeId": "gram-ex-i6-curriculum-p",
+            "position": 3,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-i6-05-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/4d8de5b919a82041224c84217b4acee26aa96d6c5d2ee2fc3adabcfddb922707.webp",
+              "sha256": "4d8de5b919a82041224c84217b4acee26aa96d6c5d2ee2fc3adabcfddb922707",
+              "alt": "Deux collègues trouvent un carnet fermé sur un bureau vide.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-i6-05.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-i6-06",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Rien dans le tiroir indiqué\nRôle A. Vous cherchez des ciseaux dans le premier tiroir. Il est vide.\nRôle B. Vous savez que les ciseaux sont souvent dans le deuxième tiroir.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Répondez sur ce que vous voyez et proposez un autre endroit.",
+          "answers": [
+            "Une personne ouvre un tiroir vide et son ami montre un autre tiroir.",
+            "A — Je ne vois rien dans ce tiroir. Tu sais où sont les ciseaux ?\nB — Regarde dans le deuxième tiroir."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Répondez sur ce que vous voyez et proposez un autre endroit."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+            "typeId": "gram-ex-i6-curriculum-p",
+            "position": 4,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-i6-06-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/4ac9c93b0462fefeed6d91953dbb688c7015369a3e771d3383b25869d7499c50.webp",
+              "sha256": "4ac9c93b0462fefeed6d91953dbb688c7015369a3e771d3383b25869d7499c50",
+              "alt": "Une personne ouvre un tiroir vide et son ami montre un autre tiroir.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-i6-06.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-i6-08",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Des choix dans le réfrigérateur partagé\nRôle A. Vous cherchez un plat sans viande dans le réfrigérateur partagé.\nRôle B. Vous avez préparé une salade sans viande et elle se trouve en haut. L’étagère du bas est vide.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Demandez s’il y a quelque chose pour le rôle et répondez selon la fiche.",
+          "answers": [
+            "Deux colocataires regardent plusieurs plats et une étagère vide.",
+            "A — Y a-t-il quelque chose sans viande ?\nB — Oui, il y a une salade en haut. En bas, il n’y a rien."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Demandez s’il y a quelque chose pour le rôle et répondez selon la fiche."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+            "typeId": "gram-ex-i6-curriculum-p",
+            "position": 5,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-i6-08-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/d7b22e02fafd5284b28ccae295e51bfb9a4adfbc290fd833840b4659d3242376.webp",
+              "sha256": "d7b22e02fafd5284b28ccae295e51bfb9a4adfbc290fd833840b4659d3242376",
+              "alt": "Deux colocataires regardent plusieurs plats et une étagère vide.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-i6-08.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-i6-09",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Un objet différent pour chaque équipe\nRôle A. Vous distribuez un sac de feutres au premier groupe et un sac de crayons au second.\nRôle B. Demandez ce que chacun reçoit. Il reste un sac de secours.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites ce que chaque groupe reçoit et ce qu’il reste.",
+          "answers": [
+            "Deux responsables tiennent des sacs qu’ils remettent à deux groupes.",
+            "A — Qu’est-ce que chaque groupe reçoit ?\nB — Les uns reçoivent des feutres, les autres des crayons. Il reste un sac."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Dites ce que chaque groupe reçoit et ce qu’il reste."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+            "typeId": "gram-ex-i6-curriculum-p",
+            "position": 6,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-i6-09-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/41c4c27043d29affbfd013cd8947eac9b1a02cc1707aa12c309d240bdb59f1c2.webp",
+              "sha256": "41c4c27043d29affbfd013cd8947eac9b1a02cc1707aa12c309d240bdb59f1c2",
+              "alt": "Deux responsables tiennent des sacs qu’ils remettent à deux groupes.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-i6-09.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-i6-10",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Personne dans la salle au premier étage\nRôle A. Vous cherchez une personne qui attend votre rendez-vous. Vous avez ouvert une porte au premier étage.\nRôle B. Personne n’attend au premier étage. Vous voyez une personne près de l’entrée.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites où personne n’attend, puis indiquez où vous voyez quelqu’un.",
+          "answers": [
+            "Une visiteuse ouvre une porte vide pendant qu’un agent montre le plan.",
+            "A — Il n’y a personne dans la salle du premier étage. Est-ce que vous voyez quelqu’un ?\nB — Oui, une personne attend en bas, près de l’entrée."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Dites où personne n’attend, puis indiquez où vous voyez quelqu’un."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+            "typeId": "gram-ex-i6-curriculum-p",
+            "position": 7,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-i6-10-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/8a45acca4bc4febe8eabbdde29a657ae923f55f7a38b5a31a37a2d96cfb3ce98.webp",
+              "sha256": "8a45acca4bc4febe8eabbdde29a657ae923f55f7a38b5a31a37a2d96cfb3ce98",
+              "alt": "Une visiteuse ouvre une porte vide pendant qu’un agent montre le plan.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-i6-10.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "revision": "po-tcf-20261213",
+      "activityId": "gram-ex-modaux-communication-po",
+      "subthemeId": "modaux",
+      "topic": "gram-present",
+      "level": "A2",
+      "label": "Sujet oral",
+      "objective": "Interagir et réemployer les formes étudiées à partir d’une scène.",
+      "editorialStatus": "reviewed",
+      "review": {
+        "reviewer": "ClairFLE",
+        "date": "2026-12-13",
+        "humanReview": "pending",
+        "note": "Consignes et supports contrôlés."
+      },
+      "presentations": [
+        "open-oral"
+      ],
+      "instructions": {
+        "open-oral": "Observez l’image et jouez le dialogue."
+      },
+      "units": [
+        {
+          "id": "gram-po-modaux-06",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Un prêt exceptionnel à la médiathèque\nRôle A. Vous avez emprunté un livre. Demandez si vous pouvez le garder jusqu’à vendredi.\nRôle B. Vous travaillez à la médiathèque. Vous pouvez prolonger le prêt jusqu’à vendredi.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Demandez si vous pouvez garder le livre plus longtemps et vérifiez la nouvelle date.",
+          "answers": [
+            "Une bibliothécaire montre deux dates possibles à un usager avec un livre épais.",
+            "A — Est-ce que je peux garder le livre jusqu’à vendredi ?\nB — Oui. Vous devrez le rapporter vendredi au plus tard."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Demandez si vous pouvez garder le livre plus longtemps et vérifiez la nouvelle date."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/present.md",
+            "typeId": "gram-ex-modaux-communication-po",
+            "position": 0,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-modaux-06-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/b9ddd5ce74fbc676604773327522c84a8ad7818a886ff439800c6bf0deaf3f93.webp",
+              "sha256": "b9ddd5ce74fbc676604773327522c84a8ad7818a886ff439800c6bf0deaf3f93",
+              "alt": "Une bibliothécaire montre deux dates possibles à un usager avec un livre épais.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-modaux-06.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-modaux-07",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Avant de commencer le bénévolat\nRôle A. Vous êtes bénévole. Demandez ce que vous devez faire avant l’ouverture puis ce que vous pouvez faire ensuite.\nRôle B. Demandez au bénévole de mettre son badge avant l’ouverture. Il pourra ensuite accueillir les visiteurs.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Demandez ce que vous devez faire avant l’ouverture et ce que vous pouvez faire ensuite.",
+          "answers": [
+            "Une responsable montre une liste de tâches et un badge à un bénévole.",
+            "A — Qu’est-ce que je dois faire avant l’ouverture ?\nB — Vous devez mettre votre badge. Ensuite, vous pourrez accueillir les visiteurs."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Demandez ce que vous devez faire avant l’ouverture et ce que vous pouvez faire ensuite."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/present.md",
+            "typeId": "gram-ex-modaux-communication-po",
+            "position": 1,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-modaux-07-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/b5eebd096fbcf2ba5949707289ee29a30b257fe99f8bc1e9837982da3ce1eeb8.webp",
+              "sha256": "b5eebd096fbcf2ba5949707289ee29a30b257fe99f8bc1e9837982da3ce1eeb8",
+              "alt": "Une responsable montre une liste de tâches et un badge à un bénévole.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-modaux-07.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-modaux-08",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Ne pas pouvoir imprimer tout de suite\nRôle A. Vous voulez imprimer votre fiche. L’imprimante est en panne.\nRôle B. Vous travaillez à côté. Dites où se trouve l’imprimante disponible.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites ce que vous voulez imprimer, expliquez l’empêchement et proposez une solution.",
+          "answers": [
+            "Un usager regarde l’imprimante en panne. Une collègue indique le bureau voisin.",
+            "A — Je veux imprimer cette fiche, mais je ne peux pas utiliser cette imprimante.\nB — Vous pouvez l’imprimer dans le bureau voisin."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Dites ce que vous voulez imprimer, expliquez l’empêchement et proposez une solution."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/present.md",
+            "typeId": "gram-ex-modaux-communication-po",
+            "position": 2,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-modaux-08-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/041ae18e8c0714f34637056afac5d031e652b462e1e84a49a0ab8eda91064f7c.webp",
+              "sha256": "041ae18e8c0714f34637056afac5d031e652b462e1e84a49a0ab8eda91064f7c",
+              "alt": "Un usager regarde l’imprimante en panne. Une collègue indique le bureau voisin.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-modaux-08.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-modaux-09",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Partager une salle de travail\nRôle A. Vous voulez travailler dans la salle à quinze heures. Un autre groupe occupe déjà ce créneau.\nRôle B. La salle est libre à seize heures. Rappelez qu’il faut ranger les chaises avant de sortir.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Négociez un créneau et reformulez une obligation de la salle.",
+          "answers": [
+            "Deux personnes regardent un planning avec des créneaux qui se recouvrent.",
+            "A — Est-ce que je peux réserver la salle à quinze heures ?\nB — À seize heures, oui. Il faudra ranger les chaises avant de partir."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Négociez un créneau et reformulez une obligation de la salle."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/present.md",
+            "typeId": "gram-ex-modaux-communication-po",
+            "position": 3,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-modaux-09-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/77d802e459f76bb3e43d94d82ea8717c8bedd1c358e0e3ad7925b8fa504807d9.webp",
+              "sha256": "77d802e459f76bb3e43d94d82ea8717c8bedd1c358e0e3ad7925b8fa504807d9",
+              "alt": "Deux personnes regardent un planning avec des créneaux qui se recouvrent.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-modaux-09.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-modaux-10",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Demander l’autorisation d’un aménagement\nRôle A. Le pupitre est trop haut pour vous. Demandez si vous pouvez vous installer à la table basse.\nRôle B. Vous êtes responsable de l’atelier. La table basse est disponible. Demandez de déplacer la lampe.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Demandez un changement, expliquez le besoin et vérifiez ce qu’il faut déplacer.",
+          "answers": [
+            "Une personne montre un pupitre haut au responsable d’un atelier et indique un plan de travail plus bas.",
+            "A — Est-ce que je peux travailler à la table basse ? Le pupitre est trop haut.\nB — Oui. Il faut déplacer la lampe sur la table."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Demandez un changement, expliquez le besoin et vérifiez ce qu’il faut déplacer."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/present.md",
+            "typeId": "gram-ex-modaux-communication-po",
+            "position": 4,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-modaux-10-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/5069052180d79007471c1443fa43cff782b47428a3af7ccfc35d0afddb760cb9.webp",
+              "sha256": "5069052180d79007471c1443fa43cff782b47428a3af7ccfc35d0afddb760cb9",
+              "alt": "Une personne montre un pupitre haut au responsable d’un atelier et indique un plan de travail plus bas.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-modaux-10.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "revision": "po-tcf-20261213",
+      "activityId": "gram-ex-d3-curriculum-p",
+      "subthemeId": "d3",
+      "topic": "gram-activite",
+      "level": "A2",
+      "label": "Sujet oral",
+      "objective": "Interagir et réemployer les formes étudiées à partir d’une scène.",
+      "editorialStatus": "reviewed",
+      "review": {
+        "reviewer": "ClairFLE",
+        "date": "2026-12-13",
+        "humanReview": "pending",
+        "note": "Consignes et supports contrôlés."
+      },
+      "presentations": [
+        "open-oral"
+      ],
+      "instructions": {
+        "open-oral": "Observez l’image et jouez le dialogue."
+      },
+      "units": [
+        {
+          "id": "gram-po-d3-02",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Une sortie pour des goûts différents\nRôle A. Vous aimez les musées. Les deux amis près de vous préfèrent le concert.\nRôle B. Vous aimez les deux activités. Comparez vos goûts et proposez de vous retrouver après.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Opposez vos goûts avec « Moi, … » et « Eux, … ».",
+          "answers": [
+            "Quatre personnes regardent les prospectus d’un concert et d’un musée.",
+            "A — Moi, je préfère visiter le musée. Eux, ils veulent aller au concert.\nB — Moi, j’aime les deux. On peut se revoir après."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Opposez vos goûts avec « Moi, … » et « Eux, … »."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/activite.md",
+            "typeId": "gram-ex-d3-curriculum-p",
+            "position": 0,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-d3-02-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/f7880372411ef957d6ea6333a578fd48393ed0685cb95674a900e3364039063f.webp",
+              "sha256": "f7880372411ef957d6ea6333a578fd48393ed0685cb95674a900e3364039063f",
+              "alt": "Quatre personnes regardent les prospectus d’un concert et d’un musée.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-d3-02.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-d3-03",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Donner les places sur la photo\nRôle A. Vous placez un groupe pour une photo. Lina et Zoé sont au deuxième rang. Amir est devant.\nRôle B. Vous êtes Samir et cherchez votre place. Vous devez vous mettre entre Lina et Zoé.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Placez un personnage avec « devant lui », « entre elles » ou une autre formule exacte.",
+          "answers": [
+            "Une photographe montre l’endroit où chaque personne va se placer.",
+            "A — Amir, tiens-toi devant elles. Samir, mets-toi entre Lina et Zoé.\nB — Entre elles, ici ?"
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Placez un personnage avec « devant lui », « entre elles » ou une autre formule exacte."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/activite.md",
+            "typeId": "gram-ex-d3-curriculum-p",
+            "position": 1,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-d3-03-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/381d46246b8be4f5fd7d8299f605ffaa7da1debfc1e43bd72c5965bf41847cd1.webp",
+              "sha256": "381d46246b8be4f5fd7d8299f605ffaa7da1debfc1e43bd72c5965bf41847cd1",
+              "alt": "Une photographe montre l’endroit où chaque personne va se placer.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-d3-03.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-d3-05",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Prendre du matériel pour l’équipe\nRôle A. Vous distribuez les dossards bleus à Lina et son équipe. Les jaunes sont pour Amir et les siens.\nRôle B. Vous aidez à distribuer. Demandez à qui donner chaque couleur.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites pour qui sont les objets avec les pronoms toniques.",
+          "answers": [
+            "À l’entrée d’un gymnase, une personne tient plusieurs dossards devant deux groupes.",
+            "A — Les bleus, c’est pour Lina et son équipe ?\nB — Oui, c’est pour elles. Les jaunes, c’est pour Amir et son équipe."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Dites pour qui sont les objets avec les pronoms toniques."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/activite.md",
+            "typeId": "gram-ex-d3-curriculum-p",
+            "position": 2,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-d3-05-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/1663ebf49bdba89267fae7f93e1ccef6fe4800006cdcd644db9b6e9f77a80c4b.webp",
+              "sha256": "1663ebf49bdba89267fae7f93e1ccef6fe4800006cdcd644db9b6e9f77a80c4b",
+              "alt": "À l’entrée d’un gymnase, une personne tient plusieurs dossards devant deux groupes.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-d3-05.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-d3-06",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Un choix de partenaire au musée\nRôle A. Vous voulez visiter avec Lina, qui aime les tableaux anciens.\nRôle B. Vous voulez visiter avec Milo, qui préfère les sculptures. Comparez vos choix.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Précisez avec qui vous souhaitez visiter et donnez une raison.",
+          "answers": [
+            "Un groupe se réunit près de l’entrée et se sépare par affinités.",
+            "A — Je veux visiter avec Lina. Elle aime les tableaux anciens, comme moi.\nB — Moi, je visiterai avec Milo. Avec lui, je pourrai voir les sculptures."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Précisez avec qui vous souhaitez visiter et donnez une raison."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/activite.md",
+            "typeId": "gram-ex-d3-curriculum-p",
+            "position": 3,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-d3-06-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/3322979468ec15bed23eaf64b2641ba096c5e2148e541676e62056146faed174.webp",
+              "sha256": "3322979468ec15bed23eaf64b2641ba096c5e2148e541676e62056146faed174",
+              "alt": "Un groupe se réunit près de l’entrée et se sépare par affinités.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-d3-06.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-d3-07",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Une invitation et une comparaison\nRôle A. Vous avez deux places pour samedi soir. Vous êtes libre ce soir-là.\nRôle B. Vous jouez déjà au football samedi soir. Vous êtes libre dimanche.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Comparez vos possibilités en commençant par « Moi » ou « Toi ».",
+          "answers": [
+            "Deux amis sont devant une affiche d’activité. L’un tient deux places et l’autre un agenda.",
+            "A — Moi, je peux y aller samedi soir. Et toi ?\nB — Moi, je joue au football samedi soir. Dimanche, je suis libre."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Comparez vos possibilités en commençant par « Moi » ou « Toi »."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/activite.md",
+            "typeId": "gram-ex-d3-curriculum-p",
+            "position": 4,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-d3-07-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/6118a4a371c0e07406373d5166801e2a4a88b078ef03a51f9c29bcdf3315a8cf.webp",
+              "sha256": "6118a4a371c0e07406373d5166801e2a4a88b078ef03a51f9c29bcdf3315a8cf",
+              "alt": "Deux amis sont devant une affiche d’activité. L’un tient deux places et l’autre un agenda.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-d3-07.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-d3-08",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Le matériel est chez une amie\nRôle A. Vous cherchez le matériel. Lina l’a emporté à la maison.\nRôle B. Vous allez chez Lina avec Amir. Invitez l’autre personne à venir avec Amir.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Utilisez « chez elle » puis « avec lui » au bon moment.",
+          "answers": [
+            "Une personne cherche un papier dans un sac pendant qu’un collègue lui montre une adresse fictive.",
+            "A — Le matériel est chez Lina ?\nB — Oui, il est chez elle. Amir y va. Tu peux y aller avec lui."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Utilisez « chez elle » puis « avec lui » au bon moment."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/activite.md",
+            "typeId": "gram-ex-d3-curriculum-p",
+            "position": 5,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-d3-08-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/cb34ec12bd6dab255620912ebd8aa6081d2c9d1307b130e53ba0a3bd98bd4afc.webp",
+              "sha256": "cb34ec12bd6dab255620912ebd8aa6081d2c9d1307b130e53ba0a3bd98bd4afc",
+              "alt": "Une personne cherche un papier dans un sac pendant qu’un collègue lui montre une adresse fictive.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-d3-08.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-d3-09",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Choisir pour un groupe absent\nRôle A. Vous proposez des feutres pour les deux personnes du groupe de dessin.\nRôle B. Vous proposez des pinceaux pour les deux participantes du groupe de peinture.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Expliquez ce que vous proposez « pour eux » ou « pour elles ».",
+          "answers": [
+            "Deux responsables parlent devant des casiers et une fiche décrivant quatre personnes.",
+            "A — Pour eux, je propose des feutres.\nB — Et pour elles, je propose des pinceaux."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Expliquez ce que vous proposez « pour eux » ou « pour elles »."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/activite.md",
+            "typeId": "gram-ex-d3-curriculum-p",
+            "position": 6,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-d3-09-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/7d1d60ba57bafadb0931f9b5fc7bfe94e7769326e6d1bbe1104ad3f858a41088.webp",
+              "sha256": "7d1d60ba57bafadb0931f9b5fc7bfe94e7769326e6d1bbe1104ad3f858a41088",
+              "alt": "Deux responsables parlent devant des casiers et une fiche décrivant quatre personnes.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-d3-09.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gram-po-d3-10",
+          "kind": "production",
+          "mode": "oral",
+          "writeLines": 0,
+          "prompt": "Organiser les trajets après l’atelier\nRôle A. Vous rentrez à Sion avec Lina.\nRôle B. Vous partez à Martigny avec Amir. Demandez avec qui votre interlocuteur rentre.",
+          "task": "Observez la scène. Décrivez le geste ou l’objet qui aide à comprendre la situation.\nJouez l’échange. Dites avec qui vous rentrez et vérifiez qui part avec qui.",
+          "answers": [
+            "Des personnes se regroupent autour d’un plan avec deux destinations.",
+            "A — Avec qui est-ce que tu rentres ?\nB — Je rentre avec Lina. Et toi ?\nA — Moi, je pars avec Amir à Martigny."
+          ],
+          "rubric": [
+            {
+              "id": "observation",
+              "label": "Une action ou un objet de la scène est mentionné."
+            },
+            {
+              "id": "interaction",
+              "label": "Les deux personnes parlent et répondent selon leur rôle."
+            },
+            {
+              "id": "langue",
+              "label": "Dites avec qui vous rentrez et vérifiez qui part avec qui."
+            }
+          ],
+          "explanation": "Toute formulation adaptée aux rôles et à la situation est recevable.",
+          "source": {
+            "path": "docs/grammaire/implementation/po-illustree/activite.md",
+            "typeId": "gram-ex-d3-curriculum-p",
+            "position": 7,
+            "partition": "po-illustree-a2"
+          },
+          "imageSupports": [
+            {
+              "id": "gram-po-d3-10-01",
+              "src": "/lib/images/grammaire/curriculum/sha256/971823201e332c45ac9132410a9e48b3b785fa0a9f866b71e670128e395d86be.webp",
+              "sha256": "971823201e332c45ac9132410a9e48b3b785fa0a9f866b71e670128e395d86be",
+              "alt": "Des personnes se regroupent autour d’un plan avec deux destinations.",
+              "width": 1200,
+              "height": 900,
+              "source": {
+                "path": "/lib/images/grammaire/po/a2/gram-po-d3-10.webp",
+                "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a2-nouvelles-scenes.json",
+                "rights": "project-generated",
+                "note": "Illustration TCF réalisée avec la référence de lecture sous le parasol."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
