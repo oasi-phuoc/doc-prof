@@ -49,13 +49,13 @@ function rankedLine(values: string[], show: boolean) {
   return <div className="picture-slots">{values.map((value) => <PictureAnswer key={value} value={show ? value : undefined} />)}</div>
 }
 
-function ShapeAnswerTable({ choices, show, order, answer }: {
-  choices: readonly string[]; show: boolean; order?: readonly string[]; answer?: string
+function ShapeAnswerTable({ choices, show, order, answer, hideNames }: {
+  choices: readonly string[]; show: boolean; order?: readonly string[]; answer?: string; hideNames?: boolean
 }) {
   return <table className="picture-dough-options" aria-label={order ? 'Rang de chaque forme' : 'Formes à cocher'}>
-    <thead><tr>{choices.map(shape => <th scope="col" key={shape}>
+    <thead><tr>{choices.map(shape => <th scope="col" key={shape} aria-label={hideNames ? shape : undefined}>
       <svg viewBox="-12 -12 24 24" aria-hidden="true"><Shape value={shape} /></svg>
-      <span>{shape}</span>
+      {!hideNames && <span>{shape}</span>}
     </th>)}</tr></thead>
     <tbody><tr>{choices.map(shape => <td key={shape}>
       {order ? <span className="picture-dough-rank">{show ? order.indexOf(shape) + 1 : null}</span>
@@ -158,14 +158,14 @@ export function MeasurementPictureView({ activity, show, answer }: { activity: M
     return <section className="picture-dough picture-dough-question">
       <div className="picture-scale-row">{comparisons.map(({ left, right, heavier }) =>
         <PictureBalance key={left + right} object={left} right={right} difference={heavier === left ? 1 : -1} />)}</div>
-      {choice ? <p>La forme la plus {variant === 'lourde' ? 'lourde' : 'légère'} est…</p>
-        : <p><strong>Classez</strong> les formes {doughVariants[variant].toLowerCase()}. <strong>Écrivez</strong> le rang sous chaque forme.</p>}
-      <ShapeAnswerTable choices={choices} order={choice ? undefined : order} answer={answer} show={show} />
+      {choice ? <p className="picture-dough-prompt">La forme la plus {variant === 'lourde' ? 'lourde' : 'légère'} est…</p>
+        : <p className="picture-dough-prompt"><strong>Classez</strong> les formes {doughVariants[variant].toLowerCase()}.</p>}
+      <ShapeAnswerTable choices={choices} order={choice ? undefined : order} answer={answer} show={show} hideNames />
     </section>
   }
   if (activity.kind === 'dough') return <div className="picture-dough">{activity.groups.map((group, i) => <section className="picture-dough-question" key={i}>
     <div className="picture-scale-row">{group.map(({ shape, weight }) => <PictureBalance key={shape} object={shape} difference={weight - 5} />)}</div>
-    <p>La forme la plus lourde est <PictureAnswer value={show ? [...group].sort((a, b) => b.weight - a.weight)[0]?.shape : undefined} />.</p>
+    <p className="picture-dough-prompt">La forme la plus lourde est <PictureAnswer value={show ? [...group].sort((a, b) => b.weight - a.weight)[0]?.shape : undefined} />.</p>
   </section>)}</div>
   if (activity.kind === 'paint') return <div className="picture-paint-grid">{activity.pictures.map((picture, i) =>
     <figure key={i} className={show && i + 1 === activity.answer ? 'is-solution' : ''}>
@@ -200,7 +200,13 @@ export function MeasurementPictureView({ activity, show, answer }: { activity: M
         </td>)}
       </tr>)}
     </tbody></table>
-    <ShapeAnswerTable choices={activity.choices ?? activity.order.toSorted((a, b) => a.localeCompare(b, 'fr'))}
-      order={activity.order} show={show} />
+    <p><strong>Classez</strong> les formes {activity.ascending ? 'de la plus légère à la plus lourde' : 'de la plus lourde à la plus légère'}.</p>
+    <ul className="picture-weight-ranking" aria-label="Classement des formes">
+      {(activity.choices ?? activity.order.toSorted((a, b) => a.localeCompare(b, 'fr'))).map(shape =>
+        <li key={shape}>
+          <svg viewBox="-12 -12 24 24" role="img" aria-label={shape}><Shape value={shape} /></svg>
+          <span className="picture-weight-rank" aria-label={`Rang du ${shape}`}>{show ? activity.order.indexOf(shape) + 1 : null}</span>
+        </li>)}
+    </ul>
   </div>
 }

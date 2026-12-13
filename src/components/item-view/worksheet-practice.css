@@ -233,7 +233,7 @@
   border-color: var(--math-answer-color, var(--purple));
   print-color-adjust: exact;
 }
-.practice-answer { min-height: 1.05em; border-bottom: 1px solid #8996a5; }
+.practice-answer { min-height: 1.05em; border-bottom: 1px solid var(--math-response-line, #8996a5); }
 .practice-correct { color: var(--math-answer-color, #135b44); fill: var(--math-answer-color, #135b44); }
 .practice-unit-grid { display: flex; flex-wrap: wrap; align-items: center; gap: .3em; padding: .15em 0; }
 .practice-unit-grid svg { display: block; }

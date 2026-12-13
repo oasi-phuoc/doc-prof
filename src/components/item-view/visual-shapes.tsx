@@ -38,8 +38,11 @@ export function AssembledShapesExample() {
 
 export function VisualShapesView({ exercise, show }: { exercise: VisualShapesPractice; show: boolean }) {
   const solution = visualShapeSolution(exercise)
-  const format = exercise.kind === 'assembly' ? undefined : exercise.format ?? 'texte'
-  return <div className="practice-math-card visual-shapes-card" data-object-shape-format={format}>
+  const vocabulary = exercise.kind === 'vocabulary'
+  const object = exercise.kind === 'object'
+  const format = exercise.kind === 'assembly' ? undefined : exercise.format ?? (vocabulary ? 'image' : 'texte')
+  return <div className="practice-math-card visual-shapes-card" data-object-shape-format={format}
+    data-shape-vocabulary={vocabulary || undefined} data-shape-object={object || undefined}>
     {exercise.kind === 'object' ? <div className="shape-object-question">
       <ShapeObjectImage object={exercise.object} /><strong>{objectShapeExamples[exercise.object].part}</strong>
     </div> : exercise.kind === 'vocabulary' ? <p className="shape-vocabulary-question">{renderActivityPrompt(exercise.prompt)}</p>
@@ -52,10 +55,13 @@ export function VisualShapesView({ exercise, show }: { exercise: VisualShapesPra
         const name = visualShapeName(shape)
         return <li key={shape} data-shape-correct={correct || undefined}>
           {format !== 'texte' && <MeasurementDrawing activity={shapeSilhouette(shape)} alt={name} show />}
-          <div>
+          {object ? <>
+            {format === 'texte' && <span className="visual-shape-option-name">{name}</span>}
             <span className="practice-place-check" data-worksheet-checked={correct || undefined} aria-hidden="true" />
-            <span>{show || format === 'texte' ? name : String.fromCharCode(65 + i)}</span>
-          </div>
+          </> : <div>
+            <span className="practice-place-check" data-worksheet-checked={correct || undefined} aria-hidden="true" />
+            {(!vocabulary || format === 'texte') && <span>{show || format === 'texte' ? name : String.fromCharCode(65 + i)}</span>}
+          </div>}
         </li>
       })}
     </ul>}

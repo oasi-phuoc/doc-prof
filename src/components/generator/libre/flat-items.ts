@@ -13,6 +13,7 @@ import { createRng } from '@/math/rng'
 import { POINTS_ON_LINES } from '@/math/points-on-lines'
 import { buildFloorboardPuzzle, FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
 import { BROKEN_LINES, buildBrokenLines } from '@/math/broken-lines'
+import { doughQuestionAnswer, resizeDoughQuestion } from '@/math/measurement-pictures'
 import { BALANCE_WEIGHTS } from '@/math/measurement-workshop'
 import { BEACH, drawBeach } from '@/math/beach'
 import { drawPetanque, PETANQUE } from '@/math/petanque'
@@ -212,7 +213,7 @@ export function rerollFlatActivity(
       !['poids', 'litre', 'temps'].includes(candidate.convert?.family ?? '')
     return true
   }
-  const next = items.map((item, index) => {
+  const next = items.map((item, index): MathItem => {
     if (!eligible(item)) return item
     const replacement = fixedSeries ? generated[index]
       : generated.find((candidate) => !alreadyPresent(candidate) && matchingExercise(item, candidate))
@@ -226,12 +227,16 @@ export function rerollFlatActivity(
     const currentFloorboard = item.measurementWorkshop?.floorboardPuzzle
     const brokenLines = replacement.measurementWorkshop?.brokenLines
     const currentLines = item.measurementWorkshop?.brokenLines
+    const dough = replacement.measurement?.kind === 'dough' ? replacement.measurement.question : undefined
+    const currentDough = item.measurement?.kind === 'dough' ? item.measurement.question : undefined
+    const resizedDough = dough && currentDough ? resizeDoughQuestion(dough, currentDough.comparisons.length) : undefined
     const measurementWorkshop = brokenLines && currentLines ? buildBrokenLines({ ...brokenLines, counts: currentLines.counts }, currentLines.colors)
       : floorboard && currentFloorboard ? buildFloorboardPuzzle({ ...floorboard,
         correctCount: currentFloorboard.correctCount, distractorCount: currentFloorboard.distractorCount }) : undefined
     return {
       ...replacement,
       ...(measurementWorkshop && { measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }),
+      ...(resizedDough && { measurement: { kind: 'dough', question: resizedDough }, answer: doughQuestionAnswer(resizedDough) }),
       ...(practice?.equalResults && count !== undefined && {
         worksheetPractice: { ...practice, equalResults: { ...practice.equalResults, count } },
       }),

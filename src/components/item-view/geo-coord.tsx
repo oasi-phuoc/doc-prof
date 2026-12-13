@@ -210,7 +210,11 @@ export function CoordBlock({
   const columns = item.coordColumns
   const scene = item.coordScene
   const csc = item.cscTask?.kind === 'coordinates-left'
-  const shapeColors = csc ? Object.fromEntries((scene?.marks ?? []).map((mark,index)=>[mark.kind,['#174eae','#b52335','#23723b','#873e9c','#aa5811','#087d87'][index % 6]])) : undefined
+  const caseLayout = scene?.boardLayout
+  const hasSideLegend = csc || Boolean(caseLayout)
+  const palette = ['#174eae', '#b52335', '#23723b', '#873e9c', '#aa5811', '#087d87', '#a1376a']
+  const shapeColors = hasSideLegend ? Object.fromEntries((scene?.marks ?? []).map((mark, index) =>
+    [mark.kind, palette[index % (csc ? 6 : palette.length)]])) : undefined
   const hasLines = Boolean(scene?.lines?.length)
   const numbered = hasLines || (isConstruct && questions.length > 0)
   const displayScene = !scene
@@ -250,7 +254,8 @@ export function CoordBlock({
     <div
       className={`coord-block${scene ? ' has-scene' : ''}${hasLines || isConstruct ? ' has-lines' : ''}${
         (hasLines || isConstruct) && questions.length >= 7 ? ' is-dense' : ''
-      }${scene ? ' is-centered' : ''}${useCfrPlan ? ' is-cfr-plan' : ''}${item.cscTask?.kind === 'coordinates-left' ? ' is-csc-left' : ''}`}
+      }${scene ? ' is-centered' : ''}${useCfrPlan ? ' is-cfr-plan' : ''}${hasSideLegend ? ' is-csc-left' : ''}`}
+      data-case-list-side={caseLayout?.listSide}
     >
       {useCfrPlan ? (
         <div className="coord-cfr-briefing">
@@ -302,9 +307,10 @@ export function CoordBlock({
       ) : null}
       {isConstruct && scene?.hideAxes && item.prompt && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
       <CoordGrid
-        cellScale={csc ? 2 : 1}
-        paddedLabels={csc}
-        rowLabelsRight={csc}
+        cellScale={hasSideLegend ? 2 : 1}
+        paddedLabels={hasSideLegend}
+        rowLabelsRight={csc || caseLayout?.rowLabels === 'right'}
+        columnLabelsTop={caseLayout?.columnLabels === 'top'}
         reverseColumns={csc&&(item.cscTask?.kind==='coordinates-left'&&item.cscTask.xDirection?item.cscTask.xDirection==='right-to-left':isPlace)}
         reverseRows={csc&&(item.cscTask?.kind==='coordinates-left'&&item.cscTask.yDirection?item.cscTask.yDirection==='top-to-bottom':isPlace)}
         shapeColors={shapeColors}
@@ -393,11 +399,12 @@ export function CoordBlock({
                 >
                   {numbered ? <span className="coord-question-num">{index + 1}.</span> : null}
                   {showShape ? (
-                    <span className="coord-question-icon" data-coord-shape={csc?question.kind:undefined} role={csc ? 'img' : undefined} aria-label={csc ? question.prompt : undefined} style={{color:shapeColors?.[question.kind!]}}>
-                      <CoordShapeButton kind={question.kind!} size={16} cellMm={csc?(scene?.cellMm??8)*2:undefined} />
+                    <span className="coord-question-icon" data-coord-shape={hasSideLegend ? question.kind : undefined}
+                      role={hasSideLegend ? 'img' : undefined} aria-label={hasSideLegend ? question.prompt : undefined} style={{ color: shapeColors?.[question.kind!] }}>
+                      <CoordShapeButton kind={question.kind!} size={16} cellMm={hasSideLegend ? (scene?.cellMm ?? 8) * 2 : undefined} />
                     </span>
                   ) : null}
-                  {!csc && <span className="coord-question-label">
+                  {!hasSideLegend && <span className="coord-question-label">
                     {isAxesPoint ? `${question.prompt} est en` : question.prompt}
                   </span>}
                   {isDraw ? null : isPlace || (isPair && show) ? (

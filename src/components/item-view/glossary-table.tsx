@@ -45,7 +45,7 @@ function GlossaryTable({ rows, caption, className = '' }: { rows: GlossaryRow[];
 export function MathGlossaryTable({ block, caption }: { block: WorksheetBlock; caption?: string }) {
   if (block.exerciseType === FORMES_VOCABULARY) {
     return <>
-      {caption && <h3 className="shape-vocabulary-title">{caption}</h3>}
+      {caption && <h2 className="shape-vocabulary-title">{caption}</h2>}
       <ul className="shape-vocabulary" aria-label="Vocabulaire des formes">
         {block.items.map(({ glossary: entry, libreId }, index) => entry && <li key={libreId ?? index}>
           <figure>

@@ -3,6 +3,8 @@
 .spatial-reasoning :is(svg, img) { display: block; margin-inline: auto; height: auto; }
 .spatial-cube-scene { width: min(100%, 113mm); }
 .spatial-grid-figure { width: auto; max-width: 100%; max-height: 84mm; }
+.spatial-reasoning > .spatial-grid-figure.is-adjustable { max-height: 162mm; object-fit: contain; }
+.a5-half .spatial-reasoning > .spatial-grid-figure.is-adjustable { max-height: 92mm; }
 .spatial-camera-support { text-align: center; }
 .spatial-camera-plan { width: min(100%, 78mm); }
 .spatial-view-options, .spatial-camera-options, .spatial-three-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5mm; align-items: end; }
@@ -16,13 +18,20 @@
 .spatial-view-answers { display: flex; justify-content: center; flex-wrap: wrap; gap: 2mm 5mm; }
 .spatial-view-answers strong { color: var(--purple); }
 .spatial-camera-options b, .spatial-grid-questions strong, .spatial-answer-note strong { color: var(--purple); }
-.spatial-short-answer { display: inline-block; min-width: 13mm; margin-left: 1mm; border-bottom: .25mm solid #6a7683; text-align: center; }
+.spatial-short-answer { display: inline-block; min-width: 13mm; margin-left: 1mm; border-bottom: .25mm solid var(--math-response-line, #6a7683); text-align: center; }
 .spatial-short-answer.is-filled { color: var(--purple); font-weight: 700; }
 .spatial-choice-box { display: inline-block; box-sizing: border-box; width: 4mm; height: 4mm; border: .25mm solid #434d5a; border-radius: .5mm; vertical-align: middle; line-height: 1; }
 [data-correct-view] .spatial-choice-box { border-color: var(--purple); color: var(--purple); font-weight: 700; }
 .spatial-grid-questions { list-style: decimal outside; margin: 0; padding-inline-start: 7mm; }
 .spatial-grid-questions li + li { margin-top: 2mm; }
 .spatial-grid-questions li::marker { color: var(--purple); font-weight: 700; }
+.spatial-grid-questions.is-aligned li > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17mm;
+  align-items: baseline;
+  gap: 2mm;
+}
+.spatial-grid-questions.is-aligned .spatial-short-answer { margin: 0; }
 .spatial-drawing-example { padding: 2mm 3mm; margin-bottom: 2mm; border: .25mm solid #bdc8d5; border-radius: 2mm; }
 .spatial-drawing-example h4 { margin: 0 0 1mm; color: var(--purple); font-weight: 700; }
 .spatial-drawing-example > div, .spatial-draw-grids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5mm; }

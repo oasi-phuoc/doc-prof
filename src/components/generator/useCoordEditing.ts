@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import {
   COORD_LETTER_MAX,
-  COORD_SHAPES,
+  CASE_BOARD_SHAPES,
   clampFormesCellMm,
   clampFormesCols,
   clampFormesRows,
@@ -173,7 +173,7 @@ export function useCoordEditing({
     const without = (activeBlock.coordMarks ?? []).filter(
       (mark) => !(mark.x === x && mark.y === y) && mark.kind !== kind,
     )
-    if (without.length >= COORD_SHAPES.length) return
+    if (without.length >= CASE_BOARD_SHAPES) return
     const nextMarks = [...without, { x, y, kind }]
     updatePage({
       coordLibre: true,

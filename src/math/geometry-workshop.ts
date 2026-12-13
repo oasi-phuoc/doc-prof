@@ -236,11 +236,11 @@ const SEARCH_COLUMNS = 4
 const SEARCH_ROWS = 5
 export const SHAPE_SEARCH_CAPACITY = SEARCH_COLUMNS * SEARCH_ROWS
 
-export function shapeSearchCounts(total = SHAPE_SEARCH_CAPACITY, selected?: number, distractors?: number) {
+export function shapeSearchCounts(total?: number, selected?: number, distractors?: number) {
   const bounded = (value: number | undefined, fallback: number, min: number, max: number) =>
     Math.min(max, Math.max(min, value != null && Number.isFinite(value) ? Math.round(value) : fallback))
-  const defaultTotal = bounded(total, SHAPE_SEARCH_CAPACITY, 1, SHAPE_SEARCH_CAPACITY)
-  const correct = bounded(selected, Math.round(defaultTotal / 3), 1, SHAPE_SEARCH_CAPACITY)
+  const defaultTotal = bounded(total, 20, 1, SHAPE_SEARCH_CAPACITY)
+  const correct = bounded(selected, total == null ? 8 : Math.round(defaultTotal / 3), 1, SHAPE_SEARCH_CAPACITY)
   const decoys = bounded(distractors, defaultTotal - correct, 0, SHAPE_SEARCH_CAPACITY - correct)
   return { correct, decoys }
 }
@@ -341,9 +341,9 @@ function outlineSearch(variant: string | undefined, counts: ReturnType<typeof sh
 }
 
 const mosaicPalettes = [
-  [['violet', violet], ['orange', '#f5a756'], ['vert', green]],
-  [['bleu', blue], ['rose', '#d77ba6'], ['jaune', '#eac555']],
-  [['vert', green], ['rouge', '#e0837a'], ['bleu', blue]],
+  [['violet', violet], ['orange', '#f5a756'], ['vert', green], ['bleu', blue], ['rose', '#d77ba6']],
+  [['bleu', blue], ['rose', '#d77ba6'], ['jaune', '#eac555'], ['rouge', '#e0837a'], ['vert', green]],
+  [['vert', green], ['rouge', '#e0837a'], ['bleu', blue], ['jaune', '#eac555'], ['violet', violet]],
 ] as const
 
 export function restoreShapeSearch(saved: Workshop, fresh: Workshop): Workshop {
@@ -358,11 +358,17 @@ export function restoreShapeSearch(saved: Workshop, fresh: Workshop): Workshop {
   }) }
 }
 
+export function isSimpleColoringMosaic(workshop: Workshop) {
+  return workshop.mosaic && workshop.panels.every(({ paths }) => paths && paths.length >= 5 && paths.length <= 7)
+}
+
 function coloringMosaics(rng: Rng) {
-  const [squares, rectangles, triangles] = pick(rng, mosaicPalettes)
-  const colors = { square: squares[1], rectangle: rectangles[1], triangle: triangles[1] }
+  const [squares, rectangles, triangles, parallelograms, semicircles] = pick(rng, mosaicPalettes)
+  const colors = { square: squares, rectangle: rectangles, triangle: triangles,
+    parallelogram: parallelograms, semicircle: semicircles }
+  const figures = shuffle(rng, geometryMosaics).slice(0, 2)
   const geometryWorkshop: Workshop = { columns: 1, fillPage: true, mosaic: true, panels:
-    shuffle(rng, geometryMosaics).slice(0, 2).map(tiles => {
+    figures.map(tiles => {
       const angle = int(rng, -32, 32), mirrored = rng() < .5
       const paths = tiles.map(({ path }) => transform(path, angle, 1, [0, 0], mirrored))
       const xs = paths.flatMap(path => path.map(([x]) => x)), ys = paths.flatMap(path => path.map(([, y]) => y))
@@ -370,14 +376,14 @@ function coloringMosaics(rng: Rng) {
       const size = 88 / Math.max(right - left, bottom - top)
       return { closed: true, paths: paths.map(path => path.map(([x, y]): WorkshopPoint =>
         [50 + (x - (left + right) / 2) * size, 50 + (y - (top + bottom) / 2) * size])),
-      solutionFill: tiles.map(({ family }) => colors[family]) }
+      solutionFill: tiles.map(({ family }) => colors[family][1]) }
     }),
   }
-  const instructions = [
-    `Coloriez les carrés en ${squares[0]}.`,
-    `Coloriez les autres rectangles en ${rectangles[0]}.`,
-    `Coloriez les triangles en ${triangles[0]}.`,
-  ]
+  const families = new Set(figures.flatMap(tiles => tiles.map(({ family }) => family)))
+  const names = { square: 'carrés', rectangle: families.has('square') ? 'autres rectangles' : 'rectangles',
+    triangle: 'triangles', parallelogram: 'parallélogrammes sans angle droit', semicircle: 'demi-cercles' }
+  const instructions = (Object.keys(colors) as (keyof typeof colors)[]).filter(family => families.has(family))
+    .map(family => `Coloriez les ${names[family]} en ${colors[family][0]}.`)
   const item: MathItem = { layout: 'text', hideItemNumber: true, geometryWorkshop, answer: instructions.join(' ') }
   return { instruction: instructions.join('\n'), items: [item] }
 }

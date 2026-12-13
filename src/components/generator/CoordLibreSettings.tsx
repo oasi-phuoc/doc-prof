@@ -8,14 +8,13 @@ import {
   resizeCoordQuestionsLibre,
 } from '@/math/CoordQuestionsLibreEditor'
 import {
-  COORD_SHAPES,
+  CASE_BOARD_SHAPES,
+  DEFAULT_COORD_BOARD_LAYOUT,
   FORMES_CELL_MM_OPTIONS,
   clampFormesCellMm,
-  FORMES_MAX_BY_MM,
-  maxFormesColsForCell,
-  maxFormesRowsForCell,
+  isReperageFormes,
+  resolveCaseBoardGrid,
   resolveAxesGrid,
-  resolveFormesGrid,
   sceneFromAxesLibre,
 } from '@/math/coord-reperage'
 import type { CoordAxis, ExerciseBlock, PageConfig, WorksheetPage } from '@/math/types'
@@ -66,10 +65,15 @@ export function CoordLibreSettings({
   const cfrScene = activeSheet?.blocks?.find((block, index) => (block.sourceBlockIndex ?? index) === safeBlockIndex)
     ?.items[0]?.coordScene
   const composed = Boolean(activeBlock.coordLibre && !activeBlock.libreItems?.length)
-  const formGrid = resolveFormesGrid(activeAsPage, activeBlock.difficulty)
+  const oblique = activeBlock.exerciseType === 'reperage-grille-oblique'
+  const formConfig = { ...activeAsPage, worksheetPaper: activeSheet?.worksheetPaper }
+  const formGrid = resolveCaseBoardGrid(formConfig)
+  const boardLayout = activeBlock.coordBoardLayout ?? (oblique
+    ? { ...DEFAULT_COORD_BOARD_LAYOUT, columnLabels: 'top' as const, rowLabels: 'left' as const }
+    : DEFAULT_COORD_BOARD_LAYOUT)
   const formAxis = cfrScene?.variant === 'cells' ? cfrScene.axis : activeBlock.coordAxis ?? 'letters'
   function updateFormesGrid(patch: Partial<ExerciseBlock>) {
-    const next = resolveFormesGrid({ ...activeAsPage, ...patch }, activeBlock.difficulty)
+    const next = resolveCaseBoardGrid({ ...formConfig, ...patch })
     const marks = composed ? activeBlock.coordMarks : activeBlock.libreItems?.length && cfrScene?.variant === 'cells' ? cfrScene.marks : undefined
     if (marks?.some(({ x, y }) => x > next.cols || y > next.rows)) {
       window.alert('Le tableau doit contenir toutes les formes déjà placées.')
@@ -102,6 +106,38 @@ export function CoordLibreSettings({
           </label>
         </div>
       )}
+      {(isReperageFormes(activeBlock.exerciseType) || oblique) && (
+        <div className="coord-libre-panel">
+          {!oblique && <SelectBox label="Type de codes" value={formAxis}
+            onChange={value => updateFormesGrid({ coordAxis: value as CoordAxis })}>
+            <option value="letters">Lettres pour les colonnes</option>
+            <option value="letters-y">Lettres pour les lignes</option>
+            <option value="numeric">Nombres seulement</option>
+          </SelectBox>}
+          <div className="coord-size-row">
+            <label>Colonnes <NumberEntry className="pill-input" min={3} max={formGrid.maxCols} value={formGrid.cols}
+              onChange={event => { if (event.currentTarget.value) updateFormesGrid({ coordCols: event.currentTarget.valueAsNumber }) }} /></label>
+            <label>Lignes <NumberEntry className="pill-input" min={3} max={formGrid.maxRows} value={formGrid.rows}
+              onChange={event => { if (event.currentTarget.value) updateFormesGrid({ coordRows: event.currentTarget.valueAsNumber }) }} /></label>
+          </div>
+          <SelectBox label="Côté de la case" value={String(formGrid.cellMm)}
+            onChange={value => updateFormesGrid({ coordCellMm: clampFormesCellMm(Number(value)) })}>
+            {FORMES_CELL_MM_OPTIONS.map(mm => <option key={mm} value={mm}>{mm * 2} mm</option>)}
+          </SelectBox>
+          <SelectBox label="Graduations des colonnes" value={boardLayout.columnLabels} onChange={value =>
+            updatePage({ coordBoardLayout: { ...boardLayout, columnLabels: value === 'top' ? 'top' : 'bottom' } })}>
+            <option value="top">En haut</option><option value="bottom">En bas</option>
+          </SelectBox>
+          <SelectBox label="Graduations des lignes" value={boardLayout.rowLabels} onChange={value =>
+            updatePage({ coordBoardLayout: { ...boardLayout, rowLabels: value === 'right' ? 'right' : 'left' } })}>
+            <option value="left">À gauche</option><option value="right">À droite</option>
+          </SelectBox>
+          {!oblique && <SelectBox label="Liste des formes" value={boardLayout.listSide} onChange={value =>
+            updatePage({ coordBoardLayout: { ...boardLayout, listSide: value === 'right' ? 'right' : 'left' } })}>
+            <option value="left">À gauche</option><option value="right">À droite</option>
+          </SelectBox>}
+        </div>
+      )}
               {isFormes ? (
                 <div className="coord-libre-panel">
                   <b>Composition du tableau</b>
@@ -132,56 +168,6 @@ export function CoordLibreSettings({
                       Libre
                     </button>
                     </div>
-                  <SelectBox
-                    label="Axes"
-                    value={formAxis}
-                    onChange={(value) => updateFormesGrid({ coordAxis: value as CoordAxis })}
-                  >
-                    <option value="letters">Lettres en bas</option>
-                    <option value="letters-y">Lettres à gauche</option>
-                    <option value="numeric">Nombres seulement</option>
-                  </SelectBox>
-                  <div className="coord-size-row">
-                    <label>
-                      Largeur · max {maxFormesColsForCell(clampFormesCellMm(activeBlock.coordCellMm))}
-                      <NumberEntry
-                        className="pill-input"
-                        min={3}
-                        max={maxFormesColsForCell(clampFormesCellMm(activeBlock.coordCellMm))}
-                        value={formGrid.cols}
-                        onChange={(event) => {
-                          if (event.currentTarget.value) updateFormesGrid({ coordCols: event.currentTarget.valueAsNumber })
-                        }}
-                      />
-                    </label>
-                    <label>
-                      Hauteur · max {maxFormesRowsForCell(clampFormesCellMm(activeBlock.coordCellMm))}
-                      <NumberEntry
-                        className="pill-input"
-                        min={3}
-                        max={maxFormesRowsForCell(clampFormesCellMm(activeBlock.coordCellMm))}
-                        value={formGrid.rows}
-                        onChange={(event) => {
-                          if (event.currentTarget.value) updateFormesGrid({ coordRows: event.currentTarget.valueAsNumber })
-                        }}
-                      />
-                    </label>
-                  </div>
-                  <div className="coord-param-label">
-                    Côté du carré
-                    <div className="mode-toggle is-3" role="group" aria-label="Côté du carré">
-                      {FORMES_CELL_MM_OPTIONS.map((mm) => (
-                        <button
-                          key={mm}
-                          type="button"
-                          className={clampFormesCellMm(activeBlock.coordCellMm) === mm ? 'active' : ''}
-                          onClick={() => updateFormesGrid({ coordCellMm: mm })}
-                        >
-                          {mm} mm
-                        </button>
-                      ))}
-                    </div>
-                  </div>
                   {composed ? (
                     <>
                       <p className="type-hint muted">
@@ -189,12 +175,7 @@ export function CoordLibreSettings({
                         Chaque forme n’apparaît qu’une fois.
                       </p>
                       <p className="type-hint muted">
-                        {(activeBlock.coordMarks?.length ?? 0)} / {COORD_SHAPES.length} forme
-                        {COORD_SHAPES.length > 1 ? 's' : ''}
-                        {' · '}
-                        {FORMES_MAX_BY_MM[clampFormesCellMm(activeBlock.coordCellMm)].cols} ×{' '}
-                        {FORMES_MAX_BY_MM[clampFormesCellMm(activeBlock.coordCellMm)].rows} au plus à{' '}
-                        {clampFormesCellMm(activeBlock.coordCellMm)} mm.
+                        {(activeBlock.coordMarks?.length ?? 0)} / {CASE_BOARD_SHAPES} formes.
                       </p>
                       {(activeBlock.coordMarks?.length ?? 0) > 0 ? (
                         <button

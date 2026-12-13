@@ -56,7 +56,7 @@ function trail(variant: Trail['variant'], rng: Rng): Trail {
 
 const girls = ['Alina','Aya','Clara','Inès','Laura','Mina','Nora','Sara','Yasmin','Zoé','Éva','Lina','Sofia','Dina']
 const boys = ['Ali','Arthur','Denis','Elias','Gabriel','Ilyas','Karim','Léo','Noé','Omar','Sami','Théo','Yanis','Adam']
-export const snackNames = { filles: girls, garcons: boys }
+const snackNames = { filles: girls, garcons: boys }
 const clueTypes = ['left','right','between'] as const
 export function trailItems(count: number, rng: Rng, variant?: string): MathItem[] {
   return Array.from({ length: count }, () => {
@@ -66,24 +66,21 @@ export function trailItems(count: number, rng: Rng, variant?: string): MathItem[
   })
 }
 
-export function snackItems(count: number, rng: Rng, group?: string): MathItem[] {
-  const only = group === 'filles' || group === 'garcons' ? group : undefined
-  return Array.from({ length: Math.min(count, only ? 10 : 20) }, (_, index) => {
-    const selected = only ?? (index < 10 ? 'filles' : 'garcons')
-    const seats = shuffle(rng,selected === 'filles' ? girls : boys).slice(0,7)
-    const visible = int(rng,0,6)
-    const order = Array.from({ length:7 }, (_,i) => (visible+i)%7)
-    const clues: string[] = []
-    for (let i=1;i<order.length;i++) {
-      const current = seats[order[i]!]!
-      const before = seats[order[i-1]!]!
-      const previous = i > 1 ? seats[order[i-2]!] : undefined
-      const variant = clueTypes[(i+index+int(rng,0,2))%clueTypes.length]
-      if (variant === 'between' && previous) clues.push(`${before} est entre ${previous} et ${current}.`)
-      else if (variant === 'right') clues.push(`${current} dit « ${before} est à ma droite. »`)
-      else clues.push(`${before} dit « ${current} est à ma gauche. »`)
-    }
-    const snack: SnackTable = {group:selected,seats,visible,clues:shuffle(rng,clues),goal:6}
-    return { layout:'text', snackTable:snack, answer:seats[6]! }
-  })
+export function snackItem(rng: Rng, group?: string): MathItem {
+  const selected = group === 'garcons' ? 'garcons' : 'filles'
+  const seats = shuffle(rng, snackNames[selected]).slice(0, 7)
+  const visible = int(rng, 0, 6)
+  const order = Array.from({ length: 7 }, (_, i) => (visible + i) % 7)
+  const clues: string[] = []
+  for (let i = 1; i < order.length; i++) {
+    const current = seats[order[i]!]!
+    const before = seats[order[i - 1]!]!
+    const previous = i > 1 ? seats[order[i - 2]!] : undefined
+    const variant = pick(rng, clueTypes)
+    if (variant === 'between' && previous) clues.push(`${before} est entre ${previous} et ${current}.`)
+    else if (variant === 'right') clues.push(`${current} dit « ${before} est à ma droite. »`)
+    else clues.push(`${before} dit « ${current} est à ma gauche. »`)
+  }
+  const snackTable: SnackTable = { group: selected, seats, visible, clues: shuffle(rng, clues), goal: 6 }
+  return { layout: 'text', snackTable, answer: seats[snackTable.goal]!, hideItemNumber: true }
 }

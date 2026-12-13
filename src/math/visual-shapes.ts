@@ -35,7 +35,7 @@ export const vocabularyShapes = Object.keys(shapeVocabularyPrompts) as Vocabular
 const SHAPE_CHOICE_COUNT = 6
 
 export const isShapeAnswerExercise = (type: string) => type === OBJECT_SHAPES || type === SHAPE_VOCABULARY_PRACTICE
-export const shapeAnswerColumns = (format?: ShapeAnswerFormat) => format === 'image' ? 3 : 2
+export const defaultShapeAnswerFormat = (type: string): ShapeAnswerFormat => type === SHAPE_VOCABULARY_PRACTICE ? 'image' : 'texte'
 export function shapeAnswerInstruction(type: string, format?: ShapeAnswerFormat) {
   const response = format === 'phrase' ? 'Écrivez une phrase pour nommer la forme.' : 'Cochez la forme qui correspond.'
   return (type === OBJECT_SHAPES ? 'Observez la partie indiquée sur chaque objet.' : 'Lisez chaque question.') + '\n' + response
@@ -61,7 +61,7 @@ export const visualShapesTypes: ExerciseType[] = [
   { id: SHAPE_ASSEMBLY, label: 'Assembler des pièces et reconnaître le contour',
     instruction: 'Observez les deux pièces réunies. Suivez le contour extérieur, puis cochez la silhouette obtenue.' },
 ].map(type => ({ ...type, topic: 'figures', description: type.instruction, visual: 'texte', preferredCount: isShapeAnswerExercise(type.id) ? 6 : 4,
-  preferredColumns: 2, maxCount: type.id === SHAPE_VOCABULARY_PRACTICE ? 10 : type.id === OBJECT_SHAPES ? 6 : 4,
+  preferredColumns: isShapeAnswerExercise(type.id) ? 1 : 2, maxCount: type.id === SHAPE_VOCABULARY_PRACTICE ? 10 : type.id === OBJECT_SHAPES ? 6 : 4,
   supportsNumberRange: false }))
 
 export function isVisualShapesPractice(type: string) {
@@ -107,7 +107,7 @@ function vocabularyQuestions(count: number, rng: Rng, format: ShapeAnswerFormat,
   }))
 }
 
-export function visualShapesItems(type: string, count: number, rng: Rng, format: ShapeAnswerFormat = 'texte', selected?: VocabularyShape): MathItem[] {
+export function visualShapesItems(type: string, count: number, rng: Rng, format = defaultShapeAnswerFormat(type), selected?: VocabularyShape): MathItem[] {
   const assemblies = shuffle(rng, Object.keys(compositeShapes) as Extract<VisualShapesPractice, { kind: 'assembly' }>['shape'][])
   const choices = (correct: Shape, pool: readonly Shape[]) => shuffle(rng, [
     correct, ...shuffle(rng, pool.filter(shape => shape !== correct)).slice(0, 2),

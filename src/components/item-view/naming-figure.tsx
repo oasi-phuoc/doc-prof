@@ -1,4 +1,4 @@
-import { useMemo, type CSSProperties } from 'react'
+import { useMemo } from 'react'
 import { GeometryFigure } from '@/components/math/GeometryFigure'
 import { schoolNamedPolygons, type FigureAppearance } from '@/math/figures-school'
 import type { Figure, FigureDims, MathItem, PreviewMode } from '@/math/types'
@@ -54,7 +54,7 @@ export function NamingFigure({ item, mode }: { item: MathItem; mode: PreviewMode
   const src = useMemo(() => item.figure && rasterFigure(item.figure, item.dims, style),
     [item.figure, item.dims, style])
   const solved = mode === 'answers'
-  return <div className="naming-figure" data-shape-reason={Boolean(item.shapeReasonTarget) || undefined} style={{ '--naming-color': style.color } as CSSProperties}>
+  return <div className="naming-figure" data-shape-reason={Boolean(item.shapeReasonTarget) || undefined}>
     <div className="naming-figure-picture">
       {src ? <img src={src} alt="Figure à nommer" width={BOX} height={BOX} />
         : <div style={{ transform: `scale(${Math.max(.52, style.scale)})` }}>

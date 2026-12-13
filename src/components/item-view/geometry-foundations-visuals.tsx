@@ -4,6 +4,7 @@ import { transformWorkshopPath, type WorkshopPath, type WorkshopPoint } from '@/
 import { hiddenCubesExample, solidPlanExample } from '@/math/spatial-reasoning'
 import { townReliefIllustration } from '@/math/town-map-relief'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
+import { WorksheetImage } from '@/components/WorksheetImage'
 import { RulerSegmentFigure } from './guided-practice'
 import { MeasurementScale } from './measurement-practice'
 import { PictureBalance } from './measurement-pictures'
@@ -16,33 +17,29 @@ function drawing(activity: MeasurementWorkshop, label: string) {
   return <MeasurementDrawing activity={activity} alt={label} show />
 }
 
-const mass = { kind: 'mass', unit: 'kg', step: 0.5, tick: 3 } as const
 const capacity = { kind: 'capacity', unit: 'mL', step: 50, tick: 5 } as const
 function DurationClock() {
   return <div className="math-study-duration-clock">
-    <span>Départ<br /><strong>10 h</strong></span>
-    <RasterDiagram viewBox="0 0 100 100" role="img" aria-label="L’aiguille des minutes va du 12 au 3. Il passe 15 minutes.">
+    <RasterDiagram viewBox="0 0 100 100" role="img" aria-label="Le secteur coloré représente la durée.">
       <circle cx="50" cy="50" r="47" fill="#fff" stroke="#30455a" strokeWidth="2" />
       <path d="M50 22 A28 28 0 0 1 78 50 L50 50 Z" fill="#e2ddf6" />
       <path d="M50 22 A28 28 0 0 1 77 43 M73 39 L77 44 L81 39" fill="none" stroke="#533987" strokeWidth="2.5" />
       <path d="M50 50 V24" stroke="#30455a" strokeWidth="2.5" strokeDasharray="3 2" />
       <path d="M35 40 L50 50 H76" fill="none" stroke="#30455a" strokeWidth="3" strokeLinecap="round" />
       <circle cx="50" cy="50" r="3" fill="#30455a" />
-      <g fill="#26394b" textAnchor="middle" fontSize="12" fontWeight="700">
-        <text x="50" y="18">12</text><text x="87" y="54">3</text>
-        <text x="50" y="91">6</text><text x="13" y="54">9</text>
-      </g>
+      <path d="M50 8 V17 M83 50 H92 M50 83 V92 M8 50 H17" stroke="#30455a" strokeWidth="3" />
     </RasterDiagram>
-    <span>Fin<br /><strong>10 h 15</strong></span>
   </div>
 }
 
 const instruments = [
-  { name: 'Règle graduée', quantity: 'Longueur', units: 'cm, m', example: '6 cm',
-    image: <RulerSegmentFigure segment={{ startMm: 0, endMm: 60, guided: false }} fullWidth /> },
-  { name: 'Balance', quantity: 'Masse (poids)', units: 'g, kg', example: '1,5 kg', image: <MeasurementScale scale={mass} /> },
-  { name: 'Verre doseur', quantity: 'Contenance', units: 'mL, L', example: '250 mL', image: <MeasurementScale scale={capacity} /> },
-  { name: 'Minuteur', quantity: 'Durée', units: 's, min', example: '15 min', image: <DurationClock /> },
+  { name: 'Règle graduée', quantity: 'Longueur', units: 'cm, m',
+    image: <WorksheetImage src="/lib/images/maths/collections/problemes-illustres/regle.webp" alt="" /> },
+  { name: 'Balance', quantity: 'Masse (poids)', units: 'g, kg',
+    image: <WorksheetImage src="/lib/images/vocabulaire/objets/balance.webp" alt="" /> },
+  { name: 'Verre doseur', quantity: 'Contenance', units: 'mL, L',
+    image: <WorksheetImage src="/lib/images/maths/grandeurs/choisir-une-unite/doseur.webp" alt="" /> },
+  { name: 'Minuteur', quantity: 'Durée', units: 's, min', image: <DurationClock /> },
 ]
 
 const lShape: WorkshopPath = [[-10, -10], [-3, -10], [-3, 3], [9, 3], [9, 10], [-10, 10]]
@@ -92,9 +89,9 @@ export const geometryFoundationsVisuals: Record<string, ReactNode> = {
   'formes-assembler-contours': <AssembledShapesExample />,
   'grandeurs-identifier': <table className="math-study-measurement-overview">
     <thead><tr><th scope="col">Instrument</th><th scope="col">Ce que je mesure</th><th scope="col">Unités</th><th scope="col">Exemple</th></tr></thead>
-    <tbody>{instruments.map(({ name, quantity, units, example, image }) => <tr key={name}>
+    <tbody>{instruments.map(({ name, quantity, units, image }) => <tr key={name}>
       <th scope="row">{name}</th><td>{quantity}</td><td><strong>{units}</strong></td>
-      <td>{image}<strong>{example}</strong></td>
+      <td>{image}</td>
     </tr>)}</tbody>
   </table>,
   'grandeurs-regle': <div className="math-study-ruler">

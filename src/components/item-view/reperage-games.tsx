@@ -84,17 +84,20 @@ const seats: readonly (readonly [number,number])[] = [[50,2],[82,15],[94,49],[76
 export function SnackTableView({ snack, mode }: { snack: SnackTable; mode: PreviewMode }) {
   const solved = mode === 'answers'
   const names = snack.seats.toSorted((a,b) => a.localeCompare(b,'fr'))
-  return <div className="reperage-game">
+  return <div className="reperage-game snack-game">
     <p>{names.slice(0,-1).join(', ')} et {names.at(-1)} prennent le goûter autour d’une table.</p>
     <p><strong>Lisez</strong> les indices. <strong>Écrivez</strong> un prénom à chaque place.</p>
-    <ul className="snack-clues">
-      {snack.clues.map(clue => <li key={clue}>{clue}</li>)}
-    </ul>
-    <p>Qui prend un gâteau dans le plat ? <strong className="illustrated-blank">{solved ? snack.seats[snack.goal] : ' '}</strong></p>
-    <figure className="snack-seats">
+    <div className="snack-illustration-area"><figure className="snack-seats">
       <img src={art+`gouter-${snack.group}.webp`} alt={`Sept ${snack.group === 'filles' ? 'filles' : 'garçons'} autour de la table. La personne en haut à gauche prend un gâteau.`} />
       {seats.map(([x,y],i) => <span key={i} style={{ '--seat-x': x+'%','--seat-y': y+'%' } as CSSProperties}
         data-seat-answer={solved && i===snack.goal || undefined}>{solved || snack.visible===i ? snack.seats[i] : ' '}</span>)}
-    </figure>
+    </figure></div>
+    <ul className="snack-clues">
+      {snack.clues.map(clue => <li key={clue}>{clue}</li>)}
+    </ul>
+    <div className="snack-question">
+      <p>Qui prend un gâteau dans le plat ?</p>
+      <span className="answer-line-field">{solved ? snack.seats[snack.goal] : ' '}</span>
+    </div>
   </div>
 }

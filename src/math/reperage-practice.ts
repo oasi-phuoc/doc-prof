@@ -3,6 +3,7 @@ import { formatAxesCoord } from './coord-reperage'
 import { arrows } from './reperage-games'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { CoordScene, Difficulty, ExerciseType, MathItem } from './types'
+import { positionSceneInstruction, type PositionScene } from './position-scenes'
 
 export const reperageExercises = {
   positions: 'reperage-positions-images',
@@ -18,7 +19,7 @@ const type = (id: string, label: string, instruction: string, preferredCount: nu
 })
 
 export const reperagePracticeTypes = [
-  type(reperageExercises.positions, 'Situer les objets en images', 'Observez les objets. Entourez le nom de l’objet demandé.', 6),
+  type(reperageExercises.positions, 'Situer les objets en images', positionSceneInstruction('image'), 2, 1),
   type(reperageExercises.missingArrow, 'Trouver la flèche manquante', 'Suivez les flèches du départ à l’arrivée. Entourez la flèche manquante.', 4),
   type(reperageExercises.positiveAxes, 'Lire un repère à axes positifs', 'Lisez d’abord l’axe horizontal, puis l’axe vertical. Entourez les coordonnées de P.', 4),
   type(reperageExercises.quadrants, 'Reconnaître les cadrans et les axes', 'Situez chaque point. Entourez la réponse qui convient.', 6),
@@ -45,6 +46,7 @@ export const missingArrowBoard = { columns: 6, rows: 5 } as const
 
 export type ReperageVisual =
   | { kind: 'positions'; center: Picture; neighbors: Picture[] }
+  | PositionScene
   | { kind: 'arrows'; cells: Point[]; steps: Arrow[]; missing: number }
   | { kind: 'axes'; scene: CoordScene }
 
@@ -116,6 +118,7 @@ function pointArea(rng: Rng, area: number): MathItem {
 const alignmentVectors: readonly Point[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }, { x: 1, y: -1 }]
 
 export function updatedReperageVisual(item: MathItem, type: string, visual: ReperageVisual, direction?: number): MathItem | string {
+  if (visual.kind === 'position-scene') return item
   const question = (next: ReperageVisual, prompt: string, answer: string, options: readonly string[]) => ({
     ...item, reperageVisual: next, prompt, answer,
     options: [...new Set(options)].map((_, i, all) => all[(i + all.length - (item.options?.indexOf(item.answer) ?? 0) % all.length) % all.length]!),

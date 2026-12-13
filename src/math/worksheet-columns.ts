@@ -14,8 +14,9 @@ import { FRACTION_STRIPS } from './fraction-exercises'
 import { isMathCardPractice, DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, isDecimalSurfaceCalculation, isIntegerTrackPractice } from './worksheet-practice'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
 import { PERCENTAGE_BENCHMARKS } from './percentage-practice'
-import { isShapeAnswerExercise, shapeAnswerColumns } from './visual-shapes'
+import { isShapeAnswerExercise } from './visual-shapes'
 import { CHOOSE_MEASUREMENT_UNIT } from './measurement-practice'
+import { reperageExercises } from './reperage-practice'
 
 const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
   'vocab-table', 'letter-grid', 'syllable-table', 'vocab-match', 'syllable-complete',
@@ -24,8 +25,8 @@ const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
 ])
 
 export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
-  if (exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT) return 1
-  if (isShapeAnswerExercise(exerciseType)) return columns ?? shapeAnswerColumns()
+  if (exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||
+    isShapeAnswerExercise(exerciseType) || exerciseType === reperageExercises.positions) return 1
   if (isMathCardPractice(exerciseType)) return Math.min(columns ?? 2, 2)
   if (exerciseType === DECIMAL_EQUAL_RESULTS || isDecimalSurfaceCalculation(exerciseType)) return 1
   if ([FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, FRACTION_STRIPS, 'multiples-reconnaitre', 'decimaux-droite-graduee', 'decimaux-bonne-place'].includes(exerciseType) || isIntegerTrackPractice(exerciseType)) return 1

@@ -16,7 +16,7 @@ export const measurementTheoryParts = [
       'J’écris 6 cm. Je donne le nombre et son unité.',
     ],
     example: '',
-    visualAlt: 'Une règle indique 6 cm, une balance 1,5 kg et un verre doseur 250 mL. Le minuteur mesure 15 min, de 10 h à 10 h 15.',
+    visualAlt: 'Une règle graduée, une balance, un verre doseur et un minuteur.',
   },
   {
     illustration: 'grandeurs-masse',

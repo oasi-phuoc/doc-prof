@@ -133,18 +133,23 @@ function GridFigure({ practice, answers }: { practice: GridPractice; answers: bo
   const seed = Array.from({ length: columns }, (_, i) => i)
   const bands = Array.from({ length: rows }, (_, i) => i)
   const circular = grid === 'circle'
-  const pitch = 23, shear = grid === 'oblique' ? 11 : 0
+  const pitch = 23, shear = grid === 'oblique' ? 8 : 0
+  const { boardLayout, caseMm } = practice
+  const labelsOnRight = boardLayout?.rowLabels === 'right'
+  const labelsOnBottom = boardLayout?.columnLabels === 'bottom'
   const maximum = rows * pitch, center = maximum + 30
   const point = (x: number, y: number): Point => {
     const angle = 2 * Math.PI * x / columns - Math.PI / 2
     return circular ? [center + Math.cos(angle) * y, center + Math.sin(angle) * y]
-      : [23 + x * pitch + y * shear / pitch, 21 + y]
+      : [23 + x * pitch + y * shear / pitch, (labelsOnBottom ? 8 : 21) + y]
   }
-  const width = circular ? 2 * center : 33 + columns * pitch + rows * shear
-  const h = circular ? width : 30 + rows * pitch
+  const width = circular ? 2 * center : (labelsOnRight ? 46 : 33) + columns * pitch + rows * shear
+  const h = circular ? width : (labelsOnBottom ? 31 : 30) + rows * pitch
   const line = (from: Point, to: Point, key: string) => <line key={key} x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} />
   const tag = ([x, y]: Point, value: string | number, key: string) => <text key={key} x={x} y={y + 4} textAnchor="middle">{value}</text>
-  return <RasterDiagram className="spatial-grid-figure" viewBox={`0 0 ${width} ${h}`} role="img"
+  return <RasterDiagram className={`spatial-grid-figure${boardLayout ? ' is-adjustable' : ''}`}
+    width={caseMm ? `${width * caseMm / pitch}mm` : undefined} height={caseMm ? `${h * caseMm / pitch}mm` : undefined}
+    viewBox={`0 0 ${width} ${h}`} role="img"
     aria-label={`${circular ? `${columns} lignes et ${rows} cercles` : `${columns} colonnes et ${rows} lignes`}. ${marks.map(mark => `${symbolNames[mark.symbol]} est en ${gridCode(mark)}`).join('. ')}.`}>
     <g fill="none" stroke="#454f5a" strokeWidth="1.25">
       {circular ? <>
@@ -155,9 +160,13 @@ function GridFigure({ practice, answers }: { practice: GridPractice; answers: bo
         {[...bands, rows].map(i => line(point(0, i * pitch), point(columns, i * pitch), `row-${i}`))}
       </>}
     </g>
-    <g fill="#222a38" stroke="#fff" strokeWidth="3" paintOrder="stroke" fontWeight="700" fontSize="12">
-      {seed.map(i => tag(circular ? point(i, maximum + 18) : [point(i + .5, 0)[0], 9], choiceLetter(i), `letter-${i}`))}
-      {bands.map(i => tag(circular ? point(-.5, (i + 1) * pitch) : [point(0, (i + .5) * pitch)[0] - 11, point(0, (i + .5) * pitch)[1]], i + 1, `number-${i}`))}
+    <g fill={boardLayout ? 'var(--purple)' : '#222a38'} stroke="#fff" strokeWidth="3" paintOrder="stroke" fontWeight="700" fontSize="12">
+      {seed.map(i => tag(circular ? point(i, maximum + 18) :
+        [point(i + .5, labelsOnBottom ? maximum : 0)[0], labelsOnBottom ? maximum + 20 : 9], choiceLetter(i), `letter-${i}`))}
+      {bands.map(i => {
+        const at = point(labelsOnRight ? columns : 0, (i + .5) * pitch)
+        return tag(circular ? point(-.5, (i + 1) * pitch) : [at[0] + (labelsOnRight ? 12 : -11), at[1]], i + 1, `number-${i}`)
+      })}
     </g>
     {marks.map(mark => {
       const [x, y] = circular ? point(mark.x, (mark.y + 1) * pitch) : point(mark.x + .5, (mark.y + .5) * pitch)
@@ -342,9 +351,14 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
   </div>
   if (practice.kind === 'grid') return <div className="spatial-reasoning">
     <GridFigure practice={practice} answers={answers} />
-    <ol className="spatial-grid-questions">
-      {practice.read.map(mark => <li key={mark.symbol}>Où se trouve <strong>{symbolNames[mark.symbol]}</strong> ? <ShortAnswer>{answers ? gridCode(mark) : undefined}</ShortAnswer></li>)}
-      {practice.place.map(mark => <li key={mark.symbol}>Dessinez <strong>{symbolNames[mark.symbol]}</strong> en <strong>{gridCode(mark)}</strong>.</li>)}
+    <ol className={`spatial-grid-questions${practice.boardLayout ? ' is-aligned' : ''}`}>
+      {practice.read.map(mark => <li key={mark.symbol}><div>
+        <span>Où se trouve <strong>{symbolNames[mark.symbol]}</strong> ?</span>{' '}
+        <ShortAnswer>{answers ? gridCode(mark) : undefined}</ShortAnswer>
+      </div></li>)}
+      {practice.place.map(mark => <li key={mark.symbol}><div>
+        <span>Dessinez <strong>{symbolNames[mark.symbol]}</strong> en</span>{' '}<strong>{gridCode(mark)}.</strong>
+      </div></li>)}
     </ol>
   </div>
   if (practice.kind === 'cameras') return <div className="spatial-reasoning">

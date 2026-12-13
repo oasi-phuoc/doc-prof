@@ -7,19 +7,36 @@
 .trail-arrows img { width: 8mm; height: 6mm; object-fit: contain; }
 .trail-board { display: block; width: min(100%, 132mm); max-height: 120mm; margin: 0 auto .35em; object-fit: contain; }
 .reperage-game[data-game="damier"] .trail-board { width: min(100%, 90mm); }
-.snack-clues { list-style: disc; margin: .15em 0 .35em 1.15em; padding: 0; }
-.snack-seats { position: relative; margin: 0 auto; width: min(100%, 105mm); }
-.snack-seats > img { width: 100%; display: block; }
+.sheet-body > [data-exercise-type="reperage-gouter"] {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: 25px;
+}
+[data-exercise-type="reperage-gouter"] .exercise-grid { flex: 1 1 0; min-height: 0; grid-auto-rows: minmax(0, 1fr); }
+[data-exercise-type="reperage-gouter"] :is(.exercise-item, .item-content) { height: 100%; min-height: 0; }
+.snack-game { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.snack-illustration-area {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  flex: 1 1 0;
+  min-height: 0;
+  padding-block: 25px;
+}
+.snack-clues { list-style: disc; margin: 0 0 1em 1.2em; padding: 0; }
+.snack-seats { position: relative; margin: 0; width: min(88cqw, 100cqh); aspect-ratio: 1; }
+.snack-seats > img { width: 86%; height: 100%; display: block; object-fit: contain; margin-inline: auto; }
+.snack-question { margin-top: auto; }
+.snack-question .answer-line-field { display: flex; width: 100%; }
 .snack-seats > span { position: absolute; left: var(--seat-x); top: var(--seat-y); transform: translate(-50%,-50%); min-width: 13mm; padding: .1em .3em; border: 1px solid #627284; border-radius: .3em; text-align: center; background: #fff; font-size: .82em; }
 .snack-seats [data-seat-answer] { background: var(--math-answer-fill, #e0f3e5); color: var(--math-answer-color, #235743); font-weight: 800; }
 .a5-half .reperage-game { font-size: .84em; line-height: 1.2; }
 .a5-half .trail-example { grid-template-columns: 13mm 1fr 18mm; }
 .a5-half .trail-example img { height: 15mm; }
 .a5-half .trail-board { max-height: 56mm; }
-.a5-half .snack-seats { width: min(100%, 61mm); }
-.snack-seats > img { width: 86%; margin-inline: auto; }
 .a5-half .reperage-game { font-size: 9pt; }
 .a5-half .trail-example img { height: 11mm; }
 .a5-half .reperage-game[data-game="pirate"] .trail-board { max-height: 44mm; }
-.a5-half .snack-seats { width: min(100%, 50mm); }
 .a5-half .snack-seats > span { font-size: 7.6pt; min-width: 10mm; }

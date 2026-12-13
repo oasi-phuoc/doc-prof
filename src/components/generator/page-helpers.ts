@@ -59,7 +59,6 @@ import {
   DEFAULT_CELL_MM,
   DEFAULT_FORMES_CELL_MM,
   DEFAULT_UNIT_SQUARES,
-  coordSizeFor,
   isReperageCadrans,
   isReperageConstruire,
   isReperageDroites,
@@ -228,7 +227,6 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     prev?.exerciseType === type.id && prev.gameSeriesName
       ? prev.gameSeriesName
       : seriesDefaults[type.id]
-  const coordSize = coordSizeFor('moyen')
   return {
     countingFrenchCase: prev?.exerciseType === type.id ? prev?.countingFrenchCase : undefined,
     countingChoiceCount: prev?.exerciseType === type.id ? prev.countingChoiceCount : undefined,
@@ -623,8 +621,8 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     ...(isFormes
       ? {
           coordLibre: false,
-          coordCols: coordSize.cols,
-          coordRows: coordSize.rows,
+          coordCols: 7,
+          coordRows: 7,
           coordAxis: 'letters' as const,
           coordMarks: [],
           coordRange: undefined,

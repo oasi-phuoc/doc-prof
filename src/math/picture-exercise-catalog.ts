@@ -2,7 +2,7 @@ import { COMPARISON_PORTRAIT_LIMIT, comparisonTypes as c, COMPARISON_TOPIC, port
 import { countingTypes as n, FRENCH_COUNTING_INSTRUCTION, MATCHING_PAIRS_DEFAULT, MATCHING_PAIRS_MAX,
   NUMBER_LINE_COUNTING_VARIANTS, NUMBER_WRITING_INSTRUCTIONS } from './counting'
 import { NUMBER_SEQUENCES_TOPIC } from './numeracy-workshop'
-import { measurementTypes as g, MEASUREMENT_TOPIC } from './measurement-pictures'
+import { measurementTypes as g, MEASUREMENT_TOPIC, WEIGHT_CLUES_INSTRUCTION } from './measurement-pictures'
 import { PETANQUE_DEFAULT_BALLS, PETANQUE_INSTRUCTION, PETANQUE_MAX_BALLS } from './petanque'
 import { BEACH_DEFAULT_SWIMMERS, BEACH_INSTRUCTION, BEACH_MAX_SWIMMERS } from './beach'
 import { beeMazeInstruction, blackjackInstruction, feederInstruction, pictureMathTypes as p } from './arithmetic-pictures'
@@ -123,8 +123,7 @@ export const measurementPractices = [
   practice(g.beach, MEASUREMENT_TOPIC, 'La plage', BEACH_INSTRUCTION, BEACH_DEFAULT_SWIMMERS, BEACH_MAX_SWIMMERS),
   practice(g.dough, MEASUREMENT_TOPIC, 'La bonne pâte',
     'Sur chaque balance, le plateau de la forme la plus lourde descend. Observe les balances et réponds.', 2, 6),
-  practice(g.weights, MEASUREMENT_TOPIC, 'Les balances',
-    'Lis les indices. Classe les formes de la plus lourde à la plus légère. Écris le rang sous chaque forme.', 1),
+  practice(g.weights, MEASUREMENT_TOPIC, 'Les balances', WEIGHT_CLUES_INSTRUCTION, 1),
   practice(g.liquid, MEASUREMENT_TOPIC, 'Tous ces récipients', 'Les quatre récipients sont identiques. Entoure celui qui contient le moins d’eau. Classe ensuite les récipients du plus rempli au moins rempli.', 1),
 ]
 

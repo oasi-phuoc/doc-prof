@@ -16,7 +16,7 @@ import { BROKEN_LINES, buildBrokenLines } from './broken-lines'
 import { removePrintScaleInstruction } from './instructions'
 import { buildContours, CONTOURS_PER_SHEET, contourValues, FIGURE_CONTOURS } from './geometry-contours'
 import { SCHOOL_NAMING_COUNT, SCHOOL_NAMING_INK } from './figures-school'
-import { isShapeAnswerExercise, OBJECT_SHAPES, SHAPE_ANSWER_FORMATS, shapeAnswerColumns,
+import { defaultShapeAnswerFormat, isShapeAnswerExercise, OBJECT_SHAPES, SHAPE_ANSWER_FORMATS,
   shapeAnswerInstruction, visualShapesItems, withShapeAnswerFormat, type ShapeAnswerFormat } from './visual-shapes'
 import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
 import { isPercentagePractice, percentagePracticeInstruction } from './percentage-practice'
@@ -44,10 +44,13 @@ import { groupedProblemItems, isGroupedProblem, problemFamilyMinimumCount } from
 import { reviseSavedProblemWording } from './problem-number-source'
 import { isShortProblemType } from './short-problems'
 import { comparisonOperations, isConfigurableArithmeticLine } from './line-arithmetic'
-import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
+import { GRID_TRAILS, SNACK_TABLE, snackItem, trailItems } from './reperage-games'
+import { reperageExercises } from './reperage-practice'
+import { positionSceneInstruction, positionSceneItems } from './position-scenes'
+import { OBLIQUE_GRID, obliqueGridItem } from './spatial-reasoning'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopVariant, DECIMAL_SURFACES, isComparisonWorkshop, isNumberLineWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, numberWorkshopAnswer, THROWING_GAME } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop,
-  isSquareCloud, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, restoreShapeSearch, shapeSearchCounts, SUPERPOSITION_WORKSHOP } from './geometry-workshop'
+  isSimpleColoringMosaic, isSquareCloud, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, restoreShapeSearch, shapeSearchCounts, SUPERPOSITION_WORKSHOP } from './geometry-workshop'
 import { townMapItem, townMapPresentationFor } from './town-map'
 import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
@@ -88,7 +91,7 @@ import { worksheetValueError, worksheetValueRange } from './worksheet-values'
 import { REPEATED_ADDITION } from './number-representations'
 import { generateConstruire } from './coord-construire'
 import { generateDroites } from './coord-droites'
-import { tryGenerateReperage } from './coord-reperage'
+import { DEFAULT_COORD_BOARD_LAYOUT, isReperageFormes, tryGenerateReperage } from './coord-reperage'
 import { generateTransformations, isTransformationExercise } from './coord-transformations'
 import { tryGenerateSoutienBatch } from '@/francais/soutien/generate'
 import { paginateSoutienAudioA5 } from '@/francais/soutien/audio-pagination'
@@ -419,7 +422,14 @@ function buildSingleBlock(
       })),
     }
   }
-  const reperage = tryGenerateReperage(config, rng)
+  if (config.exerciseType === reperageExercises.positions) {
+    const format = config.shapeAnswerFormat ?? 'image'
+    return { title: fallbackTitle, instruction: positionSceneInstruction(format), items: positionSceneItems(config.count, rng, format) }
+  }
+  if (config.exerciseType === OBLIQUE_GRID) return { title: fallbackTitle,
+    instruction: type?.instruction ?? '', items: [obliqueGridItem(config, rng)] }
+  const reperage = tryGenerateReperage(isReperageFormes(config.exerciseType)
+    ? { ...config, coordBoardLayout: config.coordBoardLayout ?? DEFAULT_COORD_BOARD_LAYOUT } : config, rng)
   if (reperage) {
     return { title: fallbackTitle, instruction: reperage.instruction, items: reperage.items }
   }
@@ -563,7 +573,7 @@ function buildSingleBlock(
   if (config.exerciseType === GRID_TRAILS || config.exerciseType === SNACK_TABLE) return {
     title: fallbackTitle, instruction: '',
     items: config.exerciseType === GRID_TRAILS ? trailItems(config.count, rng, config.reperageVariant)
-      : snackItems(config.count, rng, config.reperageVariant),
+      : [snackItem(rng, config.reperageVariant)],
   }
   const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement,
     config.beamNumberCount, config.comparisonNumberCount, config.comparisonPlainNumbers, difficulty, values, config.decimalLineKnownCount)
@@ -769,12 +779,18 @@ export function buildPage(
       block.exerciseType === BEACH && /^Mesurez? chaque distance entre les deux points noirs\.\s+Écri(?:s|vez) les lettres dans l[’']ordre/u.test(savedInstruction ?? '') ||
       block.exerciseType === BROKEN_LINES && /^Comparez? les longueurs des trajets\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === BALANCE_WEIGHTS && ['Observez la balance.', 'Observez la balance. Lisez les masses des poids en grammes.'].includes(savedInstruction ?? '') ||
+      block.exerciseType === measurementTypes.weights &&
+        /^Lis(?:ez)? les indices\. Classez? les formes de la plus lourde à la plus légère\. Écri(?:s|vez) le rang sous chaque forme\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === MEASURE_UNIT_STRIP &&
         /^(?:Reportez? la longueur de la bande colorée\.)?$/u.test(savedInstruction?.trim() ?? '') ||
       block.exerciseType === geometryPractice.units &&
         savedInstruction === 'Comparez les deux bandes. Comptez les unités de chaque taille.' ||
       block.exerciseType === MEASUREMENT_RULER &&
         savedInstruction === 'Lisez la règle dessinée. Calculez la longueur de chaque segment.' ||
+      block.exerciseType === reperageExercises.positions && (
+        savedInstruction === 'Observez les objets. Entourez le nom de l’objet demandé.' ||
+        savedInstruction === positionSceneInstruction('image') || savedInstruction === positionSceneInstruction('phrase')
+      ) ||
       isShapeAnswerExercise(block.exerciseType) && (
         (Object.keys(SHAPE_ANSWER_FORMATS) as ShapeAnswerFormat[]).some(format =>
           savedInstruction === shapeAnswerInstruction(block.exerciseType, format)) ||
@@ -817,7 +833,9 @@ export function buildPage(
         savedInstruction === 'Suis les flèches. Fais le calcul. Écris chaque résultat dans la case suivante.' ||
         savedInstruction === 'Suivez les flèches. Effectuez chaque calcul. Écrivez le résultat dans la boucle suivante.'
       ) ||
-      block.exerciseType === MOSAIC_WORKSHOP && /^Colorie les carrés en [^\n]+\nColorie les autres rectangles en [^\n]+\nColorie les triangles en [^\n]+$/u.test(savedInstruction ?? '') ||
+      block.exerciseType === MOSAIC_WORKSHOP &&
+        block.libreItems?.some(item => item.geometryWorkshop && !isSimpleColoringMosaic(item.geometryWorkshop)) &&
+        /^Colorie(?:z)? les carrés en [^\n]+\nColorie(?:z)? les autres rectangles en [^\n]+\nColorie(?:z)? les triangles en [^\n]+$/u.test(savedInstruction ?? '') ||
       block.exerciseType === POINT_CLOUD_WORKSHOP && /^Relie (?:des points pour trouver tous les carrés|quatre points pour dessiner un rectangle)/u.test(savedInstruction ?? '') ||
       block.exerciseType === pictureMathTypes.paths &&
         savedInstruction === 'Calcule les soustractions. Lis le nombre sous chaque animal. Colorie son chemin jusqu’à son petit. Utilise une couleur différente pour chaque animal.'
@@ -927,16 +945,34 @@ export function buildPage(
     const firstWorkshop = displayedItems[0]?.measurementWorkshop
     const sharedUnitLengths = block.exerciseType === geometryPractice.units && firstWorkshop
       ? twoUnitWorkshopData(firstWorkshop)?.lengths : undefined
-    const items = displayedItems.map<MathItem>((originalItem, index) => {
+    const items = (block.exerciseType === SNACK_TABLE ? displayedItems.slice(0, 1) : displayedItems).map<MathItem>((originalItem, index) => {
+      if (block.exerciseType === SNACK_TABLE) return { ...originalItem, hideItemNumber: true }
+      if (block.exerciseType === OBLIQUE_GRID) {
+        const current = originalItem.spatialReasoning
+        const fresh = result.items[index]?.spatialReasoning
+        if (current?.kind === 'grid' && fresh?.kind === 'grid') {
+          if ([...current.read, ...current.place].some(mark => mark.x >= fresh.columns || mark.y >= fresh.rows)) {
+            return { ...originalItem, ...result.items[index]! }
+          }
+          return { ...originalItem, spatialReasoning: { ...fresh, read: current.read, place: current.place } }
+        }
+      }
       if (block.exerciseType === MEASUREMENT_RULER && originalItem.rulerSegment && !originalItem.rulerSegment.unit) {
         const unit = originalItem.prompt?.includes('en mm.') || originalItem.answer.endsWith(' mm.') ? 'mm' : 'cm'
         const oldPrompt = /^(?:Lisez les graduations sous les deux points\.\s+Calculez|Écrivez) la longueur (?:du segment )?en (?:cm|mm)\.$/u
         originalItem = { ...originalItem, rulerSegment: { ...originalItem.rulerSegment, unit },
           prompt: oldPrompt.test(originalItem.prompt ?? '') ? undefined : originalItem.prompt }
       }
+      if (block.exerciseType === reperageExercises.positions) {
+        const visual = originalItem.reperageVisual
+        if (visual?.kind === 'position-scene') return { ...originalItem, hideItemNumber: true,
+          reperageVisual: { ...visual, format: block.shapeAnswerFormat ?? 'image' } }
+        const fresh = result.items[index]
+        if (fresh) return { ...originalItem, ...fresh, prompt: undefined, options: undefined }
+      }
       const shapePractice = originalItem.worksheetPractice?.visualShapes
       if (isShapeAnswerExercise(block.exerciseType) && shapePractice && shapePractice.kind !== 'assembly') {
-        const visualShapes = withShapeAnswerFormat(shapePractice, block.shapeAnswerFormat ?? 'texte')
+        const visualShapes = withShapeAnswerFormat(shapePractice, block.shapeAnswerFormat ?? defaultShapeAnswerFormat(block.exerciseType))
         originalItem = { ...originalItem, worksheetPractice: { ...originalItem.worksheetPractice, visualShapes } }
       }
       if (block.exerciseType === FIGURE_CONTOURS && originalItem.measurementWorkshop &&
@@ -1003,8 +1039,12 @@ export function buildPage(
           originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
         }
       }
-      if (block.exerciseType === 'figures-nommer' && originalItem.figureAppearance) {
-        originalItem = { ...originalItem, figureAppearance: { ...originalItem.figureAppearance, color: SCHOOL_NAMING_INK } }
+      if (block.exerciseType === 'figures-nommer') {
+        const savedAppearance = originalItem.figureAppearance
+        const generatedAppearance = result.items[index]?.figureAppearance
+        if (generatedAppearance && (!savedAppearance || savedAppearance.color === SCHOOL_NAMING_INK)) {
+          originalItem = { ...originalItem, figureAppearance: { ...generatedAppearance, ...savedAppearance, color: generatedAppearance.color } }
+        }
       }
       if (originalItem.cscTask?.kind === 'connect-points') {
         originalItem = { ...originalItem, answer: cscConnectAnswer(originalItem.cscTask.points) }
@@ -1053,7 +1093,7 @@ export function buildPage(
         if (block.exerciseType === CIRCLE_SHAPE_WORKSHOP) {
           return { ...sanitized, geometryWorkshop: restoreShapeSearch(currentWorkshop, freshWorkshop), answer }
         }
-        if (block.exerciseType === MOSAIC_WORKSHOP && !currentWorkshop.mosaic) {
+        if (block.exerciseType === MOSAIC_WORKSHOP && !isSimpleColoringMosaic(currentWorkshop)) {
           return { ...sanitized, geometryWorkshop: freshWorkshop, answer }
         }
         if (block.exerciseType === POINT_CLOUD_WORKSHOP) {
@@ -1303,8 +1343,7 @@ export function buildPage(
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
       sourceQuestionCount: items.length,
-      columns: block.exerciseType === CHOOSE_MEASUREMENT_UNIT || isSingleMeasurementScene(block.exerciseType) ? 1
-        : isShapeAnswerExercise(block.exerciseType) ? shapeAnswerColumns(block.shapeAnswerFormat)
+      columns: block.exerciseType === CHOOSE_MEASUREMENT_UNIT || isSingleMeasurementScene(block.exerciseType) || isShapeAnswerExercise(block.exerciseType) ? 1
         : block.exerciseType === DECIMAL_SURFACES || isMathCardPractice(block.exerciseType) ? block.columns
         : isCrossedNumbers(block.exerciseType) || items.some(item => item.worksheetPractice?.priority) ? 2
         : isTopicGlossary || combineDigits || config.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
@@ -1425,7 +1464,7 @@ export function worksheetActivityCanContinue(type: string): boolean {
   return isWorksheetPractice(type) || isMeasurementWorkshop(type) || chartExerciseTypes.some(entry => entry.id === type) || isFalcProblem(type) || Object.values<string>(mentalTypes).includes(type) || Boolean(picturePracticeCapacity(type, false)) ||
     isMathTopicGlossary(type) || isProblemStudyType(type) || isNumberWorkshop(type) || isIllustratedArithmetic(type) || isConfigurableArithmeticLine(type) ||
     isGeometryWorkshop(type) || isFigureConstructionType(type) || type === MEASUREMENT_RULER ||
-    [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, SIDE_VIEW, TOP_VIEW,
+    [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, SIDE_VIEW, TOP_VIEW,
       'nombres-groupements', 'figures-nommer'].includes(type)
 }
 
@@ -1439,6 +1478,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   noHeader: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
+  if (type === reperageExercises.positions) return a5 ? 1 : 2
   if (type === FIGURE_CONTOURS) return a5 ? 1 : CONTOURS_PER_SHEET
   if (type === MEASURE_SEGMENTS) return a5 ? 1 : SEGMENT_FIGURES_PER_SHEET
   if (type === TRACE_SEGMENTS) return a5 ? 1 : TRACE_FIGURES_PER_SHEET
@@ -1540,7 +1580,8 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
             hasSoutienOrderFilters(block)) soutienOrders.add(worksheetBlock)
       })
     }
-    const flowsWithMath = (block: WorksheetBlock) => isMathCardPractice(block.exerciseType) || page.domain === 'algèbre' &&
+    const flowsWithMath = (block: WorksheetBlock) => isShapeAnswerExercise(block.exerciseType) ||
+      isMathCardPractice(block.exerciseType) || page.domain === 'algèbre' &&
       ![CONNECT_NUMBERS, COUNT_COLLECTIONS, LARGE_COLLECTIONS, THROWING_GAME, NUMBER_RIDDLES].includes(block.exerciseType) &&
       !(block.items[0]?.numberWorkshop?.kind === 'group' && (block.items[0].numberWorkshop.circle || block.items[0].numberWorkshop.frogs)) &&
       !isMathTopicGlossary(block.exerciseType) &&

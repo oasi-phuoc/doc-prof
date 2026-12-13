@@ -21,13 +21,14 @@ import { COMPLEX_PROBLEMS, complexProblemOptions } from '@/math/complex-problems
 import { groupedProblemOperationFilter, groupedProblemOperations, groupedProblemOptions, groupedProblemQuestionLimit, isGroupedProblemSource,
   problemFamilyDefaultCount, problemSelectionForOperations } from '@/math/grouped-problems'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
+import { reperageExercises } from '@/math/reperage-practice'
 import { PARK_PERIMETER } from '@/math/park-perimeter'
 import { parkScenesForVariant } from '@/math/park-perimeter-scenes'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, countingCollectionTemplateFor } from '@/math/counting-collections'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, isDecimalClueLine, isNumberLineWorkshop, NUMBER_SEQUENCE, SEQUENCE_STEP_DISPLAYS, sequenceStepLimit, type NumeracyVariantType, type SequenceStepDisplay } from '@/math/numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, POINT_CLOUD_WORKSHOP, SHAPE_SEARCH_CAPACITY, shapeSearchCounts, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
-import { isShapeAnswerExercise, SHAPE_ANSWER_FORMATS, SHAPE_VOCABULARY_PRACTICE, shapeAnswerColumns,
+import { defaultShapeAnswerFormat, isShapeAnswerExercise, SHAPE_ANSWER_FORMATS, SHAPE_VOCABULARY_PRACTICE,
   visualShapeName, vocabularyShapes, type ShapeAnswerFormat, type VocabularyShape } from '@/math/visual-shapes'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticVariants, pictureMathTypes } from '@/math/arithmetic-pictures'
@@ -236,8 +237,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const schoolColumn = isSchoolColumn(activeBlock.exerciseType)
   const operationTable = isOperationTable(activeBlock.exerciseType)
   const mentalArithmetic = isMentalArithmetic(activeBlock.exerciseType)
-  const hasVariant = Boolean(mentalArithmetic || schoolColumn || operationTable || isCountingCollection || fractionDenominatorLabel || numeracyVariants || comparisonFormat || workshopVariants ||
-    [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, COMPLETE_FIGURES, SHAPE_REASONS,
+  const hasVariant = Boolean(mentalArithmetic || schoolColumn || operationTable || isCountingCollection || fractionDenominatorLabel || numeracyVariants ||
+    comparisonFormat || workshopVariants || isReperageFormes(activeBlock.exerciseType) ||
+    [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, COMPLETE_FIGURES, SHAPE_REASONS,
       DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
   const currentProblemSource = isGroupedProblemSource(activeBlock.exerciseType) ? exerciseTypeById[activeBlock.exerciseType] : undefined
   const visibleTypeChoices = activePage.domain === 'santé'
@@ -570,11 +572,17 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {activeBlock.exerciseType === SNACK_TABLE && (
-                <SelectBox label="Variante" value={activeBlock.reperageVariant ?? 'tous'}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), reperageVariant: value, count: value === 'tous' ? 20 : 10 })}>
-                  <option value="tous">20 cas · filles et garçons</option>
-                  <option value="filles">10 cas avec des filles</option>
-                  <option value="garcons">10 cas avec des garçons</option>
+                <SelectBox label="Variante" value={activeBlock.reperageVariant === 'garcons' ? 'garcons' : 'filles'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), reperageVariant: value, count: 1 })}>
+                  <option value="filles">Filles</option>
+                  <option value="garcons">Garçons</option>
+                </SelectBox>
+              )}
+              {isReperageFormes(activeBlock.exerciseType) && (
+                <SelectBox label="Variante" value={activeBlock.exerciseType === 'reperage-placer' || activeBlock.reperageVariant === 'placer' ? 'placer' : 'lire'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), exerciseType: 'reperage-lire', reperageVariant: value })}>
+                  <option value="lire">Lire les codes des cases</option>
+                  <option value="placer">Placer des formes</option>
                 </SelectBox>
               )}
               {workshopVariants && (
@@ -1039,10 +1047,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {Array.from({ length: 8 }, (_, i) => i + 1).map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
               )}
-              {isShapeAnswerExercise(activeBlock.exerciseType) && (
-                <SelectBox label="Format" value={activeBlock.shapeAnswerFormat ?? 'texte'} onChange={value => {
+              {(isShapeAnswerExercise(activeBlock.exerciseType) || activeBlock.exerciseType === reperageExercises.positions) && (
+                <SelectBox label={activeBlock.exerciseType === reperageExercises.positions ? 'Variante' : 'Format'} value={activeBlock.shapeAnswerFormat ??
+                  (activeBlock.exerciseType === reperageExercises.positions ? 'image' : defaultShapeAnswerFormat(activeBlock.exerciseType))} onChange={value => {
                   const format = value as ShapeAnswerFormat
-                  updatePage({ shapeAnswerFormat: format, columns: shapeAnswerColumns(format) })
+                  updatePage({ shapeAnswerFormat: format, columns: 1 })
                 }}>
                   {Object.entries(SHAPE_ANSWER_FORMATS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>

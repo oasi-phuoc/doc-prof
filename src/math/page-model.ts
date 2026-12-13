@@ -165,6 +165,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     coordCols: page.coordCols,
     coordRows: page.coordRows,
     coordAxis: page.coordAxis,
+    coordBoardLayout: page.coordBoardLayout,
     coordSymmetryAxis: page.coordSymmetryAxis,
     coordMarks: page.coordMarks,
     coordRange: page.coordRange,

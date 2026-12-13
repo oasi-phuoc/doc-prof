@@ -1,5 +1,5 @@
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
-import { paperFigureArea, paperFigures, volumeLabels, type MeasurementPicture } from './measurement-pictures'
+import { DOUGH_BALANCE_COUNTS, doughQuestionAnswer, resizeDoughQuestion, paperFigureArea, paperFigures, volumeLabels, type MeasurementPicture } from './measurement-pictures'
 import { petanqueBalls, petanqueItem, validPetanqueSlots } from './petanque'
 import { BEACH_GROUPS, beachItem, beachPortrait, beachPortraits, beachSwimmers, beachWithGroup, type BeachGroup } from './beach'
 import { BEACH_LANDSCAPE_COUNT } from './beach-landscapes'
@@ -113,15 +113,23 @@ export function measurementPictureEditor(item: MathItem) {
             nextGroups.map((group) => group.toSorted((a, b) => b.weight - a.weight)[0]?.shape).join(' · '))
         })
       }
-      const { choices, order, comparisons, variant } = question
-      return model(order.map((name, i) => option(`Forme au rang ${i + 1}`, choices.indexOf(name), choices)), (values, position) => {
-        const nextOrder = swap(order, position, order.indexOf(choices[values[position]!]!))
+      const { choices, order, comparisons } = question
+      const counts = DOUGH_BALANCE_COUNTS.map(String)
+      return model([
+        option('Nombre de balances', counts.indexOf(String(comparisons.length)), counts),
+        ...order.map((name, i) => option(`Forme au rang ${i + 1}`, choices.indexOf(name), choices)),
+      ], (values, position) => {
+        if (position === 0) {
+          const resized = resizeDoughQuestion(question, DOUGH_BALANCE_COUNTS[values[0]!]!)
+          return result({ ...picture, question: resized }, doughQuestionAnswer(resized))
+        }
+        const nextOrder = swap(order, position - 1, order.indexOf(choices[values[position]!]!))
         const rename = (name: string) => nextOrder[order.indexOf(name)] ?? name
         const nextComparisons = comparisons.map(({ left, right, heavier }) =>
           ({ left: rename(left), right: rename(right), heavier: rename(heavier) }))
-        const answer = variant === 'lourde' ? nextOrder[0]! : variant === 'legere' ? nextOrder.at(-1)! : nextOrder.join(' · ')
-        return result({ ...picture, question: { ...question, comparisons: nextComparisons, order: nextOrder } }, answer)
-      }, mathObjects('Forme', 'Formes', order.length))
+        const revised = { ...question, comparisons: nextComparisons, order: nextOrder }
+        return result({ ...picture, question: revised }, doughQuestionAnswer(revised))
+      }, mathObjects('Forme', 'Formes', order.length, 1, 1))
     }
     case 'weights': {
       const choices = picture.choices ?? [...picture.order]

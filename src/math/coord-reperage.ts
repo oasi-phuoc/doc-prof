@@ -1,6 +1,7 @@
 import { int, pick, shuffle, type Rng } from './rng'
 import type {
   CoordAxis,
+  CoordBoardLayout,
   CoordAxesCellMm,
   CoordCellMm,
   CoordFormesCellMm,
@@ -18,6 +19,8 @@ export const AXES_DEFAULT_COLS = 32
 export const AXES_DEFAULT_ROWS = 18
 export const DEFAULT_CELL_MM: CoordAxesCellMm = 5
 export const DEFAULT_FORMES_CELL_MM: CoordFormesCellMm = 8
+export const CASE_BOARD_SHAPES = 7
+export const DEFAULT_COORD_BOARD_LAYOUT: CoordBoardLayout = { columnLabels: 'bottom', rowLabels: 'right', listSide: 'left' }
 export const DEFAULT_UNIT_SQUARES: CoordUnitSquares = 1
 export const CELL_MM_OPTIONS: CoordAxesCellMm[] = [3, 4, 5]
 export const FORMES_CELL_MM_OPTIONS: CoordFormesCellMm[] = [6, 8, 10]
@@ -191,6 +194,18 @@ export function resolveFormesGrid(
     cols: clampFormesCols(config.coordCols ?? fallback.cols, cellMm),
     rows: clampFormesRows(config.coordRows ?? fallback.rows, cellMm),
     cellMm,
+  }
+}
+
+export function resolveCaseBoardGrid(config: Pick<PageConfig, 'coordCols' | 'coordRows' | 'coordCellMm' | 'worksheetPaper'>) {
+  const cellMm = clampFormesCellMm(config.coordCellMm)
+  const compact = config.worksheetPaper === 'a5'
+  const maxCols = Math.floor((compact ? 88 : 132) / (cellMm * 2))
+  const maxRows = Math.floor((compact ? 110 : 192) / (cellMm * 2))
+  return {
+    cellMm, maxCols, maxRows,
+    cols: Math.max(3, Math.min(maxCols, Math.round(config.coordCols ?? 7) || 7)),
+    rows: Math.max(3, Math.min(maxRows, Math.round(config.coordRows ?? 7) || 7)),
   }
 }
 
@@ -644,14 +659,21 @@ export function tryGenerateReperage(
 
   if (!isReperageFormes(config.exerciseType)) return null
   const difficulty = config.difficulty ?? 'moyen'
-  const task = config.exerciseType === 'reperage-placer' ? 'place' : 'read'
+  const task = config.exerciseType === 'reperage-placer' || config.reperageVariant === 'placer' ? 'place' : 'read'
   const instruction =
     task === 'place'
       ? 'Dessinez chaque forme à l’emplacement indiqué.'
       : 'Écrivez le code de la case de chaque forme.'
 
+  const boardLayout = config.coordBoardLayout
+  const grid = boardLayout ? resolveCaseBoardGrid(config) : resolveFormesGrid(config, difficulty)
   if (config.coordLibre) {
     const scene = sceneFromLibre(config)
+    if (boardLayout) {
+      const { cols, rows, cellMm } = grid
+      Object.assign(scene, { cols, rows, cellMm, boardLayout,
+        marks: scene.marks.filter(({ x, y }) => x <= cols && y <= rows).slice(0, CASE_BOARD_SHAPES) })
+    }
     const questions = questionsFromMarks(scene.marks, scene.axis, scene.variant)
     return {
       instruction,
@@ -659,10 +681,11 @@ export function tryGenerateReperage(
     }
   }
 
-  const { cols, rows, cellMm } = resolveFormesGrid(config, difficulty)
-  const markCount = Math.max(1, Math.min(config.count || 5, cols * rows, COORD_SHAPES.length))
+  const { cols, rows, cellMm } = grid
+  const markCount = Math.max(1, Math.min(config.count || 5, cols * rows, boardLayout ? CASE_BOARD_SHAPES : COORD_SHAPES.length))
   const axis: CoordAxis = config.coordAxis ?? (difficulty === 'avance' ? 'numeric' : 'letters')
   const cells = generateCells(rng, cols, rows, markCount, axis, cellMm)
+  if (boardLayout) cells.scene.boardLayout = boardLayout
   return {
     instruction,
     items: [itemFromScene(cells.scene, cells.questions, instruction, task)],

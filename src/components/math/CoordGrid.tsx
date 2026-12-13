@@ -148,6 +148,7 @@ function CellsScene({
   shapeColors,
   paddedLabels = false,
   rowLabelsRight = false,
+  columnLabelsTop = false,
   reverseColumns = false,
   reverseRows = false,
 }: {
@@ -159,11 +160,14 @@ function CellsScene({
   shapeColors?: Partial<Record<CoordShape,string>>
   paddedLabels?: boolean
   rowLabelsRight?: boolean
+  columnLabelsTop?: boolean
   reverseColumns?: boolean
   reverseRows?: boolean
 }) {
   const cellMm = (scene.cellMm ?? 8) * cellScale
-  const { padL, padR, padT, padB } = paddedLabels ? {padL:rowLabelsRight?2:10,padR:rowLabelsRight?10:2,padT:4,padB:10} : mmPads('cells')
+  const { padL, padR, padT, padB } = paddedLabels
+    ? { padL: rowLabelsRight ? 2 : 10, padR: rowLabelsRight ? 10 : 2,
+      padT: columnLabelsTop ? 10 : 4, padB: columnLabelsTop ? 4 : 10 } : mmPads('cells')
   const gridW = scene.cols * cellMm
   const gridH = scene.rows * cellMm
   const svgW = padL + gridW + padR
@@ -207,7 +211,7 @@ function CellsScene({
               data-axis="x"
               data-coordinate={x}
               x={paddedLabels || x !== scene.cols ? gx + cellMm / 2 : gx + cellMm - 0.2}
-              y={padT + gridH + (paddedLabels?5.5:3.6)}
+              y={columnLabelsTop ? padT - 5.5 : padT + gridH + (paddedLabels ? 5.5 : 3.6)}
               dominantBaseline={paddedLabels?'middle':undefined}
               className="axis-label"
               textAnchor={!paddedLabels && x === scene.cols ? 'end' : 'middle'}
@@ -836,6 +840,7 @@ export function CoordGrid({
   shapeColors,
   paddedLabels = false,
   rowLabelsRight = false,
+  columnLabelsTop = false,
   reverseColumns = false,
   reverseRows = false,
 }: {
@@ -852,6 +857,7 @@ export function CoordGrid({
   shapeColors?: Partial<Record<CoordShape,string>>
   paddedLabels?: boolean
   rowLabelsRight?: boolean
+  columnLabelsTop?: boolean
   reverseColumns?: boolean
   reverseRows?: boolean
 }) {
@@ -875,7 +881,9 @@ export function CoordGrid({
     )
   }
   if (scene?.variant === 'cells') {
-    return <CellsScene scene={scene} editable={editable} onPlace={onPlace} onRemove={onRemove} cellScale={cellScale} shapeColors={shapeColors} paddedLabels={paddedLabels} rowLabelsRight={rowLabelsRight} reverseColumns={reverseColumns} reverseRows={reverseRows} />
+    return <CellsScene scene={scene} editable={editable} onPlace={onPlace} onRemove={onRemove} cellScale={cellScale}
+      shapeColors={shapeColors} paddedLabels={paddedLabels} rowLabelsRight={rowLabelsRight} columnLabelsTop={columnLabelsTop}
+      reverseColumns={reverseColumns} reverseRows={reverseRows} />
   }
 
   const ticks = Array.from({ length: 2 * RANGE + 1 }, (_, i) => i - RANGE)

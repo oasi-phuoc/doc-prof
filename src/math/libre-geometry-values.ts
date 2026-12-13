@@ -1,4 +1,6 @@
-import { arrows, GRID_TRAILS, snackNames, SNACK_TABLE, updateTrail } from './reperage-games'
+import { arrows, GRID_TRAILS, SNACK_TABLE, updateTrail } from './reperage-games'
+import { positionSceneDetails, positionSceneIds, positionSceneItem } from './position-scenes'
+import { createRng } from './rng'
 import { isGeometryWorkshop, CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, POINT_CLOUD_WORKSHOP,
   RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, isSquareCloud, searchShapes, squaresOrRectangles, transformWorkshopPath,
   type Workshop, type WorkshopPanel, type WorkshopPath, type WorkshopPoint } from './geometry-workshop'
@@ -218,7 +220,7 @@ export function geometryValueEditor(item: MathItem, type: string) {
   }
   if (item.snackTable) {
     const snack = item.snackTable
-    const names = snackNames[snack.group]
+    const names = snack.seats.toSorted((a, b) => a.localeCompare(b, 'fr'))
     return model(snack.seats.map((name, i) => choice('Prénom à la place ' + (i + 1), names.indexOf(name), names)), (values, i) => {
       const name = names[values[i]!]!, previous = snack.seats[i]!
       const seats = snack.seats.map((old, index) => index === i ? name : old === name ? previous : old)
@@ -229,6 +231,10 @@ export function geometryValueEditor(item: MathItem, type: string) {
   }
   if (item.reperageVisual) {
     const visual = item.reperageVisual
+    if (visual.kind === 'position-scene') {
+      return model([choice('Scène', positionSceneIds.indexOf(visual.id), positionSceneIds.map(id => positionSceneDetails(id).title))],
+        ([index]) => positionSceneItem(positionSceneIds[index!]!, createRng(index! + 1), visual.format))
+    }
     if (visual.kind === 'positions') {
       const ids = Object.keys(positionPictures) as (keyof typeof positionPictures)[]
       const names = ids.map(id => positionPictures[id].name)

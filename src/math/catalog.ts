@@ -3,7 +3,7 @@ import { ADDITION_TABLE, ADDITION_TABLE_VARIANTS, LEGACY_ADDITION_TABLES, SUBTRA
 import { NUMBER_RIDDLE_MAX_QUESTIONS } from './number-riddles'
 import { measurementWorkshopTypes } from './measurement-workshop'
 import { isAreaExercise } from './area-practice'
-import { measurementSkills, READ_MASS_SCALE } from './measurement-practice'
+import { measurementSkills, READ_CAPACITY_SCALE, READ_MASS_SCALE } from './measurement-practice'
 import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet-practice'
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import { PYTHAGORAS_TOPIC } from './pythagoras'
@@ -16,11 +16,11 @@ import { COMPARISON_TOPIC, comparisonTypes } from './comparison'
 import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, chocolateDivisionInstruction, LEGACY_HEXAGON_ADDITION, pictureMathTypes, SUBTRACTION_MENTAL } from './arithmetic-pictures'
 import { BUTTERFLY_INSTRUCTION, LADYBUG_INSTRUCTION, MAX_CLOSEST_QUESTIONS, mentalTypes, MIN_CLOSEST_QUESTIONS, squirrelInstruction, TRAIL_MAX_COUNT } from './mental-practice'
 import { countingTypes } from './counting'
-import { MEASUREMENT_TOPIC } from './measurement-pictures'
+import { MEASUREMENT_TOPIC, TIME_MEASUREMENT_TOPIC, measurementTypes } from './measurement-pictures'
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyMultiplicationPicturePractices, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_CONVERSION_THEORIES, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
+import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_CONVERSION_THEORIES, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED_DIVISION } from './illustrated-division'
@@ -122,6 +122,8 @@ export const topics: Topic[] = [
   { id: 'equations', label: 'Équations', domain: 'algèbre' },
   { id: 'figures', label: 'Formes', domain: 'géométrie' },
   { id: MEASUREMENT_TOPIC, label: 'Grandeurs et mesures', domain: 'géométrie' },
+  { id: 'reperage', label: 'Repérage dans le plan', domain: 'géométrie' },
+  { id: TIME_MEASUREMENT_TOPIC, label: 'Heures et durées', domain: 'géométrie' },
   { id: SHAPE_PROPERTIES_TOPIC, label: 'Propriétés des formes', domain: 'géométrie' },
   { id: PYTHAGORAS_TOPIC, label: 'Triangles rectangles et théorème de Pythagore', domain: 'géométrie' },
   { id: 'vues-solides', label: 'Vues solides', domain: 'géométrie' },
@@ -129,7 +131,6 @@ export const topics: Topic[] = [
   { id: 'perimetres', label: 'Périmètres', domain: 'géométrie' },
   { id: 'aires', label: 'Aires', domain: 'géométrie' },
   { id: 'volumes', label: 'Volumes', domain: 'géométrie' },
-  { id: 'reperage', label: 'Repérage dans le plan', domain: 'géométrie' },
   { id: 'transformations', label: 'Transformations géométriques', domain: 'géométrie' },
   ...ALPHABETISATION_TOPICS,
   { id: 'soutien-voyelles', label: 'Voyelles', domain: 'soutien-fr' },
@@ -262,7 +263,8 @@ const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES
 })
 
 const archivedMathPractices = [
-  ...measurementSkills.filter(({ id }) => id === READ_MASS_SCALE),
+  ...measurementSkills.filter(({ id }) => id === READ_MASS_SCALE || id === READ_CAPACITY_SCALE),
+  ...measurementPractices.filter(({ id }) => id === measurementTypes.liquid),
   t(DECIMAL_TENTH_BOUNDS, 'decimaux', 'Encadrer au dixième', 'Encadrer un nombre décimal entre deux dixièmes consécutifs.', 'Écrivez les deux dixièmes consécutifs qui encadrent chaque nombre.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
   t('addition-trou', 'addition', 'En ligne avec des trous', 'Compléter 46 + ? = 83 ou ? + 37 = 83.', 'Complétez le nombre manquant.', 'trou'),
   t('soustraction-trou', 'soustraction', 'En ligne avec des trous', 'Compléter 83 − ? = 46 ou ? − 37 = 46.', 'Complétez le nombre manquant.', 'trou'),
@@ -336,6 +338,10 @@ const archivedMathPractices = [
     { preferredColumns: 2 },
   ),
   theoryType(ARCHIVED_TURNED_SHAPES_THEORY, 'figures', mathTheoryUnitForType(ARCHIVED_TURNED_SHAPES_THEORY)!.label),
+  theoryType(ARCHIVED_OBJECT_SHAPES_THEORY, 'figures', mathTheoryUnitForType(ARCHIVED_OBJECT_SHAPES_THEORY)!.label),
+  theoryType(ARCHIVED_CAPACITY_THEORY, MEASUREMENT_TOPIC, mathTheoryUnitForType(ARCHIVED_CAPACITY_THEORY)!.label),
+  t('reperage-placer', 'reperage', 'Placer des formes', 'Dessiner les formes aux emplacements indiqués.',
+    'Dessinez chaque forme à l’emplacement indiqué.', 'geo', { preferredColumns: 1, preferredCount: 7, maxCount: 7 }),
   t(SHAPE_PRACTICE, 'figures', 'Reconnaître une forme tournée', 'Reconnaître un triangle, un rectangle ou un carré, même tourné.', 'Nommez chaque forme.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('reperage-grille-carree', 'reperage', 'Se repérer sur un quadrillage carré', 'Lire des cases et dessiner des symboles sur une grille carrée.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-rectangulaire', 'reperage', 'Se repérer sur un quadrillage rectangulaire', 'Lire des cases sur une grille plus large que haute.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
@@ -771,8 +777,8 @@ export const exerciseTypes: ExerciseType[] = [
     'Coche Vrai ou Faux pour chaque phrase. Fais-le sans poser les calculs.',
     'texte', { preferredColumns: 1, preferredCount: 5, maxCount: 25, supportsNumberRange: false }),
   ...countingPractices.filter(({ id }) => id !== countingTypes.french && !archivedCountingIds.has(id)),
-  ...measurementPractices,
-  ...measurementSkills.filter(({ id }) => id !== READ_MASS_SCALE),
+  ...measurementPractices.filter(({ id }) => id !== measurementTypes.liquid),
+  ...measurementSkills.filter(({ id }) => id !== READ_MASS_SCALE && id !== READ_CAPACITY_SCALE),
   ...worksheetPracticeTypes.filter(({ id }) => id !== ESTIMATE_QUOTIENTS_ON_TRACK && !archivedWorksheetPracticeIds.has(id)),
   closestResultType(mentalTypes.closestProducts, 'multiplication', 'Calculs organisés et produits approchés', 'multiplication'),
   ...measurementWorkshopTypes,
@@ -1072,9 +1078,9 @@ export const exerciseTypes: ExerciseType[] = [
   t('volumes-cone-manquant', 'volumes', 'Hauteur du cône', 'Retrouver la hauteur à partir du volume.', 'Calculez la hauteur. Prenez π = 3,14.', 'geo', { figure: 'cone', preferredColumns: 2 }),
   t('volumes-melange', 'volumes', 'Mélanger', 'Tous les solides, au hasard.', 'Calculez le volume ou la mesure demandée.', 'geo', { preferredColumns: 2 }),
 
-  t('reperage-lire', 'reperage', 'Lire les codes des cases', 'Trouver la case occupée par chaque forme.', 'Écrivez le code de la case de chaque forme.', 'geo', { preferredColumns: 2 }),
+  t('reperage-lire', 'reperage', 'Lire les codes ou placer des formes', 'Lire les codes des cases ou placer les formes indiquées.',
+    'Écrivez le code de la case de chaque forme.', 'geo', { preferredColumns: 1, preferredCount: 7, maxCount: 7 }),
   t('reperage-itineraires', 'reperage', 'Suivre et décrire un trajet', 'Suivre un trajet ou le décrire avec les points cardinaux.', 'Sur le plan, le nord est en haut.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
-  t('reperage-placer', 'reperage', 'Placer des formes', 'Dessiner les formes sur un tableau vide à partir des coordonnées.', 'Dessinez chaque forme à l’emplacement indiqué.', 'geo', { preferredColumns: 2 }),
   t('reperage-cadrans-lire', 'reperage', 'Lire les 4 cadrans', 'Lire les coordonnées de points dans le plan (axes et cadrans).', 'Écrivez les coordonnées de chaque point.', 'geo', { preferredColumns: 1 }),
   t('reperage-cadrans-placer', 'reperage', 'Placer dans les 4 cadrans', 'Placer des points sur un repère vide à partir des coordonnées.', 'Placez chaque point à l’emplacement indiqué.', 'geo', { preferredColumns: 1 }),
   t('reperage-cadrans-libre', 'reperage', 'Composer les points', 'Grille sans axes : un point est donné, l’origine est à trouver, les autres points se lisent comme dans les cadrans.', 'Un point est donné avec ses coordonnées. Trouvez l’origine du repère, puis écrivez les coordonnées des autres points.', 'geo', { preferredColumns: 1 }),
@@ -1141,7 +1147,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(REAL_MAP_TYPE, 'reperage', 'Lire un plan ou une carte', 'Repérer des lieux et tracer un trajet sur un plan quadrillé.', 'Regardez le plan, puis répondez aux questions.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(TOWN_MAP, 'reperage', 'Se repérer sur le plan de la vallée', 'Trouvez les lieux, utilisez les points cardinaux et comparez les trajets sur un plan illustré.', 'Observez le plan et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   geometryWorkshopType(GRID_TRAILS, 'reperage', 'Parcours avec des flèches', 'Suivre un trajet sur un quadrillage ou retrouver le départ sur un damier.', 1, 12),
-  geometryWorkshopType(SNACK_TABLE, 'reperage', 'Le goûter', 'Retrouver sept prénoms en observant les positions autour de la table.', 20, 20),
+  geometryWorkshopType(SNACK_TABLE, 'reperage', 'Le goûter', 'Retrouver les prénoms autour de la table à l’aide des indices.', 1, 1),
   ...reperagePracticeTypes,
   t('reperage-grille-oblique', 'reperage', 'Se repérer sur un quadrillage en biais', 'Suivre les colonnes en biais pour retrouver les cases.', 'Suivez la colonne qui part de la lettre. Cherchez la ligne qui porte le numéro.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-circulaire', 'reperage', 'Se repérer sur des cercles', 'Lire et placer des symboles au croisement d’une ligne et d’un cercle.', 'Suivez la ligne de la lettre. Arrêtez-vous au cercle qui porte le numéro.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
@@ -1292,7 +1298,7 @@ for (const { id: topic, domain } of [...algebraTopics, ...geometryTopics]) {
   exerciseTypes.push(t(id, topic, 'Glossaire', 'Notions du thème avec des définitions et des illustrations.',
     '', 'texte', { preferredColumns: 1, preferredCount: bank.length, maxCount: bank.length, supportsNumberRange: false }))
   if (domain === 'géométrie') {
-    exerciseTypes.push(t(mathGlossaryCompletionType(topic), topic, 'Compléter le glossaire', 'Retrouver les termes du thème à partir de leurs définitions.',
+    archivedMathPractices.push(t(mathGlossaryCompletionType(topic), topic, 'Compléter le glossaire', 'Retrouver les termes du thème à partir de leurs définitions.',
       'Lisez chaque définition. Écrivez le mot qui convient.', 'texte',
       { preferredColumns: 1, preferredCount: Math.min(8, bank.length), maxCount: bank.length, supportsNumberRange: false }))
   }
@@ -1388,7 +1394,7 @@ const JEUX_CARD_TYPE_IDS = [
   'jeux-dominos',
 ] as const
 
-const hiddenFigureTypes = new Set([SHAPE_ASSEMBLY, 'figures-patrons-cube', 'figures-points-de-vue', mathGlossaryCompletionType('figures')])
+const hiddenFigureTypes = new Set([SHAPE_ASSEMBLY, 'figures-patrons-cube', 'figures-points-de-vue'])
 
 export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[] {
   if (topic.startsWith('calli-')) {
@@ -1416,7 +1422,7 @@ export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[
   // La théorie intégrale conserve son identifiant pour les fiches enregistrées.
   const topicChoices = [...ordered, ...choices.filter(({ id }) => id !== `${MATH_THEORY_PREFIX}${topic}` && !orderedIds.has(id))]
   if (geometryTopics.some(({ id }) => id === topic)) {
-    const review = (id: string) => (id !== FORMES_VOCABULARY && isMathTopicGlossary(id)) || id === mathGlossaryCompletionType(topic)
+    const review = (id: string) => id !== FORMES_VOCABULARY && isMathTopicGlossary(id)
     return [...topicChoices.filter(({ id }) => !review(id)), ...topicChoices.filter(({ id }) => review(id))]
   }
   if (topic === 'problemes') {

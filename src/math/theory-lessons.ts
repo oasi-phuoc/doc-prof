@@ -104,6 +104,8 @@ export const ARCHIVED_WRITE_NUMBERS_THEORY = `${MATH_THEORY_PREFIX}nombres-ecrir
 export const ARCHIVED_COUNT_SHAPES_THEORY = `${MATH_THEORY_PREFIX}nombres-compter`
 export const ARCHIVED_NUMBER_COMPARISON_THEORY = `${MATH_THEORY_PREFIX}nombres-comparer`
 export const ARCHIVED_TURNED_SHAPES_THEORY = `${MATH_THEORY_PREFIX}figures-formes-tournees`
+export const ARCHIVED_OBJECT_SHAPES_THEORY = `${MATH_THEORY_PREFIX}figures-objets`
+export const ARCHIVED_CAPACITY_THEORY = `${MATH_THEORY_PREFIX}${MEASUREMENT_TOPIC}-contenance`
 export const ARCHIVED_ROUNDING_HUNDRED_THEORY = `${MATH_THEORY_PREFIX}estimation-centaine`
 export const ARCHIVED_MULTIPLES_COMMON_THEORY = `${MATH_THEORY_PREFIX}multiples-communs`
 export const ARCHIVED_RELATIVE_OPERATIONS_THEORY = `${MATH_THEORY_PREFIX}relatifs-deplacements`
@@ -540,15 +542,28 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     continuation: [
       {
         title: 'Décrire la position d’un objet',
-        heading: 'Où se trouve l’objet par rapport à la maison ?',
+        heading: 'Où est l’oiseau par rapport à la cage ?',
         goal: 'Je décris une position à l’aide d’un objet de référence.',
-        words: [['Objet de référence', 'L’objet à partir duquel on décrit la position.'],
-          ['À gauche ou à droite', 'Deux positions sur une même ligne.'], ['Au-dessus ou au-dessous', 'Deux positions dans une même colonne.']],
-        steps: ['Repérez l’objet de référence. Ici, c’est la maison au milieu.',
-          'Regardez sur les côtés, puis au-dessus et au-dessous de la maison.',
+        words: [['Objet de référence', 'L’objet que je prends comme repère.'],
+          ['À gauche et à droite', 'Je regarde les deux côtés du repère.'],
+          ['Au-dessus et en dessous', 'Je regarde plus haut ou plus bas que le repère.'],
+          ['Devant et derrière', 'Je regarde le côté qui me fait face, puis l’autre côté.']],
+        steps: ['Repérez l’objet de référence. Ici, c’est la cage.',
+          'Regardez sur les côtés, en hauteur et en profondeur.',
           'Nommez l’objet, sa position et l’objet de référence.'],
-        example: 'La pomme est à gauche de la maison. L’étoile est au-dessus de la maison. La maison est entre la pomme et le panier.',
-        visualAlt: 'La maison est au milieu. La pomme est à gauche, le panier à droite, l’étoile en haut et le poisson en bas.',
+        example: [
+          '{c}À gauche de{/c} – L’oiseau se trouve du côté gauche de la cage.',
+          '{c}À droite de{/c} – L’oiseau se trouve du côté droit de la cage.',
+          '{c}Entre{/c} – L’oiseau se trouve au milieu de deux cages.',
+          '{c}Devant{/c} – L’oiseau est plus près de moi que la cage.',
+          '{c}Derrière{/c} – La cage cache une partie de l’oiseau.',
+          '{c}Dans{/c} – L’oiseau est à l’intérieur de la cage.',
+          '{c}Au-dessus de{/c} – L’oiseau vole plus haut que la cage.',
+          '{c}Au-dessous de{/c} – L’oiseau vole plus bas que la cage.',
+          '{c}Sous{/c} – L’oiseau est juste en dessous du fond de la cage.',
+          '{c}Sur{/c} – L’oiseau est posé sur la cage. Ses pattes la touchent.',
+        ].join(' '),
+        visualAlt: 'Dix positions d’un oiseau par rapport à une cage.',
         illustration: 'reperage-positions-theorie',
       },
       {
@@ -856,7 +871,8 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
 ]))
 
 const archivedTheoryIds = new Set([
-  ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY,
+  ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_COUNT_SHAPES_THEORY,
+  ARCHIVED_WRITE_NUMBERS_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY,
   ...ARCHIVED_CONVERSION_THEORIES,
   ...[...archivedFigureUnits].map(id => `${MATH_THEORY_PREFIX}figures-${id}`),
 ])

@@ -33,7 +33,7 @@ import {
 import { GRAM_EXERCISE_KINDS } from '@/grammaire/exercises/kinds'
 import { GRAMMAR_NEW_PILOT_TYPES, GRAMMAR_ACTIVE_BANKS, grammarBanksForType } from '@/grammaire/curriculum/registry'
 import { grammarSkillMenuChoices } from '@/grammaire/exercises/skill-banks'
-import { COORD_LETTER_MAX, COORD_SHAPES } from '@/math/coord-reperage'
+import { CASE_BOARD_SHAPES, COORD_LETTER_MAX } from '@/math/coord-reperage'
 import { TRANSFORM_MAX_POINTS } from '@/math/coord-transformations'
 import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { isSocieteTheoryType } from '@/societe/types'
@@ -203,7 +203,7 @@ export function maxQuestionsFor({
   soutienKind,
 }: MaxQuestionsFlags): number {
   if (isComposer) return COORD_LETTER_MAX - 1
-  if (isFormes) return COORD_SHAPES.length
+  if (isFormes) return CASE_BOARD_SHAPES
   if (isTransform) return TRANSFORM_MAX_POINTS
   if (isReperage) return COORD_LETTER_MAX
   if (soutienKind === 'lettres' || soutienKind === 'lettres-maj' || soutienKind === 'lettres-min')

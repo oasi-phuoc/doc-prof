@@ -11,6 +11,7 @@ import { FLOORBOARD_INSTRUCTION, FLOORBOARD_PUZZLE, floorboardPuzzle, type Floor
 import { BROKEN_LINES, BROKEN_LINES_INSTRUCTION, drawBrokenLines, type BrokenLines } from './broken-lines'
 import { calcBound } from './difficulty'
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
+import { TIME_MEASUREMENT_TOPIC } from './measurement-pictures'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
 type Point = readonly [number, number]
@@ -491,8 +492,8 @@ const definitions = {
     (rng: Rng, _level: Difficulty, _index: number, compact: boolean) => drawBrokenLines(rng, compact)],
   [FLOORBOARD_PUZZLE]: ['grandeurs-mesures', 'Planches pour le plancher', FLOORBOARD_INSTRUCTION,
     (rng: Rng, _level: Difficulty, _index: number, compact: boolean) => floorboardPuzzle(rng, compact)],
-  [MEASURE_SQUARE_UNITS]: ['grandeurs-mesures', 'Compter les carreaux et les demi-carreaux', 'Un carreau entier couvre 1 cm². Deux demi-carreaux font un carreau entier.', areaInSquares],
-  [MEASURE_ELAPSED_TIME]: ['grandeurs-mesures', 'Calculer la durée d’un trajet', 'Lisez les heures sur la frise. Calculez le temps qui passe.', durationOnTimeline],
+  [MEASURE_SQUARE_UNITS]: ['aires', 'Compter les carreaux et les demi-carreaux', 'Un carreau entier couvre 1 cm². Deux demi-carreaux font un carreau entier.', areaInSquares],
+  [MEASURE_ELAPSED_TIME]: [TIME_MEASUREMENT_TOPIC, 'Calculer la durée d’un trajet', 'Lisez les heures sur la frise. Calculez le temps qui passe.', durationOnTimeline],
   [BALANCE_WEIGHTS]: ['grandeurs-mesures', 'Trouver la masse sur une balance en équilibre',
     'Quelle est la masse de chaque objet en kilogrammes ?', balanceWeights],
   'figures-comparer-angles': [SHAPE_PROPERTIES_TOPIC, 'Comparer des angles', 'Compare l’ouverture des angles. Vérifie avec un gabarit ou du papier calque.', angles],

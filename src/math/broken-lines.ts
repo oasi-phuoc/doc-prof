@@ -4,7 +4,7 @@ import { createRng, int, shuffle, type Rng } from './rng'
 
 export const BROKEN_LINES = 'grandeurs-comparer-trajets'
 export const BROKEN_LINES_INSTRUCTION = 'Mesurez les deux lignes.'
-export const BROKEN_LINE_MIN_SEGMENTS = 5
+export const BROKEN_LINE_MIN_SEGMENTS = 2
 export const BROKEN_LINE_MAX_SEGMENTS = 10
 
 export type BrokenLines = {
@@ -25,14 +25,14 @@ const routeColors = ['#196c96', '#ac442f', '#27704e', '#7547a8', '#a35a14', '#a0
 function foldedRoute(rng: Rng, across: number, along: number, count: number, spread: number, varied: boolean): Route {
   const step = (along - 18) / count
   const firstSide = int(rng, 0, 1)
-  const fold = varied ? int(rng, 2, count - 1) : -1
+  const fold = varied && count >= 3 ? int(rng, 2, count - 1) : -1
   const targetX = (i: number) => {
     const inset = Math.max(3, (1 - spread) * across / 2 + (varied ? int(rng, -4, 4) : 0) + (i === fold ? across * .15 : 0))
     return (i + firstSide) % 2 ? across - inset : inset
   }
   const heights = Array.from({ length: count + 1 }, (_, i) =>
     9 + i * step + (varied && i > 0 && i < count ? (rng() - .5) * 1.32 * step : 0))
-  if (varied) heights[fold] = Math.max(heights[fold - 2]! + step * .36, heights[fold - 1]! + int(rng, -4, 4))
+  if (fold >= 0) heights[fold] = Math.max(heights[fold - 2]! + step * .36, heights[fold - 1]! + int(rng, -4, 4))
   const points: Point[] = [[targetX(0), heights[0]!]]
   let length = 0
   for (let i = 1; i <= count; i++) {
@@ -113,6 +113,6 @@ export function buildBrokenLines(brokenLines: BrokenLines, previousColors?: read
 
 export function drawBrokenLines(rng: Rng, compact: boolean) {
   return buildBrokenLines({ seed: int(rng, 1, 1_000_000), compact,
-    counts: [int(rng, BROKEN_LINE_MIN_SEGMENTS, BROKEN_LINE_MAX_SEGMENTS), int(rng, BROKEN_LINE_MIN_SEGMENTS, BROKEN_LINE_MAX_SEGMENTS)],
+    counts: [4, 6],
     unit: int(rng, 0, 1) ? 'cm' : 'mm', shortest: int(rng, 0, 1) === 1, difference: int(rng, 0, 1) === 1 })
 }

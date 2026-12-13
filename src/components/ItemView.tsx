@@ -644,7 +644,8 @@ export function ItemView({
           <CommonNumberLists kind={item.commonNumberLists} a={item.a} b={item.b} answer={item.answer} mode={mode} />}
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}
         {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} />}
-        {isStackedText && !item.townMap && !item.parkPerimeter && item.functionExercise?.kind !== 'table' && item.functionExercise?.kind !== 'draw' &&
+        {isStackedText && !item.townMap && !item.parkPerimeter && item.reperageVisual?.kind !== 'position-scene' &&
+          item.functionExercise?.kind !== 'table' && item.functionExercise?.kind !== 'draw' &&
           item.conversionPractice?.kind !== 'table' &&
           !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab &&
           <StackedPrompt mathInstructions={mathInstructions} item={item} mode={mode} showHelp={problemHelp} />}

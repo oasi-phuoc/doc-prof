@@ -32,7 +32,10 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.reperageVisual) return item.reperageVisual.kind === 'axes' ? 243 : 205
   if (item.glossary?.completeTerm) return a5 ? 101 : 85
   const visualShapes = item.worksheetPractice?.visualShapes
-  if (visualShapes?.kind === 'vocabulary') return a5 ? 123 : 146
+  if (visualShapes?.kind === 'vocabulary') {
+    return visualShapes.format === 'image' ? (a5 ? 104 : 119)
+      : visualShapes.format === 'phrase' ? 72 : (a5 ? 113 : 134)
+  }
   if (visualShapes?.kind === 'object') return a5 ? 142 : 186
   if (visualShapes) return a5 ? 168 : 211
   const pythagoras = item.worksheetPractice?.pythagoras
@@ -122,7 +125,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.comparison?.kind === 'bricks') return 32 + comparisonSelectionLayout(item.comparison).rows.length * 28
   if (item.comparison?.kind === 'bags') return 35 + comparisonSelectionLayout(item.comparison).rows.length * (a5 ? 91 : 136)
   if (item.comparison?.kind === 'lotto') return a5 ? 400 : 600
-  if (item.measurement?.kind === 'dough') return a5 ? 170 : 220
+  if (item.measurement?.kind === 'dough') return a5 ? 200 : 250
   if (item.measurement?.kind === 'weights') return a5 ? 165 : 190
   if (isPortraitComparison(block.exerciseType)) return a5 ? 96 : 108
   if (item.numberWorkshop?.kind === 'base-ten') return a5 ? 153 : 180

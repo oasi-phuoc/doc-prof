@@ -2,7 +2,7 @@ import { fmt } from './column-arith'
 import { control, numericQuestionModel } from './libre-question-values'
 import { convertValue, type ConvertFamily } from '@/tpm/convert-units'
 import { calcBound } from './difficulty'
-import { MEASUREMENT_TOPIC } from './measurement-pictures'
+import { MEASUREMENT_TOPIC, TIME_MEASUREMENT_TOPIC } from './measurement-pictures'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 import measurementUnitObjects from './measurement-unit-objects.json'
@@ -28,7 +28,7 @@ export const measurementSkills: ExerciseType[] = [
   { id: READ_MASS_SCALE, label: 'Lire une balance', instruction: 'Lisez le cadran. Écrivez la masse avec son unité.', preferredCount: 3, maxCount: 4 },
   { id: READ_CAPACITY_SCALE, label: 'Lire un verre doseur', instruction: 'Regardez le niveau du liquide. Écrivez la quantité avec son unité.', preferredCount: 3, maxCount: 4 },
   { id: READ_DURATION_SCALE, label: 'Lire un minuteur', instruction: 'Regardez l’aiguille. Écrivez la durée avec son unité.', preferredCount: 3, maxCount: 4 },
-].map(type => ({ ...type, description: type.instruction, topic: MEASUREMENT_TOPIC,
+].map(type => ({ ...type, description: type.instruction, topic: type.id === READ_DURATION_SCALE ? TIME_MEASUREMENT_TOPIC : MEASUREMENT_TOPIC,
   visual: 'texte', preferredColumns: type.id === CHOOSE_MEASUREMENT_UNIT ? 1 : 2, supportsNumberRange: false }))
 
 const unitOptions: readonly (readonly string[])[] = [['cm', 'kg', 'mL', 'min'], ['km', 'g', 'L', 's'], ['m', 'kg', 'L', 'min']]

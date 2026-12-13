@@ -1,5 +1,7 @@
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { CHOOSE_MEASUREMENT_UNIT } from '@/math/measurement-practice'
+import { isReperageFormes } from '@/math/coord-reperage'
+import { reperageExercises } from '@/math/reperage-practice'
 import { countingTypes, matchingPairCount } from '@/math/counting'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isMultiplicationPicturePractice } from '@/math/picture-exercise-catalog'
@@ -13,7 +15,6 @@ import { isMathCardPractice, FRACTION_CHOICE_TRACK, isWorksheetPractice } from '
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
 import { BRICK_ROW_COUNTS, comparisonSelectionSize, comparisonTypes, SELECTION_COLUMN_COUNTS, SELECTION_ROW_COUNTS } from '@/math/comparison'
-import { DOUGH_BALANCE_COUNTS, doughBalanceCount, measurementTypes } from '@/math/measurement-pictures'
 import { PETANQUE, PETANQUE_MIN_BALLS, petanqueBallCount } from '@/math/petanque'
 import { BEACH, BEACH_MIN_SWIMMERS, beachSwimmerCount } from '@/math/beach'
 import { COLOR_BEAMS_MAX_NUMBERS, COLOR_BEAMS_MIN_NUMBERS, colorBeamsNumberCount, colorBeamsVariant, COMPARISON_NUMBER_COUNTS, comparisonNumberCount, comparisonWorkshopVariant, NUMBER_RIDDLES, THROWING_GAME } from '@/math/numeracy-workshop'
@@ -274,6 +275,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const countsPetanque = activeBlock.exerciseType === PETANQUE
   const countsBeach = activeBlock.exerciseType === BEACH
   const isClosest = isClosestResultPractice(activeBlock.exerciseType)
+  const positionQuantity = activeBlock.exerciseType === reperageExercises.positions ? 'Scènes'
+    : isReperageFormes(activeBlock.exerciseType) ? 'Formes' : undefined
   const questionMin = countsPetanque ? PETANQUE_MIN_BALLS : countsBeach ? BEACH_MIN_SWIMMERS : isClosest ? MIN_CLOSEST_QUESTIONS : countsAppleTrees ? APPLE_TREE_MIN : isTransform ? 3
     : activeBlock.exerciseType === 'tcm-csc-ex14' || countsGroups || countsBowls || countsPairs ? 2
       : problemFamilyMinimumCount(activeBlock.exerciseType, activeBlock.problemSelection)
@@ -286,7 +289,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const adjustsNumbers = comparisonVariant === 'ranger' || comparisonVariant === 'extremes'
   const hasBrickWall = activeBlock.exerciseType === comparisonTypes.bricks
   const hasSelectionGrid = hasBrickWall || activeBlock.exerciseType === comparisonTypes.bags
-  const usesDoughBalances = activeBlock.exerciseType === measurementTypes.dough
   const selectionSize = comparisonSelectionSize(activeBlock.comparisonGridRows, activeBlock.comparisonGridColumns, hasBrickWall)
   const limitsPlacementQuestions = comparisonVariant === 'place'
   const cscQuestionHint = activeBlock.exerciseType === 'tcm-csc-ex03' ? 'Nombres à entourer, 1 point chacun.'
@@ -326,7 +328,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     countsFishingDecoys || [PICTURE_ADDITIONS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, pictureMathTypes.multiplicationImages,
       pictureMathTypes.dessertTrays, pictureMathTypes.chocolate, pictureMathTypes.chocolateDivision,
       ILLUSTRATED_DIVISION, 'multiplication-addition-iteree'].includes(activeBlock.exerciseType) ||
-    hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
+    hasSelectionGrid || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
     isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
     Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||
     chartExerciseTypes.some(({ id }) => id === activeBlock.exerciseType)
@@ -458,7 +460,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               <div className="select-shell" data-control-help>
                 <div className="help-field-heading">
                   <label htmlFor={quantityId}>
-                    {countsPetanque ? 'Boules' : countsBeach ? 'Personnes' : activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Droites' : isClosest ? 'Calculs' : countsPairs ? 'Paires' : countsBowls ? 'Bols' : countsDiscs ? 'Disques' : countsAppleTrees ? 'Pommiers' : countsSupports ? (countsRugs ? 'Tapis' : 'Tables') : countsGroups ? 'Groupes' : grammarSituations?'SITUATIONS':isTransform
+                    {positionQuantity ?? (countsPetanque ? 'Boules' : countsBeach ? 'Personnes' : activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Droites' : isClosest ? 'Calculs' : countsPairs ? 'Paires' : countsBowls ? 'Bols' : countsDiscs ? 'Disques' : countsAppleTrees ? 'Pommiers' : countsSupports ? (countsRugs ? 'Tapis' : 'Tables') : countsGroups ? 'Groupes' : grammarSituations?'SITUATIONS':isTransform
                       ? 'Sommets'
                       : isReperage
                         ? 'Questions'
@@ -466,7 +468,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                           ? 'Lignes'
                           : isSoutienMotsCount
                             ? 'Mots'
-                            : isTrail ? 'Grilles' : isMathGlossary ? 'Notions' : isAlphaPhraseOrder ? 'Phrases' : isAlphaWordGrid ? 'Grilles' : 'QUESTIONS'}
+                            : isTrail ? 'Grilles' : isMathGlossary ? 'Notions' : isAlphaPhraseOrder ? 'Phrases' : isAlphaWordGrid ? 'Grilles' : 'QUESTIONS')}
                   </label>
                   {quantityHelp && <FieldHelp label="la quantité" id={`${quantityId}-help`}>{quantityHelp}</FieldHelp>}
                 </div>
@@ -475,7 +477,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   aria-describedby={quantityHelp ? `${quantityId}-help` : undefined}
                   className={`pill-input${questionsInputOverflow ? ' is-overflow' : ''}`}
                   aria-label={
-                    countsPetanque ? 'Nombre de boules' : countsBeach ? 'Nombre de personnes' : activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Nombre de droites' : isClosest ? 'Nombre de calculs' : countsPairs ? 'Nombre de paires' : countsBowls ? 'Nombre de bols' : countsDiscs ? 'Nombre de disques' : countsAppleTrees ? 'Nombre de pommiers' : countsSupports ? (countsRugs ? 'Nombre de tapis' : 'Nombre de tables') : countsGroups ? 'Nombre de groupes' : isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
+                    positionQuantity ? `Nombre de ${positionQuantity.toLowerCase()}`
+                      : countsPetanque ? 'Nombre de boules' : countsBeach ? 'Nombre de personnes' : activeBlock.exerciseType === FRACTION_CHOICE_TRACK ? 'Nombre de droites' : isClosest ? 'Nombre de calculs' : countsPairs ? 'Nombre de paires' : countsBowls ? 'Nombre de bols' : countsDiscs ? 'Nombre de disques' : countsAppleTrees ? 'Nombre de pommiers' : countsSupports ? (countsRugs ? 'Nombre de tapis' : 'Nombre de tables') : countsGroups ? 'Nombre de groupes' : isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
                       ? 'Nombre de lignes'
                       : isSoutienMotsCount
                         ? 'Nombre de mots'
@@ -985,10 +988,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <ColumnsToggle label={hasBrickWall ? 'Colonnes du mur' : 'Colonnes de sacs'} value={selectionSize.columns}
                   choices={SELECTION_COLUMN_COUNTS} onChange={comparisonGridColumns => updatePage({ ...clearLibreContentFreeze(), comparisonGridColumns })} />
               </>}
-              {usesDoughBalances && <SelectBox label="Balances par question" value={String(doughBalanceCount(activeBlock.doughBalanceCount))}
-                onChange={value => updatePage({ ...clearLibreContentFreeze(), doughBalanceCount: Number(value) })}>
-                {DOUGH_BALANCE_COUNTS.map(count => <option key={count} value={count}>{count}</option>)}
-              </SelectBox>}
               {mathAssessment !== 'standard' && isTpmLike && evalMode && blockPointsTotal(sheetItems, 1) > 0 &&
               (mathAssessment !== 'custom' || sheetItems.some((item) => !item.noPoints && item.layout !== 'theory' && item.points == null)) &&
               !(

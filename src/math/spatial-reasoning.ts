@@ -1,7 +1,8 @@
 import { createRng, int, shuffle, type Rng } from './rng'
 import solidModels from './media/solid-views/models.json'
 import { solidProjections } from './geometry-measurement'
-import type { Difficulty, MathItem, SpatialPoint } from './types'
+import { DEFAULT_COORD_BOARD_LAYOUT, resolveCaseBoardGrid } from './coord-reperage'
+import type { CoordBoardLayout, Difficulty, MathItem, PageConfig, SpatialPoint } from './types'
 
 export const SIDE_VIEW = 'vues-solides-cote'
 export const TOP_VIEW = 'vues-solides-dessus'
@@ -13,10 +14,11 @@ export const CHOOSE_SOLID = 'figures-solide-depuis-vues'
 export const COMPLETE_SOLID_PLAN = 'vues-solides-completer-plan'
 export const ASSEMBLE_SOLID_PLAN = 'vues-solides-dessiner-depuis-plan'
 export const COMPARE_SOLID_PLANS = 'vues-solides-comparer-plans'
+export const OBLIQUE_GRID = 'reperage-grille-oblique'
 export const spatialGrids = {
   'reperage-grille-carree': 'square',
   'reperage-grille-rectangulaire': 'rectangle',
-  'reperage-grille-oblique': 'oblique',
+  [OBLIQUE_GRID]: 'oblique',
   'reperage-grille-circulaire': 'circle',
 } as const
 
@@ -42,6 +44,8 @@ export const solidViews: readonly SolidView[] = ['face', 'right', 'top']
 
 export type GridPractice = {
   kind: 'grid'; grid: GridKind; columns: number; rows: number
+  boardLayout?: CoordBoardLayout
+  caseMm?: number
   read: GridMark[]; place: GridMark[]
 }
 export type SolidPlanPractice =
@@ -351,16 +355,24 @@ export function gridCode({ x, y }: SpatialPoint) {
   return `${choiceLetter(x)}${y + 1}`
 }
 
-function readGrid(grid: GridKind, rng: Rng, difficulty: Difficulty): MathItem {
+function readGrid(grid: GridKind, rng: Rng, difficulty: Difficulty, custom?: {
+  columns: number; rows: number; caseMm: number; boardLayout: CoordBoardLayout
+}): MathItem {
   const size = difficulty === 'avance' ? 6 : 5
-  const columns = grid === 'circle' ? size + 2 : grid === 'rectangle' ? size + 1 : size
-  const rows = grid === 'circle' ? size - 1 : grid === 'rectangle' ? size - 1 : size
+  const columns = custom?.columns ?? (grid === 'circle' ? size + 2 : grid === 'rectangle' ? size + 1 : size)
+  const rows = custom?.rows ?? (grid === 'circle' ? size - 1 : grid === 'rectangle' ? size - 1 : size)
   const spots = shuffle(rng, Array.from({ length: columns * rows }, (_, index) => ({ x: index % columns, y: Math.floor(index / columns) })))
   const marks = shuffle(rng, Object.keys(symbolNames) as GridSymbol[]).map((symbol, i) => ({ ...spots[i]!, symbol }))
   const place = marks.slice(2, difficulty === 'avance' ? 5 : 4)
   const read = marks.slice(0, 2)
-  return { layout: 'text', spatialReasoning: { kind: 'grid', grid, columns, rows, read, place },
+  return { layout: 'text', spatialReasoning: { kind: 'grid', grid, columns, rows, read, place, ...custom },
     answer: [...read, ...place].map(mark => `${symbolNames[mark.symbol]} en ${gridCode(mark)}`).join(' · ') }
+}
+
+export function obliqueGridItem(config: PageConfig, rng: Rng): MathItem {
+  const { cols, rows, cellMm } = resolveCaseBoardGrid(config)
+  const boardLayout = config.coordBoardLayout ?? { ...DEFAULT_COORD_BOARD_LAYOUT, columnLabels: 'top', rowLabels: 'left' }
+  return readGrid('oblique', rng, config.difficulty ?? 'moyen', { columns: cols, rows, caseMm: cellMm * 2, boardLayout })
 }
 
 export function tryGenerateSpatialReasoning(type: string, rng: Rng, count: number, difficulty: Difficulty): MathItem[] | undefined {

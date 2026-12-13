@@ -247,11 +247,18 @@ export type CoordVertex = {
   label: string
 }
 
+export type CoordBoardLayout = {
+  columnLabels: 'top' | 'bottom'
+  rowLabels: 'left' | 'right'
+  listSide: 'left' | 'right'
+}
+
 export type CoordScene = {
   variant: CoordVariant
   cols: number
   rows: number
   axis: CoordAxis
+  boardLayout?: CoordBoardLayout
   marks: CoordMark[]
   vertices?: CoordVertex[]
   symmetryAxis?: 'x' | 'y'
@@ -1291,6 +1298,7 @@ export type ExerciseBlock = {
   coordCols?: number
   coordRows?: number
   coordAxis?: CoordAxis
+  coordBoardLayout?: CoordBoardLayout
   coordSymmetryAxis?: 'x' | 'y'
   coordMarks?: CoordMark[]
   /** Étendue à 4 cadrans (−n à +n) ; maximum positif de chaque axe pour le TCM CFR 28. */

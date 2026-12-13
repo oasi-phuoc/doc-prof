@@ -59,7 +59,7 @@
 }
 .bag-arithmetic-symbol { font-size: 1.5em; text-align: center; }
 .missing-number-equation, .missing-signs { display: flex; justify-content: center; align-items: center; gap: .38em; }
-.illustrated-blank { display: inline-flex; min-height: 1.22em; min-width: 1.65em; align-items: center; justify-content: center; border-bottom: 1px solid #536074; font-weight: 700; }
+.illustrated-blank { display: inline-flex; min-height: 1.22em; min-width: 1.65em; align-items: center; justify-content: center; border-bottom: 1px solid var(--math-response-line, #536074); font-weight: 700; }
 .missing-number-card { border: 1px solid #536074; }
 .missing-number-equation { padding: .35em .15em; font-weight: 650; }
 .missing-number-options { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #536074; }

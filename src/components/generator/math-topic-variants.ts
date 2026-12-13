@@ -41,9 +41,10 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
       return [{ additionTableVariant: 'cells' }, { additionTableVariant: 'headers' }, { additionTableVariant: 'mixed' }]
     case GRID_TRAILS:
       return [{ reperageVariant: 'pirate' }, { reperageVariant: 'damier' }]
+    case 'reperage-lire':
+      return [{ reperageVariant: 'lire' }, { reperageVariant: 'placer' }]
     case SNACK_TABLE:
-      // Les deux séries couvrent ensemble les vingt cas de l’option « tous ».
-      return [{ reperageVariant: 'filles', count: 10 }, { reperageVariant: 'garcons', count: 10 }]
+      return [{ reperageVariant: 'filles' }, { reperageVariant: 'garcons' }]
     case COMPLETE_FIGURES:
       return [{ figureCompletionVariant: 'classique', count: 3 }, { figureCompletionVariant: 'nuages', count: 4 }]
     case SHAPE_REASONS:

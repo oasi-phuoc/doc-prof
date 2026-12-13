@@ -19,8 +19,8 @@ import { FISHING_DIVISION, FISHING_MULTIPLICATION, MISSING_NUMBER_TYPES } from '
 import { pictureMathTypes } from './arithmetic-pictures'
 import { mentalTypes } from './mental-practice'
 import { BALANCE_WEIGHTS, MEASURE_ELAPSED_TIME, MEASURE_SQUARE_UNITS, SPLIT_PRODUCTS } from './measurement-workshop'
-import { MEASUREMENT_TOPIC, measurementTypes } from './measurement-pictures'
-import { CHOOSE_MEASUREMENT_UNIT, READ_CAPACITY_SCALE, READ_DURATION_SCALE } from './measurement-practice'
+import { MEASUREMENT_TOPIC, TIME_MEASUREMENT_TOPIC, measurementTypes } from './measurement-pictures'
+import { CHOOSE_MEASUREMENT_UNIT, READ_DURATION_SCALE } from './measurement-practice'
 import { MEASUREMENT_RULER } from './guided-practice'
 import { ASSEMBLE_SOLID, ASSEMBLE_SOLID_PLAN, CAMERA_VIEWS, CHOOSE_SOLID, COMPARE_SOLID_PLANS, COMPLETE_SOLID_PLAN, DRAW_SOLID_VIEWS, LABEL_SOLID_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
 import { FRACTION_STRIPS } from './fraction-exercises'
@@ -261,11 +261,12 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Si le problème demande une longueur, elle doit être positive. Une équation au carré peut avoir deux solutions.', 'Je distingue la valeur d’une racine carrée et les solutions d’une équation au carré.'),
   ],
   figures: [
-    unit('contours', ['formes-contours'], [geometryPractice.contours, FORMES_VOCABULARY, 'figures-nommer', CIRCLE_SHAPE_WORKSHOP, SHAPE_VOCABULARY_PRACTICE],
+    unit('contours', ['formes-contours'], [geometryPractice.contours, FORMES_VOCABULARY, OBJECT_SHAPES, 'figures-nommer',
+      CIRCLE_SHAPE_WORKSHOP, SHAPE_VOCABULARY_PRACTICE],
       'Vérifiez que le contour est fermé et composé de segments.', 'Je reconnais un polygone en suivant le bord de la figure.'),
     unit('construire', ['formes-carres'], [COMPLETE_GRID_SQUARES, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP],
       'Vérifiez les angles et les déplacements sur le quadrillage.', 'Je place les sommets puis je trace les côtés.'),
-    unit('objets', ['formes-objets-quotidiens'], [OBJECT_SHAPES],
+    unit('objets', ['formes-objets-quotidiens'], [],
       'Le pied du tableau ou le poteau du panneau font partie de l’objet. Suivez uniquement le bord indiqué.',
       'Je suis le contour de la partie demandée et je compare avec une figure plane.'),
     unit('silhouettes', ['formes-assembler-contours'], [SHAPE_ASSEMBLY],
@@ -304,12 +305,12 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Un trajet peut être plus long que la distance en ligne droite.', 'Je mesure chaque partie d’un trajet et j’ajoute les longueurs.'),
     unit('masse', ['grandeurs-masse'], [BALANCE_WEIGHTS, measurementTypes.dough, measurementTypes.weights],
       'Attendez que les plateaux s’arrêtent avant de comparer.', 'À l’équilibre, les deux plateaux portent la même masse.'),
-    unit('contenance', ['grandeurs-contenance'], [measurementTypes.liquid, READ_CAPACITY_SCALE],
+    unit('contenance', ['grandeurs-contenance'], [],
       'Comparez les hauteurs de liquide dans des récipients identiques.', 'Le verre doseur permet de lire la quantité, par exemple en mL.'),
     unit('aire', ['grandeurs-aire'], [MEASURE_SQUARE_UNITS],
-      'Je compte les carreaux à l’intérieur de la figure.', 'Deux demi-carreaux font un carreau entier.'),
+      'Je compte les carreaux à l’intérieur de la figure.', 'Deux demi-carreaux font un carreau entier.', 'aires'),
     unit('duree', ['grandeurs-duree'], [READ_DURATION_SCALE, MEASURE_ELAPSED_TIME],
-      'Pour passer à l’heure suivante, comptez jusqu’à 60 min.', 'Je peux couper le trajet à une heure entière, puis additionner les deux durées.'),
+      'Pour passer à l’heure suivante, comptez jusqu’à 60 min.', 'Je peux couper le trajet à une heure entière, puis additionner les deux durées.', TIME_MEASUREMENT_TOPIC),
   ],
   'vues-solides': [
     unit('cote', ['vues-solides-cote'], [SIDE_VIEW],
@@ -466,7 +467,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
   reperage: [
     unit('positions', ['reperage-positions-theorie'], [reperageExercises.positions, SNACK_TABLE],
       'Si la consigne dit « à ma droite », prenez le point de vue de la personne qui parle.', 'Pour situer un objet, je précise sa position par rapport à un autre.'),
-    unit('grilles', ['reperage-grilles-obliques'], ['reperage-lire', 'reperage-placer', 'reperage-grille-oblique'],
+    unit('grilles', ['reperage-grilles-obliques'], ['reperage-lire', 'reperage-grille-oblique'],
       'Suis la colonne et la ligne depuis leurs repères, même sur une grille inclinée.', 'Une adresse de case associe une colonne et une ligne.'),
     unit('cercles', ['reperage-cercles'], ['reperage-grille-circulaire'],
       'Commence par les repères donnés sur le dessin.', 'Je croise la direction et le cercle pour retrouver la case.'),

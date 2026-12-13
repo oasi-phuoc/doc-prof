@@ -47,6 +47,11 @@
 .worksheet-sheet .coord-block.is-csc-left .coord-grid.is-fixed-mm .axis-label { font-size: calc(4.5px * var(--app-font-scale, 1)); font-weight: 800; fill: var(--purple); }
 .worksheet-sheet .coord-block.is-csc-left .coord-pair { white-space: nowrap; font-size: calc(11pt * var(--app-font-scale, 1)); gap: 2px; }
 .worksheet-sheet .coord-block.is-csc-left .coord-pair .answer-line-field { min-width: 2ch; width: 2ch; flex: 0 0 2ch; font-size: inherit; }
+.worksheet-sheet .coord-block[data-case-list-side] { column-gap: 4mm; }
+.worksheet-sheet .coord-block[data-case-list-side] .coord-questions { gap: 4mm; }
+.worksheet-sheet .coord-block[data-case-list-side="right"] { grid-template-columns: minmax(0, 1fr) max-content; }
+.worksheet-sheet .coord-block[data-case-list-side="right"] .coord-side { grid-column: 2; }
+.worksheet-sheet .coord-block[data-case-list-side="right"] :is(.coord-grid, .worksheet-diagram-png).scene-cells { grid-column: 1; }
 .csc-free-fields { display: grid; gap: 12px; }
 .csc-free-fields label { display: grid; gap: 5px; }
 .csc-free-fields input, .csc-free-fields select, .csc-free-fields textarea { width: 100%; max-width: 100%; min-height: 38px; font: inherit; }

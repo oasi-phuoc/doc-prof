@@ -26,6 +26,8 @@ const NAMING_FORMS = [
 
 export const SCHOOL_NAMING_COUNT = NAMING_FORMS.length
 export const SCHOOL_NAMING_INK = '#333333'
+const namingColors = ['#285c9e', '#008175', '#904286', '#b45124', '#9c2745', '#536d20',
+  '#663ca6', '#3c8599', '#976c12', '#bd305f', '#2d7452', '#3559ab']
 export const schoolNamedPolygons = {
   pentagon: [[0, -1], [.95, -.31], [.59, .81], [-.59, .81], [-.95, -.31]],
   hexagon: [[-1, 0], [-.5, -.866], [.5, -.866], [1, 0], [.5, .866], [-.5, .866]],
@@ -201,15 +203,18 @@ export type FigureAppearance = { color: string; scale: number; angle: number; pr
 export function schoolNamingFigures(count: number, rng: Rng): MathItem[] {
   const scales = shuffle(rng, [.48, .53, .57, .61, .65, .7, .74, .78, .82, .86, .9, .94])
   const outlines = shuffle(rng, NAMING_FORMS.map((_, index) => index < NAMING_FORMS.length / 2))
-  return shuffle(rng, NAMING_FORMS).slice(0, count).map(([figure, answer], index) => ({
-    layout: 'geo', figure, answer,
+  const figures = shuffle(rng, NAMING_FORMS).slice(0, count).map(([figure, answer], index) => ({
+    layout: 'geo' as const, figure, answer,
     figureAppearance: {
-      color: SCHOOL_NAMING_INK,
       scale: scales[index]!,
       angle: int(rng, -170, 170),
       proportion: int(rng, 49, 75) / 100,
       outline: outlines[index],
       offsetX: int(rng, -18, 18), offsetY: int(rng, -18, 18),
     },
+  }))
+  const colors = shuffle(rng, namingColors)
+  return figures.map(({ figureAppearance, ...figure }, index) => ({
+    ...figure, figureAppearance: { ...figureAppearance, color: colors[index]! },
   }))
 }

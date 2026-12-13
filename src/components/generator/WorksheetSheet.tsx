@@ -56,7 +56,7 @@ import { FundamentalExample } from '@/components/item-view/fundamental-practice'
 import { ShortProblemExample } from '@/components/item-view/short-problems'
 import { NumberBetweenExample, NumberBoundsExample, NumberCombinationExample } from '@/components/item-view/numeracy-workshop'
 import { LogistiqueGlossaryTable, MathGlossaryTable } from '@/components/item-view/glossary-table'
-import { isMathTopicGlossary } from '@/math/glossary-banks'
+import { FORMES_VOCABULARY, isMathTopicGlossary } from '@/math/glossary-banks'
 import { exerciseTypeById, isDraftPadExercise } from '@/math/catalog'
 import { isGuidedColumnType, isSingleColumnPractice } from '@/math/guided-practice'
 import { isFundamentalPractice } from '@/math/fundamental-practice'
@@ -278,6 +278,8 @@ export function WorksheetSheet({
   const modeledMath = mathStudyLayout && hasMathTheory
   const theoryModelTitle = hasStudyTheory || modeledMath
     ? page.items[0]?.grammarStudy?.title ?? page.items[0]?.mathTheory?.title ?? blocks[0]?.title : undefined
+  const shapeVocabularyTitle = blocks.find(block => block.exerciseType === FORMES_VOCABULARY)?.title
+  const bodyTitle = theoryModelTitle ?? shapeVocabularyTitle
   const theoryModelOpening = studyOpening || modeledMath && (blocks[0]?.itemOffset ?? 0) === 0 && (blocks[0]?.mathStudyPage ?? 1) === 1 &&
     page.items.some(({ mathTheory }) => mathTheory && mathTheory.additionSheet?.page !== 2)
   const realMapPart = page.blocks[0]?.realMapPart
@@ -365,12 +367,12 @@ export function WorksheetSheet({
             schoolName: page.domain === LOGISTIQUE_EVALUATION_DOMAIN
               ? `Logistique ${logistiqueType(page.exerciseType)?.diploma ?? ''}`.trim()
               : LOGISTIQUE_BANKS.find(({ id }) => id === page.domain)!.label,
-          } : theoryModelTitle && institutional.documentTitle.trim().localeCompare(theoryModelTitle, 'fr', { sensitivity: 'base' }) === 0
+          } : bodyTitle && institutional.documentTitle.trim().localeCompare(bodyTitle, 'fr', { sensitivity: 'base' }) === 0
             ? { ...institutional, documentTitle: '' }
             : institutional}
           evalMode={evalMode}
           totalPoints={evalMode ? documentTotalPoints : undefined}
-          fallbackTitle={hasMathTheory || hasStudyTheory || realMapPart || blocks.some(block => block.exerciseIndex > 0) ? undefined : page.title}
+          fallbackTitle={hasMathTheory || hasStudyTheory || shapeVocabularyTitle || realMapPart || blocks.some(block => block.exerciseIndex > 0) ? undefined : page.title}
         />
       ) : null}
       <SheetBody>
@@ -423,7 +425,8 @@ export function WorksheetSheet({
             )
           }
           if (isMathTopicGlossary(block.exerciseType)) {
-            const titleInHeader = showHeader && (institutional.documentTitle.trim() || page.title) === block.title
+            const titleInHeader = block.exerciseType !== FORMES_VOCABULARY && showHeader &&
+              (institutional.documentTitle.trim() || page.title) === block.title
             return (
               <WorksheetSettingsScope target={activitySettingsTarget} key={`glossaire-${blockIndex}`}>
                 <section className="exercise-block" data-exercise-type={block.exerciseType}
@@ -480,7 +483,8 @@ export function WorksheetSheet({
           const priorityGrid = block.items.some(item => item.worksheetPractice?.priority)
           const intervalColumnGap = minimumColumnGap(blockColumns, block.items)
           const columnGap = blockColumns > 1 ? block.columnGapPx ??
-            (block.items[0]?.illustratedArithmetic?.kind === 'dice' ? 28 : undefined) : undefined
+            (block.exerciseType === 'figures-nommer' ? (asHalf ? 25 : 40)
+              : block.items[0]?.illustratedArithmetic?.kind === 'dice' ? 28 : undefined) : undefined
           const perQ = block.pointsPerQuestion ?? pointsPerQuestion
           const blockPts = block.pointsWeights
             ? sumPointWeights(block.pointsWeights, perQ)
