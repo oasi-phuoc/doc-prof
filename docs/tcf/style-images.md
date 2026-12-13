@@ -10,7 +10,9 @@ Les images du commit **`48a753d8`** définissent le rendu peint des scènes. Le 
 
 Pour générer ou reprendre un objet isolé, joindre la [référence détourée](references/objet-detoure-tcf.webp) et exporter en PNG ou WebP avec transparence alpha. Contrôler le sujet entier et ses contours sur un fond clair et un fond sombre. Un QCM illustré garde une échelle et un cadrage cohérents entre ses choix. Exemples pour Mobile A2 [verre d’eau](../../public/lib/images/tcf/co/qcm/mobile-a2/detoures/co834-verre-eau-dessine.webp) et [chemise blanche](../../public/lib/images/tcf/co/qcm/mobile-a2/detoures/chemise-blanche.webp).
 
-Pour les scènes, choisir des références qui montrent le sujet et le décor attendus. Les fichiers `co834-club-musique-dessine.webp` et `co834-club-photo-dessine.webp` montrent le traitement des personnages et des matières.
+Pour les scènes avec des personnages, prendre le cours de tennis validé le 13 décembre 2026 comme référence prioritaire. Reprendre ses visages légèrement stylisés, ses cheveux dessinés par mèches, ses contours fins et son modelé mat. Simplifier au même degré les plis des vêtements et les détails du décor. Les personnes doivent avoir des proportions naturelles et le rendu d’une illustration. [Cours de tennis](../../public/lib/images/tcf/qcm-audit/71f949130ffe.webp)
+
+Pour compléter la référence du cours de tennis, choisir une scène dont le sujet et le décor sont proches de l’exercice. Les fichiers `co834-club-musique-dessine.webp` et `co834-club-photo-dessine.webp` servent de références complémentaires pour les scènes d’intérieur et le traitement des matières.
 
 À la revue d’un lot, comparer aussi les personnages de plusieurs scènes. Répartir naturellement les carnations, traits du visage, textures de cheveux, âges, tailles et corpulences dans des rôles variés. Faire apparaître les origines et nationalités quand le support les précise et qu’elles sont pertinentes, par des éléments de contexte fidèles à la source. Une nationalité ne se lit pas sur un visage. Au sein d’un trio comparant des lieux ou des positions, garder les mêmes personnages pour que le choix repose sur l’indice pédagogique.
 

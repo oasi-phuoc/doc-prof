@@ -32328,15 +32328,13 @@
       "id": "co306-baignade-dessinee",
       "label": "La baignade",
       "path": "/lib/images/tcf/qcm-audit/co306-baignade-dessinee.webp",
-      "prompt": "Illustration individuelle au format paysage 4:3, dans le style peint semi-réaliste du club musique et du club photo. Deux adultes se baignent dans une baie près d’une plage avec quelques palmiers. La femme aux cheveux roux bouclés porte un maillot vert olive et effleure l’eau du bout des doigts. L’homme aux cheveux bruns porte un haut de baignade bleu marine. Les avant-bras suivent naturellement les épaules et l’eau masque les jambes. Peindre les visages, les vêtements et les vagues avec le même modelé doux, des contours discrets et une lumière mate. Aucun texte.",
+      "prompt": "Produce a new horizontal 4:3 illustration from the exact same visual series as this tennis lesson. Use it as the sole rendering reference. Match the precise in-between treatment: the reference faces are clearly invented semi-realistic DRAWN figures, with the same thin brush-defined eyelids, simple clean outlines around lips and jaw, carefully grouped painted hair and naturally modelled cheeks. Transfer that exact level of detail including the reference's warm translucent shadow transitions and limited matte texture on skin, expressive eyes, soft painted folds and matte outdoor setting. Keep edges well defined in the subject and softened in the background like the tennis example. Do not turn this into a photograph, flat vector artwork, heavy outline cartoon, or highly textural oil painting. Use comparable outdoor daylight and lifted softer beige highlights on skin, not intense uniform orange.\n\nDepict two different adult friends taking a relaxed dip at a sandy seaside bay, warm open daylight. The short curly auburn-haired woman wears a moss-green one-piece swimsuit, the tan adult man with short dark hair wears a simple muted navy short-sleeve swim shirt. Natural proportions, adult ages, subtle smiles, clearly stylized illustrated eyes and features. Neither person is copied from the attached tennis example. Medium-wide framing with breathing room and prominent coastline, gentle waves around their waists and tasteful small distant palms on the warm sand. Show the natural action clearly: on the left, the swimmer is closer to the viewer, facing about 45 degrees to the right, relaxed and lightly sweeping her left hand along the water. Her other hand disappears naturally in the sea, both arms track clearly back to her own shoulders. On the right, the man stands half a step farther away and turns to her, his elbows low and both hands comfortably below the surface. No pose repeated between the two. The water naturally covers hips, legs and feet. Contrast only slight irregular painted soft foam with blue-green water and subtle irregular modelling of wave volume. No strong specular highlights or visible pores. Same clarity of figure silhouettes and same dimensionality as the woman's polo, the green fence and the matte court in the provided photo of the illustration. One panel, no text, no logos, no other person.",
       "referenced_image_paths": [
-        "/workspace/doc-prof/public/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/workspace/doc-prof/public/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        "/workspace/generated_images/exec-2003a0f6-c474-490e-92cc-2d5d9dffe546.png"
       ],
-      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_reference_commit": "15d47430619f9635080c80d21ebdaa258bf53246",
       "style_references": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
       ],
       "references": [
         {
@@ -32347,24 +32345,23 @@
           "bank": "src/tcf/content/a1-a2/co.json"
         }
       ],
-      "source_png": "/workspace/generated_images/exec-71c7b521-6c13-4b0c-be90-54ea586e31be.png",
+      "source_png": "/workspace/generated_images/exec-3e426ab0-d76d-4c50-95b9-401b2597aea5.png",
       "status": "visually_reviewed",
-      "review_note": "Reprise après retour utilisateur, à partir du club musique et du club photo. Modelé doux des visages, lumière diffuse et palette naturelle jusque dans les reflets de la mer. Les bras suivent le mouvement de la baignade et la main visible effleure l’eau.",
+      "review_note": "Scène de baignade redessinée d’après le cours de tennis validé. Visages semi-réalistes, cheveux dessinés par mèches, palette chaude et eau peinte. La nageuse effleure la surface d’une main.",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "reference_commit": "15d47430619f9635080c80d21ebdaa258bf53246",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+          "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
         ],
-        "review_note": "Reprise après retour utilisateur, à partir du club musique et du club photo. Modelé doux des visages, lumière diffuse et palette naturelle jusque dans les reflets de la mer. Les bras suivent le mouvement de la baignade et la main visible effleure l’eau."
+        "review_note": "Scène de baignade redessinée d’après le cours de tennis validé. Visages semi-réalistes, cheveux dessinés par mèches, palette chaude et eau peinte. La nageuse effleure la surface d’une main."
       },
       "width": 1280,
       "height": 960,
       "aspect_ratio": "4:3",
-      "source_sha256": "ea64a47229e9aa1723c4e109da32bfd574a0eac44efea7889ee0dbd99627cc28",
-      "sha256": "31a265538d5e36851dc750c42b748af485f337af5efd66057a3784be8e07a9e4",
-      "bytes": 238650,
+      "source_sha256": "b47e7993f5b7f5288ab1d287bc4f067c6afbc3a75de4fcb9c6e0d40f3055bf6b",
+      "sha256": "2a0d248b7de706cc58ddc65a72b83aace453da0d4ad81efe56510fb99ef11cd4",
+      "bytes": 213932,
       "domain": "co",
       "batch": "active-audios-834",
       "gallery_types": [],
@@ -194099,11 +194096,11 @@
       "id": "qcm-hist3-044-myriam-sport-1",
       "label": "Gymnastique acrobatique dans un gymnase",
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png",
-      "prompt": "Une seule image individuelle PNG natif 1448×1086 paysage 4:3 exact, style peint mat semi-réaliste TCF. REPRENDRE EXACTEMENT les quatre adolescentes, leurs vêtements, leur tapis et leur pose anatomiquement correcte de la PREMIÈRE référence : Myriam en appui renversé, deux mains sur le tapis et jambes alignées ; sa copine la stabilise au bassin ; deux autres attendent. CHANGER COMPLÈTEMENT LE DÉCOR : vrai GYMNASE SCOLAIRE spacieux de la deuxième référence, sol sportif avec quelques lignes, grandes fenêtres hautes, espaliers et matériel de gymnastique discret. Supprimer totalement cuisine, casseroles, comptoir, tables, chaises de restaurant, nappes et fleurs. Aucun restaurant ni porte de cuisine dans le nouvel arrière-plan. Corps complets, pas de membre supplémentaire ou pied occulté. Aucun prix, date, chiffre de score ni marque. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
-      "source_png": "/workspace/generated_images/exec-1c1db180-25a8-4c76-9034-145b6e18157d.png",
-      "source_sha256": "67453cc8456feee49291e3ccd5f433eaa41a83268724613b8164f115ca9fddcb",
-      "sha256": "67453cc8456feee49291e3ccd5f433eaa41a83268724613b8164f115ca9fddcb",
-      "bytes": 2505194,
+      "prompt": "The FIRST reference, the adult tennis lesson, is the user's exact approved illustration style, and is your stylistic anchor. Draw a single French language teaching illustration, landscape 4:3, with the intentionally drawn semi-realistic character finish of the tennis example: clear delicate contours, gently simplified almond eyes and noses, restrained warm matte shaping with visible light and shadow, hair built from painted locks, clean restrained folds, naturally illustrated surroundings integrated at the same level of detail. Use the SECOND reference only to preserve activity, people, pose, staging and essential setting. Cards should have the look of the same hand-painted illustrated school book. No photorealism, cinematic specular texture, skin pores, realistic water drops, exaggerated musculature, heavily blurred camera backgrounds, heavy outlines or cel shading. Fine warm edge definition and readable soft painted surfaces, no text. A single panel. The option is acrobatic gymnastics with four athletic teenage girls, preserving the second reference's people, costumes and school gym. A girl with brown skin and curly dark ponytail in purple practice top and dark leggings is in a straight handstand on a blue floor mat, with a partner in cream top and dusty pink pants lightly supporting her hips and two teammates, one in blue and one in pink, watching from behind at left. Her two palms face downward and lie flat on the mat. Fingers point forward in the same direction, exactly five per hand, thumb at the inner edge of each hand so the two thumbs face toward each other. Upper arms connect plausibly to their shoulders and shoulders are in line above wrists. Body comfortably straight between shoulders and hips, two feet distinct above. Full figures and feet wholly within the image. Treat skin, clothes and gym with the same well-defined but soft painted stylization and matte material as the tennis lesson. No glossy floor reflection or giant muscles.",
+      "source_png": "/workspace/generated_images/exec-1fe8828e-831d-4268-965e-d003aed585fe.png",
+      "source_sha256": "a0b33164bb1caf2d6ec8d84aebeef177e63f10efb747ee61b0e8e20a85e0a6df",
+      "sha256": "a0b33164bb1caf2d6ec8d84aebeef177e63f10efb747ee61b0e8e20a85e0a6df",
+      "bytes": 2589181,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -194111,23 +194108,22 @@
       "status": "visually_reviewed",
       "domain": "ce-co",
       "batch": "historique-lot03-preparation",
-      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_reference_commit": "15d47430619f9635080c80d21ebdaa258bf53246",
       "style_references": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
       ],
       "reference_images": [
         "docs/tcf/lots-images-20261124/rejected-sources-20261128/qcm-hist3-044-myriam-sport-1-d259e89f84dc8fa5084870d68496824c0947039dc5b1e0aa14397ce8ba6e25d1.png",
         "/lib/images/tcf/co/bg/gymnase.webp"
       ],
-      "review_note": "Deux paumes en appui, pouces vers l’intérieur et bras dans l’axe des épaules.",
+      "review_note": "Gymnastique acrobatique avec appui sur les deux paumes. Visages et volumes peints en référence au cours de tennis.",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "reference_commit": "15d47430619f9635080c80d21ebdaa258bf53246",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-        ]
+          "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+        ],
+        "review_note": "Gymnastique acrobatique avec appui sur les deux paumes. Visages et volumes peints en référence au cours de tennis."
       },
       "gallery_types": [
         "Scène"
@@ -195269,11 +195265,11 @@
       "id": "qcm-hist3-044-myriam-sport-2",
       "label": "Une adolescente pratique le ballet",
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-2.png",
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Myriam, adolescente de 17 ans de taille moyenne à peau brune, visage ovale, cheveux bouclés attachés. Tenue spécifique à chaque activité. Poser les membres et les appuis de manière réaliste. Elle pratique le ballet dans une salle avec barre et miroir, dans une position de danse naturelle. Myriam est l’adolescente fictive à peau brune et cheveux bouclés. Adapter tenue, chaussures, matériel et geste au ballet ou tennis. Aucun appui renversé ni matériel acrobatique conservé. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La première référence donne le style et les visages ; adapter entièrement les vêtements, chaussures et accessoires à la nouvelle activité ou profession. Ne conserver aucun équipement incompatible de l’autre choix.",
-      "source_png": "/workspace/generated_images/exec-972e7916-0697-47a9-86df-ee9ad48169ab.png",
-      "source_sha256": "6f5ebed2519f56bb911b87f93e38854ae08bc015f15edd72ef71f7f79997845f",
-      "sha256": "6f5ebed2519f56bb911b87f93e38854ae08bc015f15edd72ef71f7f79997845f",
-      "bytes": 2685000,
+      "prompt": "The FIRST reference, the adult tennis lesson, is the user's exact approved illustration style, and is your stylistic anchor. Draw a single French language teaching illustration, landscape 4:3, with the intentionally drawn semi-realistic character finish of the tennis example: clear delicate contours, gently simplified almond eyes and noses, restrained warm matte shaping with visible light and shadow, hair built from painted locks, clean restrained folds, naturally illustrated surroundings integrated at the same level of detail. Use the SECOND reference only to preserve activity, people, pose, staging and essential setting. Cards should have the look of the same hand-painted illustrated school book. No photorealism, cinematic specular texture, skin pores, realistic water drops, exaggerated musculature, heavily blurred camera backgrounds, heavy outlines or cel shading. Fine warm edge definition and readable soft painted surfaces, no text. A single panel. The option is classical ballet. Keep the same fictional young dancer, brown skin and dark curly ponytail, in a muted berry dance leotard and soft skirt, light tights and pink pointe shoes. She stands en pointe and extends her free leg behind her in a ballet arabesque. Use the source scene's light professional dance studio, barres, windows and view slightly from the side. Full body, more air around the dancer and each hand and shoe inside the frame. One arm raised forward, other arm softly stretched to the side, genuine elegant ballet posture, wrists keep the flow of forearms and remain flexible. Close to the user's warm, clean tennis painting with believable weight, finely drawn eyes and hair, lightly simplified fabric. Avoid a large expressive fashion portrait, skin sheen, exaggerated musculature, or deep realistic wood floor reflection. No mirror necessary, only studio wall, barre and windows.",
+      "source_png": "/workspace/generated_images/exec-857e5013-526b-4e4b-baf2-040a600b782b.png",
+      "source_sha256": "bd2c5af518a3f2b9d21c464e8fe641ba5283d62b1566ba03d2df25812926d574",
+      "sha256": "bd2c5af518a3f2b9d21c464e8fe641ba5283d62b1566ba03d2df25812926d574",
+      "bytes": 2597421,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -195281,22 +195277,21 @@
       "status": "visually_reviewed",
       "domain": "ce-co",
       "batch": "historique-lot03-preparation",
-      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_reference_commit": "15d47430619f9635080c80d21ebdaa258bf53246",
       "style_references": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
       ],
       "reference_images": [
         "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png"
       ],
-      "review_note": "Bras et poignets ajustés dans une arabesque, avec une barre de danse et un mur uni.",
+      "review_note": "Arabesque en studio de danse. Visage stylisé et matières mates rapprochés du cours de tennis. Bras, mains et pieds visibles.",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "reference_commit": "15d47430619f9635080c80d21ebdaa258bf53246",
         "references": [
-          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-        ]
+          "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+        ],
+        "review_note": "Arabesque en studio de danse. Visage stylisé et matières mates rapprochés du cours de tennis. Bras, mains et pieds visibles."
       },
       "gallery_types": [
         "Scène"

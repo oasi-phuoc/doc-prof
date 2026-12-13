@@ -66308,7 +66308,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co306-baignade-dessinee.webp",
-      "sha256": "31a265538d5e36851dc750c42b748af485f337af5efd66057a3784be8e07a9e4",
+      "sha256": "2a0d248b7de706cc58ddc65a72b83aace453da0d4ad81efe56510fb99ef11cd4",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "La baignade",
@@ -66322,7 +66322,7 @@
         "baignent",
         "mer"
       ],
-      "review_note": "Reprise après retour utilisateur, à partir du club musique et du club photo. Modelé doux des visages, lumière diffuse et palette naturelle jusque dans les reflets de la mer. Les bras suivent le mouvement de la baignade et la main visible effleure l’eau.",
+      "review_note": "Scène de baignade redessinée d’après le cours de tennis validé. Visages semi-réalistes, cheveux dessinés par mèches, palette chaude et eau peinte. La nageuse effleure la surface d’une main.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot040.json"
     },
     {
@@ -168794,7 +168794,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png",
-      "sha256": "67453cc8456feee49291e3ccd5f433eaa41a83268724613b8164f115ca9fddcb",
+      "sha256": "a0b33164bb1caf2d6ec8d84aebeef177e63f10efb747ee61b0e8e20a85e0a6df",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Gymnastique acrobatique dans un gymnase",
@@ -168808,7 +168808,7 @@
         "gymnase",
         "adolescentes"
       ],
-      "review_note": "Deux paumes en appui, pouces vers l’intérieur et bras dans l’axe des épaules.",
+      "review_note": "Gymnastique acrobatique avec appui sur les deux paumes. Visages et volumes peints en référence au cours de tennis.",
       "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
     },
     {
@@ -169293,7 +169293,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-2.png",
-      "sha256": "6f5ebed2519f56bb911b87f93e38854ae08bc015f15edd72ef71f7f79997845f",
+      "sha256": "bd2c5af518a3f2b9d21c464e8fe641ba5283d62b1566ba03d2df25812926d574",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Une adolescente pratique le ballet",
@@ -169306,7 +169306,7 @@
         "danse",
         "adolescente"
       ],
-      "review_note": "Bras et poignets ajustés dans une arabesque, avec une barre de danse et un mur uni.",
+      "review_note": "Arabesque en studio de danse. Visage stylisé et matières mates rapprochés du cours de tennis. Bras, mains et pieds visibles.",
       "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
     },
     {
@@ -182975,7 +182975,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/cfr/nage-libre-en-piscine-065a.webp",
-      "sha256": "012d92cb6b7049802619d5962fd96e04013af9f0f9201402fe7da171c747e477",
+      "sha256": "e1aedef3287beec95c5b0906ffc957d9ec5ef5b96e752c3be734e7171bcb298a",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "",
@@ -182989,7 +182989,7 @@
         "libre",
         "piscine"
       ],
-      "review_note": "Retour du bras et main orientée vers l’eau. Le nageur seul conserve l’indice de nage libre.",
+      "review_note": "Nage libre en piscine. Visage dessiné, reflets de l’eau adoucis et mouvement du crawl lisible. Comparaison avec le cours de tennis.",
       "source_sha256": "28bcec836a810d4645b5a0e416a6d1fe27dcaf91e70f651d84737fa0705194c8"
     },
     {
