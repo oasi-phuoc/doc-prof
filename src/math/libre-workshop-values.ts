@@ -9,6 +9,7 @@ import { buildMeasuredSegments, MAX_MEASURED_SEGMENT_MM, MEASURE_SEGMENTS, measu
 import { buildDrawnSegments, restoreDrawnSegments, TRACE_SEGMENTS, traceSegmentNames, traceUnitBounds, traceUnitFactors } from './trace-segments'
 import { buildPointsOnLines, restorePointsOnLines, POINTS_ON_LINES, POINT_DISTANCE_MIN, POINT_DISTANCE_MAX_CROSS, POINT_DISTANCE_MAX_STRAIGHT } from './points-on-lines'
 import { buildFloorboardPuzzle, floorboardPuzzle, FLOORBOARD_PUZZLE, FLOORBOARD_MAX_CORRECT, FLOORBOARD_MAX_DISTRACTORS } from './floorboard-puzzle'
+import { BROKEN_LINES, BROKEN_LINE_MAX_SEGMENTS, BROKEN_LINE_MIN_SEGMENTS, buildBrokenLines, drawBrokenLines } from './broken-lines'
 import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, buildSkiChart, chartExerciseTypes, type ReadingChart } from './reading-charts'
 import { numberRiddle } from './number-riddles'
 import { createRng } from './rng'
@@ -275,6 +276,11 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
         control('Nombre de planches correctes', puzzle.correctCount, 1, FLOORBOARD_MAX_CORRECT),
         control('Nombre de leurres', puzzle.distractorCount, 0, FLOORBOARD_MAX_DISTRACTORS),
       ], ([correctCount, distractorCount]) => updated(buildFloorboardPuzzle({ ...puzzle, correctCount: correctCount!, distractorCount: distractorCount! })))
+    }
+    if (type === BROKEN_LINES) {
+      const lines = item.measurementWorkshop.brokenLines ?? drawBrokenLines(createRng(27), false).brokenLines!
+      return model(lines.counts.map((count, i) => control(`Nombre de segments · ligne ${'AB'[i]}`, count,
+        BROKEN_LINE_MIN_SEGMENTS, BROKEN_LINE_MAX_SEGMENTS)), ([a, b]) => updated(buildBrokenLines({ ...lines, counts: [a!, b!] })))
     }
     if (type === 'figures-comparer-angles') {
       const rays = marks.flatMap(mark => mark.kind === 'line' && mark.points.length === 3 ? [mark.points] : [])

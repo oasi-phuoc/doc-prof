@@ -60,6 +60,14 @@
 .points-on-lines-practice .measurement-drawing circle.measurement-solution { stroke: none; }
 .floorboard-practice { break-inside: avoid; print-color-adjust: exact; }
 .floorboard-practice .measurement-drawing .measurement-solution { stroke-width: .55; }
+.broken-lines-practice { break-inside: avoid; gap: 1.5mm; }
+.broken-lines-practice .measurement-drawing { margin-block: 0; print-color-adjust: exact; }
+.broken-lines-practice .measurement-drawing polyline { stroke-linejoin: round; stroke-linecap: round; }
+.broken-lines-answers { display: grid; gap: 1mm; }
+.broken-lines-answer { display: grid; grid-template-columns: minmax(0, 1fr) 9mm 8mm; gap: 2mm; align-items: center; }
+.broken-lines-answer p { margin: 0; }
+.broken-lines-answer .picture-answer { width: 9mm; height: 9mm; border: 1px solid var(--purple); border-radius: .7mm; }
+.a5-half .broken-lines-answer .picture-answer { width: 7.5mm; height: 7.5mm; }
 .practice-letter-table { width: 100%; max-width: 30rem; margin-inline: auto; text-align: center; table-layout: fixed; border-collapse: collapse; }
 .practice-letter-table :is(th, td) { border: 0; padding: .05em 0; }
 .practice-letter-table .practice-place-check { vertical-align: middle; }

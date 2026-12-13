@@ -3,6 +3,7 @@ import { twoUnitReferences } from '@/math/geometry-curriculum-practice'
 import { SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH, segmentColors } from '@/math/measured-segments'
 import { traceSegmentExample, traceSegmentNames } from '@/math/trace-segments'
 import { renderMathInstruction } from '@/components/sheet-copy'
+import { PictureAnswer } from './picture-elements'
 import './worksheet-practice.css'
 
 function Mark({ mark }: { mark: DrawingMark }) {
@@ -124,6 +125,21 @@ function PointsOnLinesView({ activity, show }: { activity: MeasurementWorkshop; 
   </div>
 }
 
+function BrokenLinesView({ activity, show }: { activity: MeasurementWorkshop; show: boolean }) {
+  const { unit, counts } = activity.brokenLines!
+  return <div className="worksheet-practice broken-lines-practice">
+    <MeasurementDrawing activity={activity} show={show}
+      alt={`Deux lignes brisées. La ligne A a ${counts[0]} segments et la ligne B en a ${counts[1]}.`} />
+    <div className="broken-lines-answers">
+      {activity.questions.map(({ prompt, solution }, i) => <div className="broken-lines-answer" key={prompt}>
+        <p>{prompt}</p>
+        <PictureAnswer value={show ? solution : undefined} label={i < 2 ? `Longueur de la ligne ${'AB'[i]}` : prompt} />
+        <span>{i !== 2 ? unit : ''}</span>
+      </div>)}
+    </div>
+  </div>
+}
+
 export function MeasurementWorkshopView({ activity, show, draftGrid }: {
   activity: MeasurementWorkshop
   show: boolean
@@ -132,6 +148,7 @@ export function MeasurementWorkshopView({ activity, show, draftGrid }: {
   if (activity.measuredSegments) return <MeasuredSegmentsView activity={activity} show={show} />
   if (activity.drawnSegments) return <DrawnSegmentsView activity={activity} show={show} />
   if (activity.pointDistances) return <PointsOnLinesView activity={activity} show={show} />
+  if (activity.brokenLines) return <BrokenLinesView activity={activity} show={show} />
   if (activity.floorboardPuzzle) return <div className="floorboard-practice">
     <MeasurementDrawing activity={activity} show={show} alt={show
       ? `Plancher avec une ouverture noire. ${activity.questions[0]?.solution}`

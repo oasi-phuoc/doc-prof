@@ -7,6 +7,7 @@ import { MEASURE_SEGMENTS, measuredSegmentFigures, SEGMENT_FIGURES_PER_SHEET, ty
 import { drawSegments, TRACE_SEGMENTS, TRACE_FIGURES_PER_SHEET, type DrawnSegments } from './trace-segments'
 import { pointsAtDistance, POINTS_ON_LINES, POINT_FIGURES_PER_SHEET, type PointsOnLines } from './points-on-lines'
 import { FLOORBOARD_INSTRUCTION, FLOORBOARD_PUZZLE, floorboardPuzzle, type FloorboardPuzzle } from './floorboard-puzzle'
+import { BROKEN_LINES, BROKEN_LINES_INSTRUCTION, drawBrokenLines, type BrokenLines } from './broken-lines'
 import { calcBound } from './difficulty'
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import type { Difficulty, ExerciseType, MathItem } from './types'
@@ -50,6 +51,7 @@ export type MeasurementWorkshop = {
   drawnSegments?: DrawnSegments
   pointDistances?: PointsOnLines
   floorboardPuzzle?: FloorboardPuzzle
+  brokenLines?: BrokenLines
 }
 
 const line = (points: Point[], options: Partial<Omit<Extract<DrawingMark, { points: Point[] }>, 'kind' | 'points'>> = {}): DrawingMark =>
@@ -190,25 +192,6 @@ export function buildUnitStrip(unit: number, a: number, b: number, variant = 0):
         : question(`Combien de bandes couvrent ${first} et ${second} en tout ?`, String(a + b)),
     ],
   }
-}
-
-function brokenRoutes(rng: Rng): MeasurementWorkshop {
-  const a = pick(rng, [15, 20, 25])
-  const b = pick(rng, [16, 24, 32])
-  return buildBrokenRoutes(a, b, a + b - int(rng, 4, 8))
-}
-
-export function buildBrokenRoutes(a: number, b: number, shortest: number): MeasurementWorkshop {
-  const x = 15, y = 13
-  const inner = [x + .6 * a, y + .8 * a] as const
-  const end = [inner[0] + b, inner[1]] as const
-  return { values: [a, b, shortest], width: 119, height: 64, physical: true, marks: [
-    text(8, y + 1, 'A'), line([[x, y], inner, end], { endMarks: true }),
-    text(8, 47, 'B'), line([[x, 46], [x + shortest - 15, 46], [x + shortest - 15, 61]], { endMarks: true }),
-  ], questions: [
-    question('Mesure les deux lignes brisées. Quelle est la plus longue ?', `A = ${a + b} mm · B = ${shortest} mm. A est la plus longue.`),
-    question('De combien dois-tu prolonger la plus courte pour obtenir la même longueur ?', `${a + b - shortest} mm`),
-  ] }
 }
 
 function splitProducts(rng: Rng, difficulty: Difficulty): MeasurementWorkshop {
@@ -487,7 +470,7 @@ export function buildMetamorphosis(a: number, b: number, mode: number, areaPerCe
   ] }
 }
 
-type Builder = (rng: Rng, level: Difficulty, index: number) => MeasurementWorkshop
+type Builder = (rng: Rng, level: Difficulty, index: number, compact: boolean) => MeasurementWorkshop
 type Definition = readonly [topic: string, label: string, instruction: string, builder: Builder]
 const definitions = {
   ...geometryPracticeDefinitions,
@@ -497,7 +480,8 @@ const definitions = {
   [MEASURE_UNIT_STRIP]: ['grandeurs-mesures', 'Petits traits et bande unité', '', unitStrip],
   [TRACE_SEGMENTS]: ['grandeurs-mesures', 'Trace et mesure', 'Tracez la longueur de chaque segment.', drawSegments],
   [POINTS_ON_LINES]: ['grandeurs-mesures', 'Sur les lignes', 'Placez les points à la bonne distance.', pointsAtDistance],
-  'grandeurs-comparer-trajets': ['grandeurs-mesures', 'Deux lignes brisées', 'Compare les longueurs des trajets.', brokenRoutes],
+  [BROKEN_LINES]: ['grandeurs-mesures', 'Deux lignes brisées', BROKEN_LINES_INSTRUCTION,
+    (rng: Rng, _level: Difficulty, _index: number, compact: boolean) => drawBrokenLines(rng, compact)],
   [FLOORBOARD_PUZZLE]: ['grandeurs-mesures', 'Planches pour le plancher', FLOORBOARD_INSTRUCTION, floorboardPuzzle],
   [MEASURE_SQUARE_UNITS]: ['grandeurs-mesures', 'Compter les carreaux et les demi-carreaux', 'Un carreau entier couvre 1 cm². Deux demi-carreaux font un carreau entier.', areaInSquares],
   [MEASURE_ELAPSED_TIME]: ['grandeurs-mesures', 'Calculer la durée d’un trajet', 'Lisez les heures sur la frise. Calculez le temps qui passe.', durationOnTimeline],
@@ -530,7 +514,7 @@ export function isMeasurementWorkshop(type: string): boolean {
   return Object.hasOwn(definitions, type)
 }
 
-export function measurementWorkshopItems(type: string, count: number, rng: Rng, level: Difficulty): MathItem[] | undefined {
+export function measurementWorkshopItems(type: string, count: number, rng: Rng, level: Difficulty, compact = false): MathItem[] | undefined {
   if (!isMeasurementWorkshop(type)) return undefined
   const [, , , build] = definitions[type as keyof typeof definitions]
   const variants = shuffle(rng, [0, 1, 2, 3])
@@ -538,7 +522,7 @@ export function measurementWorkshopItems(type: string, count: number, rng: Rng, 
   const workshops = type === geometryPractice.units ? twoUnitMeasurements(rng, size)
     : type === MEASURE_SEGMENTS ? measuredSegmentFigures(rng, size)
       : Array.from({ length: size }, (_, index) => type === 'mesures-aires-metamorphoses'
-        ? metamorphosis(rng, level, variants[index % variants.length]) : build(rng, level, index))
+        ? metamorphosis(rng, level, variants[index % variants.length]) : build(rng, level, index, compact))
   return workshops.map(measurementWorkshop => {
     return { layout: 'picture-math', hideItemNumber: true, measurementWorkshop,
       answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }

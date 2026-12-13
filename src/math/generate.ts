@@ -11,6 +11,7 @@ import { POINT_FIGURES_PER_SHEET, POINTS_ON_LINES, restorePointsOnLines } from '
 import { FLOORBOARD_PUZZLE } from './floorboard-puzzle'
 import { PETANQUE } from './petanque'
 import { BEACH } from './beach'
+import { BROKEN_LINES, buildBrokenLines } from './broken-lines'
 import { removePrintScaleInstruction } from './instructions'
 import { buildContours, CONTOURS_PER_SHEET, contourValues, FIGURE_CONTOURS } from './geometry-contours'
 import { SCHOOL_NAMING_COUNT, SCHOOL_NAMING_INK } from './figures-school'
@@ -570,7 +571,7 @@ function buildSingleBlock(
   const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant,
     config.geometryWorkshopFigureCount, searchCounts)
   if (workshop) return { title: fallbackTitle, ...workshop }
-  const measurementWorkshop = measurementWorkshopItems(config.exerciseType, config.count, rng, difficulty)
+  const measurementWorkshop = measurementWorkshopItems(config.exerciseType, config.count, rng, difficulty, config.worksheetPaper === 'a5')
   if (measurementWorkshop) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: measurementWorkshop }
   if (isShapeAnswerExercise(config.exerciseType)) return { title: fallbackTitle,
     instruction: shapeAnswerInstruction(config.exerciseType, config.shapeAnswerFormat),
@@ -764,6 +765,7 @@ export function buildPage(
       block.exerciseType === FLOORBOARD_PUZZLE && /^Mesurez? les longueurs avec une règle\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === PETANQUE && /^Le petit point rouge est le cochonnet\./u.test(savedInstruction ?? '') ||
       block.exerciseType === BEACH && /^Mesurez? chaque distance entre les deux points noirs\.\s+Écri(?:s|vez) les lettres dans l[’']ordre/u.test(savedInstruction ?? '') ||
+      block.exerciseType === BROKEN_LINES && /^Comparez? les longueurs des trajets\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === MEASURE_UNIT_STRIP &&
         /^Reportez? la longueur de la bande colorée\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === geometryPractice.units &&
@@ -936,6 +938,15 @@ export function buildPage(
         originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
       }
       const workshop = originalItem.measurementWorkshop
+      if (workshop && block.exerciseType === BROKEN_LINES) {
+        const newWorkshop = result.items[index]?.measurementWorkshop ?? result.items[0]?.measurementWorkshop
+        const compact = page.worksheetPaper === 'a5'
+        const data = workshop.brokenLines
+        const measurementWorkshop = data && data.compact !== compact ? buildBrokenLines({ ...data, compact })
+          : !data ? newWorkshop : undefined
+        if (measurementWorkshop) originalItem = { ...originalItem, measurementWorkshop,
+          answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
+      }
       if (workshop && block.exerciseType === TRACE_SEGMENTS && !workshop.drawnSegments) {
         const measurementWorkshop = restoreDrawnSegments(workshop, result.items[index]?.measurementWorkshop?.drawnSegments)
         if (measurementWorkshop !== workshop) originalItem = { ...originalItem, measurementWorkshop,
@@ -1635,11 +1646,17 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           worksheetActivityCapacity(block, a5, largeText, noHeader, soutienOrders.has(block)))
         for (let offset = 0; offset < block.items.length; offset += capacity) {
           const end = offset + capacity
-          const items = block.items.slice(offset, end)
+          const expanded = Boolean(logisticsLayout?.hideChrome) || !a5 && (index > 0 || continuation)
+          const items = block.items.slice(offset, end).map(item => {
+            const data = item.measurementWorkshop?.brokenLines
+            if (!data || Boolean(data.expanded) === expanded && data.compact === a5) return item
+            const measurementWorkshop = buildBrokenLines({ ...data, compact: a5, expanded })
+            return { ...item, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
+          })
           const slice = {
             ...block,
             ...headingForSlice(block, offset, block.items),
-            ...([TRACE_SEGMENTS, POINTS_ON_LINES].includes(block.exerciseType) && { instruction: block.instruction }),
+            ...([TRACE_SEGMENTS, POINTS_ON_LINES, BROKEN_LINES].includes(block.exerciseType) && { instruction: block.instruction }),
             sourceBlockIndex,
             itemOffset: offset,
             document: offset === 0 ? block.document : undefined,

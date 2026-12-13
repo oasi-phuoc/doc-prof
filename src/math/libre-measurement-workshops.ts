@@ -4,7 +4,7 @@ import { areaHalfCells, buildFirstQuadrant, buildMissingPile, cubeLayers,
   geometryPractice, measureWithTwoUnits, planScale, readProtractor, reduceOnGrid, sharedPerimeter,
   TWO_UNITS_MAX_LENGTH, TWO_UNITS_MAX_REFERENCE_LENGTH, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildContours, contourBank, contourValues } from './geometry-contours'
-import { BALANCE_WEIGHTS, buildAlignedPoints, buildAreasToSort, buildBalanceWeights, buildBrokenRoutes,
+import { BALANCE_WEIGHTS, buildAlignedPoints, buildAreasToSort, buildBalanceWeights,
   buildHiddenSides, buildLineRelationships, buildMetamorphosis, buildPolygonMeasures, buildQuadrilateralClassification,
   elapsedTime, lineRelationshipNames, MEASURE_ELAPSED_TIME, MEASURE_SQUARE_UNITS, quadrilateralNames, squareUnits,
   type DrawingMark, type MeasurementWorkshop } from './measurement-workshop'
@@ -117,17 +117,6 @@ const setups: Partial<Record<string, Setup>> = {
     build: values => buildBalanceWeights(values.slice(0, 3), Boolean(values[3])),
     recover: saved => [...saved.marks.flatMap(mark => mark.kind === 'text' && /^\d+$/.test(mark.text) ? [Number(mark.text)] : []),
       Number(saved.marks.some(mark => mark.kind === 'text' && mark.text === 'Objet' && mark.at[0] === 28))],
-  },
-  'grandeurs-comparer-trajets': {
-    fields: [field('Premier segment du trajet A (mm)', 4, 90), field('Deuxième segment du trajet A (mm)', 2, 90), field('Longueur du trajet B (mm)', 16, 115)],
-    build: ([a, b, c]) => a! + b! > c! && a! * .6 + b! <= 101 && a! <= 54 ? buildBrokenRoutes(a!, b!, c!)
-      : 'Gardez le trajet A plus long et les deux tracés à l’intérieur du cadre.',
-    recover: saved => {
-      const [a, b] = saved.marks.flatMap(mark => mark.kind === 'line' && mark.points.length === 3 ? [mark.points] : [])
-      const distance = (points: (typeof a)[number][], i: number) =>
-        Math.round(Math.hypot(points[i + 1]![0] - points[i]![0], points[i + 1]![1] - points[i]![1]))
-      return a && b ? [distance(a, 0), distance(a, 1), distance(b, 0) + distance(b, 1)] : []
-    },
   },
   'figures-droites-a-comparer': {
     fields: [...letters(4).map(label => choice('Droites ' + label, lineRelationshipNames)),

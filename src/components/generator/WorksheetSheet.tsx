@@ -4,6 +4,7 @@ import { TraceSegmentExample, TwoUnitReferences } from '@/components/item-view/m
 import { TRACE_SEGMENTS } from '@/math/trace-segments'
 import { POINTS_ON_LINES } from '@/math/points-on-lines'
 import { PETANQUE } from '@/math/petanque'
+import { BROKEN_LINES } from '@/math/broken-lines'
 import { fillsPictureActivityPage, SUBTRACTION_MENTAL, isMentalArithmetic, isPicturePyramid, mentalArithmeticSettings } from '@/math/arithmetic-pictures'
 import { MentalTable } from '@/components/item-view/mental-practice'
 import { isMentalTable, isOrganisedCalculation } from '@/math/mental-practice'
@@ -284,7 +285,7 @@ export function WorksheetSheet({
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
   const compactMathHeader = Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
     collectionPage || hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects, readingChart }) => subtractionObjects || readingChart) || page.blocks.some(({ exerciseType }) =>
-      Boolean(picturePracticeCapacity(exerciseType, true)) || exerciseType === DECIMAL_EQUAL_RESULTS || isMathCardPractice(exerciseType) || isDecimalSurfaceCalculation(exerciseType) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
+      Boolean(picturePracticeCapacity(exerciseType, true)) || exerciseType === BROKEN_LINES || exerciseType === DECIMAL_EQUAL_RESULTS || isMathCardPractice(exerciseType) || isDecimalSurfaceCalculation(exerciseType) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(
     (item) =>
@@ -609,7 +610,7 @@ export function WorksheetSheet({
               </header>
               )}
               {continuedSlice && sharedCollectionInstructions}
-              {continuedSlice && [TRACE_SEGMENTS, POINTS_ON_LINES].includes(block.exerciseType) && instructionText &&
+              {continuedSlice && [TRACE_SEGMENTS, POINTS_ON_LINES, BROKEN_LINES].includes(block.exerciseType) && instructionText &&
                 <p className="exercise-instruction">{renderMathInstruction(instructionText)}</p>}
               {block.exerciseType === TRACE_SEGMENTS && <TraceSegmentExample />}
               {block.items[0]?.measurementWorkshop?.twoUnits && (

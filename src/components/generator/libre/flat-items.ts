@@ -12,6 +12,7 @@ import { ALL_OPERATIONS_PROBLEMS, isGroupedProblem, singleProblemOperation } fro
 import { createRng } from '@/math/rng'
 import { POINTS_ON_LINES } from '@/math/points-on-lines'
 import { buildFloorboardPuzzle, FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
+import { BROKEN_LINES, buildBrokenLines } from '@/math/broken-lines'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import type { ExerciseBlock, MathItem, PageConfig } from '@/math/types'
@@ -86,7 +87,8 @@ export function rerollFlatActivity(
   const localSeed = right ? block.contentSeedTwin ?? block.contentSeed ?? 0 : block.contentSeed ?? 0
   const old = buildPage(pageAsConfig(page, { ...block, count: rightLibre?.count ?? block.count, libreItems: currentItems, libreInstruction: instruction }), pageSeed + localSeed, 1, seed)
   const singleMeasurement = isSingleMeasurementScene(block.exerciseType)
-  const items = identifyItems(singleMeasurement || [POINTS_ON_LINES, FLOORBOARD_PUZZLE].includes(block.exerciseType) ? old.items : currentItems ?? old.items, activityId)
+  const items = identifyItems(singleMeasurement || [POINTS_ON_LINES, FLOORBOARD_PUZZLE, BROKEN_LINES].includes(block.exerciseType)
+    ? old.items : currentItems ?? old.items, activityId)
   const targeted = typeof target === 'string' ? new Set([target]) : target ? new Set(target) : null
   const eligible = (item: MathItem) => !item.libreLocked && (targeted
     ? Boolean(item.libreId && targeted.has(item.libreId))
@@ -206,10 +208,13 @@ export function rerollFlatActivity(
     const count = item.worksheetPractice?.equalResults?.count
     const floorboard = replacement.measurementWorkshop?.floorboardPuzzle
     const currentFloorboard = item.measurementWorkshop?.floorboardPuzzle
-    const floorboardWorkshop = floorboard && currentFloorboard && buildFloorboardPuzzle({ ...currentFloorboard, seed: floorboard.seed })
+    const brokenLines = replacement.measurementWorkshop?.brokenLines
+    const currentLines = item.measurementWorkshop?.brokenLines
+    const measurementWorkshop = brokenLines && currentLines ? buildBrokenLines({ ...brokenLines, counts: currentLines.counts })
+      : floorboard && currentFloorboard ? buildFloorboardPuzzle({ ...currentFloorboard, seed: floorboard.seed }) : undefined
     return {
       ...replacement,
-      ...(floorboardWorkshop && { measurementWorkshop: floorboardWorkshop, answer: floorboardWorkshop.questions[0]!.solution }),
+      ...(measurementWorkshop && { measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }),
       ...(practice?.equalResults && count !== undefined && {
         worksheetPractice: { ...practice, equalResults: { ...practice.equalResults, count } },
       }),

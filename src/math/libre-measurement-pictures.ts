@@ -1,7 +1,8 @@
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import { paperFigureArea, paperFigures, volumeLabels, type MeasurementPicture } from './measurement-pictures'
 import { petanqueBalls, petanqueItem, validPetanqueSlots } from './petanque'
-import { BEACH_PHOTO_COUNT, beachItem, beachSwimmers } from './beach'
+import { beachItem, beachSwimmers } from './beach'
+import { BEACH_LANDSCAPE_COUNT } from './beach-landscapes'
 import type { MathItem } from './types'
 
 const option = (label: string, index: number, options: readonly string[]) =>
@@ -39,7 +40,7 @@ export function measurementPictureEditor(item: MathItem) {
       const swimmers = beachSwimmers(picture)
       return model([
         option('Sens du classement', Number(picture.descending), ['De la plus proche à la plus éloignée', 'De la plus éloignée à la plus proche']),
-        option('Vue de plage', picture.beach - 1, Array.from({ length: BEACH_PHOTO_COUNT }, (_, i) => `Plage ${i + 1}`)),
+        option('Vue de plage', picture.beach - 1, Array.from({ length: BEACH_LANDSCAPE_COUNT }, (_, i) => `Plage ${i + 1}`)),
         ...swimmers.map(({ label, distance }) => control(`Distance · nageuse ${label} (%)`, distance, 8, 55)),
       ], ([descending, beach, ...distances]) => {
         const next = picture.swimmers.map((swimmer, i) => ({ ...swimmer, distance: distances[i] ?? swimmer.distance }))

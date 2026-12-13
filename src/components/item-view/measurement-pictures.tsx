@@ -1,7 +1,7 @@
 import { doughVariants, paperFigures, volumeLabels, type MeasurementPicture } from '@/math/measurement-pictures'
 import { petanqueAnswers, petanqueBalls, type PetanqueBoard } from '@/math/petanque'
 import { beachRanking, beachSwimmers, type BeachBoard } from '@/math/beach'
-import { BEACH_ASPECT, BEACH_ASSETS, beachPhoto, beachShoreAt } from '@/math/beach-photos'
+import { BEACH_ASSETS, beachShoreAt } from '@/math/beach-landscapes'
 import { PictureAnswer, PictureSprite } from './picture-elements'
 
 type Point = readonly [number, number]
@@ -88,19 +88,11 @@ function PetanqueView({ board, show }: { board: PetanqueBoard; show: boolean }) 
 
 function BeachView({ board, show }: { board: BeachBoard; show: boolean }) {
   const { descending } = board
-  const photo = beachPhoto(board.beach)
-  const [photoX, photoY, frameWidth, frameHeight] = photo.crop
-  const rotationScale = frameWidth / (frameHeight * BEACH_ASPECT)
   return <div className="picture-beach">
-    <div className="picture-beach-field" style={{ aspectRatio: BEACH_ASPECT }} role="group" aria-label="Plage vue de haut avec les nageuses et leurs segments de mesure">
-      <div className="picture-beach-photo" style={{ left: `${-100 * photoX / frameWidth}%`, top: `${-100 * photoY / frameHeight}%`,
-        width: `${100 / frameWidth}%`, height: `${100 / frameHeight}%` }}>
-        <img src={`${BEACH_ASSETS}plage-${board.beach}.webp`} alt="" title={photo.credit}
-          style={photo.rotation ? { width: `${100 * rotationScale}%`, height: `${100 / rotationScale}%`, rotate: `${photo.rotation}deg` }
-            : photo.mirror ? { scale: '-1 1' } : undefined} />
-      </div>
+    <div className="picture-beach-field" role="group" aria-label="Plage vue de haut avec les nageuses et leurs segments de mesure">
+      <img className="picture-beach-landscape" src={`${BEACH_ASSETS}plage-${board.beach}.webp`} alt="" />
       {beachSwimmers(board).map(({ label, distance, picture, y }) => {
-        const shore = beachShoreAt(photo, y)
+        const shore = beachShoreAt(board.beach, y)
         return <div key={label} className="picture-beach-lane" style={{ top: `${y}%` }}>
           <span className="picture-beach-segment" style={{ left: `${shore}%`, width: `${distance}%` }} />
           <span className="picture-beach-swimmer" style={{ left: `${shore + distance}%` }}>

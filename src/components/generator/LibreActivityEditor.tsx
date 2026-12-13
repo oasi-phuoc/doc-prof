@@ -5,6 +5,7 @@ import { freeDecimalPlaces } from '@/math/difficulty'
 import { isGroupedProblem } from '@/math/grouped-problems'
 import { changeCountingCollection, COUNT_COLLECTIONS } from '@/math/counting-collections'
 import { FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
+import { BROKEN_LINES } from '@/math/broken-lines'
 import { PETANQUE } from '@/math/petanque'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from '@/math/geometry-workshop'
@@ -295,9 +296,12 @@ export function LibreActivityEditor({
   const renderedQuantities = legacyQuantities ? arithmeticContent?.items : undefined
   const legacyFloorboard = activeBlock.exerciseType === FLOORBOARD_PUZZLE &&
     activeBlock.libreItems?.some(item => !item.measurementWorkshop?.floorboardPuzzle)
+  const legacyBrokenLines = activeBlock.exerciseType === BROKEN_LINES &&
+    activeBlock.libreItems?.some(item => !item.measurementWorkshop?.brokenLines)
   const singleMeasurement = isSingleMeasurementScene(activeBlock.exerciseType)
+  const migratedMeasurement = legacyFloorboard || legacyBrokenLines || singleMeasurement
   const arithmeticItems = liveArithmetic ? identifyItems(halfEditor?.content?.items ?? resizedIllustration ??
-    renderedQuantities ?? (legacyFloorboard || singleMeasurement ? arithmeticContent?.items : activeBlock.libreItems) ?? arithmeticContent?.items ?? activeItems, editedActivityId)
+    renderedQuantities ?? (migratedMeasurement ? arithmeticContent?.items : activeBlock.libreItems) ?? arithmeticContent?.items ?? activeItems, editedActivityId)
     : countCollections ? identifyItems(halfEditor?.content?.items ?? genericContent?.items ?? activeItems, editedActivityId) : activeItems
   const logicContent = logic && (halfEditor?.content ?? logic)
   const questions = textExercise ? halfEditor?.content ?? textExercise :
@@ -319,7 +323,7 @@ export function LibreActivityEditor({
   const soutienPhraseContent = soutienPhrases && (halfEditor?.content ?? soutienPhrases)
   const audioSeries = audioOrderContent && (halfEditor?.content ?? audioOrderContent)
   const savedArithmeticInstruction = removePrintScaleInstruction(activeBlock.libreInstruction)
-  const migratedArithmeticInstruction = legacyFloorboard || singleMeasurement || savedArithmeticInstruction !== activeBlock.libreInstruction
+  const migratedArithmeticInstruction = migratedMeasurement || savedArithmeticInstruction !== activeBlock.libreInstruction
     ? arithmeticContent?.instruction : undefined
   const arithmeticInstruction = halfEditor?.content?.instruction ?? migratedArithmeticInstruction ?? savedArithmeticInstruction ?? genericContent?.instruction ??
     activeSheet?.blocks[safeBlockIndex]?.instruction ?? ''
