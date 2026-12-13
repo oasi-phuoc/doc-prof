@@ -7928,6 +7928,8 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .exercise-item:has(.math-ruler-measurement) > .item-number { line-height: 1.25; }
 .math-ruler-measurement > :last-child { line-height: 1.85; }
 .math-ruler-measurement .math-ruler-segment { width: 100%; max-width: 113mm; height: auto; }
+[data-exercise-type="grandeurs-lire-regle"] .exercise-item { padding-block: 0; }
+[data-exercise-type="grandeurs-lire-regle"] .exercise-grid:not(.has-question-gap) { row-gap: 4px; }
 .math-ruler-answer {
   display: grid; place-items: center; width: 100%; min-height: 1.85em;
   border: 1px solid var(--math-answer-color, var(--purple)); border-radius: 2px;

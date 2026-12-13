@@ -1,4 +1,5 @@
 import { int, pick, shuffle, type Rng } from './rng'
+import { fmt } from './column-arith'
 import { geometryPractice, geometryPracticeDefinitions, TWO_UNITS_PER_SHEET, twoUnitMeasurements } from './geometry-curriculum-practice'
 import { CONTOURS_PER_SHEET, FIGURE_CONTOURS } from './geometry-contours'
 import { areaPracticeDefinitions, type AreaPracticeValues } from './area-practice'
@@ -129,18 +130,23 @@ function balanceWeights(rng: Rng, _level: Difficulty, index: number): Measuremen
   return buildBalanceWeights(weights, int(rng, 0, 1) === 0, index % 2 === 0 ? 3 : int(rng, 0, 2), int(rng, 0, 5))
 }
 
+export const balanceKilograms = (grams: number) => fmt(grams / 1000)
+
 export function buildBalanceWeights(weights: number[], objectOnLeft: boolean, missing = 3, appearance = 0): MeasurementWorkshop {
   const whole = missing === 3
   const result = whole ? weights.reduce((sum, weight) => sum + weight, 0) : weights[missing]!
   return {
     balanceMasses: { weights, objectOnLeft, missing, appearance },
     width: 120, height: 45, marks: [],
-    questions: [question(whole ? 'Quelle est la masse totale des trois poids ?' : 'Quelle est la masse de l’objet marqué « ? » ?', `${format(result)} g`)],
+    questions: [question(whole ? 'Quelle est la masse totale des trois poids ?' : 'Quelle est la masse de l’objet marqué « ? » ?', `${balanceKilograms(result)} kg`)],
   }
 }
 
 export function restoreBalanceWeights(saved: MeasurementWorkshop, fallback?: MeasurementWorkshop['balanceMasses']) {
-  if (saved.balanceMasses) return saved
+  if (saved.balanceMasses) {
+    const { weights, objectOnLeft, missing, appearance } = saved.balanceMasses
+    return saved.questions[0]?.solution.endsWith(' kg') ? saved : buildBalanceWeights(weights, objectOnLeft, missing, appearance)
+  }
   const old = saved.values ?? [...saved.marks.flatMap(mark => mark.kind === 'text' && /^\d+$/.test(mark.text) ? [Number(mark.text)] : []),
     Number(saved.marks.some(mark => mark.kind === 'text' && mark.text === 'Objet' && mark.at[0] === 28))]
   const weights = old.slice(0, 3)
@@ -476,7 +482,7 @@ const definitions = {
   ...volumeWorkshopDefinitions,
   [MEASURE_SEGMENTS]: ['grandeurs-mesures', 'Segments à mesurer et à comparer', MEASURE_SEGMENTS_INSTRUCTION,
     (rng: Rng) => measuredSegmentFigures(rng, 1)[0]!],
-  [MEASURE_UNIT_STRIP]: ['grandeurs-mesures', 'Petits traits et bande unité', '',
+  [MEASURE_UNIT_STRIP]: ['grandeurs-mesures', 'Petits traits et bande unité', 'Mesurez les longueurs et répondez aux questions.',
     (rng, _level, index) => unitStrip(rng, index, pick(rng, availableStripUnits))],
   [TRACE_SEGMENTS]: ['grandeurs-mesures', 'Trace et mesure', 'Tracez la longueur de chaque segment.',
     (rng, _level, _index, compact) => drawSegments(rng, compact)],
@@ -487,7 +493,8 @@ const definitions = {
     (rng: Rng, _level: Difficulty, _index: number, compact: boolean) => floorboardPuzzle(rng, compact)],
   [MEASURE_SQUARE_UNITS]: ['grandeurs-mesures', 'Compter les carreaux et les demi-carreaux', 'Un carreau entier couvre 1 cm². Deux demi-carreaux font un carreau entier.', areaInSquares],
   [MEASURE_ELAPSED_TIME]: ['grandeurs-mesures', 'Calculer la durée d’un trajet', 'Lisez les heures sur la frise. Calculez le temps qui passe.', durationOnTimeline],
-  [BALANCE_WEIGHTS]: ['grandeurs-mesures', 'Trouver la masse sur une balance en équilibre', 'Observez la balance.', balanceWeights],
+  [BALANCE_WEIGHTS]: ['grandeurs-mesures', 'Trouver la masse sur une balance en équilibre',
+    'Quelle est la masse de chaque objet en kilogrammes ?', balanceWeights],
   'figures-comparer-angles': [SHAPE_PROPERTIES_TOPIC, 'Comparer des angles', 'Compare l’ouverture des angles. Vérifie avec un gabarit ou du papier calque.', angles],
   'figures-droites-a-comparer': [SHAPE_PROPERTIES_TOPIC, 'Parallèles, perpendiculaires ou sécantes', 'Observe les paires de droites. Aide-toi de l’équerre.', lineRelationships],
   'figures-points-et-intersection': [SHAPE_PROPERTIES_TOPIC, 'Points alignés et intersection', 'Trace les droites à la règle.', alignedPoints],
@@ -510,7 +517,7 @@ export const measurementWorkshopTypes: ExerciseType[] = Object.entries(definitio
       : id === MEASURE_SEGMENTS ? SEGMENT_FIGURES_PER_SHEET
         : id === TRACE_SEGMENTS ? TRACE_FIGURES_PER_SHEET
           : id === POINTS_ON_LINES ? POINT_FIGURES_PER_SHEET : 1,
-  maxCount: id === FLOORBOARD_PUZZLE ? 1 : id === geometryPractice.units ? TWO_UNITS_PER_SHEET : 8,
+  maxCount: id === FLOORBOARD_PUZZLE ? 1 : 8,
 }))
 
 export function isMeasurementWorkshop(type: string): boolean {

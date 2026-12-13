@@ -19,7 +19,7 @@ export type PetanqueBoard = {
 const center = { x: 50, y: 50 }
 const radians = (degrees: number) => degrees * Math.PI / 180
 const distance = (a: Position, b: Position) => Math.hypot(a.x - b.x, a.y - b.y)
-const hues = [0, 45, 98, 142, 178, 226, 277, 321]
+const hues = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]
 
 export function petanqueBallCount(value: number) {
   // Les anciennes fiches comptaient le terrain entier comme une question.
@@ -44,7 +44,7 @@ export function petanqueItem(board: PetanqueBoard, previous?: MathItem): MathIte
     answer: `Plus proche · ${closest}. Plus éloignée · ${farthest}.` }
 }
 
-export function drawPetanque(count: number, rng: Rng): MathItem {
+export function drawPetanque(count: number, rng: Rng, previous?: PetanqueBoard): MathItem {
   const targetAngle = radians(int(rng, 0, 359))
   const targetRadius = int(rng, 50, 75)
   const targetOffset = { x: targetRadius * Math.cos(targetAngle), y: targetRadius * Math.sin(targetAngle) }
@@ -52,21 +52,23 @@ export function drawPetanque(count: number, rng: Rng): MathItem {
   // Les quatre premières positions entourent le point, même si certaines boules sont masquées.
   const directions = [...shuffle(rng, [0, 2, 4, 6]), ...shuffle(rng, [1, 3, 5, 7])]
   const order = shuffle(rng, directions)
-  const colors = shuffle(rng, hues)
+  const lastColors = new Set(previous && petanqueBalls(previous).map(ball => ball.hue))
+  const colors = shuffle(rng, hues).sort((a, b) => Number(lastColors.has(a)) - Number(lastColors.has(b)))
+  const ballCount = petanqueBallCount(count)
   const makeSlots = (radii: number[], jitter: number) => directions.map((direction, index) => {
     const angle = radians(phase + direction * 45 + int(rng, -jitter, jitter))
     const radius = radii[direction]!
     return {
       x: Math.round(center.x + radius * Math.cos(angle)), y: Math.round(center.y + radius * Math.sin(angle)),
-      order: order[index]!, hue: index < 2 ? colors[index]! : colors[int(rng, 0, colors.length - 1)]!,
+      order: order[index]!, hue: colors[index]!,
     }
   })
   for (let attempt = 0; attempt < 24; attempt++) {
     const slots = makeSlots(shuffle(rng, [21, 24, 28, 32, 36, 40, 44, 48]), 8)
-    if (validPetanqueSlots(slots)) return petanqueItem({ kind: 'petanque', targetOffset, ballCount: petanqueBallCount(count), slots })
+    if (validPetanqueSlots(slots)) return petanqueItem({ kind: 'petanque', targetOffset, ballCount, slots })
   }
   const slots = makeSlots([21, 39, 24, 43, 28, 47, 32, 35], 0)
-  return petanqueItem({ kind: 'petanque', targetOffset, ballCount: petanqueBallCount(count), slots })
+  return petanqueItem({ kind: 'petanque', targetOffset, ballCount, slots })
 }
 
 export function validPetanqueSlots(slots: readonly Position[]) {

@@ -264,15 +264,16 @@ export function measurementWorkshopGeometryEditor(item: MathItem, type: string) 
     const { weights, objectOnLeft, missing, appearance } = balance
     const total = weights.reduce((sum, weight) => sum + weight, 0)
     return numericQuestionModel(item)([
-      ...weights.flatMap((weight, i) => i === missing ? [] : [control(`Masse de l’objet ${i + 1} (g)`, weight, .01, 5000, false)]),
-      ...(missing < 3 ? [control('Masse de l’objet seul (g)', total, .01, 15000, false)] : []),
+      ...weights.flatMap((weight, i) => i === missing ? [] : [control(`Masse de l’objet ${i + 1} (kg)`, weight / 1000, .00001, 5, false)]),
+      ...(missing < 3 ? [control('Masse de l’objet seul (kg)', total / 1000, .00001, 15, false)] : []),
       { ...control('Plateau de l’objet seul', Number(objectOnLeft), 0, 1), options: ['À droite', 'À gauche'] },
       { ...control('Masse à trouver', missing, 0, 3), options: ['Objet 1', 'Objet 2', 'Objet 3', 'Objet seul'] },
     ], ([first, second, third, left, nextMissing]) => {
-      const others = [first!, second!]
-      const nextWeights = missing === 3 ? [first!, second!, third!] :
-        weights.map((_, i) => i === missing ? Math.round((third! - first! - second!) * 100) / 100 : others.shift()!)
-      if (nextWeights.some(weight => weight <= 0 || weight > 5000)) return 'La masse de chaque objet du groupe doit être comprise entre 0,01 et 5 000 g.'
+      const [a, b, c] = [first!, second!, third!].map(kg => Math.round(kg * 100_000)) as [number, number, number]
+      const others = [a, b]
+      const centigrams = missing === 3 ? [a, b, c] : weights.map((_, i) => i === missing ? c - a - b : others.shift()!)
+      const nextWeights = centigrams.map(weight => weight / 100)
+      if (nextWeights.some(weight => weight <= 0 || weight > 5000)) return 'La masse de chaque objet du groupe doit être comprise entre 0,00001 et 5 kg.'
       const measurementWorkshop = buildBalanceWeights(nextWeights, Boolean(left), nextMissing, appearance)
       return { measurementWorkshop, answer: measurementWorkshop.questions[0]!.solution }
     })

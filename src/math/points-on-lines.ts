@@ -1,4 +1,4 @@
-import { createRng, pick, shuffle, type Rng } from './rng'
+import { createRng, int, pick, shuffle, type Rng } from './rng'
 import { segmentColors } from './measured-segments'
 import type { DrawingMark, MeasurementWorkshop } from './measurement-workshop'
 import type { Difficulty } from './types'
@@ -18,22 +18,23 @@ export type PointsOnLines = {
   points: Pair<string>
   lines: Pair<string>
   rotation: number
+  opening?: number
   compact?: boolean
 }
 
 const cm = (mm: number) => `${String(Number((mm / 10).toFixed(2))).replace('.', ',')} cm`
 
-export function buildPointsOnLines(settings: PointsOnLines): MeasurementWorkshop {
-  const { crossing, points, lines, distances, rotation, compact } = settings
-  const width = compact ? 119 : 164, height = crossing ? compact ? 67 : 75 : 18
+export function buildPointsOnLines(settings: PointsOnLines, crossingHeight = settings.compact ? 67 : 75): MeasurementWorkshop {
+  const { crossing, points, lines, distances, rotation, opening = 90, compact } = settings
+  const width = compact ? 119 : 164, height = crossing ? crossingHeight : 12
   const angle = rotation * Math.PI / 180
-  const angles = crossing ? [angle, angle - Math.PI / 2] : [Math.PI, 0]
+  const angles = crossing ? [angle, angle - opening * Math.PI / 180] : [Math.PI, 0]
   const shortLength = 10
   const relative = (direction: number, length: number): Point => [Math.cos(direction) * length, Math.sin(direction) * length]
   const span = (lineLength: number) => angles.flatMap(direction => [relative(direction, -shortLength), relative(direction, lineLength)])
   const min = (points: Point[], axis: 0 | 1) => Math.min(...points.map(point => point[axis]))
   const max = (points: Point[], axis: 0 | 1) => Math.max(...points.map(point => point[axis]))
-  let longLength = 90
+  let longLength = Math.max(width, height)
   if (crossing) {
     for (let endpoints = span(longLength);
       max(endpoints, 0) - min(endpoints, 0) > width - 18 || max(endpoints, 1) - min(endpoints, 1) > height - 12;
@@ -92,7 +93,8 @@ export function pointsAtDistance(rng: Rng, _level: Difficulty, index: number, co
   const [a, b] = shuffle(rng, [...'ABCDEFGHJKLMNPQRSTUVWXYZ'])
   const [d, p] = shuffle(rng, [...'abcdefghkmnpqrstuvxyz'])
   return buildPointsOnLines({ crossing, distances: crossing ? [first!, second!] : [straight, straight],
-    points: [a!, b!], lines: [d!, p!], rotation: crossing ? pick(rng, [-150, -120, -60, -30, 30, 60, 120, 150]) : 0, compact })
+    points: [a!, b!], lines: [d!, p!], rotation: crossing ? int(rng, -180, 179) : 0,
+    opening: crossing ? pick(rng, [40, 55, 70, 90, 110, 125, 140]) : undefined, compact })
 }
 
 export function restorePointsOnLines(workshop: MeasurementWorkshop, generated?: PointsOnLines): MeasurementWorkshop {

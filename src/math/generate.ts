@@ -8,7 +8,7 @@ import { geometryPractice, measureWithTwoUnits, TWO_UNITS_PER_SHEET, twoUnitWork
 import { buildMeasuredSegments, MEASURE_SEGMENTS, MEASURED_SEGMENT_DRAWING_HEIGHT, measuredSegmentLengths, measuredSegmentWidth,
   SEGMENT_FIGURES_PER_SHEET } from './measured-segments'
 import { buildDrawnSegments, restoreDrawnSegments, traceDrawingWidth, TRACE_SEGMENTS, TRACE_FIGURES_PER_SHEET } from './trace-segments'
-import { POINT_FIGURES_PER_SHEET, POINTS_ON_LINES, restorePointsOnLines } from './points-on-lines'
+import { buildPointsOnLines, POINT_FIGURES_PER_SHEET, POINTS_ON_LINES, restorePointsOnLines } from './points-on-lines'
 import { buildFloorboardPuzzle, FLOORBOARD_PUZZLE } from './floorboard-puzzle'
 import { PETANQUE } from './petanque'
 import { BEACH } from './beach'
@@ -768,9 +768,9 @@ export function buildPage(
       block.exerciseType === PETANQUE && /^Le petit point rouge est le cochonnet\./u.test(savedInstruction ?? '') ||
       block.exerciseType === BEACH && /^Mesurez? chaque distance entre les deux points noirs\.\s+Écri(?:s|vez) les lettres dans l[’']ordre/u.test(savedInstruction ?? '') ||
       block.exerciseType === BROKEN_LINES && /^Comparez? les longueurs des trajets\.$/u.test(savedInstruction ?? '') ||
-      block.exerciseType === BALANCE_WEIGHTS && savedInstruction === 'Observez la balance. Lisez les masses des poids en grammes.' ||
+      block.exerciseType === BALANCE_WEIGHTS && ['Observez la balance.', 'Observez la balance. Lisez les masses des poids en grammes.'].includes(savedInstruction ?? '') ||
       block.exerciseType === MEASURE_UNIT_STRIP &&
-        /^Reportez? la longueur de la bande colorée\.$/u.test(savedInstruction ?? '') ||
+        /^(?:Reportez? la longueur de la bande colorée\.)?$/u.test(savedInstruction?.trim() ?? '') ||
       block.exerciseType === geometryPractice.units &&
         savedInstruction === 'Comparez les deux bandes. Comptez les unités de chaque taille.' ||
       block.exerciseType === MEASUREMENT_RULER &&
@@ -889,10 +889,10 @@ export function buildPage(
       : isFishingPractice(block.exerciseType) ? selectedItems.slice(0, 1).map(item =>
         block.exerciseType === FISHING_MULTIPLICATION && item.illustratedArithmetic?.kind !== 'fishing' && result.items[0]
           ? { ...result.items[0], libreId: item.libreId, libreLocked: item.libreLocked, points: item.points } : item)
-      : block.exerciseType === geometryPractice.units ? selectedItems.slice(0, TWO_UNITS_PER_SHEET)
       : block.exerciseType === FLOORBOARD_PUZZLE ? selectedItems.slice(0, 1).map(item => {
         const generated = result.items[0]?.measurementWorkshop
-        if (!generated || item.measurementWorkshop?.width === generated.width && item.measurementWorkshop.floorboardPuzzle) return item
+        if (!generated || item.measurementWorkshop?.width === generated.width && item.measurementWorkshop.height === generated.height &&
+            item.measurementWorkshop.floorboardPuzzle) return item
         const saved = item.measurementWorkshop?.floorboardPuzzle
         const measurementWorkshop = saved ? buildFloorboardPuzzle({ ...saved, compact: page.worksheetPaper === 'a5' }) : generated
         return { ...item, measurementWorkshop, answer: measurementWorkshop.questions[0]!.solution }
@@ -945,9 +945,9 @@ export function buildPage(
         originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
       }
       const workshop = originalItem.measurementWorkshop
-      if (workshop && block.exerciseType === BALANCE_WEIGHTS && !workshop.balanceMasses) {
+      if (workshop && block.exerciseType === BALANCE_WEIGHTS) {
         const measurementWorkshop = restoreBalanceWeights(workshop, result.items[index]?.measurementWorkshop?.balanceMasses)
-        originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions[0]!.solution }
+        if (measurementWorkshop !== workshop) originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions[0]!.solution }
       }
       if (workshop && block.exerciseType === BROKEN_LINES) {
         const newWorkshop = result.items[index]?.measurementWorkshop ?? result.items[0]?.measurementWorkshop
@@ -1669,16 +1669,39 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
         for (let offset = 0; offset < block.items.length; offset += capacity) {
           const end = offset + capacity
           const expanded = Boolean(logisticsLayout?.hideChrome) || !a5 && (index > 0 || continuation)
-          const items = block.items.slice(offset, end).map(item => {
-            const data = item.measurementWorkshop?.brokenLines
-            if (!data || Boolean(data.expanded) === expanded && data.compact === a5) return item
-            const measurementWorkshop = buildBrokenLines({ ...data, compact: a5, expanded })
-            return { ...item, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
+          const pageItems = block.items.slice(offset, end)
+          const tracing = block.exerciseType === TRACE_SEGMENTS
+          const crossings = pageItems.filter(item => item.measurementWorkshop?.pointDistances?.crossing).length
+          const crossingHeight = a5 ? 82 : pageItems.length === 1 ? (expanded ? 146 : 123)
+            : crossings === 2 ? (expanded ? 78 : 53) : expanded ? 142 : 84
+          const drawingHeight = a5 ? (offset === 0 ? (tracing ? 69 : 72) : 82)
+            : pageItems.length === 1 ? (expanded ? 150 : 112)
+              : expanded ? 78 : tracing ? 53 : 56
+          const fontAllowanceMm = largeText ? 8 : 0
+          const items = pageItems.map(item => {
+            const workshop = item.measurementWorkshop
+            if (!workshop) return item
+            const { brokenLines, drawnSegments, floorboardPuzzle, measuredSegments, pointDistances, values } = workshop
+            let measurementWorkshop = workshop
+            if (measuredSegments && values) {
+              measurementWorkshop = buildMeasuredSegments(values, { ...measuredSegments, width: measuredSegmentWidth(a5) }, drawingHeight - fontAllowanceMm)
+            } else if (drawnSegments) {
+              measurementWorkshop = buildDrawnSegments(drawnSegments, traceDrawingWidth(a5), drawingHeight - fontAllowanceMm)
+            } else if (pointDistances) {
+              measurementWorkshop = buildPointsOnLines({ ...pointDistances, compact: a5 }, crossingHeight - fontAllowanceMm)
+            } else if (floorboardPuzzle) {
+              const height = a5 ? 111 : expanded ? 229 : 168
+              measurementWorkshop = buildFloorboardPuzzle({ ...floorboardPuzzle, compact: a5 }, height - fontAllowanceMm)
+            } else if (brokenLines && (Boolean(brokenLines.expanded) !== expanded || brokenLines.compact !== a5)) {
+              measurementWorkshop = buildBrokenLines({ ...brokenLines, compact: a5, expanded })
+            }
+            return measurementWorkshop !== workshop ? { ...item, measurementWorkshop,
+              answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') } : item
           })
           const slice = {
             ...block,
             ...headingForSlice(block, offset, block.items),
-            ...([TRACE_SEGMENTS, POINTS_ON_LINES, BROKEN_LINES].includes(block.exerciseType) && { instruction: block.instruction }),
+            ...([MEASURE_UNIT_STRIP, geometryPractice.units, MEASURE_SEGMENTS, TRACE_SEGMENTS, POINTS_ON_LINES, BROKEN_LINES, BALANCE_WEIGHTS].includes(block.exerciseType) && { instruction: block.instruction }),
             sourceBlockIndex,
             itemOffset: offset,
             document: offset === 0 ? block.document : undefined,

@@ -94,9 +94,12 @@ export function measureWithTwoUnits(lengths: [number, number], multiple: number,
 export function twoUnitMeasurements(rng: Rng, count: number): MeasurementWorkshop[] {
   const lengths = pick(rng, referencePairs)
   const step = lcm(...lengths)
-  const multiples = shuffle(rng, Array.from({ length: Math.floor(TWO_UNITS_MAX_LENGTH / step) }, (_, index) => index + 1))
-  return multiples.slice(0, Math.min(count, TWO_UNITS_PER_SHEET))
-    .map((multiple, index) => measureWithTwoUnits(lengths, multiple, index))
+  const multiples = Array.from({ length: Math.floor(TWO_UNITS_MAX_LENGTH / step) }, (_, index) => index + 1)
+  return Array.from({ length: Math.ceil(count / TWO_UNITS_PER_SHEET) }, (_, page) => {
+    const start = page * TWO_UNITS_PER_SHEET
+    return shuffle(rng, multiples).slice(0, Math.min(count - start, TWO_UNITS_PER_SHEET))
+      .map((multiple, index) => measureWithTwoUnits(lengths, multiple, start + index))
+  }).flat()
 }
 
 export function twoUnitWorkshopData(workshop: MeasurementWorkshop) {

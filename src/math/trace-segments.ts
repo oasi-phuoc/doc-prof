@@ -71,16 +71,16 @@ function placeSegments(segments: SegmentToDraw[], width: number, height: number,
   // Un tracé oblique reste possible pour quatre segments de 125 mm dans une fiche personnalisée.
   return segments.map(({ lengthMm }, index) => width === traceDrawingWidth(true)
     ? placement(lengthMm, Math.PI / 10, [lengthMm < 8 ? 9 : 4, 7 + 7 * index])
-    : placement(lengthMm, 0, [lengthMm < 8 ? 9 : 6, 8 + 11 * index]))
+    : placement(lengthMm, 0, [lengthMm < 8 ? 9 : 6, 8 + (height - 16) * index / (segments.length - 1)]))
 }
 
 export function traceSegmentValue(task: SegmentToDraw): string {
   return fmt(task.lengthMm / traceUnitFactors[task.unit])
 }
 
-export function buildDrawnSegments(drawnSegments: DrawnSegments, width = traceDrawingWidth(false)): MeasurementWorkshop {
+export function buildDrawnSegments(drawnSegments: DrawnSegments, width = traceDrawingWidth(false),
+  height = width === traceDrawingWidth(true) ? 68 : 50): MeasurementWorkshop {
   const { segments, seed } = drawnSegments
-  const height = width === traceDrawingWidth(true) ? 68 : 50
   const placed = placeSegments(segments, width, height, createRng(seed))
   const questions = segments.map((task, i) => {
     const name = traceSegmentNames[i]!

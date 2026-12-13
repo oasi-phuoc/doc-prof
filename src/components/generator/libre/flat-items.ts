@@ -15,6 +15,7 @@ import { buildFloorboardPuzzle, FLOORBOARD_PUZZLE } from '@/math/floorboard-puzz
 import { BROKEN_LINES, buildBrokenLines } from '@/math/broken-lines'
 import { BALANCE_WEIGHTS } from '@/math/measurement-workshop'
 import { BEACH, drawBeach } from '@/math/beach'
+import { drawPetanque, PETANQUE } from '@/math/petanque'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import type { ExerciseBlock, MathItem, PageConfig } from '@/math/types'
@@ -126,12 +127,14 @@ export function rerollFlatActivity(
     libreItems: undefined, libreInstruction: undefined,
   })
   const vocab = profile === 'vocabulaire-illustre'
-  const previousBeach = items[0]?.measurement
-  const freshBeach = block.exerciseType === BEACH && previousBeach?.kind === 'beach' && 'swimmers' in previousBeach
-    ? drawBeach(previousBeach.swimmerCount, createRng(pageSeed + newSeed), previousBeach.group, previousBeach.beach) : undefined
-  const raw = vocab || freshBeach ? undefined : buildPage(template, pageSeed + newSeed, 1, seed)
+  const previousScene = items[0]?.measurement
+  const freshScene = block.exerciseType === BEACH && previousScene?.kind === 'beach' && 'swimmers' in previousScene
+    ? drawBeach(previousScene.swimmerCount, createRng(pageSeed + newSeed), previousScene.group, previousScene.beach)
+    : block.exerciseType === PETANQUE && previousScene?.kind === 'petanque' && 'targetOffset' in previousScene
+      ? drawPetanque(previousScene.ballCount, createRng(pageSeed + newSeed), previousScene) : undefined
+  const raw = vocab || freshScene ? undefined : buildPage(template, pageSeed + newSeed, 1, seed)
   const schoolVocab = isSchoolKind(block.exerciseType, 'lexique')
-  let generated = freshBeach ? [freshBeach] : vocab
+  let generated = freshScene ? [freshScene] : vocab
     ? illustratedVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall)) : raw?.items ?? []
   if (isSharedExpression(block.exerciseType)) {
     const givens = old.blocks[0]?.givens ?? []

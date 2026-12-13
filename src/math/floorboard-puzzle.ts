@@ -6,7 +6,6 @@ export const FLOORBOARD_INSTRUCTION = 'Entourez les planches qui remplissent exa
 export const FLOORBOARD_MAX_CORRECT = 4
 export const FLOORBOARD_MAX_DISTRACTORS = 16
 const DISTRACTOR_OFFSET_MM = 2.5
-const OPTION_ROWS = 5
 
 export type FloorboardPuzzle = {
   seed: number
@@ -16,6 +15,9 @@ export type FloorboardPuzzle = {
 }
 
 type Point = readonly [number, number]
+type Piece = { length: number; depth: number; fits: boolean; color: string }
+type OrientedPiece = Piece & { rotation: number; halfWidth: number; halfHeight: number }
+type PlacedPiece = OrientedPiece & { at: Point }
 const wood = ['#e2b88a', '#c89661', '#d6a571', '#edc99e', '#b78351', '#dbb78f']
 const pieceColors = ['#d68a77', '#e3b15d', '#86b4c9', '#a3ba81', '#ac96c5', '#b7a18a',
   '#b9825d', '#82b8b1', '#d49db8', '#dabf86', '#8d9fcd', '#a4c6a1',
@@ -44,17 +46,78 @@ function ring(at: Point, length: number, depth: number, rotation: number): Drawi
       `L ${p(-a, -b + r)} Q ${p(-a, -b)} ${p(-a + r, -b)} Z` }
 }
 
-export function buildFloorboardPuzzle(floorboardPuzzle: FloorboardPuzzle): MeasurementWorkshop {
+function orient(piece: Piece, rotation: number): OrientedPiece {
+  const [x, y] = turn([1, 0], rotation)
+  const margin = piece.fits ? 3.6 : 0
+  const length = piece.length + margin
+  const depth = piece.depth + margin
+  return { ...piece, rotation,
+    halfWidth: (length * Math.abs(x) + depth * Math.abs(y)) / 2,
+    halfHeight: (length * Math.abs(y) + depth * Math.abs(x)) / 2 }
+}
+
+function scatterPieces(pieces: Piece[], width: number, top: number, bottom: number, rng: Rng): PlacedPiece[] {
+  for (const angle of [30, 20, 10, 5]) {
+    const vertical = int(rng, 0, pieces.length - 1)
+    const oriented = pieces.map((piece, i) => orient(piece, i === vertical && angle > 10 ? 90 : int(rng, -angle, angle)))
+      .sort((a, b) => b.halfWidth * b.halfHeight - a.halfWidth * a.halfHeight)
+    const placed: PlacedPiece[] = []
+    for (const piece of oriented) {
+      const { halfWidth, halfHeight } = piece
+      const freeWidth = width - 2 - 2 * halfWidth
+      const freeHeight = bottom - top - 2 * halfHeight
+      let best: Point | undefined
+      let clearance = -1
+      for (let attempt = 0; attempt < 55; attempt++) {
+        const x = 1 + halfWidth + rng() * freeWidth
+        const y = top + halfHeight + rng() * freeHeight
+        if (placed.some(other => Math.abs(other.at[0] - x) < other.halfWidth + halfWidth + 1 &&
+          Math.abs(other.at[1] - y) < other.halfHeight + halfHeight + 1)) continue
+        const distance = Math.min(...placed.map(other => Math.hypot(other.at[0] - x, other.at[1] - y)))
+        if (distance > clearance) {
+          clearance = distance
+          best = [x, y]
+        }
+      }
+      if (!best) break
+      placed.push({ ...piece, at: best })
+    }
+    if (placed.length === pieces.length) return placed
+  }
+
+  // Les plus grands tirages peuvent nécessiter des rangées. Les espacements restent irréguliers.
+  const rows = Array.from({ length: Math.ceil(pieces.length / 5) }, (_, i) =>
+    pieces.slice(i * 5, i * 5 + 5).map(piece => orient(piece, 0)))
+  const heights = rows.map(row => 2 * Math.max(...row.map(piece => piece.halfHeight)))
+  const verticalGap = (bottom - top - heights.reduce((sum, height) => sum + height, 0)) / (rows.length + 1)
+  let y = top + verticalGap
+  return rows.flatMap((row, i) => {
+    const height = heights[i]!
+    const free = width - 2 - 2 * row.reduce((sum, piece) => sum + piece.halfWidth, 0) - row.length + 1
+    const gaps = Array.from({ length: row.length + 1 }, () => .25 + rng())
+    const gapSum = gaps.reduce((sum, gap) => sum + gap, 0)
+    let x = 1
+    const placed = row.map((piece, col): PlacedPiece => {
+      x += free * gaps[col]! / gapSum + piece.halfWidth
+      const at: Point = [x, y + piece.halfHeight + rng() * (height - 2 * piece.halfHeight)]
+      x += piece.halfWidth + 1
+      return { ...piece, at }
+    })
+    y += height + verticalGap
+    return placed
+  })
+}
+
+export function buildFloorboardPuzzle(floorboardPuzzle: FloorboardPuzzle, height = floorboardPuzzle.compact ? 108 : 164): MeasurementWorkshop {
   const { seed, correctCount, distractorCount, compact } = floorboardPuzzle
   const rng = createRng(seed)
-  const length = compact ? int(rng, 13, 15) : int(rng, 21, 24)
-  const depth = compact ? int(rng, 5, 6) : int(rng, 8, 9)
+  const length = compact ? int(rng, 13, 15) : int(rng, 23, 26)
   const width = compact ? 130.5 : 170
-  const top = 2
-  const rowCount = 4, gap = .55
-  const panelEnd = top + rowCount * (depth + gap) - gap
+  const rowCount = 6, gap = .55
+  const panelEnd = height / 2
+  const depth = (panelEnd - (rowCount - 1) * gap) / rowCount
   const holeRow = int(rng, 1, rowCount - 2)
-  const marks: DrawingMark[] = [board([width / 2, (top + panelEnd) / 2], width, panelEnd - top, '#f1dec8')]
+  const marks: DrawingMark[] = [board([width / 2, panelEnd / 2], width, panelEnd, '#f1dec8')]
   function rowBoards(start: number, end: number, y: number) {
     let from = start
     while (end - from > 41) {
@@ -65,7 +128,7 @@ export function buildFloorboardPuzzle(floorboardPuzzle: FloorboardPuzzle): Measu
     marks.push(board([(from + end) / 2, y], end - from, depth, pick(rng, wood)))
   }
   for (let row = 0; row < rowCount; row++) {
-    const y = top + row * (depth + gap) + depth / 2
+    const y = row * (depth + gap) + depth / 2
     if (row === holeRow) {
       const start = int(rng, 39, Math.floor(width - length - 39))
       rowBoards(0, start - gap, y)
@@ -82,39 +145,20 @@ export function buildFloorboardPuzzle(floorboardPuzzle: FloorboardPuzzle): Measu
     const [dl, dd] = offsets[i % offsets.length]!
     return { length: length + dl * DISTRACTOR_OFFSET_MM, depth: depth + dd * DISTRACTOR_OFFSET_MM, fits: false }
   })
-  const pieces = shuffle(rng, [...correct, ...distractors])
   const palette = shuffle(rng, pieceColors)
-  const quarterTurn = int(rng, 0, pieces.length - 1)
-  const angles = shuffle(rng, compact ? [0, -7, 7] : [0, -10, 10])
-  const oriented = pieces.map((piece, index) => {
-    const rotation = index === quarterTurn && pieces.length > 1 ? (compact ? 25 : 90) : angles[index % angles.length]!
-    const [x, y] = turn([1, 0], rotation)
-    const height = (piece.length + 3) * Math.abs(y) + (piece.depth + 3) * Math.abs(x)
-    return { ...piece, rotation, height, color: palette[index]! }
-  })
-  const rows = Math.min(OPTION_ROWS, pieces.length)
-  const inset = compact ? 16 : 18
-  let cursor = 0
-  let y = panelEnd + 4
-  for (let row = 0; row < rows; row++) {
-    const count = Math.floor(pieces.length / rows) + Number(row < pieces.length % rows)
-    const options = oriented.slice(cursor, cursor + count)
-    const rowHeight = Math.max(compact ? 9 : 17, ...options.map(piece => piece.height))
-    options.forEach(({ length, depth, rotation, color, fits }, column) => {
-      const x = count === 1 ? width / 2 : inset + column * (width - 2 * inset) / (count - 1)
-      const center: Point = [x, y + rowHeight / 2]
-      marks.push(board(center, length, depth, color, rotation))
-      if (fits) marks.push(ring(center, length, depth, rotation))
-    })
-    cursor += count
-    y += rowHeight + 2
+  const pieces = shuffle(rng, [...correct, ...distractors]).map((piece, i) => ({ ...piece, color: palette[i]! }))
+  const placed = scatterPieces(pieces, width, panelEnd + 2, height - 1, rng)
+    .sort((a, b) => a.at[1] - b.at[1] || a.at[0] - b.at[0])
+  for (const { at, length, depth, rotation, color, fits } of placed) {
+    marks.push(board(at, length, depth, color, rotation))
+    if (fits) marks.push(ring(at, length, depth, rotation))
   }
 
-  return { width, height: y, physical: true, floorboardPuzzle, marks,
+  return { width, height, physical: true, floorboardPuzzle, marks,
     questions: [{ prompt: FLOORBOARD_INSTRUCTION,
-      solution: `Planches à entourer, de gauche à droite et de haut en bas · ${pieces.flatMap(({ fits }, i) => fits ? [i + 1] : []).join(', ')}.` }] }
+      solution: `Planches à entourer, de haut en bas · ${placed.flatMap(({ fits }, i) => fits ? [i + 1] : []).join(', ')}.` }] }
 }
 
 export function floorboardPuzzle(rng: Rng, compact = false): MeasurementWorkshop {
-  return buildFloorboardPuzzle({ seed: int(rng, 1, 1_000_000), correctCount: 3, distractorCount: 10, compact })
+  return buildFloorboardPuzzle({ seed: int(rng, 1, 1_000_000), correctCount: 3, distractorCount: 12, compact })
 }

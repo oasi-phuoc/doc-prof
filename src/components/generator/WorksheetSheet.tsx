@@ -6,7 +6,9 @@ import { POINTS_ON_LINES } from '@/math/points-on-lines'
 import { PETANQUE } from '@/math/petanque'
 import { BROKEN_LINES } from '@/math/broken-lines'
 import { FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
-import { BALANCE_WEIGHTS } from '@/math/measurement-workshop'
+import { BALANCE_WEIGHTS, MEASURE_UNIT_STRIP } from '@/math/measurement-workshop'
+import { geometryPractice } from '@/math/geometry-curriculum-practice'
+import { MEASURE_SEGMENTS } from '@/math/measured-segments'
 import { fillsPictureActivityPage, SUBTRACTION_MENTAL, isMentalArithmetic, isPicturePyramid, mentalArithmeticSettings } from '@/math/arithmetic-pictures'
 import { MentalTable } from '@/components/item-view/mental-practice'
 import { isMentalTable, isOrganisedCalculation } from '@/math/mental-practice'
@@ -287,7 +289,8 @@ export function WorksheetSheet({
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
   const compactMathHeader = Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
     collectionPage || hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects, readingChart }) => subtractionObjects || readingChart) || page.blocks.some(({ exerciseType }) =>
-      Boolean(picturePracticeCapacity(exerciseType, true)) || [BROKEN_LINES, FLOORBOARD_PUZZLE, BALANCE_WEIGHTS, DECIMAL_EQUAL_RESULTS].includes(exerciseType) ||
+      Boolean(picturePracticeCapacity(exerciseType, true)) || [BROKEN_LINES, FLOORBOARD_PUZZLE, BALANCE_WEIGHTS, DECIMAL_EQUAL_RESULTS,
+        MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, TRACE_SEGMENTS, POINTS_ON_LINES, geometryPractice.units].includes(exerciseType) ||
       isMathCardPractice(exerciseType) || isDecimalSurfaceCalculation(exerciseType) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(
@@ -613,9 +616,9 @@ export function WorksheetSheet({
               </header>
               )}
               {continuedSlice && sharedCollectionInstructions}
-              {continuedSlice && [TRACE_SEGMENTS, POINTS_ON_LINES, BROKEN_LINES].includes(block.exerciseType) && instructionText &&
+              {continuedSlice && [MEASURE_UNIT_STRIP, geometryPractice.units, MEASURE_SEGMENTS, TRACE_SEGMENTS, POINTS_ON_LINES, BROKEN_LINES, BALANCE_WEIGHTS].includes(block.exerciseType) && instructionText &&
                 <p className="exercise-instruction">{renderMathInstruction(instructionText)}</p>}
-              {block.exerciseType === TRACE_SEGMENTS && <TraceSegmentExample />}
+              {block.exerciseType === TRACE_SEGMENTS && !continuedSlice && <TraceSegmentExample />}
               {block.items[0]?.measurementWorkshop?.twoUnits && (
                 <TwoUnitReferences lengths={block.items[0].measurementWorkshop.twoUnits.lengths} />
               )}

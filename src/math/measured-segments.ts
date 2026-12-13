@@ -8,6 +8,7 @@ type Options = { seed: number; unit: 'cm' | 'mm'; descending: boolean; width?: n
 
 export const MEASURE_SEGMENTS = 'grandeurs-segments-a-mesurer'
 export const MEASURE_SEGMENTS_INSTRUCTION = 'Utilisez une règle. Mesurez les segments dans l’unité indiquée.'
+export const MEASURED_SEGMENT_DIFFERENCE_PROMPT = 'Quelle est la différence entre le segment le plus long et le plus court ?'
 export const SEGMENT_FIGURES_PER_SHEET = 2
 export const MAX_MEASURED_SEGMENT_MM = 100
 export const SEGMENT_ANSWER_WIDTH = 15
@@ -17,7 +18,6 @@ export const segmentLabels = ['A', 'B', 'C', 'D'] as const
 export const segmentColors = ['#a62e45', '#225f94', '#247053', '#72459b'] as const
 const measurementColors = [...segmentColors, '#9b501b', '#167784', '#8e336e', '#62561d']
 export const measuredSegmentWidth = (compact: boolean) => compact ? 124 : 164
-const height = MEASURED_SEGMENT_DRAWING_HEIGHT
 
 export type MeasuredSegments = Options & {
   answers: { at: Point; label: string; color: string; value: string }[]
@@ -55,7 +55,7 @@ function boxesOverlap(a: Box, b: Box) {
   return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 }
 
-function randomPlacement(length: number, width: number, rng: Rng): Segment | undefined {
+function randomPlacement(length: number, width: number, height: number, rng: Rng): Segment | undefined {
   const angle = int(rng, 0, 359) * Math.PI / 180
   const u = Math.cos(angle), v = Math.sin(angle)
   const gap = Math.min(SEGMENT_ANSWER_WIDTH / 2 / Math.abs(u), SEGMENT_ANSWER_HEIGHT / 2 / Math.abs(v)) + 3
@@ -74,13 +74,13 @@ function randomPlacement(length: number, width: number, rng: Rng): Segment | und
   return { start: shift(relative.start), end: shift(relative.end), label: shift(relative.label), answer: shift(relative.answer) }
 }
 
-function placeSegments(lengths: readonly number[], width: number, rng: Rng): Segment[] {
+function placeSegments(lengths: readonly number[], width: number, height: number, rng: Rng): Segment[] {
   const indices = lengths.map((_, index) => index).sort((a, b) => lengths[b]! - lengths[a]!)
   for (let attempt = 0; attempt < 5; attempt++) {
     const placed = new Map<number, Segment>()
     for (const index of indices) {
       for (let tries = 0; tries < 60; tries++) {
-        const candidate = randomPlacement(lengths[index]!, width, rng)
+        const candidate = randomPlacement(lengths[index]!, width, height, rng)
         if (!candidate) continue
         const areas = protectedAreas(candidate)
         const clear = [...placed.values()].every(other => {
@@ -99,7 +99,7 @@ function placeSegments(lengths: readonly number[], width: number, rng: Rng): Seg
 
   // Les quatre longueurs peuvent être proches du maximum dans une fiche personnalisée.
   return lengths.map((length, index) => {
-    const y = 7 + 10 * index
+    const y = 7 + (height - 14) * index / (lengths.length - 1)
     return { start: [5, y], end: [5 + length, y], label: [4, y - 4], answer: [5 + length + 10.5, y] }
   })
 }
@@ -114,10 +114,10 @@ export function measuredSegmentLengths(workshop: MeasurementWorkshop) {
   return lengths.length === segmentLabels.length ? lengths : undefined
 }
 
-export function buildMeasuredSegments(lengths: readonly number[], options: Options): MeasurementWorkshop {
+export function buildMeasuredSegments(lengths: readonly number[], options: Options, height = MEASURED_SEGMENT_DRAWING_HEIGHT): MeasurementWorkshop {
   const { seed, unit, descending, width = measuredSegmentWidth(false),
     colors = shuffle(createRng(seed + 31), [...measurementColors]).slice(0, 4) } = options
-  const placed = placeSegments(lengths, width, createRng(seed))
+  const placed = placeSegments(lengths, width, height, createRng(seed))
   const measured = (length: number, inUnit: 'cm' | 'mm') => String(inUnit === 'cm' ? length / 10 : length).replace('.', ',')
   const answers = placed.map(({ answer }, i) => ({
     at: answer, label: segmentLabels[i]!, color: colors[i]!, value: measured(lengths[i]!, unit),
@@ -138,14 +138,10 @@ export function buildMeasuredSegments(lengths: readonly number[], options: Optio
         solution: answers.map(({ label, value }) => `${label} = ${value} ${unit}`).join(' · ') },
       { prompt: descending ? 'Rangez les segments du plus long au plus court.' : 'Rangez les segments du plus court au plus long.',
         solution: order.join(descending ? ' > ' : ' < ') },
-      { prompt: measuredSegmentDifferencePrompt(differenceUnit),
+      { prompt: MEASURED_SEGMENT_DIFFERENCE_PROMPT,
         solution: `${measured(difference, differenceUnit)} ${differenceUnit}` },
     ],
   }
-}
-
-export function measuredSegmentDifferencePrompt(unit: 'cm' | 'mm') {
-  return `Quelle est la différence entre le segment le plus long et le plus court, en ${unit === 'cm' ? 'centimètres' : 'millimètres'} ?`
 }
 
 export function measuredSegmentFigures(rng: Rng, count: number, compact = false) {

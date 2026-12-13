@@ -48,7 +48,9 @@ export function measurementSceneItem(previous: MathItem | undefined, generated: 
   const fresh = generated.measurement
   if (fresh?.kind === 'petanque' && 'targetOffset' in fresh) {
     const picture = saved?.kind === 'petanque' && 'targetOffset' in saved ? saved : fresh
-    return petanqueItem({ ...picture, ballCount: petanqueBallCount(count) }, previous)
+    const slots = new Set(picture.slots.map(({ hue }) => hue)).size === picture.slots.length ? picture.slots
+      : picture.slots.map((slot, i) => ({ ...slot, hue: fresh.slots[i]!.hue }))
+    return petanqueItem({ ...picture, slots, ballCount: petanqueBallCount(count) }, previous)
   }
   if (fresh?.kind === 'beach' && 'swimmers' in fresh) {
     const picture = saved?.kind === 'beach' && 'swimmers' in saved ? saved : fresh

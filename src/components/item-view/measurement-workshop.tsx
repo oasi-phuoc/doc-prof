@@ -1,10 +1,9 @@
-import type { DrawingMark, MeasurementWorkshop } from '@/math/measurement-workshop'
+import { balanceKilograms, type DrawingMark, type MeasurementWorkshop } from '@/math/measurement-workshop'
 import { twoUnitReferences } from '@/math/geometry-curriculum-practice'
-import { measuredSegmentDifferencePrompt, SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH, segmentColors } from '@/math/measured-segments'
+import { MEASURED_SEGMENT_DIFFERENCE_PROMPT, SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH, segmentColors } from '@/math/measured-segments'
 import type { CSSProperties } from 'react'
 import { traceSegmentExample, traceSegmentNames } from '@/math/trace-segments'
 import { renderMathInstruction } from '@/components/sheet-copy'
-import { fmt } from '@/math/column-arith'
 import { PictureAnswer } from './picture-elements'
 import './worksheet-practice.css'
 
@@ -86,7 +85,7 @@ function MeasuredSegmentsView({ activity, show }: { activity: MeasurementWorksho
       </div>
     </div>
     <div className="practice-row measured-segments-difference">
-      <p>{measuredSegmentDifferencePrompt(differenceUnit)}</p>
+      <p>{MEASURED_SEGMENT_DIFFERENCE_PROMPT}</p>
       <span className="practice-measure-response">
         <span className="practice-answer">{show && <b className="practice-correct">{difference!.solution.split(' ')[0]}</b>}</span>
         {differenceUnit}
@@ -137,17 +136,20 @@ function BrokenLinesView({ activity, show }: { activity: MeasurementWorkshop; sh
       alt={`Deux lignes brisées. La ligne A a ${counts[0]} segments et la ligne B en a ${counts[1]}.`} />
     <div className="broken-lines-answers">
       {activity.questions.map(({ prompt, solution }, i) => <div className="broken-lines-answer" key={prompt}>
+        <span className="broken-lines-response">
+          <PictureAnswer value={show ? solution : undefined} label={i < 2 ? `Longueur de la ligne ${'AB'[i]}` : prompt}
+            className={i === 2 ? undefined : 'is-measure'} />
+          {i !== 2 && <span>{unit}</span>}
+        </span>
         <p>{prompt}</p>
-        <PictureAnswer value={show ? solution : undefined} label={i < 2 ? `Longueur de la ligne ${'AB'[i]}` : prompt} />
-        <span>{i !== 2 ? unit : ''}</span>
       </div>)}
     </div>
   </div>
 }
 
 const balanceObjectRoot = '/lib/images/maths/collections/comprendre-probleme/'
-const balanceObjects = ['pomme', 'orange', 'poire', 'tomate', 'tasse', 'gomme']
-const singleBalanceObjects = ['livre', 'bouteille-deau', 'tasse']
+const balanceObjects = ['pomme', 'orange', 'muffin', 'tomate', 'tasse', 'gomme']
+const singleBalanceObjects = ['livre', 'ballon', 'cahier']
 
 function BalanceWeightsView({ activity, show }: { activity: MeasurementWorkshop; show: boolean }) {
   const { weights, objectOnLeft, missing, appearance } = activity.balanceMasses!
@@ -162,7 +164,7 @@ function BalanceWeightsView({ activity, show }: { activity: MeasurementWorkshop;
       {[left, right].map((objects, side) => <div className="balance-weights-plate" key={side} role="group" aria-label={side ? 'Plateau de droite' : 'Plateau de gauche'}>
         {objects.map(({ weight, index, image }) => <div className="balance-weights-object" key={index}>
           <img src={`${balanceObjectRoot}${image}.webp`} alt="" />
-          <span>{show || index !== missing ? `${fmt(weight)} g` : '?'}</span>
+          <span>{show || index !== missing ? balanceKilograms(weight) : '?'}</span>
         </div>)}
       </div>)}
     </div>

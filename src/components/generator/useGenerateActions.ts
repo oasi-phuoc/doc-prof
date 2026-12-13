@@ -18,6 +18,7 @@ import { buildPage, buildWorksheets } from '@/math/generate'
 import { BEACH } from '@/math/beach'
 import { BROKEN_LINES } from '@/math/broken-lines'
 import { FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
+import { PETANQUE } from '@/math/petanque'
 import { countingTypes } from '@/math/counting'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import { createRng, pick, randomSeed } from '@/math/rng'
@@ -353,7 +354,7 @@ export function useGenerateActions({
     const profile = liveEditorProfile(page.domain, block.exerciseType, half ? 'a5-double-landscape' : 'a4-portrait', block.grammarPresentation)
     if (hasLockedItems(block) && profile !== 'grammaire-graduee' && !hasFlatRegeneration(profile)) return page
     if (wholeSheet && block.a5RightLibre?.items.some(({ libreLocked }) => libreLocked)) return page
-    if ([countingTypes.french, BEACH, BROKEN_LINES, FLOORBOARD_PUZZLE].includes(block.exerciseType)) {
+    if ([countingTypes.french, BEACH, PETANQUE, BROKEN_LINES, FLOORBOARD_PUZZLE].includes(block.exerciseType)) {
       const ids = reserved ?? worksheetActivityIds(current)
       const updated = rerollFlatActivity(page, index, targetBlock, seed, nextSeed, ids, target, half)
       return wholeSheet && a5Worksheets
