@@ -25,12 +25,17 @@
   gap: var(--addition-gap);
 }
 
-.math-study-discovery:has(figure + .math-study-context):has(.math-study-ruler) {
+.math-study-discovery:has(figure + .math-study-context):has(.math-study-ruler, .math-study-distance, .math-study-balances) {
   grid-template-columns: minmax(0, 1fr);
 }
 
 .math-study-ruler .math-ruler-segment { width: 100%; height: auto; }
 .math-study-sheet .math-study-examples[data-ruler-examples] { grid-template-columns: minmax(0, 1fr); }
+.math-study-distance .measurement-drawing { width: min(100%, 68mm); margin: 0 auto; }
+.a5-half .math-study-distance .measurement-drawing { width: min(100%, 47mm); }
+.math-study-balances { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2mm; text-align: center; }
+.math-study-balances .picture-scale { display: block; width: min(100%, 39mm); margin-inline: auto; }
+.math-study-balances p { margin: 1mm 0 0; }
 
 .math-study-discovery figure > img {
   display: block;

@@ -17,6 +17,7 @@ export const SPLIT_PRODUCTS = 'multiplication-rectangle-decoupe'
 export const MEASURE_SQUARE_UNITS = 'grandeurs-carreaux'
 export const MEASURE_ELAPSED_TIME = 'grandeurs-durees'
 export const BALANCE_WEIGHTS = 'grandeurs-masses-equilibre'
+export const BALANCE_QUESTIONS_PER_SHEET = 2
 export const MEASURE_UNIT_STRIP = 'grandeurs-petits-traits'
 export const UNIT_STRIPS_PER_SHEET = 2
 const splitProductColors = [
@@ -52,6 +53,7 @@ export type MeasurementWorkshop = {
   pointDistances?: PointsOnLines
   floorboardPuzzle?: FloorboardPuzzle
   brokenLines?: BrokenLines
+  balanceMasses?: { weights: number[]; objectOnLeft: boolean; missing: number; appearance: number }
 }
 
 const line = (points: Point[], options: Partial<Omit<Extract<DrawingMark, { points: Point[] }>, 'kind' | 'points'>> = {}): DrawingMark =>
@@ -122,35 +124,30 @@ function durationOnTimeline(rng: Rng): MeasurementWorkshop {
   return elapsedTime(int(rng, 7, 17), pick(rng, [35, 40, 45, 50]), pick(rng, [10, 15, 20, 25]))
 }
 
-function balanceWeights(rng: Rng): MeasurementWorkshop {
-  const weights = shuffle(rng, [20, 50, 100, 200]).slice(0, 3)
-  return buildBalanceWeights(weights, int(rng, 0, 1) === 0)
+function balanceWeights(rng: Rng, _level: Difficulty, index: number): MeasurementWorkshop {
+  const weights = shuffle(rng, [60, 85, 100, 120, 150, 180, 200]).slice(0, 3)
+  return buildBalanceWeights(weights, int(rng, 0, 1) === 0, index % 2 === 0 ? 3 : int(rng, 0, 2), int(rng, 0, 5))
 }
 
-export function buildBalanceWeights(weights: number[], objectOnLeft: boolean): MeasurementWorkshop {
-  const objectX = objectOnLeft ? 28 : 92
-  const weightsX = objectOnLeft ? 92 : 28
-  const total = weights.reduce((sum, weight) => sum + weight, 0)
+export function buildBalanceWeights(weights: number[], objectOnLeft: boolean, missing = 3, appearance = 0): MeasurementWorkshop {
+  const whole = missing === 3
+  const result = whole ? weights.reduce((sum, weight) => sum + weight, 0) : weights[missing]!
   return {
-    values: [...weights, Number(objectOnLeft)],
-    width: 120, height: 45,
-    marks: [
-      polygon([[60, 23], [53, 42], [67, 42]]),
-      line([[28, 22], [92, 22]]),
-      line([[10, 20], [46, 20]]), line([[74, 20], [110, 20]]),
-      polygon(rectangle(objectX - 12, 7, 24, 13), colors[1]),
-      text(objectX, 15, 'Objet'),
-      ...weights.flatMap((weight, i) => {
-        const x = weightsX - 16 + i * 11
-        return [polygon(rectangle(x, 11, 10, 9), colors[0]), text(x + 5, 17, String(weight))]
-      }),
-      text(weightsX, 30, 'Masses en g'),
-    ],
-    questions: [
-      question('Quelle est la masse totale des trois poids ?', `${weights.join(' + ')} = ${total} g.`),
-      question('La balance est en équilibre. Quelle est la masse de l’objet ?', `L’objet a la même masse que les poids réunis. Il a une masse de ${total} g.`),
-    ],
+    balanceMasses: { weights, objectOnLeft, missing, appearance },
+    width: 120, height: 45, marks: [],
+    questions: [question(whole ? 'Quelle est la masse totale des trois poids ?' : 'Quelle est la masse de l’objet marqué « ? » ?', `${format(result)} g`)],
   }
+}
+
+export function restoreBalanceWeights(saved: MeasurementWorkshop, fallback?: MeasurementWorkshop['balanceMasses']) {
+  if (saved.balanceMasses) return saved
+  const old = saved.values ?? [...saved.marks.flatMap(mark => mark.kind === 'text' && /^\d+$/.test(mark.text) ? [Number(mark.text)] : []),
+    Number(saved.marks.some(mark => mark.kind === 'text' && mark.text === 'Objet' && mark.at[0] === 28))]
+  const weights = old.slice(0, 3)
+  if (weights.length === 3 && weights.every(weight => Number.isFinite(weight) && weight > 0)) {
+    return buildBalanceWeights(weights, Boolean(old[3]), fallback?.missing, fallback?.appearance)
+  }
+  return fallback ? buildBalanceWeights(fallback.weights, fallback.objectOnLeft, fallback.missing, fallback.appearance) : saved
 }
 
 const availableStripUnits = [11, 12, 13, 14, 15, 16, 17, 18]
@@ -486,10 +483,11 @@ const definitions = {
   [POINTS_ON_LINES]: ['grandeurs-mesures', 'Sur les lignes', 'Placez les points à la bonne distance.', pointsAtDistance],
   [BROKEN_LINES]: ['grandeurs-mesures', 'Deux lignes brisées', BROKEN_LINES_INSTRUCTION,
     (rng: Rng, _level: Difficulty, _index: number, compact: boolean) => drawBrokenLines(rng, compact)],
-  [FLOORBOARD_PUZZLE]: ['grandeurs-mesures', 'Planches pour le plancher', FLOORBOARD_INSTRUCTION, floorboardPuzzle],
+  [FLOORBOARD_PUZZLE]: ['grandeurs-mesures', 'Planches pour le plancher', FLOORBOARD_INSTRUCTION,
+    (rng: Rng, _level: Difficulty, _index: number, compact: boolean) => floorboardPuzzle(rng, compact)],
   [MEASURE_SQUARE_UNITS]: ['grandeurs-mesures', 'Compter les carreaux et les demi-carreaux', 'Un carreau entier couvre 1 cm². Deux demi-carreaux font un carreau entier.', areaInSquares],
   [MEASURE_ELAPSED_TIME]: ['grandeurs-mesures', 'Calculer la durée d’un trajet', 'Lisez les heures sur la frise. Calculez le temps qui passe.', durationOnTimeline],
-  [BALANCE_WEIGHTS]: ['grandeurs-mesures', 'Trouver la masse sur une balance en équilibre', 'Observez la balance. Lisez les masses des poids en grammes.', balanceWeights],
+  [BALANCE_WEIGHTS]: ['grandeurs-mesures', 'Trouver la masse sur une balance en équilibre', 'Observez la balance.', balanceWeights],
   'figures-comparer-angles': [SHAPE_PROPERTIES_TOPIC, 'Comparer des angles', 'Compare l’ouverture des angles. Vérifie avec un gabarit ou du papier calque.', angles],
   'figures-droites-a-comparer': [SHAPE_PROPERTIES_TOPIC, 'Parallèles, perpendiculaires ou sécantes', 'Observe les paires de droites. Aide-toi de l’équerre.', lineRelationships],
   'figures-points-et-intersection': [SHAPE_PROPERTIES_TOPIC, 'Points alignés et intersection', 'Trace les droites à la règle.', alignedPoints],
@@ -506,7 +504,7 @@ export const measurementWorkshopTypes: ExerciseType[] = Object.entries(definitio
   id, topic, label, description: id === MEASURE_UNIT_STRIP ? 'Mesurez et comparez deux segments avec une bande unité.'
     : id === MEASURE_SEGMENTS ? 'Mesurez et comparez quatre segments à la règle.' : instruction,
   instruction, visual: 'geo', supportsNumberRange: false, preferredColumns: 1,
-  preferredCount: id === FIGURE_CONTOURS ? CONTOURS_PER_SHEET
+  preferredCount: id === BALANCE_WEIGHTS ? BALANCE_QUESTIONS_PER_SHEET : id === FIGURE_CONTOURS ? CONTOURS_PER_SHEET
     : id === geometryPractice.units ? TWO_UNITS_PER_SHEET
       : id === MEASURE_UNIT_STRIP ? UNIT_STRIPS_PER_SHEET
       : id === MEASURE_SEGMENTS ? SEGMENT_FIGURES_PER_SHEET

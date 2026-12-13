@@ -4,20 +4,25 @@ import type { MathItem } from './types'
 export const PETANQUE = 'grandeurs-petanque'
 export const PETANQUE_INSTRUCTION = 'Mesure la distance des boules au point rouge.'
 export const PETANQUE_MIN_BALLS = 2
-export const PETANQUE_DEFAULT_BALLS = 4
+export const PETANQUE_DEFAULT_BALLS = 5
 export const PETANQUE_MAX_BALLS = 8
 
 type Position = { x: number; y: number }
-type Slot = Position & { order: number }
+type Slot = Position & { order: number; hue: number }
 export type PetanqueBoard = {
   kind: 'petanque'
-  corner: number
+  targetOffset: Position
   ballCount: number
   slots: Slot[]
 }
 
+const center = { x: 50, y: 50 }
+const radians = (degrees: number) => degrees * Math.PI / 180
+const distance = (a: Position, b: Position) => Math.hypot(a.x - b.x, a.y - b.y)
+const hues = [0, 45, 98, 142, 178, 226, 277, 321]
+
 export function petanqueBallCount(value: number) {
-  // Les anciennes fiches comptaient un terrain de quatre boules comme une question.
+  // Les anciennes fiches comptaient le terrain entier comme une question.
   return value === 1 || !Number.isFinite(value) ? PETANQUE_DEFAULT_BALLS
     : Math.max(PETANQUE_MIN_BALLS, Math.min(PETANQUE_MAX_BALLS, Math.trunc(value)))
 }
@@ -29,8 +34,8 @@ export function petanqueBalls({ slots, ballCount }: PetanqueBoard) {
 }
 
 export function petanqueAnswers(board: PetanqueBoard) {
-  const balls = petanqueBalls(board)
-  return [balls.find(ball => ball.index === 0)!.label, balls.find(ball => ball.index === 1)!.label] as const
+  const balls = petanqueBalls(board).sort((a, b) => distance(a, center) - distance(b, center))
+  return [balls[0]!.label, balls.at(-1)!.label] as const
 }
 
 export function petanqueItem(board: PetanqueBoard, previous?: MathItem): MathItem {
@@ -40,17 +45,32 @@ export function petanqueItem(board: PetanqueBoard, previous?: MathItem): MathIte
 }
 
 export function drawPetanque(count: number, rng: Rng): MathItem {
-  const placements = [[12, 12], [90, 89], ...shuffle(rng, [[32, 35], [24, 76], [62, 22], [77, 42], [50, 59], [66, 76]])]
-  const order = shuffle(rng, placements.map((_, i) => i))
-  const corner = int(rng, 0, 3)
-  const slots = placements.map(([x, y], i) => ({ x: x! + int(rng, -3, 3), y: y! + int(rng, -3, 3), order: order[i]! }))
-  return petanqueItem({ kind: 'petanque', corner, ballCount: petanqueBallCount(count), slots })
+  const targetAngle = radians(int(rng, 0, 359))
+  const targetRadius = int(rng, 50, 75)
+  const targetOffset = { x: targetRadius * Math.cos(targetAngle), y: targetRadius * Math.sin(targetAngle) }
+  const phase = int(rng, 0, 359)
+  // Les quatre premières positions entourent le point, même si certaines boules sont masquées.
+  const directions = [...shuffle(rng, [0, 2, 4, 6]), ...shuffle(rng, [1, 3, 5, 7])]
+  const order = shuffle(rng, directions)
+  const colors = shuffle(rng, hues)
+  const makeSlots = (radii: number[], jitter: number) => directions.map((direction, index) => {
+    const angle = radians(phase + direction * 45 + int(rng, -jitter, jitter))
+    const radius = radii[direction]!
+    return {
+      x: Math.round(center.x + radius * Math.cos(angle)), y: Math.round(center.y + radius * Math.sin(angle)),
+      order: order[index]!, hue: index < 2 ? colors[index]! : colors[int(rng, 0, colors.length - 1)]!,
+    }
+  })
+  for (let attempt = 0; attempt < 24; attempt++) {
+    const slots = makeSlots(shuffle(rng, [21, 24, 28, 32, 36, 40, 44, 48]), 8)
+    if (validPetanqueSlots(slots)) return petanqueItem({ kind: 'petanque', targetOffset, ballCount: petanqueBallCount(count), slots })
+  }
+  const slots = makeSlots([21, 39, 24, 43, 28, 47, 32, 35], 0)
+  return petanqueItem({ kind: 'petanque', targetOffset, ballCount: petanqueBallCount(count), slots })
 }
 
 export function validPetanqueSlots(slots: readonly Position[]) {
-  const [near, far] = slots
-  // Les deux extrêmes restent valables même si le terrain change de proportions en A5.
-  return near!.x < far!.x && near!.y < far!.y && slots.slice(2).every(({ x, y }) =>
-    near!.x <= x && near!.y <= y && x <= far!.x && y <= far!.y) &&
-    slots.every((point, i) => slots.slice(i + 1).every(other => Math.hypot(other.x - point.x, other.y - point.y) >= 13))
+  const radii = slots.map(slot => distance(slot, center))
+  return radii.every(radius => radius >= 12) && slots.every((point, i) => slots.slice(i + 1).every((other, j) =>
+    distance(point, other) >= 18 && Math.abs(radii[i]! - radii[i + j + 1]!) >= 1.5))
 }

@@ -4,6 +4,7 @@ import { measuredSegmentDifferencePrompt, SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_
 import type { CSSProperties } from 'react'
 import { traceSegmentExample, traceSegmentNames } from '@/math/trace-segments'
 import { renderMathInstruction } from '@/components/sheet-copy'
+import { fmt } from '@/math/column-arith'
 import { PictureAnswer } from './picture-elements'
 import './worksheet-practice.css'
 
@@ -41,7 +42,8 @@ export function MeasurementDrawing({ activity, show, alt }: {
   const axis = (origin: number, limit: number, step: number) =>
     Array.from({ length: Math.floor((limit - origin) / step) + 1 }, (_, i) => origin + i * step)
   return <svg className={`measurement-drawing${activity.physical ? ' is-physical' : ''}${grid ? ' has-grid' : ''}${splitProducts ? ' is-split-products' : ''}`}
-      style={activity.physical ? { width: width + 'mm', height: height + 'mm' }
+      style={activity.floorboardPuzzle ? { width: '100%' }
+        : activity.physical ? { width: width + 'mm', height: height + 'mm' }
         : splitProducts ? { width: `min(100%, ${width * 8}px)` } : undefined}
       viewBox={`0 0 ${width} ${height}`} role="img" aria-label={alt}>
       {grid && <g className="measurement-grid">
@@ -143,6 +145,34 @@ function BrokenLinesView({ activity, show }: { activity: MeasurementWorkshop; sh
   </div>
 }
 
+const balanceObjectRoot = '/lib/images/maths/collections/comprendre-probleme/'
+const balanceObjects = ['pomme', 'orange', 'poire', 'tomate', 'tasse', 'gomme']
+const singleBalanceObjects = ['livre', 'bouteille-deau', 'tasse']
+
+function BalanceWeightsView({ activity, show }: { activity: MeasurementWorkshop; show: boolean }) {
+  const { weights, objectOnLeft, missing, appearance } = activity.balanceMasses!
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  const group = weights.map((weight, index) => ({ weight, index, image: balanceObjects[(appearance + index) % balanceObjects.length]! }))
+  const alone = [{ weight: total, index: 3, image: singleBalanceObjects[appearance % singleBalanceObjects.length]! }]
+  const [left, right] = objectOnLeft ? [alone, group] : [group, alone]
+  const task = activity.questions[0]!
+  return <div className="worksheet-practice balance-weights-card">
+    <div className="balance-weights-scene">
+      <img className="balance-weights-photo" src="/lib/images/vocabulaire/objets/balance.webp" alt="Balance à deux plateaux en équilibre" />
+      {[left, right].map((objects, side) => <div className="balance-weights-plate" key={side} role="group" aria-label={side ? 'Plateau de droite' : 'Plateau de gauche'}>
+        {objects.map(({ weight, index, image }) => <div className="balance-weights-object" key={index}>
+          <img src={`${balanceObjectRoot}${image}.webp`} alt="" />
+          <span>{show || index !== missing ? `${fmt(weight)} g` : '?'}</span>
+        </div>)}
+      </div>)}
+    </div>
+    <div className="practice-row">
+      <p>{task.prompt}</p>
+      <span className="practice-answer">{show && <b className="practice-correct">{task.solution}</b>}</span>
+    </div>
+  </div>
+}
+
 export function MeasurementWorkshopView({ activity, show, draftGrid }: {
   activity: MeasurementWorkshop
   show: boolean
@@ -152,6 +182,7 @@ export function MeasurementWorkshopView({ activity, show, draftGrid }: {
   if (activity.drawnSegments) return <DrawnSegmentsView activity={activity} show={show} />
   if (activity.pointDistances) return <PointsOnLinesView activity={activity} show={show} />
   if (activity.brokenLines) return <BrokenLinesView activity={activity} show={show} />
+  if (activity.balanceMasses) return <BalanceWeightsView activity={activity} show={show} />
   if (activity.floorboardPuzzle) return <div className="floorboard-practice">
     <MeasurementDrawing activity={activity} show={show} alt={show
       ? `Plancher avec une ouverture noire. ${activity.questions[0]?.solution}`

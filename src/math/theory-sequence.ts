@@ -303,7 +303,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
     unit('distances', ['grandeurs-distance'], [measurementTypes.petanque, measurementTypes.beach, 'grandeurs-comparer-trajets'],
       'Un trajet peut être plus long que la distance en ligne droite.', 'Je mesure chaque partie d’un trajet et j’ajoute les longueurs.'),
     unit('masse', ['grandeurs-masse'], [BALANCE_WEIGHTS, measurementTypes.dough, measurementTypes.weights],
-      'Sur le cadran, comptez les espaces entre les traits.', 'La balance me donne la masse. Je l’écris en g ou en kg.'),
+      'Attendez que les plateaux s’arrêtent avant de comparer.', 'À l’équilibre, les deux plateaux portent la même masse.'),
     unit('contenance', ['grandeurs-contenance'], [measurementTypes.liquid, READ_CAPACITY_SCALE],
       'Comparez les hauteurs de liquide dans des récipients identiques.', 'Le verre doseur permet de lire la quantité, par exemple en mL.'),
     unit('aire', ['grandeurs-aire'], [MEASURE_SQUARE_UNITS],

@@ -6,7 +6,7 @@ import { areaHalfCells, buildFirstQuadrant, buildMissingPile, cubeLayers,
 import { buildContours, contourBank, contourValues } from './geometry-contours'
 import { BALANCE_WEIGHTS, buildAlignedPoints, buildAreasToSort, buildBalanceWeights,
   buildHiddenSides, buildLineRelationships, buildMetamorphosis, buildPolygonMeasures, buildQuadrilateralClassification,
-  elapsedTime, lineRelationshipNames, MEASURE_ELAPSED_TIME, MEASURE_SQUARE_UNITS, quadrilateralNames, squareUnits,
+  elapsedTime, lineRelationshipNames, MEASURE_ELAPSED_TIME, MEASURE_SQUARE_UNITS, quadrilateralNames, restoreBalanceWeights, squareUnits,
   type DrawingMark, type MeasurementWorkshop } from './measurement-workshop'
 import { aquariumCapacity, compareBalls, comparePyramid, cubicUnits, cylindricalTank, notchedSolid,
   steppedSolid, triangularPrism, volumeWorkshops, waterDisplacement } from './volume-workshops'
@@ -110,13 +110,6 @@ const setups: Partial<Record<string, Setup>> = {
       const time = mark.kind === 'text' ? /^(\d+) h (\d+)$/.exec(mark.text) : null
       return time ? [Number(time[1]), Number(time[2])] : []
     }).filter((_, i) => i !== 2),
-  },
-  [BALANCE_WEIGHTS]: {
-    fields: [...letters(3).map(label => length('Masse du poids ' + label, 'g', 5000)),
-      choice('Plateau de l’objet', ['À droite', 'À gauche'])],
-    build: values => buildBalanceWeights(values.slice(0, 3), Boolean(values[3])),
-    recover: saved => [...saved.marks.flatMap(mark => mark.kind === 'text' && /^\d+$/.test(mark.text) ? [Number(mark.text)] : []),
-      Number(saved.marks.some(mark => mark.kind === 'text' && mark.text === 'Objet' && mark.at[0] === 28))],
   },
   'figures-droites-a-comparer': {
     fields: [...letters(4).map(label => choice('Droites ' + label, lineRelationshipNames)),
@@ -265,6 +258,25 @@ const setups: Partial<Record<string, Setup>> = {
 export function measurementWorkshopGeometryEditor(item: MathItem, type: string) {
   const activity = item.measurementWorkshop
   if (!activity) return
+  if (type === BALANCE_WEIGHTS) {
+    const balance = restoreBalanceWeights(activity).balanceMasses
+    if (!balance) return
+    const { weights, objectOnLeft, missing, appearance } = balance
+    const total = weights.reduce((sum, weight) => sum + weight, 0)
+    return numericQuestionModel(item)([
+      ...weights.flatMap((weight, i) => i === missing ? [] : [control(`Masse de l’objet ${i + 1} (g)`, weight, .01, 5000, false)]),
+      ...(missing < 3 ? [control('Masse de l’objet seul (g)', total, .01, 15000, false)] : []),
+      { ...control('Plateau de l’objet seul', Number(objectOnLeft), 0, 1), options: ['À droite', 'À gauche'] },
+      { ...control('Masse à trouver', missing, 0, 3), options: ['Objet 1', 'Objet 2', 'Objet 3', 'Objet seul'] },
+    ], ([first, second, third, left, nextMissing]) => {
+      const others = [first!, second!]
+      const nextWeights = missing === 3 ? [first!, second!, third!] :
+        weights.map((_, i) => i === missing ? Math.round((third! - first! - second!) * 100) / 100 : others.shift()!)
+      if (nextWeights.some(weight => weight <= 0 || weight > 5000)) return 'La masse de chaque objet du groupe doit être comprise entre 0,01 et 5 000 g.'
+      const measurementWorkshop = buildBalanceWeights(nextWeights, Boolean(left), nextMissing, appearance)
+      return { measurementWorkshop, answer: measurementWorkshop.questions[0]!.solution }
+    })
+  }
   if (type === geometryPractice.units) {
     const data = twoUnitWorkshopData(activity)
     if (!data) return

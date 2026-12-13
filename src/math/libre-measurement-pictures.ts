@@ -24,14 +24,14 @@ export function measurementPictureEditor(item: MathItem) {
 
   switch (picture.kind) {
     case 'petanque': {
-      if (!('slots' in picture)) return
+      if (!('targetOffset' in picture)) return
       const balls = petanqueBalls(picture)
       return model(balls.flatMap(({ label, x, y }) => [control(`Boule ${label} · Position horizontale (%)`, x, 2, 98),
         control(`Boule ${label} · Position verticale (%)`, y, 2, 98)]), (values, field) => {
         const i = Math.floor(field / 2)
         const { index } = balls[i]!
         const slots = picture.slots.with(index, { ...picture.slots[index]!, x: values[i * 2]!, y: values[i * 2 + 1]! })
-        if (!validPetanqueSlots(slots)) return 'Espacez les boules. Gardez une boule près du point rouge et une boule vers le coin opposé.'
+        if (!validPetanqueSlots(slots)) return 'Espacez les boules et placez-les à des distances différentes du point rouge.'
         return petanqueItem({ ...picture, slots }, item)
       }, mathObjects('Boule', 'Boules', balls.length, 2))
     }

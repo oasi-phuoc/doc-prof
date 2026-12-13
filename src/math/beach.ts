@@ -19,6 +19,7 @@ export type BeachBoard = {
   swimmerCount: number
   swimmers: Swimmer[]
   group?: BeachGroup
+  shoreRight?: boolean
 }
 
 const women = Array.from({ length: BEACH_SWIMMER_IMAGES }, (_, i) => i + 1)
@@ -65,7 +66,7 @@ export function beachWithGroup(board: BeachBoard, group: BeachGroup): BeachBoard
   return { ...board, group, swimmers }
 }
 
-export function drawBeach(count: number, rng: Rng, group: BeachGroup = 'nageuses', previousBeach?: number): MathItem {
+export function drawBeach(count: number, rng: Rng, group: BeachGroup = 'mixte', previousBeach?: number): MathItem {
   const first = shuffle(rng, group === 'nageurs' ? men : women)
   const second = group === 'mixte' ? shuffle(rng, men) : []
   const pictures = group === 'mixte' ? first.flatMap((picture, i) => [picture, second[i]!]) : first
@@ -73,5 +74,6 @@ export function drawBeach(count: number, rng: Rng, group: BeachGroup = 'nageuses
   const landscapes = Array.from({ length: BEACH_LANDSCAPE_COUNT }, (_, i) => i + 1).filter(beach => beach !== previousBeach)
   const beach = landscapes[int(rng, 0, landscapes.length - 1)]!
   return beachItem({ kind: 'beach', beach, group, descending: int(rng, 0, 1) === 1,
-    swimmerCount: beachSwimmerCount(count), swimmers: distances.map((distance, i) => ({ picture: pictures[i]!, distance, offset: int(rng, -1, 1) })) })
+    swimmerCount: beachSwimmerCount(count), swimmers: distances.map((distance, i) => ({ picture: pictures[i]!, distance, offset: int(rng, -1, 1) })),
+    shoreRight: int(rng, 0, 1) === 1 })
 }

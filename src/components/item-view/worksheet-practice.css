@@ -99,16 +99,37 @@
 }
 :is(.drawn-segments-practice, .points-on-lines-practice) { flex: 1 1 auto; }
 .a5-half :is(.measured-segments-practice, .drawn-segments-practice, .points-on-lines-practice) { padding-inline: 1mm; }
+[data-exercise-type="grandeurs-mesurer-plancher"] .exercise-item { padding-inline: 0; }
 .floorboard-practice { break-inside: avoid; print-color-adjust: exact; }
+.floorboard-practice .measurement-drawing { max-width: 100%; height: auto; margin-inline: 0; }
 .floorboard-practice .measurement-drawing .measurement-solution { stroke-width: .55; }
-.broken-lines-practice { break-inside: avoid; gap: 1.5mm; }
-.broken-lines-practice .measurement-drawing { margin-block: 0; print-color-adjust: exact; }
+.sheet-body:has(> [data-exercise-type="grandeurs-comparer-trajets"]):has(+ .doc-footer) { padding-block-end: 25px; }
+[data-exercise-type="grandeurs-comparer-trajets"] .exercise-item { padding-block-end: 0; }
+.broken-lines-practice { break-inside: avoid; gap: 25px; }
+.broken-lines-practice .measurement-drawing { margin-block: 0; outline: 1px solid var(--line); border-radius: 2mm; print-color-adjust: exact; }
 .broken-lines-practice .measurement-drawing polyline { stroke-linejoin: round; stroke-linecap: round; }
 .broken-lines-answers { display: grid; gap: 1mm; }
 .broken-lines-answer { display: grid; grid-template-columns: minmax(0, 1fr) 9mm 8mm; gap: 2mm; align-items: center; }
 .broken-lines-answer p { margin: 0; }
 .broken-lines-answer .picture-answer { width: 9mm; height: 9mm; border: 1px solid var(--purple); border-radius: .7mm; }
 .a5-half .broken-lines-answer .picture-answer { width: 7.5mm; height: 7.5mm; }
+.balance-weights-card { border: 1px solid var(--line); border-radius: 2mm; padding: 2mm 3mm; break-inside: avoid; }
+.balance-weights-scene { position: relative; width: min(100%, 121mm); aspect-ratio: 800 / 390; margin-inline: auto; overflow: hidden; }
+.balance-weights-photo { position: absolute; top: -22%; left: 0; width: 100%; }
+.balance-weights-plate { position: absolute; bottom: 66%; left: 6%; width: 33%; display: flex; justify-content: center; align-items: end; gap: 2%; }
+.balance-weights-plate:last-child { left: 61%; }
+.balance-weights-object { position: relative; width: 32%; }
+.balance-weights-object:only-child { width: 48%; }
+.balance-weights-object img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; object-position: center bottom; }
+.balance-weights-object span {
+  position: absolute; left: 50%; top: 52%; translate: -50% -50%;
+  padding: .05em .32em; border: 1px solid var(--math-answer-color, var(--purple)); border-radius: .3em;
+  max-width: 100%; width: max-content; background: #fff; font-size: .8em; font-weight: 700;
+  line-height: 1.1; text-align: center; overflow-wrap: anywhere; print-color-adjust: exact;
+}
+.balance-weights-card .practice-answer { min-height: 1.3em; border-bottom: 1px solid var(--math-answer-color, var(--purple)); }
+.a5-half .balance-weights-scene { width: min(100%, 80mm); }
+.a5-half .balance-weights-card { gap: 1mm; padding: 1.5mm 2mm; }
 .practice-letter-table { width: 100%; max-width: 30rem; margin-inline: auto; text-align: center; table-layout: fixed; border-collapse: collapse; }
 .practice-letter-table :is(th, td) { border: 0; padding: .05em 0; }
 .practice-letter-table .practice-place-check { vertical-align: middle; }

@@ -13,6 +13,7 @@ import { createRng } from '@/math/rng'
 import { POINTS_ON_LINES } from '@/math/points-on-lines'
 import { buildFloorboardPuzzle, FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
 import { BROKEN_LINES, buildBrokenLines } from '@/math/broken-lines'
+import { BALANCE_WEIGHTS } from '@/math/measurement-workshop'
 import { BEACH, drawBeach } from '@/math/beach'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
@@ -178,6 +179,9 @@ export function rerollFlatActivity(
   const mixedConversions = block.exerciseType === 'tpm-conversions-mixte'
   const mixedProportions = block.exerciseType === 'tpm-proportion-kg'
   const matchingExercise = (item: MathItem, candidate: MathItem) => {
+    if (block.exerciseType === BALANCE_WEIGHTS && item.measurementWorkshop?.balanceMasses) {
+      return (candidate.measurementWorkshop?.balanceMasses?.missing === 3) === (item.measurementWorkshop.balanceMasses.missing === 3)
+    }
     if (block.exerciseType === POINTS_ON_LINES) {
       return candidate.measurementWorkshop?.pointDistances?.crossing === item.measurementWorkshop?.pointDistances?.crossing
     }
@@ -219,8 +223,9 @@ export function rerollFlatActivity(
     const currentFloorboard = item.measurementWorkshop?.floorboardPuzzle
     const brokenLines = replacement.measurementWorkshop?.brokenLines
     const currentLines = item.measurementWorkshop?.brokenLines
-    const measurementWorkshop = brokenLines && currentLines ? buildBrokenLines({ ...brokenLines, counts: currentLines.counts })
-      : floorboard && currentFloorboard ? buildFloorboardPuzzle({ ...currentFloorboard, seed: floorboard.seed }) : undefined
+    const measurementWorkshop = brokenLines && currentLines ? buildBrokenLines({ ...brokenLines, counts: currentLines.counts }, currentLines.colors)
+      : floorboard && currentFloorboard ? buildFloorboardPuzzle({ ...floorboard,
+        correctCount: currentFloorboard.correctCount, distractorCount: currentFloorboard.distractorCount }) : undefined
     return {
       ...replacement,
       ...(measurementWorkshop && { measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }),

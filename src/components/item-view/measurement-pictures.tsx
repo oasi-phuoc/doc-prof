@@ -1,3 +1,4 @@
+import { Fragment, type CSSProperties } from 'react'
 import { doughVariants, paperFigures, volumeLabels, type MeasurementPicture } from '@/math/measurement-pictures'
 import { petanqueAnswers, petanqueBalls, type PetanqueBoard } from '@/math/petanque'
 import { beachPortrait, beachRanking, beachSwimmers, type BeachBoard } from '@/math/beach'
@@ -27,9 +28,10 @@ function Shape({ value, x = 0, y = 0 }: { value: string; x?: number; y?: number 
   </g>
 }
 
-function Scale({ object, difference, right }: { object: string; difference: number; right?: string }) {
+export function PictureBalance({ object, difference, right }: { object: string; difference: number; right?: string }) {
   const dy = Math.sign(difference) * 10
-  const description = right ? `À gauche, ${object}. À droite, ${right}. Le plateau ${dy > 0 ? 'de gauche' : 'de droite'} descend.`
+  const tilt = dy === 0 ? 'Les deux plateaux sont à la même hauteur.' : `Le plateau ${dy > 0 ? 'de gauche' : 'de droite'} descend.`
+  const description = right ? `À gauche, ${object}. À droite, ${right}. ${tilt}`
     : `${object} : ${dy > 0 ? 'son plateau descend' : dy < 0 ? 'son plateau monte' : 'les plateaux sont à la même hauteur'}`
   return <svg className="picture-scale" viewBox="0 0 106 76" role="img"
     aria-label={description}>
@@ -61,20 +63,23 @@ function ShapeAnswerTable({ choices, show, order, answer }: {
   </table>
 }
 
-const ballImage = '/lib/images/maths/collections/comprendre-probleme/bille.webp'
-const ballHues = [0, 150, -95, 72, 182, -145, 112, -35]
+const ballImage = '/lib/images/maths/collections/problemes-illustres/balle.webp'
 
 function PetanqueView({ board, show }: { board: PetanqueBoard; show: boolean }) {
   const [closest, farthest] = petanqueAnswers(board)
-  const fromRight = board.corner % 2 === 1
-  const fromBottom = board.corner >= 2
-  const position = (x: number, y: number) => ({ left: `${fromRight ? 100 - x : x}%`, top: `${fromBottom ? 100 - y : y}%` })
+  const { x: offsetX, y: offsetY } = board.targetOffset
+  const position = (x: number, y: number) => ({
+    left: `calc(50% + ${offsetX}px + (${x - 50}) * var(--petanque-unit))`,
+    top: `calc(50% + ${offsetY}px + (${y - 50}) * var(--petanque-unit))`,
+  })
+  const areaStyle = { '--petanque-clear-x': `${2 * Math.abs(offsetX) + 44}px`,
+    '--petanque-clear-y': `${2 * Math.abs(offsetY) + 66}px` } as CSSProperties
   return <div className="picture-petanque">
     <div className="picture-petanque-field" role="group" aria-label="Terrain de pétanque">
-      <div className="picture-petanque-area">
-        <span className="picture-petanque-target" role="img" aria-label="Point rouge" style={position(0, 0)} />
-        {petanqueBalls(board).map(({ x, y, label }, i) => <div key={label} className="picture-petanque-ball" style={position(x, y)}>
-          <img src={ballImage} alt="" style={{ filter: `hue-rotate(${ballHues[i]}deg)` }} />
+      <div className="picture-petanque-area" style={areaStyle}>
+        <span className="picture-petanque-target" role="img" aria-label="Point rouge" style={position(50, 50)} />
+        {petanqueBalls(board).map(({ x, y, label, hue }) => <div key={label} className="picture-petanque-ball" style={position(x, y)}>
+          <img src={ballImage} alt="" style={{ filter: `hue-rotate(${hue}deg)` }} />
           <span>{label}</span>
         </div>)}
       </div>
@@ -87,37 +92,42 @@ function PetanqueView({ board, show }: { board: PetanqueBoard; show: boolean }) 
 }
 
 function BeachView({ board, show }: { board: BeachBoard; show: boolean }) {
-  const { descending } = board
+  const { descending, shoreRight } = board
+  const shoreSide = shoreRight ? 'right' : 'left'
+  const swimmers = beachSwimmers(board)
+  const fieldStyle = { '--beach-lane-clearance': `${80 / (swimmers.length - 1) - 2}cqh` } as CSSProperties
   return <div className="picture-beach">
-    <div className="picture-beach-field" role="group" aria-label="Plage vue de haut avec les personnes et leurs segments de mesure">
+    <div className="picture-beach-field" data-shore={shoreSide} style={fieldStyle} role="group" aria-label="Plage vue de haut avec les personnes et leurs segments de mesure">
       <img className="picture-beach-landscape" src={`${BEACH_ASSETS}plage-${board.beach}.webp`} alt="" />
-      {beachSwimmers(board).map(({ label, distance, picture, y }) => {
+      {swimmers.map(({ label, distance, picture, y }) => {
         const shore = beachShoreAt(board.beach, y)
         return <div key={label} className="picture-beach-lane" style={{ top: `${y}%` }}>
-          <span className="picture-beach-segment" style={{ left: `${shore}%`, width: `${distance}%` }} />
-          <span className="picture-beach-swimmer" style={{ left: `${shore + distance}%` }}>
+          <span className="picture-beach-segment" style={{ [shoreSide]: `${shore}%`, width: `${distance}%` }} />
+          <span className="picture-beach-swimmer" style={{ [shoreSide]: `${shore + distance}%` }}>
             <img src={BEACH_ASSETS + beachPortrait(picture).file} alt="" />
             <b>{label}</b>
           </span>
         </div>
       })}
     </div>
-    <table className="picture-beach-rank">
-      <thead><tr><th scope="col">{descending ? 'La plus éloignée' : 'La plus proche'}</th>
-        <th scope="col">{descending ? 'La plus proche' : 'La plus éloignée'}</th></tr></thead>
-      <tbody><tr><td colSpan={2}><div className="picture-beach-boxes">
-        {beachRanking(board).map((label, i) => <span key={i}>
-          {i > 0 && <b>{descending ? '>' : '<'}</b>}
-          <PictureAnswer value={show ? label : undefined} label={`Place ${i + 1}`} />
-        </span>)}
-      </div></td></tr></tbody>
-    </table>
-    <p><strong>Classez</strong> les personnes {descending ? 'de la plus éloignée à la plus proche' : 'de la plus proche à la plus éloignée'} du rivage.</p>
+    <div className="picture-beach-ranking">
+      <p><strong>Classez</strong> les personnes {descending ? 'de la plus éloignée à la plus proche' : 'de la plus proche à la plus éloignée'} du rivage.</p>
+      <table className="picture-beach-rank">
+        <thead><tr><th scope="col">{descending ? 'La plus éloignée' : 'La plus proche'}</th>
+          <th scope="col">{descending ? 'La plus proche' : 'La plus éloignée'}</th></tr></thead>
+        <tbody><tr><td colSpan={2}><div className="picture-beach-boxes">
+          {beachRanking(board).map((label, i) => <Fragment key={label}>
+            {i > 0 && <b>{descending ? '>' : '<'}</b>}
+            <PictureAnswer value={show ? label : undefined} label={`Place ${i + 1}`} />
+          </Fragment>)}
+        </div></td></tr></tbody>
+      </table>
+    </div>
   </div>
 }
 
 export function MeasurementPictureView({ activity, show, answer }: { activity: MeasurementPicture; show: boolean; answer: string }) {
-  if (activity.kind === 'petanque') return 'slots' in activity ? <PetanqueView board={activity} show={show} /> : null
+  if (activity.kind === 'petanque') return 'targetOffset' in activity ? <PetanqueView board={activity} show={show} /> : null
   if (activity.kind === 'beach') return 'swimmers' in activity ? <BeachView board={activity} show={show} /> : null
   if (activity.kind === 'liquid') return <div className="picture-measure">
     <div className="picture-vessels">{activity.heights.map((height, i) => <figure key={i} className={show && activity.order.at(-1) === volumeLabels[i] ? 'is-solution' : ''}>
@@ -146,14 +156,14 @@ export function MeasurementPictureView({ activity, show, answer }: { activity: M
     const choice = variant === 'lourde' || variant === 'legere'
     return <section className="picture-dough picture-dough-question">
       <div className="picture-scale-row">{comparisons.map(({ left, right, heavier }) =>
-        <Scale key={left + right} object={left} right={right} difference={heavier === left ? 1 : -1} />)}</div>
+        <PictureBalance key={left + right} object={left} right={right} difference={heavier === left ? 1 : -1} />)}</div>
       {choice ? <p>La forme la plus {variant === 'lourde' ? 'lourde' : 'légère'} est…</p>
         : <p>Classe les formes {doughVariants[variant].toLowerCase()}. Écris le rang sous chaque forme.</p>}
       <ShapeAnswerTable choices={choices} order={choice ? undefined : order} answer={answer} show={show} />
     </section>
   }
   if (activity.kind === 'dough') return <div className="picture-dough">{activity.groups.map((group, i) => <section className="picture-dough-question" key={i}>
-    <div className="picture-scale-row">{group.map(({ shape, weight }) => <Scale key={shape} object={shape} difference={weight - 5} />)}</div>
+    <div className="picture-scale-row">{group.map(({ shape, weight }) => <PictureBalance key={shape} object={shape} difference={weight - 5} />)}</div>
     <p>La forme la plus lourde est <PictureAnswer value={show ? [...group].sort((a, b) => b.weight - a.weight)[0]?.shape : undefined} />.</p>
   </section>)}</div>
   if (activity.kind === 'paint') return <div className="picture-paint-grid">{activity.pictures.map((picture, i) =>

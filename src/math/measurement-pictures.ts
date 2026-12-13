@@ -46,9 +46,14 @@ export const isSingleMeasurementScene = (type: string) => type === BEACH || type
 export function measurementSceneItem(previous: MathItem | undefined, generated: MathItem, count: number) {
   const saved = previous?.measurement
   const fresh = generated.measurement
-  const picture = saved?.kind === fresh?.kind && saved && ('slots' in saved || 'swimmers' in saved) ? saved : fresh
-  if (picture?.kind === 'petanque' && 'slots' in picture) return petanqueItem({ ...picture, ballCount: petanqueBallCount(count) }, previous)
-  if (picture?.kind === 'beach' && 'swimmers' in picture) return beachItem({ ...picture, swimmerCount: beachSwimmerCount(count) }, previous)
+  if (fresh?.kind === 'petanque' && 'targetOffset' in fresh) {
+    const picture = saved?.kind === 'petanque' && 'targetOffset' in saved ? saved : fresh
+    return petanqueItem({ ...picture, ballCount: petanqueBallCount(count) }, previous)
+  }
+  if (fresh?.kind === 'beach' && 'swimmers' in fresh) {
+    const picture = saved?.kind === 'beach' && 'swimmers' in saved ? saved : fresh
+    return beachItem({ ...picture, swimmerCount: beachSwimmerCount(count), shoreRight: picture.shoreRight ?? fresh.shoreRight }, previous)
+  }
   return generated
 }
 

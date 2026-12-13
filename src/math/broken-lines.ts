@@ -1,7 +1,6 @@
 import { fmt } from './column-arith'
-import { segmentColors } from './measured-segments'
 import type { DrawingMark, MeasurementWorkshop } from './measurement-workshop'
-import { createRng, int, type Rng } from './rng'
+import { createRng, int, shuffle, type Rng } from './rng'
 
 export const BROKEN_LINES = 'grandeurs-comparer-trajets'
 export const BROKEN_LINES_INSTRUCTION = 'Mesurez les deux lignes.'
@@ -16,10 +15,12 @@ export type BrokenLines = {
   difference: boolean
   compact: boolean
   expanded?: boolean
+  colors?: [string, string]
 }
 
 type Point = readonly [number, number]
 type Route = { points: Point[]; length: number }
+const routeColors = ['#196c96', '#ac442f', '#27704e', '#7547a8', '#a35a14', '#a0366f', '#00747a', '#474a9c']
 
 function foldedRoute(rng: Rng, across: number, along: number, count: number, spread: number, varied: boolean): Route {
   const step = (along - 18) / count
@@ -65,14 +66,17 @@ function drawRoute(rng: Rng, across: number, along: number, count: number, sprea
   return foldedRoute(rng, across, along, count, spread, false)
 }
 
-export function buildBrokenLines(brokenLines: BrokenLines): MeasurementWorkshop {
+export function buildBrokenLines(brokenLines: BrokenLines, previousColors?: readonly string[]): MeasurementWorkshop {
   const { seed, counts, unit, shortest, difference, compact, expanded } = brokenLines
   const rng = createRng(seed)
-  const width = compact ? 124 : 166
-  const height = compact ? (expanded ? 130 : 92) : (expanded ? 195 : 143)
+  const palette = shuffle(createRng(seed + 37), routeColors.filter(color => !previousColors?.includes(color)))
+  const colors = !previousColors && brokenLines.colors ? brokenLines.colors : [palette[0]!, palette[1]!] as [string, string]
+  const width = compact ? 128 : 168
+  const height = compact ? (expanded ? 94 : 68) : (expanded ? 168 : 120)
   const vertical = int(rng, 0, 1) === 0
   const along = vertical ? height : width
-  const across = (vertical ? width : height) / 2
+  const frameAcross = vertical ? width : height
+  const across = frameAcross * (int(rng, 63, 77) / 100)
   const first = drawRoute(rng, across, along, counts[0], .65 + rng() * .16)
   let second = drawRoute(rng, across, along, counts[1], .65 + rng() * .16)
   if (Math.abs(first.length - second.length) < 12) {
@@ -83,9 +87,9 @@ export function buildBrokenLines(brokenLines: BrokenLines): MeasurementWorkshop 
   }
   const marks = [first, second].flatMap((route, i): DrawingMark[] => {
     const backwards = int(rng, 0, 1) === 1
-    const color = segmentColors[i === 0 ? 1 : 0]
+    const color = colors[i]!
     const points = route.points.map(([u, v]): Point => {
-      const x = u + across * i, y = backwards ? along - v : v
+      const x = u + (frameAcross - across) * i, y = backwards ? along - v : v
       return vertical ? [x, y] : [y, x]
     })
     const [x, y] = points[0]!
@@ -99,7 +103,7 @@ export function buildBrokenLines(brokenLines: BrokenLines): MeasurementWorkshop 
   const measured = (mm: number) => fmt(unit === 'mm' ? mm : mm / 10)
   const answer = (first.length < second.length) === shortest ? 'A' : 'B'
   const result = difference ? Math.abs(first.length - second.length) : first.length + second.length
-  return { width, height, physical: true, brokenLines, marks, questions: [
+  return { width, height, physical: true, brokenLines: { ...brokenLines, colors }, marks, questions: [
     { prompt: 'La ligne A mesure', solution: measured(first.length) },
     { prompt: 'La ligne B mesure', solution: measured(second.length) },
     { prompt: `Quelle ligne est la plus ${shortest ? 'courte' : 'longue'} ?`, solution: answer },

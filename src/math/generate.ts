@@ -3,13 +3,13 @@ import { ALICIA_DOMAIN } from '@/alicia/access'
 import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, buildUnitStrip, isMeasurementWorkshop, MEASURE_UNIT_STRIP, measurementWorkshopItems,
-  SPLIT_PRODUCTS, splitProductSize, UNIT_STRIPS_PER_SHEET, unitStripValues } from './measurement-workshop'
+  BALANCE_QUESTIONS_PER_SHEET, BALANCE_WEIGHTS, restoreBalanceWeights, SPLIT_PRODUCTS, splitProductSize, UNIT_STRIPS_PER_SHEET, unitStripValues } from './measurement-workshop'
 import { geometryPractice, measureWithTwoUnits, TWO_UNITS_PER_SHEET, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildMeasuredSegments, MEASURE_SEGMENTS, MEASURED_SEGMENT_DRAWING_HEIGHT, measuredSegmentLengths, measuredSegmentWidth,
   SEGMENT_FIGURES_PER_SHEET } from './measured-segments'
 import { buildDrawnSegments, restoreDrawnSegments, traceDrawingWidth, TRACE_SEGMENTS, TRACE_FIGURES_PER_SHEET } from './trace-segments'
 import { POINT_FIGURES_PER_SHEET, POINTS_ON_LINES, restorePointsOnLines } from './points-on-lines'
-import { FLOORBOARD_PUZZLE } from './floorboard-puzzle'
+import { buildFloorboardPuzzle, FLOORBOARD_PUZZLE } from './floorboard-puzzle'
 import { PETANQUE } from './petanque'
 import { BEACH } from './beach'
 import { BROKEN_LINES, buildBrokenLines } from './broken-lines'
@@ -767,6 +767,7 @@ export function buildPage(
       block.exerciseType === PETANQUE && /^Le petit point rouge est le cochonnet\./u.test(savedInstruction ?? '') ||
       block.exerciseType === BEACH && /^Mesurez? chaque distance entre les deux points noirs\.\s+Écri(?:s|vez) les lettres dans l[’']ordre/u.test(savedInstruction ?? '') ||
       block.exerciseType === BROKEN_LINES && /^Comparez? les longueurs des trajets\.$/u.test(savedInstruction ?? '') ||
+      block.exerciseType === BALANCE_WEIGHTS && savedInstruction === 'Observez la balance. Lisez les masses des poids en grammes.' ||
       block.exerciseType === MEASURE_UNIT_STRIP &&
         /^Reportez? la longueur de la bande colorée\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === geometryPractice.units &&
@@ -887,11 +888,14 @@ export function buildPage(
       : isFishingPractice(block.exerciseType) ? selectedItems.slice(0, 1).map(item =>
         block.exerciseType === FISHING_MULTIPLICATION && item.illustratedArithmetic?.kind !== 'fishing' && result.items[0]
           ? { ...result.items[0], libreId: item.libreId, libreLocked: item.libreLocked, points: item.points } : item)
-        : block.exerciseType === geometryPractice.units ? selectedItems.slice(0, TWO_UNITS_PER_SHEET)
-        : block.exerciseType === FLOORBOARD_PUZZLE ? selectedItems.slice(0, 1).map(item =>
-        item.measurementWorkshop?.floorboardPuzzle || !result.items[0] ? item : {
-          ...item, measurementWorkshop: result.items[0].measurementWorkshop, answer: result.items[0].answer,
-        })
+      : block.exerciseType === geometryPractice.units ? selectedItems.slice(0, TWO_UNITS_PER_SHEET)
+      : block.exerciseType === FLOORBOARD_PUZZLE ? selectedItems.slice(0, 1).map(item => {
+        const generated = result.items[0]?.measurementWorkshop
+        if (!generated || item.measurementWorkshop?.width === generated.width && item.measurementWorkshop.floorboardPuzzle) return item
+        const saved = item.measurementWorkshop?.floorboardPuzzle
+        const measurementWorkshop = saved ? buildFloorboardPuzzle({ ...saved, compact: page.worksheetPaper === 'a5' }) : generated
+        return { ...item, measurementWorkshop, answer: measurementWorkshop.questions[0]!.solution }
+      })
       : multiplicationPictures ? selectedItems.slice(0, MULTIPLICATION_PICTURE_QUESTION_LIMIT)
       : isClosestResultPractice(block.exerciseType) ? closestResultItems(selectedItems, result.items, block.count, block.closestDecoyCount)
       : integerTrack || isArithmeticMosaic(block.exerciseType) ? selectedItems.map((item, i) => {
@@ -940,11 +944,15 @@ export function buildPage(
         originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
       }
       const workshop = originalItem.measurementWorkshop
+      if (workshop && block.exerciseType === BALANCE_WEIGHTS && !workshop.balanceMasses) {
+        const measurementWorkshop = restoreBalanceWeights(workshop, result.items[index]?.measurementWorkshop?.balanceMasses)
+        originalItem = { ...originalItem, measurementWorkshop, answer: measurementWorkshop.questions[0]!.solution }
+      }
       if (workshop && block.exerciseType === BROKEN_LINES) {
         const newWorkshop = result.items[index]?.measurementWorkshop ?? result.items[0]?.measurementWorkshop
         const compact = page.worksheetPaper === 'a5'
         const data = workshop.brokenLines
-        const measurementWorkshop = data && data.compact !== compact ? buildBrokenLines({ ...data, compact })
+        const measurementWorkshop = data && (data.compact !== compact || !data.colors) ? buildBrokenLines({ ...data, compact })
           : !data ? newWorkshop : undefined
         if (measurementWorkshop) originalItem = { ...originalItem, measurementWorkshop,
           answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
@@ -1434,6 +1442,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   if (type === MEASURE_SEGMENTS) return a5 ? 1 : SEGMENT_FIGURES_PER_SHEET
   if (type === TRACE_SEGMENTS) return a5 ? 1 : TRACE_FIGURES_PER_SHEET
   if (type === POINTS_ON_LINES) return a5 ? 1 : POINT_FIGURES_PER_SHEET
+  if (type === BALANCE_WEIGHTS) return BALANCE_QUESTIONS_PER_SHEET
   if (type === geometryPractice.units) return a5 ? 2 : TWO_UNITS_PER_SHEET
   if (type === MEASURE_UNIT_STRIP) return a5 ? 1 : UNIT_STRIPS_PER_SHEET
   if (type === MEASUREMENT_RULER) return a5 ? RULER_QUESTIONS_PER_SHEET / 2 : RULER_QUESTIONS_PER_SHEET

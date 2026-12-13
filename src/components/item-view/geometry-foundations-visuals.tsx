@@ -5,6 +5,7 @@ import { townReliefIllustration } from '@/math/town-map-relief'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
 import { RulerSegmentFigure } from './guided-practice'
 import { MeasurementScale } from './measurement-practice'
+import { PictureBalance } from './measurement-pictures'
 import { MeasurementDrawing } from './measurement-workshop'
 import { AssembledShapesExample, ShapesInObjectsExamples } from './visual-shapes'
 import { SolidHeightPlan, SolidPlanComparison } from './spatial-reasoning'
@@ -66,18 +67,28 @@ export const geometryFoundationsVisuals: Record<string, ReactNode> = {
       { kind: 'text', at: [66, 32], text: 'Après un quart de tour' },
     ],
   }, 'Le même rectangle avant et après un quart de tour.'),
-  'grandeurs-distance': drawing({
-    width: 110, height: 41, questions: [],
-    marks: [
-      { kind: 'line', points: [[9, 9], [33, 9], [33, 27]], endMarks: true },
-      { kind: 'line', points: [[57, 9], [69, 9], [69, 27], [93, 27]], endMarks: true },
-      { kind: 'text', at: [21, 6], text: '4 cm' }, { kind: 'text', at: [39, 19], text: '3 cm' },
-      { kind: 'text', at: [63, 6], text: '2 cm' }, { kind: 'text', at: [75, 19], text: '3 cm' },
-      { kind: 'text', at: [81, 33], text: '4 cm' },
-      { kind: 'text', at: [20, 37], text: 'Trajet A' }, { kind: 'text', at: [75, 38], text: 'Trajet B' },
-    ],
-  }, 'Trajet A en deux parties de 4 et 3 cm. Trajet B en trois parties de 2, 3 et 4 cm.'),
-  'grandeurs-masse': <MeasurementScale scale={mass} />,
+  'grandeurs-distance': <div className="math-study-distance">
+    {drawing({
+      width: 61, height: 44, questions: [],
+      marks: [
+        { kind: 'line', points: [[23, 7], [39, 7], [39, 19]], stroke: '#236a90', emphasis: true, endMarks: true },
+        { kind: 'line', points: [[23, 26], [31, 26], [31, 38], [47, 38]], stroke: '#a45420', emphasis: true, endMarks: true },
+        { kind: 'text', at: [1, 13], align: 'start', text: 'Trajet A', fill: '#236a90' },
+        { kind: 'text', at: [1, 32], align: 'start', text: 'Trajet B', fill: '#a45420' },
+        { kind: 'text', at: [31, 5], text: '4 cm' }, { kind: 'text', at: [45, 14], text: '3 cm' },
+        { kind: 'text', at: [27, 24], text: '2 cm' }, { kind: 'text', at: [25, 35], text: '3 cm' },
+        { kind: 'text', at: [39, 43], text: '4 cm' },
+      ],
+    }, 'Trajet A en deux segments de 4 et 3 cm. Trajet B en trois segments de 2, 3 et 4 cm.')}
+  </div>,
+  'grandeurs-masse': <div className="math-study-balances">
+    <div><PictureBalance object="disque" right="carré" difference={1} />
+      <p>Le disque est <strong>plus lourd</strong> que le carré.</p></div>
+    <div><PictureBalance object="triangle" right="disque" difference={-1} />
+      <p>Le triangle est <strong>plus léger</strong> que le disque.</p></div>
+    <div><PictureBalance object="carré" right="triangle" difference={0} />
+      <p>Le carré et le triangle ont la <strong>même masse</strong>.</p></div>
+  </div>,
   'grandeurs-contenance': <MeasurementScale scale={capacity} />,
   'grandeurs-aire': drawing(squareUnits(2, 3), 'A couvre 6 carreaux. B couvre 6 carreaux et 2 demi-carreaux.'),
   'grandeurs-duree': drawing(elapsedTime(9, 45, 20), 'De 9 h 45 à 10 h, 15 min. De 10 h à 10 h 20, 20 min.'),
