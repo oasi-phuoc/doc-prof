@@ -1,16 +1,19 @@
 import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import type { ExerciseType, Topic, WorksheetDocument } from '@/math/types'
 import { distributionSubjects } from './distribution'
+import { logistiquePqExpertDocument, logistiquePqExpertGuide } from './expert-guide'
 import { gestionSubjects } from './gestion'
 import { preparationSubjects } from './preparation-commandes'
 import { receptionSubjects } from './reception'
 import type { InterviewSubject } from './types'
+import { LOGISTIQUE_PQ_SITUATIONS_TOPIC, workInterviewTask, workSituationTasks, workTaskDocuments } from './work-situations'
 
 const topic = 'logistique-pq-entretien'
 const methodId = 'logistique-pq-entretien-methode'
 
 export const LOGISTIQUE_PQ_TOPICS: Topic[] = [
   { id: topic, label: 'Entretien', domain: LOGISTIQUE_PQ_DOMAIN },
+  { id: LOGISTIQUE_PQ_SITUATIONS_TOPIC, label: 'Situations de travail', domain: LOGISTIQUE_PQ_DOMAIN },
 ]
 
 const method: InterviewSubject = {
@@ -80,12 +83,44 @@ export const logistiquePqMethodDocument: WorksheetDocument = {
   ].join('\n'),
 }
 
+const workSituations = posts.map(({ number, label }) => {
+  const tasks = [...workSituationTasks[number], workInterviewTask]
+  return {
+    type: {
+      id: `${LOGISTIQUE_PQ_SITUATIONS_TOPIC}-${number.toLowerCase()}`,
+      topic: LOGISTIQUE_PQ_SITUATIONS_TOPIC,
+      label: `STA ${number} · ${label}`,
+      description: 'Étapes du travail pratique prescrit pour le CFC Logistique, orientation Stockage.',
+      instruction: 'Réalisez les tâches dans l’ordre indiqué.',
+      visual: 'texte',
+      preferredColumns: 1,
+      preferredCount: 1,
+      maxCount: 1,
+      supportsNumberRange: false,
+    } satisfies ExerciseType,
+    document: {
+      kind: 'written',
+      title: 'Tâches à réaliser',
+      text: tasks.map(({ summary }, index) => `${index + 1}. ${summary}`).join('\n'),
+    } satisfies WorksheetDocument,
+    details: workTaskDocuments(tasks),
+  }
+})
+
+export const logistiquePqStandaloneDocuments = new Map<string, WorksheetDocument>([
+  [logistiquePqExpertGuide.id, logistiquePqExpertDocument],
+  ...workSituations.map(({ type, document }): [string, WorksheetDocument] => [type.id, document]),
+])
+
+export const logistiquePqWorkDetails = new Map(workSituations.map(({ type, details }) => [type.id, details]))
+
 export const LOGISTIQUE_PQ_EXERCISE_TYPES: ExerciseType[] = [
   exerciseType(
     logistiquePqMethod,
     'Préparer l’entretien professionnel du TPP de logistique CFC, orientation Stockage.',
     'Entraînez-vous à voix haute. Les questions communes s’appliquent aux quatre postes.',
   ),
+  logistiquePqExpertGuide,
   ...logistiquePqPosts.flatMap(({ label, subjects }) => subjects.map((subject) =>
     exerciseType(
       subject,
@@ -93,6 +128,7 @@ export const LOGISTIQUE_PQ_EXERCISE_TYPES: ExerciseType[] = [
       'Répondez à voix haute à partir de votre travail pratique. Justifiez vos choix, expliquez vos contrôles et proposez une amélioration.',
     ),
   )),
+  ...workSituations.map(({ type }) => type),
 ]
 
 const questionsByType = new Map([logistiquePqMethod, ...logistiquePqPosts.flatMap(({ subjects }) => subjects)]

@@ -17,6 +17,7 @@ import { DualA5Sheet, WorksheetSheet } from '@/components/generator/WorksheetShe
 import { InteractionCorrigeSheet, OralDescriptionCorrigeSheet } from '@/components/tcf/InteractionCorrigeSheet'
 import { TranscriptionAppendixSheet } from '@/components/tcf/TranscriptionAppendixSheet'
 import { interactionCorrectionPages, isOralOnlyWorksheet, oralInteractionsOf, oralRepliesOf, type InteractionTurn, type OralCorrectionExercise } from '@/tcf/interaction-lines'
+import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import type { TcfRepliqueLocuteur } from '@/tcf/types'
 import {
   collectWorksheetTranscriptions,
@@ -125,6 +126,15 @@ export type ResultPanelProps = {
   removeCoordMark: (x: number, y: number) => void
 }
 
+function isPqReferenceSheet(page: WorksheetPage): boolean {
+  return page.domain === LOGISTIQUE_PQ_DOMAIN && page.blocks.length > 0 &&
+    page.blocks.every(block => Boolean(block.document) && block.items.length === 0)
+}
+
+function hasRegularCorrection(page: WorksheetPage): boolean {
+  return !isPqReferenceSheet(page) && !isOralOnlyWorksheet(page)
+}
+
 export function ResultPanel({
   editCoordinates,
   settingsTarget,
@@ -221,7 +231,8 @@ export function ResultPanel({
   const grammarReadingOnly = printWorksheets.length > 0 && printWorksheets.every(({ items }) =>
     items.length > 0 && items.every(({ grammarStudy, theoryBlock }) => grammarStudy?.strict && theoryBlock?.kind !== 'practice'),
   )
-  const hasCorrections = !isCalliDomain && !isJeuxDomain && !logisticsReferenceOnly && !acmOnly && !mathStudyOnly && !grammarReadingOnly
+  const pqReferencesOnly = renderedSheets.length > 0 && renderedSheets.every(isPqReferenceSheet)
+  const hasCorrections = !isCalliDomain && !isJeuxDomain && !logisticsReferenceOnly && !acmOnly && !mathStudyOnly && !grammarReadingOnly && !pqReferencesOnly
   const correctionFollow = useMemo(() => {
     const pages = new Map<string, CorrectionAppendix>()
     physicalSheets.forEach((sheets, afterSheet) => {
@@ -388,8 +399,8 @@ export function ResultPanel({
     worksheets = printWorksheets, pairs = printA5Pairs) {
     const total = pairs?.length ?? worksheets.length
     const regularCorrectionCount = pairs
-      ? pairs.filter(({ left, right }) => [left, right].some(page => page && !isOralOnlyWorksheet(page))).length
-      : worksheets.filter(page => !isOralOnlyWorksheet(page)).length
+      ? pairs.filter(({ left, right }) => [left, right].some(page => page && hasRegularCorrection(page))).length
+      : worksheets.filter(hasRegularCorrection).length
     const correctionTotal = regularCorrectionCount + correctionFollow.length + transcriptionPacks.length
     const correctionByExercise = new Map<string, OralCorrectionAppendix[]>()
     for (const appendix of correctionFollow) {
@@ -437,7 +448,7 @@ export function ResultPanel({
           <>
             {pairs
               ? pairs.map(({ left, right }, index) => {
-                  const regularCorrection = [left, right].some(page => page && !isOralOnlyWorksheet(page))
+                  const regularCorrection = [left, right].some(page => page && hasRegularCorrection(page))
                   const pageNumber = regularCorrection ? ++answerPageNumber : 0
                   return <Fragment key={`print-answers-a5-${seed}-${index}`}>
                     {regularCorrection && <DualA5Sheet leftPage={left} rightPage={right} pageNumber={pageNumber}
@@ -447,7 +458,7 @@ export function ResultPanel({
                   </Fragment>
                 })
               : worksheets.map((page, index) => {
-                  const regularCorrection = !isOralOnlyWorksheet(page)
+                  const regularCorrection = hasRegularCorrection(page)
                   const pageNumber = regularCorrection ? ++answerPageNumber : 0
                   return <Fragment key={`print-answers-${page.exerciseType}-${seed}-${index}`}>
                     {regularCorrection && <WorksheetSheet page={page} pageNumber={pageNumber}

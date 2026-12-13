@@ -1525,6 +1525,11 @@ export type WorksheetDocument = {
   title?: string
   text: string
   audioSrc?: string
+  actionOffset?: number
+  actions?: readonly {
+    text: string
+    image: { src: string; alt: string }
+  }[]
 }
 
 export type WorksheetBlock = {

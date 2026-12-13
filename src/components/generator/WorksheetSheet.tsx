@@ -33,6 +33,7 @@ import { StudyTheoryLayout } from './StudyTheoryLayout'
 import '@/logistique-pq/worksheet.css'
 import { ExerciseFrame } from '@/components/math/ExerciseFrame'
 import { renderMathInstruction, renderSheetCopy } from '@/components/sheet-copy'
+import { WorksheetImage } from '@/components/WorksheetImage'
 import { isMathCardPractice, DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, isDecimalSurfaceCalculation, isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from '@/math/worksheet-practice'
 import { minimumColumnGap } from '@/math/activity-spacing'
 import { boundsSteps, INSERT_NUMBER } from '@/math/number-intervals'
@@ -392,7 +393,8 @@ export function WorksheetSheet({
           } as CSSProperties
           const refreshLabel = asHalf === 'left' ? 'Régénérer la mini-fiche de gauche'
             : asHalf === 'right' ? 'Régénérer la mini-fiche de droite' : 'Régénérer cet exercice'
-          const refresh = onRegenerateBlock && showExerciseRefresh && !isTcfConsignesType(block.exerciseType) ? (
+          const documentOnly = block.document && block.items.length === 0
+          const refresh = onRegenerateBlock && showExerciseRefresh && !documentOnly && !isTcfConsignesType(block.exerciseType) ? (
             <button type="button" className="no-print exercise-refresh-btn"
               disabled={canRegenerateBlock?.(blockIndex, asHalf, page) === false}
               aria-label={refreshLabel} title={refreshLabel}
@@ -465,7 +467,7 @@ export function WorksheetSheet({
           const groupQuestion = collectionGrid && collection?.id === 'groupes-de-dix'
             ? block.items.at(-1)?.countingCase?.questions?.[0] : undefined
           const collectionInstruction = collectionGrid && (collection?.id === 'confettis' ? CONFETTI_INSTRUCTION : collection?.instructions.join(' '))
-          const instructionText = interview && mode === 'answers' ? 'Repères de réponse'
+          const instructionText = interview && mode === 'answers' && block.items.length > 0 ? 'Repères de réponse'
             : sideProblemInstruction ?? (cscCopy ? cscCopy.text : block.instruction || collectionInstruction)
           const mathInstruction = page.domain === 'algèbre' || page.domain === 'géométrie'
           const sharedCollectionInstructions = collection && instructionText && (collectionGrid || block.instruction) && (
@@ -629,8 +631,21 @@ export function WorksheetSheet({
               {block.document ? (
                 <div className={`exercise-document is-${block.document.kind}`}>
                   {block.document.title ? <p className="exercise-document-title">{block.document.title}</p> : null}
+                  {block.document.actions && (
+                    <ol className="pq-work-actions" start={(block.document.actionOffset ?? 0) + 1}>
+                      {block.document.actions.map(({ text, image }) => (
+                        <li key={text}>
+                          <figure>
+                            <WorksheetImage src={image.src} alt={image.alt} />
+                            <figcaption>{image.alt}</figcaption>
+                          </figure>
+                          <p>{renderSheetCopy(text, true)}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                   {block.document.kind === 'written' || mode === 'answers' ? (
-                    <p className="exercise-document-text">{renderSheetCopy(block.document.text)}</p>
+                    <p className="exercise-document-text">{renderSheetCopy(block.document.text, block.exerciseType.startsWith('logistique-pq-situations-'))}</p>
                   ) : (
                     <p className="exercise-document-listen">Écoutez le dialogue. La transcription figure au corrigé.</p>
                   )}
@@ -644,7 +659,7 @@ export function WorksheetSheet({
               {!continuedSlice && intervalStep && <NumberBoundsExample step={intervalStep} />}
               {!continuedSlice && (numberWorkshop?.kind === 'between' || block.exerciseType === INSERT_NUMBER) && <NumberBetweenExample />}
               {!continuedSlice && numberWorkshop?.kind === 'group' && numberWorkshop.consecutiveNumbers && <NumberCombinationExample />}
-              {block.exerciseType === 'multiples-reconnaitre' && block.items.every(item => item.prompt && (item.answer === 'Vrai' || item.answer === 'Faux'))
+              {documentOnly ? null : block.exerciseType === 'multiples-reconnaitre' && block.items.every(item => item.prompt && (item.answer === 'Vrai' || item.answer === 'Faux'))
                 ? <GrammarCoTrueFalse mode={mode} heading="Énoncé" offset={block.itemOffset}
                   statements={block.items.map((item, index) => ({ id: String(index), text: item.prompt!, correct: item.answer === 'Vrai', evidence: '' }))} />
                 : fractionChoices.length > 0 && fractionChoices.length === block.items.length

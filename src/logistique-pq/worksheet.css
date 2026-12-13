@@ -30,3 +30,59 @@
 .is-logistique-pq .exercise-document-text .sheet-num-text {
   text-align: left;
 }
+
+.is-logistique-pq [data-exercise-type="logistique-pq-entretien-guide-expert"] .sheet-num-li + .sheet-num-li,
+.is-logistique-pq [data-exercise-type^="logistique-pq-situations-"] .sheet-num-li + .sheet-num-li {
+  margin-top: 10px;
+}
+
+[data-exercise-type="logistique-pq-entretien-guide-expert"] .sheet-num-text > strong:first-child {
+  display: block;
+}
+
+.pq-work-actions {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 12px;
+  padding-left: 1.7em;
+  font-size: 11pt;
+}
+
+.pq-work-actions li {
+  min-height: 104px;
+  padding-left: 4px;
+  break-inside: avoid;
+}
+
+.pq-work-actions li::marker {
+  color: var(--purple);
+  font-weight: 700;
+}
+
+.pq-work-actions figure {
+  float: left;
+  width: 134px;
+  margin: 0 11px 0 0;
+}
+
+.pq-work-actions img {
+  display: block;
+  width: 100%;
+  height: 76px;
+  object-fit: contain;
+}
+
+.pq-work-actions figcaption {
+  margin-top: 2px;
+  font-size: 8pt;
+  line-height: 1.05;
+}
+
+.pq-work-actions li > p {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.pq-work-actions + .exercise-document-text .sheet-copy-line:not(:first-child) {
+  margin-top: 4px;
+}

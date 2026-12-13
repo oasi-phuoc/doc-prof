@@ -1,11 +1,15 @@
 import { createRng, shuffle } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
-import { LOGISTIQUE_PQ_EXERCISE_TYPES, logistiquePqMethod, logistiquePqMethodDocument, logistiquePqQuestions } from './catalog'
+import { LOGISTIQUE_PQ_EXERCISE_TYPES, logistiquePqMethod, logistiquePqMethodDocument, logistiquePqQuestions, logistiquePqStandaloneDocuments } from './catalog'
 
 export const LOGISTIQUE_PQ_QUESTIONS_PER_PAGE = 17
 
 export function generateLogistiquePq({ exerciseType, count }: PageConfig, seed: number) {
   const type = LOGISTIQUE_PQ_EXERCISE_TYPES.find(({ id }) => id === exerciseType) ?? LOGISTIQUE_PQ_EXERCISE_TYPES[0]!
+  const document = logistiquePqStandaloneDocuments.get(type.id)
+  if (document) {
+    return { title: type.label, instruction: type.instruction, document, items: [] }
+  }
   const isMethod = type.id === logistiquePqMethod.id
   const questions = logistiquePqQuestions(type.id)
   const size = Math.max(1, Math.min(questions.length, Math.trunc(count) || (type.preferredCount ?? 1)))

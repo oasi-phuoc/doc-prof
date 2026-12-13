@@ -37,6 +37,8 @@ import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique
 import { subtractionTheoryForType, updateSavedSubtractionTheory } from './subtraction-theory'
 import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
 import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
+import { logistiquePqWorkDetails } from '@/logistique-pq/catalog'
+import { LOGISTIQUE_PQ_WORK_TITLE } from '@/logistique-pq/work-situations'
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
 import { COMPLEX_PROBLEMS, complexProblemItems } from './complex-problems'
@@ -930,7 +932,8 @@ export function buildPage(
       })
       : needsPyramidExample ? [...result.items.slice(0, 1), ...selectedItems] : selectedItems
     const sheepOnly = rawItems.length > 0 && rawItems.every(item => item.countingCase?.id === 'moutons')
-    const numbered = !rawItems.some((item) => item.soundMemo) && !isTheory && !isTopicGlossary && !isJeux && !sheepOnly && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
+    const documentOnly = result.document && rawItems.length === 0
+    const numbered = !documentOnly && !rawItems.some((item) => item.soundMemo) && !isTheory && !isTopicGlossary && !isJeux && !sheepOnly && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
     const exerciseIndex = numbered ? block.exerciseNo ?? exerciseCursor : 0
     if (numbered) exerciseCursor = Math.max(exerciseCursor, exerciseIndex + activityNumberSpan(block.exerciseType, rawItems))
     const glossaryBank = mathGlossaryBank(block.exerciseType)
@@ -1850,7 +1853,25 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
     }
     if (page.domain === LOGISTIQUE_PQ_DOMAIN) {
       worksheet.blocks.forEach((block, sourceBlockIndex) => {
-        for (let offset = 0; offset < block.items.length; offset += LOGISTIQUE_PQ_QUESTIONS_PER_PAGE) {
+        const workDetails = logistiquePqWorkDetails.get(block.exerciseType)
+        if (workDetails && block.document) {
+          const documents = [block.document, ...workDetails]
+          documents.forEach((document, part) => {
+            out.push({
+              ...worksheet,
+              title: LOGISTIQUE_PQ_WORK_TITLE,
+              columns: 1,
+              blocks: [{ ...block, sourceBlockIndex, columns: 1, document,
+                instruction: part === 0 ? block.instruction : '', items: [] }],
+              items: [],
+              configIndex: index,
+              isContinuation: sourceBlockIndex > 0 || part > 0,
+            })
+          })
+          return
+        }
+        const contentCount = block.items.length || (block.document ? 1 : 0)
+        for (let offset = 0; offset < contentCount; offset += LOGISTIQUE_PQ_QUESTIONS_PER_PAGE) {
           const items = block.items.slice(offset, offset + LOGISTIQUE_PQ_QUESTIONS_PER_PAGE)
           out.push({
             ...worksheet,

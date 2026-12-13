@@ -63,6 +63,8 @@ import { REPEATED_ADDITION, REPEATED_ADDITION_MAX_CARDS, repeatedAdditionCardLim
 import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueSubthemes, logistiqueType, logistiqueTypeForDomain, logistiqueTypeForSubtheme, type LogistiqueDiploma } from '@/logistique/catalog'
 import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { logistiquePqMethod, logistiquePqPosts } from '@/logistique-pq/catalog'
+import { logistiquePqExpertGuide } from '@/logistique-pq/expert-guide'
+import { LOGISTIQUE_PQ_SITUATIONS_TOPIC } from '@/logistique-pq/work-situations'
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
@@ -300,9 +302,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     return true
   }
   const logisticsDomain = isLogistiqueDomain(activePage.domain)
-  const interview = activePage.domain === LOGISTIQUE_PQ_DOMAIN
+  const workSituation = activePage.domain === LOGISTIQUE_PQ_DOMAIN && activeBlock.topic === LOGISTIQUE_PQ_SITUATIONS_TOPIC
+  const interview = activePage.domain === LOGISTIQUE_PQ_DOMAIN && !workSituation
   const interviewPost = interview ? logistiquePqPosts.find(({ subjects }) =>
     subjects.some(({ id }) => id === activeBlock.exerciseType)) : undefined
+  const interviewSupport = activeBlock.exerciseType === logistiquePqExpertGuide.id ? logistiquePqExpertGuide : logistiquePqMethod
   const dedicatedEvaluation = activePage.domain === LOGISTIQUE_EVALUATION_DOMAIN
   const logisticsSubthemes = logisticsDomain ? logistiqueSubthemes(activeBlock.topic) : []
   const logisticsType = logistiqueType(activeBlock.exerciseType)
@@ -434,7 +438,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               ) : (
               <SelectBox
-                label={interview ? 'Sujet de l’entretien' : isTcf ? 'Exercice' : 'Type d’exercice'}
+                label={workSituation ? 'Situation de travail' : interview ? 'Sujet de l’entretien' : isTcf ? 'Exercice' : 'Type d’exercice'}
                 value={grammarSkill?.menuType.id ?? activeBlock.exerciseType}
                 onChange={(value) => {
                   const groupedType = isGrammaireDomain ? grammarTypeForMenu(activeBlock.topic, value, gramSubtheme?.id) : undefined
@@ -728,12 +732,13 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </div>
               ) : null}
               {interview && (
-                <SelectBox label="Poste de travail" value={interviewPost?.id ?? logistiquePqMethod.id} onChange={(value) => {
-                  const subjectId = logistiquePqPosts.find(({ id }) => id === value)?.subjects[0]?.id ?? logistiquePqMethod.id
+                <SelectBox label="Support ou poste de travail" value={interviewPost?.id ?? interviewSupport.id} onChange={(value) => {
+                  const subjectId = logistiquePqPosts.find(({ id }) => id === value)?.subjects[0]?.id ?? value
                   const type = exerciseTypeById[subjectId]
                   if (type && type.id !== activeBlock.exerciseType) updatePage(applyType(type, activeBlock))
                 }}>
                   <option value={logistiquePqMethod.id}>{logistiquePqMethod.label}</option>
+                  <option value={logistiquePqExpertGuide.id}>{logistiquePqExpertGuide.label}</option>
                   {logistiquePqPosts.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                 </SelectBox>
               )}
