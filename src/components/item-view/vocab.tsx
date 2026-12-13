@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { type CSSProperties } from 'react'
 import { AudioQr } from './AudioQr'
@@ -65,7 +66,7 @@ export function VocabMatch({ item, mode }: { item: MathItem; mode: PreviewMode }
     const letter = (index: number) => String.fromCharCode(65 + index)
     return <div className="vocab-match logistique-match" aria-label="Association de textes">
       <LogistiqueIllustratedPrompt item={item} mode={mode}>
-        <p className="prompt-stack-text">{item.prompt}</p>
+        <p className="prompt-stack-text">{renderActivityPrompt(item.prompt)}</p>
       </LogistiqueIllustratedPrompt>
       <div className="logistique-match-grid" style={{ '--match-rows': left.length } as CSSProperties}>
         {left.map((term, index) => {
@@ -155,7 +156,7 @@ export function VocabMatch({ item, mode }: { item: MathItem; mode: PreviewMode }
         className={`vocab-match vocab-match--syllables${colCount === 2 ? ' is-2col' : ''}`}
         aria-label="Relier les syllabes"
       >
-        {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
+        {item.prompt ? <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
         <div className={`syllable-match-columns${colCount === 2 ? ' is-2' : ''}`}>
           {columns.map((col, i) =>
             col.left.length
@@ -169,7 +170,7 @@ export function VocabMatch({ item, mode }: { item: MathItem; mode: PreviewMode }
 
   return (
     <div className="vocab-match" aria-label="Association">
-      {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
+      {item.prompt ? <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
       <div className="vocab-match-grid">
         <div className="vocab-match-col">
           {left.map((value, index) => (
@@ -213,7 +214,7 @@ export function VocabWrite({ item, mode }: { item: MathItem; mode: PreviewMode }
   const ch = Math.max(4, item.vocabLineCh ?? 12)
   return (
     <div className="vocab-write prompt-stack">
-      {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
+      {item.prompt ? <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
       {item.vocabDictee && show ? <p className="vocab-dictee-answer">{item.vocabDictee}</p> : null}
       <span
         className={`answer-line-field vocab-answer-line${show ? ' filled' : ''}`}
@@ -239,7 +240,7 @@ export function WordSearchBlock({ item, mode }: { item: MathItem; mode: PreviewM
   }
   return (
     <div className="word-search-block" aria-label="Mots mêlés">
-      {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
+      {item.prompt ? <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
       <table className="word-search-list">
         <tbody>
           {wordRows.map((row, ri) => (
@@ -290,7 +291,7 @@ export function AudioMatchBlock({ item, mode }: { item: MathItem; mode: PreviewM
 
   return (
     <div className="audio-match-block" aria-label="Écouter et relier">
-      {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
+      {item.prompt ? <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
       <table className="audio-match-table">
         <tbody>
           {rows.map((row, index) => {
@@ -349,7 +350,7 @@ export function LetterGridRow({ item, mode }: { item: MathItem; mode: PreviewMod
     }
     return (
       <div className="letter-grid-block letter-grid-block--table" aria-label="Grille de lettres">
-        {item.prompt && <p className="column-prompt">{item.prompt}</p>}
+        {item.prompt && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
         <table className="letter-table">
           <tbody>
             {rows.map((row, rIdx) => (
@@ -387,7 +388,7 @@ export function LetterGridRow({ item, mode }: { item: MathItem; mode: PreviewMod
   return (
     <div className={`letter-grid-block${item.letterGridPurpose ? ' is-word-grid' : ''}${item.letterGridFont === 'cursive' ? ' is-cursive' : ''}`}
       aria-label={reading ? 'Grille de lecture' : item.letterGridPurpose === 'circle' ? 'Grille de mots à entourer' : 'Grille de lettres'}>
-      {item.prompt && <p className="column-prompt">{item.prompt}</p>}
+      {item.prompt && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
       <div className="letter-grid" role="group" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
         {options.map((letter, index) => {
           const hit = mode === 'answers' && targets.has(letter.normalize('NFC').toLowerCase())
@@ -441,7 +442,7 @@ export function SyllableTableBlock({ item }: { item: MathItem }) {
       className={`syllable-table-block${cellFrames ? ' syllable-table-block--cell-frames' : ''}`}
       aria-label="Lecture de syllabes"
     >
-      {item.prompt && <p className="column-prompt">{item.prompt}</p>}
+      {item.prompt && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
       {renderTable('script')}
       {!scriptOnly ? renderTable('playwrite') : null}
     </div>

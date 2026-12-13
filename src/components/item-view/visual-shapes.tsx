@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { objectShapeExamples, shapeAssembly, shapeSilhouette, visualShapeName, visualShapeSolution,
   type VisualShapesPractice } from '@/math/visual-shapes'
 import { WorksheetImage } from '@/components/WorksheetImage'
@@ -41,7 +42,7 @@ export function VisualShapesView({ exercise, show }: { exercise: VisualShapesPra
   return <div className="practice-math-card visual-shapes-card" data-object-shape-format={format}>
     {exercise.kind === 'object' ? <div className="shape-object-question">
       <ShapeObjectImage object={exercise.object} /><strong>{objectShapeExamples[exercise.object].part}</strong>
-    </div> : exercise.kind === 'vocabulary' ? <p className="shape-vocabulary-question">{exercise.prompt}</p>
+    </div> : exercise.kind === 'vocabulary' ? <p className="shape-vocabulary-question">{renderActivityPrompt(exercise.prompt)}</p>
       : <MeasurementDrawing activity={shapeAssembly(exercise.shape)} alt="Deux triangles colorés sont assemblés par un côté." show={show} />}
     {format === 'phrase' ? <span className="practice-answer">{show && <b className="practice-correct">
       {exercise.kind === 'object' ? 'Cette partie a la forme d’un' : 'Cette figure est un'} {visualShapeName(solution).toLowerCase()}.

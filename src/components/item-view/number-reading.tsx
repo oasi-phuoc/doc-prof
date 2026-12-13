@@ -64,7 +64,7 @@ export function FrenchNumberListening({ takeaway }: { takeaway?: string }) {
       <div>
         {takeaway && <p>{takeaway}</p>}
         <p>On dit « vingt <strong className="theory-mark-theme">et</strong> un », puis « vingt-deux ».</p>
-        <p>Écoute les nombres de haut en bas, une colonne à la fois.</p>
+        <p><strong>Écoutez</strong> les nombres de haut en bas, une colonne à la fois.</p>
       </div>
       <a href={chartAudio} target="_blank" rel="noreferrer" aria-label="Écouter les nombres de la fiche">
         <AudioQr src={chartAudio} label="Écouter les nombres de la fiche" placeholder="french-number-qr-placeholder" />

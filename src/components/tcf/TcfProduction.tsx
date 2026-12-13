@@ -3,7 +3,7 @@ import { isTcfBaremeConsigne } from '@/tcf/formes'
 import type { TcfChampFormulaire, TcfMotImage, TcfNbMots, TcfReplique } from '@/tcf/types'
 import { countInlineBlanks } from '@/tcf/inline-blank'
 import { LignesReponse, renderEnonceText } from './TcfQuestions'
-import { SheetCopy } from '@/components/sheet-copy'
+import { SheetCopy, renderActivityPrompt } from '@/components/sheet-copy'
 import { TcfImage } from './TcfImage'
 
 function nbMotsLabel({ min = 0, max = 0 }: TcfNbMots): string {
@@ -357,7 +357,7 @@ export function DialoguePO({
       <div className="tcf-dialogue is-fill is-chat">
         {situation.trim() ? (
           <p className="tcf-question-text">
-            <SheetCopy text={situation} />
+            <SheetCopy text={situation} boldVerbs />
           </p>
         ) : null}
         <ol className="tcf-chat">
@@ -366,7 +366,7 @@ export function DialoguePO({
               <span className="tcf-chat-name">{label(r.locuteur)}</span>
               <div className="tcf-chat-bubble">
                 {r.locuteur === 'examinateur' ? (
-                  r.texte
+                  renderActivityPrompt(r.texte)
                 ) : show ? (
                   <span className="tcf-chat-answer">{r.texte}</span>
                 ) : (
@@ -386,7 +386,7 @@ export function DialoguePO({
     <div className="tcf-dialogue">
       {situation.trim() ? (
           <p className="tcf-question-text">
-            <SheetCopy text={situation} />
+            <SheetCopy text={situation} boldVerbs />
           </p>
         ) : null}
       {auCorrige && !show ? null : (
@@ -395,7 +395,7 @@ export function DialoguePO({
             <li key={i} className={`tcf-replique is-${r.locuteur}`}>
               <b className="tcf-locuteur">{label(r.locuteur)} :</b>
               {r.locuteur === 'examinateur' ? (
-                <span>{r.texte}</span>
+                <span>{renderActivityPrompt(r.texte)}</span>
               ) : show ? (
                 <span>
                   {r.texte}

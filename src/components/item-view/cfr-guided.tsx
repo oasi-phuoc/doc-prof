@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { useId } from 'react'
 import {
   CFR_DAYS, CFR_GRID, cfrExample, cfrPrompt, cfrSolution, cfrTransformationHelp,
@@ -137,7 +138,7 @@ export function CfrGuidedView({ practice, mode, example = false }: {
         {transformation && <CfrTransform practice={practice} show={show} />}
       </div>
       <div>
-        {!transformation && !example && (!show || practice.kind !== 'equation') && <p>{prompt}</p>}
+        {!transformation && !example && (!show || practice.kind !== 'equation') && <p>{renderActivityPrompt(prompt)}</p>}
         {transformation ? (
           <>
             {(practice.kind === 'rotation' || example || (practice.guided && !show)) && <p>{cfrTransformationHelp(practice)}</p>}

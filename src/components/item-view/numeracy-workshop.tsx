@@ -1,3 +1,4 @@
+import { renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
 import { beamConnections, classifyNumbers, extremeWorkshopNumber, FROG_COLORS, sortedWorkshopNumbers, squareCollection, type NumberWorkshop } from '@/math/numeracy-workshop'
 import { boundsItem } from '@/math/number-intervals'
@@ -260,7 +261,7 @@ function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>;
   })
   return <div className="numeracy-group">
     {data.title&&<h3>{data.title}</h3>}
-    {data.prompt&&!data.circle&&<p>{data.prompt}</p>}
+    {data.prompt&&!data.circle&&<p>{renderActivityPrompt(data.prompt)}</p>}
     {data.clues&&<ul>{data.clues.map(clue=><li key={clue}>{clue}</li>)}</ul>}
     {data.circle ? <div className="number-beams">
       {solved&&beamConnections(data).map(({ from, to, color })=>{
@@ -300,7 +301,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
     case 'bounds':return <EncadrementRow item={{ layout: 'encadrement', prompt: String(data.number),
       a: data.lower, b: data.upper, answer: `${data.lower} < ${data.number} < ${data.upper}` }} mode={mode} />
     case 'tags': return <div className="numeracy-tags">
-      <p>Cochez la ou les bonnes réponses.</p>
+      <p>{renderSheetCopy("Cochez la ou les bonnes réponses.", true)}</p>
       <table className="numeracy-tag-table" aria-label="Écritures du nombre">
         <colgroup><col /><col className="numeracy-tag-checkbox-col" /><col /></colgroup>
         <tbody>{data.options.map(({ text, match }, index) => <tr key={text}>
@@ -316,7 +317,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
       const value=total(data.amount)
       const [hundreds, tens, ones] = data.amount
       if (!data.money && !data.exchange) return <div className="numeracy-base-ten">
-        <p>Compter les pièces.</p>
+        <p><strong>Comptez</strong> les pièces.</p>
         <BaseTenCollection collection={{ hundreds, tens, ones }} />
         <div className="numeracy-block-answers">
           <dl className="numeracy-block-counts">
@@ -330,7 +331,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
         </div>
       </div>
       return <div className="numeracy-base-ten">
-        <p>{data.exchange?'Fais des échanges. Utilise le moins de pièces possible.':data.money?'Quelle somme est représentée ?':'Quel nombre est représenté ?'}</p>
+        <p>{renderSheetCopy(data.exchange ? 'Faites des échanges. Utilisez le moins de pièces possible.' : data.money ? 'Quelle somme est représentée ?' : 'Quel nombre est représenté ?', true)}</p>
         {data.money ? <MoneyPieces counts={data.amount} />
           : <BaseTenCollection collection={{ hundreds, tens, ones }} showValues />}
         {data.exchange&&<div className="numeracy-chips">
@@ -343,7 +344,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
       const { number, rows, columns } = squareCollection(data.number, data.rows, data.columns)
       const gridStyle = { '--collection-rows': rows, '--collection-columns': columns } as CSSProperties
       return <div className="large-number-collection">
-        <p>Combien de carrés comptes-tu ?</p>
+        <p>{renderSheetCopy("Combien de carrés comptez-vous ?", true)}</p>
         <div className="large-number-squares" style={gridStyle} role="img" aria-label="Grille de carrés à compter">
           {Array.from({ length: number }, (_, index) => {
             const cell = Math.floor((index + .5) * rows * columns / number)
@@ -357,7 +358,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
       const best = Math.max(...data.players.map(player => total(player.tokens)))
       const winners = data.players.filter(player => total(player.tokens) === best).map(player => player.name)
       return <div className="numeracy-throws">
-        <p>Chaque jeton rapporte les points écrits dans sa case. Calcule le total de chaque enfant.</p>
+        <p>Chaque jeton rapporte les points écrits dans sa case. <strong>Calculez</strong> le total de chaque enfant.</p>
         <div className="numeracy-throw-boards">{data.players.map(({name,tokens})=><section key={name}>
           <strong>{name}</strong>
           {tokens.map((count,i)=><div className="numeracy-throw-zone" key={i}>

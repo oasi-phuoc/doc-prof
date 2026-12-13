@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { fmt } from '@/math/column-arith'
 import { measurementUnitImage } from '@/math/measurement-practice'
 import type { MathItem } from '@/math/types'
@@ -13,7 +14,7 @@ export function MeasurementUnitChoice({ item, show }: { item: MathItem; show: bo
       alt={illustration.alt}
     />}
     <div>
-      <p>{item.prompt}</p>
+      <p>{renderActivityPrompt(item.prompt)}</p>
       <ul className="measurement-unit-options" aria-label="Unités proposées">
         {item.options?.map(unit => <li key={unit}>
           <span className="practice-place-check" data-worksheet-checked={show && unit === item.answer || undefined} aria-hidden="true" />

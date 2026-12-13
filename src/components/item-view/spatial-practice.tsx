@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { solidImageUrl, SquareGrid } from './geometry-practice'
 import { getSpatialMap, MAP_COLUMNS, MAP_ROWS } from '../../math/spatial-practice'
 import type { PreviewMode, SpatialCamera, SpatialPoint, SpatialPractice } from '../../math/types'
@@ -137,7 +138,7 @@ export function SpatialPracticeView({ practice, mode }: { practice: SpatialPract
         {practice.questions.map((question, index) => {
           const drawing = 'map' in practice ? practice.mark && index === 2 : 'stacks' in practice && practice.drawFootprint && index === 2
           return <div key={question.prompt}>
-            <p>{practice.questions.length > 1 && `${index + 1}. `}{question.prompt}</p>
+            <p>{practice.questions.length > 1 && `${index + 1}. `}{renderActivityPrompt(question.prompt)}</p>
             {(!drawing || answers) && <span className={`answer-line-field${answers ? ' filled' : ''}`}>{answers ? question.answer : '\u00a0'}</span>}
           </div>
         })}

@@ -1,5 +1,5 @@
 import { SoundMemoView } from './item-view/sound-memo'
-import { renderMathInstruction } from '@/components/sheet-copy'
+import { renderActivityPrompt, renderMathInstruction } from '@/components/sheet-copy'
 import { MeasurementWorkshopView } from './item-view/measurement-workshop'
 import { AliciaVocaView } from './item-view/alicia-voca'
 import { WorksheetPracticeView } from './item-view/worksheet-practice'
@@ -464,7 +464,7 @@ export function ItemView({
         {item.layout === 'op-table' && <OpTableBlock item={item} mode={mode} />}
         {item.layout === 'decompose' && <DecomposeBlock item={item} mode={mode} />}
         {item.layout === 'csc-task' && <CscTaskBlock item={item} mode={mode} />}
-        {item.comparison && <ComparisonActivityView activity={item.comparison} prompt={mathInstructions && item.prompt ? renderMathInstruction(item.prompt) : item.prompt} answer={item.answer} show={mode === 'answers'} />}
+        {item.comparison && <ComparisonActivityView activity={item.comparison} prompt={mathInstructions && item.prompt ? renderMathInstruction(item.prompt) : renderActivityPrompt(item.prompt)} answer={item.answer} show={mode === 'answers'} />}
         {item.counting && <CountingActivityView activity={item.counting} show={mode === 'answers'} />}
         {item.measurementWorkshop && <MeasurementWorkshopView activity={item.measurementWorkshop} show={mode === 'answers'} draftGrid={draftGrid} />}
         {item.worksheetPractice && <WorksheetPracticeView activity={item.worksheetPractice} show={mode === 'answers'} />}

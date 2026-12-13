@@ -1449,7 +1449,8 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
   text-align:justify;hyphens:auto
 }
 .problem-block[data-math-problem] .problem-prompt{font-size:calc(13pt * var(--app-font-scale, 1));font-weight:400}
-.problem-question{font-weight:700;color:var(--purple)}
+.problem-question{font-weight:400;color:var(--purple)}
+.problem-question strong{font-weight:700}
 .problem-presentation-options{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px}
 .problem-block .problem-prompt[data-problem-presentation]{text-align:left;hyphens:none}
 .problem-block .problem-prompt[data-problem-presentation="a2"]{white-space:normal;text-align:justify}

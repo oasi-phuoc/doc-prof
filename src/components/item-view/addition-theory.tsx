@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import type { ReactNode } from 'react'
 import type { AdditionTheoryContent } from '@/math/addition-theory-content'
 import { columnItem } from '@/math/column-arith'
@@ -193,36 +194,36 @@ function ColumnAdditionLesson({ lesson, sheet, page }: { lesson: Lesson; sheet: 
         </Panel>
         <Panel title="Mots" accent="words"><MathStudyWords lesson={lesson} /></Panel>
       </div>
-      <Panel title="1. Place les nombres">
+      <Panel title="1. Placez les nombres">
         <div className="addition-column-lesson-step">
           <div>
-            <p>Écris les nombres l’un sous l’autre. Aligne les chiffres en partant de la droite.</p>
-            <p>Mets les <strong>unités</strong> sous les unités et les <strong>dizaines</strong> sous les dizaines. Pour les centaines, fais pareil dans la colonne suivante.</p>
-            <p>Écris le signe <strong>+</strong> à gauche. Trace un trait sous les nombres.</p>
+            <p><strong>Écrivez</strong> les nombres l’un sous l’autre. <strong>Alignez</strong> les chiffres en partant de la droite.</p>
+            <p><strong>Mettez</strong> les <strong>unités</strong> sous les unités et les <strong>dizaines</strong> sous les dizaines. Pour les centaines, <strong>faites</strong> pareil dans la colonne suivante.</p>
+            <p><strong>Écrivez</strong> le signe <strong>+</strong> à gauche. <strong>Tracez</strong> un trait sous les nombres.</p>
           </div>
           <ColumnAddition left={27} right={15} step={1} />
         </div>
       </Panel>
     </>}
-    {introduction && page !== 1 && <Panel title="2. Additionne les unités">
+    {introduction && page !== 1 && <Panel title="2. Additionnez les unités">
       <div className="addition-column-lesson-step">
         <div>
-          <p>Commence par la colonne de droite.</p>
+          <p><strong>Commencez</strong> par la colonne de droite.</p>
           <p><Formula text="7 + 5 = 12" /></p>
           <p>12 unités font <strong>1 dizaine et 2 unités</strong>.</p>
-          <p>Écris <strong>2</strong> sous le trait, dans les unités. Écris la retenue <strong>1</strong> en haut de la colonne des dizaines.</p>
+          <p><strong>Écrivez</strong> <strong>2</strong> sous le trait, dans les unités. <strong>Écrivez</strong> la retenue <strong>1</strong> en haut de la colonne des dizaines.</p>
         </div>
         <ColumnAddition left={27} right={15} step={2} />
       </div>
     </Panel>}
-    {!introduction && page !== 3 && <Panel title="3. Continue vers la gauche">
+    {!introduction && page !== 3 && <Panel title="3. Continuez vers la gauche">
       <div className="addition-column-lesson-step">
         <div>
-          <p>Additionne les dizaines. Ajoute aussi la retenue.</p>
+          <p><strong>Additionnez</strong> les dizaines. <strong>Ajoutez</strong> aussi la retenue.</p>
           <p><Formula text="2 + 1 + 1 = 4" /></p>
-          <p>Écris <strong>4</strong> sous le trait, dans les dizaines.</p>
-          <p>Lis le résultat sous le trait. <Formula text="27 + 15 = 42" /></p>
-          <p>S’il y a d’autres colonnes, continue de la même façon. S’il reste une retenue tout à gauche, écris-la sous le trait dans la colonne suivante.</p>
+          <p><strong>Écrivez</strong> <strong>4</strong> sous le trait, dans les dizaines.</p>
+          <p><strong>Lisez</strong> le résultat sous le trait. <Formula text="27 + 15 = 42" /></p>
+          <p>S’il y a d’autres colonnes, <strong>continuez</strong> de la même façon. S’il reste une retenue tout à gauche, <strong>écrivez</strong>-la sous le trait dans la colonne suivante.</p>
         </div>
         <ColumnAddition left={27} right={15} />
       </div>
@@ -231,9 +232,9 @@ function ColumnAdditionLesson({ lesson, sheet, page }: { lesson: Lesson; sheet: 
       <Panel title="Sans retenue">
         <div className="addition-column-lesson-step">
           <div>
-            <p>Calcule <Formula text="34 + 5" />. Écris 5 sous le 4, dans les unités.</p>
-            <p><Formula text="4 + 5 = 9" />. Écris 9 dans les unités. 9 est plus petit que 10. Tu continues sans retenue.</p>
-            <p>Il y a 3 dizaines. Écris 3 dans les dizaines. <Formula text="34 + 5 = 39" />.</p>
+            <p><strong>Calculez</strong> <Formula text="34 + 5" />. <strong>Écrivez</strong> 5 sous le 4, dans les unités.</p>
+            <p><Formula text="4 + 5 = 9" />. <strong>Écrivez</strong> 9 dans les unités. 9 est plus petit que 10. Vous <strong>continuez</strong> sans retenue.</p>
+            <p>Il y a 3 dizaines. <strong>Écrivez</strong> 3 dans les dizaines. <Formula text="34 + 5 = 39" />.</p>
           </div>
           <ColumnAddition left={34} right={5} />
         </div>
@@ -347,7 +348,7 @@ export function AdditionTheoryView({ lesson, sheet, page }: { lesson: Lesson; sh
                   <div className="addition-theory-example" key={context}>
                     <p><strong>{context}</strong></p>
                     {!lesson.hideVisual && <AdditionGroups object={object} left={left} right={right} />}
-                    <p>{question}</p>
+                    <p>{renderActivityPrompt(question)}</p>
                     <p><strong>{answer}</strong></p>
                     <p><Formula text={calculation} /></p>
                   </div>

@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { useMemo, type CSSProperties } from 'react'
 import type { FigureConstruction } from '@/math/figure-construction'
 import type { MathItem, PreviewMode } from '@/math/types'
@@ -55,7 +56,7 @@ export function FigureConstructionView({ item, exercise, mode }: {
   if (exercise.kind === 'grid') {
     const columns = exercise.columns ?? 23, rows = exercise.rows ?? 26
     return <figure className="figure-construction" data-construction="grid">
-      {item.prompt && <figcaption>{item.prompt}</figcaption>}
+      {item.prompt && <figcaption>{renderActivityPrompt(item.prompt)}</figcaption>}
       <div className="square-completion-space" style={{ '--grid-columns': columns, '--grid-rows': rows } as CSSProperties}>
         <div className="square-completion-dots">
           <svg viewBox={`0 0 ${columns} ${rows}`} role="img" aria-label="Carrés à compléter sur un quadrillage de points">
@@ -73,7 +74,7 @@ export function FigureConstructionView({ item, exercise, mode }: {
     </figure>
   }
   return <figure className="figure-construction" data-construction={exercise.kind}>
-    {item.prompt && <figcaption>{item.prompt}</figcaption>}
+    {item.prompt && <figcaption>{renderActivityPrompt(item.prompt)}</figcaption>}
     {src && <img src={src} alt="Tracé de la figure" />}
   </figure>
 }

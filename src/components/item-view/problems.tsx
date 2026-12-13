@@ -1,4 +1,4 @@
-import { renderMathInstruction } from '@/components/sheet-copy'
+import { renderMathInstruction, renderActivityPrompt } from '@/components/sheet-copy'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { renderEnonceText } from '@/components/tcf/TcfQuestions'
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
@@ -98,7 +98,7 @@ export function SelectPillsRow({ item, mode }: { item: MathItem; mode: PreviewMo
   if (isOral && answerMode === 'text') {
     return (
       <div className="oral-answer-stack" aria-label="Réponse libre">
-        <p className="oral-qcm-prompt">{item.prompt}</p>
+        <p className="oral-qcm-prompt">{renderActivityPrompt(item.prompt)}</p>
         <span className={`answer-line-field ${mode === 'answers' ? 'filled' : ''}`}>
           {mode === 'answers' ? item.answer : '\u00a0'}
         </span>
@@ -110,7 +110,7 @@ export function SelectPillsRow({ item, mode }: { item: MathItem; mode: PreviewMo
     const letters = ['A', 'B', 'C']
     return (
       <div className="oral-answer-stack oral-qcm-images" aria-label="Choix images">
-        <p className="oral-qcm-prompt">{item.prompt}</p>
+        <p className="oral-qcm-prompt">{renderActivityPrompt(item.prompt)}</p>
         <div className="oral-qcm-options images" role="group">
           {options.map((option, index) => {
             const selected = mode === 'answers' && selectedSet.has(option)
@@ -137,11 +137,11 @@ export function SelectPillsRow({ item, mode }: { item: MathItem; mode: PreviewMo
     return (
       <div className={`oral-answer-stack${choice ? ` logistique-choices is-${choice.kind}` : ''}`} aria-label="Choix">
         <LogistiqueIllustratedPrompt item={item} mode={mode}>
-          <p className="oral-qcm-prompt">{item.prompt}</p>
+          <p className="oral-qcm-prompt">{renderActivityPrompt(item.prompt)}</p>
         </LogistiqueIllustratedPrompt>
-        {choice?.kind === 'multiple' && <span className="logistique-choice-instruction">{choice.scoreEachOption
+        {choice?.kind === 'multiple' && <span className="logistique-choice-instruction">{renderActivityPrompt(choice.scoreEachOption
           ? 'Cochez les bonnes réponses. 0,5 pt par option bien traitée.'
-          : 'Cochez toutes les bonnes réponses.'}</span>}
+          : 'Cochez toutes les bonnes réponses.')}</span>}
         <div className="oral-qcm-options" role="group">
           {options.map((option, index) => {
             const selected = mode === 'answers' && selectedSet.has(option)
@@ -172,7 +172,7 @@ export function SelectPillsRow({ item, mode }: { item: MathItem; mode: PreviewMo
     const letters = ['A', 'B', 'C']
     return (
       <div className="voc-qcm-stack" aria-label="Choix">
-        {item.prompt ? <p className="voc-qcm-prompt">{item.prompt}</p> : null}
+        {item.prompt ? <p className="voc-qcm-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
         <div className="voc-qcm-cards" role="group">
           {options.slice(0, 3).map((option, index) => {
             const selected = mode === 'answers' && selectedSet.has(option)
@@ -195,7 +195,7 @@ export function SelectPillsRow({ item, mode }: { item: MathItem; mode: PreviewMo
   return (
     <div className={`select-pills-row${stacked ? ' stacked' : ''}`} aria-label="Choix">
       <LogistiqueIllustratedPrompt item={item} mode={mode}>
-        <span className="select-pills-prompt">{item.prompt}</span>
+        <span className="select-pills-prompt">{renderActivityPrompt(item.prompt)}</span>
       </LogistiqueIllustratedPrompt>
       <div className="select-pills" role="group">
         {options.map((option, index) => {
@@ -806,11 +806,11 @@ export function StackedPrompt({ item, mode, showHelp = false, mathInstructions =
   const prompt = item.prompt ?? ''
   if (item.labels?.includes('logistique-pq-oral')) return show
     ? <p className="logistique-pq-answer">{item.answer}</p>
-    : <p className="prompt-stack-text logistique-pq-question">{prompt}</p>
-  if (item.readingText) return <p className="prompt-stack-text">{prompt}</p>
+    : <p className="prompt-stack-text logistique-pq-question">{renderActivityPrompt(prompt)}</p>
+  if (item.readingText) return <p className="prompt-stack-text">{renderActivityPrompt(prompt)}</p>
   if (item.logistiqueVisualExercise) return (
     <div className="prompt-stack logistique-visual-prompt">
-      <LogistiqueIllustratedPrompt item={item} mode={mode}><p className="prompt-stack-text">{prompt}</p></LogistiqueIllustratedPrompt>
+      <LogistiqueIllustratedPrompt item={item} mode={mode}><p className="prompt-stack-text">{renderActivityPrompt(prompt)}</p></LogistiqueIllustratedPrompt>
       <LogistiqueVisualExerciseView exercise={item.logistiqueVisualExercise} mode={mode} />
     </div>
   )
@@ -819,7 +819,7 @@ export function StackedPrompt({ item, mode, showHelp = false, mathInstructions =
     return (
       <div className="prompt-stack logistique-gaps">
         <LogistiqueIllustratedPrompt item={item} mode={mode}>
-          <p className="prompt-stack-text">{renderEnonceText(prompt, show ? answers : [])}</p>
+          <p className="prompt-stack-text">{renderEnonceText(prompt, show ? answers : [], 'line', true)}</p>
         </LogistiqueIllustratedPrompt>
         {words?.length ? (
           <p className="logistique-words">
@@ -839,7 +839,7 @@ export function StackedPrompt({ item, mode, showHelp = false, mathInstructions =
         data-logistique-presentation={item.logistiqueTable.presentation}>
         {continuation ? <p className="prompt-stack-text">{item.logistiqueTable.title}</p> : <>
           <LogistiqueIllustratedPrompt item={item} mode={mode}>
-            <p className="prompt-stack-text">{prompt}</p>
+            <p className="prompt-stack-text">{renderActivityPrompt(prompt)}</p>
           </LogistiqueIllustratedPrompt>
           <LogistiqueTableView table={item.logistiqueTable} mode={mode} offset={offset} />
         </>}
@@ -862,7 +862,7 @@ export function StackedPrompt({ item, mode, showHelp = false, mathInstructions =
               {question.kind === 'choix' ? <>{figure}<SelectPillsRow item={{ ...part, layout: 'select', options: question.options }} mode={mode} /></>
                 : question.kind === 'calcul' ? <>{figure}<ProblemBlock item={{ ...part, calcAnswer: question.calculation }} mode={mode} /></>
                 : <>
-                  <LogistiqueIllustratedPrompt item={part} mode={mode}><p>{question.prompt}</p></LogistiqueIllustratedPrompt>
+                  <LogistiqueIllustratedPrompt item={part} mode={mode}><p>{renderActivityPrompt(question.prompt)}</p></LogistiqueIllustratedPrompt>
                   {figure}
                   {question.responseLines
                     ? <LogistiqueResponseFields response={question.responseLines} answer={question.answer} show={show} />
@@ -884,7 +884,7 @@ export function StackedPrompt({ item, mode, showHelp = false, mathInstructions =
     return (
       <div className="prompt-stack logistique-response-lines">
         <LogistiqueIllustratedPrompt item={item} mode={mode}>
-          <p className="prompt-stack-text">{prompt}</p>
+          <p className="prompt-stack-text">{renderActivityPrompt(prompt)}</p>
         </LogistiqueIllustratedPrompt>
         <LogistiqueResponseFields response={response} answer={item.answer} show={show} />
       </div>
@@ -913,7 +913,7 @@ export function StackedPrompt({ item, mode, showHelp = false, mathInstructions =
         ))}
         {showHelp && <ProblemHelp item={item} />}
         <div className="proportion-kg-question" aria-label="Question">
-          <span className="prompt-stack-text">{last}</span>
+          <span className="prompt-stack-text">{renderActivityPrompt(last)}</span>
           <span className={`answer-line-field ${show ? 'filled' : ''}`}>
             {show ? shown : '\u00a0'}
           </span>
@@ -926,7 +926,7 @@ export function StackedPrompt({ item, mode, showHelp = false, mathInstructions =
   return (
     <div className={`prompt-stack${line ? ' societe-line' : ''}`}>
       <LogistiqueIllustratedPrompt item={item} mode={mode}>
-        <p className="prompt-stack-text">{mathInstructions ? renderMathInstruction(prompt) : prompt}</p>
+        <p className="prompt-stack-text">{mathInstructions ? renderMathInstruction(prompt) : renderActivityPrompt(prompt)}</p>
       </LogistiqueIllustratedPrompt>
       {showHelp && <ProblemHelp item={item} />}
       {item.areaFigures && !show && <span className="answer-line-field">{'\u00a0'}</span>}
@@ -1219,7 +1219,7 @@ export function ProblemBlock({
         <img src={image} alt="" />
         <div>
           <b>{title}</b>
-          <p className="problem-prompt">{item.prompt}</p>
+          <p className="problem-prompt">{renderActivityPrompt(item.prompt)}</p>
         </div>
       </div>
       <div className={crateLabels ? 'mental-crates' : 'complex-problem-data'}>
@@ -1233,7 +1233,7 @@ export function ProblemBlock({
             {lines.map((line, index) => <span key={index}>{line}</span>)}
           </div>)}
       </div>
-      <p className="problem-prompt"><strong className="problem-question">{question}</strong></p>
+      <p className="problem-prompt"><strong className="problem-question">{renderActivityPrompt(question)}</strong></p>
       <ProblemResponseFields item={item} show={show} draftGrid={draftGrid} />
     </div>
   }

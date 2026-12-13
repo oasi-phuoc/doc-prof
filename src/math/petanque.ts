@@ -2,7 +2,7 @@ import { int, shuffle, type Rng } from './rng'
 import type { MathItem } from './types'
 
 export const PETANQUE = 'grandeurs-petanque'
-export const PETANQUE_INSTRUCTION = 'Mesure la distance des boules au point rouge.'
+export const PETANQUE_INSTRUCTION = 'Mesurez la distance des boules au point rouge.'
 export const PETANQUE_MIN_BALLS = 2
 export const PETANQUE_DEFAULT_BALLS = 5
 export const PETANQUE_MAX_BALLS = 8

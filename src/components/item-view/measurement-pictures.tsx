@@ -1,3 +1,4 @@
+import { renderSheetCopy } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
 import { doughVariants, paperFigures, volumeLabels, type MeasurementPicture } from '@/math/measurement-pictures'
 import { petanqueAnswers, petanqueBalls, type PetanqueBoard } from '@/math/petanque'
@@ -85,8 +86,8 @@ function PetanqueView({ board, show }: { board: PetanqueBoard; show: boolean }) 
       </div>
     </div>
     <div className="picture-petanque-answers">
-      <span>Quelle boule est la plus proche ?</span><PictureAnswer value={show ? closest : undefined} label="Boule la plus proche" />
-      <span>Quelle boule est la plus éloignée ?</span><PictureAnswer value={show ? farthest : undefined} label="Boule la plus éloignée" />
+      <span>{renderSheetCopy("Quelle boule est la plus proche ?", true)}</span><PictureAnswer value={show ? closest : undefined} label="Boule la plus proche" />
+      <span>{renderSheetCopy("Quelle boule est la plus éloignée ?", true)}</span><PictureAnswer value={show ? farthest : undefined} label="Boule la plus éloignée" />
     </div>
   </div>
 }
@@ -158,7 +159,7 @@ export function MeasurementPictureView({ activity, show, answer }: { activity: M
       <div className="picture-scale-row">{comparisons.map(({ left, right, heavier }) =>
         <PictureBalance key={left + right} object={left} right={right} difference={heavier === left ? 1 : -1} />)}</div>
       {choice ? <p>La forme la plus {variant === 'lourde' ? 'lourde' : 'légère'} est…</p>
-        : <p>Classe les formes {doughVariants[variant].toLowerCase()}. Écris le rang sous chaque forme.</p>}
+        : <p><strong>Classez</strong> les formes {doughVariants[variant].toLowerCase()}. <strong>Écrivez</strong> le rang sous chaque forme.</p>}
       <ShapeAnswerTable choices={choices} order={choice ? undefined : order} answer={answer} show={show} />
     </section>
   }

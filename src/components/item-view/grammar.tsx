@@ -1,3 +1,4 @@
+import { renderSheetCopy } from '@/components/sheet-copy'
 import type { PreviewMode } from '@/math/types'
 import { isContextualGrammarMatch, type GrammarQuestion } from '@/grammaire/curriculum/types'
 import { grammarOrderDisplayTokens } from '@/grammaire/curriculum/questions'
@@ -40,7 +41,7 @@ export function GrammarQuestionView({ question:q, mode }: {question:GrammarQuest
       </div>
     </>:u.kind==='order'?<PhraseOrderBlock item={{layout:'phrase-order',answer:u.answers[0]!,responseAnswer:u.answers[0],responseVerb:u.givenVerb}} tokens={grammarOrderDisplayTokens(q)} mode={mode} colorTokens={u.showTokenCategories!==false&&u.tokenUnit!=='clause'&&u.source.typeId!=='gram-ex-f11-curriculum-o'}/>:<>
       <p className="grammar-stimulus">{corrected&&q.libreSegmentShown&&u.kind==='correct'&&u.error?<><GrammarTextHints text={u.prompt.slice(0,u.error.start)}/><mark>{u.error.text}</mark><GrammarTextHints text={u.prompt.slice(u.error.end)}/></>:<GrammarTextHints text={u.prompt}/>}</p>
-      {u.kind==='transform'&&u.directiveDisplay!=='heading'?u.targetSubject?<p className="grammar-target-subject">Sujet à utiliser : <strong>{u.targetSubject}</strong></p>:<p className="grammar-transform-directive"><GrammarTextHints text={u.directive??''}/></p>:null}
+      {u.kind==='transform'&&u.directiveDisplay!=='heading'?u.targetSubject?<p className="grammar-target-subject">Sujet à utiliser : <strong>{u.targetSubject}</strong></p>:<p className="grammar-transform-directive">{renderSheetCopy(u.directive??'', true)}</p>:null}
       <div className="grammar-written-response">
         <span className={`answer-line-field${corrected?' filled':''}`}>{corrected?u.answers.join(' / '):'\u00a0'}</span>
         <VerbHint verb={u.givenVerb}/>

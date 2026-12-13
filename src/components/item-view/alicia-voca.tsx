@@ -1,3 +1,4 @@
+import { renderSheetCopy } from '@/components/sheet-copy'
 import type { AliciaVoca } from '@/alicia/voca'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import './alicia-voca.css'
@@ -9,7 +10,7 @@ export function AliciaVocaView({ word }: { word: AliciaVoca }) {
         <WorksheetImage src={word.image} alt={word.noun} />
         <figcaption>{word.article} {word.noun}</figcaption>
       </figure>
-      <p>Écrivez une phrase avec ce mot.</p>
+      <p>{renderSheetCopy("Écrivez une phrase avec ce mot.", true)}</p>
       <span className="answer-line-field" />
     </div>
   )

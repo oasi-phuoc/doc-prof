@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { useMemo } from 'react'
 import type { MathItem, PreviewMode } from '@/math/types'
 import { mirrorPoint, type GridPt } from '@/tcm-cfr/symetrie'
@@ -80,7 +81,7 @@ export function SymmetryGridBlock({
 
   return (
     <div className="tcm-cfr-symmetry">
-      {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
+      {item.prompt ? <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
       <RasterDiagram
         className="tcm-cfr-symmetry-svg"
         viewBox={`0 0 ${size} ${size * (tpl.rows / tpl.cols)}`}
@@ -199,7 +200,7 @@ export function SegmentMeasureBlock({
           <span className="tcm-cfr-segment-q-num" aria-hidden>
             {qi + 1}.
           </span>
-          <p className="prompt-stack-text">{q}</p>
+          <p className="prompt-stack-text">{renderActivityPrompt(q)}</p>
           <span
             className={`answer-line-field compact tcm-cfr-segment-q-answer${show ? ' filled' : ''}`}
             aria-label={`Réponse question ${qi + 1}`}
@@ -378,7 +379,7 @@ export function MetroMapBlock({
               <span className="tcm-cfr-metro-q-num" aria-hidden>
                 {q.n ?? i + 1}.
               </span>
-              <p className="prompt-stack-text">{q.prompt}</p>
+              <p className="prompt-stack-text">{renderActivityPrompt(q.prompt)}</p>
             </div>
             <span className={`answer-line-field ${show ? 'filled' : ''}`}>
               {show ? q.answer : '\u00a0'}

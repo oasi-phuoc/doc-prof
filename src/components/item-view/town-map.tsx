@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import type { CSSProperties } from 'react'
 import { mapCellCode } from '@/math/spatial-practice'
 import { isTownMapReliefQuestion, townMapPresentationFor, townMapTask, townPlan, type TownMapPractice } from '@/math/town-map'
@@ -71,10 +72,10 @@ export function TownMapView({ practice, mode }: { practice: TownMapPractice; mod
       Avancez d’une case à la fois, par les côtés. Traversez le cours d’eau par un pont. Évitez les cases hachurées.
     </p>}
     {orientation && <p className="town-map-note">Utilisez les points cardinaux. Si le lieu est en diagonale, combinez deux directions, comme nord-est.</p>}
-    {relief && <p className="town-map-note">Suivez la courbe qui passe par chaque point pour lire son altitude en mètres.</p>}
+    {relief && <p className="town-map-note"><strong>Suivez</strong> la courbe qui passe par chaque point pour <strong>lire</strong> son altitude en mètres.</p>}
     <ol className="town-map-questions">
       {tasks.map(({ prompt, answer, path }, index) => <li key={index} data-draw={Boolean(path) || undefined}>
-        <span>{prompt}</span>
+        <span>{renderActivityPrompt(prompt)}</span>
         <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? answer : '\u00a0'}</span>
       </li>)}
     </ol>

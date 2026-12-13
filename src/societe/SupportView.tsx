@@ -1,3 +1,4 @@
+import { renderSheetCopy } from '@/components/sheet-copy'
 import type { PreviewMode } from '@/math/types'
 import { AudioQr } from '@/components/item-view/AudioQr'
 import { tcfAudioSrc } from '@/tcf/media'
@@ -72,7 +73,7 @@ export function SocieteSupportView({ support, mode }: { support: SocieteSupport;
   return (
     <div className="societe-support societe-with-context">
       {support.image && <Illustration image={support.image} />}
-      <p>{production.consigne}</p>
+      <p>{renderSheetCopy(production.consigne, true)}</p>
       <ul>{production.actions.map((action) => <li key={action}>{action}</li>)}</ul>
       {corrigé ? <>
         <strong>Exemple de réponse</strong>

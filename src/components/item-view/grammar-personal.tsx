@@ -1,3 +1,4 @@
+import { renderSheetCopy } from '@/components/sheet-copy'
 import type { PreviewMode } from '@/math/types'
 import type { GrammarUnit, GrammarCriterion } from '@/grammaire/curriculum/types'
 import { GrammarSentence } from './grammar-fields'
@@ -11,7 +12,7 @@ export function GrammarPersonalView({unit:u,mode}:{unit:Extract<GrammarUnit,{kin
   const corrected=mode==='answers'
   return <div className="grammar-question grammar-personal-gap">
     {u.cue?<p className="grammar-cue">{u.cue}</p>:null}
-    <p>{u.task}</p>
+    <p>{renderSheetCopy(u.task, true)}</p>
     {corrected?<p className="grammar-model-label">Exemple possible — vos informations peuvent être différentes.</p>:null}
     <p><GrammarSentence text={u.prompt} answer={corrected?u.answers[0]:undefined}/><span className="grammar-personal-hint tcf-verbe-theme"> ({u.information})</span></p>
     {corrected?<Review criteria={u.rubric} explanation={u.explanation}/>:null}
@@ -21,7 +22,7 @@ export function GrammarPersonalView({unit:u,mode}:{unit:Extract<GrammarUnit,{kin
 export function GrammarFormView({unit:u,mode}:{unit:Extract<GrammarUnit,{kind:'form'}>;mode:PreviewMode}) {
   const corrected=mode==='answers'
   return <div className="grammar-question grammar-form">
-    <h3>{u.prompt}</h3><p>{u.task}</p>
+    <h3>{u.prompt}</h3><p>{renderSheetCopy(u.task, true)}</p>
     {corrected?<p className="grammar-model-label">Exemple de formulaire — une identité fictive différente est recevable.</p>:null}
     <dl className="grammar-form-fields">{u.fields.map(f=><div key={f.id} className="grammar-form-field" data-field-id={f.id}>
       <dt>{f.label}{f.required?' *':''}{f.hint?<small>{f.hint}</small>:null}</dt>

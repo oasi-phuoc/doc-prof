@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { Fragment } from 'react'
 import { shortProblemExample, type ShortProblem, type ShortProblemDiagram as Diagram } from '@/math/short-problems'
 
@@ -23,7 +24,7 @@ export function ShortProblemExample({ problem }: { problem: ShortProblem }) {
   const example = shortProblemExample(problem)
   return (
     <figure className="math-worked-example short-problem-example">
-      <figcaption><strong>Exemple.</strong> {example.prompt.at(-1)}</figcaption>
+      <figcaption><strong>Exemple.</strong> {renderActivityPrompt(example.prompt.at(-1) ?? '')}</figcaption>
       <ShortProblemDiagram diagram={example.exampleDiagram ?? example.diagram} />
       <p className="short-problem-example-calculation">{example.calculation}</p>
       <p><strong>{example.response}</strong></p>

@@ -1,3 +1,6 @@
+import { Fragment } from 'react'
+import { formalActivityWording } from '@/lib/activity-wording'
+import { renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
 import { DEFAULT_REAL_MAP_ID, GENEVA_MAP_ID, mapBackgroundLabels, REAL_MAP_COLUMNS, type MapPoint } from '@/math/real-map-catalog'
 import { realMapPractice, type RealMapItem } from '@/math/real-map-practice'
@@ -122,17 +125,17 @@ export function RealMapQuestions({ data, mode, combined }: { data: RealMapItem; 
   return (
     <div className="real-map-questions">
       {!combined && <h3 className="real-map-title">Questions sur le plan <span>{plan.label}</span></h3>}
-      <p className="real-map-instruction">{data.notation === 'coordinates'
+      <p className="real-map-instruction">{renderSheetCopy(data.notation === 'coordinates'
         ? 'Regardez le plan. Partez de 0. Lisez d’abord l’axe horizontal, puis l’axe vertical.'
-        : plan.id === GENEVA_MAP_ID ? `Le jet d’eau se trouve dans la case ${plan.places[0]?.code}. Coche ou complète.`
-          : 'Regarde le plan. Pour lire une case, lis la lettre, puis le chiffre.'}</p>
+        : plan.id === GENEVA_MAP_ID ? `Le jet d’eau se trouve dans la case ${plan.places[0]?.code}. Cochez ou complétez.`
+          : 'Regardez le plan. Pour lire une case, lisez la lettre, puis le chiffre.', true)}</p>
       <ol>
         {questions.map((question, index) => (
           <li key={index}>
-            <p>{question.prompt.split('**').map((part, i) => i % 2
+            <p>{formalActivityWording(question.prompt).split('**').map((part, i) => i % 2
               ? <strong key={i} style={question.kind === 'draw' && (part === question.color.name || part === `en ${question.color.name}`)
-                ? { color: question.color.ink } : undefined}>{part}</strong> : part)}</p>
-            {'hint' in question && question.hint && <small>{question.hint}</small>}
+                ? { color: question.color.ink } : undefined}>{part}</strong> : <Fragment key={i}>{renderSheetCopy(part, true)}</Fragment>)}</p>
+            {'hint' in question && question.hint && <small>{renderActivityPrompt(question.hint)}</small>}
             {question.kind === 'text' && <div className={`real-map-answer${show ? ' is-corrected' : ''}`}>
               {show ? question.answer : <><span>Phrase</span><span aria-hidden="true" /></>}
             </div>}

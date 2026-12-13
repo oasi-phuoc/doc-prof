@@ -56,7 +56,7 @@ function RoomGame({ view, host, local = false, busy = false, now, command, answe
   if (view.phase === 'lobby') return <main className="ci-container ci-competition-lobby"><h1 tabIndex={-1}>{local ? 'Défi sur cet appareil' : 'La salle est ouverte'}</h1><p>{view.title} · {view.total} question(s)</p>
     {!local && <><p className="ci-competition-code" aria-label={`Code de salle : ${view.code}`}>{view.code}</p>{host && <RoomJoinLink code={view.code} />}<p>Sur chaque appareil : le code et une mascotte. Aucun nom ni pseudo.</p></>}
     {local && <><p>Choisissez une mascotte par joueur. Vous vous passerez cet appareil à tour de rôle, sans réseau.</p><CompetitionAvatarPicker selected={avatar} onSelect={setAvatar} /><button disabled={busy || view.players.length >= 60} onClick={() => addPlayer?.(avatar)}>Ajouter cette mascotte</button></>}
-    {!host && self && <div className="ci-competition-waiting"><CompetitionPortrait avatarId={self.avatarId} seat={self.seat} /><p>Tu es dans la salle. Attends le départ.</p></div>}
+    {!host && self && <div className="ci-competition-waiting"><CompetitionPortrait avatarId={self.avatarId} seat={self.seat} /><p>Vous êtes dans la salle. <strong>Attendez</strong> le départ.</p></div>}
     <p role="status">{view.players.length} joueur(s) dans la salle</p><Scores view={view} remove={host ? (id) => command('remove', id) : undefined} />
     {host && <button className="ci-primary ci-competition-start" disabled={!view.players.length || busy} onClick={() => command('start')}>Commencer la compétition</button>}
   </main>
@@ -70,7 +70,7 @@ function RoomGame({ view, host, local = false, busy = false, now, command, answe
         {self && <CompetitionPortrait avatarId={self.avatarId} seat={self.seat} outcome={revealed ? view.self?.correct : undefined} />}
         <div>{seconds !== null && <output role="timer" aria-live="off" aria-label={revealed ? 'Temps avant la question suivante' : 'Temps restant'} className="ci-competition-clock">{seconds}</output>}
           {!view.settings.enabled && !revealed && <span>À ton rythme</span>}
-          <p role="status">{revealed && view.self ? `${view.self.correct ? 'Félicitations !' : 'À réessayer'} · +${view.self.points ?? 0} points` : view.self?.answered ? 'Réponse envoyée. Attends la correction.' : revealed ? 'Correction' : host && !local ? 'Les joueurs choisissent sur leur appareil.' : 'Choisis une carte.'}</p>
+          <p role="status">{revealed && view.self ? `${view.self.correct ? 'Félicitations !' : 'À réessayer'} · +${view.self.points ?? 0} points` : view.self?.answered ? <>Réponse envoyée. <strong>Attendez</strong> la correction.</> : revealed ? 'Correction' : host && !local ? 'Les joueurs choisissent sur leur appareil.' : <><strong>Choisissez</strong> une carte.</>}</p>
         </div>
         {revealed && <button onClick={() => setScoresAt(view.index)}>Voir le classement</button>}
       </div>
@@ -189,7 +189,7 @@ export default function CompetitionPage({ host = false }: { host?: boolean }) {
     void joinRoom(code, avatar).then((reply) => { const next: RoomCapability = { code, token: reply.token, playerId: reply.playerId, role: 'player' }; saveRoomCapability(next); setAccess(next); history.replaceState({}, '', `/interactif/rejoindre/${code}`) }, (reason: unknown) => setError(reason instanceof Error ? reason.message : 'Connexion impossible.')).finally(() => setBusy(false))
   }
   return <CompetitionShell onExit={() => navigate('/')}><main className="ci-container ci-competition-join"><h1>{host ? 'Reprendre une salle' : 'Rejoins la compétition'}</h1>
-    {host ? <p>L’accès enseignant à cette salle n’est pas présent dans cet onglet. Rouvrez-la depuis l’onglet qui l’a créée.</p> : <><label>Code de salle<input aria-label="Code de salle" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="off" value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} /></label><p>Choisis ta mascotte. Aucun nom ni pseudo.</p><CompetitionAvatarPicker selected={avatar} onSelect={setAvatar} /><button className="ci-primary" disabled={busy || !/^\d{6}$/.test(code)} onClick={join}>{busy ? 'Connexion…' : 'Rejoindre la salle'}</button></>}
+    {host ? <p>L’accès enseignant à cette salle n’est pas présent dans cet onglet. Rouvrez-la depuis l’onglet qui l’a créée.</p> : <><label>Code de salle<input aria-label="Code de salle" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="off" value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} /></label><p><strong>Choisissez</strong> votre mascotte. Aucun nom ni pseudo.</p><CompetitionAvatarPicker selected={avatar} onSelect={setAvatar} /><button className="ci-primary" disabled={busy || !/^\d{6}$/.test(code)} onClick={join}>{busy ? 'Connexion…' : 'Rejoindre la salle'}</button></>}
     {error && <p role="alert">{error}</p>}
   </main></CompetitionShell>
 }

@@ -1,3 +1,4 @@
+import { renderSheetCopy } from '@/components/sheet-copy'
 import type { AcmActivity, AcmFoldArrow } from './types'
 import './activity.css'
 
@@ -58,7 +59,7 @@ export function AcmActivityView({ activity, stepOffset = 0 }: { activity: AcmAct
                   ) : <StepPhoto {...visual} />}
                 </div>
               )}
-              <p className="acm-step-text">{step}</p>
+              <p className="acm-step-text">{renderSheetCopy(step, true)}</p>
             </li>
           )
         })}

@@ -1,3 +1,4 @@
+import { renderSheetCopy } from '@/components/sheet-copy'
 import type {PreviewMode} from '@/math/types'
 import type {GrammarUnit} from '@/grammaire/curriculum/types'
 import { GrammarImageSupports } from '@/components/grammar/GrammarImageSupports'
@@ -16,7 +17,7 @@ export function GrammarProductionView({unit:u,mode}:{unit:Extract<GrammarUnit,{k
       {facts.length?<><h3><GrammarTextHints text={title}/></h3><p className="grammar-profile-facts"><GrammarTextHints text={facts.join('\n')}/></p></>:<p><GrammarTextHints text={u.prompt}/></p>}
       <GrammarImageSupports supports={u.imageSupports} zoom={imageCount === 4}/>
     </>}
-    <p className="grammar-production-task">{u.task}</p>
+    <p className="grammar-production-task">{renderSheetCopy(u.task, true)}</p>
     {corrected?<>
       <p className="grammar-model-label">Exemple de réponse — d’autres formulations sont possibles.</p>
       <p className="filled-answer grammar-production-model">{u.answers.join(imageCount === 4 || illustratedOral ? '\n' : '\n\n')}</p>

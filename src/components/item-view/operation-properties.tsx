@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import type { CSSProperties } from 'react'
 import { fmt } from '@/math/column-arith'
 import apple from '@/math/media/theory/elements/pomme.png'
@@ -54,7 +55,7 @@ export function OperationPropertiesView({ exercise, show }: { exercise: Operatio
     const { statement, question, calculation, answer } = operationPropertyProblem(exercise)
     return <div className="practice-math-card">
       <p>{statement}</p>
-      <p className="property-question">{question}</p>
+      <p className="property-question">{renderActivityPrompt(question)}</p>
       <div className="property-writing-field"><span>Calcul</span>
         <PictureAnswer className="property-writing" label="Calcul" value={show ? calculation : undefined} />
       </div>

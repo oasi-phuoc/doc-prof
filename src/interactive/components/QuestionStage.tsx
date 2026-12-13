@@ -1,3 +1,4 @@
+import { renderSheetCopy } from '@/components/sheet-copy'
 import { useState, type ReactNode, type CSSProperties } from 'react'
 import { GeometryFigure } from '@/components/math/GeometryFigure'
 import {
@@ -104,7 +105,7 @@ export function QuestionStage({
           {number !== undefined && (
             <span className="ci-question-number">{number}.</span>
           )}
-          <span className="ci-question-prompt">{drop.available?<WordBlankPrompt question={q} target={drop.target} value={proposed?.text} pending={pending?.text} hover={drop.drag?.target===0?dragged?.text:undefined} disabled={drop.blocked||!pending&&!proposed} onDeposit={drop.deposit} onEscape={drop.escape}/>:fractions?<FractionText text={playPrompt(q.prompt)}/>:<GrammarCountryPrompt text={playPrompt(q.prompt)} gender={q.grammarCountryGender} exerciseType={q.source.exerciseType}/>}</span>
+          <span className="ci-question-prompt">{drop.available?<WordBlankPrompt question={q} target={drop.target} value={proposed?.text} pending={pending?.text} hover={drop.drag?.target===0?dragged?.text:undefined} disabled={drop.blocked||!pending&&!proposed} onDeposit={drop.deposit} onEscape={drop.escape}/>:fractions?<FractionText activity text={playPrompt(q.prompt)}/>:<GrammarCountryPrompt activity text={playPrompt(q.prompt)} gender={q.grammarCountryGender} exerciseType={q.source.exerciseType}/>}</span>
         </h1>
         {drop.available&&phase!=='revealed'&&<p className="ci-word-drop-help">{canSelect?'Glissez une carte, ou touchez-la.':'Glissez une carte, ou touchez-la puis le blanc.'}</p>}
         {q.matchingGroup && !q.lotoBoard && <p className="ci-matching-progress">Groupe {q.matchingGroup.number}/{q.matchingGroup.total} · {availableWords} {availableWords>1?'mots disponibles':'mot disponible'}<span className="ci-sr-only">. Les mots déjà associés sont grisés et indisponibles.</span></p>}
@@ -115,11 +116,11 @@ export function QuestionStage({
         {q.wordClassification && <WordClassificationView classification={q.wordClassification} />}
         {q.wordSorting&&<p className="ci-sorting-sentence">{sortingSentence(q.wordSorting.sentence)}</p>}
         <GrammarImageSupports supports={q.grammarImages} zoom/>
-        {q.oralSituation && <details className="ci-oral-situation"><summary>Situation et consigne</summary><p>{q.instruction}</p><p>{q.oralSituation}</p></details>}
+        {q.oralSituation && <details className="ci-oral-situation"><summary>Situation et consigne</summary><p>{renderSheetCopy(q.instruction, true)}</p><p>{q.oralSituation}</p></details>}
         {(q.mode === 'sequence'||!!q.phraseImages) && !q.oralSituation && !(q.words&&q.words.length>6) && (
           <details className="ci-full-instruction">
             <summary>Consigne complète</summary>
-            <p>{q.instruction}</p>
+            <p>{renderSheetCopy(q.instruction, true)}</p>
           </details>
         )}
         {q.figure && (

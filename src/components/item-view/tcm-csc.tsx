@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import type { ReactNode } from 'react'
 import type { MathItem, PreviewMode } from '@/math/types'
 import { GeometryFigure } from '@/components/math/GeometryFigure'
@@ -50,7 +51,7 @@ export function CscLengthBlock({item,mode,children}:{item:MathItem;mode:PreviewM
     <section><p className="csc-part-instruction"><strong>Mesurez</strong> les segments avec la règle.</p>{children}</section>
     <section><p className="csc-part-instruction"><strong>Cochez</strong> la bonne réponse.</p>
       <table className="csc-length-table" aria-label="Comparaison des segments"><thead><tr><th scope="col">Question</th>{segments.map((_,index)=><th scope="col" key={index}>{String.fromCharCode(65+index)}</th>)}</tr></thead>
-        <tbody>{['Quel est le plus long segment ?','Quel est le plus court segment ?'].map((question,row)=><tr key={question}><th scope="row"><span className="csc-numbered-label"><span>{row+1}.</span><span>{question}</span></span></th>{segments.map((_,index)=><td key={index}><span className={`csc-length-check${mode==='answers'&&answers[row]===String.fromCharCode(65+index)?' is-checked':''}`} /></td>)}</tr>)}</tbody>
+        <tbody>{['Quel est le plus long segment ?','Quel est le plus court segment ?'].map((question,row)=><tr key={question}><th scope="row"><span className="csc-numbered-label"><span>{row+1}.</span><span>{renderActivityPrompt(question)}</span></span></th>{segments.map((_,index)=><td key={index}><span className={`csc-length-check${mode==='answers'&&answers[row]===String.fromCharCode(65+index)?' is-checked':''}`} /></td>)}</tr>)}</tbody>
       </table>
     </section>
   </div>
@@ -70,7 +71,7 @@ export function CscProblemBlock({ item, mode, draftGrid = true, marking }: {
   const show = mode === 'answers'
   return <div className="csc-problem-text">
     <p>{parts.join('\n\n')}</p>
-    <p><b>{question}</b></p>
+    <p><b>{renderActivityPrompt(question)}</b></p>
     <div className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`} aria-label="Zone de développement">
       {show && calculation && !item.libreError && (
         <strong className="filled-answer draft-pad-answer">{calculation}</strong>
@@ -107,7 +108,7 @@ export function GridReproductionBlock({ item, mode }: { item: MathItem; mode: Pr
 
   return (
     <>
-      {rotation && <p className="column-prompt">{item.prompt}</p>}
+      {rotation && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
       <div className="csc-copy">
         {grids.map((grid) => {
           const { cols, rows, model, heading, scale: step } = grid

@@ -1,3 +1,4 @@
+import { renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
 import {playPrompt} from '../domain/presentation'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { CardBadge } from '../components/CardBadge'
@@ -117,8 +118,8 @@ export default function TeacherConsolePage() {
         <div className="ci-console-layout">
           <div className="ci-console-questions">
             {snapshot.questions.map((question, index) => <article className="ci-console-card" key={question.id} aria-label={`Corrigé enseignant ${index + 1}`}>
-              <h2>{snapshot.questions.length > 1 ? `${index + 1}. ` : ''}{playPrompt(question.prompt)}</h2>
-              <p className="ci-console-instruction">{question.instruction}</p>
+              <h2>{snapshot.questions.length > 1 ? `${index + 1}. ` : ''}{renderActivityPrompt(playPrompt(question.prompt))}</h2>
+              <p className="ci-console-instruction">{renderSheetCopy(question.instruction, true)}</p>
               {question.context && <details><summary>Document</summary><p>{question.context}</p></details>}
               {question.answer && <div className="ci-console-answer" style={{ backgroundColor: question.answer.color, color: inkForColor(question.answer.color) }} aria-label={`Bonne réponse : carte ${question.answer.letter}`}>
                 <CardBadge letter={question.answer.letter} shape={question.answer.shape}/><div><strong>Bonne réponse · carte {question.answer.letter}</strong><p>{question.answer.text}</p>{question.answer.image && <SafeImage src={question.answer.image} alt="Illustration de la bonne réponse"/>}</div>

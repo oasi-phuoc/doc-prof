@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { Fragment } from 'react'
 import type { MathItem, PreviewMode } from '@/math/types'
 import { formatRelative } from '@/math/relative-practice'
@@ -82,7 +83,7 @@ export function OrderRow({ item, mode, series, letterOrder = false }: {
   const compact = Boolean(item.orderCompact)
   const content = (
     <div className={`order-block${compact ? ' order-compact' : ''}`}>
-      {item.prompt && <p className="column-prompt">{item.prompt}</p>}
+      {item.prompt && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
       {item.orderBoxed ? (
         <div className="order-answer-row order-given-boxes" aria-label={givenLabel}>
           {Array.from({ length: slots }, (_, i) => (
@@ -129,7 +130,7 @@ export function SequenceRow({ item, mode }: { item: MathItem; mode: PreviewMode 
     item.sequenceDigits === 5 ? ' sequence-digits-5' : item.sequenceDigits ? ` sequence-digits-${item.sequenceDigits}` : ''
   return (
     <div className={`sequence-block${item.cscTask?.kind === 'sequence-hint' ? ' csc-sequence-hint' : ''}`}>
-      {item.prompt && <p className={item.cscTask?.kind === 'sequence-hint' ? 'csc-step-hint' : 'column-prompt'}>{item.prompt}</p>}
+      {item.prompt && <p className={item.cscTask?.kind === 'sequence-hint' ? 'csc-step-hint' : 'column-prompt'}>{renderActivityPrompt(item.prompt)}</p>}
       <div className={`sequence-row${digitsClass}`}>
         {(item.sequence ?? []).map((term, index) => {
           const isBlank = term === '□' || blanks.has(index)

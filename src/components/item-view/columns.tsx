@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
 import type { MathItem, PreviewMode } from '@/math/types'
 import { decimalPlacesOf } from '@/math/column-arith'
@@ -93,11 +94,11 @@ export function ColumnOp({ item, mode, centered = false }: { item: MathItem; mod
   return (
     <div className={`column-op${hasPartials ? ' has-partials' : ''}${item.strongColumnRule ? ' has-strong-rule' : ''}${item.additionCarryPractice || item.subtractionExchange ? ' has-carry-practice' : ''}${centered ? ' has-centered-heading' : ''}`}
       style={centered ? { '--column-digits': item.digitsA?.length ?? 7 } as CSSProperties : undefined}>
-      {!centered && item.prompt && <p className="column-prompt">{item.prompt}</p>}
+      {!centered && item.prompt && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
       <div className="column-grid school">
         {centered && item.prompt && <div className="column-line column-heading-line">
           <span className="column-line-sign" aria-hidden />
-          <p className="column-item-heading">{item.prompt}</p>
+          <p className="column-item-heading">{renderActivityPrompt(item.prompt)}</p>
         </div>}
         {(item.additionCarryPractice === 'guided' || item.subtractionExchange?.guided) && (
           <div className="column-line column-place-labels">
@@ -171,7 +172,7 @@ export function DivisionColumn({ item, mode, centered = false }: { item: MathIte
     while (right.length < fixedRows) right.push(blankDigits(rightWidth))
     return (
       <div className={`${className} is-fixed-grid`}>
-        {item.prompt && <p className="column-prompt">{item.prompt}</p>}
+        {item.prompt && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
         <div className="division-board" style={boardStyle}>
           <div className="division-work-side">
             {left.slice(0, fixedRows).map((digits, index) => (
@@ -209,7 +210,7 @@ export function DivisionColumn({ item, mode, centered = false }: { item: MathIte
 
   return (
     <div className={className}>
-      {item.prompt && <p className="column-prompt">{item.prompt}</p>}
+      {item.prompt && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
       <div className="division-board" style={boardStyle}>
         <div className="division-work-side">
           <div className="column-line">

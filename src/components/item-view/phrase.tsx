@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import {interrogativePrefix} from '@/francais/phrase-forms'
 import { phraseOrderDisplayTokens } from '@/francais/phrase-order-display'
 import type { MathItem, PhraseCategory, PreviewMode } from '@/math/types'
@@ -83,8 +84,8 @@ export function PhraseOrderBlock({ item, mode, colorTokens=true, tokens=phraseOr
     item.answer
   return (
     <div className="phrase-order-block">
-      {item.plainPhraseOrder && item.prompt && <p className="column-prompt">{item.prompt}</p>}
-      {item.phraseQuestion&&<p>{item.phraseQuestionForm?'Écrivez une phrase interrogative.':'Écrivez une question avec « Est-ce que ».'}</p>}
+      {item.plainPhraseOrder && item.prompt && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
+      {item.phraseQuestion&&<p>{renderActivityPrompt(item.phraseQuestionForm ? 'Écrivez une phrase interrogative.' : 'Écrivez une question avec « Est-ce que ».')}</p>}
       <div className="phrase-bubble-row">
         {tokens.map((token, i) => {
           const fill = colorTokens ? PHRASE_COLORS[token.category] : '#f2f4f7'
@@ -117,8 +118,8 @@ export function PhraseBuildBlock({ item, mode }: { item: MathItem; mode: Preview
   const answer = item.responseAnswer ?? (item.answer && !item.answer.includes(' · ') ? item.answer : undefined)
   return (
     <div className="phrase-build-block">
-      {item.phraseQuestion&&<p>{item.phraseQuestionForm?'Écrivez une phrase interrogative.':'Écrivez une question avec « Est-ce que ».'}</p>}
-      <p className="phrase-verb-prompt">{item.prompt}</p>
+      {item.phraseQuestion&&<p>{renderActivityPrompt(item.phraseQuestionForm ? 'Écrivez une phrase interrogative.' : 'Écrivez une question avec « Est-ce que ».')}</p>}
+      <p className="phrase-verb-prompt">{renderActivityPrompt(item.prompt)}</p>
       <PhraseAnswerSlot show={show} answer={answer} />
       <div className="phrase-pastille-row">
         {pastilles.map((cat, i) => (
@@ -138,7 +139,7 @@ export function PhraseWriteBlock({ item, mode }: { item: MathItem; mode: Preview
     .filter(Boolean)
   return (
     <div className="phrase-write-block">
-      {item.prompt ? <p className="phrase-write-prompt">{item.prompt}</p> : null}
+      {item.prompt ? <p className="phrase-write-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
       {lines === 1 ? (
         <PhraseAnswerSlot show={show} answer={answers[0]} />
       ) : (

@@ -1,5 +1,5 @@
 import { mathInstructionLines } from '@/math/instructions'
-import { renderMathInstructionWords } from '@/components/sheet-copy'
+import { renderMathInstructionWords, renderActivityPrompt } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
 import { APPLE_TREE_LETTERS, COLLECTION_ART, CONFETTI_BOWL_LETTERS, COUNT_PICTURES, NARROW_COUNTING_SYMBOL_HEIGHT, countPictureSource, countingInstructionParts, isCountingCollectionCardTemplate, matchingPaintPots, placeCountingPanelImages, type CountingCase, type CountIcon, type CountPanel } from '@/math/counting-collections'
 import { scatterCountingObjects, staggerCountingObjects, type CountingScatterLayout } from '@/math/counting-scatter'
@@ -60,7 +60,7 @@ function Instructions({ lines, pictures, shared, math = false }: { lines: readon
   return <div className={`count-instructions${shared ? ' count-shared-instructions' : ''}`}>{lines.map((line, i) => <p key={i} className={shared ? 'exercise-instruction' : undefined}>
     {line.map(({ text, icon, bold }, index) => icon
       ? <span className="count-instruction-object" key={index}>{text}<Picture icon={icon} pictures={pictures} /></span>
-      : math ? <Fragment key={index}>{renderMathInstructionWords(text)}</Fragment> : bold ? <strong key={index}>{text}</strong> : text)}
+      : bold ? <strong key={index}>{text}</strong> : math ? <Fragment key={index}>{renderMathInstructionWords(text)}</Fragment> : text)}
   </p>)}</div>
 }
 
@@ -85,7 +85,7 @@ export function CountQuestion({ question, solved, animal }: {
   return <div className="count-question">
     <p className="count-question-prompt">
       {animal && <Picture icon={animal} />}
-      <span>{question.text}</span><strong className="count-answer">{solved ? question.answer : ' '}</strong>
+      <span>{renderActivityPrompt(question.text)}</span><strong className="count-answer">{solved ? question.answer : ' '}</strong>
     </p>
     <p className="count-phrase">Phrase : <span /></p>
   </div>

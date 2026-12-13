@@ -1,3 +1,4 @@
+import { renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
 import type { CSSProperties } from 'react'
 import type { MathItem } from '@/math/types'
 import { butterflyFlowerProducts, closestResultGroups, ORGANISED_CALCULATION_EXTRA_GAP, type MentalPractice } from '@/math/mental-practice'
@@ -45,7 +46,7 @@ export function MentalTable({ items, offset, show, evaluation, organisedCalculat
       </section>
     })}</div>
   }
-  if (first?.kind !== 'truth') return items[0]?.prompt ? <p>{items[0].prompt}</p> : null
+  if (first?.kind !== 'truth') return items[0]?.prompt ? <p>{renderActivityPrompt(items[0].prompt)}</p> : null
   const groups = items.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'truth' ? [mentalPractice] : [])
   const example = {
     kind: 'truth' as const, calculation: '48 + 31', result: 79,
@@ -126,7 +127,7 @@ function MovingView({ activity, show }: { activity: Extract<MentalPractice, { ki
         <Illustration name="caisse" /><figcaption><strong>{markers[index]}</strong> · {weight} kg</figcaption>
       </figure>)}
     </div>
-    <p className="problem-prompt"><strong className="problem-question">Combien de trajets faut-il au minimum ? Montrez la répartition des caisses.</strong></p>
+    <p className="problem-prompt"><strong className="problem-question">{renderSheetCopy("Combien de trajets faut-il au minimum ? Montrez la répartition des caisses.", true)}</strong></p>
     <ProblemResponseFields item={{ answer, calcAnswer }} show={show} />
   </div>
 }

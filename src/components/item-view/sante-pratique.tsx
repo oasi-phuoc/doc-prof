@@ -1,5 +1,5 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
-import { renderSheetCopy } from '@/components/sheet-copy'
+import { renderSheetCopy, renderActivityPrompt } from '@/components/sheet-copy'
 import type { PreviewMode } from '@/math/types'
 import type { SanteChoice, SanteGap, SantePracticeItem } from '@/sante/pratique-types'
 import { SANTE_PAIN_ARTICLES } from '@/sante/pratique-catalogue'
@@ -188,7 +188,7 @@ export function SantePracticeView({ task, mode, number }: {
       return <div className={`sante-line${task.image ? ' sante-line-image' : ''}`}>
         {task.image && <WorksheetImage {...task.image} />}
         <div>
-          {task.prompt && <p>{renderSheetCopy(task.prompt)}</p>}
+          {task.prompt && <p>{renderSheetCopy(task.prompt, true)}</p>}
           <div className="sante-line-response">
             {task.image && <span className="item-number">{number}.</span>}
             {task.prefix && !show && <span>{task.prefix}</span>}
@@ -241,7 +241,7 @@ export function SantePracticeView({ task, mode, number }: {
         </div>}
         {(task.passage || (show && task.transcript)) &&
           <p className="sante-passage">{task.passage ?? task.transcript}</p>}
-        {task.prompt && <span>{task.prompt} </span>}
+        {task.prompt && <span>{renderActivityPrompt(task.prompt)} </span>}
         <Choices choices={choices} show={show} stacked={task.stacked} />
       </div>
     }

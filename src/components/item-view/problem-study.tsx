@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { problemObjectImage, type ProblemChoiceFormat, type ProblemStudy } from '@/math/problem-study'
 import type { MathItem, PreviewMode } from '@/math/types'
 import './problem-study.css'
@@ -16,7 +17,7 @@ export function ProblemStudyView({ item, study, mode, format = 'images' }: {
     const checked = mode === 'answers' && item.answer === 'Problème mathématique'
     return (
       <div className="problem-study-card">
-        <p>{item.prompt}</p>
+        <p>{renderActivityPrompt(item.prompt)}</p>
         <div className="problem-study-card-footer">
           <ChoiceBox checked={checked} />
           {mode === 'answers' && <strong>{item.answer}</strong>}
@@ -27,7 +28,7 @@ export function ProblemStudyView({ item, study, mode, format = 'images' }: {
 
   return (
     <div className="problem-study-row">
-      <p>{item.prompt}</p>
+      <p>{renderActivityPrompt(item.prompt)}</p>
       {(item.options ?? []).map((option, index) => {
         const quantity = study.quantities[index]
         const selected = mode === 'answers' && item.answer === option

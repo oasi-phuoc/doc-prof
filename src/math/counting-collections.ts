@@ -1,3 +1,4 @@
+import { activityWordParts, formalActivityWording } from '@/lib/activity-wording'
 import { findCountingPositions, scatterCountingObjects, scatterCountingObjectsInArea, type CountingScatterLayout } from './counting-scatter'
 import { distinctRangeValues, type NumberRange } from './difficulty'
 import { createRng, int, pick, shuffle, type Rng } from './rng'
@@ -171,27 +172,14 @@ const INSTRUCTION_PICTURES = new Map<string, CountIcon>([
   ...BASKET_FRUITS.map(([fruit], index): [string, CountIcon] => [fruit, `basket-fruit-${index + 1}`]),
 ])
 
-const COUNTING_DIRECTIVES: Record<string, string> = {
-  associe: 'associez', calcule: 'calculez', choisis: 'choisissez', compare: 'comparez', compte: 'comptez',
-  complète: 'complétez', déplace: 'déplacez', dessine: 'dessinez', donne: 'donnez', écris: 'écrivez',
-  entoure: 'entourez', fais: 'faites', laisse: 'laissez', mets: 'mettez', partage: 'partagez', prends: 'prenez',
-  prépare: 'préparez', range: 'rangez', relie: 'reliez', trace: 'tracez', trouve: 'trouvez',
-}
-const FORMAL_COUNTING_DIRECTIVES = new Set(Object.values(COUNTING_DIRECTIVES))
-const LEGACY_COUNTING_DIRECTIVE = new RegExp(`(^|[.!?;,:]\\s+|\\b(?:puis|et)\\s+)(${Object.keys(COUNTING_DIRECTIVES).join('|')})(?=\\s|$)`, 'giu')
-
 export function countingInstructionParts(text: string) {
-  const formal = text.replace(LEGACY_COUNTING_DIRECTIVE, (match, prefix: string, verb: string) => {
-    const lower = verb.toLowerCase()
-    const replacement = COUNTING_DIRECTIVES[lower]
-    if (!replacement) return match
-    return prefix + (verb === lower ? replacement : replacement[0]!.toUpperCase() + replacement.slice(1))
-  })
-  return formal.split(/(\p{L}+)/u).map(word => {
-    const lower = word.toLowerCase()
-    return { text: word, bold: FORMAL_COUNTING_DIRECTIVES.has(lower),
-      icon: INSTRUCTION_PICTURES.get(lower) ?? (lower.endsWith('s') ? INSTRUCTION_PICTURES.get(lower.slice(0, -1)) : undefined) }
-  })
+  return activityWordParts(formalActivityWording(text)).flatMap(({ text: part, bold }) =>
+    part.split(/(\p{L}+)/u).filter(Boolean).map(word => {
+      const lower = word.toLowerCase()
+      return { text: word, bold,
+        icon: INSTRUCTION_PICTURES.get(lower) ?? (lower.endsWith('s') ? INSTRUCTION_PICTURES.get(lower.slice(0, -1)) : undefined) }
+    }),
+  )
 }
 
 function pictureVariants(set: CollectionPictureSet, count: number, rng: Rng) {

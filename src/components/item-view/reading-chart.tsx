@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { useId } from 'react'
 import type { ReadingChart } from '@/math/reading-charts'
 import './reading-chart.css'
@@ -131,7 +132,7 @@ export function ReadingChartView({ chart, show }: { chart: ReadingChart; show: b
     {chart.questions.length > 0 && <ol className="chart-questions">
       {chart.questions.map(({ prompt, answer }) => <li key={prompt}>
         <div className="chart-question-row">
-          <span>{prompt}</span><span className="answer-line-field">{show && <b className="mental-correction">{answer}</b>}</span>
+          <span>{renderActivityPrompt(prompt)}</span><span className="answer-line-field">{show && <b className="mental-correction">{answer}</b>}</span>
         </div>
       </li>)}
     </ol>}

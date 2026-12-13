@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import type { MathItem, PreviewMode } from '../../math/types'
 
 type GraphPractice = NonNullable<MathItem['graphPractice']>
@@ -50,7 +51,7 @@ export function TableAndGraph({
   const { pairs, task, yStep } = graph
   return (
     <div className="math-table-and-graph">
-      <p className="prompt-stack-text">{prompt}</p>
+      <p className="prompt-stack-text">{renderActivityPrompt(prompt)}</p>
       <TemperatureGraph pairs={pairs} yStep={yStep} showLine={show || task === 'read'} />
       <table className="math-function-values" aria-label="Tableau des températures">
         <tbody>

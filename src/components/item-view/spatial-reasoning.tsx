@@ -1,3 +1,4 @@
+import { renderSheetCopy } from '@/components/sheet-copy'
 import type { CSSProperties, ReactNode } from 'react'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
 import './spatial-reasoning.css'
@@ -303,7 +304,7 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
   const answers = mode === 'answers'
   if (practice.kind === 'complete-plan') return <div className="spatial-reasoning">
     <SolidHeightPlan board={practice.board} show={answers} />
-    <p>Combien de cubes y a-t-il en tout ? <ShortAnswer>{answers ? cubeCount(practice.board) : undefined}</ShortAnswer></p>
+    <p>{renderSheetCopy("Combien de cubes y a-t-il en tout ?", true)} <ShortAnswer>{answers ? cubeCount(practice.board) : undefined}</ShortAnswer></p>
   </div>
   if (practice.kind === 'assemble-plan') return <div className="spatial-reasoning spatial-solid-plans">
     <figure><figcaption>Plan vu de dessus</figcaption><HeightPlan board={practice.board} show /><small>Face en bas</small></figure>

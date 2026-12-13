@@ -3,7 +3,7 @@ import { twoUnitReferences } from '@/math/geometry-curriculum-practice'
 import { MEASURED_SEGMENT_DIFFERENCE_PROMPT, SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH, segmentColors } from '@/math/measured-segments'
 import type { CSSProperties } from 'react'
 import { traceSegmentExample, traceSegmentNames } from '@/math/trace-segments'
-import { renderMathInstruction } from '@/components/sheet-copy'
+import { renderMathInstruction, renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
 import { PictureAnswer } from './picture-elements'
 import './worksheet-practice.css'
 
@@ -85,7 +85,7 @@ function MeasuredSegmentsView({ activity, show }: { activity: MeasurementWorksho
       </div>
     </div>
     <div className="practice-row measured-segments-difference">
-      <p>{MEASURED_SEGMENT_DIFFERENCE_PROMPT}</p>
+      <p>{renderActivityPrompt(MEASURED_SEGMENT_DIFFERENCE_PROMPT)}</p>
       <span className="practice-measure-response">
         <span className="practice-answer">{show && <b className="practice-correct">{difference!.solution.split(' ')[0]}</b>}</span>
         {differenceUnit}
@@ -98,7 +98,7 @@ export function TraceSegmentExample() {
   return <figure className="trace-segment-example">
     <figcaption>
       <strong>Exemple · XY = 4 cm</strong>
-      <p>Placez le 0 de la règle sur X. Marquez Y à 4 cm, puis reliez les deux points.</p>
+      <p>{renderSheetCopy("Placez le 0 de la règle sur X. Marquez Y à 4 cm, puis reliez les deux points.", true)}</p>
     </figcaption>
     <MeasurementDrawing activity={traceSegmentExample} show alt="Le point X est sur le zéro de la règle et le point Y est sur 4 cm." />
   </figure>
@@ -108,7 +108,7 @@ function DrawnSegmentsView({ activity, show }: { activity: MeasurementWorkshop; 
   const points = activity.drawnSegments!.segments.map(({ startsAtSecond }, i) => traceSegmentNames[i]![Number(startsAtSecond)])
   return <div className="worksheet-practice drawn-segments-practice">
     <ul className="drawn-segments-lengths">
-      {activity.questions.map(({ prompt }, i) => <li key={i} style={{ '--segment-color': segmentColors[i] } as CSSProperties}>{prompt}</li>)}
+      {activity.questions.map(({ prompt }, i) => <li key={i} style={{ '--segment-color': segmentColors[i] } as CSSProperties}>{renderActivityPrompt(prompt)}</li>)}
     </ul>
     <MeasurementDrawing activity={activity} show={show}
       alt={show ? 'Exemple de tracé des quatre segments' : `Points de départ ${points.join(', ')}`} />
@@ -123,7 +123,7 @@ function PointsOnLinesView({ activity, show }: { activity: MeasurementWorkshop; 
     <MeasurementDrawing activity={activity} show={show}
       alt={crossing ? `Les droites ${lines[0]} et ${lines[1]} se croisent en O.` : `La droite ${lines[0]} passe par O.`} />
     <div className="practice-row">
-      <p>{distance!.prompt}</p>
+      <p>{renderActivityPrompt(distance!.prompt)}</p>
       <span className="practice-answer">{show && <b className="practice-correct">{distance!.solution}</b>}</span>
     </div>
   </div>
@@ -141,7 +141,7 @@ function BrokenLinesView({ activity, show }: { activity: MeasurementWorkshop; sh
             className={i === 2 ? undefined : 'is-measure'} />
           {i !== 2 && <span>{unit}</span>}
         </span>
-        <p>{prompt}</p>
+        <p>{renderActivityPrompt(prompt)}</p>
       </div>)}
     </div>
   </div>
@@ -169,7 +169,7 @@ function BalanceWeightsView({ activity, show }: { activity: MeasurementWorkshop;
       </div>)}
     </div>
     <div className="practice-row">
-      <p>{task.prompt}</p>
+      <p>{renderActivityPrompt(task.prompt)}</p>
       <span className="practice-answer">{show && <b className="practice-correct">{task.solution}</b>}</span>
     </div>
   </div>

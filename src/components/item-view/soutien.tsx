@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { Fragment, type CSSProperties } from 'react'
 import { AudioQr } from './AudioQr'
@@ -337,7 +338,7 @@ export function PhraseScrambleBlock({ item, mode }: { item: MathItem; mode: Prev
   const show = mode === 'answers'
   return (
     <div className="phrase-scramble-block" aria-label="Mot dans la phrase">
-      {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
+      {item.prompt ? <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
       <table className="phrase-scramble-table">
         <tbody>
           {rows.map((row, index) => {
@@ -386,7 +387,7 @@ export function MarkLetterBlock({ item, mode }: { item: MathItem; mode: PreviewM
       className={`mark-letter-block${show ? ' is-answers' : ' is-exercise'}`}
       aria-label="Souligner la lettre"
     >
-      {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
+      {item.prompt ? <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
       <div className="mark-letter-grid">
         {words.map((word, index) => (
           <div className="mark-letter-cell" key={`ml-${index}-${word}`}>
@@ -440,7 +441,7 @@ export function SyllableSoundBlock({ item, mode }: { item: MathItem; mode: Previ
 
   return (
     <div className="syllable-sound-block" aria-label="Syllabe du son">
-      {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
+      {item.prompt ? <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
       <div
         className="syllable-sound-grid"
         style={
@@ -518,7 +519,7 @@ export function ListenCheckBlock({ item, mode }: { item: MathItem; mode: Preview
       className={`listen-check-block${withImages ? ' listen-check-block--images' : ''}${withAudio ? ' listen-check-block--audio' : ''}${withImages ? (show ? ' is-answers' : ' is-exercise') : ''}`}
       aria-label="Entendre le son"
     >
-      {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
+      {item.prompt ? <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
       <div
         className={`listen-check-grid${withImages ? ' listen-check-grid--images' : ''}`}
         style={
@@ -600,7 +601,7 @@ export function SyllableCompleteBlock({ item, mode }: { item: MathItem; mode: Pr
     graphemes.length ? highlightThemeLetters(text, graphemes, item.themeSound) : text
   return (
     <div className="syllable-complete-block" aria-label="Compléter les mots">
-      {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
+      {item.prompt ? <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p> : null}
       <div
         className="syllable-complete-grid"
         style={{ '--sc-cols': cols } as CSSProperties}

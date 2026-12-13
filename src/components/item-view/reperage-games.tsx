@@ -1,3 +1,4 @@
+import { renderSheetCopy } from '@/components/sheet-copy'
 import { useMemo, type CSSProperties } from 'react'
 import type { PreviewMode } from '@/math/types'
 import type { SnackTable, Trail } from '@/math/reperage-games'
@@ -69,11 +70,11 @@ export function GridTrailView({ exercise, mode }: { exercise: Trail; mode: Previ
         <strong>{example.steps.join(' ')}</strong></div>
       {demo && <img src={demo} alt="Exemple de trajet sur les lignes" />}
     </div>}
-    <p>{pirate ? 'Pars du point gris. Trace en bleu le chemin vers le trésor.' : 'Mathias a suivi les flèches. Le jeton rouge est arrivé. Coche sa case de départ.'}</p>
+    <p>{renderSheetCopy(pirate ? 'Partez du point gris. Tracez en bleu le chemin vers le trésor.' : 'Mathias a suivi les flèches. Le jeton rouge est arrivé. Cochez sa case de départ.', true)}</p>
     <p className="trail-arrows"><b>Départ</b> {exercise.steps.join(' ')} {pirate
       ? <img src={art+'coffre-du-quadrillage.webp'} alt="Trésor" /> : <b>Arrivée</b>}</p>
     {src && <img className="trail-board" src={src} alt={pirate ? 'Quadrillage avec le point de départ' : 'Damier avec le jeton rouge à l’arrivée'} />}
-    {pirate && <p>Trace en rouge un chemin de retour le plus court possible. Écris ses flèches.</p>}
+    {pirate && <p><strong>Tracez</strong> en rouge un chemin de retour le plus court possible. <strong>Écrivez</strong> ses flèches.</p>}
     {pirate && <div className="answer-line-field">{solved ? exercise.back.join(' ') : ' '}</div>}
   </div>
 }
@@ -85,7 +86,7 @@ export function SnackTableView({ snack, mode }: { snack: SnackTable; mode: Previ
   const names = snack.seats.toSorted((a,b) => a.localeCompare(b,'fr'))
   return <div className="reperage-game">
     <p>{names.slice(0,-1).join(', ')} et {names.at(-1)} prennent le goûter autour d’une table.</p>
-    <p>Lis les indices. Écris un prénom à chaque place.</p>
+    <p><strong>Lisez</strong> les indices. <strong>Écrivez</strong> un prénom à chaque place.</p>
     <ul className="snack-clues">
       {snack.clues.map(clue => <li key={clue}>{clue}</li>)}
     </ul>

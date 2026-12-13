@@ -1,3 +1,5 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
+import { isActivityPrompt } from '@/lib/activity-wording'
 import { Fragment, type ReactNode } from 'react'
 import { formatPointsLabel } from '@/tpm/test'
 import type { PreviewMode } from '@/math/types'
@@ -67,11 +69,11 @@ function themedParen(inner: string): ReactNode {
 }
 
 /** Gender cues keep the theme color even away from an answer line. */
-function renderGenderHints(text: string): ReactNode {
+function renderGenderHints(text: string, activity = false): ReactNode {
   return text.split(/(\([^)]*(?:masculin|féminin)[^)]*\))/gi).map((part, index) =>
     /^\([^)]*(?:masculin|féminin)/i.test(part)
       ? <span key={index}>(<span className="tcf-verbe-theme">{part.slice(1, -1)}</span>)</span>
-      : part,
+      : activity ? renderActivityPrompt(part) : part,
   )
 }
 
@@ -83,7 +85,9 @@ export function renderEnonceText(
   text: string,
   fills: string[] = [],
   blankStyle: 'line' | 'dots' = 'line',
+  activity = false,
 ): ReactNode {
+  const formatPrompt = activity && isActivityPrompt(text)
   const toMargin = blankStyle === 'line' && isLabelBlankPrompt(text)
   const nodes: ReactNode[] = []
   let last = 0
@@ -92,7 +96,7 @@ export function renderEnonceText(
   INLINE_BLANK_RE.lastIndex = 0
   let match: RegExpExecArray | null
   while ((match = INLINE_BLANK_RE.exec(text))) {
-    if (match.index > last) nodes.push(<Fragment key={`t${key}`}>{renderGenderHints(text.slice(last, match.index))}</Fragment>)
+    if (match.index > last) nodes.push(<Fragment key={`t${key}`}>{renderGenderHints(text.slice(last, match.index), formatPrompt && blankIndex === 0)}</Fragment>)
     nodes.push(
       <InlineBlank
         key={`b${key}`}
@@ -113,7 +117,7 @@ export function renderEnonceText(
     last = end
     key += 1
   }
-  if (nodes.length === 0) return renderGenderHints(text)
+  if (nodes.length === 0) return renderGenderHints(text, formatPrompt)
   if (last < text.length) nodes.push(<Fragment key="tail">{renderGenderHints(text.slice(last))}</Fragment>)
   return nodes
 }
@@ -161,7 +165,7 @@ function Enonce({
       {showNumero ? <span className="tcf-num">{label}.</span> : null}
       {audioLabel && !audioFrame ? <span className="tcf-audio-tag">{audioLabel}</span> : null}
       <span className={`tcf-enonce-text${fillBlank ? ' is-fill-blank' : ''}`}>
-        {renderEnonceText(enonce, fills, blankStyle)}
+        {renderEnonceText(enonce, fills, blankStyle, true)}
       </span>
       <TcfPoints points={points} />
       {trailing}

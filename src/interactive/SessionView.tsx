@@ -1,3 +1,4 @@
+import { renderActivityPrompt } from '@/components/sheet-copy'
 import {playPrompt} from './domain/presentation'
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { questionsForRound, roundsFor } from './domain/plan'
@@ -298,7 +299,7 @@ function ActiveSessionView({
               const voteDetails = vote && <><ManualVoteView question={q} vote={vote} offset={offset} />{!a.skipped && manualTotal(vote) > 0 && game.corrections[q.id]?.choiceId && <p>D’après votre comptage : {vote.counts[game.corrections[q.id]!.choiceId!] ?? 0} vote(s) sur {manualTotal(vote)} sur la bonne carte.</p>}</>
               return (
                 <Fragment key={q.id}><p>
-                  <b>{playPrompt(q.prompt)}</b>
+                  <b>{renderActivityPrompt(playPrompt(q.prompt))}</b>
                   <span> · {label}</span>
                 </p>
                 {vote && (vote.shared ? <section className="ci-vote-summary" aria-label={`Vote compté manuellement : ${playPrompt(q.prompt)}`}>{voteDetails}</section> : <details className="ci-vote-summary"><summary>Vote compté manuellement · afficher sur cet écran</summary>{voteDetails}</details>)}
@@ -316,14 +317,14 @@ function ActiveSessionView({
                 const question = game.questions.find(q => q.id === result.questionId)
                 const resultLabel = result.skipped ? 'passée' : result.manual === 'retry' ? 'à revoir' : 'corrigée'
                 const badge = header.teacherBadges && attempt.teacherBadges?.[result.questionId]
-                return <p key={result.questionId}>{question?.prompt} · {resultLabel}{badge && ' · Bien expliqué'}</p>
+                return <p key={result.questionId}>{renderActivityPrompt(question?.prompt)} · {resultLabel}{badge && ' · Bien expliqué'}</p>
               }) : <p>Tentative relancée avant correction.</p>}
               {Object.keys(attempt.manualVotes).length > 0 && <p>Comptage de cet essai conservé.</p>}
               <span className="ci-sr-only">Essai archivé {i + 1}</span>
             </section>)}
           </details>}
           {state.mode === 'class' && <SessionObservations note={state.note} onSave={(note) => dispatch({ type: 'SESSION_NOTE_SET', note })} />}
-          <section className="ci-summary-print-only">{state.note && <><h2>Observations</h2><p>{state.note}</p></>}{game.questions.filter((q) => state.manualVotes[q.id]).map((q) => <div key={q.id}><h2>{playPrompt(q.prompt)}</h2><ManualVoteView question={q} vote={state.manualVotes[q.id]!} /></div>)}</section>
+          <section className="ci-summary-print-only">{state.note && <><h2>Observations</h2><p>{state.note}</p></>}{game.questions.filter((q) => state.manualVotes[q.id]).map((q) => <div key={q.id}><h2>{renderActivityPrompt(playPrompt(q.prompt))}</h2><ManualVoteView question={q} vote={state.manualVotes[q.id]!} /></div>)}</section>
           <div className="ci-toolbar">
             <button onClick={() => exportSession()}>Exporter la séance</button>
             {context.current?.reference.kind === 'pool' && <button onClick={() => exportSession(true)}>Exporter avec le pool</button>}
@@ -669,7 +670,7 @@ function PlayingRound({
             {!solo && <div className="ci-control-end">{reveal && state.revealedAt !== undefined && <RetractRevealButton key={state.revealedAt} revealedAt={state.revealedAt} disabled={blocked} onRetract={() => dispatch({ type: 'UNREVEAL', roundId })} />}
             <IconButton className="ci-teacher-action" icon="finish" label="Terminer la séance" disabled={locked} onClick={() => setConfirmation('finish')} /></div>}
             {solo&&!state.paused&&<IconButton className="ci-solo-pause" icon="pause" label="Pause" onClick={()=>dispatch({type:'PAUSE'})}/>}
-            {solo && (reveal ? <BetweenQuestionsTimer key={timer.feedbackSeconds} seconds={timer.feedbackSeconds} roundId={roundId} attempt={runtime.attempt} initialClock={initialClock} suspended={suspended || readingTranscript || !!readingModel || annotationOpen} onClock={onClock} onNext={() => dispatch({ type: 'NEXT' })} /> : questions[0]?.mode === 'memory' ? <p className="ci-sr-only">Retrouve toutes les paires pour continuer.</p> : questions[0]?.mode === 'choice' ? <p role="status">{timer.enabled ? 'Choisis une réponse avant la fin du temps.' : 'Choisis une réponse à ton rythme.'}</p> : <><p role="status">{timer.enabled ? 'Activité ouverte : compare ta réponse au modèle à la fin du temps.' : 'Activité ouverte : prépare ta réponse, puis compare-la au modèle.'}</p>{!timer.enabled && <button className="ci-primary" onClick={() => dispatch({ type: 'TIMEOUT' })}>Voir le modèle</button>}</>)}
+            {solo && (reveal ? <BetweenQuestionsTimer key={timer.feedbackSeconds} seconds={timer.feedbackSeconds} roundId={roundId} attempt={runtime.attempt} initialClock={initialClock} suspended={suspended || readingTranscript || !!readingModel || annotationOpen} onClock={onClock} onNext={() => dispatch({ type: 'NEXT' })} /> : questions[0]?.mode === 'memory' ? <p className="ci-sr-only">Retrouve toutes les paires pour continuer.</p> : questions[0]?.mode === 'choice' ? <p role="status"><strong>Choisissez</strong>{timer.enabled ? ' une réponse avant la fin du temps.' : ' une réponse à votre rythme.'}</p> : <><p role="status">{timer.enabled ? 'Activité ouverte : compare ta réponse au modèle à la fin du temps.' : 'Activité ouverte : prépare ta réponse, puis compare-la au modèle.'}</p>{!timer.enabled && <button className="ci-primary" onClick={() => dispatch({ type: 'TIMEOUT' })}>Voir le modèle</button>}</>)}
           </footer>
         </div>
         {readingTranscript && transcript && !suspended && !locked && <TextReadingDialog title="Transcription de l’écoute" text={transcript} onClose={() => setReadingTranscript(false)} />}

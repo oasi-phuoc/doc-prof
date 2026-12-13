@@ -3,6 +3,7 @@ import type {GrammarQuestion} from '@/grammaire/curriculum/types'
 import {grammarReadingChild} from '@/grammaire/curriculum/items'
 import { GrammarImageSupports } from '@/components/grammar/GrammarImageSupports'
 import { GrammarSentence } from './grammar-fields'
+import { renderActivityPrompt } from '@/components/sheet-copy'
 
 export function GrammarReadingView({question:q,mode}:{question:GrammarQuestion;mode:PreviewMode}) {
   const u=q.unit,corrected=mode==='answers'
@@ -18,7 +19,7 @@ export function GrammarReadingView({question:q,mode}:{question:GrammarQuestion;m
   </div>
   const options=q.readingOptions?.[child.id]
   return <div className={`grammar-question grammar-reading-question${u.responseLines===1?'':' grammar-two-lines'}${child.writingTask?' grammar-reading-writing':''}`} data-reading-question-id={child.id}>
-    <p><GrammarSentence text={child.prompt} answer={corrected?child.answers[0]:undefined}/></p>
+    <p>{child.prompt.includes('___') ? <GrammarSentence text={child.prompt} answer={corrected?child.answers[0]:undefined}/> : renderActivityPrompt(child.prompt)}</p>
     {child.response==='choice'?<ul className="grammar-choices" aria-label="Propositions">{options?.map((o,index)=><li key={o.id}>
       <span className="grammar-choice-box" aria-hidden="true" data-worksheet-checked={corrected&&child.answers.includes(o.text) || undefined} /> <b>{String.fromCharCode(65+index)}.</b> {o.text}
     </li>)}</ul>:<div className="grammar-written-response"><span className={`answer-line-field${corrected?' filled':''}`}>{corrected?(child.writingTask?'Modèle possible : '+child.answers[0]:child.answers.join(' / ')):'\u00a0'}</span></div>}

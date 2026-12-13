@@ -4,7 +4,7 @@ import { animalLegPicture, problemIllustrations, problemNetDimensions } from '@/
 import { fmt } from '@/math/column-arith'
 import type { ProblemActionSequence } from '@/math/problem-action-sequences'
 import type { MathItem } from '@/math/types'
-import { renderMathInstructionWords } from '@/components/sheet-copy'
+import { renderMathInstructionWords, renderMathInstruction } from '@/components/sheet-copy'
 import './grouped-problem-illustrations.css'
 
 export function GroupedProblemPrompt({ text, question, paragraph = false, illustrated = false }: {
@@ -31,7 +31,7 @@ export function GroupedProblemPrompt({ text, question, paragraph = false, illust
   return <>
     {text && render(text)}
     {text && question && !paragraph && <br />}
-    {question && <strong className="problem-question">{render(question)}</strong>}
+    {question && <strong className="problem-question">{renderMathInstruction(question)}</strong>}
   </>
 }
 
@@ -51,7 +51,7 @@ export function GroupedProblemActionSequence({ sequence }: {
     </div>
     {statement && <p className="problem-prompt problem-action-statement" data-problem-presentation="images">{renderMathInstructionWords(statement)}</p>}
     <p className="problem-prompt problem-action-question" data-problem-presentation="images">
-      <strong className="problem-question">{renderMathInstructionWords(question)}</strong>
+      <strong className="problem-question">{renderMathInstruction(question)}</strong>
     </p>
   </>
 }

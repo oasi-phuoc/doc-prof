@@ -1,3 +1,4 @@
+import { renderSheetCopy } from '@/components/sheet-copy'
 import { useId } from 'react'
 import { RECTANGLE_MEASURES_TYPE, TRANSLATION_GRID, TRANSLATION_PRACTICE_TYPE, translatePoint } from '@/math/guided-practice'
 import type { MathItem, PreviewMode } from '@/math/types'
@@ -75,7 +76,7 @@ export function TranslationPractice({ practice, mode }: {
     <div className="math-geometry-pilot math-translation-practice">
       <p>Déplacez chaque sommet.</p>
       <p>Allez de {moveText(vector, 0)}, puis de {moveText(vector, 1)}.</p>
-      <p>Reliez les trois nouveaux points.</p>
+      <p>{renderSheetCopy("Reliez les trois nouveaux points.", true)}</p>
       <RasterDiagram className="math-translation-drawing" viewBox={`0 0 ${px(columns) + 14} ${px(rows) + 14}`} role="img" aria-label={`Triangle ABC sur quadrillage. Déplacement de ${moveText(vector, 0)} et de ${moveText(vector, 1)}.${show ? ' Le triangle A′B′C′ montre le résultat.' : ''}`}>
         <defs>
           <marker id={marker} markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto">

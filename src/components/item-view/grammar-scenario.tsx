@@ -1,3 +1,4 @@
+import { renderSheetCopy } from '@/components/sheet-copy'
 import type { PreviewMode } from '@/math/types'
 import type { GrammarQuestion } from '@/grammaire/curriculum/types'
 import { grammarScenarioChild } from '@/grammaire/curriculum/scenario'
@@ -28,9 +29,9 @@ export function GrammarScenarioView({question:q,mode}:{question:GrammarQuestion;
     </p>)}</div>:null}
     {u.contract==='open'?<>
       {!corrected?<>
-        <p className="grammar-production-task">{u.task}</p>
+        <p className="grammar-production-task">{renderSheetCopy(u.task, true)}</p>
         <p><b>Pour poursuivre l’échange :</b></p>
-        <ul className="grammar-scenario-follow-ups">{u.followUps.map((s,i)=><li key={i}>{s}</li>)}</ul>
+        <ul className="grammar-scenario-follow-ups">{u.followUps.map((s,i)=><li key={i}>{renderSheetCopy(s, true)}</li>)}</ul>
       </>:null}
       {corrected?<>
         <p className="grammar-model-label">Exemple de dialogue — d’autres formulations sont possibles.</p>

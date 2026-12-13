@@ -1,4 +1,5 @@
-import { mathColorNames, mathInstructionLines, mathInstructionVerbs } from '@/math/instructions'
+import { mathColorNames, mathInstructionLines } from '@/math/instructions'
+import { activityWordParts, formalActivityWording, imperativeVerbs, isActivityPrompt } from '@/lib/activity-wording'
 import { Fragment, type ReactNode } from 'react'
 
 /** Icône sonnerie (consignes CO : [[bell]]). */
@@ -26,18 +27,6 @@ const EM_ITEM =
   /^\[\[em\]\](\d{1,3}[.)]|\(\d{1,3}\)|[•·]|[-–—])\[\[\/em\]\]\s*([\s\S]*)$/
 const PLAIN_NUM = /^(\d{1,3}[.)]|\(\d{1,3}\))\s+([\s\S]*)$/
 const PLAIN_BULLET = /^([•·]|[-–—])\s+([\s\S]*)$/
-const instructionVerbs = [
-  'accordez', 'ajoutez', 'associez', 'barrez', 'calculez', 'changez', 'cherchez', 'choisissez', 'classez',
-  'cochez', 'coloriez', 'commence', 'comparez', 'complétez', 'comptez', 'conjuguez', 'construisez', 'contient',
-  'convertissez', 'copiez', 'corrigez', 'décomposez', 'décrivez', 'dessinez', 'dites', 'écoutez', 'écrivez',
-  'entend(?:ez)?', 'entourez', 'estimez', 'évaluez', 'expliquez', 'faites', 'formez', 'identifiez', 'indiquez',
-  'justifiez', 'légendez', 'lisez', 'mesurez', 'mettez', 'nommez', 'notez', 'observez', 'ordonnez', 'placez',
-  'posez', 'préparez', 'prononcez', 'racontez', 'rangez', 'réécrivez', 'regardez', 'reliez', 'remettez',
-  'remplacez', 'remplissez', 'repérez', 'répétez', 'répondez', 'reproduisez', 'résolvez', 'séparez',
-  'simplifiez', 'soulignez', 'tracez', 'transformez', 'trouvez', 'utilisez', 'vérifiez', 'vient',
-]
-const INSTRUCTION_VERBS = new RegExp(`(?<!\\p{L})(${instructionVerbs.join('|')})(?!\\p{L})`, 'giu')
-
 /** Ligne qui commence par une puce ou une numérotation (`1.` , `(2)`, `[[em]]3.[[/em]]`). */
 export function parseListLine(line: string): ListLine | null {
   const em = EM_ITEM.exec(line)
@@ -51,12 +40,15 @@ export function parseListLine(line: string): ListLine | null {
 
 /** Marqueurs `[[em]]` et `[[bell]]` dans une consigne ou un texte. */
 function renderInline(text: string, boldVerbs = false, math = false): ReactNode {
-  const plain = (value: string) => math ? renderMathInstructionWords(value)
-    : boldVerbs ? value.split(INSTRUCTION_VERBS).map((part, index) =>
-      index % 2 ? <strong key={index}>{part}</strong> : part) : value
-  if (!text.includes('[[')) return plain(text)
+  const plain = (value: string) => {
+    if (!boldVerbs) return value
+    return activityWordParts(value).map(({ text: part, bold }, index) =>
+      bold ? <strong key={index} data-instruction-color={math ? instructionColor(part) : undefined}>{part}</strong>
+        : math ? <Fragment key={index}>{renderMathInstructionWords(part)}</Fragment> : part)
+  }
+  if (!text.includes('[[') && !text.includes('**')) return plain(text)
   const parts: ReactNode[] = []
-  const re = /\[\[em\]\]([\s\S]*?)\[\[\/em\]\]|\[\[b\]\]([\s\S]*?)\[\[\/b\]\]|\[\[c\]\]([\s\S]*?)\[\[\/c\]\]|\[\[bell\]\]/g
+  const re = /«[^»]*»|“[^”]*”|"[^"\n]*"|\[\[em\]\]([\s\S]*?)\[\[\/em\]\]|\[\[b\]\]([\s\S]*?)\[\[\/b\]\]|\[\[c\]\]([\s\S]*?)\[\[\/c\]\]|\[\[bell\]\]|\*\*([^*]+)\*\*/g
   let last = 0
   let match: RegExpExecArray | null
   let key = 0
@@ -64,16 +56,18 @@ function renderInline(text: string, boldVerbs = false, math = false): ReactNode 
     if (match.index > last) parts.push(<Fragment key={`text-${key++}`}>{plain(text.slice(last, match.index))}</Fragment>)
     if (match[0] === '[[bell]]') {
       parts.push(<InstructionBellIcon key={`bell-${key++}`} />)
-    } else if (match[2] != null) {
-      parts.push(<strong key={`b-${key++}`}>{match[2]}</strong>)
+    } else if (match[2] != null || match[4] != null) {
+      parts.push(<strong key={`b-${key++}`}>{match[2] ?? match[4]}</strong>)
     } else if (match[3] != null) {
       parts.push(<strong className="csc-symbol" key={`c-${key++}`}>{match[3]}</strong>)
-    } else {
+    } else if (match[1] != null) {
       parts.push(
         <span className="det-choice" key={`em-${key++}`}>
           {match[1]}
         </span>,
       )
+    } else {
+      parts.push(match[0])
     }
     last = match.index + match[0].length
   }
@@ -85,9 +79,11 @@ function renderInline(text: string, boldVerbs = false, math = false): ReactNode 
  * Consigne ou texte : les lignes numérotées ou à puces deviennent une liste
  * à taquet (numéro à droite, texte aligné, retour à la ligne sous le texte).
  */
-export function renderSheetCopy(text: string, boldVerbs = false): ReactNode {
+export function renderSheetCopy(text: string | undefined, boldVerbs = false): ReactNode {
+  if (!text) return text
+  if (boldVerbs) text = formalActivityWording(text)
   const determinant = 'Complétez avec les déterminants '
-  if (text.startsWith(determinant) && !text.includes('[[')) {
+  if (text === determinant + 'l’, le, la ou les.') {
     return (
       <>
         {renderInline(determinant, boldVerbs)}
@@ -127,7 +123,7 @@ export function renderSheetCopy(text: string, boldVerbs = false): ReactNode {
         {items.map((item, j) => (
           <span className="sheet-num-li" key={j}>
             <span className={`sheet-num-marker${item.em ? ' det-choice' : ''}`}>{item.marker}</span>
-            <span className="sheet-num-text">{renderInline(item.rest, boldVerbs)}</span>
+            <span className="sheet-num-text">{renderInline(boldVerbs ? formalActivityWording(item.rest) : item.rest, boldVerbs)}</span>
           </span>
         ))}
       </span>,
@@ -136,11 +132,16 @@ export function renderSheetCopy(text: string, boldVerbs = false): ReactNode {
   return <Fragment>{out}</Fragment>
 }
 
+function instructionColor(text: string): string | undefined {
+  const word = text.toLowerCase()
+  return Object.hasOwn(mathColorNames, word) ? mathColorNames[word] : undefined
+}
+
 export function renderMathInstructionWords(text: string): ReactNode {
   return text.split(/(\p{L}+)/u).map((part, index) => {
     const word = part.toLowerCase()
-    const color = Object.hasOwn(mathColorNames, word) ? mathColorNames[word] : undefined
-    return color || mathInstructionVerbs.has(word)
+    const color = instructionColor(word)
+    return color || imperativeVerbs.has(word)
       ? <strong key={index} data-instruction-color={color}>{part}</strong>
       : part
   })
@@ -150,6 +151,17 @@ export function renderMathInstruction(text: string): ReactNode {
   return mathInstructionLines(text).map((line, index) => <Fragment key={index}>
     {index > 0 && <br />}{renderInline(line, true, true)}
   </Fragment>)
+}
+
+/** Formats verbs in text already split by a specialised notation renderer. */
+export function renderActivityWords(text: string): ReactNode {
+  return renderInline(text, true)
+}
+
+/** For fields that may instead contain an example or a sentence to complete. */
+export function renderActivityPrompt(text?: string): ReactNode {
+  if (!text) return text
+  return isActivityPrompt(text) ? renderInline(formalActivityWording(text), true) : text
 }
 
 export function SheetCopy({ text, boldVerbs }: { text: string; boldVerbs?: boolean }) {

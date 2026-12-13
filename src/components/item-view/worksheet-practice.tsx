@@ -1,6 +1,6 @@
 import { FractionAnswerBlank, FractionStack, FractionView } from '@/components/math/FractionView'
 import { fmt } from '@/math/column-arith'
-import { renderMathInstruction, renderMathInstructionWords } from '@/components/sheet-copy'
+import { renderMathInstruction, renderMathInstructionWords, renderActivityPrompt } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
 import { PERCENTAGE_PRODUCTS, percentageBenchmarkCalculation, percentageBenchmarks, percentageDiscount, type PercentagePractice } from '@/math/percentage-practice'
@@ -203,7 +203,7 @@ function PrioritySquare({ puzzle, show }: { puzzle: NonNullable<WorksheetPractic
 function FractionTrackView({ track, rows, show }: { track: PracticeTrack; rows: WorksheetPractice['rows']; show: boolean }) {
   return <div className="fraction-track-practice">
     {[true, false].map((given, index) => <div className="fraction-track-question" key={index}>
-      <p>{rows?.[index]?.question}</p>
+      <p>{renderActivityPrompt(rows?.[index]?.question ?? '')}</p>
       <div className="fraction-track-entries">{track.points.filter(point => Boolean(point.given) === given).map(point =>
         <span className="fraction-track-entry" key={point.label}>
           <b className="fraction-letter" data-fraction-color={track.points.indexOf(point)}>{point.label}</b>

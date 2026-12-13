@@ -1,4 +1,4 @@
-import { renderMathInstruction } from '@/components/sheet-copy'
+import { renderMathInstruction, renderActivityPrompt } from '@/components/sheet-copy'
 import type { CoordShape, MathItem, PreviewMode } from '@/math/types'
 import { resolvePromptPlaceholders } from '@/tpm/libre-recalc'
 import { NamingFigure } from './naming-figure'
@@ -47,7 +47,7 @@ export function GeoBlock({
     return (
       <div className={`geo-block geo-dual${item.geoDualTight ? ' is-tight' : ''}${stack ? ' is-cfr-stack' : ''}${readableGeo ? ' has-readable-geo' : ''}`} aria-label="Figure et calcul">
         {promptText ? (
-          readableGeo ? <p className="geo-problem-prompt">{statement}{question && <>{'\n\n'}<strong>{question}</strong></>}</p>
+          readableGeo ? <p className="geo-problem-prompt">{statement}{question && <>{'\n\n'}<strong>{renderActivityPrompt(question)}</strong></>}</p>
             : <p className="column-prompt">{mathInstructions ? renderMathInstruction(promptText) : promptText}</p>
         ) : null}
         <div className="geo-dual-top">
@@ -300,7 +300,7 @@ export function CoordBlock({
           </div>
         </div>
       ) : null}
-      {isConstruct && scene?.hideAxes && item.prompt && <p className="column-prompt">{item.prompt}</p>}
+      {isConstruct && scene?.hideAxes && item.prompt && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
       <CoordGrid
         cellScale={csc ? 2 : 1}
         paddedLabels={csc}
@@ -365,7 +365,7 @@ export function CoordBlock({
           </div>
         ) : null}
         {item.prompt && questions.length === 0 && !columns && !isConstruct ? (
-          <p className="column-prompt">{item.prompt}</p>
+          <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>
         ) : null}
         {questions.length > 0 ? (
           <div

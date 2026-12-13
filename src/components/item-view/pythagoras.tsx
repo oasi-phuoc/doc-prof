@@ -1,4 +1,4 @@
-import { renderMathInstruction } from '@/components/sheet-copy'
+import { renderMathInstruction, renderActivityPrompt } from '@/components/sheet-copy'
 import { pythagorasDiagramAlt, pythagorasDrawing } from '@/math/pythagoras-drawings'
 import { pythagorasContext, pythagorasCorrection, triangleCheck, triangleSideNames, type PythagorasPractice } from '@/math/pythagoras'
 import { MeasurementDrawing } from './measurement-workshop'
@@ -18,7 +18,7 @@ export function PythagorasView({ exercise, show }: { exercise: PythagorasPractic
     const { subject, question, answer, calculation } = pythagorasContext(exercise)
     return <div className="practice-math-card pythagoras-card pythagoras-situation">
       <p>{subject}</p>
-      <p className="pythagoras-question">{question}{exercise.round && <> {renderMathInstruction('Arrondissez au dixième de mètre.')}</>}</p>
+      <p className="pythagoras-question">{renderActivityPrompt(question)}{exercise.round && <> {renderMathInstruction('Arrondissez au dixième de mètre.')}</>}</p>
       <div className="pythagoras-situation-layout">
         {drawing}
         <PythagorasWork steps={calculation} show={show} />

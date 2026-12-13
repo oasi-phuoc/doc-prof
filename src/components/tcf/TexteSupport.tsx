@@ -6,7 +6,7 @@ import { CePoster } from './CePoster'
 import { useWorksheetImageSources } from '@/components/WorksheetImage'
 import { TcfImage } from './TcfImage'
 import type { ReactNode } from 'react'
-import { SheetCopy } from '@/components/sheet-copy'
+import { SheetCopy, renderActivityPrompt } from '@/components/sheet-copy'
 import type { PreviewMode } from '@/math/types'
 import {
   associationAnswersFromExercise,
@@ -97,7 +97,7 @@ export function OralDescriptionPanel({ exercise }: { exercise: OralCorrectionExe
       {themeQuestions.map(({ title, questions }, index) => <section key={`${index}:${title}`}>
         <h3>{title}</h3>
         <ul className="tcf-theme-questions">
-          {questions.map(question => <li key={question}>{question}</li>)}
+          {questions.map(question => <li key={question}>{renderActivityPrompt(question)}</li>)}
         </ul>
       </section>)}
     </section>
@@ -108,7 +108,7 @@ export function OralDescriptionPanel({ exercise }: { exercise: OralCorrectionExe
       <OralDescriptionImages images={images} />
       <ol className={`tcf-oral-description-answers${images.length > 0 && observations.length === 5 ? ' is-visual' : ''}`}>
         {observations.map(({ question, answer, steps, points, habits }) => <li key={question}>
-          <strong>{question}</strong>
+          <strong>{renderActivityPrompt(question)}</strong>
           {answer && <p>{answer}</p>}
           {habits && <p>{habits}</p>}
           {steps && steps.length > 0 && <ol className="tcf-oral-description-steps">
@@ -187,8 +187,8 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
         </>}
         {matching && ceCfrMatchingPart !== 'documents' ? <>
           <p className="tcf-cfr-people-instruction">
-            Pour chaque personne, écrivez le numéro du document qui lui correspond.{' '}
-            <strong>Laissez deux lignes sans réponse.</strong>
+            Pour chaque personne, <strong>écrivez</strong> le numéro du document qui lui correspond.{' '}
+            <strong>Laissez</strong> deux lignes sans réponse.
           </p>
           <table className="tcf-assoc-people tcf-cfr-people">
             <thead><tr><th scope="col">{documents.profileTitle}</th><th scope="col">{matching.label}</th></tr></thead>
@@ -583,7 +583,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
           {ex.support.questions?.length ? (
             <ul className="tcf-po-questions">
               {ex.support.questions.map((q) => (
-                <li key={q}>{q}</li>
+                <li key={q}>{renderActivityPrompt(q)}</li>
               ))}
             </ul>
           ) : null}
