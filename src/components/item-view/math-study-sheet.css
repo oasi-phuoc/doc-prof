@@ -36,6 +36,12 @@
 .math-study-balances { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2mm; text-align: center; }
 .math-study-balances .picture-scale { display: block; width: min(100%, 39mm); margin-inline: auto; }
 .math-study-balances p { margin: 1mm 0 0; }
+.math-study-superposition { display: grid; gap: 2mm; }
+.math-study-superposition-example {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2mm;
+}
+.math-study-superposition-example p { margin: .2em 0 0; }
+.math-study-superposition-example .measurement-drawing { width: min(100%, 75mm); margin: 0 auto; }
 
 .math-study-discovery figure > img {
   display: block;

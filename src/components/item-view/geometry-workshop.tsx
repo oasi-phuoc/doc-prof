@@ -48,7 +48,7 @@ function plot(panel: WorkshopPanel, solved: boolean, answerColor: string | undef
     ctx.fill()
     ctx.globalAlpha = 1
   })
-  if (panel.grid) {
+  if (panel.grid && !(superpositionSize && panel.label === 'Modèle')) {
     ctx.save()
     if (panel.fill && polygons[0]) {
       path(polygons[0],true)

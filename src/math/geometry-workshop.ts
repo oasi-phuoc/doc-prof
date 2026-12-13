@@ -264,7 +264,7 @@ function superpositionModel(source: WorkshopPath, variant: string | undefined, r
   const marks: WorkshopPath = [[-8, -8], [8, -3]]
   const flags = shuffle(rng, [true, false, true, false, false])
   const reference: WorkshopPanel = {
-    label: 'Modèle', paths: [transform(source, 0, scale)], scale, grid: flip ? undefined : 10, closed: true, fill: blue,
+    label: 'Modèle', paths: [transform(source, 0, scale)], scale, closed: true, fill: blue,
     points: flip ? transform(marks, 0, scale) : undefined,
   }
   const fills = shuffle(rng, [...superpositionColors])

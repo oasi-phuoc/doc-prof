@@ -158,6 +158,7 @@ import { COMMON_NUMBER_LISTS } from './common-number-lists'
 import { headingForSlice } from './page-break-heading'
 import { boundsSteps, decimalBoundsExerciseType, normalizeIntervalItems } from './number-intervals'
 import { appendMathExercisePages, usesMathAutoPagination, type AlgebraPageMetrics } from './worksheet-math-pagination'
+import { worksheetBlockColumns } from './worksheet-columns'
 
 /** CE instructions multi-docs → un bloc Exercice par document. */
 function expandTcfInstructionDocuments(page: PageConfig, seed: number): PageConfig {
@@ -1446,7 +1447,10 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   if (type === geometryPractice.units) return a5 ? 2 : TWO_UNITS_PER_SHEET
   if (type === MEASURE_UNIT_STRIP) return a5 ? 1 : UNIT_STRIPS_PER_SHEET
   if (type === MEASUREMENT_RULER) return a5 ? RULER_QUESTIONS_PER_SHEET / 2 : RULER_QUESTIONS_PER_SHEET
-  if (type === SUPERPOSITION_WORKSHOP) return a5 ? 1 : 2
+  if (type === SUPERPOSITION_WORKSHOP) {
+    const columns = worksheetBlockColumns(block)
+    return a5 && columns === 1 ? 1 : columns * 2
+  }
   if (block.items.some(item => item.worksheetPractice?.priority)) return 4
   if (type === DECIMAL_PLACE_VALUE) return a5 ? 1 : DECIMAL_PLACE_PAGE_CAPACITY
   if (isDecimalSurfaceCalculation(type)) return DECIMAL_SURFACE_CALCULATION_CAPACITY

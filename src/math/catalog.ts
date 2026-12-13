@@ -967,7 +967,8 @@ export const exerciseTypes: ExerciseType[] = [
   t('figures-angles', SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître des angles aigus, droits et obtus dans différentes orientations.', 'Indiquez si chaque angle est aigu, droit ou obtus.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
-  geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures', 'Reconnaître des figures de mêmes dimensions par déplacement ou retournement.', 2, 4),
+  { ...geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures',
+    'Reconnaître des figures de mêmes dimensions par déplacement ou retournement.', 2, 4), preferredColumns: 2 },
   t(MEASUREMENT_RULER, MEASUREMENT_TOPIC, 'Lire les graduations', 'Lisez la longueur en mm, cm ou dm sur une règle de 10, 20 ou 30 cm.', 'Écrivez la longueur de chaque segment dans l’unité indiquée.', 'geo', {
     preferredColumns: 1, preferredCount: RULER_QUESTIONS_PER_SHEET, maxCount: RULER_QUESTIONS_PER_SHEET, supportsNumberRange: false,
   }),

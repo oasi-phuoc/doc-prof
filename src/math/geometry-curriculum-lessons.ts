@@ -16,6 +16,7 @@ type Content = {
   visualAlt: string
   studyDiagram?: MathTheoryLesson['studyDiagram']
   illustration?: string
+  studyContextAboveVisual?: true
   singleStudyPage?: true
 }
 
@@ -142,18 +143,20 @@ export const geometryCurriculumLessons = {
   'grandeurs-superposition': lesson({
     title: 'Comparer des figures par superposition',
     goal: 'Je reconnais deux figures qui ont les mêmes dimensions.',
-    words: [['Superposer', 'Placer une figure exactement sur une autre.'], ['Papier calque', 'Papier transparent pour reproduire et déplacer un tracé.']],
+    words: [['Superposer', 'Placer une figure exactement sur une autre.'], ['Papier calque', 'Papier transparent. Je peux copier une figure dessus.']],
     steps: [
-      'Je décalque la première figure. Je choisis un coin comme repère.',
-      'Je fais glisser le calque pour aligner ce coin avec celui de la deuxième figure.',
-      'Si besoin, je tourne ou je retourne le calque.',
+      'Je copie la figure et les deux croix sur le calque.',
+      'Je fais glisser le calque pour rapprocher les figures.',
+      'Si besoin, je tourne le calque sur la feuille ou je le retourne comme une page.',
+      'Je place le + sur le + et le × sur le ×.',
       'Je regarde tous les bords. S’ils se recouvrent exactement, les figures sont superposables.',
     ],
-    recall: 'En tournant une figure, ses longueurs et ses angles restent les mêmes.',
-    context: 'On vérifie si deux pièces découpées ont exactement la même forme.',
-    examples: [['Figure tournée', 'Tout le bord coïncide après avoir tourné le calque.', 'Les figures sont superposables.'], ['Figure agrandie', 'Un côté mesure 3 cm sur A et le côté correspondant mesure 6 cm sur B.', 'Les longueurs diffèrent. Les figures ne se superposent pas.']],
+    recall: 'La figure garde la même taille quand je la déplace, la tourne ou la retourne.',
+    context: 'Regardez le pied du L et les deux croix. Ils aident à repérer la position de la figure.',
+    examples: [['Figure retournée', 'Je retourne le calque. Les croix et tous les bords se recouvrent.', 'Les figures sont superposables.'], ['Figure agrandie', 'Le même côté mesure 3 cm sur A et 6 cm sur B.', 'Les figures ne se superposent pas.']],
     illustration: 'grandeurs-superposition',
-    visualAlt: 'Deux rectangles de même taille, avec un quart de tour entre les deux.',
+    studyContextAboveVisual: true,
+    visualAlt: 'Une forme en L glisse vers la droite, tourne d’un quart de tour ou est retournée. Le pied du L et les croix indiquent sa position.',
   }),
   'proprietes-rapporteur': lesson({
     title: 'Mesurer un angle avec le rapporteur',
