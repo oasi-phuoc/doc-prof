@@ -1,0 +1,3598 @@
+{
+  "gram-ex-b1-curriculum-p": [
+    {
+      "id": "gram-po-b1-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Deux arrivées au club de dessin\nVous connaissez votre ami. Vous rencontrez la responsable pour la première fois. Demandez où poser votre sac.\nPour le partenaire. L’un des deux amis travaille déjà dans l’atelier. La responsable accueille le nouveau et lui indique une place.",
+      "task": "Observez les quatre images. Où arrivent les deux amis ? À qui parlent-ils près du chevalet ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Appelez l’ami « tu » et adressez-vous à la responsable avec « vous ».",
+      "answers": [
+        "D’abord, un adulte arrive avec un ami. Ensuite, il lui parle près d’un chevalet. Puis, la responsable accueille le nouvel inscrit. À la fin, il lui pose une question.",
+        "A — Tu connais cet atelier ?\nB — Oui. Voici la responsable.\nA — Bonjour. Où est-ce que je peux poser mon sac, s’il vous plaît ?\nResponsable — Vous pouvez le poser ici."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit « tu » ou « vous » selon la personne à qui il parle."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b1-curriculum-p",
+        "position": 50,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b1-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/054b8428a8b35c0c2790f45e1a64f649728cb83beffbfdf2d88d2ed4cf7fba3e.webp",
+          "sha256": "054b8428a8b35c0c2790f45e1a64f649728cb83beffbfdf2d88d2ed4cf7fba3e",
+          "alt": "Un adulte arrive avec un ami.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/b3fadeed82651c3b5a661339d04b79fe9145cc9ff8d4a1640326c9afec02c0c3.webp",
+          "sha256": "b3fadeed82651c3b5a661339d04b79fe9145cc9ff8d4a1640326c9afec02c0c3",
+          "alt": "Il lui parle près d’un chevalet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/d5107be2aaa0c7c39fb81480cb6c577cffb8594b18d5ef6cfd76687576e62897.webp",
+          "sha256": "d5107be2aaa0c7c39fb81480cb6c577cffb8594b18d5ef6cfd76687576e62897",
+          "alt": "La responsable accueille le nouvel inscrit.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/3e588b675250c9443faecdfde1dc7ca25e275bfaf9c54627828a413c90246cde.webp",
+          "sha256": "3e588b675250c9443faecdfde1dc7ca25e275bfaf9c54627828a413c90246cde",
+          "alt": "Il lui pose une question.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Premier jour dans un atelier\nVous vouvoyez la personne responsable. Votre collègue vous propose de vous tutoyer.\nPour le partenaire. Le responsable présente le collègue. Le collègue propose de se tutoyer et invite l’apprentie à préparer la table.",
+      "task": "Observez les quatre images. Que porte la nouvelle apprentie ? Que prépare-t-elle avec son collègue ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Jouez l’accueil et choisissez le registre indiqué sur chaque rôle.",
+      "answers": [
+        "D’abord, une apprentie entre avec un badge vierge. Ensuite, elle salue le responsable. Puis, un collègue lui tend une chaise. À la fin, ils préparent la table ensemble.",
+        "A — Bonjour. Vous êtes responsable de l’atelier ?\nResponsable — Oui. Voici votre collègue.\nB — Bonjour ! On peut se tutoyer.\nA — D’accord. Tu veux que je prépare la table ?"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit « tu » ou « vous » selon la personne à qui il parle."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b1-curriculum-p",
+        "position": 51,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b1-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b6457a048765446dbdb6d9d4e1a0f79dcd377535fb03027a91c02d42d2266929.webp",
+          "sha256": "b6457a048765446dbdb6d9d4e1a0f79dcd377535fb03027a91c02d42d2266929",
+          "alt": "Une apprentie entre avec un badge vierge.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/85910bb35e757e884e9ace7e7163173a8393de90c5dfa887f33e270dcf9558c2.webp",
+          "sha256": "85910bb35e757e884e9ace7e7163173a8393de90c5dfa887f33e270dcf9558c2",
+          "alt": "Elle salue le responsable.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/5659bb389c99203d54187ab4a512e6fe3968046be06be745002d118470223819.webp",
+          "sha256": "5659bb389c99203d54187ab4a512e6fe3968046be06be745002d118470223819",
+          "alt": "Un collègue lui tend une chaise.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/eb8db49860ce6f2d599fcee13f61b564df408088e5f9cc9792b56b0758481f81.webp",
+          "sha256": "eb8db49860ce6f2d599fcee13f61b564df408088e5f9cc9792b56b0758481f81",
+          "alt": "Ils préparent la table ensemble.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une voisine et son enfant dans l’escalier\nVous vouvoyez votre voisine et vous tutoyez son enfant, qui va à l’école.\nPour le partenaire. La voisine accompagne son enfant. Ils sortent de l’immeuble ensemble.",
+      "task": "Observez les quatre images. Qui se rencontre dans le hall ? Qui tient la porte à la fin ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Posez une question à l’adulte, puis une autre à l’enfant.",
+      "answers": [
+        "D’abord, un habitant sort avec un sac. Ensuite, il croise sa voisine adulte. Puis, l’enfant de la voisine le salue. À la fin, il tient la porte aux deux.",
+        "A — Bonjour, vous sortez aussi ?\nVoisine — Oui, on va à l’école.\nA — Tu y vas avec ta maman ?\nEnfant — Oui. Merci pour la porte !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit « tu » ou « vous » selon la personne à qui il parle."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b1-curriculum-p",
+        "position": 52,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b1-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8c4584165d6d43360eff3fbe1fab84f03139255c6effb840d131214cc8438818.webp",
+          "sha256": "8c4584165d6d43360eff3fbe1fab84f03139255c6effb840d131214cc8438818",
+          "alt": "Un habitant sort avec un sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/242d3c59d33fac03ab4f498a628e57f815df5e145d3ce627a923a9d40acd1cb0.webp",
+          "sha256": "242d3c59d33fac03ab4f498a628e57f815df5e145d3ce627a923a9d40acd1cb0",
+          "alt": "Il croise sa voisine adulte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/a7a57059481c924dc1b692c6db32525c8e53a9133724a80552ba01f477975d44.webp",
+          "sha256": "a7a57059481c924dc1b692c6db32525c8e53a9133724a80552ba01f477975d44",
+          "alt": "L’enfant de la voisine le salue.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/9128f353bb697881ab03302e4c9cc625cc8172541fa1fe8ae160dbc25c8f966e.webp",
+          "sha256": "9128f353bb697881ab03302e4c9cc625cc8172541fa1fe8ae160dbc25c8f966e",
+          "alt": "Il tient la porte aux deux.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Dire qu’on peut se tutoyer\nVous vous rencontrez à l’accueil des bénévoles. Vous commencez par vous vouvoyer. Si l’autre accepte, vous passez à « tu ».\nPour le partenaire. Vous commencez par vous vouvoyer. L’autre bénévole accepte de passer à « tu » et propose de monter la table ensemble.",
+      "task": "Observez les quatre images. Que se montrent les bénévoles ? Quel meuble préparent-ils ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Proposez « On peut se dire tu ? » et reprenez la présentation.",
+      "answers": [
+        "D’abord, deux bénévoles se rencontrent devant des cartons. Ensuite, l’un montre une étiquette de rôle. Puis, ils échangent un sourire et un geste d’accord. À la fin, ils montent ensemble une table.",
+        "A — Bonjour. Vous êtes ici pour aider ?\nB — Oui. On peut se tutoyer ?\nA — Bien sûr. Tu veux monter la table avec moi ?\nB — Oui, allons-y."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit « tu » ou « vous » selon la personne à qui il parle."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b1-curriculum-p",
+        "position": 53,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b1-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/514dcb79f27c388985da3b7904f6b64f75125e48b24315a1c6fd93f7188b980b.webp",
+          "sha256": "514dcb79f27c388985da3b7904f6b64f75125e48b24315a1c6fd93f7188b980b",
+          "alt": "Deux bénévoles se rencontrent devant des cartons.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/de9a94beb175f1137e4168bcd24525f3fc9b53eb400f446524b9292d9ff111c7.webp",
+          "sha256": "de9a94beb175f1137e4168bcd24525f3fc9b53eb400f446524b9292d9ff111c7",
+          "alt": "L’un montre une étiquette de rôle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/1f5d0300cf0c820b5ad0454cddd273c4eb42b87b0cef77c157eddff03ec975d7.webp",
+          "sha256": "1f5d0300cf0c820b5ad0454cddd273c4eb42b87b0cef77c157eddff03ec975d7",
+          "alt": "Ils échangent un sourire et un geste d’accord.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/618a0c4864f3222fad281347f6b576c8a1033cce85acb0892d88cbf04f8176cf.webp",
+          "sha256": "618a0c4864f3222fad281347f6b576c8a1033cce85acb0892d88cbf04f8176cf",
+          "alt": "Ils montent ensemble une table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un téléphone prêté à un ami\nVous êtes au café avec une amie. Vous avez besoin de son téléphone et vous le lui rendez après votre appel.\nPour le partenaire. L’autre amie vous prête son téléphone. Elle en a de nouveau besoin avant de partir.",
+      "task": "Observez les quatre images. Où sont les deux amies ? Quel objet passe d’une personne à l’autre ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Demandez et rendez le téléphone en tutoyant votre amie.",
+      "answers": [
+        "D’abord, deux amies s’installent au café. Ensuite, l’une cherche son téléphone. Puis, l’autre lui tend le sien. À la fin, la première le lui rend avant de partir.",
+        "A — Tu peux me prêter ton téléphone ?\nB — Oui, tiens.\nA — Merci. Voilà ton téléphone.\nB — De rien."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit « tu » ou « vous » selon la personne à qui il parle."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b1-curriculum-p",
+        "position": 54,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b1-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1dd66f361c488bfe226f0ff6a75b2eb341373daba13563ddbc2bc79968f5991c.webp",
+          "sha256": "1dd66f361c488bfe226f0ff6a75b2eb341373daba13563ddbc2bc79968f5991c",
+          "alt": "Deux amies s’installent au café.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/b0f3e5adcdb44672df9c4dd0371773df714939bfff396e224e4e7071dd568e65.webp",
+          "sha256": "b0f3e5adcdb44672df9c4dd0371773df714939bfff396e224e4e7071dd568e65",
+          "alt": "L’une cherche son téléphone.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/eed6e033d468e853267ecdb06931c9e4759cdea8cdde29dd5fb758094a9c245f.webp",
+          "sha256": "eed6e033d468e853267ecdb06931c9e4759cdea8cdde29dd5fb758094a9c245f",
+          "alt": "L’autre lui tend le sien.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/68dca0f503e6cc7a67667a5ce1e1c8b7fd4f6b0b2e4026ab497db2cc39bfbbd4.webp",
+          "sha256": "68dca0f503e6cc7a67667a5ce1e1c8b7fd4f6b0b2e4026ab497db2cc39bfbbd4",
+          "alt": "La première le lui rend avant de partir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-06",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Demander une place libre à une inconnue\nVous vouvoyez la voyageuse. Le sac est à elle et elle accepte de le déplacer.\nPour le partenaire. Le sac appartient à la voyageuse. Elle peut le prendre sur ses genoux pour libérer la place.",
+      "task": "Observez les quatre images. Dans quel moyen de transport sont-elles ? Où la voyageuse met-elle son sac à la fin ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Demandez poliment si la place est libre.",
+      "answers": [
+        "D’abord, une personne cherche une place dans le train. Ensuite, elle voit un siège avec un sac. Puis, elle parle à la voyageuse. À la fin, la voyageuse déplace le sac.",
+        "A — Excusez-moi, cette place est libre ?\nB — Oui, je prends mon sac.\nA — Merci. Je peux m’asseoir ici ?\nB — Oui, bien sûr."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit « tu » ou « vous » selon la personne à qui il parle."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b1-curriculum-p",
+        "position": 55,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b1-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/9bb3a71392fc6fb7929c5e4efe21893f8ac6fe0ca23059261dc20f6404f7835c.webp",
+          "sha256": "9bb3a71392fc6fb7929c5e4efe21893f8ac6fe0ca23059261dc20f6404f7835c",
+          "alt": "Une personne cherche une place dans le train.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/60bebbf322c5eebdb24dabc933a46c85e4058739aa4a65e5674961c7df5e11bf.webp",
+          "sha256": "60bebbf322c5eebdb24dabc933a46c85e4058739aa4a65e5674961c7df5e11bf",
+          "alt": "Elle voit un siège avec un sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/1af0fc8df104cfa2af3b8d5ec3f24d44f3039050ea27d57e36d1ac88483545a3.webp",
+          "sha256": "1af0fc8df104cfa2af3b8d5ec3f24d44f3039050ea27d57e36d1ac88483545a3",
+          "alt": "Elle parle à la voyageuse.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/68cbc6e7ac927bb522ca0dec55e6d17c0a1ac35c0efc0d63ea7a7b725a4cc1d5.webp",
+          "sha256": "68cbc6e7ac927bb522ca0dec55e6d17c0a1ac35c0efc0d63ea7a7b725a4cc1d5",
+          "alt": "La voyageuse déplace le sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un groupe de camarades au portail\nVous tutoyez vos camarades. Vous posez d’abord une question à une seule personne, puis aux deux.\nPour le partenaire. Une camarade répond d’abord seule. Ensuite, les deux répondent qu’elles entrent dans la cour.",
+      "task": "Observez les quatre images. Combien d’élèves se retrouvent devant le portail ? Où vont-elles à la fin ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Employez « tu » pour une personne et « vous » pour le groupe.",
+      "answers": [
+        "D’abord, une élève rejoint deux camarades. Ensuite, elle s’adresse à l’une. Puis, elle se tourne vers les deux. À la fin, le groupe entre dans la cour.",
+        "A — Tu as ton sac ?\nB — Oui, je l’ai.\nA — Vous entrez avec moi ?\nLes deux — Oui, on y va."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit « tu » ou « vous » selon la personne à qui il parle."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b1-curriculum-p",
+        "position": 56,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b1-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/16c2b13318e32d98bfbd01298319d495030e6d4b1efc0372b12bc18a18362c38.webp",
+          "sha256": "16c2b13318e32d98bfbd01298319d495030e6d4b1efc0372b12bc18a18362c38",
+          "alt": "Une élève rejoint deux camarades.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/93ce6f32caa5c168fa278512927f83d77f5dcf054a37ab92dd5b25dfc0781d19.webp",
+          "sha256": "93ce6f32caa5c168fa278512927f83d77f5dcf054a37ab92dd5b25dfc0781d19",
+          "alt": "Elle s’adresse à l’une.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/4ba3d40e5b4b8424e571cf624e39668f69ca364eff64edc4f9252f590003ebb3.webp",
+          "sha256": "4ba3d40e5b4b8424e571cf624e39668f69ca364eff64edc4f9252f590003ebb3",
+          "alt": "Elle se tourne vers les deux.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/3d8d6960e264a074cee2cccae059afed03f5258ba16531a305af8a1a2e02e66f.webp",
+          "sha256": "3d8d6960e264a074cee2cccae059afed03f5258ba16531a305af8a1a2e02e66f",
+          "alt": "Le groupe entre dans la cour.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une première réservation par téléphone\nVous appelez un accueil pour réserver une place à l’atelier du samedi. Vous vouvoyez la personne au téléphone.\nPour le partenaire. À l’accueil, proposez une place le samedi à dix heures, puis vérifiez que l’heure convient.",
+      "task": "Observez les quatre images. Quels objets utilise la personne au téléphone ? Que fait-elle dans son carnet ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Demandez une information à la personne de l’accueil en la vouvoyant.",
+      "answers": [
+        "D’abord, un client sort son carnet. Ensuite, il appelle un accueil. Puis, il note la réponse. À la fin, il termine l’appel.",
+        "A — Bonjour, vous avez encore une place pour samedi ?\nB — Oui, à dix heures. Ça vous convient ?\nA — Oui. Je réserve pour dix heures, merci."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit « tu » ou « vous » selon la personne à qui il parle."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b1-curriculum-p",
+        "position": 57,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b1-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/11c7dcfb357b031170b0a5d0f9db575bd11365970d74fd8592d6e96199ec4844.webp",
+          "sha256": "11c7dcfb357b031170b0a5d0f9db575bd11365970d74fd8592d6e96199ec4844",
+          "alt": "Un client sort son carnet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/bb52d4213e2c4bd1c6c71abe4273512aca20ee709fd694ffadd8c859b7f7906d.webp",
+          "sha256": "bb52d4213e2c4bd1c6c71abe4273512aca20ee709fd694ffadd8c859b7f7906d",
+          "alt": "Il appelle un accueil.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/4a15a57432a0a64710e238b00884925da7827cd267e5bb96bea63a60d0a95221.webp",
+          "sha256": "4a15a57432a0a64710e238b00884925da7827cd267e5bb96bea63a60d0a95221",
+          "alt": "Il note la réponse.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/a449143fc2ea6bd7f397d89828d7f444218123875133282c8b1d3afa38740131.webp",
+          "sha256": "a449143fc2ea6bd7f397d89828d7f444218123875133282c8b1d3afa38740131",
+          "alt": "Il termine l’appel.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un parent et un entraîneur\nVous accompagnez votre enfant au terrain. Vous vouvoyez l’entraîneur et tutoyez votre enfant.\nPour le partenaire. L’enfant apporte le ballon. L’entraîneur indique où se trouve le terrain.",
+      "task": "Observez les quatre images. Quel objet tient l’enfant ? Qui indique la direction du terrain ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Demandez à chacun où aller en adaptant tu ou vous.",
+      "answers": [
+        "D’abord, un enfant pose son ballon. Ensuite, son parent salue l’entraîneur. Puis, le parent se tourne vers l’enfant. À la fin, l’entraîneur indique le terrain.",
+        "A — Bonjour, vous pouvez nous montrer le terrain ?\nEntraîneur — Oui, il est par là.\nA — Tu prends ton ballon ?\nEnfant — Oui, je l’ai."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit « tu » ou « vous » selon la personne à qui il parle."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b1-curriculum-p",
+        "position": 58,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b1-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8830e2d9992ed5f0e34c8266c5f8162eeba45892424a7d1da4c3e485382cc3fd.webp",
+          "sha256": "8830e2d9992ed5f0e34c8266c5f8162eeba45892424a7d1da4c3e485382cc3fd",
+          "alt": "Un enfant pose son ballon.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/a01337bb1abb879aa1fe219779e11aaa1f772aeadd047ca97e075f8afd4fd70b.webp",
+          "sha256": "a01337bb1abb879aa1fe219779e11aaa1f772aeadd047ca97e075f8afd4fd70b",
+          "alt": "Son parent salue l’entraîneur.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/1aa8531eac66cb083e0937c202222ba23ad050110ff6937f088a8ee409b33e6b.webp",
+          "sha256": "1aa8531eac66cb083e0937c202222ba23ad050110ff6937f088a8ee409b33e6b",
+          "alt": "Le parent se tourne vers l’enfant.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/07da6de95fc6cd20065018a9545b0f682d0945cebd02df572648d305c9a3f313.webp",
+          "sha256": "07da6de95fc6cd20065018a9545b0f682d0945cebd02df572648d305c9a3f313",
+          "alt": "L’entraîneur indique le terrain.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Prêter un crayon en cours\nVous tutoyez votre camarade et vouvoyez l’enseignante. Vous avez besoin d’un crayon et d’une précision sur la page.\nPour le partenaire. Le camarade prête le crayon. L’enseignante indique que le travail se fait à la page huit.",
+      "task": "Observez les quatre images. Quel objet passe d’une table à l’autre ? Quelle personne rejoint les élèves ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Faites deux demandes brèves avec le bon pronom.",
+      "answers": [
+        "D’abord, une personne ne trouve plus de crayon. Ensuite, elle demande à son camarade. Puis, l’enseignante arrive près de la table. À la fin, la personne lui pose une autre question.",
+        "A — Tu me prêtes ton crayon ?\nCamarade — Oui, tiens.\nA — Madame, vous pouvez me dire à quelle page on travaille ?\nEnseignante — À la page huit."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit « tu » ou « vous » selon la personne à qui il parle."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b1-curriculum-p",
+        "position": 59,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b1-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5b67f89e3891b92c2f3176441edf9c0feefd3de8c2a7e0a71d522aefb69dfafb.webp",
+          "sha256": "5b67f89e3891b92c2f3176441edf9c0feefd3de8c2a7e0a71d522aefb69dfafb",
+          "alt": "Une personne ne trouve plus de crayon.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/25b19bde04eb118bc559e6eb1d1fc7b533f9ba645ce843077d5285b8ddfd57ab.webp",
+          "sha256": "25b19bde04eb118bc559e6eb1d1fc7b533f9ba645ce843077d5285b8ddfd57ab",
+          "alt": "Elle demande à son camarade.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/f938d934a900b8102cb69fca4309dd49a212a124fbbdede302c6d24d5ecc6bc1.webp",
+          "sha256": "f938d934a900b8102cb69fca4309dd49a212a124fbbdede302c6d24d5ecc6bc1",
+          "alt": "L’enseignante arrive près de la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b1-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/1de0e9bd90ae67214f0a74926fe0290aa31370734b1adea31df142183cb396c5.webp",
+          "sha256": "1de0e9bd90ae67214f0a74926fe0290aa31370734b1adea31df142183cb396c5",
+          "alt": "La personne lui pose une autre question.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    }
+  ],
+  "gram-ex-b2-curriculum-p": [
+    {
+      "id": "gram-po-b2-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Arriver au marché le matin\nVous faites vos courses le matin. Vous vouvoyez le maraîcher.\nPour le partenaire. Le maraîcher vend des pommes et répond à la salutation de la cliente. La scène se passe le matin.",
+      "task": "Observez les quatre images. Quels fruits voit-on sur l’étal ? Qu’emporte la cliente en partant ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Saluez et prenez congé au marché.",
+      "answers": [
+        "D’abord, un maraîcher installe ses pommes. Ensuite, une cliente arrive et salue. Puis, elle choisit des fruits. À la fin, elle quitte l’étal avec son sac.",
+        "A — Bonjour.\nB — Bonjour, vous voulez des pommes ?\nA — Oui, merci. Au revoir, bonne journée.\nB — Bonne journée à vous aussi."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit une salutation et une formule de départ adaptées."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b2-curriculum-p",
+        "position": 50,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b2-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/34e25841fbc6b5d17dec5a94ba404e66037a33c6aef701031b1dceb5ddafd730.webp",
+          "sha256": "34e25841fbc6b5d17dec5a94ba404e66037a33c6aef701031b1dceb5ddafd730",
+          "alt": "Un maraîcher installe ses pommes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/c972132fe76301aad2923101ba37b864f0e45c2997caaa4e77b9b1548170b9a8.webp",
+          "sha256": "c972132fe76301aad2923101ba37b864f0e45c2997caaa4e77b9b1548170b9a8",
+          "alt": "Une cliente arrive et salue.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/6fd511aac522933250ff7c7c0b9262bfaa4fc8f8c8fd21329e8d1344a7def179.webp",
+          "sha256": "6fd511aac522933250ff7c7c0b9262bfaa4fc8f8c8fd21329e8d1344a7def179",
+          "alt": "Elle choisit des fruits.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/002d98e1422beaac9de9b91e44c75a768298d1fb24b1808e42410f9f1ab25567.webp",
+          "sha256": "002d98e1422beaac9de9b91e44c75a768298d1fb24b1808e42410f9f1ab25567",
+          "alt": "Elle quitte l’étal avec son sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Prendre congé après un cours du soir\nIl est vingt heures. Vous quittez le cours et vous vouvoyez votre enseignante.\nPour le partenaire. Le cours du soir est fini. L’enseignante répond à la salutation de l’élève.",
+      "task": "Observez les quatre images. Quels objets les élèves rangent-ils ? Que voit-on par les fenêtres ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Choisissez une formule adaptée au départ le soir.",
+      "answers": [
+        "D’abord, deux personnes rangent des cahiers. Ensuite, l’enseignante se lève. Puis, un élève s’arrête près de la porte. À la fin, il rejoint le couloir.",
+        "A — Au revoir, bonne soirée !\nB — Merci, à la prochaine !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit une salutation et une formule de départ adaptées."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b2-curriculum-p",
+        "position": 51,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b2-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/78cee089645d3a822820c0a2679a3a371545cf64c25a98669f80927f0b4b838d.webp",
+          "sha256": "78cee089645d3a822820c0a2679a3a371545cf64c25a98669f80927f0b4b838d",
+          "alt": "Deux personnes rangent des cahiers.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/c3275a3e6a42c75599853581f399ea766fc921a951ac3449369893e3503752ed.webp",
+          "sha256": "c3275a3e6a42c75599853581f399ea766fc921a951ac3449369893e3503752ed",
+          "alt": "L’enseignante se lève.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/faa2bf6c227e31d1042b2db160685d11c72a4cc1a7f706b608cd23d58416b44f.webp",
+          "sha256": "faa2bf6c227e31d1042b2db160685d11c72a4cc1a7f706b608cd23d58416b44f",
+          "alt": "Un élève s’arrête près de la porte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/1abbcbb7d431140de96d7cb849c6a6db9ca06cfd28a5701db440ff7f6b879587.webp",
+          "sha256": "1abbcbb7d431140de96d7cb849c6a6db9ca06cfd28a5701db440ff7f6b879587",
+          "alt": "Il rejoint le couloir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un appel qui commence et finit\nVous téléphonez à un collègue pour confirmer un rendez-vous mardi. Vous vous tutoyez.\nPour le partenaire. Votre collègue est libre le mardi à dix heures. Vous lui confirmez le rendez-vous par téléphone.",
+      "task": "Observez les quatre images. Quel appareil les collègues utilisent-elles ? Quel objet aide à noter le rendez-vous ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Ouvrez et fermez l’appel.",
+      "answers": [
+        "D’abord, une personne compose un numéro. Ensuite, un collègue décroche. Puis, la personne vérifie son agenda pendant l’appel. À la fin, la personne repose le téléphone.",
+        "B — Allô ?\nA — Bonjour, c’est Lina. Tu es libre mardi ?\nB — Oui, à dix heures.\nA — D’accord, merci. À mardi !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit une salutation et une formule de départ adaptées."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b2-curriculum-p",
+        "position": 52,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b2-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/ff3d03b133b6f831a9dc2bcc04b1b3690238eae1c4d8f4d4c8cf535c3827f025.webp",
+          "sha256": "ff3d03b133b6f831a9dc2bcc04b1b3690238eae1c4d8f4d4c8cf535c3827f025",
+          "alt": "Une personne compose un numéro.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/f10a73fa3530b2d43259de4adc804af20fd24f705203f9ddf97d2e4ad229c651.webp",
+          "sha256": "f10a73fa3530b2d43259de4adc804af20fd24f705203f9ddf97d2e4ad229c651",
+          "alt": "Un collègue décroche.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/8e170a08cbf18e7ffab25f068fd8a30cceac113490998099561c418c4ff30d9f.webp",
+          "sha256": "8e170a08cbf18e7ffab25f068fd8a30cceac113490998099561c418c4ff30d9f",
+          "alt": "La personne vérifie son agenda pendant l’appel.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/0d3c0851ad34b36a9672550330a883241947f17c00039cd6b00965d2c7f0c439.webp",
+          "sha256": "0d3c0851ad34b36a9672550330a883241947f17c00039cd6b00965d2c7f0c439",
+          "alt": "La personne repose le téléphone.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Retrouver une amie au café\nVous retrouvez votre amie au café. Vous vous tutoyez.\nPour le partenaire. Votre amie vous salue en entrant au café. Vous vous tutoyez.",
+      "task": "Observez les quatre images. Où la première amie attend-elle ? Quel geste les deux amies font-elles à la fin ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Utilisez « Salut » au bon moment.",
+      "answers": [
+        "D’abord, une amie attend à une table. Ensuite, l’autre entre et lui fait signe. Puis, elles s’installent. À la fin, l’une fait un geste d’au revoir.",
+        "A — Salut, tu vas bien ?\nB — Oui, et toi ?\nA — Très bien.\nB, au départ — Salut, à bientôt !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit une salutation et une formule de départ adaptées."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b2-curriculum-p",
+        "position": 53,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b2-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/16b57d7289034d7e83d7e62461957b2e8c1803b06929a0c124064e8a27ef5b26.webp",
+          "sha256": "16b57d7289034d7e83d7e62461957b2e8c1803b06929a0c124064e8a27ef5b26",
+          "alt": "Une amie attend à une table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/825e50e2479a5dcfefb911c6c8b2f50e0c181962c164a6476ddd4b8ded21250a.webp",
+          "sha256": "825e50e2479a5dcfefb911c6c8b2f50e0c181962c164a6476ddd4b8ded21250a",
+          "alt": "L’autre entre et lui fait signe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/a6541a5ccdcfc2d99bdf11d4b49e4de100fba66a8d4a4780527e702efddd87c4.webp",
+          "sha256": "a6541a5ccdcfc2d99bdf11d4b49e4de100fba66a8d4a4780527e702efddd87c4",
+          "alt": "Elles s’installent.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/1aacf26a9b0772c77c251297a5be80a2f2cfae5b5108a3723440f0237aca042e.webp",
+          "sha256": "1aacf26a9b0772c77c251297a5be80a2f2cfae5b5108a3723440f0237aca042e",
+          "alt": "L’une fait un geste d’au revoir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Dire à demain à la sortie\nVos cours reprennent demain. Vous vous retrouvez à la même heure.\nPour le partenaire. Les cours reprennent le lendemain à huit heures. Les deux élèves se donnent rendez-vous avant de partir.",
+      "task": "Observez les quatre images. Que rangent les élèves ? Où se disent-ils au revoir ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Terminez l’échange en annonçant que vous vous reverrez demain.",
+      "answers": [
+        "D’abord, une élève ferme son casier. Ensuite, elle retrouve un camarade. Puis, ils préparent leurs sacs pour le lendemain. À la fin, ils se séparent au portail.",
+        "A — On se retrouve demain à huit heures ?\nB — Oui, à demain !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit une salutation et une formule de départ adaptées."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b2-curriculum-p",
+        "position": 54,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b2-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/2acccdbb092c0f9aea6ae3b3bc537afe6ea2d6e0abbe57cf94d808c40dad77b0.webp",
+          "sha256": "2acccdbb092c0f9aea6ae3b3bc537afe6ea2d6e0abbe57cf94d808c40dad77b0",
+          "alt": "Une élève ferme son casier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/d50e994f68490a8d5004ed18266183f11e451edfc561fd48681604ac6c5590d0.webp",
+          "sha256": "d50e994f68490a8d5004ed18266183f11e451edfc561fd48681604ac6c5590d0",
+          "alt": "Elle retrouve un camarade.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/baaafd55cd7436ae6705007ef337214aa7d29a3958466547a0fb04625cf514d6.webp",
+          "sha256": "baaafd55cd7436ae6705007ef337214aa7d29a3958466547a0fb04625cf514d6",
+          "alt": "Ils préparent leurs sacs pour le lendemain.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/e93a0dc0c9b6fec755f9b0040d910fcbab7bf2455af69dc86b7c0b663fb4ec9a.webp",
+          "sha256": "e93a0dc0c9b6fec755f9b0040d910fcbab7bf2455af69dc86b7c0b663fb4ec9a",
+          "alt": "Ils se séparent au portail.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-06",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Dire bonsoir à l’accueil\nVous arrivez au cinéma le soir. Montrez votre billet à la personne de l’accueil.\nPour le partenaire. Le cinéma est ouvert le soir. Vous vouvoyez la personne de l’accueil. Elle vous indique la salle à droite.",
+      "task": "Observez les quatre images. Que présente la personne au comptoir ? Est-ce le jour ou le soir ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Saluez en tenant compte du moment.",
+      "answers": [
+        "D’abord, une personne arrive devant un cinéma éclairé le soir. Ensuite, elle salue l’employé. Puis, elle montre un billet. À la fin, elle remercie avant de passer.",
+        "A — Bonsoir, voici mon billet.\nB — Merci, la salle est à droite.\nA — Bonne soirée !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit une salutation et une formule de départ adaptées."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b2-curriculum-p",
+        "position": 55,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b2-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/4bd2299068a3b028f380f9cebd3389e3407a81474a167f52f1e3a78ebf70f110.webp",
+          "sha256": "4bd2299068a3b028f380f9cebd3389e3407a81474a167f52f1e3a78ebf70f110",
+          "alt": "Une personne arrive devant un cinéma éclairé le soir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/431e0c4611d8730521f00f40b701aceecdbd791a11d45eb250193a4ceebdb7ce.webp",
+          "sha256": "431e0c4611d8730521f00f40b701aceecdbd791a11d45eb250193a4ceebdb7ce",
+          "alt": "Elle salue l’employé.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/c8a3f7388857ff9030fef20faa24d43766aaf07f52abf5b3afdd98a259ef2c15.webp",
+          "sha256": "c8a3f7388857ff9030fef20faa24d43766aaf07f52abf5b3afdd98a259ef2c15",
+          "alt": "Elle montre un billet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/7ecb807175f8d9b29880ec39aa61d70e0162fbbea52da77f90eefd43ec5d7677.webp",
+          "sha256": "7ecb807175f8d9b29880ec39aa61d70e0162fbbea52da77f90eefd43ec5d7677",
+          "alt": "Elle remercie avant de passer.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une rencontre dans le bus\nVous croisez votre voisin dans le bus en journée. Vous vous vouvoyez.\nPour le partenaire. Votre voisin descend au prochain arrêt. Vous vous vouvoyez.",
+      "task": "Observez les quatre images. Où la jeune personne retrouve-t-elle son voisin ? Qui sort à la fin ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Dites bonjour, puis au revoir au moment adapté.",
+      "answers": [
+        "D’abord, une jeune personne monte dans le bus. Ensuite, elle voit un voisin. Puis, elle le salue près des sièges. À la fin, le voisin descend au prochain arrêt.",
+        "A — Bonjour, comment allez-vous ?\nB — Bien, merci. Je descends ici.\nA — Au revoir, bonne journée !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit une salutation et une formule de départ adaptées."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b2-curriculum-p",
+        "position": 56,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b2-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/fc4221efad35e8988360350d1c703513e32d30462d6bc207553f6eb3287280e4.webp",
+          "sha256": "fc4221efad35e8988360350d1c703513e32d30462d6bc207553f6eb3287280e4",
+          "alt": "Une jeune personne monte dans le bus.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/4eec9a3110404b81a5ea0225584f64dc8eec0009608ee79528ce39d3f0fb9336.webp",
+          "sha256": "4eec9a3110404b81a5ea0225584f64dc8eec0009608ee79528ce39d3f0fb9336",
+          "alt": "Elle voit un voisin.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/e05a1c082af305e496e454ab62ee5be15a7fc41f15164cf92ea5b056df3fd294.webp",
+          "sha256": "e05a1c082af305e496e454ab62ee5be15a7fc41f15164cf92ea5b056df3fd294",
+          "alt": "Elle le salue près des sièges.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/725fe204017aefb9d3d5743d81a12e58b49b716575bb7d05d9dc9ba3b83f8e80.webp",
+          "sha256": "725fe204017aefb9d3d5743d81a12e58b49b716575bb7d05d9dc9ba3b83f8e80",
+          "alt": "Le voisin descend au prochain arrêt.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Partir pour le week-end\nVous partez le vendredi après le travail. Le gardien reste à son poste.\nPour le partenaire. Vous quittez le bureau le vendredi. Le gardien reste à son poste et vous répond.",
+      "task": "Observez les quatre images. Que font les deux collègues avant de sortir ? À qui font-ils un signe ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Souhaitez un bon week-end à la fin de l’échange.",
+      "answers": [
+        "D’abord, deux collègues ferment le bureau. Ensuite, l’un met sa veste. Puis, l’autre salue le gardien. À la fin, les collègues quittent le bâtiment.",
+        "A — Au revoir, bon week-end !\nB — Merci, à vous aussi !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit une salutation et une formule de départ adaptées."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b2-curriculum-p",
+        "position": 57,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b2-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/96ad2c6bea46f0e45e163d156187278804c038d68b00b4a75889098e5fa579f6.webp",
+          "sha256": "96ad2c6bea46f0e45e163d156187278804c038d68b00b4a75889098e5fa579f6",
+          "alt": "Deux collègues ferment le bureau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/dd896713c1f9f719f3c3d3e20c8cee98eaa95540253f814db62d3848cd04e7cc.webp",
+          "sha256": "dd896713c1f9f719f3c3d3e20c8cee98eaa95540253f814db62d3848cd04e7cc",
+          "alt": "L’un met sa veste.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/1713c1c8c44339ce261692176509cfddcdcd09b093cc3b4020d094ef846a4800.webp",
+          "sha256": "1713c1c8c44339ce261692176509cfddcdcd09b093cc3b4020d094ef846a4800",
+          "alt": "L’autre salue le gardien.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/a47daaf029cddcc3362a25802e5032a55893faa3c6cf74f73ceb9728fb90351c.webp",
+          "sha256": "a47daaf029cddcc3362a25802e5032a55893faa3c6cf74f73ceb9728fb90351c",
+          "alt": "Les collègues quittent le bâtiment.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Saluer au tournoi\nVous connaissez les joueurs adverses. Vous les saluez au début et quittez le terrain après le match.\nPour le partenaire. Vous connaissez l’équipe adverse. Vous la saluez avant le match et la félicitez au moment de partir.",
+      "task": "Observez les quatre images. Quel sport les équipes viennent-elles pratiquer ? Quel geste font les deux capitaines après le match ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Proposez deux salutations, au début et à la fin.",
+      "answers": [
+        "D’abord, une équipe rejoint un terrain. Ensuite, son capitaine salue l’équipe adverse. Puis, une poignée de main marque la fin du match. À la fin, les groupes repartent.",
+        "A, avant le match — Salut, bon match !\nB — Merci, à vous aussi.\nA, après le match — Bravo, à bientôt !\nB — À bientôt !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit une salutation et une formule de départ adaptées."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b2-curriculum-p",
+        "position": 58,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b2-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/9d11f14e78c6cd755b5e4a785a76c6ee420008f77c20d7eff030c4640edb56b8.webp",
+          "sha256": "9d11f14e78c6cd755b5e4a785a76c6ee420008f77c20d7eff030c4640edb56b8",
+          "alt": "Une équipe rejoint un terrain.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/7d8b01d80b694187f53ffaca8911f7c990de33a80530e33688a99d70ac50223c.webp",
+          "sha256": "7d8b01d80b694187f53ffaca8911f7c990de33a80530e33688a99d70ac50223c",
+          "alt": "Son capitaine salue l’équipe adverse.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/b0e0265392af126b06b1dc12e272752dcd3ddd94d6adcea181955dab746f68ba.webp",
+          "sha256": "b0e0265392af126b06b1dc12e272752dcd3ddd94d6adcea181955dab746f68ba",
+          "alt": "Une poignée de main marque la fin du match.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/8b5b62d7e47ed9c66fe967674d6543bca8266e8adada8923251ffdb0c74afab5.webp",
+          "sha256": "8b5b62d7e47ed9c66fe967674d6543bca8266e8adada8923251ffdb0c74afab5",
+          "alt": "Les groupes repartent.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Accueillir une nouvelle élève\nVous accueillez une nouvelle élève en journée. Montrez-lui la place libre.\nPour le partenaire. Vous accueillez une nouvelle élève et lui montrez une chaise libre. Vous vous retrouvez à la sortie.",
+      "task": "Observez les quatre images. Où la nouvelle élève attend-elle ? Que lui montre sa camarade ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Accueillez-la et prenez congé.",
+      "answers": [
+        "D’abord, une élève s’arrête à la porte. Ensuite, une camarade lui sourit. Puis, la camarade montre une place libre. À la fin, elles se saluent au moment de partir.",
+        "A — Bonjour, je m’appelle Léa. Tu peux t’asseoir ici.\nB — Merci ! Je m’appelle Aya.\nB, au départ — À bientôt, Léa !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit une salutation et une formule de départ adaptées."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b2-curriculum-p",
+        "position": 59,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b2-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/04c0af9088d3aa2477903a31db77a4bfacf86e5f25286a95df254c2a204bb829.webp",
+          "sha256": "04c0af9088d3aa2477903a31db77a4bfacf86e5f25286a95df254c2a204bb829",
+          "alt": "Une élève s’arrête à la porte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/72dd8d0d29e88118d1a092446c59676a0c598b1b05eab67aa66ba647cff1cff2.webp",
+          "sha256": "72dd8d0d29e88118d1a092446c59676a0c598b1b05eab67aa66ba647cff1cff2",
+          "alt": "Une camarade lui sourit.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/d96511e3a597fa8d1173c230f3d68ca452afc2c16c7d12e40823fd203b9afc19.webp",
+          "sha256": "d96511e3a597fa8d1173c230f3d68ca452afc2c16c7d12e40823fd203b9afc19",
+          "alt": "La camarade montre une place libre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b2-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/f2d411b2eceecb6a110b05bd8cd55f278b1f6a5c608f5b93e94e599757b2fd4f.webp",
+          "sha256": "f2d411b2eceecb6a110b05bd8cd55f278b1f6a5c608f5b93e94e599757b2fd4f",
+          "alt": "Elles se saluent au moment de partir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b2-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    }
+  ],
+  "gram-ex-b3-curriculum-p": [
+    {
+      "id": "gram-po-b3-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un objet retrouvé à l’accueil\nVous avez perdu votre porte-monnaie violet. Une personne de l’accueil l’a retrouvé. Vous la vouvoyez.\nPour le partenaire. L’agent a retrouvé le porte-monnaie violet. La personne le remercie et le vouvoie.",
+      "task": "Observez les quatre images. Que cherche la personne dans son sac ? Que lui tend l’agent ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Remerciez en nommant l’objet retrouvé.",
+      "answers": [
+        "D’abord, une personne fouille sa poche. Ensuite, elle se présente au comptoir. Puis, l’agent lui rend un porte-monnaie. À la fin, elle le remercie.",
+        "B — Voilà votre porte-monnaie.\nA — Merci de l’avoir retrouvé !\nB — Je vous en prie."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève remercie pour le service rendu et répond au remerciement."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b3-curriculum-p",
+        "position": 50,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b3-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8489e95ce8c73ddbce27a1118987440de189a51039854cb8aec3a7b311674484.webp",
+          "sha256": "8489e95ce8c73ddbce27a1118987440de189a51039854cb8aec3a7b311674484",
+          "alt": "Une personne fouille sa poche.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/b1bed2a00c014dd4e5fd3f3f1c60987aac50fe64a32692efaee2f6a53c3dae47.webp",
+          "sha256": "b1bed2a00c014dd4e5fd3f3f1c60987aac50fe64a32692efaee2f6a53c3dae47",
+          "alt": "Elle se présente au comptoir.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/a1aa3b000c93a0386e1067809ee1019d702c1390fb60dd4eeedb53444d379e81.webp",
+          "sha256": "a1aa3b000c93a0386e1067809ee1019d702c1390fb60dd4eeedb53444d379e81",
+          "alt": "L’agent lui rend un porte-monnaie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/28ed6844f6ba889a4c9a85f9a480548c907284775fefae0e18223ded8a3abd5c.webp",
+          "sha256": "28ed6844f6ba889a4c9a85f9a480548c907284775fefae0e18223ded8a3abd5c",
+          "alt": "Elle le remercie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une porte tenue avec des cartons\nVous portez deux cartons. Une personne que vous ne connaissez pas tient la porte pour vous.\nPour le partenaire. La personne tient la porte jusqu’à ce que le livreur soit passé. Ils ne se connaissent pas.",
+      "task": "Observez les quatre images. Que porte le livreur ? Qui lui tient la porte ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Remerciez pour le geste.",
+      "answers": [
+        "D’abord, un livreur arrive les bras chargés. Ensuite, une personne ouvre la porte. Puis, le livreur franchit le seuil avec ses cartons. À la fin, il se tourne pour remercier.",
+        "A — Merci de me tenir la porte.\nB — Avec plaisir !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève remercie pour le service rendu et répond au remerciement."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b3-curriculum-p",
+        "position": 51,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b3-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1c81c837677b8a98fc96935cf7b73453d2a0048249cbd96a1af187754d3d345d.webp",
+          "sha256": "1c81c837677b8a98fc96935cf7b73453d2a0048249cbd96a1af187754d3d345d",
+          "alt": "Un livreur arrive les bras chargés.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/d54cebcbd197c35da559ee84438addb5043d3d55b5cf2d4a01dd423edc42afaa.webp",
+          "sha256": "d54cebcbd197c35da559ee84438addb5043d3d55b5cf2d4a01dd423edc42afaa",
+          "alt": "Une personne ouvre la porte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/9aa3f38e8690d4b88fb2915464103fabb8fe81783854a0e00401e26a7e983ace.webp",
+          "sha256": "9aa3f38e8690d4b88fb2915464103fabb8fe81783854a0e00401e26a7e983ace",
+          "alt": "Le livreur franchit le seuil avec ses cartons.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/7453c5b54d9641574933ba877893dac7d75ffa0d9ed0e126ad81a337413cdd13.webp",
+          "sha256": "7453c5b54d9641574933ba877893dac7d75ffa0d9ed0e126ad81a337413cdd13",
+          "alt": "Il se tourne pour remercier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un camarade explique la consigne\nVotre camarade vous explique le premier exemple. Vous vous tutoyez.\nPour le partenaire. Votre camarade vous montre le premier exemple, puis vous propose d’essayer le deuxième.",
+      "task": "Observez les quatre images. Que montre le camarade sur la feuille ? Que fait l’élève ensuite ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Dites « Merci pour l’aide » et répondez au remerciement.",
+      "answers": [
+        "D’abord, une élève ne comprend pas la feuille. Ensuite, un camarade lui montre le premier exemple. Puis, elle l’essaie. À la fin, elle le remercie.",
+        "A — Merci pour ton aide.\nB — De rien. Tu veux essayer le deuxième ?\nA — Oui, je crois que j’ai compris."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève remercie pour le service rendu et répond au remerciement."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b3-curriculum-p",
+        "position": 52,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b3-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/7f1e4adc32386da070269dc1bfb3a61d90a392ca45f3674a5ed79c9127193707.webp",
+          "sha256": "7f1e4adc32386da070269dc1bfb3a61d90a392ca45f3674a5ed79c9127193707",
+          "alt": "Une élève ne comprend pas la feuille.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/e9662664ed5d713b01e072140f7bc0d6d5e53d3a38cf1853062b72e741c81a42.webp",
+          "sha256": "e9662664ed5d713b01e072140f7bc0d6d5e53d3a38cf1853062b72e741c81a42",
+          "alt": "Un camarade lui montre le premier exemple.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/0f7e60ef031d1c7bab3859be72f44aa457ee1496ae5a06dbcc1b5dc49daeb3a6.webp",
+          "sha256": "0f7e60ef031d1c7bab3859be72f44aa457ee1496ae5a06dbcc1b5dc49daeb3a6",
+          "alt": "Elle l’essaie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/8a3c6e953bc9974046e2f3a77f3ba8a53b7910834adbe164627ef7b17b87989b.webp",
+          "sha256": "8a3c6e953bc9974046e2f3a77f3ba8a53b7910834adbe164627ef7b17b87989b",
+          "alt": "Elle le remercie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un outil prêté à l’atelier\nUne personne de l’atelier vous prête de la colle. Vous lui rendez le tube après avoir collé votre papier.\nPour le partenaire. La voisine prête le tube de colle le temps de terminer la feuille. Vous vous tutoyez.",
+      "task": "Observez les quatre images. Quel objet la voisine prête-t-elle ? Quand la personne le lui rend-elle ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Remerciez au prêt puis au retour.",
+      "answers": [
+        "D’abord, une personne cherche de la colle. Ensuite, sa voisine lui tend un tube. Puis, elle colle le papier. À la fin, elle rend la colle.",
+        "A — Merci pour la colle.\nB — Tu peux garder le tube jusqu’à la fin.\nA — Voilà, je te le rends. Merci encore !\nB — De rien."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève remercie pour le service rendu et répond au remerciement."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b3-curriculum-p",
+        "position": 53,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b3-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/e8b9d39b055836f3bec4178121afb1ef407cddf3573fa0d8baea0228bcf20448.webp",
+          "sha256": "e8b9d39b055836f3bec4178121afb1ef407cddf3573fa0d8baea0228bcf20448",
+          "alt": "Une personne cherche de la colle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/250df122fd8a09261d67609f08ff1faf6dfb6f1a34015c91bcbdbada95be9272.webp",
+          "sha256": "250df122fd8a09261d67609f08ff1faf6dfb6f1a34015c91bcbdbada95be9272",
+          "alt": "Sa voisine lui tend un tube.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/5ed0e7d5176c8087cae8c2beed675b1ec031ac4ceac51ad676c3b5f35ff8fb24.webp",
+          "sha256": "5ed0e7d5176c8087cae8c2beed675b1ec031ac4ceac51ad676c3b5f35ff8fb24",
+          "alt": "Elle colle le papier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/a5489b67d2871038d7d58a288a030bfb06815cd4f30d5ec7f5db9d8f7e103def.webp",
+          "sha256": "a5489b67d2871038d7d58a288a030bfb06815cd4f30d5ec7f5db9d8f7e103def",
+          "alt": "Elle rend la colle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un cadeau de départ\nVos collègues vous offrent un carnet le dernier jour. Adressez-vous à tout le groupe.\nPour le partenaire. Des collègues offrent un carnet le dernier jour. La personne qui le reçoit remercie tout le groupe.",
+      "task": "Observez les quatre images. Qu’y a-t-il dans le paquet ? Qui est autour de la table ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Remerciez plusieurs personnes.",
+      "answers": [
+        "D’abord, un collègue ouvre un petit paquet. Ensuite, il découvre un carnet. Puis, il le montre au groupe. À la fin, il remercie les personnes autour de la table.",
+        "A — Merci à tous pour le carnet ! Ça me fait plaisir.\nB — Avec plaisir. Bonne continuation !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève remercie pour le service rendu et répond au remerciement."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b3-curriculum-p",
+        "position": 54,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b3-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b26370174a0c0c4ce01400e5d88cbba26daf1f9bdcd22ef76b2e39b70226bc99.webp",
+          "sha256": "b26370174a0c0c4ce01400e5d88cbba26daf1f9bdcd22ef76b2e39b70226bc99",
+          "alt": "Un collègue ouvre un petit paquet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/9cbfb52fbcba53f77ea818772e717a13183a79d6d9161c472cca556fda4b01da.webp",
+          "sha256": "9cbfb52fbcba53f77ea818772e717a13183a79d6d9161c472cca556fda4b01da",
+          "alt": "Il découvre un carnet.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/248881e2a65552a427b13a4de93b14e2c3139e3165c5fb5b39fc21b63d283153.webp",
+          "sha256": "248881e2a65552a427b13a4de93b14e2c3139e3165c5fb5b39fc21b63d283153",
+          "alt": "Il le montre au groupe.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/f4afd6a4f26d3504158ce240ac1006e1cce7ce5925443d3021064626d2b2f4ee.webp",
+          "sha256": "f4afd6a4f26d3504158ce240ac1006e1cce7ce5925443d3021064626d2b2f4ee",
+          "alt": "Il remercie les personnes autour de la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-06",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un banc libre à l’arrêt\nVous avez une valise et vous attendez le tram. Une personne déplace son sac pour vous faire de la place.\nPour le partenaire. Vous attendez le tram. Une personne déplace son sac pour vous laisser une place sur le banc.",
+      "task": "Observez les quatre images. Que transporte la personne qui arrive ? Comment l’autre personne lui fait-elle de la place ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Remerciez avec « vous ».",
+      "answers": [
+        "D’abord, un usager arrive avec une valise. Ensuite, une personne dégage un coin du banc. Puis, il s’assoit. À la fin, il la remercie.",
+        "A — Merci de me faire une place.\nB — Je vous en prie."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève remercie pour le service rendu et répond au remerciement."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b3-curriculum-p",
+        "position": 55,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b3-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/667b07d08a781f93292b62ab41b139661fc3f170695b0cff7f204602c42f95ed.webp",
+          "sha256": "667b07d08a781f93292b62ab41b139661fc3f170695b0cff7f204602c42f95ed",
+          "alt": "Un usager arrive avec une valise.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/4e1345b31e179070ce9bde27cd4777cd092d3b3a187e75c10388f07bf91c14a2.webp",
+          "sha256": "4e1345b31e179070ce9bde27cd4777cd092d3b3a187e75c10388f07bf91c14a2",
+          "alt": "Une personne dégage un coin du banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/63b464aa381e898a1df8247b3a1b3934fc6967f90df1d784bb6d84db703f28a5.webp",
+          "sha256": "63b464aa381e898a1df8247b3a1b3934fc6967f90df1d784bb6d84db703f28a5",
+          "alt": "Il s’assoit.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/72a37b48ac8bd95a7d133a2d11d9e41d32df69c1b50d9b03eb2d7b95b2824fb8.webp",
+          "sha256": "72a37b48ac8bd95a7d133a2d11d9e41d32df69c1b50d9b03eb2d7b95b2824fb8",
+          "alt": "Il la remercie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un itinéraire expliqué\nVous cherchez la gare. Une personne vous indique de tourner à droite au carrefour. Vous la vouvoyez.\nPour le partenaire. La passante indique de tourner à droite au carrefour pour aller à la gare. Le piéton la vouvoie.",
+      "task": "Observez les quatre images. Quel objet le piéton tient-il ? Quel geste fait la passante ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Remerciez pour le renseignement.",
+      "answers": [
+        "D’abord, un piéton ouvre un plan. Ensuite, une passante montre un carrefour. Puis, il répète la direction. À la fin, il salue et remercie.",
+        "A — À droite au carrefour, c’est bien ça ? Merci pour le renseignement.\nB — Oui, c’est ça. Bonne journée !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève remercie pour le service rendu et répond au remerciement."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b3-curriculum-p",
+        "position": 56,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b3-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/46f0130394f186cfd6ac44af7d692d3a95990a1aa8aab0e35c42c1127f6ed252.webp",
+          "sha256": "46f0130394f186cfd6ac44af7d692d3a95990a1aa8aab0e35c42c1127f6ed252",
+          "alt": "Un piéton ouvre un plan.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/38c58d8a6a06f8177aa3c43ae86daac3162035eb9af2a086bfabbdff72fd4421.webp",
+          "sha256": "38c58d8a6a06f8177aa3c43ae86daac3162035eb9af2a086bfabbdff72fd4421",
+          "alt": "Une passante montre un carrefour.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/dca85a0f5baf40b548dea21fc06ad4d549834802173dbb35cf5289c142c9b90c.webp",
+          "sha256": "dca85a0f5baf40b548dea21fc06ad4d549834802173dbb35cf5289c142c9b90c",
+          "alt": "Il répète la direction.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/267d59a12c43e3a792b816a06994807220c58deba9d4a1e7a21ce7c750c62104.webp",
+          "sha256": "267d59a12c43e3a792b816a06994807220c58deba9d4a1e7a21ce7c750c62104",
+          "alt": "Il salue et remercie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Une invitation à la pause\nVotre collègue vous invite à vous asseoir pendant la pause. Remerciez-la au moment de partir.\nPour le partenaire. Votre collègue vous montre une place à sa table. Vous la remerciez au moment de partir.",
+      "task": "Observez les quatre images. Que montrent et apportent les collègues ? Où prennent-elles leur pause ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Remerciez pour l’invitation.",
+      "answers": [
+        "D’abord, une collègue désigne une table. Ensuite, son collègue apporte une tasse. Puis, ils partagent la table. À la fin, il la remercie en repartant.",
+        "B — Viens t’asseoir ici.\nA — Merci pour l’invitation.\nB — Avec plaisir. À demain !"
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève remercie pour le service rendu et répond au remerciement."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b3-curriculum-p",
+        "position": 57,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b3-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f1518a7e9905612f0e0a9f558fdc5e147bc00699182e96f6632a65ba937b2d3c.webp",
+          "sha256": "f1518a7e9905612f0e0a9f558fdc5e147bc00699182e96f6632a65ba937b2d3c",
+          "alt": "Une collègue désigne une table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/581e7364e2a79fb832bdf1cedd65822e68d7eb46f2080d5d25993cfed4e6b12c.webp",
+          "sha256": "581e7364e2a79fb832bdf1cedd65822e68d7eb46f2080d5d25993cfed4e6b12c",
+          "alt": "Son collègue apporte une tasse.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/630acd856083032ee65a16cd36252cd6fc90a4b7e827f622627fe552d3d63d06.webp",
+          "sha256": "630acd856083032ee65a16cd36252cd6fc90a4b7e827f622627fe552d3d63d06",
+          "alt": "Ils partagent la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/fd9bf90fe6e71103208a32f48e69d46717308c81bc2636d7dc1a8bc6d183bdc8.webp",
+          "sha256": "fd9bf90fe6e71103208a32f48e69d46717308c81bc2636d7dc1a8bc6d183bdc8",
+          "alt": "Il la remercie en repartant.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Le parapluie partagé\nVous attendez sous un auvent. Votre amie vous fait une place sous son parapluie.\nPour le partenaire. Votre amie vous attend sous un auvent. Vous vous abritez ensemble sous le même parapluie pour traverser.",
+      "task": "Observez les quatre images. Où la personne s’abrite-t-elle au début ? Quel objet protège les deux personnes à la fin ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Dites ce que vous avez apprécié.",
+      "answers": [
+        "D’abord, une personne attend sous un auvent. Ensuite, un ami arrive avec un parapluie. Puis, ils traversent ensemble. À la fin, la personne remercie en arrivant.",
+        "A — Merci d’avoir partagé ton parapluie avec moi.\nB — De rien, on est arrivées au sec."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève remercie pour le service rendu et répond au remerciement."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b3-curriculum-p",
+        "position": 58,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b3-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/3002588eaafbdb7d5a67afd1cb9d21018235916f35b09f35b261ac113b02cc62.webp",
+          "sha256": "3002588eaafbdb7d5a67afd1cb9d21018235916f35b09f35b261ac113b02cc62",
+          "alt": "Une personne attend sous un auvent.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/1b3db3c77b5f3bcc5bdc488e067048cc24b9323e8e638dd048faf6f507d47c8d.webp",
+          "sha256": "1b3db3c77b5f3bcc5bdc488e067048cc24b9323e8e638dd048faf6f507d47c8d",
+          "alt": "Un ami arrive avec un parapluie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/429aa0d4a59b765570a7364f4954fcce1bc7b0e2f55f6c29387015a9041769e4.webp",
+          "sha256": "429aa0d4a59b765570a7364f4954fcce1bc7b0e2f55f6c29387015a9041769e4",
+          "alt": "Ils traversent ensemble.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/bd6d669900bbba584f4ac2545d737354c834308cdf223e6bdeb383a4859adf5c.webp",
+          "sha256": "bd6d669900bbba584f4ac2545d737354c834308cdf223e6bdeb383a4859adf5c",
+          "alt": "La personne remercie en arrivant.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un sac apporté par une amie\nVotre amie a retrouvé votre sac orange près des chaises et vous l’apporte.\nPour le partenaire. Votre amie a retrouvé votre sac orange près des chaises. Elle vous l’apporte.",
+      "task": "Observez les quatre images. Où les deux amies cherchent-elles ? Quel objet l’une d’elles a-t-elle retrouvé ?\nDécrivez les étapes dans l’ordre. Jouez la scène. Jouez « Merci beaucoup » et « Avec plaisir ».",
+      "answers": [
+        "D’abord, une personne cherche un sac près des chaises. Ensuite, une amie le soulève. Puis, elle le lui tend. À la fin, les deux se séparent en souriant.",
+        "B — Voilà ton sac.\nA — Merci beaucoup !\nB — Avec plaisir."
+      ],
+      "rubric": [
+        {
+          "id": "ordre",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "Les deux personnes parlent et se répondent."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève remercie pour le service rendu et répond au remerciement."
+        }
+      ],
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/entrer-contact.md",
+        "typeId": "gram-ex-b3-curriculum-p",
+        "position": 59,
+        "partition": "po-illustree-a1"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-b3-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/16c73b70c59e759c7a3cd3d32a1a07b634f50226616153a19edcd219db61bf79.webp",
+          "sha256": "16c73b70c59e759c7a3cd3d32a1a07b634f50226616153a19edcd219db61bf79",
+          "alt": "Une personne cherche un sac près des chaises.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/debda72a8943a17ec5e29945b9f859677b3b069ca8c7fd5afcf16709051a351f.webp",
+          "sha256": "debda72a8943a17ec5e29945b9f859677b3b069ca8c7fd5afcf16709051a351f",
+          "alt": "Une amie le soulève.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/d76408db7543e35199f0674b57b611022c1ff327402c5153b32042e55b27c123.webp",
+          "sha256": "d76408db7543e35199f0674b57b611022c1ff327402c5153b32042e55b27c123",
+          "alt": "Elle le lui tend.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-b3-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/1a7b8ce793a5e88a99f2fbc5cd2f9efb93aa7ee2d2147d980acd6c89798e2576.webp",
+          "sha256": "1a7b8ce793a5e88a99f2fbc5cd2f9efb93aa7ee2d2147d980acd6c89798e2576",
+          "alt": "Les deux se séparent en souriant.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b3-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration réalisée pour cette situation de production orale."
+          }
+        }
+      ]
+    }
+  ],
+  "gram-ex-g4-communication-po": [
+    {
+      "id": "gram-po-g4-01",
+      "prompt": "Des pommes au marché\nRôle A. Vous souhaitez un kilo de pommes. Demandez la quantité au vendeur.\nRôle B. Vous pesez les pommes et vérifiez la quantité demandée.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-g4-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/e0ee9df8a11cbf5e06dbd19bfbd90dc9ed3ecc7052308da4f88b4feddd5125e3.webp",
+          "alt": "La cliente montre les pommes rouges.",
+          "sha256": "e0ee9df8a11cbf5e06dbd19bfbd90dc9ed3ecc7052308da4f88b4feddd5125e3",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/au-marche-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/0be34ff108a113feadade28b21a0d7273498018258e6360901dcf84a68ab9a01.webp",
+          "alt": "Le vendeur lui montre une pomme.",
+          "sha256": "0be34ff108a113feadade28b21a0d7273498018258e6360901dcf84a68ab9a01",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/au-marche-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/2ae1c8a302ab020426972c0b7d0e23b2af8e4920f4bdb5b1de4db23b556678a5.webp",
+          "alt": "Le vendeur pose les pommes sur la balance.",
+          "sha256": "2ae1c8a302ab020426972c0b7d0e23b2af8e4920f4bdb5b1de4db23b556678a5",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/au-marche-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/a0f95bd8149a32333df33b6e1383aecb838cfceb1182ea639b1db74861f19702.webp",
+          "alt": "Il donne le sachet à la cliente.",
+          "sha256": "a0f95bd8149a32333df33b6e1383aecb838cfceb1182ea639b1db74861f19702",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/au-marche-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez les quatre images. Quels fruits voyez-vous ? Sur quel objet le vendeur les pose-t-il ?\nDécrivez les étapes dans l’ordre. Jouez l’échange. Demandez un kilo ou deux pommes selon le rôle.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève demande une quantité et confirme son choix."
+        }
+      ],
+      "answers": [
+        "D’abord, la cliente montre les pommes rouges. Ensuite, le vendeur lui montre une pomme. Puis, le vendeur pose les pommes sur la balance. À la fin, il donne le sachet à la cliente.",
+        "A — Bonjour, je voudrais un kilo de pommes, s’il vous plaît.\nB — Un kilo de pommes rouges ?\nA — Oui, merci."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g4-communication-po",
+        "position": 50,
+        "partition": "po-illustree-a1"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-g3-curriculum-s": [
+    {
+      "id": "gram-po-g3-03",
+      "prompt": "Un panier à la boulangerie",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-g3-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/fb6ecd2e7d3b196522c4090a478e5f3859b7ef62ca72a19d157ca7e88941b0c4.webp",
+          "alt": "Un père et deux enfants arrivent à la boulangerie.",
+          "sha256": "fb6ecd2e7d3b196522c4090a478e5f3859b7ef62ca72a19d157ca7e88941b0c4",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-boulangerie-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/dd1f9eacf01b04c77071295a93f8e27e428b13bac105ef239e62b3327dc49f78.webp",
+          "alt": "Le père montre du pain dans la vitrine.",
+          "sha256": "dd1f9eacf01b04c77071295a93f8e27e428b13bac105ef239e62b3327dc49f78",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-boulangerie-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/639ad7158d8692e75a00aa77d854a6b3fa943bb5b705198335197c8a67466925.webp",
+          "alt": "La boulangère lui tend un sachet de pain.",
+          "sha256": "639ad7158d8692e75a00aa77d854a6b3fa943bb5b705198335197c8a67466925",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-boulangerie-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/dcaadbc8323c377df4333f5940c276120ce182687b2bb054750401b5ab7c26cb.webp",
+          "alt": "La famille salue la boulangère avant de partir.",
+          "sha256": "dcaadbc8323c377df4333f5940c276120ce182687b2bb054750401b5ab7c26cb",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-boulangerie-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez les quatre images. Que montre le père dans la vitrine ? Que lui donne la boulangère ?\nDécrivez les étapes dans l’ordre. Jouez l’échange. Dites « du pain » et formulez une demande au comptoir.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise « du pain » dans une demande polie."
+        }
+      ],
+      "answers": [
+        "D’abord, un père et deux enfants arrivent à la boulangerie. Ensuite, le père montre du pain dans la vitrine. Puis, la boulangère lui tend un sachet de pain. À la fin, la famille salue la boulangère avant de partir.",
+        "A — Bonjour, je voudrais du pain, s’il vous plaît.\nB — Du pain complet ?\nA — Oui, celui-ci. Merci, au revoir."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/aliments.md",
+        "typeId": "gram-ex-g3-curriculum-s",
+        "position": 50,
+        "partition": "po-illustree-a1"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "À la boulangerie, un père fait ses courses avec ses enfants.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous achetez du pain pour le repas. Montrez celui que vous voulez."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous montrez le pain au client, puis vous lui donnez son sachet."
+        }
+      ],
+      "turns": [
+        {
+          "id": "accueil",
+          "roleId": "a",
+          "text": "Bonjour."
+        }
+      ],
+      "followUps": [
+        "Voulez-vous aussi du pain pour demain ?"
+      ]
+    }
+  ],
+  "gram-ex-d1-communication-po": [
+    {
+      "id": "gram-po-d1-06",
+      "prompt": "Une inscription au club de karaté\nRôle A. Vous voulez commencer le karaté. Demandez quand a lieu le cours.\nRôle B. Le cours pour débutants a lieu samedi matin. Remettez le formulaire.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-d1-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/a7344db3d5cf5f78243892a147fc8d4fe54bffcc76dce29f907ffc42282832cb.webp",
+          "alt": "Un homme avec un sac de sport arrive au club.",
+          "sha256": "a7344db3d5cf5f78243892a147fc8d4fe54bffcc76dce29f907ffc42282832cb",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/inscription-club-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/34d10885dd585c6b11e26080e576edf7c4a053072b3630f9520424dff33fd7e4.webp",
+          "alt": "Il parle avec la personne de l’accueil.",
+          "sha256": "34d10885dd585c6b11e26080e576edf7c4a053072b3630f9520424dff33fd7e4",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/inscription-club-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/20e2358d4d4be25213da5bd9554088eaec4855fcf85eb6e608e6ce6e5f748f41.webp",
+          "alt": "Elle montre un document sur le comptoir.",
+          "sha256": "20e2358d4d4be25213da5bd9554088eaec4855fcf85eb6e608e6ce6e5f748f41",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/inscription-club-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/39fd793fc251ddb3b63b7f89e563c7535aab51f971be5cae29cac09df909de9d.webp",
+          "alt": "Elle lui remet un formulaire.",
+          "sha256": "39fd793fc251ddb3b63b7f89e563c7535aab51f971be5cae29cac09df909de9d",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/inscription-club-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez les quatre images. Quelle activité voyez-vous derrière la vitre ? Que reçoit le visiteur à la fin ?\nDécrivez les étapes dans l’ordre. Jouez l’échange. Demandez si vous pouvez faire du karaté et à quel moment.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève explique l’activité qu’il veut faire et demande quand le cours a lieu."
+        }
+      ],
+      "answers": [
+        "D’abord, un homme avec un sac de sport arrive au club. Ensuite, il parle avec la personne de l’accueil. Puis, elle montre un document sur le comptoir. À la fin, elle lui remet un formulaire.",
+        "A — Est-ce que je peux faire du karaté ici ?\nB — Oui. Le cours pour débutants est le samedi matin.\nA — Merci. Je peux m’inscrire ?"
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d1-communication-po",
+        "position": 50,
+        "partition": "po-illustree-a1"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-f2-curriculum-p": [
+    {
+      "id": "gram-po-f2-01",
+      "prompt": "Au guichet pour un formulaire\nRôle A. Vous devez remplir un formulaire à la commune. Demandez quel document apporter.\nRôle B. Demandez une pièce d’identité et aidez la personne à trouver la première case.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-f2-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5df622d7e9bac8ef740bbea578a88539abbc9739c97590ce53d2f7d6d8593dd0.webp",
+          "alt": "Une femme arrive au guichet de la commune.",
+          "sha256": "5df622d7e9bac8ef740bbea578a88539abbc9739c97590ce53d2f7d6d8593dd0",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/formulaire-admin-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/20db7590d70e384006abcac9ff9ed8b86abc7ce793a41842e0bd30897b9b61aa.webp",
+          "alt": "Elle pose une question sur un formulaire.",
+          "sha256": "20db7590d70e384006abcac9ff9ed8b86abc7ce793a41842e0bd30897b9b61aa",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/formulaire-admin-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/657c6c4276fa3e3d0422ffbe05d3dfb44d955876cdafa343fe758ad8153e281c.webp",
+          "alt": "L’employé indique où écrire.",
+          "sha256": "657c6c4276fa3e3d0422ffbe05d3dfb44d955876cdafa343fe758ad8153e281c",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/formulaire-admin-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/285daf66cc97602685a1b79242faf6f62cd60890c6678292691388b7c19e97bf.webp",
+          "alt": "Elle lui rend le formulaire.",
+          "sha256": "285daf66cc97602685a1b79242faf6f62cd60890c6678292691388b7c19e97bf",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/formulaire-admin-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez les quatre images. Où la femme demande-t-elle de l’aide ? Qui lui montre où écrire ?\nDécrivez les étapes dans l’ordre. Jouez l’échange. Demandez ce que vous devez apporter.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève pose une question claire sur le document à apporter."
+        }
+      ],
+      "answers": [
+        "D’abord, une femme arrive au guichet de la commune. Ensuite, elle pose une question sur un formulaire. Puis, l’employé indique où écrire. À la fin, elle lui rend le formulaire.",
+        "A — Bonjour, quel document dois-je apporter ?\nB — Une pièce d’identité. Écrivez votre nom dans cette case.\nA — D’accord, merci."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/demander.md",
+        "typeId": "gram-ex-f2-curriculum-p",
+        "position": 50,
+        "partition": "po-illustree-a1"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-c2-curriculum-p": [
+    {
+      "id": "gram-po-c2-05",
+      "prompt": "Utiliser l’automate à tickets\nRôle A. Vous n’avez jamais utilisé cet automate. Demandez comment obtenir votre ticket.\nRôle B. Vous connaissez l’automate. Expliquez comment choisir un trajet et récupérer le ticket.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-c2-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/20e52a17c28bac619696def7dbea56f1a56177961f25acda64cb3ff939a838b5.webp",
+          "alt": "Un voyageur s’arrête devant l’automate.",
+          "sha256": "20e52a17c28bac619696def7dbea56f1a56177961f25acda64cb3ff939a838b5",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/billet-bus-automate-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/d5fbb7967129345ecfe5dfd6227ddfd16f5433f8a5ba90c055af84ded094a227.webp",
+          "alt": "Il utilise l’écran et présente sa carte.",
+          "sha256": "d5fbb7967129345ecfe5dfd6227ddfd16f5433f8a5ba90c055af84ded094a227",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/billet-bus-automate-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/fe56161f2674fe055226945a4dbfb133c472dc01b733712edc2acedb84df477f.webp",
+          "alt": "Il prend son billet.",
+          "sha256": "fe56161f2674fe055226945a4dbfb133c472dc01b733712edc2acedb84df477f",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/billet-bus-automate-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/e4c3f4f6cd251e4a8221914393efe560dc63b9ded84e0aa57496fdec83de7d96.webp",
+          "alt": "Il monte dans le bus.",
+          "sha256": "e4c3f4f6cd251e4a8221914393efe560dc63b9ded84e0aa57496fdec83de7d96",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/billet-bus-automate-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez les quatre images. Quel appareil utilise le voyageur ? Que tient-il en montant dans le bus ?\nDécrivez les étapes dans l’ordre. Jouez l’échange. Demandez comment obtenir le ticket.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève pose une question ouverte et demande comment obtenir son billet."
+        }
+      ],
+      "answers": [
+        "D’abord, un voyageur s’arrête devant l’automate. Ensuite, il utilise l’écran et présente sa carte. Puis, il prend son billet. À la fin, il monte dans le bus.",
+        "A — Comment est-ce que je prends un ticket ?\nB — Choisissez le trajet sur l’écran et payez par carte.\nA — Où sort le ticket ?\nB — Dans la fente ici, sous l’écran."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/questions.md",
+        "typeId": "gram-ex-c2-curriculum-p",
+        "position": 50,
+        "partition": "po-illustree-a1"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-c3-curriculum-p": [
+    {
+      "id": "gram-po-c3-08",
+      "prompt": "Quelles activités choisir au centre ?\nRôle A. Vous avez du temps le mercredi. Demandez quelles activités sont possibles.\nRôle B. Le mercredi, le centre propose de la danse et du dessin.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-c3-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/6dc43adc3ca3df2abc87be0d022df1a52f3470fca7bd37b290cb6ea8099ea290.webp",
+          "alt": "Une femme arrive au centre de loisirs.",
+          "sha256": "6dc43adc3ca3df2abc87be0d022df1a52f3470fca7bd37b290cb6ea8099ea290",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1v-013-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c3-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/c4fc5a969c436d35e1e2bfa11330a0b0f5f7978926f752f3c1be0e62ecf20fd0.webp",
+          "alt": "La personne de l’accueil montre des photos d’activités.",
+          "sha256": "c4fc5a969c436d35e1e2bfa11330a0b0f5f7978926f752f3c1be0e62ecf20fd0",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1v-013-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c3-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/ecd5ff69b72201e872e049b1db33d14b0c9bcfabe7fed9b5a95e1d9f81723168.webp",
+          "alt": "La femme choisit une activité.",
+          "sha256": "ecd5ff69b72201e872e049b1db33d14b0c9bcfabe7fed9b5a95e1d9f81723168",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1v-013-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c3-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/9d9be8188c6c1e5ba5ee06aa07e4485ef7e75d2786b67bdefcc50f53c86d2a5a.webp",
+          "alt": "Elle paie son inscription.",
+          "sha256": "9d9be8188c6c1e5ba5ee06aa07e4485ef7e75d2786b67bdefcc50f53c86d2a5a",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1v-013-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez les quatre images. Quelles activités les affiches montrent-elles ? Que fait la femme à la fin ?\nDécrivez les étapes dans l’ordre. Jouez l’échange. Demandez quelles activités sont possibles selon leurs rôles.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève pose une question avec « quelles » et choisit une activité."
+        }
+      ],
+      "answers": [
+        "D’abord, une femme arrive au centre de loisirs. Ensuite, la personne de l’accueil montre des photos d’activités. Puis, la femme choisit une activité. À la fin, elle paie son inscription.",
+        "A — Quelles activités proposez-vous le mercredi ?\nB — Il y a du dessin et de la danse.\nA — Je choisis la danse. Je peux m’inscrire ?"
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/questions.md",
+        "typeId": "gram-ex-c3-curriculum-p",
+        "position": 50,
+        "partition": "po-illustree-a1"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-futur-proche-communication-po": [
+    {
+      "id": "gram-po-futur-proche-05",
+      "prompt": "Réserver deux places\nRôle A. Vous voulez deux places pour aller au concert avec une amie.\nRôle B. Le spectacle a lieu samedi soir. Il reste deux places côte à côte.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/beb229775c063a9860bc4fb5e4b893b7e716904427f4a04eb357ff6d3a20de37.webp",
+          "alt": "Une femme regarde les affiches des concerts.",
+          "sha256": "beb229775c063a9860bc4fb5e4b893b7e716904427f4a04eb357ff6d3a20de37",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-017-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/fabbc949f6fa17e4f83fb99d742ae755124cbec5aacc8273587a1673ed717615.webp",
+          "alt": "Le vendeur indique une affiche avec une guitare.",
+          "sha256": "fabbc949f6fa17e4f83fb99d742ae755124cbec5aacc8273587a1673ed717615",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-017-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/18a1cdbac1d440b98e55b2a1885adc46fb7ded3d2f463c6a08404c01b7a3b638.webp",
+          "alt": "La cliente demande deux places.",
+          "sha256": "18a1cdbac1d440b98e55b2a1885adc46fb7ded3d2f463c6a08404c01b7a3b638",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-017-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/6a8aee768a61ec4ea96b8fc2e44d6d1e55da91ff0a3e79e1f3cfd6e481cb5e8d.webp",
+          "alt": "Elle paie et reçoit les billets.",
+          "sha256": "6a8aee768a61ec4ea96b8fc2e44d6d1e55da91ff0a3e79e1f3cfd6e481cb5e8d",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-017-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez les quatre images. Que montre le vendeur sur l’affiche ? Combien de places demande la cliente ?\nDécrivez les étapes dans l’ordre. Jouez l’échange. Dites « Nous allons… » selon leur projet.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève exprime le projet avec « nous allons » et un infinitif."
+        }
+      ],
+      "answers": [
+        "D’abord, une femme regarde les affiches des concerts. Ensuite, le vendeur indique une affiche avec une guitare. Puis, la cliente demande deux places. À la fin, elle paie et reçoit les billets.",
+        "A — Nous allons voir le concert samedi soir. Est-ce qu’il reste deux places ?\nB — Oui, côte à côte.\nA — Parfait, nous allons les prendre."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-communication-po",
+        "position": 60,
+        "partition": "po-illustree-a1"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-e5-curriculum-p": [
+    {
+      "id": "gram-po-e5-02",
+      "prompt": "Emprunter un livre\nRôle A. Vous souhaitez emprunter les livres. Dites ce que vous faites d’abord et ce que vous faites à la fin.\nRôle B. Vous scannez les livres, puis vous rendez la carte à la lectrice.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-e5-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/d1344243c6bc0aa16f35e2a83610d160b030ded3012cf10fba3faa823e64c72c.webp",
+          "alt": "Une lectrice arrive avec des livres.",
+          "sha256": "d1344243c6bc0aa16f35e2a83610d160b030ded3012cf10fba3faa823e64c72c",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-bibliotheque-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/0a5ccd6b715a81d1f99ddc36e503b6db2a4cf00d88f4c1e45cb393a7aa767862.webp",
+          "alt": "Elle les donne à la bibliothécaire.",
+          "sha256": "0a5ccd6b715a81d1f99ddc36e503b6db2a4cf00d88f4c1e45cb393a7aa767862",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-bibliotheque-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/40ddb6b03753b2276842c83916cba05bee68f0bd16c2f189e969b6db057769c2.webp",
+          "alt": "La bibliothécaire scanne les livres.",
+          "sha256": "40ddb6b03753b2276842c83916cba05bee68f0bd16c2f189e969b6db057769c2",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-bibliotheque-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/021e431040690cc3ceeee2d9471899e61db93b4c654c815e4fa9b5e7473a8877.webp",
+          "alt": "Elle rend la carte à la lectrice.",
+          "sha256": "021e431040690cc3ceeee2d9471899e61db93b4c654c815e4fa9b5e7473a8877",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-bibliotheque-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez les quatre images. Que la lectrice apporte-t-elle au comptoir ? Quel objet lui rend la bibliothécaire ?\nDécrivez les étapes dans l’ordre. Jouez l’échange. Placez « d’abord » et « enfin ».",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève relie deux actions avec « d’abord » et « enfin »."
+        }
+      ],
+      "answers": [
+        "D’abord, une lectrice arrive avec des livres. Ensuite, elle les donne à la bibliothécaire. Puis, la bibliothécaire scanne les livres. À la fin, elle rend la carte à la lectrice.",
+        "A — D’abord, je vous donne mes livres. Voici aussi ma carte.\nB — Je scanne vos livres. Voici votre carte.\nA — Enfin, je reprends le tout. Merci !"
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e5-curriculum-p",
+        "position": 50,
+        "partition": "po-illustree-a1"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-a3-curriculum-p": [
+    {
+      "id": "gram-po-a3-07",
+      "prompt": "Une inscription à la bibliothèque\nRôle A. Vous vous inscrivez à la bibliothèque. Votre personnage est mexicain.\nRôle B. Vous faites l’inscription. Demandez la nationalité du personnage pour compléter la fiche.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-a3-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/68b1e2b038cf44322710d03257e1468f4896dec6a9daecf4eb8822ac3eb1adda.webp",
+          "alt": "Un homme arrive à l’accueil de la bibliothèque.",
+          "sha256": "68b1e2b038cf44322710d03257e1468f4896dec6a9daecf4eb8822ac3eb1adda",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-025-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-a3-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/8f8ba6aa294f52d0ff84feb916b93b50213c767c832f79d0a76912fb8b0cddf7.webp",
+          "alt": "Il remplit un formulaire et montre un document.",
+          "sha256": "8f8ba6aa294f52d0ff84feb916b93b50213c767c832f79d0a76912fb8b0cddf7",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-025-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-a3-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/3c5856aeda8f8ae31e8de28d880348682e0351a7ae5f538eeef5a41875674a71.webp",
+          "alt": "Il choisit un livre et un autre support dans les rayons.",
+          "sha256": "3c5856aeda8f8ae31e8de28d880348682e0351a7ae5f538eeef5a41875674a71",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-025-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-a3-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/c69fcd9a9e482a343a4696e8859745a54a208283eecfe038862ae450cf973da8.webp",
+          "alt": "Il revient au comptoir avec les livres.",
+          "sha256": "c69fcd9a9e482a343a4696e8859745a54a208283eecfe038862ae450cf973da8",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-025-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez les quatre images. Où le nouvel usager se présente-t-il ? Que choisit-il dans les rayons ?\nDécrivez les étapes dans l’ordre. Jouez l’échange. Demandez et dites une nationalité sans l’inférer de l’image.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule et accorde la nationalité donnée par la carte de rôle."
+        }
+      ],
+      "answers": [
+        "D’abord, un homme arrive à l’accueil de la bibliothèque. Ensuite, il remplit un formulaire et montre un document. Puis, il choisit un livre et un autre support dans les rayons. À la fin, il revient au comptoir avec les livres.",
+        "B — Quelle est votre nationalité ?\nA — Je suis mexicain.\nB — Merci. Je complète la fiche."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+        "typeId": "gram-ex-a3-curriculum-p",
+        "position": 50,
+        "partition": "po-illustree-a1"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ]
+}

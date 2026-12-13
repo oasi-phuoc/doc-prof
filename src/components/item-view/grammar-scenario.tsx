@@ -21,7 +21,7 @@ export function GrammarScenarioView({question:q,mode}:{question:GrammarQuestion;
   return <div className={`grammar-question grammar-scenario-${u.contract==='open'?'open':'support'}`} data-scenario-id={u.id}>
     <h3>{u.prompt}{q.scenarioPart?.kind==='support'&&q.scenarioPart.continued?' (suite)':''}</h3>
     <p className="grammar-profile-facts"><GrammarTextHints text={u.situation}/></p>
-    <GrammarImageSupports supports={u.imageSupports}/>
+    <GrammarImageSupports supports={u.imageSupports} zoom={u.imageSupports?.length === 4 || u.source.partition === 'po-illustree-a2'}/>
     <ul className="grammar-scenario-roles">{u.roles.map(r=><li key={r.id}><b>{r.label} :</b> {r.goal}</li>)}</ul>
     {u.contract==='closed'||!corrected?<div className="grammar-dialogue">{u.turns.map(t=><p key={t.id}><b>{u.roles.find(r=>r.id===t.roleId)!.label} :</b>{' '}
       <GrammarSentence text={t.text} answer={corrected&&u.contract==='closed'?u.questions.find(c=>c.id===t.questionId)?.answers[0]:undefined}/>

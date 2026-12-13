@@ -1,0 +1,1202 @@
+{
+  "lot": "Grammaire · production orale · réemploi contrôlé",
+  "sujets": [
+    {
+      "id": "gram-po-g4-01",
+      "niveau": "A1",
+      "titre": "Des pommes au marché",
+      "sousTheme": "g4",
+      "banque": "gram-ex-g4-communication-po",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-g4-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/e0ee9df8a11cbf5e06dbd19bfbd90dc9ed3ecc7052308da4f88b4feddd5125e3.webp",
+          "alt": "La cliente montre les pommes rouges.",
+          "sha256": "e0ee9df8a11cbf5e06dbd19bfbd90dc9ed3ecc7052308da4f88b4feddd5125e3",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/au-marche-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/0be34ff108a113feadade28b21a0d7273498018258e6360901dcf84a68ab9a01.webp",
+          "alt": "Le vendeur lui montre une pomme.",
+          "sha256": "0be34ff108a113feadade28b21a0d7273498018258e6360901dcf84a68ab9a01",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/au-marche-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/2ae1c8a302ab020426972c0b7d0e23b2af8e4920f4bdb5b1de4db23b556678a5.webp",
+          "alt": "Le vendeur pose les pommes sur la balance.",
+          "sha256": "2ae1c8a302ab020426972c0b7d0e23b2af8e4920f4bdb5b1de4db23b556678a5",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/au-marche-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g4-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/a0f95bd8149a32333df33b6e1383aecb838cfceb1182ea639b1db74861f19702.webp",
+          "alt": "Il donne le sachet à la cliente.",
+          "sha256": "a0f95bd8149a32333df33b6e1383aecb838cfceb1182ea639b1db74861f19702",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/au-marche-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "sourceTCF": "tcf-a0a1-po-img-au-marche"
+    },
+    {
+      "id": "gram-po-g3-03",
+      "niveau": "A1",
+      "titre": "Un panier à la boulangerie",
+      "sousTheme": "g3",
+      "banque": "gram-ex-g3-curriculum-s",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-g3-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/fb6ecd2e7d3b196522c4090a478e5f3859b7ef62ca72a19d157ca7e88941b0c4.webp",
+          "alt": "Un père et deux enfants arrivent à la boulangerie.",
+          "sha256": "fb6ecd2e7d3b196522c4090a478e5f3859b7ef62ca72a19d157ca7e88941b0c4",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-boulangerie-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/dd1f9eacf01b04c77071295a93f8e27e428b13bac105ef239e62b3327dc49f78.webp",
+          "alt": "Le père montre du pain dans la vitrine.",
+          "sha256": "dd1f9eacf01b04c77071295a93f8e27e428b13bac105ef239e62b3327dc49f78",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-boulangerie-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/639ad7158d8692e75a00aa77d854a6b3fa943bb5b705198335197c8a67466925.webp",
+          "alt": "La boulangère lui tend un sachet de pain.",
+          "sha256": "639ad7158d8692e75a00aa77d854a6b3fa943bb5b705198335197c8a67466925",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-boulangerie-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-g3-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/dcaadbc8323c377df4333f5940c276120ce182687b2bb054750401b5ab7c26cb.webp",
+          "alt": "La famille salue la boulangère avant de partir.",
+          "sha256": "dcaadbc8323c377df4333f5940c276120ce182687b2bb054750401b5ab7c26cb",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-boulangerie-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "sourceTCF": "tcf-a0a1-po-img-a-la-boulangerie"
+    },
+    {
+      "id": "gram-po-d1-06",
+      "niveau": "A1",
+      "titre": "Une inscription au club de karaté",
+      "sousTheme": "d1",
+      "banque": "gram-ex-d1-communication-po",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-d1-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/a7344db3d5cf5f78243892a147fc8d4fe54bffcc76dce29f907ffc42282832cb.webp",
+          "alt": "Un homme avec un sac de sport arrive au club.",
+          "sha256": "a7344db3d5cf5f78243892a147fc8d4fe54bffcc76dce29f907ffc42282832cb",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/inscription-club-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/34d10885dd585c6b11e26080e576edf7c4a053072b3630f9520424dff33fd7e4.webp",
+          "alt": "Il parle avec la personne de l’accueil.",
+          "sha256": "34d10885dd585c6b11e26080e576edf7c4a053072b3630f9520424dff33fd7e4",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/inscription-club-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/20e2358d4d4be25213da5bd9554088eaec4855fcf85eb6e608e6ce6e5f748f41.webp",
+          "alt": "Elle montre un document sur le comptoir.",
+          "sha256": "20e2358d4d4be25213da5bd9554088eaec4855fcf85eb6e608e6ce6e5f748f41",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/inscription-club-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/39fd793fc251ddb3b63b7f89e563c7535aab51f971be5cae29cac09df909de9d.webp",
+          "alt": "Elle lui remet un formulaire.",
+          "sha256": "39fd793fc251ddb3b63b7f89e563c7535aab51f971be5cae29cac09df909de9d",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/inscription-club-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "sourceTCF": "tcf-a0a1-po-img-inscription-club"
+    },
+    {
+      "id": "gram-po-f2-01",
+      "niveau": "A1",
+      "titre": "Au guichet pour un formulaire",
+      "sousTheme": "f2",
+      "banque": "gram-ex-f2-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-f2-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5df622d7e9bac8ef740bbea578a88539abbc9739c97590ce53d2f7d6d8593dd0.webp",
+          "alt": "Une femme arrive au guichet de la commune.",
+          "sha256": "5df622d7e9bac8ef740bbea578a88539abbc9739c97590ce53d2f7d6d8593dd0",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/formulaire-admin-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/20db7590d70e384006abcac9ff9ed8b86abc7ce793a41842e0bd30897b9b61aa.webp",
+          "alt": "Elle pose une question sur un formulaire.",
+          "sha256": "20db7590d70e384006abcac9ff9ed8b86abc7ce793a41842e0bd30897b9b61aa",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/formulaire-admin-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/657c6c4276fa3e3d0422ffbe05d3dfb44d955876cdafa343fe758ad8153e281c.webp",
+          "alt": "L’employé indique où écrire.",
+          "sha256": "657c6c4276fa3e3d0422ffbe05d3dfb44d955876cdafa343fe758ad8153e281c",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/formulaire-admin-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-f2-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/285daf66cc97602685a1b79242faf6f62cd60890c6678292691388b7c19e97bf.webp",
+          "alt": "Elle lui rend le formulaire.",
+          "sha256": "285daf66cc97602685a1b79242faf6f62cd60890c6678292691388b7c19e97bf",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/formulaire-admin-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "sourceTCF": "tcf-a0a1-po-img-formulaire-admin"
+    },
+    {
+      "id": "gram-po-c2-05",
+      "niveau": "A1",
+      "titre": "Utiliser l’automate à tickets",
+      "sousTheme": "c2",
+      "banque": "gram-ex-c2-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-c2-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/20e52a17c28bac619696def7dbea56f1a56177961f25acda64cb3ff939a838b5.webp",
+          "alt": "Un voyageur s’arrête devant l’automate.",
+          "sha256": "20e52a17c28bac619696def7dbea56f1a56177961f25acda64cb3ff939a838b5",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/billet-bus-automate-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/d5fbb7967129345ecfe5dfd6227ddfd16f5433f8a5ba90c055af84ded094a227.webp",
+          "alt": "Il utilise l’écran et présente sa carte.",
+          "sha256": "d5fbb7967129345ecfe5dfd6227ddfd16f5433f8a5ba90c055af84ded094a227",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/billet-bus-automate-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/fe56161f2674fe055226945a4dbfb133c472dc01b733712edc2acedb84df477f.webp",
+          "alt": "Il prend son billet.",
+          "sha256": "fe56161f2674fe055226945a4dbfb133c472dc01b733712edc2acedb84df477f",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/billet-bus-automate-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c2-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/e4c3f4f6cd251e4a8221914393efe560dc63b9ded84e0aa57496fdec83de7d96.webp",
+          "alt": "Il monte dans le bus.",
+          "sha256": "e4c3f4f6cd251e4a8221914393efe560dc63b9ded84e0aa57496fdec83de7d96",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/billet-bus-automate-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "sourceTCF": "tcf-a0a1-po-img-billet-bus-automate"
+    },
+    {
+      "id": "gram-po-c3-08",
+      "niveau": "A1",
+      "titre": "Quelles activités choisir au centre ?",
+      "sousTheme": "c3",
+      "banque": "gram-ex-c3-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-c3-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/6dc43adc3ca3df2abc87be0d022df1a52f3470fca7bd37b290cb6ea8099ea290.webp",
+          "alt": "Une femme arrive au centre de loisirs.",
+          "sha256": "6dc43adc3ca3df2abc87be0d022df1a52f3470fca7bd37b290cb6ea8099ea290",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1v-013-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c3-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/c4fc5a969c436d35e1e2bfa11330a0b0f5f7978926f752f3c1be0e62ecf20fd0.webp",
+          "alt": "La personne de l’accueil montre des photos d’activités.",
+          "sha256": "c4fc5a969c436d35e1e2bfa11330a0b0f5f7978926f752f3c1be0e62ecf20fd0",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1v-013-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c3-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/ecd5ff69b72201e872e049b1db33d14b0c9bcfabe7fed9b5a95e1d9f81723168.webp",
+          "alt": "La femme choisit une activité.",
+          "sha256": "ecd5ff69b72201e872e049b1db33d14b0c9bcfabe7fed9b5a95e1d9f81723168",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1v-013-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c3-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/9d9be8188c6c1e5ba5ee06aa07e4485ef7e75d2786b67bdefcc50f53c86d2a5a.webp",
+          "alt": "Elle paie son inscription.",
+          "sha256": "9d9be8188c6c1e5ba5ee06aa07e4485ef7e75d2786b67bdefcc50f53c86d2a5a",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1v-013-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "sourceTCF": "delf-a1v-po-013"
+    },
+    {
+      "id": "gram-po-futur-proche-05",
+      "niveau": "A1",
+      "titre": "Réserver deux places",
+      "sousTheme": "futur-proche",
+      "banque": "gram-ex-futur-proche-communication-po",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-futur-proche-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/beb229775c063a9860bc4fb5e4b893b7e716904427f4a04eb357ff6d3a20de37.webp",
+          "alt": "Une femme regarde les affiches des concerts.",
+          "sha256": "beb229775c063a9860bc4fb5e4b893b7e716904427f4a04eb357ff6d3a20de37",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-017-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/fabbc949f6fa17e4f83fb99d742ae755124cbec5aacc8273587a1673ed717615.webp",
+          "alt": "Le vendeur indique une affiche avec une guitare.",
+          "sha256": "fabbc949f6fa17e4f83fb99d742ae755124cbec5aacc8273587a1673ed717615",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-017-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/18a1cdbac1d440b98e55b2a1885adc46fb7ded3d2f463c6a08404c01b7a3b638.webp",
+          "alt": "La cliente demande deux places.",
+          "sha256": "18a1cdbac1d440b98e55b2a1885adc46fb7ded3d2f463c6a08404c01b7a3b638",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-017-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-futur-proche-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/6a8aee768a61ec4ea96b8fc2e44d6d1e55da91ff0a3e79e1f3cfd6e481cb5e8d.webp",
+          "alt": "Elle paie et reçoit les billets.",
+          "sha256": "6a8aee768a61ec4ea96b8fc2e44d6d1e55da91ff0a3e79e1f3cfd6e481cb5e8d",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-017-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "sourceTCF": "delf-a1s-po-017"
+    },
+    {
+      "id": "gram-po-e5-02",
+      "niveau": "A1",
+      "titre": "Emprunter un livre",
+      "sousTheme": "e5",
+      "banque": "gram-ex-e5-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e5-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/d1344243c6bc0aa16f35e2a83610d160b030ded3012cf10fba3faa823e64c72c.webp",
+          "alt": "Une lectrice arrive avec des livres.",
+          "sha256": "d1344243c6bc0aa16f35e2a83610d160b030ded3012cf10fba3faa823e64c72c",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-bibliotheque-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/0a5ccd6b715a81d1f99ddc36e503b6db2a4cf00d88f4c1e45cb393a7aa767862.webp",
+          "alt": "Elle les donne à la bibliothécaire.",
+          "sha256": "0a5ccd6b715a81d1f99ddc36e503b6db2a4cf00d88f4c1e45cb393a7aa767862",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-bibliotheque-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/40ddb6b03753b2276842c83916cba05bee68f0bd16c2f189e969b6db057769c2.webp",
+          "alt": "La bibliothécaire scanne les livres.",
+          "sha256": "40ddb6b03753b2276842c83916cba05bee68f0bd16c2f189e969b6db057769c2",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-bibliotheque-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e5-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/021e431040690cc3ceeee2d9471899e61db93b4c654c815e4fa9b5e7473a8877.webp",
+          "alt": "Elle rend la carte à la lectrice.",
+          "sha256": "021e431040690cc3ceeee2d9471899e61db93b4c654c815e4fa9b5e7473a8877",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a-la-bibliotheque-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "sourceTCF": "tcf-a0a1-po-img-a-la-bibliotheque"
+    },
+    {
+      "id": "gram-po-a3-07",
+      "niveau": "A1",
+      "titre": "Une inscription à la bibliothèque",
+      "sousTheme": "a3",
+      "banque": "gram-ex-a3-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-a3-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/68b1e2b038cf44322710d03257e1468f4896dec6a9daecf4eb8822ac3eb1adda.webp",
+          "alt": "Un homme arrive à l’accueil de la bibliothèque.",
+          "sha256": "68b1e2b038cf44322710d03257e1468f4896dec6a9daecf4eb8822ac3eb1adda",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-025-1.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-a3-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/8f8ba6aa294f52d0ff84feb916b93b50213c767c832f79d0a76912fb8b0cddf7.webp",
+          "alt": "Il remplit un formulaire et montre un document.",
+          "sha256": "8f8ba6aa294f52d0ff84feb916b93b50213c767c832f79d0a76912fb8b0cddf7",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-025-2.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-a3-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/3c5856aeda8f8ae31e8de28d880348682e0351a7ae5f538eeef5a41875674a71.webp",
+          "alt": "Il choisit un livre et un autre support dans les rayons.",
+          "sha256": "3c5856aeda8f8ae31e8de28d880348682e0351a7ae5f538eeef5a41875674a71",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-025-3.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        },
+        {
+          "id": "gram-po-a3-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/c69fcd9a9e482a343a4696e8859745a54a208283eecfe038862ae450cf973da8.webp",
+          "alt": "Il revient au comptoir avec les livres.",
+          "sha256": "c69fcd9a9e482a343a4696e8859745a54a208283eecfe038862ae450cf973da8",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a1/a1s-025-4.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "sourceTCF": "delf-a1s-po-025"
+    },
+    {
+      "id": "gram-po-e3-05",
+      "niveau": "A2",
+      "titre": "L’arrivée d’un nouveau voisin",
+      "sousTheme": "e3",
+      "banque": "gram-ex-e3-curriculum-s",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e3-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8a767ceaa61ef26a417cc870dc91ab63e8c343f827ee654ef3654fb396875717.webp",
+          "alt": "Deux nouveaux voisins portent des cartons sur le palier et parlent aux autres habitants.",
+          "sha256": "8a767ceaa61ef26a417cc870dc91ab63e8c343f827ee654ef3654fb396875717",
+          "width": 960,
+          "height": 720,
+          "source": {
+            "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-040-1-de-nouveaux-locataires-rencontrent-leurs-voisins-sur-le-palier.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e3-06",
+      "niveau": "A2",
+      "titre": "Une commande attendue",
+      "sousTheme": "e3",
+      "banque": "gram-ex-e3-curriculum-s",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e3-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1b900197891be77c9e286800d5020ff8157e80350d93d5b7f80cc9805ba7663c.webp",
+          "alt": "Dans une librairie, une cliente et le libraire parlent devant une vitrine de livres.",
+          "sha256": "1b900197891be77c9e286800d5020ff8157e80350d93d5b7f80cc9805ba7663c",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/a2j-023.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e3-08",
+      "niveau": "A2",
+      "titre": "Débuter un cours dans une semaine",
+      "sousTheme": "e3",
+      "banque": "gram-ex-e3-curriculum-s",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e3-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/31b40ad25318d7b8304571f6b5c5b318be40c6094610f0d851a37215a28108e0.webp",
+          "alt": "Deux femmes parlent autour d’une table où sont posés des documents de formation.",
+          "sha256": "31b40ad25318d7b8304571f6b5c5b318be40c6094610f0d851a37215a28108e0",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/inscription-cours-langue.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e3-09",
+      "niveau": "A2",
+      "titre": "La bibliothèque pendant les vacances",
+      "sousTheme": "e3",
+      "banque": "gram-ex-e3-curriculum-s",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e3-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/79f529a04cccd1d3be1190e279a20833f9b31ecdd902909b92825c18ecea9671.webp",
+          "alt": "À la bibliothèque, une personne montre un avis fixé sur la porte à un usager.",
+          "sha256": "79f529a04cccd1d3be1190e279a20833f9b31ecdd902909b92825c18ecea9671",
+          "width": 1200,
+          "height": 800,
+          "source": {
+            "path": "/lib/images/tcf/co/scenes/bibliotheque/02-bibliotheque-fermeture-exceptionnelle.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e3-10",
+      "niveau": "A2",
+      "titre": "Un objet perdu il y a deux jours",
+      "sousTheme": "e3",
+      "banque": "gram-ex-e3-curriculum-s",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-e3-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f4b9a45e06ec556d6a5cefe227cece3c73fc021a1d6301739f061b29e6e654b8.webp",
+          "alt": "Au comptoir des objets trouvés, un agent montre un sac à dos à une cliente.",
+          "sha256": "f4b9a45e06ec556d6a5cefe227cece3c73fc021a1d6301739f061b29e6e654b8",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/a2j-015.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c4-10",
+      "niveau": "A2",
+      "titre": "Un temps d’attente inattendu",
+      "sousTheme": "c4",
+      "banque": "gram-ex-c4-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-c4-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1f2149f5238f575d0359c448b63c4695a4b8d2fa34c9c2b0de7eaeedb0fd1588.webp",
+          "alt": "Des personnes attendent devant un comptoir. Deux d’entre elles se parlent dans la file.",
+          "sha256": "1f2149f5238f575d0359c448b63c4695a4b8d2fa34c9c2b0de7eaeedb0fd1588",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/co/scenes/delf-actif/scenario-b1-desaccord-file-guichet.png",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-f11-06",
+      "niveau": "A2",
+      "titre": "Guider quelqu’un dans un bâtiment",
+      "sousTheme": "f11",
+      "banque": "gram-ex-f11-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-f11-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/78fd36131d0271b882f34eeecbcf48869915b18da0d69efa53cae9c26ed1764e.webp",
+          "alt": "Deux personnes se parlent dans le hall, près d’un ascenseur signalé hors service.",
+          "sha256": "78fd36131d0271b882f34eeecbcf48869915b18da0d69efa53cae9c26ed1764e",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/panne-ascenseur.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d3-01",
+      "niveau": "A2",
+      "titre": "Répartir les équipes du tournoi",
+      "sousTheme": "d3",
+      "banque": "gram-ex-d3-curriculum-s",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-d3-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/740e0a772014a09c5d44096f1743c202e687a7f55626709227876be76189c875.webp",
+          "alt": "Des jeunes en tenue de sport parlent dans un gymnase. Une personne tient un ballon.",
+          "sha256": "740e0a772014a09c5d44096f1743c202e687a7f55626709227876be76189c875",
+          "width": 1120,
+          "height": 840,
+          "source": {
+            "path": "/lib/images/vie-scolaire/po/a2/vs-po-repartir-les-joueurs.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d3-04",
+      "niveau": "A2",
+      "titre": "Partager le temps de parole",
+      "sousTheme": "d3",
+      "banque": "gram-ex-d3-curriculum-s",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-d3-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/739ac6ebecbb0872dea54f9875c3a29229b51b130348d2fbdcbaf62bbb4cd6a1.webp",
+          "alt": "Dans une salle, plusieurs personnes se préparent à parler autour d’une table de travail.",
+          "sha256": "739ac6ebecbb0872dea54f9875c3a29229b51b130348d2fbdcbaf62bbb4cd6a1",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/qcm-audit/grammaire-travailler-en-equipe.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j1-10",
+      "niveau": "A2",
+      "titre": "Au moment d’ouvrir le stand",
+      "sousTheme": "j1",
+      "banque": "gram-ex-j1-communication-po",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-j1-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/573a033d57c66018a55c406cd6a2fcceca6c4369e44b5908b5f253578aa6ac7d.webp",
+          "alt": "Deux personnes discutent près d’un stand. L’une tient une image et la table est couverte de photos.",
+          "sha256": "573a033d57c66018a55c406cd6a2fcceca6c4369e44b5908b5f253578aa6ac7d",
+          "width": 1120,
+          "height": 840,
+          "source": {
+            "path": "/lib/images/vie-scolaire/po/a2/vs-po-aider-au-stand-du-club-photo.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j3-04",
+      "niveau": "A2",
+      "titre": "Préparer une salle en déplaçant les tables",
+      "sousTheme": "j3",
+      "banque": "gram-ex-j3-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-j3-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/618a0c4864f3222fad281347f6b576c8a1033cce85acb0892d88cbf04f8176cf.webp",
+          "alt": "Deux personnes manipulent ensemble une table pliante dans une salle.",
+          "sha256": "618a0c4864f3222fad281347f6b576c8a1033cce85acb0892d88cbf04f8176cf",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j3-07",
+      "niveau": "A2",
+      "titre": "Choisir un bus en comparant les horaires",
+      "sousTheme": "j3",
+      "banque": "gram-ex-j3-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-j3-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/6813cc5f2a7a61a68eea274ea57e2f62ca276475ed5865bdaa98a22bd23a3a45.webp",
+          "alt": "Deux femmes se parlent près du panneau d’un arrêt de bus.",
+          "sha256": "6813cc5f2a7a61a68eea274ea57e2f62ca276475ed5865bdaa98a22bd23a3a45",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k1-07",
+      "niveau": "A2",
+      "titre": "Un rendez-vous sans téléphone",
+      "sousTheme": "k1",
+      "banque": "gram-ex-k1-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k1-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/d1ad5280a231a5414161c793139f7d4346fbd392003a328f6daa38f68352602b.webp",
+          "alt": "Deux personnes parlent devant l’entrée vitrée d’une gare.",
+          "sha256": "d1ad5280a231a5414161c793139f7d4346fbd392003a328f6daa38f68352602b",
+          "width": 800,
+          "height": 600,
+          "source": {
+            "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/devant-la-gare.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k3-05",
+      "niveau": "A2",
+      "titre": "Une personne revient au guichet",
+      "sousTheme": "k3",
+      "banque": "gram-ex-k3-communication-po",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k3-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/baf39ca3c5e3a46314e45845fbd66387800f8c6101f61e2910316bd4822b9343.webp",
+          "alt": "Une personne remplit un formulaire au guichet pendant que l’employée lui indique une case.",
+          "sha256": "baf39ca3c5e3a46314e45845fbd66387800f8c6101f61e2910316bd4822b9343",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/formulaire-admin.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-k5-09",
+      "niveau": "A2",
+      "titre": "Expliquer le but d’un détour",
+      "sousTheme": "k5",
+      "banque": "gram-ex-k5-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-k5-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/20bc984f620516fbcb1ea386f0da95ba59292144d6b1f8e95e0ab9892755fb02.webp",
+          "alt": "Deux personnes consultent un plan sur un sentier qui traverse un paysage de montagne.",
+          "sha256": "20bc984f620516fbcb1ea386f0da95ba59292144d6b1f8e95e0ab9892755fb02",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/grammaire/communication/e2-07-deux-femmes-regardent-un-livret-au-debut-dun-sentier.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i4-02",
+      "niveau": "A2",
+      "titre": "Où mettre la chaise ?",
+      "sousTheme": "i4",
+      "banque": "gram-ex-i4-communication-po",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i4-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5659bb389c99203d54187ab4a512e6fe3968046be06be745002d118470223819.webp",
+          "alt": "Deux personnes tiennent une chaise près d’une table dans un atelier.",
+          "sha256": "5659bb389c99203d54187ab4a512e6fe3968046be06be745002d118470223819",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i6-02",
+      "niveau": "A2",
+      "titre": "Une boîte d’objets perdus",
+      "sousTheme": "i6",
+      "banque": "gram-ex-i6-curriculum-s",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i6-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/dd4cb9d7ad3fc444d2a687fe644bc1d6c04bdb3fe8df22e7c0d36318c452c572.webp",
+          "alt": "Au bureau des objets trouvés, un usager et une employée regardent un parapluie devant les étagères.",
+          "sha256": "dd4cb9d7ad3fc444d2a687fe644bc1d6c04bdb3fe8df22e7c0d36318c452c572",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/qcm-audit/qcm-cast-lot100-86-3-qcm-delf100-bureau-objets-trouves.png",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-i6-07",
+      "niveau": "A2",
+      "titre": "Une place pour tout le monde",
+      "sousTheme": "i6",
+      "banque": "gram-ex-i6-curriculum-s",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-i6-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/c86c8e6faab3a607854ab5e1fb0f6147ddcc18800f30f853b9b469d12e6a1062.webp",
+          "alt": "Trois personnes parlent dans un parc. Deux sont assises sur un banc et une reste debout.",
+          "sha256": "c86c8e6faab3a607854ab5e1fb0f6147ddcc18800f30f853b9b469d12e6a1062",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/qcm-audit/qcm-cast-hist-42-1-qcm-hist1-immeuble-pres-parc.png",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j8-02",
+      "niveau": "A2",
+      "titre": "Récupérer un objet avant la fermeture",
+      "sousTheme": "j8",
+      "banque": "gram-ex-j8-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-j8-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/acdb67f957c294f87f09c410afbfe7f9ee28c171e08c22500bca20b1574d403e.webp",
+          "alt": "Une cliente et la personne du guichet se passent un carton dans un point de retrait.",
+          "sha256": "acdb67f957c294f87f09c410afbfe7f9ee28c171e08c22500bca20b1574d403e",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/retrait-colis-poste.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-j8-03",
+      "niveau": "A2",
+      "titre": "Réunir le groupe plus tôt",
+      "sousTheme": "j8",
+      "banque": "gram-ex-j8-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-j8-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f311af25ec91b8308cab5f887060027cebb98d84f788f3bf75fcb98a2141508e.webp",
+          "alt": "Deux collègues se parlent autour d’une table avec des feuilles, un carnet et un ordinateur.",
+          "sha256": "f311af25ec91b8308cab5f887060027cebb98d84f788f3bf75fcb98a2141508e",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/a2r-021.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-ou-simple-01",
+      "niveau": "A2",
+      "titre": "Juste avant le départ et à l’arrivée",
+      "sousTheme": "futur-proche-ou-simple",
+      "banque": "gram-ex-futur-proche-ou-simple-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-futur-proche-ou-simple-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b426afa13d8bb810eae9173bf278c55a70202f8431d170277a96d41698f55878.webp",
+          "alt": "Un groupe attend près d’un car, avec des valises. Une personne monte à bord.",
+          "sha256": "b426afa13d8bb810eae9173bf278c55a70202f8431d170277a96d41698f55878",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/qcm-audit/grammaire-depart-voyage-etudiants.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-ou-simple-06",
+      "niveau": "A2",
+      "titre": "Un essai aujourd’hui et une inscription plus tard",
+      "sousTheme": "futur-proche-ou-simple",
+      "banque": "gram-ex-futur-proche-ou-simple-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-futur-proche-ou-simple-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/0b727d0f5af486975e897d0057735356eaa6c6da227d103117c122ed84aa4641.webp",
+          "alt": "Deux personnes se parlent dans une salle de musique. On voit une guitare, des chaises et un pupitre.",
+          "sha256": "0b727d0f5af486975e897d0057735356eaa6c6da227d103117c122ed84aa4641",
+          "width": 1120,
+          "height": 840,
+          "source": {
+            "path": "/lib/images/vie-scolaire/po/a2/vs-po-essayer-le-club-de-musique.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-futur-proche-ou-simple-07",
+      "niveau": "A2",
+      "titre": "Un prochain épisode et une série à venir",
+      "sousTheme": "futur-proche-ou-simple",
+      "banque": "gram-ex-futur-proche-ou-simple-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-futur-proche-ou-simple-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/2fe443069b4e4163327442a7bf46586b96e61cf529733c31590d41a8c373f8ff.webp",
+          "alt": "Deux personnes discutent devant un écran allumé dans un salon.",
+          "sha256": "2fe443069b4e4163327442a7bf46586b96e61cf529733c31590d41a8c373f8ff",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/a2r-011.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-hypothese-futur-02",
+      "niveau": "A2",
+      "titre": "Un siège si un groupe part",
+      "sousTheme": "hypothese-futur",
+      "banque": "gram-ex-hypothese-futur-curriculum-p",
+      "etat": "intégré",
+      "images": [
+        {
+          "id": "gram-po-hypothese-futur-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/86a3046cc4b4fe19afcd80890d84c16baad54b318320a672780e7867dd114507.webp",
+          "alt": "Des voyageurs attendent assis avec leurs valises. Un train apparaît derrière les vitres.",
+          "sha256": "86a3046cc4b4fe19afcd80890d84c16baad54b318320a672780e7867dd114507",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/qcm-audit/qcm-cast-a2suite-04-3-qcm-lot20d-attente-gare.png",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-01",
+      "niveau": "A1",
+      "titre": "Changer un billet de train",
+      "sousTheme": "modaux",
+      "banque": "gram-ex-modaux-communication-po-sequence",
+      "supportId": "changer-billet",
+      "etat": "réemploi actif"
+    },
+    {
+      "id": "gram-po-modaux-02",
+      "niveau": "A1",
+      "titre": "S’inscrire à un cours de français",
+      "sousTheme": "modaux",
+      "banque": "gram-ex-modaux-communication-po-sequence",
+      "supportId": "inscription-formation",
+      "etat": "réemploi actif"
+    }
+  ]
+}

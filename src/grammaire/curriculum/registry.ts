@@ -20,6 +20,8 @@ import origins from './data/a6.json'
 import identities from './data/a1.json'
 import illustratedIdentities from './data/po-illustree-identity.json'
 import illustratedOralA2 from './data/po-illustree-a2.json'
+import illustratedOralA1 from './data/po-illustree-a1.json'
+import additionalIllustratedOralA2 from './data/po-illustree-a2-complement.json'
 import nationalities from './data/a3.json'
 import families from './data/famille.json'
 import familyCompletion from './data/famille-completion.json'
@@ -129,10 +131,18 @@ const previousPilotBanks = banksWithWordExercises(originalBanks).map(bank =>
       }
     : bank,
 )
-const illustratedOralUnits: Readonly<Partial<Record<string, GrammarBank['units']>>> = illustratedOralA2 as Record<string, GrammarBank['units']>
-export const GRAMMAR_PILOT_BANKS = previousPilotBanks.map(bank => {
-  const units = bank.level === 'A2' ? illustratedOralUnits[bank.activityId] : undefined
+const illustratedOralA2Units = illustratedOralA2 as Partial<Record<string, GrammarBank['units']>>
+const previousIllustratedBanks = previousPilotBanks.map(bank => {
+  const units = bank.level === 'A2' ? illustratedOralA2Units[bank.activityId] : undefined
   return units ? { ...bank, revision: `${bank.revision}-po-illustree-1`, units: [...bank.units, ...units] } : bank
+})
+const additionalIllustratedOral = {
+  A1: illustratedOralA1,
+  A2: additionalIllustratedOralA2,
+} as Partial<Record<GrammarLevel, Partial<Record<string, GrammarBank['units']>>>>
+export const GRAMMAR_PILOT_BANKS = previousIllustratedBanks.map(bank => {
+  const units = additionalIllustratedOral[bank.level]?.[bank.activityId]
+  return units ? { ...bank, revision: `${bank.revision}-po-illustree-2`, units: [...bank.units, ...units] } : bank
 })
 export const GRAMMAR_ACTIVE_BANKS = [
   ...GRAMMAR_PILOT_BANKS, ...pdfExerciseBanks,
@@ -151,7 +161,7 @@ export function grammarBankFor(typeId: string, level: GrammarLevel, revision?: s
   const current = grammarBanksForType(typeId).find((bank) => bank.level === level)
   if (!revision || current?.revision === revision || !current) return current
   const matchesRevision = (bank: GrammarBank) => bank.activityId === typeId && bank.level === level && bank.revision === revision
-  return previousPilotBanks.find(matchesRevision) ?? originalBanks.find(matchesRevision)
+  return previousIllustratedBanks.find(matchesRevision) ?? previousPilotBanks.find(matchesRevision) ?? originalBanks.find(matchesRevision)
 }
 export function defaultGrammarPilot(typeId: string) {
   const bank=grammarBanksForType(typeId)[0]

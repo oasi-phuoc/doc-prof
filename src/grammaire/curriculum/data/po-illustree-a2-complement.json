@@ -1,0 +1,1413 @@
+{
+  "gram-ex-e3-curriculum-s": [
+    {
+      "id": "gram-po-e3-05",
+      "prompt": "L’arrivée d’un nouveau voisin",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-e3-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8a767ceaa61ef26a417cc870dc91ab63e8c343f827ee654ef3654fb396875717.webp",
+          "alt": "Deux nouveaux voisins portent des cartons sur le palier et parlent aux autres habitants.",
+          "sha256": "8a767ceaa61ef26a417cc870dc91ab63e8c343f827ee654ef3654fb396875717",
+          "width": 960,
+          "height": 720,
+          "source": {
+            "path": "/lib/images/tcf/co/scenes/ecoutes-a1/cp-040-1-de-nouveaux-locataires-rencontrent-leurs-voisins-sur-le-palier.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Où se rencontrent les personnes ? Que portent les nouveaux voisins ?\nDécrivez ce que vous voyez. Jouez l’échange. Demandez depuis quand il habite là et indiquez quand il est arrivé.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève exprime correctement le début ou la durée de la situation, selon les rôles."
+        }
+      ],
+      "answers": [
+        "Deux nouveaux voisins portent des cartons sur le palier et parlent aux autres habitants.",
+        "A — Depuis quand habitez-vous ici ?\nB — Depuis samedi dernier. Nous sommes arrivés il y a trois jours.\nA — Vous avez encore beaucoup de cartons à ouvrir ?"
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e3-curriculum-s",
+        "position": 50,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "De nouveaux voisins rencontrent les habitants sur le palier.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous découvrez que vos voisins viennent d’emménager. Demandez depuis quand ils habitent ici."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous avez emménagé samedi dernier. Il reste des cartons à déballer."
+        }
+      ],
+      "turns": [
+        {
+          "id": "accueil",
+          "roleId": "a",
+          "text": "Bonjour."
+        }
+      ],
+      "followUps": [
+        "Depuis quand le logement était-il vide ?"
+      ]
+    },
+    {
+      "id": "gram-po-e3-06",
+      "prompt": "Une commande attendue",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-e3-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1b900197891be77c9e286800d5020ff8157e80350d93d5b7f80cc9805ba7663c.webp",
+          "alt": "Dans une librairie, une cliente et le libraire parlent devant une vitrine de livres.",
+          "sha256": "1b900197891be77c9e286800d5020ff8157e80350d93d5b7f80cc9805ba7663c",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/a2j-023.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quel commerce reconnaissez-vous ? Où le libraire a-t-il posé les livres ?\nDécrivez ce que vous voyez. Jouez l’échange. Indiquez depuis quand vous attendez et reformulez le délai annoncé.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève exprime correctement le début ou la durée de la situation, selon les rôles."
+        }
+      ],
+      "answers": [
+        "Dans une librairie, une cliente et le libraire parlent devant une vitrine de livres.",
+        "A — Bonjour, j’attends un livre depuis la semaine dernière. Est-il arrivé ?\nB — Pas encore. Il sera disponible dans trois jours. À quel nom est la commande ?\nA — À mon nom, Ava Dias. Je repasserai vendredi, dans trois jours."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e3-curriculum-s",
+        "position": 51,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Un livre a été commandé dans une librairie.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous avez commandé un livre la semaine dernière. Demandez si vous pouvez le récupérer."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Le livre sera disponible dans trois jours. Demandez le nom de la personne pour vérifier la commande."
+        }
+      ],
+      "turns": [
+        {
+          "id": "accueil",
+          "roleId": "a",
+          "text": "Bonjour."
+        }
+      ],
+      "followUps": [
+        "Serez-vous disponible dans trois jours ?"
+      ]
+    },
+    {
+      "id": "gram-po-e3-08",
+      "prompt": "Débuter un cours dans une semaine",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-e3-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/31b40ad25318d7b8304571f6b5c5b318be40c6094610f0d851a37215a28108e0.webp",
+          "alt": "Deux femmes parlent autour d’une table où sont posés des documents de formation.",
+          "sha256": "31b40ad25318d7b8304571f6b5c5b318be40c6094610f0d851a37215a28108e0",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/inscription-cours-langue.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Que regardent les deux personnes ? Où sont les documents ?\nDécrivez ce que vous voyez. Jouez l’échange. Annoncez quand la formation commencera et combien de mois elle durera.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève exprime correctement le début ou la durée de la situation, selon les rôles."
+        }
+      ],
+      "answers": [
+        "Deux femmes parlent autour d’une table où sont posés des documents de formation.",
+        "A — Quand le cours commence-t-il ?\nB — Dans une semaine.\nA — Et pendant combien de temps ?\nB — La formation dure trois mois."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e3-curriculum-s",
+        "position": 52,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Une personne souhaite suivre un nouveau cours.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous souhaitez vous inscrire. Demandez la date du premier cours et la durée de la formation."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Le cours commence dans une semaine. La formation dure trois mois."
+        }
+      ],
+      "turns": [
+        {
+          "id": "accueil",
+          "roleId": "a",
+          "text": "Bonjour."
+        }
+      ],
+      "followUps": [
+        "Y a-t-il des cours pendant les vacances ?"
+      ]
+    },
+    {
+      "id": "gram-po-e3-09",
+      "prompt": "La bibliothèque pendant les vacances",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-e3-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/79f529a04cccd1d3be1190e279a20833f9b31ecdd902909b92825c18ecea9671.webp",
+          "alt": "À la bibliothèque, une personne montre un avis fixé sur la porte à un usager.",
+          "sha256": "79f529a04cccd1d3be1190e279a20833f9b31ecdd902909b92825c18ecea9671",
+          "width": 1200,
+          "height": 800,
+          "source": {
+            "path": "/lib/images/tcf/co/scenes/bibliotheque/02-bibliotheque-fermeture-exceptionnelle.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Où se trouve l’avis ? Que fait la personne qui le montre ?\nDécrivez ce que vous voyez. Jouez l’échange. Demandez pendant combien de jours le lieu ferme et depuis quand la règle existe.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève exprime correctement le début ou la durée de la situation, selon les rôles."
+        }
+      ],
+      "answers": [
+        "À la bibliothèque, une personne montre un avis fixé sur la porte à un usager.",
+        "A — Pendant combien de jours la bibliothèque est-elle fermée ?\nB — Pendant cinq jours.\nA — Depuis quand fermez-vous pendant les vacances ?\nB — Depuis l’an dernier. Vous pouvez rendre le livre à la réouverture."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e3-curriculum-s",
+        "position": 53,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "La fermeture de la bibliothèque modifie la date de retour des livres.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous voulez rendre un livre pendant les vacances. Demandez combien de jours la bibliothèque est fermée."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "La bibliothèque ferme pendant cinq jours. Cette règle existe depuis l’an dernier. Les livres rendus à la réouverture sont acceptés."
+        }
+      ],
+      "turns": [
+        {
+          "id": "accueil",
+          "roleId": "a",
+          "text": "Bonjour."
+        }
+      ],
+      "followUps": [
+        "À quel moment peut-on rendre le livre ?"
+      ]
+    },
+    {
+      "id": "gram-po-e3-10",
+      "prompt": "Un objet perdu il y a deux jours",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-e3-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f4b9a45e06ec556d6a5cefe227cece3c73fc021a1d6301739f061b29e6e654b8.webp",
+          "alt": "Au comptoir des objets trouvés, un agent montre un sac à dos à une cliente.",
+          "sha256": "f4b9a45e06ec556d6a5cefe227cece3c73fc021a1d6301739f061b29e6e654b8",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/a2j-015.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Que montre l’agent ? Quels autres objets sont rangés derrière le comptoir ?\nDécrivez ce que vous voyez. Jouez l’échange. Situez le moment de la perte et dites depuis combien de temps vous cherchez.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève exprime correctement le début ou la durée de la situation, selon les rôles."
+        }
+      ],
+      "answers": [
+        "Au comptoir des objets trouvés, un agent montre un sac à dos à une cliente.",
+        "A — J’ai perdu mon sac il y a deux jours. Je le cherche depuis lundi.\nB — On a retrouvé un sac bleu hier. Est-ce le vôtre ?\nA — Oui, je reconnais la poche de devant."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e3-curriculum-s",
+        "position": 54,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Un sac a été perdu puis signalé à l’accueil.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous avez perdu votre sac il y a deux jours et le cherchez depuis. Décrivez-le."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Un sac bleu a été retrouvé hier. Demandez un détail qui permet de vérifier à qui il appartient."
+        }
+      ],
+      "turns": [
+        {
+          "id": "accueil",
+          "roleId": "a",
+          "text": "Bonjour."
+        }
+      ],
+      "followUps": [
+        "Quel détail permet de reconnaître votre sac ?"
+      ]
+    }
+  ],
+  "gram-ex-c4-curriculum-p": [
+    {
+      "id": "gram-po-c4-10",
+      "prompt": "Un temps d’attente inattendu\nRôle A. Vous pensiez passer vite au guichet. Exprimez votre surprise devant l’attente.\nRôle B. Vous avez vu un autre accueil à l’entrée latérale. Proposez d’y aller ensemble.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-c4-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1f2149f5238f575d0359c448b63c4695a4b8d2fa34c9c2b0de7eaeedb0fd1588.webp",
+          "alt": "Des personnes attendent devant un comptoir. Deux d’entre elles se parlent dans la file.",
+          "sha256": "1f2149f5238f575d0359c448b63c4695a4b8d2fa34c9c2b0de7eaeedb0fd1588",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/co/scenes/delf-actif/scenario-b1-desaccord-file-guichet.png",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Où attendent les personnes ? Que font les deux personnes qui se font face ?\nDécrivez ce que vous voyez. Jouez l’échange. Exprimez la surprise et proposez une autre action.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une exclamation adaptée et réagit à la proposition."
+        }
+      ],
+      "answers": [
+        "Des personnes attendent devant un comptoir. Deux d’entre elles se parlent dans la file.",
+        "A — Quelle attente ! Je pensais passer tout de suite.\nB — Il y a un autre accueil à l’entrée latérale.\nA — Bonne idée. Allons voir s’il y a moins de monde."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/exclamation.md",
+        "typeId": "gram-ex-c4-curriculum-p",
+        "position": 62,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-f11-curriculum-p": [
+    {
+      "id": "gram-po-f11-06",
+      "prompt": "Guider quelqu’un dans un bâtiment\nRôle A. Vous cherchez le guichet au premier étage. L’ascenseur du hall est hors service.\nRôle B. Indiquez la route à l’impératif. Il faut suivre le couloir, tourner à droite puis prendre l’escalier. Faites répéter l’étape utile.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-f11-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/78fd36131d0271b882f34eeecbcf48869915b18da0d69efa53cae9c26ed1764e.webp",
+          "alt": "Deux personnes se parlent dans le hall, près d’un ascenseur signalé hors service.",
+          "sha256": "78fd36131d0271b882f34eeecbcf48869915b18da0d69efa53cae9c26ed1764e",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/panne-ascenseur.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quel moyen de monter voyez-vous ? Quel détail annonce une panne ?\nDécrivez ce que vous voyez. Jouez l’échange. Donnez un itinéraire à l’impératif et faites répéter l’étape utile.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève donne des indications à l’impératif et vérifie une étape."
+        }
+      ],
+      "answers": [
+        "Deux personnes se parlent dans le hall, près d’un ascenseur signalé hors service.",
+        "A — Bonjour. Comment puis-je aller au guichet du premier étage ?\nB — Suivez le couloir, tournez à droite et prenez l’escalier. Par où tournez-vous ?\nA — Je tourne à droite au bout du couloir."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/conseiller.md",
+        "typeId": "gram-ex-f11-curriculum-p",
+        "position": 52,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-d3-curriculum-s": [
+    {
+      "id": "gram-po-d3-01",
+      "prompt": "Répartir les équipes du tournoi",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-d3-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/740e0a772014a09c5d44096f1743c202e687a7f55626709227876be76189c875.webp",
+          "alt": "Des jeunes en tenue de sport parlent dans un gymnase. Une personne tient un ballon.",
+          "sha256": "740e0a772014a09c5d44096f1743c202e687a7f55626709227876be76189c875",
+          "width": 1120,
+          "height": 840,
+          "source": {
+            "path": "/lib/images/vie-scolaire/po/a2/vs-po-repartir-les-joueurs.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quel objet tient la personne à gauche ? Où les joueurs se trouvent-ils ?\nDécrivez ce que vous voyez. Jouez l’échange. Dites « avec eux/elles » ou « avec moi » et expliquez la répartition.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un pronom tonique et rend son référent clair."
+        }
+      ],
+      "answers": [
+        "Des jeunes en tenue de sport parlent dans un gymnase. Une personne tient un ballon.",
+        "B — Avec qui est-ce que je joue ?\nA — Viens avec moi pour l’échauffement. Les autres jouent avec eux.\nB — D’accord, je commence avec toi."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d3-curriculum-s",
+        "position": 50,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Deux équipes se préparent pour un tournoi dans le gymnase.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous organisez deux équipes. Une partie s’entraîne avec vous et l’autre avec les joueurs les plus expérimentés."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous débutez. Demandez dans quel groupe vous allez jouer et avec qui."
+        }
+      ],
+      "turns": [
+        {
+          "id": "accueil",
+          "roleId": "a",
+          "text": "Bonjour."
+        }
+      ],
+      "followUps": [
+        "Et après l’échauffement, avec qui jouez-vous ?"
+      ]
+    },
+    {
+      "id": "gram-po-d3-04",
+      "prompt": "Partager le temps de parole",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-d3-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/739ac6ebecbb0872dea54f9875c3a29229b51b130348d2fbdcbaf62bbb4cd6a1.webp",
+          "alt": "Dans une salle, plusieurs personnes se préparent à parler autour d’une table de travail.",
+          "sha256": "739ac6ebecbb0872dea54f9875c3a29229b51b130348d2fbdcbaf62bbb4cd6a1",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/qcm-audit/grammaire-travailler-en-equipe.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quels documents ou outils voyez-vous ? Qui est debout près de la table ?\nDécrivez ce que vous voyez. Jouez l’échange. Proposez de commencer avec l’un et de laisser une seconde partie à l’autre.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève choisit un pronom tonique et rend son référent clair."
+        }
+      ],
+      "answers": [
+        "Dans une salle, plusieurs personnes se préparent à parler autour d’une table de travail.",
+        "B — Est-ce que je commence avec toi ?\nA — Je vais commencer avec lui. Ensuite, on fera la deuxième partie avec toi.\nB — D’accord, je prépare la suite."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d3-curriculum-s",
+        "position": 51,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Un groupe fixe l’ordre des prises de parole.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous animez la réunion. Commencez avec la personne au premier ordinateur, puis donnez la parole à sa collègue."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous préparez la seconde partie et souhaitez vérifier quand prendre la parole."
+        }
+      ],
+      "turns": [
+        {
+          "id": "accueil",
+          "roleId": "a",
+          "text": "Bonjour."
+        }
+      ],
+      "followUps": [
+        "Avec qui vérifiez-vous le document avant de parler ?"
+      ]
+    }
+  ],
+  "gram-ex-j1-communication-po": [
+    {
+      "id": "gram-po-j1-10",
+      "prompt": "Au moment d’ouvrir le stand\nRôle A. Vous installez le stand photo. Expliquez ce que vous faites au moment où votre partenaire arrive.\nRôle B. Vous voyez les photos déjà posées. Demandez si le panneau est prêt et proposez votre aide.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-j1-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/573a033d57c66018a55c406cd6a2fcceca6c4369e44b5908b5f253578aa6ac7d.webp",
+          "alt": "Deux personnes discutent près d’un stand. L’une tient une image et la table est couverte de photos.",
+          "sha256": "573a033d57c66018a55c406cd6a2fcceca6c4369e44b5908b5f253578aa6ac7d",
+          "width": 1120,
+          "height": 840,
+          "source": {
+            "path": "/lib/images/vie-scolaire/po/a2/vs-po-aider-au-stand-du-club-photo.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Qu’est-ce qui est déjà installé ? Que tient la personne en polo ?\nDécrivez ce que vous voyez. Jouez l’échange. Décrivez ce qui est en cours puis ce qui est déjà prêt.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise « être en train de » pour indiquer une action en cours."
+        }
+      ],
+      "answers": [
+        "Deux personnes discutent près d’un stand. L’une tient une image et la table est couverte de photos.",
+        "B — Est-ce que le stand est prêt ?\nA — La table est prête. Je suis en train de choisir la dernière photo pour le panneau.\nB — Je peux t’aider à la fixer ?"
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j1-communication-po",
+        "position": 53,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-j3-curriculum-p": [
+    {
+      "id": "gram-po-j3-04",
+      "prompt": "Préparer une salle en déplaçant les tables\nRôle A. Vous préparez une salle pour un atelier en groupe. Expliquez comment libérer le passage.\nRôle B. Votre partenaire soulève l’autre côté de la table. Demandez où la déplacer.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-j3-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/618a0c4864f3222fad281347f6b576c8a1033cce85acb0892d88cbf04f8176cf.webp",
+          "alt": "Deux personnes manipulent ensemble une table pliante dans une salle.",
+          "sha256": "618a0c4864f3222fad281347f6b576c8a1033cce85acb0892d88cbf04f8176cf",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quel meuble déplacent-elles ? Que voyez-vous autour du meuble ?\nDécrivez ce que vous voyez. Jouez l’échange. Dites comment ils libèrent de la place.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève relie le geste à son moyen avec « en » suivi du participe présent."
+        }
+      ],
+      "answers": [
+        "Deux personnes manipulent ensemble une table pliante dans une salle.",
+        "B — Comment peut-on libérer le milieu de la salle ?\nA — En déplaçant cette table pliante contre le mur.\nB — D’accord, je la tiens de ce côté."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j3-curriculum-p",
+        "position": 56,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    },
+    {
+      "id": "gram-po-j3-07",
+      "prompt": "Choisir un bus en comparant les horaires\nRôle A. Vous comparez les lignes 4 et 6. La ligne 6 passe dans dix minutes et vous dépose directement devant le centre.\nRôle B. Vous avez aussi repéré la ligne 4, qui arrive plus tôt et demande une correspondance.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-j3-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/6813cc5f2a7a61a68eea274ea57e2f62ca276475ed5865bdaa98a22bd23a3a45.webp",
+          "alt": "Deux femmes se parlent près du panneau d’un arrêt de bus.",
+          "sha256": "6813cc5f2a7a61a68eea274ea57e2f62ca276475ed5865bdaa98a22bd23a3a45",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quel véhicule voyez-vous ? Où se trouve le panneau ?\nDécrivez ce que vous voyez. Jouez l’échange. Expliquez comment elles choisissent la ligne attendue.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève relie le geste à son moyen avec « en » suivi du participe présent."
+        }
+      ],
+      "answers": [
+        "Deux femmes se parlent près du panneau d’un arrêt de bus.",
+        "B — Comment choisis-tu la bonne ligne ?\nA — En comparant les horaires et les arrêts. Je prends la 6.\nB — D’accord, on arrivera directement devant le centre."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/action.md",
+        "typeId": "gram-ex-j3-curriculum-p",
+        "position": 57,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-k1-curriculum-p": [
+    {
+      "id": "gram-po-k1-07",
+      "prompt": "Un rendez-vous sans téléphone\nRôle A. Les téléphones seront éteints pendant la sortie. Proposez de vous retrouver à l’entrée de la gare.\nRôle B. Vous craignez de confondre les deux entrées. Proposez un repère plus précis près des quais.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-k1-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/d1ad5280a231a5414161c793139f7d4346fbd392003a328f6daa38f68352602b.webp",
+          "alt": "Deux personnes parlent devant l’entrée vitrée d’une gare.",
+          "sha256": "d1ad5280a231a5414161c793139f7d4346fbd392003a328f6daa38f68352602b",
+          "width": 800,
+          "height": 600,
+          "source": {
+            "path": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/devant-la-gare.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quel bâtiment reconnaissez-vous ? Où se trouvent les deux personnes par rapport à l’entrée ?\nDécrivez ce que vous voyez. Jouez l’échange. Exprimez votre avis sur le repère proposé et confirmez un choix.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève exprime son avis et confirme le repère retenu."
+        }
+      ],
+      "answers": [
+        "Deux personnes parlent devant l’entrée vitrée d’une gare.",
+        "A — On peut se retrouver à l’entrée de la gare. Qu’en penses-tu ?\nB — Je préfère l’entrée qui donne sur les quais. C’est plus facile à reconnaître.\nA — D’accord, retrouvons-nous devant cette entrée."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/argumenter.md",
+        "typeId": "gram-ex-k1-curriculum-p",
+        "position": 67,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-k3-communication-po": [
+    {
+      "id": "gram-po-k3-05",
+      "prompt": "Une personne revient au guichet\nRôle A. Vous revenez au guichet. Le premier formulaire était incomplet, car vous aviez oublié de le signer.\nRôle B. Montrez la case à compléter et demandez de vérifier qu’il ne manque rien d’autre.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-k3-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/baf39ca3c5e3a46314e45845fbd66387800f8c6101f61e2910316bd4822b9343.webp",
+          "alt": "Une personne remplit un formulaire au guichet pendant que l’employée lui indique une case.",
+          "sha256": "baf39ca3c5e3a46314e45845fbd66387800f8c6101f61e2910316bd4822b9343",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/formulaire-admin.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quel document se trouve sur le comptoir ? Que montre l’employée ?\nDécrivez ce que vous voyez. Jouez l’échange. Dites pourquoi le personnage revient.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève donne une raison liée à la situation."
+        }
+      ],
+      "answers": [
+        "Une personne remplit un formulaire au guichet pendant que l’employée lui indique une case.",
+        "A — Je reviens parce que j’ai oublié de signer.\nB — Vous pouvez signer dans cette case. Il manque autre chose ?\nA — Non, j’ai vérifié les autres informations."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+        "typeId": "gram-ex-k3-communication-po",
+        "position": 63,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-k5-curriculum-p": [
+    {
+      "id": "gram-po-k5-09",
+      "prompt": "Expliquer le but d’un détour\nRôle A. Vous guidez la sortie. Le chemin court est fermé après l’orage. Vous proposez un détour par la forêt jusqu’au refuge.\nRôle B. Vous suivez la guide. Demandez à quoi sert le détour et où le groupe arrivera.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-k5-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/20bc984f620516fbcb1ea386f0da95ba59292144d6b1f8e95e0ab9892755fb02.webp",
+          "alt": "Deux personnes consultent un plan sur un sentier qui traverse un paysage de montagne.",
+          "sha256": "20bc984f620516fbcb1ea386f0da95ba59292144d6b1f8e95e0ab9892755fb02",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/grammaire/communication/e2-07-deux-femmes-regardent-un-livret-au-debut-dun-sentier.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Que regardent les deux personnes ? Quels repères voyez-vous sur le chemin ?\nDécrivez ce que vous voyez. Jouez l’échange. Expliquez ce que vous cherchez à éviter et où vous voulez arriver.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève exprime le but du détour, par exemple avec « pour »."
+        }
+      ],
+      "answers": [
+        "Deux personnes consultent un plan sur un sentier qui traverse un paysage de montagne.",
+        "B — Pourquoi on prend ce chemin ?\nA — On fait un détour pour éviter le passage fermé. On rejoindra le refuge en passant par la forêt.\nB — D’accord, on continue vers le refuge."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/exprimer.md",
+        "typeId": "gram-ex-k5-curriculum-p",
+        "position": 63,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-i4-communication-po": [
+    {
+      "id": "gram-po-i4-02",
+      "prompt": "Où mettre la chaise ?\nRôle A. Vous avez une chaise à ranger. Demandez où la placer et reprenez « la chaise » par « la ».\nRôle B. Vous indiquez la rangée du fond, près de la table.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-i4-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5659bb389c99203d54187ab4a512e6fe3968046be06be745002d118470223819.webp",
+          "alt": "Deux personnes tiennent une chaise près d’une table dans un atelier.",
+          "sha256": "5659bb389c99203d54187ab4a512e6fe3968046be06be745002d118470223819",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-b1-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quel objet transportent les personnes ? Quels meubles sont déjà en place ?\nDécrivez ce que vous voyez. Jouez l’échange. Reprenez « la chaise » par « la » dans la réponse.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève reprend « la chaise » par le pronom « la »."
+        }
+      ],
+      "answers": [
+        "Deux personnes tiennent une chaise près d’une table dans un atelier.",
+        "A — Où est-ce que je mets la chaise ?\nB — Mets-la au fond, à côté de la table.\nA — D’accord, je la pose là."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+        "typeId": "gram-ex-i4-communication-po",
+        "position": 57,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-i6-curriculum-s": [
+    {
+      "id": "gram-po-i6-02",
+      "prompt": "Une boîte d’objets perdus",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-i6-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/dd4cb9d7ad3fc444d2a687fe644bc1d6c04bdb3fe8df22e7c0d36318c452c572.webp",
+          "alt": "Au bureau des objets trouvés, un usager et une employée regardent un parapluie devant les étagères.",
+          "sha256": "dd4cb9d7ad3fc444d2a687fe644bc1d6c04bdb3fe8df22e7c0d36318c452c572",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/qcm-audit/qcm-cast-lot100-86-3-qcm-delf100-bureau-objets-trouves.png",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Que tient l’employée ? Quels autres objets voyez-vous sur les étagères ?\nDécrivez ce que vous voyez. Jouez l’échange. Dites si vous avez trouvé quelque chose et si un objet de rôle manque.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie un pronom indéfini adapté à ce qui est disponible ou à qui est présent."
+        }
+      ],
+      "answers": [
+        "Au bureau des objets trouvés, un usager et une employée regardent un parapluie devant les étagères.",
+        "A — Est-ce que quelqu’un a trouvé quelque chose hier ? Je cherche ma clé.\nB — Nous avons trouvé un parapluie. Il n’y a rien dans la boîte à clés.\nA — D’accord. Je repasserai demain."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+        "typeId": "gram-ex-i6-curriculum-s",
+        "position": 50,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Une personne vérifie si un objet a été rapporté au bureau des objets trouvés.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous cherchez une petite clé. Demandez si quelqu’un a trouvé quelque chose."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Vous avez retrouvé un parapluie. La clé manque dans la boîte."
+        }
+      ],
+      "turns": [
+        {
+          "id": "accueil",
+          "roleId": "a",
+          "text": "Bonjour."
+        }
+      ],
+      "followUps": [
+        "Est-ce qu’il y a autre chose dans la boîte ?"
+      ]
+    },
+    {
+      "id": "gram-po-i6-07",
+      "prompt": "Une place pour tout le monde",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-i6-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/c86c8e6faab3a607854ab5e1fb0f6147ddcc18800f30f853b9b469d12e6a1062.webp",
+          "alt": "Trois personnes parlent dans un parc. Deux sont assises sur un banc et une reste debout.",
+          "sha256": "c86c8e6faab3a607854ab5e1fb0f6147ddcc18800f30f853b9b469d12e6a1062",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/qcm-audit/qcm-cast-hist-42-1-qcm-hist1-immeuble-pres-parc.png",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Combien de personnes sont assises ? Où se tient la troisième personne ?\nDécrivez ce que vous voyez. Jouez l’échange. Expliquez si tout le monde peut s’asseoir et pour qui chercher une autre solution.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie un pronom indéfini adapté à ce qui est disponible ou à qui est présent."
+        }
+      ],
+      "answers": [
+        "Trois personnes parlent dans un parc. Deux sont assises sur un banc et une reste debout.",
+        "A — Est-ce que tout le monde pourra s’asseoir ici ?\nB — Deux personnes sont déjà assises. Il reste une place, mais quelqu’un va nous rejoindre.\nA — Alors cherchons un autre banc."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/pronoms.md",
+        "typeId": "gram-ex-i6-curriculum-s",
+        "position": 51,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "scenario",
+      "contract": "open",
+      "situation": "Des personnes se retrouvent dans un parc où il reste peu de places assises.",
+      "roles": [
+        {
+          "id": "a",
+          "label": "Rôle A",
+          "goal": "Vous êtes debout. Il faut trouver une place pour tout le monde avant la pause."
+        },
+        {
+          "id": "b",
+          "label": "Rôle B",
+          "goal": "Une personne doit arriver avec un sac. Proposez un deuxième banc s’il manque de la place."
+        }
+      ],
+      "turns": [
+        {
+          "id": "accueil",
+          "roleId": "a",
+          "text": "Bonjour."
+        }
+      ],
+      "followUps": [
+        "Est-ce qu’il reste une place pour quelqu’un d’autre ?"
+      ]
+    }
+  ],
+  "gram-ex-j8-curriculum-p": [
+    {
+      "id": "gram-po-j8-02",
+      "prompt": "Récupérer un objet avant la fermeture\nRôle A. Vous arrivez juste avant la fermeture pour récupérer votre colis. Demandez poliment si c’est encore possible.\nRôle B. Vous fermez dans cinq minutes. Demandez un justificatif avant de remettre le colis.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-j8-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/acdb67f957c294f87f09c410afbfe7f9ee28c171e08c22500bca20b1574d403e.webp",
+          "alt": "Une cliente et la personne du guichet se passent un carton dans un point de retrait.",
+          "sha256": "acdb67f957c294f87f09c410afbfe7f9ee28c171e08c22500bca20b1574d403e",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/retrait-colis-poste.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quel objet passe d’une personne à l’autre ? Où les personnes se trouvent-elles ?\nDécrivez ce que vous voyez. Jouez l’échange. Formulez une demande au conditionnel puis négociez le retrait.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une demande ou une proposition polie au conditionnel."
+        }
+      ],
+      "answers": [
+        "Une cliente et la personne du guichet se passent un carton dans un point de retrait.",
+        "A — Bonjour, est-ce que je pourrais récupérer mon colis avant la fermeture ?\nB — Oui, s’il vous reste votre justificatif.\nA — Oui, le voici. Merci de me recevoir encore."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/faits.md",
+        "typeId": "gram-ex-j8-curriculum-p",
+        "position": 68,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    },
+    {
+      "id": "gram-po-j8-03",
+      "prompt": "Réunir le groupe plus tôt\nRôle A. Vous souhaitez avancer la réunion de quinze heures à quatorze heures.\nRôle B. Une personne est en rendez-vous à quatorze heures. Proposez quatorze heures trente.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-j8-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/f311af25ec91b8308cab5f887060027cebb98d84f788f3bf75fcb98a2141508e.webp",
+          "alt": "Deux collègues se parlent autour d’une table avec des feuilles, un carnet et un ordinateur.",
+          "sha256": "f311af25ec91b8308cab5f887060027cebb98d84f788f3bf75fcb98a2141508e",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/a2r-021.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quels objets ont-ils devant eux ? Que montre la personne en pull vert ?\nDécrivez ce que vous voyez. Jouez l’échange. Suggérez un autre horaire et demandez si le groupe est disponible.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une demande ou une proposition polie au conditionnel."
+        }
+      ],
+      "answers": [
+        "Deux collègues se parlent autour d’une table avec des feuilles, un carnet et un ordinateur.",
+        "A — Pourrait-on réunir le groupe à quatorze heures ?\nB — Une personne est prise. Est-ce que quatorze heures trente vous conviendrait ?\nA — Oui, je demanderai au groupe."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/faits.md",
+        "typeId": "gram-ex-j8-curriculum-p",
+        "position": 69,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-futur-proche-ou-simple-curriculum-p": [
+    {
+      "id": "gram-po-futur-proche-ou-simple-01",
+      "prompt": "Juste avant le départ et à l’arrivée\nRôle A. Le groupe va monter dans le car dans un instant. Une fois sur place, la première visite sera le musée.\nRôle B. Vous voulez vérifier si le groupe visite le musée avant le repas.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-ou-simple-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b426afa13d8bb810eae9173bf278c55a70202f8431d170277a96d41698f55878.webp",
+          "alt": "Un groupe attend près d’un car, avec des valises. Une personne monte à bord.",
+          "sha256": "b426afa13d8bb810eae9173bf278c55a70202f8431d170277a96d41698f55878",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/qcm-audit/grammaire-depart-voyage-etudiants.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quel véhicule est prêt à partir ? Que portent les voyageurs ?\nDécrivez ce que vous voyez. Jouez l’échange. Annoncez l’action imminente et une action prévue une fois sur place.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève distingue l’action qui va se produire de l’action annoncée au futur simple."
+        }
+      ],
+      "answers": [
+        "Un groupe attend près d’un car, avec des valises. Une personne monte à bord.",
+        "A — Nous allons monter dans le car. Sur place, nous visiterons le musée.\nB — On visitera le musée avant le repas ?\nA — Oui, puis nous déjeunerons sur la place."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-ou-simple-curriculum-p",
+        "position": 64,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    },
+    {
+      "id": "gram-po-futur-proche-ou-simple-06",
+      "prompt": "Un essai aujourd’hui et une inscription plus tard\nRôle A. Vous allez essayer la guitare aujourd’hui. Vous déciderez de vous inscrire la semaine prochaine.\nRôle B. Vous animez le cours et demandez à la personne si elle a déjà choisi son instrument.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-ou-simple-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/0b727d0f5af486975e897d0057735356eaa6c6da227d103117c122ed84aa4641.webp",
+          "alt": "Deux personnes se parlent dans une salle de musique. On voit une guitare, des chaises et un pupitre.",
+          "sha256": "0b727d0f5af486975e897d0057735356eaa6c6da227d103117c122ed84aa4641",
+          "width": 1120,
+          "height": 840,
+          "source": {
+            "path": "/lib/images/vie-scolaire/po/a2/vs-po-essayer-le-club-de-musique.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Quels objets indiquent qu’il s’agit d’un cours de musique ? Que montre l’animatrice ?\nDécrivez ce que vous voyez. Jouez l’échange. Dites ce que le personnage va essayer et quand il choisira.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève distingue l’action qui va se produire de l’action annoncée au futur simple."
+        }
+      ],
+      "answers": [
+        "Deux personnes se parlent dans une salle de musique. On voit une guitare, des chaises et un pupitre.",
+        "B — Tu as déjà choisi ton instrument ?\nA — Je vais essayer la guitare aujourd’hui. Je déciderai la semaine prochaine.\nB — Très bien, je te montre où t’installer."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-ou-simple-curriculum-p",
+        "position": 65,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    },
+    {
+      "id": "gram-po-futur-proche-ou-simple-07",
+      "prompt": "Un prochain épisode et une série à venir\nRôle A. Vous allez lancer le prochain épisode. Le mois prochain, une série sur la montagne remplacera ce programme.\nRôle B. Vous voulez savoir ce qui est prévu après la fin de la série actuelle.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-futur-proche-ou-simple-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/2fe443069b4e4163327442a7bf46586b96e61cf529733c31590d41a8c373f8ff.webp",
+          "alt": "Deux personnes discutent devant un écran allumé dans un salon.",
+          "sha256": "2fe443069b4e4163327442a7bf46586b96e61cf529733c31590d41a8c373f8ff",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/po/a2/a2r-011.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Où sont les deux personnes ? Que regardent-elles ?\nDécrivez ce que vous voyez. Jouez l’échange. Annoncez le prochain geste et ce qu’ils regarderont le mois suivant.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève distingue l’action qui va se produire de l’action annoncée au futur simple."
+        }
+      ],
+      "answers": [
+        "Deux personnes discutent devant un écran allumé dans un salon.",
+        "A — On va lancer le prochain épisode. Le mois prochain, on regardera une nouvelle série sur la montagne.\nB — On pourra la commencer le vendredi ?\nA — Oui, elle sortira le vendredi."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-futur-proche-ou-simple-curriculum-p",
+        "position": 66,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ],
+  "gram-ex-hypothese-futur-curriculum-p": [
+    {
+      "id": "gram-po-hypothese-futur-02",
+      "prompt": "Un siège si un groupe part\nRôle A. Vous devez attendre avec un ami. Si deux sièges se libèrent, vous vous installerez côte à côte.\nRôle B. Vous voulez savoir où attendre si les voyageurs gardent leurs places.",
+      "writeLines": 0,
+      "imageSupports": [
+        {
+          "id": "gram-po-hypothese-futur-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/86a3046cc4b4fe19afcd80890d84c16baad54b318320a672780e7867dd114507.webp",
+          "alt": "Des voyageurs attendent assis avec leurs valises. Un train apparaît derrière les vitres.",
+          "sha256": "86a3046cc4b4fe19afcd80890d84c16baad54b318320a672780e7867dd114507",
+          "width": 1448,
+          "height": 1086,
+          "source": {
+            "path": "/lib/images/tcf/qcm-audit/qcm-cast-a2suite-04-3-qcm-lot20d-attente-gare.png",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-reemplois.json",
+            "rights": "permitted-reuse",
+            "note": "Scène du catalogue relue et associée à cette situation de production orale."
+          }
+        }
+      ],
+      "task": "Observez la scène. Qui occupe les sièges ? Quels objets les voyageurs ont-ils à côté d’eux ?\nDécrivez ce que vous voyez. Jouez l’échange. Dites ce qui se passera si une place se libère.",
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux éléments visibles ou deux étapes."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève échange avec son partenaire et répond à sa question."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule la condition avec « si » et la conséquence au futur."
+        }
+      ],
+      "answers": [
+        "Des voyageurs attendent assis avec leurs valises. Un train apparaît derrière les vitres.",
+        "A — Si deux personnes partent, nous nous assiérons ici.\nB — Et si personne ne part ?\nA — Nous attendrons sur le banc près de l’entrée."
+      ],
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/avenir.md",
+        "typeId": "gram-ex-hypothese-futur-curriculum-p",
+        "position": 67,
+        "partition": "po-illustree-a2"
+      },
+      "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "kind": "production",
+      "mode": "oral"
+    }
+  ]
+}
