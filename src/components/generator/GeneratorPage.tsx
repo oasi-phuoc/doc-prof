@@ -496,18 +496,8 @@ export function GeneratorPage({
     [previewWorksheets, pointsPerQuestion],
   )
 
-  const questionsOverflow = useQuestionsOverflow({
-    previewFrameRef,
-    previewWorksheets,
-    physicalSheets: a5Pairs,
-    pageIndex,
-    sheetIndex: previewSheetIndex,
-    mode,
-    seed,
-    activeBlock,
-    extraBlocks: activePage.extraBlocks,
-    evalMode,
-    institutional,
+  const { questionsOverflow, observePreview } = useQuestionsOverflow({
+    activePage, pageIndex, sheetIndex: previewSheetIndex,
     onMathOverflow: recordMathOverflow,
     onAlgebraMeasured: recordAlgebraMetrics,
   })
@@ -1084,6 +1074,7 @@ export function GeneratorPage({
         saveCopy: true,
       }),
     previewFrameRef,
+    observePreview,
     seed,
     previewWorksheets,
     a5Pairs,

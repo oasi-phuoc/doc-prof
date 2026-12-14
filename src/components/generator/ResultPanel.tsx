@@ -1,5 +1,5 @@
 import { isLogistiqueDomain, isLogistiqueReferenceType } from '@/logistique/catalog'
-import { Fragment, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { Fragment, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefCallback, type RefObject } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { OperationProgressDialog } from '@/components/OperationProgressDialog'
 import { waitForExport } from './abortable-export'
@@ -78,6 +78,7 @@ export type ResultPanelProps = {
   isCalliDomain: boolean
   isJeuxDomain: boolean
   previewFrameRef: RefObject<HTMLDivElement | null>
+  observePreview: RefCallback<HTMLDivElement>
   seed: number
   previewWorksheets: WorksheetPage[]
   printWorksheets: WorksheetPage[]
@@ -155,6 +156,7 @@ export function ResultPanel({
   isCalliDomain,
   isJeuxDomain,
   previewFrameRef,
+  observePreview,
   seed,
   previewWorksheets,
   printWorksheets,
@@ -290,6 +292,9 @@ export function ResultPanel({
   const grammarTheoryItems = pageGroup.flatMap(({ sheet }) => sheet.items.filter(item => item.grammarTheoryFalc))
   const showCardStack = activePreview?.domain === 'jeux' && pageGroup.length > 1 && !a5Pairs
   const showPageStack = a5Group ? a5Group.length > 1 : showCardStack || pageGroup.some(({ sheet }) => sheet.isContinuation)
+  const a4Pages = showPageStack ? pageGroup : [{ sheet: previewSheet, index: activePreviewIndex }]
+  const firstA4Index = pageGroup[0]?.index ?? activePreviewIndex
+  const previewContentKey = `${activeConfig}-${seed}`
   const previewScrollRef = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     previewScrollRef.current?.scrollTo({ top: 0 })
@@ -633,15 +638,16 @@ export function ResultPanel({
               role="region" aria-label="Défilement de l’aperçu" tabIndex={0}>
               <div className="sheet-preview-cluster">
                 <div className={`sheet-preview-row${previewStackClass}`}>
-                  <div className={`sheet-stage${a5Pairs ? ' is-a5-double' : ''}${previewStackClass}`}>
+                  <div ref={observePreview} className={`sheet-stage${a5Pairs ? ' is-a5-double' : ''}${previewStackClass}`}>
                     {a5Group ? a5Group.map(({ pair: { left, right }, index }, stackIndex) => {
                       const domain = (left ?? right)?.domain
                       return (
-                        <Fragment key={`a5-${activeConfig}-${seed}-${stackIndex}`}>
+                        <Fragment key={`a5-${stackIndex}`}>
                           <A4Frame
                             ref={stackIndex === 0 ? previewFrameRef : undefined}
                             className="is-landscape">
                             <DualA5Sheet
+                              key={previewContentKey}
                               leftPage={left}
                               rightPage={right}
                               pageNumber={previewCorrections?.[index]?.pageNumber ?? index + 1}
@@ -672,30 +678,17 @@ export function ResultPanel({
                           {renderPreviewAppendices(index)}
                         </Fragment>
                       )
-                    }) : showPageStack ? (
-                      pageGroup.map(({ sheet, index }, stackIdx) => (
-                        <Fragment key={`page-stack-${activeConfig}-${seed}-${stackIdx}`}>
-                          <A4Frame
-                            ref={(showCardStack ? index === activePreviewIndex : stackIdx === 0) ? previewFrameRef : undefined}
-                            className={sheet.cePosterLandscape ? 'is-landscape' : undefined}
-                          >
-                            {renderEditableSheet(sheet, index)}
-                          </A4Frame>
-                          {renderPreviewAppendices(index)}
-                        </Fragment>
-                      ))
-                    ) : (
-                      <>
+                    }) : a4Pages.map(({ sheet, index }, stackIndex) => (
+                      <Fragment key={`a4-${index - firstA4Index}`}>
                         <A4Frame
-                          ref={previewFrameRef}
-                          className={previewSheet?.cePosterLandscape ? 'is-landscape' : undefined}
-                          key={`${seed}-${activeConfig}`}
+                          ref={(showCardStack ? index === activePreviewIndex : stackIndex === 0) ? previewFrameRef : undefined}
+                          className={sheet?.cePosterLandscape ? 'is-landscape' : undefined}
                         >
-                          {previewSheet ? renderEditableSheet(previewSheet, activePreviewIndex) : null}
+                          {sheet ? <Fragment key={previewContentKey}>{renderEditableSheet(sheet, index)}</Fragment> : null}
                         </A4Frame>
-                        {renderPreviewAppendices(activePreviewIndex)}
-                      </>
-                    )}
+                        {renderPreviewAppendices(index)}
+                      </Fragment>
+                    ))}
                   </div>
                 </div>
               </div>

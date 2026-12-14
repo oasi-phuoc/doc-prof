@@ -80,9 +80,24 @@ export function reuseWorksheetPage(page: WorksheetPage, previous?: WorksheetPage
   if (!previous || page === previous) return page
   if (page.configIndex !== previous.configIndex) return page
   if (sameWorksheetData(page, previous)) return previous
+  const retainedItems = new Map<MathItem, MathItem>()
   const blocks = page.blocks.map((block, index) => {
     const existing = previous.blocks[index]
-    return existing && sameWorksheetData(existing, block) ? existing : block
+    if (!existing || existing === block || existing.exerciseType !== block.exerciseType) return block
+    if (sameWorksheetData(existing, block)) {
+      if (block.items !== existing.items) {
+        block.items.forEach((item, position) => retainedItems.set(item, existing.items[position]!))
+      }
+      return existing
+    }
+    const items = block.items.map((item, position) => {
+      const prior = existing.items[position]
+      if (!prior || item === prior || !sameWorksheetData(item, prior)) return item
+      retainedItems.set(item, prior)
+      return prior
+    })
+    return items.some((item, position) => item !== block.items[position]) ? { ...block, items } : block
   })
-  return blocks.some((block, index) => block !== page.blocks[index]) ? { ...page, blocks } : page
+  const items = retainedItems.size ? page.items.map(item => retainedItems.get(item) ?? item) : page.items
+  return blocks.some((block, index) => block !== page.blocks[index]) ? { ...page, blocks, items } : page
 }

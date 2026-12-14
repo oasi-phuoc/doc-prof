@@ -448,6 +448,34 @@ const WorksheetExercise = memo(function WorksheetExercise({
 }: WorksheetExerciseProps) {
   const { onRegenerateBlock, onToggleDraftGrid, onCycleOralAnswerMode, onSelectTcfForm,
     onSelectTcfFormForExercise, onToggleTcfPageBreak, onToggleFormulaireLetterGrid } = actions
+  const itemOffset = block.itemOffset ?? 0
+  const questionActionsAt = useMemo(() => {
+    const toggleFormulaire = onToggleFormulaireLetterGrid && (() => onToggleFormulaireLetterGrid(blockIndex))
+    const bind = (index: number) => ({
+      toggleDraftGrid: interactiveDraftGrids && onToggleDraftGrid ? () => onToggleDraftGrid(index, blockIndex) : undefined,
+      cycleOralAnswerMode: interactiveOralModes && onCycleOralAnswerMode ? () => onCycleOralAnswerMode(index, blockIndex) : undefined,
+      selectForm: interactiveTcfOptions && onSelectTcfForm ? (form: TcfTypeReponse) => onSelectTcfForm(index, form, blockIndex) : undefined,
+      selectFormAt: interactiveTcfOptions && onSelectTcfForm
+        ? (modeIndex: number, form: TcfTypeReponse) => onSelectTcfForm(modeIndex - itemOffset, form, blockIndex) : undefined,
+      toggleQuestionBreak: interactiveTcfPageBreaks && onToggleTcfPageBreak
+        ? (question: number) => onToggleTcfPageBreak(index, blockIndex, question) : undefined,
+      toggleBreak: interactiveTcfPageBreaks && onToggleTcfPageBreak
+        ? () => onToggleTcfPageBreak(index, blockIndex, undefined) : undefined,
+      toggleFollowingBreak: interactiveTcfPageBreaks && onToggleTcfPageBreak
+        ? () => onToggleTcfPageBreak(index + 1, blockIndex, undefined) : undefined,
+      toggleFormulaire,
+    })
+    const bound = new Map<number, ReturnType<typeof bind>>()
+    return (index: number) => {
+      const current = bound.get(index)
+      if (current) return current
+      const controls = bind(index)
+      bound.set(index, controls)
+      return controls
+    }
+  }, [blockIndex, itemOffset, interactiveDraftGrids, interactiveOralModes,
+    interactiveTcfOptions, interactiveTcfPageBreaks, onToggleDraftGrid, onCycleOralAnswerMode,
+    onSelectTcfForm, onToggleTcfPageBreak, onToggleFormulaireLetterGrid])
   const interview = domain === LOGISTIQUE_PQ_DOMAIN
   const isJeuxSheet = domain === 'jeux'
   const mathStudyLayout = domain === 'algèbre' || domain === 'géométrie' || domain === 'santé'
@@ -784,6 +812,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
           </h4>
         )}
         {wrapLogistiqueFigures(block.logistiqueWrappedFigures, block.items.map((item, index) => {
+          const controls = questionActionsAt(index)
           const padLeft =
             item.layout === 'algebra' ? Math.max(0, maxTokens - tokenizeAlgebra(item.prompt ?? '').length) : 0
           const draftGrid = isLogistiqueDomain(domain) ||
@@ -831,6 +860,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
             (item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes')
           const isTcfAudioCadre =
             item.layout === 'tcf' && item.tcf?.kind === 'audio_cadre'
+          const hasInternalQuestionBreak = isTcfAudioCadre || Boolean(item.grammarCoTrueFalse?.length)
           const isMetroQuestion =
             item.layout === 'metro-map' && Boolean(item.metroMapHidden) && (item.metroQuestions?.length ?? 0) > 0
           const isTcfPageBreakable =
@@ -850,7 +880,6 @@ const WorksheetExercise = memo(function WorksheetExercise({
             !dualForm &&
             (marginForm || !parseGramExerciseType(block.exerciseType))
           const isFormulaireItem = item.layout === 'tcf' && item.tcf?.kind === 'formulaire'
-          const itemOffset = block.itemOffset ?? 0
           const pyramid = isPicturePyramid(block.exerciseType) && item.pictureMath?.kind === 'pyramid'
             ? item.pictureMath : undefined
           return (
@@ -899,17 +928,9 @@ const WorksheetExercise = memo(function WorksheetExercise({
               stackGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType) || block.exerciseType.includes('peri-aire')}
               readableGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType)}
               showGeoFigure={block.geoFigureHelp !== false}
-              onToggleDraftGrid={
-                interactiveDraftGrids && blockAllowsDraftGrid && !isLogistiqueDomain(domain) && onToggleDraftGrid
-                  ? () => onToggleDraftGrid(index, blockIndex)
-                  : undefined
-              }
+              onToggleDraftGrid={blockAllowsDraftGrid && !isLogistiqueDomain(domain) ? controls.toggleDraftGrid : undefined}
               oralAnswerMode={item.selectVariant === 'oral' ? oralAnswerMode : undefined}
-              onCycleOralAnswerMode={
-                interactiveOralModes && onCycleOralAnswerMode && item.selectVariant === 'oral'
-                  ? () => onCycleOralAnswerMode(index, blockIndex)
-                  : undefined
-              }
+              onCycleOralAnswerMode={item.selectVariant === 'oral' ? controls.cycleOralAnswerMode : undefined}
               tcfFormMode={isTcfQuestion ? tcfFormMode : undefined}
               tcfFormModes={
                 isTcfAudioCadre
@@ -918,47 +939,34 @@ const WorksheetExercise = memo(function WorksheetExercise({
               }
               hideTcfFormIcons={dualForm || !showMarginForms}
               tcfFormsOnSheet={isTpfFamilyDomain(domain)}
-              onSelectTcfForm={
-                showMarginForms && onSelectTcfForm
-                  ? (form) => onSelectTcfForm(index, form, blockIndex)
-                  : undefined
-              }
-              onSelectTcfFormAt={
-                showCadreForms && onSelectTcfForm
-                  ? (modeIndex, form) =>
-                      onSelectTcfForm(modeIndex - itemOffset, form, blockIndex)
-                  : undefined
-              }
+              onSelectTcfForm={showMarginForms ? controls.selectForm : undefined}
+              onSelectTcfFormAt={showCadreForms ? controls.selectFormAt : undefined}
               inlineTcfPageBreak={isTpfFamilyDomain(domain) || ['grammaire', 'société', 'vie-scolaire', 'santé'].includes(domain)}
-              tcfQuestionPageBreakBefore={block.tcfQuestionPageBreakBefore}
-              onToggleTcfQuestionPageBreak={interactiveTcfPageBreaks && (isTcfAudioCadre || item.grammarCoTrueFalse?.length) && onToggleTcfPageBreak
-                ? question => onToggleTcfPageBreak(index, blockIndex, question) : undefined}
+              tcfQuestionPageBreakBefore={hasInternalQuestionBreak ? block.tcfQuestionPageBreakBefore : undefined}
+              onToggleTcfQuestionPageBreak={hasInternalQuestionBreak ? controls.toggleQuestionBreak : undefined}
               tcfPageBreakBefore={isTcfPageBreakable ? tcfPageBreakBefore : undefined}
               onToggleTcfPageBreak={
-                interactiveTcfPageBreaks &&
-                isTcfPageBreakable && (!isTcfAudioCadre || tcfPageBreakBefore) &&
-                sourceIndex > 0 &&
-                onToggleTcfPageBreak
-                  ? () => onToggleTcfPageBreak(index, blockIndex, undefined)
+                isTcfPageBreakable && (!isTcfAudioCadre || tcfPageBreakBefore) && sourceIndex > 0
+                  ? controls.toggleBreak
                   : undefined
               }
               pageBreakAfterKind={isQuestionPageBreakable ? 'question' :
                 isTheoryPageBreakable && (isLogistiqueDomain(domain) || item.grammarStudy?.sectionEnd) ? 'section' : undefined}
               theoryPageBreakAfter={canBreakAfter ? theoryPageBreakAfter : undefined}
               onToggleTheoryPageBreakAfter={
-                interactiveTcfPageBreaks && canBreakAfter && onToggleTcfPageBreak
-                  ? () => onToggleTcfPageBreak(index + (item.grammar?0:1), blockIndex, undefined)
+                canBreakAfter
+                  ? (item.grammar ? controls.toggleBreak : controls.toggleFollowingBreak)
                   : undefined
               }
               formulaireLetterGrid={Boolean(block.formulaireLetterGrid)}
               onToggleFormulaireLetterGrid={
-                isFormulaireItem && onToggleFormulaireLetterGrid &&
+                isFormulaireItem &&
                 (activitySettingsTarget === undefined || parseGramExerciseType(block.exerciseType)?.kindId !== 'formulaire')
-                  ? () => onToggleFormulaireLetterGrid(blockIndex)
+                  ? controls.toggleFormulaire
                   : undefined
               }
               hideMotsBanque={hideBanque}
-              coordEdit={coordEdit}
+              coordEdit={item.layout === 'coord' ? coordEdit : undefined}
             />
           )
         }))}

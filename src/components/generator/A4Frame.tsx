@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useCallback,
   useLayoutEffect,
   useRef,
   type ReactNode,
@@ -44,6 +45,10 @@ export const A4Frame = forwardRef<HTMLDivElement, A4FrameProps>(function A4Frame
   ref,
 ) {
   const localRef = useRef<HTMLDivElement | null>(null)
+  const setFrame = useCallback((node: HTMLDivElement | null) => {
+    localRef.current = node
+    assignRef(ref, node)
+  }, [ref])
 
   useLayoutEffect(() => {
     const frame = localRef.current
@@ -55,9 +60,13 @@ export const A4Frame = forwardRef<HTMLDivElement, A4FrameProps>(function A4Frame
     const ro = new ResizeObserver(run)
     ro.observe(frame)
 
+    let observedSheet: HTMLElement | null = null
     const observeSheet = () => {
-      const sheet = frame.querySelector(':scope > .worksheet-sheet')
-      if (sheet instanceof HTMLElement) ro.observe(sheet)
+      const sheet = frame.querySelector<HTMLElement>(':scope > .worksheet-sheet')
+      if (sheet === observedSheet) return
+      if (observedSheet) ro.unobserve(observedSheet)
+      if (sheet) ro.observe(sheet)
+      observedSheet = sheet
     }
     observeSheet()
 
@@ -76,10 +85,7 @@ export const A4Frame = forwardRef<HTMLDivElement, A4FrameProps>(function A4Frame
   return (
     <div
       className={className ? `a4-frame ${className}` : 'a4-frame'}
-      ref={(node) => {
-        localRef.current = node
-        assignRef(ref, node)
-      }}
+      ref={setFrame}
     >
       {children}
     </div>

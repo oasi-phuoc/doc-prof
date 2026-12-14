@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url)
 const { root, load } = require('../../scripts/gattegno-loader.cjs')
 const source = file => load(path.join(root, 'src', file))
 const { buildPage, buildWorksheets } = source('math/generate.ts')
-const { worksheetBuildCache } = source('math/worksheet-build-cache.ts')
+const { worksheetBuildCache, reuseWorksheetPage } = source('math/worksheet-build-cache.ts')
 const { defaultPage, exerciseTypeById } = source('math/catalog.ts')
 const { blockFromPage, exerciseStartIndex, insertWorksheetPage, pageBlocks, removePageBlock, removeWorksheetPage, setPageBlock } = source('math/page-model.ts')
 const { a5PairsAtConfig, pageForA5Half, pairA5Worksheets } = source('components/generator/sheet-format.ts')
@@ -72,12 +72,29 @@ test('a question edit reuses adjacent exercises, physical pages and their cached
   assert.equal(cache.pages[0].activities[0], priorActivity)
   assert.equal(revised[0].blocks[0], original[0].blocks[0])
   assert.equal(revised[0].blocks[1].items[0].answer, '22')
+  assert.equal(revised[0].blocks[1].items[1], original[0].blocks[1].items[1])
   assert.equal(revised.length, original.length)
   revised.slice(1).forEach((sheet, index) => assert.equal(sheet, original[index + 1]))
 
   // Reusing the same cache for undo and for a new seed must preserve the recipe.
   worksheets(before, cache)
   worksheets(before, cache, undefined, seed + 1)
+})
+
+test('republished blocks keep each unchanged question even when the layout built new objects', () => {
+  const page = buildWorksheets([config('géométrie', 'aires-carre', 2)], seed)[0]
+  const edited = structuredClone(page)
+  const [first, second] = edited.blocks[0].items
+  assert.notEqual(second, page.blocks[0].items[1])
+  first.answer = '121 cm²'
+  first.dims.side = 11
+
+  const revised = reuseWorksheetPage(edited, page)
+
+  assert.deepEqual(revised, edited)
+  assert.equal(revised.blocks[0].items[0], first)
+  assert.equal(revised.blocks[0].items[1], page.blocks[0].items[1])
+  assert.equal(revised.items[1], revised.blocks[0].items[1])
 })
 
 test('an edit to the first exercise is independent of extra exercises from saved recipes', () => {

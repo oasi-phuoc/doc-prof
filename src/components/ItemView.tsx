@@ -1,3 +1,5 @@
+import { memo } from 'react'
+import { sameWorksheetData } from '@/math/worksheet-build-cache'
 import { SoundMemoView } from './item-view/sound-memo'
 import { renderActivityPrompt, renderMathInstruction } from '@/components/sheet-copy'
 import { MeasurementWorkshopView } from './item-view/measurement-workshop'
@@ -129,7 +131,7 @@ const exerciseImages = import.meta.glob<string>(['../math/media/angles/*.png', '
 export type { AlgebraFracToken, AlgebraTokenPart } from './item-view/algebra'
 export { AlgebraRow, tokenizeAlgebra } from './item-view/algebra'
 
-export function ItemView({
+export const ItemView = memo(function ItemView({
   item,
   mode,
   index,
@@ -665,4 +667,14 @@ export function ItemView({
       </div>
     </div>
   )
-}
+}, (previous, next) => {
+  const keys = Object.keys(previous) as Array<keyof typeof previous>
+  if (keys.length !== Object.keys(next).length ||
+      keys.some(key => key !== 'item' && (!Object.hasOwn(next, key) || !Object.is(previous[key], next[key])))) return false
+  if (previous.item === next.item) return true
+
+  // Assigning editor IDs to the questions does not change their appearance.
+  const { libreId: _previousId, ...before } = previous.item
+  const { libreId: _nextId, ...after } = next.item
+  return sameWorksheetData(before, after)
+})
