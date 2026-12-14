@@ -1,0 +1,11 @@
+# Contrôle des mains dans les illustrations du TCF
+
+Cette revue reprend les 1 869 fichiers restant à examiner dans la banque TCF au commit `4f38e3cb2e371b7c42f1efc22454e18ad628a5de`. Deux fichiers sont des copies exactes. Le total est de 1 867 images distinctes.
+
+Le contrôle suit chaque bras depuis l’épaule pour identifier la main. La paume, le dos, le pouce et le poignet sont examinés dans la position représentée. Les prises et les passages d’objets sont agrandis lorsqu’ils demandent une vérification.
+
+## Lot 1 · 100 images contrôlées
+
+| Image régénérée | Défaut observé | Correction |
+| --- | --- | --- |
+| [Au cinéma](../../public/lib/images/tcf/po/a2/cinema.webp) | La prise de la carte masquait le rôle des doigts et rendait le pouce de la main droite difficile à distinguer. | Le pouce soutient la carte par-dessous, l’index prend appui sur le bord visible et le poignet prolonge l’avant-bras. |

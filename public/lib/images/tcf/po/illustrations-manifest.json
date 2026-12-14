@@ -9277,17 +9277,19 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "154543218781a9dd5f6315c039acbffe85d6eda0445eb562ab8ea7f266ee3044",
+      "sha256": "dd6fbface0a1cd3ac4fb4b3db21460a8e703cb8f38e521273f23def09579f058",
       "style_reviewed": true,
-      "style_revision": "20261209-cfr-dialogues",
+      "style_revision": "20261214-mains",
       "style_references": [
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
         "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
       ],
-      "remplace_sha256": "883924c652deb8e371608a537c20b5520817380c879c7685c0da5e10e028b310",
+      "remplace_sha256": "154543218781a9dd5f6315c039acbffe85d6eda0445eb562ab8ea7f266ee3044",
       "foreground_interlocutors": 2,
       "foreground_review": "20261209-cfr-dialogues",
-      "action": "Une cliente tend une carte à l’employée du cinéma. Deux billets et du pop-corn sont près de la caisse."
+      "action": "Une cliente tend une carte à l’employée du cinéma. Deux billets et du pop-corn sont près de la caisse.",
+      "source_image": "exec-d30af960-ec07-4cb6-9903-a25e15924999.png",
+      "source_sha256": "2b455caece3afee7659ba237d58191d6545c19ed95daa9faa60e7ed8967766f3"
     },
     {
       "key": "a2-08",

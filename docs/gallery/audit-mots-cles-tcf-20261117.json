@@ -61045,7 +61045,7 @@
     },
     {
       "path": "/lib/images/tcf/po/a2/cinema.webp",
-      "sha256": "154543218781a9dd5f6315c039acbffe85d6eda0445eb562ab8ea7f266ee3044",
+      "sha256": "dd6fbface0a1cd3ac4fb4b3db21460a8e703cb8f38e521273f23def09579f058",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Au cinéma — scène 1",
@@ -61073,8 +61073,9 @@
         "films",
         "pot"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "La cliente tient la carte de la main droite. L’index prend appui sur le bord visible, le pouce soutient la carte par-dessous et le poignet suit l’axe de l’avant-bras.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a2/cles-oubliees.webp",
