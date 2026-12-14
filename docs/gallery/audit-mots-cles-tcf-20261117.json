@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 13321,
-    "visually_reviewed": 9779,
+    "total": 13399,
+    "visually_reviewed": 9857,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 1870,
+      "Identité visuelle": 1948,
       "Gattegno": 268,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -234643,6 +234643,1374 @@
         "comparer"
       ],
       "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-19-enveloppes-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3f7fa7bf30306b334339d9abcea4a2f13e674bd47c7ebc4efba4545a414621b5",
+      "visual_label": "Des personnes font l’inventaire · enveloppes",
+      "visual_keywords": [
+        "enveloppes",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · enveloppes",
+      "current_keywords": "enveloppes inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-19-enveloppes-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3658690f6af77f8b9f4b8d559c90815e6c4aa723befe63cae2e525caad6a33f7",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · enveloppes",
+      "visual_keywords": [
+        "enveloppes",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · enveloppes",
+      "current_keywords": "enveloppes réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-73-craies-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "99480f42f8ee2a79685cead336f87e78486cd8d5125493b4280902274c102d82",
+      "visual_label": "Une personne apporte un premier panier · craies",
+      "visual_keywords": [
+        "craies",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · craies",
+      "current_keywords": "craies arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-73-craies-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6bde2097e39d266315695b14a0fa28e74eb1e6b689049bc6a82e72e7b424eb54",
+      "visual_label": "Une autre personne apporte un panier · craies",
+      "visual_keywords": [
+        "craies",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · craies",
+      "current_keywords": "craies arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-73-craies-preter-des-craies.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7885aa3bbbbe0d6d27a62e00f8e1a5a4c911bf5b6dcb954b1fcd1825164a7c16",
+      "visual_label": "Une personne prête des articles · craies",
+      "visual_keywords": [
+        "craies",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · craies",
+      "current_keywords": "craies prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-74-livres-partager-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5eed5689d20bf0e031586f312e56e6b6ac875c59b8b0440a9b4dc224029ed16b",
+      "visual_label": "Des personnes répartissent les articles en groupes égaux · livres",
+      "visual_keywords": [
+        "livres",
+        "partage",
+        "groupes"
+      ],
+      "current_label": "Des personnes répartissent les articles en groupes égaux · livres",
+      "current_keywords": "livres partage groupes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-74-livres-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d746094363b82fc53752acf206b678d0a791a0af3fb421d746c79277305019c3",
+      "visual_label": "Une personne prête des articles · livres",
+      "visual_keywords": [
+        "livres",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · livres",
+      "current_keywords": "livres prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-74-livres-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "69e13223068e7565f30183436c8bbee059098fa01e197a4333059ae37ce5f4d9",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · livres",
+      "visual_keywords": [
+        "livres",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · livres",
+      "current_keywords": "livres réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-74-livres-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9242a8398e5b4e0aba4f00e8886783ef63c449c1fd857aacbb3ffa2ee55afbaf",
+      "visual_label": "Une personne lit un livre · livres",
+      "visual_keywords": [
+        "livres",
+        "manipulation"
+      ],
+      "current_label": "Une personne lit un livre · livres",
+      "current_keywords": "livres manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-77-tomates-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b23c6132973c87c58b0bb3d1a38248186b87cf71171d0c640d5b798c2a3ac0f4",
+      "visual_label": "Une personne apporte un premier panier · tomates",
+      "visual_keywords": [
+        "tomates",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · tomates",
+      "current_keywords": "tomates arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-77-tomates-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "84f73609a19aa2bfe41ebcad73434b128fbd379c5925c2abd707e931705df771",
+      "visual_label": "Une autre personne apporte un panier · tomates",
+      "visual_keywords": [
+        "tomates",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · tomates",
+      "current_keywords": "tomates arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-77-tomates-prendre-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9f42bd99b770279adc5af7bf8e112dca525d1ba316dadb945353fa130117a6cf",
+      "visual_label": "Une personne récupère du matériel sur une étagère · tomates",
+      "visual_keywords": [
+        "tomates",
+        "étagère",
+        "réserve"
+      ],
+      "current_label": "Une personne récupère du matériel sur une étagère · tomates",
+      "current_keywords": "tomates étagère réserve",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-77-tomates-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3d06163903d889ae464ed45fdf310f90d9315ca93824e4448fc00ec988424cf5",
+      "visual_label": "Une personne prête des articles · tomates",
+      "visual_keywords": [
+        "tomates",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · tomates",
+      "current_keywords": "tomates prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-78-paniers-partager-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5d92a2183ce212f6cc9dbf2f0115d89d8ae0000a3ea6ee684cc0f5f14cda8bbe",
+      "visual_label": "Des personnes répartissent les articles en groupes égaux · paniers",
+      "visual_keywords": [
+        "paniers",
+        "partage",
+        "groupes"
+      ],
+      "current_label": "Des personnes répartissent les articles en groupes égaux · paniers",
+      "current_keywords": "paniers partage groupes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-78-paniers-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7beee237dea7da92e0ea5b9ee1eb11646886502f2747742d2215ce4430ca785f",
+      "visual_label": "Une personne prête des articles · paniers",
+      "visual_keywords": [
+        "paniers",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · paniers",
+      "current_keywords": "paniers prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-78-paniers-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5b6e7db884b983d6cb2758d8de17813385b67461007539842a7aa25a225027ec",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · paniers",
+      "visual_keywords": [
+        "paniers",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · paniers",
+      "current_keywords": "paniers réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-78-paniers-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7714e3a67735b42e1b4df39f7bf05685dd77e8fce0e7c451a97e336b154e45cc",
+      "visual_label": "Une personne porte un panier de légumes · paniers",
+      "visual_keywords": [
+        "paniers",
+        "manipulation"
+      ],
+      "current_label": "Une personne porte un panier de légumes · paniers",
+      "current_keywords": "paniers manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-80-tickets-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "59d23b72f6a828e66812d8813290276f00d267ac1e90393c0c7f33be55c21049",
+      "visual_label": "Des personnes font l’inventaire · tickets",
+      "visual_keywords": [
+        "tickets",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · tickets",
+      "current_keywords": "tickets inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-80-tickets-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "36e9340965cde3c507a8ae55206890a60e60806d734bde6ff46a57a1473ce8ef",
+      "visual_label": "Des personnes préparent des lots · tickets",
+      "visual_keywords": [
+        "tickets",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · tickets",
+      "current_keywords": "tickets tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-80-tickets-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c3979304628bf76d0701c645f635c53589664bfe708d7c69163ac6edaec1878d",
+      "visual_label": "Une personne remet un ticket · tickets",
+      "visual_keywords": [
+        "tickets",
+        "manipulation"
+      ],
+      "current_label": "Une personne remet un ticket · tickets",
+      "current_keywords": "tickets manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-80-tickets-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "148c7b4787bfd1584be1cafffadb4dd4ed026bf940a986c138c68929858e76b9",
+      "visual_label": "Des personnes comparent des lots · tickets",
+      "visual_keywords": [
+        "tickets",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · tickets",
+      "current_keywords": "tickets lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-81-broches-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f23acf17a40ba9f0ba22281ee6c72cfbf21415ddd2194a63c6da37577217ea0d",
+      "visual_label": "Une personne apporte un premier panier · broches",
+      "visual_keywords": [
+        "broches",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · broches",
+      "current_keywords": "broches arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-81-broches-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7829d4142034f1dd6ad1a895541554dbaefdcc0cfbfd87274ea83d77b02e7b5d",
+      "visual_label": "Une autre personne apporte un panier · broches",
+      "visual_keywords": [
+        "broches",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · broches",
+      "current_keywords": "broches arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-81-broches-preter-des-broches.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f125a00aa10d5d4185a8e50d99114f5d8fdd2d55dc2bfb866df0b43bfbc181ff",
+      "visual_label": "Une personne prête des articles · broches",
+      "visual_keywords": [
+        "broches",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · broches",
+      "current_keywords": "broches prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-81-broches-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b58ae302a524bd7e46cc25f814d780189575a676e774211c716277dfb5173924",
+      "visual_label": "Une personne accroche une broche à son vêtement · broches",
+      "visual_keywords": [
+        "broches",
+        "manipulation"
+      ],
+      "current_label": "Une personne accroche une broche à son vêtement · broches",
+      "current_keywords": "broches manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-83-tables-prendre-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1b300f0898d80903edfb90488bbad64a05dc537c1d01b4f2667f0afaf2befe34",
+      "visual_label": "Une personne récupère du matériel sur une étagère · tables",
+      "visual_keywords": [
+        "tables",
+        "étagère",
+        "réserve"
+      ],
+      "current_label": "Une personne récupère du matériel sur une étagère · tables",
+      "current_keywords": "tables étagère réserve",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-83-tables-preter-des-tables.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9ef4d51870bb8ba1d3a9d3bb467ba8f47871f5606f58a2b78d98594ab40646cd",
+      "visual_label": "Une personne prête des articles · tables",
+      "visual_keywords": [
+        "tables",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · tables",
+      "current_keywords": "tables prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-83-tables-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "773a55199d3e4c58a62097907386c81eb4ae55b6505d14ffe6f086d25e365f6a",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · tables",
+      "visual_keywords": [
+        "tables",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · tables",
+      "current_keywords": "tables réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-83-tables-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9d84344c83b66ce7a255db985e6a5c2fa4eb90f5ce30ab8dc1a35ebd1654fa2c",
+      "visual_label": "Une personne utilise une petite table · tables",
+      "visual_keywords": [
+        "tables",
+        "manipulation"
+      ],
+      "current_label": "Une personne utilise une petite table · tables",
+      "current_keywords": "tables manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-84-pions-partager-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "53bf3c9b1b308c68e1253926a446cc24d1fb2d06fcfc7f8e9e40571f2fe4e4b7",
+      "visual_label": "Des personnes répartissent les articles en groupes égaux · pions",
+      "visual_keywords": [
+        "pions",
+        "partage",
+        "groupes"
+      ],
+      "current_label": "Des personnes répartissent les articles en groupes égaux · pions",
+      "current_keywords": "pions partage groupes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-84-pions-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b6462cdf7fe507ff20cf38e2fe7661052b4d0577c6d9a11169939a89ebf7645a",
+      "visual_label": "Une personne prête des articles · pions",
+      "visual_keywords": [
+        "pions",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · pions",
+      "current_keywords": "pions prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-84-pions-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fe21f9264a1a2ddc43f76e1db468f5688b04489e37882e3a1a460d8ebf7cfa87",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · pions",
+      "visual_keywords": [
+        "pions",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · pions",
+      "current_keywords": "pions réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-84-pions-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "68b04c7feed3173fb959ff6d84dcc2c9669bc46abd66baf6bebc0ae099a5e3fb",
+      "visual_label": "Une personne déplace un pion sur un plateau · pions",
+      "visual_keywords": [
+        "pions",
+        "manipulation"
+      ],
+      "current_label": "Une personne déplace un pion sur un plateau · pions",
+      "current_keywords": "pions manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-85-choux-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0ade6680a4dd6f233cae0db178883f0b2caec965da28b9bafa99c5809c1adb4e",
+      "visual_label": "Une personne apporte un premier panier · choux",
+      "visual_keywords": [
+        "choux",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · choux",
+      "current_keywords": "choux arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-85-choux-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1d10d155ee98a9420f42da76a221bd0cc5a46ed8a2a084b16cf817f67a136236",
+      "visual_label": "Une autre personne apporte un panier · choux",
+      "visual_keywords": [
+        "choux",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · choux",
+      "current_keywords": "choux arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-85-choux-prendre-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7376f55f32b8cba0cff0d207f53a553d2950a123cb7a743eabb01fe7b23997e2",
+      "visual_label": "Une personne récupère du matériel sur une étagère · choux",
+      "visual_keywords": [
+        "choux",
+        "étagère",
+        "réserve"
+      ],
+      "current_label": "Une personne récupère du matériel sur une étagère · choux",
+      "current_keywords": "choux étagère réserve",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-85-choux-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fb2988a1d5a19a5c31223fec5d99f055a0af8565b7e8d79e8918c7e96d1b1bbf",
+      "visual_label": "Une personne prête des articles · choux",
+      "visual_keywords": [
+        "choux",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · choux",
+      "current_keywords": "choux prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-86-bouquets-partager-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7aaecfeec96338597c6360bdb74d65ce993b3a1886eda5752b0156da43a8db56",
+      "visual_label": "Des personnes répartissent les articles en groupes égaux · bouquets",
+      "visual_keywords": [
+        "bouquets",
+        "partage",
+        "groupes"
+      ],
+      "current_label": "Des personnes répartissent les articles en groupes égaux · bouquets",
+      "current_keywords": "bouquets partage groupes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-86-bouquets-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a826bd5a2a8edcf5f63f1c9eb2b6181767e2efcff31f1a6ba889a5bff2d33549",
+      "visual_label": "Une personne prête des articles · bouquets",
+      "visual_keywords": [
+        "bouquets",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · bouquets",
+      "current_keywords": "bouquets prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-86-bouquets-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "41e1d084f43a92c9f014d1028f5a907499675cbc5b5cfbea34fe30640da57773",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · bouquets",
+      "visual_keywords": [
+        "bouquets",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · bouquets",
+      "current_keywords": "bouquets réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-86-bouquets-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7251a0d663f506d6682c33b1c41dc905b869c5622cf6f6e18f21ae6d0790901c",
+      "visual_label": "Une personne met un bouquet dans un vase · bouquets",
+      "visual_keywords": [
+        "bouquets",
+        "manipulation"
+      ],
+      "current_label": "Une personne met un bouquet dans un vase · bouquets",
+      "current_keywords": "bouquets manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-88-boites-partager-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fc753b59b4a7c28bd998669fbded320b4839703550190960dff9cd1106c91341",
+      "visual_label": "Des personnes répartissent les articles en groupes égaux · boîtes",
+      "visual_keywords": [
+        "boîtes",
+        "partage",
+        "groupes"
+      ],
+      "current_label": "Des personnes répartissent les articles en groupes égaux · boîtes",
+      "current_keywords": "boîtes partage groupes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-88-boites-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8fa8a481e7b3305f8df83dc5002e6fb780c9c391caa18638e96285a30d31dd40",
+      "visual_label": "Une personne prête des articles · boîtes",
+      "visual_keywords": [
+        "boîtes",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · boîtes",
+      "current_keywords": "boîtes prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-88-boites-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4c0fa36cb0c2cf5a90004f1d11a73e14c306da6721272f1cf918ec35e8089275",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · boîtes",
+      "visual_keywords": [
+        "boîtes",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · boîtes",
+      "current_keywords": "boîtes réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-88-boites-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "52df76a3615bd5d1571a4c6c4c6ba9868225678012c94295fb74da35887794f6",
+      "visual_label": "Une personne emballe un cadeau dans une boîte · boîtes",
+      "visual_keywords": [
+        "boîtes",
+        "manipulation"
+      ],
+      "current_label": "Une personne emballe un cadeau dans une boîte · boîtes",
+      "current_keywords": "boîtes manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-90-regles-partager-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c24e8897f14a7f9f87b6fe0b57b2cd926834df71d74899dc89dc96ac6a49b45a",
+      "visual_label": "Des personnes répartissent les articles en groupes égaux · règles",
+      "visual_keywords": [
+        "règles",
+        "partage",
+        "groupes"
+      ],
+      "current_label": "Des personnes répartissent les articles en groupes égaux · règles",
+      "current_keywords": "règles partage groupes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-90-regles-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "489975723c6494440bd1ff3547e61219332bbf263dd07eea58f4eaaa2498484b",
+      "visual_label": "Une personne prête des articles · règles",
+      "visual_keywords": [
+        "règles",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · règles",
+      "current_keywords": "règles prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-90-regles-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e174cb0fbb2552d732b5640eace77e61c5694ebdf46146245346511be8897b6b",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · règles",
+      "visual_keywords": [
+        "règles",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · règles",
+      "current_keywords": "règles réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-90-regles-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "490646ff7baa37999874723b381038ad3a5e397e43c44486692f587fab932825",
+      "visual_label": "Une personne trace un trait avec une règle · règles",
+      "visual_keywords": [
+        "règles",
+        "manipulation"
+      ],
+      "current_label": "Une personne trace un trait avec une règle · règles",
+      "current_keywords": "règles manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-91-citrons-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5977c779c7ad0e89820e8c08aeef9bd6d416c1968a39c8e6e0d5515cd14a4ccb",
+      "visual_label": "Une personne apporte un premier panier · citrons",
+      "visual_keywords": [
+        "citrons",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · citrons",
+      "current_keywords": "citrons arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-91-citrons-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d6096b3f39146dd4463d4a1b58d0f2e7402fc13c06fea27e5baa50b86b6300a0",
+      "visual_label": "Une autre personne apporte un panier · citrons",
+      "visual_keywords": [
+        "citrons",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · citrons",
+      "current_keywords": "citrons arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-91-citrons-prendre-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1a130d8152327bea984ded01dfcdc82de8ea6b860126387aad58ebb43e3c7cc8",
+      "visual_label": "Une personne récupère du matériel sur une étagère · citrons",
+      "visual_keywords": [
+        "citrons",
+        "étagère",
+        "réserve"
+      ],
+      "current_label": "Une personne récupère du matériel sur une étagère · citrons",
+      "current_keywords": "citrons étagère réserve",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-91-citrons-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c1971b569bb57633c55462c04631ac7d5c29d5fc7ab929d14662ebbb3a3a8b37",
+      "visual_label": "Une personne prête des articles · citrons",
+      "visual_keywords": [
+        "citrons",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · citrons",
+      "current_keywords": "citrons prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-92-biscuits-partager-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f3cd6544dd7e25e41ff814b7515b0ba7bc1ff4464e4bea88ef8c709ea9191253",
+      "visual_label": "Des personnes répartissent les articles en groupes égaux · biscuits",
+      "visual_keywords": [
+        "biscuits",
+        "partage",
+        "groupes"
+      ],
+      "current_label": "Des personnes répartissent les articles en groupes égaux · biscuits",
+      "current_keywords": "biscuits partage groupes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-92-biscuits-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f4b598e6fbcb3df029fce48b09755c80772ec4b4be45d4961c488bb9d221c4fb",
+      "visual_label": "Une personne prête des articles · biscuits",
+      "visual_keywords": [
+        "biscuits",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · biscuits",
+      "current_keywords": "biscuits prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-92-biscuits-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fdd89af06663d4f5095975d84b98f1b71bcdba6078259508bd9fac9a29caaf9a",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · biscuits",
+      "visual_keywords": [
+        "biscuits",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · biscuits",
+      "current_keywords": "biscuits réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-92-biscuits-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7641f027811da087a7d8751e0579dc8c81194317a95cc263ed017cdf2a96ebb6",
+      "visual_label": "Une personne mange un biscuit · biscuits",
+      "visual_keywords": [
+        "biscuits",
+        "manipulation"
+      ],
+      "current_label": "Une personne mange un biscuit · biscuits",
+      "current_keywords": "biscuits manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-94-pralines-partager-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f5c6f1f9f747273f5c441e4004d640fc213747201b04194fd5048efce29f8fc0",
+      "visual_label": "Des personnes répartissent les articles en groupes égaux · pralines",
+      "visual_keywords": [
+        "pralines",
+        "partage",
+        "groupes"
+      ],
+      "current_label": "Des personnes répartissent les articles en groupes égaux · pralines",
+      "current_keywords": "pralines partage groupes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-94-pralines-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fcfe819869f5213415b130542d0dd77fba3990778bc0e97ffd9fdd670bf91b54",
+      "visual_label": "Une personne prête des articles · pralines",
+      "visual_keywords": [
+        "pralines",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · pralines",
+      "current_keywords": "pralines prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-94-pralines-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e0503053d06f11bdd393f77a8946135a62a8d846d710403e087b6f252dd582f9",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · pralines",
+      "visual_keywords": [
+        "pralines",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · pralines",
+      "current_keywords": "pralines réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-94-pralines-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b98b838837eb006370d2379347f1fdd2dd098aab5ed948b13b3f6656e8f921d9",
+      "visual_label": "Une personne mange une praline · pralines",
+      "visual_keywords": [
+        "pralines",
+        "manipulation"
+      ],
+      "current_label": "Une personne mange une praline · pralines",
+      "current_keywords": "pralines manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-95-raisin-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ac37a09b195b5a41ecc58bcd2a27dd9c5c0f88d73359d86019d63826c3eef7e0",
+      "visual_label": "Des personnes font l’inventaire · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · grappes de raisin",
+      "current_keywords": "grappes de raisin inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-95-raisin-prendre-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4eafba57886cfbdcbda70988ce14ee10c0591599ee73b1085df230d31ed88442",
+      "visual_label": "Une personne récupère du matériel sur une étagère · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "étagère",
+        "réserve"
+      ],
+      "current_label": "Une personne récupère du matériel sur une étagère · grappes de raisin",
+      "current_keywords": "grappes de raisin étagère réserve",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-95-raisin-preter-des-grappes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c5cb2bbadee9111424d14989fcc2c0c071ebeaa42b878653b3905ef9a7b3f8f9",
+      "visual_label": "Une personne prête des articles · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · grappes de raisin",
+      "current_keywords": "grappes de raisin prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-95-raisin-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "350b71ae4dd2111519912b5cda37c30814f1e98e9ac6de76f885357632390834",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · grappes de raisin",
+      "current_keywords": "grappes de raisin réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-95-raisin-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "091956800a0692dc158236bb58be61fc76159657c4d391b6aabc1a7eb1c32ff5",
+      "visual_label": "Une personne mange un grain de raisin · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "manipulation"
+      ],
+      "current_label": "Une personne mange un grain de raisin · grappes de raisin",
+      "current_keywords": "grappes de raisin manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-96-ciseaux-garder-pour-demain.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "33364eec1c003aba2cfdab51bedb0f730e9f66c5063ad8cb660606142d7f1be2",
+      "visual_label": "Des personnes mettent quelques articles en réserve · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "réserve",
+        "rangement"
+      ],
+      "current_label": "Des personnes mettent quelques articles en réserve · ciseaux",
+      "current_keywords": "ciseaux réserve rangement",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-96-ciseaux-lots-mis-de-cote.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b29a44466acc12c89fafe42a665b8dec9a23e12856a0d0fd3702423df15d4b53",
+      "visual_label": "Des personnes mettent des lots de côté · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "lots",
+        "boîte",
+        "réserve"
+      ],
+      "current_label": "Des personnes mettent des lots de côté · ciseaux",
+      "current_keywords": "ciseaux lots boîte réserve",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-96-ciseaux-preparer-d-autres-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "33184f5ceddcf9e6caa0cd5242a82108b3a11cfeb4e07ac2aa6f4133be6cd9fd",
+      "visual_label": "Une personne prépare des lots supplémentaires · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "tri",
+        "lots",
+        "préparation"
+      ],
+      "current_label": "Une personne prépare des lots supplémentaires · ciseaux",
+      "current_keywords": "ciseaux tri lots préparation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-96-ciseaux-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7ceeba15301a875813458390f13d33356e93b15aaaf91fe813bdbf59c1fc2ada",
+      "visual_label": "Des personnes comparent des lots · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · ciseaux",
+      "current_keywords": "ciseaux lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-97-valises-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "28b688e1676fd7a27bf910b393d133bf8c90e8c6616ee625febccb7fd76c9c76",
+      "visual_label": "Une personne apporte un premier panier · valises",
+      "visual_keywords": [
+        "valises",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · valises",
+      "current_keywords": "valises arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-97-valises-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "780778c8f2e9e5d8ef9dfe7fcdb7042152a354d15bdb0ff13a19328c23f3d120",
+      "visual_label": "Une autre personne apporte un panier · valises",
+      "visual_keywords": [
+        "valises",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · valises",
+      "current_keywords": "valises arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-97-valises-prendre-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6035b9edfc186b7a86d5ac0204d0fa544cbef571c3fadbe88fa15f6b0826943b",
+      "visual_label": "Une personne récupère du matériel sur une étagère · valises",
+      "visual_keywords": [
+        "valises",
+        "étagère",
+        "réserve"
+      ],
+      "current_label": "Une personne récupère du matériel sur une étagère · valises",
+      "current_keywords": "valises étagère réserve",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-97-valises-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d77d5b6ecf710c31ec45154936c61ad18eb4aead433b80911aadc85ab62a901a",
+      "visual_label": "Une personne prête des articles · valises",
+      "visual_keywords": [
+        "valises",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · valises",
+      "current_keywords": "valises prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-98-pierres-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2b5b669d1f3544fd39d19df95bba4a109a9a758fc5fdcb10ab7d3d5489e2dafe",
+      "visual_label": "Des personnes font l’inventaire · pierres",
+      "visual_keywords": [
+        "pierres",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · pierres",
+      "current_keywords": "pierres inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-98-pierres-lots-mis-de-cote.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fcbe3a369fe98277f5358343e3cde0ef04d7ef9ab6c825fd76cfcfc279092a1c",
+      "visual_label": "Des personnes mettent des lots de côté · pierres",
+      "visual_keywords": [
+        "pierres",
+        "lots",
+        "boîte",
+        "réserve"
+      ],
+      "current_label": "Des personnes mettent des lots de côté · pierres",
+      "current_keywords": "pierres lots boîte réserve",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-98-pierres-preparer-d-autres-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f976313b26b918c9f1caf3f85c869fdb69802cd97ac5729fd9a45241995991b2",
+      "visual_label": "Une personne prépare des lots supplémentaires · pierres",
+      "visual_keywords": [
+        "pierres",
+        "tri",
+        "lots",
+        "préparation"
+      ],
+      "current_label": "Une personne prépare des lots supplémentaires · pierres",
+      "current_keywords": "pierres tri lots préparation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-98-pierres-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0a0e96f827f10be5f95d0a09740c06b2322376fc8535abc48999991d39f0e438",
+      "visual_label": "Une personne compose un motif avec des galets · pierres",
+      "visual_keywords": [
+        "pierres",
+        "manipulation"
+      ],
+      "current_label": "Une personne compose un motif avec des galets · pierres",
+      "current_keywords": "pierres manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
     }
   ]
 }
