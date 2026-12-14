@@ -27,7 +27,7 @@ import { isGrammaireTheoryType } from '@/grammaire/types'
 import { isSocieteTheoryType } from '@/societe/types'
 import { isVieScolaireTheoryType } from '@/vie-scolaire/types'
 import { isSanteTheoryType } from '@/sante/catalog'
-import { Children, type CSSProperties, type HTMLAttributes, type ReactElement } from 'react'
+import { Children, memo, useLayoutEffect, useMemo, useRef, type CSSProperties, type HTMLAttributes, type ReactElement } from 'react'
 import './worksheet-typography.css'
 import { StudyTheoryLayout } from './StudyTheoryLayout'
 import '@/logistique-pq/worksheet.css'
@@ -237,37 +237,43 @@ export type WorksheetSheetProps = {
   }
 }
 
-export function WorksheetSheet({
-  themeColor,
-  page,
-  mode,
-  institutional,
-  evalMode,
-  pageNumber,
-  total,
-  sheetIndex,
-  documentTotalPoints,
-  pointsPerQuestion = 1,
-  interactiveDraftGrids = false,
-  onToggleDraftGrid,
-  interactiveOralModes = false,
-  onCycleOralAnswerMode,
-  interactiveTcfOptions = false,
-  interactiveTcfPageBreaks = false,
-  onSelectTcfForm,
-  onSelectTcfFormForExercise,
-  onToggleTcfPageBreak,
-  onToggleFormulaireLetterGrid,
-  settingsTarget,
-  settingsBlockIndex,
-  onRegenerateBlock,
-  canRegenerateBlock,
-  showExerciseRefresh = true,
-  forceHeader = false,
-  hideChrome = false,
-  asHalf,
-  coordEdit,
-}: WorksheetSheetProps) {
+function useWorksheetExerciseActions(props: WorksheetSheetProps) {
+  // A retained exercise still sends clicks to the currently displayed revision.
+  const current = useRef(props)
+  useLayoutEffect(() => { current.current = props }, [props])
+  const hasRefresh = Boolean(props.onRegenerateBlock)
+  const hasDraftGrid = Boolean(props.onToggleDraftGrid)
+  const hasOralMode = Boolean(props.onCycleOralAnswerMode)
+  const hasForm = Boolean(props.onSelectTcfForm)
+  const hasExerciseForm = Boolean(props.onSelectTcfFormForExercise)
+  const hasBreak = Boolean(props.onToggleTcfPageBreak)
+  const hasFormGrid = Boolean(props.onToggleFormulaireLetterGrid)
+  return useMemo(() => ({
+    onRegenerateBlock: hasRefresh ? (block: number, half: WorksheetSheetProps['asHalf']) =>
+      current.current.onRegenerateBlock?.(block, half, current.current.page) : undefined,
+    onToggleDraftGrid: hasDraftGrid ? (index: number, block: number) =>
+      current.current.onToggleDraftGrid?.(index, block) : undefined,
+    onCycleOralAnswerMode: hasOralMode ? (index: number, block: number) =>
+      current.current.onCycleOralAnswerMode?.(index, block) : undefined,
+    onSelectTcfForm: hasForm ? (index: number, form: TcfTypeReponse, block: number) =>
+      current.current.onSelectTcfForm?.(index, form, block, current.current.page) : undefined,
+    onSelectTcfFormForExercise: hasExerciseForm ? (form: TcfTypeReponse, block: number) =>
+      current.current.onSelectTcfFormForExercise?.(form, block, current.current.page) : undefined,
+    onToggleTcfPageBreak: hasBreak ? (index: number, block: number, question: number | undefined) =>
+      current.current.onToggleTcfPageBreak?.(index, block, question, current.current.page) : undefined,
+    onToggleFormulaireLetterGrid: hasFormGrid ? (block: number) =>
+      current.current.onToggleFormulaireLetterGrid?.(block) : undefined,
+  }), [hasRefresh, hasDraftGrid, hasOralMode, hasForm, hasExerciseForm, hasBreak, hasFormGrid])
+}
+
+export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheetProps) {
+  const {
+    page, mode, institutional, evalMode, pageNumber, total, sheetIndex, documentTotalPoints, pointsPerQuestion = 1, themeColor,
+    interactiveDraftGrids = false, interactiveOralModes = false, interactiveTcfOptions = false, interactiveTcfPageBreaks = false,
+    settingsTarget, settingsBlockIndex, canRegenerateBlock, showExerciseRefresh = true, forceHeader = false,
+    hideChrome = false, asHalf, coordEdit,
+  } = props
+  const actions = useWorksheetExerciseActions(props)
   const isJeuxSheet = page.domain === 'jeux'
   const hasMathTheory = page.items.some((item) => item.mathTheory)
   const healthLesson = page.domain === 'santé' && (hasMathTheory || page.items.some(({ layout }) => layout === 'vocab-table'))
@@ -379,518 +385,20 @@ export function WorksheetSheet({
       <SheetBody>
         {blocks.map((block, renderedBlockIndex) => {
           const blockIndex = block.sourceBlockIndex ?? renderedBlockIndex
-          const activitySettingsTarget = settingsTarget === undefined ? undefined
-            : blockIndex === settingsBlockIndex ? settingsTarget : null
-          const blankPx = block.inlineBlankPx == null ? undefined : clampInlineBlankPx(block.inlineBlankPx)
-          const peBlank = tcfPeSlotDefaults(block.exerciseType)?.inlineBlankPx
-          const inlineBlankClass = blankPx == null ? '' : ' has-inline-blank-width'
-          const answerLineClass = block.answerLineHeightPx == null ? '' : ' has-answer-line-height'
-          const activityStyle = {
-            '--inline-blank-px': blankPx == null ? undefined : `${blankPx}px`,
-            '--tcf-blank-inline-px': peBlank == null ? undefined : `${peBlank}px`,
-            '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
-            '--activity-answer-line-height': block.answerLineHeightPx == null ? undefined : `${block.answerLineHeightPx}px`,
-          } as CSSProperties
-          const refreshLabel = asHalf === 'left' ? 'Régénérer la mini-fiche de gauche'
-            : asHalf === 'right' ? 'Régénérer la mini-fiche de droite' : 'Régénérer cet exercice'
-          const documentOnly = block.document && block.items.length === 0
-          const refresh = onRegenerateBlock && showExerciseRefresh && !documentOnly && !isTcfConsignesType(block.exerciseType) ? (
-            <button type="button" className="no-print exercise-refresh-btn"
-              disabled={canRegenerateBlock?.(blockIndex, asHalf, page) === false}
-              aria-label={refreshLabel} title={refreshLabel}
-              onClick={() => onRegenerateBlock(blockIndex, asHalf, page)}>
-              <RefreshIcon />
-            </button>
-          ) : null
-          const map = block.items[0]?.sionMap
-          if (block.realMapPart && map) {
-            return (
-              <section key={`plan-${blockIndex}-${block.realMapPart}`} className={`exercise-block real-map-sheet${inlineBlankClass}`}
-                data-exercise-type={block.exerciseType}
-                data-real-map-part={block.realMapPart}
-                data-source-block-index={blockIndex} style={activityStyle}>
-                {refresh && block.realMapPart !== 'questions' && <div className="no-print exercise-refresh-floating">{refresh}</div>}
-                {block.realMapPart !== 'questions' && <RealMapFigure data={map} mode={mode} />}
-                {block.realMapPart !== 'map' && <RealMapQuestions data={map} mode={mode} combined={block.realMapPart === 'combined'} />}
-              </section>
-            )
-          }
-          if (block.items.length && block.items.every((item) => item.logistiqueGlossaryEntry)) {
-            return (
-              <WorksheetSettingsScope target={activitySettingsTarget} key={`glossaire-${blockIndex}`}>
-                <section className="exercise-block" data-exercise-type={block.exerciseType}>
-                  <LogistiqueGlossaryTable block={block}
-                    onBreakAfter={interactiveTcfPageBreaks && onToggleTcfPageBreak
-                      ? (index) => onToggleTcfPageBreak(index + 1, blockIndex, undefined, page) : undefined} />
-                </section>
-              </WorksheetSettingsScope>
-            )
-          }
-          if (isMathTopicGlossary(block.exerciseType)) {
-            const titleInHeader = block.exerciseType !== FORMES_VOCABULARY && showHeader &&
-              (institutional.documentTitle.trim() || page.title) === block.title
-            return (
-              <WorksheetSettingsScope target={activitySettingsTarget} key={`glossaire-${blockIndex}`}>
-                <section className="exercise-block" data-exercise-type={block.exerciseType}
-                  data-source-block-index={blockIndex} style={activityStyle}>
-                  <MathGlossaryTable block={block} caption={titleInHeader ? undefined : block.title} />
-                </section>
-              </WorksheetSettingsScope>
-            )
-          }
-          const algebraItems = block.items.filter((item) => item.layout === 'algebra')
-          const maxTokens =
-            algebraItems.length > 0
-              ? Math.max(...algebraItems.map((item) => tokenizeAlgebra(item.prompt ?? '').length))
-              : 0
-          const blockDraft = block.items.some(
-            (item) =>
-              item.layout === 'equation' ||
-              item.layout === 'algebra' ||
-              (item.layout === 'geo' && Boolean(item.calcAnswer || item.responseAnswer)) ||
-              isWrittenProblem(item),
-          )
-          const acmActivity = block.items.find((item) => item.acm)?.acm
-          const blockHeading = block.title
-          const mentalExample = isMentalArithmetic(block.exerciseType)
-            ? mentalArithmeticSettings(block.exerciseType, block.additionMentalVariant).example : undefined
-          const onlySheep = block.items.length > 0 && block.items.every(item => item.countingCase?.id === 'moutons')
-          const showBlockTitle = !onlySheep &&
-            (!acmActivity || !showHeader || (institutional.documentTitle.trim() || page.title) !== blockHeading)
-          const sideProblemInstruction = cfrSideProblemInstruction(block)
-          const cscCopy = sideProblemInstruction == null && block.instruction && (/^tcm-c(?:sc|fr)-/.test(block.exerciseType) || block.exerciseType.startsWith('tpm-decompose')) ? cscSheetCopy(block.exerciseType, block.instruction) : null
-          const collection = block.items[0]?.countingCase
-          const numberWorkshop = block.items[0]?.numberWorkshop
-          const intervalStep = numberWorkshop?.kind === 'bounds' ? numberWorkshop.step : block.intervalStep ?? boundsSteps[block.exerciseType]
-          const collectionGrid = isCountingCollectionCardTemplate(collection?.id) && block.items.every(({ countingCase }) =>
-              countingCase?.id === collection?.id && countingCase?.panels.length === 1)
-          const groupQuestion = collectionGrid && collection?.id === 'groupes-de-dix'
-            ? block.items.at(-1)?.countingCase?.questions?.[0] : undefined
-          const collectionInstruction = collectionGrid && (collection?.id === 'confettis' ? CONFETTI_INSTRUCTION : collection?.instructions.join(' '))
-          const instructionText = interview && mode === 'answers' && block.items.length > 0 ? 'Repères de réponse'
-            : sideProblemInstruction ?? (cscCopy ? cscCopy.text : block.instruction || collectionInstruction)
-          const mathInstruction = page.domain === 'algèbre' || page.domain === 'géométrie'
-          const sharedCollectionInstructions = collection && instructionText && (collectionGrid || block.instruction) && (
-            <IllustratedCountingInstructions math={mathInstruction} lines={!block.instruction && collection.id === 'tableau-de-formes' ? collection.instructions : [instructionText]}
-              pictures={Object.assign({}, ...block.items.map(item => item.countingCase?.pictures))} />
-          )
-          const groupedProblem = isGroupedProblem(block.exerciseType)
-          const shortProblem = groupedProblem ? undefined : block.items[0]?.shortProblem
-          const studyTheory = isStudyTheoryBlock(block)
-          const isTheoryBlock = studyTheory || block.items.some((item) => item.layout === 'theory')
-          const blockColumns = worksheetBlockColumns(block)
-          const fractionChoices = block.exerciseType === FRACTION_CHOICE_TRACK
-            ? block.items.flatMap(({ worksheetPractice: practice }) => practice?.fractionChoice && practice.track ? [practice.track] : [])
-            : []
-          const priorityGrid = block.items.some(item => item.worksheetPractice?.priority)
-          const intervalColumnGap = minimumColumnGap(blockColumns, block.items)
-          const columnGap = blockColumns > 1 ? block.columnGapPx ??
-            (block.exerciseType === 'figures-nommer' ? (asHalf ? 25 : 40)
-              : block.items[0]?.illustratedArithmetic?.kind === 'dice' ? 28 : undefined) : undefined
-          const perQ = block.pointsPerQuestion ?? pointsPerQuestion
-          const blockPts = block.pointsWeights
-            ? sumPointWeights(block.pointsWeights, perQ)
-            : blockPointsTotal(block.items, perQ)
-          const pointsBadge = formatPointsLabel(blockPts)
-          const markingInDraft = page.domain === 'tcm-csc' && /^tcm-csc-ex2[234]$/.test(block.exerciseType)
-          const tcmMarking = mode === 'answers' && (showBlockTitle || markingInDraft) && blockPts > 0 &&
-            (page.domain === 'tcm-csc' || page.domain === 'tcm-cfr' || page.domain === 'tpm')
-            ? block.correctionInstruction?.trim() || mathCorrectionInstruction(block.exerciseType, perQ)
-            : null
-          const isGrammarScenario = Boolean(grammarScenarioFor(block.exerciseType))
-          const firstTableRange = block.logistiqueTheorySlices?.[0]?.subquestionRange
-          const continuedSlice = !interview && ((block.itemOffset ?? 0) > 0 || Boolean(firstTableRange?.start || firstTableRange?.hideSupport)) && !isGrammarScenario &&
-            !(block.document && block.logistiqueDetachedNarratives?.length)
-          const dualForm = isGramDualFormExercise(block.exerciseType)
-          const marginForm = isGramMarginFormExercise(block.exerciseType)
-          const firstQuestion = block.items.find(
-            (item) =>
-              item.layout === 'tcf' && (item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes'),
-          )
-          const dualFormSelect =
-            dualForm && firstQuestion?.layout === 'tcf'
-              ? firstQuestion.tcf &&
-                (firstQuestion.tcf.kind === 'qcm' || firstQuestion.tcf.kind === 'lignes')
-                ? firstQuestion.tcf.formSelect
-                : undefined
-              : undefined
-          const dualActive =
-            dualFormSelect &&
-            (block.tcfFormModes?.[
-              block.items.findIndex(
-                (item) =>
-                  item.layout === 'tcf' &&
-                  (item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes'),
-              ) + (block.itemOffset ?? 0)
-            ] ??
-              dualFormSelect.active)
-          const hideBanque =
-            parseGramExerciseType(block.exerciseType)?.kindId === 'verbe-pastilles' &&
-            (dualActive === 'qcm_texte' ||
-              (dualActive == null && dualFormSelect?.active === 'qcm_texte'))
-          return (
-            <WorksheetSettingsScope target={activitySettingsTarget} key={`${block.exerciseType}-${block.exerciseIndex}`}>
-            <section
-              className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}${answerLineClass}`}
-              data-exercise-type={block.exerciseType}
-              data-fill-picture-page={fillsPictureActivityPage(block.exerciseType) || undefined}
-              data-plain-instruction-colors={mathInstruction && block.plainInstructionColors || undefined}
-              data-collection-grid={collectionGrid ? collection?.id : undefined}
-              data-source-block-index={blockIndex}
-              data-question-offset={page.measureMathRows ? block.itemOffset ?? 0 : undefined}
-              data-groupings-size={block.exerciseType === 'nombres-groupements' ? Math.min(3, block.sourceQuestionCount ?? block.items.length) : undefined}
-              style={activityStyle}
-            >
-              {continuedSlice && page.domain === 'tpf' && block.exerciseType.startsWith('tpf-ce-') ? (
-                <header className="exercise-heading">
-                  <div className="exercise-heading-main">
-                    <div className="exercise-heading-title-row"><h3>{page.title} (suite)</h3></div>
-                  </div>
-                </header>
-              ) : null}
-              {(isJeuxSheet || continuedSlice) && !isTheoryBlock && refresh && (
-                <div className="no-print exercise-refresh-floating">{refresh}</div>
-              )}
-              {isJeuxSheet || isTheoryBlock || continuedSlice ? null : (
-              <header className="exercise-heading">
-                <div className="exercise-heading-main">
-                  <div className="exercise-heading-title-row">
-                    {showBlockTitle ? <h3>{blockHeading}</h3> : null}
-                    {tcmMarking && !markingInDraft && <span className="tcm-marking-rule">{tcmMarking}</span>}
-                    {refresh}
-                    <WorksheetSettings label="Toute l’activité">
-                    {dualForm &&
-                    dualFormSelect &&
-                    dualActive &&
-                    onSelectTcfFormForExercise ? (
-                      <TcfFormMarginIcons
-                        filled={dualFormSelect.filled.filter(
-                          (f) => f === 'qcm_texte' || f === 'lignes',
-                        )}
-                        active={dualActive}
-                        forms={['qcm_texte', 'lignes']}
-                        layout="inline"
-                        onSelect={(form) => onSelectTcfFormForExercise(form, blockIndex, page)}
-                      />
-                    ) : null}
-                    {parseGramExerciseType(block.exerciseType)?.kindId === 'formulaire' &&
-                    onToggleFormulaireLetterGrid ? (
-                      <button
-                        type="button"
-                        className={`no-print draft-grid-chip ${
-                          block.formulaireLetterGrid ? 'on' : 'off'
-                        }`}
-                        onClick={() => onToggleFormulaireLetterGrid(blockIndex)}
-                        aria-pressed={Boolean(block.formulaireLetterGrid)}
-                        title={
-                          block.formulaireLetterGrid
-                            ? 'Cases lettre / chiffre (une par case)'
-                            : 'Lignes de réponse classiques'
-                        }
-                      >
-                        Grille
-                      </button>
-                    ) : null}
-                    </WorksheetSettings>
-                    {evalMode && blockPts > 0 ? (
-                      <span className="instruction-points">/ {pointsBadge}</span>
-                    ) : null}
-                  </div>
-                  {sharedCollectionInstructions || (instructionText && numberWorkshop?.kind === 'group' && numberWorkshop.frogs ? (
-                    <IllustratedCountingInstructions math={mathInstruction} lines={[instructionText]} />
-                  ) : instructionText ? (
-                    <p className="exercise-instruction">{mathInstruction && block.exerciseType !== PETANQUE
-                      ? renderMathInstruction(instructionText) : renderSheetCopy(instructionText, true)}</p>
-                  ) : null)}
-                  {cscCopy?.example ? <p className="csc-decompose-example">{cscCopy.example}</p> : null}
-                  {isMentalArithmetic(block.exerciseType) && (mentalExample
-                    ? <DecomposeFormulaExample calculation={mentalExample} />
-                    : <DecomposeExample op={block.exerciseType === SUBTRACTION_MENTAL ? '−' : '+'} />)}
-                  {block.givens && block.givens.length > 0 ? (
-                    <p className="sheet-givens" aria-label="Valeurs des variables">
-                      {block.givens.map((given, index) => (
-                        <span key={given.letter}>
-                          {index > 0 ? <span className="given-sep"> · </span> : null}
-                          <span className="given-letter">{given.letter}</span>
-                          {' = '}
-                          <span className="given-value">{String(given.value).replace('.', ',')}</span>
-                        </span>
-                      ))}
-                    </p>
-                  ) : null}
-                </div>
-              </header>
-              )}
-              {continuedSlice && sharedCollectionInstructions}
-              {continuedSlice && [MEASURE_UNIT_STRIP, geometryPractice.units, MEASURE_SEGMENTS, TRACE_SEGMENTS, POINTS_ON_LINES, BROKEN_LINES, BALANCE_WEIGHTS].includes(block.exerciseType) && instructionText &&
-                <p className="exercise-instruction">{renderMathInstruction(instructionText)}</p>}
-              {block.exerciseType === TRACE_SEGMENTS && !continuedSlice && <TraceSegmentExample />}
-              {block.items[0]?.measurementWorkshop?.twoUnits && (
-                <TwoUnitReferences lengths={block.items[0].measurementWorkshop.twoUnits.lengths} />
-              )}
-              {block.document ? (
-                <div className={`exercise-document is-${block.document.kind}`}>
-                  {block.document.title && (!interview || !showBlockTitle || block.document.title !== blockHeading)
-                    ? <p className="exercise-document-title">{block.document.title}</p> : null}
-                  {block.document.interviewThemes && (
-                    <table className="pq-interview-themes" aria-label="Thèmes principaux de l’entretien">
-                      {block.document.interviewThemes.map(({ label, focus }, index) => (
-                        <tbody key={label}>
-                          <tr><th scope="rowgroup" colSpan={2}>Thème principal {index + 1} · {label}</th></tr>
-                          <tr><th scope="row">Focus</th><td>{focus}</td></tr>
-                        </tbody>
-                      ))}
-                    </table>
-                  )}
-                  {block.document.actions && (
-                    <ol className="pq-work-actions" start={(block.document.actionOffset ?? 0) + 1}>
-                      {block.document.actions.map(({ text, image }) => (
-                        <li key={text}>
-                          <figure>
-                            <WorksheetImage src={image.src} alt={image.alt} />
-                            <figcaption>{image.alt}</figcaption>
-                          </figure>
-                          <p>{renderSheetCopy(text, true)}</p>
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                  {block.document.kind === 'written' || mode === 'answers' ? (
-                    <p className="exercise-document-text">{renderSheetCopy(block.document.text, interview)}</p>
-                  ) : (
-                    <p className="exercise-document-listen">Écoutez le dialogue. La transcription figure au corrigé.</p>
-                  )}
-                </div>
-              ) : null}
-              {!evalMode && !continuedSlice && <MathWorkedExample exerciseType={block.exerciseType} subtractionAcrossZero={block.items[0]?.subtractionExchange?.digits.length === 3} />}
-              {!evalMode && block.items[0]?.cfrGuided && <CfrGuidedExample practice={block.items[0].cfrGuided} />}
-              {!evalMode && <MathGeometryExample exerciseType={block.exerciseType} />}
-              {!evalMode && !continuedSlice && <FundamentalExample exerciseType={block.exerciseType} />}
-              {!evalMode && !block.itemOffset && shortProblem && <ShortProblemExample problem={shortProblem} />}
-              {!continuedSlice && intervalStep && <NumberBoundsExample step={intervalStep} />}
-              {!continuedSlice && (numberWorkshop?.kind === 'between' || block.exerciseType === INSERT_NUMBER) && <NumberBetweenExample />}
-              {!continuedSlice && numberWorkshop?.kind === 'group' && numberWorkshop.consecutiveNumbers && <NumberCombinationExample />}
-              {documentOnly ? null : block.exerciseType === 'multiples-reconnaitre' && block.items.every(item => item.prompt && (item.answer === 'Vrai' || item.answer === 'Faux'))
-                ? <GrammarCoTrueFalse mode={mode} heading="Énoncé" offset={block.itemOffset}
-                  statements={block.items.map((item, index) => ({ id: String(index), text: item.prompt!, correct: item.answer === 'Vrai', evidence: '' }))} />
-                : fractionChoices.length > 0 && fractionChoices.length === block.items.length
-                ? <FractionChoiceTracks tracks={fractionChoices} show={mode === 'answers'} />
-                : isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0}
-                show={mode === 'answers'} evaluation={evalMode} organisedCalculation={isOrganisedCalculation(block.exerciseType)} /> : <WorksheetItems
-                data-columns={blockColumns}
-                data-priority-grid={priorityGrid || undefined}
-                data-interval-columns={intervalColumnGap > 0 || undefined}
-                groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}
-                study={studyTheory ? { items: block.items, title: exerciseTypeById[block.exerciseType]?.label ?? page.title,
-                  opening: (block.itemOffset ?? 0) === 0 } : undefined}
-                className={`exercise-grid${block.questionGapPx == null ? '' : ' has-question-gap'}${block.exerciseType === 'transformations-tracer-axes' ? ' coord-grid-columns' : ''}${
-                  block.items.every((item) => item.layout === 'algebra')
-                    ? ' algebra-grid'
-                    : block.items.every((item) => item.layout === 'theory')
-                      ? ' theory-grid'
-                      : blockDraft || isDraftPadPage
-                        ? ' problem-grid'
-                        : ''
-                }`}
-                style={
-                  {
-                    rowGap: priorityGrid ? 50 : isIntegerTrackPractice(block.exerciseType)
-                      ? `calc(${block.questionGapPx == null ? 'var(--ex-grid-row-gap)' : `${block.questionGapPx}px`} + ${TRACK_QUESTION_EXTRA_GAP}px)`
-                      : block.questionGapPx,
-                    columnGap: priorityGrid ? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
-                    '--sheet-columns': blockColumns,
-                  } as CSSProperties
-                }
-              >
-                {block.logistiqueFalcContinuation && (
-                  <h4 className="theory-heading is-sub" data-logistique-falc={block.logistiqueFalcContinuation.logistiqueFalcTone}>
-                    {block.logistiqueFalcContinuation.text} (suite)
-                  </h4>
-                )}
-                {wrapLogistiqueFigures(block.logistiqueWrappedFigures, block.items.map((item, index) => {
-                  const padLeft =
-                    item.layout === 'algebra' ? Math.max(0, maxTokens - tokenizeAlgebra(item.prompt ?? '').length) : 0
-                  const draftGrid = isLogistiqueDomain(page.domain) ||
-                    (block.problemDraftGrids?.[index] ?? page.problemDraftGrids?.[index] ?? true)
-                  const oralAnswerMode =
-                    block.oralAnswerModes?.[index] ?? page.oralAnswerModes?.[index] ?? item.answerMode ?? 'qcm'
-                  const theorySlice = block.logistiqueTheorySlices?.[index]
-                  const sourceIndex = theorySlice?.sourceIndex ?? index + (block.itemOffset ?? 0)
-                  const subquestionRange = theorySlice?.subquestionRange
-                  const printableItem = theorySlice?.theoryBlock ? { ...item, theoryBlock: theorySlice.theoryBlock }
-                    : item.logistiqueMatching && subquestionRange ? sliceLogistiqueMatch(item, subquestionRange.start, subquestionRange.end)
-                    : item.logistiqueTable && subquestionRange ? sliceLogistiqueTable(item, item.logistiqueTable, subquestionRange)
-                    : block.logistiqueDetachedNarratives?.includes(sourceIndex) ? { ...item, logistiqueNarrative: undefined } : item
-                  const tcfFormMode =
-                    block.tcfFormModes?.[sourceIndex] ?? page.tcfFormModes?.[sourceIndex]
-                  const tcfPageBreakBefore =
-                    sourceIndex > 0 &&
-                    !(item.tcf?.kind === 'audio_cadre' && item.tcf.startsInsideAudio) &&
-                    Boolean(
-                      block.tcfPageBreakAfter?.[sourceIndex - 1],
-                    )
-                  const theoryBreakCount = block.logistiqueSourceItemCount ??
-                    block.tcfPageBreakAfter?.length ??
-                    block.items.length + (block.itemOffset ?? 0)
-                  const isTheoryPageBreakable =
-                    item.layout === 'theory' &&
-                    (item.theoryBlock?.kind === 'section' || isLogistiqueDomain(page.domain) ||
-                      (item.grammarTheoryFalc && item.theoryBlock?.kind !== 'heading')) &&
-                    (!item.grammarStudy?.blackFrames || item.grammarStudy.sectionEnd) &&
-                    theorySlice?.isLast !== false &&
-                    sourceIndex < theoryBreakCount - 1
-                  const isGrammarPageBreakable=page.domain==='grammaire'&&block.exerciseType.startsWith('gram-ex-')&&(
-                    item.grammar?grammarPageBreakQuestionId(item)!==undefined:!item.hideItemNumber&&item.layout!=='theory'&&(item.layout!=='tcf'||item.tcf?.kind==='qcm'||item.tcf?.kind==='lignes'||item.tcf?.kind==='dialogue')
-                  )
-                  const isQuestionPageBreakable = isGrammarPageBreakable || (isLogistiqueDomain(page.domain) && item.layout !== 'theory')
-                  const canBreakAfter = isTheoryPageBreakable || isQuestionPageBreakable && theorySlice?.isLast !== false
-                  const theoryPageBreakAfter = isGrammarPageBreakable && item.grammar
-                    ? Boolean(block.grammarPageBreakAfterQuestionIds?.includes(grammarPageBreakQuestionId(item)!)) : Boolean(
-                    block.tcfPageBreakAfter?.[sourceIndex] ??
-                      item.theoryPageBreakAfter,
-                  )
-                  const blockAllowsDraftGrid = isDraftPadExercise(block.exerciseType)
-                  const isTcfQuestion =
-                    item.layout === 'tcf' &&
-                    (item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes')
-                  const isTcfAudioCadre =
-                    item.layout === 'tcf' && item.tcf?.kind === 'audio_cadre'
-                  const isMetroQuestion =
-                    item.layout === 'metro-map' && Boolean(item.metroMapHidden) && (item.metroQuestions?.length ?? 0) > 0
-                  const isTcfPageBreakable =
-                    isTcfQuestion ||
-                    isTcfAudioCadre ||
-                    Boolean(item.grammarCoTrueFalse?.length && !item.grammarCoStatementOffset) ||
-                    isMetroQuestion ||
-                    (item.layout === 'tcf' && (item.tcf?.kind === 'dialogue' || item.tcf?.kind === 'ce_association_answers'))
-                  const showMarginForms =
-                    interactiveTcfOptions &&
-                    isTcfQuestion &&
-                    !dualForm &&
-                    (marginForm || !parseGramExerciseType(block.exerciseType))
-                  const showCadreForms =
-                    interactiveTcfOptions &&
-                    isTcfAudioCadre &&
-                    !dualForm &&
-                    (marginForm || !parseGramExerciseType(block.exerciseType))
-                  const isFormulaireItem = item.layout === 'tcf' && item.tcf?.kind === 'formulaire'
-                  const itemOffset = block.itemOffset ?? 0
-                  const pyramid = isPicturePyramid(block.exerciseType) && item.pictureMath?.kind === 'pyramid'
-                    ? item.pictureMath : undefined
-                  return (
-                    <ItemView
-                      grammarTheory={item.layout === 'theory' && isGrammaireTheoryType(block.exerciseType)}
-                      letterOrder={block.exerciseType === 'alpha-alphabet-alphabet-ordre'}
-                      santeVocabulary={page.domain === 'santé'}
-                      schoolVocabulary={page.domain === 'vie-scolaire'}
-                      mathStudyLayout={mathStudyLayout}
-                      studyTheory={studyTheory}
-                      mathStudyPage={block.mathStudyPage}
-                      compactMathStudy={Boolean(asHalf)}
-                      key={`${block.exerciseType}-${block.exerciseIndex}-${index}-${item.answer}-${tcfFormMode ?? ''}`}
-                      item={printableItem}
-                      mathInstructions={mathInstruction}
-                      mathAnswerColor={mathInstruction ? themeColor : undefined}
-                      assessmentPoints={isLogistiqueDomain(page.domain) && evalMode && !isTheoryBlock && !subquestionRange?.start && !subquestionRange?.hideSupport && !item.noPoints && perQ > 0
-                        ? formatPointsLabel(item.points ?? perQ) : undefined}
-                      settingsLabel={page.domain === 'vie-scolaire' && item.grammarWordVocab ? `Mot ${sourceIndex + 1}`
-                        : item.layout === 'theory' ? `Section ${sourceIndex + 1}`
-                        : item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes' ? `Question ${item.tcf.numeroLabel ?? item.tcf.numero}`
-                        : item.tcf?.kind === 'audio_cadre' ? item.tcf.audioLabel
-                        : pyramid ? pyramid.example ? 'Exemple' : `Question ${sourceIndex}` : `Question ${sourceIndex + 1}`}
-                      mode={mode}
-                      showSolidDrawingExample={!evalMode && sourceIndex === 0}
-                      centerColumnCalculation={page.domain === 'algèbre'}
-                      itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
-                      seriesNumber={/^tcm-(?:csc|cfr)-ex16$/.test(block.exerciseType) ? index + itemOffset + 1 : undefined}
-                      numberedSeries={block.exerciseType === 'tcm-csc-ex16'}
-                      hideNumber={block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||
-                        item.illustratedArithmetic?.kind === 'fishing' || item.illustratedArithmetic?.kind === 'bubbles' || item.illustratedArithmetic?.kind === 'dice' || item.illustratedArithmetic?.kind === 'chain' ||
-                        item.pictureMath?.kind === 'bee' || item.pictureMath?.kind === 'thirty' || item.pictureMath?.kind === 'pyramid' || item.pictureMath?.kind === 'birds' ||
-                        /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
-                      mixedBaseTen={block.exerciseType === 'nombres-groupements'}
-                      index={pyramid ? Math.max(0, sourceIndex - 1) : block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(page.domain) || interview || page.domain === 'grammaire' ||
-                        page.domain === 'santé' || page.domain === 'algèbre' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
-                      algebraPadLeft={padLeft}
-                      draftGrid={draftGrid}
-                      cscProblemMarking={markingInDraft ? tcmMarking ?? undefined : undefined}
-                      problemHelp={block.problemHelp ?? false}
-                      problemTextLevel={block.problemTextLevel}
-                      groupedProblem={groupedProblem}
-                      problemChoiceFormat={block.problemChoiceFormat}
-                      geometryWorkshopPart={block.geometryWorkshopPart}
-                      frisePalette={block.frisePalette}
-                      stackGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType) || block.exerciseType.includes('peri-aire')}
-                      readableGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType)}
-                      showGeoFigure={block.geoFigureHelp !== false}
-                      onToggleDraftGrid={
-                        interactiveDraftGrids && blockAllowsDraftGrid && !isLogistiqueDomain(page.domain) && onToggleDraftGrid
-                          ? () => onToggleDraftGrid(index, blockIndex)
-                          : undefined
-                      }
-                      oralAnswerMode={item.selectVariant === 'oral' ? oralAnswerMode : undefined}
-                      onCycleOralAnswerMode={
-                        interactiveOralModes && onCycleOralAnswerMode && item.selectVariant === 'oral'
-                          ? () => onCycleOralAnswerMode(index, blockIndex)
-                          : undefined
-                      }
-                      tcfFormMode={isTcfQuestion ? tcfFormMode : undefined}
-                      tcfFormModes={
-                        isTcfAudioCadre
-                          ? (block.tcfFormModes ?? page.tcfFormModes)
-                          : undefined
-                      }
-                      hideTcfFormIcons={dualForm || !showMarginForms}
-                      tcfFormsOnSheet={isTpfFamilyDomain(page.domain)}
-                      onSelectTcfForm={
-                        showMarginForms && onSelectTcfForm
-                          ? (form) => onSelectTcfForm(index, form, blockIndex, page)
-                          : undefined
-                      }
-                      onSelectTcfFormAt={
-                        showCadreForms && onSelectTcfForm
-                          ? (modeIndex, form) =>
-                              onSelectTcfForm(modeIndex - itemOffset, form, blockIndex, page)
-                          : undefined
-                      }
-                      inlineTcfPageBreak={isTpfFamilyDomain(page.domain) || ['grammaire', 'société', 'vie-scolaire', 'santé'].includes(page.domain)}
-                      tcfQuestionPageBreakBefore={block.tcfQuestionPageBreakBefore}
-                      onToggleTcfQuestionPageBreak={interactiveTcfPageBreaks && (isTcfAudioCadre || item.grammarCoTrueFalse?.length) && onToggleTcfPageBreak
-                        ? question => onToggleTcfPageBreak(index, blockIndex, question, page) : undefined}
-                      tcfPageBreakBefore={isTcfPageBreakable ? tcfPageBreakBefore : undefined}
-                      onToggleTcfPageBreak={
-                        interactiveTcfPageBreaks &&
-                        isTcfPageBreakable && (!isTcfAudioCadre || tcfPageBreakBefore) &&
-                        sourceIndex > 0 &&
-                        onToggleTcfPageBreak
-                          ? () => onToggleTcfPageBreak(index, blockIndex, undefined, page)
-                          : undefined
-                      }
-                      pageBreakAfterKind={isQuestionPageBreakable ? 'question' :
-                        isTheoryPageBreakable && (isLogistiqueDomain(page.domain) || item.grammarStudy?.sectionEnd) ? 'section' : undefined}
-                      theoryPageBreakAfter={canBreakAfter ? theoryPageBreakAfter : undefined}
-                      onToggleTheoryPageBreakAfter={
-                        interactiveTcfPageBreaks && canBreakAfter && onToggleTcfPageBreak
-                          ? () => onToggleTcfPageBreak(index + (item.grammar?0:1), blockIndex, undefined, page)
-                          : undefined
-                      }
-                      formulaireLetterGrid={Boolean(block.formulaireLetterGrid)}
-                      onToggleFormulaireLetterGrid={
-                        isFormulaireItem && onToggleFormulaireLetterGrid &&
-                        (settingsTarget === undefined || parseGramExerciseType(block.exerciseType)?.kindId !== 'formulaire')
-                          ? () => onToggleFormulaireLetterGrid(blockIndex)
-                          : undefined
-                      }
-                      hideMotsBanque={hideBanque}
-                      coordEdit={settingsBlockIndex === undefined || blockIndex === settingsBlockIndex ? coordEdit : undefined}
-                    />
-                  )
-                }))}
-              </WorksheetItems>}
-              {groupQuestion && <CountQuestion question={groupQuestion} solved={mode === 'answers'} />}
-            </section>
-            </WorksheetSettingsScope>
-          )
+          return <WorksheetExercise key={`${blockIndex}-${renderedBlockIndex}`}
+            block={block} blockIndex={blockIndex} domain={page.domain} pageTitle={page.title}
+            headerTitle={institutional.documentTitle.trim() || page.title} showHeader={showHeader}
+            pageDraftGrids={blockIndex === 0 ? page.problemDraftGrids : undefined}
+            pageOralModes={blockIndex === 0 ? page.oralAnswerModes : undefined}
+            pageTcfForms={blockIndex === 0 ? page.tcfFormModes : undefined}
+            measureMathRows={page.measureMathRows} isDraftPadPage={isDraftPadPage}
+            activitySettingsTarget={settingsTarget === undefined ? undefined : blockIndex === settingsBlockIndex ? settingsTarget : null}
+            mode={mode} evalMode={evalMode} pointsPerQuestion={pointsPerQuestion} asHalf={asHalf} themeColor={themeColor}
+            interactiveDraftGrids={interactiveDraftGrids} interactiveOralModes={interactiveOralModes}
+            interactiveTcfOptions={interactiveTcfOptions} interactiveTcfPageBreaks={interactiveTcfPageBreaks}
+            showExerciseRefresh={showExerciseRefresh} refreshDisabled={canRegenerateBlock?.(blockIndex, asHalf, page) === false}
+            coordEdit={settingsBlockIndex === undefined || blockIndex === settingsBlockIndex ? coordEdit : undefined}
+            actions={actions} />
         })}
       </SheetBody>
       {showFooter ? (
@@ -906,10 +414,553 @@ export function WorksheetSheet({
     </Root>
   )
   return <TcfImageFrames.Provider value={isTpfFamilyDomain(page.domain)}>{sheet}</TcfImageFrames.Provider>
+})
+
+type WorksheetExerciseProps = Pick<WorksheetSheetProps,
+  'mode' | 'evalMode' | 'asHalf' | 'interactiveDraftGrids' | 'interactiveOralModes' |
+  'interactiveTcfOptions' | 'interactiveTcfPageBreaks' | 'coordEdit' | 'showExerciseRefresh' | 'themeColor'> & {
+  actions: ReturnType<typeof useWorksheetExerciseActions>
+  block: WorksheetBlock
+  blockIndex: number
+  domain: WorksheetPage['domain']
+  pageTitle: string
+  headerTitle: string
+  showHeader: boolean
+  measureMathRows: boolean | undefined
+  pageDraftGrids: WorksheetPage['problemDraftGrids']
+  pageOralModes: WorksheetPage['oralAnswerModes']
+  pageTcfForms: WorksheetPage['tcfFormModes']
+  refreshDisabled: boolean
+  pointsPerQuestion: number
+  isDraftPadPage: boolean
+  activitySettingsTarget: HTMLElement | null | undefined
 }
 
+const WorksheetExercise = memo(function WorksheetExercise({
+  block, blockIndex, domain, pageTitle, headerTitle, showHeader, measureMathRows,
+  pageDraftGrids, pageOralModes, pageTcfForms, activitySettingsTarget, refreshDisabled,
+  mode, asHalf, evalMode, pointsPerQuestion, isDraftPadPage, showExerciseRefresh, themeColor,
+  interactiveDraftGrids, interactiveOralModes, interactiveTcfOptions, interactiveTcfPageBreaks, actions, coordEdit,
+}: WorksheetExerciseProps) {
+  const { onRegenerateBlock, onToggleDraftGrid, onCycleOralAnswerMode, onSelectTcfForm,
+    onSelectTcfFormForExercise, onToggleTcfPageBreak, onToggleFormulaireLetterGrid } = actions
+  const interview = domain === LOGISTIQUE_PQ_DOMAIN
+  const isJeuxSheet = domain === 'jeux'
+  const mathStudyLayout = domain === 'algèbre' || domain === 'géométrie' || domain === 'santé'
+  const blankPx = block.inlineBlankPx == null ? undefined : clampInlineBlankPx(block.inlineBlankPx)
+  const peBlank = tcfPeSlotDefaults(block.exerciseType)?.inlineBlankPx
+  const inlineBlankClass = blankPx == null ? '' : ' has-inline-blank-width'
+  const answerLineClass = block.answerLineHeightPx == null ? '' : ' has-answer-line-height'
+  const activityStyle = {
+    '--inline-blank-px': blankPx == null ? undefined : `${blankPx}px`,
+    '--tcf-blank-inline-px': peBlank == null ? undefined : `${peBlank}px`,
+    '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
+    '--activity-answer-line-height': block.answerLineHeightPx == null ? undefined : `${block.answerLineHeightPx}px`,
+  } as CSSProperties
+  const refreshLabel = asHalf === 'left' ? 'Régénérer la mini-fiche de gauche'
+    : asHalf === 'right' ? 'Régénérer la mini-fiche de droite' : 'Régénérer cet exercice'
+  const documentOnly = block.document && block.items.length === 0
+  const refresh = onRegenerateBlock && showExerciseRefresh && !documentOnly && !isTcfConsignesType(block.exerciseType) ? (
+    <button type="button" className="no-print exercise-refresh-btn"
+      disabled={refreshDisabled}
+      aria-label={refreshLabel} title={refreshLabel}
+      onClick={() => onRegenerateBlock(blockIndex, asHalf)}>
+      <RefreshIcon />
+    </button>
+  ) : null
+  const map = block.items[0]?.sionMap
+  if (block.realMapPart && map) {
+    return (
+      <section key={`plan-${blockIndex}-${block.realMapPart}`} className={`exercise-block real-map-sheet${inlineBlankClass}`}
+        data-exercise-type={block.exerciseType}
+        data-real-map-part={block.realMapPart}
+        data-source-block-index={blockIndex} style={activityStyle}>
+        {refresh && block.realMapPart !== 'questions' && <div className="no-print exercise-refresh-floating">{refresh}</div>}
+        {block.realMapPart !== 'questions' && <RealMapFigure data={map} mode={mode} />}
+        {block.realMapPart !== 'map' && <RealMapQuestions data={map} mode={mode} combined={block.realMapPart === 'combined'} />}
+      </section>
+    )
+  }
+  if (block.items.length && block.items.every((item) => item.logistiqueGlossaryEntry)) {
+    return (
+      <WorksheetSettingsScope target={activitySettingsTarget} key={`glossaire-${blockIndex}`}>
+        <section className="exercise-block" data-exercise-type={block.exerciseType}>
+          <LogistiqueGlossaryTable block={block}
+            onBreakAfter={interactiveTcfPageBreaks && onToggleTcfPageBreak
+              ? (index) => onToggleTcfPageBreak(index + 1, blockIndex, undefined) : undefined} />
+        </section>
+      </WorksheetSettingsScope>
+    )
+  }
+  if (isMathTopicGlossary(block.exerciseType)) {
+    const titleInHeader = block.exerciseType !== FORMES_VOCABULARY && showHeader &&
+      headerTitle === block.title
+    return (
+      <WorksheetSettingsScope target={activitySettingsTarget} key={`glossaire-${blockIndex}`}>
+        <section className="exercise-block" data-exercise-type={block.exerciseType}
+          data-source-block-index={blockIndex} style={activityStyle}>
+          <MathGlossaryTable block={block} caption={titleInHeader ? undefined : block.title} />
+        </section>
+      </WorksheetSettingsScope>
+    )
+  }
+  const algebraItems = block.items.filter((item) => item.layout === 'algebra')
+  const maxTokens =
+    algebraItems.length > 0
+      ? Math.max(...algebraItems.map((item) => tokenizeAlgebra(item.prompt ?? '').length))
+      : 0
+  const blockDraft = block.items.some(
+    (item) =>
+      item.layout === 'equation' ||
+      item.layout === 'algebra' ||
+      (item.layout === 'geo' && Boolean(item.calcAnswer || item.responseAnswer)) ||
+      isWrittenProblem(item),
+  )
+  const acmActivity = block.items.find((item) => item.acm)?.acm
+  const blockHeading = block.title
+  const mentalExample = isMentalArithmetic(block.exerciseType)
+    ? mentalArithmeticSettings(block.exerciseType, block.additionMentalVariant).example : undefined
+  const onlySheep = block.items.length > 0 && block.items.every(item => item.countingCase?.id === 'moutons')
+  const showBlockTitle = !onlySheep &&
+    (!acmActivity || !showHeader || headerTitle !== blockHeading)
+  const sideProblemInstruction = cfrSideProblemInstruction(block)
+  const cscCopy = sideProblemInstruction == null && block.instruction && (/^tcm-c(?:sc|fr)-/.test(block.exerciseType) || block.exerciseType.startsWith('tpm-decompose')) ? cscSheetCopy(block.exerciseType, block.instruction) : null
+  const collection = block.items[0]?.countingCase
+  const numberWorkshop = block.items[0]?.numberWorkshop
+  const intervalStep = numberWorkshop?.kind === 'bounds' ? numberWorkshop.step : block.intervalStep ?? boundsSteps[block.exerciseType]
+  const collectionGrid = isCountingCollectionCardTemplate(collection?.id) && block.items.every(({ countingCase }) =>
+      countingCase?.id === collection?.id && countingCase?.panels.length === 1)
+  const groupQuestion = collectionGrid && collection?.id === 'groupes-de-dix'
+    ? block.items.at(-1)?.countingCase?.questions?.[0] : undefined
+  const collectionInstruction = collectionGrid && (collection?.id === 'confettis' ? CONFETTI_INSTRUCTION : collection?.instructions.join(' '))
+  const instructionText = interview && mode === 'answers' && block.items.length > 0 ? 'Repères de réponse'
+    : sideProblemInstruction ?? (cscCopy ? cscCopy.text : block.instruction || collectionInstruction)
+  const mathInstruction = domain === 'algèbre' || domain === 'géométrie'
+  const sharedCollectionInstructions = collection && instructionText && (collectionGrid || block.instruction) && (
+    <IllustratedCountingInstructions math={mathInstruction} lines={!block.instruction && collection.id === 'tableau-de-formes' ? collection.instructions : [instructionText]}
+      pictures={Object.assign({}, ...block.items.map(item => item.countingCase?.pictures))} />
+  )
+  const groupedProblem = isGroupedProblem(block.exerciseType)
+  const shortProblem = groupedProblem ? undefined : block.items[0]?.shortProblem
+  const studyTheory = isStudyTheoryBlock(block)
+  const isTheoryBlock = studyTheory || block.items.some((item) => item.layout === 'theory')
+  const blockColumns = worksheetBlockColumns(block)
+  const fractionChoices = block.exerciseType === FRACTION_CHOICE_TRACK
+    ? block.items.flatMap(({ worksheetPractice: practice }) => practice?.fractionChoice && practice.track ? [practice.track] : [])
+    : []
+  const priorityGrid = block.items.some(item => item.worksheetPractice?.priority)
+  const intervalColumnGap = minimumColumnGap(blockColumns, block.items)
+  const columnGap = blockColumns > 1 ? block.columnGapPx ??
+    (block.exerciseType === 'figures-nommer' ? (asHalf ? 25 : 40)
+      : block.items[0]?.illustratedArithmetic?.kind === 'dice' ? 28 : undefined) : undefined
+  const perQ = block.pointsPerQuestion ?? pointsPerQuestion
+  const blockPts = block.pointsWeights
+    ? sumPointWeights(block.pointsWeights, perQ)
+    : blockPointsTotal(block.items, perQ)
+  const pointsBadge = formatPointsLabel(blockPts)
+  const markingInDraft = domain === 'tcm-csc' && /^tcm-csc-ex2[234]$/.test(block.exerciseType)
+  const tcmMarking = mode === 'answers' && (showBlockTitle || markingInDraft) && blockPts > 0 &&
+    (domain === 'tcm-csc' || domain === 'tcm-cfr' || domain === 'tpm')
+    ? block.correctionInstruction?.trim() || mathCorrectionInstruction(block.exerciseType, perQ)
+    : null
+  const isGrammarScenario = Boolean(grammarScenarioFor(block.exerciseType))
+  const firstTableRange = block.logistiqueTheorySlices?.[0]?.subquestionRange
+  const continuedSlice = !interview && ((block.itemOffset ?? 0) > 0 || Boolean(firstTableRange?.start || firstTableRange?.hideSupport)) && !isGrammarScenario &&
+    !(block.document && block.logistiqueDetachedNarratives?.length)
+  const dualForm = isGramDualFormExercise(block.exerciseType)
+  const marginForm = isGramMarginFormExercise(block.exerciseType)
+  const firstQuestion = block.items.find(
+    (item) =>
+      item.layout === 'tcf' && (item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes'),
+  )
+  const dualFormSelect =
+    dualForm && firstQuestion?.layout === 'tcf'
+      ? firstQuestion.tcf &&
+        (firstQuestion.tcf.kind === 'qcm' || firstQuestion.tcf.kind === 'lignes')
+        ? firstQuestion.tcf.formSelect
+        : undefined
+      : undefined
+  const dualActive =
+    dualFormSelect &&
+    (block.tcfFormModes?.[
+      block.items.findIndex(
+        (item) =>
+          item.layout === 'tcf' &&
+          (item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes'),
+      ) + (block.itemOffset ?? 0)
+    ] ??
+      dualFormSelect.active)
+  const hideBanque =
+    parseGramExerciseType(block.exerciseType)?.kindId === 'verbe-pastilles' &&
+    (dualActive === 'qcm_texte' ||
+      (dualActive == null && dualFormSelect?.active === 'qcm_texte'))
+  return (
+    <WorksheetSettingsScope target={activitySettingsTarget} key={`${block.exerciseType}-${block.exerciseIndex}`}>
+    <section
+      className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}${answerLineClass}`}
+      data-exercise-type={block.exerciseType}
+      data-fill-picture-page={fillsPictureActivityPage(block.exerciseType) || undefined}
+      data-plain-instruction-colors={mathInstruction && block.plainInstructionColors || undefined}
+      data-collection-grid={collectionGrid ? collection?.id : undefined}
+      data-source-block-index={blockIndex}
+      data-question-offset={measureMathRows ? block.itemOffset ?? 0 : undefined}
+      data-groupings-size={block.exerciseType === 'nombres-groupements' ? Math.min(3, block.sourceQuestionCount ?? block.items.length) : undefined}
+      style={activityStyle}
+    >
+      {continuedSlice && domain === 'tpf' && block.exerciseType.startsWith('tpf-ce-') ? (
+        <header className="exercise-heading">
+          <div className="exercise-heading-main">
+            <div className="exercise-heading-title-row"><h3>{pageTitle} (suite)</h3></div>
+          </div>
+        </header>
+      ) : null}
+      {(isJeuxSheet || continuedSlice) && !isTheoryBlock && refresh && (
+        <div className="no-print exercise-refresh-floating">{refresh}</div>
+      )}
+      {isJeuxSheet || isTheoryBlock || continuedSlice ? null : (
+      <header className="exercise-heading">
+        <div className="exercise-heading-main">
+          <div className="exercise-heading-title-row">
+            {showBlockTitle ? <h3>{blockHeading}</h3> : null}
+            {tcmMarking && !markingInDraft && <span className="tcm-marking-rule">{tcmMarking}</span>}
+            {refresh}
+            <WorksheetSettings label="Toute l’activité">
+            {dualForm &&
+            dualFormSelect &&
+            dualActive &&
+            onSelectTcfFormForExercise ? (
+              <TcfFormMarginIcons
+                filled={dualFormSelect.filled.filter(
+                  (f) => f === 'qcm_texte' || f === 'lignes',
+                )}
+                active={dualActive}
+                forms={['qcm_texte', 'lignes']}
+                layout="inline"
+                onSelect={(form) => onSelectTcfFormForExercise(form, blockIndex)}
+              />
+            ) : null}
+            {parseGramExerciseType(block.exerciseType)?.kindId === 'formulaire' &&
+            onToggleFormulaireLetterGrid ? (
+              <button
+                type="button"
+                className={`no-print draft-grid-chip ${
+                  block.formulaireLetterGrid ? 'on' : 'off'
+                }`}
+                onClick={() => onToggleFormulaireLetterGrid(blockIndex)}
+                aria-pressed={Boolean(block.formulaireLetterGrid)}
+                title={
+                  block.formulaireLetterGrid
+                    ? 'Cases lettre / chiffre (une par case)'
+                    : 'Lignes de réponse classiques'
+                }
+              >
+                Grille
+              </button>
+            ) : null}
+            </WorksheetSettings>
+            {evalMode && blockPts > 0 ? (
+              <span className="instruction-points">/ {pointsBadge}</span>
+            ) : null}
+          </div>
+          {sharedCollectionInstructions || (instructionText && numberWorkshop?.kind === 'group' && numberWorkshop.frogs ? (
+            <IllustratedCountingInstructions math={mathInstruction} lines={[instructionText]} />
+          ) : instructionText ? (
+            <p className="exercise-instruction">{mathInstruction && block.exerciseType !== PETANQUE
+              ? renderMathInstruction(instructionText) : renderSheetCopy(instructionText, true)}</p>
+          ) : null)}
+          {cscCopy?.example ? <p className="csc-decompose-example">{cscCopy.example}</p> : null}
+          {isMentalArithmetic(block.exerciseType) && (mentalExample
+            ? <DecomposeFormulaExample calculation={mentalExample} />
+            : <DecomposeExample op={block.exerciseType === SUBTRACTION_MENTAL ? '−' : '+'} />)}
+          {block.givens && block.givens.length > 0 ? (
+            <p className="sheet-givens" aria-label="Valeurs des variables">
+              {block.givens.map((given, index) => (
+                <span key={given.letter}>
+                  {index > 0 ? <span className="given-sep"> · </span> : null}
+                  <span className="given-letter">{given.letter}</span>
+                  {' = '}
+                  <span className="given-value">{String(given.value).replace('.', ',')}</span>
+                </span>
+              ))}
+            </p>
+          ) : null}
+        </div>
+      </header>
+      )}
+      {continuedSlice && sharedCollectionInstructions}
+      {continuedSlice && [MEASURE_UNIT_STRIP, geometryPractice.units, MEASURE_SEGMENTS, TRACE_SEGMENTS, POINTS_ON_LINES, BROKEN_LINES, BALANCE_WEIGHTS].includes(block.exerciseType) && instructionText &&
+        <p className="exercise-instruction">{renderMathInstruction(instructionText)}</p>}
+      {block.exerciseType === TRACE_SEGMENTS && !continuedSlice && <TraceSegmentExample />}
+      {block.items[0]?.measurementWorkshop?.twoUnits && (
+        <TwoUnitReferences lengths={block.items[0].measurementWorkshop.twoUnits.lengths} />
+      )}
+      {block.document ? (
+        <div className={`exercise-document is-${block.document.kind}`}>
+          {block.document.title && (!interview || !showBlockTitle || block.document.title !== blockHeading)
+            ? <p className="exercise-document-title">{block.document.title}</p> : null}
+          {block.document.interviewThemes && (
+            <table className="pq-interview-themes" aria-label="Thèmes principaux de l’entretien">
+              {block.document.interviewThemes.map(({ label, focus }, index) => (
+                <tbody key={label}>
+                  <tr><th scope="rowgroup" colSpan={2}>Thème principal {index + 1} · {label}</th></tr>
+                  <tr><th scope="row">Focus</th><td>{focus}</td></tr>
+                </tbody>
+              ))}
+            </table>
+          )}
+          {block.document.actions && (
+            <ol className="pq-work-actions" start={(block.document.actionOffset ?? 0) + 1}>
+              {block.document.actions.map(({ text, image }) => (
+                <li key={text}>
+                  <figure>
+                    <WorksheetImage src={image.src} alt={image.alt} />
+                    <figcaption>{image.alt}</figcaption>
+                  </figure>
+                  <p>{renderSheetCopy(text, true)}</p>
+                </li>
+              ))}
+            </ol>
+          )}
+          {block.document.kind === 'written' || mode === 'answers' ? (
+            <p className="exercise-document-text">{renderSheetCopy(block.document.text, interview)}</p>
+          ) : (
+            <p className="exercise-document-listen">Écoutez le dialogue. La transcription figure au corrigé.</p>
+          )}
+        </div>
+      ) : null}
+      {!evalMode && !continuedSlice && <MathWorkedExample exerciseType={block.exerciseType} subtractionAcrossZero={block.items[0]?.subtractionExchange?.digits.length === 3} />}
+      {!evalMode && block.items[0]?.cfrGuided && <CfrGuidedExample practice={block.items[0].cfrGuided} />}
+      {!evalMode && <MathGeometryExample exerciseType={block.exerciseType} />}
+      {!evalMode && !continuedSlice && <FundamentalExample exerciseType={block.exerciseType} />}
+      {!evalMode && !block.itemOffset && shortProblem && <ShortProblemExample problem={shortProblem} />}
+      {!continuedSlice && intervalStep && <NumberBoundsExample step={intervalStep} />}
+      {!continuedSlice && (numberWorkshop?.kind === 'between' || block.exerciseType === INSERT_NUMBER) && <NumberBetweenExample />}
+      {!continuedSlice && numberWorkshop?.kind === 'group' && numberWorkshop.consecutiveNumbers && <NumberCombinationExample />}
+      {documentOnly ? null : block.exerciseType === 'multiples-reconnaitre' && block.items.every(item => item.prompt && (item.answer === 'Vrai' || item.answer === 'Faux'))
+        ? <GrammarCoTrueFalse mode={mode} heading="Énoncé" offset={block.itemOffset}
+          statements={block.items.map((item, index) => ({ id: String(index), text: item.prompt!, correct: item.answer === 'Vrai', evidence: '' }))} />
+        : fractionChoices.length > 0 && fractionChoices.length === block.items.length
+        ? <FractionChoiceTracks tracks={fractionChoices} show={mode === 'answers'} />
+        : isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0}
+        show={mode === 'answers'} evaluation={evalMode} organisedCalculation={isOrganisedCalculation(block.exerciseType)} /> : <WorksheetItems
+        data-columns={blockColumns}
+        data-priority-grid={priorityGrid || undefined}
+        data-interval-columns={intervalColumnGap > 0 || undefined}
+        groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}
+        study={studyTheory ? { items: block.items, title: exerciseTypeById[block.exerciseType]?.label ?? pageTitle,
+          opening: (block.itemOffset ?? 0) === 0 } : undefined}
+        className={`exercise-grid${block.questionGapPx == null ? '' : ' has-question-gap'}${block.exerciseType === 'transformations-tracer-axes' ? ' coord-grid-columns' : ''}${
+          block.items.every((item) => item.layout === 'algebra')
+            ? ' algebra-grid'
+            : block.items.every((item) => item.layout === 'theory')
+              ? ' theory-grid'
+              : blockDraft || isDraftPadPage
+                ? ' problem-grid'
+                : ''
+        }`}
+        style={
+          {
+            rowGap: priorityGrid ? 50 : isIntegerTrackPractice(block.exerciseType)
+              ? `calc(${block.questionGapPx == null ? 'var(--ex-grid-row-gap)' : `${block.questionGapPx}px`} + ${TRACK_QUESTION_EXTRA_GAP}px)`
+              : block.questionGapPx,
+            columnGap: priorityGrid ? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
+            '--sheet-columns': blockColumns,
+          } as CSSProperties
+        }
+      >
+        {block.logistiqueFalcContinuation && (
+          <h4 className="theory-heading is-sub" data-logistique-falc={block.logistiqueFalcContinuation.logistiqueFalcTone}>
+            {block.logistiqueFalcContinuation.text} (suite)
+          </h4>
+        )}
+        {wrapLogistiqueFigures(block.logistiqueWrappedFigures, block.items.map((item, index) => {
+          const padLeft =
+            item.layout === 'algebra' ? Math.max(0, maxTokens - tokenizeAlgebra(item.prompt ?? '').length) : 0
+          const draftGrid = isLogistiqueDomain(domain) ||
+            (block.problemDraftGrids?.[index] ?? pageDraftGrids?.[index] ?? true)
+          const oralAnswerMode =
+            block.oralAnswerModes?.[index] ?? pageOralModes?.[index] ?? item.answerMode ?? 'qcm'
+          const theorySlice = block.logistiqueTheorySlices?.[index]
+          const sourceIndex = theorySlice?.sourceIndex ?? index + (block.itemOffset ?? 0)
+          const subquestionRange = theorySlice?.subquestionRange
+          const printableItem = theorySlice?.theoryBlock ? { ...item, theoryBlock: theorySlice.theoryBlock }
+            : item.logistiqueMatching && subquestionRange ? sliceLogistiqueMatch(item, subquestionRange.start, subquestionRange.end)
+            : item.logistiqueTable && subquestionRange ? sliceLogistiqueTable(item, item.logistiqueTable, subquestionRange)
+            : block.logistiqueDetachedNarratives?.includes(sourceIndex) ? { ...item, logistiqueNarrative: undefined } : item
+          const tcfFormMode =
+            block.tcfFormModes?.[sourceIndex] ?? pageTcfForms?.[sourceIndex]
+          const tcfPageBreakBefore =
+            sourceIndex > 0 &&
+            !(item.tcf?.kind === 'audio_cadre' && item.tcf.startsInsideAudio) &&
+            Boolean(
+              block.tcfPageBreakAfter?.[sourceIndex - 1],
+            )
+          const theoryBreakCount = block.logistiqueSourceItemCount ??
+            block.tcfPageBreakAfter?.length ??
+            block.items.length + (block.itemOffset ?? 0)
+          const isTheoryPageBreakable =
+            item.layout === 'theory' &&
+            (item.theoryBlock?.kind === 'section' || isLogistiqueDomain(domain) ||
+              (item.grammarTheoryFalc && item.theoryBlock?.kind !== 'heading')) &&
+            (!item.grammarStudy?.blackFrames || item.grammarStudy.sectionEnd) &&
+            theorySlice?.isLast !== false &&
+            sourceIndex < theoryBreakCount - 1
+          const isGrammarPageBreakable=domain==='grammaire'&&block.exerciseType.startsWith('gram-ex-')&&(
+            item.grammar?grammarPageBreakQuestionId(item)!==undefined:!item.hideItemNumber&&item.layout!=='theory'&&(item.layout!=='tcf'||item.tcf?.kind==='qcm'||item.tcf?.kind==='lignes'||item.tcf?.kind==='dialogue')
+          )
+          const isQuestionPageBreakable = isGrammarPageBreakable || (isLogistiqueDomain(domain) && item.layout !== 'theory')
+          const canBreakAfter = isTheoryPageBreakable || isQuestionPageBreakable && theorySlice?.isLast !== false
+          const theoryPageBreakAfter = isGrammarPageBreakable && item.grammar
+            ? Boolean(block.grammarPageBreakAfterQuestionIds?.includes(grammarPageBreakQuestionId(item)!)) : Boolean(
+            block.tcfPageBreakAfter?.[sourceIndex] ??
+              item.theoryPageBreakAfter,
+          )
+          const blockAllowsDraftGrid = isDraftPadExercise(block.exerciseType)
+          const isTcfQuestion =
+            item.layout === 'tcf' &&
+            (item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes')
+          const isTcfAudioCadre =
+            item.layout === 'tcf' && item.tcf?.kind === 'audio_cadre'
+          const isMetroQuestion =
+            item.layout === 'metro-map' && Boolean(item.metroMapHidden) && (item.metroQuestions?.length ?? 0) > 0
+          const isTcfPageBreakable =
+            isTcfQuestion ||
+            isTcfAudioCadre ||
+            Boolean(item.grammarCoTrueFalse?.length && !item.grammarCoStatementOffset) ||
+            isMetroQuestion ||
+            (item.layout === 'tcf' && (item.tcf?.kind === 'dialogue' || item.tcf?.kind === 'ce_association_answers'))
+          const showMarginForms =
+            interactiveTcfOptions &&
+            isTcfQuestion &&
+            !dualForm &&
+            (marginForm || !parseGramExerciseType(block.exerciseType))
+          const showCadreForms =
+            interactiveTcfOptions &&
+            isTcfAudioCadre &&
+            !dualForm &&
+            (marginForm || !parseGramExerciseType(block.exerciseType))
+          const isFormulaireItem = item.layout === 'tcf' && item.tcf?.kind === 'formulaire'
+          const itemOffset = block.itemOffset ?? 0
+          const pyramid = isPicturePyramid(block.exerciseType) && item.pictureMath?.kind === 'pyramid'
+            ? item.pictureMath : undefined
+          return (
+            <ItemView
+              grammarTheory={item.layout === 'theory' && isGrammaireTheoryType(block.exerciseType)}
+              letterOrder={block.exerciseType === 'alpha-alphabet-alphabet-ordre'}
+              santeVocabulary={domain === 'santé'}
+              schoolVocabulary={domain === 'vie-scolaire'}
+              mathStudyLayout={mathStudyLayout}
+              studyTheory={studyTheory}
+              mathStudyPage={block.mathStudyPage}
+              compactMathStudy={Boolean(asHalf)}
+              key={`${block.exerciseType}-${block.exerciseIndex}-${index}-${item.answer}-${tcfFormMode ?? ''}`}
+              item={printableItem}
+              mathInstructions={mathInstruction}
+              mathAnswerColor={mathInstruction ? themeColor : undefined}
+              assessmentPoints={isLogistiqueDomain(domain) && evalMode && !isTheoryBlock && !subquestionRange?.start && !subquestionRange?.hideSupport && !item.noPoints && perQ > 0
+                ? formatPointsLabel(item.points ?? perQ) : undefined}
+              settingsLabel={domain === 'vie-scolaire' && item.grammarWordVocab ? `Mot ${sourceIndex + 1}`
+                : item.layout === 'theory' ? `Section ${sourceIndex + 1}`
+                : item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes' ? `Question ${item.tcf.numeroLabel ?? item.tcf.numero}`
+                : item.tcf?.kind === 'audio_cadre' ? item.tcf.audioLabel
+                : pyramid ? pyramid.example ? 'Exemple' : `Question ${sourceIndex}` : `Question ${sourceIndex + 1}`}
+              mode={mode}
+              showSolidDrawingExample={!evalMode && sourceIndex === 0}
+              centerColumnCalculation={domain === 'algèbre'}
+              itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
+              seriesNumber={/^tcm-(?:csc|cfr)-ex16$/.test(block.exerciseType) ? index + itemOffset + 1 : undefined}
+              numberedSeries={block.exerciseType === 'tcm-csc-ex16'}
+              hideNumber={block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||
+                item.illustratedArithmetic?.kind === 'fishing' || item.illustratedArithmetic?.kind === 'bubbles' || item.illustratedArithmetic?.kind === 'dice' || item.illustratedArithmetic?.kind === 'chain' ||
+                item.pictureMath?.kind === 'bee' || item.pictureMath?.kind === 'thirty' || item.pictureMath?.kind === 'pyramid' || item.pictureMath?.kind === 'birds' ||
+                /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
+              mixedBaseTen={block.exerciseType === 'nombres-groupements'}
+              index={pyramid ? Math.max(0, sourceIndex - 1) : block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(domain) || interview || domain === 'grammaire' ||
+                domain === 'santé' || domain === 'algèbre' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
+              algebraPadLeft={padLeft}
+              draftGrid={draftGrid}
+              cscProblemMarking={markingInDraft ? tcmMarking ?? undefined : undefined}
+              problemHelp={block.problemHelp ?? false}
+              problemTextLevel={block.problemTextLevel}
+              groupedProblem={groupedProblem}
+              problemChoiceFormat={block.problemChoiceFormat}
+              geometryWorkshopPart={block.geometryWorkshopPart}
+              frisePalette={block.frisePalette}
+              stackGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType) || block.exerciseType.includes('peri-aire')}
+              readableGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType)}
+              showGeoFigure={block.geoFigureHelp !== false}
+              onToggleDraftGrid={
+                interactiveDraftGrids && blockAllowsDraftGrid && !isLogistiqueDomain(domain) && onToggleDraftGrid
+                  ? () => onToggleDraftGrid(index, blockIndex)
+                  : undefined
+              }
+              oralAnswerMode={item.selectVariant === 'oral' ? oralAnswerMode : undefined}
+              onCycleOralAnswerMode={
+                interactiveOralModes && onCycleOralAnswerMode && item.selectVariant === 'oral'
+                  ? () => onCycleOralAnswerMode(index, blockIndex)
+                  : undefined
+              }
+              tcfFormMode={isTcfQuestion ? tcfFormMode : undefined}
+              tcfFormModes={
+                isTcfAudioCadre
+                  ? (block.tcfFormModes ?? pageTcfForms)
+                  : undefined
+              }
+              hideTcfFormIcons={dualForm || !showMarginForms}
+              tcfFormsOnSheet={isTpfFamilyDomain(domain)}
+              onSelectTcfForm={
+                showMarginForms && onSelectTcfForm
+                  ? (form) => onSelectTcfForm(index, form, blockIndex)
+                  : undefined
+              }
+              onSelectTcfFormAt={
+                showCadreForms && onSelectTcfForm
+                  ? (modeIndex, form) =>
+                      onSelectTcfForm(modeIndex - itemOffset, form, blockIndex)
+                  : undefined
+              }
+              inlineTcfPageBreak={isTpfFamilyDomain(domain) || ['grammaire', 'société', 'vie-scolaire', 'santé'].includes(domain)}
+              tcfQuestionPageBreakBefore={block.tcfQuestionPageBreakBefore}
+              onToggleTcfQuestionPageBreak={interactiveTcfPageBreaks && (isTcfAudioCadre || item.grammarCoTrueFalse?.length) && onToggleTcfPageBreak
+                ? question => onToggleTcfPageBreak(index, blockIndex, question) : undefined}
+              tcfPageBreakBefore={isTcfPageBreakable ? tcfPageBreakBefore : undefined}
+              onToggleTcfPageBreak={
+                interactiveTcfPageBreaks &&
+                isTcfPageBreakable && (!isTcfAudioCadre || tcfPageBreakBefore) &&
+                sourceIndex > 0 &&
+                onToggleTcfPageBreak
+                  ? () => onToggleTcfPageBreak(index, blockIndex, undefined)
+                  : undefined
+              }
+              pageBreakAfterKind={isQuestionPageBreakable ? 'question' :
+                isTheoryPageBreakable && (isLogistiqueDomain(domain) || item.grammarStudy?.sectionEnd) ? 'section' : undefined}
+              theoryPageBreakAfter={canBreakAfter ? theoryPageBreakAfter : undefined}
+              onToggleTheoryPageBreakAfter={
+                interactiveTcfPageBreaks && canBreakAfter && onToggleTcfPageBreak
+                  ? () => onToggleTcfPageBreak(index + (item.grammar?0:1), blockIndex, undefined)
+                  : undefined
+              }
+              formulaireLetterGrid={Boolean(block.formulaireLetterGrid)}
+              onToggleFormulaireLetterGrid={
+                isFormulaireItem && onToggleFormulaireLetterGrid &&
+                (activitySettingsTarget === undefined || parseGramExerciseType(block.exerciseType)?.kindId !== 'formulaire')
+                  ? () => onToggleFormulaireLetterGrid(blockIndex)
+                  : undefined
+              }
+              hideMotsBanque={hideBanque}
+              coordEdit={coordEdit}
+            />
+          )
+        }))}
+      </WorksheetItems>}
+      {groupQuestion && <CountQuestion question={groupQuestion} solved={mode === 'answers'} />}
+    </section>
+    </WorksheetSettingsScope>
+  )
+})
+
 /** Feuille A4 paysage coupée en deux mini-fiches A5 (même exercice, graines indépendantes). */
-export function DualA5Sheet({
+export const DualA5Sheet = memo(function DualA5Sheet({
   leftPage,
   rightPage,
   ...sheetProps
@@ -941,4 +992,4 @@ export function DualA5Sheet({
       /> : <div className="a5-half is-right" aria-hidden="true" />}
     </article>
   )
-}
+})

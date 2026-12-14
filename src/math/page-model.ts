@@ -293,7 +293,15 @@ export function pageBlocks(page: PageConfig): ExerciseBlock[] {
 }
 
 export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig {
-  return { ...page, ...block, correctionInstruction: block.correctionInstruction, countingFrenchCase: block.countingFrenchCase, countingCollectionTemplate: block.countingCollectionTemplate, logistiqueBankRevision: block.logistiqueBankRevision, logistiqueTheoryView: block.logistiqueTheoryView, logistiqueSelection: block.logistiqueSelection, logistiqueEvaluation: block.logistiqueEvaluation, logistiqueGapMode: block.logistiqueGapMode, logistiquePresentation: block.logistiquePresentation, logistiqueWordingMode: block.logistiqueWordingMode, phraseCategories: block.phraseCategories, phraseImageLabels:block.phraseImageLabels, phraseImageShownCategories:block.phraseImageShownCategories, phraseSentenceType:block.phraseSentenceType, phraseVoice:block.phraseVoice, grammarCoLevel: block.grammarCoLevel, grammarCoAudioId: block.grammarCoAudioId,
+  return { ...page, ...block,
+    // Question overrides are attached to the exercise, including when it has no overrides yet.
+    libreId: block.libreId, libreItems: block.libreItems, libreInstruction: block.libreInstruction, a5RightLibre: block.a5RightLibre,
+    contentSeed: block.contentSeed, contentSeedTwin: block.contentSeedTwin,
+    phraseItems: block.phraseItems, phraseInstruction: block.phraseInstruction,
+    problemDraftGrids: block.problemDraftGrids, oralAnswerModes: block.oralAnswerModes,
+    tcfExercise: block.tcfExercise, tcfFormModes: block.tcfFormModes,
+    tcfPageBreakAfter: block.tcfPageBreakAfter, tcfQuestionPageBreakBefore: block.tcfQuestionPageBreakBefore,
+    correctionInstruction: block.correctionInstruction, countingFrenchCase: block.countingFrenchCase, countingCollectionTemplate: block.countingCollectionTemplate, logistiqueBankRevision: block.logistiqueBankRevision, logistiqueTheoryView: block.logistiqueTheoryView, logistiqueSelection: block.logistiqueSelection, logistiqueEvaluation: block.logistiqueEvaluation, logistiqueGapMode: block.logistiqueGapMode, logistiquePresentation: block.logistiquePresentation, logistiqueWordingMode: block.logistiqueWordingMode, phraseCategories: block.phraseCategories, phraseImageLabels:block.phraseImageLabels, phraseImageShownCategories:block.phraseImageShownCategories, phraseSentenceType:block.phraseSentenceType, phraseVoice:block.phraseVoice, grammarCoLevel: block.grammarCoLevel, grammarCoAudioId: block.grammarCoAudioId,
     grammarCoFormat: block.grammarCoFormat, grammarCoStatementSelection: block.grammarCoStatementSelection,
     logistiquePqInterviewSubject: block.logistiquePqInterviewSubject,
     societeCoStatements: block.societeCoStatements,
@@ -320,12 +328,6 @@ export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig
       numberSecondDecimalPlacesMin: block.numberSecondDecimalPlacesMin, numberSecondDecimalPlaces: block.numberSecondDecimalPlaces,
       additionColumnDigits: block.additionColumnDigits,
     }),
-    ...(page.domain === 'grammaire' ? {
-      tcfExercise: block.tcfExercise,
-      tcfFormModes: block.tcfFormModes,
-      tcfPageBreakAfter: block.tcfPageBreakAfter,
-      tcfQuestionPageBreakBefore: block.tcfQuestionPageBreakBefore,
-    } : {}),
     realMapId: block.realMapId, realMapColumns: block.realMapColumns, realMapRows: block.realMapRows,
     realMapNotation: block.realMapNotation, realMapQuestionCount: block.realMapQuestionCount,
     parkPerimeterScene: block.parkPerimeterScene,

@@ -100,6 +100,7 @@ import { frenchAssessmentFormat, markFrenchAssessmentCopy } from '@/tcf/assessme
 import { resolveTcfExercise, withEditableTcfPoints } from '@/tcf/generate'
 import { BookStudio, type BookRequest } from '@/livres/BookStudio'
 import { worksheetActivityCanContinue, buildWorksheets } from '@/math/generate'
+import { worksheetBuildCache } from '@/math/worksheet-build-cache'
 import { usesMathAutoPagination, type AlgebraPageMetrics } from '@/math/worksheet-math-pagination'
 import {
   blockFromPage,
@@ -263,27 +264,39 @@ export function GeneratorPage({
     }))
   }
 
-  const mathLayoutKey = useMemo(() => ({}), [pages, seed, sheetFormat, hideChrome, fontSizes.default, institutional, mode, evalMode])
-  const [mathPageLimits, setMathPageLimits] = useState<{ key: object; limits: Record<number, number> }>()
-  const mathMaxItemsByConfig = mathPageLimits?.key === mathLayoutKey ? mathPageLimits.limits : undefined
+  const mathLayoutKey = useMemo(() => ({}), [seed, sheetFormat, hideChrome, fontSizes.default, institutional, mode, evalMode])
+  type Measured<T> = { key: object; pages: Record<number, { config: PageConfig; value: T }> }
+  const [mathPageLimits, setMathPageLimits] = useState<Measured<number>>()
+  const [algebraLayout, setAlgebraLayout] = useState<Measured<AlgebraPageMetrics>>()
+  const metricsFor = <T,>(measured: Measured<T> | undefined) => {
+    if (measured?.key !== mathLayoutKey) return undefined
+    const entries = Object.entries(measured.pages).filter(([index, entry]) => pages[Number(index)] === entry.config)
+    return entries.length ? Object.fromEntries(entries.map(([index, entry]) => [index, entry.value])) : undefined
+  }
+  const mathMaxItemsByConfig = useMemo(() => metricsFor(mathPageLimits), [mathPageLimits, mathLayoutKey, pages])
+  const algebraMetricsByConfig = useMemo(() => metricsFor(algebraLayout), [algebraLayout, mathLayoutKey, pages])
   const recordMathOverflow = useCallback((index: number, limit: number) => {
+    const config = pages[index]
+    if (!config) return
     setMathPageLimits(current => {
-      const limits = current?.key === mathLayoutKey ? current.limits : {}
-      return (limits[index] ?? Infinity) <= limit ? current : { key: mathLayoutKey, limits: { ...limits, [index]: limit } }
+      const entries = current?.key === mathLayoutKey ? current.pages : {}
+      const previous = entries[index]
+      if (previous?.config === config && previous.value <= limit) return current
+      return { key: mathLayoutKey, pages: { ...entries, [index]: { config, value: limit } } }
     })
-  }, [mathLayoutKey])
-  const [algebraLayout, setAlgebraLayout] = useState<{ key: object; metrics: Record<number, AlgebraPageMetrics> }>()
-  const algebraMetricsByConfig = algebraLayout?.key === mathLayoutKey ? algebraLayout.metrics : undefined
+  }, [mathLayoutKey, pages])
   const recordAlgebraMetrics = useCallback((index: number, measured: AlgebraPageMetrics) => {
+    const config = pages[index]
+    if (!config) return
     setAlgebraLayout(current => {
-      const metrics = current?.key === mathLayoutKey ? current.metrics : {}
-      const previous = metrics[index]
+      const entries = current?.key === mathLayoutKey ? current.pages : {}
+      const previous = entries[index]?.config === config ? entries[index]?.value : undefined
       // Preserve a measured opening or continuation if only the other is currently displayed.
-      const next = { ...previous, ...measured }
-      return JSON.stringify(previous) === JSON.stringify(next) ? current
-        : { key: mathLayoutKey, metrics: { ...metrics, [index]: next } }
+      const value = { ...previous, ...measured }
+      return JSON.stringify(previous) === JSON.stringify(value) ? current
+        : { key: mathLayoutKey, pages: { ...entries, [index]: { config, value } } }
     })
-  }, [mathLayoutKey])
+  }, [mathLayoutKey, pages])
   const logisticsLayout = useMemo(() => ({
     a5: isA5DoubleFormat(sheetFormat),
     hideChrome,
@@ -292,10 +305,14 @@ export function GeneratorPage({
     mathMaxItemsByConfig,
     algebraMetricsByConfig,
   }), [sheetFormat, hideChrome, fontSizes.default, evalMode, mathMaxItemsByConfig, algebraMetricsByConfig])
-  const generation = useWorksheetGeneration(preferredSheetFormat, logisticsLayout, pointsPerQuestion)
+  const [buildCaches] = useState(() => ({
+    main: worksheetBuildCache(), preview: worksheetBuildCache(), left: worksheetBuildCache(), right: worksheetBuildCache(),
+  }))
+  const generation = useWorksheetGeneration(preferredSheetFormat, logisticsLayout, pointsPerQuestion, buildCaches)
   const prepared = matchesGeneration(generation.prepared, pages, seed, pointsPerQuestion, logisticsLayout) ? generation.prepared : undefined
   const worksheets = useMemo(() => prepared?.sheets ??
-    buildWorksheets(pages, seed, pointsPerQuestion, logisticsLayout), [prepared, pages, seed, pointsPerQuestion, logisticsLayout])
+    buildWorksheets(pages, seed, pointsPerQuestion, logisticsLayout, buildCaches.main),
+  [prepared, pages, seed, pointsPerQuestion, logisticsLayout, buildCaches])
   const sheetLocation = useMemo(() => typeof sheetSelection === 'number'
     ? worksheetLocationAt(worksheets, sheetSelection) : sheetSelection, [worksheets, sheetSelection])
   const safeSheetIndex = worksheetIndexAt(worksheets, sheetLocation)
@@ -425,8 +442,8 @@ export function GeneratorPage({
     })
   }, [canEditContent, activeBlock.coordLibre, activeProfile, libreSnapshot, pages, sheetFormat])
   const previewWorksheets = useMemo(
-    () => (previewSource ? buildWorksheets(previewSource, seed, pointsPerQuestion, logisticsLayout) : worksheets),
-    [previewSource, seed, worksheets, pointsPerQuestion, logisticsLayout],
+    () => (previewSource ? buildWorksheets(previewSource, seed, pointsPerQuestion, logisticsLayout, buildCaches.preview) : worksheets),
+    [previewSource, seed, worksheets, pointsPerQuestion, logisticsLayout, buildCaches],
   )
   const a5SourcePages = previewSource ?? pages
   const a5LeftWorksheets = useMemo(() => {
@@ -437,8 +454,9 @@ export function GeneratorPage({
       seed,
       pointsPerQuestion,
       logisticsLayout,
+      buildCaches.left,
     )
-  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout, prepared])
+  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout, prepared, buildCaches])
   const a5RightWorksheets = useMemo(() => {
     if (!isA5DoubleFormat(sheetFormat)) return null
     if (prepared?.pages === a5SourcePages && prepared.right) return prepared.right
@@ -447,8 +465,9 @@ export function GeneratorPage({
       seed,
       pointsPerQuestion,
       logisticsLayout,
+      buildCaches.right,
     )
-  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout, prepared])
+  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout, prepared, buildCaches])
   const previewSheetIndex = worksheetIndexAt(previewWorksheets, sheetLocation)
   const previewSheet = previewWorksheets[previewSheetIndex]
   const a5Pairs = useMemo(() => a5LeftWorksheets && a5RightWorksheets

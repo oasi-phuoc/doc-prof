@@ -1,0 +1,60 @@
+import type { ExerciseBlock, MathItem, PageConfig, WorksheetBlock, WorksheetPage } from './types'
+
+export type BuiltActivity = {
+  block: ExerciseBlock
+  input: PageConfig
+  seed: number
+  worksheetSeed: number
+  start: number
+  end: number
+  result: WorksheetBlock
+}
+
+export type BuiltConfigPage = {
+  key: object
+  activities: BuiltActivity[]
+  sheets: WorksheetPage[]
+  end: number
+}
+
+export type WorksheetBuildCache = {
+  pages: BuiltConfigPage[]
+  wordSources: Map<string, { config: PageConfig; seed: number; worksheetSeed: number; items: MathItem[] }>
+  sheets?: WorksheetPage[]
+}
+
+export const worksheetBuildCache = (): WorksheetBuildCache => ({ pages: [], wordSources: new Map() })
+
+// Recipes and rendered blocks consist of immutable data. Shared references are the fast path.
+export function sameWorksheetData<T>(left: T, right: T): boolean {
+  if (Object.is(left, right)) return true
+  if (!left || !right || typeof left !== 'object' || typeof right !== 'object') return false
+  const proto = Object.getPrototypeOf(left)
+  if (proto !== Object.getPrototypeOf(right)) return false
+  if (Array.isArray(left)) {
+    if (!Array.isArray(right) || left.length !== right.length) return false
+  } else if (proto !== Object.prototype && proto !== null) return false
+  const keys = Object.keys(left) as (keyof T)[]
+  return keys.length === Object.keys(right).length &&
+    keys.every(key => Object.hasOwn(right, key) && sameWorksheetData(left[key], right[key]))
+}
+
+// A loaded recipe omits unset fields. The editor can write them back as undefined.
+export function sameActivityInput(previous: PageConfig, current: PageConfig): boolean {
+  const keys = new Set([...Object.keys(previous), ...Object.keys(current)] as (keyof PageConfig)[])
+  for (const key of keys) {
+    if (!sameWorksheetData(previous[key], current[key])) return false
+  }
+  return true
+}
+
+export function reuseWorksheetPage(page: WorksheetPage, previous?: WorksheetPage): WorksheetPage {
+  if (!previous || page === previous) return page
+  if (page.configIndex !== previous.configIndex) return page
+  if (sameWorksheetData(page, previous)) return previous
+  const blocks = page.blocks.map((block, index) => {
+    const existing = previous.blocks[index]
+    return existing && sameWorksheetData(existing, block) ? existing : block
+  })
+  return blocks.some((block, index) => block !== page.blocks[index]) ? { ...page, blocks } : page
+}

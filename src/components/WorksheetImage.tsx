@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState, type Dispatch, type ImgHTMLAttributes, type ReactNode, type SetStateAction } from 'react'
+import { createContext, useCallback, useContext, useMemo, useRef, useState, type Dispatch, type ImgHTMLAttributes, type ReactNode, type SetStateAction } from 'react'
 import { VocabImagePicker, type ImagePickerChoice } from '@/tcf/VocabImagePicker'
 import { tcfRedirectImageSrc } from '@/tcf/media'
 import { LIBRE_IMAGE_ACCEPT, readLibreImage } from '@/fiches/libre-media'
@@ -30,7 +30,8 @@ export function useWorksheetImageSource(src: string): string {
 }
 
 export function WorksheetPrintImages({ sources, children }: { sources: Record<string, string>; children: ReactNode }) {
-  return <ImageContext.Provider value={{ enabled: false, replacements: sources, edit: () => {} }}>{children}</ImageContext.Provider>
+  const editor = useMemo(() => ({ enabled: false, replacements: sources, edit: () => {} }), [sources])
+  return <ImageContext.Provider value={editor}>{children}</ImageContext.Provider>
 }
 
 export function WorksheetImageProvider({ enabled, overrides, onChange, children }: {
@@ -47,12 +48,14 @@ export function WorksheetImageProvider({ enabled, overrides, onChange, children 
     setSelected(null)
     setError('')
   }
+  const edit = useCallback<ImageEditor['edit']>((src, label, choices) => {
+    request.current += 1
+    setError('')
+    setSelected({ src, label, choices })
+  }, [])
+  const editor = useMemo(() => ({ enabled, replacements: overrides, edit }), [enabled, overrides, edit])
   return (
-    <ImageContext.Provider value={{ enabled, replacements: overrides, edit: (src, label, choices) => {
-      request.current += 1
-      setError('')
-      setSelected({ src, label, choices })
-    } }}>
+    <ImageContext.Provider value={editor}>
       {children}
       <VocabImagePicker open={enabled && selected !== null} onClose={close}
         choices={selected?.choices} title={selected?.choices ? 'Images du règlement' : undefined}

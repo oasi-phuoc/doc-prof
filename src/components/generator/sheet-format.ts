@@ -17,6 +17,7 @@ export function isA5DoubleFormat(format: SheetFormat | undefined): boolean {
 }
 
 export type A5WorksheetPair = { configIndex: number; left?: WorksheetPage; right?: WorksheetPage }
+const a5ConfigByPage = new WeakMap<PageConfig, Partial<Record<'left' | 'right', PageConfig>>>()
 
 export function pairA5Worksheets(left: WorksheetPage[], right: WorksheetPage[]): A5WorksheetPair[] {
   const groups = new Map<number, { left: WorksheetPage[]; right: WorksheetPage[] }>()
@@ -42,6 +43,8 @@ export function pairA5Worksheets(left: WorksheetPage[], right: WorksheetPage[]):
  * Logistique reproduisent leurs questions et leurs médias sur les deux moitiés.
  */
 export function pageForA5Half(page: PageConfig, half: 'left' | 'right'): PageConfig {
+  const pair = a5ConfigByPage.get(page) ?? {}
+  if (pair[half]) return pair[half]
   const blocks = pageBlocks(page)
   const logistics = isLogistiqueDomain(page.domain)
   let next: PageConfig = { ...page, worksheetPaper: 'a5' }
@@ -76,6 +79,8 @@ export function pageForA5Half(page: PageConfig, half: 'left' | 'right'): PageCon
       libreInstruction: rightLibre?.instruction ?? (keepCustomized || sharedReference || sharedLegacyQuestions || sharedEvaluation ? block.libreInstruction : undefined),
     })
   })
+  pair[half] = next
+  a5ConfigByPage.set(page, pair)
   return next
 }
 

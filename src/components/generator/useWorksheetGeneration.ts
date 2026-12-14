@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { OperationProgress } from '@/components/OperationProgressDialog'
 import { worksheetBuildSteps } from '@/math/generate'
+import { worksheetBuildCache, type WorksheetBuildCache } from '@/math/worksheet-build-cache'
 import type { PageConfig, WorksheetPage } from '@/math/types'
 import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { isA5DoubleFormat, pageForA5Half, type SheetFormat } from './sheet-format'
@@ -24,7 +25,8 @@ type Prepared = {
   right?: WorksheetPage[]
 }
 
-export function useWorksheetGeneration(sheetFormat: SheetFormat, layout: Layout, currentPoints: number) {
+export function useWorksheetGeneration(sheetFormat: SheetFormat, layout: Layout, currentPoints: number,
+  caches: Record<'main' | 'left' | 'right', WorksheetBuildCache>) {
   const task = useRef<AbortController | null>(null)
   const prepared = useRef<Prepared | undefined>(undefined)
   const [progress, setProgress] = useState<OperationProgress | null>(null)
@@ -55,8 +57,9 @@ export function useWorksheetGeneration(sheetFormat: SheetFormat, layout: Layout,
         evaluation: request.evaluation ?? layout.evaluation }
       const total = pages.length * (a5 ? 3 : 1)
       let done = 0
-      const build = async (source: PageConfig[]) => {
-        const steps = worksheetBuildSteps(source, seed, points, nextLayout)
+      const nextCaches = { main: worksheetBuildCache(), left: worksheetBuildCache(), right: worksheetBuildCache() }
+      const build = async (source: PageConfig[], cache: WorksheetBuildCache) => {
+        const steps = worksheetBuildSteps(source, seed, points, nextLayout, cache)
         let step = steps.next()
         while (!step.done) {
           setProgress({ label: 'Génération de la fiche…', max: total, value: ++done })
@@ -66,10 +69,11 @@ export function useWorksheetGeneration(sheetFormat: SheetFormat, layout: Layout,
         }
         return step.value
       }
-      const sheets = await build(pages)
-      const left = a5 ? await build(pages.map(page => pageForA5Half(page, 'left'))) : undefined
-      const right = a5 ? await build(pages.map(page => pageForA5Half(page, 'right'))) : undefined
+      const sheets = await build(pages, nextCaches.main)
+      const left = a5 ? await build(pages.map(page => pageForA5Half(page, 'left')), nextCaches.left) : undefined
+      const right = a5 ? await build(pages.map(page => pageForA5Half(page, 'right')), nextCaches.right) : undefined
       signal.throwIfAborted()
+      for (const half of ['main', 'left', 'right'] as const) Object.assign(caches[half], nextCaches[half])
       prepared.current = { pages, seed, points, layout: nextLayout, sheets, left, right }
       request.apply()
     } catch (error) {
