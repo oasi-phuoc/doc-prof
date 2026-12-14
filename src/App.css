@@ -1908,6 +1908,12 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   column-gap:8px;row-gap:7px;justify-content:center;align-items:center
 }
 .coord-questions.is-shapes .coord-question{display:contents}
+.coord-block.is-case-board .coord-questions.is-shapes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.coord-block.is-case-board .coord-questions.is-shapes .coord-question{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em}
+.coord-block.is-case-board .coord-question-icon{width:auto;align-self:center}
+.coord-block.is-case-board .coord-question-label{display:inline;flex:0 1 auto;font:inherit}
+.coord-block.is-case-board .coord-question-label strong{color:var(--purple)}
+.coord-block.is-case-board .coord-grid.is-fixed-mm .axis-label{font-size:calc(4.5px * var(--app-font-scale, 1));font-weight:800;fill:var(--purple)}
 .coord-question{display:flex;align-items:baseline;gap:8px;min-width:0}
 .coord-question-icon{display:inline-flex;align-items:center;justify-content:center;width:1.6em}
 .coord-question-label{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:calc(13px * var(--app-font-scale, 1));font-weight:600}

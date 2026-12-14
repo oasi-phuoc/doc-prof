@@ -34,7 +34,7 @@
   gap: 2mm;
 }
 .spatial-grid-questions.is-aligned .spatial-short-answer { margin: 0; }
-.spatial-grid-questions.has-code-fields li > div { grid-template-columns: minmax(0, 1fr) max-content; }
+.spatial-grid-read-code { margin-inline-start: 15px; }
 .spatial-grid-questions .spatial-question-symbol {
   display: inline-block;
   width: 1.1em;

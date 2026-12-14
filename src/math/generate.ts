@@ -789,7 +789,7 @@ export function buildPage(
       block.exerciseType === MEASUREMENT_RULER &&
         savedInstruction === 'Lisez la règle dessinée. Calculez la longueur de chaque segment.' ||
       block.exerciseType === reperageExercises.missingArrow &&
-        savedInstruction === 'Suivez les flèches du départ à l’arrivée. Entourez la flèche manquante.' ||
+        savedInstruction === 'Suivez les flèches du départ à l’arrivée. Corrigez la flèche soulignée. Entourez la flèche manquante.' ||
       block.exerciseType === reperageExercises.positions && (
         savedInstruction === 'Observez les objets. Entourez le nom de l’objet demandé.' ||
         savedInstruction === positionSceneInstruction('image') || savedInstruction === positionSceneInstruction('phrase') ||

@@ -1,5 +1,7 @@
-import { townMapPresentationFor, townMapLayerLabels, townMapLayers, townMapQuestionCount, townMapQuestionLabels,
-  TOWN_MAP_MAX_QUESTIONS, type TownMapLayer, type TownMapQuestionKind } from '@/math/town-map'
+import { ActivityQuestions } from './ActivityQuestions'
+import { isTownMapReliefQuestion, townMapPresentationFor, townMapLayerLabels, townMapLayers, townMapQuestionCount,
+  townMapQuestionLabels, townMapTask, townPlan, TOWN_MAP_MAX_QUESTIONS, type TownMapLayer,
+  type TownMapPractice, type TownMapQuestionKind } from '@/math/town-map'
 import { originalTownMap, townMapScenes } from '@/math/town-map-scenes'
 import type { ExerciseBlock } from '@/math/types'
 import { NumberEntry } from './NumberEntry'
@@ -12,7 +14,6 @@ export function TownMapFields({ block, updatePage }: {
   const presentation = townMapPresentationFor(block.townMapPresentation)
   const { layers, pins } = presentation
   const count = townMapQuestionCount(block.townMapQuestionCount)
-  const kinds = Object.keys(townMapQuestionLabels) as TownMapQuestionKind[]
   const toggleLayer = (layer: TownMapLayer) => updatePage({
     townMapPresentation: {
       ...presentation,
@@ -31,14 +32,6 @@ export function TownMapFields({ block, updatePage }: {
       <NumberEntry className="pill-input" min={1} max={TOWN_MAP_MAX_QUESTIONS} value={count}
         onChange={event => updatePage({ townMapQuestionCount: townMapQuestionCount(event.currentTarget.valueAsNumber) })} />
     </label>
-    {Array.from({ length: count }, (_, index) => <SelectBox key={index} label={`Type de la question ${index + 1}`}
-      value={block.townMapQuestionTypes?.[index] ?? ''} onChange={value => updatePage({
-        townMapQuestionTypes: Array.from({ length: Math.max(count, block.townMapQuestionTypes?.length ?? 0) }, (_, position) =>
-          position === index ? kinds.find(kind => kind === value) ?? null : block.townMapQuestionTypes?.[position] ?? null),
-      })}>
-      <option value="">Mélange automatique</option>
-      {kinds.map(kind => <option key={kind} value={kind}>{townMapQuestionLabels[kind]}</option>)}
-    </SelectBox>)}
     <fieldset className="town-map-layer-options">
       <legend>Calques du plan</legend>
       {townMapLayers.map(layer => <label key={layer}>
@@ -50,4 +43,28 @@ export function TownMapFields({ block, updatePage }: {
       })} />Pions en noir et blanc</label>
     </fieldset>
   </>
+}
+
+export function TownMapQuestionSettings({ practice, block, updatePage }: {
+  practice: TownMapPractice
+  block: ExerciseBlock
+  updatePage: (patch: Partial<ExerciseBlock>) => void
+}) {
+  const plan = townPlan(practice.sceneId)
+  const questions = practice.questions.filter(question => !isTownMapReliefQuestion(question))
+  const kinds = Object.keys(townMapQuestionLabels) as TownMapQuestionKind[]
+  return <ActivityQuestions items={questions} question={(_, index) => ({ id: index })} as="div" className="real-map-question-settings">
+    {(question, index) => <div>
+      <SelectBox label={`Type de la question ${index + 1}`} value={block.townMapQuestionTypes?.[index] ?? ''}
+        onChange={value => {
+          const types = [...(block.townMapQuestionTypes ?? [])]
+          types[index] = kinds.find(kind => kind === value) ?? null
+          updatePage({ townMapQuestionTypes: Array.from(types, kind => kind ?? null) })
+        }}>
+        <option value="">Mélange automatique</option>
+        {kinds.map(kind => <option key={kind} value={kind}>{townMapQuestionLabels[kind]}</option>)}
+      </SelectBox>
+      <p>{townMapTask(question, plan).prompt}</p>
+    </div>}
+  </ActivityQuestions>
 }

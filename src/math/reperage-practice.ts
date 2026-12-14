@@ -19,8 +19,8 @@ const type = (id: string, label: string, instruction: string, preferredCount: nu
 })
 
 export const reperagePracticeTypes = [
-  type(reperageExercises.positions, 'Situer les objets en images', positionSceneInstruction('image'), 3, 1),
-  type(reperageExercises.missingArrow, 'Trouver la flèche manquante', 'Suivez les flèches du départ à l’arrivée. Corrigez la flèche soulignée. Entourez la flèche manquante.', 4, 1),
+  type(reperageExercises.positions, 'Situer les objets en images', positionSceneInstruction('image'), 5, 1),
+  type(reperageExercises.missingArrow, 'Trouver la flèche manquante', 'Suivez les flèches du départ à l’arrivée. Entourez la flèche manquante.', 4, 1),
   type(reperageExercises.positiveAxes, 'Lire un repère à axes positifs', 'Lisez d’abord l’axe horizontal, puis l’axe vertical. Entourez les coordonnées de P.', 4),
   type(reperageExercises.quadrants, 'Reconnaître les cadrans et les axes', 'Situez chaque point. Entourez la réponse qui convient.', 6),
   type(reperageExercises.alignment, 'Repérer les points alignés', 'Repérez les trois points qui sont sur une même droite. Entourez la lettre du point qui reste.', 4),
@@ -47,7 +47,7 @@ export const missingArrowBoard = { columns: 6, rows: 5 } as const
 export type ReperageVisual =
   | { kind: 'positions'; center: Picture; neighbors: Picture[] }
   | PositionScene
-  | { kind: 'arrows'; cells: Point[]; steps: Arrow[]; missing: number; wrong?: { index: number; shown: Arrow } }
+  | { kind: 'arrows'; cells: Point[]; steps: Arrow[]; missing: number }
   | { kind: 'axes'; scene: CoordScene }
 
 export const positionExample: ReperageVisual = {
@@ -85,13 +85,8 @@ function missingArrow(rng: Rng, missing: number): MathItem {
   const offsetX = int(rng, -Math.min(...cells.map(({ x }) => x)), missingArrowBoard.columns - 1 - Math.max(...cells.map(({ x }) => x)))
   const offsetY = int(rng, -Math.min(...cells.map(({ y }) => y)), missingArrowBoard.rows - 1 - Math.max(...cells.map(({ y }) => y)))
   const answer = steps[missing]!
-  // Two unknown steps have one solution if they match, or if they are perpendicular
-  // and swapping them would leave the underlined arrow unchanged.
-  const wrongIndex = pick(rng, steps.flatMap((step, index) =>
-    index !== missing && (step === answer || moves[step].x * moves[answer].x + moves[step].y * moves[answer].y === 0) ? [index] : []))
-  const wrong = { index: wrongIndex, shown: steps[wrongIndex] === answer ? pick(rng, arrows.filter(arrow => arrow !== answer)) : answer }
   return { ...choice(rng, {
-    kind: 'arrows', cells: cells.map(({ x, y }) => ({ x: x + offsetX, y: y + offsetY })), steps, missing, wrong,
+    kind: 'arrows', cells: cells.map(({ x, y }) => ({ x: x + offsetX, y: y + offsetY })), steps, missing,
   }, '', answer, arrows.filter(arrow => arrow !== answer)), hideItemNumber: true }
 }
 
@@ -151,12 +146,6 @@ export function updatedReperageVisual(item: MathItem, type: string, visual: Repe
       return 'Le parcours doit rester dans la grille.'
     }
     const answer = visual.steps[visual.missing]!
-    const flagged = visual.wrong
-    const corrected = flagged && visual.steps[flagged.index]
-    if (flagged && corrected && (flagged.index === visual.missing || flagged.shown === corrected ||
-      corrected !== answer && (flagged.shown !== answer || moves[corrected].x * moves[answer].x + moves[corrected].y * moves[answer].y !== 0))) {
-      return 'Le code doit permettre de retrouver une seule flèche manquante.'
-    }
     return question({ ...visual, cells }, item.prompt ?? '', answer, [answer, ...arrows.filter(arrow => arrow !== answer)])
   }
   const points = visual.scene.marks

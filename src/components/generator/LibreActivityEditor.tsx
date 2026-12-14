@@ -79,6 +79,8 @@ import { audioOrderKind } from '@/francais/soutien/audio-order'
 import { GrammarEditor } from '@/components/generator/libre/GrammarEditor'
 import type { GrammarSnapshot } from '@/grammaire/curriculum/types'
 import type { SheetBlockItems } from '@/components/generator/sheet-items'
+import { RealMapQuestionSettings } from './RealMapQuestionSettings'
+import { TownMapQuestionSettings } from './TownMapFields'
 import { TpmLibreEditor } from '@/components/generator/TpmLibreEditor'
 import { VocabAddWordRow } from '@/components/generator/VocabAddWordRow'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
@@ -284,6 +286,9 @@ export function LibreActivityEditor({
     santePractice?.kind === 'match' && santePractice.left.some(({ id }) => id),
   )?.santePractice
   const activeItems = activeBlock.libreItems ?? genericContent?.items ?? renderedBlock?.items ?? []
+  const mapItem = renderedBlock?.items[0] ?? activeItems[0]
+  const townMap = activeBlock.exerciseType === TOWN_MAP ? mapItem?.townMap : undefined
+  const realMap = activeBlock.exerciseType === REAL_MAP_TYPE ? mapItem?.sionMap : undefined
   const phraseItems = activeBlock.phraseItems ?? activeSheet?.blocks[safeBlockIndex]?.items ?? []
   const rightHalf = halfEditor?.value === 'right'
   const schoolVocabulary = isSchoolKind(activeBlock.exerciseType, 'lexique')
@@ -629,7 +634,16 @@ export function LibreActivityEditor({
             : { phraseInstruction })}
         />
       ) : null}
-      {!theory && !measuredFigures && !questions && (isNumberLibreDomain || isTpmLike) && !isDroites && !isConstruire ? (
+      {(townMap || realMap) && <>
+        <label className="libre-field is-line">
+          <span>Consigne</span>
+          <textarea className="libre-line-input is-textarea" rows={2} value={arithmeticInstruction}
+            onChange={event => editActivityItems(arithmeticItems, event.currentTarget.value, true)} />
+        </label>
+        {townMap && <TownMapQuestionSettings key={editedActivityId} practice={townMap} block={activeBlock} updatePage={updatePage} />}
+        {realMap && <RealMapQuestionSettings key={editedActivityId} data={realMap} update={updatePage} />}
+      </>}
+      {!townMap && !realMap && !theory && !measuredFigures && !questions && (isNumberLibreDomain || isTpmLike) && !isDroites && !isConstruire ? (
         <TpmLibreEditor
           key={editedActivityId}
           liveArithmetic={liveArithmetic}

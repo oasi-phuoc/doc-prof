@@ -1,4 +1,4 @@
-import { CASE_BOARD_SHAPES } from './coord-reperage'
+import { CASE_BOARD_SHAPES, DEFAULT_CASE_BOARD_SHAPES } from './coord-reperage'
 import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, LEGACY_ADDITION_COLUMN, SUBTRACTION_COLUMN, LEGACY_SUBTRACTION_COLUMN, schoolColumnVariants } from './column-arith'
 import { ADDITION_TABLE, ADDITION_TABLE_VARIANTS, LEGACY_ADDITION_TABLES, SUBTRACTION_TABLE, LEGACY_SUBTRACTION_TABLES, operationTableVariants } from './op-table'
 import { NUMBER_RIDDLE_MAX_QUESTIONS } from './number-riddles'
@@ -21,7 +21,7 @@ import { MEASUREMENT_TOPIC, TIME_MEASUREMENT_TOPIC, measurementTypes } from './m
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyMultiplicationPicturePractices, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_CONVERSION_THEORIES, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
+import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_CONVERSION_THEORIES, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_RELIEF_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED_DIVISION } from './illustrated-division'
@@ -341,8 +341,9 @@ const archivedMathPractices = [
   theoryType(ARCHIVED_TURNED_SHAPES_THEORY, 'figures', mathTheoryUnitForType(ARCHIVED_TURNED_SHAPES_THEORY)!.label),
   theoryType(ARCHIVED_OBJECT_SHAPES_THEORY, 'figures', mathTheoryUnitForType(ARCHIVED_OBJECT_SHAPES_THEORY)!.label),
   theoryType(ARCHIVED_CAPACITY_THEORY, MEASUREMENT_TOPIC, mathTheoryUnitForType(ARCHIVED_CAPACITY_THEORY)!.label),
+  theoryType(ARCHIVED_RELIEF_THEORY, 'reperage', mathTheoryUnitForType(ARCHIVED_RELIEF_THEORY)!.label),
   t('reperage-placer', 'reperage', 'Placer des formes', 'Dessiner les formes aux emplacements indiqués.',
-    'Dessinez chaque forme à l’emplacement indiqué.', 'geo', { preferredColumns: 1, preferredCount: CASE_BOARD_SHAPES, maxCount: CASE_BOARD_SHAPES }),
+    'Dessinez chaque forme à l’emplacement indiqué.', 'geo', { preferredColumns: 1, preferredCount: DEFAULT_CASE_BOARD_SHAPES, maxCount: CASE_BOARD_SHAPES }),
   t(SHAPE_PRACTICE, 'figures', 'Reconnaître une forme tournée', 'Reconnaître un triangle, un rectangle ou un carré, même tourné.', 'Nommez chaque forme.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('reperage-grille-carree', 'reperage', 'Se repérer sur un quadrillage carré', 'Lire des cases et dessiner des symboles sur une grille carrée.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-rectangulaire', 'reperage', 'Se repérer sur un quadrillage rectangulaire', 'Lire des cases sur une grille plus large que haute.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
@@ -1079,8 +1080,8 @@ export const exerciseTypes: ExerciseType[] = [
   t('volumes-cone-manquant', 'volumes', 'Hauteur du cône', 'Retrouver la hauteur à partir du volume.', 'Calculez la hauteur. Prenez π = 3,14.', 'geo', { figure: 'cone', preferredColumns: 2 }),
   t('volumes-melange', 'volumes', 'Mélanger', 'Tous les solides, au hasard.', 'Calculez le volume ou la mesure demandée.', 'geo', { preferredColumns: 2 }),
 
-  t('reperage-lire', 'reperage', 'Lire les codes ou placer des formes', 'Lire les codes des cases ou placer les formes indiquées.',
-    'Écrivez le code de la case de chaque forme.', 'geo', { preferredColumns: 1, preferredCount: CASE_BOARD_SHAPES, maxCount: CASE_BOARD_SHAPES }),
+  t('reperage-lire', 'reperage', 'Sur le quadrillage', 'Lire les codes des cases ou placer les formes indiquées.',
+    'Écrivez le code de la case de chaque forme.', 'geo', { preferredColumns: 1, preferredCount: DEFAULT_CASE_BOARD_SHAPES, maxCount: CASE_BOARD_SHAPES }),
   t('reperage-cadrans-lire', 'reperage', 'Lire les 4 cadrans', 'Lire les coordonnées de points dans le plan (axes et cadrans).', 'Écrivez les coordonnées de chaque point.', 'geo', { preferredColumns: 1 }),
   t('reperage-cadrans-placer', 'reperage', 'Placer dans les 4 cadrans', 'Placer des points sur un repère vide à partir des coordonnées.', 'Placez chaque point à l’emplacement indiqué.', 'geo', { preferredColumns: 1 }),
   t('reperage-cadrans-libre', 'reperage', 'Composer les points', 'Grille sans axes : un point est donné, l’origine est à trouver, les autres points se lisent comme dans les cadrans.', 'Un point est donné avec ses coordonnées. Trouvez l’origine du repère, puis écrivez les coordonnées des autres points.', 'geo', { preferredColumns: 1 }),

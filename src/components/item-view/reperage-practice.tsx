@@ -20,6 +20,11 @@ const positionIllustrations = [
 
 export function PositionTheoryTable({ showImages }: { showImages: boolean }) {
   return <table className="theory-table position-theory-table">
+    {showImages && <colgroup>
+      <col className="position-theory-image-column" />
+      <col className="position-theory-word-column" />
+      <col />
+    </colgroup>}
     <thead><tr>{showImages && <th scope="col">Image</th>}<th scope="col">Mots</th><th scope="col">Explication</th></tr></thead>
     <tbody>{positionIllustrations.map(([id, label, explanation]) => <tr key={id}>
       {showImages && <td><WorksheetImage src={`/lib/images/maths/reperage/positions/${id}.webp`}
@@ -46,7 +51,7 @@ function PositionSceneView({ scene, show }: { scene: PositionScene; show: boolea
           : <ul className="position-scene-options">
             {scene.orders[i]?.map(object => {
               const { name, src: choiceSrc } = positionSceneObject(object)
-              return <li key={object}>
+              return <li key={object} data-position-object={object}>
                 {scene.format === 'image' && choiceSrc ? <WorksheetImage src={choiceSrc} alt={name} editable={false} applyOverrides={false} /> : <span>{name}</span>}
                 <span className="practice-place-check" aria-hidden="true" data-worksheet-checked={show && object === answer || undefined} />
               </li>
@@ -85,22 +90,20 @@ export function ReperagePracticeGraphic({ visual, mode, options }: { visual: Rep
         </div>
         <div className="reperage-arrow-code">
           <div className="reperage-path-steps" aria-label="Code du départ à l’arrivée">
+            <b className="reperage-start" aria-label="Départ">D</b>
             {visual.steps.map((step, index) => {
               const missing = index === visual.missing
-              const incorrect = index === visual.wrong?.index
-              return <strong key={index} data-missing={missing || undefined} data-incorrect={incorrect || undefined}
-                aria-label={missing && !show ? 'Flèche manquante' : incorrect && !show ? `Flèche à corriger : ${visual.wrong!.shown}` : undefined}>
-                {show ? step : missing ? '?' : incorrect ? visual.wrong!.shown : step}
+              return <strong key={index} data-missing={missing || undefined}
+                aria-label={missing && !show ? 'Flèche manquante' : undefined}>
+                {missing && !show ? '\u00a0' : step}
               </strong>
             })}
+            <b className="reperage-end" aria-label="Arrivée">A</b>
           </div>
           <ul className="reperage-arrow-options" aria-label="Choix de la flèche manquante">
             {(options ?? ['↑', '→', '↓', '←']).map(arrow => <li key={arrow}
               data-correct={show && arrow === visual.steps[visual.missing] || undefined}>{arrow}</li>)}
           </ul>
-          {visual.wrong && <div className="reperage-arrow-fix">
-            Flèche corrigée <span>{show && visual.steps[visual.wrong.index]}</span>
-          </div>}
         </div>
       </div>
     }

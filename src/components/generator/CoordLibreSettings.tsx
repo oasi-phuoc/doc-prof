@@ -142,10 +142,6 @@ export function CoordLibreSettings({
             updatePage({ coordBoardLayout: { ...boardLayout, rowLabels: value === 'right' ? 'right' : 'left' } })}>
             <option value="left">À gauche</option><option value="right">À droite</option>
           </SelectBox>
-          {!oblique && <SelectBox label="Liste des formes" value={boardLayout.listSide} onChange={value =>
-            updatePage({ coordBoardLayout: { ...boardLayout, listSide: value === 'right' ? 'right' : 'left' } })}>
-            <option value="left">À gauche</option><option value="right">À droite</option>
-          </SelectBox>}
         </div>
       )}
               {isFormes ? (

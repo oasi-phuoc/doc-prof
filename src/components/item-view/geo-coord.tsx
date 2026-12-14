@@ -1,4 +1,5 @@
-import { CASE_BOARD_COLORS } from '@/math/coord-reperage'
+import { CASE_BOARD_COLORS, DEFAULT_COORD_BOARD_LAYOUT } from '@/math/coord-reperage'
+import { symbolNames } from '@/math/spatial-reasoning'
 import { renderMathInstruction, renderActivityPrompt } from '@/components/sheet-copy'
 import type { CoordShape, MathItem, PreviewMode } from '@/math/types'
 import { resolvePromptPlaceholders } from '@/tpm/libre-recalc'
@@ -211,9 +212,9 @@ export function CoordBlock({
   const columns = item.coordColumns
   const scene = item.coordScene
   const csc = item.cscTask?.kind === 'coordinates-left'
-  const caseLayout = scene?.boardLayout
-  const hasSideLegend = csc || Boolean(caseLayout)
-  const shapeColors = hasSideLegend ? Object.fromEntries((scene?.marks ?? []).map((mark, index) =>
+  const caseLayout = !csc && scene?.variant === 'cells' ? scene.boardLayout ?? DEFAULT_COORD_BOARD_LAYOUT : undefined
+  const hasColoredShapes = csc || Boolean(caseLayout)
+  const shapeColors = hasColoredShapes ? Object.fromEntries((scene?.marks ?? []).map((mark, index) =>
     [mark.kind, CASE_BOARD_COLORS[index % (csc ? 6 : CASE_BOARD_COLORS.length)]])) : undefined
   const hasLines = Boolean(scene?.lines?.length)
   const numbered = hasLines || (isConstruct && questions.length > 0)
@@ -254,8 +255,7 @@ export function CoordBlock({
     <div
       className={`coord-block${scene ? ' has-scene' : ''}${hasLines || isConstruct ? ' has-lines' : ''}${
         (hasLines || isConstruct) && questions.length >= 7 ? ' is-dense' : ''
-      }${scene ? ' is-centered' : ''}${useCfrPlan ? ' is-cfr-plan' : ''}${hasSideLegend ? ' is-csc-left' : ''}`}
-      data-case-list-side={caseLayout?.listSide}
+      }${scene ? ' is-centered' : ''}${useCfrPlan ? ' is-cfr-plan' : ''}${csc ? ' is-csc-left' : ''}${caseLayout ? ' is-case-board' : ''}`}
     >
       {useCfrPlan ? (
         <div className="coord-cfr-briefing">
@@ -307,8 +307,8 @@ export function CoordBlock({
       ) : null}
       {isConstruct && scene?.hideAxes && item.prompt && <p className="column-prompt">{renderActivityPrompt(item.prompt)}</p>}
       <CoordGrid
-        cellScale={hasSideLegend ? 2 : 1}
-        paddedLabels={hasSideLegend}
+        cellScale={hasColoredShapes ? 2 : 1}
+        paddedLabels={hasColoredShapes}
         rowLabelsRight={csc || caseLayout?.rowLabels === 'right'}
         columnLabelsTop={caseLayout?.columnLabels === 'top'}
         reverseColumns={csc&&(item.cscTask?.kind==='coordinates-left'&&item.cscTask.xDirection?item.cscTask.xDirection==='right-to-left':isPlace)}
@@ -397,14 +397,17 @@ export function CoordBlock({
                   className={`coord-question${isDraw ? ' is-draw' : ''}`}
                   key={`${question.prompt}-${index}`}
                 >
-                  {numbered ? <span className="coord-question-num">{index + 1}.</span> : null}
+                  {numbered || caseLayout ? <span className="coord-question-num">{index + 1}.</span> : null}
+                  {caseLayout && <span className="coord-question-label">{isPlace ? 'Dessinez' : 'Où se trouve'}{' '}
+                    <strong>{question.kind ? symbolNames[question.kind] : question.prompt}</strong>
+                  </span>}
                   {showShape ? (
-                    <span className="coord-question-icon" data-coord-shape={hasSideLegend ? question.kind : undefined}
-                      role={hasSideLegend ? 'img' : undefined} aria-label={hasSideLegend ? question.prompt : undefined} style={{ color: shapeColors?.[question.kind!] }}>
-                      <CoordShapeButton kind={question.kind!} size={16} cellMm={hasSideLegend ? (scene?.cellMm ?? 8) * 2 : undefined} />
+                    <span className="coord-question-icon" data-coord-shape={hasColoredShapes ? question.kind : undefined}
+                      role={csc ? 'img' : undefined} aria-label={csc ? question.prompt : undefined} style={{ color: shapeColors?.[question.kind!] }}>
+                      <CoordShapeButton kind={question.kind!} size={16} cellMm={csc ? (scene?.cellMm ?? 8) * 2 : undefined} />
                     </span>
                   ) : null}
-                  {!hasSideLegend && <span className="coord-question-label">
+                  {caseLayout ? <span>{isPlace ? 'en' : '?'}</span> : !csc && <span className="coord-question-label">
                     {isAxesPoint ? `${question.prompt} est en` : question.prompt}
                   </span>}
                   {isDraw ? null : isPlace || (isPair && show) ? (

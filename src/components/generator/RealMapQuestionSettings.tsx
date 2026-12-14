@@ -1,6 +1,15 @@
+import { ActivityQuestions } from './ActivityQuestions'
 import { SelectBox } from './SelectBox'
-import { realMapQuestionChoices, type RealMapItem } from '@/math/real-map-practice'
+import { realMapQuestionChoices, type MapQuestion, type RealMapItem } from '@/math/real-map-practice'
 import type { ExerciseBlock } from '@/math/types'
+
+const questionTypes: Record<MapQuestion['kind'], string> = {
+  text: 'Réponse écrite',
+  check: 'Cases à cocher',
+  draw: 'Trajet à tracer',
+  place: 'Points à placer',
+  read: 'Coordonnées à lire',
+}
 
 export function RealMapQuestionSettings({ data, update }: {
   data: RealMapItem
@@ -20,12 +29,20 @@ export function RealMapQuestionSettings({ data, update }: {
       }),
     },
   })
-  return <div className="real-map-question-settings">
-    {selected.map(({ id, question }, slot) => {
+  return <ActivityQuestions items={selected} question={(_, index) => ({ id: index })} as="div" className="real-map-question-settings">
+    {({ id, question }, slot) => {
       const choices = bank.filter(entry => entry.id === id || !chosenIds.has(entry.id))
-      const distinct = [...new Map(choices.map(entry => [entry.id === id ? id : plain(entry.question.prompt), entry])).values()]
-      return <div key={slot}>
-        <SelectBox label={`Question ${slot + 1} · Banque de la carte`} value={id} onChange={value => save(slot, value)}>
+      const kinds = [...new Set(choices.map(choice => choice.question.kind))]
+      const sameType = choices.filter(choice => choice.question.kind === question.kind)
+      const distinct = [...new Map(sameType.map(entry => [entry.id === id ? id : plain(entry.question.prompt), entry])).values()]
+      return <div>
+        <SelectBox label={`Type de la question ${slot + 1}`} value={question.kind} onChange={kind => {
+          const next = choices.find(choice => choice.question.kind === kind)
+          if (next && kind !== question.kind) save(slot, next.id)
+        }}>
+          {kinds.map(kind => <option key={kind} value={kind}>{questionTypes[kind]}</option>)}
+        </SelectBox>
+        <SelectBox label="Banque de la carte" value={id} onChange={value => save(slot, value)}>
           {distinct.map(entry => <option key={entry.id} value={entry.id}>{plain(entry.question.prompt)}</option>)}
         </SelectBox>
         <label className="select-shell">
@@ -37,6 +54,6 @@ export function RealMapQuestionSettings({ data, update }: {
             }} />
         </label>
       </div>
-    })}
-  </div>
+    }}
+  </ActivityQuestions>
 }

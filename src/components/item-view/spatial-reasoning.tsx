@@ -376,13 +376,13 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
   </div>
   if (practice.kind === 'grid' && (practice.grid === 'oblique' || practice.grid === 'circle')) return <div className="spatial-reasoning">
     <GridFigure practice={practice} answers={answers} />
-    <ol className="spatial-grid-questions is-aligned has-code-fields">
+    <ol className="spatial-grid-questions has-code-fields">
       {practice.read.map((mark, index) => <li key={mark.symbol}><div>
         <span>Où se trouve <strong>{symbolNames[mark.symbol]}</strong> <GridQuestionSymbol symbol={mark.symbol} index={index} /> ?</span>
-        <GridCodeFields mark={answers ? mark : undefined} />
+        <span className="spatial-grid-read-code"><GridCodeFields mark={answers ? mark : undefined} /></span>
       </div></li>)}
       {practice.place.map((mark, index) => <li key={mark.symbol}><div>
-        <span>Dessinez <strong>{symbolNames[mark.symbol]}</strong> <GridQuestionSymbol symbol={mark.symbol} index={practice.read.length + index} /> en</span>
+        <span>Dessinez <strong>{symbolNames[mark.symbol]}</strong> <GridQuestionSymbol symbol={mark.symbol} index={practice.read.length + index} /> en</span>{' '}
         <GridCodeFields mark={mark} />
       </div></li>)}
     </ol>

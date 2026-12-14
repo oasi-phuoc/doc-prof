@@ -1,4 +1,3 @@
-import { RealMapQuestionSettings } from './RealMapQuestionSettings'
 import { PositionSceneSettings } from './PositionSceneSettings'
 import { positionSceneDetails } from '@/math/position-scenes'
 import { NumberEntry } from '@/components/generator/NumberEntry'
@@ -788,8 +787,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       value={mapQuestionCount(activeBlock.realMapNotation, activeBlock.realMapQuestionCount)}
                       onChange={event => updatePage({ realMapQuestionCount: mapQuestionCount(activeBlock.realMapNotation, event.currentTarget.valueAsNumber) })} />
                   </label>
-                  {displayedBlock?.items[0]?.sionMap &&
-                    <RealMapQuestionSettings data={displayedBlock.items[0].sionMap} update={updatePage} />}
                 </>
               )}
               {showAllFormats || showMultipleFormats || singleFormats.length > 0 || (showRegularFormat && presentation) ? <>
