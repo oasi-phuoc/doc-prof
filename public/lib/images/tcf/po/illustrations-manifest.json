@@ -2183,15 +2183,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "fb9e4d884d9dbf4abe980cb4464e180859dfd80ec58f2fb82700ee953d6c9b62",
+      "sha256": "5461868fc30dd747317da510867787c93729742c88aeeafe32d5fdaefad498fd",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "f9038d7d13da9f531f81a2de01a16c1ad8d4cfb3327a2c33e95f36782609efa6",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "fb9e4d884d9dbf4abe980cb4464e180859dfd80ec58f2fb82700ee953d6c9b62",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-9fecc388-de97-4dcb-92e6-9c0076dc3d33.png",
+      "source_sha256": "02cf64204b9aa1471ab9ec31a6c90fc311ae19fa68d56eb45b929a938d953a2b"
     },
     {
       "key": "a1-18-3",
@@ -3762,15 +3765,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "27b8001eb53240f5a22657e9c780c99ead05d1c6d87323b3d59300ad67720190",
+      "sha256": "c3d2d1d352cba30a493fdbfac6972e3d0f18ce07ea42103834c196dc9b6fdfa3",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "e4a91039974f840eed1581e144c07c477878d30d8fd9f00982c4d3d4fe54bbc3",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "27b8001eb53240f5a22657e9c780c99ead05d1c6d87323b3d59300ad67720190",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-722ce2e7-4a6c-4d49-a298-53ddc1eaa2cf.png",
+      "source_sha256": "1a3d4684c27b59cd50ab12ddd63f8c1e6bf6fe7bdcc206127b2e71913541572f"
     },
     {
       "key": "a1-32-1",
@@ -4577,15 +4583,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "3716a6c931200277afcebe168699e1b7bd1f94c6b7636a87fe62e51e044baecc",
+      "sha256": "e5d55ffedf6fd999c4a197475b11c9ba9e165960a94462b3250726d8b99c79d0",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "cf9da400ffd3a2ff0b737d7fb15e2c32bea8b98e0e1a901e0e1a4ec5b1a0887c",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "3716a6c931200277afcebe168699e1b7bd1f94c6b7636a87fe62e51e044baecc",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-c03407c0-e576-4b23-b655-63949810bbd4.png",
+      "source_sha256": "0126545897390543823a547601c39a3e150658d2c1da84ae0dbd1ba72e34dfdb"
     },
     {
       "key": "a1-39-1",
@@ -5737,15 +5746,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "9cc7d9c230dbb5546fc81947a9b9ed760cf604c39d8e88b227f625a4aa7f2537",
+      "sha256": "0a53e70d16b6f3fe1348edc65eb5e65a1bc76b05fb29978ff51cae2eda60fb65",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "2c1d3bb39c5ce6d26d61295d84069fd62071669266bda28438d6eaa35d71d1ef",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "9cc7d9c230dbb5546fc81947a9b9ed760cf604c39d8e88b227f625a4aa7f2537",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-4b17a98e-ff10-4244-970c-dd076da1abf5.png",
+      "source_sha256": "9741c818e500eb8709de655aaed55b5af6769c17cc08680c4596877bb6a3c196"
     },
     {
       "key": "a1-49-1",
@@ -5969,15 +5981,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "f965c189f1a2ada522884ed892e2504c60f6d94ad4986d14c00d6d4fe02e928f",
+      "sha256": "feb5ecf5827515a0ab8e39361f6b91568833105e3f8b9c259864fae4021de204",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "717a36b172e731e54c1377a2372ef51edd3592fb42593ae83f04453dfd122426",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "f965c189f1a2ada522884ed892e2504c60f6d94ad4986d14c00d6d4fe02e928f",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-d22f6aee-8378-473f-95b8-bb39eea0d5b8.png",
+      "source_sha256": "99a85f5d33e19f82d21780e173f21c04058d32c8a577e2ae7372bf117231051d"
     },
     {
       "key": "a1-51-1",
@@ -6317,15 +6332,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "ad0897ca868ac61953cd212fadb6f02fc7ab6f0d062528de877b09bca54a19d8",
+      "sha256": "ab37fac19dd024c724f3bddc31d12ab51b90326da3335426afc66e6ff025523d",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "fd807b7b1493e7ca8b6ad2bb8ef740b6d52906a5333b879bbba9c6ccbfe08833",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "ad0897ca868ac61953cd212fadb6f02fc7ab6f0d062528de877b09bca54a19d8",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-53ed08e9-9d52-4e32-a6f7-afd8d36d7982.png",
+      "source_sha256": "91372d648afff1ad19f6232318abf90ff8e837594962c3809a6535e688ef3fec"
     },
     {
       "key": "a1-54-1",
@@ -7019,15 +7037,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "6d6ea56c68189da728bebe03adf9de7ac63549d1137665fe316dd1d1d4ec0229",
+      "sha256": "76091ac8eb3d6793e56d01599cbb7fee79043208fd332020f25c3daa3b7c0d6e",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "077ba162d788b40e9ef580762f01ec1f4bc22146f0ec51e1dfb13850de122a95",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "6d6ea56c68189da728bebe03adf9de7ac63549d1137665fe316dd1d1d4ec0229",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-57f6556b-3df7-440a-ab67-0856ec54541f.png",
+      "source_sha256": "9ac652546fc6a7dd137c7251cd5325e10305b523f56f4dcd20fddeb45fc624e2"
     },
     {
       "key": "a1-60-1",
@@ -7599,15 +7620,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "2c0afda5a0323bc78c30de5f2e428195c914684a700e9203cd7342753d9e2cc8",
+      "sha256": "53847a0e7b15b1abed70653ed0b01a529e40e2562b2fdefd120427d4681419ff",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "66933c31af566308e60cf14d26bf70cfb4e070f8b65031d50973ea3c28a761ae",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "2c0afda5a0323bc78c30de5f2e428195c914684a700e9203cd7342753d9e2cc8",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-1988e822-4af0-41b2-8689-e24b258c13eb.png",
+      "source_sha256": "115d6a5733d21e1c77093d11405787ecff7046dc7e0f7805a8534eb721c0701b"
     },
     {
       "key": "a1-65-1",
@@ -7831,15 +7855,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "4aa5c44bd297d7053b488f22eefbdb029d369ec0e1b3cae68df69883491ac99a",
+      "sha256": "a325af94f9de3cd0e1c982c8f9d46a99ec854792764b8a97dbc14fb8d91b1458",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "8ab1c22edfc28f68de24573922d2e5b151442b542302020c47d5e831decb5b45",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "4aa5c44bd297d7053b488f22eefbdb029d369ec0e1b3cae68df69883491ac99a",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-e5f4933a-dbdd-4e88-b7e7-1d5195246bd8.png",
+      "source_sha256": "931c8530b2f08e707322d4609cb31278c75944162144bba4fb531149cada8e81"
     },
     {
       "key": "a1-67-1",
@@ -8179,15 +8206,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "22dcd5d104520d8c21e08076e602c8887eb7eb29f7f2c996d4ec815bef84e7f2",
+      "sha256": "41a3ae9e2c91bd6732780275e044ca1406644b5a77748abd1b9b2b21dd96de01",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "4fc81f00d4324942f868ba63801e9b6c0e78396b47934e01e6bbf2676e2a91ff",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "22dcd5d104520d8c21e08076e602c8887eb7eb29f7f2c996d4ec815bef84e7f2",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-2ca9e621-182c-4404-be04-4018c14da0d3.png",
+      "source_sha256": "15ed770e7b57ac3084e85b3692242716c16666803ca04a812edf8a24e80c8cfa"
     },
     {
       "key": "a1-70-1",
@@ -8417,15 +8447,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "c69fcd9a9e482a343a4696e8859745a54a208283eecfe038862ae450cf973da8",
+      "sha256": "81b243371609c3bdad0ecf8f8ee7cd10f1ee171a984b2f2629729a7082d0288d",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "5f7518abd33510b710c9a72a91a0b01546c4aae72f4d8e7686bdf99fdaa96914",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "c69fcd9a9e482a343a4696e8859745a54a208283eecfe038862ae450cf973da8",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-2909632e-5da3-4fb1-a764-362e9bd4130d.png",
+      "source_sha256": "cf4c4302b244e4c94e077698806274675c485774ec72b8aa359fd03c5b1c6967"
     },
     {
       "key": "a1-72-1",

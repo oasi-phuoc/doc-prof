@@ -37,6 +37,12 @@ La revue du 14 décembre compare les images en séquences de quatre aux référe
 
 Les 251 images ont été revues. Les 64 séquences ont été contrôlées avec les cinq scènes reprises le 13 décembre.
 
+## Contrôle des mains dans les 64 séquences CSC / TPF
+
+Les 256 images de ces séquences ont été relues en suivant le bras jusqu’au poignet. La fiche de contrôle indique la main du geste principal, la face visible et le placement du pouce lorsque le cadrage le permet. Les parties cachées par un objet sont signalées. Parmi les scènes relues, 31 prises ou gestes ont été agrandis pour vérifier le contact et le sens de la main.
+
+Les deux scènes signalées à la bibliothèque et au magasin de vêtements sont corrigées. Le contrôle complémentaire a entraîné 11 retouches sur les paiements par carte et la remise des papiers dans le train. Les séries gardent les mêmes personnages, actions et chemins. [Contrôle par image et empreintes](audit-mains-po-csc-20261214.csv)
+
 ## Audio et TPM
 
 Les 1 498 pistes référencées par les banques ont été retrouvées. Les 58 redirections audio connues sont utilisées par la lecture et le téléchargement, avec contrôle des cinq formats de playlists. Trois fichiers, dont une annonce « Audio n° 1 », ont été décodés avec FFprobe.

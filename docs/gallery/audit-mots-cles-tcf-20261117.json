@@ -52750,22 +52750,24 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-002-4.webp",
-      "sha256": "9cc7d9c230dbb5546fc81947a9b9ed760cf604c39d8e88b227f625a4aa7f2537",
+      "sha256": "0a53e70d16b6f3fe1348edc65eb5e65a1bc76b05fb29978ff51cae2eda60fb65",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Au magasin de sacs — scène 4",
       "previous_keywords": "Au magasin de sacs — scène 4 il paie par carte et la vendeuse sourit.",
       "current_label": "Il paie par carte et la vendeuse sourit",
-      "current_keywords": "paie carte vendeuse sourit",
+      "current_keywords": "paie carte vendeuse sourit terminal de paiement",
       "visual_label": "Il paie par carte et la vendeuse sourit",
       "visual_keywords": [
         "paie",
         "carte",
         "vendeuse",
-        "sourit"
+        "sourit",
+        "terminal de paiement"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Main droite dans l’axe de la manche, index sur le dessus de la carte et pouce sous son coin. La vendeuse a les mains posées hors de la prise.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-003-1.webp",
@@ -52955,13 +52957,13 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-004-4.webp",
-      "sha256": "f965c189f1a2ada522884ed892e2504c60f6d94ad4986d14c00d6d4fe02e928f",
+      "sha256": "feb5ecf5827515a0ab8e39361f6b91568833105e3f8b9c259864fae4021de204",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "À la boulangerie — scène 4",
       "previous_keywords": "À la boulangerie — scène 4 l’homme paie avec sa carte et la vendeuse lui donne un sac en papier.",
       "current_label": "L’homme paie avec sa carte et la vendeuse lui donne un sac en papier",
-      "current_keywords": "homme paie carte vendeuse donne sac papier",
+      "current_keywords": "homme paie carte vendeuse donne sac papier terminal de paiement",
       "visual_label": "L’homme paie avec sa carte et la vendeuse lui donne un sac en papier",
       "visual_keywords": [
         "homme",
@@ -52970,10 +52972,12 @@
         "vendeuse",
         "donne",
         "sac",
-        "papier"
+        "papier",
+        "terminal de paiement"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Le client approche la carte de la droite, index sur sa face visible et pouce au-dessous du coin. La vendeuse tient le sac des deux mains.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-005-1.webp",
@@ -53271,13 +53275,13 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-007-4.webp",
-      "sha256": "ad0897ca868ac61953cd212fadb6f02fc7ab6f0d062528de877b09bca54a19d8",
+      "sha256": "ab37fac19dd024c724f3bddc31d12ab51b90326da3335426afc66e6ff025523d",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "À la pâtisserie — scène 4",
       "previous_keywords": "À la pâtisserie — scène 4 l’homme paie avec sa carte et le vendeur lui donne la boîte.",
       "current_label": "L’homme paie avec sa carte et le vendeur lui donne la boîte",
-      "current_keywords": "homme paie carte vendeur donne boîte",
+      "current_keywords": "homme paie carte vendeur donne boîte terminal de paiement",
       "visual_label": "L’homme paie avec sa carte et le vendeur lui donne la boîte",
       "visual_keywords": [
         "homme",
@@ -53285,10 +53289,12 @@
         "carte",
         "vendeur",
         "donne",
-        "boîte"
+        "boîte",
+        "terminal de paiement"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Le pouce de la droite soutient la carte par-dessous et l’index touche sa face visible. Le vendeur maintient la boîte de ses deux mains.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-008-1.webp",
@@ -53886,23 +53892,25 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-013-4.webp",
-      "sha256": "6d6ea56c68189da728bebe03adf9de7ac63549d1137665fe316dd1d1d4ec0229",
+      "sha256": "76091ac8eb3d6793e56d01599cbb7fee79043208fd332020f25c3daa3b7c0d6e",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Chez le fleuriste — scène 4",
       "previous_keywords": "Chez le fleuriste — scène 4 il paie par carte et la fleuriste lui donne le bouquet.",
       "current_label": "Il paie par carte et la fleuriste lui donne le bouquet",
-      "current_keywords": "paie carte fleuriste donne bouquet",
+      "current_keywords": "paie carte fleuriste donne bouquet terminal de paiement",
       "visual_label": "Il paie par carte et la fleuriste lui donne le bouquet",
       "visual_keywords": [
         "paie",
         "carte",
         "fleuriste",
         "donne",
-        "bouquet"
+        "bouquet",
+        "terminal de paiement"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Le client prend la carte de la main droite. L’index est visible au-dessus du coin et le pouce soutient le dessous. La fleuriste tient le terminal et le bouquet.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-014-1.webp",
@@ -54419,22 +54427,24 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-018-4.webp",
-      "sha256": "2c0afda5a0323bc78c30de5f2e428195c914684a700e9203cd7342753d9e2cc8",
+      "sha256": "53847a0e7b15b1abed70653ed0b01a529e40e2562b2fdefd120427d4681419ff",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Le club de sport — scène 4",
       "previous_keywords": "Le club de sport — scène 4 l’homme paie avec sa carte et ils sourient.",
       "current_label": "L’homme paie avec sa carte et ils sourient",
-      "current_keywords": "homme paie carte sourient",
+      "current_keywords": "homme paie carte sourient terminal de paiement",
       "visual_label": "L’homme paie avec sa carte et ils sourient",
       "visual_keywords": [
         "homme",
         "paie",
         "carte",
-        "sourient"
+        "sourient",
+        "terminal de paiement"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. L’index droit du client se pose sur le dessus et le pouce se replie dessous. L’employée soutient le terminal de ses deux mains.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-019-1.webp",
@@ -54636,22 +54646,24 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-020-4.webp",
-      "sha256": "4aa5c44bd297d7053b488f22eefbdb029d369ec0e1b3cae68df69883491ac99a",
+      "sha256": "a325af94f9de3cd0e1c982c8f9d46a99ec854792764b8a97dbc14fb8d91b1458",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Au café — scène 4",
       "previous_keywords": "Au café — scène 4 le client paie avec sa carte au comptoir.",
       "current_label": "Le client paie avec sa carte au comptoir",
-      "current_keywords": "client paie carte comptoir",
+      "current_keywords": "client paie carte comptoir terminal de paiement",
       "visual_label": "Le client paie avec sa carte au comptoir",
       "visual_keywords": [
         "client",
         "paie",
         "carte",
-        "comptoir"
+        "comptoir",
+        "terminal de paiement"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Le bras droit mène à une prise où l’index est au-dessus de la carte et le pouce sous le bord. Le serveur tient le terminal.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-021-1.webp",
@@ -54971,22 +54983,24 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-023-4.webp",
-      "sha256": "22dcd5d104520d8c21e08076e602c8887eb7eb29f7f2c996d4ec815bef84e7f2",
+      "sha256": "41a3ae9e2c91bd6732780275e044ca1406644b5a77748abd1b9b2b21dd96de01",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Au guichet des transports — scène 4",
       "previous_keywords": "Au guichet des transports — scène 4 l’homme paie avec sa carte bancaire.",
       "current_label": "L’homme paie avec sa carte bancaire",
-      "current_keywords": "homme paie carte bancaire",
+      "current_keywords": "homme paie carte bancaire terminal de paiement",
       "visual_label": "L’homme paie avec sa carte bancaire",
       "visual_keywords": [
         "homme",
         "paie",
         "carte",
-        "bancaire"
+        "bancaire",
+        "terminal de paiement"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. La main droite du père présente la carte. Les doigts sous la main sont repliés et le pouce tient le coin opposé à l’index.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-024-1.webp",
@@ -55188,23 +55202,25 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-025-4.webp",
-      "sha256": "c69fcd9a9e482a343a4696e8859745a54a208283eecfe038862ae450cf973da8",
+      "sha256": "81b243371609c3bdad0ecf8f8ee7cd10f1ee171a984b2f2629729a7082d0288d",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "À la bibliothèque — scène 4",
       "previous_keywords": "À la bibliothèque — scène 4 il est au comptoir avec ses livres et il paie sa carte de membre.",
       "current_label": "Il est au comptoir avec ses livres et il paie sa carte de membre",
-      "current_keywords": "comptoir livres paie carte membre",
+      "current_keywords": "comptoir livres paie carte membre terminal de paiement",
       "visual_label": "Il est au comptoir avec ses livres et il paie sa carte de membre",
       "visual_keywords": [
         "comptoir",
         "livres",
         "paie",
         "carte",
-        "membre"
+        "membre",
+        "terminal de paiement"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. La pince droite du client se ferme sur le coin de la carte. Le pouce est derrière le coin et l’index suit le dessus.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1v-001-1.webp",
@@ -55398,13 +55414,13 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1v-002-4.webp",
-      "sha256": "27b8001eb53240f5a22657e9c780c99ead05d1c6d87323b3d59300ad67720190",
+      "sha256": "c3d2d1d352cba30a493fdbfac6972e3d0f18ce07ea42103834c196dc9b6fdfa3",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Le cadeau d’anniversaire — scène 4",
       "previous_keywords": "Le cadeau d’anniversaire — scène 4 l’homme paie par carte et le cadeau est dans un paquet rouge.",
       "current_label": "L’homme paie par carte et le cadeau est dans un paquet rouge",
-      "current_keywords": "homme paie carte cadeau paquet rouge",
+      "current_keywords": "homme paie carte cadeau paquet rouge terminal de paiement",
       "visual_label": "L’homme paie par carte et le cadeau est dans un paquet rouge",
       "visual_keywords": [
         "homme",
@@ -55412,10 +55428,12 @@
         "carte",
         "cadeau",
         "paquet",
-        "rouge"
+        "rouge",
+        "terminal de paiement"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Le client tient la carte de la droite. L’index suit la face visible et le pouce est derrière le bord. La vendeuse porte le lecteur des deux mains.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1v-003-1.webp",
@@ -56124,21 +56142,23 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1v-009-4.webp",
-      "sha256": "3716a6c931200277afcebe168699e1b7bd1f94c6b7636a87fe62e51e044baecc",
+      "sha256": "e5d55ffedf6fd999c4a197475b11c9ba9e165960a94462b3250726d8b99c79d0",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Au magasin de sport — scène 4",
       "previous_keywords": "Au magasin de sport — scène 4 elle paie par carte à la caisse.",
       "current_label": "Elle paie par carte à la caisse",
-      "current_keywords": "paie carte caisse",
+      "current_keywords": "paie carte caisse terminal de paiement",
       "visual_label": "Elle paie par carte à la caisse",
       "visual_keywords": [
         "paie",
         "carte",
-        "caisse"
+        "caisse",
+        "terminal de paiement"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. La cliente tient la carte de la main droite, index au-dessus et pouce opposé sous le coin. Le vendeur soutient le terminal.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1v-010-1.webp",
@@ -58342,13 +58362,13 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/controle-train-2.webp",
-      "sha256": "fb9e4d884d9dbf4abe980cb4464e180859dfd80ec58f2fb82700ee953d6c9b62",
+      "sha256": "5461868fc30dd747317da510867787c93729742c88aeeafe32d5fdaefad498fd",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Le contrôle dans le train — scène 2",
       "previous_keywords": "Le contrôle dans le train — scène 2 le voyageur donne son billet et sa carte d’identité au contrôleur. ",
       "current_label": "Le voyageur donne son billet et sa carte d’identité au contrôleur",
-      "current_keywords": "voyageur donne billet carte identité contrôleur",
+      "current_keywords": "voyageur donne billet carte identité contrôleur train",
       "visual_label": "Le voyageur donne son billet et sa carte d’identité au contrôleur",
       "visual_keywords": [
         "voyageur",
@@ -58356,10 +58376,12 @@
         "billet",
         "carte",
         "identité",
-        "contrôleur"
+        "contrôleur",
+        "train"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Le contrôleur ouvre la paume gauche pour recevoir le billet et la carte d’identité. Le pouce est distinct sur le bord inférieur et les doigts accompagnent l’ouverture.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/controle-train-3.webp",
