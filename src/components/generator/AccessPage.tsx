@@ -12,6 +12,7 @@ export function AccessPage({ onSuccess }: { onSuccess: (account: AccessAccount) 
  })
  const [email, setEmail] = useState(''), [password, setPassword] = useState('')
  const [error, setError] = useState<string | null>(null), [busy, setBusy] = useState(false)
+ const goToResults = new URLSearchParams(window.location.search).get('retour') === 'resultats'
  const submit = async (event: FormEvent<HTMLFormElement>) => {
   event.preventDefault(); setError(null); setBusy(true)
   try {
@@ -45,7 +46,7 @@ export function AccessPage({ onSuccess }: { onSuccess: (account: AccessAccount) 
    {tab === 'login' && <><p className="access-lead">Votre compte est créé par l’administrateur. Utilisez l’adresse et le mot de passe qu’il vous a communiqués.</p><label className="access-field"><span>Adresse e-mail professionnelle</span><input name="email" type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required maxLength={254} pattern=".+@[Aa][Dd][Mm][Ii][Nn]\.[Vv][Ss]\.[Cc][Hh]" placeholder="prenom.nom@admin.vs.ch"/></label></>}
    <label className="access-field"><span>{tab === 'logistique' ? 'Code Logistique' : 'Mot de passe'}</span><input name="password" type="password" autoComplete={tab === 'logistique' ? 'off' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} required maxLength={128}/></label>
    {error && <p className="access-error" role="alert">{error}</p>}
-   <button className="button full" type="submit" disabled={busy}>{busy ? 'Veuillez patienter…' : 'Continuer vers les fiches'}</button>
+   <button className="button full" type="submit" disabled={busy}>{busy ? 'Veuillez patienter…' : goToResults ? 'Continuer vers les résultats' : 'Continuer vers les fiches'}</button>
    <a className="text-link access-back" href="/">← Retour à l’accueil</a>
   </form></main></div>
 }

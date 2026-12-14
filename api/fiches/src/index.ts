@@ -6,6 +6,7 @@ import { ALICIA_DOMAIN, canAccessAlicia, ficheUsesAlicia } from '../../../src/al
 import { FULL_RESTRICTED_TOPIC, fullDomainAllowed, fullRecipeAllowed } from '../../../src/fiches/full-access'
 import { createPersonalAccount, handleAccounts, logistiqueSession, parsePersonalDomains, personalUser, safeEqual, type AccountsEnv } from './accounts'
 import { handleCompetitionRequest, type CompetitionEnv } from './competition'
+import { examResults } from './exam-results'
 export { ClassroomCompetitionRoom } from './competition'
 
 interface D1Prepared {
@@ -464,7 +465,7 @@ export default {
       catch { return reply(503, { error: 'La gestion des comptes est indisponible. Réessayez plus tard.' }) }
     }
 
-    if (!['fiches', 'users', 'fiche-access'].includes(parts[0]) || parts.length > 2) {
+    if (!['fiches', 'users', 'fiche-access', 'exam-results'].includes(parts[0]) || parts.length > 2) {
       return json(request, 404, { error: 'Adresse inconnue.' })
     }
 
@@ -487,6 +488,18 @@ export default {
     }
 
     try {
+      if (parts[0] === 'exam-results' && parts.length === 1) {
+        const owner = account === 'admin' ? 'admin' : user && ['partial', 'full'].includes(user.account) ? 'teacher:' + user.id : null
+        const reply = (status: number, body: unknown) => privateJson(request, status, body)
+        if (!owner) return reply(403, { error: 'Connectez-vous avec votre compte enseignant pour accéder aux résultats.' })
+        try { return await examResults(request, env.DB, owner, reply) }
+        catch (error) {
+          const missing = error instanceof Error && /no such table.*exam_results/i.test(error.message)
+          return reply(503, { error: missing ? 'Les résultats seront disponibles après la migration 0007.'
+            : 'Le stockage des résultats est temporairement indisponible.' })
+        }
+      }
+      if (parts[0] === 'exam-results') return privateJson(request, 404, { error: 'Adresse inconnue.' })
       if (parts[0] === 'fiche-access') {
         if (account !== 'admin') return privateJson(request, 403, { error: 'Cet accès est réservé à l’administrateur.' })
         return await handleFicheAccess(request, parts, env)

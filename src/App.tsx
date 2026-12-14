@@ -19,6 +19,7 @@ const AccountsPage = lazy(() => import('@/components/generator/AccountsPage').th
 const SavedFichesPage = lazy(() => import('@/components/generator/SavedFichesPage').then((module) => ({ default: module.SavedFichesPage })))
 const ImageGalleryPage = lazy(() => import('@/gallery/ImageGalleryPage').then(module => ({ default: module.ImageGalleryPage })))
 const AudioCatalogPage = lazy(() => import('@/audio-catalog/AudioCatalogPage').then(module => ({ default: module.AudioCatalogPage })))
+const ResultsPage = lazy(() => import('@/results/ResultsPage').then(module => ({ default: module.ResultsPage })))
 
 export default function App() {
   const [route, setRoute] = useState(resolveRoute)
@@ -45,7 +46,13 @@ export default function App() {
 
   const openAuthenticatedRoute = (account: AccessAccount) => {
     writeAccessAccount(account)
-    if (new URLSearchParams(window.location.search).get('retour') === 'fiches') {
+    const destination = new URLSearchParams(window.location.search).get('retour')
+    if (destination === 'resultats') {
+      navigateTo('/resultats')
+      setRoute('results')
+      return
+    }
+    if (destination === 'fiches') {
       navigateTo('/fiches')
       setRoute('fiches')
       return
@@ -73,6 +80,7 @@ export default function App() {
   if (route === 'fiches') {
     return <Suspense fallback={<LoadingScreen title="Ouverture des fiches" description="Votre bibliothèque se prépare." />}><SavedFichesPage onOpenGenerator={showGenerator} onLogout={logout} /></Suspense>
   }
+  if (route === 'results') return <Suspense fallback={<LoadingScreen title="Résultats TCF et TCM" description="Chargement du dossier…" />}><ResultsPage onOpenGenerator={showGenerator} onLogout={logout} /></Suspense>
   if (route === 'images') return <Suspense fallback={<LoadingScreen title="Ouverture de la galerie" description="Les images se préparent…" />}><ImageGalleryPage onOpenGenerator={showGenerator} /></Suspense>
   if (route === 'audios') return <Suspense fallback={<LoadingScreen title="Ouverture du catalogue audio" description="Les pistes et leurs documents se préparent…" />}><AudioCatalogPage onOpenGenerator={showGenerator}/></Suspense>
   if (route === 'generator') {

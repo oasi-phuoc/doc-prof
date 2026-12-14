@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict'
+import { randomUUID, timingSafeEqual } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { DatabaseSync } from 'node:sqlite'
+import test from 'node:test'
+import { createServer } from 'vite'
+
+test('les dossiers de résultats sont privés, révisés et réinitialisés séparément', async () => {
+  const schema = ['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0005_fiche_access.sql', '0007_exam_results.sql']
+  const database = new DatabaseSync(':memory:')
+  for (const file of schema) database.exec(await readFile('api/fiches/migrations/' + file, 'utf8'))
+  const timing = Object.getOwnPropertyDescriptor(crypto.subtle, 'timingSafeEqual')
+  Object.defineProperty(crypto.subtle, 'timingSafeEqual', { value: timingSafeEqual, configurable: true })
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
+  try {
+    const worker = (await vite.ssrLoadModule('/api/fiches/src/index.ts')).default
+    const admin = 'test-results-admin'
+    const env = { ACCESS_ADMIN: admin, ACCESS_FULL: 'test-results-full', DB: { prepare(sql) {
+      const query = database.prepare(sql)
+      let args = []
+      return {
+        bind(...values) { args = values; return this },
+        async first() { return query.get(...args) ?? null },
+        async all() { return { results: query.all(...args) } },
+        async run() { return query.run(...args) },
+      }
+    } } }
+    async function request(method, path, auth, body) {
+      const result = await worker.fetch(new Request('https://results.example.test' + path, {
+        method,
+        headers: { 'Content-Type': 'application/json', ...(auth && { Authorization: 'Bearer ' + auth }) },
+        ...(body !== undefined && { body: JSON.stringify(body) }),
+      }), env)
+      return { status: result.status, cache: result.headers.get('cache-control'), body: await result.json() }
+    }
+    async function teacher(name) {
+      const account = { email: name + '@admin.vs.ch', givenName: name, familyName: 'Test', password: 'Resultats!2026' }
+      assert.equal((await request('POST', '/users', admin, account)).status, 201)
+      const login = await request('POST', '/auth/login', undefined, account)
+      assert.equal(login.status, 200)
+      return login.body.token
+    }
+    const first = await teacher('prof.a')
+    const second = await teacher('prof.b')
+    const path = '/exam-results'
+    const { emptyResults } = await vite.ssrLoadModule('/src/results/model.ts')
+    const data = emptyResults('2026–2027')
+    const candidate = { id: randomUUID(), givenName: 'Camille', familyName: 'Martin', className: '1C', level: 'CSC' }
+    const item = { id: randomUUID(), label: 'Numération', max: 3, semester: 1 }
+    const exam = { id: randomUUID(), title: 'TCM CSC décembre', kind: 'TCM', date: '2026-12-14', threshold: 60, exercises: [item] }
+    data.candidates.push(candidate)
+    data.tests.push(exam)
+    data.marks[exam.id] = { [candidate.id]: { grade: '4,5', points: { [item.id]: 0 } } }
+
+    assert.equal((await request('GET', path)).status, 401)
+    assert.equal((await request('GET', path, env.ACCESS_FULL)).status, 403)
+    const saved = await request('PUT', path, first, { revision: 0, data })
+    assert.equal(saved.status, 200)
+    assert.equal(saved.cache, 'private, no-store')
+    assert.deepEqual((await request('GET', path, first)).body, { revision: 1, data })
+    assert.deepEqual((await request('GET', path, admin)).body, { revision: 0, data: null })
+    assert.deepEqual((await request('GET', path, second)).body, { revision: 0, data: null })
+    assert.equal((await request('PUT', path, first, { revision: 0, data })).status, 409)
+    const invalid = structuredClone(data)
+    invalid.marks[exam.id][candidate.id].points[item.id] = 4
+    assert.equal((await request('PUT', path, first, { revision: 1, data: invalid })).status, 400)
+    assert.equal((await request('PUT', path, second, { revision: 0, data: emptyResults('Autre année') })).status, 200)
+    assert.equal((await request('DELETE', path, first, { revision: 1, year: '2027–2028' })).status, 400)
+    assert.deepEqual((await request('DELETE', path, first, { revision: 1, year: '2027–2028', confirm: 'VIDER' })).body,
+      { revision: 2, data: emptyResults('2027–2028') })
+    assert.equal((await request('PUT', path, first, { revision: 1, data })).status, 409)
+    assert.deepEqual((await request('GET', path, second)).body, { revision: 1, data: emptyResults('Autre année') })
+  } finally {
+    if (timing) Object.defineProperty(crypto.subtle, 'timingSafeEqual', timing)
+    else delete crypto.subtle.timingSafeEqual
+    await vite.close()
+    database.close()
+  }
+})
+
+test('les scores par semestre ignorent les cases vides et conservent les zéros', async () => {
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
+  try {
+    const { readPoints, parseRoster, scoreFor, groupScores, exercisesFor, emptyResults } = await vite.ssrLoadModule('/src/results/model.ts')
+    const imported = parseRoster('\uFEFFNom;Prénom;Classe;Niveau\n"Lenoir; Rey";Inès;1C;csc\nMartin;Noé;2D;APL\nRoux;Anne;1C;A1')
+    assert.equal(imported.rows.length, 2)
+    assert.deepEqual(imported.invalid, [4])
+    assert.equal(imported.rows[0].familyName, 'Lenoir; Rey')
+    assert.equal(readPoints('', 3), undefined)
+    assert.equal(readPoints('0', 3), 0)
+    assert.equal(readPoints('2,5', 3), 2.5)
+    assert.equal(readPoints('3.01', 3), null)
+    const candidates = imported.rows.map(row => ({ ...row, id: randomUUID() }))
+    const unit = { id: randomUUID(), label: 'Lire un nombre', max: 2, semester: 1 }
+    const next = { id: randomUUID(), label: 'Comparer', max: 4, semester: 2 }
+    const test = { id: randomUUID(), title: 'Test décembre', kind: 'TCM', date: '', threshold: 60, exercises: [unit, next] }
+    const marks = {
+      [candidates[0].id]: { grade: '', points: { [unit.id]: 0, [next.id]: 4 } },
+      [candidates[1].id]: { grade: '5', points: { [unit.id]: 2 } },
+    }
+    assert.equal(scoreFor(exercisesFor(test, 1), marks[candidates[1].id]).percentage, 100)
+    assert.equal(scoreFor(test.exercises, marks[candidates[1].id]).percentage, null)
+    const scope = [{ id: 'school', label: 'École', candidates }]
+    assert.equal(groupScores(scope, test, 1, marks)[0].mean, 50)
+    assert.equal(groupScores(scope, test, 1, marks)[0].acquired, 1)
+    assert.equal(groupScores(scope, test, 2, marks)[0].entered, 1)
+    const { createResultsPdf } = await vite.ssrLoadModule('/src/results/pdf.ts')
+    const data = { ...emptyResults('2026–2027'), candidates, tests: [test], marks: { [test.id]: marks } }
+    const doc = createResultsPdf({ data, test, semester: 1, roster: candidates,
+      global: groupScores(scope, test, 'global', marks), term: groupScores(scope, test, 1, marks), skills: [],
+      options: { totals: true, points: true, charts: true } })
+    assert.equal(doc.output('arraybuffer').byteLength > 2000, true)
+    assert.match(doc.output(), /^%PDF/)
+  } finally {
+    await vite.close()
+  }
+})

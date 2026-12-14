@@ -1,7 +1,7 @@
 import { hasAccessCookie, readAccessAccount } from '@/access'
 import { readAccessPassword } from '@/fiches/password'
 
-export type AppRoute = 'accounts' | 'landing' | 'access' | 'generator' | 'fiches' | 'interactive' | 'images' | 'audios'
+export type AppRoute = 'accounts' | 'landing' | 'access' | 'generator' | 'fiches' | 'interactive' | 'images' | 'audios' | 'results'
 
 export function ficheLoginHref(returnTo: 'generateur' | 'fiches'): string {
   const token = readAccessPassword()
@@ -19,6 +19,7 @@ export function pathFromLocation(): AppRoute {
   if (path === '/fiches') return 'fiches'
   if (path === '/images') return 'images'
   if (path === '/audios') return 'audios'
+  if (path === '/resultats') return 'results'
   if (path === '/acces') return 'access'
   return 'landing'
 }
@@ -32,9 +33,9 @@ export function navigateTo(path: string) {
 export function resolveRoute(): AppRoute {
   const initial = pathFromLocation()
   const publicCompetition = /^\/interactif\/rejoindre(?:\/\d{6})?\/?$/.test(window.location.pathname)
-  if ((initial === 'accounts' || initial === 'generator' || initial === 'fiches' || initial === 'images' || initial === 'audios' || initial === 'interactive' && !publicCompetition) && !hasAccessCookie()) {
+  if ((initial === 'accounts' || initial === 'generator' || initial === 'fiches' || initial === 'images' || initial === 'audios' || initial === 'results' || initial === 'interactive' && !publicCompetition) && !hasAccessCookie()) {
     if (typeof window !== 'undefined') {
-      window.history.replaceState({}, '', '/acces')
+      window.history.replaceState({}, '', initial === 'results' ? '/acces?reconnexion=login&retour=resultats' : '/acces')
     }
     return 'access'
   }

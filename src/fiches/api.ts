@@ -115,6 +115,11 @@ export async function request(path: string, init?: RequestInit): Promise<unknown
         : 'Le mot de passe n’est pas reconnu par la synchronisation. Saisissez-le à nouveau.',
     )
   }
+  if (path === '/exam-results' && [403, 404, 413, 503].includes(response.status)) {
+    const data = await response.json().catch(() => null)
+    throw new FichesApiError(response.status === 403 ? 'forbidden' : 'validation',
+      isRecord(data) && typeof data.error === 'string' ? data.error : 'Le dossier de résultats est indisponible.')
+  }
   if (response.status === 403) {
     throw new FichesApiError('forbidden', path.startsWith('/fiche-access')
       ? 'Le serveur n’autorise pas ce partage de fiche.'

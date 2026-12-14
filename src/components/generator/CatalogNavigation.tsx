@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { readAccessAccount } from '@/access'
+import { canManageResults } from '@/results/access'
 import { navigateTo } from './routing'
 import { SheetFontSelect } from './SheetFontSelect'
 import { applyBaseFontSize, MAX_BASE_FONT_SIZE, MIN_BASE_FONT_SIZE, readBaseFontSize } from './typography'
@@ -59,7 +60,17 @@ const catalogues = [
 ]
 
 export function CatalogNavigationLinks({ menu = false, onNavigate }: { menu?: boolean; onNavigate?: () => void }) {
-  return [...catalogues, ...(readAccessAccount() === 'admin' ? [{href:'/comptes', label:'Comptes enseignants', icon:<><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M18 7v6M15 10h6"/></>}] : [])].map(item => (
+  const links = [...catalogues]
+  if (canManageResults()) {
+    links.push({ href: '/resultats', label: 'Résultats', icon: <><path d="M3 3v18h18M7 17v-4h3v4m3 0V9h3v8m3 0V6h3v11" /></> })
+  }
+  if (readAccessAccount() === 'admin') {
+    links.push({
+      href: '/comptes', label: 'Comptes enseignants',
+      icon: <><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M18 7v6M15 10h6"/></>,
+    })
+  }
+  return links.map(item => (
     <a key={item.href} href={item.href} className="catalog-navigation-item" role={menu ? 'menuitem' : undefined}
       aria-current={window.location.pathname === item.href ? 'page' : undefined} onClick={event => {
         if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
