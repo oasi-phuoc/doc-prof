@@ -2797,6 +2797,1018 @@
       "sourceOriginal": "/workspace/generated_images/exec-d88c7b81-b6b8-4fd4-943f-86cc7cb2eb7e.png",
       "sourceSha256": "af47a5e13bcb997f281eb379309a2a1a8438306f9acfb18df313cfdb789b8ac1",
       "scene": "tombe/verbe dans/preposition l’/determinant eau/nom"
+    },
+    {
+      "label": "rapporter",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-rapporter.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 329940,
+      "sha256": "422a477990518cf380fd53bba8df94795977472a656c8d86bd5ba06e6822d41e",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-620b664e-3114-4767-b363-9ff2ac44a22e.png",
+      "sourceSha256": "ddee5a8025da9f78f25fc60b36044edce9acb992318e7f5b4a1eccd877773e9a",
+      "scene": "rapporte/verbe un/determinant souvenir/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "recevoir",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-recevoir.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 309022,
+      "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-e671d0e9-7793-48ce-8a5f-3c7159b19750.png",
+      "sourceSha256": "0fff9a742a0702dcbe7cde80665ad31697af6f8ba0611bb5a1f50805a2562b5d",
+      "scene": "reçoit/verbe une/determinant attestation/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "recopier",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-recopier.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 279480,
+      "sha256": "f061c1b6927d2870ad2ffe698057ccd2586c3382536c13bd1c2815e8d24e29d3",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-50e5fc44-4565-4f25-aa7f-86cb344a80ef.png",
+      "sourceSha256": "bb5e25dd4593527de9b7107c693696076be1d176f8886c374e0f62b684b5cdc0",
+      "scene": "recopie/verbe un/determinant tableau/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "remercier",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-remercier.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 297280,
+      "sha256": "5e95dfae6db92af0ac773e8137c975d1f98f2a26e075557f77bd387385cc2e46",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-e08eaa9e-610e-4b9c-9b66-7425107f730f.png",
+      "sourceSha256": "f39236886bf25fe3cc43db34af91ebe4b62639da1f2df6368d96ccb2fb684db2",
+      "scene": "remercie/verbe un/determinant ami/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "remplir",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-remplir.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 306964,
+      "sha256": "96dc0cfde771f83cca9d2ec73f0f2ce701a28d369ee6a40b7d45460bb938f732",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-0987d422-3b66-416c-a1b1-11c05197f7bd.png",
+      "sourceSha256": "c6cc4d0d217278b57d26ab358272c989fac44741f79478e32e60ae3c37b01c22",
+      "scene": "remplit/verbe un/determinant formulaire/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "renoncer",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-renoncer.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 342244,
+      "sha256": "4dc958780f5c0b597e75e34714f6582a09b2ebe762230c743932ed5f84489528",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-9fc79e13-b9c6-4d7d-ae94-b58c0031fa41.png",
+      "sourceSha256": "26a9e0f04e2e3a498f63b2005286ac4e29cb6e03f0063aa17ac7cb7b17c2d6c2",
+      "scene": "renonce/verbe à/preposition un/determinant dessert/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "repasser",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-repasser.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 255668,
+      "sha256": "a49b95b9b92c4d0c32ec928a4eb151fbace0f9f008fa6ce99cfebcef3f2fa333",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-2b2df08c-3c7b-49f6-8a3c-72f9266bba17.png",
+      "sourceSha256": "bb200b02bd17303fa0254b80b0b79f524ba88a444c345e5b500a9e6d4e12993d",
+      "scene": "repasse/verbe un/determinant tablier/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "rester",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-rester.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 469552,
+      "sha256": "5731fad13c950741ed991487c9d07fd48d5e6578cf52ba6a92697796fcc5d8f6",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-0c9b95ee-0679-4ef9-8d06-df94ba13eac7.png",
+      "sourceSha256": "69c765c248bddf1aef10c478ffa6194fdbd948a3c083bfc20d054a01df511db3",
+      "scene": "reste/verbe chez/preposition sa/determinant grand-mère/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "retourner",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-retourner.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 333632,
+      "sha256": "a75c2656ed0e9c81164836885af195c082cf458b70cee096e5977b35a3ed536a",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-e17d607d-3e01-400d-aa0c-2c76f72057a9.png",
+      "sourceSha256": "dce16542addc562c651960b0b8404631e43a535fbfca4199902c1db56f511a16",
+      "scene": "retourne/verbe à/preposition la/determinant maison/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "rigoler",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-rigoler.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 499924,
+      "sha256": "a1f0bf9f7c37e8389810318a0ad4be95884268b4131a0d32a3a7794bc064e1a8",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-e9ca6855-89dd-467b-85eb-c4db5fc6f8e3.png",
+      "sourceSha256": "5c1ad419eba8329790dddf2e3e731ba2688477428e8ae351306fbfcf8cc52654",
+      "scene": "rigole/verbe avec/preposition ses/determinant copains/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "rougir",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-rougir.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 359032,
+      "sha256": "2a4ad7f53992ac961395b7b9d06c83d1ff1704f28cc18aeee2401270a95107f4",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-96b329b0-13fe-4f9c-b30a-de441d9e94bd.png",
+      "sourceSha256": "300e092737ac00b7d82ac8274a94d7be780f3fd51279a2c1201a6084caff701d",
+      "scene": "une personne rougit de gêne",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "réparer",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-reparer.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 381422,
+      "sha256": "f6658db4ab3e478461688a1dafd724f5b5e3fadbeb6a9916d29bba9fec6c243c",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-3c486238-d738-4171-a9a4-e5483353a1c9.png",
+      "sourceSha256": "990239e0bc21e4b05243e13bb5400102c2e2540d17e435d84508395b9bd752b8",
+      "scene": "répare/verbe un/determinant vélo/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "résoudre",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-resoudre.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 353288,
+      "sha256": "09f130edee4523fbdeb4957d09c15c0485ef77f0ad361c2264d5e1f3310949fe",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-cdf6c6bf-d4dc-4156-b84b-babe7cad00bc.png",
+      "sourceSha256": "3b5b3674c13794b296ecf4c82e34dd7ed22a7d4f82d4a1a71dcf28ec04f53f58",
+      "scene": "résout/verbe un/determinant problème/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "sauver",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-sauver.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 445530,
+      "sha256": "a51abb8624e5eaecd81bcd404444e44e3e8177c03119c4b4c66dcb7d2857eabc",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-a533ab0e-4569-4c82-bb59-2fecdaa39676.png",
+      "sourceSha256": "e6713b40c0bd5eb29a26b1c27997dd89c06a948a15db2f2bdc9bdcbf422488eb",
+      "scene": "sauve/verbe une/determinant tortue/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        }
+      ]
+    },
+    {
+      "label": "se baigner",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-se-baigner.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 307936,
+      "sha256": "fa8c36e0bd7d7c45fee97eea37d31819c21b7d4d934cde5d5a1b2b7a45a4d939",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-e867f6dd-a758-4a54-871c-a2407e8b49a6.png",
+      "sourceSha256": "ca4961b57c7a6a4d913f08de5e4dcc65c1d04e5d9da8f0cb79926af544d86a45",
+      "scene": "se_baigne/verbe dans/preposition le/determinant lac/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        }
+      ]
+    },
+    {
+      "label": "se baisser",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-se-baisser.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 437148,
+      "sha256": "9be2f6713eff3e14f2abeef5315dddced27dd7faf338deeb44f7278ea5e8680c",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-e77a71bc-fea9-44ab-be77-00cb6d4e3c17.png",
+      "sourceSha256": "ce8184b1cebe16b6e931c52363f3198c2d281da7774edd8cfb56f539f0490bfa",
+      "scene": "se_baisse/verbe sous/preposition la/determinant branche/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        }
+      ]
+    },
+    {
+      "label": "traduire",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-traduire.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 392378,
+      "sha256": "dcc0b91beeb76a4b3ffc3a2815d8e6523ac3a26f46008e35a1e4ed0b5c23f81f",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-c44c0cf1-a926-464d-a57f-bde7e4b58a90.png",
+      "sourceSha256": "89d18ecf6bc8c6b8448327d383d2b29d97f67c42a18f936ef0b17919b8a90914",
+      "scene": "traduit/verbe un/determinant message/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "travailler",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-travailler.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 385086,
+      "sha256": "6815e21d1f1b24c7ed49da833c2e7330e48baf342f8927b3ebdf53f7afbf5fe3",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-cf4a8cad-a535-4fb6-bc7e-774ce42e6390.png",
+      "sourceSha256": "2c3036b1cb1f9bcdc3764273f748afe747e772764e7bf21c0ff00911af55ffc2",
+      "scene": "travaille/verbe à/preposition l’/determinant école/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "traverser",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-traverser.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 494762,
+      "sha256": "79237f90eac57ab5e6afa5f30d0095938c807e3882e79eb36d9e8c69b01a189f",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-32a1c660-18bd-40e6-b79a-48ebc1a76564.png",
+      "sourceSha256": "092e6318ff17bf20c03544595a26a1912755263c75228a30f4f848a018ba7c38",
+      "scene": "traverse/verbe une/determinant avenue/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "utiliser",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-utiliser.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 340910,
+      "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-960c38ed-cc56-40e5-a6bc-057f2298fdf2.png",
+      "sourceSha256": "8369fe76b8342fb4b634bbd0d7d3f3c5ccae092d3ab0c3070cb1161d90877745",
+      "scene": "utilise/verbe un/determinant logiciel/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "vivre",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-vivre.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 435298,
+      "sha256": "fe5456c96bc2532ab22c370cd2fb5bb7b8c4c44386a834909e89c8a6f7c700ff",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-3280244b-9ffc-4ab0-9814-1a2ce269e1dc.png",
+      "sourceSha256": "29b43004a3b5b088d8a8d030ab4cd378c635fdec395f6ccbf7b1884bcc1a1cad",
+      "scene": "vit/verbe une/determinant rencontre/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        }
+      ]
+    },
+    {
+      "label": "voir",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-voir.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 234296,
+      "sha256": "a00b9a04253dd1f9771f862c5062759a8c0ea4bf65d08e0085fc20e0ca71c69c",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-ca01ff87-7840-48ab-8262-4ee301802942.png",
+      "sourceSha256": "161396ebfddb455fd668c31e43f4d53c998f479039c533b8fef6dc3472e11561",
+      "scene": "voit/verbe une/determinant étoile/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        }
+      ]
+    },
+    {
+      "label": "répéter",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-repeter.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 301306,
+      "sha256": "88cb19bce83155cad423460bcf6cae9acc97fba4765c951f0816f65fb30b8c2e",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-d618dc5d-f6cf-4ffc-ad44-dbe3069e5245.png",
+      "sourceSha256": "e6ccfb36b78508420d3034aef52908db517e38b69837cf88e352eebdc861288d",
+      "scene": "répète/verbe une/determinant phrase/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "réunir",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-reunir.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 465844,
+      "sha256": "6a4bd06088472e89536e88bb42d7e2139f32cbada39796027bdfe8fd0d248994",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-979dd8b0-8717-4847-95f0-5f606f6a6522.png",
+      "sourceSha256": "bbb5a39e764501c92367868299bed3da4b9ffb2d1fd92a035a8cdeaa0c31f163",
+      "scene": "réunit/verbe les/determinant pièces/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "réussir",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-reussir.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 363646,
+      "sha256": "e58fa9984e1acc3a29c6f5b234cdf8e4be131a9b1ea111d2922e00ff3aa1d2bd",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-a26ad0ac-8b80-4f62-bfe0-bae4c42fd166.png",
+      "sourceSha256": "e22149a4f905537601836db72bd285b795e31b8aba0a0c38ef25b39d841cf3f5",
+      "scene": "réussit/verbe une/determinant présentation/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "réviser",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-reviser.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 365984,
+      "sha256": "e0e48e3d9211a5e70dc792234a1c256b366727657b62684754d8fdb23af755f1",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-91ec45a7-ae04-4d89-b95c-e3d1183591ac.png",
+      "sourceSha256": "b9867861b32b5c412287a210763814d66442446fa540d0cf2289254a9a34936f",
+      "scene": "révise/verbe la/determinant grammaire/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "trouver",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-trouver.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 364626,
+      "sha256": "f979e49e1d773e5466b7871a7c02ec3a381bc028842a425de2a9e77f50c4f36b",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-59d56774-ebb6-4c57-b5e9-e0f7e24cd062.png",
+      "sourceSha256": "0e178d48557da63818d901eee2f14c856ed9a57f74ae8112108b3019cad1293f",
+      "scene": "trouve/verbe une/determinant pièce/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "vendre",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-vendre.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 445390,
+      "sha256": "094ac722b19c9a27921fd6a500f062dfefd4041d492228f16d89bfd1c695453c",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-8f1bba1c-1c23-4b32-8463-1709bd152b83.png",
+      "sourceSha256": "c2c6bae1fd484fe482e224ac1fcc87bd38cbfbf5ffd329ed47b916fbc08e83dc",
+      "scene": "vend/verbe un/determinant vélo/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "voyager",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-voyager.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 325928,
+      "sha256": "f43e6377a569795dfdbbbf82c12e86c4068be699c6f1c39a6fb89a9005e985ab",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-4cdc2614-ab8e-47b2-92e7-9b1ea5ad1c94.png",
+      "sourceSha256": "e102f033e19cde2b754023ec6873f1dd2e0b710dcada7dcc8e6e0e7f76dfc412",
+      "scene": "voyage/verbe en/preposition train/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "éteindre",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-eteindre.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 325382,
+      "sha256": "a93f32a816a35bdf6ddb88e3a752a2409d9fd6d0e84c0cee8877af0c4c99c73b",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-bc536430-07fc-436e-b6d6-501a79e9bd17.png",
+      "sourceSha256": "a6cd476edaf0363f4051806ae6ac65ba875ca8af14cdac7236f8799a1142af01",
+      "scene": "éteint/verbe la/determinant radio/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "être",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-etre.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 428384,
+      "sha256": "704c8e3d59f1c9d18bf1c59b00867c3840ade1abb76b9aa7ce12b181ae95d86a",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-00f1bbf2-4c05-4af7-bda8-4d68d6ac298a.png",
+      "sourceSha256": "552a189b1edf66b29cae5a197ca7f68585d126d265499a6d30b4d3df0b278573",
+      "scene": "est/verbe à/preposition la/determinant maison/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "rêver",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-rever.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 266180,
+      "sha256": "8c940e5e43bf754eb3316f7bfb7cfaf7e1a2d5f015c1a78185fb4a87c1ffd424",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-4e86e77a-c285-4eed-874b-701e32e3ba8b.png",
+      "sourceSha256": "9e0df01d365b2d506ff2daceb844cf34ea1607fc5bd3a4e63491dc483f3cd405",
+      "scene": "rêve/verbe de/preposition la/determinant mer/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "salir",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-salir.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 503300,
+      "sha256": "44f3e327d3d4d11f67fbaa32de8352486fcf772948eb46d1178b23b43afb7d48",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-7231fb41-4e32-40f8-8fa2-498961254786.png",
+      "sourceSha256": "1a0e86b6959b6547557824f054ad23cb36c8435211452953e27c1eb8c0be6e6e",
+      "scene": "salit/verbe son/determinant pantalon/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "sauter",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-sauter.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 316242,
+      "sha256": "6e7f757ff5e2b60bd89a978096b5c4994e70df7f130082f09172556a1931293b",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-d5b48749-e782-4c84-9552-dd85ea4fe4d6.png",
+      "sourceSha256": "5193aa506ca50845886e60316b5a29d9e0e560f4ac19aa07d1d1fa24e7dbe856",
+      "scene": "saute/verbe dans/preposition l’/determinant eau/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "savoir",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-savoir.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 344218,
+      "sha256": "d3b5fea8c3473c9b2c468543da1a3b491a9d402e34a78214bc1555074a6de3df",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-fa6c4210-8fce-42d5-b37c-4b3440ad4c01.png",
+      "sourceSha256": "357b056cf54f80a8b2b0faf43fbe49664df65286c4d5082543d759f4ff52a0b9",
+      "scene": "sait/verbe la/determinant leçon/nom par/preposition cœur/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "se brosser",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-se-brosser.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 282644,
+      "sha256": "18686ca511ade28f7da1d7bc76409338bc27cccb6551e2e5630b8c526617ddd1",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-c6a2848b-95d1-4cab-b147-bc3d85eb5622.png",
+      "sourceSha256": "bf906e2ddf362cb890daea456a3d859b7bc13f679b55b3766e6e3241cc2b0fbb",
+      "scene": "se_brosse/verbe les/determinant dents/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "se cacher",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-se-cacher.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 554086,
+      "sha256": "83aa37f03bd78652f2febd85f053e5e812757113089f945a9454aa27a2e1608a",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-5e50cf11-1bed-4105-b0eb-10a8325d65ec.png",
+      "sourceSha256": "7dbac25de92621a842261cd1d3192da59c970394ee2a4e1df625fefb86043950",
+      "scene": "se_cache/verbe derrière/preposition un/determinant arbre/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "venir",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-venir.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 463188,
+      "sha256": "ccf2767e4285c0f9087a5672a8049416f6c768124f010ad3d44e510a337f0a6d",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-a3322528-84ea-4831-9b1f-b7de4b10d859.png",
+      "sourceSha256": "bca321f29ed7b1126010cd55abcd85c26ee8cc6ba52829955f586d3af8fe45ee",
+      "scene": "vient/verbe chez/preposition sa/determinant grand-mère/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "vouloir",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-vouloir.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 251300,
+      "sha256": "75be0af875aaaa4fbdb86fcc4994e82aa44e54d61533ee7caa4e01aa776322b5",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-b616f8d5-5d08-4de3-ae45-33af9ebcafbd.png",
+      "sourceSha256": "d94b47a624a341497011b559a85ce2a59655760374c85a407424880a6d2e1eff",
+      "scene": "veut/verbe des/determinant chaussures/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "échapper",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-echapper.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 472720,
+      "sha256": "14f0f56e4a14e707a4e42dcfb3d1299bd4c8d4eadb022f6c8db3c5bb85db6614",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-fd3b7c29-0380-465f-bfa1-cacee6532cb9.png",
+      "sourceSha256": "2c32d27a05c8dff5530dc87cf15f3042a762d4e037ca6613a55a3b2ad54ab1fc",
+      "scene": "échappe/verbe à/preposition un/determinant danger/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "échouer",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-echouer.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 302744,
+      "sha256": "5364378df814735e0dcdbbf8f84a662e62199c84507b0de475294abf42220eea",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-224b398f-1cd5-4f5e-9542-b0cb7602db8a.png",
+      "sourceSha256": "ae527cb520d6ae6507744a06637a12532d82a36c5a5405766a3de977fbcb1a3d",
+      "scene": "échoue/verbe à/preposition un/determinant test/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "écouter",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-ecouter.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 361576,
+      "sha256": "50e20d4d1a155dfc71c010a25dfb8435c31d2a5e53fba226977b2a660fbc06e9",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-d930ef05-3099-4546-8ffa-94170e2ad725.png",
+      "sourceSha256": "977cc6373f507210017f348ae117f54aede99322df83aa0599e02e265539ba9c",
+      "scene": "écoute/verbe une/determinant chanson/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
+    },
+    {
+      "label": "étudier",
+      "category": "verbe",
+      "path": "/lib/images/gattegno/verbe-etudier.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 321912,
+      "sha256": "d8a1222058d5336974a717159cc3d1b0494ad4290557114f4f7e0976f7e6698d",
+      "sourceKind": "individual",
+      "sourceOriginal": "/workspace/generated_images/exec-122afa3b-725a-4a3b-bdf9-691396e78654.png",
+      "sourceSha256": "30cb99f40629da9ea2465c68127b73a46e73100b692575d335242867a38b8e1a",
+      "scene": "étudie/verbe une/determinant leçon/nom",
+      "generated": "2026-12-14",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
+          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ]
     }
   ],
   "reused": [

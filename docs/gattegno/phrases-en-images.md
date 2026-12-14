@@ -14,11 +14,11 @@ La phrase exemple figure uniquement dans le corrigé. En Classe et Solo, les ima
 
 ## Illustrations
 
-Les objets, personnages et lieux viennent du catalogue TCF existant. Les **8 pronoms** et **206 actions nouvellement illustrées** sont des fichiers individuels de **1 448 × 1 086 pixels**, avec un décor complet. Ils reprennent le [style TCF validé](../tcf/style-images.md) : peinture numérique semi-réaliste, volumes doux, contours fins et couleurs naturelles. Les visages, âges, carnations et vêtements varient entre scènes. Les références sont celles du commit `48a753d8d6bd095e41968b39da88dbcb331fee11`.
+Les objets, personnages et lieux viennent du catalogue TCF existant. Les **8 pronoms** et **249 actions illustrées** sont des fichiers individuels de **1 448 × 1 086 pixels**, avec un décor complet. Ils reprennent le [style TCF validé](../tcf/style-images.md) : peinture numérique semi-réaliste, volumes doux, contours fins et couleurs naturelles. Les visages, âges, carnations et vêtements varient entre scènes. Le lot initial utilise les références du commit `48a753d8d6bd095e41968b39da88dbcb331fee11`. Le lot du 14 décembre reprend le cours de tennis et le club photo comme références graphiques.
 
-Les 214 nouveaux fichiers WebP complètent 35 références TCF ; *rouler* réutilise la scène de conduite en déplacement. Le [manifeste](illustrations-generation-20261114.json) conserve les originaux individuels et les empreintes SHA-256. Les anciens fonds blancs et les petites vignettes de planches sont exclus de l’application. Les images sont recherchables dans la collection Gattegno du catalogue.
+Les 257 fichiers WebP complètent 35 références TCF ; *rouler* réutilise la scène de conduite en déplacement. Le [manifeste](illustrations-generation-20261114.json) conserve les originaux individuels et les empreintes SHA-256. Les anciens fonds blancs et les petites vignettes de planches sont exclus de l’application. Les images sont recherchables dans la collection Gattegno du catalogue.
 
-La génération a atteint sa limite temporaire. La [file de reprise](illustrations-en-attente.json) contient 42 verbes sources et le bonus *rougir* encore à illustrer, avec leurs contextes. Ces entrées n’utilisent pas d’image de remplacement arbitraire. Le générateur conserve les prédicats disposant des images nécessaires ; on peut aussi personnaliser une phrase et employer des mots indices.
+Les 42 verbes restants et le bonus *rougir* disposent désormais chacun de leur propre scène. Le générateur propose les constructions pour lesquelles les illustrations nécessaires sont disponibles.
 
 ## Impression et contrôles
 

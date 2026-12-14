@@ -280,6 +280,18 @@
     "src": "/lib/images/tcf/catalogue/actions/dormir.webp"
   },
   {
+    "label": "échapper",
+    "src": "/lib/images/gattegno/verbe-echapper.webp"
+  },
+  {
+    "label": "échouer",
+    "src": "/lib/images/gattegno/verbe-echouer.webp"
+  },
+  {
+    "label": "écouter",
+    "src": "/lib/images/gattegno/verbe-ecouter.webp"
+  },
+  {
     "label": "écrire",
     "src": "/lib/images/tcf/catalogue/actions/ecrire.webp"
   },
@@ -314,6 +326,18 @@
   {
     "label": "essuyer",
     "src": "/lib/images/gattegno/verbe-essuyer.webp"
+  },
+  {
+    "label": "éteindre",
+    "src": "/lib/images/gattegno/verbe-eteindre.webp"
+  },
+  {
+    "label": "être",
+    "src": "/lib/images/gattegno/verbe-etre.webp"
+  },
+  {
+    "label": "étudier",
+    "src": "/lib/images/gattegno/verbe-etudier.webp"
   },
   {
     "label": "expliquer",
@@ -604,16 +628,88 @@
     "src": "/lib/images/gattegno/verbe-ranger.webp"
   },
   {
+    "label": "rapporter",
+    "src": "/lib/images/gattegno/verbe-rapporter.webp"
+  },
+  {
+    "label": "recevoir",
+    "src": "/lib/images/gattegno/verbe-recevoir.webp"
+  },
+  {
+    "label": "recopier",
+    "src": "/lib/images/gattegno/verbe-recopier.webp"
+  },
+  {
     "label": "regarder",
     "src": "/lib/images/tcf/catalogue/actions/regarder-une-peinture.webp"
+  },
+  {
+    "label": "remercier",
+    "src": "/lib/images/gattegno/verbe-remercier.webp"
+  },
+  {
+    "label": "remplir",
+    "src": "/lib/images/gattegno/verbe-remplir.webp"
   },
   {
     "label": "rendre",
     "src": "/lib/images/tcf/catalogue/actions/rendre-un-cahier.webp"
   },
   {
+    "label": "renoncer",
+    "src": "/lib/images/gattegno/verbe-renoncer.webp"
+  },
+  {
     "label": "rentrer",
     "src": "/lib/images/tcf/catalogue/actions/rentrer-a-pied.webp"
+  },
+  {
+    "label": "réparer",
+    "src": "/lib/images/gattegno/verbe-reparer.webp"
+  },
+  {
+    "label": "repasser",
+    "src": "/lib/images/gattegno/verbe-repasser.webp"
+  },
+  {
+    "label": "répéter",
+    "src": "/lib/images/gattegno/verbe-repeter.webp"
+  },
+  {
+    "label": "résoudre",
+    "src": "/lib/images/gattegno/verbe-resoudre.webp"
+  },
+  {
+    "label": "rester",
+    "src": "/lib/images/gattegno/verbe-rester.webp"
+  },
+  {
+    "label": "retourner",
+    "src": "/lib/images/gattegno/verbe-retourner.webp"
+  },
+  {
+    "label": "réunir",
+    "src": "/lib/images/gattegno/verbe-reunir.webp"
+  },
+  {
+    "label": "réussir",
+    "src": "/lib/images/gattegno/verbe-reussir.webp"
+  },
+  {
+    "label": "rêver",
+    "src": "/lib/images/gattegno/verbe-rever.webp"
+  },
+  {
+    "label": "réviser",
+    "src": "/lib/images/gattegno/verbe-reviser.webp"
+  },
+  {
+    "label": "rigoler",
+    "src": "/lib/images/gattegno/verbe-rigoler.webp"
+  },
+  {
+    "label": "rougir",
+    "src": "/lib/images/gattegno/verbe-rougir.webp"
   },
   {
     "label": "rouler",
@@ -684,8 +780,40 @@
     "src": "/lib/images/gattegno/verbe-s-organiser.webp"
   },
   {
+    "label": "salir",
+    "src": "/lib/images/gattegno/verbe-salir.webp"
+  },
+  {
     "label": "saluer",
     "src": "/lib/images/tcf/catalogue/actions/se-saluer-sous-la-pluie.webp"
+  },
+  {
+    "label": "sauter",
+    "src": "/lib/images/gattegno/verbe-sauter.webp"
+  },
+  {
+    "label": "sauver",
+    "src": "/lib/images/gattegno/verbe-sauver.webp"
+  },
+  {
+    "label": "savoir",
+    "src": "/lib/images/gattegno/verbe-savoir.webp"
+  },
+  {
+    "label": "se baigner",
+    "src": "/lib/images/gattegno/verbe-se-baigner.webp"
+  },
+  {
+    "label": "se baisser",
+    "src": "/lib/images/gattegno/verbe-se-baisser.webp"
+  },
+  {
+    "label": "se brosser",
+    "src": "/lib/images/gattegno/verbe-se-brosser.webp"
+  },
+  {
+    "label": "se cacher",
+    "src": "/lib/images/gattegno/verbe-se-cacher.webp"
   },
   {
     "label": "se changer",
@@ -964,7 +1092,51 @@
     "src": "/lib/images/gattegno/verbe-tomber.webp"
   },
   {
+    "label": "traduire",
+    "src": "/lib/images/gattegno/verbe-traduire.webp"
+  },
+  {
+    "label": "travailler",
+    "src": "/lib/images/gattegno/verbe-travailler.webp"
+  },
+  {
+    "label": "traverser",
+    "src": "/lib/images/gattegno/verbe-traverser.webp"
+  },
+  {
+    "label": "trouver",
+    "src": "/lib/images/gattegno/verbe-trouver.webp"
+  },
+  {
+    "label": "utiliser",
+    "src": "/lib/images/gattegno/verbe-utiliser.webp"
+  },
+  {
+    "label": "vendre",
+    "src": "/lib/images/gattegno/verbe-vendre.webp"
+  },
+  {
+    "label": "venir",
+    "src": "/lib/images/gattegno/verbe-venir.webp"
+  },
+  {
     "label": "visiter",
     "src": "/lib/images/tcf/catalogue/actions/visite-guidee.webp"
+  },
+  {
+    "label": "vivre",
+    "src": "/lib/images/gattegno/verbe-vivre.webp"
+  },
+  {
+    "label": "voir",
+    "src": "/lib/images/gattegno/verbe-voir.webp"
+  },
+  {
+    "label": "vouloir",
+    "src": "/lib/images/gattegno/verbe-vouloir.webp"
+  },
+  {
+    "label": "voyager",
+    "src": "/lib/images/gattegno/verbe-voyager.webp"
   }
 ]
