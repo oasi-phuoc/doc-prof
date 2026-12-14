@@ -526,5 +526,117 @@
       "Elles rejoignent la partie éclairée.",
       "Elles avancent sur le trottoir."
     ]
+  },
+  {
+    "id": "observer-les-nuages-avant-la-promenade",
+    "title": "Regarder les nuages avant de se promener",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-observer-les-nuages-avant-la-promenade-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-observer-les-nuages-avant-la-promenade-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-observer-les-nuages-avant-la-promenade-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-observer-les-nuages-avant-la-promenade-04.webp"
+    ],
+    "description": "Deux élèves regardent les nuages par la fenêtre. Elles voient du soleil entre les nuages. Elles prennent une veste et un plan. Elles se promènent dans le parc.",
+    "questions": [
+      "Que regardent les élèves au début ?",
+      "Que montre l’élève par la fenêtre ?",
+      "Dans quel lieu marchent-elles à la fin ?"
+    ],
+    "learner": "une élève qui veut se promener",
+    "partner": "une camarade qui a le plan",
+    "place": "au départ de la promenade",
+    "task": "Dites le temps qu’il fait. Proposez de prendre une veste pour la sortie.",
+    "model": "Il y a des nuages, mais je vois du soleil. On sort avec une veste ?",
+    "reply": "Oui, je prends aussi le plan.",
+    "captions": [
+      "Deux élèves regardent les nuages par la fenêtre.",
+      "Elles voient du soleil entre les nuages.",
+      "Elles prennent une veste et un plan.",
+      "Elles se promènent dans le parc."
+    ]
+  },
+  {
+    "id": "mettre-les-pots-a-l-abri-du-gel",
+    "title": "Mettre les plantes à l’abri du gel",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-mettre-les-pots-a-l-abri-du-gel-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-mettre-les-pots-a-l-abri-du-gel-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-mettre-les-pots-a-l-abri-du-gel-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-mettre-les-pots-a-l-abri-du-gel-04.webp"
+    ],
+    "description": "Les élèves voient le givre au jardin. Ils regardent leurs deux pots. Ils portent les pots à l’intérieur. Ils posent les pots dans la serre.",
+    "questions": [
+      "Que voyez-vous sur la terre dehors ?",
+      "Combien de pots les élèves portent-ils ?",
+      "Où mettent-ils les plantes ?"
+    ],
+    "learner": "un élève du jardin de l’école",
+    "partner": "une camarade qui surveille les plantes",
+    "place": "dans le jardin",
+    "task": "Dites le temps qu’il fait. Proposez de déplacer les deux pots.",
+    "model": "Il gèle dehors. On met nos deux pots dans la serre ?",
+    "reply": "Oui, je prends le premier pot.",
+    "captions": [
+      "Les élèves voient le givre au jardin.",
+      "Ils regardent leurs deux pots.",
+      "Ils portent les pots à l’intérieur.",
+      "Ils posent les pots dans la serre."
+    ]
+  },
+  {
+    "id": "aerer-la-salle-quand-il-fait-chaud",
+    "title": "Aérer la classe quand il fait chaud",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-aerer-la-salle-quand-il-fait-chaud-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-aerer-la-salle-quand-il-fait-chaud-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-aerer-la-salle-quand-il-fait-chaud-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-aerer-la-salle-quand-il-fait-chaud-04.webp"
+    ],
+    "description": "Deux élèves étudient près de la fenêtre. L’élève se fait de l’air avec une feuille. Elle ouvre la fenêtre. Ils reprennent leur travail avec la fenêtre ouverte.",
+    "questions": [
+      "Où travaillent les deux élèves ?",
+      "Avec quel objet l’élève se fait-elle de l’air ?",
+      "Que fait-elle à la fenêtre ?"
+    ],
+    "learner": "une élève qui a chaud dans la classe",
+    "partner": "un camarade qui est près de la fenêtre",
+    "place": "dans la classe",
+    "task": "Dites que vous avez chaud. Demandez si vous pouvez ouvrir la fenêtre.",
+    "model": "Il fait chaud. Je peux ouvrir la fenêtre ?",
+    "reply": "Oui, merci. Il y a un peu d’air dehors.",
+    "captions": [
+      "Deux élèves étudient près de la fenêtre.",
+      "L’élève se fait de l’air avec une feuille.",
+      "Elle ouvre la fenêtre.",
+      "Ils reprennent leur travail avec la fenêtre ouverte."
+    ]
+  },
+  {
+    "id": "marcher-jusqu-au-preau-quand-il-vente",
+    "title": "Se mettre sous le préau quand il vente",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-marcher-jusqu-au-preau-quand-il-vente-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-marcher-jusqu-au-preau-quand-il-vente-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-marcher-jusqu-au-preau-quand-il-vente-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-marcher-jusqu-au-preau-quand-il-vente-04.webp"
+    ],
+    "description": "Deux élèves avancent dans une cour venteuse. Le vent soulève les feuilles et une élève tient son bonnet. Les élèves marchent vers le préau. Ils se retrouvent sous le toit.",
+    "questions": [
+      "Que fait le vent dans la cour ?",
+      "Que tient l’élève sur sa tête ?",
+      "Où se placent-ils à la fin ?"
+    ],
+    "learner": "une élève qui attend dehors",
+    "partner": "un camarade qui voit le préau",
+    "place": "dans la cour",
+    "task": "Dites quel temps il fait. Proposez de vous mettre à l’abri.",
+    "model": "Il y a beaucoup de vent. On va sous le préau ?",
+    "reply": "Oui, on peut attendre là.",
+    "captions": [
+      "Deux élèves avancent dans une cour venteuse.",
+      "Le vent soulève les feuilles et une élève tient son bonnet.",
+      "Les élèves marchent vers le préau.",
+      "Ils se retrouvent sous le toit."
+    ]
   }
 ]

@@ -98,5 +98,33 @@
       "Elle montre la porte du vestiaire.",
       "Les élèves posent leurs sacs sur un banc."
     ]
+  },
+  {
+    "id": "retrouver-sa-classe-apres-la-recreation",
+    "title": "Retrouver sa salle de classe après la récréation",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-sa-classe-apres-la-recreation-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-sa-classe-apres-la-recreation-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-sa-classe-apres-la-recreation-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-sa-classe-apres-la-recreation-04.webp"
+    ],
+    "description": "Deux élèves quittent la cour avec un ballon. Dans le couloir, ils cherchent leur classe. Une élève montre la porte près de la bibliothèque verte. Le garçon range le ballon dans le panier avant d’entrer.",
+    "questions": [
+      "D’où viennent les élèves ?",
+      "Quel meuble est près de la porte ?",
+      "Où l’élève met-il le ballon ?"
+    ],
+    "learner": "un élève qui cherche la salle après la récréation",
+    "partner": "une camarade qui connaît le chemin",
+    "place": "dans le couloir",
+    "task": "Demandez où est la salle de classe. Répétez le repère.",
+    "model": "Notre salle est où ? D’accord, c’est la porte à côté du meuble vert.",
+    "reply": "Oui. Regarde la bibliothèque verte. La salle est juste à côté.",
+    "captions": [
+      "Deux élèves quittent la cour avec un ballon.",
+      "Dans le couloir, ils cherchent leur classe.",
+      "Une élève montre la porte près de la bibliothèque verte.",
+      "Le garçon range le ballon dans le panier avant d’entrer."
+    ]
   }
 ]

@@ -124,5 +124,93 @@
     "captions": [
       "Une élève tient la photo d’un terrain. Son camarade tient une écharpe orange. Ils parlent devant des casiers."
     ]
+  },
+  {
+    "id": "raconter-une-balade-a-velo",
+    "title": "Raconter sa balade à vélo",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-une-balade-a-velo.webp"
+    ],
+    "description": "Sur un banc, un jeune montre une photo de vélo à son ami. Deux casques sont posés à côté d’eux.",
+    "questions": [
+      "Que montre la photo ?",
+      "Quels objets sont posés sur le banc ?",
+      "Comment peut-il raconter le début et la fin de sa balade ?"
+    ],
+    "learner": "un jeune qui a fait du vélo",
+    "partner": "un ami qui veut connaître le trajet",
+    "place": "sur un banc, le lundi",
+    "task": "Dites où vous êtes allé à vélo et ce que vous avez vu en chemin.",
+    "model": "Dimanche, j’ai suivi la rivière à vélo. Je me suis arrêté au pont pour prendre une photo.",
+    "reply": "C’était loin ? Tu pourras me montrer le chemin ?",
+    "captions": [
+      "Sur un banc, un jeune montre une photo de vélo à son ami. Deux casques sont posés à côté d’eux."
+    ]
+  },
+  {
+    "id": "raconter-un-concert-en-plein-air",
+    "title": "Raconter un concert du week-end",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-un-concert-en-plein-air.webp"
+    ],
+    "description": "Une jeune montre la photo d’une scène éclairée. Son ami l’écoute à la cantine.",
+    "questions": [
+      "Où sont-ils assis ?",
+      "Que voit-on sur la photo ?",
+      "Quels détails peut-elle donner sur le concert ?"
+    ],
+    "learner": "une jeune qui a entendu un concert",
+    "partner": "un ami qui écoute",
+    "place": "à la cantine",
+    "task": "Dites quand le concert a eu lieu et décrivez votre moment préféré.",
+    "model": "Samedi soir, j’ai écouté un groupe jouer dans le parc. J’ai adoré la dernière chanson parce que tout le monde chantait.",
+    "reply": "Tu connaissais déjà le groupe ?",
+    "captions": [
+      "Une jeune montre la photo d’une scène éclairée. Son ami l’écoute à la cantine."
+    ]
+  },
+  {
+    "id": "raconter-la-visite-au-marche",
+    "title": "Raconter sa visite au marché",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-la-visite-au-marche.webp"
+    ],
+    "description": "Un élève montre des légumes et une photo du marché à sa camarade.",
+    "questions": [
+      "Quels aliments voyez-vous ?",
+      "Que montre la photo ?",
+      "Qu’a-t-il pu faire après ses achats ?"
+    ],
+    "learner": "un élève qui a visité le marché",
+    "partner": "une amie qui cuisine",
+    "place": "dans une salle commune",
+    "task": "Racontez ce que vous avez acheté samedi et ce que vous avez préparé ensuite.",
+    "model": "J’ai acheté des carottes et des tomates au marché. Dimanche, j’ai fait une soupe.",
+    "reply": "Elle était bonne ? Tu as ajouté des herbes ?",
+    "captions": [
+      "Un élève montre des légumes et une photo du marché à sa camarade."
+    ]
+  },
+  {
+    "id": "raconter-un-jeu-de-societe",
+    "title": "Raconter une partie de jeu de société",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-un-jeu-de-societe.webp"
+    ],
+    "description": "Deux jeunes regardent un jeu de société. L’un montre le plateau et ses pions.",
+    "questions": [
+      "Quels éléments du jeu voyez-vous ?",
+      "Que montre le jeune ?",
+      "Qu’est-ce qu’il peut raconter pour donner envie de jouer ?"
+    ],
+    "learner": "un jeune qui a joué dimanche",
+    "partner": "une amie qui ne connaît pas le jeu",
+    "place": "dans une salle commune",
+    "task": "Expliquez avec qui vous avez joué et comment la partie s’est terminée.",
+    "model": "J’ai joué avec ma sœur et nos voisins dimanche. Ma sœur a gagné au dernier tour.",
+    "reply": "Tu peux m’apprendre les règles pour la prochaine fois ?",
+    "captions": [
+      "Deux jeunes regardent un jeu de société. L’un montre le plateau et ses pions."
+    ]
   }
 ]

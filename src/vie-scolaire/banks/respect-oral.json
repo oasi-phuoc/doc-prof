@@ -124,5 +124,93 @@
     "captions": [
       "Deux élèves discutent autour d’une tablette avec une coque foncée. Des cahiers sont ouverts près d’eux."
     ]
+  },
+  {
+    "id": "regler-un-desaccord-sur-le-partage-du-travail",
+    "title": "Régler un désaccord sur la répartition du travail",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-regler-un-desaccord-sur-le-partage-du-travail.webp"
+    ],
+    "description": "Trois jeunes discutent près d’une peinture en cours. Les pots et les pinceaux sont encore sur la table.",
+    "questions": [
+      "Que préparent les jeunes ?",
+      "Quels gestes permettent de voir qu’ils échangent des idées ?",
+      "Comment décider d’une répartition plus juste ?"
+    ],
+    "learner": "un jeune qui a l’impression de faire toutes les finitions",
+    "partner": "une camarade qui organise le matériel",
+    "place": "dans l’atelier",
+    "task": "Expliquez ce qui vous gêne et proposez un nouveau partage des tâches.",
+    "model": "Je veux bien finir la peinture, mais j’ai besoin d’aide pour nettoyer. On peut préparer une liste et se partager la peinture, le matériel et le nettoyage.",
+    "reply": "Oui. Je peux m’occuper du matériel et on nettoiera ensemble.",
+    "captions": [
+      "Trois jeunes discutent près d’une peinture en cours. Les pots et les pinceaux sont encore sur la table."
+    ]
+  },
+  {
+    "id": "reagir-a-une-interruption-en-classe",
+    "title": "Réagir quand plusieurs personnes parlent en même temps",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-reagir-a-une-interruption-en-classe.webp"
+    ],
+    "description": "Une élève lève la main pendant qu’un camarade parle. L’enseignante se tient près du groupe.",
+    "questions": [
+      "Quel geste fait l’élève qui veut parler ?",
+      "Comment l’enseignante peut-elle aider le groupe ?",
+      "Que dire quand on souhaite finir sa phrase ?"
+    ],
+    "learner": "une élève coupée au milieu d’une réponse",
+    "partner": "un camarade qui veut ajouter une information",
+    "place": "lors d’une discussion en classe",
+    "task": "Demandez de finir votre phrase avec politesse. Proposez ensuite de laisser la parole à votre camarade.",
+    "model": "Laisse-moi juste finir ma phrase, s’il te plaît. Ensuite, j’aimerais entendre ton idée.",
+    "reply": "D’accord, je t’écoute. Je parlerai après.",
+    "captions": [
+      "Une élève lève la main pendant qu’un camarade parle. L’enseignante se tient près du groupe."
+    ]
+  },
+  {
+    "id": "aider-une-eleve-qui-ne-comprend-pas-la-consigne",
+    "title": "Expliquer une consigne à un membre du groupe",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-aider-une-eleve-qui-ne-comprend-pas-la-consigne.webp"
+    ],
+    "description": "Trois élèves regardent le dessin d’un pont près d’une maquette en bois. L’un montre une partie du dessin.",
+    "questions": [
+      "Quel objet le groupe fabrique-t-il ?",
+      "Sur quoi l’élève montre-t-il une information ?",
+      "Comment vérifier que tout le monde a compris ?"
+    ],
+    "learner": "un élève qui a déjà lu la consigne",
+    "partner": "une camarade qui rejoint le groupe",
+    "place": "à une table de travail",
+    "task": "Expliquez les deux premières étapes. Demandez à votre camarade d’en choisir une.",
+    "model": "On prépare d’abord les deux côtés du pont. Ensuite, on relie les côtés avec ces bâtons. Tu veux préparer un des côtés avec moi ?",
+    "reply": "Oui. Montre-moi la longueur des bâtons sur le dessin.",
+    "captions": [
+      "Trois élèves regardent le dessin d’un pont près d’une maquette en bois. L’un montre une partie du dessin."
+    ]
+  },
+  {
+    "id": "resoudre-un-malentendu-dans-un-message",
+    "title": "Résoudre un malentendu après un message",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-resoudre-un-malentendu-dans-un-message.webp"
+    ],
+    "description": "Deux élèves regardent un téléphone et parlent calmement autour d’une table.",
+    "questions": [
+      "Quel objet regardent-ils ?",
+      "Comment peuvent-ils retrouver la source du malentendu ?",
+      "Que peut-on dire pour vérifier ce que l’autre voulait dire ?"
+    ],
+    "learner": "un élève qui a trouvé un message sec",
+    "partner": "une camarade qui a écrit le message",
+    "place": "après les cours",
+    "task": "Expliquez comment vous avez compris le message. Demandez à votre camarade de préciser son intention.",
+    "model": "Quand j’ai lu « on fait comme ça », j’ai cru que mon avis ne comptait plus. Tu voulais dire que la décision était prise ?",
+    "reply": "Je voulais proposer une solution pour aujourd’hui. On peut encore en discuter.",
+    "captions": [
+      "Deux élèves regardent un téléphone et parlent calmement autour d’une table."
+    ]
   }
 ]

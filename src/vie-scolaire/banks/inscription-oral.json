@@ -143,5 +143,93 @@
     "captions": [
       "Deux personnes sont assises à une table. L’une montre une ligne du formulaire à l’autre."
     ]
+  },
+  {
+    "id": "confirmer-la-date-d-un-entretien",
+    "title": "Confirmer la date d’un entretien",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-confirmer-la-date-d-un-entretien.webp"
+    ],
+    "description": "Une personne à l’accueil montre un calendrier. Une jeune femme l’écoute de l’autre côté du bureau.",
+    "questions": [
+      "Qui montre le calendrier ?",
+      "Que distingue-t-on sur la page ?",
+      "Quelles informations la jeune femme peut-elle demander ?"
+    ],
+    "learner": "une personne qui vient pour s’inscrire",
+    "partner": "une employée qui fixe les entretiens",
+    "place": "à l’accueil",
+    "task": "Demandez la date et l’heure de votre entretien. Répétez-les avant de partir.",
+    "model": "Vous avez une place jeudi ? D’accord, je note jeudi 12 à dix heures.",
+    "reply": "Oui. Venez à l’accueil à dix heures avec votre pièce d’identité.",
+    "captions": [
+      "Une personne à l’accueil montre un calendrier. Une jeune femme l’écoute de l’autre côté du bureau."
+    ]
+  },
+  {
+    "id": "demander-la-liste-des-documents",
+    "title": "Demander quels documents apporter",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-la-liste-des-documents.webp"
+    ],
+    "description": "Un père et une employée discutent devant deux formulaires et une carte avec une photo.",
+    "questions": [
+      "Quels documents se trouvent sur la table ?",
+      "Qui renseigne le visiteur ?",
+      "Que peut-il mettre dans son dossier ?"
+    ],
+    "learner": "un parent qui inscrit son enfant",
+    "partner": "une employée qui explique le dossier",
+    "place": "au bureau des inscriptions",
+    "task": "Demandez la liste des documents et précisez lequel vous avez déjà.",
+    "model": "J’ai la pièce d’identité de mon enfant. Quels autres documents dois-je apporter ?",
+    "reply": "Apportez aussi le formulaire rempli et le justificatif de domicile.",
+    "captions": [
+      "Un père et une employée discutent devant deux formulaires et une carte avec une photo."
+    ]
+  },
+  {
+    "id": "s-inscrire-a-un-cours-d-un-autre-horaire",
+    "title": "Changer d’horaire pour un cours",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-s-inscrire-a-un-cours-d-un-autre-horaire.webp"
+    ],
+    "description": "Deux femmes comparent deux tableaux d’horaires. La personne à gauche montre sa montre.",
+    "questions": [
+      "Quels documents comparent-elles ?",
+      "Quel objet montre la personne à gauche ?",
+      "Que doit-elle vérifier avant de choisir un cours ?"
+    ],
+    "learner": "une personne qui ne peut pas venir le matin",
+    "partner": "une employée qui connaît les horaires",
+    "place": "au bureau des cours",
+    "task": "Expliquez que vous travaillez le matin. Demandez un cours du soir.",
+    "model": "Je travaille le matin. Est-ce que je peux m’inscrire à un cours après dix-sept heures ?",
+    "reply": "Oui, un cours commence à dix-huit heures le mardi.",
+    "captions": [
+      "Deux femmes comparent deux tableaux d’horaires. La personne à gauche montre sa montre."
+    ]
+  },
+  {
+    "id": "signaler-un-changement-d-adresse",
+    "title": "Mettre son adresse à jour",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-signaler-un-changement-d-adresse.webp"
+    ],
+    "description": "Un jeune tient une enveloppe. Une employée regarde le formulaire qu’il vient d’apporter.",
+    "questions": [
+      "Que tient le jeune ?",
+      "Quel document regarde l’employée ?",
+      "Pourquoi donner une nouvelle adresse à l’école ?"
+    ],
+    "learner": "une personne qui vient de déménager",
+    "partner": "une employée qui met les dossiers à jour",
+    "place": "à l’accueil de l’école",
+    "task": "Annoncez votre déménagement. Demandez à partir de quand le courrier arrivera à la nouvelle adresse.",
+    "model": "J’ai déménagé. Voici ma nouvelle adresse. Quand allez-vous envoyer le courrier ici ?",
+    "reply": "J’ajoute l’adresse aujourd’hui. Vous y recevrez le prochain courrier.",
+    "captions": [
+      "Un jeune tient une enveloppe. Une employée regarde le formulaire qu’il vient d’apporter."
+    ]
   }
 ]

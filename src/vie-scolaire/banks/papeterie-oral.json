@@ -143,5 +143,93 @@
     "captions": [
       "Un client montre une feuille blanche à une vendeuse. Elle ouvre un grand tiroir."
     ]
+  },
+  {
+    "id": "trouver-un-classeur-a-la-bonne-taille",
+    "title": "Choisir un classeur assez grand",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-trouver-un-classeur-a-la-bonne-taille.webp"
+    ],
+    "description": "Un client pose une pile de feuilles devant deux classeurs ouverts. Une vendeuse l’écoute.",
+    "questions": [
+      "Quels objets sont sur le comptoir ?",
+      "Pourquoi y a-t-il deux classeurs ouverts ?",
+      "Que peut vérifier le client avant de choisir ?"
+    ],
+    "learner": "un élève qui doit ranger beaucoup de feuilles",
+    "partner": "la vendeuse de papeterie",
+    "place": "près des classeurs",
+    "task": "Montrez votre pile de feuilles. Demandez quel classeur peut la contenir.",
+    "model": "J’ai toutes ces feuilles à ranger. Ce petit classeur suffit ou je prends le plus grand ?",
+    "reply": "Prenez le grand. Vous pourrez encore ajouter des feuilles plus tard.",
+    "captions": [
+      "Un client pose une pile de feuilles devant deux classeurs ouverts. Une vendeuse l’écoute."
+    ]
+  },
+  {
+    "id": "acheter-du-materiel-en-groupe",
+    "title": "Acheter ensemble le matériel pour la classe",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-acheter-du-materiel-en-groupe.webp"
+    ],
+    "description": "Trois clients mettent des fournitures dans un sac en tissu. Le vendeur regarde leurs achats.",
+    "questions": [
+      "Que mettent les clients dans le sac ?",
+      "Quel contenant les aide à rassembler le matériel ?",
+      "Comment vérifier que chacun paie sa part ?"
+    ],
+    "learner": "un membre du groupe qui paie au comptoir",
+    "partner": "un camarade qui tient le sac",
+    "place": "au magasin de fournitures",
+    "task": "Décidez comment payer les fournitures communes. Demandez le ticket.",
+    "model": "Je paie le matériel avec ma carte. On partage le prix entre nous et on garde le ticket ?",
+    "reply": "Oui. Tu peux demander le ticket au vendeur pour qu’on vérifie le total.",
+    "captions": [
+      "Trois clients mettent des fournitures dans un sac en tissu. Le vendeur regarde leurs achats."
+    ]
+  },
+  {
+    "id": "imprimer-une-affiche-a-la-papeterie",
+    "title": "Faire imprimer une affiche en grand",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-imprimer-une-affiche-a-la-papeterie.webp"
+    ],
+    "description": "Une cliente montre une petite image de lac. Une grande image du même paysage sort de l’imprimante.",
+    "questions": [
+      "Que montre la petite image ?",
+      "Que fait la machine ?",
+      "Quelles informations faut-il donner pour commander cette affiche ?"
+    ],
+    "learner": "une cliente qui prépare une exposition",
+    "partner": "un vendeur qui s’occupe de l’impression",
+    "place": "au comptoir d’impression",
+    "task": "Demandez d’agrandir une image en couleur. Vérifiez le délai et le prix.",
+    "model": "Pouvez-vous imprimer ce paysage en A3 et en couleur ? Combien ça coûte ?",
+    "reply": "L’impression coûte trois francs. Elle sera prête tout de suite.",
+    "captions": [
+      "Une cliente montre une petite image de lac. Une grande image du même paysage sort de l’imprimante."
+    ]
+  },
+  {
+    "id": "demander-une-recharge-pour-son-stylo",
+    "title": "Trouver une recharge de stylo",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-une-recharge-pour-son-stylo.webp"
+    ],
+    "description": "Une cliente tient son stylo démonté. La vendeuse lui montre de petites recharges sur une feuille.",
+    "questions": [
+      "Quel objet la cliente a-t-elle démonté ?",
+      "Quels objets la vendeuse lui montre-t-elle ?",
+      "Comment voir si la recharge convient ?"
+    ],
+    "learner": "une cliente dont le stylo n’écrit plus",
+    "partner": "une vendeuse qui connaît les recharges",
+    "place": "au rayon des stylos",
+    "task": "Demandez une recharge pour votre stylo. Vérifiez la couleur de l’encre.",
+    "model": "Est-ce qu’une de ces recharges va dans mon stylo ? J’aimerais de l’encre bleue.",
+    "reply": "Celle-ci est bleue et elle a la bonne taille. Vous pouvez l’essayer ici.",
+    "captions": [
+      "Une cliente tient son stylo démonté. La vendeuse lui montre de petites recharges sur une feuille."
+    ]
   }
 ]

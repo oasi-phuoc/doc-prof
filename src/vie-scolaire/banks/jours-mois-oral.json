@@ -610,5 +610,33 @@
       "Elles comparent le calendrier et le carnet.",
       "L’élève note la date et range sa feuille."
     ]
+  },
+  {
+    "id": "ranger-les-fiches-par-mois",
+    "title": "Ranger des fiches par mois",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-les-fiches-par-mois-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-les-fiches-par-mois-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-les-fiches-par-mois-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-les-fiches-par-mois-04.webp"
+    ],
+    "description": "Les élèves trouvent des fiches sur la table. Elles regardent le calendrier et trois dossiers. Elles rangent des fiches dans des dossiers de couleur. Elles remettent les dossiers sur l’étagère.",
+    "questions": [
+      "Combien de dossiers voyez-vous ?",
+      "De quelles couleurs sont les dossiers ?",
+      "Où rangent-elles les dossiers ?"
+    ],
+    "learner": "une élève qui aide à classer les fiches",
+    "partner": "une camarade qui connaît le code des couleurs",
+    "place": "près de l’étagère",
+    "task": "Demandez où ranger la fiche de septembre. Répétez le mois et la couleur.",
+    "model": "La fiche de septembre va dans quel dossier ? D’accord, septembre dans le dossier vert.",
+    "reply": "Mets septembre dans le dossier vert.",
+    "captions": [
+      "Les élèves trouvent des fiches sur la table.",
+      "Elles regardent le calendrier et trois dossiers.",
+      "Elles rangent des fiches dans des dossiers de couleur.",
+      "Elles remettent les dossiers sur l’étagère."
+    ]
   }
 ]

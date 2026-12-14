@@ -2,29 +2,29 @@
 
 ## Production orale du 14 décembre 2026
 
-Le générateur propose **207 sujets de production orale sur 500**, réemplois compris. 98 nouveaux sujets utilisent 224 illustrations. Les récits A1 présentent quatre scènes successives. Les situations A2 et B1 s’appuient sur une scène. Chaque sujet propose des questions d’observation et un échange à jouer.
+Le générateur propose **248 sujets de production orale sur 500**, réemplois compris. 139 nouveaux sujets utilisent 304 illustrations. Les récits A1 présentent quatre scènes successives. Les situations A2 et B1 s’appuient sur une scène. Chaque sujet propose des questions d’observation et un échange à jouer.
 
 | Thème | Sujets disponibles | Nouveaux sujets | Nouvelles illustrations |
 |---|---:|---:|---:|
-| [Règlement de l’école](../../src/vie-scolaire/banks/reglement-oral.json) | 7 / 25 | 4 | 16 |
-| [Consignes de classe](../../src/vie-scolaire/banks/consignes-oral.json) | 5 / 25 | 3 | 12 |
-| [Matériel scolaire](../../src/vie-scolaire/banks/materiel-oral.json) | 7 / 25 | 3 | 12 |
-| [Lire et dire l’heure](../../src/vie-scolaire/banks/heure-oral.json) | 10 / 25 | 3 | 12 |
-| [Se repérer dans l’école](../../src/vie-scolaire/banks/lieux-oral.json) | 7 / 25 | 2 | 8 |
-| [Jours et mois](../../src/vie-scolaire/banks/jours-mois-oral.json) | 24 / 25 | 14 | 56 |
-| [Temps et saisons](../../src/vie-scolaire/banks/temps-saisons-oral.json) | 21 / 25 | 11 | 44 |
-| [Une journée à la maison](../../src/vie-scolaire/banks/quotidien-oral.json) | 4 / 25 | 2 | 8 |
-| [Les devoirs et les révisions](../../src/vie-scolaire/banks/devoirs-oral.json) | 9 / 25 | 4 | 4 |
-| [S’inscrire à l’école ou à l’université](../../src/vie-scolaire/banks/inscription-oral.json) | 10 / 25 | 4 | 4 |
-| [À la papeterie](../../src/vie-scolaire/banks/papeterie-oral.json) | 9 / 25 | 4 | 4 |
+| [Règlement de l’école](../../src/vie-scolaire/banks/reglement-oral.json) | 9 / 25 | 6 | 24 |
+| [Consignes de classe](../../src/vie-scolaire/banks/consignes-oral.json) | 6 / 25 | 4 | 16 |
+| [Matériel scolaire](../../src/vie-scolaire/banks/materiel-oral.json) | 8 / 25 | 4 | 16 |
+| [Lire et dire l’heure](../../src/vie-scolaire/banks/heure-oral.json) | 11 / 25 | 4 | 16 |
+| [Se repérer dans l’école](../../src/vie-scolaire/banks/lieux-oral.json) | 8 / 25 | 3 | 12 |
+| [Jours et mois](../../src/vie-scolaire/banks/jours-mois-oral.json) | 25 / 25 | 15 | 60 |
+| [Temps et saisons](../../src/vie-scolaire/banks/temps-saisons-oral.json) | 25 / 25 | 15 | 60 |
+| [Une journée à la maison](../../src/vie-scolaire/banks/quotidien-oral.json) | 6 / 25 | 4 | 16 |
+| [Les devoirs et les révisions](../../src/vie-scolaire/banks/devoirs-oral.json) | 13 / 25 | 8 | 8 |
+| [S’inscrire à l’école ou à l’université](../../src/vie-scolaire/banks/inscription-oral.json) | 14 / 25 | 8 | 8 |
+| [À la papeterie](../../src/vie-scolaire/banks/papeterie-oral.json) | 13 / 25 | 8 | 8 |
 | [Les tâches domestiques](../../src/vie-scolaire/banks/foyer-oral.json) | 9 / 25 | 4 | 4 |
 | [Le règlement de l’immeuble](../../src/vie-scolaire/banks/immeuble-oral.json) | 11 / 25 | 4 | 4 |
 | [Les activités après l’école](../../src/vie-scolaire/banks/clubs-oral.json) | 9 / 25 | 4 | 4 |
-| [Faire du sport](../../src/vie-scolaire/banks/sport-oral.json) | 9 / 25 | 4 | 4 |
-| [Raconter son week-end](../../src/vie-scolaire/banks/weekend-oral.json) | 10 / 25 | 4 | 4 |
-| [Les vacances](../../src/vie-scolaire/banks/vacances-oral.json) | 9 / 25 | 4 | 4 |
+| [Faire du sport](../../src/vie-scolaire/banks/sport-oral.json) | 13 / 25 | 8 | 8 |
+| [Raconter son week-end](../../src/vie-scolaire/banks/weekend-oral.json) | 14 / 25 | 8 | 8 |
+| [Les vacances](../../src/vie-scolaire/banks/vacances-oral.json) | 13 / 25 | 8 | 8 |
 | [Examens et résultats](../../src/vie-scolaire/banks/examens-oral.json) | 13 / 25 | 8 | 8 |
-| [Mieux vivre ensemble en classe](../../src/vie-scolaire/banks/respect-oral.json) | 10 / 25 | 4 | 4 |
+| [Mieux vivre ensemble en classe](../../src/vie-scolaire/banks/respect-oral.json) | 14 / 25 | 8 | 8 |
 | [Organiser une sortie](../../src/vie-scolaire/banks/sortie-oral.json) | 14 / 25 | 8 | 8 |
 
 ## Enrichissement des thèmes « Jours et mois » et « Temps et saisons »

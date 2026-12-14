@@ -98,5 +98,61 @@
       "Le garçon ouvre la boîte du goûter.",
       "Ils mettent le goûter dans la boîte."
     ]
+  },
+  {
+    "id": "faire-secher-son-parapluie",
+    "title": "Ranger son parapluie en rentrant",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-faire-secher-son-parapluie-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-faire-secher-son-parapluie-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-faire-secher-son-parapluie-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-faire-secher-son-parapluie-04.webp"
+    ],
+    "description": "Une jeune rentre avec son parapluie. Elle montre des gouttes sur le sol. Les deux personnes posent le parapluie dans le porte-parapluies. Elles essuient le sol ensemble.",
+    "questions": [
+      "Que tient la jeune au début ?",
+      "Pourquoi le sol est-il mouillé ?",
+      "Que font les deux personnes à la fin ?"
+    ],
+    "learner": "une jeune qui rentre sous la pluie",
+    "partner": "une personne qui vous attend près de l’entrée",
+    "place": "à la maison",
+    "task": "Demandez où mettre votre parapluie mouillé. Proposez d’essuyer les gouttes.",
+    "model": "Où est-ce que je laisse mon parapluie ? Je peux essuyer les gouttes par terre.",
+    "reply": "Mets-le près de la porte, dans le porte-parapluies. Je t’aide à essuyer.",
+    "captions": [
+      "Une jeune rentre avec son parapluie.",
+      "Elle montre des gouttes sur le sol.",
+      "Les deux personnes posent le parapluie dans le porte-parapluies.",
+      "Elles essuient le sol ensemble."
+    ]
+  },
+  {
+    "id": "preparer-ses-affaires-pour-la-piscine",
+    "title": "Préparer son sac pour la piscine",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-ses-affaires-pour-la-piscine-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-ses-affaires-pour-la-piscine-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-ses-affaires-pour-la-piscine-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-ses-affaires-pour-la-piscine-04.webp"
+    ],
+    "description": "Une jeune ouvre son sac de sport. Sa sœur lui passe une serviette. La jeune range son maillot et ses lunettes dans le sac. Elle prend son sac et salue sa sœur.",
+    "questions": [
+      "Que lui passe sa sœur ?",
+      "Quels objets la jeune range-t-elle ?",
+      "Où se trouve la jeune quand elle dit au revoir ?"
+    ],
+    "learner": "une jeune qui veut aller à la piscine",
+    "partner": "une sœur qui vérifie les affaires",
+    "place": "à la maison",
+    "task": "Vérifiez ce que vous devez prendre avant de partir.",
+    "model": "J’ai mon maillot et ma serviette. Je prends aussi mes lunettes de piscine ?",
+    "reply": "Oui. Mets-les dans la poche de ton sac.",
+    "captions": [
+      "Une jeune ouvre son sac de sport.",
+      "Sa sœur lui passe une serviette.",
+      "La jeune range son maillot et ses lunettes dans le sac.",
+      "Elle prend son sac et salue sa sœur."
+    ]
   }
 ]

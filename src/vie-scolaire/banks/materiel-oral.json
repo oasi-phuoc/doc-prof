@@ -126,5 +126,33 @@
       "Il lui tend un taille-crayon.",
       "Elle taille son crayon près de la corbeille."
     ]
+  },
+  {
+    "id": "preparer-la-trousse-de-geometrie",
+    "title": "Préparer sa trousse pour le cours de maths",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-la-trousse-de-geometrie-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-la-trousse-de-geometrie-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-la-trousse-de-geometrie-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-la-trousse-de-geometrie-04.webp"
+    ],
+    "description": "Deux élèves ouvrent une trousse. L’élève montre une équerre et une règle. Le garçon trouve la calculatrice. Les deux élèves mettent leurs affaires dans la trousse.",
+    "questions": [
+      "Qu’est-ce que les élèves ouvrent ?",
+      "Quels outils l’élève montre-t-elle ?",
+      "Que range le garçon dans la trousse ?"
+    ],
+    "learner": "une élève qui prépare son matériel",
+    "partner": "un camarade qui connaît le matériel à apporter",
+    "place": "en classe",
+    "task": "Demandez quels objets apporter en cours de maths. Confirmez ce que vous mettez dans votre trousse.",
+    "model": "Pour les maths, il faut une règle et une calculatrice ? D’accord, je les mets dans la trousse.",
+    "reply": "Oui, prends aussi ton équerre pour tracer des angles.",
+    "captions": [
+      "Deux élèves ouvrent une trousse.",
+      "L’élève montre une équerre et une règle.",
+      "Le garçon trouve la calculatrice.",
+      "Les deux élèves mettent leurs affaires dans la trousse."
+    ]
   }
 ]

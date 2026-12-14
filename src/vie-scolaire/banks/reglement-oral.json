@@ -200,5 +200,61 @@
       "Ils vont près du support à vélos.",
       "L’élève laisse sa trottinette au support."
     ]
+  },
+  {
+    "id": "rester-derriere-la-ligne-au-portail",
+    "title": "Attendre le bus derrière la ligne jaune",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-rester-derriere-la-ligne-au-portail-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rester-derriere-la-ligne-au-portail-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rester-derriere-la-ligne-au-portail-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rester-derriere-la-ligne-au-portail-04.webp"
+    ],
+    "description": "Deux élèves arrivent au portail. La surveillante montre la ligne jaune. Les élèves attendent derrière la ligne. Le bus arrive devant le portail.",
+    "questions": [
+      "Où arrivent les élèves ?",
+      "Quelle ligne la surveillante montre-t-elle ?",
+      "Qu’est-ce que les élèves attendent ?"
+    ],
+    "learner": "un élève qui attend le bus",
+    "partner": "la surveillante qui accueille les élèves",
+    "place": "devant le portail",
+    "task": "Demandez où vous devez attendre. Répétez la règle.",
+    "model": "On attend où ? D’accord, on se met derrière la ligne jaune.",
+    "reply": "Oui. Restez derrière la ligne jusqu’à l’arrêt du bus.",
+    "captions": [
+      "Deux élèves arrivent au portail.",
+      "La surveillante montre la ligne jaune.",
+      "Les élèves attendent derrière la ligne.",
+      "Le bus arrive devant le portail."
+    ]
+  },
+  {
+    "id": "lever-la-main-pour-parler",
+    "title": "Lever la main avant de parler",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-lever-la-main-pour-parler-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-lever-la-main-pour-parler-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-lever-la-main-pour-parler-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-lever-la-main-pour-parler-04.webp"
+    ],
+    "description": "Un enseignant présente un livre à la classe. Une élève lève la main. L’enseignant lui donne la parole. L’élève pose sa question.",
+    "questions": [
+      "Que tient l’enseignant ?",
+      "Que fait l’élève pour demander la parole ?",
+      "Qu’est-ce que l’enseignant fait ensuite ?"
+    ],
+    "learner": "une élève qui souhaite poser une question",
+    "partner": "un enseignant qui donne la parole",
+    "place": "en classe",
+    "task": "Levez la main et demandez la parole. Posez une question sur le livre.",
+    "model": "Je peux poser une question ? Où se trouve le village montré dans ce livre ?",
+    "reply": "Oui. Je peux te montrer le village sur la carte.",
+    "captions": [
+      "Un enseignant présente un livre à la classe.",
+      "Une élève lève la main.",
+      "L’enseignant lui donne la parole.",
+      "L’élève pose sa question."
+    ]
   }
 ]

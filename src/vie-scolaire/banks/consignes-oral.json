@@ -126,5 +126,33 @@
       "Son camarade barre le carré en rouge.",
       "Ils montrent leur feuille à la classe."
     ]
+  },
+  {
+    "id": "choisir-le-bon-ordre-de-montage",
+    "title": "Plier puis coller pour faire un cube",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-bon-ordre-de-montage-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-bon-ordre-de-montage-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-bon-ordre-de-montage-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-bon-ordre-de-montage-04.webp"
+    ],
+    "description": "Une élève montre le papier découpé. Elle plie les rabats du papier. Son camarade met de la colle sur un rabat. Ils montrent le cube terminé.",
+    "questions": [
+      "Que montre l’élève au début ?",
+      "Que fait-elle avant de mettre de la colle ?",
+      "Quel objet les élèves construisent-ils ?"
+    ],
+    "learner": "un élève qui veut faire le cube",
+    "partner": "une camarade qui a lu la consigne",
+    "place": "dans la salle d’arts",
+    "task": "Demandez quel geste faire en premier. Donnez la dernière étape.",
+    "model": "Il faut plier les rabats d’abord ? Après, je colle le dernier rabat pour fermer le cube.",
+    "reply": "Oui. Plie bien tous les rabats avant de mettre la colle.",
+    "captions": [
+      "Une élève montre le papier découpé.",
+      "Elle plie les rabats du papier.",
+      "Son camarade met de la colle sur un rabat.",
+      "Ils montrent le cube terminé."
+    ]
   }
 ]

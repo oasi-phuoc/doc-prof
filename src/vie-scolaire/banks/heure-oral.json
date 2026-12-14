@@ -126,5 +126,33 @@
       "Son camarade tourne le bouton de la minuterie.",
       "Ils rangent les pinceaux et nettoient la table."
     ]
+  },
+  {
+    "id": "attendre-le-debut-de-l-atelier",
+    "title": "Attendre l’ouverture de la salle de musique",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-le-debut-de-l-atelier-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-le-debut-de-l-atelier-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-le-debut-de-l-atelier-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-le-debut-de-l-atelier-04.webp"
+    ],
+    "description": "Deux élèves arrivent à la salle avec leurs instruments. Le garçon regarde l’heure à sa montre. Ils attendent sur le banc devant la porte. Le professeur ouvre la salle de musique.",
+    "questions": [
+      "Que portent les élèves ?",
+      "Quel objet indique l’heure ?",
+      "Où attendent-ils avant le cours ?"
+    ],
+    "learner": "une élève qui vient au cours de musique",
+    "partner": "un camarade qui connaît l’heure du cours",
+    "place": "devant la salle de musique",
+    "task": "Demandez à quelle heure commence le cours. Dites que vous pouvez attendre sur le banc.",
+    "model": "On commence à quatre heures ? D’accord. On peut attendre sur le banc.",
+    "reply": "Oui, à quatre heures. Le professeur arrive bientôt.",
+    "captions": [
+      "Deux élèves arrivent à la salle avec leurs instruments.",
+      "Le garçon regarde l’heure à sa montre.",
+      "Ils attendent sur le banc devant la porte.",
+      "Le professeur ouvre la salle de musique."
+    ]
   }
 ]

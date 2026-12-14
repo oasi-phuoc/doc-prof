@@ -124,5 +124,93 @@
     "captions": [
       "Deux personnes sont devant une tente. L’une tient un sac de couchage. L’autre lui montre l’ouverture."
     ]
+  },
+  {
+    "id": "se-retrouver-apres-une-visite",
+    "title": "Choisir un point de rendez-vous en vacances",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-se-retrouver-apres-une-visite.webp"
+    ],
+    "description": "Deux voyageurs regardent un plan du village. La voyageuse montre une place avec une fontaine.",
+    "questions": [
+      "Quel document regardent-ils ?",
+      "Quel endroit l’une des personnes montre-t-elle ?",
+      "Quelle information manque pour fixer le rendez-vous ?"
+    ],
+    "learner": "une voyageuse qui veut visiter les boutiques",
+    "partner": "un ami qui préfère se promener",
+    "place": "près d’un plan du village",
+    "task": "Proposez de vous retrouver près de la fontaine. Demandez à quelle heure votre ami sera libre.",
+    "model": "Tu veux qu’on se retrouve à la fontaine de la place ? À quelle heure tu peux venir ?",
+    "reply": "Je peux venir à midi. Rendez-vous près de la fontaine.",
+    "captions": [
+      "Deux voyageurs regardent un plan du village. La voyageuse montre une place avec une fontaine."
+    ]
+  },
+  {
+    "id": "changer-de-chambre-en-vacances",
+    "title": "Demander à changer de chambre",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-changer-de-chambre-en-vacances.webp"
+    ],
+    "description": "Une voyageuse tient sa valise à la réception. Le réceptionniste lui montre le dessin d’une chambre et d’une cour.",
+    "questions": [
+      "Où discute la voyageuse ?",
+      "Que montre le réceptionniste ?",
+      "Quel détail peut l’aider à choisir une chambre plus calme ?"
+    ],
+    "learner": "une voyageuse dont la chambre donne sur la route",
+    "partner": "un réceptionniste qui peut proposer une autre chambre",
+    "place": "à la réception",
+    "task": "Expliquez pourquoi vous souhaitez changer de chambre. Demandez si une chambre sur la cour est libre.",
+    "model": "La rue est bruyante le soir. Avez-vous une chambre plus calme, par exemple près de la cour ?",
+    "reply": "Oui, une chambre sur la cour se libère cet après-midi.",
+    "captions": [
+      "Une voyageuse tient sa valise à la réception. Le réceptionniste lui montre le dessin d’une chambre et d’une cour."
+    ]
+  },
+  {
+    "id": "preparer-un-petit-repas-au-gite",
+    "title": "Préparer un repas au gîte",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-preparer-un-petit-repas-au-gite.webp"
+    ],
+    "description": "Deux personnes comparent des légumes à des dessins sur une fiche. Les courses sont sur le plan de travail.",
+    "questions": [
+      "Quels aliments voyez-vous ?",
+      "À quoi peut servir la fiche ?",
+      "Comment choisir un plat avec ce qu’il y a dans le sac ?"
+    ],
+    "learner": "une personne qui est en vacances dans un gîte",
+    "partner": "un ami qui a apporté des légumes",
+    "place": "dans la cuisine du gîte",
+    "task": "Proposez un repas avec les légumes. Demandez s’il manque un ingrédient.",
+    "model": "On peut faire une salade avec les tomates. Est-ce qu’on a de l’huile et du sel ?",
+    "reply": "Oui. Je lave les tomates pendant que tu prépares la sauce.",
+    "captions": [
+      "Deux personnes comparent des légumes à des dessins sur une fiche. Les courses sont sur le plan de travail."
+    ]
+  },
+  {
+    "id": "envoyer-une-carte-pendant-les-vacances",
+    "title": "Choisir une carte postale à envoyer",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-envoyer-une-carte-pendant-les-vacances.webp"
+    ],
+    "description": "Deux personnes comparent des cartes de paysage près d’un présentoir.",
+    "questions": [
+      "Que montrent les cartes ?",
+      "Comment les personnes comparent-elles les cartes ?",
+      "Quelles informations faut-il écrire avant d’envoyer la carte ?"
+    ],
+    "learner": "une personne qui écrit à sa famille",
+    "partner": "un ami qui choisit aussi une carte",
+    "place": "près d’un présentoir de cartes",
+    "task": "Choisissez une carte et expliquez votre choix. Demandez où acheter un timbre.",
+    "model": "Je prends celle du village parce qu’on y est allés hier. Où est-ce qu’on peut acheter un timbre ?",
+    "reply": "À la caisse, juste à côté des cartes.",
+    "captions": [
+      "Deux personnes comparent des cartes de paysage près d’un présentoir."
+    ]
   }
 ]

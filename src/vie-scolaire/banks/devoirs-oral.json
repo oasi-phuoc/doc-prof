@@ -143,5 +143,93 @@
     "captions": [
       "Deux élèves sont à une table. L’élève au pull violet pose un casque près d’une tablette. Son camarade a un cahier ouvert devant lui."
     ]
+  },
+  {
+    "id": "preparer-un-expose-en-binome",
+    "title": "Préparer un exposé en binôme",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-preparer-un-expose-en-binome.webp"
+    ],
+    "description": "Une élève montre une image de montagne. Son partenaire l’écoute avec son carnet devant lui.",
+    "questions": [
+      "Que montre l’élève ?",
+      "Comment son partenaire se prépare-t-il ?",
+      "Comment peuvent-ils se partager l’exposé ?"
+    ],
+    "learner": "une élève qui présente le paysage",
+    "partner": "un camarade qui explique la carte",
+    "place": "en classe",
+    "task": "Proposez l’ordre des deux parties de l’exposé. Demandez à votre camarade ce qu’il va expliquer.",
+    "model": "Je décris d’abord la montagne sur la photo. Après, tu veux expliquer où elle se trouve sur la carte ?",
+    "reply": "Oui, je montrerai le chemin depuis la vallée.",
+    "captions": [
+      "Une élève montre une image de montagne. Son partenaire l’écoute avec son carnet devant lui."
+    ]
+  },
+  {
+    "id": "retrouver-une-consigne-en-ligne",
+    "title": "Retrouver la consigne sur une tablette",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-retrouver-une-consigne-en-ligne.webp"
+    ],
+    "description": "Un élève tient un carnet et une tablette. Sa camarade montre l’un des documents à l’écran.",
+    "questions": [
+      "Quels objets utilise l’élève ?",
+      "Que montre sa camarade sur l’écran ?",
+      "Pourquoi vérifier la consigne avant de travailler ?"
+    ],
+    "learner": "un élève qui cherche la consigne",
+    "partner": "une camarade qui sait où trouver le document",
+    "place": "à la bibliothèque",
+    "task": "Demandez quel fichier ouvrir. Vérifiez que c’est bien le devoir pour demain.",
+    "model": "Je dois ouvrir quel document ? Celui du haut ? C’est bien le devoir pour demain ?",
+    "reply": "Oui, ouvre le document en haut à gauche. Il contient la consigne et les deux exercices.",
+    "captions": [
+      "Un élève tient un carnet et une tablette. Sa camarade montre l’un des documents à l’écran."
+    ]
+  },
+  {
+    "id": "demander-de-relire-un-texte",
+    "title": "Demander de relire un texte",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-de-relire-un-texte.webp"
+    ],
+    "description": "Un élève tend une feuille à son camarade. Un stylo et un cahier se trouvent sur la table.",
+    "questions": [
+      "Quel objet l’élève tend-il ?",
+      "Quels objets a déjà son camarade ?",
+      "Que peut-on vérifier en relisant un texte ?"
+    ],
+    "learner": "un élève qui vient de terminer un texte",
+    "partner": "un camarade qui fait la relecture",
+    "place": "en classe",
+    "task": "Demandez une relecture. Précisez ce que votre camarade doit vérifier.",
+    "model": "Tu peux relire mon texte, s’il te plaît ? Dis-moi surtout si on comprend bien ce qui se passe à la fin.",
+    "reply": "Oui. Je marque au crayon les endroits où j’ai des questions.",
+    "captions": [
+      "Un élève tend une feuille à son camarade. Un stylo et un cahier se trouvent sur la table."
+    ]
+  },
+  {
+    "id": "choisir-un-endroit-calme-pour-travailler",
+    "title": "Trouver une place calme pour travailler",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-un-endroit-calme-pour-travailler.webp"
+    ],
+    "description": "Une élève avec un cahier discute avec une bibliothécaire. Celle-ci lui montre un petit bureau libre.",
+    "questions": [
+      "Où sont les deux personnes ?",
+      "Que montre la bibliothécaire ?",
+      "Pourquoi l’élève cherche-t-elle une place seule ?"
+    ],
+    "learner": "une élève qui a besoin de se concentrer",
+    "partner": "la bibliothécaire",
+    "place": "à la bibliothèque",
+    "task": "Demandez une place calme pour terminer vos devoirs. Vérifiez combien de temps vous pouvez y rester.",
+    "model": "Je peux travailler à cette place ? Il me faut du calme pendant une demi-heure.",
+    "reply": "Oui. Cette place est libre jusqu’à la fermeture.",
+    "captions": [
+      "Une élève avec un cahier discute avec une bibliothécaire. Celle-ci lui montre un petit bureau libre."
+    ]
   }
 ]

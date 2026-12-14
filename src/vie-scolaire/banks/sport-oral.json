@@ -124,5 +124,93 @@
     "captions": [
       "Des élèves font une pause près d’un terrain. Une élève est assise devant une gourde."
     ]
+  },
+  {
+    "id": "verifier-l-equipement-pour-le-match",
+    "title": "Vérifier ses protections avant le match",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-verifier-l-equipement-pour-le-match.webp"
+    ],
+    "description": "Deux joueurs habillés pour le sport comparent des genouillères dans le vestiaire.",
+    "questions": [
+      "Qu’est-ce qu’ils comparent ?",
+      "Quel ballon voit-on sur le banc ?",
+      "Comment savoir si les protections sont à la bonne taille ?"
+    ],
+    "learner": "un joueur qui va jouer au volley",
+    "partner": "une camarade qui connaît le matériel",
+    "place": "au vestiaire",
+    "task": "Demandez à comparer vos genouillères avec celles de votre camarade. Expliquez pourquoi vous avez un doute.",
+    "model": "Les miennes glissent quand je plie le genou. Tu me montres comment vérifier la taille ?",
+    "reply": "Oui. Elles doivent rester en place quand tu plies le genou.",
+    "captions": [
+      "Deux joueurs habillés pour le sport comparent des genouillères dans le vestiaire."
+    ]
+  },
+  {
+    "id": "expliquer-l-exercice-d-echauffement",
+    "title": "Expliquer un geste d’échauffement",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-expliquer-l-exercice-d-echauffement.webp"
+    ],
+    "description": "Un élève s’appuie sur une barrière et recule un pied. Sa camarade regarde le mouvement.",
+    "questions": [
+      "Où se trouvent les élèves ?",
+      "Que fait l’élève près de la barrière ?",
+      "Que peut demander sa camarade avant d’essayer ?"
+    ],
+    "learner": "une élève qui apprend le geste",
+    "partner": "un camarade qui montre l’exercice",
+    "place": "près de la piste",
+    "task": "Demandez où placer le pied. Dites à votre camarade de refaire le mouvement lentement.",
+    "model": "Tu peux refaire le geste doucement ? Le pied de derrière reste au sol ?",
+    "reply": "Oui. Pose les mains sur la barrière et garde le talon au sol.",
+    "captions": [
+      "Un élève s’appuie sur une barrière et recule un pied. Sa camarade regarde le mouvement."
+    ]
+  },
+  {
+    "id": "demander-a-faire-une-pause",
+    "title": "Demander une pause pendant le basket",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-a-faire-une-pause.webp"
+    ],
+    "description": "Un élève boit sur le banc. Sa coéquipière reste debout avec le ballon.",
+    "questions": [
+      "Quel sport jouent-ils ?",
+      "Que tient l’élève assis ?",
+      "Que peuvent-ils décider avant de reprendre ?"
+    ],
+    "learner": "un élève qui aimerait souffler",
+    "partner": "une coéquipière qui tient le ballon",
+    "place": "dans le gymnase",
+    "task": "Dites que vous êtes fatigué. Demandez une pause et proposez de reprendre après.",
+    "model": "Je suis fatigué, je peux prendre deux minutes pour boire ? Après, je reviens jouer.",
+    "reply": "Oui. Je continue à m’entraîner ici et je t’attends.",
+    "captions": [
+      "Un élève boit sur le banc. Sa coéquipière reste debout avec le ballon."
+    ]
+  },
+  {
+    "id": "choisir-un-poste-dans-l-equipe",
+    "title": "Choisir un poste au football",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-un-poste-dans-l-equipe.webp"
+    ],
+    "description": "Une joueuse montre une place sur le dessin du terrain. L’entraîneur tient le tableau.",
+    "questions": [
+      "De quel sport s’agit-il ?",
+      "Que montre la joueuse ?",
+      "Pourquoi l’entraîneur utilise-t-il un plan ?"
+    ],
+    "learner": "une joueuse qui préfère défendre",
+    "partner": "un entraîneur qui place les joueuses",
+    "place": "au bord du terrain",
+    "task": "Dites quel poste vous voulez essayer. Demandez où vous placer pour défendre.",
+    "model": "J’aimerais jouer en défense pour ce match. Je me place près du but, sur le côté gauche ?",
+    "reply": "Oui, commence à gauche. Je te dirai si tu dois avancer.",
+    "captions": [
+      "Une joueuse montre une place sur le dessin du terrain. L’entraîneur tient le tableau."
+    ]
   }
 ]
