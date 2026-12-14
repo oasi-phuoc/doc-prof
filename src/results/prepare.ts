@@ -6,6 +6,7 @@ import { buildTcmCfrTestPages } from '@/tcm-cfr/test'
 import { buildTcmCscTestPages } from '@/tcm-csc/pages'
 import { blockPointsTotal, sumPointWeights } from '@/tpm/test'
 import { isA5DoubleFormat, pageForA5Half } from '@/components/generator/sheet-format'
+import { tcfSlotByTypeId, tcfTypeByTypeId } from '@/tcf/catalog'
 import type { Exercise, TestType } from './model'
 
 export function recipeTestType(recipe: FicheRecipe): TestType | undefined {
@@ -26,9 +27,12 @@ function exercises(pages: PageConfig[], seed: number, defaultPoints: number) {
       if (max <= 0 || block.exerciseIndex <= 0) return []
       const label = block.title.replace(/^Exercice\s+\d+\s*[.·:–—-]?\s*/i, '').trim()
       const position = block.exerciseIndex
+      const competence = config.domain.startsWith('tcf-')
+        ? (tcfSlotByTypeId[block.exerciseType] ?? tcfTypeByTypeId[block.exerciseType])?.competence
+        : undefined
       return [{
         id: crypto.randomUUID(), label: ('Ex. ' + position + (label ? ' · ' + label : '')).slice(0, 80).trim(),
-        semester: null, max,
+        semester: null, max, ...(competence && { competence }),
       } satisfies Exercise]
     })
     number += page.blocks.filter(block => block.exerciseIndex > 0).length

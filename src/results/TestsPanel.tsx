@@ -2,7 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { listFiches } from '@/fiches/api'
 import type { SavedFiche } from '@/fiches/recipe'
 import { isA5DoubleFormat } from '@/components/generator/sheet-format'
-import { TEST_TYPES, formatNumber, type Exercise, type Results, type Test, type TestType } from './model'
+import { TCF_COMPETENCES, TCF_COMPETENCE_DETAILS, TEST_TYPES, exerciseCompetence, formatNumber, isTcfCompetence,
+  type Exercise, type Results, type Test, type TestType } from './model'
 
 const newExercise = (index: number): Exercise => ({ id: crypto.randomUUID(), label: 'Exercice ' + index, semester: null, max: 1 })
 const newTest = (): Test => ({ id: crypto.randomUUID(), title: '', kind: 'TCM', threshold: 60, date: '', exercises: [newExercise(1)] })
@@ -19,6 +20,7 @@ export function TestsPanel({ data, activeId, onOpen, save, busy }: {
   const marks = Object.values(data.marks[form.id] ?? {})
   const used = (id: string) => marks.some(mark => mark.points[id] !== undefined)
   const source = sources?.find(fiche => fiche.id === sourceId)
+  const isTcf = form.kind === 'TCF'
   useEffect(() => {
     const test = data.tests.find(row => row.id === activeId)
     if (test) setForm(test)
@@ -59,7 +61,9 @@ export function TestsPanel({ data, activeId, onOpen, save, busy }: {
   async function submit(event: FormEvent) {
     event.preventDefault()
     setMessage('')
-    const next = { ...form, title: form.title.trim(), exercises: form.exercises.map(item => ({ ...item, label: item.label.trim() })) }
+    const next = { ...form, title: form.title.trim(), exercises: form.exercises.map(item => ({
+      ...item, label: item.label.trim(), ...(isTcf && { competence: exerciseCompetence(item) ?? null }),
+    })) }
     if (next.exercises.some(item => !item.label || marks.some(mark => (mark.points[item.id] ?? 0) > item.max))) {
       setMessage('Vérifiez les libellés et gardez un maximum au moins égal aux points déjà saisis.')
       return
@@ -101,16 +105,23 @@ export function TestsPanel({ data, activeId, onOpen, save, busy }: {
         <label>Date du test<input type="date" value={form.date} onChange={event => setForm({ ...form, date: event.target.value })} /></label>
         <label>Seuil d’acquisition (%)<input type="number" min={1} max={100} required value={form.threshold || ''} onChange={event => setForm({ ...form, threshold: Number(event.target.value) })} /></label>
       </div>
-      <p>Attribuez le semestre où la compétence est attendue. Les exercices à classer comptent dans le résultat global.</p>
+      <p>{isTcf ? 'Attribuez une compétence à chaque exercice. Les exercices à classer comptent dans le résultat global.'
+        : 'Attribuez le semestre où la compétence est attendue. Les exercices à classer comptent dans le résultat global.'}</p>
       <div className="results-table-scroll"><table className="results-table results-exercises">
-        <thead><tr><th scope="col">Exercice ou compétence</th><th scope="col">Points maximum</th><th scope="col">Semestre</th><th scope="col">Action</th></tr></thead>
+        <thead><tr><th scope="col">Exercice ou compétence</th><th scope="col">Points maximum</th><th scope="col">{isTcf ? 'Compétence' : 'Semestre'}</th><th scope="col">Action</th></tr></thead>
         <tbody>{form.exercises.map((item, index) => <tr key={item.id}>
           <td><input aria-label={'Libellé de l’exercice ' + (index + 1)} required maxLength={80} value={item.label} onChange={event => changeExercise(index, { label: event.target.value })} /></td>
           <td><input aria-label={'Points maximum de l’exercice ' + (index + 1)} type="number" step=".01" min=".01" max="999" required
             value={item.max || ''} onChange={event => changeExercise(index, { max: Number(event.target.value) })} /></td>
-          <td><select aria-label={'Semestre de l’exercice ' + (index + 1)} value={item.semester ?? ''} onChange={event => changeExercise(index, { semester: event.target.value === '1' ? 1 : event.target.value === '2' ? 2 : null })}>
+          <td>{isTcf ? <select aria-label={'Compétence de l’exercice ' + (index + 1)} value={exerciseCompetence(item) ?? ''} onChange={event => {
+            const { value } = event.target
+            changeExercise(index, { competence: isTcfCompetence(value) ? value : null })
+          }}>
+            <option value="">À classer</option>
+            {TCF_COMPETENCES.map(competence => <option key={competence} value={competence}>{TCF_COMPETENCE_DETAILS[competence].label}</option>)}
+          </select> : <select aria-label={'Semestre de l’exercice ' + (index + 1)} value={item.semester ?? ''} onChange={event => changeExercise(index, { semester: event.target.value === '1' ? 1 : event.target.value === '2' ? 2 : null })}>
             <option value="">À classer</option><option value="1">Semestre 1</option><option value="2">Semestre 2</option>
-          </select></td>
+          </select>}</td>
           <td><button type="button" className="topbar-text-btn" disabled={form.exercises.length === 1 || used(item.id)} title={used(item.id) ? 'Des points ont été saisis pour cet exercice' : undefined}
             onClick={() => setForm({ ...form, exercises: form.exercises.filter(row => row.id !== item.id) })}>Retirer</button></td>
         </tr>)}</tbody>

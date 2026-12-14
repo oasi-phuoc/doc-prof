@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf'
-import { exercisesFor, formatNumber, fullName, gradeFor, scoreFor, type Candidate, type Results, type Semester, type Test } from './model'
+import { competenceScores, exerciseCompetence, exercisesFor, exercisesInDisplayOrder, formatNumber, fullName, gradeFor,
+  scoreFor, TCF_COMPETENCES, TCF_COMPETENCE_DETAILS, type Candidate, type Results, type Semester, type Test } from './model'
 import type { ChartRow, ExerciseRow, PrintOptions } from './Charts'
 import { compareCompetences, groupProgress, progressFor } from './progress'
 
@@ -10,13 +11,14 @@ type Report = {
   roster: Candidate[]
   global: ChartRow[]
   term: ChartRow[]
+  competences?: ReturnType<typeof competenceScores>
   skills: ExerciseRow[]
   options: PrintOptions
   referenceIds?: string[]
   progressTests?: Test[]
 }
 
-export function createResultsPdf({ data, test, semester, roster, global, term, skills, options, referenceIds = [], progressTests }: Report) {
+export function createResultsPdf({ data, test, semester, roster, global, term, competences, skills, options, referenceIds = [], progressTests }: Report) {
   const doc = new jsPDF({ format: 'a4', unit: 'mm' })
   const width = 210
   const margin = 15
@@ -31,6 +33,8 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
   const format = options.format ?? 'synthesis'
   const synthesis = format !== 'individual'
   const progression = progressTests && progressTests.length > 1 ? progressTests : null
+  const isTcf = test.kind === 'TCF'
+  const exercises = exercisesInDisplayOrder(test)
   const latin = /^[\u0020-\u00ff\u0152\u0153\u2013\u2014\u2018-\u201d\u2022\u2026\u20ac\u202f]*$/u
   const canvas = typeof document === 'undefined' ? null : document.createElement('canvas')
   const context = canvas?.getContext('2d')
@@ -138,7 +142,7 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
     }
   }
 
-  function compactChart(title: string, rows: { label: string; rate: number | null; extra: string; second?: number | null }[], secondLabel?: string) {
+  function compactChart(title: string, rows: { label: string; rate: number | null; extra: string; second?: number | null; color?: string }[], secondLabel?: string) {
     if (rows.length === 0) return
     section(title)
     if (secondLabel) {
@@ -152,7 +156,7 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
       if (room(height)) text(title + ' (suite)', margin, y - 3, 10, true, violet)
       if (index % 2 === 0) doc.setFillColor('#f8f6fb').rect(margin, y, body, height, 'F')
       lines.forEach((line, lineIndex) => text(line, margin + 2, y + 3.6 + lineIndex * 3.3, 8, true))
-      bar(row.rate, margin + 73, y + 2.5, secondLabel ? 30 : 57, violet, progression ? undefined : test.threshold)
+      bar(row.rate, margin + 73, y + 2.5, secondLabel ? 30 : 57, row.color ?? violet, progression ? undefined : test.threshold)
       text(percent(row.rate), margin + (secondLabel ? 106 : 134), y + 4.1, 8)
       if (secondLabel) {
         bar(row.second ?? null, margin + 126, y + 2.5, 23, teal, test.threshold)
@@ -182,7 +186,7 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
   }
 
   page(true)
-  const termExercises = exercisesFor(test, semester)
+  const termExercises = isTcf ? [] : exercisesFor(test, semester)
   function totalFor(person: Candidate, exercises = test.exercises) {
     const score = scoreFor(exercises, marks[person.id])
     if (!score.entered) return '—'
@@ -241,7 +245,15 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
       label: `${row.label}${references.has(row.id) ? ' · Repère' : ''} · ${row.entered}/${row.candidates}`,
       rate: row.mean, second: term.find(entry => entry.id === row.id)?.mean, extra: '',
     })), termExercises.length ? `Semestre ${semester}` : undefined)
-    if (skills.length && roster.length && !options.points) {
+    if (isTcf) for (const { competence, rows } of competences ?? competenceScores(
+      [{ id: 'selection', label: 'Sélection', candidates: roster }], test, marks,
+    )) {
+      const { label, color } = TCF_COMPETENCE_DETAILS[competence]
+      compactChart(label, rows.map(row => ({
+        label: `${row.label}${references.has(row.id) ? ' · Repère' : ''}`, rate: row.mean, color, extra: `${row.entered}/${row.candidates}`,
+      })))
+    }
+    if (!isTcf && skills.length && roster.length && !options.points) {
       section(`Acquisition des compétences · semestre ${semester}`)
       table(['Exercice', 'Acquis', 'À travailler', 'Sans points'], [99, 22, 27, 32], skills.map(row => [
         row.label, String(row.acquired), String(row.entered - row.acquired), String(row.total - row.entered),
@@ -251,19 +263,23 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
 
   if (synthesis && !progression && options.totals && roster.length) {
     section('Points et notes')
-    table(['Candidat', 'Classe', 'Niveau', 'Total global', 'Semestre ' + semester, 'Note / 6'], [57, 23, 17, 32, 32, 19],
+    if (isTcf) table(['Candidat', 'Classe', 'Total', ...TCF_COMPETENCES, 'Note / 6'], [46, 21, 21, 19, 19, 19, 19, 16],
+      roster.map(person => [fullName(person), person.className, totalFor(person),
+        ...TCF_COMPETENCES.map(competence => totalFor(person, exercisesFor(test, competence))),
+        gradeFor(scoreFor(test.exercises, marks[person.id])) || '—']))
+    else table(['Candidat', 'Classe', 'Niveau', 'Total global', 'Semestre ' + semester, 'Note / 6'], [57, 23, 17, 32, 32, 19],
       roster.map(person => [fullName(person), person.className, person.level, totalFor(person), totalFor(person, termExercises), gradeFor(scoreFor(test.exercises, marks[person.id])) || '—']))
   }
 
   if (synthesis && !progression && options.points && roster.length) {
     section('Barème des exercices')
-    table(['N°', 'Exercice', 'Max.', 'Sem.', 'Acquisition'], [12, 91, 19, 19, 39], test.exercises.map((item, index) => {
+    table(['N°', 'Exercice', 'Max.', isTcf ? 'Comp.' : 'Sem.', 'Acquisition'], [12, 91, 19, 19, 39], exercises.map((item, index) => {
       const stats = skills.find(row => row.id === item.id)
-      return [String(index + 1), item.label, formatNumber(item.max), item.semester ? String(item.semester) : '—',
+      return [String(index + 1), item.label, formatNumber(item.max), (isTcf ? exerciseCompetence(item) : item.semester)?.toString() ?? '—',
         stats ? `${stats.acquired}/${stats.entered} acquis · ${stats.total - stats.entered} sans points` : '—']
     }))
-    for (let offset = 0; offset < test.exercises.length; offset += 10) {
-      const items = test.exercises.slice(offset, offset + 10)
+    for (let offset = 0; offset < exercises.length; offset += 10) {
+      const items = exercises.slice(offset, offset + 10)
       section('Points par exercice · ' + (offset + 1) + ' à ' + (offset + items.length))
       table(['Candidat · classe', ...items.map((_, n) => String(offset + n + 1))],
         [54, ...items.map(() => 126 / items.length)], roster.map(person => [
@@ -298,16 +314,22 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
       }
 
       if (options.totals) {
-        table(['Total global', 'Semestre 1', 'Semestre 2', 'Note / 6'], [46, 46, 46, 42], [[
+        if (isTcf) table(['Total global', ...TCF_COMPETENCES, 'Note / 6'], [34, 29, 29, 29, 29, 30], [[
+          totalFor(person), ...TCF_COMPETENCES.map(competence => totalFor(person, exercisesFor(test, competence))),
+          gradeFor(scoreFor(test.exercises, mark)) || '—',
+        ]])
+        else table(['Total global', 'Semestre 1', 'Semestre 2', 'Note / 6'], [46, 46, 46, 42], [[
           totalFor(person), totalFor(person, exercisesFor(test, 1)), totalFor(person, exercisesFor(test, 2)), gradeFor(scoreFor(test.exercises, mark)) || '—',
         ]])
       }
 
       if (options.charts) {
-        const overview = (['global', 1, 2] as const).flatMap(period => {
+        const periods = isTcf ? ['global', ...TCF_COMPETENCES] as const : ['global', 1, 2] as const
+        const overview = periods.flatMap(period => {
           const score = scoreFor(exercisesFor(test, period), mark)
-          return score.max ? [{ label: period === 'global' ? 'Résultat global' : `Semestre ${period}`, rate: score.percentage,
-            extra: `${score.entered}/${score.total} saisis` }] : []
+          const skill = period !== 'global' && typeof period !== 'number' ? TCF_COMPETENCE_DETAILS[period] : undefined
+          return score.max || skill ? [{ label: skill?.label ?? (period === 'global' ? 'Résultat global' : `Semestre ${period}`),
+            rate: score.percentage, color: skill?.color, extra: score.max ? `${score.entered}/${score.total} saisis` : '—' }] : []
         })
         const benchmarks = global.filter(row => references.has(row.id) && row.id !== `candidat:${person.id}`)
         compactChart(`Résultats · seuil ${formatNumber(test.threshold)} %`, overview)
@@ -317,11 +339,12 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
       }
 
       if (options.points) {
-        compactDetails('Points par exercice', test.exercises.map(item => {
+        compactDetails('Points par exercice', exercises.map(item => {
           const value = mark?.points[item.id]
           const achieved = value !== undefined && value / item.max * 100 + 1e-9 >= test.threshold
           const status = value === undefined ? 'Sans points' : achieved ? 'Acquis' : 'À travailler'
-          return { label: item.label, value: `${value === undefined ? '—' : formatNumber(value)}/${formatNumber(item.max)} pt · ${status}${item.semester ? ` · S${item.semester}` : ''}`,
+          const classification = isTcf ? exerciseCompetence(item) : item.semester ? 'S' + item.semester : undefined
+          return { label: item.label, value: `${value === undefined ? '—' : formatNumber(value)}/${formatNumber(item.max)} pt · ${status}${classification ? ` · ${classification}` : ''}`,
             color: value === undefined ? ink : achieved ? teal : '#993635' }
         }))
       }

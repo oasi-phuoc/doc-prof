@@ -1,4 +1,5 @@
-import { gradeFor, scoreFor, type Candidate, type Exercise, type Results, type Test } from './model'
+import { exercisesFor, gradeFor, scoreFor, TCF_COMPETENCES, TCF_COMPETENCE_DETAILS,
+  type Candidate, type Exercise, type Results, type Test } from './model'
 
 export function sessionDate(date: string) {
   const parsed = new Date(date + 'T00:00:00Z')
@@ -50,6 +51,19 @@ function exercisesByLabel(test: Test) {
 }
 
 export function compareCompetences(data: Results, candidates: Candidate[], previous: Test, latest: Test) {
+  if (previous.kind === 'TCF' && latest.kind === 'TCF') return TCF_COMPETENCES.map(competence => {
+    const first = exercisesFor(previous, competence)
+    const last = exercisesFor(latest, competence)
+    const scores = candidates.flatMap(person => {
+      const before = scoreFor(first, data.marks[previous.id]?.[person.id]).percentage
+      const after = scoreFor(last, data.marks[latest.id]?.[person.id]).percentage
+      return before === null || after === null ? [] : [{ before, after }]
+    })
+    const before = average(scores.map(row => row.before))
+    const after = average(scores.map(row => row.after))
+    return { label: TCF_COMPETENCE_DETAILS[competence].label, count: scores.length, before, after,
+      change: before === null || after === null ? null : delta(after, before) }
+  })
   const previousExercises = exercisesByLabel(previous)
   return Array.from(exercisesByLabel(latest)).flatMap(([label, exercise]) => {
     const earlier = previousExercises.get(label)
