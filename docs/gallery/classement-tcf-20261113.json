@@ -31707,6 +31707,215 @@
       ],
       "sha256": "30242425fe295830cf79c5cfb4d198772b51186487727bfc7d9ca790f965aa09",
       "review_note": "Vu après reprise : même homme à chemise moutarde et sac olive que les variantes marche/vélo ; voiture et corps entiers, portière avant ouverte avec charnières à son bord avant, portière arrière fermée ; regard et parole échangés avec le conducteur, passage libre sans corps traversant la porte."
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/plante.webp",
+      "label": "Plante verte en pot crème",
+      "types": [
+        "Végétal"
+      ],
+      "themes": [
+        "Nature et animaux",
+        "Style TCF validé"
+      ],
+      "sha256": "b9fb2d848d7fdf56de562934abee30259c1f6222f626f8f3aa96e3c4a754dfe0",
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Plante d’intérieur et pot crème lisibles à la taille des réponses.",
+      "references": [
+        {
+          "path": "/docs/tcf/references/objet-detoure-tcf.webp",
+          "sha256": "9013aaa932ea42f2c5f6af358733b9db5e00b81b472d1a0c9f76663e8fbde6f9"
+        }
+      ]
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/bobine-de-ficelle.webp",
+      "label": "Bobine de ficelle beige",
+      "types": [
+        "Objet"
+      ],
+      "themes": [
+        "Objets du quotidien",
+        "Style TCF validé"
+      ],
+      "sha256": "fc7f57a522edd89a39b69c167ac866751e9e072e6e1326a29717aed5e52db243",
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Bobine verticale et brin visibles.",
+      "references": [
+        {
+          "path": "/docs/tcf/references/objet-detoure-tcf.webp",
+          "sha256": "9013aaa932ea42f2c5f6af358733b9db5e00b81b472d1a0c9f76663e8fbde6f9"
+        }
+      ]
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/comptoir.webp",
+      "label": "Comptoir beige et bleu avec plateau en bois",
+      "types": [
+        "Objet"
+      ],
+      "themes": [
+        "Mobilier",
+        "Style TCF validé"
+      ],
+      "sha256": "bcfca74d913f1cfcff5c168b1516b1b3d9a7c9d4870e26fae1f5ee19e3c7a559",
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Plateau de bois et devanture beige bordée de bleu.",
+      "references": [
+        {
+          "path": "/docs/tcf/references/objet-detoure-tcf.webp",
+          "sha256": "9013aaa932ea42f2c5f6af358733b9db5e00b81b472d1a0c9f76663e8fbde6f9"
+        }
+      ]
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/commode.webp",
+      "label": "Commode en bois à trois tiroirs",
+      "types": [
+        "Objet"
+      ],
+      "themes": [
+        "Mobilier",
+        "Style TCF validé"
+      ],
+      "sha256": "4ea4139f1f998af1d20d36c586f777b2bf9086a2c0a27a11f530269479cae7c1",
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Trois tiroirs et leurs poignées visibles de face.",
+      "references": [
+        {
+          "path": "/docs/tcf/references/objet-detoure-tcf.webp",
+          "sha256": "9013aaa932ea42f2c5f6af358733b9db5e00b81b472d1a0c9f76663e8fbde6f9"
+        }
+      ]
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/porte-manteau.webp",
+      "label": "Porte-manteau sur pied en bois",
+      "types": [
+        "Objet"
+      ],
+      "themes": [
+        "Mobilier",
+        "Style TCF validé"
+      ],
+      "sha256": "e4edbbca1f0af2cdbb24c8ebbb2fbadf61e530d68cb390e7d1f059507961b1ec",
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Pied et crochets dégagés.",
+      "references": [
+        {
+          "path": "/docs/tcf/references/objet-detoure-tcf.webp",
+          "sha256": "9013aaa932ea42f2c5f6af358733b9db5e00b81b472d1a0c9f76663e8fbde6f9"
+        }
+      ]
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/machine-a-coudre.webp",
+      "label": "Machine à coudre ivoire",
+      "types": [
+        "Objet"
+      ],
+      "themes": [
+        "Objets du quotidien",
+        "Style TCF validé"
+      ],
+      "sha256": "caafe3b1dec970c597422a2b53b594e71ff1660bdd3f9ac6a8c92a83c72c4d48",
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Ouverture, aiguille et molette visibles.",
+      "references": [
+        {
+          "path": "/docs/tcf/references/objet-detoure-tcf.webp",
+          "sha256": "9013aaa932ea42f2c5f6af358733b9db5e00b81b472d1a0c9f76663e8fbde6f9"
+        }
+      ]
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/couverture.webp",
+      "label": "Couverture de pique-nique à carreaux rouges et blancs",
+      "types": [
+        "Objet"
+      ],
+      "themes": [
+        "Pique-nique",
+        "Style TCF validé"
+      ],
+      "sha256": "cd8ab76e75cda7d4dba38722a4f07fb997fc39d78d0672467c0f92a9e375d2d3",
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Motif à carreaux et silhouette de la couverture dépliée.",
+      "references": [
+        {
+          "path": "/docs/tcf/references/objet-detoure-tcf.webp",
+          "sha256": "9013aaa932ea42f2c5f6af358733b9db5e00b81b472d1a0c9f76663e8fbde6f9"
+        }
+      ]
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/pommes.webp",
+      "label": "Trois pommes rouges",
+      "types": [
+        "Fruit"
+      ],
+      "themes": [
+        "Alimentation et boissons",
+        "Style TCF validé"
+      ],
+      "sha256": "7a2c742d5e43b091b1b6cf688271ae8ff25fa335616ba7f7758a9a6f805142af",
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Trois fruits distincts, disposés en groupe.",
+      "references": [
+        {
+          "path": "/docs/tcf/references/objet-detoure-tcf.webp",
+          "sha256": "9013aaa932ea42f2c5f6af358733b9db5e00b81b472d1a0c9f76663e8fbde6f9"
+        }
+      ]
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/oranges.webp",
+      "label": "Trois oranges avec feuilles",
+      "types": [
+        "Fruit"
+      ],
+      "themes": [
+        "Alimentation et boissons",
+        "Style TCF validé"
+      ],
+      "sha256": "19bf4aa115cabd4795d7d2dc23fe367d42b8ae866a968ca1ba80ddb12dd82869",
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Groupe de trois agrumes avec feuilles vertes.",
+      "references": [
+        {
+          "path": "/docs/tcf/references/objet-detoure-tcf.webp",
+          "sha256": "9013aaa932ea42f2c5f6af358733b9db5e00b81b472d1a0c9f76663e8fbde6f9"
+        }
+      ]
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/arbre.webp",
+      "label": "Arbre feuillu vert",
+      "types": [
+        "Végétal"
+      ],
+      "themes": [
+        "Nature et animaux",
+        "Style TCF validé"
+      ],
+      "sha256": "b3c29b54c30f3fcf325f4c17c771f22f9124e4a852d5cdef3e9d15f7da5ed213",
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Tronc et cime visibles en entier.",
+      "references": [
+        {
+          "path": "/docs/tcf/references/objet-detoure-tcf.webp",
+          "sha256": "9013aaa932ea42f2c5f6af358733b9db5e00b81b472d1a0c9f76663e8fbde6f9"
+        }
+      ]
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/cartons-bruns.webp",
+      "label": "Deux cartons bruns fermés",
+      "types": [
+        "Objet"
+      ],
+      "themes": [
+        "Objets du quotidien",
+        "Style TCF validé"
+      ],
+      "sha256": "f8101704dec0c93fbe46411025f93f0886ff85c1ed6957771618f25db8593812",
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Deux cartons fermés de tailles différentes.",
+      "references": [
+        {
+          "path": "/docs/tcf/references/objet-detoure-tcf.webp",
+          "sha256": "9013aaa932ea42f2c5f6af358733b9db5e00b81b472d1a0c9f76663e8fbde6f9"
+        }
+      ]
     }
   ],
   "replacements": [

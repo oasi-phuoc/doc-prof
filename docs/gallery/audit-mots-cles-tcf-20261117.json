@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 12840,
-    "visually_reviewed": 9298,
+    "total": 12851,
+    "visually_reviewed": 9309,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 179,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 6885,
+      "TCF": 6896,
       "Vocabulaire": 2224,
       "Vie scolaire": 468
     }
@@ -225800,6 +225800,241 @@
         "method": "Illustration originale générée, détourée et exportée séparément",
         "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
       }
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/plante.webp",
+      "sha256": "b9fb2d848d7fdf56de562934abee30259c1f6222f626f8f3aa96e3c4a754dfe0",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Plante verte en pot crème",
+      "previous_keywords": "",
+      "current_label": "Plante verte en pot crème",
+      "current_keywords": "plante feuilles vert pot céramique crème",
+      "visual_label": "Plante verte en pot crème",
+      "visual_keywords": [
+        "plante",
+        "feuilles",
+        "vert",
+        "pot",
+        "céramique",
+        "crème"
+      ],
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Plante d’intérieur et pot crème lisibles à la taille des réponses.",
+      "review_date": "2026-12-14"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/bobine-de-ficelle.webp",
+      "sha256": "fc7f57a522edd89a39b69c167ac866751e9e072e6e1326a29717aed5e52db243",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Bobine de ficelle beige",
+      "previous_keywords": "",
+      "current_label": "Bobine de ficelle beige",
+      "current_keywords": "bobine ficelle cordelette jute beige emballage",
+      "visual_label": "Bobine de ficelle beige",
+      "visual_keywords": [
+        "bobine",
+        "ficelle",
+        "cordelette",
+        "jute",
+        "beige",
+        "emballage"
+      ],
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Bobine verticale et brin visibles.",
+      "review_date": "2026-12-14"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/comptoir.webp",
+      "sha256": "bcfca74d913f1cfcff5c168b1516b1b3d9a7c9d4870e26fae1f5ee19e3c7a559",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Comptoir beige et bleu avec plateau en bois",
+      "previous_keywords": "",
+      "current_label": "Comptoir beige et bleu avec plateau en bois",
+      "current_keywords": "comptoir guichet accueil meuble beige bleu plateau bois",
+      "visual_label": "Comptoir beige et bleu avec plateau en bois",
+      "visual_keywords": [
+        "comptoir",
+        "guichet",
+        "accueil",
+        "meuble",
+        "beige",
+        "bleu",
+        "plateau",
+        "bois"
+      ],
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Plateau de bois et devanture beige bordée de bleu.",
+      "review_date": "2026-12-14"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/commode.webp",
+      "sha256": "4ea4139f1f998af1d20d36c586f777b2bf9086a2c0a27a11f530269479cae7c1",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Commode en bois à trois tiroirs",
+      "previous_keywords": "",
+      "current_label": "Commode en bois à trois tiroirs",
+      "current_keywords": "commode meuble bois tiroirs poignées trois",
+      "visual_label": "Commode en bois à trois tiroirs",
+      "visual_keywords": [
+        "commode",
+        "meuble",
+        "bois",
+        "tiroirs",
+        "poignées",
+        "trois"
+      ],
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Trois tiroirs et leurs poignées visibles de face.",
+      "review_date": "2026-12-14"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/porte-manteau.webp",
+      "sha256": "e4edbbca1f0af2cdbb24c8ebbb2fbadf61e530d68cb390e7d1f059507961b1ec",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Porte-manteau sur pied en bois",
+      "previous_keywords": "",
+      "current_label": "Porte-manteau sur pied en bois",
+      "current_keywords": "porte-manteau patère pied bois crochets meuble",
+      "visual_label": "Porte-manteau sur pied en bois",
+      "visual_keywords": [
+        "porte-manteau",
+        "patère",
+        "pied",
+        "bois",
+        "crochets",
+        "meuble"
+      ],
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Pied et crochets dégagés.",
+      "review_date": "2026-12-14"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/machine-a-coudre.webp",
+      "sha256": "caafe3b1dec970c597422a2b53b594e71ff1660bdd3f9ac6a8c92a83c72c4d48",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Machine à coudre ivoire",
+      "previous_keywords": "",
+      "current_label": "Machine à coudre ivoire",
+      "current_keywords": "machine à coudre couture ivoire aiguille molette pied presseur",
+      "visual_label": "Machine à coudre ivoire",
+      "visual_keywords": [
+        "machine à coudre",
+        "couture",
+        "ivoire",
+        "aiguille",
+        "molette",
+        "pied presseur"
+      ],
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Ouverture, aiguille et molette visibles.",
+      "review_date": "2026-12-14"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/couverture.webp",
+      "sha256": "cd8ab76e75cda7d4dba38722a4f07fb997fc39d78d0672467c0f92a9e375d2d3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Couverture de pique-nique à carreaux rouges et blancs",
+      "previous_keywords": "",
+      "current_label": "Couverture de pique-nique à carreaux rouges et blancs",
+      "current_keywords": "couverture nappe pique-nique vichy carreaux rouge blanc tissu",
+      "visual_label": "Couverture de pique-nique à carreaux rouges et blancs",
+      "visual_keywords": [
+        "couverture",
+        "nappe",
+        "pique-nique",
+        "vichy",
+        "carreaux",
+        "rouge",
+        "blanc",
+        "tissu"
+      ],
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Motif à carreaux et silhouette de la couverture dépliée.",
+      "review_date": "2026-12-14"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/pommes.webp",
+      "sha256": "7a2c742d5e43b091b1b6cf688271ae8ff25fa335616ba7f7758a9a6f805142af",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Trois pommes rouges",
+      "previous_keywords": "",
+      "current_label": "Trois pommes rouges",
+      "current_keywords": "pommes pomme fruit rouge trois",
+      "visual_label": "Trois pommes rouges",
+      "visual_keywords": [
+        "pommes",
+        "pomme",
+        "fruit",
+        "rouge",
+        "trois"
+      ],
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Trois fruits distincts, disposés en groupe.",
+      "review_date": "2026-12-14"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/oranges.webp",
+      "sha256": "19bf4aa115cabd4795d7d2dc23fe367d42b8ae866a968ca1ba80ddb12dd82869",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Trois oranges avec feuilles",
+      "previous_keywords": "",
+      "current_label": "Trois oranges avec feuilles",
+      "current_keywords": "oranges orange agrume fruit feuilles trois",
+      "visual_label": "Trois oranges avec feuilles",
+      "visual_keywords": [
+        "oranges",
+        "orange",
+        "agrume",
+        "fruit",
+        "feuilles",
+        "trois"
+      ],
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Groupe de trois agrumes avec feuilles vertes.",
+      "review_date": "2026-12-14"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/arbre.webp",
+      "sha256": "b3c29b54c30f3fcf325f4c17c771f22f9124e4a852d5cdef3e9d15f7da5ed213",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Arbre feuillu vert",
+      "previous_keywords": "",
+      "current_label": "Arbre feuillu vert",
+      "current_keywords": "arbre feuillage feuilles tronc branches vert",
+      "visual_label": "Arbre feuillu vert",
+      "visual_keywords": [
+        "arbre",
+        "feuillage",
+        "feuilles",
+        "tronc",
+        "branches",
+        "vert"
+      ],
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Tronc et cime visibles en entier.",
+      "review_date": "2026-12-14"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/objets/reperage/cartons-bruns.webp",
+      "sha256": "f8101704dec0c93fbe46411025f93f0886ff85c1ed6957771618f25db8593812",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux cartons bruns fermés",
+      "previous_keywords": "",
+      "current_label": "Deux cartons bruns fermés",
+      "current_keywords": "cartons boîtes colis brun ruban adhésif emballage deux",
+      "visual_label": "Deux cartons bruns fermés",
+      "visual_keywords": [
+        "cartons",
+        "boîtes",
+        "colis",
+        "brun",
+        "ruban adhésif",
+        "emballage",
+        "deux"
+      ],
+      "review_note": "Illustration individuelle. Transparence et silhouette contrôlées sur fonds clair et sombre. Deux cartons fermés de tailles différentes.",
+      "review_date": "2026-12-14"
     }
   ]
 }
