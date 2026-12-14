@@ -574,5 +574,61 @@
       "Son camarade lui donne un nouveau bâton.",
       "Elle colle le papier sur le dessin."
     ]
+  },
+  {
+    "id": "emprunter-des-ciseaux-ronds",
+    "title": "Emprunter des ciseaux pour découper une feuille",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-des-ciseaux-ronds-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-des-ciseaux-ronds-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-des-ciseaux-ronds-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-des-ciseaux-ronds-04.webp"
+    ],
+    "description": "Une élève prend une feuille jaune. Elle demande des ciseaux à son camarade. Il lui tend les ciseaux par les poignées. L’élève découpe la feuille.",
+    "questions": [
+      "De quelle couleur est la feuille ?",
+      "Quel outil le garçon prête-t-il ?",
+      "Que fait l’élève avec les ciseaux ?"
+    ],
+    "learner": "une élève qui doit découper une feuille",
+    "partner": "un camarade qui a des ciseaux",
+    "place": "à la table d’arts",
+    "task": "Demandez les ciseaux à votre camarade. Dites ce que vous voulez découper.",
+    "model": "Tu me prêtes tes ciseaux ? Je veux découper la feuille jaune.",
+    "reply": "Oui, tiens. Je les reprendrai après le découpage.",
+    "captions": [
+      "Une élève prend une feuille jaune.",
+      "Elle demande des ciseaux à son camarade.",
+      "Il lui tend les ciseaux par les poignées.",
+      "L’élève découpe la feuille."
+    ]
+  },
+  {
+    "id": "changer-la-cartouche-du-stylo",
+    "title": "Changer la cartouche d’un stylo",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-changer-la-cartouche-du-stylo-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-changer-la-cartouche-du-stylo-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-changer-la-cartouche-du-stylo-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-changer-la-cartouche-du-stylo-04.webp"
+    ],
+    "description": "Une élève essaie d’écrire dans son cahier. Son camarade lui montre une cartouche. Elle place la cartouche dans le stylo. Elle écrit à nouveau avec le stylo.",
+    "questions": [
+      "Avec quoi l’élève essaie-t-elle d’écrire ?",
+      "Quel petit objet le garçon lui montre-t-il ?",
+      "Que fait l’élève pour vérifier que le stylo marche ?"
+    ],
+    "learner": "une élève dont le stylo n’écrit plus",
+    "partner": "un camarade qui a une cartouche",
+    "place": "en classe",
+    "task": "Dites que le stylo n’écrit plus. Demandez une cartouche.",
+    "model": "Mon stylo n’écrit plus. Tu as une cartouche de rechange ?",
+    "reply": "Oui. Mets celle-ci dans ton stylo, puis essaie d’écrire.",
+    "captions": [
+      "Une élève essaie d’écrire dans son cahier.",
+      "Son camarade lui montre une cartouche.",
+      "Elle place la cartouche dans le stylo.",
+      "Elle écrit à nouveau avec le stylo."
+    ]
   }
 ]

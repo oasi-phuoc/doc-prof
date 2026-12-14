@@ -378,5 +378,89 @@
       "L’élève montre le temps qui reste pendant que son camarade colle la dernière pièce.",
       "Ils terminent la maquette avant la fin du temps."
     ]
+  },
+  {
+    "id": "prevoir-le-reveil-pour-le-lendemain",
+    "title": "Régler son réveil pour le matin",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-prevoir-le-reveil-pour-le-lendemain-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-prevoir-le-reveil-pour-le-lendemain-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-prevoir-le-reveil-pour-le-lendemain-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-prevoir-le-reveil-pour-le-lendemain-04.webp"
+    ],
+    "description": "Une élève consulte son emploi du temps. Une adulte lui montre un réveil. L’élève règle le réveil. Elle prépare son sac pour le lendemain.",
+    "questions": [
+      "Quel objet montre l’adulte ?",
+      "Pourquoi l’élève règle-t-elle son réveil ?",
+      "Que prépare-t-elle près du lit ?"
+    ],
+    "learner": "une élève qui doit se lever tôt",
+    "partner": "une adulte qui lui rappelle l’heure",
+    "place": "dans la chambre",
+    "task": "Demandez à quelle heure régler le réveil. Répétez l’heure.",
+    "model": "Je règle le réveil à six heures ? J’ai le temps de préparer mes affaires après ?",
+    "reply": "Oui. Règle-le à six heures et prépare déjà ton sac ce soir.",
+    "captions": [
+      "Une élève consulte son emploi du temps.",
+      "Une adulte lui montre un réveil.",
+      "L’élève règle le réveil.",
+      "Elle prépare son sac pour le lendemain."
+    ]
+  },
+  {
+    "id": "fixer-l-heure-de-la-repetition",
+    "title": "Fixer l’heure de la répétition de musique",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-fixer-l-heure-de-la-repetition-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fixer-l-heure-de-la-repetition-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fixer-l-heure-de-la-repetition-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fixer-l-heure-de-la-repetition-04.webp"
+    ],
+    "description": "Deux élèves se retrouvent près de la salle de musique. Ils ouvrent leurs agendas. Ils comparent les heures et choisissent une case. Ils se retrouvent sur scène avec leurs instruments.",
+    "questions": [
+      "Que comparent les deux élèves ?",
+      "Quelle heure est marquée sur leurs agendas ?",
+      "Que font-ils sur scène à la fin ?"
+    ],
+    "learner": "une élève qui veut fixer la répétition",
+    "partner": "un camarade qui joue avec elle",
+    "place": "près de la salle de musique",
+    "task": "Proposez quatre heures pour répéter. Confirmez le lieu.",
+    "model": "On répète à quatre heures ? On se retrouve sur la scène ?",
+    "reply": "Oui, quatre heures sur la scène. J’apporte mon violon.",
+    "captions": [
+      "Deux élèves se retrouvent près de la salle de musique.",
+      "Ils ouvrent leurs agendas.",
+      "Ils comparent les heures et choisissent une case.",
+      "Ils se retrouvent sur scène avec leurs instruments."
+    ]
+  },
+  {
+    "id": "noter-l-heure-de-l-entrainement",
+    "title": "Noter l’heure de l’entraînement",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-noter-l-heure-de-l-entrainement-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-noter-l-heure-de-l-entrainement-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-noter-l-heure-de-l-entrainement-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-noter-l-heure-de-l-entrainement-04.webp"
+    ],
+    "description": "Deux élèves arrivent au gymnase. L’entraîneur montre l’horloge et le planning. Un élève note l’heure dans son carnet. Ils reviennent pour l’entraînement avec leurs affaires.",
+    "questions": [
+      "Où arrivent les élèves ?",
+      "Quels objets l’entraîneur montre-t-il ?",
+      "Où l’élève note-t-il l’heure ?"
+    ],
+    "learner": "un élève qui veut assister à l’entraînement",
+    "partner": "un entraîneur qui indique l’heure",
+    "place": "au gymnase",
+    "task": "Demandez à quelle heure commence l’entraînement. Dites que vous notez l’heure.",
+    "model": "L’entraînement commence à dix heures ? D’accord, je note dix heures dans mon carnet.",
+    "reply": "Oui, à dix heures. Prends tes affaires de sport.",
+    "captions": [
+      "Deux élèves arrivent au gymnase.",
+      "L’entraîneur montre l’horloge et le planning.",
+      "Un élève note l’heure dans son carnet.",
+      "Ils reviennent pour l’entraînement avec leurs affaires."
+    ]
   }
 ]

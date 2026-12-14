@@ -518,5 +518,61 @@
       "Ils ferment leurs cahiers.",
       "Ils rangent leurs cahiers et leurs crayons dans leurs affaires."
     ]
+  },
+  {
+    "id": "plier-la-feuille-en-deux",
+    "title": "Plier une feuille en deux",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-plier-la-feuille-en-deux-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-plier-la-feuille-en-deux-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-plier-la-feuille-en-deux-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-plier-la-feuille-en-deux-04.webp"
+    ],
+    "description": "Une animatrice donne une feuille à chaque personne. Ils prennent la feuille par deux coins. Ils rapprochent les deux bords et appuient sur le pli. Ils posent les feuilles pliées côte à côte.",
+    "questions": [
+      "Que distribue l’animatrice ?",
+      "Qu’est-ce que les deux personnes rapprochent ?",
+      "Où posent-elles les feuilles pliées ?"
+    ],
+    "learner": "un apprenant qui découvre le pliage",
+    "partner": "un partenaire qui suit le modèle",
+    "place": "dans l’atelier",
+    "task": "Expliquez comment plier la feuille en deux. Dites ce qu’il faut faire avec le pli.",
+    "model": "Je rapproche les deux bords. Après, j’appuie sur le pli.",
+    "reply": "Oui, vérifie que les coins se touchent avant d’appuyer.",
+    "captions": [
+      "Une animatrice donne une feuille à chaque personne.",
+      "Ils prennent la feuille par deux coins.",
+      "Ils rapprochent les deux bords et appuient sur le pli.",
+      "Ils posent les feuilles pliées côte à côte."
+    ]
+  },
+  {
+    "id": "dessiner-une-fleche-vers-la-droite",
+    "title": "Dessiner une flèche vers la droite",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-dessiner-une-fleche-vers-la-droite-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-dessiner-une-fleche-vers-la-droite-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-dessiner-une-fleche-vers-la-droite-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-dessiner-une-fleche-vers-la-droite-04.webp"
+    ],
+    "description": "L’enseignant montre une flèche bleue. Une élève montre le côté droit de la feuille. Son camarade dessine une flèche bleue. Ils comparent le dessin avec le modèle.",
+    "questions": [
+      "Que montre l’enseignant ?",
+      "Quel côté l’élève montre-t-elle ?",
+      "Dans quelle direction la flèche pointe-t-elle ?"
+    ],
+    "learner": "un élève qui recopie une flèche",
+    "partner": "une camarade qui observe le modèle",
+    "place": "en classe",
+    "task": "Demandez de quel côté va la pointe. Dites de quelle couleur vous dessinez la flèche.",
+    "model": "La pointe va à droite ? Je dessine la flèche en bleu.",
+    "reply": "Oui, la pointe est à droite comme sur la carte.",
+    "captions": [
+      "L’enseignant montre une flèche bleue.",
+      "Une élève montre le côté droit de la feuille.",
+      "Son camarade dessine une flèche bleue.",
+      "Ils comparent le dessin avec le modèle."
+    ]
   }
 ]

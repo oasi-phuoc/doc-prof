@@ -2,14 +2,16 @@
 
 ## Production orale du 14 décembre 2026
 
-Le générateur propose **457 sujets de production orale sur 500**, réemplois compris. 348 nouveaux sujets utilisent 690 illustrations. Les récits A1 présentent quatre scènes successives. Les situations A2 et B1 s’appuient sur une scène. Chaque sujet propose des questions d’observation et un échange à jouer.
+Le générateur propose **464 sujets de production orale sur 500**, réemplois compris. 355 nouveaux sujets utilisent 718 illustrations. Chaque nouvelle illustration est un fichier WebP individuel de 716 × 537 pixels au format paysage 4:3. Les nouveaux récits A1 présentent quatre scènes successives. Les nouvelles situations A2 et B1 s’appuient sur une scène. Chaque nouveau sujet propose des questions d’observation et un échange à jouer.
+
+Deux scènes réutilisées, « Choisir une nouvelle heure de départ » et « S’inscrire à un cours du soir », ont été recadrées en 4:3. Quinze banques atteignent 25 sujets. Il reste 36 sujets A1 à ajouter dans les cinq banques indiquées ci-dessous.
 
 | Thème | Sujets disponibles | Nouveaux sujets | Nouvelles illustrations |
 |---|---:|---:|---:|
 | [Règlement de l’école](../../src/vie-scolaire/banks/reglement-oral.json) | 19 / 25 | 16 | 64 |
-| [Consignes de classe](../../src/vie-scolaire/banks/consignes-oral.json) | 19 / 25 | 17 | 68 |
-| [Matériel scolaire](../../src/vie-scolaire/banks/materiel-oral.json) | 23 / 25 | 19 | 76 |
-| [Lire et dire l’heure](../../src/vie-scolaire/banks/heure-oral.json) | 19 / 25 | 12 | 48 |
+| [Consignes de classe](../../src/vie-scolaire/banks/consignes-oral.json) | 21 / 25 | 19 | 76 |
+| [Matériel scolaire](../../src/vie-scolaire/banks/materiel-oral.json) | 25 / 25 | 21 | 84 |
+| [Lire et dire l’heure](../../src/vie-scolaire/banks/heure-oral.json) | 22 / 25 | 15 | 60 |
 | [Se repérer dans l’école](../../src/vie-scolaire/banks/lieux-oral.json) | 17 / 25 | 12 | 48 |
 | [Jours et mois](../../src/vie-scolaire/banks/jours-mois-oral.json) | 25 / 25 | 15 | 60 |
 | [Temps et saisons](../../src/vie-scolaire/banks/temps-saisons-oral.json) | 25 / 25 | 15 | 60 |
