@@ -36,5 +36,93 @@
     "task": "Comparez deux choix. Justifiez votre proposition par le trajet et l’heure de retour.",
     "model": "La visite guidée est complète. On peut visiter l’exposition seuls ou aller au jardin botanique. Je préfère l’exposition ici, parce que le jardin est plus loin et qu’on doit revenir à l’école avant quatre heures.",
     "reply": "D’accord, l’exposition prend moins de temps. Je demande au groupe si ce choix lui convient."
+  },
+  {
+    "id": "choisir-la-visite-accessible",
+    "title": "Choisir une visite accessible à tout le groupe",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-choisir-la-visite-accessible.webp"
+    ],
+    "description": "Trois élèves regardent un plan. L’élève en fauteuil roulant montre un trajet. Ses camarades se penchent pour regarder.",
+    "questions": [
+      "Que montre l’élève sur le plan ?",
+      "Quelles informations le groupe doit-il vérifier avant de partir ?",
+      "Comment comparer deux visites pour que chacun puisse participer ?"
+    ],
+    "learner": "un élève qui prépare le programme",
+    "partner": "une camarade qui vérifie l’accessibilité des lieux",
+    "place": "au bureau des sorties",
+    "task": "Comparez un musée avec ascenseur et un belvédère accessible par des marches. Proposez une visite et justifiez votre choix.",
+    "model": "Je propose le musée. L’ascenseur permet à tout le monde de suivre le parcours. Appelons pour vérifier qu’il fonctionne le jour de la visite.",
+    "reply": "D’accord. Je demande aussi si l’entrée pour les groupes est accessible.",
+    "captions": [
+      "Trois élèves regardent un plan. L’élève en fauteuil roulant montre un trajet. Ses camarades se penchent pour regarder."
+    ]
+  },
+  {
+    "id": "revoir-le-trajet-a-cause-des-travaux",
+    "title": "Trouver un autre trajet quand la rue est en travaux",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-revoir-le-trajet-a-cause-des-travaux.webp"
+    ],
+    "description": "Deux personnes se tiennent devant une barrière de chantier. L’une tient un plan. L’autre montre un passage sur le côté.",
+    "questions": [
+      "Quel obstacle se trouve devant les deux personnes ?",
+      "Comment cherchent-elles un autre chemin ?",
+      "Quelles informations faut-il donner au reste du groupe ?"
+    ],
+    "learner": "une organisatrice qui guide la classe",
+    "partner": "un camarade qui a un plan du quartier",
+    "place": "près de la zone de travaux",
+    "task": "Proposez de passer par la rue parallèle. Expliquez le détour et fixez un point de rendez-vous si le groupe se sépare.",
+    "model": "Prenons la rue derrière la mairie. Le détour ajoute cinq minutes. On se retrouve devant l’entrée principale du musée.",
+    "reply": "C’est clair. J’envoie le nouveau point de rendez-vous au groupe.",
+    "captions": [
+      "Deux personnes se tiennent devant une barrière de chantier. L’une tient un plan. L’autre montre un passage sur le côté."
+    ]
+  },
+  {
+    "id": "choisir-un-arret-pour-le-groupe",
+    "title": "Choisir l’arrêt de bus le plus pratique pour la classe",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-choisir-un-arret-pour-le-groupe.webp"
+    ],
+    "description": "Deux élèves regardent un plan à l’arrêt de bus. Une élève indique une ligne. Des camarades attendent derrière eux.",
+    "questions": [
+      "Où attend le groupe ?",
+      "Que montre l’élève devant le panneau ?",
+      "Quels critères permettent de choisir un arrêt pour toute la classe ?"
+    ],
+    "learner": "un élève qui organise le trajet",
+    "partner": "une camarade qui a comparé les arrêts",
+    "place": "à un arrêt de bus",
+    "task": "Comparez un arrêt proche avec une traversée sans feu et un autre arrêt plus loin avec un passage protégé. Choisissez et expliquez votre décision.",
+    "model": "Descendons au deuxième arrêt. On marchera un peu plus, mais la traversée sera plus simple avec tout le groupe.",
+    "reply": "Je suis d’accord. On demande à deux élèves de rester à l’arrière du groupe.",
+    "captions": [
+      "Deux élèves regardent un plan à l’arrêt de bus. Une élève indique une ligne. Des camarades attendent derrière eux."
+    ]
+  },
+  {
+    "id": "organiser-la-visite-avec-un-budget",
+    "title": "Choisir une sortie avec un budget limité",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-organiser-la-visite-avec-un-budget.webp"
+    ],
+    "description": "Trois élèves comparent deux brochures, l’une pour un musée et l’autre pour un parc. Des pièces et un carnet sont sur la table.",
+    "questions": [
+      "Quels lieux voit-on sur les brochures ?",
+      "Quels objets évoquent le budget ?",
+      "Que faut-il comparer en plus du prix ?"
+    ],
+    "learner": "une élève qui prépare la sortie",
+    "partner": "un camarade qui a vérifié les deux options",
+    "place": "à une table de travail",
+    "task": "Vous avez 8 francs par personne. Le parc est gratuit et le musée coûte 10 francs. Proposez une solution et donnez deux raisons.",
+    "model": "Je propose le parc. Il est gratuit et on peut y faire un parcours en groupe. On garde l’argent pour le déplacement.",
+    "reply": "Bonne idée. Je demande au musée s’il a aussi un tarif de groupe pour une autre fois.",
+    "captions": [
+      "Trois élèves comparent deux brochures, l’une pour un musée et l’autre pour un parc. Des pièces et un carnet sont sur la table."
+    ]
   }
 ]

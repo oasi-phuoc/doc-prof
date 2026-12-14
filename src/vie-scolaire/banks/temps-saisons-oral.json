@@ -218,5 +218,61 @@
     "task": "Le terrain est mouillé. Dites pourquoi vous préférez une activité à l’intérieur et demandez si le dessin se fait en salle.",
     "model": "Il pleut et le terrain est mouillé. Je préfère dessiner. Est-ce que le dessin se fait en salle ?",
     "reply": "Oui. L’atelier de dessin a lieu au premier étage, dans une salle."
+  },
+  {
+    "id": "choisir-une-veste-pour-la-pluie",
+    "title": "Choisir une veste pour la pluie",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-une-veste-pour-la-pluie-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-une-veste-pour-la-pluie-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-une-veste-pour-la-pluie-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-une-veste-pour-la-pluie-04.webp"
+    ],
+    "description": "Les deux élèves regardent la pluie derrière la vitre. Le garçon tend une veste jaune à sa camarade. Elle enfile sa veste. Il porte déjà sa veste bleue. Ils marchent dehors sous la pluie.",
+    "questions": [
+      "Quel temps fait-il dehors ?",
+      "De quelle couleur est la veste de la fille ?",
+      "Que portent les deux élèves pour sortir ?"
+    ],
+    "learner": "une élève qui va rentrer à pied",
+    "partner": "un camarade qui vous accompagne",
+    "place": "près du vestiaire de l’école",
+    "task": "Dites le temps qu’il fait. Demandez ce qu’il faut mettre pour sortir.",
+    "model": "Il pleut. Je prends la veste jaune ? D’accord. On peut sortir.",
+    "reply": "Oui. Mets ta veste de pluie. Je prends la bleue.",
+    "captions": [
+      "Les deux élèves regardent la pluie derrière la vitre.",
+      "Le garçon tend une veste jaune à sa camarade.",
+      "Elle enfile sa veste. Il porte déjà sa veste bleue.",
+      "Ils marchent dehors sous la pluie."
+    ]
+  },
+  {
+    "id": "preparer-une-sortie-un-jour-de-neige",
+    "title": "S’habiller avant une sortie dans la neige",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-une-sortie-un-jour-de-neige-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-une-sortie-un-jour-de-neige-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-une-sortie-un-jour-de-neige-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-une-sortie-un-jour-de-neige-04.webp"
+    ],
+    "description": "Les deux élèves voient la neige derrière la porte. Ils préparent une écharpe, un bonnet et des bottes. Ils mettent leurs affaires d’hiver. Ils marchent sur le chemin enneigé.",
+    "questions": [
+      "Que voient les deux élèves dehors ?",
+      "Quels vêtements préparent-ils ?",
+      "Où vont-ils sur la dernière image ?"
+    ],
+    "learner": "une élève qui doit sortir dans la neige",
+    "partner": "un camarade qui se prépare aussi",
+    "place": "à l’entrée de l’école",
+    "task": "Dites quel temps il fait. Demandez quelles chaussures prendre pour la sortie.",
+    "model": "Il neige. Je prends mes bottes ? D’accord. Je mets aussi mes gants.",
+    "reply": "Oui, mets tes bottes. Le chemin est couvert de neige.",
+    "captions": [
+      "Les deux élèves voient la neige derrière la porte.",
+      "Ils préparent une écharpe, un bonnet et des bottes.",
+      "Ils mettent leurs affaires d’hiver.",
+      "Ils marchent sur le chemin enneigé."
+    ]
   }
 ]

@@ -55,5 +55,93 @@
     "task": "Demandez comment rejoindre la liste d’attente et comment l’école vous préviendra.",
     "model": "Bonjour, on m’a dit que le cours est complet. Est-ce que je peux m’inscrire sur la liste d’attente ? Vous me préviendrez par téléphone ou par courriel ?",
     "reply": "Oui. Laissez votre adresse de courriel sur ce formulaire. On vous écrira si une place se libère."
+  },
+  {
+    "id": "inscription-attestation",
+    "title": "Demander une attestation d’inscription",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-inscription-attestation.webp"
+    ],
+    "description": "Une élève avec un sac à dos reçoit une feuille au secrétariat.",
+    "questions": [
+      "Où se trouve l’élève ?",
+      "Que lui tend la secrétaire ?",
+      "Comment l’élève peut-elle expliquer de quel document elle a besoin ?"
+    ],
+    "learner": "une élève qui a besoin d’une attestation",
+    "partner": "la secrétaire de l’école",
+    "place": "au secrétariat",
+    "task": "Demandez une attestation. Expliquez à quoi elle va vous servir.",
+    "model": "Bonjour. Je voudrais une attestation d’inscription pour mon dossier de transport. Je peux la recevoir aujourd’hui ?",
+    "reply": "Oui, je la prépare. Donnez-moi votre nom et votre classe.",
+    "captions": [
+      "Une élève avec un sac à dos reçoit une feuille au secrétariat."
+    ]
+  },
+  {
+    "id": "chercher-le-bureau-d-inscription",
+    "title": "Trouver le bureau des inscriptions",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-chercher-le-bureau-d-inscription.webp"
+    ],
+    "description": "Un élève demande son chemin à l’accueil. La personne lui montre un passage sur un plan.",
+    "questions": [
+      "À qui l’élève parle-t-il ?",
+      "Quel document lui montre-t-on ?",
+      "Quelles indications peut-il répéter avant de partir ?"
+    ],
+    "learner": "un élève qui vient s’inscrire",
+    "partner": "la personne qui travaille à l’accueil",
+    "place": "à l’entrée de l’école",
+    "task": "Demandez où se trouve le bureau des inscriptions. Répétez le chemin pour vérifier.",
+    "model": "Bonjour, où dois-je aller pour m’inscrire ? D’accord, au fond du couloir à droite.",
+    "reply": "Prenez ce couloir. Le bureau se trouve au bout, à droite.",
+    "captions": [
+      "Un élève demande son chemin à l’accueil. La personne lui montre un passage sur un plan."
+    ]
+  },
+  {
+    "id": "confirmer-son-inscription-au-cours",
+    "title": "Vérifier que l’inscription est terminée",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-confirmer-son-inscription-au-cours.webp"
+    ],
+    "description": "Une élève tient une chemise avec des documents. Un employé lui tend un papier au guichet.",
+    "questions": [
+      "Qu’est-ce que l’élève tient ?",
+      "Que lui donne l’employé ?",
+      "Quelles informations faut-il vérifier avant de partir ?"
+    ],
+    "learner": "une élève qui a déposé son dossier",
+    "partner": "un employé qui vérifie les dossiers",
+    "place": "au guichet",
+    "task": "Demandez si votre dossier est complet et quand commence le cours.",
+    "model": "Est-ce que mon dossier est complet ? Pouvez-vous aussi me dire quel jour le cours commence ?",
+    "reply": "Tout est en ordre. Le premier cours est lundi matin.",
+    "captions": [
+      "Une élève tient une chemise avec des documents. Un employé lui tend un papier au guichet."
+    ]
+  },
+  {
+    "id": "completer-les-coordonnees",
+    "title": "Compléter ses coordonnées sur un formulaire",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-completer-les-coordonnees.webp"
+    ],
+    "description": "Deux personnes sont assises à une table. L’une montre une ligne du formulaire à l’autre.",
+    "questions": [
+      "Quel document regardent-elles ?",
+      "Quel geste montre la ligne à remplir ?",
+      "Quelles coordonnées peut-on écrire sur un formulaire ?"
+    ],
+    "learner": "une personne qui remplit un formulaire",
+    "partner": "une personne qui aide à l’inscription",
+    "place": "au bureau des inscriptions",
+    "task": "Demandez sur quelle ligne écrire votre numéro. Demandez aussi si le courriel est obligatoire.",
+    "model": "Sur quelle ligne dois-je mettre mon téléphone ? Est-ce que je dois aussi écrire mon adresse électronique ?",
+    "reply": "Mettez votre téléphone ici. Le courriel est utile si vous en avez un.",
+    "captions": [
+      "Deux personnes sont assises à une table. L’une montre une ligne du formulaire à l’autre."
+    ]
   }
 ]

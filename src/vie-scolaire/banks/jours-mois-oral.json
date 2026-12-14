@@ -218,5 +218,201 @@
     "task": "Dites que la chambre est réservée du 5 au 7 août. Vérifiez la date du départ.",
     "model": "Bonjour, nous avons réservé du 5 au 7 août. Nous partons bien le 7 août ?",
     "reply": "Oui. Voici la clé. Vous rendez la chambre le 7 août."
+  },
+  {
+    "id": "choisir-le-mois-de-la-plantation",
+    "title": "Choisir le mois de la plantation",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-mois-de-la-plantation-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-mois-de-la-plantation-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-mois-de-la-plantation-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-mois-de-la-plantation-04.webp"
+    ],
+    "description": "Les deux élèves ouvrent un sachet de graines au jardin. Ils regardent le calendrier des plantations. L’élève tient un jeune plant. Son camarade montre une case. Ils placent les jeunes plants dans le bac.",
+    "questions": [
+      "Qu’ouvrent les deux élèves au début ?",
+      "Que montre le garçon sur le calendrier ?",
+      "Où mettent-ils les plants pour finir ?"
+    ],
+    "learner": "une élève du club de jardinage",
+    "partner": "un camarade du club de jardinage",
+    "place": "au jardin de l’école",
+    "task": "Demandez si les graines se plantent en avril ou en mai. Répétez le mois donné.",
+    "model": "On plante en avril ou en mai ? D’accord, j’écris mai dans mon carnet.",
+    "reply": "On plante en mai. En avril, il fait encore trop froid.",
+    "captions": [
+      "Les deux élèves ouvrent un sachet de graines au jardin.",
+      "Ils regardent le calendrier des plantations.",
+      "L’élève tient un jeune plant. Son camarade montre une case.",
+      "Ils placent les jeunes plants dans le bac."
+    ]
+  },
+  {
+    "id": "changer-le-jour-du-pique-nique",
+    "title": "Changer le jour d’un pique-nique",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-changer-le-jour-du-pique-nique-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-changer-le-jour-du-pique-nique-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-changer-le-jour-du-pique-nique-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-changer-le-jour-du-pique-nique-04.webp"
+    ],
+    "description": "Les deux élèves préparent les affaires du pique-nique. Ils regardent un calendrier et un carnet. Ils cherchent un autre jour. Ils entourent la nouvelle date.",
+    "questions": [
+      "Que préparent les deux élèves au début ?",
+      "Quel objet montre les jours du mois ?",
+      "Que font-ils après avoir choisi un jour ?"
+    ],
+    "learner": "une élève qui organise un pique-nique",
+    "partner": "un camarade qui travaille le samedi",
+    "place": "sur la terrasse",
+    "task": "Proposez samedi pour le pique-nique. Acceptez le jour proposé par votre camarade.",
+    "model": "On fait le pique-nique samedi ? Ah, dimanche, d’accord. Je note dimanche.",
+    "reply": "Samedi, je travaille. On peut aller pique-niquer dimanche.",
+    "captions": [
+      "Les deux élèves préparent les affaires du pique-nique.",
+      "Ils regardent un calendrier et un carnet.",
+      "Ils cherchent un autre jour.",
+      "Ils entourent la nouvelle date."
+    ]
+  },
+  {
+    "id": "dater-la-repetition-de-chorale",
+    "title": "Fixer la date d’une répétition de chorale",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-dater-la-repetition-de-chorale-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-dater-la-repetition-de-chorale-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-dater-la-repetition-de-chorale-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-dater-la-repetition-de-chorale-04.webp"
+    ],
+    "description": "Les deux élèves se passent un dossier près du piano. L’élève au gilet jaune montre une case du calendrier. Son camarade ouvre son agenda. L’élève note la nouvelle date dans son carnet.",
+    "questions": [
+      "Que se passent les deux élèves près du piano ?",
+      "Que regarde le garçon avant de répondre ?",
+      "Que note la fille à la fin ?"
+    ],
+    "learner": "une élève de la chorale",
+    "partner": "un camarade de la chorale",
+    "place": "dans la salle de musique",
+    "task": "Proposez de répéter le 8 mars. Votre camarade n’est pas libre. Vérifiez la nouvelle date.",
+    "model": "On répète le 8 mars ? D’accord. Je note le 10 mars. À bientôt !",
+    "reply": "Le 8 mars, je ne peux pas. Le 10 mars, c’est possible.",
+    "captions": [
+      "Les deux élèves se passent un dossier près du piano.",
+      "L’élève au gilet jaune montre une case du calendrier.",
+      "Son camarade ouvre son agenda.",
+      "L’élève note la nouvelle date dans son carnet."
+    ]
+  },
+  {
+    "id": "choisir-le-jour-du-club-de-lecture",
+    "title": "Choisir le jour du club de lecture",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-jour-du-club-de-lecture-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-jour-du-club-de-lecture-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-jour-du-club-de-lecture-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-jour-du-club-de-lecture-04.webp"
+    ],
+    "description": "Les deux élèves posent leurs livres à la bibliothèque. Ils regardent le calendrier du club. Ils comparent leurs jours libres. L’élève note le rendez-vous dans son carnet.",
+    "questions": [
+      "Dans quel lieu sont les deux élèves ?",
+      "Que regardent-ils pour fixer le rendez-vous ?",
+      "Que pose le garçon à côté du carnet ?"
+    ],
+    "learner": "une élève du club de lecture",
+    "partner": "un camarade libre le jeudi",
+    "place": "à la bibliothèque",
+    "task": "Demandez si le club peut se réunir mardi. Vérifiez le nouveau jour.",
+    "model": "Le club se réunit mardi ? Ah, jeudi, très bien. Je note jeudi.",
+    "reply": "Je ne peux pas mardi. Je suis libre jeudi.",
+    "captions": [
+      "Les deux élèves posent leurs livres à la bibliothèque.",
+      "Ils regardent le calendrier du club.",
+      "Ils comparent leurs jours libres.",
+      "L’élève note le rendez-vous dans son carnet."
+    ]
+  },
+  {
+    "id": "compter-les-jours-jusqu-au-camp",
+    "title": "Compter les jours avant le départ en camp",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-compter-les-jours-jusqu-au-camp-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-compter-les-jours-jusqu-au-camp-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-compter-les-jours-jusqu-au-camp-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-compter-les-jours-jusqu-au-camp-04.webp"
+    ],
+    "description": "Les élèves observent la photo d’un chalet. Ils ouvrent le calendrier de la semaine. Ils comptent les jours jusqu’au départ. Ils mettent la feuille de départ dans un sac.",
+    "questions": [
+      "Que montre la photo ?",
+      "Quel objet les aide à compter les jours ?",
+      "Où rangent-ils la feuille à la fin ?"
+    ],
+    "learner": "une élève qui prépare son sac",
+    "partner": "un camarade qui connaît le jour du départ",
+    "place": "au bureau des sorties",
+    "task": "Dites que nous sommes lundi. Demandez le jour du départ. Comptez les jours.",
+    "model": "Aujourd’hui, c’est lundi. On part quel jour ? Jeudi ? Il reste trois jours.",
+    "reply": "On part jeudi matin.",
+    "captions": [
+      "Les élèves observent la photo d’un chalet.",
+      "Ils ouvrent le calendrier de la semaine.",
+      "Ils comptent les jours jusqu’au départ.",
+      "Ils mettent la feuille de départ dans un sac."
+    ]
+  },
+  {
+    "id": "retrouver-la-date-sur-l-invitation",
+    "title": "Retrouver la date d’une fête sur une invitation",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-la-date-sur-l-invitation-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-la-date-sur-l-invitation-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-la-date-sur-l-invitation-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-la-date-sur-l-invitation-04.webp"
+    ],
+    "description": "Les élèves ouvrent une enveloppe jaune. Ils lisent l’invitation à une fête. Ils cherchent le jour sur un calendrier de table. L’élève écrit la date dans son carnet.",
+    "questions": [
+      "Que l’élève ouvre-t-elle au début ?",
+      "Où cherchent-ils le jour de la fête ?",
+      "Dans quoi le garçon écrit-il la date ?"
+    ],
+    "learner": "une élève invitée à une fête",
+    "partner": "un camarade qui connaît la date",
+    "place": "dans la classe",
+    "task": "Demandez le jour et le mois de la fête. Répétez la date pour la vérifier.",
+    "model": "C’est quand, la fête ? Le 14 juin ? Merci, je note le 14 juin.",
+    "reply": "La fête, c’est le 14 juin.",
+    "captions": [
+      "Les élèves ouvrent une enveloppe jaune.",
+      "Ils lisent l’invitation à une fête.",
+      "Ils cherchent le jour sur un calendrier de table.",
+      "L’élève écrit la date dans son carnet."
+    ]
+  },
+  {
+    "id": "fixer-le-mois-de-l-exposition",
+    "title": "Choisir le mois d’une exposition",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-fixer-le-mois-de-l-exposition-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fixer-le-mois-de-l-exposition-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fixer-le-mois-de-l-exposition-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fixer-le-mois-de-l-exposition-04.webp"
+    ],
+    "description": "Deux élèves trient leurs peintures. Ils regardent une page du calendrier. Ils tournent la page. Ils marquent la nouvelle page.",
+    "questions": [
+      "Que préparent les deux élèves au début ?",
+      "Pourquoi regardent-ils un calendrier ?",
+      "Que font-ils sur la nouvelle page ?"
+    ],
+    "learner": "une élève du cours d’arts",
+    "partner": "un camarade qui aide à préparer l’exposition",
+    "place": "dans l’atelier",
+    "task": "Demandez si l’exposition est en février. Répétez le mois proposé.",
+    "model": "L’exposition est en février ? Ah, en mars ! Je note mars.",
+    "reply": "En février, la salle est occupée. On ouvre en mars.",
+    "captions": [
+      "Deux élèves trient leurs peintures.",
+      "Ils regardent une page du calendrier.",
+      "Ils tournent la page.",
+      "Ils marquent la nouvelle page."
+    ]
   }
 ]

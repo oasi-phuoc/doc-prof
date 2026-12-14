@@ -55,5 +55,93 @@
     "task": "Demandez quand la machine sera libre et proposez un moment pour commencer votre lessive.",
     "model": "La machine sera libre dans combien de temps ? Si je reviens dans trente minutes, je peux mettre mon linge après toi ?",
     "reply": "Oui. Je viens chercher mon linge dans vingt minutes. Tu peux utiliser la machine ensuite."
+  },
+  {
+    "id": "repartir-le-menage-du-salon",
+    "title": "Répartir le ménage du salon",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-repartir-le-menage-du-salon.webp"
+    ],
+    "description": "Un jeune tient un balai près d’un seau. Sa colocataire lui montre un planning.",
+    "questions": [
+      "Quels objets voit-on près du jeune ?",
+      "Que lui montre sa colocataire ?",
+      "Comment choisir qui balaie et qui nettoie la table ?"
+    ],
+    "learner": "un jeune qui partage le salon",
+    "partner": "une colocataire qui a préparé un planning",
+    "place": "dans le salon du foyer",
+    "task": "Proposez de balayer maintenant. Convenez du moment où la table sera nettoyée.",
+    "model": "Je peux balayer le salon maintenant. Tu peux nettoyer la table après le repas ?",
+    "reply": "Oui. J’ajoute les deux tâches au planning.",
+    "captions": [
+      "Un jeune tient un balai près d’un seau. Sa colocataire lui montre un planning."
+    ]
+  },
+  {
+    "id": "faire-les-courses-pour-le-repas",
+    "title": "Se répartir les courses d’un repas",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-faire-les-courses-pour-le-repas.webp"
+    ],
+    "description": "Deux personnes préparent les courses. Sur le plan de travail, il y a des légumes, un sac et une liste.",
+    "questions": [
+      "Que voit-on sur le plan de travail ?",
+      "À quoi sert la liste ?",
+      "Comment savoir qui achète chaque produit ?"
+    ],
+    "learner": "une personne qui prépare le repas",
+    "partner": "une colocataire qui peut faire des courses",
+    "place": "dans la cuisine du foyer",
+    "task": "Vérifiez quels aliments sont déjà disponibles. Demandez à votre colocataire d’acheter ce qui manque.",
+    "model": "On a déjà les légumes. Tu peux acheter du riz et des œufs ?",
+    "reply": "Oui. Je coche les légumes et je laisse le riz et les œufs sur ma liste.",
+    "captions": [
+      "Deux personnes préparent les courses. Sur le plan de travail, il y a des légumes, un sac et une liste."
+    ]
+  },
+  {
+    "id": "vider-les-bacs-du-foyer",
+    "title": "Savoir dans quel bac mettre le verre et le carton",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-vider-les-bacs-du-foyer.webp"
+    ],
+    "description": "Une jeune tient du carton. L’autre tient une bouteille et montre deux bacs de couleurs différentes.",
+    "questions": [
+      "Que tient chaque personne ?",
+      "Combien de bacs voyez-vous ?",
+      "Quelle question poser pour trier correctement ?"
+    ],
+    "learner": "une personne qui apporte du carton",
+    "partner": "une colocataire qui connaît les consignes",
+    "place": "près des bacs du foyer",
+    "task": "Demandez où jeter le carton. Demandez où mettre votre bouteille s’il n’y a pas de bac pour le verre.",
+    "model": "Le carton va dans quel bac ? Et si le verre n’a pas de bac ici, je le mets où ?",
+    "reply": "Le carton va dans le bac bleu. On emmène le verre au point de collecte.",
+    "captions": [
+      "Une jeune tient du carton. L’autre tient une bouteille et montre deux bacs de couleurs différentes."
+    ]
+  },
+  {
+    "id": "organiser-la-cuisine-commune",
+    "title": "Libérer de la place dans la cuisine commune",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-organiser-la-cuisine-commune.webp"
+    ],
+    "description": "Deux jeunes parlent près d’un étendoir. L’un tient un torchon et montre le linge qui sèche.",
+    "questions": [
+      "Que voyez-vous entre les deux personnes ?",
+      "Quel objet tient l’un des jeunes ?",
+      "Pourquoi faut-il libérer de la place ?"
+    ],
+    "learner": "un jeune qui doit utiliser la cuisine",
+    "partner": "un colocataire qui a fait une lessive",
+    "place": "dans la cuisine commune",
+    "task": "Demandez quand l’étendoir pourra être déplacé. Proposez un endroit pour finir de sécher le linge.",
+    "model": "J’ai besoin de place pour cuisiner. On peut déplacer l’étendoir près de la fenêtre du couloir ?",
+    "reply": "Oui, je le déplace tout de suite. Le linge est presque sec.",
+    "captions": [
+      "Deux jeunes parlent près d’un étendoir. L’un tient un torchon et montre le linge qui sèche."
+    ]
   }
 ]

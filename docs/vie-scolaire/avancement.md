@@ -1,10 +1,37 @@
 # Vie scolaire · suivi
 
+## Production orale du 14 décembre 2026
+
+Le générateur propose **134 sujets de production orale sur 500**, réemplois compris. 25 nouveaux sujets utilisent 52 illustrations. Les récits A1 présentent quatre scènes successives. Les situations A2 et B1 s’appuient sur une scène. Chaque sujet propose des questions d’observation et un échange à jouer.
+
+| Thème | Sujets disponibles | Nouveaux sujets | Nouvelles illustrations |
+|---|---:|---:|---:|
+| [Règlement de l’école](../../src/vie-scolaire/banks/reglement-oral.json) | 3 / 25 | 0 | 0 |
+| [Consignes de classe](../../src/vie-scolaire/banks/consignes-oral.json) | 2 / 25 | 0 | 0 |
+| [Matériel scolaire](../../src/vie-scolaire/banks/materiel-oral.json) | 4 / 25 | 0 | 0 |
+| [Lire et dire l’heure](../../src/vie-scolaire/banks/heure-oral.json) | 7 / 25 | 0 | 0 |
+| [Se repérer dans l’école](../../src/vie-scolaire/banks/lieux-oral.json) | 5 / 25 | 0 | 0 |
+| [Jours et mois](../../src/vie-scolaire/banks/jours-mois-oral.json) | 17 / 25 | 7 | 28 |
+| [Temps et saisons](../../src/vie-scolaire/banks/temps-saisons-oral.json) | 12 / 25 | 2 | 8 |
+| [Une journée à la maison](../../src/vie-scolaire/banks/quotidien-oral.json) | 2 / 25 | 0 | 0 |
+| [Les devoirs et les révisions](../../src/vie-scolaire/banks/devoirs-oral.json) | 9 / 25 | 4 | 4 |
+| [S’inscrire à l’école ou à l’université](../../src/vie-scolaire/banks/inscription-oral.json) | 10 / 25 | 4 | 4 |
+| [À la papeterie](../../src/vie-scolaire/banks/papeterie-oral.json) | 5 / 25 | 0 | 0 |
+| [Les tâches domestiques](../../src/vie-scolaire/banks/foyer-oral.json) | 9 / 25 | 4 | 4 |
+| [Le règlement de l’immeuble](../../src/vie-scolaire/banks/immeuble-oral.json) | 7 / 25 | 0 | 0 |
+| [Les activités après l’école](../../src/vie-scolaire/banks/clubs-oral.json) | 5 / 25 | 0 | 0 |
+| [Faire du sport](../../src/vie-scolaire/banks/sport-oral.json) | 5 / 25 | 0 | 0 |
+| [Raconter son week-end](../../src/vie-scolaire/banks/weekend-oral.json) | 6 / 25 | 0 | 0 |
+| [Les vacances](../../src/vie-scolaire/banks/vacances-oral.json) | 5 / 25 | 0 | 0 |
+| [Examens et résultats](../../src/vie-scolaire/banks/examens-oral.json) | 5 / 25 | 0 | 0 |
+| [Mieux vivre ensemble en classe](../../src/vie-scolaire/banks/respect-oral.json) | 6 / 25 | 0 | 0 |
+| [Organiser une sortie](../../src/vie-scolaire/banks/sortie-oral.json) | 10 / 25 | 4 | 4 |
+
 ## Enrichissement des thèmes « Jours et mois » et « Temps et saisons »
 
 Les deux thèmes disposent d’un exercice de **définitions**. Les apprenants choisissent l’image en QCM ou relient les mêmes images à leurs définitions. **Temps et saisons** ajoute **Choisir l’article** avec douze phrases sur le temps qu’il fait. Vie scolaire compte désormais **149 types d’activité**.
 
-La production orale propose **10 sujets par thème**. Les nouvelles consignes s’appuient sur des suites de quatre images du TCF. Selon le sujet, les élèves fixent une date, vérifient une période, disent quel temps il fait ou choisissent une activité adaptée. Le suivi de l’objectif de 25 sujets reste ouvert pour ces deux banques. [Jours et mois](../../src/vie-scolaire/banks/jours-mois-oral.json) · [Temps et saisons](../../src/vie-scolaire/banks/temps-saisons-oral.json)
+Lors de cet enrichissement, la production orale a atteint **10 sujets par thème**. Les nouvelles consignes s’appuient sur des suites de quatre images du TCF. Selon le sujet, les élèves fixent une date, vérifient une période, disent quel temps il fait ou choisissent une activité adaptée. Le suivi de l’objectif de 25 sujets reste ouvert pour ces deux banques. [Jours et mois](../../src/vie-scolaire/banks/jours-mois-oral.json) · [Temps et saisons](../../src/vie-scolaire/banks/temps-saisons-oral.json)
 
 ## Mise à jour du 5 décembre 2026
 

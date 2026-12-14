@@ -55,5 +55,93 @@
     "task": "Proposez qui écrit et qui fait les dessins. Fixez un moment pour réunir les deux parties.",
     "model": "Je peux écrire le titre et les deux phrases. Tu fais les dessins ? On rassemble tout demain à midi à la bibliothèque.",
     "reply": "D’accord. J’apporte les dessins et les feutres demain."
+  },
+  {
+    "id": "revision-a-la-bibliotheque",
+    "title": "Choisir une façon de réviser à la bibliothèque",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-revision-a-la-bibliotheque.webp"
+    ],
+    "description": "Deux élèves sont assis à une table de bibliothèque. La fille montre son cahier ouvert. Le garçon tient des cartes de révision.",
+    "questions": [
+      "Où se trouvent les élèves ?",
+      "Que tient le garçon ?",
+      "Quelle méthode de révision pouvez-vous proposer ?"
+    ],
+    "learner": "une élève qui révise une leçon",
+    "partner": "un camarade qui utilise des cartes pour réviser",
+    "place": "à la bibliothèque",
+    "task": "Expliquez ce que vous devez apprendre. Proposez une façon de réviser à deux et mettez-vous d’accord.",
+    "model": "Je dois apprendre ces mots. On peut utiliser tes cartes. Je lis le mot et tu me donnes le sens, puis on change.",
+    "reply": "Bonne idée. Quand on hésite sur un mot, on le note dans le cahier.",
+    "captions": [
+      "Deux élèves sont assis à une table de bibliothèque. La fille montre son cahier ouvert. Le garçon tient des cartes de révision."
+    ]
+  },
+  {
+    "id": "expliquer-un-exercice-absent",
+    "title": "Rattraper un devoir après une absence",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-expliquer-un-exercice-absent.webp"
+    ],
+    "description": "Deux élèves parlent en classe. Une élève montre une feuille corrigée à sa camarade. Des cahiers et une trousse sont sur la table.",
+    "questions": [
+      "Que montre l’élève au pull violet ?",
+      "Quels objets voyez-vous sur la table ?",
+      "Quelles informations faut-il demander après une absence ?"
+    ],
+    "learner": "une élève qui a manqué le dernier cours",
+    "partner": "une camarade qui a la feuille du devoir",
+    "place": "dans la salle de classe",
+    "task": "Demandez quel exercice il faut faire et pour quel jour. Reformulez les indications.",
+    "model": "J’étais absente hier. Quel exercice faut-il faire ? D’accord, je fais les deux premières questions pour jeudi.",
+    "reply": "Fais les deux premières questions de la feuille pour jeudi. Je te montre la feuille.",
+    "captions": [
+      "Deux élèves parlent en classe. Une élève montre une feuille corrigée à sa camarade. Des cahiers et une trousse sont sur la table."
+    ]
+  },
+  {
+    "id": "reviser-en-petits-groupes",
+    "title": "Organiser une révision en petit groupe",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-reviser-en-petits-groupes.webp"
+    ],
+    "description": "Trois élèves sont assis autour d’une table. Le garçon au pull rouge présente une pile de cartes. Ses camarades l’écoutent.",
+    "questions": [
+      "Combien de personnes sont autour de la table ?",
+      "Que présente le garçon ?",
+      "Comment partager la parole dans le groupe ?"
+    ],
+    "learner": "un élève qui présente une méthode de révision",
+    "partner": "une camarade qui veut que tout le monde participe",
+    "place": "à une table de la classe",
+    "task": "Expliquez comment utiliser les cartes. Proposez un ordre de passage pour les trois élèves.",
+    "model": "Chacun tire une carte à son tour. On commence avec toi, puis avec moi. Après, c’est à Lina.",
+    "reply": "D’accord. Si quelqu’un hésite, on lui laisse un peu de temps.",
+    "captions": [
+      "Trois élèves sont assis autour d’une table. Le garçon au pull rouge présente une pile de cartes. Ses camarades l’écoutent."
+    ]
+  },
+  {
+    "id": "expliquer-une-consigne-sonore",
+    "title": "Comprendre comment faire un devoir audio",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-expliquer-une-consigne-sonore.webp"
+    ],
+    "description": "Deux élèves sont à une table. L’élève au pull violet pose un casque près d’une tablette. Son camarade a un cahier ouvert devant lui.",
+    "questions": [
+      "Que pose l’élève près de la tablette ?",
+      "Que voit-on devant son camarade ?",
+      "Quelles étapes pouvez-vous proposer pour écouter et répondre ?"
+    ],
+    "learner": "un élève qui doit faire un devoir audio",
+    "partner": "une camarade qui a compris les consignes",
+    "place": "dans l’espace de travail de l’école",
+    "task": "Demandez les étapes du devoir. Reformulez ce qu’il faut faire après la première écoute.",
+    "model": "Je mets le casque et j’écoute une première fois. Ensuite, je lis les questions et je réécoute. C’est bien ça ?",
+    "reply": "Oui, et tu écris les réponses dans ton cahier après la deuxième écoute.",
+    "captions": [
+      "Deux élèves sont à une table. L’élève au pull violet pose un casque près d’une tablette. Son camarade a un cahier ouvert devant lui."
+    ]
   }
 ]
