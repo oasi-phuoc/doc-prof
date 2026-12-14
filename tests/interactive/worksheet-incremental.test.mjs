@@ -14,6 +14,10 @@ const { a5PairsAtConfig, pageForA5Half, pairA5Worksheets } = source('components/
 const { arithmeticActivityId, identifyItems, rerollFlatActivity } = source('components/generator/libre/flat-items.ts')
 const { blockItemsForConfig, worksheetIndexAt, worksheetLocationAt, worksheetSheetsAtConfig } = source('components/generator/sheet-items.ts')
 const { worksheetOutputStatus } = source('components/generator/worksheet-output-status.ts')
+const { keepRegeneratedGrammarCuts, withGrammarQuestions } = source('grammaire/curriculum/generate.ts')
+const { grammarItems } = source('grammaire/curriculum/items.ts')
+const { splitGradedGrammarPages } = source('grammaire/curriculum/pagination.ts')
+const { contractFixture } = load(path.join(root, 'tests/grammar/fixtures/contracts.ts'))
 
 const seed = 205
 const config = (domain, exerciseType, count = 2) => ({
@@ -113,6 +117,39 @@ test('measured math pagination can follow content edits, but not changes to exer
   assert.equal(sameMathPaginationInputs(page, setPageBlock(edited, 1, { columns: 2 })), false)
   assert.equal(sameMathPaginationInputs(page, setPageBlock(edited, 1, { contentSeed: 12 })), false)
   assert.equal(sameMathPaginationInputs(page, { ...edited, extraBlocks: [] }), false)
+})
+
+test('regenerating a grammar unit transfers its manual cuts without moving neighboring cuts', () => {
+  const page = contractFixture('closed')
+  const before = page.grammarSnapshot
+  const [original, neighbor] = before.questions
+  const originalIds = original.unit.questions.map(({ id }) => id)
+  const neighborId = neighbor.unit.questions[0].id
+  const replacement = {
+    ...original, id: 'replacement-unit',
+    unit: { ...original.unit, id: 'replacement-unit', questions: [
+      ...original.unit.questions.map((question, index) => ({ ...question, id: `replacement-${index + 1}` })),
+      { ...original.unit.questions.at(-1), id: 'replacement-last' },
+    ] },
+  }
+  const after = withGrammarQuestions(before, [replacement, neighbor])
+  const cuts = keepRegeneratedGrammarCuts(before, after, [originalIds[0], originalIds.at(-1), neighborId])
+
+  assert.equal(after.questions[1], neighbor)
+  assert.deepEqual(cuts, ['replacement-1', 'replacement-last', neighborId])
+  const items = grammarItems(after)
+  const edited = { domain: page.domain, items, blocks: [{
+    exerciseType: page.exerciseType, title: 'Exercice 1', instruction: after.instruction,
+    items, grammarPageBreakAfterQuestionIds: cuts,
+  }] }
+  const breaks = sheet => sheet.items.filter(item => item.grammar?.scenarioPart?.kind === 'question')
+    .map(item => item.grammar.scenarioPart.questionId)
+  assert.deepEqual(splitGradedGrammarPages(edited).map(breaks), [
+    ['replacement-1'],
+    [...replacement.unit.questions.slice(1).map(({ id }) => id)],
+    [neighborId],
+    neighbor.unit.questions.slice(1).map(({ id }) => id),
+  ])
 })
 
 test('an edit to the first exercise is independent of extra exercises from saved recipes', () => {

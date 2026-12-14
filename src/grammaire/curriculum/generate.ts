@@ -7,7 +7,6 @@ import { isGrammarSnapshot } from './validation'
 import { grammarItems } from './items'
 import { createGrammarQuestion } from './questions'
 import { grammarGroups } from './scenario'
-import { grammarPageBreakQuestionId } from './pagination'
 
 export function hasGrammarSettings(block: ExerciseBlock): boolean {
   return ['grammarLevel','grammarActivityId','grammarPresentation','grammarBankRevision','grammarSnapshot','grammarPreview','grammarDocumentCount','grammarPageBreakAfterQuestionIds']
@@ -47,8 +46,35 @@ export function withGrammarQuestions(snapshot: GrammarSnapshot, questions: Gramm
   }
 }
 
+function unitCutIds({ id, unit }: GrammarQuestion): string[] {
+  return unit.kind === 'reading' || unit.kind === 'scenario' && unit.contract === 'closed'
+    ? unit.questions.map(question => question.id) : [id]
+}
+
 export function grammarCutIds(snapshot: GrammarSnapshot): Set<string> {
-  return new Set(grammarItems(snapshot).map(grammarPageBreakQuestionId).filter((id): id is string => id !== undefined))
+  return new Set(snapshot.questions.flatMap(unitCutIds))
+}
+
+/** Question regeneration keeps manual cuts at the same position within the replaced unit. */
+export function keepRegeneratedGrammarCuts(previous: GrammarSnapshot, next: GrammarSnapshot, cuts?: readonly string[]) {
+  if (!cuts?.length) return cuts ? [] : undefined
+  const valid = grammarCutIds(next)
+  const replacementCuts = new Map<string, string>()
+  previous.questions.forEach((question, index) => {
+    const replacement = next.questions[index]
+    if (!replacement || replacement === question) return
+    const before = unitCutIds(question)
+    const after = unitCutIds(replacement)
+    before.forEach((id, position) => {
+      // A cut after the unit still goes after it when a new document has more questions.
+      const destination = position === before.length - 1 ? after.at(-1) : after[Math.min(position, after.length - 1)]
+      if (destination) replacementCuts.set(id, destination)
+    })
+  })
+  return [...new Set(cuts.flatMap(id => {
+    const destination = valid.has(id) ? id : replacementCuts.get(id)
+    return destination ? [destination] : []
+  }))]
 }
 
 export function canRerollGrammarSelection(snapshot: GrammarSnapshot, block: ExerciseBlock): boolean {

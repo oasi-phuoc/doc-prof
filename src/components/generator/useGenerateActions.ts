@@ -39,7 +39,7 @@ import { patchBlockSeedForHalf } from '@/components/generator/sheet-format'
 import { isTpmFamilyExercise, recalcTpmLibreItems } from '@/tpm/libre-recalc'
 import { redrawLogistiqueEvaluation, retainLogistiqueQuestions } from '@/logistique/libre'
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
-import { generateGrammarSelection, grammarCutIds, rerollGrammarSelection } from '@/grammaire/curriculum/generate'
+import { generateGrammarSelection, grammarCutIds, keepRegeneratedGrammarCuts, rerollGrammarSelection } from '@/grammaire/curriculum/generate'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
 import type { StartWorksheetGeneration } from './useWorksheetGeneration'
 
@@ -350,7 +350,7 @@ export function useGenerateActions({
         contentSeedTwin: undefined, tcfExercise: template.tcfExercise, tcfBankId: template.tcfBankId,
       })
     }
-    if (!half && isTpfFamilyDomain(page.domain) && !tpfPlacementTask(block.exerciseType)) {
+    if (!target && !half && isTpfFamilyDomain(page.domain) && !tpfPlacementTask(block.exerciseType)) {
       const assessment = frenchAssessmentFormat(current, evalMode)
       const exercise = block.tcfExercise ?? (assessment?.custom ? tcfExerciseOnConfig(worksheets, index, targetBlock) : undefined)
       if (assessment?.custom !== false && isGroupedTcfAudio(exercise) && exercise.support.audios.length) {
@@ -374,21 +374,28 @@ export function useGenerateActions({
     if (profile === 'grammaire-graduee') {
       const base = seed + index * 7919 + targetBlock * 10007
       try {
-        const current = generateGrammarSelection(block, base + (block.contentSeed ?? 0))
+        const selection = generateGrammarSelection(block, base + (block.contentSeed ?? 0))
         const selected = typeof target === 'string' ? new Set([target]) : target ? new Set(target) : undefined
-        const grammarSnapshot = rerollGrammarSelection(current, block, base + nextSeed, selected)
-        if (grammarSnapshot === current) return page
-        const cutIds = grammarCutIds(grammarSnapshot)
+        const grammarSnapshot = rerollGrammarSelection(selection, block, base + nextSeed, selected)
+        if (grammarSnapshot === selection) return page
+        let pageBreaks = block.grammarPageBreakAfterQuestionIds
+        if (pageBreaks?.length) {
+          if (selected) pageBreaks = keepRegeneratedGrammarCuts(selection, grammarSnapshot, pageBreaks)
+          else {
+            const valid = grammarCutIds(grammarSnapshot)
+            pageBreaks = pageBreaks.filter(id => valid.has(id))
+          }
+        }
         return setPageBlock(page, targetBlock, {
           contentSeed: nextSeed, grammarSnapshot, libreItems: undefined, libreInstruction: undefined,
-          grammarPageBreakAfterQuestionIds: block.grammarPageBreakAfterQuestionIds?.filter((id) => cutIds.has(id)),
+          grammarPageBreakAfterQuestionIds: pageBreaks,
         })
       } catch (error) {
         if (!(error instanceof GrammarCurriculumError)) throw error
         return page
       }
     }
-    if (half && (isIndependentListProfile(profile) || profile === 'association-audio')) {
+    if (!target && half && (isIndependentListProfile(profile) || profile === 'association-audio')) {
       return setPageBlock(page, targetBlock, {
         ...patchBlockSeedForHalf(block, half, nextSeed),
         ...(half === 'right' ? { a5RightLibre: undefined } : { libreItems: undefined, libreInstruction: undefined }),

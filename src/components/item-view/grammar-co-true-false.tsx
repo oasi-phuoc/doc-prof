@@ -1,5 +1,7 @@
+import { memo } from 'react'
 import type { GrammarCoStatement } from '../../grammaire/exercises/co-true-false'
 import type { PreviewMode } from '../../math/types'
+import { sameWorksheetData } from '@/math/worksheet-build-cache'
 import { QuestionPageBreak } from '@/components/tcf/QuestionPageBreak'
 
 export function GrammarCoTrueFalse({ statements, mode, offset = 0, breaks, onBreak, heading }: {
@@ -15,25 +17,35 @@ export function GrammarCoTrueFalse({ statements, mode, offset = 0, breaks, onBre
       <tbody>
         {statements.map((statement, index) => {
           const number = offset + index + 1
-          return (
-          <tr key={statement.id}>
-            <th scope="row">
-              {mode === 'student' && number > 1 && onBreak && <QuestionPageBreak question={number}
-                active={Boolean(breaks?.includes(number))} onClick={() => onBreak(number)} />}
-              <span>{number}. {statement.text}</span>
-              {statement.proposedAnswer && <div><strong>Réponse proposée</strong> · {statement.proposedAnswer}</div>}
-              {show && <small>{statement.evidence}</small>}
-            </th>
-            {[true, false].map((answer) => (
-              <td key={String(answer)}>
-                <span className="grammar-co-checkbox" aria-label={show && answer === statement.correct ? 'Bonne réponse' : undefined}
-                  data-worksheet-checked={show && answer === statement.correct || undefined} />
-              </td>
-            ))}
-          </tr>
-          )
+          return <TrueFalseRow key={statement.id} statement={statement} number={number} show={show}
+            onBreak={mode === 'student' && number > 1 ? onBreak : undefined} pageBreakActive={Boolean(breaks?.includes(number))} />
         })}
       </tbody>
     </table>
   )
 }
+
+const TrueFalseRow = memo(function TrueFalseRow({ statement, number, show, onBreak, pageBreakActive }: {
+  statement: GrammarCoStatement
+  number: number
+  show: boolean
+  onBreak?: (number: number) => void
+  pageBreakActive: boolean
+}) {
+  return (
+    <tr>
+      <th scope="row">
+        {onBreak && <QuestionPageBreak question={number} active={pageBreakActive} onClick={() => onBreak(number)} />}
+        <span>{number}. {statement.text}</span>
+        {statement.proposedAnswer && <div><strong>Réponse proposée</strong> · {statement.proposedAnswer}</div>}
+        {show && <small>{statement.evidence}</small>}
+      </th>
+      {[true, false].map(answer => (
+        <td key={String(answer)}>
+          <span className="grammar-co-checkbox" aria-label={show && answer === statement.correct ? 'Bonne réponse' : undefined}
+            data-worksheet-checked={show && answer === statement.correct || undefined} />
+        </td>
+      ))}
+    </tr>
+  )
+}, sameWorksheetData)

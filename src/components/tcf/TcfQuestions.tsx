@@ -1,8 +1,9 @@
 import { renderActivityPrompt } from '@/components/sheet-copy'
 import { isActivityPrompt } from '@/lib/activity-wording'
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, memo, type ReactNode } from 'react'
 import { formatPointsLabel } from '@/tpm/test'
 import type { PreviewMode } from '@/math/types'
+import { sameWorksheetData } from '@/math/worksheet-build-cache'
 import {
   answersForInlineBlanks,
   countInlineBlanks,
@@ -429,94 +430,64 @@ export function AudioCadre({
   onTogglePageBreak?: (modeIndex: number) => void
   inlinePageBreak?: boolean
 }) {
-  const pageBreakButton = (question: TcfCadreQuestion) => {
-    const index = question.formModeIndex
-    if (!onTogglePageBreak || index == null || index <= 1) return null
-    return <QuestionPageBreak question={question.numeroLabel ?? question.numero} context={audioLabel}
-      active={Boolean(pageBreakBefore?.includes(index))} onClick={() => onTogglePageBreak(index)} />
-  }
   return (
     <div className={`tcf-question is-audio-frame is-audio-cadre${shortQuestions ? ' is-short-listening' : ''}`}>
       <AudioFrameHead label={audioLabel} qrSrc={qrInHeader || showAudioInStudent ? audioSrc : undefined} />
       <div className="tcf-audio-frame-body tcf-audio-cadre-body">
         {children}
-        {questions.map((q, questionIndex) => {
-          const formSelect = q.formSelect
-          const active = formSelect?.active
-          const forms =
-            onSelectForm && formSelect && active && q.formModeIndex != null ? (
-              <TcfFormMarginIcons
-                filled={formSelect.filled}
-                active={active}
-                imagePossible={formSelect.imagePossible}
-                layout="cadre"
-                onSelect={(form) => onSelectForm(q.formModeIndex!, form)}
-              />
-            ) : null
-          const body =
-            q.kind === 'qcm' ? (
-              q.mode === 'image' ? (
-                <QuestionQCMImage
-                  key={q.numero}
-                  numero={q.numero}
-                  numeroLabel={q.numeroLabel}
-                  enonce={q.enonce}
-                  choix={q.choix}
-                  blankStyle={blankStyle}
-                  image={q.image}
-                  images={q.images}
-                  points={q.points}
-                  showNumero
-                  mode={mode}
-                />
-              ) : (
-                <QuestionQCMTexte
-                  key={q.numero}
-                  numero={q.numero}
-                  numeroLabel={q.numeroLabel}
-                  enonce={q.enonce}
-                  choix={q.choix}
-                  blankStyle={blankStyle}
-                  image={q.image}
-                  images={q.images}
-                  points={q.points}
-                  showNumero
-                  mode={mode}
-                />
-              )
-            ) : (
-              <QuestionLignes
-                key={q.numero}
-                numero={q.numero}
-                numeroLabel={q.numeroLabel}
-                enonce={q.enonce}
-                nbLignes={q.nbLignes}
-                reponseModele={q.reponseModele}
-                tableau={q.tableau}
-                image={q.image}
-                images={q.images}
-                points={q.points}
-                showNumero
-                mode={mode}
-              />
-            )
-          const pageBreak = questionIndex !== 0 || !framePageBreakBefore ? pageBreakButton(q) : null
-          return (
-            <div key={q.numero} className="tcf-audio-cadre-q" data-tcf-question-index={q.formModeIndex}>
-              {formsOnSheet && forms}
-              <WorksheetSettings label={`Question ${q.numeroLabel ?? q.numero} · ${audioLabel}`}>
-                {!formsOnSheet && forms}
-                {!inlinePageBreak && pageBreak}
-              </WorksheetSettings>
-              {inlinePageBreak && pageBreak}
-              {body}
-            </div>
-          )
-        })}
+        {questions.map((question, index) => (
+          <AudioCadreQuestion key={question.numero} question={question} audioLabel={audioLabel}
+            mode={mode} blankStyle={blankStyle} formsOnSheet={formsOnSheet} inlinePageBreak={inlinePageBreak}
+            onSelectForm={onSelectForm}
+            onTogglePageBreak={index === 0 && framePageBreakBefore ? undefined : onTogglePageBreak}
+            pageBreakActive={question.formModeIndex != null && Boolean(pageBreakBefore?.includes(question.formModeIndex))} />
+        ))}
       </div>
     </div>
   )
 }
+
+const AudioCadreQuestion = memo(function AudioCadreQuestion({
+  question, audioLabel, mode, blankStyle, formsOnSheet, inlinePageBreak,
+  onSelectForm, onTogglePageBreak, pageBreakActive,
+}: {
+  question: TcfCadreQuestion
+  audioLabel: string
+  mode: PreviewMode
+  blankStyle?: 'line' | 'dots'
+  formsOnSheet?: boolean
+  inlinePageBreak?: boolean
+  onSelectForm?: (modeIndex: number, form: TcfTypeReponse) => void
+  onTogglePageBreak?: (modeIndex: number) => void
+  pageBreakActive: boolean
+}) {
+  const { formModeIndex, formSelect } = question
+  const forms = onSelectForm && formSelect?.active && formModeIndex != null ? (
+    <TcfFormMarginIcons filled={formSelect.filled} active={formSelect.active} imagePossible={formSelect.imagePossible}
+      layout="cadre" onSelect={form => onSelectForm(formModeIndex, form)} />
+  ) : null
+  const pageBreak = onTogglePageBreak && formModeIndex != null && formModeIndex > 1 ? (
+    <QuestionPageBreak question={question.numeroLabel ?? question.numero} context={audioLabel}
+      active={pageBreakActive} onClick={() => onTogglePageBreak(formModeIndex)} />
+  ) : null
+  const common = {
+    numero: question.numero, numeroLabel: question.numeroLabel, enonce: question.enonce,
+    image: question.image, images: question.images, points: question.points, showNumero: true, mode,
+  }
+  const QuestionQcm = question.kind === 'qcm' && question.mode === 'image' ? QuestionQCMImage : QuestionQCMTexte
+  return (
+    <div className="tcf-audio-cadre-q" data-tcf-question-index={formModeIndex}>
+      {formsOnSheet && forms}
+      <WorksheetSettings label={`Question ${question.numeroLabel ?? question.numero} · ${audioLabel}`}>
+        {!formsOnSheet && forms}
+        {!inlinePageBreak && pageBreak}
+      </WorksheetSettings>
+      {inlinePageBreak && pageBreak}
+      {question.kind === 'qcm' ? <QuestionQcm {...common} choix={question.choix} blankStyle={blankStyle} />
+        : <QuestionLignes {...common} nbLignes={question.nbLignes} reponseModele={question.reponseModele} tableau={question.tableau} />}
+    </div>
+  )
+}, sameWorksheetData)
 
 export function LignesReponse({
   nbLignes,

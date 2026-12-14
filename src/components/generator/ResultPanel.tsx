@@ -308,6 +308,25 @@ export function ResultPanel({
   }, [showCardStack, activePreviewIndex, previewFrameRef])
   const showAppendices = (a5Group ?? pageGroup).some(({ index }) => Boolean(previewCorrections?.[index]?.appendices.length))
   const previewStackClass = showPageStack || showAppendices ? ' is-page-stack' : ''
+  const callbacks = { toggleDraftGrid, cycleOralAnswerMode, selectTcfForm, selectTcfFormForExercise,
+    toggleFormulaireLetterGrid, toggleTcfPageBreak, regenerateBlock: sheetProps.onRegenerateBlock }
+  const committedCallbacks = useRef(callbacks)
+  useLayoutEffect(() => { committedCallbacks.current = callbacks })
+  const hasFormSelection = Boolean(selectTcfForm)
+  const hasExerciseFormSelection = Boolean(selectTcfFormForExercise)
+  const previewActions = useMemo(() => ({
+    onToggleDraftGrid: (...args: Parameters<ResultPanelProps['toggleDraftGrid']>) => committedCallbacks.current.toggleDraftGrid(...args),
+    onCycleOralAnswerMode: (...args: Parameters<ResultPanelProps['cycleOralAnswerMode']>) => committedCallbacks.current.cycleOralAnswerMode(...args),
+    onSelectTcfForm: hasFormSelection ? (...args: Parameters<NonNullable<ResultPanelProps['selectTcfForm']>>) =>
+      committedCallbacks.current.selectTcfForm?.(...args) : undefined,
+    onSelectTcfFormForExercise: hasExerciseFormSelection ? (...args: Parameters<NonNullable<ResultPanelProps['selectTcfFormForExercise']>>) =>
+      committedCallbacks.current.selectTcfFormForExercise?.(...args) : undefined,
+    onToggleFormulaireLetterGrid: (block: number) => committedCallbacks.current.toggleFormulaireLetterGrid(block),
+    onToggleTcfPageBreak: (item: number, block: number, question: number | undefined, sheet: WorksheetPage) =>
+      committedCallbacks.current.toggleTcfPageBreak(item, block, undefined, question, sheet),
+    onRegenerateBlock: (...args: Parameters<ResultPanelProps['sheetProps']['onRegenerateBlock']>) =>
+      committedCallbacks.current.regenerateBlock(...args),
+  }), [hasFormSelection, hasExerciseFormSelection])
   const coordEdit = editCoordinates
       ? {
           selectedKind: selectedCoordShape,
@@ -326,9 +345,7 @@ export function ResultPanel({
       settingsTarget={settingsTarget}
       settingsBlockIndex={settingsBlockIndex}
       interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}
-      onToggleDraftGrid={toggleDraftGrid}
       interactiveOralModes={isOralComprehensionExercise(activeBlock.exerciseType)}
-      onCycleOralAnswerMode={(itemIndex, block) => cycleOralAnswerMode(itemIndex, block, sheet)}
       interactiveTcfOptions={
         isTcf || sheet.domain === 'santé' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire' || (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)
       }
@@ -343,13 +360,9 @@ export function ResultPanel({
             block.exerciseType === 'tcm-cfr-ex28',
         )
       }
-      onSelectTcfForm={selectTcfForm}
-      onSelectTcfFormForExercise={selectTcfFormForExercise}
-      onToggleFormulaireLetterGrid={toggleFormulaireLetterGrid}
-      onToggleTcfPageBreak={(itemIndex, block, question, renderedSheet) =>
-        toggleTcfPageBreak(itemIndex, block, index, question, renderedSheet)}
       coordEdit={(sheet.configIndex ?? index) === activeConfig ? coordEdit : undefined}
       {...sheetProps}
+      {...previewActions}
     />
   )
 
@@ -656,9 +669,7 @@ export function ResultPanel({
                               settingsTarget={settingsTarget}
                               settingsBlockIndex={settingsBlockIndex}
                               interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}
-                              onToggleDraftGrid={toggleDraftGrid}
                               interactiveOralModes={isOralComprehensionExercise(activeBlock.exerciseType)}
-                              onCycleOralAnswerMode={cycleOralAnswerMode}
                               interactiveTcfOptions={isTcf || left?.domain === 'santé' || right?.domain === 'santé' ||
                                 left?.domain === 'société' || right?.domain === 'société' ||
                                 left?.domain === 'vie-scolaire' || right?.domain === 'vie-scolaire' ||
@@ -667,12 +678,8 @@ export function ResultPanel({
                                 isTcf || pageExerciseBlocks.some((block) => block.grammarPresentation === 'document-set' ||
                                   block.grammarPresentation === 'scenario-set' || isGrammarReadingType(block.exerciseType) ||
                                   block.exerciseType === 'tcm-cfr-ex28')}
-                              onSelectTcfForm={selectTcfForm}
-                              onSelectTcfFormForExercise={selectTcfFormForExercise}
-                              onToggleFormulaireLetterGrid={toggleFormulaireLetterGrid}
-                              onToggleTcfPageBreak={(itemIndex, block, question, sheet) =>
-                                toggleTcfPageBreak(itemIndex, block, undefined, question, sheet)}
                               {...sheetProps}
+                              {...previewActions}
                             />
                           </A4Frame>
                           {renderPreviewAppendices(index)}

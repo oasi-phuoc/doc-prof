@@ -173,11 +173,7 @@ export function TcfItemView({
           inlinePageBreak={inlineTcfPageBreak}
           formsOnSheet={tcfFormsOnSheet}
           mode={mode}
-          onSelectForm={
-            onSelectTcfFormAt
-              ? (modeIndex, form) => onSelectTcfFormAt(modeIndex, form)
-              : undefined
-          }
+          onSelectForm={onSelectTcfFormAt}
         >
           {item.grammarCoTrueFalse && <GrammarCoTrueFalse statements={item.grammarCoTrueFalse} mode={mode}
             offset={item.grammarCoStatementOffset} breaks={tcfQuestionPageBreakBefore} onBreak={onToggleTcfQuestionPageBreak} />}

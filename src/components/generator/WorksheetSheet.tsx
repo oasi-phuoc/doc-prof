@@ -202,7 +202,7 @@ export type WorksheetSheetProps = {
   onToggleDraftGrid?: (index: number, blockIndex?: number) => void
   /** Pastille QCM / texte / images pour la compréhension orale. */
   interactiveOralModes?: boolean
-  onCycleOralAnswerMode?: (index: number, blockIndex?: number) => void
+  onCycleOralAnswerMode?: (index: number, blockIndex: number, page: WorksheetPage) => void
   /** Affiche les icônes de formats disponibles sur les questions TCF. */
   interactiveTcfOptions?: boolean
   /** Affiche le contrôle de saut de page réservé aux fiches TCF. */
@@ -254,7 +254,7 @@ function useWorksheetExerciseActions(props: WorksheetSheetProps) {
     onToggleDraftGrid: hasDraftGrid ? (index: number, block: number) =>
       current.current.onToggleDraftGrid?.(index, block) : undefined,
     onCycleOralAnswerMode: hasOralMode ? (index: number, block: number) =>
-      current.current.onCycleOralAnswerMode?.(index, block) : undefined,
+      current.current.onCycleOralAnswerMode?.(index, block, current.current.page) : undefined,
     onSelectTcfForm: hasForm ? (index: number, form: TcfTypeReponse, block: number) =>
       current.current.onSelectTcfForm?.(index, form, block, current.current.page) : undefined,
     onSelectTcfFormForExercise: hasExerciseForm ? (form: TcfTypeReponse, block: number) =>
@@ -264,6 +264,22 @@ function useWorksheetExerciseActions(props: WorksheetSheetProps) {
     onToggleFormulaireLetterGrid: hasFormGrid ? (block: number) =>
       current.current.onToggleFormulaireLetterGrid?.(block) : undefined,
   }), [hasRefresh, hasDraftGrid, hasOralMode, hasForm, hasExerciseForm, hasBreak, hasFormGrid])
+}
+
+function sameSheetProps<T extends { canRegenerateBlock?: WorksheetSheetProps['canRegenerateBlock'] }>(previous: T, next: T) {
+  const keys = Object.keys(previous) as (keyof T)[]
+  return keys.length === Object.keys(next).length && keys.every(key =>
+    key === 'canRegenerateBlock' || Object.hasOwn(next, key) && Object.is(previous[key], next[key]))
+}
+
+function sameRegenerationButtons(page: WorksheetPage | undefined, half: WorksheetSheetProps['asHalf'],
+  previous: WorksheetSheetProps['canRegenerateBlock'], next: WorksheetSheetProps['canRegenerateBlock']) {
+  if (!page || previous === next) return true
+  const blocks = page.blocks.length ? page.blocks : fallbackBlocks(page)
+  return blocks.every((block, index) => {
+    const source = block.sourceBlockIndex ?? index
+    return (previous?.(source, half, page) === false) === (next?.(source, half, page) === false)
+  })
 }
 
 export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheetProps) {
@@ -418,7 +434,8 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     </Root>
   )
   return <TcfImageFrames.Provider value={isTpfFamilyDomain(page.domain)}>{sheet}</TcfImageFrames.Provider>
-})
+}, (previous, next) => sameSheetProps(previous, next) &&
+  (next.showExerciseRefresh === false || sameRegenerationButtons(next.page, next.asHalf, previous.canRegenerateBlock, next.canRegenerateBlock)))
 
 type WorksheetExerciseProps = Pick<WorksheetSheetProps,
   'mode' | 'evalMode' | 'asHalf' | 'interactiveDraftGrids' | 'interactiveOralModes' |
@@ -860,6 +877,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
             (item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes')
           const isTcfAudioCadre =
             item.layout === 'tcf' && item.tcf?.kind === 'audio_cadre'
+          const itemKey = item.tcf?.kind === 'audio_cadre' ? item.tcf.audioSrc
+            : item.grammarCoTrueFalse?.length ? item.audioSrc : item.answer
           const hasInternalQuestionBreak = isTcfAudioCadre || Boolean(item.grammarCoTrueFalse?.length)
           const isMetroQuestion =
             item.layout === 'metro-map' && Boolean(item.metroMapHidden) && (item.metroQuestions?.length ?? 0) > 0
@@ -892,7 +911,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               studyTheory={studyTheory}
               mathStudyPage={block.mathStudyPage}
               compactMathStudy={Boolean(asHalf)}
-              key={`${block.exerciseType}-${block.exerciseIndex}-${index}-${item.answer}-${tcfFormMode ?? ''}`}
+              key={`${block.exerciseType}-${block.exerciseIndex}-${index}-${itemKey ?? ''}-${tcfFormMode ?? ''}`}
               item={printableItem}
               mathInstructions={mathInstruction}
               mathAnswerColor={mathInstruction ? themeColor : undefined}
@@ -1010,4 +1029,8 @@ export const DualA5Sheet = memo(function DualA5Sheet({
       /> : <div className="a5-half is-right" aria-hidden="true" />}
     </article>
   )
-})
+}, (previous, next) => sameSheetProps(previous, next) &&
+  (next.showExerciseRefresh === false || (
+    sameRegenerationButtons(next.leftPage, 'left', previous.canRegenerateBlock, next.canRegenerateBlock) &&
+    sameRegenerationButtons(next.rightPage, 'right', previous.canRegenerateBlock, next.canRegenerateBlock)
+  )))

@@ -262,7 +262,7 @@ export function GeneratorPage({
   }
 
   const mathLayoutKey = useMemo(() => ({}), [
-    seed, sheetFormat, hideChrome, fontSizes.default, sheetFont, sheetMargin, pageBorder, institutional, mode, evalMode,
+    seed, sheetFormat, hideChrome, fontSizes, sheetFont, sheetMargin, pageBorder, institutional, mode, evalMode,
   ])
   const editedConfig = typeof sheetSelection === 'number' ? undefined : sheetSelection.configIndex
   type Measured<T> = { key: object; pages: Record<number, { config: PageConfig; value: T }> }
