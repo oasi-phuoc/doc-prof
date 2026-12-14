@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url)
 const { root, load } = require('../../scripts/gattegno-loader.cjs')
 const source = file => load(path.join(root, 'src', file))
 const { buildPage, buildWorksheets } = source('math/generate.ts')
-const { worksheetBuildCache, reuseWorksheetPage } = source('math/worksheet-build-cache.ts')
+const { worksheetBuildCache, reuseWorksheetPage, sameMathPaginationInputs } = source('math/worksheet-build-cache.ts')
 const { defaultPage, exerciseTypeById } = source('math/catalog.ts')
 const { blockFromPage, exerciseStartIndex, insertWorksheetPage, pageBlocks, removePageBlock, removeWorksheetPage, setPageBlock } = source('math/page-model.ts')
 const { a5PairsAtConfig, pageForA5Half, pairA5Worksheets } = source('components/generator/sheet-format.ts')
@@ -95,6 +95,24 @@ test('republished blocks keep each unchanged question even when the layout built
   assert.equal(revised.blocks[0].items[0], first)
   assert.equal(revised.blocks[0].items[1], page.blocks[0].items[1])
   assert.equal(revised.items[1], revised.blocks[0].items[1])
+})
+
+test('measured math pagination can follow content edits, but not changes to exercise settings', () => {
+  const square = config('géométrie', 'aires-carre')
+  const page = { ...square, extraBlocks: [blockFromPage(config('géométrie', 'aires-rectangle'))] }
+  const rectangle = buildWorksheets([page], seed).flatMap(sheet => sheet.blocks).find(block => block.exerciseType === 'aires-rectangle')
+  const items = rectangle.items.map((item, index) => ({ ...item, libreId: `rectangle-${index}` }))
+  const edited = setPageBlock(page, 1, {
+    libreItems: items, libreInstruction: 'Calculez les aires.',
+    a5RightLibre: { id: 'rectangles-droite', items, count: 2 },
+  })
+
+  assert.equal(sameMathPaginationInputs(page, edited), true)
+  assert.equal(sameMathPaginationInputs(edited, setPageBlock(edited, 1, { libreItems: items.slice(0, 1) })), false)
+  assert.equal(sameMathPaginationInputs(page, setPageBlock(edited, 1, { questionGapPx: 15 })), false)
+  assert.equal(sameMathPaginationInputs(page, setPageBlock(edited, 1, { columns: 2 })), false)
+  assert.equal(sameMathPaginationInputs(page, setPageBlock(edited, 1, { contentSeed: 12 })), false)
+  assert.equal(sameMathPaginationInputs(page, { ...edited, extraBlocks: [] }), false)
 })
 
 test('an edit to the first exercise is independent of extra exercises from saved recipes', () => {

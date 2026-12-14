@@ -7,6 +7,9 @@ type OverflowDeps = {
   activePage: PageConfig | undefined
   pageIndex: number
   sheetIndex: number
+  mathLayoutKey: object
+  previewMathLimit?: number
+  confirmMathPageLimit?: (configIndex: number, fitsLikeBefore: boolean) => void
   onMathOverflow?: (configIndex: number, limit: number) => void
   onAlgebraMeasured?: (configIndex: number, metrics: AlgebraPageMetrics) => void
 }
@@ -14,30 +17,55 @@ type OverflowDeps = {
 const visiblePanels = '.a5-half, .worksheet-sheet:not(.is-a5-double)'
 const measuredElements = '.worksheet-sheet, .sheet-body, .exercise-grid, .exercise-block'
 
+function mathPanelSizes(panels: readonly HTMLElement[], pageIndex: number) {
+  return panels.flatMap(panel => {
+    if (Number(panel.dataset.worksheetConfig) !== pageIndex) return []
+    const body = panel.querySelector<HTMLElement>(':scope > .sheet-body')
+    if (!body?.clientHeight) return []
+    return [{
+      panel, width: body.clientWidth, height: body.clientHeight,
+      blocks: Array.from(body.querySelectorAll<HTMLElement>(':scope > .exercise-block'), block => block.offsetHeight),
+    }]
+  })
+}
+
+function keepsMathPanelSizes(before: ReturnType<typeof mathPanelSizes>, after: ReturnType<typeof mathPanelSizes>) {
+  return before.length === after.length && before.every((previous, index) => {
+    const next = after[index]!
+    return previous.panel === next.panel && previous.width === next.width && previous.height === next.height &&
+      previous.blocks.length === next.blocks.length &&
+      previous.blocks.every((height, block) => next.blocks[block] === height)
+  })
+}
+
 /** Keep the observer attached to the preview while its pages and exercises change. */
 export function useQuestionsOverflow({
-  activePage, pageIndex, sheetIndex, onMathOverflow, onAlgebraMeasured,
+  activePage, pageIndex, sheetIndex, mathLayoutKey, previewMathLimit, confirmMathPageLimit,
+  onMathOverflow, onAlgebraMeasured,
 }: OverflowDeps) {
   const [questionsOverflow, setQuestionsOverflow] = useState(false)
-  const current = useRef({ pageIndex, onMathOverflow, onAlgebraMeasured })
+  const current = useRef({ pageIndex, mathLayoutKey, previewMathLimit, confirmMathPageLimit, onMathOverflow, onAlgebraMeasured })
   const requestMeasurement = useRef<(() => void) | null>(null)
 
   useLayoutEffect(() => {
-    current.current = { pageIndex, onMathOverflow, onAlgebraMeasured }
-  }, [pageIndex, onMathOverflow, onAlgebraMeasured])
+    current.current = { pageIndex, mathLayoutKey, previewMathLimit, confirmMathPageLimit, onMathOverflow, onAlgebraMeasured }
+  }, [pageIndex, mathLayoutKey, previewMathLimit, confirmMathPageLimit, onMathOverflow, onAlgebraMeasured])
 
   useLayoutEffect(() => {
     requestMeasurement.current?.()
-  }, [activePage, pageIndex, sheetIndex])
+  }, [activePage, pageIndex, sheetIndex, mathLayoutKey, previewMathLimit, confirmMathPageLimit])
 
   const observePreview = useCallback((stage: HTMLDivElement | null) => {
     if (!stage) return
     let pendingFrame: number | undefined
     let targetsChanged = true
     let targets = new Set<Element>()
+    let lastFit: { key: object; limit: number; panels: ReturnType<typeof mathPanelSizes> } | undefined
 
     const measure = () => {
-      const { pageIndex, onMathOverflow, onAlgebraMeasured } = current.current
+      const {
+        pageIndex, mathLayoutKey, previewMathLimit, confirmMathPageLimit, onMathOverflow, onAlgebraMeasured,
+      } = current.current
       const panels = Array.from(stage.querySelectorAll<HTMLElement>(visiblePanels))
       const metrics = onAlgebraMeasured && measureAlgebraPages(panels, pageIndex)
       if (metrics) onAlgebraMeasured(pageIndex, metrics)
@@ -50,7 +78,22 @@ export function useQuestionsOverflow({
         if (typeof limit !== 'number') overflow = true
         else mathLimit = Math.min(mathLimit, limit)
       }
-      if (mathLimit !== Infinity) onMathOverflow?.(pageIndex, mathLimit)
+      if (mathLimit !== Infinity) {
+        lastFit = undefined
+        onMathOverflow?.(pageIndex, mathLimit)
+      } else if (previewMathLimit !== undefined) {
+        const sizes = mathPanelSizes(panels, pageIndex)
+        if (sizes.length) {
+          if (confirmMathPageLimit) {
+            const fitsLikeBefore = lastFit?.key === mathLayoutKey && lastFit.limit === previewMathLimit &&
+              keepsMathPanelSizes(lastFit.panels, sizes)
+            confirmMathPageLimit(pageIndex, fitsLikeBefore)
+          }
+          lastFit = { key: mathLayoutKey, limit: previewMathLimit, panels: sizes }
+        }
+      } else {
+        lastFit = undefined
+      }
       setQuestionsOverflow(overflow)
     }
 

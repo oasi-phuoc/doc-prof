@@ -76,6 +76,32 @@ export function sameActivityInput(previous: PageConfig, current: PageConfig, dra
   return true
 }
 
+const paginationOverlays = new Set<keyof PageConfig>([
+  ...mathOverlayFields, 'a5RightLibre', 'extraBlocks',
+])
+
+function samePaginationSettings(previous: Partial<PageConfig>, current: Partial<PageConfig>): boolean {
+  if (previous === current) return true
+  const keys = new Set([...Object.keys(previous), ...Object.keys(current)] as (keyof PageConfig)[])
+  for (const key of keys) {
+    if (!paginationOverlays.has(key) && !sameWorksheetData(previous[key], current[key])) return false
+  }
+  const before = previous.a5RightLibre
+  const after = current.a5RightLibre
+  return (before?.count ?? previous.count) === (after?.count ?? current.count) &&
+    (!before || !after || before.items.length === after.items.length) &&
+    (!previous.libreItems || !current.libreItems || previous.libreItems.length === current.libreItems.length)
+}
+
+/** An edit to question content can start from the current preview's measured pagination. */
+export function sameMathPaginationInputs(previous: PageConfig, current: PageConfig): boolean {
+  if (previous.domain !== current.domain || (current.domain !== 'algèbre' && current.domain !== 'géométrie')) return false
+  if (!samePaginationSettings(previous, current)) return false
+  const before = previous.extraBlocks ?? []
+  const after = current.extraBlocks ?? []
+  return before.length === after.length && before.every((block, index) => samePaginationSettings(block, after[index]!))
+}
+
 export function reuseWorksheetPage(page: WorksheetPage, previous?: WorksheetPage): WorksheetPage {
   if (!previous || page === previous) return page
   if (page.configIndex !== previous.configIndex) return page

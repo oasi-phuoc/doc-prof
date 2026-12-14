@@ -98,7 +98,7 @@ import { frenchAssessmentFormat, markFrenchAssessmentCopy } from '@/tcf/assessme
 import { resolveTcfExercise, withEditableTcfPoints } from '@/tcf/generate'
 import { BookStudio, type BookRequest } from '@/livres/BookStudio'
 import { worksheetActivityCanContinue, buildWorksheets } from '@/math/generate'
-import { sameActivityInput, worksheetBuildCache } from '@/math/worksheet-build-cache'
+import { sameActivityInput, sameMathPaginationInputs, sameWorksheetData, worksheetBuildCache } from '@/math/worksheet-build-cache'
 import { usesMathAutoPagination, type AlgebraPageMetrics } from '@/math/worksheet-math-pagination'
 import {
   blockFromPage,
@@ -261,17 +261,24 @@ export function GeneratorPage({
     }))
   }
 
-  const mathLayoutKey = useMemo(() => ({}), [seed, sheetFormat, hideChrome, fontSizes.default, institutional, mode, evalMode])
+  const mathLayoutKey = useMemo(() => ({}), [
+    seed, sheetFormat, hideChrome, fontSizes.default, sheetFont, sheetMargin, pageBorder, institutional, mode, evalMode,
+  ])
+  const editedConfig = typeof sheetSelection === 'number' ? undefined : sheetSelection.configIndex
   type Measured<T> = { key: object; pages: Record<number, { config: PageConfig; value: T }> }
   const [mathPageLimits, setMathPageLimits] = useState<Measured<number>>()
   const [algebraLayout, setAlgebraLayout] = useState<Measured<AlgebraPageMetrics>>()
   const metricsFor = <T,>(measured: Measured<T> | undefined) => {
     if (measured?.key !== mathLayoutKey) return undefined
-    const entries = Object.entries(measured.pages).filter(([index, entry]) => pages[Number(index)] === entry.config)
+    const entries = Object.entries(measured.pages).filter(([index, entry]) => {
+      const position = Number(index)
+      const config = pages[position]
+      return config && (config === entry.config || position === editedConfig && sameMathPaginationInputs(entry.config, config))
+    })
     return entries.length ? Object.fromEntries(entries.map(([index, entry]) => [index, entry.value])) : undefined
   }
-  const mathMaxItemsByConfig = useMemo(() => metricsFor(mathPageLimits), [mathPageLimits, mathLayoutKey, pages])
-  const algebraMetricsByConfig = useMemo(() => metricsFor(algebraLayout), [algebraLayout, mathLayoutKey, pages])
+  const mathMaxItemsByConfig = useMemo(() => metricsFor(mathPageLimits), [mathPageLimits, mathLayoutKey, pages, editedConfig])
+  const algebraMetricsByConfig = useMemo(() => metricsFor(algebraLayout), [algebraLayout, mathLayoutKey, pages, editedConfig])
   const recordMathOverflow = useCallback((index: number, limit: number) => {
     const config = pages[index]
     if (!config) return
@@ -282,15 +289,29 @@ export function GeneratorPage({
       return { key: mathLayoutKey, pages: { ...entries, [index]: { config, value: limit } } }
     })
   }, [mathLayoutKey, pages])
+  const confirmMathPageLimit = useCallback((index: number, fitsLikeBefore: boolean) => {
+    const config = pages[index]
+    if (!config) return
+    setMathPageLimits(current => {
+      const previous = current?.pages[index]
+      if (current?.key !== mathLayoutKey || !previous || previous.config === config ||
+          !sameMathPaginationInputs(previous.config, config)) return current
+      const entries = { ...current.pages }
+      if (fitsLikeBefore) entries[index] = { config, value: previous.value }
+      else delete entries[index]
+      return { key: mathLayoutKey, pages: entries }
+    })
+  }, [mathLayoutKey, pages])
   const recordAlgebraMetrics = useCallback((index: number, measured: AlgebraPageMetrics) => {
     const config = pages[index]
     if (!config) return
     setAlgebraLayout(current => {
       const entries = current?.key === mathLayoutKey ? current.pages : {}
-      const previous = entries[index]?.config === config ? entries[index]?.value : undefined
+      const entry = entries[index]
+      const previous = entry && (entry.config === config || sameMathPaginationInputs(entry.config, config)) ? entry.value : undefined
       // Preserve a measured opening or continuation if only the other is currently displayed.
       const value = { ...previous, ...measured }
-      return JSON.stringify(previous) === JSON.stringify(value) ? current
+      return entry?.config === config && sameWorksheetData(previous, value) ? current
         : { key: mathLayoutKey, pages: { ...entries, [index]: { config, value } } }
     })
   }, [mathLayoutKey, pages])
@@ -496,8 +517,13 @@ export function GeneratorPage({
     [previewWorksheets, pointsPerQuestion],
   )
 
+  const previewMathLimit = mathMaxItemsByConfig?.[pageIndex]
   const { questionsOverflow, observePreview } = useQuestionsOverflow({
     activePage, pageIndex, sheetIndex: previewSheetIndex,
+    mathLayoutKey,
+    previewMathLimit,
+    confirmMathPageLimit: previewMathLimit !== undefined && mathPageLimits?.pages[pageIndex]?.config !== activePage
+      ? confirmMathPageLimit : undefined,
     onMathOverflow: recordMathOverflow,
     onAlgebraMeasured: recordAlgebraMetrics,
   })
