@@ -1,0 +1,1151 @@
+{
+  "date": "2026-12-14",
+  "lot": 2,
+  "objectif": 100,
+  "imagesValidées": 100,
+  "imagesRestantes": 0,
+  "sujetsComplets": [
+    "gram-po-famille-01",
+    "gram-po-famille-02",
+    "gram-po-famille-03",
+    "gram-po-famille-04",
+    "gram-po-famille-05",
+    "gram-po-famille-06",
+    "gram-po-famille-07",
+    "gram-po-famille-08",
+    "gram-po-famille-09",
+    "gram-po-famille-10",
+    "gram-po-modaux-03",
+    "gram-po-modaux-04",
+    "gram-po-modaux-05",
+    "gram-po-modaux-09",
+    "gram-po-modaux-10",
+    "gram-po-aller-destination-01",
+    "gram-po-aller-destination-02",
+    "gram-po-aller-destination-03",
+    "gram-po-aller-destination-04",
+    "gram-po-aller-destination-05",
+    "gram-po-aller-destination-06",
+    "gram-po-aller-destination-07",
+    "gram-po-aller-destination-08",
+    "gram-po-aller-destination-09",
+    "gram-po-aller-destination-10",
+    "gram-po-pronominaux-01",
+    "gram-po-c4-06",
+    "gram-po-c4-07"
+  ],
+  "sujets": [
+    {
+      "id": "gram-po-famille-01",
+      "niveau": "A1",
+      "titre": "L’album de la famille du personnage",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-01-01.webp",
+          "alt": "Une personne ouvre un album.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "36f0a1b09f34336580469e7c1522dd5151219890c855da46505c1292c57baeb5"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-01-02.webp",
+          "alt": "Elle montre une photo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "923a5163a51fa7d7ae1fbfb84f7a3364bf38855b061dd18115a9bc152bf70518"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-01-03.webp",
+          "alt": "Son amie demande qui est la personne.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "954e2b3bd63eca5b80ac06179d4c94025f12ec740a8a9761beeda7476813a52d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-01-04.webp",
+          "alt": "Elle présente deux proches sur l’image.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "db8d1c3927403bd390a40b78a2b5136d0cca8be31a770725a327f174c6267961"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-famille-02",
+      "niveau": "A1",
+      "titre": "Deux proches qui préparent un gâteau",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-02-01.webp",
+          "alt": "Un adulte et une adolescente sortent les ingrédients.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "19d0e9c2fe8b5b671da824dc1409f51e68bd064e5e1aa7c4b5a6d17014040b14"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-02-02.webp",
+          "alt": "Ils préparent ensemble le gâteau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e62c0f8a4f46e1e8b47acdeafec2abc7147a9badadb916a9db132ccecf86936c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-02-03.webp",
+          "alt": "Une troisième personne les rejoint.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "db775984f760b2bd9f4673e4e85471f5c0e48ac8250ec1cca5738276d1e93326"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-02-04.webp",
+          "alt": "Les trois s’installent à table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5de1558325cdb7650ddba411c72089168cf066edb8d9806b20108ba50f671d1a"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-famille-03",
+      "niveau": "A1",
+      "titre": "La photo pour un anniversaire",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-03-01.webp",
+          "alt": "Un groupe se rassemble dans le salon.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c0048ef6518ef8d78ecc60ec6f9f16333d3afeb3b27a7aa0f8ef46db833654b4"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-03-02.webp",
+          "alt": "Un enfant montre un fauteuil à un grand-parent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4a49c03cec99a26cc6c808d652a949a808c87cffe3c4792a3ca33112da1fb7ae"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-03-03.webp",
+          "alt": "Le groupe prend une photo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5ad6a4bc19dd4cd33c2a183a2b67afca659a6356c145f533f1698c9900e62f4a"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-03-04.webp",
+          "alt": "Le portrait apparaît sur l’écran.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0ce0daf4609d6460034a9edf9cb093685447918412a0f19855d614f199b2049e"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-famille-04",
+      "niveau": "A1",
+      "titre": "Une sœur attend à la sortie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-04-01.webp",
+          "alt": "Une élève sort d’un cours.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3e84ce68e4847f5051bc6e9781432241b8d43215de7a2f1fffc638cd4d8a10b4"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-04-02.webp",
+          "alt": "Elle voit une personne près du portail.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b06c30d1d0406c9ba3d6c07af3d6b8303c906d15b93b6383832b6bc8e5ee9b8f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-04-03.webp",
+          "alt": "Elle présente cette personne à son amie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7e89a4fd2144951e7a6b0c1eae1d2207f6e3a4a888ae8b47eb2260c1b18c9003"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-04-04.webp",
+          "alt": "Les deux proches repartent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5358de63cc3453880f7059c0067b718090f52d16e1ed35554ca0c99e89fb2fe5"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-famille-05",
+      "niveau": "A1",
+      "titre": "Un appel à un cousin",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-05-01.webp",
+          "alt": "Une personne choisit un contact illustré sur son téléphone.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cbc9e42f00a53683736aacb24e3f717d5d79361a15fc2c6709a12fd84b396ef3"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-05-02.webp",
+          "alt": "Elle appelle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1b48744221a72c0381f6f1415684490a067c7b7fec7b2c65b974e932c3af558c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-05-03.webp",
+          "alt": "L’autre personne décroche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6cfb09eb82219e31242afa19957f03b0a00da06b04b5188c1b983f18e97fac60"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-05-04.webp",
+          "alt": "Les deux annoncent une visite.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ec0a53a50a6ac7612eacff0bce45bc27b1a5d80a1af1edec07a11e308d8ea1ec"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-famille-06",
+      "niveau": "A1",
+      "titre": "Un dessin pour deux parents",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-06-01.webp",
+          "alt": "Un enfant prépare un dessin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ebea080bb7b63e3510d22477009e2265e28712bc3c75a97b52157c85d88dbda5"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-06-02.webp",
+          "alt": "Un parent rejoint la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4755e4f19c9e0ec1dc560c9e0ef9278607ac724882cb6db6a38281acfd3eedaa"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-06-03.webp",
+          "alt": "Le second parent arrive.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5e52693348bd43e20a62d52889b38bec9dc1e552a7017611bbf1b5614a709037"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-06-04.webp",
+          "alt": "L’enfant montre le dessin aux deux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3225b71f13c170ebdae53e80f252e067d420fa7aaba708c36ec2110f36e86ee5"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-famille-07",
+      "niveau": "A1",
+      "titre": "À qui appartient le jouet ?",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-07-01.webp",
+          "alt": "Deux enfants sortent des jouets.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "908e1c250320825252ddf7ac950f3f9926fbc216339ff6431474c0200bfb6681"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-07-02.webp",
+          "alt": "Une adulte retrouve un ours.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0d3039067703e36104e41b65103056e753e23295f76fe3fbb0c9334ba5534e86"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-07-03.webp",
+          "alt": "Un enfant montre sa carte de famille.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "400d40ee03f9659ad2bb7dfdca734a1cca309bd2949b385f38ad708088c1dc3d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-07-04.webp",
+          "alt": "L’adulte rend l’ours.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "87c4bfb6049cdff6205840c0710bfb7998282999edb41a4ce6f8972adf87a669"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-famille-08",
+      "niveau": "A1",
+      "titre": "Une invitation chez la tante",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-08-01.webp",
+          "alt": "Une personne arrive avec un petit sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1c57f5f5f5980db8fa9eef059de2d3f9e2729184bf1ad5f0aa50a532eae1f048"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-08-02.webp",
+          "alt": "Sa tante ouvre la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e8bd3f05ac09c19a4c3a86f0e8f155242a032b2bd91572e43b0adc9d90caf491"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-08-03.webp",
+          "alt": "Elle appelle son fils.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9aef653b68cc797bca15ae569a27139b7d0ecc85e5742ccb76edaf5fca56d42a"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-08-04.webp",
+          "alt": "Tous se saluent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0cd33bd74ddc5bec7448ab920ea233e1267bf90bcd4c577f64da4e60ef3b576a"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-famille-09",
+      "niveau": "A1",
+      "titre": "Des liens à compléter sur l’arbre fictif",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-09-01.webp",
+          "alt": "Deux élèves placent des portraits sur une fiche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4a856037efc6689c639abae2807d0599c574b29bcb02eab54d38cb9f5b6bf0ac"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-09-02.webp",
+          "alt": "L’un hésite près d’un portrait.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "852cc3c2172c17af5ec5516ec6384ba5c2faa49c8713b25492292511283e46a4"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-09-03.webp",
+          "alt": "Son binôme montre une autre place.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fc69f9c77b05a2833cdcc55b64cf3abe6a67a31f31d6e3ca55cfb8b7546f239b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-09-04.webp",
+          "alt": "Yara montre le lien entre Nora et son fils Isaac sur l’arbre fictif.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4c895b7f92ea7d459401e1b87d8432accadbb9bf5cf92687584c0a55f3c9bbff"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-famille-10",
+      "niveau": "A1",
+      "titre": "Rentrer de l’école avec son grand-père",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-10-01.webp",
+          "alt": "Un adulte attend devant l’école.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f70c27fe05945afa2fd11c86d42ce88e8ac460d4650d7dbf8784fed6e85cda25"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-10-02.webp",
+          "alt": "L’élève le reconnaît.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1b976f355973b3baad47123587b490bb3ccb03ea417d6a8bf1469e9df665e7fc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-10-03.webp",
+          "alt": "Elle le présente à une amie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "914e24dfdaf3cec3dc38abbf438f09d82bd75b9692ae399a4f65277c9540b83d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-famille-10-04.webp",
+          "alt": "Ils rentrent ensemble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2ad57198e5c45667f337b67e4717b7320ce9ac15f8bafe031cbc85c5939cfff9"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-03",
+      "niveau": "A1",
+      "titre": "Emprunter un outil à l’atelier bois",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-modaux-03-01.webp",
+          "alt": "Un usager ouvre son tiroir vide.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "591c66201249526b0452163d066bd77d56df45b157d9c4040352c81d09017214"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-modaux-03-02.webp",
+          "alt": "Il montre un outil sur l’établi voisin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b92300d7f37fbaae342ce083264048c0587d2d492296824425e8af094b40f8c1"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-modaux-03-03.webp",
+          "alt": "La responsable lui confie l’outil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "51af50f757cccfa86f01f6f52bb128b4bd639b31eb4885149a091e977c1ffdcb"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-modaux-03-04.webp",
+          "alt": "Il le remet à sa place.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "65f26b044470f21f5990ebb5e87af0857ea1cf9427ec27778c02c16970b8f0a2"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-04",
+      "niveau": "A1",
+      "titre": "Choisir une place dans la salle",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-modaux-04-01.webp",
+          "alt": "Une personne entre avec un sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ff7507b7e5d21aa4098b55c65ddcc0308d3abdb586fe5e17343f789cf3d247fc"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-modaux-04-02.webp",
+          "alt": "Elle montre une chaise libre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7670ab205a7ee06ccf21bb7399da9e1e2ab55533b05a4dd197567b92884844a5"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-modaux-04-03.webp",
+          "alt": "Une employée lui indique une rangée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d37ceed7f007be35d60713b22bee5476e03b1952b109a5d03692f911ec7f359a"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-modaux-04-04.webp",
+          "alt": "Elle s’assoit à la bonne place.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "969cfd3ffeb7546b70c7a5b9eea2166f2df6cdddbbd3f888dc983e3a09b85bef"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-05",
+      "niveau": "A1",
+      "titre": "Travailler sans déplacer une table",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-modaux-05-01.webp",
+          "alt": "Deux adultes préparent la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a5f13c45c609bad86dfd26f8b20867108fb6432cef3bcea4f44a27eab80054aa"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-modaux-05-02.webp",
+          "alt": "L’un désigne une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "773921ce2d129a8d9284c50903c4fd971d0c46a66839f547c7029ac87eb2fcc8"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-modaux-05-03.webp",
+          "alt": "L’autre montre un passage étroit.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ae35e610f803c916510d7a99893fed12fa738f681c8c7ba81d3fb26866181648"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-modaux-05-04.webp",
+          "alt": "Ils déplacent seulement les chaises.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e951fefcfddc9423b50f8034104341dfa67da4fe3ff282a8ca86ef6cc20fc068"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-09",
+      "niveau": "A2",
+      "titre": "Partager une salle de travail",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a2/gram-po-modaux-09-01.webp",
+          "alt": "Deux personnes regardent un planning avec des créneaux qui se recouvrent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bca44ff68ae1427b0b158db7c833dd1928323186f38c54b2cfb6cb3f962d5449"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-10",
+      "niveau": "A2",
+      "titre": "Demander l’autorisation d’un aménagement",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a2/gram-po-modaux-10-01.webp",
+          "alt": "Une personne montre un pupitre haut au responsable d’un atelier et indique un plan de travail plus bas.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1523712ac8f32a6aa1696b3ffd221961bcea1c4824a403361b5aea5696a716e9"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-aller-destination-01",
+      "niveau": "A1",
+      "titre": "Le matin à la bibliothèque",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-01-01.webp",
+          "alt": "Une personne prend deux livres.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8d16b23b79dc28c154a5185787895acc065db5dfadc038d55fb54f8b3b0ea024"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-01-02.webp",
+          "alt": "Elle sort de chez elle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fe750c6bc6776b526631cc7026c5dab506edf753fe9db4fa27327e68a97fb965"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-01-03.webp",
+          "alt": "Elle marche jusqu’au bâtiment.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7647e6fc8ef4f0f3964876c4ab12211106ca6bae66e3126dc8020580d3b86ac9"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-01-04.webp",
+          "alt": "Elle dépose les livres au comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0d7b79af05e165a0973febf1a5bcf5180d4fd0209804da060a731f75bd6d509e"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-aller-destination-02",
+      "niveau": "A1",
+      "titre": "Du vestiaire au gymnase",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-02-01.webp",
+          "alt": "Des jeunes prennent leurs chaussures.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e04101c83289ecdbee7dcfaef5a0a3974d10dfd83c7df1c5358285bd8f3e678b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-02-02.webp",
+          "alt": "Ils sortent du vestiaire.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ab92a7d9c657cbd4f4dacef6c801f45b74a830f8bc7fb2feb75274fc7b85c006"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-02-03.webp",
+          "alt": "Ils suivent le couloir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "780209a3e0a0c9e9a5ee2531734b9fdb1b082bcc4bcb1be21a73016c08131a72"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-02-04.webp",
+          "alt": "Ils entrent sur le terrain.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "661ffd4beeddfa4a34f24cb3f6fa60ef77094a78ddf8c8001f12878b9bfa258e"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-aller-destination-03",
+      "niveau": "A1",
+      "titre": "Deux directions après le cours",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-03-01.webp",
+          "alt": "Deux amis rangent leurs cahiers.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f9b2addae913f90d0e67d38bea3b7f6d95a4b003436ccdc8f2dc6dfea7a3970d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-03-02.webp",
+          "alt": "L’un montre l’arrêt de bus.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6e195c73d05857aa660552ef6625aa14c56dbd8b718417d3a39f2cb0722a7de1"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-03-03.webp",
+          "alt": "L’autre désigne une épicerie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "aa4c7514bf5c19022417998598106efd4dd42aa62c24c2ec13d874f198269585"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-03-04.webp",
+          "alt": "Ils se séparent au carrefour.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "149fa829a462078968e474689b54a80dac1bda4981f57feb4643332e904795d7"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-aller-destination-04",
+      "niveau": "A1",
+      "titre": "Aller chez le coiffeur en tram",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-04-01.webp",
+          "alt": "Une personne montre sa carte de rendez-vous.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2e1a249af47a31bdf321639b882b01d2aad4fd2701005429268773afc89a230c"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-04-02.webp",
+          "alt": "Elle monte dans le tram.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "45efc753b98217b6a1422e582b1a444e42d0ac518616ae40dd8ae005ebdcf985"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-04-03.webp",
+          "alt": "Elle descend près du salon.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5725889ebe0bae1edbfa6951fa9fdfdfba70af5a7e643d9ea8cd232939bddd2e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-04-04.webp",
+          "alt": "Elle salue le coiffeur.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "86c0fdf88bb6f3eabfc006c43956e800a96eaffbc965d14a7c7a8bb990eb8ea8"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-aller-destination-05",
+      "niveau": "A1",
+      "titre": "Un groupe part au parc",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-05-01.webp",
+          "alt": "Des personnes prennent une couverture.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9b4c5e8c451aa5e3d147d977c99819d3862ddb99b2cea1e5a896cbad0ce29dbd"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-05-02.webp",
+          "alt": "Elles traversent une rue.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9d6dfd6ed15352498bf06e8e45b9a0032ba407af75982f4c88488bb10c248748"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-05-03.webp",
+          "alt": "Elles entrent dans le parc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a27184762e2acf70e9d27972a5b9854d1bfd0f9c5b390d3b544df90b9692303b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-05-04.webp",
+          "alt": "Elles s’installent sur l’herbe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ace51fa4409275c34bb0afabe2c0c2fa4b63ebcd56790a3e8b12c4abff073d24"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-aller-destination-06",
+      "niveau": "A1",
+      "titre": "Après le travail, à la piscine",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-06-01.webp",
+          "alt": "Une personne range son badge.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "80b6cf01202484f5afcd70bab38977066ca12c253eca2e33380d83d66d47da39"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-06-02.webp",
+          "alt": "Elle prend un sac avec une serviette.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cd2970d93b5c2469f53f93eddc109cac5190366018d47cf21698c8113f4110e2"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-06-03.webp",
+          "alt": "Meriem entre dans le bâtiment de la piscine avec son sac violet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8ece49a5d14617973f7b0c7855d2f89c7e4493427b49561df6e59ff689d541ca"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-06-04.webp",
+          "alt": "Elle passe à l’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e06e3f4f2419eb40de68710f0cbfe6c918411e775cd087694c11503e2b0eb46e"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-aller-destination-07",
+      "niveau": "A1",
+      "titre": "À vélo jusqu’à la gare",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-07-01.webp",
+          "alt": "Un homme détache son vélo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d280651ac2d830341fe781579b609afda77c1896be6a24cf254c60d85138cb71"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-07-02.webp",
+          "alt": "Il suit une rue.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6d6fdc813011a2659666708b641aa84fee0d886fde5ed1279f44e2e28eedf296"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-07-03.webp",
+          "alt": "Il gare le vélo devant la gare.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f4d48d681549740f60ce2dd790ff0d80a378a7e29128efc79908e4528b10b893"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-07-04.webp",
+          "alt": "Il rejoint les quais.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9d2b77a92430a3e497883cc840dc862f5d1cbd2cd301059934f1107400e97594"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-aller-destination-08",
+      "niveau": "A1",
+      "titre": "Aller aux vestiaires",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-08-01.webp",
+          "alt": "Une équipe arrive au gymnase.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bdd3672571ca05869edcdb895ccbe5c7905953b854cee1700d70dbfc35a3d78e"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-08-02.webp",
+          "alt": "L’entraîneuse indique le passage.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "66159468999f2c0e18a6e4b34343d8d81cb2f77802f68122a36ebbd7a8165019"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-08-03.webp",
+          "alt": "Les joueurs prennent leurs sacs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8355d0dcb0f9f85f15bea3192c60eff5aa5353dc07d0d57f839dac88f3308a2b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-08-04.webp",
+          "alt": "Ils entrent aux vestiaires.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "eda4b3fa0668c67c5d4cc6bcf4c0e339ce4151722ec325a4599eacf923be337e"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-aller-destination-09",
+      "niveau": "A1",
+      "titre": "Ce soir, chez une amie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-09-01.webp",
+          "alt": "Une personne prépare un cadeau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "930fe9eadc3227904c73174ba2cba2df90eea6cc658ba6f8eb3c1621e8e148ea"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-09-02.webp",
+          "alt": "Elle marche jusqu’à un immeuble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fbba1e8a4c7e8888a997689d9a2d25c68b7b612c090221f590f852a0c9d60fe9"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-09-03.webp",
+          "alt": "Elle sonne.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e529374e9f819cf6cc57357fba788c09a1aa28dde48fdaa9dbf25910f819899d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-09-04.webp",
+          "alt": "Son amie l’accueille.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0a74b49ea63f49779efda6ca85ea3dac10b68ff6fa6ebae8c82fe0feda5491f1"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-aller-destination-10",
+      "niveau": "A1",
+      "titre": "Choisir sa prochaine étape au marché",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-10-01.webp",
+          "alt": "Deux amis arrivent sur la place.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6f6898d297339e0bfd9c2eb3a5017bf6fcac7fbd41b7e50dd2e6c64df5d23e79"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-10-02.webp",
+          "alt": "Ils regardent des étals différents.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dc47a46b5c8af0deb809d86c3e93c0f0727f2c18b524de7b21b60f4f05b09a8e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-10-03.webp",
+          "alt": "Chacun montre son choix.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cb26bfc32e355ab69b704d76b411c165c13c1876c820505d7123446c7621f70d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-aller-destination-10-04.webp",
+          "alt": "Ils rejoignent deux vendeurs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5b440a6c76deb0c840de6973f2dacd24891c172c1d159aff70795f6c37737e79"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-pronominaux-01",
+      "niveau": "A1",
+      "titre": "Se réveiller pour le premier jour",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-01-01.webp",
+          "alt": "Une personne éteint le réveil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b242bfe35dbd8b2ce3072c01bca2adc743d682bbf378c782b20a0bd169e04016"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-01-02.webp",
+          "alt": "Elle se lève.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "79393459aa8513ba51c73943655f89d43a249a23a11f6ff1a0ac9da0a81d7268"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-01-03.webp",
+          "alt": "Elle s’habille.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f0e5b63c7276037efbe3bbf981ca26a0c77dc11e6451524bc369968d9d298159"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-01-04.webp",
+          "alt": "Elle se prépare devant la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cf74d1e7471146e09b1aa374ed3552aaf4894b82a77d43ac78996215081d0388"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c4-06",
+      "niveau": "A2",
+      "titre": "Un montage enfin réussi",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a2/gram-po-c4-06-01.webp",
+          "alt": "Deux adultes regardent une étagère montée droite à côté de pièces encore éparses.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "109a14397092c16d9c8e02b20ae0a1be725a4065d1d66fd0059069d95c862280"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c4-07",
+      "niveau": "A2",
+      "titre": "La vue depuis le sommet",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a2/gram-po-c4-07-01.webp",
+          "alt": "Deux randonneuses s’arrêtent au belvédère et découvrent le paysage.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6eb29df6ad9b2f7e6bbe080ef051154506c5ca7423a8c696763fb50ba6d39ed7"
+        }
+      ]
+    }
+  ],
+  "sujetsDejaPublies": [
+    "gram-po-modaux-09",
+    "gram-po-modaux-10",
+    "gram-po-c4-06",
+    "gram-po-c4-07"
+  ],
+  "sujetsAjoutesAuGenerateur": [
+    "gram-po-famille-01",
+    "gram-po-famille-02",
+    "gram-po-famille-03",
+    "gram-po-famille-04",
+    "gram-po-famille-05",
+    "gram-po-famille-06",
+    "gram-po-famille-07",
+    "gram-po-famille-08",
+    "gram-po-famille-09",
+    "gram-po-famille-10",
+    "gram-po-modaux-03",
+    "gram-po-modaux-04",
+    "gram-po-modaux-05",
+    "gram-po-aller-destination-01",
+    "gram-po-aller-destination-02",
+    "gram-po-aller-destination-03",
+    "gram-po-aller-destination-04",
+    "gram-po-aller-destination-05",
+    "gram-po-aller-destination-06",
+    "gram-po-aller-destination-07",
+    "gram-po-aller-destination-08",
+    "gram-po-aller-destination-09",
+    "gram-po-aller-destination-10",
+    "gram-po-pronominaux-01"
+  ]
+}

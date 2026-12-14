@@ -1,0 +1,1114 @@
+{
+  "date": "2026-12-14",
+  "lot": 3,
+  "objectif": 100,
+  "imagesValidées": 100,
+  "imagesRestantes": 0,
+  "sujetsComplets": [
+    "gram-po-pronominaux-02",
+    "gram-po-pronominaux-03",
+    "gram-po-pronominaux-04",
+    "gram-po-pronominaux-05",
+    "gram-po-pronominaux-06",
+    "gram-po-pronominaux-07",
+    "gram-po-pronominaux-08",
+    "gram-po-pronominaux-09",
+    "gram-po-pronominaux-10",
+    "gram-po-c1-01",
+    "gram-po-c1-02",
+    "gram-po-c1-03",
+    "gram-po-c1-04",
+    "gram-po-c1-05",
+    "gram-po-c1-06",
+    "gram-po-c1-07",
+    "gram-po-c1-08",
+    "gram-po-c1-09",
+    "gram-po-c1-10",
+    "gram-po-c2-01",
+    "gram-po-c2-02",
+    "gram-po-c2-03",
+    "gram-po-c2-04",
+    "gram-po-c2-06",
+    "gram-po-c2-07"
+  ],
+  "sujets": [
+    {
+      "id": "gram-po-pronominaux-02",
+      "niveau": "A1",
+      "titre": "Se présenter à une activité",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-02-01.webp",
+          "alt": "Une personne s’avance dans une salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b0e1857267cee9b228dcf69b66f4cb0f084ba825d8a0c7e3d02522f59b87f828"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-02-02.webp",
+          "alt": "Elle se présente au groupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "54707e2d9b9b05b01b7d200b720305d4af2c8d2ddfe69c1538d010cc926f672a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-02-03.webp",
+          "alt": "Elle s’assoit en cercle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ea06f6080df01dba8395725378e0fe8e18c3fa850b052b3a8a473ac26a93f22c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-02-04.webp",
+          "alt": "Elle s’installe près d’un ami.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5be726ec91c0cbefcc3ff1b9118b6d972531c54c5c139566f2b5a70d972a7749"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-pronominaux-03",
+      "niveau": "A1",
+      "titre": "Se préparer pour voyager",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-03-01.webp",
+          "alt": "Un adulte se tient face à une valise ouverte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "16eabd9c57a70921fd0e3be89b733889e4767a3fb16bc26ea9aafd530f26df47"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-03-02.webp",
+          "alt": "Il s’habille pour sortir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9e622bc9d63a97b3e834777205872dfadea1075fa71b50f56715b3dd5849747e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-03-03.webp",
+          "alt": "Il se chausse près de la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3ea81edc2c161fc53ccd8850d7f425a77c90c073c0faa3c4dc009ad968bf0880"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-03-04.webp",
+          "alt": "Il se dépêche avec sa valise.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0bc403b0d6b0ee045eae7cb4103c9d8f29cf018ce6d61ed3b804d0d11389e75c"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-pronominaux-04",
+      "niveau": "A1",
+      "titre": "Se lever à deux horaires",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-04-01.webp",
+          "alt": "Deux colocataires ont chacun un réveil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0bc6037f3955ed7c24e62a5cb2e095932e8867a947d0041a844cff7bb676df9d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-04-02.webp",
+          "alt": "L’une se lève.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "02595e60aad8b4b9736e79c352ff8ac976b212f0e2c94bd2aadc34c932c2fd01"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-04-03.webp",
+          "alt": "L’autre reste au lit.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1c85d7cfe3a32cff2459999ae99915594097d2a6c5648155dffb005ae04cca95"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-04-04.webp",
+          "alt": "Le second rejoint la table plus tard.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0194a45c71b4618cbee6bcfcd1f96d9f6287a6480c24c779eb463a0dc133496c"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-pronominaux-05",
+      "niveau": "A1",
+      "titre": "Se reposer après un cours",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-05-01.webp",
+          "alt": "Un adulte ferme son livre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "323416487fe231ac62a3758fefbae6d506d1875749336d2c0e8a64aa15e24ad3"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-05-02.webp",
+          "alt": "Il s’installe sur un banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "24ae702ac95b087016747a9ba96473ebcff5dc8b6c9af9697183ae4513b5f898"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-05-03.webp",
+          "alt": "Il se repose.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6bf0f56df766d1378bcddf461d7cdea87bdb892ac9a797092574053f8eed5a5c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-05-04.webp",
+          "alt": "Il se relève pour repartir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6aa9e6697aec2e9f77f959fb9ba75d8bb7a76b85ae76d53b101340c9e0b91ea9"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-pronominaux-06",
+      "niveau": "A1",
+      "titre": "Se promener à deux",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-06-01.webp",
+          "alt": "Deux amis se rejoignent près d’une entrée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4bd67490b54fd131bbc9e758d7552ad436b2c894b26fe70fe9b5e3cce2e997b7"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-06-02.webp",
+          "alt": "Ils se promènent dans le parc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9c922254e8090344c4aca2e7352681acae872937415ea415428a3ee8456ec55e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-06-03.webp",
+          "alt": "Ils s’arrêtent près d’un arbre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bcc560121fb7e62817943b5f255be7f8734293df689137af82e16cdff8fa78b0"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-06-04.webp",
+          "alt": "Ils se séparent au carrefour.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bcf7b844e35b957a94097133298af0b14c80ee81138b33e6078b529de3a545de"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-pronominaux-07",
+      "niveau": "A1",
+      "titre": "Se retrouver à la médiathèque",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-07-01.webp",
+          "alt": "Une personne attend dans le hall.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2d0eecd5fb18412cf6e1685a7b2ddd9393936629af1a8bc1facaab3bdc88946a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-07-02.webp",
+          "alt": "Son ami arrive.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d3b94f97a11e54ed8d53b2f08cfa5a3eb17b9aee5001350302e127ec42243d7d"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-07-03.webp",
+          "alt": "Les deux se saluent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0491a9e3891cc311e14a05d5dd13e69222c0179ba0ef09f304eab87bc55eb5c8"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-07-04.webp",
+          "alt": "Ils s’installent à une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "66e94b74ba6c7ca4c7cd56a9e70d7c8cfd64effadbaf3777c21ba6e4612922ab"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-pronominaux-08",
+      "niveau": "A1",
+      "titre": "Se coucher après la lecture",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-08-01.webp",
+          "alt": "Une personne pose un livre près du lit.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "26f8b6e18f566a45a0926f00d54286c5a65b292f580c1733e4c7f41287510952"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-08-02.webp",
+          "alt": "Elle se déshabille derrière un paravent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b5f7616dcade467a889c4e9bebea066cf447adbcf736c2115edd7dc99a913645"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-08-03.webp",
+          "alt": "Elle se couche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b0006b74882fa25628f810813ff95639e44f91f0fac012de5c733fe140d7884e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-08-04.webp",
+          "alt": "Elle éteint la lampe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b334d72b7bb61fc6b928488858fc71e473d9ce240d45412886b0c6918b552a9d"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-pronominaux-09",
+      "niveau": "A1",
+      "titre": "Se dépêcher vers un cours",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-09-01.webp",
+          "alt": "Une élève regarde l’horloge.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "76327ef483a147fe098ae698ee395ab5a11f9648d3c53a17cfb820698679c8ad"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-09-02.webp",
+          "alt": "Elle se lève vite.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c1299c5575cdd8f7c8e85f18746f8a566e04d925881c454db2145119b2223a53"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-09-03.webp",
+          "alt": "Elle s’habille.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "60d4441b10fd786be807fcc7c7b798dad154f43f33f735e969ad121efbb42b0e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-09-04.webp",
+          "alt": "Elle se présente à l’entrée du cours.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7c126a9f3a20a41c7a661f5ff06ebd0ed383649898d4f236ca1370bb33f76e93"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-pronominaux-10",
+      "niveau": "A1",
+      "titre": "Se réunir avant l’ouverture",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-10-01.webp",
+          "alt": "Un bénévole ouvre la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "307c23f4b8b72a7eaefbeddbf0b0a3a54210d4cb6a64e0312551325223d29573"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-10-02.webp",
+          "alt": "Ses collègues se réunissent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3165587f324ed7fd18a3fa12d72cdc302954ac3d8386b62f7fd52a709c300120"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-10-03.webp",
+          "alt": "Ils s’assoient autour d’une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8ae55bb6bfbbb13106c187444130c0c20e8e033372e63029437b513f29db5f0a"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-pronominaux-10-04.webp",
+          "alt": "Une personne se lève pour parler.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "71cca5c79eb5219136c4cf62e3273ba9396542d6cbd73e3afda5672b025db40e"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c1-01",
+      "niveau": "A1",
+      "titre": "Une table près de la fenêtre",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-01-01.webp",
+          "alt": "Deux personnes entrent au café.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8f795bbb0b230e8e393fb69052e5adf874e46abca826aa9145c89627ded5668a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-01-02.webp",
+          "alt": "L’une montre une table vide.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1fb9c18fcc1d2671a529fa0681194cef0512c1f4f63583a052a38d591659e724"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-01-03.webp",
+          "alt": "L’employé consulte le planning.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c94ab2d3d41a08d5bfe04e7d8359ec5d7a1aff32b888c6c3b6217004edcae1bf"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-01-04.webp",
+          "alt": "Les personnes s’installent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d645cc0cbdb35f9717408e899a93a9785267a25b0c48eb47f4c15a5afe33d20c"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c1-02",
+      "niveau": "A1",
+      "titre": "Le sac dans le casier",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-02-01.webp",
+          "alt": "Un élève ouvre son casier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1e8fe73b65b3d05247a04d71cee557ec838e57988065d98831977428c77c112c"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-02-02.webp",
+          "alt": "Son camarade arrive les mains vides.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8d543d8580c07ba34b7f92d62c2aa24da364f20dd97540983aa954fcacc92671"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-02-03.webp",
+          "alt": "Il montre un sac dans le casier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "23c8527fa0184a842195a0f1f2afc3861db832eda6562266773148f4fd5ebf4c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-02-04.webp",
+          "alt": "L’autre le reconnaît.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "527654a83802889eb5e933e7a65ba167595e0ef3fa9f09482ad653dcd77672b2"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c1-03",
+      "niveau": "A1",
+      "titre": "Le prochain bus",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-03-01.webp",
+          "alt": "Un usager regarde la route.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cb5a3955c9d10ca4b61ffc362b7c33b536c630ac597055ff34c09e30e186cb5d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-03-02.webp",
+          "alt": "Un bus s’arrête.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "671c0e3a62a6a9a9634e1f2e23e8641014e37b0754cdd90d6719f923f31dde6d"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-03-03.webp",
+          "alt": "L’usager s’adresse à la conductrice.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d7d906ea4e852ab9eb650394333b97692fb8254abbe199f9057ec028673eb76b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-03-04.webp",
+          "alt": "Il monte ou reste sur le quai selon le rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a3125e823d5c3a9b6edf52f5c96e7d27f653634e25143f3a34e8cf87ac6c070e"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c1-04",
+      "niveau": "A1",
+      "titre": "Une recette sans œufs",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-04-01.webp",
+          "alt": "Deux personnes posent des ingrédients.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "530498f20300c83c72f2989d9c9a69939bb9478499645c6942862792cd140aef"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-04-02.webp",
+          "alt": "L’une montre un emballage.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "56ef81c01764de26764757c50fefa121edc566d23b50a47c6c55239da3da1915"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-04-03.webp",
+          "alt": "L’autre regarde la fiche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3d2bb07603db00be0ad2c9e0aa469ebc84992852a5ff56d5de67827b11a6259b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-04-04.webp",
+          "alt": "Elles choisissent le bol adapté.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8328d5340aa497b1a4a644ee01b75920f49fd434380549683d6e76d26a85dfe4"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c1-05",
+      "niveau": "A1",
+      "titre": "Entrer avec le vélo",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-05-01.webp",
+          "alt": "Une personne arrive à une entrée de gare avec son vélo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ee83ef9770e73e038551e82a693eefd170bc079680c9c3bd091e4234c6a410f7"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-05-02.webp",
+          "alt": "Elle s’adresse à un agent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a35f52c2332b7e3e19e220b9a537aa6f46499e805f959d5ae3c9c0f2dfb291f4"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-05-03.webp",
+          "alt": "Il lui montre un emplacement.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "42a5fb8cff6a355e0010ea4d42013c13e1536e3faf61b52d1d0c8ab01cfb0a05"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-05-04.webp",
+          "alt": "Elle range le vélo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "33dd32c66366e0c15d5f3ee086fdb8de58367e34c9194f1ed977579bac5b992a"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c1-06",
+      "niveau": "A1",
+      "titre": "Un vêtement de la bonne taille",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-06-01.webp",
+          "alt": "Une cliente montre une veste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1986db81787e3fd22a11c9a3d5c10ced7bae94d2160d9abce5723da4e37c9b32"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-06-02.webp",
+          "alt": "Le vendeur regarde un cintre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c3946e5f00d8282934a3da761c14db93d15af6a15ee1ba74191a6b43f5b3e1ed"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-06-03.webp",
+          "alt": "La cliente compare les vestes prune sur les cintres avec la vendeuse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7cf337d8e5ba9733f93bb22eeb7fe23127d26d02f385e192248bd51e2d212daa"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-06-04.webp",
+          "alt": "La cliente l’essaie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "63bd70e7293ebb64d5a1608e47f57d69a9b228c5588401704d7ba07c5a671bd8"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c1-07",
+      "niveau": "A1",
+      "titre": "Un groupe qui vient demain",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-07-01.webp",
+          "alt": "Un responsable appelle deux personnes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c268ac39bee95921a74a4bb47385f9e7c6bee155b7a23a44a6a082e65b26e19d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-07-02.webp",
+          "alt": "Il montre son calendrier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9447dcf1badc00584e606ed16325c197b2df1a1335c95e8f8efcafd4f75a52a4"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-07-03.webp",
+          "alt": "L’autre personne confirme.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "227303c34d600a54432e4665b172e7f7c51b6ead846b99d6d3f02e4164d42565"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-07-04.webp",
+          "alt": "Le responsable prépare deux sièges.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "244f75d156d5a3815f0f947c5ae2e93b8af03276da417bcd16a8fc43daf800d3"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c1-08",
+      "niveau": "A1",
+      "titre": "Accepter une carte à l’étal",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-08-01.webp",
+          "alt": "Une personne pose un panier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "28af37626ecdc1f810478b8f251736fc98c62213e154bcbbd8a957cbe7a9f73f"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-08-02.webp",
+          "alt": "Elle sort une carte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "20beda1c6699b86e636c76664442f707a04cd71ec98b38ebf62e159c728fce7f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-08-03.webp",
+          "alt": "Le vendeur montre le terminal.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d00acce612eb908e5758e1a1cfac355399f240e89c993c51c64cb8d36ffd47cc"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-08-04.webp",
+          "alt": "La personne approche la carte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "08cbaa5fa9a1cf7ef418e6b93297e3573e638347d5bfb4b7b3aab317b0ba3633"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c1-09",
+      "niveau": "A1",
+      "titre": "Un objet oublié dans la salle",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-09-01.webp",
+          "alt": "Une personne arrive à l’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ec7ee2ee81ea1117dcef9c365f0f85b2a9dfd42f3e78f57eab51b51efc2608e7"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-09-02.webp",
+          "alt": "Elle décrit une écharpe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ce33b179b78f453e890ee9e1ba3072540708c5c3f02480f42d2569b40fab2584"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-09-03.webp",
+          "alt": "L’agent ouvre une boîte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0d9bc2fea56c63e7273cdea696b9d6ea413a65f221f346db4eb900b8b9e2bb2e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-09-04.webp",
+          "alt": "Il montre l’écharpe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6e325e6cc278ff31f026ce9e5b73ccefc2a003fb7357daabd2a47b1121d51cd9"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c1-10",
+      "niveau": "A1",
+      "titre": "Un magasin ouvert ce soir",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-10-01.webp",
+          "alt": "Une personne téléphone en regardant l’heure.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "46eab9c6bf433a368596c037aae7625db2d38fcaf75050fc644f085c3db35c99"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-10-02.webp",
+          "alt": "Une employée regarde une fiche d’horaires.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2d07a72fe6ed50ffa0d7cef2f534483b41ee95d1e5071ce3ac62b167c8c4de9e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-10-03.webp",
+          "alt": "Elle répond.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "68fa8e3f8d3a0d3b9a0ba81ca9f6474e9a8575d6634c4a3128cf8202c7a9f567"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c1-10-04.webp",
+          "alt": "La personne décide si elle sort.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9d25ffc69817377276942b53c87425d49c000a164ac6058d177bd4eacff70157"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c2-01",
+      "niveau": "A1",
+      "titre": "Chercher un livre au bon rayon",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-01-01.webp",
+          "alt": "Une personne arrive avec une référence.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e101cdc70732e342a4b646607b6db44b124dd4e7ca86e41a2130f0063156bf57"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-01-02.webp",
+          "alt": "Elle parle à la bibliothécaire.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "67145b8a5919a58cc6a6027d50b764e017397131d8d16109286cee3d698fc2f6"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-01-03.webp",
+          "alt": "L’adulte montre un secteur.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fb891282fa62976e5ee6d913876f4d3d25de3fcf3a6629b563e635a5818c8d60"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-01-04.webp",
+          "alt": "La personne retrouve le rayon.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c1026f44b5a33c7f9f747a353e4b3035409b2950529bb4c71616f1f2ab6d83dd"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c2-02",
+      "niveau": "A1",
+      "titre": "Retrouver l’horaire du cours",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-02-01.webp",
+          "alt": "Une personne regarde une porte fermée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "daae09138c5828785ab1c0e53b6c1a737080441005dfa2709f1cc3542ae3d5ff"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-02-02.webp",
+          "alt": "Elle rejoint l’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3790642d105b6f8e0e6b172caa3a8818aecfd6a9609f035c14f8f9d6f2b1afd9"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-02-03.webp",
+          "alt": "L’employé consulte le planning.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9af2d4553dd3de54f0da76f396700ade45849c1965c4a8b9a19cf78012d155d8"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-02-04.webp",
+          "alt": "La personne note un horaire.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9a0c0052ec342dd2adad286d5d3cb894c640fa65f456234f1ced597bf12264b5"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c2-03",
+      "niveau": "A1",
+      "titre": "Acheter plusieurs billets",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-03-01.webp",
+          "alt": "Une cliente montre le groupe qui l’accompagne.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "683f355e4a0f884edd039c84e0c3d93a4563e47f4e79f084248877fcd00acc49"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-03-02.webp",
+          "alt": "Le vendeur prépare les billets.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d9d1ce917dc095c5ee5f263650aa2b491af61539f53335ff56a271dfebef1fc7"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-03-03.webp",
+          "alt": "La cliente interroge sur le prix.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fc2efe35858b140d6de0387dae332511fa028520fcb073d7b617ebf6de0df685"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-03-04.webp",
+          "alt": "Elle reçoit les billets.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0a5a74b8848cb7b3f8630e0bedc9c783f54b2af86950f65701e82ef21682cacb"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c2-04",
+      "niveau": "A1",
+      "titre": "Demander qui appelle",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-04-01.webp",
+          "alt": "Une personne décroche le téléphone d’un bureau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "83ccf1cc8f1cdb2b3e65ebd9310c71703cd556e0da359142d15b91c8778a68ec"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-04-02.webp",
+          "alt": "Elle écoute.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a259fa6a600835e27e3551707a6e54029c396eb5ab0ecacc7e562ed46749df20"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-04-03.webp",
+          "alt": "Elle note une information.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4d6ddc3e1485a2be629aac38fc41e5469c64184b7aa75ccfad5361fe019ea18c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-04-04.webp",
+          "alt": "Elle transmet le message.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "df6b605bfdfb4a4acd2449ed7de6c7f0e6a770a5d4a7837f2c2b552da2e34e08"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c2-06",
+      "niveau": "A1",
+      "titre": "Un vélo avec la chaîne sortie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-06-01.webp",
+          "alt": "Une personne s’arrête près d’un ami et d’un vélo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "51dbf67b03926a8849483490884dc1dfd50acea977aef225a345ac2192157ef2"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-06-02.webp",
+          "alt": "Elle regarde la roue.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c7ccc5527d91a57ff0f649ec338032744254a2e2e1460e35d284b3366e822c86"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-06-03.webp",
+          "alt": "L’ami indique la chaîne.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8b3a249d645372284f249e0aa8a6c483c7980073dda2be4fd7eb6d240139b8d7"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-06-04.webp",
+          "alt": "Tous deux déplacent le vélo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d0b3a7484c8a6b39fced443e4960e27c1f4bc00fec71cb8ddb0a537af86042d4"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c2-07",
+      "niveau": "A1",
+      "titre": "Une personne manque au départ",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-07-01.webp",
+          "alt": "Un groupe attend près d’un car.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "acbf9ca858dfbc7120a11292348e021353f896523579568a6a760bea6454d996"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-07-02.webp",
+          "alt": "Une personne compte les sacs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7e6f5b4e87da1be2e10daf149adc45847fd90dbca5d34e4f23055c7fbe9b6446"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-07-03.webp",
+          "alt": "L’animatrice consulte les cartes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cd94ea2ff49cc3530b83067ece9d891ed84b0d749c6f14974346571142818069"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-07-04.webp",
+          "alt": "Une élève arrive.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f77a965b140df1857a1e9bd48f7d6d0fa7dbd0bdd0b269844f1ae4ba231d40f8"
+        }
+      ]
+    }
+  ],
+  "sujetsDejaPublies": [],
+  "sujetsAjoutesAuGenerateur": [
+    "gram-po-pronominaux-02",
+    "gram-po-pronominaux-03",
+    "gram-po-pronominaux-04",
+    "gram-po-pronominaux-05",
+    "gram-po-pronominaux-06",
+    "gram-po-pronominaux-07",
+    "gram-po-pronominaux-08",
+    "gram-po-pronominaux-09",
+    "gram-po-pronominaux-10",
+    "gram-po-c1-01",
+    "gram-po-c1-02",
+    "gram-po-c1-03",
+    "gram-po-c1-04",
+    "gram-po-c1-05",
+    "gram-po-c1-06",
+    "gram-po-c1-07",
+    "gram-po-c1-08",
+    "gram-po-c1-09",
+    "gram-po-c1-10",
+    "gram-po-c2-01",
+    "gram-po-c2-02",
+    "gram-po-c2-03",
+    "gram-po-c2-04",
+    "gram-po-c2-06",
+    "gram-po-c2-07"
+  ]
+}

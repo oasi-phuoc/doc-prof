@@ -3,6 +3,7 @@ import type { TcfExercise, TcfPoImageInteraction, TcfQuestion } from '@/tcf/type
 import { gramKindById } from './kinds'
 import { parseGramExerciseType } from './subthemes'
 import data from './communication-data.json'
+import illustratedModalSequences from './po-modaux-lot-images-02.json'
 
 type OralVisualKind = 'communication-po-image' | 'communication-po-sequence'
 type CommunicationKind = 'communication-ce' | 'communication-pe' | 'communication-po' | OralVisualKind
@@ -71,6 +72,7 @@ const oralVisualScenes: Readonly<Record<string, readonly OralVisualScene[] | und
         ],
       },
     },
+    ...illustratedModalSequences as unknown as OralVisualScene[],
   ],
 }
 

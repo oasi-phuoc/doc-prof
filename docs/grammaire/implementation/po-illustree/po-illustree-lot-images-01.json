@@ -1,0 +1,1224 @@
+{
+  "date": "2026-12-14",
+  "lot": 1,
+  "objectif": 100,
+  "imagesValidées": 100,
+  "imagesRestantes": 0,
+  "sujetsComplets": [
+    "gram-po-a1-01",
+    "gram-po-a1-04",
+    "gram-po-a1-05",
+    "gram-po-a1-06",
+    "gram-po-a1-07",
+    "gram-po-a1-08",
+    "gram-po-a1-09",
+    "gram-po-a6-01",
+    "gram-po-a6-02",
+    "gram-po-a6-03",
+    "gram-po-a6-04",
+    "gram-po-a6-05",
+    "gram-po-a6-06",
+    "gram-po-a6-07",
+    "gram-po-a6-08",
+    "gram-po-a6-09",
+    "gram-po-a6-10",
+    "gram-po-a3-01",
+    "gram-po-a3-02",
+    "gram-po-a3-03",
+    "gram-po-a3-04",
+    "gram-po-a3-05",
+    "gram-po-a3-06",
+    "gram-po-a3-08",
+    "gram-po-a3-09",
+    "gram-po-a3-10",
+    "gram-po-modaux-06",
+    "gram-po-modaux-07",
+    "gram-po-modaux-08"
+  ],
+  "sujets": [
+    {
+      "id": "gram-po-a1-01",
+      "niveau": "A1",
+      "titre": "Bienvenue à l’atelier de poterie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-01-01.webp",
+          "alt": "Dans l’atelier de poterie, la nouvelle participante pose son sac sur le banc près de la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9a7ecf4368abb4cc9e8b955064376d534e03f1a4ef6e0314164d8afbc32cfdf0"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-01-02.webp",
+          "alt": "L’animatrice tend une carte de prénom à la participante qui vient d’arriver.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "269c208c0309b21064517f4e802eeaf92a9e89ea148b06c8f53f25e5baf119eb"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-01-03-lot-01.webp",
+          "alt": "Léa se présente aux participants. L’animatrice écoute près des tours de potier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c3f56f0e16b9aa21512e91b1538aaedf91b50f45c2029e82246debe788e0299f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-01-04.webp",
+          "alt": "La participante s’assoit devant un tour de potier. Son sac est par terre près du tabouret.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7721c703985cfac76927a15482f8e1edd944ea96558dd219d77a9f990592295a"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a1-04",
+      "niveau": "A1",
+      "titre": "Se présenter au club de lecture",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-04-01-lot-01.webp",
+          "alt": "Un adulte arrive avec un livre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a16e3e6fbd3a4e997294cd958c529da5e2d8ffcc3833f1cfed306bfe20f42226"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-04-02-lot-01.webp",
+          "alt": "Le groupe lui fait de la place.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fc82e7b9020c8cd60b1e6342206263da451b35712e07dbaa151722198365d2ed"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-04-03-lot-01.webp",
+          "alt": "Il montre son livre et se présente.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "28b149786f5345a02976f4f9cdf7cc0015097c3ddfdfe70d16693a942163361c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-04-04-lot-01.webp",
+          "alt": "Il s’assoit près d’une lectrice.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d42c71b31be324dd5125b29da239749c3aa0ead5e133bf619b5c9eeb0c017049"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a1-05",
+      "niveau": "A1",
+      "titre": "Un premier jour au bureau partagé",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-05-01-lot-01.webp",
+          "alt": "Une personne découvre son poste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "27f71bf86c5f181f69ed45da8653003d9926030ae37d1902f0e63dbb5571f054"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-05-02-lot-01.webp",
+          "alt": "Elle rencontre sa voisine de table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4f2f8f0d81acfabc2324a8572ec4a3b3d3667032f461ee56fce662892877b3c2"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-05-03-lot-01.webp",
+          "alt": "Elle indique le poste qu’elle occupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "01dcbbf9906e6d57b399d1c4f06b244194e572bec08e2200475ef43f974b3c11"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-05-04-lot-01.webp",
+          "alt": "Les deux échangent une carte simple.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a05ae05be00b6ba18d008058abf9253b2d7a34ed3d1c6781dd920ebaf05dc383"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a1-06",
+      "niveau": "A1",
+      "titre": "Un correspondant en visioconférence",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-06-01.webp",
+          "alt": "Un élève touche l’écran sombre de sa tablette pour lancer l’appel.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5f94fe6526770764627056f03d4ccc70219c7d054eb3547b9ef4f3c95b866953"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-06-02-lot-01.webp",
+          "alt": "Eli apparaît à l’écran de la tablette et salue Alex de la main.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cc64f990f297f8ea80b0572eafd597e2939ed1ac9e000db443a6870484ed704a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-06-03.webp",
+          "alt": "L’élève se présente face à sa tablette. Son correspondant est visible à l’écran.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6037075457406df1d94ea0f40844174a79b2f31aad1bf81ce6de00cc212220f3"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-06-04-lot-01.webp",
+          "alt": "Alex et Eli se saluent avant de terminer la visioconférence.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "853656104696b71755b87775c3b419dccf822562137fb18a7ab569fa74aef5e8"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a1-07",
+      "niveau": "A1",
+      "titre": "Confirmer qui on attend",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-07-01.webp",
+          "alt": "Une personne avec son invitation arrive devant une salle et croise l’agent qui tient la liste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "357f77e397efb4e2ebb3edb6716762583ba7264be141e2a099db329e711d2076"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-07-02-lot-01.webp",
+          "alt": "L’agente consulte sa liste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "11795ddb8c7a02754a4358f31ead02eff4675789f54875b52eb0bd85059dbcf2"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-07-03-lot-01.webp",
+          "alt": "La personne dit son nom.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8d0ec51fbbf6b4fcce128111b6a516e0596138bf3eeee1aeff447b44201e1236"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-07-04-lot-01.webp",
+          "alt": "L’agente l’invite à entrer.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c8db8f3066d104b42a65b1cf21f1a28041bcc963a9541949298e176064508b9c"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a1-08",
+      "niveau": "A1",
+      "titre": "Faire équipe à la ludothèque",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-08-01.webp",
+          "alt": "Deux participants désignent le même jeu sur une étagère de la ludothèque.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "59204c0c93391e864b79e8ecc84abb64a9df8396f4fcb71cf662dc11a117b617"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-08-02-lot-01.webp",
+          "alt": "Une animatrice leur tend des cartes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7f955fabde9adb5b962e199e136f86ba4513c72eee4dac01a9a78493cf68e39e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-08-03-lot-01.webp",
+          "alt": "Elles se présentent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0f6709d5d8de5f07169a7db52467851faee17e1e408994f47f8c85b6b9998dfa"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-08-04-lot-01.webp",
+          "alt": "Elles s’assoient côte à côte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "08d9417c8088a45b567e4cd8b9024a0ed7756d1404be27885665b423233472ae"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a1-09",
+      "niveau": "A1",
+      "titre": "Une première répétition musicale",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-09-01-lot-01.webp",
+          "alt": "Une personne portant un étui arrive.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6a274680ed2973bbd1a447c5d605b6cc811ff8566ae91f1f35570b25aa2453fa"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-09-02-lot-01.webp",
+          "alt": "Le groupe fait signe à Karim de le rejoindre. Il tient encore son étui fermé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "259204bcae38a566ab96ecbbf5dbc4d49a1e7cb415df4c879645794308f2fbb1"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-09-03-lot-01.webp",
+          "alt": "Elle montre l’instrument qu’elle joue.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6cbf57c3a9ea540744b325abff5a77ab0a95d5eafb1318d6bfcfdc923e15728b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a1-09-04-lot-01.webp",
+          "alt": "Elle prend sa place.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "eaae2087f4b8f6d2fd0ff2a060a98f95be99bbfdf3a493add1165cfb35bbd9c9"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-01",
+      "niveau": "A1",
+      "titre": "Deux nouvelles stagiaires",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-01-01-lot-01.webp",
+          "alt": "Deux femmes arrivent à un cours.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4d8db1d819832e1b9c2a08ca8eea58369dd335d10e1fb555203870d93babf155"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-01-02-lot-01.webp",
+          "alt": "La formatrice déplie une carte devant les deux stagiaires.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "18a489c8a9673fbe10792094406df39baa6de0637b740a551a6298d9bd8ad9db"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-01-03-lot-01.webp",
+          "alt": "Les deux stagiaires parlent de leurs villes avec la formatrice, près de la carte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fd6a702eaa887dbd643528669d2fc08e48c7698a754a383fba5b9826b73e8c7f",
+          "retouche": {
+            "etat": "À modifier",
+            "motif": "Une main et un avant-bras supplémentaires pointent la carte sous le bras de la stagiaire en bleu.",
+            "modification": "Supprimer le bras sous la manche bleue. Garder une seule main qui pointe la carte et les autres gestes des deux stagiaires."
+          }
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-01-04-lot-01.webp",
+          "alt": "Elles prennent place au même bureau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a5340df6d88baf5a1c2a6fe38d3f286c6f90d2292a5ae7e8e7b018588141df52"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-02",
+      "niveau": "A1",
+      "titre": "Un retour de voyage depuis le Canada",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-02-01-lot-01.webp",
+          "alt": "Un voyageur retrouve un ami face au hall des arrivées.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a42e44b298cff58a569bd18135ab9893b57a0a16588d8328d248abcb4cf5e89a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-02-02-lot-01.webp",
+          "alt": "Il montre son étiquette de bagage de rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f0c7407d1eb20439e44dc9c3a690f540770eaa9da6d2444e1c8971c80a1ca05a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-02-03-lot-01.webp",
+          "alt": "Il indique son point de départ sur le plan.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "27b3e15570035fc8a19d6d4b96c755aa06e928fe54d79bc009d3cf5f8652c509"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-02-04-lot-01.webp",
+          "alt": "Ils sortent avec la valise.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6eb7f1ca9448e72c247ba118751588c70d2951d7fd9ba48034b88a4b7fb71357"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-03",
+      "niveau": "A1",
+      "titre": "Une invitée arrive d’Italie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-03-01-lot-01.webp",
+          "alt": "Une invitée descend d’un train.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "04b1e0d08dd053cc25e393ecd54762a8b9455093375d1003773fb72e162e6495"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-03-02-lot-01.webp",
+          "alt": "Une connaissance l’attend au bout du quai.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bb179c8ed05f264bcf5bb796e4918fe3ae65e7f90bc6480914c430e610da29f1"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-03-03-lot-01.webp",
+          "alt": "Sofia, en manteau bleu, montre l’Italie sur la carte. Léa la regarde.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "10777ae1857c556bf1a5eafef2b2ab6cbdc013cce3ae07fb2346d7b35ba8ff42"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-03-04-lot-01.webp",
+          "alt": "Elles rejoignent la sortie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "90015f5a240da7c987751314c94a3ab6f59881cd4cb9b3f14d8f39d42ac921a4"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-04",
+      "niveau": "A1",
+      "titre": "Une lettre venue du Brésil",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-04-01-lot-01.webp",
+          "alt": "Une personne reçoit une enveloppe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3d47880fb5133c42e0fe4b6bf766471b6a81d492aa9e31aecb5136bea74be928"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-04-02-lot-01.webp",
+          "alt": "Elle montre la carte de son correspondant.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a1da2fb0441aa181c7de0d05f193ae948e0727d9f925da9f0405aeb6772241c4"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-04-03-lot-01.webp",
+          "alt": "Le binôme localise le Brésil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "403b6e917b590445e2610decad7daf8f46f753322bbf102993eaaefffaa207c6"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-04-04-lot-01.webp",
+          "alt": "La femme pose l’enveloppe bleue près de la carte du Brésil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "22146a69d72e9f4707c797743178afc3e6b793f0a017d2bf10d42c57da328114"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-05",
+      "niveau": "A1",
+      "titre": "Un échange entre la France et la Suisse",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-05-01-lot-01.webp",
+          "alt": "Deux personnes montrent chacune une carte de rôle à l’entrée d’un atelier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2ea955a8d8638a55ca916c1bbe5381af72ffacd7079c61a710da336c9ebeefad"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-05-02-lot-01.webp",
+          "alt": "Hugo montre un emplacement sur le plan pendant qu’Inès l’écoute.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1c9934031c4df35debc1ca53f17fc08816274cc55874fc1a43712ddda6dd7962"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-05-03-lot-01.webp",
+          "alt": "Inès indique à son tour un emplacement sur le plan pendant qu’Hugo la regarde.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b6c27b897e525d559a38a13c26fb8d8f26a4fe60fa5990f004912c4137950b05"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-05-04-lot-01.webp",
+          "alt": "Elles se présentent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7ff27b14b77d972de7f9a54747f9685b4717d59691e1c4c92d25221eef8771d8"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-06",
+      "niveau": "A1",
+      "titre": "Accueillir une délégation des Pays-Bas",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-06-01.webp",
+          "alt": "Deux visiteurs entrent dans le hall.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b0cebf8eeba923747046be3526f6eff5e9bc2fdaa455e8cebd08b61545906b42"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-06-02.webp",
+          "alt": "L’accueil leur montre un plan de groupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0ccc49c2664ac88ac51e7fbb8ae58d141b5a8b646fbbe9c5dd81a795ee03236d"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-06-03.webp",
+          "alt": "Noor montre les Pays-Bas sur la carte aux deux autres personnes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6b585aa329a5595ee074034804e9c6f710855887aab0da28c585fe9af88b199b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-06-04.webp",
+          "alt": "Le groupe s’oriente vers une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "abab2d16c22f8ada2da93ab169f87f1727a3d0afa3320f7c079066307cf8ab43"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-07",
+      "niveau": "A1",
+      "titre": "Une musicienne venue d’Algérie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-07-01.webp",
+          "alt": "Une musicienne pose son étui lors d’une rencontre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3b50026712e6ba55ac7eadae528ac080eaf449508958c8a98dc5357478ec4e80"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-07-02.webp",
+          "alt": "Elle étale la fiche de son groupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "993952d8208a5dfe571c9ca1e0ea0f1a00e8fe2f6514d06d6701ad7c9ffa4d8c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-07-03.webp",
+          "alt": "Elle pointe son lieu de départ.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d6c41b892f0d3e1e2f4f8d03349590738a9aa7c59a11f72eaccb36d51e396a8d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-07-04.webp",
+          "alt": "Un autre musicien l’invite à s’asseoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ee0ac58e5cc2bc54bb781835479832a01a17294eb5f9918e67ffba510534db23"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-08",
+      "niveau": "A1",
+      "titre": "Aller chercher quelqu’un qui arrive de Lyon",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-08-01.webp",
+          "alt": "Une personne attend devant les portes vitrées de la gare, près du panneau des arrivées.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fc7d6dc913a06bc6a65e02d1026bb0366e512bb35f70c58cadf2dbce831f3452"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-08-02.webp",
+          "alt": "Le voyageur la rejoint.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2fa471ee00f607bfa0b3a5664b719db323083b480de4d324e4b0e81cbcde8f8f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-08-03.webp",
+          "alt": "Il montre la carte avec son trajet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "44506ea8903473d4f715a1386fb78d9dfbb2e95a5997a5be5a83993f7c1c5973"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-08-04.webp",
+          "alt": "Ils s’éloignent ensemble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "67ef2dd94bb6e6ed6715c80fd9f9dc91311c2fa304117bff3e31fadd5033ac3a"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-09",
+      "niveau": "A1",
+      "titre": "Venir du Maroc et vivre à Fribourg",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-09-01.webp",
+          "alt": "Une adulte s’assoit à l’accueil d’un cours.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "416b2c59e131691b10296ebdf6b05123862b069811db601a2569b8769667f2bb"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-09-02.webp",
+          "alt": "Elle montre deux lieux sur un plan.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3814dc9d9ee34013df8ed52e4cd9a9b03176ce3408054e4a7e283e499b1ec782"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-09-03.webp",
+          "alt": "L’agent note la ville de résidence.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dc443cec4d2fc54423fbf01f3927cf9f283a348bc6672e4dae97fdd5e6f64f0f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-09-04.webp",
+          "alt": "Lina entre dans la salle de cours avec son sac et son plan plié.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6c6def68bffd563edccfdd2d4af41caa9afcdf01f4d4512b1ae262a50a9c383c"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a6-10",
+      "niveau": "A1",
+      "titre": "Présenter deux villes de départ",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-10-01.webp",
+          "alt": "Deux participants ouvrent leurs sacs dans un hall.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2c67a5b4443706f652a05aff8ada2851642b4c7203ff40c70370e5317b70b70b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-10-02.webp",
+          "alt": "Ils comparent deux itinéraires de papier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "71a4bbd23713722039d29afae4a8e1aee3d3ca9c2232122f9bc40e075d4c5b78"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-10-03.webp",
+          "alt": "Chacun montre sa ville sur un plan.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6c5a54c98c514d8783a621e4ed08c1d5e29db2c5968fed6598995e14751ef2dc"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a6-10-04.webp",
+          "alt": "Le groupe salue la personne qui les accueille.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f823d2cf98383945c5659154c67f8b2fa77dad5e902e4420d0cb742e68ac5b47"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a3-01",
+      "niveau": "A1",
+      "titre": "Deux joueurs et une animatrice",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-01-01.webp",
+          "alt": "Deux joueurs entrent dans un gymnase.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "999b7f433aa5904f2c093580b3dc0572f30dbb29ada4bd46fbca16926eedd4b1"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-01-02.webp",
+          "alt": "Les deux joueurs prennent chacun une carte de rôle à côté de l’animatrice.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6edbd56b596e4a9ed5690c6485b42916fe362549275944e29cb31ed34c472046"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-01-03.webp",
+          "alt": "L’animatrice regarde les deux cartes. Les joueurs l’écoutent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8d2f7e184b0d256c782d7882cd43479b992ea1258968ca681e81467dc1adba4c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-01-04.webp",
+          "alt": "L’animatrice présente les deux joueurs au bord du terrain.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d19633d761575054d54a55444fd7766a34f8b5dc70e81ffd187ed3535238ccab"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a3-02",
+      "niveau": "A1",
+      "titre": "Duo franco-portugais à la danse",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-02-01.webp",
+          "alt": "Deux partenaires déposent leur veste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f77cbcdfb7fcc6eead6940ad0cd4a9b0aaca8ae88312b85e199be77ae3000089"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-02-02.webp",
+          "alt": "Ils montrent leurs cartes fictives.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3352782b2b0bcc44dd19bf77127355d025cd69142d8e344a90f748c42f3b3fd8"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-02-03.webp",
+          "alt": "Lucie présente Tiago à l’animateur. Ils tiennent leurs cartes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7899e421e249f673fc6c38f470b0591e7db4f0d689d155f2272b21f7d41e480f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-02-04.webp",
+          "alt": "Lucie et Tiago commencent à danser dans la salle de répétition.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c6bbae903b8f7b858945fc8507b86fe2aa3d8c4203700fce49dc323c92dfcbd8"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a3-03",
+      "niveau": "A1",
+      "titre": "Le nouvel invité du club cuisine",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-03-01.webp",
+          "alt": "Un invité pose son carnet de recettes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f642f1d6fad89ecd6bcdee5f559b91303073e701532f23fed411a8c16627da91"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-03-02.webp",
+          "alt": "Une collègue lit sa fiche de rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8241d0daa0b3c4cc46838c156839dab679b7d92142e6dd3f398dcb114b4caeec"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-03-03.webp",
+          "alt": "L’invité se présente.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4665d70700dcf58fdeffbf8604440e4ee98b65aaaecd4125ab2af73dd959142c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-03-04.webp",
+          "alt": "La collègue présente Marco aux autres membres du club de cuisine.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "213c2597a38c62175c98f64f7c86054e43d7d167ebf627c2cda9093c408df144"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a3-04",
+      "niveau": "A1",
+      "titre": "Trois participantes à l’atelier photo",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-04-01.webp",
+          "alt": "Trois adultes prennent un appareil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b04ff0b3b6e8b2552a496a93748dfe89b3051511f7cb2daadd62e443f52ece9e"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-04-02.webp",
+          "alt": "Deux femmes partagent la même nationalité de rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b942ba365309073475f18f67d6fb9a77e01130fed26f39c298aacd45bbec9c77"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-04-03.webp",
+          "alt": "Inès et Salma posent côte à côte devant l’appareil photo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6c3faa428d4035c9dac95837b7c09fad54f57433dc45d79113951380ae4f3aac"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-04-04.webp",
+          "alt": "Une personne présente le petit groupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "84c980c81bc8072f95869d7120ef1ce4adc3638ff0c04b563e84e6d5d19fc16d"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a3-05",
+      "niveau": "A1",
+      "titre": "La présentation d’une invitée allemande",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-05-01.webp",
+          "alt": "Une invitée prend place devant une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "17adaf190193cd7740685a36751f3e6d6935d63aacd2092a4bbe9e313f042cf1"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-05-02.webp",
+          "alt": "L’animatrice montre la carte de rôle d’Anna au groupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6864d6b5a7e7b9251ae0cd1cef2af23210f4a74782c5cc0274765a9e967d811e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-05-03.webp",
+          "alt": "Elles font face au groupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0777dda315463345657c699e2c5c9519d187847ed95ca407d8911f954947caa0"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-05-04.webp",
+          "alt": "Le groupe salue Anna, qui lui répond d’un geste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3f995071f6b43744fb375749243ac9dad1019a4fa8734bad50bb791ef2fca309"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a3-06",
+      "niveau": "A1",
+      "titre": "Un groupe de deux correspondants espagnols",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-06-01.webp",
+          "alt": "Deux correspondants rejoignent un groupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7db3b8eabd3264d30b9bba67c8dd82d716e9b0cfa51847d997e97adce073fbec"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-06-02.webp",
+          "alt": "Diego et Pablo montrent chacun leur carte de rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "aa2164dd4313f43e68669c87a64956db6dd76cf140a4e39a092e34dc97815137"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-06-03.webp",
+          "alt": "L’animatrice présente Diego et Pablo au groupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b56f7f0671075bf1e455d671d16756dd2043bc448b0665e667a4026c7f5cc357"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-06-04.webp",
+          "alt": "Diego et Pablo tirent chacun une chaise pour s’installer.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c4c9ffffd6c8db1f406ba83caaf391a24d7ed61d00327b9a6e474cc8753b93fd"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a3-08",
+      "niveau": "A1",
+      "titre": "Réunir deux cartes d’équipe",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-08-01.webp",
+          "alt": "Des personnes reçoivent des cartes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c308398c7d1c1d04bfa994f1337a28b7a1e68cd0375660a1e2dcc64d5c7358a1"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-08-02.webp",
+          "alt": "Les participants lisent leurs cartes de rôle autour de la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0e79d44c7b401c6f474066a6686feab9ab7829da36943d93f87277db8ab48ba8"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-08-03.webp",
+          "alt": "Les deux femmes rapprochent leurs cartes violettes. La carte turquoise reste à part.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6c8b9a00d79f79ad556a31bfeac019f408628f9650f82f86df5442ed7575c553"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-08-04.webp",
+          "alt": "Une participante présente le groupe qui a les deux cartes violettes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "73120ff5ef50aac6e05fcd61655b38d85d3e1fda2132491953401fe70951b468"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a3-09",
+      "niveau": "A1",
+      "titre": "Portraits d’un échange scolaire",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-09-01.webp",
+          "alt": "Deux élèves placent des portraits fictifs sur un panneau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e09f064e29e700d1ed3c3d4cd022070033ca23412dee7f4b4c37549824fa8815"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-09-02.webp",
+          "alt": "L’élève en sweat corail montre le portrait de Mei à sa camarade.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7f0cad5210999c783a530e1a9cfa28a0b781eb5babdb06ca9e63b818914eb554"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-09-03.webp",
+          "alt": "L’élève en pull rayé lit la carte de rôle sous le portrait de Jules.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5a0f09413177043d5b3afb1a729f08b4cbb180a3ce34ec96fc1974056a3395fe"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-09-04.webp",
+          "alt": "Les deux élèves échangent les portraits de Mei et de Jules.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c3d9e13f7ca419dfc10c5e48fd694a2b2d311f0f561f68a9b846f054de35add8"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-a3-10",
+      "niveau": "A1",
+      "titre": "Une question au stand associatif",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-10-01.webp",
+          "alt": "Une nouvelle membre organise des dépliants.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "280e14deb3533c7fdabd15b9c1b51896fe2977e71d6038b16b652b005baffff4"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-10-02.webp",
+          "alt": "Une personne se présente au stand.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0bdfb9d8eff12b9c9cb4de9182b70bd3a3c882a9041ff594da493d2e31700135"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-10-03.webp",
+          "alt": "Sofia et la personne qui tient le stand échangent leurs cartes de rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8e0e503067ce15f9779c102c3f80317b389aa3d2ac4a55f5d967452be98cff9f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-a3-10-04.webp",
+          "alt": "La personne qui tient le stand présente Sofia à sa collègue.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8fea8b1e967c999be5b7b774bd59f4f9cf8049cd2c96fbd5b01d22848e66641b"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-06",
+      "niveau": "A2",
+      "titre": "Un prêt exceptionnel à la médiathèque",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a2/gram-po-modaux-06-01.webp",
+          "alt": "Une bibliothécaire indique deux jours entourés sur un calendrier. L’usager tient son livre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d6feb3fec6d11b77b0d893c36fef95ba76e21a200c8510de107d81fcba0259ce"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-07",
+      "niveau": "A2",
+      "titre": "Avant de commencer le bénévolat",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a2/gram-po-modaux-07-01.webp",
+          "alt": "La responsable montre une liste de tâches au bénévole. Un badge est posé sur la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f72eb986d3d2489da9f499174bae1324bd94447a1129afa8919b49a0a8cc9b91"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-modaux-08",
+      "niveau": "A2",
+      "titre": "Ne pas pouvoir imprimer tout de suite",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a2/gram-po-modaux-08-01.webp",
+          "alt": "Un usager tient une feuille près de l’imprimante en panne. Une collègue lui montre le bureau voisin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6fbfc560c4a347e23342f1e9a8d4485902b2a3464c1622bf2a7b942cb2d160ae"
+        }
+      ]
+    }
+  ],
+  "sujetsDejaPublies": [
+    "gram-po-a1-01",
+    "gram-po-a1-04",
+    "gram-po-a1-05",
+    "gram-po-a1-06",
+    "gram-po-a1-07",
+    "gram-po-a1-08",
+    "gram-po-a1-09",
+    "gram-po-a6-01",
+    "gram-po-a6-02",
+    "gram-po-a6-03",
+    "gram-po-a6-04",
+    "gram-po-a6-05",
+    "gram-po-modaux-06",
+    "gram-po-modaux-07",
+    "gram-po-modaux-08"
+  ],
+  "sujetsAjoutesAuGenerateur": [
+    "gram-po-a6-06",
+    "gram-po-a6-07",
+    "gram-po-a6-08",
+    "gram-po-a6-09",
+    "gram-po-a6-10",
+    "gram-po-a3-01",
+    "gram-po-a3-02",
+    "gram-po-a3-03",
+    "gram-po-a3-04",
+    "gram-po-a3-05",
+    "gram-po-a3-06",
+    "gram-po-a3-08",
+    "gram-po-a3-09",
+    "gram-po-a3-10"
+  ]
+}

@@ -1,0 +1,844 @@
+{
+  "date": "2026-12-14",
+  "lot": 4,
+  "objectif": 100,
+  "imagesValidées": 61,
+  "imagesRestantes": 39,
+  "sujetsComplets": [],
+  "sujets": [
+    {
+      "id": "gram-po-c2-08",
+      "niveau": "A1",
+      "titre": "L’ascenseur est de l’autre côté",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-08-01.webp",
+          "alt": "Une personne regarde un escalier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "eae4b95ad6611bdc2c8f7946656d9d29e5b3e611a4ec4bd1571dd4b9f62d4057"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-08-02.webp",
+          "alt": "Elle interpelle un agent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "eeb7e9254594305a92fb3feb090af194a38d69d6d0d4bbcc3b72869d77b2ee0b"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-08-03.webp",
+          "alt": "L’agent pointe un autre couloir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a34949f1efc329f039fd09f85ee453b6350d67887a3d90fbafd8215a7a8a5d5b"
+        }
+      ],
+      "plansManquants": [
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c2-09",
+      "niveau": "A1",
+      "titre": "Le chemin des objets trouvés",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-09-01.webp",
+          "alt": "Une personne sort d’un bus.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2276130914b86815f3aee58e6271401d2d411acd79dcb9fbf8bc0a6bf415af33"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-09-02.webp",
+          "alt": "La voyageuse montre à l’agente une carte avec un parapluie bleu.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9572929ddd80b58a7d74ba93dc30fcbe98ed45d4fa43f547e8ccef8c32e81812"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c2-10",
+      "niveau": "A1",
+      "titre": "Un rendez-vous à la piscine",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-10-01.webp",
+          "alt": "Une personne arrive près de deux entrées.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9b00b6e97a37a9393f045e90c63ac1a83f459a812adb83d1874aaf19bfcd565a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-10-02.webp",
+          "alt": "Elle consulte le planning du rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1f5d549032c926df54d49ae2efc07169040732285032930e147c20420d298ef2"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c2-10-03.webp",
+          "alt": "Elle demande un horaire à l’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bb56822e233a77e0cac695b39ce3478834667c399de728385dfb4b0411245ac9"
+        }
+      ],
+      "plansManquants": [
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c3-01",
+      "niveau": "A1",
+      "titre": "Quel bus prendre ?",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-01-01.webp",
+          "alt": "Une personne regarde deux bus au terminus.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "713f82b68ffc32cb6e6b4ae338f5025d6c18147bb45371b27517beb45865cdee"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-01-02.webp",
+          "alt": "Elle montre sa fiche de destination.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3e88e441670bb11074f8db31cad449f12233127c521e7ce284c1034582e9c82e"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c3-02",
+      "niveau": "A1",
+      "titre": "Quelle couleur pour la veste ?",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-02-01.webp",
+          "alt": "Une personne montre deux vestes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a9c6a67e5ac34b7705502d8bb7d453e1484d595abb22f5fbf8639af7bc826841"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-02-02.webp",
+          "alt": "Une vendeuse présente un autre coloris.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5b9ed8ff5e46dae0a40610532203360bf10c24ca33d2afb3300098eaaede45c0"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-02-03.webp",
+          "alt": "Le client désigne une veste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6a58227fae1c5be3a42559531f944c58da81f93488e48159278efc11d81d5a1e"
+        }
+      ],
+      "plansManquants": [
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c3-03",
+      "niveau": "A1",
+      "titre": "Quels livres prendre au cours ?",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-03-01.webp",
+          "alt": "Un apprenant examine plusieurs livres.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dd70c852cee8aad5d686a8a9ed07b0df093d6498224d76cf6c5e4854b66ffb39"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-03-02.webp",
+          "alt": "Il montre ses cahiers à l’enseignante.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "03bae479766a4c0d6522da7158367ddb4cde7cff71874db6d3963b57cf4376a5"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-03-03.webp",
+          "alt": "Elle sélectionne deux ouvrages.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6850401216b6425e6c5ad2e84c4783259af4a556602b4993dacfedf58e4c9776"
+        }
+      ],
+      "plansManquants": [
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c3-04",
+      "niveau": "A1",
+      "titre": "Quelles chaussures pour l’atelier ?",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-04-01.webp",
+          "alt": "Une personne ouvre son casier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ddecf81405dcaf5cfd5b94925207bb8b1d6ae1f4828718247fb174896cd7a2a2"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-04-02.webp",
+          "alt": "Elle voit deux paires.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dcc747457278a7d2dc83fd3513905eebd95af7a8dcde4d18bb609bb9106768ec"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-04-03.webp",
+          "alt": "L’animatrice montre les bottines noires posées sur le banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fcb270227be42612ca099f0b3e09d4b4b6b688b044797033a36e87212066e46c"
+        }
+      ],
+      "plansManquants": [
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c3-05",
+      "niveau": "A1",
+      "titre": "Quel jour pour le club ?",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-05-01.webp",
+          "alt": "Deux personnes regardent un agenda.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d1d59ed9c36443d514aba35d74c75e20dfc2710c05fca69ffe70205e20a172e9"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-05-02.webp",
+          "alt": "Une élève montre le calendrier du club.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "79252ec83ba590bdde0c71d7645ba58ec75c02097deb2ee66a42f36f7fb15dae"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-05-03.webp",
+          "alt": "L’autre pointe leur jour libre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0378b6e202cf08b0292c35cc84daf2269cfb2bbb04e8a9e4b580699b85ced88c"
+        }
+      ],
+      "plansManquants": [
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c3-06",
+      "niveau": "A1",
+      "titre": "Quelle table pour le groupe ?",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-06-01.webp",
+          "alt": "Un groupe arrive avec des plateaux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ec4543fd0124999729e78e6a6d5be267da1b0440995829067bd19f4281762919"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-06-02.webp",
+          "alt": "Une personne du groupe montre une grande table libre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b99656120edac34d6ef70a6360915bd8a666b2381c3351b5fd1c43a1f3a72e00"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-06-03.webp",
+          "alt": "Une employée désigne la table libre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b0279d65128597ee5b7e97206aa5705adf86080522d538aed1f8ab780d779966"
+        }
+      ],
+      "plansManquants": [
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c3-07",
+      "niveau": "A1",
+      "titre": "Quels outils sortir ?",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-07-01.webp",
+          "alt": "Une personne ouvre un tiroir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e8b601a8d5002b406a6af2298495c034c46095e4eb8996f387da0c95094e2c18"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-07-02.webp",
+          "alt": "L’animateur montre un objet terminé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f3bea0e1755df35ccf0505f0c9f650e2c386240c9edd5aceb6eb626f970a7656"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-07-03.webp",
+          "alt": "Une personne pose un maillet et une règle près du plateau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6b9998c855ceb737ad919876c59a6dbbf6ae9af6e80b603a6f278b72909f5a5f"
+        }
+      ],
+      "plansManquants": [
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c3-09",
+      "niveau": "A1",
+      "titre": "Quel cahier est à toi ?",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-09-01.webp",
+          "alt": "Deux personnes entrent dans la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2e8e443e70c2bfc2b2d728cace470947cd9e7e38b6b2d5bdfb85ed6bfdae3b6b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-09-02.webp",
+          "alt": "Elles trouvent plusieurs cahiers.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bcd2fe3c0e9a4da6434ce960a7df06749f9e603d857e36588ab39cf3c81f2bba"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-09-03.webp",
+          "alt": "L’une montre un cahier à spirale.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "26a67cc8149c59dc18c33a9630e16eea50a93a4ed0a6b363e4a7c44707210317"
+        }
+      ],
+      "plansManquants": [
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c3-10",
+      "niveau": "A1",
+      "titre": "Quelle entrée pour la piscine ?",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-10-01.webp",
+          "alt": "Une personne s’arrête entre deux portes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fe676ef7119d9ed64e1ff378f1cf2e82e339a5de41e10044c0732cc3c7b3408c"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-10-02.webp",
+          "alt": "Elle montre une carte de réservation.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b9863eee758b1ac2aeb2f787c7ce108160aafa7c30163a65b2be62130771ce7c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-10-03.webp",
+          "alt": "L’accueil indique une entrée accessible.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7f779a622554faac3bb86bc8be1416aba431c7e31e8594501acc126961b4db33"
+        }
+      ],
+      "plansManquants": [
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c4-01",
+      "niveau": "A1",
+      "titre": "La première neige",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-01-01.webp",
+          "alt": "Une personne ouvre les rideaux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7772d6b5dfea9dd92e8afe47e46cc3e727a124d6ca07c8d44b221bb13550ee6b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-01-02.webp",
+          "alt": "Elle découvre une cour blanche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6d48580100ac4737c667265b9b9fabe4ffeaa5acf8d33c4d6ed081e539fcdf42"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-01-03.webp",
+          "alt": "Elle appelle son amie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ff58d04c081f7c1bad118f5d871bba75ac3bcb7bfde7b06faae77ec947e75dd7"
+        }
+      ],
+      "plansManquants": [
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c4-02",
+      "niveau": "A1",
+      "titre": "Un dessin terminé",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-02-01.webp",
+          "alt": "Une élève pose les crayons.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b9efac14c5427cbf794c90f905544e1d3d8b78dc3c34b24051546d80110b1a44"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-02-02.webp",
+          "alt": "L’élève soulève la feuille pour montrer le dessin des deux bateaux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7d99e557ff0288fbb2c7e6cd6d0a49bdbdbaccccc04e8ff0bf1e7a4440fd3980"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c4-03",
+      "niveau": "A1",
+      "titre": "Un sac très lourd",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-03-01.webp",
+          "alt": "Une personne prend un sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dbe85de34de8db8c432789c7cd9b2088abf90cc7ebdb0012697ff473d092a779"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-03-02.webp",
+          "alt": "Elle peine à le soulever.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cc77eefe8da41158549a6719473ceef63f89618aabc50a6c84b99f9f631ef9bd"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c4-04",
+      "niveau": "A1",
+      "titre": "Un gâteau d’anniversaire",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-04-01.webp",
+          "alt": "Un adulte ouvre une boîte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8ab89d8f348eeb641f2a68640a700724c18a88d60af23e047e24294e5f7021cd"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-04-02.webp",
+          "alt": "Il pose au milieu de la table le gâteau aux fraises et ses bougies.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "05af369d61775ca77180b29aa94c68a4f3666554c06c15cb6506322a912151a7"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-c4-05",
+      "niveau": "A1",
+      "titre": "Il fait chaud dans la salle",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-05-01.webp",
+          "alt": "Deux élèves entrent dans une pièce ensoleillée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6062eccd3a1895697fbb0429fb1cfeb80ad815a2ab80234ae4d343be9406c1ba"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-05-02.webp",
+          "alt": "L’un enlève sa veste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4038df990eb4f6fa6d30e1551c0a3b29aab8c7eb2bc54a8fbb2f2e7ded33ffd8"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-d1-01",
+      "niveau": "A1",
+      "titre": "Essayer le badminton",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-01-01.webp",
+          "alt": "Deux amis prennent des raquettes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7f9605193e9690889dc6d1ee75629c635030771918441fe48e6181b1f3a9ba6d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-01-02.webp",
+          "alt": "Ils se placent de part et d’autre du filet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1e6b4ea8997b4e212253efb40e5efb429911782bc6a83b68d07ce216b2073825"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-d1-02",
+      "niveau": "A1",
+      "titre": "Une première répétition à la guitare",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-02-01.webp",
+          "alt": "Une musicienne ouvre son étui.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "24b0c428de8c9df443b1d252c461af9e01bd2c916b7052c62e022bdc7dbcbc6e"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-02-02.webp",
+          "alt": "Elle accorde sa guitare.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d205dfd43973852d05028ccd88a99b31324f481b6989b02a38ac401a452f4247",
+          "retouche": {
+            "etat": "À modifier",
+            "motif": "La musicienne a trois bras. Elle tient le manche, tourne une mécanique et garde encore un bras devant la caisse.",
+            "modification": "Garder une main qui tourne la mécanique et l’autre près des cordes. Effacer l’avant-bras supplémentaire sous le manche."
+          }
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-d1-03",
+      "niveau": "A1",
+      "titre": "Choisir une activité d’hiver",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-03-01.webp",
+          "alt": "Deux personnes regardent des patins et des skis.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "90893e94469ecf486dfe2a400f0afe09b7e83e149004cde045378f4f3589d962"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-03-02.webp",
+          "alt": "Elles examinent les patins.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a26d108862ebb1cc7d890dea3df9c609f8424843401295bbee1b941cb7eda04e"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-d1-04",
+      "niveau": "A1",
+      "titre": "Une pause aux échecs",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-04-01.webp",
+          "alt": "Deux collègues s’installent à une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a7d7f629fad715866069cd7d62226f43377e367462eb616c79eb16c7989e9ead"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-04-02.webp",
+          "alt": "Ils posent le plateau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "792577d193ebc94bf4205ff47cdaa434dc813117d344f9225fc72893085809b0"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-d1-05",
+      "niveau": "A1",
+      "titre": "Une sortie vélo le dimanche",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-05-01.webp",
+          "alt": "Une personne gonfle un pneu.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "318a2289b14780e6dc4f6fe3a8c19ede6929360c777e838788cb206a4eaad2fa"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-05-02.webp",
+          "alt": "Les deux cyclistes marchent à côté de leur vélo avant de partir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4bf7eb3706975062c0cb108078f08b91283713c0cd1a7a2859bca3d5e889d51e"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-d1-07",
+      "niveau": "A1",
+      "titre": "Un petit groupe de théâtre",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-07-01.webp",
+          "alt": "Une animatrice distribue des feuilles.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "95305fe0cd447ebd9cbb2d58b7d09ff04fea46e9ab58d771addac45f821d9aad"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-07-02.webp",
+          "alt": "Deux participants essaient un geste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e5953751ca4ac899faac13f1ff99ad92310cef896cad752f82f6a572504a52c3"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-d1-08",
+      "niveau": "A1",
+      "titre": "Préparer une partie de pétanque",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-08-01.webp",
+          "alt": "Deux amies arrivent avec des boules.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "65df8d95a3075b627b2caefb9bfca7aa5041ea1f493da579ffa81820fc86c3b0"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-08-02.webp",
+          "alt": "L’aînée s’accroupit pour placer le cochonnet rouge.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3ff1937ccb8da092aec924ac4558b05f80e24d1aff1324dcad5042b6b5c2770c"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "gram-po-d1-09",
+      "niveau": "A1",
+      "titre": "Une initiation à la peinture",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-09-01.webp",
+          "alt": "Il choisit des pinceaux dans l’atelier de peinture.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3ca15293d5ebfb6056c4cc109fa701bdf60d3e58ed5339b96d04c04784ff13a0"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-09-02.webp",
+          "alt": "Il prépare ses couleurs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "efb50a78e9bbecedb7eb69cde0e658453ca5779cadaeeabe4ca9a45b6edbc75e"
+        }
+      ],
+      "plansManquants": [
+        3,
+        4
+      ]
+    }
+  ],
+  "sujetsDejaPublies": [],
+  "sujetsAjoutesAuGenerateur": []
+}

@@ -40,7 +40,17 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 **Avancement du lot suivant.** 35 des 367 sujets ont un support TCF vérifié. Le lot associe 33 sujets à des visuels du catalogue et confirme deux séquences déjà actives dans les modaux. [Registre des réemplois](po-illustree-reemplois.json)
 
-**Révision des scènes TCF.** Les 112 illustrations sont intégrées et vérifiées. Le lot ajoute 71 scènes A2, 21 plans de « Qui suis-je ? » et 20 plans de « Dire sa provenance ». Il reste 249 sujets à illustrer, tous en A1. [Qui suis-je ?](po-illustree-a1-medias.json) · [Dire sa provenance](po-illustree-a6-medias.json) · [Scènes A2](po-illustree-a2-nouvelles-scenes.json) · [Référence TCF des scènes](../../../../public/lib/images/tcf/co/qcm/ecoutes-a1/040-c-plage-sans-rochers.webp)
+**Révision des scènes TCF.** Les 112 illustrations sont intégrées et vérifiées. Cette révision a ajouté 71 scènes A2, 21 plans de « Qui suis-je ? » et 20 plans de « Dire sa provenance ». Elle laissait 249 sujets A1 à illustrer. [Qui suis-je ?](po-illustree-a1-medias.json) · [Dire sa provenance](po-illustree-a6-medias.json) · [Scènes A2](po-illustree-a2-nouvelles-scenes.json) · [Référence TCF des scènes](../../../../public/lib/images/tcf/co/qcm/ecoutes-a1/040-c-plage-sans-rochers.webp)
+
+**Premier lot terminé.** 100 nouvelles illustrations de « Qui suis-je ? », de la provenance, des nationalités et des verbes modaux. Le générateur accueille 14 sujets A1. Les versions des 15 sujets déjà publiés sont aussi consultables dans le registre. [Registre du premier lot](po-illustree-lot-images-01.json)
+
+**Deuxième lot terminé.** 100 nouvelles illustrations. Le générateur accueille 24 sujets A1 sur la famille, les déplacements, les verbes pronominaux et les verbes modaux. Les versions des quatre sujets A2 déjà publiés figurent dans le registre. [Registre du deuxième lot](po-illustree-lot-images-02.json)
+
+**Troisième lot terminé.** 100 nouvelles illustrations pour 25 sujets A1 sur les verbes pronominaux, les questions fermées et les questions ouvertes. [Registre du troisième lot](po-illustree-lot-images-03.json)
+
+**Quatrième lot en cours.** 61 illustrations vérifiées sur 100. Il reste 39 scènes pour compléter les 25 séries A1. [Registre du quatrième lot](po-illustree-lot-images-04.json)
+
+**Revue des bras et des mains.** Deux scènes sont marquées « À modifier ». [Détail des retouches](audit-mains-lots-01-04.md)
 
 ### [Entrer en contact](entrer-contact.md)
 
@@ -55,37 +65,37 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Qui suis-je ?](se-presenter.md#a1) | P2 | 10 / 0 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a1-medias.json) · intégré 10/10 | Quatre plans dans l’ordre, sélection, réouverture, PDF élève et corrigé en A4 et A5 | [Registre des médias](po-illustree-a1-medias.json) |
-| [Dire sa provenance](se-presenter.md#a6) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 5 sujets restants | [Médias contrôlés 5/10](po-illustree-a6-medias.json) · intégré 5/10 | Lieu explicite et contraction | [Registre des médias](po-illustree-a6-medias.json) |
-| [Adjectifs de nationalité](se-presenter.md#a3) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 9 sujets restants | [Médias contrôlés 1/10](po-illustree-reemplois.json) · intégré 1/10 | Accords et nationalité donnée par le rôle | [Registre des réemplois](po-illustree-reemplois.json) |
-| [Parler de sa famille](se-presenter.md#famille) | P2 | 10 / 0 / 0 | Après les adjectifs · produire puis vérifier les dix séries | Banque comparée · rôles rédigés · médias 0/10 · intégré 0/10 | Liens et possessifs explicites | — |
+| [Dire sa provenance](se-presenter.md#a6) | P2 | 10 / 0 / 0 | Disponible dans le générateur | [Médias contrôlés 5/10](po-illustree-a6-medias.json) · [5 séries supplémentaires](po-illustree-lot-images-01.json) · intégré 10/10 | Lieu explicite et contraction | [Banque A1](../../../../src/grammaire/curriculum/data/po-illustree-a1-series.json) |
+| [Adjectifs de nationalité](se-presenter.md#a3) | P2 | 10 / 0 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-lot-images-01.json) · intégré 10/10 | Accords et nationalité donnée par le rôle | [Banque A1](../../../../src/grammaire/curriculum/data/po-illustree-a1-series.json) · [Sujet réemployé](po-illustree-reemplois.json) |
+| [Parler de sa famille](se-presenter.md#famille) | P2 | 10 / 0 / 0 | Disponible dans le générateur | Intégré 10/10 · [Registre du lot](po-illustree-lot-images-02.json) | Liens de parenté et possessifs | [Banque illustrée](../../../../src/grammaire/curriculum/data/po-illustree-a1-series.json) |
 
 ### [Conjuguer au présent](present.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Verbes modaux](present.md#modaux) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 3 sujets restants | [Médias contrôlés 7/10](po-illustree-a2-nouvelles-scenes.json) · intégré 7/10 | Cardinalité et continuité des séries existantes | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
-| [Aller](present.md#aller-destination) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Destination et relance | — |
-| [Verbes pronominaux](present.md#pronominaux) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Sujet, ordre et emploi de se | — |
+| [Verbes modaux](present.md#modaux) | P2 | 5 / 5 / 0 | Disponible dans le générateur | [7 sujets publiés](po-illustree-a2-nouvelles-scenes.json) · [3 séries A1 supplémentaires](po-illustree-lot-images-02.json) · intégré 10/10 | Quatre images par série A1 et une scène par sujet A2 | [Banque des séries A1](../../../../src/grammaire/exercises/po-modaux-lot-images-02.json) |
+| [Aller](present.md#aller-destination) | P2 | 10 / 0 / 0 | Disponible dans le générateur | Intégré 10/10 · [Registre du lot](po-illustree-lot-images-02.json) | Destination et préposition | [Banque illustrée](../../../../src/grammaire/curriculum/data/po-illustree-a1-series.json) |
+| [Verbes pronominaux](present.md#pronominaux) | P2 | 10 / 0 / 0 | Disponible dans le générateur | Intégré 10/10 · [Registre du lot](po-illustree-lot-images-03.json) | Sujet, ordre et emploi de se | [Banque illustrée](../../../../src/grammaire/curriculum/data/po-illustree-a1-series.json) |
 
 ### [Poser une question](questions.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Questions fermées](questions.md#c1) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Question fermée et réponse développée | — |
-| [Questions ouvertes](questions.md#c2) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 9 sujets restants | [Médias contrôlés 1/10](po-illustree-reemplois.json) · intégré 1/10 | Information attendue et réponse accessible | [Registre des réemplois](po-illustree-reemplois.json) |
-| [Questions avec quel](questions.md#c3) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 9 sujets restants | [Médias contrôlés 1/10](po-illustree-reemplois.json) · intégré 1/10 | Accord de quel avec le nom | [Registre des réemplois](po-illustree-reemplois.json) |
+| [Questions fermées](questions.md#c1) | P2 | 10 / 0 / 0 | Disponible dans le générateur | Intégré 10/10 · [Registre du lot](po-illustree-lot-images-03.json) | Question fermée et réponse développée | [Banque illustrée](../../../../src/grammaire/curriculum/data/po-illustree-a1-series.json) |
+| [Questions ouvertes](questions.md#c2) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 3 sujets restants | Intégré 7/10 · [Lot terminé](po-illustree-lot-images-03.json) · [Lot en cours](po-illustree-lot-images-04.json) | Mot interrogatif et réponse audible | [Sujets réemployés](po-illustree-reemplois.json) |
+| [Questions avec quel](questions.md#c3) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 9 sujets restants | Intégré 1/10 · [Registre du quatrième lot](po-illustree-lot-images-04.json) | Accord avec le nom et choix lisible | [Sujets réemployés](po-illustree-reemplois.json) |
 
 ### [La phrase exclamative](exclamation.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [La phrase exclamative](exclamation.md#c4) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 5 sujets restants | [Médias contrôlés 5/10](po-illustree-a2-nouvelles-scenes.json) · intégré 5/10 | Intention et exclamation naturelle | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
+| [La phrase exclamative](exclamation.md#c4) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 5 sujets restants | Intégré 5/10 · [Registre du quatrième lot](po-illustree-lot-images-04.json) | Réaction visible et exclamation naturelle | [Scènes A2](po-illustree-a2-nouvelles-scenes.json) |
 
 ### [Parler d’une activité](activite.md)
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Faire une activité](activite.md#d1) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 9 sujets restants | [Médias contrôlés 1/10](po-illustree-reemplois.json) · intégré 1/10 | Faire de ou jouer à/de | [Registre des réemplois](po-illustree-reemplois.json) |
+| [Faire une activité](activite.md#d1) | P2 | 10 / 0 / 0 | Illustrer et vérifier les 9 sujets restants | Intégré 1/10 · [Registre du quatrième lot](po-illustree-lot-images-04.json) | Geste du loisir et emploi de faire de ou jouer à ou de | [Sujets réemployés](po-illustree-reemplois.json) |
 | [Les pronoms toniques](activite.md#d3) | P2 | 0 / 10 / 0 | Disponible dans le générateur | [Médias contrôlés 10/10](po-illustree-a2-nouvelles-scenes.json) · intégré 10/10 | Référent des pronoms toniques | [Registre des médias](po-illustree-a2-nouvelles-scenes.json) |
 | [Les verbes pronominaux](activite.md#d2) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Étapes et actions pronominales | — |
 

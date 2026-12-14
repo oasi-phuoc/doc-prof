@@ -1,0 +1,110 @@
+[
+  {
+    "id": "gram-po-modaux-03",
+    "title": "Emprunter un outil à l’atelier bois",
+    "images": [
+      "/lib/images/grammaire/po/a1/gram-po-modaux-03-01.webp",
+      "/lib/images/grammaire/po/a1/gram-po-modaux-03-02.webp",
+      "/lib/images/grammaire/po/a1/gram-po-modaux-03-03.webp",
+      "/lib/images/grammaire/po/a1/gram-po-modaux-03-04.webp"
+    ],
+    "description": "Il montre un outil sur l’établi voisin.",
+    "story": "Un usager ouvre son tiroir vide. Il montre un outil sur l’établi voisin. La responsable lui confie l’outil. Il le remet à sa place.",
+    "interaction": {
+      "je_suis": "La responsable de l’atelier.",
+      "vous_etes": "Une personne qui cherche un tournevis.",
+      "lieu": "Dans l’atelier bois.",
+      "vous_voulez": "Emprunter un tournevis et demander où le remettre.",
+      "repliques": [
+        {
+          "locuteur": "eleve",
+          "texte": "Bonjour. Est-ce que je peux emprunter ce tournevis ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Oui, vous pouvez vous en servir."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Où est-ce que je dois le ranger après ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Remettez-le sur cet établi, s’il vous plaît."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gram-po-modaux-04",
+    "title": "Choisir une place dans la salle",
+    "images": [
+      "/lib/images/grammaire/po/a1/gram-po-modaux-04-01.webp",
+      "/lib/images/grammaire/po/a1/gram-po-modaux-04-02.webp",
+      "/lib/images/grammaire/po/a1/gram-po-modaux-04-03.webp",
+      "/lib/images/grammaire/po/a1/gram-po-modaux-04-04.webp"
+    ],
+    "description": "Elle montre une chaise libre.",
+    "story": "Une personne entre avec un sac. Elle montre une chaise libre. Une employée lui indique une rangée. Elle s’assoit à la bonne place.",
+    "interaction": {
+      "je_suis": "Une employée chargée de l’accueil.",
+      "vous_etes": "Une personne qui arrive dans la salle.",
+      "lieu": "Dans une salle de cours.",
+      "vous_voulez": "Demander quelle place est disponible.",
+      "repliques": [
+        {
+          "locuteur": "eleve",
+          "texte": "Bonjour. Est-ce que je peux m’asseoir ici ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Cette place est réservée. Vous pouvez vous asseoir au deuxième rang."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je dois prendre une place près de l’allée ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Oui, il en reste une."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gram-po-modaux-05",
+    "title": "Travailler sans déplacer une table",
+    "images": [
+      "/lib/images/grammaire/po/a1/gram-po-modaux-05-01.webp",
+      "/lib/images/grammaire/po/a1/gram-po-modaux-05-02.webp",
+      "/lib/images/grammaire/po/a1/gram-po-modaux-05-03.webp",
+      "/lib/images/grammaire/po/a1/gram-po-modaux-05-04.webp"
+    ],
+    "description": "L’un désigne une table.",
+    "story": "Deux adultes préparent la salle. L’un désigne une table. L’autre montre un passage étroit. Ils déplacent seulement les chaises.",
+    "interaction": {
+      "je_suis": "Un autre bénévole.",
+      "vous_etes": "Une personne qui prépare la salle.",
+      "lieu": "Dans une salle de quartier.",
+      "vous_voulez": "Expliquer ce que vous voulez déplacer et convenir d’une autre solution.",
+      "repliques": [
+        {
+          "locuteur": "eleve",
+          "texte": "Je voudrais déplacer cette table. On peut la sortir ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Le passage est étroit. La table doit rester ici."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Alors, on peut déplacer les chaises ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Oui, déplaçons seulement les chaises."
+        }
+      ]
+    }
+  }
+]
