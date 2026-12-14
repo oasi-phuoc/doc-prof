@@ -388,5 +388,93 @@
     "captions": [
       "Un voyageur tient une valise devant le comptoir. L’employé montre des étagères à bagages."
     ]
+  },
+  {
+    "id": "reorganiser-la-journee-quand-un-lieu-est-ferme",
+    "title": "Changer de programme devant un lieu fermé",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-reorganiser-la-journee-quand-un-lieu-est-ferme.webp"
+    ],
+    "description": "Deux personnes regardent des brochures devant une grille fermée.",
+    "questions": [
+      "Qu’est-ce qui indique que l’entrée est fermée ?",
+      "Quels documents les visiteurs comparent-ils ?",
+      "Quelle information faut-il vérifier pour choisir une autre visite ?"
+    ],
+    "learner": "une personne en vacances",
+    "partner": "un ami qui a une carte de la région",
+    "place": "devant le portail d’un lieu touristique",
+    "task": "Expliquez que le lieu est fermé. Proposez une autre visite et décidez comment y aller.",
+    "model": "Le portail est fermé. On peut aller au jardin indiqué sur le plan. Il est à quinze minutes à pied.",
+    "reply": "Bonne idée. Je vérifie qu’il est ouvert aujourd’hui.",
+    "captions": [
+      "Deux personnes regardent des brochures devant une grille fermée."
+    ]
+  },
+  {
+    "id": "prendre-un-bus-local-pendant-les-vacances",
+    "title": "Demander la direction du bus pendant les vacances",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-prendre-un-bus-local-pendant-les-vacances.webp"
+    ],
+    "description": "Un jeune montre le trajet sur le plan d’un arrêt. Un habitant lui indique une ligne.",
+    "questions": [
+      "Où se déroule la discussion ?",
+      "Qu’est-ce que la personne âgée montre ?",
+      "Comment savoir de quel côté prendre le bus ?"
+    ],
+    "learner": "un jeune qui veut aller au lac",
+    "partner": "un habitant qui connaît le trajet",
+    "place": "à un arrêt de bus",
+    "task": "Demandez le bon bus et vérifiez l’arrêt où descendre.",
+    "model": "Est-ce que ce bus va au lac ? Où est-ce que je dois descendre ?",
+    "reply": "Oui, prenez celui-ci et descendez au troisième arrêt, devant le port.",
+    "captions": [
+      "Un jeune montre le trajet sur le plan d’un arrêt. Un habitant lui indique une ligne."
+    ]
+  },
+  {
+    "id": "choisir-un-hebergement-pres-de-la-gare",
+    "title": "Comparer deux logements pour les vacances",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-un-hebergement-pres-de-la-gare.webp"
+    ],
+    "description": "Deux visiteurs et une employée comparent les photos d’un hôtel et d’un chalet. Des valises sont près des visiteurs.",
+    "questions": [
+      "Quels bâtiments montrent les photos ?",
+      "Où se trouvent les valises ?",
+      "Que faut-il demander si on veut dormir près de la gare ?"
+    ],
+    "learner": "une personne qui doit reprendre le train tôt",
+    "partner": "une employée de l’office de tourisme",
+    "place": "au comptoir",
+    "task": "Demandez quel logement est près de la gare. Expliquez pourquoi vous préférez ce logement.",
+    "model": "Notre train part tôt demain. Quel logement se trouve le plus près de la gare ?",
+    "reply": "L’hôtel est à cinq minutes à pied. Le chalet est plus loin, en bus.",
+    "captions": [
+      "Deux visiteurs et une employée comparent les photos d’un hôtel et d’un chalet. Des valises sont près des visiteurs."
+    ]
+  },
+  {
+    "id": "raconter-une-rencontre-pendant-les-vacances",
+    "title": "Raconter une rencontre de vacances",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-une-rencontre-pendant-les-vacances.webp"
+    ],
+    "description": "Un élève montre à sa camarade une photo de personnes qui mangent dehors.",
+    "questions": [
+      "Où sont les personnes sur la photo ?",
+      "Quel moment partagent-elles ?",
+      "Que peut raconter le jeune sur la rencontre ?"
+    ],
+    "learner": "un élève qui a rencontré des amis en vacances",
+    "partner": "une camarade qui veut voir les photos",
+    "place": "près de l’école",
+    "task": "Dites où vous vous êtes rencontrés et racontez une activité faite ensemble.",
+    "model": "J’ai rencontré deux jeunes au camping. Un soir, nous avons mangé ensemble et ils m’ont appris un jeu.",
+    "reply": "Tu pourras nous montrer le jeu pendant la pause ?",
+    "captions": [
+      "Un élève montre à sa camarade une photo de personnes qui mangent dehors."
+    ]
   }
 ]

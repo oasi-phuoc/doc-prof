@@ -407,5 +407,93 @@
     "captions": [
       "Deux élèves se préparent à réviser. Un élève tient son téléphone, sa camarade regarde un calendrier."
     ]
+  },
+  {
+    "id": "demander-un-indice-sans-la-solution",
+    "title": "Demander un indice pour trouver la suite",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-un-indice-sans-la-solution.webp"
+    ],
+    "description": "Deux élèves regardent une feuille avec des formes de couleur. L’un désigne une rangée.",
+    "questions": [
+      "Quelles formes voyez-vous ?",
+      "Qu’est-ce que l’élève montre du doigt ?",
+      "Quel indice peut aider sans donner la réponse ?"
+    ],
+    "learner": "une élève qui hésite sur la suite",
+    "partner": "un camarade qui a trouvé le principe",
+    "place": "en classe",
+    "task": "Demandez un indice et expliquez comment vous l’utilisez.",
+    "model": "Tu peux me donner un indice sans me dire la réponse ? Je regarde comment les couleurs se répètent.",
+    "reply": "Oui. Compare les deux premiers groupes de formes.",
+    "captions": [
+      "Deux élèves regardent une feuille avec des formes de couleur. L’un désigne une rangée."
+    ]
+  },
+  {
+    "id": "relire-les-questions-avant-de-repondre",
+    "title": "Relire chaque question et choisir l’image qui convient",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-relire-les-questions-avant-de-repondre.webp"
+    ],
+    "description": "Un élève tient une feuille avec des pictogrammes. Sa camarade montre un dessin sur la feuille.",
+    "questions": [
+      "Quels dessins apparaissent sur la fiche ?",
+      "Quel geste montre une réponse possible ?",
+      "Pourquoi relire avant de cocher ?"
+    ],
+    "learner": "un élève qui doit associer un dessin à la question",
+    "partner": "une camarade qui l’aide à se relire",
+    "place": "à une table de classe",
+    "task": "Demandez de relire la question. Dites quel dessin vous pensez choisir.",
+    "model": "Tu peux relire la question avec moi ? Elle parle de pluie, donc je choisis le nuage avec des gouttes.",
+    "reply": "Oui. Vérifie aussi que tu coches sur la bonne ligne.",
+    "captions": [
+      "Un élève tient une feuille avec des pictogrammes. Sa camarade montre un dessin sur la feuille."
+    ]
+  },
+  {
+    "id": "decider-quelles-fiches-emporter-a-la-maison",
+    "title": "Choisir les fiches à emporter pour les devoirs",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-decider-quelles-fiches-emporter-a-la-maison.webp"
+    ],
+    "description": "Deux élèves regardent des feuilles de couleur. L’un range certaines feuilles dans son sac.",
+    "questions": [
+      "De quelles couleurs sont les fiches ?",
+      "Où l’élève range-t-il les feuilles ?",
+      "Pourquoi vérifier la consigne avant de partir ?"
+    ],
+    "learner": "un élève qui prépare son sac",
+    "partner": "une camarade qui connaît les devoirs",
+    "place": "à la fin du cours",
+    "task": "Demandez quelles fiches vous devez prendre. Confirmez la couleur de chacune.",
+    "model": "Je prends la fiche verte et la carte bleue ? Qu’est-ce que je fais de la rose ?",
+    "reply": "La rose reste dans le classeur. Prends les deux autres pour demain.",
+    "captions": [
+      "Deux élèves regardent des feuilles de couleur. L’un range certaines feuilles dans son sac."
+    ]
+  },
+  {
+    "id": "demander-un-delai-pour-finir-le-devoir",
+    "title": "Demander un délai pour terminer un devoir",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-un-delai-pour-finir-le-devoir.webp"
+    ],
+    "description": "Une élève montre une page à un enseignant. Il pointe une case du calendrier.",
+    "questions": [
+      "Quels objets sont autour des deux personnes ?",
+      "Que montre le professeur ?",
+      "Quelle information demander pour éviter une erreur de date ?"
+    ],
+    "learner": "une élève qui a besoin d’un jour de plus",
+    "partner": "l’enseignant qui fixe la date",
+    "place": "après le cours",
+    "task": "Expliquez ce qu’il reste à finir. Demandez à rendre le devoir le lendemain.",
+    "model": "Il me manque le dessin de la dernière question. Je peux finir ce soir et rendre le devoir demain ?",
+    "reply": "Oui. Apporte-le demain au début du cours.",
+    "captions": [
+      "Une élève montre une page à un enseignant. Il pointe une case du calendrier."
+    ]
   }
 ]

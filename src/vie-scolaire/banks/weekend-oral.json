@@ -388,5 +388,71 @@
     "captions": [
       "Un élève montre une photo de personnes réunies autour d’une table. Sa camarade l’écoute."
     ]
+  },
+  {
+    "id": "raconter-un-weekend-pluvieux",
+    "title": "Raconter ce qu’on a fait pendant la pluie",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-un-weekend-pluvieux.webp"
+    ],
+    "description": "Une jeune montre la photo d’une activité en intérieur à son amie. Elles discutent à la cantine.",
+    "questions": [
+      "Où se passe la discussion ?",
+      "Que montrent les personnes sur la photo ?",
+      "Que peut-on faire à l’intérieur quand il pleut ?"
+    ],
+    "learner": "une jeune qui a passé son samedi à l’intérieur",
+    "partner": "une amie qui demande des nouvelles",
+    "place": "à la cantine",
+    "task": "Dites le temps qu’il a fait et racontez une activité faite avec vos amis.",
+    "model": "Il a plu tout samedi. Mes amis sont venus et nous avons préparé un repas en écoutant de la musique.",
+    "reply": "Vous aviez prévu de sortir avant de voir la pluie ?",
+    "captions": [
+      "Une jeune montre la photo d’une activité en intérieur à son amie. Elles discutent à la cantine."
+    ]
+  },
+  {
+    "id": "raconter-sa-premiere-randonnee",
+    "title": "Raconter sa première randonnée",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-sa-premiere-randonnee.webp"
+    ],
+    "description": "Deux jeunes regardent une photo sur un téléphone et une carte ouverte sur un banc.",
+    "questions": [
+      "Qu’est-ce qui est ouvert sur les genoux du jeune ?",
+      "Que montre la photo ?",
+      "Comment raconter le trajet dans l’ordre ?"
+    ],
+    "learner": "un jeune qui a fait une randonnée dimanche",
+    "partner": "un ami qui veut suivre le même chemin",
+    "place": "sur un banc",
+    "task": "Dites où vous êtes parti et quel endroit vous avez atteint.",
+    "model": "On est partis au bord du lac. Après une montée, on a vu tout le village depuis la colline.",
+    "reply": "Est-ce qu’il y avait un endroit pour s’arrêter et boire ?",
+    "captions": [
+      "Deux jeunes regardent une photo sur un téléphone et une carte ouverte sur un banc."
+    ]
+  },
+  {
+    "id": "raconter-une-sortie-au-cinema",
+    "title": "Raconter une sortie au cinéma",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-une-sortie-au-cinema.webp"
+    ],
+    "description": "Deux personnes parlent devant un cinéma. L’une tient un billet et l’autre montre une image de film.",
+    "questions": [
+      "Dans quel lieu ont-ils rendez-vous ?",
+      "Quelles choses les personnes tiennent-elles ?",
+      "Que peut-on dire sur un film sans raconter sa fin ?"
+    ],
+    "learner": "une personne qui a vu un film samedi",
+    "partner": "un ami qui veut savoir si le film lui plaira",
+    "place": "devant le cinéma",
+    "task": "Dites quel genre de film vous avez vu et donnez votre avis.",
+    "model": "Samedi, j’ai vu un film d’aventure. J’ai aimé les images de montagne et la musique.",
+    "reply": "Tu me le conseilles si j’aime les histoires où les personnages voyagent ?",
+    "captions": [
+      "Deux personnes parlent devant un cinéma. L’une tient un billet et l’autre montre une image de film."
+    ]
   }
 ]

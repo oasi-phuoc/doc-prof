@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 13035,
-    "visually_reviewed": 9493,
+    "total": 13050,
+    "visually_reviewed": 9508,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
@@ -16,7 +16,7 @@
       "Logique": 952,
       "TCF": 6896,
       "Vocabulaire": 2224,
-      "Vie scolaire": 652
+      "Vie scolaire": 667
     }
   },
   "images": [
@@ -229445,6 +229445,291 @@
         "papier",
         "immeuble",
         "gardienne"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/a2/vs-po-reorganiser-la-journee-quand-un-lieu-est-ferme.webp",
+      "sha256": "1a5281882cd21172f221e614a8b185379cdb968a532e9d98361baca33bce9be9",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Deux personnes regardent des brochures devant une grille fermée",
+      "previous_keywords": "",
+      "current_label": "Deux personnes regardent des brochures devant une grille fermée",
+      "current_keywords": "fermeture visiteurs brochures portail vacances",
+      "visual_label": "Deux personnes regardent des brochures devant une grille fermée",
+      "visual_keywords": [
+        "fermeture",
+        "visiteurs",
+        "brochures",
+        "portail",
+        "vacances"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/a2/vs-po-prendre-un-bus-local-pendant-les-vacances.webp",
+      "sha256": "95432caacab903dda2a6400165814674dd7c1958e1f1539ebff5ba20e4ba122c",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Un jeune montre le trajet sur le plan d’un arrêt. Un habitant lui indique une ligne",
+      "previous_keywords": "",
+      "current_label": "Un jeune montre le trajet sur le plan d’un arrêt. Un habitant lui indique une ligne",
+      "current_keywords": "bus arrêt carte itinéraire tourisme",
+      "visual_label": "Un jeune montre le trajet sur le plan d’un arrêt. Un habitant lui indique une ligne",
+      "visual_keywords": [
+        "bus",
+        "arrêt",
+        "carte",
+        "itinéraire",
+        "tourisme"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/a2/vs-po-choisir-un-hebergement-pres-de-la-gare.webp",
+      "sha256": "ae844c6a3d1064d4b2242ee82759a0642eebd25a3774a12bcbf8efa29f61bc9b",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Deux visiteurs et une employée comparent les photos d’un hôtel et d’un chalet. Des valises sont près des visiteurs",
+      "previous_keywords": "",
+      "current_label": "Deux visiteurs et une employée comparent les photos d’un hôtel et d’un chalet. Des valises sont près des visiteurs",
+      "current_keywords": "hôtel chalet tourisme bagages photos",
+      "visual_label": "Deux visiteurs et une employée comparent les photos d’un hôtel et d’un chalet. Des valises sont près des visiteurs",
+      "visual_keywords": [
+        "hôtel",
+        "chalet",
+        "tourisme",
+        "bagages",
+        "photos"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/a2/vs-po-raconter-une-rencontre-pendant-les-vacances.webp",
+      "sha256": "f74c544ca3e91eaa81c1b1593a26cbdcdff62fd0406cdd12511d3969ec37bdc6",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Un élève montre à sa camarade une photo de personnes qui mangent dehors",
+      "previous_keywords": "",
+      "current_label": "Un élève montre à sa camarade une photo de personnes qui mangent dehors",
+      "current_keywords": "photo repas souvenir élèves camping",
+      "visual_label": "Un élève montre à sa camarade une photo de personnes qui mangent dehors",
+      "visual_keywords": [
+        "photo",
+        "repas",
+        "souvenir",
+        "élèves",
+        "camping"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/a2/vs-po-raconter-un-weekend-pluvieux.webp",
+      "sha256": "a2baa550a06b76159dd0b2c7ef992c1cf09af56500843abb87ec18cb424b0909",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Une jeune montre la photo d’une activité en intérieur à son amie. Elles discutent à la cantine",
+      "previous_keywords": "",
+      "current_label": "Une jeune montre la photo d’une activité en intérieur à son amie. Elles discutent à la cantine",
+      "current_keywords": "pluie photo amis cantine week-end",
+      "visual_label": "Une jeune montre la photo d’une activité en intérieur à son amie. Elles discutent à la cantine",
+      "visual_keywords": [
+        "pluie",
+        "photo",
+        "amis",
+        "cantine",
+        "week-end"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/a2/vs-po-raconter-sa-premiere-randonnee.webp",
+      "sha256": "387eba236eacf8ada1f599a39985d60d08cb59e5810e41eeb51f830a20817acf",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Deux jeunes regardent une photo sur un téléphone et une carte ouverte sur un banc",
+      "previous_keywords": "",
+      "current_label": "Deux jeunes regardent une photo sur un téléphone et une carte ouverte sur un banc",
+      "current_keywords": "randonnée carte téléphone lac banc",
+      "visual_label": "Deux jeunes regardent une photo sur un téléphone et une carte ouverte sur un banc",
+      "visual_keywords": [
+        "randonnée",
+        "carte",
+        "téléphone",
+        "lac",
+        "banc"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/a2/vs-po-raconter-une-sortie-au-cinema.webp",
+      "sha256": "6370930bde785e84b60a31156735bdc7633cd0edbb230f6ec7e53ed543e0812f",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Deux personnes parlent devant un cinéma. L’une tient un billet et l’autre montre une image de film",
+      "previous_keywords": "",
+      "current_label": "Deux personnes parlent devant un cinéma. L’une tient un billet et l’autre montre une image de film",
+      "current_keywords": "cinéma billet film affiche discussion",
+      "visual_label": "Deux personnes parlent devant un cinéma. L’une tient un billet et l’autre montre une image de film",
+      "visual_keywords": [
+        "cinéma",
+        "billet",
+        "film",
+        "affiche",
+        "discussion"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/a2/vs-po-demander-un-indice-sans-la-solution.webp",
+      "sha256": "62f3572c63ffe7566ac6a670da43056960c95ffb2d6da125d56c5adeef38efb2",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Deux élèves regardent une feuille avec des formes de couleur. L’un désigne une rangée",
+      "previous_keywords": "",
+      "current_label": "Deux élèves regardent une feuille avec des formes de couleur. L’un désigne une rangée",
+      "current_keywords": "formes suite couleurs feuille élèves",
+      "visual_label": "Deux élèves regardent une feuille avec des formes de couleur. L’un désigne une rangée",
+      "visual_keywords": [
+        "formes",
+        "suite",
+        "couleurs",
+        "feuille",
+        "élèves"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/a2/vs-po-relire-les-questions-avant-de-repondre.webp",
+      "sha256": "73c45ccaeaedec6bf582b4275202673b3ce8e84438ac9030e61a731993a4bd81",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Un élève tient une feuille avec des pictogrammes. Sa camarade montre un dessin sur la feuille",
+      "previous_keywords": "",
+      "current_label": "Un élève tient une feuille avec des pictogrammes. Sa camarade montre un dessin sur la feuille",
+      "current_keywords": "pictogrammes feuille pluie question élèves",
+      "visual_label": "Un élève tient une feuille avec des pictogrammes. Sa camarade montre un dessin sur la feuille",
+      "visual_keywords": [
+        "pictogrammes",
+        "feuille",
+        "pluie",
+        "question",
+        "élèves"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/a2/vs-po-decider-quelles-fiches-emporter-a-la-maison.webp",
+      "sha256": "3356e13b9c93a409c82dd9fc297d840817640ee646197e9ffc7a1a27584adf02",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Deux élèves regardent des feuilles de couleur. L’un range certaines feuilles dans son sac",
+      "previous_keywords": "",
+      "current_label": "Deux élèves regardent des feuilles de couleur. L’un range certaines feuilles dans son sac",
+      "current_keywords": "fiches couleurs sac classe devoirs",
+      "visual_label": "Deux élèves regardent des feuilles de couleur. L’un range certaines feuilles dans son sac",
+      "visual_keywords": [
+        "fiches",
+        "couleurs",
+        "sac",
+        "classe",
+        "devoirs"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/a2/vs-po-demander-un-delai-pour-finir-le-devoir.webp",
+      "sha256": "3e7efd0e846eb010310bbfdeebfc7e31e2564d4d6f9b4440f4cfb1e1ccb118cd",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Une élève montre une page à un enseignant. Il pointe une case du calendrier",
+      "previous_keywords": "",
+      "current_label": "Une élève montre une page à un enseignant. Il pointe une case du calendrier",
+      "current_keywords": "calendrier élève devoir date enseignant",
+      "visual_label": "Une élève montre une page à un enseignant. Il pointe une case du calendrier",
+      "visual_keywords": [
+        "calendrier",
+        "élève",
+        "devoir",
+        "date",
+        "enseignant"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/b1/vs-po-utiliser-le-temps-supplementaire.webp",
+      "sha256": "0823209e097368dafcf8e16c5dab9114cb8ac9d98e078598574b5833e33df9b7",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Une personne présente un document au bureau des examens. Une horloge est visible derrière l’employée",
+      "previous_keywords": "",
+      "current_label": "Une personne présente un document au bureau des examens. Une horloge est visible derrière l’employée",
+      "current_keywords": "examen document horloge accueil durée",
+      "visual_label": "Une personne présente un document au bureau des examens. Une horloge est visible derrière l’employée",
+      "visual_keywords": [
+        "examen",
+        "document",
+        "horloge",
+        "accueil",
+        "durée"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/b1/vs-po-confirmer-les-consignes-avant-l-oral.webp",
+      "sha256": "7b8f0ff1c61f92fe5084d929361396ead15e8c5a6c946b2e2c35a6f445253e1f",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Un élève et un examinateur regardent une fiche avec trois symboles d’activité",
+      "previous_keywords": "",
+      "current_label": "Un élève et un examinateur regardent une fiche avec trois symboles d’activité",
+      "current_keywords": "examen oral fiches symboles salle",
+      "visual_label": "Un élève et un examinateur regardent une fiche avec trois symboles d’activité",
+      "visual_keywords": [
+        "examen",
+        "oral",
+        "fiches",
+        "symboles",
+        "salle"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/b1/vs-po-choisir-un-exercice-de-reprise.webp",
+      "sha256": "326aaf13417ada07bedb9114fc14397ccef39fde9bb17c657c89c36ecb9318de",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Une élève et son enseignante comparent trois graphiques sur des feuilles",
+      "previous_keywords": "",
+      "current_label": "Une élève et son enseignante comparent trois graphiques sur des feuilles",
+      "current_keywords": "graphique exercices résultats enseignant élève",
+      "visual_label": "Une élève et son enseignante comparent trois graphiques sur des feuilles",
+      "visual_keywords": [
+        "graphique",
+        "exercices",
+        "résultats",
+        "enseignant",
+        "élève"
+      ],
+      "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/po/b1/vs-po-preparer-un-oral-en-se-filment.webp",
+      "sha256": "de1643bd3b3121261077dff892519c83e4e0500d46b808a12620f4e77678323e",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "Deux élèves préparent un téléphone sur un petit trépied. L’un commence à parler devant son cahier ouvert",
+      "previous_keywords": "",
+      "current_label": "Deux élèves préparent un téléphone sur un petit trépied. L’un commence à parler devant son cahier ouvert",
+      "current_keywords": "oral téléphone trépied cahier entraînement",
+      "visual_label": "Deux élèves préparent un téléphone sur un petit trépied. L’un commence à parler devant son cahier ouvert",
+      "visual_keywords": [
+        "oral",
+        "téléphone",
+        "trépied",
+        "cahier",
+        "entraînement"
       ],
       "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
     }

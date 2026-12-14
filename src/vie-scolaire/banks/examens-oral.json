@@ -407,5 +407,93 @@
     "captions": [
       "Deux élèves utilisent des cartes illustrées et un cahier pour préparer une présentation."
     ]
+  },
+  {
+    "id": "utiliser-le-temps-supplementaire",
+    "title": "Confirmer un aménagement de durée",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-utiliser-le-temps-supplementaire.webp"
+    ],
+    "description": "Une personne présente un document au bureau des examens. Une horloge est visible derrière l’employée.",
+    "questions": [
+      "Pourquoi la personne montre-t-elle le document avant l’épreuve ?",
+      "Comment calculer sa nouvelle heure de fin ?",
+      "Quel détail faut-il confirmer avec la surveillante ?"
+    ],
+    "learner": "une élève qui a droit à un temps supplémentaire",
+    "partner": "une employée qui vérifie les aménagements",
+    "place": "au bureau des examens",
+    "task": "Présentez votre document et vérifiez combien de temps vous aurez et quand vous rendrez la copie.",
+    "model": "Mon document prévoit quinze minutes de plus. L’épreuve finit à onze heures, je peux donc rendre ma copie à onze heures quinze ?",
+    "reply": "Oui. Je transmettrai l’information à la surveillante avant le début.",
+    "captions": [
+      "Une personne présente un document au bureau des examens. Une horloge est visible derrière l’employée."
+    ]
+  },
+  {
+    "id": "confirmer-les-consignes-avant-l-oral",
+    "title": "Vérifier les consignes avant l’oral",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-confirmer-les-consignes-avant-l-oral.webp"
+    ],
+    "description": "Un élève et un examinateur regardent une fiche avec trois symboles d’activité.",
+    "questions": [
+      "Quels symboles voyez-vous ?",
+      "Où discutent les deux personnes ?",
+      "Comment s’assurer d’avoir compris les différentes parties ?"
+    ],
+    "learner": "un élève qui va passer son oral",
+    "partner": "l’examinateur qui présente l’épreuve",
+    "place": "devant la salle",
+    "task": "Reformulez l’ordre des étapes que l’examinateur vous donne.",
+    "model": "Je présente d’abord mon sujet. Ensuite vous me posez deux questions et je termine par un échange, c’est bien cela ?",
+    "reply": "Oui, c’est le bon ordre. Je vous indiquerai quand passer à chaque partie.",
+    "captions": [
+      "Un élève et un examinateur regardent une fiche avec trois symboles d’activité."
+    ]
+  },
+  {
+    "id": "choisir-un-exercice-de-reprise",
+    "title": "Reprendre un type d’exercice après les résultats",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-choisir-un-exercice-de-reprise.webp"
+    ],
+    "description": "Une élève et son enseignante comparent trois graphiques sur des feuilles.",
+    "questions": [
+      "Quels graphiques distinguez-vous ?",
+      "Sur quelle feuille l’enseignante attire-t-elle l’attention ?",
+      "Comment choisir un exercice qui aide à comprendre une difficulté ?"
+    ],
+    "learner": "une élève qui veut mieux lire les graphiques",
+    "partner": "une enseignante qui propose un exercice",
+    "place": "après le cours",
+    "task": "Expliquez quel graphique vous a posé problème et demandez une façon de vous entraîner.",
+    "model": "J’ai hésité en lisant les barres du graphique. Est-ce que je peux m’entraîner d’abord à lire les valeurs sur cet exemple ?",
+    "reply": "Oui. Reprends les unités, lis trois valeurs, puis explique comment elles changent.",
+    "captions": [
+      "Une élève et son enseignante comparent trois graphiques sur des feuilles."
+    ]
+  },
+  {
+    "id": "preparer-un-oral-en-se-filment",
+    "title": "S’entraîner à l’oral avec un enregistrement",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-preparer-un-oral-en-se-filment.webp"
+    ],
+    "description": "Deux élèves préparent un téléphone sur un petit trépied. L’un commence à parler devant son cahier ouvert.",
+    "questions": [
+      "Quel appareil enregistrera l’essai ?",
+      "Que fait l’autre élève ?",
+      "Quels points peuvent-ils observer en regardant la vidéo ?"
+    ],
+    "learner": "un élève qui s’entraîne à présenter un sujet",
+    "partner": "une camarade qui filme l’essai",
+    "place": "dans une salle de classe",
+    "task": "Demandez un retour sur la clarté et le débit. Précisez ce que vous voulez améliorer.",
+    "model": "Fais un essai d’une minute, puis dis-moi si je parle trop vite et si on comprend ma première idée.",
+    "reply": "D’accord. Après, on regardera la vidéo et tu pourras recommencer l’introduction.",
+    "captions": [
+      "Deux élèves préparent un téléphone sur un petit trépied. L’un commence à parler devant son cahier ouvert."
+    ]
   }
 ]

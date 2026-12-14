@@ -2,7 +2,7 @@
 
 ## Production orale du 14 décembre 2026
 
-Le générateur propose **398 sujets de production orale sur 500**, réemplois compris. 289 nouveaux sujets utilisent 544 illustrations. Les récits A1 présentent quatre scènes successives. Les situations A2 et B1 s’appuient sur une scène. Chaque sujet propose des questions d’observation et un échange à jouer.
+Le générateur propose **413 sujets de production orale sur 500**, réemplois compris. 304 nouveaux sujets utilisent 559 illustrations. Les récits A1 présentent quatre scènes successives. Les situations A2 et B1 s’appuient sur une scène. Chaque sujet propose des questions d’observation et un échange à jouer.
 
 | Thème | Sujets disponibles | Nouveaux sujets | Nouvelles illustrations |
 |---|---:|---:|---:|
@@ -14,16 +14,16 @@ Le générateur propose **398 sujets de production orale sur 500**, réemplois c
 | [Jours et mois](../../src/vie-scolaire/banks/jours-mois-oral.json) | 25 / 25 | 15 | 60 |
 | [Temps et saisons](../../src/vie-scolaire/banks/temps-saisons-oral.json) | 25 / 25 | 15 | 60 |
 | [Une journée à la maison](../../src/vie-scolaire/banks/quotidien-oral.json) | 6 / 25 | 4 | 16 |
-| [Les devoirs et les révisions](../../src/vie-scolaire/banks/devoirs-oral.json) | 21 / 25 | 16 | 16 |
+| [Les devoirs et les révisions](../../src/vie-scolaire/banks/devoirs-oral.json) | 25 / 25 | 20 | 20 |
 | [S’inscrire à l’école ou à l’université](../../src/vie-scolaire/banks/inscription-oral.json) | 25 / 25 | 19 | 19 |
 | [À la papeterie](../../src/vie-scolaire/banks/papeterie-oral.json) | 25 / 25 | 20 | 20 |
 | [Les tâches domestiques](../../src/vie-scolaire/banks/foyer-oral.json) | 25 / 25 | 20 | 20 |
 | [Le règlement de l’immeuble](../../src/vie-scolaire/banks/immeuble-oral.json) | 25 / 25 | 18 | 18 |
 | [Les activités après l’école](../../src/vie-scolaire/banks/clubs-oral.json) | 17 / 25 | 12 | 12 |
 | [Faire du sport](../../src/vie-scolaire/banks/sport-oral.json) | 25 / 25 | 20 | 20 |
-| [Raconter son week-end](../../src/vie-scolaire/banks/weekend-oral.json) | 22 / 25 | 16 | 16 |
-| [Les vacances](../../src/vie-scolaire/banks/vacances-oral.json) | 21 / 25 | 16 | 16 |
-| [Examens et résultats](../../src/vie-scolaire/banks/examens-oral.json) | 21 / 25 | 16 | 16 |
+| [Raconter son week-end](../../src/vie-scolaire/banks/weekend-oral.json) | 25 / 25 | 19 | 19 |
+| [Les vacances](../../src/vie-scolaire/banks/vacances-oral.json) | 25 / 25 | 20 | 20 |
+| [Examens et résultats](../../src/vie-scolaire/banks/examens-oral.json) | 25 / 25 | 20 | 20 |
 | [Mieux vivre ensemble en classe](../../src/vie-scolaire/banks/respect-oral.json) | 25 / 25 | 19 | 19 |
 | [Organiser une sortie](../../src/vie-scolaire/banks/sortie-oral.json) | 18 / 25 | 12 | 12 |
 
