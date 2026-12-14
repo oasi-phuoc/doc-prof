@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 13849,
-    "visually_reviewed": 10307,
+    "total": 13882,
+    "visually_reviewed": 10340,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 2398,
+      "Identité visuelle": 2431,
       "Gattegno": 268,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -244065,6 +244065,599 @@
       ],
       "current_label": "Une autre personne apporte un panier · pralines",
       "current_keywords": "pralines arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-15-jumelles-lots-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b654fdf9f36d8fbd3dca068874cf657fbcc44bbc80515b9e135cdf15b6c5d534",
+      "visual_label": "Des personnes préparent des lots · jumelles",
+      "visual_keywords": [
+        "jumelles",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · jumelles",
+      "current_keywords": "jumelles tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-15-jumelles-lots-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fc80a6782325ae918ff65f9aef63e34ed87225722bad99d647109d87d18f6915",
+      "visual_label": "Des personnes comparent des lots · jumelles",
+      "visual_keywords": [
+        "jumelles",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · jumelles",
+      "current_keywords": "jumelles lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-16-casques-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "59516a7f6672df457857a379a9aa0e39eb185ba4e7d4c6d0dedbdfb72fcc0533",
+      "visual_label": "Des personnes font l’inventaire · casques de vélo",
+      "visual_keywords": [
+        "casques de vélo",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · casques de vélo",
+      "current_keywords": "casques de vélo inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-18-mosaique-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6892874fab11b2e690e5ae3d6fb6107fc59252768ecf41ddb68c0516411d2dc9",
+      "visual_label": "Des personnes font l’inventaire · carreaux",
+      "visual_keywords": [
+        "carreaux",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · carreaux",
+      "current_keywords": "carreaux inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-36-bandes-dessinees-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4b5287e99523a09a8aadd2cb39abccf8a5a53e3f9571065c318287f2c5bac32c",
+      "visual_label": "Une personne apporte un premier panier · bandes dessinées",
+      "visual_keywords": [
+        "bandes dessinées",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · bandes dessinées",
+      "current_keywords": "bandes dessinées arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-36-bandes-dessinees-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f33e09f622e3e74c837d310a483742d6214ee73debde762acc6a64b7f51cf243",
+      "visual_label": "Une autre personne apporte un panier · bandes dessinées",
+      "visual_keywords": [
+        "bandes dessinées",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · bandes dessinées",
+      "current_keywords": "bandes dessinées arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-52-carnets-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a8ca89c51ac1df08c3bc62ea42b6994eef032d1f885789fa3cdd25b693781729",
+      "visual_label": "Une personne apporte un premier panier · carnets",
+      "visual_keywords": [
+        "carnets",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · carnets",
+      "current_keywords": "carnets arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-52-carnets-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f8b25f862a1994198f61760dbc038f2e1adf506b91d333000df314b6a21a2d94",
+      "visual_label": "Une autre personne apporte un panier · carnets",
+      "visual_keywords": [
+        "carnets",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · carnets",
+      "current_keywords": "carnets arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-59-cubes-garder-pour-demain.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "da68103095d701f0036de805793b7b10f7bef5755006c78bbef4a2aaace96d9b",
+      "visual_label": "Des personnes mettent quelques articles en réserve · cubes",
+      "visual_keywords": [
+        "cubes",
+        "réserve",
+        "rangement"
+      ],
+      "current_label": "Des personnes mettent quelques articles en réserve · cubes",
+      "current_keywords": "cubes réserve rangement",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-60-jus-lots-mis-de-cote.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0a06e0170dce4f8fcae4e5bfc7f40642c99ab084240a38dab649825fc09beb36",
+      "visual_label": "Des personnes mettent des lots de côté · bouteilles de jus",
+      "visual_keywords": [
+        "bouteilles de jus",
+        "lots",
+        "boîte",
+        "réserve"
+      ],
+      "current_label": "Des personnes mettent des lots de côté · bouteilles de jus",
+      "current_keywords": "bouteilles de jus lots boîte réserve",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-62-salades-lots-mis-de-cote.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "acbc77c2b0b65a38227242ceeebcbe354d636464f601d38a7c99a4b76128b8d6",
+      "visual_label": "Des personnes mettent des lots de côté · salades",
+      "visual_keywords": [
+        "salades",
+        "lots",
+        "boîte",
+        "réserve"
+      ],
+      "current_label": "Des personnes mettent des lots de côté · salades",
+      "current_keywords": "salades lots boîte réserve",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-63-couvertures-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0263c107b504b2b15b897edd9a31e49f38ff95727194a43d9e9f2c052eb6115a",
+      "visual_label": "Une personne apporte un premier panier · couvertures",
+      "visual_keywords": [
+        "couvertures",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · couvertures",
+      "current_keywords": "couvertures arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-63-couvertures-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2a6d2732e17b31677dcbde0137b4d8b16585e984c37e7c792e8fa9834955e5ed",
+      "visual_label": "Une autre personne apporte un panier · couvertures",
+      "visual_keywords": [
+        "couvertures",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · couvertures",
+      "current_keywords": "couvertures arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-63-couvertures-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dfe967dfbe49f51c694386e2eda24c7a7b6f650ef3d6c4eb7332ebe92369f031",
+      "visual_label": "Une personne prête des articles · couvertures",
+      "visual_keywords": [
+        "couvertures",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · couvertures",
+      "current_keywords": "couvertures prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-64-sacs-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1610e5d0f39a234f0e5e3c306072efe6d0150d57a50e1198a56c312072b74862",
+      "visual_label": "Une personne apporte un premier panier · sacs",
+      "visual_keywords": [
+        "sacs",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · sacs",
+      "current_keywords": "sacs arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-64-sacs-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e4a17f628e93923e438d441444517b92ef84bac9ec25891ba2f13ab748accca9",
+      "visual_label": "Une autre personne apporte un panier · sacs",
+      "visual_keywords": [
+        "sacs",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · sacs",
+      "current_keywords": "sacs arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-65-billes-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d0abeb42c30dbe10852332ca6a4ee9e0739ad19c7b97fcb7073ce622681a2d9d",
+      "visual_label": "Une personne apporte un premier panier · billes",
+      "visual_keywords": [
+        "billes",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · billes",
+      "current_keywords": "billes arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-65-billes-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "77f0bc87419922de6a2d841a39902e991765c9d6e07dd5315ddd3eb13fef88cb",
+      "visual_label": "Une autre personne apporte un panier · billes",
+      "visual_keywords": [
+        "billes",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · billes",
+      "current_keywords": "billes arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-67-boulons-recevoir-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6413da3771888321094927b6c648ab2ac700019e308349dae663b7121e42952c",
+      "visual_label": "Une équipe reçoit plusieurs lots · boulons",
+      "visual_keywords": [
+        "boulons",
+        "livraison",
+        "lots"
+      ],
+      "current_label": "Une équipe reçoit plusieurs lots · boulons",
+      "current_keywords": "boulons livraison lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-72-cartes-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c271b1ade8c6ac2e0445c81d06b412683ac948a313df37083f6d29526543e1e8",
+      "visual_label": "Des personnes utilisent les articles · cartes de la ville",
+      "visual_keywords": [
+        "cartes de la ville",
+        "manipulation"
+      ],
+      "current_label": "Des personnes utilisent les articles · cartes de la ville",
+      "current_keywords": "cartes de la ville manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-83-tables-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5528c3387b2edec1e18c68d659a219eb728b3f0b345ce9da4f216c74adce9e0a",
+      "visual_label": "Des personnes préparent des lots · tables",
+      "visual_keywords": [
+        "tables",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · tables",
+      "current_keywords": "tables tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-83-tables-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "03b20babba0df29cd78f1aad2bd4e08842f7e250ba67df7562d4caffb88054f4",
+      "visual_label": "Des personnes comparent des lots · tables",
+      "visual_keywords": [
+        "tables",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · tables",
+      "current_keywords": "tables lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-87-ballons-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e2cefb657651150a8c24bb9ff2a86af930700099c644f4ed48c15d105fc38cab",
+      "visual_label": "Des personnes préparent des lots · ballons",
+      "visual_keywords": [
+        "ballons",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · ballons",
+      "current_keywords": "ballons tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-87-ballons-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9c5ac791e7627ea09a8b6ea7db1558dbd548966c8b01c74cef77c886b05842f9",
+      "visual_label": "Des personnes comparent des lots · ballons",
+      "visual_keywords": [
+        "ballons",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · ballons",
+      "current_keywords": "ballons lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-89-gommes-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e218994d9a738e400d6fb2396ffb2c7db6b3460aec805eecc3ac2641a5d76f29",
+      "visual_label": "Une personne apporte un premier panier · gommes",
+      "visual_keywords": [
+        "gommes",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · gommes",
+      "current_keywords": "gommes arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-89-gommes-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5bd25c4b90dcb810053ab79f1af188b9fa351a19aaf5b04fc78a2531823ecc4c",
+      "visual_label": "Une autre personne apporte un panier · gommes",
+      "visual_keywords": [
+        "gommes",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · gommes",
+      "current_keywords": "gommes arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-89-gommes-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fb7475cbc9e6b57d5e9148265e539f08acd1861416a59e8349136e40dbddb643",
+      "visual_label": "Des personnes préparent des lots · gommes",
+      "visual_keywords": [
+        "gommes",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · gommes",
+      "current_keywords": "gommes tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-89-gommes-preter-des-articles.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "559babc75f0b42349213436c34fcf3eb82f6b336482b0003c44970012d4b738f",
+      "visual_label": "Une personne prête des articles · gommes",
+      "visual_keywords": [
+        "gommes",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · gommes",
+      "current_keywords": "gommes prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-89-gommes-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "62f658108c83bc40b63f3959f03f0253485becff4108398449e14dd7f6f412e3",
+      "visual_label": "Des personnes comparent des lots · gommes",
+      "visual_keywords": [
+        "gommes",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · gommes",
+      "current_keywords": "gommes lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-93-buches-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4041e93f354c2e589aef628b2264da8f59c00e2cae011189f5e1933f0afe211f",
+      "visual_label": "Des personnes préparent des lots · bûches",
+      "visual_keywords": [
+        "bûches",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · bûches",
+      "current_keywords": "bûches tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-93-buches-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9a62128db51ecc580fe4d983e3f3be79f81761cfa7c7b7713dbf442a933260cb",
+      "visual_label": "Des personnes comparent des lots · bûches",
+      "visual_keywords": [
+        "bûches",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · bûches",
+      "current_keywords": "bûches lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-98-pierres-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ea9d30db38658468419a530d893772279bbed5fe409c7e3f92f357696541d07f",
+      "visual_label": "Une personne apporte un premier panier · pierres",
+      "visual_keywords": [
+        "pierres",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · pierres",
+      "current_keywords": "pierres arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-98-pierres-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e99cb056d699160d0608c21a783a97e250fa4eacb68d8f4655378e078ad33af7",
+      "visual_label": "Une autre personne apporte un panier · pierres",
+      "visual_keywords": [
+        "pierres",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · pierres",
+      "current_keywords": "pierres arrivée panier",
       "provenance": {
         "method": "Illustration originale générée, détourée et exportée séparément",
         "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
