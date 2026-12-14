@@ -156378,7 +156378,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-cast-lot2-15-1-qcm-delf2-premiers-secours.png",
-      "sha256": "0ed30f4d929db56444f9acf48db1dcf21673c5541ab488299bea29aa0f566c9f",
+      "sha256": "d4dda50c0c88f6c60b843a8be723177cdaab179ef9629708638e815f3f54313b",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un atelier de premiers secours avec mannequin",
@@ -156389,8 +156389,9 @@
       "visual_keywords": [
         "atelier de premiers secours avec mannequin"
       ],
-      "review_note": "Bras tendus sous les épaules au-dessus du mannequin et paume de l’instructrice lisible.",
-      "visual_review_register": "docs/tcf/reprise-personnages-20261127.json"
+      "review_note": "Les mains du participant sont superposées, les paumes vers le mannequin et les doigts orientés ensemble. Les deux avant-bras restent distincts.",
+      "visual_review_register": "docs/tcf/reprise-personnages-20261127.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-cast-lot2-15-2-qcm-delf2-conduite-accompagnee.png",

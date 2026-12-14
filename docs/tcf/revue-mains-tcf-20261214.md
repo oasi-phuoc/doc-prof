@@ -41,3 +41,9 @@ Aucune régénération nécessaire.
 ## Lot 8 · 100 images contrôlées
 
 Aucune régénération nécessaire.
+
+## Lot 9 · 100 images contrôlées
+
+| Image régénérée | Défaut observé | Correction |
+| --- | --- | --- |
+| [Atelier de premiers secours](../../public/lib/images/tcf/qcm-audit/qcm-cast-lot2-15-1-qcm-delf2-premiers-secours.png) | Les doigts de la main inférieure se repliaient sous l’autre et l’appui sur le mannequin était difficile à lire. | Les paumes se superposent dans le même sens, avec deux poignets distincts. |
