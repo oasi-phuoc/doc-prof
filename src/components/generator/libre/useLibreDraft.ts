@@ -7,7 +7,7 @@ import { ALICIA_DOMAIN, ficheUsesAlicia } from '@/alicia/access'
 import { readSessionUser } from '@/fiches/session'
 import { isLogistiqueDomain } from '@/logistique/catalog'
 import {
-  discardLibreDraft, listLibreDrafts, writeLibreDraft, type LibreDraft, type LibreDraftSnapshot,
+  discardLibreDraft, listLibreDrafts, writeLibreDraft, writeLibreDraftView, type LibreDraft, type LibreDraftSnapshot,
 } from './drafts'
 import type { LibreRevision } from './history'
 
@@ -155,6 +155,25 @@ export function useLibreDraft({
     const work = busy.current.then(async () => {
       if (readSessionUser()?.id !== owner || activeWorksheet.current !== document || applied.current === target) return
       const previous = head.current
+      const current = applied.current
+      if (previous?.worksheet === document && target.revision === current.revision &&
+          target.fields === current.fields && target.fiche === current.fiche && target.libreMode === current.libreMode) {
+        const { previewMode, sheetIndex, sheetLocation, blockIndex } = target
+        const locationChanged = sheetLocation?.configIndex !== current.sheetLocation?.configIndex ||
+          sheetLocation?.offset !== current.sheetLocation?.offset
+        if (previewMode !== current.previewMode || sheetIndex !== current.sheetIndex ||
+            blockIndex !== current.blockIndex || locationChanged) {
+          await writeLibreDraftView(previous, { previewMode, sheetIndex, sheetLocation, blockIndex })
+          const draft = { ...previous, snapshot: target }
+          head.current = draft
+          if (readSessionUser()?.id === owner) {
+            setAvailable(entries => entries.map(entry => entry.id === draft.id ? draft : entry))
+          }
+          setError('')
+        }
+        applied.current = target
+        return
+      }
       const draft: LibreDraft = {
         version: 1, owner, worksheet: document, id: crypto.randomUUID(),
         parent: previous?.worksheet === document ? previous.id : null,

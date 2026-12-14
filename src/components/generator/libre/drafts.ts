@@ -23,10 +23,28 @@ export type LibreDraft = {
   snapshot: LibreDraftSnapshot
 }
 
+export type LibreDraftView = Pick<LibreDraftSnapshot, 'previewMode' | 'sheetIndex' | 'sheetLocation' | 'blockIndex'>
+
 type WorksheetDrafts = {
   owner: string
   worksheet: string
   revisions: LibreDraft[]
+}
+
+type WorksheetDraftViews = {
+  owner: string
+  worksheet: string
+  views: Record<string, LibreDraftView>
+}
+
+// Store the view under a separate key so navigation only reads and writes small records.
+const draftViewKey = (worksheet: string) => `vue:${worksheet}`
+
+function draftWithView(draft: LibreDraft, views: Record<string, LibreDraftView> | undefined): LibreDraft {
+  const view = views?.[draft.id]
+  if (!view) return draft
+  const { previewMode, sheetIndex, sheetLocation, blockIndex } = view
+  return { ...draft, snapshot: { ...draft.snapshot, previewMode, sheetIndex, sheetLocation, blockIndex } }
 }
 
 function openDrafts(): Promise<IDBDatabase> {
@@ -49,11 +67,45 @@ export async function listLibreDrafts(owner: string): Promise<LibreDraft[]> {
       const tx = db.transaction('worksheets', 'readonly')
       const query = tx.objectStore('worksheets').index('owner').getAll(IDBKeyRange.only(owner))
       query.onsuccess = () => {
-        const rows = query.result as WorksheetDrafts[]
-        resolve(rows.flatMap((row) => row.revisions).sort((a, b) => b.modifiedAt - a.modifiedAt))
+        const rows = query.result as (WorksheetDrafts | WorksheetDraftViews)[]
+        const views = new Map(rows.flatMap(row => 'views' in row ? [[row.worksheet, row.views] as const] : []))
+        const drafts = rows.flatMap(row => 'revisions' in row ? row.revisions : [])
+          .map(draft => draftWithView(draft, views.get(draftViewKey(draft.worksheet))))
+        resolve(drafts.sort((a, b) => b.modifiedAt - a.modifiedAt))
       }
       tx.onerror = () => reject(tx.error)
       tx.onabort = () => reject(tx.error)
+    })
+  } finally {
+    db.close()
+  }
+}
+
+function updateDraftViews(store: IDBObjectStore, owner: string, worksheet: string,
+  update: (views: Record<string, LibreDraftView>) => void,
+) {
+  const key = [owner, draftViewKey(worksheet)]
+  const read = store.get(key)
+  read.onsuccess = () => {
+    const current = read.result as WorksheetDraftViews | undefined
+    const views = current?.views ?? {}
+    update(views)
+    if (Object.keys(views).length) store.put({ owner, worksheet: key[1], views } satisfies WorksheetDraftViews)
+    else if (current) store.delete(key)
+  }
+}
+
+export async function writeLibreDraftView(draft: Pick<LibreDraft, 'id' | 'owner' | 'worksheet'>, view: LibreDraftView) {
+  const db = await openDrafts()
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('worksheets', 'readwrite')
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+      tx.onabort = () => reject(tx.error)
+      updateDraftViews(tx.objectStore('worksheets'), draft.owner, draft.worksheet, views => {
+        views[draft.id] = view
+      })
     })
   } finally {
     db.close()
@@ -79,6 +131,13 @@ async function updateWorksheet(
           revisions = update(current?.revisions ?? [])
           if (revisions.length) store.put({ owner, worksheet, revisions })
           else store.delete(key)
+          const kept = new Set(revisions.map(({ id }) => id))
+          updateDraftViews(store, owner, worksheet, views => {
+            for (const id of Object.keys(views)) {
+              if (!kept.has(id)) delete views[id]
+            }
+            revisions = revisions.map(draft => draftWithView(draft, views))
+          })
         } catch (cause) {
           reject(cause)
           tx.abort()
