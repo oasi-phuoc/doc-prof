@@ -8,7 +8,8 @@
     "prebuild": "node scripts/image-gallery-catalog.mjs && node scripts/gattegno-image-lexicon.mjs && node scripts/audio-catalog.mjs && node scripts/game-pool-catalog.mjs --check",
     "gallery:index": "node scripts/image-gallery-catalog.mjs",
     "test:logistique": "node --test tests/logistique/*.test.mjs",
-    "test:logistique:browser": "node tests/logistique/generator-browser.mjs && node tests/logistique/published-browser.mjs && node tests/logistique/print-reserve-browser.mjs && node tests/logistique/story-variants-browser.mjs && node tests/logistique/mixed-media-browser.mjs && node tests/logistique/evaluation-composition-browser.mjs",
+    "test:logistique:browser": "node tests/logistique/generator-browser.mjs && node tests/logistique/published-browser.mjs && node tests/logistique/print-reserve-browser.mjs && node tests/logistique/story-variants-browser.mjs && node tests/logistique/mixed-media-browser.mjs && node tests/logistique/evaluation-composition-browser.mjs && node tests/logistique/online-browser.mjs",
+    "test:results:browser": "node tests/interactive/results-workspace-browser.mjs",
     "test:gallery": "node --test tests/gallery/catalog.test.mjs",
     "test:gallery:browser": "node tests/gallery/browser.mjs",
     "dev": "vite",
@@ -155,7 +156,9 @@
     "qrcode": "^1.5.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "tailwindcss": "^4.3.3"
+    "read-excel-file": "9.3.28",
+    "tailwindcss": "^4.3.3",
+    "write-excel-file": "4.1.17"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

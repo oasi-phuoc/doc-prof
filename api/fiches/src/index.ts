@@ -4,9 +4,11 @@ import { canAccessLogistiquePq, canonicalLogistiqueDomain, isLogistiquePqDomain,
 import { ficheUsesLogistiquePq } from '../../../src/logistique-pq/access'
 import { ALICIA_DOMAIN, canAccessAlicia, ficheUsesAlicia } from '../../../src/alicia/access'
 import { FULL_RESTRICTED_TOPIC, fullDomainAllowed, fullRecipeAllowed } from '../../../src/fiches/full-access'
-import { createPersonalAccount, handleAccounts, logistiqueSession, parsePersonalDomains, personalUser, safeEqual, type AccountsEnv } from './accounts'
+import { createPersonalAccount, handleAccounts, logistiqueSession, managedProfile, parsePersonalDomains, personalUser, safeEqual, teacherPermissions, type AccountsEnv } from './accounts'
 import { handleCompetitionRequest, type CompetitionEnv } from './competition'
 import { examResults } from './exam-results'
+import { logistiqueOnline } from './logistique-online'
+import type { StudentEnv } from './logistique-students'
 export { ClassroomCompetitionRoom } from './competition'
 
 interface D1Prepared {
@@ -20,7 +22,7 @@ interface D1Database {
   prepare(query: string): D1Prepared
 }
 
-interface Env extends CompetitionEnv, AccountsEnv {
+interface Env extends CompetitionEnv, AccountsEnv, StudentEnv {
   DB: D1Database
   ACCESS_ADMIN?: string
   ACCESS_FULL?: string
@@ -123,11 +125,13 @@ async function accountsHealth(request: Request, env: Env): Promise<Response> {
     }
   }
   // LIMIT 0 vérifie les colonnes utilisées, sans lire de données personnelles.
-  const [fichesReady, usersReady, sessionsReady, examResultsSchemaReady] = await Promise.all([
+  const [fichesReady, usersReady, sessionsReady, examResultsSchemaReady, logistiqueOnlineSchemaReady] = await Promise.all([
     checkQuery('SELECT id, name, domains, recipe, created_at, updated_at, owner_id, shared_with_full FROM fiches LIMIT 0'),
     checkQuery('SELECT id, given_name, family_name, email, password_hash, password_salt, domains, account, verified_at, created_at, failed_logins, locked_until FROM users LIMIT 0'),
     checkQuery('SELECT token_hash, user_id, expires_at FROM user_sessions LIMIT 0'),
     checkQuery('SELECT owner, revision, data FROM exam_results LIMIT 0'),
+    checkQuery(`SELECT u.manage_students, u.create_fiches, s.credential_version, ss.token_hash, e.published, a.window_key
+      FROM users u, logistique_students s, logistique_student_sessions ss, logistique_evaluations e, logistique_attempts a LIMIT 0`),
   ])
   const checks = {
     adminAccessConfigured: adminAccessConfigured(env),
@@ -136,7 +140,7 @@ async function accountsHealth(request: Request, env: Env): Promise<Response> {
     accountsSchemaReady: usersReady && sessionsReady,
   }
   const ok = Object.values(checks).every(Boolean)
-  const response = json(request, ok ? 200 : 503, { ok, service: 'clairfle-fiches', checks: { ...checks, examResultsSchemaReady } })
+  const response = json(request, ok ? 200 : 503, { ok, service: 'clairfle-fiches', checks: { ...checks, examResultsSchemaReady, logistiqueOnlineSchemaReady } })
   response.headers.set('Cache-Control', 'no-store')
   return response
 }
@@ -466,6 +470,23 @@ export default {
       catch { return reply(503, { error: 'La gestion des comptes est indisponible. Réessayez plus tard.' }) }
     }
 
+    if (parts[0] === 'logistique-en-ligne') {
+      const token = bearer(request)
+      const reply = (status: number, body: unknown) => privateJson(request, status, body)
+      try {
+        return await logistiqueOnline(request, parts.slice(1), token, env, async () => {
+          const teacher = await personalUser(token, env)
+          if (teacher) return { id: teacher.id, canManageStudents: teacher.manageStudents,
+            canEvaluate: teacher.account === 'admin' || teacher.domains.includes(LOGISTIQUE_EVALUATION_DOMAIN) }
+          return accountFromPassword(token, env) === 'admin'
+            ? { id: 'admin', canManageStudents: true, canEvaluate: true } : null
+        }, reply)
+      } catch (error) {
+        console.error(error)
+        return reply(503, { error: 'Les évaluations en ligne sont temporairement indisponibles.' })
+      }
+    }
+
     if (!['fiches', 'users', 'fiche-access', 'exam-results'].includes(parts[0]) || parts.length > 2) {
       return json(request, 404, { error: 'Adresse inconnue.' })
     }
@@ -509,8 +530,8 @@ export default {
         if (account !== 'admin') return json(request, 403, { error: 'Cet accès est réservé à l’administrateur.' })
         if (request.method === 'POST' && parts.length === 1) return await createPersonalAccount(request, env, PERSONAL_DOMAIN_GRANTS, (status, body) => json(request, status, body))
         if (request.method === 'GET' && parts.length === 1) {
-          const { results } = await env.DB.prepare('SELECT id, given_name, family_name, email, account, domains, verified_at FROM users ORDER BY family_name, given_name').all<{id:string;given_name:string;family_name:string;email:string;account:string;domains:string;verified_at:string|null}>()
-          return json(request, 200, { users: (results ?? []).map(r => ({id:r.id,givenName:r.given_name,familyName:r.family_name,email:r.email,account:r.account,active:Boolean(r.verified_at),domains:JSON.parse(r.domains)})) })
+          const { results } = await env.DB.prepare('SELECT id, given_name, family_name, email, account, domains, verified_at, manage_students, create_fiches FROM users ORDER BY family_name, given_name').all<Parameters<typeof managedProfile>[0]>()
+          return privateJson(request, 200, { users: (results ?? []).map(managedProfile) })
         }
         if (request.method === 'PUT' && /^[0-9a-f-]{36}$/i.test(parts[1] ?? '')) {
           const raw = await request.text()
@@ -518,14 +539,22 @@ export default {
           let body: unknown; try { body=JSON.parse(raw) } catch { return json(request,400,{error:'La demande est illisible.'}) }
           const domains = isRecord(body) ? parsePersonalDomains(body.domains, PERSONAL_DOMAIN_GRANTS) : null
           if (!domains) return json(request,400,{error:'Choisissez des domaines du catalogue.'})
-          const target = await env.DB.prepare('SELECT id FROM users WHERE id = ?').bind(parts[1]).first<{id:string}>()
+          const permissions = isRecord(body) ? teacherPermissions(body) : null
+          if (!permissions) return json(request, 400, { error: 'Choisissez les droits du compte enseignant.' })
+          const target = await env.DB.prepare(`UPDATE users SET domains = ?, account = COALESCE(?, account),
+            manage_students = COALESCE(?, manage_students), create_fiches = COALESCE(?, create_fiches) WHERE id = ? RETURNING *`)
+            .bind(JSON.stringify(domains), permissions.account ?? null,
+              permissions.manageStudents === undefined ? null : Number(permissions.manageStudents),
+              permissions.createFiches === undefined ? null : Number(permissions.createFiches), parts[1]).first<Parameters<typeof managedProfile>[0]>()
           if (!target) return json(request,404,{error:'Ce compte n’existe plus.'})
-          await env.DB.prepare('UPDATE users SET domains = ? WHERE id = ?').bind(JSON.stringify(domains),parts[1]).run()
-          return json(request,200,{domains})
+          return privateJson(request, 200, managedProfile(target))
         }
         return json(request,405,{error:'Méthode refusée.'})
       }
       const personalDomains = user ? new Set(user.domains) : undefined
+      if (user?.createFiches === false && ['POST', 'PUT', 'DELETE'].includes(request.method)) {
+        return privateJson(request, 403, { error: 'Ce compte peut consulter ses fiches. La création et la modification sont désactivées.' })
+      }
       if (request.method === 'GET' && parts.length === 1) {
         if (personalDomains?.size === 0 && !canAccessLogistiquePq(account)) return privateJson(request, 200, { fiches: [] })
         const rows = await listFicheRows(env, account, user?.id)

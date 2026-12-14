@@ -9,12 +9,12 @@ export interface AccountsEnv {
  ACCESS_DOMAINS_LOG?: string
  ACCESS_LOG_RATE_LIMIT?: { limit(input: { key: string }): Promise<{ success: boolean }> }
 }
-export type PersonalUser = { id: string; givenName: string; familyName: string; email: string; account: 'partial' | 'full' | 'admin'; domains: string[] }
-type UserRow = { domains: string; id: string; given_name: string; family_name: string; email: string; account: PersonalUser['account']; password_hash: string; password_salt: string; verified_at: string | null; failed_logins: number; locked_until: number }
+export type PersonalUser = { id: string; givenName: string; familyName: string; email: string; account: 'partial' | 'full' | 'admin'; domains: string[]; manageStudents: boolean; createFiches: boolean }
+type UserRow = { domains: string; id: string; given_name: string; family_name: string; email: string; account: PersonalUser['account']; password_hash: string; password_salt: string; verified_at: string | null; failed_logins: number; locked_until: number; manage_students: number; create_fiches: number }
 type Reply = (status: number, body: unknown) => Response
 const encoder = new TextEncoder()
 const hex = (bytes: ArrayBuffer | Uint8Array) => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('')
-const random = () => hex(crypto.getRandomValues(new Uint8Array(32)))
+export const random = () => hex(crypto.getRandomValues(new Uint8Array(32)))
 const LOGISTIQUE_SESSION = /^cfl_[a-f0-9]{64}$/
 const LOGISTIQUE_SESSION_DURATION = 12 * 60 * 60 * 1000
 export const hashToken = async (token: string) => hex(await crypto.subtle.digest('SHA-256', encoder.encode(token)))
@@ -25,19 +25,29 @@ export function safeEqual(a: string, b: string): boolean {
  const right = encoder.encode(b)
  return left.byteLength === right.byteLength && crypto.subtle.timingSafeEqual(left, right)
 }
-async function passwordHash(password: string, salt: string) {
+export async function passwordHash(password: string, salt: string) {
  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits'])
  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: 100000, salt: encoder.encode(salt) }, key, 256))
 }
-const profile = (r: UserRow): PersonalUser => ({ id: r.id, givenName: r.given_name, familyName: r.family_name, email: r.email, account: r.account, domains: [...new Set<string>(JSON.parse(r.domains))] })
+export const profile = (r: UserRow): PersonalUser => ({ id: r.id, givenName: r.given_name, familyName: r.family_name, email: r.email, account: r.account, domains: [...new Set<string>(JSON.parse(r.domains))], manageStudents: r.account === 'admin' || r.manage_students === 1, createFiches: r.account === 'admin' || r.create_fiches !== 0 })
 const validEmail = (s: string) => s.length <= 254 && /^[a-z0-9]+(?:[.!#$%&'*+/=?^_`{|}~-][a-z0-9]+)*@admin\.vs\.ch$/i.test(s)
-const validPassword = (s: string) => s.length >= 8 && s.length <= 128 && /[A-Z]/.test(s) && /[a-z]/.test(s) && /[0-9]/.test(s) && /[^\p{L}\p{N}\s]/u.test(s)
-const name = (v: unknown) => typeof v === 'string' ? v.trim().replace(/\s+/g, ' ') : ''
-async function formBody(request: Request, reply: Reply): Promise<Record<string, unknown> | Response> {
+export const managedProfile = (r: UserRow) => ({ ...profile(r), manageStudents: r.manage_students === 1, createFiches: r.create_fiches !== 0, active: Boolean(r.verified_at) })
+export const validPassword = (s: string) => s.length >= 8 && s.length <= 128 && /[A-Z]/.test(s) && /[a-z]/.test(s) && /[0-9]/.test(s) && /[^\p{L}\p{N}\s]/u.test(s)
+export const accountName = (v: unknown) => typeof v === 'string' ? v.trim().replace(/\s+/g, ' ') : ''
+export async function formBody(request: Request, reply: Reply): Promise<Record<string, unknown> | Response> {
  const raw = await request.text()
  if (raw.length > 4096) return reply(413, { error: 'Le formulaire est trop volumineux.' })
  try { const body = JSON.parse(raw); if (!body || typeof body !== 'object' || Array.isArray(body)) throw Error(); return body }
  catch { return reply(400, { error: 'Le formulaire est illisible.' }) }
+}
+
+export function teacherPermissions(body: Record<string, unknown>) {
+ const account = body.account
+ const { manageStudents, createFiches } = body
+ if (account !== undefined && account !== 'partial' && account !== 'full' && account !== 'admin') return null
+ if (manageStudents !== undefined && typeof manageStudents !== 'boolean') return null
+ if (createFiches !== undefined && typeof createFiches !== 'boolean') return null
+ return { account, manageStudents, createFiches }
 }
 export async function personalUser(token: string, env: AccountsEnv): Promise<PersonalUser | null> {
  if (!/^cfu_[a-f0-9]{64}$/.test(token)) return null
@@ -94,17 +104,20 @@ export async function createPersonalAccount(request: Request, env: AccountsEnv, 
  if (body instanceof Response) return body
  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
  const password = typeof body.password === 'string' ? body.password : ''
- const given = name(body.givenName), family = name(body.familyName)
+ const given = accountName(body.givenName), family = accountName(body.familyName)
  if (!validEmail(email)) return reply(400, { error: 'Utilisez une adresse professionnelle @admin.vs.ch.' })
  if (!given || !family || given.length > 60 || family.length > 60) return reply(400, { error: 'Saisissez le prénom et le nom (60 caractères maximum chacun).' })
  if (!validPassword(password)) return reply(400, { error: 'Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.' })
  const domains = body.domains === undefined ? [] : parsePersonalDomains(body.domains, allowedDomains)
  if (!domains) return reply(400, { error: 'Choisissez des domaines du catalogue.' })
+ const permissions = teacherPermissions(body)
+ if (!permissions) return reply(400, { error: 'Choisissez les droits du compte enseignant.' })
  const id = crypto.randomUUID(), salt = random(), now = new Date().toISOString()
  // verified_at conserve le schéma historique : il signifie désormais « activé par l’administrateur ».
- const row = await env.DB.prepare("INSERT INTO users (id, given_name, family_name, email, password_hash, password_salt, domains, account, verified_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'partial', ?, ?) ON CONFLICT(email) DO NOTHING RETURNING *").bind(id, given, family, email, await passwordHash(password, salt), salt, JSON.stringify(domains), now, now).first<UserRow>()
+ const row = await env.DB.prepare('INSERT INTO users (id, given_name, family_name, email, password_hash, password_salt, domains, account, verified_at, created_at, manage_students, create_fiches) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(email) DO NOTHING RETURNING *')
+  .bind(id, given, family, email, await passwordHash(password, salt), salt, JSON.stringify(domains), permissions.account ?? 'partial', now, now, Number(permissions.manageStudents ?? false), Number(permissions.createFiches ?? true)).first<UserRow>()
  if (!row) return reply(409, { error: 'Cette adresse possède déjà un compte.' })
- return reply(201, { user: { ...profile(row), active: true }, message: 'Compte créé. La personne peut se connecter avec l’adresse et le mot de passe que vous lui communiquez.' })
+ return reply(201, { user: managedProfile(row), message: 'Compte créé. La personne peut se connecter avec l’adresse et le mot de passe que vous lui communiquez.' })
 }
 export async function handleAccounts(request: Request, env: AccountsEnv, reply: Reply): Promise<Response> {
  const parts = new URL(request.url).pathname.split('/').filter(Boolean)

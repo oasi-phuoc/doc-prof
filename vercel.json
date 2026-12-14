@@ -25,6 +25,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/logistique-en-ligne",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/logistique-en-ligne/eleve",
+      "destination": "/index.html"
+    },
+    {
       "source": "/images",
       "destination": "/index.html"
     },

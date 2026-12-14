@@ -14,6 +14,14 @@ La personne utilise ensuite **Mon compte** sur la page de connexion. Un compte s
 
 Dans **Comptes enseignants → Accès aux fiches pour le compte Full**, cliquez sur **Afficher les fiches** puis sur **Donner l’accès Full** à côté de la fiche personnelle à partager. Le compte Full peut alors l’ouvrir dans le **Catalogue des fiches** si tous ses domaines sont autorisés. Le propriétaire garde la possibilité de modifier la fiche. L’administrateur peut retirer le partage au même endroit.
 
+## Évaluations Logistique en ligne
+
+Dans **Catalogue → Comptes enseignants et élèves**, l’administrateur choisit le rôle du compte enseignant et les droits de créer des fiches ou de gérer les comptes élèves. Le droit **Créer et gérer les comptes élèves** ouvre cette section aux enseignants autorisés. Les enseignants qui ont accès au domaine **Logistique Évaluation** peuvent publier et superviser les évaluations. Les administrateurs peuvent gérer les évaluations et les comptes.
+
+Enregistrez une fiche dans **Logistique Évaluation**, puis ouvrez **Catalogue → Évaluations Logistique en ligne** pour la publier. Les élèves ouvrent **Connexion élève** et utilisent leur identifiant personnel. Ils disposent d’un seul passage par évaluation. Un changement de fenêtre ou d’onglet bloque la copie. L’enseignant peut la débloquer depuis **Voir les copies**. Après le rendu, le corrigé et la note s’affichent pour l’élève une fois la copie validée.
+
+Avant de déployer le Worker, appliquez `0008_logistique_online.sql` à la base D1 `clairfle-fiches` avec `npm run db:apply` depuis `api/fiches`. La migration ajoute les droits des enseignants, les comptes et sessions élèves, les évaluations publiées et les copies. Après déploiement, vérifiez l’indicateur `logistiqueOnlineSchemaReady` sur `/health`.
+
 Les mots de passe ne sont ni renvoyés par l’API ni enregistrés en clair : dérivation PBKDF2-SHA256 avec un sel aléatoire par utilisateur et 100 000 itérations. Les sessions durent sept jours et sont révocables à la déconnexion ; seuls leurs condensats sont stockés dans D1. Cinq échecs de connexion bloquent le compte quinze minutes. La création des comptes et la modification des accès exigent le rôle administrateur côté serveur.
 
 ## Activation du serveur
@@ -54,6 +62,8 @@ Seules les clés fournies sont mises à jour : les secrets absents des variables
 L’autre possibilité reste d’ajouter le secret au Worker dans **Settings → Variables and Secrets**, en dehors de **Builds**. Si une variable de build du même nom est aussi présente, sa valeur sera remise dans le Worker au prochain déploiement sans options : choisir où gérer la valeur pour garder ces deux réglages cohérents. Les tests du script se lancent avec `node tests/interactive/fiches-deploy.test.mjs` ; ils couvrent neuf cas de transfert, conservation, échec, confidentialité et simulation.
 
 ### Activer Résultats TCF et TCM depuis un poste local
+
+Dans **Résultats → Saisie des points**, les flèches déplacent le curseur entre les cases et Entrée descend d’une ligne. La note sur 6 se calcule quand tous les points sont saisis (`1 + 5 × points obtenus / points maximum`). Dans **Progression**, choisissez des sessions TCF ou TCM, puis filtrez la sélection par classe, niveau ou élève. Les écarts comparent des résultats complets d’une session sélectionnée à la précédente. Les listes de candidats s’importent et s’exportent en CSV ou Excel. Les comparaisons s’exportent en PDF, CSV ou Excel.
 
 Depuis la racine du dépôt, sur la branche `main`, utilisez le compte Cloudflare qui gère le Worker `clairfle-fiches` et sa base D1 de production.
 

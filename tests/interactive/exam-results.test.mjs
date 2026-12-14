@@ -6,12 +6,12 @@ import test from 'node:test'
 import { createServer } from 'vite'
 
 test('les dossiers de résultats sont privés, révisés et réinitialisés séparément', async () => {
-  const schema = ['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0005_fiche_access.sql', '0007_exam_results.sql']
+  const schema = ['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0005_fiche_access.sql', '0007_exam_results.sql', '0008_logistique_online.sql']
   const database = new DatabaseSync(':memory:')
   for (const file of schema) database.exec(await readFile('api/fiches/migrations/' + file, 'utf8'))
   const timing = Object.getOwnPropertyDescriptor(crypto.subtle, 'timingSafeEqual')
   Object.defineProperty(crypto.subtle, 'timingSafeEqual', { value: timingSafeEqual, configurable: true })
-  const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
+  const vite = await createServer({ optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
     const worker = (await vite.ssrLoadModule('/api/fiches/src/index.ts')).default
     const admin = 'test-results-admin'
@@ -58,7 +58,8 @@ test('les dossiers de résultats sont privés, révisés et réinitialisés sép
     const saved = await request('PUT', path, first, { revision: 0, data })
     assert.equal(saved.status, 200)
     assert.equal(saved.cache, 'private, no-store')
-    assert.deepEqual((await request('GET', path, first)).body, { revision: 1, data })
+    assert.equal(saved.body.data.marks[exam.id][candidate.id].grade, '1')
+    assert.deepEqual((await request('GET', path, first)).body, { revision: 1, data: saved.body.data })
     assert.deepEqual((await request('GET', path, admin)).body, { revision: 0, data: null })
     assert.deepEqual((await request('GET', path, second)).body, { revision: 0, data: null })
     assert.equal((await request('PUT', path, first, { revision: 0, data })).status, 409)
@@ -80,7 +81,7 @@ test('les dossiers de résultats sont privés, révisés et réinitialisés sép
 })
 
 test('les scores par semestre ignorent les cases vides et conservent les zéros', async () => {
-  const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
+  const vite = await createServer({ optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
     const { readPoints, parseRoster, scoreFor, groupScores, exercisesFor, exerciseScores, emptyResults } = await vite.ssrLoadModule('/src/results/model.ts')
     const imported = parseRoster('\uFEFFNom;Prénom;Classe;Niveau\n"Lenoir; Rey";Inès;1C;csc\nMartin;Noé;2D;APL\nRoux;Anne;1C;A1')
@@ -120,6 +121,25 @@ test('les scores par semestre ignorent les cases vides et conservent les zéros'
     assert.equal(individual.getNumberOfPages(), 2)
     assert.equal((individual.output().match(/Fiche individuelle/g) ?? []).length, 2)
     assert.doesNotMatch(individual.output(), /Barème des exercices/)
+
+    const long = { ...test, exercises: Array.from({ length: 26 }, (_, index) => ({
+      id: randomUUID(), label: `Résoudre le problème de la série ${index + 1}`, max: 4, semester: index % 2 ? 1 : 2,
+    })) }
+    const completeMarks = Object.fromEntries(candidates.map(candidate => [candidate.id, { grade: '',
+      points: Object.fromEntries(long.exercises.map(item => [item.id, 3])),
+    }]))
+    const compact = createResultsPdf({ data: { ...data, tests: [long], marks: { [long.id]: completeMarks } },
+      test: long, semester: 1, roster: candidates, global: groupScores(scope, long, 'global', completeMarks),
+      term: groupScores(scope, long, 1, completeMarks), skills: [], referenceIds: ['school'],
+      options: { totals: true, points: true, charts: true, format: 'individual' } })
+    assert.equal(compact.getNumberOfPages(), candidates.length)
+
+    const comparison = Array.from({ length: 4 }, (_, index) => ({ ...test, id: randomUUID(), date: `2026-${9 + index}`.replace('-9', '-09') + '-12' }))
+    const progressed = { ...data, tests: comparison, marks: Object.fromEntries(comparison.map(exam => [exam.id, marks])) }
+    const progressPdf = createResultsPdf({ data: progressed, test: comparison[3], progressTests: comparison,
+      semester: 1, roster: candidates, global: [], term: [], skills: [], options: { totals: true, points: true, charts: true, format: 'individual' } })
+    assert.equal(progressPdf.getNumberOfPages(), candidates.length)
+    assert.match(progressPdf.output(), /Compétences communes/)
   } finally {
     await vite.close()
   }

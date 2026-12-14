@@ -4,6 +4,7 @@ import { FichesApiError, request } from '@/fiches/api'
 import { canManageResults } from './access'
 import { academicYear, emptyResults, isYear, type Results, type ResultsSnapshot } from './model'
 import { Charts } from './Charts'
+import { ProgressPanel } from './ProgressPanel'
 import { Roster } from './Roster'
 import { ScoreGrid } from './ScoreGrid'
 import { TestsPanel } from './TestsPanel'
@@ -12,7 +13,7 @@ import './results.css'
 const path = '/exam-results'
 const countLabel = (count: number, singular: string, plural: string) => count + ' ' + (count > 1 ? plural : singular)
 const tabs = [
-  ['candidates', 'Candidats'], ['tests', 'Tests et barèmes'], ['points', 'Saisie des points'], ['charts', 'Graphiques'],
+  ['candidates', 'Candidats'], ['tests', 'Tests et barèmes'], ['points', 'Saisie des points'], ['charts', 'Graphiques'], ['progress', 'Progression'],
 ] as const
 type Tab = typeof tabs[number][0]
 const nextYear = (year: string) => {
@@ -124,7 +125,7 @@ function ResultsWorkspace() {
       {tabs.map(([key, title]) => <button key={key} type="button" aria-current={tab === key ? 'page' : undefined}
         onClick={() => setTab(key)}>{title}</button>)}
     </nav>
-    {(tab !== 'candidates' && data.tests.length > 0) && <div className="results-test-picker">
+    {(tab !== 'candidates' && tab !== 'progress' && data.tests.length > 0) && <div className="results-test-picker">
       <label>Test sélectionné<select aria-label="Test sélectionné" value={test?.id ?? ''} disabled={busy} onChange={event => changeTest(event.target.value)}>
         {data.tests.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
       </select></label>
@@ -139,6 +140,7 @@ function ResultsWorkspace() {
     {tab === 'tests' && <TestsPanel data={data} activeId={test?.id ?? ''} busy={busy} save={save} onOpen={changeTest} />}
     {test && <div hidden={tab !== 'points'}><ScoreGrid key={test.id} data={data} test={test} busy={busy} save={save} onDirty={setDirty} /></div>}
     {tab === 'charts' && test && <Charts key={test.id} data={data} test={test} />}
+    {tab === 'progress' && <ProgressPanel key={data.year} data={data} initialKind={test?.kind ?? 'TCM'} />}
     {!test && (tab === 'charts' || tab === 'points') && <section className="results-panel">
       <h2>Choisissez le barème du test</h2>
       <button type="button" className="button small" onClick={() => setTab('tests')}>Créer un test</button>

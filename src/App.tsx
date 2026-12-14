@@ -7,7 +7,9 @@ import {
   writeAccessAccount,
   type AccessAccount,
 } from '@/access'
-import { logoutPersonal, readSessionUser } from '@/fiches/session'
+import { logoutPersonal, readSessionUser, refreshSessionUser } from '@/fiches/session'
+import { onlineLogistiquePath } from '@/logistique-online/model'
+import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { AccessPage } from '@/components/generator/AccessPage'
 import { Landing } from '@/components/generator/Landing'
 import { navigateTo, resolveRoute } from '@/components/generator/routing'
@@ -20,10 +22,13 @@ const SavedFichesPage = lazy(() => import('@/components/generator/SavedFichesPag
 const ImageGalleryPage = lazy(() => import('@/gallery/ImageGalleryPage').then(module => ({ default: module.ImageGalleryPage })))
 const AudioCatalogPage = lazy(() => import('@/audio-catalog/AudioCatalogPage').then(module => ({ default: module.AudioCatalogPage })))
 const ResultsPage = lazy(() => import('@/results/ResultsPage').then(module => ({ default: module.ResultsPage })))
+const OnlineTeacherPage = lazy(() => import('@/logistique-online/TeacherPage'))
+const OnlineStudentPage = lazy(() => import('@/logistique-online/StudentPage'))
 
 export default function App() {
   const [route, setRoute] = useState(resolveRoute)
   const [navigationRevision, setNavigationRevision] = useState(0)
+  const [sessionUser, setSessionUser] = useState(readSessionUser)
 
   useEffect(() => {
     const sync = () => {
@@ -34,10 +39,37 @@ export default function App() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
 
+  useEffect(() => {
+    if (route === 'logistique-student' || route === 'access' || !readSessionUser()) return
+    let current = true
+    void refreshSessionUser().then(user => {
+      if (!current) return
+      setSessionUser(user)
+      if (user) writeAccessAccount(user.account)
+      else {
+        clearAccessAccount()
+        navigateTo('/acces')
+        setRoute('access')
+      }
+    }).catch(() => undefined)
+    return () => { current = false }
+  }, [route, navigationRevision])
+
+  const enter = (path: string, next: typeof route) => { navigateTo(path); setRoute(next) }
+  const showGenerator = () => {
+    const user = readSessionUser()
+    if (user?.createFiches === false) {
+      if (user.domains.includes(LOGISTIQUE_EVALUATION_DOMAIN)) enter(onlineLogistiquePath, 'logistique-online')
+      else if (user.manageStudents) enter('/comptes', 'accounts')
+      else enter('/fiches', 'fiches')
+      return
+    }
+    enter('/generateur', 'generator')
+  }
+
   const goAccess = () => {
     if (hasAccessCookie()) {
-      navigateTo('/generateur')
-      setRoute('generator')
+      showGenerator()
       return
     }
     navigateTo('/acces')
@@ -46,7 +78,12 @@ export default function App() {
 
   const openAuthenticatedRoute = (account: AccessAccount) => {
     writeAccessAccount(account)
+    setSessionUser(readSessionUser())
     const destination = new URLSearchParams(window.location.search).get('retour')
+    if (destination === 'logistique-en-ligne') {
+      enter(onlineLogistiquePath, 'logistique-online')
+      return
+    }
     if (destination === 'resultats') {
       navigateTo('/resultats')
       setRoute('results')
@@ -57,24 +94,25 @@ export default function App() {
       setRoute('fiches')
       return
     }
-    navigateTo('/generateur')
-    setRoute('generator')
-  }
-
-  const showGenerator = () => {
-    navigateTo('/generateur')
-    setRoute('generator')
+    if (destination === 'comptes') {
+      enter('/comptes', 'accounts')
+      return
+    }
+    showGenerator()
   }
 
   const logout = () => {
     clearAccessAccount()
     logoutPersonal()
+    setSessionUser(null)
     navigateTo('/acces')
     setRoute('access')
   }
 
   const path = window.location.pathname.replace(/\/+$/, '')
   const interactiveTitle = path === '/interactif/cartes' ? 'Préparation des cartes' : path === '/interactif/diagnostic' ? 'Ouverture du diagnostic' : path.startsWith('/interactif/rejoindre') ? 'Ouverture de la compétition' : path.startsWith('/interactif/salle/') ? 'Ouverture de la salle' : 'Préparation du jeu'
+  if (route === 'logistique-student') return <Suspense fallback={<LoadingScreen title="Mes évaluations" description="Chargement de l’espace élève…" />}><OnlineStudentPage /></Suspense>
+  if (route === 'logistique-online') return <Suspense fallback={<LoadingScreen title="Évaluations Logistique" description="Chargement des évaluations…" />}><OnlineTeacherPage onOpenGenerator={showGenerator} onLogout={logout} /></Suspense>
   if (route === 'interactive') return <Suspense fallback={<LoadingScreen title={interactiveTitle} description="Votre séance arrive…" />}><InteractiveApp key={navigationRevision} /></Suspense>
   if (route === 'accounts') return <Suspense fallback={<LoadingScreen title="Comptes enseignants" description="Chargement des accès…"/>}><AccountsPage onOpenGenerator={showGenerator} onLogout={logout}/></Suspense>
   if (route === 'fiches') {
@@ -84,12 +122,20 @@ export default function App() {
   if (route === 'images') return <Suspense fallback={<LoadingScreen title="Ouverture de la galerie" description="Les images se préparent…" />}><ImageGalleryPage onOpenGenerator={showGenerator} /></Suspense>
   if (route === 'audios') return <Suspense fallback={<LoadingScreen title="Ouverture du catalogue audio" description="Les pistes et leurs documents se préparent…" />}><AudioCatalogPage onOpenGenerator={showGenerator}/></Suspense>
   if (route === 'generator') {
-    const user = readSessionUser()
+    const user = sessionUser
+    if (user?.createFiches === false) return <main className="access-main"><section className="access-card">
+      <h1>Votre espace enseignant</h1><p>Votre compte donne accès aux outils autorisés par l’administrateur.</p>
+      {user.domains.includes(LOGISTIQUE_EVALUATION_DOMAIN) && <a className="text-link" href={onlineLogistiquePath}>Évaluations Logistique en ligne</a>}
+      {user.manageStudents && <a className="text-link" href="/comptes">Comptes élèves</a>}
+      <a className="text-link" href="/fiches">Catalogue des fiches</a>
+      <button className="button" type="button" onClick={logout}>Se déconnecter</button>
+    </section></main>
     if (user && domainsForAccount(user.account).length === 0) {
       return <main className="access-main">
         <section className="access-card">
           <h1>Aucun domaine attribué</h1>
           <p className="access-lead">Demandez à votre administrateur de vous attribuer un domaine, puis reconnectez-vous.</p>
+          {user.manageStudents && <a className="text-link" href="/comptes">Comptes élèves</a>}
           <button className="button" type="button" onClick={logout}>Se déconnecter</button>
         </section>
       </main>

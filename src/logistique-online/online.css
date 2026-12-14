@@ -1,0 +1,25 @@
+.online-main { width: min(980px, calc(100% - 32px)); margin: 32px auto 56px; }
+.online-main .access-card { margin: 24px 0; }
+.online-main h1 { margin: 0 0 16px; }
+.online-header, .online-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.online-actions { justify-content: flex-start; }
+.online-panel { border: 1px solid #d8d4df; background: #fff; border-radius: 14px; padding: 18px; margin: 16px 0; }
+.online-panel h2, .online-panel h3, .online-panel h4 { margin: 0 0 10px; }
+.online-panel .online-panel { background: #faf9fc; }
+.online-panel figure { margin: 16px 0; }
+.online-panel img { display: block; max-width: min(100%, 580px); max-height: 360px; object-fit: contain; }
+.online-panel figcaption { margin-top: 6px; }
+.online-panel details { margin: 15px 0; }
+.online-panel summary { cursor: pointer; }
+.online-panel fieldset { min-width: 0; margin: 14px 0; border: 0; padding: 0; }
+.online-panel textarea { min-height: 76px; padding: 10px 12px; border: 1px solid #cac4d4; border-radius: 10px; font: inherit; resize: vertical; }
+.online-panel select { max-width: 100%; border: 1px solid #cac4d4; border-radius: 999px; min-height: 44px; padding: 8px 16px; font: inherit; }
+.online-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.online-table { overflow-x: auto; }
+.online-table table { border-collapse: collapse; margin: 12px 0; }
+.online-table th, .online-table td { border: 1px solid #d8d4df; padding: 7px 10px; }
+.online-table th { background: #f0edf6; }
+.online-option { display: flex; gap: 10px; align-items: center; min-height: 38px; }
+.online-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px 16px; }
+.online-students { display: grid; gap: 12px; list-style: none; padding: 0; }
+.online-students li { border-top: 1px solid #e3dfea; padding-top: 12px; }

@@ -53,6 +53,24 @@ export function scoreFor(exercises: Exercise[], mark?: Mark) {
   return { earned, max, entered, total: exercises.length, percentage }
 }
 
+export const gradeOnSix = (earned: number, max: number) => 1 + 5 * earned / max
+
+export function gradeFor(score: ReturnType<typeof scoreFor>) {
+  return score.percentage === null ? '' : formatNumber(gradeOnSix(score.earned, score.max))
+}
+
+export function calculateGrades(data: Results): Results {
+  const marks = { ...data.marks }
+  for (const test of data.tests) {
+    const group = marks[test.id]
+    if (!group) continue
+    marks[test.id] = Object.fromEntries(Object.entries(group).map(([id, mark]) => [id, {
+      ...mark, grade: gradeFor(scoreFor(test.exercises, mark)),
+    }]))
+  }
+  return { ...data, marks }
+}
+
 export function groupScores(groups: Group[], test: Test, period: Period, marks: Record<string, Mark>) {
   const exercises = exercisesFor(test, period)
   return groups.map(group => {
@@ -147,7 +165,8 @@ export function parseRoster(source: string): { rows: Omit<Candidate, 'id'>[]; in
   const invalid: number[] = []
   for (const [index, line] of source.replace(/^\uFEFF/, '').split(/\r?\n/).entries()) {
     if (!line.trim()) continue
-    const separator = line.includes('\t') ? '\t' : line.includes(';') ? ';' : ','
+    const unquoted = line.replace(/"(?:[^"]|"")*"/g, '')
+    const separator = unquoted.includes('\t') ? '\t' : unquoted.includes(';') ? ';' : ','
     const cells: string[] = []
     let quoted = false
     let cell = ''
@@ -159,8 +178,8 @@ export function parseRoster(source: string): { rows: Omit<Candidate, 'id'>[]; in
       else cell += char
     }
     cells.push(cell.trim())
-    const [familyName, givenName, className, rawLevel] = cells
-    if (index === 0 && ['nom', 'nom de famille'].includes(familyName?.toLowerCase() ?? '') &&
+    const [familyName, givenName, className, rawLevel] = cells.map(cell => cell.replace(/^'(?=\s*[=+\-@])/u, ''))
+    if (!rows.length && !invalid.length && ['nom', 'nom de famille'].includes(familyName?.toLowerCase() ?? '') &&
         ['prénom', 'prenom'].includes(givenName?.toLowerCase() ?? '')) continue
     const level = rawLevel?.toUpperCase()
     if (quoted || cells.length !== 4 || !named(familyName, 60) || !named(givenName, 60) ||

@@ -8,7 +8,7 @@ import { createServer } from 'vite'
 
 const tests = ['tcf-csc', 'tcf-cfr', 'tcf-b1', 'tcm-csc', 'tcm-cfr']
 const template = JSON.parse(await readFile('docs/interactive/demo-source-recipe.json', 'utf8'))
-const migrations = await Promise.all(['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0005_fiche_access.sql']
+const migrations = await Promise.all(['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0005_fiche_access.sql', '0008_logistique_online.sql']
   .map(name => readFile(`api/fiches/migrations/${name}`, 'utf8')))
 const originalTimingSafeEqual = Object.getOwnPropertyDescriptor(crypto.subtle, 'timingSafeEqual')
 Object.defineProperty(crypto.subtle, 'timingSafeEqual', { value: timingSafeEqual, configurable: true })
@@ -41,7 +41,7 @@ try {
   const worker = (await vite.ssrLoadModule('/api/fiches/src/index.ts')).default
   function harness(fullDomains, { withSharingMigration = true } = {}) {
     const db = new DatabaseSync(':memory:')
-    db.exec((withSharingMigration ? migrations : migrations.slice(0, -1)).join(''))
+    db.exec(migrations.filter((_, index) => withSharingMigration || index !== 3).join(''))
     const env = { ACCESS_ADMIN: 'admin-fixture', ACCESS_FULL: 'full-fixture', ACCESS_PARTIAL: 'partial-fixture', ACCESS_DOMAINS_FULL: fullDomains, DB: {
       prepare(sql) {
         let values = []

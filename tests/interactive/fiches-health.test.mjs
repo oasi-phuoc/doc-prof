@@ -5,11 +5,11 @@ import { DatabaseSync } from 'node:sqlite'
 import test from 'node:test'
 import { createServer } from 'vite'
 
-const migrations = await Promise.all(['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0004_logistique_sessions.sql', '0005_fiche_access.sql']
+const migrations = await Promise.all(['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0004_logistique_sessions.sql', '0005_fiche_access.sql', '0007_exam_results.sql', '0008_logistique_online.sql']
   .map(name => readFile(`api/fiches/migrations/${name}`, 'utf8')))
 const descriptor = Object.getOwnPropertyDescriptor(crypto.subtle, 'timingSafeEqual')
 Object.defineProperty(crypto.subtle, 'timingSafeEqual', { value: timingSafeEqual, configurable: true })
-const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
+const vite = await createServer({ optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
 try {
   const worker = (await vite.ssrLoadModule('/api/fiches/src/index.ts')).default
   const { logistiqueTypes } = await vite.ssrLoadModule('/src/logistique/catalog.ts')
@@ -50,9 +50,10 @@ try {
       assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://doc-prof.vercel.app')
       assert.deepEqual(body, { ok: true, service: 'clairfle-fiches', checks: {
         adminAccessConfigured: true, databaseBound: true, fichesSchemaReady: true, accountsSchemaReady: true,
+        examResultsSchemaReady: true, logistiqueOnlineSchemaReady: true,
       } })
-      assert.equal(sql.length, 3)
-      assert(sql.every(query => /^SELECT .+ LIMIT 0$/.test(query)))
+      assert.equal(sql.length, 5)
+      assert(sql.every(query => /^SELECT .+ LIMIT 0$/s.test(query)))
       assert(!JSON.stringify(body).includes('fixture-admin'))
       assert.equal(h.db.prepare('SELECT COUNT(*) AS n FROM users').get().n, 0)
     } finally { h.close() }
@@ -75,7 +76,8 @@ try {
     try {
       const { response, body } = await h.request()
       assert.equal(response.status, 503)
-      assert.deepEqual(body.checks, { adminAccessConfigured: true, databaseBound: false, fichesSchemaReady: false, accountsSchemaReady: false })
+      assert.deepEqual(body.checks, { adminAccessConfigured: true, databaseBound: false, fichesSchemaReady: false,
+        accountsSchemaReady: false, examResultsSchemaReady: false, logistiqueOnlineSchemaReady: false })
     } finally { h.close() }
   })
 
@@ -93,7 +95,7 @@ try {
   })
 
   await test('health attend la migration du partage Full, qui préserve les fiches sans les partager', async () => {
-    const h = harness({ schema: migrations.slice(0, -1).join('') })
+    const h = harness({ schema: migrations.slice(0, 4).join('') })
     try {
       h.db.prepare('INSERT INTO fiches (id, name, domains, recipe, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
         .run('historique', 'Fiche historique', '[]', '{}', '2026-11-23', '2026-11-23')
@@ -102,7 +104,7 @@ try {
       assert.equal(before.body.checks.fichesSchemaReady, false)
       assert.equal(before.body.checks.accountsSchemaReady, true)
 
-      h.db.exec(migrations.at(-1))
+      h.db.exec(migrations[4])
       const after = await h.request()
       assert.equal(after.response.status, 200)
       assert.equal(after.body.checks.fichesSchemaReady, true)

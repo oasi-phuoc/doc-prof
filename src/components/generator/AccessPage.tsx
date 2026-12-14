@@ -3,6 +3,7 @@ import { resolveAccountFromPassword, type AccessAccount } from '@/access'
 import { rememberAccessPassword } from '@/fiches/password'
 import { clearSessionUser, loginLogistique, loginPersonal } from '@/fiches/session'
 import { Header } from '@/components/generator/Header'
+import { onlineLogistiquePath } from '@/logistique-online/model'
 
 export function AccessPage({ onSuccess }: { onSuccess: (account: AccessAccount) => void }) {
  const [tab, setTab] = useState<'login' | 'legacy' | 'logistique'>(() => {
@@ -47,6 +48,7 @@ export function AccessPage({ onSuccess }: { onSuccess: (account: AccessAccount) 
    <label className="access-field"><span>{tab === 'logistique' ? 'Code Logistique' : 'Mot de passe'}</span><input name="password" type="password" autoComplete={tab === 'logistique' ? 'off' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} required maxLength={128}/></label>
    {error && <p className="access-error" role="alert">{error}</p>}
    <button className="button full" type="submit" disabled={busy}>{busy ? 'Veuillez patienter…' : goToResults ? 'Continuer vers les résultats' : 'Continuer vers les fiches'}</button>
+   <a className="text-link" href={`${onlineLogistiquePath}/eleve`}>Connexion élève · Évaluations Logistique</a>
    <a className="text-link access-back" href="/">← Retour à l’accueil</a>
   </form></main></div>
 }

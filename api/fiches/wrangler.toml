@@ -35,6 +35,11 @@ name = "ACCESS_LOG_RATE_LIMIT"
 namespace_id = "272911"
 simple = { limit = 15, period = 60 }
 
+[[ratelimits]]
+name = "LOGISTIQUE_STUDENT_RATE_LIMIT"
+namespace_id = "272912"
+simple = { limit = 90, period = 60 }
+
 # Secret serveur distinct des accès historiques, jamais préfixé VITE_ :
 # npx wrangler secret put COMPETITION_HOST_KEY
 [[durable_objects.bindings]]

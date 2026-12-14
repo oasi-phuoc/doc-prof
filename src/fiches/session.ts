@@ -4,7 +4,7 @@ import { clearAccessPassword, readAccessPassword, rememberAccessPassword } from 
 import { LOGISTIQUE_DOMAIN_OPTIONS } from '@/logistique/domains'
 import type { Domain } from '@/math/types'
 
-export type SessionUser = { id: string; givenName: string; familyName: string; email: string; account: AccessAccount; domains: string[] }
+export type SessionUser = { id: string; givenName: string; familyName: string; email: string; account: AccessAccount; domains: string[]; manageStudents?: boolean; createFiches?: boolean }
 const PROFILE_KEY = 'clairfle-personal-session'
 const LOGISTIQUE_PROFILE_KEY = 'clairfle-logistique-session'
 const LOGISTIQUE_SESSION = /^cfl_[a-f0-9]{64}$/
@@ -34,6 +34,23 @@ export function clearSessionUser() {
   localStorage.removeItem(PROFILE_KEY)
   localStorage.removeItem(LOGISTIQUE_PROFILE_KEY)
  } catch { /* Stockage désactivé. */ }
+}
+
+export async function refreshSessionUser(): Promise<SessionUser | null> {
+ const token = readAccessPassword()
+ const existing = readSessionUser()
+ if (!existing || !token) return existing
+ const base = import.meta.env.VITE_FICHES_API_URL?.trim().replace(/\/+$/, '')
+ if (!base) return existing
+ const reply = await fetch(`${base}/auth/me`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(15000) })
+ if (readAccessPassword() !== token) return null
+ if (reply.status === 401) { clearSessionUser(); clearAccessPassword(); return null }
+ if (!reply.ok) return existing
+ const { user } = await reply.json() as { user: SessionUser }
+ const stored = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null')
+ if (stored?.user?.id !== user.id || readAccessPassword() !== token) return null
+ localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...stored, user }))
+ return user
 }
 export async function accountRequest(action: string, body?: unknown): Promise<Record<string, unknown>> {
  const base = import.meta.env.VITE_FICHES_API_URL?.trim().replace(/\/+$/, '')

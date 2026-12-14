@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { classesOf, fullName, LEVELS, parseRoster, sortedCandidates, type Candidate, type Level, type Results } from './model'
+import type { SpreadsheetFormat } from './spreadsheet'
 
 const blank = () => ({ givenName: '', familyName: '', className: '', level: 'CSC' as Level })
 const identity = (person: Omit<Candidate, 'id'>) =>
@@ -23,6 +24,8 @@ export function Roster({ data, busy, save }: { data: Results; busy: boolean; sav
   const [editing, setEditing] = useState('')
   const [csv, setCsv] = useState('')
   const [feedback, setFeedback] = useState('')
+  const [format, setFormat] = useState<SpreadsheetFormat>('xlsx')
+  const [fileBusy, setFileBusy] = useState(false)
   const [className, setClassName] = useState('')
   const [level, setLevel] = useState('')
   const shown = sortedCandidates(data.candidates.filter(c => (!className || c.className === className) && (!level || c.level === level)))
@@ -55,6 +58,30 @@ export function Roster({ data, busy, save }: { data: Results; busy: boolean; sav
     if (await save({ ...data, marks, candidates: data.candidates.filter(c => c.id !== row.id) })) setFeedback('Candidat retiré.')
   }
 
+  async function openFile(file: File) {
+    setFileBusy(true)
+    setFeedback('')
+    try {
+      if (file.size > 5 * 1024 * 1024) throw Error('Le fichier doit faire moins de 5 Mo.')
+      if (/\.xlsx$/i.test(file.name)) {
+        const { readRosterExcel } = await import('./spreadsheet')
+        setCsv(await readRosterExcel(await file.arrayBuffer()))
+      } else if (/\.(csv|tsv|txt)$/i.test(file.name)) setCsv(await file.text())
+      else throw Error('Choisissez un fichier CSV ou Excel (.xlsx).')
+    } catch (caught) { setFeedback(caught instanceof Error ? caught.message : 'Le fichier n’a pas pu être lu.') }
+    finally { setFileBusy(false) }
+  }
+
+  async function exportRoster() {
+    setFileBusy(true)
+    setFeedback('')
+    try {
+      const { downloadSpreadsheet, rosterSpreadsheet } = await import('./spreadsheet')
+      await downloadSpreadsheet('candidats', format, rosterSpreadsheet(shown))
+    } catch { setFeedback('Le fichier n’a pas pu être exporté.') }
+    finally { setFileBusy(false) }
+  }
+
   return <section className="results-panel" aria-labelledby="results-roster-title">
     <div className="results-heading"><h2 id="results-roster-title">Liste des candidats</h2><span>{data.candidates.length} candidats</span></div>
     <form className="results-form" onSubmit={event => void saveCandidate(event)}>
@@ -72,17 +99,17 @@ export function Roster({ data, busy, save }: { data: Results; busy: boolean; sav
     </form>
     <details className="results-import">
       <summary>Importer une liste CSV ou Excel</summary>
-      <p>Collez les quatre colonnes Nom, Prénom, Classe et Niveau, ou ouvrez un fichier CSV.</p>
+      <p>Collez les quatre colonnes Nom, Prénom, Classe et Niveau, ou ouvrez un fichier CSV ou Excel.</p>
       <label>Liste de candidats<textarea rows={5} value={csv} placeholder={'Nom;Prénom;Classe;Niveau\nMartin;Camille;1C;CSC'}
         onChange={event => setCsv(event.target.value)} /></label>
-      <label>Fichier CSV<input type="file" accept=".csv,.tsv,.txt,text/csv" onChange={event => {
+      <label>Fichier CSV ou Excel<input type="file" accept=".csv,.tsv,.txt,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" disabled={fileBusy || busy} onChange={event => {
         const file = event.target.files?.[0]
-        if (file) void file.text().then(setCsv).catch(() => setFeedback('Le fichier n’a pas pu être lu.'))
+        if (file) void openFile(file)
         event.target.value = ''
       }} /></label>
       {preview.invalid.length > 0 && <p role="alert" className="access-error">À corriger aux lignes {preview.invalid.slice(0, 16).join(', ')}{preview.invalid.length > 16 ? '…' : ''}.</p>}
       {csv.trim() && <p>{imports.length} candidats à ajouter · {preview.rows.length - imports.length} doublons ignorés</p>}
-      <button type="button" className="button small" disabled={busy || !imports.length || preview.invalid.length > 0} onClick={async () => {
+      <button type="button" className="button small" disabled={busy || fileBusy || !imports.length || preview.invalid.length > 0} onClick={async () => {
         if (await save({ ...data, candidates: [...data.candidates, ...imports.map(row => ({ ...row, id: crypto.randomUUID() }))] })) {
           setCsv('')
           setFeedback(imports.length + ' candidats importés.')
@@ -91,6 +118,12 @@ export function Roster({ data, busy, save }: { data: Results; busy: boolean; sav
     </details>
     {feedback && <p role="status">{feedback}</p>}
     <div className="results-filters"><Filters candidates={data.candidates} {...{ className, level, onClass: setClassName, onLevel: setLevel }} /></div>
+    <div className="results-actions">
+      <label>Format d’export<select value={format} onChange={event => setFormat(event.target.value === 'csv' ? 'csv' : 'xlsx')}>
+        <option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV (.csv)</option>
+      </select></label>
+      <button type="button" className="button small" disabled={fileBusy || !shown.length} onClick={() => void exportRoster()}>Exporter les candidats affichés</button>
+    </div>
     <div className="results-table-scroll"><table className="results-table">
       <thead><tr><th scope="col">Candidat</th><th scope="col">Classe</th><th scope="col">Niveau</th><th scope="col">Actions</th></tr></thead>
       <tbody>{shown.map(row => <tr key={row.id}><th scope="row">{fullName(row)}</th><td>{row.className}</td><td>{row.level}</td>

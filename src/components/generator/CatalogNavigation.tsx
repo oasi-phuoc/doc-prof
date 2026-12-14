@@ -1,6 +1,9 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { readAccessAccount } from '@/access'
 import { canManageResults } from '@/results/access'
+import { readSessionUser } from '@/fiches/session'
+import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
+import { onlineLogistiquePath } from '@/logistique-online/model'
 import { navigateTo } from './routing'
 import { SheetFontSelect } from './SheetFontSelect'
 import { applyBaseFontSize, MAX_BASE_FONT_SIZE, MIN_BASE_FONT_SIZE, readBaseFontSize } from './typography'
@@ -64,9 +67,14 @@ export function CatalogNavigationLinks({ menu = false, onNavigate }: { menu?: bo
   if (canManageResults()) {
     links.push({ href: '/resultats', label: 'Résultats', icon: <><path d="M3 3v18h18M7 17v-4h3v4m3 0V9h3v8m3 0V6h3v11" /></> })
   }
-  if (readAccessAccount() === 'admin') {
+  const user = readSessionUser()
+  const admin = readAccessAccount() === 'admin'
+  if (admin || user?.domains.includes(LOGISTIQUE_EVALUATION_DOMAIN)) {
+    links.push({ href: onlineLogistiquePath, label: 'Évaluations Logistique en ligne', icon: <><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></> })
+  }
+  if (admin || user?.manageStudents) {
     links.push({
-      href: '/comptes', label: 'Comptes enseignants',
+      href: '/comptes', label: admin ? 'Comptes enseignants et élèves' : 'Comptes élèves',
       icon: <><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M18 7v6M15 10h6"/></>,
     })
   }

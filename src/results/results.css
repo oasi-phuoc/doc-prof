@@ -174,3 +174,27 @@
 .results-export .results-check { align-self: center; }
 .results-filters > label, .results-reference-list li { max-width: 100%; }
 .results-reference-list span { min-width: 0; overflow-wrap: anywhere; }
+.results-progress-table th, .results-progress-table td { min-width: 142px; vertical-align: top; }
+.results-progress-table th:first-child { position: sticky; inset-inline-start: 0; z-index: 1; }
+.results-progress-table tbody th:first-child { background: var(--paper); }
+.results-progress-table small { display: block; margin-top: 4px; }
+.results-progress-change { font-weight: 650; }
+.results-progress-change[data-direction='up'], .results-progress-metrics [data-direction='up'] { color: #176443; }
+.results-progress-change[data-direction='down'], .results-progress-metrics [data-direction='down'] { color: #993635; }
+.results-progress-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.results-progress-metrics span { background: var(--paper); border: 1px solid var(--line); padding: 10px; border-radius: 8px; }
+.results-progress-metrics strong { display: block; font-size: 1.55rem; }
+.results-progress-distribution { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin-block: 12px; }
+.results-progress-distribution [data-direction='up'] { background: #24714e; }
+.results-progress-distribution [data-direction='level'] { background: #585276; }
+.results-progress-distribution [data-direction='down'] { background: #a74242; }
+.results-progress-distribution [data-direction='missing'] { background: #d1ccd8; }
+.results-main .results-progress-heading { margin-block-start: 18px; }
+.results-score-state { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: .8rem; font-weight: 650; }
+.results-score-state[data-state='pending'] { background: #fff3db; color: #634614; }
+.results-score-state[data-state='error'] { background: #fce7eb; color: #8b2442; }
+.results-score-state[data-state='ready'] { background: #e9e4fc; color: #50307d; }
+.results-score-state[data-state='saved'] { background: #e3f2ea; color: #1a5a3e; }
+.results-marks td { vertical-align: top; }
+.results-marks input[data-missing] { border-color: #a57529; background: #fffbf0; }
+.results-table .results-score-error { color: #992c49; }

@@ -4,14 +4,14 @@ import { readFile } from 'node:fs/promises'
 import { DatabaseSync } from 'node:sqlite'
 import test from 'node:test'
 import { createServer } from 'vite'
-const migrations = ['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0005_fiche_access.sql']
+const migrations = ['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0005_fiche_access.sql', '0008_logistique_online.sql']
 const schema = (await Promise.all(migrations.map(name => readFile(`api/fiches/migrations/${name}`, 'utf8')))).join('')
 const recipe=JSON.parse(await readFile('docs/interactive/demo-source-recipe.json','utf8'))
 const descriptor=Object.getOwnPropertyDescriptor(crypto.subtle,'timingSafeEqual');Object.defineProperty(crypto.subtle,'timingSafeEqual',{value:timingSafeEqual,configurable:true})
 const originalFetch=globalThis.fetch
 // La gestion des comptes ne doit appeler aucun service d’e-mail.
 globalThis.fetch=async()=>{throw Error('Appel réseau inattendu pendant la gestion des comptes')}
-const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
+const vite=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{
  const worker=(await vite.ssrLoadModule('/api/fiches/src/index.ts')).default
  const db=new DatabaseSync(':memory:');db.exec(schema)
@@ -20,7 +20,7 @@ try{
  const person=(n)=>({email:`person.${n}@admin.vs.ch`,password:'Valide!88',givenName:'Prénom '+n,familyName:'Nom '+n})
  const register=async n=>request('POST','/users',person(n),'fixture-admin')
  const login=async n=>request('POST','/auth/login',person(n))
- const worksheet=domain=>({name:'Fiche personnelle',recipe:{...recipe,savedBy:'Nom falsifié',pages:[{...recipe.pages[0],domain}],libreSnapshot:null}})
+ const worksheet=domain=>({name:'Fiche personnelle',recipe:{...recipe,savedBy:'Nom falsifié',pages:[{...(recipe.pages.find(page=>page.domain===domain)??recipe.pages[0]),domain}],libreSnapshot:null}})
  await test('only the administrator can create accounts; public registration and mail endpoints are gone',async()=>{
   assert.equal((await request('POST','/users',person('blocked'))).status,401)
   for(const token of ['fixture-full','fixture-partial'])assert.equal((await request('POST','/users',person('blocked'),token)).status,403)
@@ -34,8 +34,8 @@ try{
   assert.equal((await request('POST','/users',{...person('invalid'),givenName:'a'.repeat(4097)},'fixture-admin')).status,413)
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM users').get().n,0)
  })
- await test('admin-created accounts are immediately active, hashed and cannot gain an admin role',async()=>{
-  const created=await request('POST','/users',{...person('a'),email:'  PERSON.A@ADMIN.VS.CH ',account:'admin'},'fixture-admin')
+ await test('admin-created accounts are immediately active, hashed and receive normal access by default',async()=>{
+  const created=await request('POST','/users',{...person('a'),email:'  PERSON.A@ADMIN.VS.CH '},'fixture-admin')
   assert.equal(created.status,201);assert(created.body.user.active);assert.equal(created.body.user.account,'partial');assert.equal(created.body.user.email,person('a').email)
   assert.deepEqual(created.body.user.domains, [])
   assert(!JSON.stringify(created.body).includes('password'))
@@ -60,6 +60,7 @@ try{
   assert.equal((await request('PUT', `/users/${a.body.user.id}`, { domains: ['algèbre'] }, a.body.token)).status, 403)
   assert.equal((await request('GET','/users',null,a.body.token)).status,403)
   assert.equal((await request('POST','/users',person('self-create'),a.body.token)).status,403)
+  assert.equal((await request('POST','/users',{ ...person('self-create'), account:'admin' },a.body.token)).status,403)
 
   const updated = await request('PUT', `/users/${a.body.user.id}`, { domains: previouslyStoredDomains }, 'fixture-admin')
   assert.equal(updated.status, 200)
