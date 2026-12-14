@@ -323,14 +323,17 @@
       "width": 1448,
       "height": 1086,
       "sequence_reviewed": true,
-      "sha256": "40ddb6b03753b2276842c83916cba05bee68f0bd16c2f189e969b6db057769c2",
+      "sha256": "19e3dff192ec36abd5b0496b8877ed84e29f5f2a1cde8fe00c43c9c4a6702c27",
       "style_reviewed": true,
-      "remplace_sha256": "2fcfdd188627ee8aea34540502d4263131c301a034b5c5989a770db5fe4b5702",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "40ddb6b03753b2276842c83916cba05bee68f0bd16c2f189e969b6db057769c2",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-5888b34f-edea-4f2e-ad87-e31fa7365a3b.png",
+      "source_sha256": "c1fa0595d720b4ed738383db6607c8e23ee05dd140fa43e975819f80d5d5f4f6"
     },
     {
       "key": "a1-02-4",
@@ -769,15 +772,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "a67da4185ff018c57eb4340deb6472d17cd616b25b2287fe865385c68683c35d",
+      "sha256": "5db397e44c39547d33189f1998b30672b47680ca07ff1d0dc296e546a9ead5f6",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "c7c4712dcb7bf91672a0b18fd9b33ca7b861f27bf5712a66f344c777b65b7bcf",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "a67da4185ff018c57eb4340deb6472d17cd616b25b2287fe865385c68683c35d",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-ad713b12-e9b2-43fd-8729-97ce94100605.png",
+      "source_sha256": "7f1cdf839231f285e66993c7f013397b3714425009788708a294d171245361dc"
     },
     {
       "key": "a1-06-3",
@@ -6618,15 +6624,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "f6db52b33c4035aca261451ce7fd4f183c027ac0f41ffd34965b9b11f1c7fae0",
+      "sha256": "ecf3e8c4f6e820724f65c1cd255e6da7569425b9409580641fe5acb5908cfddf",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "96709513fcebacae72bd7b350ac50e6a9a673dcb848901014360b6d8ab1ef012",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "f6db52b33c4035aca261451ce7fd4f183c027ac0f41ffd34965b9b11f1c7fae0",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-fbf4f5c0-c4db-4c3b-8ee2-4bb4edaca63b.png",
+      "source_sha256": "d49f6f425560de0a54bdf959caf8b88fb5af741620ad0305efb1cb9d987d83f2"
     },
     {
       "key": "a1-56-4",
@@ -6647,15 +6656,18 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "8a1e8b940adc37b42dde6d83229a4b377e9905d7cf08acb3c9a2595afc24e53e",
+      "sha256": "a33d115b4dc93d27f2c9a912305fd350bdd24e00795776b595c80351be8eadab",
       "sequence_reviewed": true,
       "style_reviewed": true,
-      "remplace_sha256": "b3fe00994717a917166839573a18ef3812c144314894bad46295f1ba68982979",
-      "style_revision": "20261209-csc-integral",
+      "remplace_sha256": "8a1e8b940adc37b42dde6d83229a4b377e9905d7cf08acb3c9a2595afc24e53e",
+      "style_revision": "20261214-csc",
       "style_references": [
+        "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
-      ]
+        "/lib/images/gattegno/verbe-recevoir.webp"
+      ],
+      "source_image": "exec-38936746-4b0d-4f39-a7a1-5410b0aac3a3.png",
+      "source_sha256": "6e8e5c964f4f8c982b86b199f1eb8786a9361b90a20cae79105c02594974c550"
     },
     {
       "key": "a1-57-1",

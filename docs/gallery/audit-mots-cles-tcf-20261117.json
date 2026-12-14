@@ -52151,25 +52151,28 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a-la-bibliotheque-3.webp",
-      "sha256": "40ddb6b03753b2276842c83916cba05bee68f0bd16c2f189e969b6db057769c2",
+      "sha256": "19e3dff192ec36abd5b0496b8877ed84e29f5f2a1cde8fe00c43c9c4a6702c27",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "À la bibliothèque — scène 3",
       "previous_keywords": "À la bibliothèque — scène 3 la bibliothécaire scanne les livres et la jeune femme montre sa carte. ",
-      "current_label": "La bibliothécaire scanne les livres et la jeune femme montre sa carte",
-      "current_keywords": "bibliothécaire scanne livres jeune femme montre carte",
-      "visual_label": "La bibliothécaire scanne les livres et la jeune femme montre sa carte",
+      "current_label": "Une bibliothécaire scanne trois livres au comptoir",
+      "current_keywords": "bibliothécaire bibliothèque scanner code-barres livres trois livres carte de bibliothèque comptoir sac à dos",
+      "visual_label": "Une bibliothécaire scanne trois livres au comptoir",
       "visual_keywords": [
         "bibliothécaire",
-        "scanne",
+        "bibliothèque",
+        "scanner",
+        "code-barres",
         "livres",
-        "jeune",
-        "femme",
-        "montre",
-        "carte"
+        "trois livres",
+        "carte de bibliothèque",
+        "comptoir",
+        "sac à dos"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Les trois livres sont distincts et la bibliothécaire tient son lecteur pendant que la lectrice montre sa carte.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a-la-bibliotheque-4.webp",
@@ -52499,21 +52502,26 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a-la-poste-2.webp",
-      "sha256": "a67da4185ff018c57eb4340deb6472d17cd616b25b2287fe865385c68683c35d",
+      "sha256": "5db397e44c39547d33189f1998b30672b47680ca07ff1d0dc296e546a9ead5f6",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "À la poste — scène 2",
       "previous_keywords": "À la poste — scène 2 l’employée prend le colis. ",
-      "current_label": "L’employée prend le colis",
-      "current_keywords": "employée prend colis",
-      "visual_label": "L’employée prend le colis",
+      "current_label": "Une employée de poste prend un colis au guichet",
+      "current_keywords": "poste employée colis carton guichet comptoir client",
+      "visual_label": "Une employée de poste prend un colis au guichet",
       "visual_keywords": [
+        "poste",
         "employée",
-        "prend",
-        "colis"
+        "colis",
+        "carton",
+        "guichet",
+        "comptoir",
+        "client"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Le colis repose sur le comptoir et l’employée le saisit par les côtés. Les mains du client restent visibles et séparées.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a-la-poste-3.webp",
@@ -53550,43 +53558,50 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-010-3.webp",
-      "sha256": "f6db52b33c4035aca261451ce7fd4f183c027ac0f41ffd34965b9b11f1c7fae0",
+      "sha256": "ecf3e8c4f6e820724f65c1cd255e6da7569425b9409580641fe5acb5908cfddf",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Au magasin de vêtements — scène 3",
       "previous_keywords": "Au magasin de vêtements — scène 3 il regarde le pantalon bleu et des gants noirs devant le miroir. ",
-      "current_label": "Il regarde le pantalon bleu et des gants noirs devant le miroir",
-      "current_keywords": "regarde pantalon bleu gants noirs devant miroir",
-      "visual_label": "Il regarde le pantalon bleu et des gants noirs devant le miroir",
+      "current_label": "Un client examine un pantalon de ski bleu et des gants noirs",
+      "current_keywords": "pantalon de ski bleu gants noir miroir cabine d’essayage magasin de vêtements",
+      "visual_label": "Un client examine un pantalon de ski bleu et des gants noirs",
       "visual_keywords": [
-        "regarde",
-        "pantalon",
+        "pantalon de ski",
         "bleu",
         "gants",
-        "noirs",
-        "devant",
-        "miroir"
+        "noir",
+        "miroir",
+        "cabine d’essayage",
+        "magasin de vêtements"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Le vêtement bleu est identifiable comme un pantalon de ski entier. Le reflet et la tenue des gants ont été vérifiés.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-010-4.webp",
-      "sha256": "8a1e8b940adc37b42dde6d83229a4b377e9905d7cf08acb3c9a2595afc24e53e",
+      "sha256": "a33d115b4dc93d27f2c9a912305fd350bdd24e00795776b595c80351be8eadab",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Au magasin de vêtements — scène 4",
       "previous_keywords": "Au magasin de vêtements — scène 4 il paie par carte à la caisse.",
-      "current_label": "Il paie par carte à la caisse",
-      "current_keywords": "paie carte caisse",
-      "visual_label": "Il paie par carte à la caisse",
+      "current_label": "Un client paie par carte au magasin de vêtements",
+      "current_keywords": "paiement carte bancaire sans contact terminal de paiement vendeuse caisse pantalon de ski magasin de vêtements",
+      "visual_label": "Un client paie par carte au magasin de vêtements",
       "visual_keywords": [
-        "paie",
-        "carte",
-        "caisse"
+        "paiement",
+        "carte bancaire",
+        "sans contact",
+        "terminal de paiement",
+        "vendeuse",
+        "caisse",
+        "pantalon de ski",
+        "magasin de vêtements"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Le client présente lui-même la carte au terminal. La vendeuse garde les mains posées sur le comptoir.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-011-1.webp",

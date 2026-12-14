@@ -23,7 +23,17 @@ Le recensement utilise les banques chargées par l’application, les documents 
 - **PE CSC**. La leçon de natation montre un vrai maillot de bain, des lunettes de natation et une douche. Le texte sur la pizza utilise une illustration de four dans le style TCF. La scène à la montagne conserve des lunettes de soleil.
 - **Fichiers retirés**. 20 anciens chemins ont été supprimés du dépôt. Les références enregistrées sont redirigées. Les scènes redessinées au même chemin remplacent les anciens fichiers sans créer de copie publique supplémentaire.
 
-La revue visuelle suit les critères du référentiel validé. Elle couvre les lots précisés dans la méthode. L’inventaire identifie 256 illustrations des anciennes séries CSC au format 3:2 qui restent à reprendre en séries complètes. [Référentiel graphique TCF](style-images.md)
+Le relevé du 9 décembre signalait 256 illustrations CSC au format 3:2. Le contrôle du 14 décembre sur la branche main confirme que les 256 fichiers ont été remplacés depuis ce relevé. Chaque image est désormais en 4:3 (1 448 × 1 086 px) et son empreinte concorde avec le manifeste. Les 64 séquences restent accessibles par les mêmes chemins en TCF CSC et en TPF. [Référentiel graphique TCF](style-images.md) · [Manifeste des scènes](../../public/lib/images/tcf/po/illustrations-manifest.json)
+
+## Harmonisation des 251 illustrations CSC
+
+La revue du 14 décembre compare les images en séquences de quatre aux références TCF. Elle vérifie le rendu semi-réaliste, les gestes, les accessoires qui distinguent les étapes et la continuité des personnages. Les cinq scènes reprises le 13 décembre sont conservées.
+
+| Lot | Images revues | Images redessinées | Images conservées |
+| --- | ---: | ---: | ---: |
+| 1 | 100 | 4 | 96 |
+
+Il reste 151 images à passer en revue.
 
 ## Audio et TPM
 
