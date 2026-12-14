@@ -50,6 +50,8 @@ L’utilisateur demande : « Continue valide directement les scène et je les ch
 
 Dans un couloir, placer les élèves assis sur un banc contre le mur et conserver un passage dégagé ; ne pas poser des chaises isolées au milieu du passage. Vérifier les appuis réels des objets : casserole posée sur une table ou un plan de travail, prise crédible sur le manche et fouet dans la préparation. Le cadrage en entier ne justifie ni mobilier impossible ni objets flottants. Les versions corrigées sont tracées dans [le registre des cadrages](cadrages-finaux-20261115.json).
 
+Lorsqu’un personnage tend un objet, suivre le bras jusqu’au poignet et identifier la main utilisée. Vérifier le côté du pouce, la face visible de la main selon le point de vue et le contact des doigts avec l’objet. Examiner ces détails en grand format sur chaque scène de remise ou de paiement.
+
 ## Reprise du cinéma et de l’athlétisme — 20 novembre 2026
 
 L’utilisateur a écarté le rendu des six images ajoutées dans `3df7466ee` pour manque de cohérence graphique. Leurs reprises sont suivies dans [le registre dédié](reprise-style-cinema-athletisme-20261120.json). Les références validées de musique et de photo restent prioritaires ; joindre ces références ne suffit pas à valider un résultat. Comparer ensuite les visages, les peaux, les tissus, le mobilier, les arbres et la lumière. Les brillances de peau, le relief musculaire trop appuyé, les matières de rendu 3D et les éclairages orange très contrastés s’écartent de ces références. Garder des modelés doux, des matières mates et des contours fins sans basculer vers un dessin enfantin.
