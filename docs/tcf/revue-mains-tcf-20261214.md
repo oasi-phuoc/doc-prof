@@ -67,3 +67,9 @@ Aucune régénération nécessaire.
 ## Lot 14 · 100 images contrôlées
 
 Aucune régénération nécessaire.
+
+## Lot 15 · 100 images contrôlées
+
+| Image régénérée | Défaut observé | Correction |
+| --- | --- | --- |
+| [Main prenant la boîte moyenne](../../public/lib/images/tcf/co/qcm/ecoutes-a1/093-b-main-prenant-la-boite-moyenne.webp) | La main posée à plat sur le dessus laissait la boîte en suspension, sans prise sur les côtés. | La paume gauche porte la boîte par-dessous, avec le pouce et les autres doigts de part et d’autre du bord. |
