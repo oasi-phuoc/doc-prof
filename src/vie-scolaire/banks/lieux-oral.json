@@ -126,5 +126,33 @@
       "Une élève montre la porte près de la bibliothèque verte.",
       "Le garçon range le ballon dans le panier avant d’entrer."
     ]
+  },
+  {
+    "id": "trouver-la-salle-informatique",
+    "title": "Trouver la salle informatique",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-la-salle-informatique-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-la-salle-informatique-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-la-salle-informatique-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-la-salle-informatique-04.webp"
+    ],
+    "description": "Deux élèves marchent dans le couloir. Un élève montre où continuer. Ils voient le dessin d’un écran sur la porte. Ils s’installent devant les ordinateurs.",
+    "questions": [
+      "Où les élèves marchent-ils ?",
+      "Quel dessin voit-on sur la porte ?",
+      "Que font-ils dans la salle à la fin ?"
+    ],
+    "learner": "une élève qui cherche la salle informatique",
+    "partner": "un camarade qui connaît l’école",
+    "place": "dans le couloir",
+    "task": "Demandez où se trouve la salle. Répétez le repère sur la porte.",
+    "model": "Où est la salle informatique ? J’entre par la porte avec le dessin de l’écran ?",
+    "reply": "Oui, tout droit puis à droite. Tu verras le dessin de l’ordinateur.",
+    "captions": [
+      "Deux élèves marchent dans le couloir.",
+      "Un élève montre où continuer.",
+      "Ils voient le dessin d’un écran sur la porte.",
+      "Ils s’installent devant les ordinateurs."
+    ]
   }
 ]

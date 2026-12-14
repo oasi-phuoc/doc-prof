@@ -212,5 +212,181 @@
     "captions": [
       "Un résident porte un carton près de deux caisses à roulettes. Une personne lui parle devant l’ascenseur."
     ]
+  },
+  {
+    "id": "rappeler-la-regle-pour-le-balcon",
+    "title": "Protéger le balcon du dessous quand on arrose",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-rappeler-la-regle-pour-le-balcon.webp"
+    ],
+    "description": "Une résidente tient une soucoupe près d’un bac à fleurs. Elle parle à un voisin au pied de l’escalier.",
+    "questions": [
+      "Quel objet tient la résidente ?",
+      "Où se trouvent les plantes ?",
+      "Pourquoi placer une soucoupe sous les plantes ?"
+    ],
+    "learner": "une résidente qui a reçu de l’eau sur son balcon",
+    "partner": "un voisin qui arrose ses plantes",
+    "place": "près de l’escalier extérieur",
+    "task": "Expliquez ce qui arrive quand l’eau coule. Demandez de mettre une soucoupe sous le pot.",
+    "model": "Quand tu arroses les plantes, l’eau tombe sur mon balcon. Tu pourrais mettre une soucoupe sous le pot ?",
+    "reply": "Oui. Je vais en mettre une avant le prochain arrosage.",
+    "captions": [
+      "Une résidente tient une soucoupe près d’un bac à fleurs. Elle parle à un voisin au pied de l’escalier."
+    ]
+  },
+  {
+    "id": "demander-comment-reserver-la-buanderie",
+    "title": "Réserver un moment pour la lessive",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-comment-reserver-la-buanderie.webp"
+    ],
+    "description": "Deux résidents lisent un planning à côté du lave-linge. L’une montre un créneau.",
+    "questions": [
+      "Que montre la résidente ?",
+      "Quel appareil voyez-vous ?",
+      "Comment choisir un moment libre ?"
+    ],
+    "learner": "un résident qui veut faire une lessive",
+    "partner": "une voisine qui connaît le planning",
+    "place": "dans la buanderie",
+    "task": "Demandez si le créneau du mercredi soir est libre. Vérifiez comment réserver.",
+    "model": "Mercredi à dix-huit heures, la machine est libre ? Je peux mettre mon nom dans la case ?",
+    "reply": "Oui, mets ton nom dans la case de mercredi à dix-huit heures.",
+    "captions": [
+      "Deux résidents lisent un planning à côté du lave-linge. L’une montre un créneau."
+    ]
+  },
+  {
+    "id": "organiser-l-accueil-d-un-nouveau-voisin",
+    "title": "Accueillir une nouvelle voisine",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-organiser-l-accueil-d-un-nouveau-voisin.webp"
+    ],
+    "description": "Deux résidents présentent un plan à une personne qui porte un carton dans le hall.",
+    "questions": [
+      "Qui vient d’arriver ?",
+      "Que lui montrent les voisins ?",
+      "À quels lieux de l’immeuble le plan peut-il l’aider à accéder ?"
+    ],
+    "learner": "une personne qui emménage",
+    "partner": "une voisine qui connaît les locaux",
+    "place": "près des boîtes aux lettres",
+    "task": "Demandez où se trouvent les boîtes aux lettres et la buanderie.",
+    "model": "Bonjour, je viens d’arriver. Où sont les boîtes aux lettres et la buanderie ?",
+    "reply": "Les boîtes sont derrière nous. La buanderie est au sous-sol. Je vous montre sur le plan.",
+    "captions": [
+      "Deux résidents présentent un plan à une personne qui porte un carton dans le hall."
+    ]
+  },
+  {
+    "id": "signaler-de-l-eau-dans-le-hall",
+    "title": "Signaler un sol mouillé dans le hall",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-signaler-de-l-eau-dans-le-hall.webp"
+    ],
+    "description": "Une personne montre une flaque devant l’entrée. La gardienne arrive avec un seau et un chiffon.",
+    "questions": [
+      "Qu’est-ce qu’il y a sur le sol ?",
+      "Quels objets apporte la gardienne ?",
+      "Que peut-on faire pendant que le sol sèche ?"
+    ],
+    "learner": "un résident qui a vu la flaque",
+    "partner": "la gardienne de l’immeuble",
+    "place": "dans le hall",
+    "task": "Signalez la flaque en précisant où elle se trouve. Proposez de prévenir les autres résidents.",
+    "model": "Le sol est mouillé devant la porte. Je peux rester ici une minute pour prévenir les voisins.",
+    "reply": "Merci. Je nettoie la flaque et je pose un panneau.",
+    "captions": [
+      "Une personne montre une flaque devant l’entrée. La gardienne arrive avec un seau et un chiffon."
+    ]
+  },
+  {
+    "id": "signaler-un-interphone-en-panne",
+    "title": "Signaler une panne de l’interphone",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-signaler-un-interphone-en-panne.webp"
+    ],
+    "description": "Une résidente montre l’interphone près de la porte d’entrée. Le concierge tient un carnet.",
+    "questions": [
+      "Quel appareil montre la résidente ?",
+      "Où est placé l’appareil ?",
+      "Quel problème peut-elle décrire pour faciliter la réparation ?"
+    ],
+    "learner": "une résidente dont les visiteurs ne peuvent pas sonner",
+    "partner": "le concierge",
+    "place": "devant l’entrée",
+    "task": "Expliquez ce qui se passe quand on appuie sur le bouton. Dites à quel appartement il correspond.",
+    "model": "On appuie sur mon bouton, mais je n’entends rien à l’appartement 12. Vous pouvez le tester ?",
+    "reply": "Je note l’appartement 12 et je vérifie la sonnette avec vous.",
+    "captions": [
+      "Une résidente montre l’interphone près de la porte d’entrée. Le concierge tient un carnet."
+    ]
+  },
+  {
+    "id": "respecter-l-horaire-du-local-poubelles",
+    "title": "Vérifier quand le local des poubelles ouvre",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-respecter-l-horaire-du-local-poubelles.webp"
+    ],
+    "description": "Deux résidents arrivent avec des déchets. Près de la porte du local, une horloge indique l’heure.",
+    "questions": [
+      "Qu’apportent les résidents ?",
+      "Où voient-ils l’heure ?",
+      "Que faire si le local est encore fermé ?"
+    ],
+    "learner": "un résident qui a un sac à jeter",
+    "partner": "une voisine qui connaît le règlement",
+    "place": "devant le local",
+    "task": "Demandez quand le local ouvre et où attendre pour jeter le sac.",
+    "model": "Le local ouvre à quelle heure ? Je garde mon sac avec moi en attendant ?",
+    "reply": "Il ouvre à huit heures. Garde-le près de toi, sans le laisser devant la porte.",
+    "captions": [
+      "Deux résidents arrivent avec des déchets. Près de la porte du local, une horloge indique l’heure."
+    ]
+  },
+  {
+    "id": "partager-le-panneau-d-annonces",
+    "title": "Trouver de la place pour deux annonces",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-partager-le-panneau-d-annonces.webp"
+    ],
+    "description": "Deux résidentes accrochent des affiches sur le même panneau. Chaque affiche a une image différente.",
+    "questions": [
+      "Que montrent les deux affiches ?",
+      "Où les personnes les placent-elles ?",
+      "Comment faire de la place pour les deux ?"
+    ],
+    "learner": "une résidente qui annonce la fête des voisins",
+    "partner": "une voisine qui affiche une activité de jardinage",
+    "place": "devant le panneau",
+    "task": "Demandez quelle place utiliser pour que les deux annonces restent visibles.",
+    "model": "Je peux mettre mon annonce ici, sous la tienne ? Comme ça, on voit bien les deux images.",
+    "reply": "Oui. Je remonte mon affiche un peu pour te laisser plus de place.",
+    "captions": [
+      "Deux résidentes accrochent des affiches sur le même panneau. Chaque affiche a une image différente."
+    ]
+  },
+  {
+    "id": "proposer-de-planter-dans-la-cour",
+    "title": "Proposer des fleurs dans la cour de l’immeuble",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-proposer-de-planter-dans-la-cour.webp"
+    ],
+    "description": "Deux voisins regardent une plante en pot près d’un parterre. L’un tient un petit outil de jardin.",
+    "questions": [
+      "Qu’est-ce que le voisin tient ?",
+      "Où se trouvent-ils ?",
+      "Que peuvent-ils vérifier avant de planter dans la cour commune ?"
+    ],
+    "learner": "une résidente qui veut planter des fleurs",
+    "partner": "un voisin qui connaît l’entretien de la cour",
+    "place": "dans le jardin de l’immeuble",
+    "task": "Proposez de planter dans le coin libre. Demandez qui peut arroser.",
+    "model": "On peut mettre cette plante près des autres fleurs ? On se partage l’arrosage ?",
+    "reply": "Oui. Je peux arroser le mardi et le jeudi.",
+    "captions": [
+      "Deux voisins regardent une plante en pot près d’un parterre. L’un tient un petit outil de jardin."
+    ]
   }
 ]

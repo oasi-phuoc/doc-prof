@@ -231,5 +231,181 @@
     "captions": [
       "Un jeune tient une enveloppe. Une employée regarde le formulaire qu’il vient d’apporter."
     ]
+  },
+  {
+    "id": "savoir-ou-deposer-un-dossier",
+    "title": "Déposer son dossier d’inscription",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-savoir-ou-deposer-un-dossier.webp"
+    ],
+    "description": "Un étudiant tient une chemise verte. La personne à l’accueil lui montre une corbeille sur le comptoir.",
+    "questions": [
+      "Que tient l’étudiant ?",
+      "Quel objet l’employée montre-t-elle ?",
+      "Que peut vérifier l’élève avant de partir ?"
+    ],
+    "learner": "un étudiant qui apporte son dossier",
+    "partner": "une secrétaire qui reçoit les dossiers",
+    "place": "à l’accueil du centre de formation",
+    "task": "Demandez où déposer le dossier. Vérifiez s’il manque une signature.",
+    "model": "Je dépose la chemise dans cette corbeille ? Est-ce que je dois encore signer un formulaire ?",
+    "reply": "Posez-la ici. Je vais vérifier avec vous que la dernière page est signée.",
+    "captions": [
+      "Un étudiant tient une chemise verte. La personne à l’accueil lui montre une corbeille sur le comptoir."
+    ]
+  },
+  {
+    "id": "demander-un-recu-apres-le-paiement",
+    "title": "Demander un reçu après le paiement",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-un-recu-apres-le-paiement.webp"
+    ],
+    "description": "Un parent tient une carte au-dessus du terminal. L’employé lui tend un reçu.",
+    "questions": [
+      "Quel appareil voyez-vous sur le comptoir ?",
+      "Qui tient la carte ?",
+      "Pourquoi garder le reçu ?"
+    ],
+    "learner": "un parent qui vient de payer l’inscription",
+    "partner": "la personne qui encaisse",
+    "place": "au bureau des inscriptions",
+    "task": "Demandez un reçu et vérifiez qu’il indique les frais d’inscription.",
+    "model": "Je peux avoir un reçu, s’il vous plaît ? J’aimerais vérifier qu’il indique les frais d’inscription.",
+    "reply": "Oui. Le montant et la date figurent sur le reçu.",
+    "captions": [
+      "Un parent tient une carte au-dessus du terminal. L’employé lui tend un reçu."
+    ]
+  },
+  {
+    "id": "verifier-les-documents-originaux",
+    "title": "Distinguer l’original de la copie au secrétariat",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-verifier-les-documents-originaux.webp"
+    ],
+    "description": "Des personnes comparent une carte d’identité et sa copie. La secrétaire montre une petite carte à la visiteuse.",
+    "questions": [
+      "Quels documents les personnes comparent-elles ?",
+      "Qui tient la feuille de papier ?",
+      "Quel document faut-il reprendre après la vérification ?"
+    ],
+    "learner": "une personne qui apporte sa carte",
+    "partner": "une secrétaire qui vérifie les documents",
+    "place": "au secrétariat",
+    "task": "Demandez si le bureau doit garder la copie et si vous pouvez reprendre l’original.",
+    "model": "Vous gardez la copie ? Est-ce que je peux reprendre ma carte après la vérification ?",
+    "reply": "Oui. Nous gardons la copie et vous reprenez la carte.",
+    "captions": [
+      "Des personnes comparent une carte d’identité et sa copie. La secrétaire montre une petite carte à la visiteuse."
+    ]
+  },
+  {
+    "id": "contacter-l-ecole-apres-un-desistement",
+    "title": "Demander si une place s’est libérée",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-contacter-l-ecole-apres-un-desistement.webp"
+    ],
+    "description": "Un élève et une employée regardent un tableau de plages de cours. Elle montre une case du doigt.",
+    "questions": [
+      "Quel support leur permet de comparer les horaires ?",
+      "Que pointe l’employée ?",
+      "Que peut demander l’élève avant de choisir ?"
+    ],
+    "learner": "un élève dont l’inscription était en attente",
+    "partner": "une employée qui vérifie les places",
+    "place": "au bureau des cours",
+    "task": "Demandez si une place s’est libérée et vérifiez le jour du cours.",
+    "model": "On m’a dit qu’une place s’était libérée. Est-ce que le cours est toujours le lundi ?",
+    "reply": "Oui, il reste une place le lundi, en fin d’après-midi.",
+    "captions": [
+      "Un élève et une employée regardent un tableau de plages de cours. Elle montre une case du doigt."
+    ]
+  },
+  {
+    "id": "savoir-si-un-cours-demande-un-niveau",
+    "title": "Vérifier le niveau nécessaire pour un cours",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-savoir-si-un-cours-demande-un-niveau.webp"
+    ],
+    "description": "Un étudiant et une conseillère comparent deux piles de livres. Une petite fiche est sur la table.",
+    "questions": [
+      "Quels objets comparent-ils ?",
+      "Que peut montrer la fiche ?",
+      "Que demander avant de choisir un cours ?"
+    ],
+    "learner": "un étudiant qui a déjà suivi un cours",
+    "partner": "une conseillère qui connaît les niveaux",
+    "place": "au bureau d’inscription",
+    "task": "Expliquez que vous avez déjà suivi un cours débutant. Demandez si vous devez faire un test.",
+    "model": "J’ai déjà suivi un cours débutant. Est-ce que je dois faire un test avant de choisir le prochain cours ?",
+    "reply": "Oui. Ce petit test nous aidera à choisir avec vous.",
+    "captions": [
+      "Un étudiant et une conseillère comparent deux piles de livres. Une petite fiche est sur la table."
+    ]
+  },
+  {
+    "id": "connaitre-les-frais-d-un-cours",
+    "title": "Vérifier le prix et les frais du cours",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-connaitre-les-frais-d-un-cours.webp"
+    ],
+    "description": "Une femme tient une chemise et compare un dessin de pièces avec le reçu présenté par l’employé.",
+    "questions": [
+      "Que montrent les dessins ?",
+      "Que tient l’employé ?",
+      "Qu’est-ce qui peut être compris dans le prix du cours ?"
+    ],
+    "learner": "une personne qui veut s’inscrire",
+    "partner": "un employé qui connaît les prix",
+    "place": "au centre de formation",
+    "task": "Demandez le prix du cours. Vérifiez si le livre est inclus.",
+    "model": "Combien coûte le cours ? Est-ce que le prix comprend aussi le livre ?",
+    "reply": "Le cours coûte 120 francs. Le livre est compris dans ce prix.",
+    "captions": [
+      "Une femme tient une chemise et compare un dessin de pièces avec le reçu présenté par l’employé."
+    ]
+  },
+  {
+    "id": "demander-une-inscription-en-cours-d-annee",
+    "title": "Demander à s’inscrire après la rentrée",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-une-inscription-en-cours-d-annee.webp"
+    ],
+    "description": "Un parent et un jeune regardent deux tableaux avec une employée. Elle montre les horaires disponibles.",
+    "questions": [
+      "Quels documents regardent-ils ?",
+      "Qui montre les horaires ?",
+      "Quelles étapes peuvent rester à faire après la rentrée ?"
+    ],
+    "learner": "un parent qui vient d’arriver dans la région",
+    "partner": "une employée qui prépare les inscriptions",
+    "place": "au secrétariat",
+    "task": "Expliquez que votre enfant vient d’arriver. Demandez à partir de quand il peut rejoindre la classe.",
+    "model": "Nous venons de déménager ici. Est-ce que mon enfant peut commencer les cours cette semaine ?",
+    "reply": "Oui. Si le dossier est complet, il peut commencer jeudi.",
+    "captions": [
+      "Un parent et un jeune regardent deux tableaux avec une employée. Elle montre les horaires disponibles."
+    ]
+  },
+  {
+    "id": "demander-de-participer-a-une-visite-de-l-ecole",
+    "title": "Demander à participer à la visite de l’école",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-de-participer-a-une-visite-de-l-ecole.webp"
+    ],
+    "description": "Une personne à l’accueil montre le plan de l’école à une élève. Sur la carte, un repère marque un lieu.",
+    "questions": [
+      "Que représente le plan ?",
+      "Quel endroit montre l’employée ?",
+      "Que faut-il connaître avant de rejoindre la visite ?"
+    ],
+    "learner": "une élève qui veut découvrir l’école",
+    "partner": "une employée qui accueille la visite",
+    "place": "à l’accueil",
+    "task": "Demandez l’heure de la visite et le lieu où le groupe se retrouve.",
+    "model": "À quelle heure commence la visite ? Est-ce qu’on attend devant l’accueil ?",
+    "reply": "Oui, rendez-vous devant l’accueil vendredi à quatorze heures.",
+    "captions": [
+      "Une personne à l’accueil montre le plan de l’école à une élève. Sur la carte, un repère marque un lieu."
+    ]
   }
 ]

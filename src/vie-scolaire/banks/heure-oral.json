@@ -154,5 +154,89 @@
       "Ils attendent sur le banc devant la porte.",
       "Le professeur ouvre la salle de musique."
     ]
+  },
+  {
+    "id": "verifier-l-heure-d-ouverture-de-la-bibliotheque",
+    "title": "Vérifier à quelle heure ouvre la bibliothèque",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-verifier-l-heure-d-ouverture-de-la-bibliotheque-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-verifier-l-heure-d-ouverture-de-la-bibliotheque-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-verifier-l-heure-d-ouverture-de-la-bibliotheque-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-verifier-l-heure-d-ouverture-de-la-bibliotheque-04.webp"
+    ],
+    "description": "Un élève arrive à la bibliothèque avec son livre. La bibliothécaire lui montre l’horloge. Il vérifie l’heure sur sa montre. Il entre et rend son livre.",
+    "questions": [
+      "Quel objet l’élève apporte-t-il ?",
+      "Quelle heure indique l’horloge ?",
+      "Que fait l’élève à la dernière image ?"
+    ],
+    "learner": "un élève qui doit rendre un livre",
+    "partner": "une bibliothécaire qui ouvre la porte",
+    "place": "devant la bibliothèque",
+    "task": "Demandez à quelle heure ouvre la bibliothèque. Dites que vous avez un livre à rendre.",
+    "model": "La bibliothèque ouvre à trois heures ? J’ai un livre à rendre.",
+    "reply": "Oui, j’ouvre à trois heures. Tu peux le déposer au bureau.",
+    "captions": [
+      "Un élève arrive à la bibliothèque avec son livre.",
+      "La bibliothécaire lui montre l’horloge.",
+      "Il vérifie l’heure sur sa montre.",
+      "Il entre et rend son livre."
+    ]
+  },
+  {
+    "id": "attendre-le-tram-apres-les-cours",
+    "title": "Vérifier l’heure du tram",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-le-tram-apres-les-cours-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-le-tram-apres-les-cours-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-le-tram-apres-les-cours-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-le-tram-apres-les-cours-04.webp"
+    ],
+    "description": "Deux élèves arrivent à l’arrêt du tram. Ils regardent l’horloge et l’horaire. Ils attendent sur le banc. Le tram arrive et ils montent.",
+    "questions": [
+      "Où attendent les deux élèves ?",
+      "Quels objets les aident à vérifier l’heure ?",
+      "Quel véhicule prennent-ils ?"
+    ],
+    "learner": "un élève qui veut savoir quand arrive le tram",
+    "partner": "une camarade qui connaît l’horaire",
+    "place": "à l’arrêt du tram",
+    "task": "Demandez à quelle heure passe le tram. Proposez de vous asseoir pour attendre.",
+    "model": "Le tram arrive à quelle heure ? Il passe bientôt ? On peut attendre sur le banc.",
+    "reply": "Il passe dans cinq minutes. On peut s’asseoir ici.",
+    "captions": [
+      "Deux élèves arrivent à l’arrêt du tram.",
+      "Ils regardent l’horloge et l’horaire.",
+      "Ils attendent sur le banc.",
+      "Le tram arrive et ils montent."
+    ]
+  },
+  {
+    "id": "compter-cinq-minutes-de-travail",
+    "title": "Travailler pendant le temps d’un sablier",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-compter-cinq-minutes-de-travail-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-compter-cinq-minutes-de-travail-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-compter-cinq-minutes-de-travail-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-compter-cinq-minutes-de-travail-04.webp"
+    ],
+    "description": "Deux élèves ouvrent leur cahier. Une élève retourne le sablier. Ils travaillent pendant que le sable descend. Ils ferment leur cahier à la fin du temps.",
+    "questions": [
+      "Que préparent les élèves avant de travailler ?",
+      "Quel objet mesure le temps ?",
+      "Que font-ils quand le temps est fini ?"
+    ],
+    "learner": "un élève qui veut connaître la durée du travail",
+    "partner": "une camarade qui lance le sablier",
+    "place": "à une table de travail",
+    "task": "Demandez combien de temps vous avez. Dites quand vous arrêtez de travailler.",
+    "model": "On a cinq minutes ? J’arrête quand tout le sable est en bas.",
+    "reply": "Oui, on commence maintenant. Le sablier donne cinq minutes.",
+    "captions": [
+      "Deux élèves ouvrent leur cahier.",
+      "Une élève retourne le sablier.",
+      "Ils travaillent pendant que le sable descend.",
+      "Ils ferment leur cahier à la fin du temps."
+    ]
   }
 ]

@@ -154,5 +154,201 @@
       "Le garçon trouve la calculatrice.",
       "Les deux élèves mettent leurs affaires dans la trousse."
     ]
+  },
+  {
+    "id": "classer-les-feuilles-dans-un-classeur",
+    "title": "Ranger ses feuilles dans un classeur",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-classer-les-feuilles-dans-un-classeur-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-classer-les-feuilles-dans-un-classeur-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-classer-les-feuilles-dans-un-classeur-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-classer-les-feuilles-dans-un-classeur-04.webp"
+    ],
+    "description": "Deux élèves posent les feuilles près du classeur. L’une ouvre les anneaux. L’autre place les feuilles dans les anneaux. Elles ferment le classeur.",
+    "questions": [
+      "Quels objets sont sur la table ?",
+      "Qu’est-ce que l’élève ouvre ?",
+      "Dans quoi les deux élèves rangent-elles les feuilles ?"
+    ],
+    "learner": "une élève qui veut classer ses feuilles",
+    "partner": "une camarade qui sait ouvrir le classeur",
+    "place": "à la bibliothèque",
+    "task": "Demandez comment ouvrir les anneaux. Répétez la dernière étape.",
+    "model": "Je dois ouvrir les anneaux et mettre les feuilles ? Après, je ferme le classeur.",
+    "reply": "Oui. Ferme les anneaux avant de rabattre la couverture.",
+    "captions": [
+      "Deux élèves posent les feuilles près du classeur.",
+      "L’une ouvre les anneaux.",
+      "L’autre place les feuilles dans les anneaux.",
+      "Elles ferment le classeur."
+    ]
+  },
+  {
+    "id": "choisir-le-format-de-cahier",
+    "title": "Choisir un cahier qui entre dans le sac",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-format-de-cahier-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-format-de-cahier-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-format-de-cahier-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-format-de-cahier-04.webp"
+    ],
+    "description": "Un élève ouvre son sac. Sa camarade compare deux cahiers. Le garçon choisit le petit cahier et le range. Il ferme le sac.",
+    "questions": [
+      "Quel objet le garçon ouvre-t-il ?",
+      "Quels objets sa camarade montre-t-elle ?",
+      "Quel cahier le garçon range-t-il ?"
+    ],
+    "learner": "un élève qui veut ranger son cahier",
+    "partner": "une camarade qui propose deux tailles",
+    "place": "en classe",
+    "task": "Comparez les deux cahiers. Demandez lequel entre dans le sac.",
+    "model": "Le cahier bleu est grand. Le jaune entre dans mon sac ?",
+    "reply": "Oui, le jaune est plus petit. Essaie celui-là.",
+    "captions": [
+      "Un élève ouvre son sac.",
+      "Sa camarade compare deux cahiers.",
+      "Le garçon choisit le petit cahier et le range.",
+      "Il ferme le sac."
+    ]
+  },
+  {
+    "id": "choisir-un-pinceau-fin",
+    "title": "Choisir un pinceau fin pour tracer une ligne",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-un-pinceau-fin-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-un-pinceau-fin-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-un-pinceau-fin-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-un-pinceau-fin-04.webp"
+    ],
+    "description": "Une élève compare deux pinceaux. L’animatrice montre le pinceau fin. L’élève prend de la peinture bleue. Elle trace une ligne fine sur le dessin.",
+    "questions": [
+      "Quels outils l’élève compare-t-elle ?",
+      "Quel pinceau montre l’animatrice ?",
+      "De quelle couleur est la peinture du pot ?"
+    ],
+    "learner": "une élève qui veut peindre une ligne fine",
+    "partner": "une animatrice qui connaît le matériel",
+    "place": "dans l’atelier",
+    "task": "Demandez quel pinceau prendre pour une ligne fine. Vérifiez la couleur.",
+    "model": "Je prends le petit pinceau pour faire le trait ? Je le trempe dans le bleu ?",
+    "reply": "Oui, prends le pinceau fin et trempe juste la pointe dans la peinture.",
+    "captions": [
+      "Une élève compare deux pinceaux.",
+      "L’animatrice montre le pinceau fin.",
+      "L’élève prend de la peinture bleue.",
+      "Elle trace une ligne fine sur le dessin."
+    ]
+  },
+  {
+    "id": "ranger-les-crayons-de-couleur",
+    "title": "Ranger les crayons de couleur",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-les-crayons-de-couleur-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-les-crayons-de-couleur-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-les-crayons-de-couleur-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-les-crayons-de-couleur-04.webp"
+    ],
+    "description": "Les élèves voient des crayons sur la table. Une élève rassemble les crayons. Son camarade ouvre la boîte en bois. Ils mettent les crayons dans la boîte.",
+    "questions": [
+      "Quels objets sont sur la table ?",
+      "Qui ouvre la boîte en bois ?",
+      "Où sont les crayons à la fin ?"
+    ],
+    "learner": "une élève qui rassemble les crayons",
+    "partner": "un élève qui aide au rangement",
+    "place": "à la table de dessin",
+    "task": "Demandez à votre camarade d’ouvrir la boîte. Dites quels crayons vous allez ranger.",
+    "model": "Tu peux ouvrir la boîte ? Je vais y ranger tous les crayons de couleur.",
+    "reply": "Oui, je l’ouvre. Place les crayons côte à côte.",
+    "captions": [
+      "Les élèves voient des crayons sur la table.",
+      "Une élève rassemble les crayons.",
+      "Son camarade ouvre la boîte en bois.",
+      "Ils mettent les crayons dans la boîte."
+    ]
+  },
+  {
+    "id": "retrouver-le-couvercle-du-feutre",
+    "title": "Remettre le bouchon du feutre",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-le-couvercle-du-feutre-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-le-couvercle-du-feutre-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-le-couvercle-du-feutre-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-le-couvercle-du-feutre-04.webp"
+    ],
+    "description": "Une élève colorie son dessin au feutre rouge. Elle montre le feutre sans bouchon. Le garçon soulève la feuille et trouve le bouchon. L’élève ferme le feutre.",
+    "questions": [
+      "De quelle couleur est le feutre ?",
+      "Quel objet manque au feutre ?",
+      "Où le garçon trouve-t-il le bouchon ?"
+    ],
+    "learner": "une élève qui cherche le bouchon du feutre",
+    "partner": "un camarade qui cherche sous la feuille",
+    "place": "à la table de dessin",
+    "task": "Dites ce qui manque au feutre. Demandez à votre camarade où chercher.",
+    "model": "Où est le bouchon rouge ? Tu peux regarder sous la feuille ?",
+    "reply": "Oui, le bouchon est là. Tu peux fermer le feutre.",
+    "captions": [
+      "Une élève colorie son dessin au feutre rouge.",
+      "Elle montre le feutre sans bouchon.",
+      "Le garçon soulève la feuille et trouve le bouchon.",
+      "L’élève ferme le feutre."
+    ]
+  },
+  {
+    "id": "prendre-un-carnet-pour-le-jardin",
+    "title": "Apporter un carnet pour observer les plantes",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-prendre-un-carnet-pour-le-jardin-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-prendre-un-carnet-pour-le-jardin-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-prendre-un-carnet-pour-le-jardin-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-prendre-un-carnet-pour-le-jardin-04.webp"
+    ],
+    "description": "Deux personnes préparent un carnet et un crayon. L’une range le carnet dans son sac. Elles arrivent à la serre. Elles observent les plantes et dessinent dans le carnet.",
+    "questions": [
+      "Quels objets sont sur la table ?",
+      "Où vont les deux personnes ?",
+      "Que fait la personne avec le carnet dans la serre ?"
+    ],
+    "learner": "un élève qui observe les plantes",
+    "partner": "une adulte qui prépare le carnet",
+    "place": "au jardin de l’école",
+    "task": "Demandez quel matériel prendre. Dites ce que vous allez noter.",
+    "model": "Je prends un carnet et un crayon ? Je vais dessiner les feuilles et les fruits.",
+    "reply": "Oui, prends-les dans ton sac. Tu dessines les plantes dans la serre.",
+    "captions": [
+      "Deux personnes préparent un carnet et un crayon.",
+      "L’une range le carnet dans son sac.",
+      "Elles arrivent à la serre.",
+      "Elles observent les plantes et dessinent dans le carnet."
+    ]
+  },
+  {
+    "id": "rapporter-le-livre-de-la-bibliotheque",
+    "title": "Rapporter son livre à la bibliothèque",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-le-livre-de-la-bibliotheque-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-le-livre-de-la-bibliotheque-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-le-livre-de-la-bibliotheque-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-le-livre-de-la-bibliotheque-04.webp"
+    ],
+    "description": "Une élève prend son livre dans son sac. Elle va au bureau de la bibliothèque. Elle rend son livre à la bibliothécaire. La bibliothécaire range le livre sur son chariot.",
+    "questions": [
+      "Que sort l’élève de son sac ?",
+      "À qui donne-t-elle le livre ?",
+      "Sur quoi la bibliothécaire met-elle le livre ?"
+    ],
+    "learner": "une élève qui doit rendre un livre",
+    "partner": "une bibliothécaire qui reçoit les livres",
+    "place": "à la bibliothèque",
+    "task": "Dites que vous voulez rendre le livre. Demandez si vous pouvez en prendre un autre.",
+    "model": "Bonjour, je rends ce livre. Est-ce que je peux en prendre un autre ?",
+    "reply": "Oui. Pose le livre ici, puis tu peux en choisir un dans les rayons.",
+    "captions": [
+      "Une élève prend son livre dans son sac.",
+      "Elle va au bureau de la bibliothèque.",
+      "Elle rend son livre à la bibliothécaire.",
+      "La bibliothécaire range le livre sur son chariot."
+    ]
   }
 ]

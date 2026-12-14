@@ -212,5 +212,93 @@
     "captions": [
       "Deux élèves comparent un circuit bleu et un circuit rouge sur une carte."
     ]
+  },
+  {
+    "id": "proposer-un-rendez-vous-en-cas-de-separation",
+    "title": "Fixer un rendez-vous si le groupe se sépare",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-proposer-un-rendez-vous-en-cas-de-separation.webp"
+    ],
+    "description": "Deux personnes examinent le plan d’un parc animalier près de l’entrée. Une horloge est visible.",
+    "questions": [
+      "Que représente le plan ?",
+      "Quels points de repère voyez-vous ?",
+      "Comment transmettre un lieu et une heure précis ?"
+    ],
+    "learner": "un élève qui aide à guider la classe",
+    "partner": "une accompagnatrice qui vérifie le plan",
+    "place": "à l’entrée du parc",
+    "task": "Proposez un lieu facile à retrouver et fixez une heure de regroupement.",
+    "model": "Si quelqu’un se sépare du groupe, rendez-vous devant l’entrée, sous l’horloge, à midi. Je le dis à la classe avant de partir.",
+    "reply": "D’accord. Je montre aussi ce point sur le plan à chaque groupe.",
+    "captions": [
+      "Deux personnes examinent le plan d’un parc animalier près de l’entrée. Une horloge est visible."
+    ]
+  },
+  {
+    "id": "preparer-une-question-pour-le-guide",
+    "title": "Préparer une question pour la visite guidée",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-preparer-une-question-pour-le-guide.webp"
+    ],
+    "description": "Trois élèves ont des carnets ouverts dans un musée. Leur guide les écoute à côté d’une sculpture.",
+    "questions": [
+      "Où se trouve le groupe ?",
+      "Quel objet est exposé près de la guide ?",
+      "Quelle question les élèves peuvent-ils préparer à propos de l’œuvre ?"
+    ],
+    "learner": "un élève qui s’intéresse à la sculpture",
+    "partner": "une guide du musée",
+    "place": "dans la galerie",
+    "task": "Demandez de quand date l’œuvre et comment elle a été fabriquée. Reformulez un élément de la réponse.",
+    "model": "De quand date cette sculpture ? Est-ce que l’artiste l’a taillée directement dans la pierre ?",
+    "reply": "Oui, il l’a taillée dans le marbre. Elle a été créée à la fin du dix-neuvième siècle.",
+    "captions": [
+      "Trois élèves ont des carnets ouverts dans un musée. Leur guide les écoute à côté d’une sculpture."
+    ]
+  },
+  {
+    "id": "expliquer-la-regle-de-visite-au-groupe",
+    "title": "Expliquer la consigne sur les photos",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-expliquer-la-regle-de-visite-au-groupe.webp"
+    ],
+    "description": "Un accompagnateur montre un pictogramme d’appareil photo barré à deux élèves dans un musée.",
+    "questions": [
+      "Quel pictogramme montre l’accompagnateur ?",
+      "Quels objets les élèves portent-ils ?",
+      "Comment expliquer cette règle à quelqu’un qui arrive ?"
+    ],
+    "learner": "un élève qui aide à accueillir la classe",
+    "partner": "un camarade qui veut prendre une photo",
+    "place": "à l’entrée de la galerie",
+    "task": "Rappelez la règle et proposez une façon de garder un souvenir.",
+    "model": "Les photos sont interdites dans cette salle. On peut noter le titre de l’œuvre et acheter une carte à la sortie si on veut.",
+    "reply": "D’accord, je range mon appareil et je prendrai des notes.",
+    "captions": [
+      "Un accompagnateur montre un pictogramme d’appareil photo barré à deux élèves dans un musée."
+    ]
+  },
+  {
+    "id": "convenir-d-un-repas-adapte-a-tous",
+    "title": "Préparer un pique-nique adapté à la classe",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-convenir-d-un-repas-adapte-a-tous.webp"
+    ],
+    "description": "Deux élèves examinent des boîtes de repas et des dessins d’aliments. Une gourde est posée près des boîtes.",
+    "questions": [
+      "Quels aliments sont représentés ?",
+      "Quels objets les élèves comparent-ils ?",
+      "Comment demander les besoins du groupe avant de choisir ?"
+    ],
+    "learner": "une élève qui organise le repas",
+    "partner": "un camarade qui aide à choisir",
+    "place": "dans la salle de classe",
+    "task": "Proposez de demander les besoins alimentaires. Précisez comment indiquer ce que contient chaque boîte.",
+    "model": "Avant de commander, on demande si quelqu’un ne peut pas manger certains aliments. On écrit les ingrédients sur chaque boîte.",
+    "reply": "Oui, et on prévoit au moins une option végétarienne.",
+    "captions": [
+      "Deux élèves examinent des boîtes de repas et des dessins d’aliments. Une gourde est posée près des boîtes."
+    ]
   }
 ]

@@ -212,5 +212,181 @@
     "captions": [
       "Deux jeunes regardent un jeu de société. L’un montre le plateau et ses pions."
     ]
+  },
+  {
+    "id": "raconter-la-lecture-du-weekend",
+    "title": "Raconter sa lecture du week-end",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-la-lecture-du-weekend.webp"
+    ],
+    "description": "Un élève montre à son amie un livre avec un dragon sur la couverture.",
+    "questions": [
+      "Quel animal voit-on sur le livre ?",
+      "À qui montre-t-il le livre ?",
+      "Qu’est-ce qu’il peut raconter sur son histoire préférée ?"
+    ],
+    "learner": "un lecteur qui a aimé son roman",
+    "partner": "une amie qui cherche un livre",
+    "place": "près des casiers",
+    "task": "Parlez du livre que vous avez lu. Dites pourquoi vous le conseillez.",
+    "model": "J’ai lu ce livre dimanche. Le héros rencontre un dragon qui l’aide à rentrer chez lui. J’ai aimé l’histoire parce qu’ils deviennent amis.",
+    "reply": "Ça a l’air bien. Tu veux bien me le prêter quand tu auras fini ?",
+    "captions": [
+      "Un élève montre à son amie un livre avec un dragon sur la couverture."
+    ]
+  },
+  {
+    "id": "raconter-le-pique-nique-du-dimanche",
+    "title": "Raconter un pique-nique du dimanche",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-le-pique-nique-du-dimanche.webp"
+    ],
+    "description": "Deux jeunes regardent une photo de parc à table. Une boîte de repas est ouverte devant elles.",
+    "questions": [
+      "Que montre la photo ?",
+      "Quel objet voyez-vous sur la table ?",
+      "Quel détail peut-on raconter sur le repas ?"
+    ],
+    "learner": "une jeune qui a pique-niqué dimanche",
+    "partner": "une amie qui connaît le parc",
+    "place": "à l’école",
+    "task": "Dites où vous avez mangé. Racontez ce que vous avez fait après.",
+    "model": "Dimanche, j’ai mangé avec mes cousines au parc. Après, on a joué au ballon près des arbres.",
+    "reply": "J’aime bien ce parc. Tu y retournes souvent ?",
+    "captions": [
+      "Deux jeunes regardent une photo de parc à table. Une boîte de repas est ouverte devant elles."
+    ]
+  },
+  {
+    "id": "expliquer-un-retard-en-train",
+    "title": "Raconter un retard pendant le trajet du week-end",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-expliquer-un-retard-en-train.webp"
+    ],
+    "description": "Un jeune montre une photo de gare et un billet à son amie. Ils sont assis à table.",
+    "questions": [
+      "Que montre la photo ?",
+      "Quel autre document tient-il ?",
+      "Comment peut-il expliquer le retard ?"
+    ],
+    "learner": "un jeune dont le train est arrivé en retard",
+    "partner": "une amie qui demande de ses nouvelles",
+    "place": "à la cantine",
+    "task": "Expliquez combien de temps vous avez attendu. Dites ce que vous avez fait pendant l’attente.",
+    "model": "Le train avait vingt minutes de retard. J’ai attendu sur le quai et j’ai envoyé un message pour prévenir.",
+    "reply": "Qui t’attendait quand tu es arrivé ?",
+    "captions": [
+      "Un jeune montre une photo de gare et un billet à son amie. Ils sont assis à table."
+    ]
+  },
+  {
+    "id": "raconter-une-sortie-avec-son-chien",
+    "title": "Raconter sa promenade avec son chien",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-une-sortie-avec-son-chien.webp"
+    ],
+    "description": "Une jeune montre une photo de chien sur son téléphone. Une laisse est sur la table.",
+    "questions": [
+      "Quel animal voit-on sur l’écran ?",
+      "Quel objet est posé près du téléphone ?",
+      "Que peut-elle raconter sur la promenade ?"
+    ],
+    "learner": "une jeune qui a promené son chien",
+    "partner": "un ami qui veut connaître le chemin",
+    "place": "autour d’une table",
+    "task": "Décrivez le chemin et dites ce que votre chien a fait pendant la promenade.",
+    "model": "Samedi, j’ai promené mon chien dans le parc. Il s’est arrêté près d’un arbre et il a trouvé une balle.",
+    "reply": "Tu pourras me montrer le chemin la prochaine fois ?",
+    "captions": [
+      "Une jeune montre une photo de chien sur son téléphone. Une laisse est sur la table."
+    ]
+  },
+  {
+    "id": "raconter-une-visite-au-musee",
+    "title": "Raconter ce qu’on a vu au musée",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-une-visite-au-musee.webp"
+    ],
+    "description": "Une élève montre la photo d’un squelette de dinosaure à son camarade.",
+    "questions": [
+      "Que montre la photo ?",
+      "Comment l’élève présente-t-elle son souvenir ?",
+      "Quel détail pourrait-elle donner sur le dinosaure ?"
+    ],
+    "learner": "une élève qui est allée au musée",
+    "partner": "un camarade qui aime les dinosaures",
+    "place": "à l’école",
+    "task": "Racontez quand vous êtes allée au musée et ce qui vous a le plus étonnée.",
+    "model": "Samedi, j’ai vu un très grand squelette au musée. Sa tête était presque au-dessus de l’entrée.",
+    "reply": "Tu as aussi vu des fossiles ?",
+    "captions": [
+      "Une élève montre la photo d’un squelette de dinosaure à son camarade."
+    ]
+  },
+  {
+    "id": "decrire-le-bricolage-du-dimanche",
+    "title": "Raconter le bricolage du dimanche",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-decrire-le-bricolage-du-dimanche.webp"
+    ],
+    "description": "Un élève présente la photo d’un nichoir. Sa camarade tient un morceau de bois.",
+    "questions": [
+      "Quel objet est sur la photo ?",
+      "Quel matériau a-t-il utilisé ?",
+      "Quelles étapes peut-il raconter ?"
+    ],
+    "learner": "un élève qui a construit le nichoir",
+    "partner": "une camarade qui voudrait en fabriquer un",
+    "place": "à l’école",
+    "task": "Dites avec qui vous avez bricolé. Expliquez deux étapes de la fabrication.",
+    "model": "J’ai fabriqué un nichoir avec mon oncle. On a coupé les planches, puis on les a vissées.",
+    "reply": "Tu l’as suspendu dans ton jardin ?",
+    "captions": [
+      "Un élève présente la photo d’un nichoir. Sa camarade tient un morceau de bois."
+    ]
+  },
+  {
+    "id": "raconter-une-partie-a-la-patinoire",
+    "title": "Raconter une sortie à la patinoire",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-une-partie-a-la-patinoire.webp"
+    ],
+    "description": "Deux jeunes en vêtements chauds regardent la photo d’une patinoire. Des gants sont posés sur la table.",
+    "questions": [
+      "Que voit-on sur la photo ?",
+      "Quels vêtements les jeunes portent-ils ?",
+      "Que peut-on dire si l’on a patiné pour la première fois ?"
+    ],
+    "learner": "une jeune qui est allée patiner",
+    "partner": "un ami qui n’a jamais patiné",
+    "place": "dans la salle commune",
+    "task": "Racontez votre début à la patinoire et ce que vous avez réussi à faire ensuite.",
+    "model": "Au début, je tenais le bord. Après dix minutes, j’ai réussi à faire un tour toute seule.",
+    "reply": "Tu avais pris tes patins ou tu les as loués ?",
+    "captions": [
+      "Deux jeunes en vêtements chauds regardent la photo d’une patinoire. Des gants sont posés sur la table."
+    ]
+  },
+  {
+    "id": "raconter-une-visite-chez-un-cousin",
+    "title": "Raconter un repas en famille",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-une-visite-chez-un-cousin.webp"
+    ],
+    "description": "Un élève montre une photo de personnes réunies autour d’une table. Sa camarade l’écoute.",
+    "questions": [
+      "Que font les personnes sur la photo ?",
+      "À qui l’élève montre-t-il son souvenir ?",
+      "Quels détails du repas pourrait-il raconter ?"
+    ],
+    "learner": "un élève qui a rendu visite à son cousin",
+    "partner": "une camarade qui lui demande des nouvelles",
+    "place": "en classe",
+    "task": "Dites où vous avez mangé, avec qui et ce que vous avez apporté.",
+    "model": "Dimanche, j’ai déjeuné chez mon cousin avec sa famille. J’ai apporté une tarte aux pommes.",
+    "reply": "Vous avez fait une activité après le repas ?",
+    "captions": [
+      "Un élève montre une photo de personnes réunies autour d’une table. Sa camarade l’écoute."
+    ]
   }
 ]

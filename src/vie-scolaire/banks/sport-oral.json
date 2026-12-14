@@ -300,5 +300,93 @@
     "captions": [
       "Trois jeunes sont près d’une table de tennis de table. L’un tient une raquette et l’autre une balle."
     ]
+  },
+  {
+    "id": "apprendre-a-passer-le-ballon",
+    "title": "Demander comment faire une passe",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-apprendre-a-passer-le-ballon.webp"
+    ],
+    "description": "Deux élèves se font face dans le gymnase. L’un tient un ballon avec les deux mains.",
+    "questions": [
+      "Quel objet le joueur tient-il ?",
+      "Où se trouve l’autre joueur ?",
+      "Qu’est-ce qui permet de faire une passe facile à attraper ?"
+    ],
+    "learner": "une joueuse qui s’entraîne à passer",
+    "partner": "un camarade qui réceptionne le ballon",
+    "place": "dans le gymnase",
+    "task": "Demandez comment lancer la balle. Vérifiez où viser.",
+    "model": "Je lance avec les deux mains ? Je vise juste devant ta poitrine ?",
+    "reply": "Oui, comme ça je pourrai l’attraper devant moi.",
+    "captions": [
+      "Deux élèves se font face dans le gymnase. L’un tient un ballon avec les deux mains."
+    ]
+  },
+  {
+    "id": "organiser-un-depart-de-course",
+    "title": "Préparer le départ d’un relais",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-organiser-un-depart-de-course.webp"
+    ],
+    "description": "Deux jeunes se tiennent au départ d’une piste. L’entraîneur montre l’endroit où se placer.",
+    "questions": [
+      "Quel sport pratiquent les jeunes ?",
+      "À quoi servent les marques au sol ?",
+      "Que doivent-ils vérifier avant le départ ?"
+    ],
+    "learner": "un élève qui participe au relais",
+    "partner": "une camarade qui organise le départ",
+    "place": "sur la piste",
+    "task": "Demandez dans quel couloir commencer. Vérifiez qui prend le témoin.",
+    "model": "Je reste dans ce couloir ? Et c’est toi qui prends le témoin au départ ?",
+    "reply": "Oui. Je pars avec le témoin et je te le passe à la première ligne.",
+    "captions": [
+      "Deux jeunes se tiennent au départ d’une piste. L’entraîneur montre l’endroit où se placer."
+    ]
+  },
+  {
+    "id": "proposer-un-etirement-apres-le-match",
+    "title": "Proposer un étirement après le sport",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-proposer-un-etirement-apres-le-match.webp"
+    ],
+    "description": "Deux joueuses sont dans le gymnase. L’une place son bras devant elle pour montrer un étirement.",
+    "questions": [
+      "Quel mouvement la joueuse montre-t-elle ?",
+      "À quel moment de l’entraînement peut-on faire ce geste ?",
+      "Comment demander de revoir le mouvement ?"
+    ],
+    "learner": "une joueuse qui veut bien s’étirer",
+    "partner": "une camarade qui montre le mouvement",
+    "place": "près du mur du gymnase",
+    "task": "Demandez à refaire le mouvement lentement et vérifiez où placer le bras.",
+    "model": "Tu peux me remontrer l’étirement ? Mon bras doit passer devant moi ?",
+    "reply": "Oui. Place le bras devant toi et accompagne-le doucement avec l’autre main.",
+    "captions": [
+      "Deux joueuses sont dans le gymnase. L’une place son bras devant elle pour montrer un étirement."
+    ]
+  },
+  {
+    "id": "expliquer-qu-on-a-oublie-sa-tenue",
+    "title": "Expliquer qu’on a oublié sa tenue de sport",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-expliquer-qu-on-a-oublie-sa-tenue.webp"
+    ],
+    "description": "Un élève tient son sac ouvert près d’un banc. Une éducatrice lui montre une caisse de vêtements de sport.",
+    "questions": [
+      "À quel endroit sont les élèves ?",
+      "Que tient l’élève ?",
+      "Que lui indique l’éducatrice ?"
+    ],
+    "learner": "un élève qui a oublié sa tenue",
+    "partner": "une éducatrice qui prête du matériel",
+    "place": "devant le vestiaire",
+    "task": "Expliquez ce qui manque et demandez si vous pouvez emprunter une tenue.",
+    "model": "J’ai oublié mon tee-shirt de sport. Est-ce que je peux en emprunter un pour le cours ?",
+    "reply": "Oui, il y a un tee-shirt propre dans cette caisse. Tu le rapportes après le cours.",
+    "captions": [
+      "Un élève tient son sac ouvert près d’un banc. Une éducatrice lui montre une caisse de vêtements de sport."
+    ]
   }
 ]

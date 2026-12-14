@@ -212,5 +212,93 @@
     "captions": [
       "Deux personnes comparent des cartes de paysage près d’un présentoir."
     ]
+  },
+  {
+    "id": "acheter-une-entree-pour-une-exposition",
+    "title": "Demander une entrée pour une exposition",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-acheter-une-entree-pour-une-exposition.webp"
+    ],
+    "description": "Une visiteuse présente une image au guichet. L’employée montre plusieurs cartes.",
+    "questions": [
+      "À quel endroit sont les personnes ?",
+      "Que montre l’employée ?",
+      "Quelles informations demander avant de choisir une entrée ?"
+    ],
+    "learner": "une visiteuse qui va entrer au musée",
+    "partner": "une employée de la billetterie",
+    "place": "au guichet",
+    "task": "Demandez une entrée pour l’exposition et vérifiez à quelle heure elle ferme.",
+    "model": "Je voudrais une entrée pour l’exposition de paysages. À quelle heure ferme la salle ?",
+    "reply": "Voici votre billet. La salle ferme à dix-sept heures.",
+    "captions": [
+      "Une visiteuse présente une image au guichet. L’employée montre plusieurs cartes."
+    ]
+  },
+  {
+    "id": "preparer-une-excursion-a-velo",
+    "title": "Organiser une excursion à vélo",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-preparer-une-excursion-a-velo.webp"
+    ],
+    "description": "Deux personnes avec des vélos et des casques comparent les itinéraires sur une carte au bord d’un lac.",
+    "questions": [
+      "Quel moyen de transport utilisent-elles ?",
+      "Quels objets les accompagnent ?",
+      "Comment choisir un trajet adapté ?"
+    ],
+    "learner": "une personne qui découvre la région à vélo",
+    "partner": "un ami qui connaît les chemins",
+    "place": "près du lac",
+    "task": "Proposez un chemin court et demandez s’il y a un endroit où boire de l’eau.",
+    "model": "On prend le petit chemin au bord du lac ? Est-ce qu’on peut remplir les gourdes en route ?",
+    "reply": "Oui. Il y a une fontaine près du premier village.",
+    "captions": [
+      "Deux personnes avec des vélos et des casques comparent les itinéraires sur une carte au bord d’un lac."
+    ]
+  },
+  {
+    "id": "choisir-une-petite-sortie-en-famille",
+    "title": "Choisir une sortie de vacances en famille",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-une-petite-sortie-en-famille.webp"
+    ],
+    "description": "Trois personnes comparent des images de visites sur une table. L’une d’elles montre la photo d’un lieu.",
+    "questions": [
+      "Combien de choix voient-ils ?",
+      "Quels lieux sont sur les images ?",
+      "Qu’est-ce qui peut les aider à décider ?"
+    ],
+    "learner": "une personne qui propose la promenade",
+    "partner": "un parent qui connaît la durée des visites",
+    "place": "à la terrasse du logement",
+    "task": "Présentez deux activités. Choisissez celle qui prend le moins de temps.",
+    "model": "On peut visiter le musée ou se promener au parc. Le parc est plus près, on y va ce matin ?",
+    "reply": "Oui, on fait le parc ce matin et on garde le musée pour demain.",
+    "captions": [
+      "Trois personnes comparent des images de visites sur une table. L’une d’elles montre la photo d’un lieu."
+    ]
+  },
+  {
+    "id": "raconter-l-objet-rapporte-du-voyage",
+    "title": "Présenter un souvenir de vacances",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-l-objet-rapporte-du-voyage.webp"
+    ],
+    "description": "Un jeune montre un petit oiseau en bois à sa camarade. Une photo de paysage est sur la table.",
+    "questions": [
+      "Quel objet a-t-il rapporté ?",
+      "Que montre la photo ?",
+      "Que peut-il dire pour expliquer son choix ?"
+    ],
+    "learner": "un jeune qui revient de vacances",
+    "partner": "une camarade qui lui pose des questions",
+    "place": "à l’école",
+    "task": "Dites où vous avez trouvé le souvenir et à qui vous souhaitez l’offrir.",
+    "model": "J’ai trouvé cet oiseau en bois près d’un lac. Je vais l’offrir à mon frère, qui aime les oiseaux.",
+    "reply": "C’est un joli cadeau. La boutique est dans le village sur la photo ?",
+    "captions": [
+      "Un jeune montre un petit oiseau en bois à sa camarade. Une photo de paysage est sur la table."
+    ]
   }
 ]

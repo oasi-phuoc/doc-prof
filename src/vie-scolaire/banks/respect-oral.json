@@ -388,5 +388,71 @@
     "captions": [
       "Trois élèves discutent autour d’un dessin. Une élève tient la feuille et écoute son camarade."
     ]
+  },
+  {
+    "id": "refuser-de-partager-un-message-prive",
+    "title": "Refuser de transférer un message privé",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-refuser-de-partager-un-message-prive.webp"
+    ],
+    "description": "Deux élèves parlent autour d’un téléphone. L’une lève la main comme pour poser une limite.",
+    "questions": [
+      "Que tient l’élève ?",
+      "Quel geste fait sa camarade ?",
+      "Comment expliquer son refus sans se disputer ?"
+    ],
+    "learner": "une élève qui veut garder un message privé",
+    "partner": "un camarade qui propose de le transférer",
+    "place": "à une table de travail",
+    "task": "Expliquez pourquoi vous voulez garder le message privé et proposez de demander à son auteur.",
+    "model": "Je préfère qu’on ne transmette pas ce message, parce qu’il était destiné à nous deux. On peut demander à la personne qui l’a écrit avant de le partager.",
+    "reply": "D’accord. Je ne l’envoie à personne et on lui demande après le cours.",
+    "captions": [
+      "Deux élèves parlent autour d’un téléphone. L’une lève la main comme pour poser une limite."
+    ]
+  },
+  {
+    "id": "partager-une-place-a-la-cantine",
+    "title": "Libérer une place à la cantine",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-partager-une-place-a-la-cantine.webp"
+    ],
+    "description": "Dans la cantine, une élève déplace son sac pendant qu’un camarade arrive avec un plateau.",
+    "questions": [
+      "Qu’est-ce qui occupe le siège ?",
+      "Que tient la personne qui arrive ?",
+      "Comment l’inviter à s’asseoir avec le groupe ?"
+    ],
+    "learner": "une élève qui dispose d’une place à sa table",
+    "partner": "un camarade qui cherche où déjeuner",
+    "place": "à la cantine",
+    "task": "Invitez l’élève à se joindre à la table. Proposez de déplacer le sac.",
+    "model": "Tu peux t’asseoir avec nous. J’enlève mon sac du siège et je le mets sous la table.",
+    "reply": "Merci. Je pose mon plateau ici et je décale mon verre pour laisser de la place.",
+    "captions": [
+      "Dans la cantine, une élève déplace son sac pendant qu’un camarade arrive avec un plateau."
+    ]
+  },
+  {
+    "id": "respecter-le-materiel-d-un-autre-groupe",
+    "title": "Rendre le matériel emprunté à un autre groupe",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-respecter-le-materiel-d-un-autre-groupe.webp"
+    ],
+    "description": "Dans un atelier, un élève rapporte des pinceaux propres. Les autres personnes se trouvent près de l’étagère.",
+    "questions": [
+      "Quel matériel l’élève rapporte-t-il ?",
+      "Où pourrait-il le poser ?",
+      "Que faut-il signaler si un pinceau a été abîmé ?"
+    ],
+    "learner": "un élève qui rend les pinceaux",
+    "partner": "une élève du groupe qui les a prêtés",
+    "place": "dans l’atelier",
+    "task": "Remerciez l’autre groupe et expliquez comment vous avez laissé le matériel.",
+    "model": "Merci de nous avoir prêté vos pinceaux. Je les ai rincés. Je les mets à sécher ici, près des vôtres ?",
+    "reply": "Oui, pose-les dans le pot, sans appuyer sur les pointes.",
+    "captions": [
+      "Dans un atelier, un élève rapporte des pinceaux propres. Les autres personnes se trouvent près de l’étagère."
+    ]
   }
 ]

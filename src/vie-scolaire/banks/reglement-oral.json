@@ -312,5 +312,145 @@
       "L’enseignante ouvre la porte.",
       "L’élève entre et s’assoit à sa place."
     ]
+  },
+  {
+    "id": "regarder-ou-poser-son-manteau",
+    "title": "Accrocher son manteau avant le cours",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-regarder-ou-poser-son-manteau-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-regarder-ou-poser-son-manteau-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-regarder-ou-poser-son-manteau-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-regarder-ou-poser-son-manteau-04.webp"
+    ],
+    "description": "Deux élèves arrivent devant l’école. Une élève montre les crochets du vestiaire. Le garçon accroche son manteau. Les deux élèves entrent en classe.",
+    "questions": [
+      "Où les élèves arrivent-ils ?",
+      "Que montre l’élève à son camarade ?",
+      "Où vont-ils après avoir accroché le manteau ?"
+    ],
+    "learner": "un élève qui arrive avec son manteau",
+    "partner": "une camarade qui connaît le vestiaire",
+    "place": "près des crochets",
+    "task": "Demandez où accrocher votre manteau. Indiquez le crochet que vous choisissez.",
+    "model": "Je peux mettre mon manteau ici, au crochet rouge ?",
+    "reply": "Oui, le crochet rouge est libre.",
+    "captions": [
+      "Deux élèves arrivent devant l’école.",
+      "Une élève montre les crochets du vestiaire.",
+      "Le garçon accroche son manteau.",
+      "Les deux élèves entrent en classe."
+    ]
+  },
+  {
+    "id": "respecter-la-zone-sans-ballon",
+    "title": "Choisir l’endroit où jouer au ballon",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-respecter-la-zone-sans-ballon-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-respecter-la-zone-sans-ballon-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-respecter-la-zone-sans-ballon-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-respecter-la-zone-sans-ballon-04.webp"
+    ],
+    "description": "Un élève traverse la cour avec un ballon. Une élève lui montre le panneau « Ballon interdit ». Ils se rendent sur le terrain de basket. Les deux élèves jouent avec le ballon.",
+    "questions": [
+      "Quel objet le garçon tient-il ?",
+      "Que montre sa camarade ?",
+      "Où jouent-ils à la fin ?"
+    ],
+    "learner": "un élève qui cherche où faire du basket",
+    "partner": "une camarade qui connaît la cour",
+    "place": "près des bancs",
+    "task": "Demandez si vous pouvez jouer ici. Proposez d’aller sur le terrain.",
+    "model": "On peut jouer au ballon ici ? D’accord, on va sur le terrain de basket.",
+    "reply": "Il y a un panneau qui interdit le ballon ici. Le terrain est juste à côté.",
+    "captions": [
+      "Un élève traverse la cour avec un ballon.",
+      "Une élève lui montre le panneau « Ballon interdit ».",
+      "Ils se rendent sur le terrain de basket.",
+      "Les deux élèves jouent avec le ballon."
+    ]
+  },
+  {
+    "id": "fermer-le-robinet-de-la-classe",
+    "title": "Fermer le robinet après avoir lavé les pinceaux",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-fermer-le-robinet-de-la-classe-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fermer-le-robinet-de-la-classe-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fermer-le-robinet-de-la-classe-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fermer-le-robinet-de-la-classe-04.webp"
+    ],
+    "description": "Deux élèves rincent les pinceaux. Le garçon s’écarte et le robinet coule encore. L’élève lui montre l’eau et ferme le robinet. Ils rangent les pinceaux propres.",
+    "questions": [
+      "Que rincent les élèves ?",
+      "Qu’est-ce qui coule derrière eux ?",
+      "Où les élèves mettent-ils les pinceaux propres ?"
+    ],
+    "learner": "une élève qui voit couler l’eau",
+    "partner": "un camarade qui vient de finir de rincer",
+    "place": "près de l’évier de la classe",
+    "task": "Demandez à votre camarade de fermer le robinet. Dites où ranger les pinceaux.",
+    "model": "Tu peux fermer le robinet, s’il te plaît ? Après, on range les pinceaux dans le pot.",
+    "reply": "Oui. J’avais fini de rincer les miens.",
+    "captions": [
+      "Deux élèves rincent les pinceaux.",
+      "Le garçon s’écarte et le robinet coule encore.",
+      "L’élève lui montre l’eau et ferme le robinet.",
+      "Ils rangent les pinceaux propres."
+    ]
+  },
+  {
+    "id": "laisser-un-siege-libre-pour-la-classe",
+    "title": "Laisser un siège libre pour une autre élève",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-laisser-un-siege-libre-pour-la-classe-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-laisser-un-siege-libre-pour-la-classe-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-laisser-un-siege-libre-pour-la-classe-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-laisser-un-siege-libre-pour-la-classe-04.webp"
+    ],
+    "description": "Deux élèves arrivent dans l’auditorium. Le garçon pose son sac sur un siège. Sa camarade lui montre une autre élève qui arrive. Il met son sac sous le siège et l’élève s’assoit.",
+    "questions": [
+      "Où sont les élèves ?",
+      "Quel objet est posé sur le siège ?",
+      "Où le garçon range-t-il son sac à la fin ?"
+    ],
+    "learner": "une élève qui voit une personne chercher une place",
+    "partner": "un camarade qui a laissé son sac sur une chaise",
+    "place": "dans l’auditorium",
+    "task": "Demandez à votre camarade de libérer le siège. Montrez-lui où il peut mettre son sac.",
+    "model": "Tu peux mettre ton sac sous le siège ? Une élève cherche une place.",
+    "reply": "Oui. Je le mets par terre, sous mon siège.",
+    "captions": [
+      "Deux élèves arrivent dans l’auditorium.",
+      "Le garçon pose son sac sur un siège.",
+      "Sa camarade lui montre une autre élève qui arrive.",
+      "Il met son sac sous le siège et l’élève s’assoit."
+    ]
+  },
+  {
+    "id": "demander-avant-d-entrer-dans-le-local",
+    "title": "Demander la permission de prendre du matériel",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-avant-d-entrer-dans-le-local-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-avant-d-entrer-dans-le-local-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-avant-d-entrer-dans-le-local-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-avant-d-entrer-dans-le-local-04.webp"
+    ],
+    "description": "Un élève arrive devant le local de matériel. Il salue l’adulte avant d’entrer. Elle lui montre le papier sur l’étagère. L’élève prend le papier et l’adulte ferme la porte.",
+    "questions": [
+      "Où se trouve l’élève ?",
+      "Que lui montre l’adulte ?",
+      "Qui ferme la porte à la fin ?"
+    ],
+    "learner": "un élève qui a besoin de papier",
+    "partner": "une adulte qui s’occupe du matériel",
+    "place": "devant le local de matériel",
+    "task": "Demandez si vous pouvez entrer et prendre du papier.",
+    "model": "Bonjour, je peux prendre du papier pour la classe ?",
+    "reply": "Oui, tu peux entrer. Le papier est sur l’étagère du milieu.",
+    "captions": [
+      "Un élève arrive devant le local de matériel.",
+      "Il salue l’adulte avant d’entrer.",
+      "Elle lui montre le papier sur l’étagère.",
+      "L’élève prend le papier et l’adulte ferme la porte."
+    ]
   }
 ]

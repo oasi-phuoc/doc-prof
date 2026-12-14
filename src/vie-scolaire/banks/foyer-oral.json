@@ -407,5 +407,93 @@
     "captions": [
       "Un jeune montre l’étiquette d’un pull. L’étiquette indique un lavage à la main."
     ]
+  },
+  {
+    "id": "prevoir-un-repas-pour-deux-horaires",
+    "title": "Ranger les repas pour deux horaires différents",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-prevoir-un-repas-pour-deux-horaires.webp"
+    ],
+    "description": "Deux personnes tiennent des boîtes de repas dans la cuisine. L’une place sa boîte au réfrigérateur.",
+    "questions": [
+      "Où va la boîte de repas ?",
+      "Quel objet donne l’heure ?",
+      "Comment reconnaître les deux repas ?"
+    ],
+    "learner": "une personne qui rentre tard",
+    "partner": "un colocataire qui mange plus tôt",
+    "place": "dans la cuisine",
+    "task": "Dites vers quelle heure vous mangez. Demandez où garder votre repas.",
+    "model": "Je rentrerai après huit heures. Tu peux garder ma boîte dans le réfrigérateur ?",
+    "reply": "Oui. Je mets ta boîte sur l’étagère du haut.",
+    "captions": [
+      "Deux personnes tiennent des boîtes de repas dans la cuisine. L’une place sa boîte au réfrigérateur."
+    ]
+  },
+  {
+    "id": "apprendre-a-changer-le-sac-de-la-poubelle",
+    "title": "Remplacer le sac de la poubelle",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-apprendre-a-changer-le-sac-de-la-poubelle.webp"
+    ],
+    "description": "Un jeune adulte montre un sac ouvert. Sa colocataire ouvre le couvercle de la poubelle.",
+    "questions": [
+      "Quels objets les deux personnes tiennent-elles ?",
+      "Par où doit entrer le sac ?",
+      "Comment éviter que le sac tombe au fond ?"
+    ],
+    "learner": "une personne qui veut mettre un nouveau sac",
+    "partner": "une colocataire qui montre comment faire",
+    "place": "près de la poubelle",
+    "task": "Demandez comment placer le sac et vérifiez quelle taille utiliser.",
+    "model": "Je prends le grand sac et je replie le haut sur le bord ?",
+    "reply": "Oui, le grand sac va dans cette poubelle. Replie bien le bord.",
+    "captions": [
+      "Un jeune adulte montre un sac ouvert. Sa colocataire ouvre le couvercle de la poubelle."
+    ]
+  },
+  {
+    "id": "faire-le-tri-des-boites-alimentaires",
+    "title": "Ranger les boîtes et leurs couvercles",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-faire-le-tri-des-boites-alimentaires.webp"
+    ],
+    "description": "Deux jeunes associent des boîtes propres avec leurs couvercles devant un placard.",
+    "questions": [
+      "Quels objets rangent-ils ?",
+      "Qu’est-ce que la jeune tient dans la main ?",
+      "Comment les retrouver facilement après ?"
+    ],
+    "learner": "une personne qui veut ranger les boîtes",
+    "partner": "un colocataire qui aide",
+    "place": "devant le placard de cuisine",
+    "task": "Proposez une façon de ranger les couvercles et de séparer les tailles.",
+    "model": "Je mets les petites boîtes ensemble et les grandes sur l’autre étagère. Tu ranges les couvercles debout ?",
+    "reply": "D’accord. On pourra prendre le bon couvercle sans sortir toutes les boîtes.",
+    "captions": [
+      "Deux jeunes associent des boîtes propres avec leurs couvercles devant un placard."
+    ]
+  },
+  {
+    "id": "accord-sur-la-lumiere-dans-le-couloir",
+    "title": "Se mettre d’accord sur la lumière du couloir",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-accord-sur-la-lumiere-dans-le-couloir.webp"
+    ],
+    "description": "Une jeune est près de l’interrupteur. Son colocataire indique le couloir qui mène à une porte éclairée.",
+    "questions": [
+      "Où se trouvent-ils ?",
+      "À quoi la jeune peut-elle toucher ?",
+      "Pourquoi laisser la lumière allumée quelques instants ?"
+    ],
+    "learner": "une personne qui veut éteindre la lumière",
+    "partner": "un colocataire qui n’a pas encore fini de passer",
+    "place": "dans le couloir",
+    "task": "Demandez si vous pouvez éteindre. Convenez du moment pour le faire.",
+    "model": "Je peux éteindre maintenant ou tu as encore besoin de lumière ?",
+    "reply": "Attends que je sois devant ma porte. Après, tu peux éteindre.",
+    "captions": [
+      "Une jeune est près de l’interrupteur. Son colocataire indique le couloir qui mène à une porte éclairée."
+    ]
   }
 ]

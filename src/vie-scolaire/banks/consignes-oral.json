@@ -210,5 +210,89 @@
       "Sa camarade relie le ballon au panier de basket.",
       "Les deux élèves montrent la feuille terminée."
     ]
+  },
+  {
+    "id": "decouper-sur-les-pointilles",
+    "title": "Découper une feuille sur les pointillés",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-decouper-sur-les-pointilles-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-decouper-sur-les-pointilles-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-decouper-sur-les-pointilles-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-decouper-sur-les-pointilles-04.webp"
+    ],
+    "description": "L’élève montre une ligne en pointillés et une paire de ciseaux. Elle place les ciseaux sur la ligne. Elle découpe la feuille en suivant la ligne. Elle montre les deux morceaux de papier.",
+    "questions": [
+      "Quel outil tient l’élève ?",
+      "Où commencent les ciseaux ?",
+      "Combien de morceaux de papier montre-t-elle ?"
+    ],
+    "learner": "un élève qui va découper la feuille",
+    "partner": "une camarade qui a écouté la consigne",
+    "place": "dans la salle d’arts",
+    "task": "Demandez où couper. Dites combien de morceaux vous aurez.",
+    "model": "Je coupe sur la ligne en pointillés ? D’accord, j’aurai deux morceaux.",
+    "reply": "Oui. Suis les petits traits jusqu’au bout de la feuille.",
+    "captions": [
+      "L’élève montre une ligne en pointillés et une paire de ciseaux.",
+      "Elle place les ciseaux sur la ligne.",
+      "Elle découpe la feuille en suivant la ligne.",
+      "Elle montre les deux morceaux de papier."
+    ]
+  },
+  {
+    "id": "numeroter-les-images-dans-l-ordre",
+    "title": "Mettre les étapes d’une plante dans l’ordre",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-numeroter-les-images-dans-l-ordre-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-numeroter-les-images-dans-l-ordre-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-numeroter-les-images-dans-l-ordre-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-numeroter-les-images-dans-l-ordre-04.webp"
+    ],
+    "description": "Deux élèves regardent trois images. Ils placent la graine, puis la pousse, puis la fleur. Ils mettent un papier de couleur sous chaque image. Ils montrent les images à l’enseignante.",
+    "questions": [
+      "Quelles sont les trois images ?",
+      "Quelle image vient en premier ?",
+      "À qui les élèves montrent-ils leur travail ?"
+    ],
+    "learner": "une élève qui doit ordonner les images",
+    "partner": "un camarade qui connaît les étapes",
+    "place": "en classe",
+    "task": "Nommez l’image à mettre en premier. Dites ce qui vient après.",
+    "model": "D’abord la graine. Ensuite la petite pousse. À la fin, la fleur.",
+    "reply": "Oui, on met un papier sous chaque image pour repérer l’ordre.",
+    "captions": [
+      "Deux élèves regardent trois images.",
+      "Ils placent la graine, puis la pousse, puis la fleur.",
+      "Ils mettent un papier de couleur sous chaque image.",
+      "Ils montrent les images à l’enseignante."
+    ]
+  },
+  {
+    "id": "copier-le-modele-sur-sa-feuille",
+    "title": "Copier le dessin de la maison",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-copier-le-modele-sur-sa-feuille-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-copier-le-modele-sur-sa-feuille-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-copier-le-modele-sur-sa-feuille-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-copier-le-modele-sur-sa-feuille-04.webp"
+    ],
+    "description": "L’enseignante pose le modèle sur la table. Une élève place une feuille blanche près du modèle. Son camarade recopie la maison. Les élèves montrent leurs dessins à l’enseignante.",
+    "questions": [
+      "Que voit-on sur le modèle ?",
+      "Où l’élève pose-t-elle la feuille blanche ?",
+      "Que montrent les élèves à la fin ?"
+    ],
+    "learner": "un élève qui doit copier la maison",
+    "partner": "une camarade qui voit bien le modèle",
+    "place": "dans l’atelier",
+    "task": "Demandez quelle forme dessiner pour le toit. Expliquez ce que vous faites ensuite.",
+    "model": "Je dessine un triangle pour le toit ? Après, je trace le carré sous le toit.",
+    "reply": "Oui, regarde le modèle. Le triangle est au-dessus du carré.",
+    "captions": [
+      "L’enseignante pose le modèle sur la table.",
+      "Une élève place une feuille blanche près du modèle.",
+      "Son camarade recopie la maison.",
+      "Les élèves montrent leurs dessins à l’enseignante."
+    ]
   }
 ]

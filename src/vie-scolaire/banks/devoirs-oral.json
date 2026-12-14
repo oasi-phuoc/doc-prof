@@ -319,5 +319,93 @@
     "captions": [
       "Deux élèves regardent une chemise bleue. Un sac et un cahier ouvert sont sur la table."
     ]
+  },
+  {
+    "id": "choisir-un-dictionnaire-pour-le-devoir",
+    "title": "Choisir un dictionnaire pour son devoir",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-un-dictionnaire-pour-le-devoir.webp"
+    ],
+    "description": "Un élève et une bibliothécaire regardent deux livres ouverts à la bibliothèque.",
+    "questions": [
+      "Quels documents comparent-ils ?",
+      "Dans lequel voit-on des dessins simples ?",
+      "Pourquoi les dessins peuvent-ils être utiles ?"
+    ],
+    "learner": "un élève qui cherche des mots pour son devoir",
+    "partner": "une bibliothécaire qui connaît les dictionnaires",
+    "place": "à la bibliothèque",
+    "task": "Expliquez quels mots vous cherchez et demandez quel livre prendre.",
+    "model": "Je cherche des mots sur les transports. Le dictionnaire avec les images peut m’aider ?",
+    "reply": "Oui. Regarde la page du vélo. Tu peux prendre ce dictionnaire pour ton devoir.",
+    "captions": [
+      "Un élève et une bibliothécaire regardent deux livres ouverts à la bibliothèque."
+    ]
+  },
+  {
+    "id": "rattraper-les-devoirs-apres-une-absence",
+    "title": "Noter les devoirs après une absence",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-rattraper-les-devoirs-apres-une-absence.webp"
+    ],
+    "description": "Une élève arrive avec son sac. Un camarade lui tend une note devant des cahiers ouverts.",
+    "questions": [
+      "Quel objet la jeune porte-t-elle ?",
+      "Que lui tend son camarade ?",
+      "Quelles informations doit-elle noter pour rattraper son absence ?"
+    ],
+    "learner": "une élève qui était absente",
+    "partner": "un camarade qui a noté les devoirs",
+    "place": "dans la classe",
+    "task": "Demandez quel exercice faire et à quelle date le rendre.",
+    "model": "J’étais absente hier. Quel exercice est-ce que je dois faire ? Je le rends demain ?",
+    "reply": "Fais le deuxième exercice de la fiche. Tu le rends jeudi matin.",
+    "captions": [
+      "Une élève arrive avec son sac. Un camarade lui tend une note devant des cahiers ouverts."
+    ]
+  },
+  {
+    "id": "verifier-les-consignes-de-presentation",
+    "title": "Vérifier la présentation d’un devoir écrit",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-verifier-les-consignes-de-presentation.webp"
+    ],
+    "description": "Deux élèves comparent une page avec des lignes et une page avec des titres de couleur.",
+    "questions": [
+      "Quelle différence voient-ils entre les pages ?",
+      "Quels repères aident à lire le document ?",
+      "Que peut-on vérifier avant de rendre le travail ?"
+    ],
+    "learner": "un élève qui relit la mise en page",
+    "partner": "une camarade qui l’a déjà terminée",
+    "place": "à une table de travail",
+    "task": "Demandez où écrire le titre et s’il faut laisser une ligne vide.",
+    "model": "Je mets le titre en haut ? Est-ce que je laisse une ligne vide avant le premier paragraphe ?",
+    "reply": "Oui. Le titre va en haut et on laisse une ligne avant de commencer.",
+    "captions": [
+      "Deux élèves comparent une page avec des lignes et une page avec des titres de couleur."
+    ]
+  },
+  {
+    "id": "proposer-un-appel-pour-reviser",
+    "title": "Fixer un appel de révision",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-proposer-un-appel-pour-reviser.webp"
+    ],
+    "description": "Deux élèves se préparent à réviser. Un élève tient son téléphone, sa camarade regarde un calendrier.",
+    "questions": [
+      "Que tient l’élève ?",
+      "Quel document sa camarade montre-t-elle ?",
+      "Quelles informations faut-il fixer pour se retrouver en ligne ?"
+    ],
+    "learner": "un élève qui propose de réviser à distance",
+    "partner": "une camarade qui connaît ses disponibilités",
+    "place": "près de la bibliothèque",
+    "task": "Proposez un jour et une heure pour réviser ensemble par téléphone.",
+    "model": "Tu as vingt minutes demain à dix-huit heures ? On peut refaire le premier exercice par téléphone.",
+    "reply": "Oui, dix-huit heures me va. Je prépare mon cahier avant l’appel.",
+    "captions": [
+      "Deux élèves se préparent à réviser. Un élève tient son téléphone, sa camarade regarde un calendrier."
+    ]
   }
 ]
