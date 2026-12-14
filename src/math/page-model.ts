@@ -1,9 +1,8 @@
-import { BLOCK_SEED_STEP } from './rng'
+import { BLOCK_SEED_STEP, PAGE_SEED_STEP } from './rng'
 import { countingTypes } from './counting'
 import { CHOCOLATE_PORTION_MAX, normalizeLegacyDessertBlock, pictureMathTypes } from './arithmetic-pictures'
 import { CONNECT_NUMBERS, NUMBER_DRAWING_COUNT } from './number-reading'
 import { LARGE_COLLECTIONS, numberWorkshopAnswer, squareCollection } from './numeracy-workshop'
-import { decimalColumnDefaults, isDecimalColumnDivision } from './column-arith'
 import { FORMES_VOCABULARY, LEGACY_SHAPE_FAMILY_THEORY, mathGlossaryBank } from './glossary-banks'
 import { POINT_CLOUD_WORKSHOP } from './geometry-workshop'
 import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
@@ -56,6 +55,12 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     sheetTitle: page.sheetTitle,
     answerLineHeightPx: page.answerLineHeightPx,
     pointsPerQuestion: page.pointsPerQuestion,
+    orderAscending: page.orderAscending,
+    soutienExcludeWords: page.soutienExcludeWords,
+    soutienType1Words: page.soutienType1Words,
+    soutienType5Words: page.soutienType5Words,
+    soutienType5Articles: page.soutienType5Articles,
+    soutienLevel: page.soutienLevel,
     correctionInstruction: page.correctionInstruction,
     track: page.track,
     verbGroup: page.verbGroup,
@@ -293,51 +298,14 @@ export function pageBlocks(page: PageConfig): ExerciseBlock[] {
 }
 
 export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig {
-  return { ...page, ...block,
-    // Question overrides are attached to the exercise, including when it has no overrides yet.
-    libreId: block.libreId, libreItems: block.libreItems, libreInstruction: block.libreInstruction, a5RightLibre: block.a5RightLibre,
-    contentSeed: block.contentSeed, contentSeedTwin: block.contentSeedTwin,
-    phraseItems: block.phraseItems, phraseInstruction: block.phraseInstruction,
-    problemDraftGrids: block.problemDraftGrids, oralAnswerModes: block.oralAnswerModes,
-    tcfExercise: block.tcfExercise, tcfFormModes: block.tcfFormModes,
-    tcfPageBreakAfter: block.tcfPageBreakAfter, tcfQuestionPageBreakBefore: block.tcfQuestionPageBreakBefore,
-    correctionInstruction: block.correctionInstruction, countingFrenchCase: block.countingFrenchCase, countingCollectionTemplate: block.countingCollectionTemplate, logistiqueBankRevision: block.logistiqueBankRevision, logistiqueTheoryView: block.logistiqueTheoryView, logistiqueSelection: block.logistiqueSelection, logistiqueEvaluation: block.logistiqueEvaluation, logistiqueGapMode: block.logistiqueGapMode, logistiquePresentation: block.logistiquePresentation, logistiqueWordingMode: block.logistiqueWordingMode, phraseCategories: block.phraseCategories, phraseImageLabels:block.phraseImageLabels, phraseImageShownCategories:block.phraseImageShownCategories, phraseSentenceType:block.phraseSentenceType, phraseVoice:block.phraseVoice, grammarCoLevel: block.grammarCoLevel, grammarCoAudioId: block.grammarCoAudioId,
-    grammarCoFormat: block.grammarCoFormat, grammarCoStatementSelection: block.grammarCoStatementSelection,
-    logistiquePqInterviewSubject: block.logistiquePqInterviewSubject,
-    societeCoStatements: block.societeCoStatements,
-    societeSupportId: block.societeSupportId,
-    grammarVocabRecall: block.grammarVocabRecall, completionPresentation: block.completionPresentation,
-    grammarLevel:block.grammarLevel,grammarActivityId:block.grammarActivityId,grammarPresentation:block.grammarPresentation,
-    grammarBankRevision:block.grammarBankRevision,grammarSnapshot:block.grammarSnapshot,grammarPreview:block.grammarPreview,
-    grammarSupportId: block.grammarSupportId,
-    grammarDocumentCount:block.grammarDocumentCount,grammarPageBreakAfterQuestionIds:block.grammarPageBreakAfterQuestionIds,
-    grammarScenarioExercises: block.grammarScenarioExercises,
-    countingCollectionQuantities: block.countingCollectionQuantities,
-    countingChoiceCount: block.countingChoiceCount,
-    decimalLineKnownCount: block.decimalLineKnownCount,
-    divisionWithRemainder: block.divisionWithRemainder,
-    numberDrawingMode: block.numberDrawingMode,
-    numberDrawingTemplateId: block.numberDrawingTemplateId,
-    etreTheoryLayout: block.etreTheoryLayout,
-    studyTableWidths: block.studyTableWidths,
-    ...((decimalColumnDefaults(block.exerciseType) || isDecimalColumnDivision(block.exerciseType)) && {
-      numberLibre: block.numberLibre, numberDecimals: block.numberDecimals,
-      numberMin: block.numberMin, numberMax: block.numberMax, numberResultMax: block.numberResultMax,
-      numberSecondMin: block.numberSecondMin, numberSecondMax: block.numberSecondMax,
-      numberDecimalPlacesMin: block.numberDecimalPlacesMin, numberDecimalPlaces: block.numberDecimalPlaces,
-      numberSecondDecimalPlacesMin: block.numberSecondDecimalPlacesMin, numberSecondDecimalPlaces: block.numberSecondDecimalPlaces,
-      additionColumnDigits: block.additionColumnDigits,
-    }),
-    realMapId: block.realMapId, realMapColumns: block.realMapColumns, realMapRows: block.realMapRows,
-    realMapNotation: block.realMapNotation, realMapQuestionCount: block.realMapQuestionCount,
-    parkPerimeterScene: block.parkPerimeterScene,
-    townMapScene: block.townMapScene,
-    townMapPresentation: block.townMapPresentation,
-    santePainFormat: block.santePainFormat,
-    santePainComprehensionFormat: block.santePainComprehensionFormat,
-    santePeLines: block.santePeLines,
-    schoolSupportId: block.schoolSupportId,
-    mathTheoryStepNumbering: block.mathTheoryStepNumbering, extraBlocks:undefined }
+  // Everything else belongs to the activity, even when it is the first one on the sheet.
+  return {
+    ...block,
+    domain: page.domain,
+    worksheetPaper: page.worksheetPaper,
+    customMathAssessment: page.customMathAssessment,
+    customFrenchAssessment: page.customFrenchAssessment,
+  }
 }
 
 export function setPageBlock(page: PageConfig, blockIndex: number, patch: Partial<ExerciseBlock>): PageConfig {
@@ -368,20 +336,33 @@ export function addPageBlock(page: PageConfig, block: ExerciseBlock): PageConfig
   return { ...page, extraBlocks: [...(page.extraBlocks ?? []), block] }
 }
 
-function preserveBlockDraw(block: ExerciseBlock, movedBy: number): ExerciseBlock {
-  const offset = movedBy * BLOCK_SEED_STEP
+function offsetExerciseDraw(block: ExerciseBlock, offset: number): ExerciseBlock {
   return {
     ...block,
-    contentSeed: (block.contentSeed ?? 0) - offset,
-    contentSeedTwin: block.contentSeedTwin == null ? undefined : block.contentSeedTwin - offset,
+    contentSeed: (block.contentSeed ?? 0) + offset,
+    contentSeedTwin: block.contentSeedTwin == null ? undefined : block.contentSeedTwin + offset,
   }
+}
+
+function offsetPageDraw(page: PageConfig, offset: number): PageConfig {
+  return replacePageBlocks(page, pageBlocks(page).map(block => offsetExerciseDraw(block, offset)))
+}
+
+/** Alter the document structure while keeping the draws of the pages that move. */
+export function insertWorksheetPage(pages: PageConfig[], index: number, page: PageConfig): PageConfig[] {
+  return [...pages.slice(0, index), page, ...pages.slice(index).map(entry => offsetPageDraw(entry, -PAGE_SEED_STEP))]
+}
+
+export function removeWorksheetPage(pages: PageConfig[], index: number): PageConfig[] {
+  if (pages.length <= 1 || index < 0 || index >= pages.length) return pages
+  return [...pages.slice(0, index), ...pages.slice(index + 1).map(page => offsetPageDraw(page, PAGE_SEED_STEP))]
 }
 
 /** Ajoute des blocs avant une activité sans changer le tirage des activités décalées. */
 export function insertPageBlocks(page: PageConfig, blockIndex: number, inserted: ExerciseBlock[]): PageConfig {
   if (!inserted.length) return page
   const blocks = pageBlocks(page)
-  const following = blocks.slice(blockIndex).map((block) => preserveBlockDraw(block, inserted.length))
+  const following = blocks.slice(blockIndex).map((block) => offsetExerciseDraw(block, -inserted.length * BLOCK_SEED_STEP))
   return replacePageBlocks(page, [...blocks.slice(0, blockIndex), ...inserted, ...following])
 }
 
@@ -404,10 +385,9 @@ export function removePageBlock(
 ): PageConfig {
   const blocks = numbers ? pageBlocks(stampExerciseNumbers(page, numbers)) : pageBlocks(page)
   if (blocks.length <= 1 || blockIndex < 0 || blockIndex >= blocks.length) return page
-  const insertedTheory = page.domain === 'grammaire' && blocks[blockIndex]?.exerciseNo === 0
   return replacePageBlocks(page, [
     ...blocks.slice(0, blockIndex),
-    ...blocks.slice(blockIndex + 1).map((block) => insertedTheory ? preserveBlockDraw(block, -1) : block),
+    ...blocks.slice(blockIndex + 1).map((block) => offsetExerciseDraw(block, BLOCK_SEED_STEP)),
   ])
 }
 

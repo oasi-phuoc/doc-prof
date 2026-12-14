@@ -67,6 +67,8 @@ export function pageForA5Half(page: PageConfig, half: 'left' | 'right'): PageCon
       : block.libreItems
     next = setPageBlock(next, index, {
       contentSeed: seed,
+      contentSeedTwin: undefined,
+      a5RightLibre: undefined,
       count: rightLibre?.count ?? block.count,
       calliText: undefined,
       gameEntries: undefined,

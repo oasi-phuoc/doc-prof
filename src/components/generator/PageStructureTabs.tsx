@@ -1,9 +1,7 @@
 import { createPortal } from 'react-dom'
 import { isTheoryMenuType, typeMenuChoicesForBlock } from './generator-derived'
-import { hasLockedItems } from '@/components/generator/libre/flat-items'
 import { TabRemoveButton } from '@/components/generator/TabRemoveButton'
 import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
-import { removePageBlock } from '@/math/page-model'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import type { Dispatch, SetStateAction } from 'react'
 import type { ExerciseBlock, PageConfig, WorksheetPage } from '@/math/types'
@@ -14,7 +12,6 @@ export type PageStructureTabsProps = {
   safeSheetIndex: number
   setSheetIndex: (index: number) => void
   setBlockIndex: Dispatch<SetStateAction<number>>
-  setPages: Dispatch<SetStateAction<PageConfig[]>>
   pageIndex: number
   pageExerciseBlocks: ExerciseBlock[]
   safeBlockIndex: number
@@ -26,6 +23,7 @@ export type PageStructureTabsProps = {
   addPage: () => void
   addExerciseOnPage: () => void
   removePage: (configIdx: number) => void
+  removeExercise: (blockIndex: number) => void
   mobileStructureTarget?: HTMLDivElement | null
 }
 
@@ -55,7 +53,6 @@ export function PageStructureTabs({
   safeSheetIndex,
   setSheetIndex,
   setBlockIndex,
-  setPages,
   pageIndex,
   pageExerciseBlocks,
   safeBlockIndex,
@@ -67,6 +64,7 @@ export function PageStructureTabs({
   addPage,
   addExerciseOnPage,
   removePage,
+  removeExercise,
   mobileStructureTarget,
 }: PageStructureTabsProps) {
   const placement = pages[pageIndex]?.domain === 'tpf' && pages.some((page) => tpfPlacementTask(page.exerciseType))
@@ -75,15 +73,6 @@ export function PageStructureTabs({
   const renderedBlocks = new Map(worksheets
     .filter((sheet, index) => (sheet.configIndex ?? index) === activeConfig)
     .flatMap((sheet) => sheet.blocks.map((block, index) => [block.sourceBlockIndex ?? index, block] as const)).reverse())
-
-  function removeExercise() {
-    const block = pageExerciseBlocks[safeBlockIndex]
-    if (block && hasLockedItems(block) &&
-      !window.confirm('Retirer cet exercice et ses questions verrouillées ?')) return
-    setPages((current) => current.map((page, index) =>
-      index === pageIndex ? removePageBlock(page, safeBlockIndex) : page))
-    setBlockIndex(Math.max(0, safeBlockIndex - 1))
-  }
 
   const entries = worksheetPageEntries(worksheets, safeSheetIndex)
   const exercises = pageExerciseBlocks.map((block, index) => {
@@ -112,7 +101,7 @@ export function PageStructureTabs({
             <div className="generator-mobile-structure" role="group" aria-label="Structure de la fiche">
               <button type="button" onClick={addPage}>Ajouter une page</button>
               {canAddExercise && <button type="button" onClick={addExerciseOnPage}>Ajouter un exercice</button>}
-              {canRemoveExercise && <button type="button" onClick={removeExercise}>Retirer cet exercice</button>}
+              {canRemoveExercise && <button type="button" onClick={() => removeExercise(safeBlockIndex)}>Retirer cet exercice</button>}
               {pages.length > 1 && <button type="button" onClick={() => removePage(pageIndex)}>Retirer cette page</button>}
             </div>,
             mobileStructureTarget,
@@ -149,7 +138,7 @@ export function PageStructureTabs({
                   <span className="tab-number">{short}</span>
                 </button>
               ))}
-              {canRemoveExercise && <TabRemoveButton label="Retirer cet exercice" onRemove={removeExercise} />}
+              {canRemoveExercise && <TabRemoveButton label="Retirer cet exercice" onRemove={() => removeExercise(safeBlockIndex)} />}
             </div>
           )}
         </>

@@ -395,7 +395,7 @@ export function LibreActivityEditor({
   }
   function redrawQuestions(target?: string) {
     if (!(independentEvaluation || storyEvaluation) || !logistiqueQuestionType || !questions) {
-      onRegenerateBlock?.(safeBlockIndex, target ? halfEditor?.value : undefined, target)
+      onRegenerateBlock?.(safeBlockIndex, halfEditor?.value, target)
       return
     }
     const items = identifyItems(questions.items, editedActivityId)

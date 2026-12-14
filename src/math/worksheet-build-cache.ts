@@ -1,4 +1,17 @@
-import type { ExerciseBlock, MathItem, PageConfig, WorksheetBlock, WorksheetPage } from './types'
+import type { TcfExercise } from '@/tcf/types'
+import type { AlgebraGiven, ExerciseBlock, MathItem, PageConfig, WorksheetBlock, WorksheetDocument, WorksheetPage } from './types'
+
+export type ActivityDraw = {
+  title: string
+  instruction: string
+  items: MathItem[]
+  givens?: AlgebraGiven[]
+  document?: WorksheetDocument
+  bankQuestionCap?: number
+  tcfQuestionPageBreakBefore?: number[]
+}
+
+export type ResolvedDocuments = { input: PageConfig; seed: number; parts: TcfExercise[] | null }
 
 export type BuiltActivity = {
   block: ExerciseBlock
@@ -7,12 +20,14 @@ export type BuiltActivity = {
   worksheetSeed: number
   start: number
   end: number
+  draw: ActivityDraw
   result: WorksheetBlock
 }
 
 export type BuiltConfigPage = {
   key: object
   activities: BuiltActivity[]
+  documents: (ResolvedDocuments | undefined)[]
   sheets: WorksheetPage[]
   end: number
 }
@@ -39,10 +54,18 @@ export function sameWorksheetData<T>(left: T, right: T): boolean {
     keys.every(key => Object.hasOwn(right, key) && sameWorksheetData(left[key], right[key]))
 }
 
+// The effective seed is checked separately, and these options are applied after the draw.
+const presentationOnlyFields = new Set<keyof PageConfig>([
+  'contentSeed', 'contentSeedTwin', 'exerciseNo', 'a5RightLibre',
+  'inlineBlankPx', 'questionGapPx', 'columnGapPx', 'answerLineHeightPx',
+  'correctionInstruction', 'oralAnswerModes', 'problemDraftGrids',
+])
+
 // A loaded recipe omits unset fields. The editor can write them back as undefined.
-export function sameActivityInput(previous: PageConfig, current: PageConfig): boolean {
+export function sameActivityInput(previous: PageConfig, current: PageConfig, drawOnly = false): boolean {
   const keys = new Set([...Object.keys(previous), ...Object.keys(current)] as (keyof PageConfig)[])
   for (const key of keys) {
+    if (drawOnly && presentationOnlyFields.has(key)) continue
     if (!sameWorksheetData(previous[key], current[key])) return false
   }
   return true

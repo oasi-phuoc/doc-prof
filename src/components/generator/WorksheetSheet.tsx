@@ -354,6 +354,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   const rootClass = asHalf
     ? `a5-half is-${asHalf}${isJeuxSheet ? ' is-jeux' : ''}${isSoutienFr ? ' is-soutien-fr' : ''}${isAlphabetisation ? ' is-alphabetisation' : ''}${evalMode ? ' is-eval' : ''}`
     : `worksheet-sheet ${parity}${isJeuxSheet ? ' is-jeux' : ''}${isSoutienFr ? ' is-soutien-fr' : ''}${isAlphabetisation ? ' is-alphabetisation' : ''}${evalMode ? ' is-eval' : ''}`
+  const occurrences = new Map<string, number>()
   const sheet = (
     <Root
       data-math-correction={mode === 'answers' && (page.domain === 'algèbre' || page.domain === 'géométrie') || undefined}
@@ -385,7 +386,10 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
       <SheetBody>
         {blocks.map((block, renderedBlockIndex) => {
           const blockIndex = block.sourceBlockIndex ?? renderedBlockIndex
-          return <WorksheetExercise key={`${blockIndex}-${renderedBlockIndex}`}
+          const identity = `${blockIndex}:${block.sourceDocumentIndex ?? 0}:${block.itemOffset ?? 0}`
+          const occurrence = occurrences.get(identity) ?? 0
+          occurrences.set(identity, occurrence + 1)
+          return <WorksheetExercise key={`${identity}:${occurrence}`}
             block={block} blockIndex={blockIndex} domain={page.domain} pageTitle={page.title}
             headerTitle={institutional.documentTitle.trim() || page.title} showHeader={showHeader}
             pageDraftGrids={blockIndex === 0 ? page.problemDraftGrids : undefined}

@@ -1539,6 +1539,8 @@ export type WorksheetBlock = {
   realMapPart?: 'map' | 'questions' | 'combined'
   /** Original block index when manual page breaks distribute exercises across sheets. */
   sourceBlockIndex?: number
+  /** Index du document si un exercice CE a été découpé en plusieurs supports. */
+  sourceDocumentIndex?: number
   sourceQuestionCount?: number
   plainInstructionColors?: boolean
   exerciseIndex: number

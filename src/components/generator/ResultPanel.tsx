@@ -801,7 +801,7 @@ export function ResultPanel({
                       )
                     }) : showPageStack ? (
                       pageGroup.map(({ sheet, index }, stackIdx) => (
-                        <Fragment key={`page-stack-${activeConfig}-${sheet.exerciseType}-${seed}-${stackIdx}`}>
+                        <Fragment key={`page-stack-${activeConfig}-${seed}-${stackIdx}`}>
                           <A4Frame
                             ref={(showCardStack ? index === activePreviewIndex : stackIdx === 0) ? previewFrameRef : undefined}
                             className={sheet.cePosterLandscape ? 'is-landscape' : undefined}
@@ -816,7 +816,7 @@ export function ResultPanel({
                         <A4Frame
                           ref={previewFrameRef}
                           className={previewSheet?.cePosterLandscape ? 'is-landscape' : undefined}
-                          key={`${previewSheet?.exerciseType}-${seed}-${activeConfig}-${pageExerciseBlocks.length}`}
+                          key={`${seed}-${activeConfig}`}
                         >
                           {previewSheet ? renderEditableSheet(previewSheet, activePreviewIndex) : null}
                         </A4Frame>

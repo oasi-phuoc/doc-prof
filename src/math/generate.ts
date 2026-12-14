@@ -113,7 +113,7 @@ import { pageAsConfig, pageBlocks } from './page-model'
 import { isTpmDomain, TPM_MAX_SCORE } from '@/tpm/test'
 import { generateTpmInformations, isTpmFamilyConsignesType, withCustomMathAssessmentTotals } from '@/tpm/informations'
 import { resolveTcfExercise, tryGenerateTcfBlock } from '@/tcf/generate'
-import { isTcfAudioDomain, isTcfConsignesType, isTpfFamilyDomain } from '@/tcf/catalog'
+import { isTcfAudioDomain, isTcfConsignesType, isTpfFamilyDomain, tcfSlotByTypeId, tcfTypeByTypeId } from '@/tcf/catalog'
 import { splitMultiDocumentAnnonce } from '@/tcf/split-documents'
 import { cfrMatchingFor, cfrNumberedDocuments, cfrReadingPair } from '@/tcf/cfr-ce-documents'
 import { refreshCscCeSupport } from '@/tcf/ce-falc'
@@ -148,14 +148,13 @@ import { mathStudySummaryOnThirdPage } from './study-pagination'
 import { arithmeticVariantExerciseType, COLUMN_DIVIDEND_GRID_DIGITS, COLUMN_DIVISION_GRID_DIGITS, columnGridColumns, hasAdjustableColumnGrid, isColumnDivision, isDecimalColumnDivision, isSchoolColumn, normalizeDivisionLayouts, schoolColumnVariants,
   resizeColumnGrids, restoreDecimalColumnDivision, sanitizeItemNumberNoise } from './column-arith'
 import { isOperationTable, additionTableVariant, operationTableVariants } from './op-table'
-import { BLOCK_SEED_STEP, createRng, shuffle } from './rng'
+import { BLOCK_SEED_STEP, PAGE_SEED_STEP, createRng, shuffle } from './rng'
 import type {
   AlgebraGiven,
   ExerciseBlock,
   MathItem,
   PageConfig,
   WorksheetBlock,
-  WorksheetDocument,
   WorksheetPage,
 } from './types'
 import { generateItems } from './generate-items'
@@ -165,64 +164,47 @@ import { boundsSteps, decimalBoundsExerciseType, normalizeIntervalItems } from '
 import { appendMathExercisePages, usesMathAutoPagination, type AlgebraPageMetrics } from './worksheet-math-pagination'
 import { worksheetBlockColumns } from './worksheet-columns'
 import { reuseWorksheetPage, sameActivityInput, sameWorksheetData, type BuiltActivity, type BuiltConfigPage,
-  type WorksheetBuildCache } from './worksheet-build-cache'
+  type ActivityDraw, type ResolvedDocuments, type WorksheetBuildCache } from './worksheet-build-cache'
 
-/** CE instructions multi-docs → un bloc Exercice par document. */
-function expandTcfInstructionDocuments(page: PageConfig, seed: number): PageConfig {
-  if (!isTcfAudioDomain(page.domain)) return page
-  const blocks = pageBlocks(page)
-  const out: ExerciseBlock[] = []
-  let changed = false
-  blocks.forEach((block, index) => {
-    const local = block.contentSeed ?? 0
-    const rng = createRng(seed + index * BLOCK_SEED_STEP + local)
-    const ex = resolveTcfExercise(pageAsConfig(page, block), rng)
-    if (ex?.competence === 'CE' && (
-      (page.domain === 'tcf-csc' || page.domain === 'tcf-cfr') && block.tcfCeFormat === 'image' && ceArtFor(ex, page.domain === 'tcf-cfr')
-      || page.domain === 'tcf-cfr' && cfrNumberedDocuments(ex.support.texte)
-    )) {
-      out.push(block)
-      return
-    }
-    const parts = ex ? splitMultiDocumentAnnonce(ex) : null
-    if (!parts) {
-      out.push(block)
-      return
-    }
-    changed = true
-    for (const part of parts) {
-      out.push({
-        ...block,
-        tcfExercise: part,
-        tcfBankId: part.id,
-        tcfFormModes: undefined,
-      })
-    }
-  })
-  if (!changed) return page
-  const [first, ...extra] = out
-  if (!first) return page
-  return {
-    ...page,
-    ...first,
-    domain: page.domain,
-    extraBlocks: extra.length ? extra : undefined,
-  }
+type ActivityPageCache = {
+  previous?: BuiltConfigPage
+  activities: BuiltActivity[]
+  documents: (ResolvedDocuments | undefined)[]
+  findDraw: (input: PageConfig, seed: number) => ActivityDraw | undefined
 }
 
-function buildSingleBlock(
-  config: PageConfig,
-  seed: number,
-  worksheetSeed = seed,
-): {
-  title: string
-  instruction: string
-  items: MathItem[]
-  givens?: AlgebraGiven[]
-  document?: WorksheetDocument
-  bankQuestionCap?: number
-  tcfQuestionPageBreakBefore?: number[]
-} {
+type ActivityPart = { block: ExerciseBlock; sourceIndex: number; documentIndex?: number }
+
+/** Each reading document keeps the source exercise and its draw independent of preceding documents. */
+function pageActivityParts(page: PageConfig, seed: number, cache?: ActivityPageCache): ActivityPart[] {
+  const blocks = pageBlocks(page)
+  return blocks.flatMap((block, sourceIndex): ActivityPart[] => {
+    const original = { block, sourceIndex }
+    if (page.domain === 'santé') return [{ ...original, block: normalizeLegacySanteBlock(block) }]
+    const type = tcfSlotByTypeId[block.exerciseType] ?? tcfTypeByTypeId[block.exerciseType]
+    if (!isTcfAudioDomain(page.domain) || type?.competence !== 'CE') return [original]
+    const input = pageAsConfig(page, block)
+    const activitySeed = seed + sourceIndex * BLOCK_SEED_STEP + (block.contentSeed ?? 0)
+    const previous = cache?.previous?.documents[sourceIndex]
+    let parts: ResolvedDocuments['parts']
+    if (previous?.seed === activitySeed && sameActivityInput(previous.input, input, true)) {
+      parts = previous.parts
+    } else {
+      const exercise = resolveTcfExercise(input, createRng(activitySeed))
+      const keepTogether = exercise?.competence === 'CE' && (
+        (page.domain === 'tcf-csc' || page.domain === 'tcf-cfr') && block.tcfCeFormat === 'image' && ceArtFor(exercise, page.domain === 'tcf-cfr') ||
+        page.domain === 'tcf-cfr' && cfrNumberedDocuments(exercise.support.texte)
+      )
+      parts = exercise && !keepTogether ? splitMultiDocumentAnnonce(exercise) : null
+    }
+    if (cache) cache.documents[sourceIndex] = { input, seed: activitySeed, parts }
+    return parts ? parts.map((part, documentIndex) => ({
+      block: { ...block, tcfExercise: part, tcfBankId: part.id, tcfFormModes: undefined }, sourceIndex, documentIndex,
+    })) : [original]
+  })
+}
+
+function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed): ActivityDraw {
   if (isLogistiqueDomain(config.domain)) return generateLogistique(config, seed)
   if (config.domain === LOGISTIQUE_PQ_DOMAIN) return generateLogistiquePq(config, seed)
   const rng = createRng(seed)
@@ -726,14 +708,12 @@ export function buildPage(
   worksheetSeed = seed,
   logistiqueEvaluation = true,
   soutienSources = collectSoutienWords([input], seed),
-  activityCache?: { previous?: BuiltActivity[]; next: BuiltActivity[] },
+  activityCache?: ActivityPageCache,
 ): WorksheetPage {
-  const config = input.domain === 'vie-scolaire' ? normalizeSchoolPage(input) : input
-  // CE « Lire des instructions » : 1 document = 1 exercice (pas 2 docs dans le même).
-  const page = expandTcfInstructionDocuments(config, seed)
-  const blocksIn = page.domain === 'santé' ? pageBlocks(page).map(normalizeLegacySanteBlock) : pageBlocks(page)
+  const page = input.domain === 'vie-scolaire' ? normalizeSchoolPage(input) : input
+  const activityParts = pageActivityParts(page, seed, activityCache)
   let exerciseCursor = startExercise
-  const built: WorksheetBlock[] = blocksIn.map((block, index) => {
+  const built: WorksheetBlock[] = activityParts.map(({ block, sourceIndex, documentIndex }, index) => {
     const source = soutienSources.get(soutienSourceKey(page, block.exerciseType))
     const soutienSourceWords = source && {
       ...(source.type1 && { soutienType1Words: [...source.type1] }),
@@ -745,17 +725,20 @@ export function buildPage(
       single.logistiqueSelection = undefined
       single.logistiqueEvaluation = undefined
     }
-    const local = block.contentSeed ?? 0
-    const activitySeed = seed + index * BLOCK_SEED_STEP + local
+    const activitySeed = seed + (sourceIndex + (documentIndex ?? 0)) * BLOCK_SEED_STEP + (block.contentSeed ?? 0)
     const start = exerciseCursor
-    const previous = activityCache?.previous?.[index]
-    if (previous && previous.seed === activitySeed && previous.worksheetSeed === worksheetSeed &&
-        previous.start === start && sameWorksheetData(previous.block, block) && sameActivityInput(previous.input, single)) {
+    const previous = activityCache?.previous?.activities[index]
+    const partFields = documentIndex === undefined && sourceIndex === index ? {}
+      : { sourceBlockIndex: sourceIndex, sourceDocumentIndex: documentIndex }
+    if (activityCache && previous && previous.seed === activitySeed && previous.worksheetSeed === worksheetSeed &&
+        previous.start === start && previous.result.sourceBlockIndex === partFields.sourceBlockIndex &&
+        previous.result.sourceDocumentIndex === documentIndex &&
+        sameWorksheetData(previous.block, block) && sameActivityInput(previous.input, single)) {
       exerciseCursor = previous.end
-      activityCache!.next.push(previous)
+      activityCache.activities.push(previous)
       return previous.result
     }
-    const result = buildSingleBlock(single, activitySeed, worksheetSeed)
+    const result = activityCache?.findDraw(single, activitySeed) ?? buildSingleBlock(single, activitySeed, worksheetSeed)
     const logistics = logistiqueTypeForDomain(block.exerciseType, page.domain)
     const logisticsQuestions = Boolean(logistics) && !isLogistiqueReferenceType(block.exerciseType)
     const isMathTheory = Boolean(mathTheoryTopic(block.exerciseType))
@@ -951,7 +934,7 @@ export function buildPage(
     if (numbered) exerciseCursor = Math.max(exerciseCursor, exerciseIndex + activityNumberSpan(block.exerciseType, rawItems))
     const glossaryBank = mathGlossaryBank(block.exerciseType)
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
-    const blockGenerationSeed = seed + index * BLOCK_SEED_STEP + local
+    const blockGenerationSeed = activitySeed
     const displayedItems = block.exerciseType === FORMES_VOCABULARY && libre
       ? rawItems.filter(({ glossary }) => {
         const sourceId = glossary?.sourceId ?? glossary?.figure.split('/').at(-1)
@@ -1316,6 +1299,7 @@ export function buildPage(
       schoolBreaks ??
       (isTheory ? items.map((item) => Boolean(item.theoryPageBreakAfter)) : undefined)
     const rendered: WorksheetBlock = {
+      ...partFields,
       exerciseIndex,
       title: isTpmConsignes
         ? 'Informations'
@@ -1362,7 +1346,7 @@ export function buildPage(
       columns: block.exerciseType === CHOOSE_MEASUREMENT_UNIT || isSingleMeasurementScene(block.exerciseType) || isShapeAnswerExercise(block.exerciseType) ? 1
         : block.exerciseType === DECIMAL_SURFACES || isMathCardPractice(block.exerciseType) ? block.columns
         : isCrossedNumbers(block.exerciseType) || items.some(item => item.worksheetPractice?.priority) ? 2
-        : isTopicGlossary || combineDigits || config.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
+        : isTopicGlossary || combineDigits || page.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
         items.some(item => item.spatialReasoning || item.worksheetPractice || item.measurementWorkshop || item.mentalPractice || item.readingChart)
         ? 1 : isPicturePyramid(block.exerciseType)
           ? block.pyramidColumns ?? (items.every(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.rows.length === 3) ? 3 : 1)
@@ -1384,7 +1368,7 @@ export function buildPage(
       problemTextLevel: isGroupedProblem(block.exerciseType) ? block.problemTextLevel : undefined,
       additionMentalVariant: isMentalArithmetic(block.exerciseType) ? mentalArithmeticVariant(block.additionMentalVariant) : undefined,
       problemChoiceFormat: block.exerciseType === UNDERSTAND_PROBLEM ? block.problemChoiceFormat : undefined,
-      frisePalette: block.exerciseType === FRISE_TYPE ? block.frisePalette ?? frisePaletteFor(seed + index * BLOCK_SEED_STEP + local) : undefined,
+      frisePalette: block.exerciseType === FRISE_TYPE ? block.frisePalette ?? frisePaletteFor(activitySeed) : undefined,
       formulaireLetterGrid: block.formulaireLetterGrid,
       geoFigureHelp: block.geoFigureHelp,
       deniseRate: block.deniseRate,
@@ -1397,19 +1381,19 @@ export function buildPage(
       grammarPageBreakAfterQuestionIds: block.grammarPageBreakAfterQuestionIds,
       corrigeAudios: corrigeAudios.length ? corrigeAudios : undefined,
     }
-    activityCache?.next.push({ block, input: single, seed: activitySeed, worksheetSeed, start, end: exerciseCursor, result: rendered })
+    activityCache?.activities.push({ block, input: single, seed: activitySeed, worksheetSeed, start, end: exerciseCursor, draw: result, result: rendered })
     return rendered
   })
   const first = built[0]
-  const topic = topicById[config.topic]
-  const type = exerciseTypeById[config.exerciseType]
+  const topic = topicById[page.topic]
+  const type = exerciseTypeById[page.exerciseType]
   const isTheoryPage =
-    mathTheoryTopic(config.exerciseType) || isGrammarTheoryType(config.exerciseType) || isGrammaireTheoryType(config.exerciseType)
-  const isTpmConsignesPage = isInfoPageType(config.exerciseType)
+    mathTheoryTopic(page.exerciseType) || isGrammarTheoryType(page.exerciseType) || isGrammaireTheoryType(page.exerciseType)
+  const isTpmConsignesPage = isInfoPageType(page.exerciseType)
   return {
-    ...config,
-    title: first?.items[0]?.acm?.title ?? (config.domain === LOGISTIQUE_PQ_DOMAIN ? 'Entretien professionnel · Stockage'
-      : isLogistiqueDomain(config.domain) ? logistiqueDocumentTitle([config], false, logistiqueEvaluation) : isTpmConsignesPage
+    ...page,
+    title: first?.items[0]?.acm?.title ?? (page.domain === LOGISTIQUE_PQ_DOMAIN ? 'Entretien professionnel · Stockage'
+      : isLogistiqueDomain(page.domain) ? logistiqueDocumentTitle([page], false, logistiqueEvaluation) : isTpmConsignesPage
       ? 'Informations'
       : isTheoryPage
         ? (first?.title ?? type?.label ?? 'Théorie')
@@ -1434,7 +1418,7 @@ function collectSoutienWords(pages: PageConfig[], seed: number,
   const sources = new Map<string, { type1?: Set<string>; type5?: Record<string, string> }>()
   pages.forEach((page, pageIndex) => {
     if (page.domain !== 'soutien-fr' && page.domain !== 'alphabetisation') return
-    const pageSeed = seed + pageIndex * 7919
+    const pageSeed = seed + pageIndex * PAGE_SEED_STEP
     pageBlocks(page).forEach((block, blockIndex) => {
       const kind =
         parseSoutienType(block.exerciseType)?.kind ??
@@ -1586,8 +1570,21 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
   const soutienSources = collectSoutienWords(pages, seed, cache && { previous: cache.wordSources, next: wordSources })
   const oldPages = cache?.pages
   const nextPages: BuiltConfigPage[] = []
-  const appendPage = (page: PageConfig, index: number, activityCache?: { previous?: BuiltActivity[]; next: BuiltActivity[] }) => {
-    const worksheet = buildPage(page, seed + index * 7919, exerciseNo, seed, logisticsLayout?.evaluation, soutienSources, activityCache)
+  let drawsBySeed: Map<number, BuiltActivity[]> | undefined
+  const findDraw = (input: PageConfig, activitySeed: number) => {
+    if (!drawsBySeed) {
+      drawsBySeed = new Map()
+      for (const previous of oldPages ?? []) for (const activity of previous.activities) {
+        if (activity.worksheetSeed !== seed) continue
+        const group = drawsBySeed.get(activity.seed) ?? []
+        group.push(activity)
+        drawsBySeed.set(activity.seed, group)
+      }
+    }
+    return drawsBySeed.get(activitySeed)?.find(activity => sameActivityInput(activity.input, input, true))?.draw
+  }
+  const appendPage = (page: PageConfig, index: number, activityCache?: ActivityPageCache) => {
+    const worksheet = buildPage(page, seed + index * PAGE_SEED_STEP, exerciseNo, seed, logisticsLayout?.evaluation, soutienSources, activityCache)
     const scoredBlocks = worksheet.blocks.filter(block => block.exerciseIndex > 0)
     if (scoredBlocks.length) {
       exerciseNo = Math.max(...scoredBlocks.map(block => block.exerciseIndex + activityNumberSpan(block.exerciseType, block.items)))
@@ -1649,7 +1646,8 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         else append(blocks)
       }
       let preceding: WorksheetBlock[] = []
-      worksheet.blocks.forEach((block, sourceBlockIndex) => {
+      worksheet.blocks.forEach((block, index) => {
+        const sourceBlockIndex = block.sourceBlockIndex ?? index
         if (!hasFullPageContent(block)) {
           preceding.push({ ...block, sourceBlockIndex })
           return
@@ -2045,10 +2043,11 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
       } else {
         const first = out.length
         const activities: BuiltActivity[] = []
-        appendPage(page, index, { previous: previous?.activities, next: activities })
+        const documents: ActivityPageCache['documents'] = []
+        appendPage(page, index, { previous, activities, documents, findDraw })
         const sheets = out.slice(first).map((sheet, part) => reuseWorksheetPage(sheet, previous?.sheets[part]))
         for (const [part, sheet] of sheets.entries()) out[first + part] = sheet
-        nextPages.push({ key, activities, sheets, end: exerciseNo })
+        nextPages.push({ key, activities, documents, sheets, end: exerciseNo })
       }
     }
     yield index + 1
@@ -2062,6 +2061,9 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
     sheet === out[index] ? sheet : reuseWorksheetPage(sheet, cache.sheets?.[index]))
   cache.pages = nextPages
   cache.wordSources = wordSources
+  if (cache.sheets?.length === sheets.length && sheets.every((sheet, index) => sheet === cache.sheets?.[index])) {
+    return cache.sheets
+  }
   cache.sheets = sheets
   return sheets
 }

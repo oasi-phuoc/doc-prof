@@ -76,7 +76,7 @@ import { GRAM_EXERCISE_KINDS } from '@/grammaire/exercises/kinds'
 import { isLogistiqueDomain, logistiqueEvaluationType, logistiqueSubthemes, logistiqueType, logistiqueTypeForDomain, logistiqueTypeForSubtheme, type LogistiqueDiploma } from '@/logistique/catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { logistiqueEligibleCount } from '@/logistique/generate'
-import { addPageBlock, insertPageBlocks, pageBlocks } from '@/math/page-model'
+import { addPageBlock, insertPageBlocks, insertWorksheetPage, pageBlocks, removePageBlock, removeWorksheetPage } from '@/math/page-model'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import type {
   Domain,
@@ -414,6 +414,11 @@ export function usePageNavigation({
     }
   }
 
+  function updateStructure(edit: (current: PageConfig[]) => PageConfig[]) {
+    setPages(edit)
+    setLibreSnapshot(current => current?.length === pages.length ? edit(current) : current)
+  }
+
   const addPage = () => {
     const newBlock = createNextExerciseBlock()
     if (!newBlock) return
@@ -421,11 +426,12 @@ export function usePageNavigation({
     const next: PageConfig = {
       domain: activePage.domain,
       ...newBlock,
+      ...(pageIndex + 1 < pages.length && { contentSeed: randomSeed() }),
       ...(isInlineArithmetic(activePage.domain, newBlock.exerciseType) ? { libreId: crypto.randomUUID() } : {}),
       extraBlocks: undefined,
     }
     // Insérée juste après la page active, pas en fin de document.
-    setPages((current) => [...current.slice(0, pageIndex + 1), next, ...current.slice(pageIndex + 1)])
+    updateStructure(current => insertWorksheetPage(current, pageIndex + 1, next))
     selectConfigPage(pageIndex + 1)
     setBlockIndex(0)
   }
@@ -434,19 +440,26 @@ export function usePageNavigation({
     const page = pages[configIdx]
     if (page && pageBlocks(page).some(hasLockedItems) &&
       !window.confirm('Retirer cette feuille et ses questions verrouillées ?')) return
-    setPages((current) => {
-      if (current.length <= 1) return current
-      return current.filter((_, pageIdx) => pageIdx !== configIdx)
-    })
-    selectConfigPage(0)
+    if (!page || pages.length <= 1) return
+    updateStructure(current => removeWorksheetPage(current, configIdx))
+    selectConfigPage(Math.min(configIdx < pageIndex ? pageIndex - 1 : pageIndex, pages.length - 2))
     setBlockIndex(0)
+  }
+
+  function removeExerciseOnPage(blockIndex: number) {
+    const block = pageExerciseBlocks[blockIndex]
+    if (!block || pageExerciseBlocks.length <= 1) return
+    if (hasLockedItems(block) && !window.confirm('Retirer cet exercice et ses questions verrouillées ?')) return
+    updateStructure(current => current.map((page, index) =>
+      index === pageIndex ? removePageBlock(page, blockIndex) : page))
+    setBlockIndex(Math.max(0, blockIndex - 1))
   }
 
   const addExerciseOnPage = () => {
     const newBlock = createNextExerciseBlock()
     if (!newBlock) return
     const newId = isInlineArithmetic(activePage.domain, newBlock.exerciseType) ? crypto.randomUUID() : undefined
-    setPages((current) =>
+    updateStructure((current) =>
       current.map((page, index) => index === pageIndex
         ? addPageBlock(page, { ...newBlock, ...(newId ? { libreId: newId } : {}) })
         : page),
@@ -462,7 +475,7 @@ export function usePageNavigation({
       return type ? [{ topic: type.topic, exerciseType: id, count: 1, columns: 1, difficulty: activeBlock.difficulty, exerciseNo: 0 }] : []
     })
     if (!theories.length) return
-    setPages((current) => current.map((page, index) => {
+    updateStructure((current) => current.map((page, index) => {
       if (index !== pageIndex) return page
       const blocks = pageBlocks(page)
       const activity = blocks[blockIndex]
@@ -696,6 +709,7 @@ export function usePageNavigation({
     createNextExerciseBlock,
     addPage,
     removePage,
+    removeExerciseOnPage,
     addExerciseOnPage,
     addTheoryBeforeExercise,
     changeDomain,

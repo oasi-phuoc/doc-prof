@@ -9,8 +9,10 @@ const source = file => load(path.join(root, 'src', file))
 const { buildPage, buildWorksheets } = source('math/generate.ts')
 const { worksheetBuildCache } = source('math/worksheet-build-cache.ts')
 const { defaultPage, exerciseTypeById } = source('math/catalog.ts')
-const { blockFromPage, setPageBlock } = source('math/page-model.ts')
+const { blockFromPage, insertWorksheetPage, removePageBlock, removeWorksheetPage, setPageBlock } = source('math/page-model.ts')
 const { pageForA5Half } = source('components/generator/sheet-format.ts')
+const { arithmeticActivityId, identifyItems, rerollFlatActivity } = source('components/generator/libre/flat-items.ts')
+const { blockItemsForConfig } = source('components/generator/sheet-items.ts')
 
 const seed = 205
 const config = (domain, exerciseType, count = 2) => ({
@@ -62,6 +64,10 @@ test('an edit to the first exercise is independent of extra exercises from saved
   const revised = worksheets([savedEdit], cache)
   assert.equal(cache.pages[0].activities[1], rectangle)
   assert.equal(revised[0].blocks[1], original[0].blocks[1])
+  const draw = cache.pages[0].activities[0].draw
+  const spaced = worksheets([setPageBlock(savedEdit, 0, { questionGapPx: 24 })], cache)
+  assert.equal(cache.pages[0].activities[0].draw, draw)
+  assert.equal(spaced[0].blocks[0].questionGapPx, 24)
 })
 
 test('changing pagination or an A5 half invalidates only the pages it affects', () => {
@@ -80,4 +86,85 @@ test('changing pagination or an A5 half invalidates only the pages it affects', 
   const otherHalf = right.pages[1].sheets
   worksheets([edited, geometry].map(page => pageForA5Half(page, 'right')), right, { a5: true })
   assert.equal(right.pages[1].sheets, otherHalf)
+})
+
+test('rerolling one question keeps the other questions, adjacent exercise and opposite A5 half', () => {
+  const square = { ...config('géométrie', 'aires-carre', 3), contentSeed: 313 }
+  const page = { ...square, extraBlocks: [blockFromPage(config('géométrie', 'aires-rectangle'))] }
+  const reserved = new Set()
+  for (const half of [undefined, 'left', 'right']) {
+    const recipe = entry => half ? pageForA5Half(entry, half) : entry
+    const cache = worksheetBuildCache()
+    const original = worksheets([recipe(page)], cache)
+    const adjacent = cache.pages[0].activities[1]
+    const originalBlock = blockItemsForConfig(original, 0, 0)
+    const id = arithmeticActivityId(blockFromPage(page), seed, 0, 0, reserved, half)
+    const items = identifyItems(originalBlock.items, id)
+    const edited = rerollFlatActivity(page, 0, 0, seed, 28384, reserved, items[1].libreId, half, originalBlock)
+    const revised = worksheets([recipe(edited)], cache)
+    const newItems = blockItemsForConfig(revised, 0, 0).items
+    assert.equal(cache.pages[0].activities[1], adjacent)
+    assert.deepEqual(newItems[0], items[0])
+    assert.deepEqual(newItems[2], items[2])
+    assert.notDeepEqual(newItems[1].dims, items[1].dims)
+    if (half) {
+      const other = half === 'left' ? 'right' : 'left'
+      const opposite = worksheetBuildCache()
+      const before = worksheets([pageForA5Half(page, other)], opposite)
+      const after = worksheets([pageForA5Half(edited, other)], opposite)
+      assert.equal(after[0], before[0])
+    }
+  }
+})
+
+test('structure edits preserve the random draws after exercises and pages move', () => {
+  const first = config('algèbre', 'addition-ligne')
+  const second = { ...config('algèbre', 'addition-ligne'), contentSeed: 73, contentSeedTwin: 93 }
+  const third = config('géométrie', 'aires-carre')
+  const pages = [{ ...first, extraBlocks: [blockFromPage(second)] }, third]
+  for (const half of [undefined, 'right']) {
+    const recipe = entries => half ? entries.map(entry => pageForA5Half(entry, half)) : entries
+    const cache = worksheetBuildCache()
+    worksheets(recipe(pages), cache)
+    const secondDraw = cache.pages[0].activities[1].draw
+    const thirdDraw = cache.pages[1].activities[0].draw
+    const shortened = [removePageBlock(pages[0], 0), third]
+    worksheets(recipe(shortened), cache)
+    assert.equal(cache.pages[0].activities[0].draw, secondDraw)
+    assert.equal(cache.pages[1].activities[0].draw, thirdDraw)
+    const inserted = insertWorksheetPage(shortened, 1, first)
+    worksheets(recipe(inserted), cache)
+    assert.equal(cache.pages[2].activities[0].draw, thirdDraw)
+    worksheets(recipe(removeWorksheetPage(inserted, 0)), cache)
+    assert.equal(cache.pages[1].activities[0].draw, thirdDraw)
+  }
+})
+
+test('all documents belong to their original TCF exercise and a changed document count keeps the next draw', () => {
+  const type = 'tcf-ce-ex-3'
+  const choices = [
+    { id: 'a', texte: 'Le matin', correct: true },
+    { id: 'b', texte: 'Le soir' },
+  ]
+  const exercise = {
+    id: 'split-fixture', niveau: 'A0-A1', competence: 'CE', type_exercice: 'annonce',
+    consigne: 'Lisez les documents.',
+    support: { titre: 'Horaires', texte: 'Document 1 — Lundi\nOuvert le matin.\nDocument 2 — Mardi\nOuvert le soir.' },
+    questions: [
+      { enonce: 'Document 1 — Quand est-ce ouvert ?', type_reponse: 'qcm_texte', choix: choices },
+      { enonce: 'Document 2 — Quand est-ce ouvert ?', type_reponse: 'qcm_texte',
+        choix: choices.map(choice => ({ ...choice, correct: !choice.correct })) },
+    ],
+  }
+  const first = { ...config('tcf-csc', type), tcfExercise: exercise }
+  const page = { ...first, extraBlocks: [blockFromPage(config('tcf-csc', 'tcf-ce-ex-1'))] }
+  const cache = worksheetBuildCache()
+  const before = worksheets([page], cache)
+  const adjacent = cache.pages[0].activities[2]
+  const reading = blockItemsForConfig(before, 0, 0).items
+  assert.equal(reading.filter(item => item.tcf?.kind === 'support').length, 2)
+  const singleDocument = { ...exercise, support: { texte: 'Ouvert toute la semaine.' } }
+  const after = worksheets([setPageBlock(page, 0, { tcfExercise: singleDocument })], cache)
+  assert.equal(cache.pages[0].activities[1].draw, adjacent.draw)
+  assert.deepEqual(blockItemsForConfig(after, 0, 1).items, blockItemsForConfig(before, 0, 1).items)
 })

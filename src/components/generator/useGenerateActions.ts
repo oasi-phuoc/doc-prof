@@ -14,13 +14,12 @@ import { canRerollTcfExercise, isGroupedTcfAudio, rerollUnlockedTcfTracks } from
 import { isGrammarCoType } from '@/grammaire/exercises/co-themes'
 import { isTpfFamilyDomain, tcfNiveauForConfig, TCF_B1_DOMAIN } from '@/tcf/catalog'
 import { buildTpfFamilyTestPages, nextLastPoExercise } from '@/tcf/generate'
-import { buildPage, buildWorksheets } from '@/math/generate'
 import { BEACH } from '@/math/beach'
 import { BROKEN_LINES } from '@/math/broken-lines'
 import { FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
 import { PETANQUE } from '@/math/petanque'
 import { countingTypes } from '@/math/counting'
-import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
+import { pageAsConfig, pageBlocks, replacePageBlock, setPageBlock } from '@/math/page-model'
 import { createRng, pick, randomSeed } from '@/math/rng'
 import { tpfPlacementExercises } from '@/tcf/tpf-content'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
@@ -34,7 +33,8 @@ import type {
 import { hasFlatRegeneration, isIndependentListProfile, liveEditorProfile } from '@/components/generator/libre/profiles'
 import { arithmeticActivityId, hasLockedItems, identifyItems, rerollFlatActivity, worksheetActivityIds } from '@/components/generator/libre/flat-items'
 import { clearLibreContentFreeze } from '@/components/generator/page-helpers'
-import { blockItemsForConfig, tcfExerciseOnConfig } from '@/components/generator/sheet-items'
+import { sameActivityInput } from '@/math/worksheet-build-cache'
+import { blockItemsForConfig, tcfExerciseOnConfig, type SheetBlockItems } from '@/components/generator/sheet-items'
 import { patchBlockSeedForHalf } from '@/components/generator/sheet-format'
 import { isTpmFamilyExercise, recalcTpmLibreItems } from '@/tpm/libre-recalc'
 import { redrawLogistiqueEvaluation, retainLogistiqueQuestions } from '@/logistique/libre'
@@ -45,6 +45,9 @@ import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
 export type UseGenerateActionsParams = {
   pages: PageConfig[]
   worksheets: WorksheetPage[]
+  previewSource: PageConfig[] | null
+  previewWorksheets: WorksheetPage[]
+  buildValidationActivity: (pages: PageConfig[], pageIndex: number, blockIndex: number) => SheetBlockItems | null
   a5Worksheets?: Record<'left' | 'right', WorksheetPage[]>
   setPages: Dispatch<SetStateAction<PageConfig[]>>
   setSeed: Dispatch<SetStateAction<number>>
@@ -67,6 +70,9 @@ export type UseGenerateActionsParams = {
 export function useGenerateActions({
   pages,
   worksheets,
+  previewSource,
+  previewWorksheets,
+  buildValidationActivity,
   a5Worksheets,
   setPages,
   setSeed,
@@ -90,95 +96,67 @@ export function useGenerateActions({
   function validateManual() {
     const phraseEditable = isPhraseDomain && isPhraseLibreEditable(activeBlock.exerciseType)
     const ownEditor = phraseEditable || isCalliDomain || isJeuxDomain || isTcf || Boolean(isGrammaireExercise)
-    const apply = (current: PageConfig[]): PageConfig[] => {
-      const page = current[pageIndex]
-      if (!page) return current
-      const block = pageBlocks(page)[safeBlockIndex]
-      if (!block) return current
-      const nextLocal = (block.contentSeed ?? 0) + 1
-
-      if (libreMode && phraseEditable && Array.isArray(block.phraseItems) && block.phraseItems.length > 0) {
-        return current.map((p, i) =>
-          i !== pageIndex
-            ? p
-            : setPageBlock(p, safeBlockIndex, {
-                contentSeed: nextLocal,
-                phraseItems: block.phraseItems!.map((item) => ({ ...item })),
-                phraseInstruction: block.phraseInstruction,
-                libreItems: undefined,
-                libreInstruction: undefined,
-              }),
-        )
-      }
-
-      // Éditeur dédié (TCF, calligraphie, jeux, phrases) : ses valeurs sont déjà dans la page ;
-      // on retire tout contenu figé pour que l’aperçu se reconstruise à partir d’elles.
-      if (libreMode && ownEditor) {
-        return current.map((p, i) =>
-          i !== pageIndex ? p : setPageBlock(p, safeBlockIndex, { libreItems: undefined, libreInstruction: undefined }),
-        )
-      }
-
-      // Contenu libre déjà saisi : on le fige explicitement (nouvelles refs) pour forcer l’aperçu.
-      // TPM / TCM CFR : recalcule les réponses à partir des valeurs éditées.
-      if (libreMode && Array.isArray(block.libreItems) && block.libreItems.length > 0) {
-        const frozen =
-          isTpmFamilyExercise(block.exerciseType) ||
-          page.domain === 'algèbre' ||
-          page.domain === 'géométrie'
-            ? recalcTpmLibreItems(block.libreItems, block.exerciseType)
-            : block.libreItems.map((item) => ({ ...item }))
-        return current.map((p, i) =>
-          i !== pageIndex
-            ? p
-            : setPageBlock(p, safeBlockIndex, {
-                contentSeed: nextLocal,
-                libreItems: frozen,
-                libreInstruction: block.libreInstruction,
-              }),
-        )
-      }
-      if (libreMode && Array.isArray(block.phraseItems) && block.phraseItems.length > 0) {
-        return current.map((p, i) =>
-          i !== pageIndex
-            ? p
-            : setPageBlock(p, safeBlockIndex, {
-                contentSeed: nextLocal,
-                phraseItems: block.phraseItems!.map((item) => ({ ...item })),
-                phraseInstruction: block.phraseInstruction,
-              }),
-        )
-      }
-
-      // Sinon : régénère avec les paramètres courants, puis reprend le résultat en overlay libre.
-      const cleared = setPageBlock(page, safeBlockIndex, {
+    const page = pages[pageIndex]
+    const block = page && pageBlocks(page)[safeBlockIndex]
+    if (!block) return
+    const nextLocal = (block.contentSeed ?? 0) + 1
+    const replacePage = (updated: PageConfig) => pages.map((entry, index) => index === pageIndex ? updated : entry)
+    let updated: PageConfig
+    if (libreMode && phraseEditable && block.phraseItems?.length) {
+      updated = setPageBlock(page, safeBlockIndex, {
         contentSeed: nextLocal,
+        phraseItems: block.phraseItems,
         libreItems: undefined,
         libreInstruction: undefined,
       })
-      if (!libreMode) {
-        return current.map((p, i) => (i !== pageIndex ? p : cleared))
+    } else if (libreMode && ownEditor) {
+      updated = setPageBlock(page, safeBlockIndex, { libreItems: undefined, libreInstruction: undefined })
+    } else if (libreMode && block.libreItems?.length) {
+      const recalculatesAnswers = isTpmFamilyExercise(block.exerciseType) || page.domain === 'algèbre' || page.domain === 'géométrie'
+      updated = setPageBlock(page, safeBlockIndex, {
+        libreItems: recalculatesAnswers ? recalcTpmLibreItems(block.libreItems, block.exerciseType) : block.libreItems,
+      })
+    } else if (libreMode && block.phraseItems?.length) {
+      updated = page
+    } else {
+      updated = setPageBlock(page, safeBlockIndex, {
+        contentSeed: nextLocal, libreItems: undefined, libreInstruction: undefined,
+      })
+      if (libreMode) {
+        const built = buildValidationActivity(replacePage(updated), pageIndex, safeBlockIndex)
+        if (built?.items.length) {
+          updated = setPageBlock(updated, safeBlockIndex, { libreItems: built.items, libreInstruction: built.instruction })
+        }
       }
-      const builtBlock = page.domain === 'santé'
-        ? buildPage(cleared, seed + pageIndex * 7919, 1, seed, evalMode).blocks[safeBlockIndex]
-        : blockItemsForConfig(buildWorksheets(
-            current.map((p, i) => (i !== pageIndex ? p : cleared)), seed, undefined, { evaluation: evalMode },
-          ), pageIndex, safeBlockIndex)
-      if (!builtBlock || builtBlock.items.length === 0) {
-        return current.map((p, i) => (i !== pageIndex ? p : cleared))
-      }
-      return current.map((p, i) =>
-        i !== pageIndex
-          ? p
-          : setPageBlock(cleared, safeBlockIndex, {
-              libreItems: builtBlock.items.map((item) => ({ ...item })),
-              libreInstruction: builtBlock.instruction,
-            }),
-      )
     }
-    const next = apply(pages)
+    const next = updated === page ? pages : replacePage(updated)
     setPages(next)
-    if (libreMode) setLibreSnapshot(next)
+    if (libreMode) {
+      const applied = pageBlocks(updated)[safeBlockIndex]!
+      setLibreSnapshot(current => {
+        const previous = current?.[pageIndex]
+        if (!current || current.length !== pages.length) return next
+        if (!previous || previous.domain !== page.domain || !pageBlocks(previous)[safeBlockIndex]) return current
+        return current.map((entry, index) => index === pageIndex ? replacePageBlock(entry, safeBlockIndex, applied) : entry)
+      })
+    }
+  }
+
+  function sameBlock(page: PageConfig, other: PageConfig | undefined, index: number): boolean {
+    if (page === other) return true
+    if (!other || page.domain !== other.domain) return false
+    const block = pageBlocks(page)[index]
+    const previous = pageBlocks(other)[index]
+    return Boolean(block && previous && sameActivityInput(pageAsConfig(page, block), pageAsConfig(other, previous)))
+  }
+
+  function renderedActivity(page: PageConfig, index: number, blockIndex: number, half?: 'left' | 'right') {
+    if (sameBlock(page, (previewSource ?? pages)[index], blockIndex)) {
+      const sheets = half ? a5Worksheets?.[half] : previewWorksheets
+      if (sheets) return blockItemsForConfig(sheets, index, blockIndex)
+    }
+    if (!half && sameBlock(page, pages[index], blockIndex)) return blockItemsForConfig(worksheets, index, blockIndex)
+    return null
   }
 
   function redrawEvaluationBlock(blockIndex: number, nextSeed: number, half: 'left' | 'right' | undefined, target: string | undefined, configIndex: number): boolean {
@@ -241,13 +219,28 @@ export function useGenerateActions({
     if (!Array.isArray(target) && redrawEvaluationBlock(targetBlock, nextSeed, half, typeof target === 'string' ? target : undefined, configIndex)) return
     if (!libreMode) setMode('student')
     if (configIndex === pageIndex) setBlockIndex(targetBlock)
-    const redraw = (current: PageConfig[]) => current.map((page, index) => index === configIndex
-      ? redrawBlock(page, current, index, targetBlock, nextSeed, { half, target })
-      : page)
-    setPages(redraw)
+    const page = pages[configIndex]
+    if (!page) return
+    const updated = redrawBlock(page, pages, configIndex, targetBlock, nextSeed, { half, target })
+    if (updated !== page) {
+      setPages(current => current.map((entry, index) => {
+        if (index !== configIndex) return entry
+        return entry === page ? updated : redrawBlock(entry, current, index, targetBlock, nextSeed, { half, target })
+      }))
+    }
     if (fromPreview) {
-      // Les activités avec validation conservent leurs réglages déjà appliqués.
-      setLibreSnapshot((current) => current && current.length === pages.length ? redraw(current) : current)
+      setLibreSnapshot(current => {
+        const previous = current?.[configIndex]
+        if (!current || current.length !== pages.length || !previous || previous.domain !== page.domain) return current
+        const previousBlock = pageBlocks(previous)[targetBlock]
+        const liveBlock = pageBlocks(page)[targetBlock]
+        if (previousBlock?.exerciseType !== liveBlock?.exerciseType) return current
+        const previewMatches = sameBlock(page, (previewSource ?? pages)[configIndex], targetBlock)
+        const next = previewMatches || sameBlock(page, previous, targetBlock)
+          ? updated === page ? previous : replacePageBlock(previous, targetBlock, pageBlocks(updated)[targetBlock]!)
+          : redrawBlock(previous, current, configIndex, targetBlock, nextSeed, { half, target })
+        return next === previous ? current : current.map((entry, index) => index === configIndex ? next : entry)
+      })
     }
   }
 
@@ -329,6 +322,9 @@ export function useGenerateActions({
     const { half, target, wholeSheet, template, reserved } = options
     const block = pageBlocks(page)[targetBlock]
     if (!block) return page
+    const rerollFlat = (entry: PageConfig, editedHalf?: 'left' | 'right', selection = target) =>
+      rerollFlatActivity(entry, index, targetBlock, seed, nextSeed, reserved ?? worksheetActivityIds(current),
+        selection, editedHalf, renderedActivity(page, index, targetBlock, editedHalf))
     const drawSeed = wholeSheet ? nextSeed + index * 7919 + targetBlock * 10007 : nextSeed
     if (template && template.difficulty === block.difficulty) {
       if (hasLockedItems(block)) return page
@@ -355,10 +351,8 @@ export function useGenerateActions({
     if (hasLockedItems(block) && profile !== 'grammaire-graduee' && !hasFlatRegeneration(profile)) return page
     if (wholeSheet && block.a5RightLibre?.items.some(({ libreLocked }) => libreLocked)) return page
     if ([countingTypes.french, BEACH, PETANQUE, BROKEN_LINES, FLOORBOARD_PUZZLE].includes(block.exerciseType)) {
-      const ids = reserved ?? worksheetActivityIds(current)
-      const updated = rerollFlatActivity(page, index, targetBlock, seed, nextSeed, ids, target, half)
-      return wholeSheet && a5Worksheets
-        ? rerollFlatActivity(updated, index, targetBlock, seed, nextSeed, ids, undefined, 'right') : updated
+      const updated = rerollFlat(page, half ?? (wholeSheet && a5Worksheets ? 'left' : undefined))
+      return wholeSheet && a5Worksheets ? rerollFlat(updated, 'right') : updated
     }
     if (profile === 'grammaire-graduee') {
       const base = seed + index * 7919 + targetBlock * 10007
@@ -390,7 +384,7 @@ export function useGenerateActions({
       }
       const protectedLeft = half !== 'right' && block.libreItems?.some(({ libreLocked }) => libreLocked)
       if (libreMode || (customizedArithmetic || protectedLeft) && half !== 'right' || half === 'right' && block.a5RightLibre) {
-        return rerollFlatActivity(page, index, targetBlock, seed, nextSeed, reserved ?? worksheetActivityIds(current), target, half)
+        return rerollFlat(page, half)
       }
       if (half === 'left' && block.a5RightLibre) {
         return setPageBlock(page, targetBlock, {

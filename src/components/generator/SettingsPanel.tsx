@@ -75,7 +75,6 @@ export type SettingsPanelProps = {
   safeSheetIndex: number
   setSheetIndex: (index: number) => void
   setBlockIndex: Dispatch<SetStateAction<number>>
-  setPages: Dispatch<SetStateAction<PageConfig[]>>
   pageIndex: number
   pageExerciseBlocks: ExerciseBlock[]
   safeBlockIndex: number
@@ -89,6 +88,7 @@ export type SettingsPanelProps = {
   addPage: () => void
   addExerciseOnPage: () => void
   removePage: (configIdx: number) => void
+  removeExerciseOnPage: (blockIndex: number) => void
 
   isJeuxDomain: boolean
   isCalliDomain: boolean
@@ -312,7 +312,6 @@ function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode;
         safeSheetIndex={p.safeSheetIndex}
         setSheetIndex={p.setSheetIndex}
         setBlockIndex={p.setBlockIndex}
-        setPages={p.setPages}
         pageIndex={p.pageIndex}
         pageExerciseBlocks={p.pageExerciseBlocks}
         safeBlockIndex={p.safeBlockIndex}
@@ -324,6 +323,7 @@ function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode;
         addPage={p.addPage}
         addExerciseOnPage={p.addExerciseOnPage}
         removePage={p.removePage}
+        removeExercise={p.removeExerciseOnPage}
         mobileStructureTarget={p.mobileStructureTarget}
       />
       <div className="field-group">

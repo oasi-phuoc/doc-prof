@@ -100,7 +100,7 @@ import { frenchAssessmentFormat, markFrenchAssessmentCopy } from '@/tcf/assessme
 import { resolveTcfExercise, withEditableTcfPoints } from '@/tcf/generate'
 import { BookStudio, type BookRequest } from '@/livres/BookStudio'
 import { worksheetActivityCanContinue, buildWorksheets } from '@/math/generate'
-import { worksheetBuildCache } from '@/math/worksheet-build-cache'
+import { sameActivityInput, worksheetBuildCache } from '@/math/worksheet-build-cache'
 import { usesMathAutoPagination, type AlgebraPageMetrics } from '@/math/worksheet-math-pagination'
 import {
   blockFromPage,
@@ -403,46 +403,41 @@ export function GeneratorPage({
 
   /** Les exercices encore ouverts avec validation conservent leur dernière version appliquée. */
   const previewSource = useMemo(() => {
-    if (!canEditContent || (activeBlock.coordLibre && !activeProfile) ||
-      !libreSnapshot || libreSnapshot.length !== pages.length) return null
-    return libreSnapshot.map((page, index) => {
+    if (!libreSnapshot || libreSnapshot.length !== pages.length || isA5DoubleFormat(sheetFormat)) return null
+    const merged = libreSnapshot.map((page, index) => {
       const live = pages[index] ?? page
-      if (live.domain !== page.domain) return live
+      if (live === page || live.domain !== page.domain) return live
       const liveBlocks = pageBlocks(live)
-      if (liveBlocks.some((block) => block.exerciseType === 'tcm-csc-ex18')) return live
       const oldBlocks = pageBlocks(page)
-      if (live.domain === 'santé' && liveBlocks.some((block, index) => block.exerciseType !== oldBlocks[index]?.exerciseType)) return live
+      if (oldBlocks.length !== liveBlocks.length) return live
       const liveEditor = ({ exerciseType, grammarPresentation }: typeof activeBlock) =>
         Boolean(liveEditorProfile(live.domain, exerciseType, sheetFormat, grammarPresentation))
-      if (liveBlocks.some(liveEditor) || oldBlocks.some(liveEditor)) {
-        if (oldBlocks.length !== liveBlocks.length || liveBlocks.every(liveEditor)) return live
-      }
-      const presentation = liveBlocks.reduce<PageConfig>((applied, block, index) => {
-        const previous = oldBlocks[index]
-        if (liveEditor(block) || previous && liveEditor(previous)) return replacePageBlock(applied, index, block)
-        if (previous?.exerciseType !== block.exerciseType) return applied
+      return liveBlocks.reduce<PageConfig>((applied, block, index) => {
+        const previous = oldBlocks[index]!
+        if (block === previous || block.exerciseType === 'tcm-csc-ex18' || block.coordLibre ||
+            previous.exerciseType !== block.exerciseType || liveEditor(block) || liveEditor(previous)) return applied
         if ((live.domain === 'algèbre' || live.domain === 'géométrie') && previous.difficulty !== block.difficulty) {
-          return replacePageBlock(applied, index, block)
+          return applied
         }
         const { inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat,
           tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds } = block
-        if (previous.inlineBlankPx === inlineBlankPx && previous.questionGapPx === questionGapPx &&
-            previous.columnGapPx === columnGapPx && previous.santePainFormat === santePainFormat &&
-            previous.santePainComprehensionFormat === santePainComprehensionFormat && previous.tcfFormModes === tcfFormModes &&
-            previous.tcfPageBreakAfter === tcfPageBreakAfter &&
-            previous.tcfQuestionPageBreakBefore === tcfQuestionPageBreakBefore &&
-            previous.grammarPageBreakAfterQuestionIds === grammarPageBreakAfterQuestionIds) return applied
-        return replacePageBlock(applied, index, { ...previous,
+        const displayed = { ...previous,
           inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat,
-          tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds })
-      }, page)
-      return live.domain === 'tcm-csc' && live.exerciseGapPx !== page.exerciseGapPx
-        ? { ...presentation, exerciseGapPx: live.exerciseGapPx }
-        : presentation
+          tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds }
+        if (sameActivityInput(pageAsConfig(live, block), pageAsConfig(live, displayed))) return applied
+        return replacePageBlock(applied, index, displayed)
+      }, live)
     })
-  }, [canEditContent, activeBlock.coordLibre, activeProfile, libreSnapshot, pages, sheetFormat])
+    return merged.every((page, index) => page === pages[index]) ? null : merged
+  }, [libreSnapshot, pages, sheetFormat])
   const previewWorksheets = useMemo(
-    () => (previewSource ? buildWorksheets(previewSource, seed, pointsPerQuestion, logisticsLayout, buildCaches.preview) : worksheets),
+    () => {
+      if (!previewSource) {
+        buildCaches.preview = { ...buildCaches.main }
+        return worksheets
+      }
+      return buildWorksheets(previewSource, seed, pointsPerQuestion, logisticsLayout, buildCaches.preview)
+    },
     [previewSource, seed, worksheets, pointsPerQuestion, logisticsLayout, buildCaches],
   )
   const a5SourcePages = previewSource ?? pages
@@ -628,6 +623,7 @@ export function GeneratorPage({
   const {
     addPage,
     removePage,
+    removeExerciseOnPage,
     addExerciseOnPage,
     addTheoryBeforeExercise,
     changeDomain,
@@ -682,6 +678,15 @@ export function GeneratorPage({
   } = useGenerateActions({
     pages,
     worksheets,
+    previewSource,
+    previewWorksheets,
+    buildValidationActivity: (recipes, index, position) => {
+      const cache = { ...buildCaches.main }
+      const sheets = buildWorksheets(recipes, seed, pointsPerQuestion, logisticsLayout, cache)
+      return recipes[index]?.domain === 'santé'
+        ? cache.pages[index]?.activities[position]?.result ?? null
+        : blockItemsForConfig(sheets, index, position)
+    },
     a5Worksheets: a5LeftWorksheets && a5RightWorksheets ? { left: a5LeftWorksheets, right: a5RightWorksheets } : undefined,
     setPages,
     setSeed,
@@ -725,8 +730,8 @@ export function GeneratorPage({
       count: Math.max(1, Math.min(activeBlock.count, cap)),
       phraseItems: undefined,
       phraseInstruction: undefined,
+      contentSeed: randomSeed(),
     })
-    setSeed(randomSeed())
   }
 
   function setCalliFieldAt(index: number, value: string) {
@@ -969,7 +974,6 @@ export function GeneratorPage({
     safeSheetIndex,
     setSheetIndex,
     setBlockIndex,
-    setPages,
     pageIndex,
     pageExerciseBlocks,
     safeBlockIndex,
@@ -978,6 +982,7 @@ export function GeneratorPage({
     addPage,
     addExerciseOnPage,
     removePage,
+    removeExerciseOnPage,
     evalMode,
     showModeSwitch,
     pointsPerQuestion,
@@ -1123,12 +1128,12 @@ export function GeneratorPage({
         mathMaxItemsByConfig[index] = Math.min(mathMaxItemsByConfig[index] ?? Infinity, limit)
       }
       const layout = { ...logisticsLayout, mathMaxItemsByConfig }
-      const build = (source: PageConfig[]) => buildWorksheets(source, seed, pointsPerQuestion, layout)
+      const cache = previewSource ? buildCaches.preview : buildCaches.main
       return {
-        worksheets: build(a5SourcePages),
+        worksheets: buildWorksheets(a5SourcePages, seed, pointsPerQuestion, layout, { ...cache }),
         pairs: isA5DoubleFormat(sheetFormat) ? pairA5Worksheets(
-          build(a5SourcePages.map(page => pageForA5Half(page, 'left'))),
-          build(a5SourcePages.map(page => pageForA5Half(page, 'right'))),
+          buildWorksheets(a5SourcePages.map(page => pageForA5Half(page, 'left')), seed, pointsPerQuestion, layout, { ...buildCaches.left }),
+          buildWorksheets(a5SourcePages.map(page => pageForA5Half(page, 'right')), seed, pointsPerQuestion, layout, { ...buildCaches.right }),
         ) : null,
       }
     },

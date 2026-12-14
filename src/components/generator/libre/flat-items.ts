@@ -9,7 +9,7 @@ import { hasTcfLockedQuestions } from '@/tcf/libre-questions'
 import { buildPage } from '@/math/generate'
 import { countingTypes, nextFrenchCountingCase } from '@/math/counting'
 import { ALL_OPERATIONS_PROBLEMS, isGroupedProblem, singleProblemOperation } from '@/math/grouped-problems'
-import { createRng } from '@/math/rng'
+import { BLOCK_SEED_STEP, createRng, PAGE_SEED_STEP } from '@/math/rng'
 import { POINTS_ON_LINES } from '@/math/points-on-lines'
 import { buildFloorboardPuzzle, FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
 import { BROKEN_LINES, buildBrokenLines } from '@/math/broken-lines'
@@ -20,6 +20,7 @@ import { drawPetanque, PETANQUE } from '@/math/petanque'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import type { ExerciseBlock, MathItem, PageConfig } from '@/math/types'
+import type { SheetBlockItems } from '../sheet-items'
 
 export function worksheetActivityIds(pages: readonly PageConfig[]): Set<string> {
   return new Set(pages.flatMap((page) => pageBlocks(page).flatMap((block) =>
@@ -77,6 +78,7 @@ export function rerollFlatActivity(
   reserved: ReadonlySet<string>,
   target?: string | readonly string[],
   half?: 'left' | 'right',
+  rendered?: SheetBlockItems | null,
 ): PageConfig {
   const block = pageBlocks(page)[blockIndex]
   if (!block) return page
@@ -87,16 +89,17 @@ export function rerollFlatActivity(
   const activityId = arithmeticActivityId(block, seed, pageIndex, blockIndex, reserved, half)
   const currentItems = right ? rightLibre?.items : block.libreItems
   const instruction = right ? rightLibre?.instruction : block.libreInstruction
-  const pageSeed = seed + pageIndex * 7919 + blockIndex * 10007
+  const pageSeed = seed + pageIndex * PAGE_SEED_STEP + blockIndex * BLOCK_SEED_STEP
   const localSeed = right ? block.contentSeedTwin ?? block.contentSeed ?? 0 : block.contentSeed ?? 0
-  const oldConfig = pageAsConfig(page, {
-    ...block, count: rightLibre?.count ?? block.count, libreItems: currentItems, libreInstruction: instruction,
-    ...(block.exerciseType === BEACH && { contentSeed: 0 }),
-  })
-  const old = buildPage(oldConfig, pageSeed + localSeed, 1, seed)
+  const context = half ? { ...page, worksheetPaper: 'a5' as const } : page
+  let fallback: SheetBlockItems | undefined
+  const previous = () => rendered ?? (fallback ??= buildPage(pageAsConfig(context, {
+    ...block, count: rightLibre?.count ?? block.count, contentSeed: localSeed,
+    libreItems: currentItems, libreInstruction: instruction,
+  }), pageSeed, 1, seed).blocks[0]!)
   const singleMeasurement = isSingleMeasurementScene(block.exerciseType)
   const items = identifyItems(singleMeasurement || [POINTS_ON_LINES, FLOORBOARD_PUZZLE, BROKEN_LINES].includes(block.exerciseType)
-    ? old.items : currentItems ?? old.items, activityId)
+    ? previous().items : currentItems ?? previous().items, activityId)
   const targeted = typeof target === 'string' ? new Set([target]) : target ? new Set(target) : null
   const eligible = (item: MathItem) => !item.libreLocked && (targeted
     ? Boolean(item.libreId && targeted.has(item.libreId))
@@ -113,16 +116,18 @@ export function rerollFlatActivity(
       tracks[index] = line
       return fractionChoiceItem(line, item)
     })
+    const previousInstruction = instruction ?? previous().instruction
     return setPageBlock(page, blockIndex, right
-      ? { a5RightLibre: { id: activityId, items: next, instruction: instruction ?? old.instruction, count: next.length } }
-      : { libreId: activityId, libreItems: next, libreInstruction: instruction ?? old.instruction })
+      ? { a5RightLibre: { id: activityId, items: next, instruction: previousInstruction, count: next.length } }
+      : { libreId: activityId, libreItems: next, libreInstruction: previousInstruction })
   }
 
   const groupedProblem = isCfrProblemExercise(block.exerciseType)
   const countingPuzzle = items[0]?.counting
   const wholePuzzle = groupedProblem || block.exerciseType === countingTypes.matching || block.exerciseType === countingTypes.french || singleMeasurement
-  const template = pageAsConfig(page, {
-    ...block, count: wholePuzzle ? rightLibre?.count ?? block.count : Math.max(items.length * 2, 6),
+  const template = pageAsConfig(context, {
+    ...block, ...rendered?.soutienSourceWords,
+    count: wholePuzzle ? rightLibre?.count ?? block.count : Math.max(items.length * 2, 6),
     countingFrenchCase: countingPuzzle?.kind === 'french'
       ? nextFrenchCountingCase(createRng(pageSeed + newSeed), countingPuzzle.caseIndex) : block.countingFrenchCase,
     libreItems: undefined, libreInstruction: undefined,
@@ -138,7 +143,7 @@ export function rerollFlatActivity(
   let generated = freshScene ? [freshScene] : vocab
     ? illustratedVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall)) : raw?.items ?? []
   if (isSharedExpression(block.exerciseType)) {
-    const givens = old.blocks[0]?.givens ?? []
+    const givens = previous().givens ?? []
     const nextGivens = raw?.blocks[0]?.givens ?? []
     if (givens.length !== nextGivens.length) return page
     const letters = new Map(nextGivens.map(({ letter }, index) => [letter, givens[index]!.letter]))
@@ -151,7 +156,7 @@ export function rerollFlatActivity(
   if (groupedProblem) {
     if (targeted || items.some(({ libreLocked }) => libreLocked) || !generated.length) return page
     return setPageBlock(page, blockIndex, {
-      libreId: activityId, libreItems: identifyItems(generated, activityId), libreInstruction: instruction ?? old.instruction,
+      libreId: activityId, libreItems: identifyItems(generated, activityId), libreInstruction: instruction ?? previous().instruction,
     })
   }
   const signature = ({
@@ -246,7 +251,7 @@ export function rerollFlatActivity(
     }
   })
   if (next.every((item, index) => item === items[index])) return page
-  const previousInstruction = instruction ?? old.instruction
+  const previousInstruction = instruction ?? previous().instruction
   const nextInstruction = previousInstruction === LEGACY_EQUAL_RESULTS_INSTRUCTION &&
     next.some(item => item.worksheetPractice?.equalResults)
     ? raw?.instruction ?? previousInstruction : previousInstruction
