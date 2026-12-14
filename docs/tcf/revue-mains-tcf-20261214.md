@@ -27,3 +27,7 @@ Aucune régénération nécessaire.
 ## Lot 5 · 100 images contrôlées
 
 Aucune régénération nécessaire.
+
+## Lot 6 · 100 images contrôlées
+
+Aucune régénération nécessaire.
