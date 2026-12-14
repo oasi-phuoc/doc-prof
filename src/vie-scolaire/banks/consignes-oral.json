@@ -294,5 +294,61 @@
       "Son camarade recopie la maison.",
       "Les élèves montrent leurs dessins à l’enseignante."
     ]
+  },
+  {
+    "id": "surligner-puis-verifier",
+    "title": "Surligner une ligne et vérifier son travail",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-surligner-puis-verifier-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-surligner-puis-verifier-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-surligner-puis-verifier-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-surligner-puis-verifier-04.webp"
+    ],
+    "description": "Deux élèves regardent leur feuille. Une élève surligne une ligne en jaune. Son camarade vérifie le modèle. Ils montrent la ligne surlignée à l’enseignante.",
+    "questions": [
+      "Que regardent-ils d’abord ?",
+      "De quelle couleur l’élève surligne-t-elle la ligne ?",
+      "Qui regarde le travail à la fin ?"
+    ],
+    "learner": "une élève qui doit surligner une partie du texte",
+    "partner": "un camarade qui a le modèle",
+    "place": "à une table de classe",
+    "task": "Demandez quelle ligne surligner. Dites comment vérifier le résultat.",
+    "model": "Je surligne cette ligne en jaune ? Après, je vérifie avec ton modèle.",
+    "reply": "Oui, choisis la même ligne que sur le modèle.",
+    "captions": [
+      "Deux élèves regardent leur feuille.",
+      "Une élève surligne une ligne en jaune.",
+      "Son camarade vérifie le modèle.",
+      "Ils montrent la ligne surlignée à l’enseignante."
+    ]
+  },
+  {
+    "id": "coller-les-formes-par-couleur",
+    "title": "Coller les formes rouges et bleues dans deux colonnes",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-coller-les-formes-par-couleur-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-coller-les-formes-par-couleur-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-coller-les-formes-par-couleur-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-coller-les-formes-par-couleur-04.webp"
+    ],
+    "description": "Deux élèves ouvrent une boîte de formes. Elles trient les formes rouges et bleues. Elles collent les formes dans deux colonnes. Elles montrent les deux colonnes terminées.",
+    "questions": [
+      "Quelles couleurs voient-elles au début ?",
+      "Que font-elles avant de coller ?",
+      "Combien de colonnes montre la feuille à la fin ?"
+    ],
+    "learner": "une élève qui doit classer les formes",
+    "partner": "une camarade qui a lu la consigne",
+    "place": "en classe",
+    "task": "Dites dans quelle colonne va chaque couleur. Demandez si vous pouvez coller les formes.",
+    "model": "Le rouge va à gauche et le bleu à droite. Je peux les coller ?",
+    "reply": "Oui. Garde les formes de la même couleur dans la même colonne.",
+    "captions": [
+      "Deux élèves ouvrent une boîte de formes.",
+      "Elles trient les formes rouges et bleues.",
+      "Elles collent les formes dans deux colonnes.",
+      "Elles montrent les deux colonnes terminées."
+    ]
   }
 ]

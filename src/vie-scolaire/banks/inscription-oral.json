@@ -407,5 +407,71 @@
     "captions": [
       "Une personne à l’accueil montre le plan de l’école à une élève. Sur la carte, un repère marque un lieu."
     ]
+  },
+  {
+    "id": "demander-une-inscription-sur-liste-d-attente",
+    "title": "Demander une place sur la liste d’attente",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-une-inscription-sur-liste-d-attente.webp"
+    ],
+    "description": "Une employée présente un tableau et une feuille à un parent accompagné d’un enfant.",
+    "questions": [
+      "Qui vient s’inscrire ?",
+      "Quels documents l’employée présente-t-elle ?",
+      "Que veut dire « liste d’attente » dans cette situation ?"
+    ],
+    "learner": "un parent qui cherche une place",
+    "partner": "une employée qui reçoit les inscriptions",
+    "place": "au bureau de l’école",
+    "task": "Demandez à être sur la liste. Vérifiez comment vous serez informé si une place se libère.",
+    "model": "Est-ce que vous pouvez nous mettre sur la liste d’attente ? Vous nous appelez si une place se libère ?",
+    "reply": "Oui. Vérifiez que votre numéro est bien écrit sur cette feuille.",
+    "captions": [
+      "Une employée présente un tableau et une feuille à un parent accompagné d’un enfant."
+    ]
+  },
+  {
+    "id": "confirmer-l-inscription-apres-un-transfert",
+    "title": "Vérifier sa classe après un changement d’école",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-confirmer-l-inscription-apres-un-transfert.webp"
+    ],
+    "description": "Un élève parle à un employé. Ils comparent deux horaires avec des repères de couleur.",
+    "questions": [
+      "Quels documents sont sur le bureau ?",
+      "Qu’est-ce qui permet de distinguer les deux horaires ?",
+      "Que doit vérifier l’élève avant son premier cours ?"
+    ],
+    "learner": "un élève qui a changé d’établissement",
+    "partner": "un employé qui confirme l’inscription",
+    "place": "au secrétariat",
+    "task": "Demandez lequel est votre nouvel horaire. Vérifiez où et quand vous commencez.",
+    "model": "C’est l’horaire avec les cases bleues, pour moi ? Je commence dans quelle salle lundi ?",
+    "reply": "Oui. Lundi, vous commencez à huit heures dans la salle 12.",
+    "captions": [
+      "Un élève parle à un employé. Ils comparent deux horaires avec des repères de couleur."
+    ]
+  },
+  {
+    "id": "demander-les-etapes-d-inscription-en-ligne",
+    "title": "Demander de l’aide pour s’inscrire en ligne",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-les-etapes-d-inscription-en-ligne.webp"
+    ],
+    "description": "Une employée montre des symboles sur une tablette à une personne qui tient une feuille.",
+    "questions": [
+      "Quel appareil utilise l’employée ?",
+      "Quels symboles de profil ou d’envoi voit-on ?",
+      "Quelles informations peuvent être demandées avant l’envoi ?"
+    ],
+    "learner": "une personne qui remplit le formulaire en ligne",
+    "partner": "une employée qui explique les étapes",
+    "place": "à l’accueil",
+    "task": "Demandez ce qu’il faut faire en premier. Vérifiez où ajouter un document.",
+    "model": "Je crée mon profil d’abord ? À quel endroit j’ajoute le document de mon dossier ?",
+    "reply": "Oui, créez le profil, puis appuyez sur le symbole d’envoi pour ajouter votre document.",
+    "captions": [
+      "Une employée montre des symboles sur une tablette à une personne qui tient une feuille."
+    ]
   }
 ]

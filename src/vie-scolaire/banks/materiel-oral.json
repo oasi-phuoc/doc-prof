@@ -350,5 +350,61 @@
       "Elle rend son livre à la bibliothécaire.",
       "La bibliothécaire range le livre sur son chariot."
     ]
+  },
+  {
+    "id": "proteger-une-feuille-de-la-pluie",
+    "title": "Protéger son devoir de la pluie",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-proteger-une-feuille-de-la-pluie-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-proteger-une-feuille-de-la-pluie-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-proteger-une-feuille-de-la-pluie-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-proteger-une-feuille-de-la-pluie-04.webp"
+    ],
+    "description": "Une élève voit la pluie derrière la vitre. Elle tient une feuille. Son camarade sort une pochette transparente. L’élève met sa feuille dans la pochette. Ils sortent avec leurs affaires à l’abri.",
+    "questions": [
+      "Quel temps fait-il dehors ?",
+      "Quel objet prend le garçon ?",
+      "Où la feuille est-elle protégée ?"
+    ],
+    "learner": "une élève qui a un devoir sur une feuille",
+    "partner": "un camarade qui a une pochette",
+    "place": "à la sortie de l’école",
+    "task": "Demandez de quoi protéger votre feuille. Remerciez votre camarade.",
+    "model": "Il pleut. Tu as une pochette pour protéger mon devoir ?",
+    "reply": "Oui, glisse ta feuille dans cette pochette.",
+    "captions": [
+      "Une élève voit la pluie derrière la vitre. Elle tient une feuille.",
+      "Son camarade sort une pochette transparente.",
+      "L’élève met sa feuille dans la pochette.",
+      "Ils sortent avec leurs affaires à l’abri."
+    ]
+  },
+  {
+    "id": "rendre-le-crayon-prete",
+    "title": "Rendre un crayon après avoir écrit",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-rendre-le-crayon-prete-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rendre-le-crayon-prete-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rendre-le-crayon-prete-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rendre-le-crayon-prete-04.webp"
+    ],
+    "description": "Un élève ouvre sa trousse. Il tend un crayon à sa camarade. Elle écrit sur sa feuille. Elle remet le crayon dans sa trousse.",
+    "questions": [
+      "Qu’est-ce que le garçon ouvre ?",
+      "Quel objet prête-t-il ?",
+      "Où l’élève remet-elle le crayon ?"
+    ],
+    "learner": "une élève qui a terminé son travail",
+    "partner": "un camarade qui a prêté son crayon",
+    "place": "en classe",
+    "task": "Remerciez votre camarade et demandez où remettre le crayon.",
+    "model": "Merci pour le crayon. Je le remets dans ta trousse ?",
+    "reply": "Oui, merci. Tu peux le mettre à côté de l’autre.",
+    "captions": [
+      "Un élève ouvre sa trousse.",
+      "Il tend un crayon à sa camarade.",
+      "Elle écrit sur sa feuille.",
+      "Elle remet le crayon dans sa trousse."
+    ]
   }
 ]

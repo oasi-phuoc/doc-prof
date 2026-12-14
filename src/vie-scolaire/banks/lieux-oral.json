@@ -154,5 +154,33 @@
       "Ils voient le dessin d’un écran sur la porte.",
       "Ils s’installent devant les ordinateurs."
     ]
+  },
+  {
+    "id": "trouver-l-atelier-d-arts",
+    "title": "Trouver la salle d’arts",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-l-atelier-d-arts-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-l-atelier-d-arts-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-l-atelier-d-arts-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-l-atelier-d-arts-04.webp"
+    ],
+    "description": "Une élève arrive avec son carnet de dessin. Son camarade lui montre la direction. Ils voient des pinceaux et des tabliers près de la salle. L’élève pose son carnet dans l’atelier.",
+    "questions": [
+      "Que tient l’élève ?",
+      "Quel dessin voyez-vous dans le couloir ?",
+      "Où pose-t-elle son carnet ?"
+    ],
+    "learner": "une élève qui cherche l’atelier",
+    "partner": "un camarade qui connaît le chemin",
+    "place": "au début du couloir",
+    "task": "Demandez où est l’atelier. Répétez le dessin qui indique la salle.",
+    "model": "Où est l’atelier d’arts ? Je cherche le dessin du pinceau, c’est bien ça ?",
+    "reply": "Oui. Tu tournes à droite après le dessin du pinceau.",
+    "captions": [
+      "Une élève arrive avec son carnet de dessin.",
+      "Son camarade lui montre la direction.",
+      "Ils voient des pinceaux et des tabliers près de la salle.",
+      "L’élève pose son carnet dans l’atelier."
+    ]
   }
 ]

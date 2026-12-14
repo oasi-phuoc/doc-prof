@@ -231,5 +231,181 @@
     "captions": [
       "Une enseignante montre un micro et une minuterie à un élève assis devant un cahier."
     ]
+  },
+  {
+    "id": "comparer-deux-methodes-de-revision",
+    "title": "Comparer deux façons de réviser",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-comparer-deux-methodes-de-revision.webp"
+    ],
+    "description": "Deux élèves discutent. L’un utilise des cartes, l’autre un schéma.",
+    "questions": [
+      "Quelles méthodes utilise chaque élève ?",
+      "À quoi les cartes peuvent-elles servir ?",
+      "Quelle méthode choisir pour expliquer les liens entre des idées ?"
+    ],
+    "learner": "un élève qui révise avec des cartes",
+    "partner": "une camarade qui préfère les schémas",
+    "place": "en salle d’étude",
+    "task": "Comparez les deux méthodes. Proposez de les utiliser pour deux tâches différentes.",
+    "model": "On peut revoir les définitions avec mes cartes, puis utiliser ton schéma pour expliquer les liens entre les notions.",
+    "reply": "D’accord. Je prépare le schéma pendant que tu choisis les cartes les plus difficiles.",
+    "captions": [
+      "Deux élèves discutent. L’un utilise des cartes, l’autre un schéma."
+    ]
+  },
+  {
+    "id": "apprendre-a-relire-une-copie",
+    "title": "Se donner des étapes pour relire sa copie",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-apprendre-a-relire-une-copie.webp"
+    ],
+    "description": "Un enseignant montre un passage à une élève. Une liste avec des repères de couleur est posée à côté.",
+    "questions": [
+      "Quel document l’enseignant montre-t-il ?",
+      "Que voit-on sur la deuxième page ?",
+      "Que peut vérifier l’élève à chaque étape ?"
+    ],
+    "learner": "une élève qui oublie de relire ses réponses",
+    "partner": "l’enseignant qui explique une méthode",
+    "place": "à la table de travail",
+    "task": "Demandez une méthode courte et expliquez comment vous l’utiliserez à la fin de l’épreuve.",
+    "model": "Je peux garder cinq minutes pour relire. Je vérifie d’abord si j’ai répondu à tout, puis je relis les mots soulignés.",
+    "reply": "Oui. Commence par les erreurs que tu fais le plus souvent.",
+    "captions": [
+      "Un enseignant montre un passage à une élève. Une liste avec des repères de couleur est posée à côté."
+    ]
+  },
+  {
+    "id": "demander-ou-voir-ses-resultats",
+    "title": "Demander où consulter les résultats",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-demander-ou-voir-ses-resultats.webp"
+    ],
+    "description": "Un élève tient une tablette. Une enseignante lui indique un panneau dans le couloir.",
+    "questions": [
+      "Qu’est-ce que l’élève tient ?",
+      "Quel support l’enseignante lui montre-t-elle ?",
+      "Comment vérifier quand les résultats seront disponibles ?"
+    ],
+    "learner": "un élève qui attend ses résultats",
+    "partner": "une enseignante qui connaît la procédure",
+    "place": "dans le couloir",
+    "task": "Demandez quand et où les résultats seront publiés. Vérifiez si chaque personne reçoit un message.",
+    "model": "Quand est-ce qu’on pourra voir les résultats ? Ils seront sur le site, ou on nous enverra un message ?",
+    "reply": "On les publie vendredi. Vous recevrez aussi un message pour vous dire comment y accéder.",
+    "captions": [
+      "Un élève tient une tablette. Une enseignante lui indique un panneau dans le couloir."
+    ]
+  },
+  {
+    "id": "repondre-a-un-resultat-inattendu",
+    "title": "Comprendre un résultat inattendu",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-repondre-a-un-resultat-inattendu.webp"
+    ],
+    "description": "Un enseignant montre un graphique à une élève qui tient une feuille corrigée.",
+    "questions": [
+      "Quels documents comparent-ils ?",
+      "Pourquoi un graphique peut-il être utile ?",
+      "Quelle question aiderait l’élève à préparer la suite ?"
+    ],
+    "learner": "une élève surprise par sa note",
+    "partner": "un enseignant qui peut expliquer les résultats",
+    "place": "dans une salle de rendez-vous",
+    "task": "Expliquez votre surprise et demandez quelles compétences travailler en priorité.",
+    "model": "J’ai trouvé l’épreuve plus facile que mon résultat ne le montre. Est-ce qu’on peut regarder ensemble les deux critères qui me coûtent le plus de points ?",
+    "reply": "Oui. Commençons par l’organisation des réponses et les exemples que tu donnes.",
+    "captions": [
+      "Un enseignant montre un graphique à une élève qui tient une feuille corrigée."
+    ]
+  },
+  {
+    "id": "reagir-a-un-oubli-de-materiel-d-examen",
+    "title": "Demander un stylo avant l’épreuve",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-reagir-a-un-oubli-de-materiel-d-examen.webp"
+    ],
+    "description": "Une élève montre sa trousse ouverte. Un surveillant lui tend un stylo devant la salle d’examen.",
+    "questions": [
+      "Que montre l’élève ?",
+      "Quel objet lui tend le surveillant ?",
+      "Comment réagir rapidement si on a oublié son matériel ?"
+    ],
+    "learner": "une élève à qui il manque un stylo",
+    "partner": "un surveillant qui a du matériel de réserve",
+    "place": "à la porte de la salle",
+    "task": "Expliquez l’oubli et demandez si vous pouvez emprunter un stylo jusqu’à la fin.",
+    "model": "J’ai ma trousse, mais j’ai oublié mon stylo. Est-ce que je peux en emprunter un pour cette épreuve ?",
+    "reply": "Oui. Prenez celui-ci et rapportez-le avec votre copie.",
+    "captions": [
+      "Une élève montre sa trousse ouverte. Un surveillant lui tend un stylo devant la salle d’examen."
+    ]
+  },
+  {
+    "id": "planifier-une-pause-entre-deux-epreuves",
+    "title": "Organiser son temps entre deux épreuves",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-planifier-une-pause-entre-deux-epreuves.webp"
+    ],
+    "description": "Deux élèves comparent des horaires sur des feuilles de couleur. L’une montre un créneau.",
+    "questions": [
+      "Quels documents comparent-ils ?",
+      "Comment repèrent-ils le temps entre les épreuves ?",
+      "Comment garder du temps pour se rendre à la deuxième salle ?"
+    ],
+    "learner": "un élève qui veut reprendre quelques forces",
+    "partner": "une camarade qui connaît le lieu de la prochaine épreuve",
+    "place": "près de la salle d’examen",
+    "task": "Proposez une pause raisonnable et fixez une heure de retour.",
+    "model": "On a quarante minutes. On peut boire quelque chose pendant vingt minutes et être devant la salle dix minutes avant.",
+    "reply": "D’accord. On se retrouve devant la deuxième salle à onze heures cinquante.",
+    "captions": [
+      "Deux élèves comparent des horaires sur des feuilles de couleur. L’une montre un créneau."
+    ]
+  },
+  {
+    "id": "demander-comment-remettre-sa-copie",
+    "title": "Demander où remettre sa copie",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-demander-comment-remettre-sa-copie.webp"
+    ],
+    "description": "Un élève tient ses feuilles devant le bureau. Plusieurs dossiers et une corbeille sont posés devant la surveillante.",
+    "questions": [
+      "Que tient l’élève ?",
+      "Quels objets peuvent recevoir des documents ?",
+      "Quelles consignes doit-il vérifier avant de partir ?"
+    ],
+    "learner": "un élève qui a fini l’épreuve",
+    "partner": "la surveillante qui prend les copies",
+    "place": "près du bureau d’examen",
+    "task": "Vérifiez où déposer la copie et si vous devez joindre le brouillon.",
+    "model": "Je pose la copie dans la corbeille ? Est-ce que je dois aussi rendre la feuille de brouillon ?",
+    "reply": "Posez la copie dans la corbeille et joignez le brouillon après la dernière page.",
+    "captions": [
+      "Un élève tient ses feuilles devant le bureau. Plusieurs dossiers et une corbeille sont posés devant la surveillante."
+    ]
+  },
+  {
+    "id": "proposer-une-strategie-pour-l-oral",
+    "title": "Organiser ses fiches pour une épreuve orale",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-proposer-une-strategie-pour-l-oral.webp"
+    ],
+    "description": "Deux élèves utilisent des cartes illustrées et un cahier pour préparer une présentation.",
+    "questions": [
+      "Quels supports utilisent-ils ?",
+      "À quoi peuvent servir les cartes ?",
+      "Comment préparer des fiches faciles à consulter en parlant ?"
+    ],
+    "learner": "une élève qui prépare son oral",
+    "partner": "un camarade qui aide à s’entraîner",
+    "place": "dans une salle de cours",
+    "task": "Proposez une carte par partie de l’exposé. Expliquez comment utiliser les cartes sans lire tout le texte.",
+    "model": "Je prends trois cartes, une pour chaque partie, avec deux mots repères sur chacune. Je parle en regardant mon public et je consulte la carte pour changer de partie.",
+    "reply": "Bonne idée. Fais un essai et je te dirai si l’ordre est facile à suivre.",
+    "captions": [
+      "Deux élèves utilisent des cartes illustrées et un cahier pour préparer une présentation."
+    ]
   }
 ]

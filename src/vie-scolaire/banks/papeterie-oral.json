@@ -319,5 +319,181 @@
     "captions": [
       "Un client tient deux sacs de tailles différentes devant une vendeuse. Des fournitures sont sur le comptoir."
     ]
+  },
+  {
+    "id": "acheter-une-regle-solide",
+    "title": "Comparer une règle souple et une règle rigide",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-acheter-une-regle-solide.webp"
+    ],
+    "description": "Un client tient une règle souple. Le vendeur montre une règle rigide.",
+    "questions": [
+      "Quels articles les deux personnes tiennent-elles ?",
+      "Quelle règle peut se plier ?",
+      "Quel modèle est pratique pour un trait très droit ?"
+    ],
+    "learner": "un client qui veut une règle solide",
+    "partner": "un vendeur de papeterie",
+    "place": "au rayon de dessin",
+    "task": "Demandez à essayer la règle rigide avec une feuille. Vérifiez qu’elle entre dans votre trousse.",
+    "model": "Est-ce que je peux poser cette règle sur une feuille ? Je dois aussi vérifier qu’elle entre dans ma trousse.",
+    "reply": "Oui, vous pouvez comparer les deux modèles sur le comptoir.",
+    "captions": [
+      "Un client tient une règle souple. Le vendeur montre une règle rigide."
+    ]
+  },
+  {
+    "id": "essayer-un-feutre-sur-un-papier-fonce",
+    "title": "Choisir un feutre qui se voit sur du papier foncé",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-essayer-un-feutre-sur-un-papier-fonce.webp"
+    ],
+    "description": "Deux personnes essayent des feutres sur des feuilles de différentes couleurs.",
+    "questions": [
+      "Sur quels papiers les feutres sont-ils essayés ?",
+      "Quel trait voit-on bien sur la feuille bleue ?",
+      "Pourquoi tester le feutre avant de l’acheter ?"
+    ],
+    "learner": "une cliente qui prépare une affiche bleue",
+    "partner": "une vendeuse qui peut faire un essai",
+    "place": "au rayon des feutres",
+    "task": "Demandez quel feutre se voit bien sur votre feuille bleue. Proposez de l’essayer.",
+    "model": "Je voudrais écrire sur cette feuille bleue. Je peux essayer le feutre jaune ?",
+    "reply": "Oui, le jaune est bien visible sur la feuille foncée.",
+    "captions": [
+      "Deux personnes essayent des feutres sur des feuilles de différentes couleurs."
+    ]
+  },
+  {
+    "id": "payer-une-petite-commande-en-deux-parties",
+    "title": "Payer séparément des fournitures",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-payer-une-petite-commande-en-deux-parties.webp"
+    ],
+    "description": "Deux clients ont deux piles de fourniture. L’un tient une carte et des billets.",
+    "questions": [
+      "Quels objets sont sur le comptoir ?",
+      "Quels moyens de paiement voyez-vous ?",
+      "Comment expliquer quels articles sont à payer ensemble ?"
+    ],
+    "learner": "une cliente dont les achats sont sur deux piles",
+    "partner": "une personne qui encaisse",
+    "place": "à la caisse",
+    "task": "Expliquez que vous payez une pile séparément. Demandez un reçu pour chaque paiement.",
+    "model": "On paie en deux fois, s’il vous plaît. D’abord les cahiers de gauche, puis le reste. Vous pouvez nous faire deux reçus ?",
+    "reply": "Oui. Je commence par la pile de gauche.",
+    "captions": [
+      "Deux clients ont deux piles de fourniture. L’un tient une carte et des billets."
+    ]
+  },
+  {
+    "id": "demander-une-facture-pour-la-classe",
+    "title": "Demander une facture pour des achats de classe",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-une-facture-pour-la-classe.webp"
+    ],
+    "description": "Un client parle à la vendeuse devant une caisse. Des dossiers et des crayons sont posés au comptoir.",
+    "questions": [
+      "Quels articles le client achète-t-il ?",
+      "Où se trouve la vendeuse ?",
+      "Quel document le client peut-il demander pour l’école ?"
+    ],
+    "learner": "un client qui achète du matériel pour la classe",
+    "partner": "une vendeuse qui peut faire une facture",
+    "place": "à la caisse",
+    "task": "Demandez une facture au nom de l’école. Précisez que les achats étaient pour la classe.",
+    "model": "Est-ce que vous pouvez faire une facture au nom de l’école ? Ces fournitures sont pour ma classe.",
+    "reply": "Oui. Donnez-moi le nom et l’adresse de l’école, s’il vous plaît.",
+    "captions": [
+      "Un client parle à la vendeuse devant une caisse. Des dossiers et des crayons sont posés au comptoir."
+    ]
+  },
+  {
+    "id": "choisir-des-etiquettes-pour-ses-affaires",
+    "title": "Choisir des étiquettes pour les cahiers",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-des-etiquettes-pour-ses-affaires.webp"
+    ],
+    "description": "Un client compare deux planches d’étiquettes. La vendeuse lui montre les cahiers posés sur le comptoir.",
+    "questions": [
+      "Qu’est-ce que le client tient ?",
+      "Sur quels objets peut-on coller les étiquettes ?",
+      "Comment choisir la bonne taille ?"
+    ],
+    "learner": "un élève qui veut étiqueter ses cahiers",
+    "partner": "une vendeuse qui propose deux tailles",
+    "place": "près des cahiers",
+    "task": "Comparez les étiquettes et demandez une taille sur laquelle votre prénom tient.",
+    "model": "Les petites étiquettes suffisent pour mon prénom ? Je voudrais qu’il soit facile à lire.",
+    "reply": "Essayez les grandes. Vous pourrez écrire votre prénom et votre classe.",
+    "captions": [
+      "Un client compare deux planches d’étiquettes. La vendeuse lui montre les cahiers posés sur le comptoir."
+    ]
+  },
+  {
+    "id": "demander-un-agenda-avec-des-semaines",
+    "title": "Choisir un agenda pour noter les semaines",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-un-agenda-avec-des-semaines.webp"
+    ],
+    "description": "Deux femmes comparent deux agendas ouverts. Les pages sont organisées de façon différente.",
+    "questions": [
+      "Quels objets voit-on sur le comptoir ?",
+      "Quelle différence y a-t-il entre les grilles ?",
+      "Quel agenda permet de voir une semaine entière ?"
+    ],
+    "learner": "une cliente qui organise ses rendez-vous",
+    "partner": "une vendeuse qui présente les agendas",
+    "place": "à la papeterie",
+    "task": "Demandez un agenda avec une semaine par page et vérifiez qu’il y a de la place pour les notes.",
+    "model": "Avez-vous un agenda qui montre une semaine par page ? Je dois aussi pouvoir écrire mes devoirs.",
+    "reply": "Regardez celui-ci. Il montre les sept jours et une zone libre pour les notes.",
+    "captions": [
+      "Deux femmes comparent deux agendas ouverts. Les pages sont organisées de façon différente."
+    ]
+  },
+  {
+    "id": "faire-couper-du-carton-au-bon-format",
+    "title": "Demander de couper le carton à la bonne taille",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-faire-couper-du-carton-au-bon-format.webp"
+    ],
+    "description": "Une cliente montre un modèle en papier. Le vendeur mesure un carton sur une table de coupe.",
+    "questions": [
+      "Quel document montre la cliente ?",
+      "Avec quel outil le vendeur mesure-t-il le carton ?",
+      "Pourquoi montrer un modèle avant de couper ?"
+    ],
+    "learner": "une cliente qui fabrique une affiche",
+    "partner": "un vendeur qui prépare le carton",
+    "place": "au rayon des fournitures",
+    "task": "Montrez le modèle et demandez de couper deux morceaux de cette taille.",
+    "model": "Je voudrais deux cartons de la même taille que ce modèle. Vous pouvez vérifier les dimensions avant de les couper ?",
+    "reply": "Oui, je compare les deux côtés avec la règle.",
+    "captions": [
+      "Une cliente montre un modèle en papier. Le vendeur mesure un carton sur une table de coupe."
+    ]
+  },
+  {
+    "id": "expliquer-qu-un-cahier-a-des-pages-manquantes",
+    "title": "Faire échanger un cahier incomplet",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-expliquer-qu-un-cahier-a-des-pages-manquantes.webp"
+    ],
+    "description": "Un client ouvre un cahier au comptoir. La vendeuse lui montre un autre cahier de même taille.",
+    "questions": [
+      "Que montre le client dans le cahier ?",
+      "Que propose la vendeuse ?",
+      "Qu’est-ce qu’il peut vérifier avant de partir ?"
+    ],
+    "learner": "un client qui a acheté un cahier incomplet",
+    "partner": "une vendeuse qui peut le remplacer",
+    "place": "au comptoir",
+    "task": "Expliquez que des pages manquent. Demandez si vous pouvez échanger le cahier.",
+    "model": "Bonjour. Il manque plusieurs pages dans ce cahier. Est-ce que je peux le remplacer par un cahier du même format ?",
+    "reply": "Oui. Vérifions ensemble que le nouveau cahier est complet.",
+    "captions": [
+      "Un client ouvre un cahier au comptoir. La vendeuse lui montre un autre cahier de même taille."
+    ]
   }
 ]

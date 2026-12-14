@@ -238,5 +238,33 @@
       "Ils travaillent pendant que le sable descend.",
       "Ils ferment leur cahier à la fin du temps."
     ]
+  },
+  {
+    "id": "choisir-un-moment-pour-appeler",
+    "title": "Choisir l’heure d’un appel",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-un-moment-pour-appeler-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-un-moment-pour-appeler-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-un-moment-pour-appeler-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-un-moment-pour-appeler-04.webp"
+    ],
+    "description": "Deux personnes discutent près de la porte de la maison. L’une indique l’heure sur une petite horloge. L’autre règle un rappel sur son téléphone. Plus tard, elle appelle depuis le hall.",
+    "questions": [
+      "Quel objet indique l’heure dans la maison ?",
+      "Quel objet permet de programmer le rappel ?",
+      "Que fait la personne dans le hall ?"
+    ],
+    "learner": "une personne qui doit appeler en sortant",
+    "partner": "une personne qui peut répondre à l’appel",
+    "place": "près de la porte",
+    "task": "Demandez à quelle heure appeler. Répétez l’heure pour programmer le rappel.",
+    "model": "J’appelle vers deux heures et demie ? D’accord, je mets un rappel.",
+    "reply": "Oui, je serai libre à deux heures et demie.",
+    "captions": [
+      "Deux personnes discutent près de la porte de la maison.",
+      "L’une indique l’heure sur une petite horloge.",
+      "L’autre règle un rappel sur son téléphone.",
+      "Plus tard, elle appelle depuis le hall."
+    ]
   }
 ]

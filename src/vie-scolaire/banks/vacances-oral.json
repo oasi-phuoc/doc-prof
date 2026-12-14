@@ -300,5 +300,93 @@
     "captions": [
       "Un jeune montre un petit oiseau en bois à sa camarade. Une photo de paysage est sur la table."
     ]
+  },
+  {
+    "id": "choisir-des-activites-a-l-office-de-tourisme",
+    "title": "Demander une activité à l’office du tourisme",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-des-activites-a-l-office-de-tourisme.webp"
+    ],
+    "description": "Deux visiteurs regardent des photos avec une employée. Une image montre un bateau et une autre un chemin.",
+    "questions": [
+      "Que présentent les deux photos ?",
+      "Où sont les visiteurs ?",
+      "Que peuvent-ils demander pour comparer les deux activités ?"
+    ],
+    "learner": "une personne qui a une matinée libre",
+    "partner": "une employée de l’office du tourisme",
+    "place": "au comptoir",
+    "task": "Demandez une activité de deux heures et vérifiez le lieu du départ.",
+    "model": "Nous avons deux heures ce matin. La balade en bateau est possible ? On part d’où ?",
+    "reply": "Oui. Le bateau part du port devant la place et revient une heure plus tard.",
+    "captions": [
+      "Deux visiteurs regardent des photos avec une employée. Une image montre un bateau et une autre un chemin."
+    ]
+  },
+  {
+    "id": "trouver-un-abri-pendant-la-randonnee",
+    "title": "Trouver un abri pendant la randonnée",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-trouver-un-abri-pendant-la-randonnee.webp"
+    ],
+    "description": "Deux randonneurs discutent avec une personne sous un toit. Ils consultent une carte pendant la pluie.",
+    "questions": [
+      "Quel temps fait-il ?",
+      "Quel document utilisent les randonneurs ?",
+      "Que doivent-ils chercher avant de repartir ?"
+    ],
+    "learner": "une personne en randonnée sous la pluie",
+    "partner": "quelqu’un qui connaît le chemin",
+    "place": "sous un abri",
+    "task": "Demandez s’il y a un refuge plus loin. Vérifiez le temps de marche.",
+    "model": "Il pleut encore. Il y a un refuge sur ce chemin ? On met combien de temps pour y aller ?",
+    "reply": "Oui, il y en a un à dix minutes. Je vous le montre sur la carte.",
+    "captions": [
+      "Deux randonneurs discutent avec une personne sous un toit. Ils consultent une carte pendant la pluie."
+    ]
+  },
+  {
+    "id": "demander-un-horaire-de-bateau",
+    "title": "Vérifier à quelle heure part le bateau",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-un-horaire-de-bateau.webp"
+    ],
+    "description": "Deux voyageurs regardent un tableau à côté d’un guichet. Un bateau est visible derrière eux.",
+    "questions": [
+      "Quel transport veulent-ils prendre ?",
+      "Où peuvent-ils lire l’horaire ?",
+      "Quelle information demander pour le retour ?"
+    ],
+    "learner": "une personne qui veut faire un aller-retour",
+    "partner": "une employée du guichet",
+    "place": "près du port",
+    "task": "Demandez à quelle heure part le prochain bateau et à quelle heure revient le dernier.",
+    "model": "À quelle heure part le prochain bateau ? Et quel est le dernier retour en fin de journée ?",
+    "reply": "Le prochain part à onze heures. Le dernier retour est à dix-huit heures.",
+    "captions": [
+      "Deux voyageurs regardent un tableau à côté d’un guichet. Un bateau est visible derrière eux."
+    ]
+  },
+  {
+    "id": "demander-ou-laisser-sa-valise",
+    "title": "Demander à laisser sa valise à l’hôtel",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-ou-laisser-sa-valise.webp"
+    ],
+    "description": "Un voyageur tient une valise devant le comptoir. L’employé montre des étagères à bagages.",
+    "questions": [
+      "Quel objet le voyageur tient-il ?",
+      "Où l’employé peut-il ranger les bagages ?",
+      "Pourquoi le voyageur peut-il avoir besoin de laisser sa valise ?"
+    ],
+    "learner": "un voyageur qui arrive avant l’heure de sa chambre",
+    "partner": "un employé de la réception",
+    "place": "à l’hôtel",
+    "task": "Demandez si vous pouvez laisser la valise et la reprendre en fin d’après-midi.",
+    "model": "Ma chambre sera prête plus tard. Puis-je vous laisser ma valise jusqu’à dix-sept heures ?",
+    "reply": "Oui. Gardez cette étiquette pour la récupérer à votre retour.",
+    "captions": [
+      "Un voyageur tient une valise devant le comptoir. L’employé montre des étagères à bagages."
+    ]
   }
 ]

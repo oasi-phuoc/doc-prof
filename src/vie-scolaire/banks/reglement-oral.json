@@ -452,5 +452,33 @@
       "Elle lui montre le papier sur l’étagère.",
       "L’élève prend le papier et l’adulte ferme la porte."
     ]
+  },
+  {
+    "id": "laisser-le-materiel-de-sport-a-l-ecole",
+    "title": "Rendre le matériel de sport avant de partir",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-laisser-le-materiel-de-sport-a-l-ecole-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-laisser-le-materiel-de-sport-a-l-ecole-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-laisser-le-materiel-de-sport-a-l-ecole-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-laisser-le-materiel-de-sport-a-l-ecole-04.webp"
+    ],
+    "description": "Deux élèves quittent le terrain avec une corde. L’entraîneur montre l’armoire de matériel. L’élève lui rend la corde. L’entraîneur accroche la corde pendant que les deux élèves partent.",
+    "questions": [
+      "Quel matériel l’élève porte-t-elle ?",
+      "Que montre l’entraîneur ?",
+      "Où la corde reste-t-elle à la fin ?"
+    ],
+    "learner": "une élève qui a utilisé la corde",
+    "partner": "un entraîneur qui range le matériel",
+    "place": "dans le gymnase",
+    "task": "Demandez où laisser la corde. Remerciez l’entraîneur.",
+    "model": "Je vous rends la corde ici ? Merci de nous l’avoir prêtée.",
+    "reply": "Oui, donne-la-moi. Je vais l’accrocher.",
+    "captions": [
+      "Deux élèves quittent le terrain avec une corde.",
+      "L’entraîneur montre l’armoire de matériel.",
+      "L’élève lui rend la corde.",
+      "L’entraîneur accroche la corde pendant que les deux élèves partent."
+    ]
   }
 ]

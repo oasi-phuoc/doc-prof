@@ -388,5 +388,93 @@
     "captions": [
       "Un élève tient son sac ouvert près d’un banc. Une éducatrice lui montre une caisse de vêtements de sport."
     ]
+  },
+  {
+    "id": "demander-a-rejoindre-une-equipe",
+    "title": "Demander à rejoindre l’équipe pendant l’entraînement",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-a-rejoindre-une-equipe.webp"
+    ],
+    "description": "Un jeune parle à l’entraîneuse près du banc. D’autres joueurs tiennent un ballon.",
+    "questions": [
+      "De quel sport s’agit-il ?",
+      "À qui s’adresse le jeune ?",
+      "Comment demander à participer à l’entraînement ?"
+    ],
+    "learner": "un jeune qui veut jouer avec l’équipe",
+    "partner": "une entraîneuse qui organise les groupes",
+    "place": "dans le gymnase",
+    "task": "Demandez s’il reste une place et où vous mettre pour démarrer.",
+    "model": "Je peux jouer avec vous aujourd’hui ? Je commence sur le banc ou avec l’équipe ?",
+    "reply": "Il reste une place. Va d’abord t’échauffer près du banc.",
+    "captions": [
+      "Un jeune parle à l’entraîneuse près du banc. D’autres joueurs tiennent un ballon."
+    ]
+  },
+  {
+    "id": "comparer-deux-activites-au-gymnase",
+    "title": "Choisir le début du parcours sportif",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-comparer-deux-activites-au-gymnase.webp"
+    ],
+    "description": "Deux jeunes écoutent un entraîneur devant un banc de gym et une série de plots.",
+    "questions": [
+      "Quel matériel est au sol ?",
+      "Que montre l’entraîneur ?",
+      "Comment savoir quelle activité faire en premier ?"
+    ],
+    "learner": "une élève qui découvre le parcours",
+    "partner": "un entraîneur qui donne la consigne",
+    "place": "dans le gymnase",
+    "task": "Demandez par quel exercice commencer et vérifiez si on passe seul ou en groupe.",
+    "model": "Je commence par le banc ou je passe d’abord entre les plots ?",
+    "reply": "Commence par les plots. Après, chacun passe seul sur le banc.",
+    "captions": [
+      "Deux jeunes écoutent un entraîneur devant un banc de gym et une série de plots."
+    ]
+  },
+  {
+    "id": "preparer-le-banc-avant-un-match",
+    "title": "Préparer le banc de l’équipe avant le match",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-preparer-le-banc-avant-un-match.webp"
+    ],
+    "description": "Deux joueurs placent des chasubles et des gourdes sur un banc au bord du terrain.",
+    "questions": [
+      "Quels vêtements voyez-vous ?",
+      "Où mettent-ils les gourdes ?",
+      "Comment chacun peut-il retrouver ses affaires ?"
+    ],
+    "learner": "un joueur qui apporte les gourdes",
+    "partner": "une coéquipière qui prépare les chasubles",
+    "place": "au bord du terrain",
+    "task": "Convenez d’une place pour les gourdes et les chasubles.",
+    "model": "Je mets les gourdes au bout du banc. Tu laisses les chasubles pliées de l’autre côté ?",
+    "reply": "D’accord. Je sépare les chasubles jaunes des orange.",
+    "captions": [
+      "Deux joueurs placent des chasubles et des gourdes sur un banc au bord du terrain."
+    ]
+  },
+  {
+    "id": "verifier-les-chaussures-pour-la-salle",
+    "title": "Choisir les chaussures pour le gymnase",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-verifier-les-chaussures-pour-la-salle.webp"
+    ],
+    "description": "Une élève tient deux paires de chaussures et parle à l’entraîneuse dans le vestiaire.",
+    "questions": [
+      "Combien de paires l’élève compare-t-elle ?",
+      "Où se déroule la discussion ?",
+      "Pourquoi mettre des chaussures propres pour entrer dans la salle ?"
+    ],
+    "learner": "une élève qui apporte deux paires",
+    "partner": "une entraîneuse qui rappelle la règle",
+    "place": "près du vestiaire",
+    "task": "Demandez quelle paire utiliser dans la salle et où laisser l’autre paire.",
+    "model": "Est-ce que je mets les chaussures blanches pour le gymnase ? Je laisse les grises au vestiaire ?",
+    "reply": "Oui, prends les chaussures propres pour la salle et range l’autre paire sous le banc.",
+    "captions": [
+      "Une élève tient deux paires de chaussures et parle à l’entraîneuse dans le vestiaire."
+    ]
   }
 ]

@@ -231,5 +231,93 @@
     "captions": [
       "Trois personnes parlent autour d’une machine à coudre. L’animatrice montre deux formes en tissu."
     ]
+  },
+  {
+    "id": "proposer-un-sujet-au-club-radio",
+    "title": "Proposer un sujet au club radio",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-proposer-un-sujet-au-club-radio.webp"
+    ],
+    "description": "Deux membres du club radio discutent devant un micro. L’un montre une image d’un parc.",
+    "questions": [
+      "Quel lieu montre l’image ?",
+      "Quels appareils se trouvent sur la table ?",
+      "Qui pourraient-ils interviewer ?"
+    ],
+    "learner": "une élève qui veut préparer une émission",
+    "partner": "un camarade du club radio",
+    "place": "dans le local radio",
+    "task": "Proposez un sujet sur le parc et demandez à votre camarade de préparer deux questions.",
+    "model": "On fait une émission sur le parc du quartier ? Tu peux préparer deux questions pour les personnes qui y travaillent ?",
+    "reply": "Oui. Je demande ce qu’on peut y faire et à quelle heure le parc ouvre.",
+    "captions": [
+      "Deux membres du club radio discutent devant un micro. L’un montre une image d’un parc."
+    ]
+  },
+  {
+    "id": "choisir-un-livre-pour-le-club",
+    "title": "Choisir un livre à lire ensemble",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-un-livre-pour-le-club.webp"
+    ],
+    "description": "Trois élèves comparent des livres. Deux couvertures montrent une forêt et la mer.",
+    "questions": [
+      "Qu’est-ce qu’ils comparent ?",
+      "Quels paysages voyez-vous ?",
+      "Quel autre indice peut les aider à choisir un livre ?"
+    ],
+    "learner": "un élève qui préfère les histoires d’aventure",
+    "partner": "une camarade qui aime lire en groupe",
+    "place": "au club de lecture",
+    "task": "Décrivez la couverture que vous préférez et demandez si l’histoire convient au groupe.",
+    "model": "J’aime bien la couverture avec la mer. On lit le début ensemble pour voir si l’histoire nous plaît ?",
+    "reply": "Oui, je lis la première page et on compare avec l’autre livre.",
+    "captions": [
+      "Trois élèves comparent des livres. Deux couvertures montrent une forêt et la mer."
+    ]
+  },
+  {
+    "id": "essayer-le-club-de-jeux",
+    "title": "Essayer un nouveau jeu au club",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-essayer-le-club-de-jeux.webp"
+    ],
+    "description": "Une animatrice montre à un jeune un jeu d’échecs et un jeu sur un plateau coloré.",
+    "questions": [
+      "Quels jeux voyez-vous ?",
+      "Où sont les deux jeux ?",
+      "Quelle question poser avant de commencer ?"
+    ],
+    "learner": "un jeune qui vient pour la première fois",
+    "partner": "une animatrice qui présente les jeux",
+    "place": "au club de jeux",
+    "task": "Dites quel jeu vous aimeriez essayer et demandez combien de personnes peuvent jouer.",
+    "model": "J’aimerais essayer le jeu sur le plateau coloré. On doit être combien pour jouer ?",
+    "reply": "On peut jouer à deux ou à quatre. Je t’explique les règles.",
+    "captions": [
+      "Une animatrice montre à un jeune un jeu d’échecs et un jeu sur un plateau coloré."
+    ]
+  },
+  {
+    "id": "apporter-des-recettes-au-club-cuisine",
+    "title": "Proposer une recette au club de cuisine",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-apporter-des-recettes-au-club-cuisine.webp"
+    ],
+    "description": "Trois personnes comparent une recette illustrée à un bol de fruits.",
+    "questions": [
+      "Quels aliments se trouvent sur la table ?",
+      "Que montre la fiche ?",
+      "Que faut-il préparer avant de commencer ?"
+    ],
+    "learner": "une élève qui propose une salade de fruits",
+    "partner": "un camarade qui prépare les fruits",
+    "place": "dans la cuisine du club",
+    "task": "Présentez la recette et proposez de vous répartir les tâches.",
+    "model": "On prépare une salade de fruits. Je lave les pommes et tu coupes les bananes ?",
+    "reply": "Oui. Je prends aussi un bol pour mélanger les fruits.",
+    "captions": [
+      "Trois personnes comparent une recette illustrée à un bol de fruits."
+    ]
   }
 ]

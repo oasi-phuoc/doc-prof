@@ -388,5 +388,49 @@
     "captions": [
       "Deux voisins regardent une plante en pot près d’un parterre. L’un tient un petit outil de jardin."
     ]
+  },
+  {
+    "id": "verifier-le-tri-des-objets-encombrants",
+    "title": "Savoir où déposer un vieux meuble",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-verifier-le-tri-des-objets-encombrants.webp"
+    ],
+    "description": "Une résidente et un gardien regardent une chaise près de grands conteneurs. Elle tient la photo d’un appareil.",
+    "questions": [
+      "Quel meuble voyez-vous dehors ?",
+      "Où ont-ils rendez-vous ?",
+      "Pourquoi ne pas mettre le meuble dans le bac d’ordures ?"
+    ],
+    "learner": "une résidente qui veut se débarrasser d’une chaise",
+    "partner": "un gardien qui connaît les jours de collecte",
+    "place": "près des conteneurs",
+    "task": "Demandez où déposer la chaise et à quel moment l’apporter.",
+    "model": "Où dois-je mettre cette vieille chaise ? Est-ce qu’il y a un jour pour les gros objets ?",
+    "reply": "Oui, on les apporte au point de collecte le premier samedi du mois.",
+    "captions": [
+      "Une résidente et un gardien regardent une chaise près de grands conteneurs. Elle tient la photo d’un appareil."
+    ]
+  },
+  {
+    "id": "faire-une-demande-pour-la-boite-aux-lettres",
+    "title": "Demander la clé de sa boîte aux lettres",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-faire-une-demande-pour-la-boite-aux-lettres.webp"
+    ],
+    "description": "Un résident tient une clé et une feuille près des boîtes aux lettres. Il parle avec une gardienne.",
+    "questions": [
+      "Qu’est-ce que le résident tient ?",
+      "Où se déroule la discussion ?",
+      "Quelle information permet de reconnaître la boîte ?"
+    ],
+    "learner": "un résident qui vient d’emménager",
+    "partner": "une gardienne qui connaît les boîtes",
+    "place": "à l’entrée de l’immeuble",
+    "task": "Demandez à vérifier que la clé correspond à votre boîte. Montrez votre numéro d’appartement.",
+    "model": "Voici la clé que j’ai reçue. Vous pouvez me montrer la boîte de l’appartement 18 ?",
+    "reply": "Oui, c’est celle du haut à gauche. Essaie la clé ici.",
+    "captions": [
+      "Un résident tient une clé et une feuille près des boîtes aux lettres. Il parle avec une gardienne."
+    ]
   }
 ]
