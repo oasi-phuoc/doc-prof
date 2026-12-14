@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 12692,
-    "visually_reviewed": 9150,
+    "total": 12840,
+    "visually_reviewed": 9298,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 1610,
+      "Identité visuelle": 1758,
       "Gattegno": 268,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -223143,6 +223143,2663 @@
         "discussion"
       ],
       "review_note": "Scène ImageGen relue avec le scénario, les gestes, le cadrage et la continuité."
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-100-chocolat-acheter.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bd8a89f03dd95e12384ff0c8d87b6704014a822fe4a542a325b9bfbc3e6c8a9f",
+      "visual_label": "Des personnes paient des articles au comptoir · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "achat",
+        "argent"
+      ],
+      "current_label": "Des personnes paient des articles au comptoir · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat achat argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-100-chocolat-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "625a7f7d7ab6ac91e093f0cff2f14687fef45f453d3af246bea122ab366f77ed",
+      "visual_label": "Des personnes comptent la monnaie de la caisse · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "caisse",
+        "argent"
+      ],
+      "current_label": "Des personnes comptent la monnaie de la caisse · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat caisse argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-100-chocolat-prix-identique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fd966a78022a393f6199fa1a1d992ce41566607d6fc0ee6f458d90106743e58f",
+      "visual_label": "Des personnes comparent des étiquettes de prix · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "prix",
+        "étiquettes"
+      ],
+      "current_label": "Des personnes comparent des étiquettes de prix · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat prix étiquettes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-100-chocolat-rendre-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "16c65161222edf8daa864da1883cdca1ba65e9d2d4aef68a0b0caa6125d4d1a0",
+      "visual_label": "Des personnes rendent des articles au vendeur · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "retour",
+        "personnes"
+      ],
+      "current_label": "Des personnes rendent des articles au vendeur · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat retour personnes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-93-buches-acheter.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9832e8da2df937b1bcf361b5c19fe99c1e2e65e2afe73460c559f469c19acf8d",
+      "visual_label": "Des personnes paient des articles au comptoir · bûches",
+      "visual_keywords": [
+        "bûches",
+        "achat",
+        "argent"
+      ],
+      "current_label": "Des personnes paient des articles au comptoir · bûches",
+      "current_keywords": "bûches achat argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-93-buches-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6ef35ec0c18d9c8c6f4442f5604f122a0bed4e214a0ac52f7a95601a5188c760",
+      "visual_label": "Des personnes comptent la monnaie de la caisse · bûches",
+      "visual_keywords": [
+        "bûches",
+        "caisse",
+        "argent"
+      ],
+      "current_label": "Des personnes comptent la monnaie de la caisse · bûches",
+      "current_keywords": "bûches caisse argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-93-buches-prix-identique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b477fea31e7d618030c633d944a4a8c669d416265e4c487a7cb134cbdf503f1e",
+      "visual_label": "Des personnes comparent des étiquettes de prix · bûches",
+      "visual_keywords": [
+        "bûches",
+        "prix",
+        "étiquettes"
+      ],
+      "current_label": "Des personnes comparent des étiquettes de prix · bûches",
+      "current_keywords": "bûches prix étiquettes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-94-pralines-acheter.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8437c455f480529e8e4ab6e039ada54e2f3e3ce6998abd89bf99728cccd5599b",
+      "visual_label": "Des personnes paient des articles au comptoir · pralines",
+      "visual_keywords": [
+        "pralines",
+        "achat",
+        "argent"
+      ],
+      "current_label": "Des personnes paient des articles au comptoir · pralines",
+      "current_keywords": "pralines achat argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-94-pralines-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "746683875544999dc74cac35b45f0469178919d04f20ee717d5d3b6372216fda",
+      "visual_label": "Des personnes comptent la monnaie de la caisse · pralines",
+      "visual_keywords": [
+        "pralines",
+        "caisse",
+        "argent"
+      ],
+      "current_label": "Des personnes comptent la monnaie de la caisse · pralines",
+      "current_keywords": "pralines caisse argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-94-pralines-prix-identique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "12542969971655a271e58880f2777a070df3d8c8114e5f128bbac95d63a50c1b",
+      "visual_label": "Des personnes comparent des étiquettes de prix · pralines",
+      "visual_keywords": [
+        "pralines",
+        "prix",
+        "étiquettes"
+      ],
+      "current_label": "Des personnes comparent des étiquettes de prix · pralines",
+      "current_keywords": "pralines prix étiquettes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-94-pralines-rendre-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8df5538f17070644137c7502fd5e14ec0a1f2a4b6d5307228da02f16c3177a31",
+      "visual_label": "Des personnes rendent des articles au vendeur · pralines",
+      "visual_keywords": [
+        "pralines",
+        "retour",
+        "personnes"
+      ],
+      "current_label": "Des personnes rendent des articles au vendeur · pralines",
+      "current_keywords": "pralines retour personnes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-95-raisin-acheter.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fc704bd2c1eaa1d670674484bc24f0c6b3ab10d57881794241089ba7d65239b8",
+      "visual_label": "Des personnes paient des articles au comptoir · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "achat",
+        "argent"
+      ],
+      "current_label": "Des personnes paient des articles au comptoir · grappes de raisin",
+      "current_keywords": "grappes de raisin achat argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-95-raisin-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "329750f86a9544ff1bf927434c1b0bff2c0a54a4a0e075409b5aeb981fb41674",
+      "visual_label": "Des personnes comptent la monnaie de la caisse · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "caisse",
+        "argent"
+      ],
+      "current_label": "Des personnes comptent la monnaie de la caisse · grappes de raisin",
+      "current_keywords": "grappes de raisin caisse argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-95-raisin-prix-identique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "64a39f5eb838884c5a3155a7a2ddf346b6704aa4a1b25d4b9c3c7a86bfd70cf0",
+      "visual_label": "Des personnes comparent des étiquettes de prix · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "prix",
+        "étiquettes"
+      ],
+      "current_label": "Des personnes comparent des étiquettes de prix · grappes de raisin",
+      "current_keywords": "grappes de raisin prix étiquettes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-96-ciseaux-acheter.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "196fc92c1847a07d6548f4aee0010aad395b541ab85f403473bf42fcd549f662",
+      "visual_label": "Des personnes paient des articles au comptoir · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "achat",
+        "argent"
+      ],
+      "current_label": "Des personnes paient des articles au comptoir · ciseaux",
+      "current_keywords": "ciseaux achat argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-96-ciseaux-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b2016ef2ff13ae0aab069c7509374e99c7132624dbee986839d802b6ba51e208",
+      "visual_label": "Des personnes comptent la monnaie de la caisse · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "caisse",
+        "argent"
+      ],
+      "current_label": "Des personnes comptent la monnaie de la caisse · ciseaux",
+      "current_keywords": "ciseaux caisse argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-96-ciseaux-prix-identique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "946576285f8a01da8dc8f2b67620a6cc3f7e58dde8c3e588a13abef0d2dd7a2d",
+      "visual_label": "Des personnes comparent des étiquettes de prix · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "prix",
+        "étiquettes"
+      ],
+      "current_label": "Des personnes comparent des étiquettes de prix · ciseaux",
+      "current_keywords": "ciseaux prix étiquettes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-96-ciseaux-rendre-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "024c5db7b0d5a8af68b11acc885cbffc2e80b5ae60bd5d37b475b165ac7ba92d",
+      "visual_label": "Des personnes rendent des articles au vendeur · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "retour",
+        "personnes"
+      ],
+      "current_label": "Des personnes rendent des articles au vendeur · ciseaux",
+      "current_keywords": "ciseaux retour personnes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-97-valises-acheter.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4fc8ef4717255b75317259a4210f7ec5bf71ce9cdb4f7c4e2fb4420453a7d291",
+      "visual_label": "Des personnes paient des articles au comptoir · valises",
+      "visual_keywords": [
+        "valises",
+        "achat",
+        "argent"
+      ],
+      "current_label": "Des personnes paient des articles au comptoir · valises",
+      "current_keywords": "valises achat argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-97-valises-acompte.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "21cf3e5318f83f694b64448d648004a43c35ac49e818a81aa2ce78be17d45d7e",
+      "visual_label": "Une personne verse un acompte au comptoir · valises",
+      "visual_keywords": [
+        "valises",
+        "acompte",
+        "argent"
+      ],
+      "current_label": "Une personne verse un acompte au comptoir · valises",
+      "current_keywords": "valises acompte argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-97-valises-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f7cdab2f77dfb45da53ea3cacac47b12f94b4aa2b36c35587fcac868acf90db7",
+      "visual_label": "Des personnes comptent la monnaie de la caisse · valises",
+      "visual_keywords": [
+        "valises",
+        "caisse",
+        "argent"
+      ],
+      "current_label": "Des personnes comptent la monnaie de la caisse · valises",
+      "current_keywords": "valises caisse argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-97-valises-prix-identique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f832492bc868193caa28f8ee611820a42135a46afe071844095c982abb724959",
+      "visual_label": "Des personnes comparent des étiquettes de prix · valises",
+      "visual_keywords": [
+        "valises",
+        "prix",
+        "étiquettes"
+      ],
+      "current_label": "Des personnes comparent des étiquettes de prix · valises",
+      "current_keywords": "valises prix étiquettes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-98-pierres-acheter.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "849e43fc2d4d6497a41167d5b83b666b79d0807d66249a32a82dd24e7d58abf4",
+      "visual_label": "Des personnes paient des articles au comptoir · pierres",
+      "visual_keywords": [
+        "pierres",
+        "achat",
+        "argent"
+      ],
+      "current_label": "Des personnes paient des articles au comptoir · pierres",
+      "current_keywords": "pierres achat argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-98-pierres-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b0c040691b9dc1739ddb859a045f6309b03a55bdab7f06dc92509e66fb60122e",
+      "visual_label": "Des personnes comptent la monnaie de la caisse · pierres",
+      "visual_keywords": [
+        "pierres",
+        "caisse",
+        "argent"
+      ],
+      "current_label": "Des personnes comptent la monnaie de la caisse · pierres",
+      "current_keywords": "pierres caisse argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-98-pierres-prix-identique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8be5419df8cb32832b7e77af13b9f688a0d7a6bafb32cbcd55ed0fd311802ee2",
+      "visual_label": "Des personnes comparent des étiquettes de prix · pierres",
+      "visual_keywords": [
+        "pierres",
+        "prix",
+        "étiquettes"
+      ],
+      "current_label": "Des personnes comparent des étiquettes de prix · pierres",
+      "current_keywords": "pierres prix étiquettes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-98-pierres-rendre-au-vendeur.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a193707b472f76bd8bff68073c50f87ad7a10a0f1d7bc70d1c0673c3a68b6754",
+      "visual_label": "Des personnes rendent des articles au vendeur · pierres",
+      "visual_keywords": [
+        "pierres",
+        "retour",
+        "personnes"
+      ],
+      "current_label": "Des personnes rendent des articles au vendeur · pierres",
+      "current_keywords": "pierres retour personnes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-99-photo-acheter.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d148a290b1237fded27edf900e6e79f23413cac224ec816a914ec143934c0b21",
+      "visual_label": "Des personnes paient des articles au comptoir · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "achat",
+        "argent"
+      ],
+      "current_label": "Des personnes paient des articles au comptoir · appareils photo",
+      "current_keywords": "appareils photo achat argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-99-photo-acompte.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "92d8c6c2f21453287e9d6cd9bc69ade2481c906c77371c9b661e3994337f3808",
+      "visual_label": "Une personne verse un acompte au comptoir · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "acompte",
+        "argent"
+      ],
+      "current_label": "Une personne verse un acompte au comptoir · appareils photo",
+      "current_keywords": "appareils photo acompte argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-99-photo-caisse.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d59301efaf692e1917df38ea0f10dbbc8e9a71e5e995e04595de611288c44c63",
+      "visual_label": "Des personnes comptent la monnaie de la caisse · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "caisse",
+        "argent"
+      ],
+      "current_label": "Des personnes comptent la monnaie de la caisse · appareils photo",
+      "current_keywords": "appareils photo caisse argent",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-budget-99-photo-prix-identique.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fb33ee0de5e0f43f723e372f9472b4d0000d48136b85c6e42e2e2599441b400c",
+      "visual_label": "Des personnes comparent des étiquettes de prix · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "prix",
+        "étiquettes"
+      ],
+      "current_label": "Des personnes comparent des étiquettes de prix · appareils photo",
+      "current_keywords": "appareils photo prix étiquettes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-100-chocolat-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "341a5c188a77936c1c13d380e2752e04309f110747cbe234f41842fb6c8b3561",
+      "visual_label": "Une personne apporte un premier panier · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-100-chocolat-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3e91433946b6d20d8e872130a6d471db5d5cb964faa9aab5e2aeb935afc7711e",
+      "visual_label": "Une autre personne apporte un panier · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-100-chocolat-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d4d23f1d6e1cb217802459a381939b2de4923b5fdaacdca286cbe2779354b5d1",
+      "visual_label": "Des personnes font l’inventaire · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-100-chocolat-lots-mis-de-cote.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "db6d075cd1c94135aa44e537fc1fa7c6ea2ac79538b34c8422fdbf4f3df86d47",
+      "visual_label": "Des personnes mettent des lots de côté · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "lots",
+        "boîte",
+        "réserve"
+      ],
+      "current_label": "Des personnes mettent des lots de côté · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat lots boîte réserve",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-100-chocolat-partager-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0d75a0c1730a9c4c3e4e795df3316f117c9c870583e72514c396310c6569d4d5",
+      "visual_label": "Des personnes répartissent les articles en groupes égaux · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "partage",
+        "groupes"
+      ],
+      "current_label": "Des personnes répartissent les articles en groupes égaux · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat partage groupes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-100-chocolat-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e07e38c9973bcd0b0a8e0706f1f540cf6ee7989a941d98393372b6dd67d7c01d",
+      "visual_label": "Des personnes préparent des lots · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-100-chocolat-preter-des-tablettes.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c844fd5bbe7a0951ed5fbde5ca0afab07d2091901acddae08d0bc199a96b712d",
+      "visual_label": "Une personne prête des articles · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-100-chocolat-recevoir-des-tablettes-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "53df0690061f208dace4b1ee56ebcc164095ed370f93a8f4a448a36fb2432350",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-100-chocolat-recevoir-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4ed3617cd11d2898af80ea63ac9ee12fb946bf8d12ed201017a1bacf4cc19aa7",
+      "visual_label": "Une équipe reçoit plusieurs lots · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "livraison",
+        "lots"
+      ],
+      "current_label": "Une équipe reçoit plusieurs lots · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat livraison lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-100-chocolat-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "58d9781d6aaed4b3b372bc6a4e69a40aa57a9ee3e8b57c4dbbe867d154e4020e",
+      "visual_label": "Des personnes utilisent les articles · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "manipulation"
+      ],
+      "current_label": "Des personnes utilisent les articles · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-100-chocolat-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "811fdfae47950dcff1ed1c97e5b9c3357b66a3aa0f78cab966f58d16f7f228e9",
+      "visual_label": "Des personnes comparent des lots · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-66-paquets-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "43eb6e26916ab8f6c47e8d052cebbee304b57aa89701f75a4d54e23ec02bbfe6",
+      "visual_label": "Des personnes font l’inventaire · paquets",
+      "visual_keywords": [
+        "paquets",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · paquets",
+      "current_keywords": "paquets inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-66-paquets-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6f10a814bdb5ce45e058d6b3fe3e90602943666d24f5da4b05498df11081a548",
+      "visual_label": "Des personnes préparent des lots · paquets",
+      "visual_keywords": [
+        "paquets",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · paquets",
+      "current_keywords": "paquets tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-66-paquets-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c75a805a78ffea51d68c987c11e3d25d8482213ec35372c98111fafb6a61663f",
+      "visual_label": "Des personnes comparent des lots · paquets",
+      "visual_keywords": [
+        "paquets",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · paquets",
+      "current_keywords": "paquets lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-72-cartes-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "44bc88a9f77222322fe93f3d294dc06aa7d25ccc5d541127a7d93deb59b3f291",
+      "visual_label": "Des personnes font l’inventaire · cartes de la ville",
+      "visual_keywords": [
+        "cartes de la ville",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · cartes de la ville",
+      "current_keywords": "cartes de la ville inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-72-cartes-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "213aa1766c212ee64e69230c8ff9e2cd454343137704fb1ee8134368c2ecaf09",
+      "visual_label": "Des personnes préparent des lots · cartes de la ville",
+      "visual_keywords": [
+        "cartes de la ville",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · cartes de la ville",
+      "current_keywords": "cartes de la ville tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-72-cartes-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2bdcb811de8001e3d72af4caaa714843d7d362d4929956eb3595a38748a73448",
+      "visual_label": "Des personnes comparent des lots · cartes de la ville",
+      "visual_keywords": [
+        "cartes de la ville",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · cartes de la ville",
+      "current_keywords": "cartes de la ville lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-73-craies-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6702ca34b56891a9c6b4e5058f7d13b6f27e9af9e69df7cca3996442901bdf55",
+      "visual_label": "Des personnes font l’inventaire · craies",
+      "visual_keywords": [
+        "craies",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · craies",
+      "current_keywords": "craies inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-73-craies-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5c946877fd2d26ca6f9b3674469c296631cb561b2dacfa1151c72429dd04eaab",
+      "visual_label": "Des personnes préparent des lots · craies",
+      "visual_keywords": [
+        "craies",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · craies",
+      "current_keywords": "craies tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-73-craies-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0dcb19272f557ddbe24bb36b6f8c478f3381359da47aab5af925db3f11aa05b9",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · craies",
+      "visual_keywords": [
+        "craies",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · craies",
+      "current_keywords": "craies réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-73-craies-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c6b70947ef871622d0bd2d1ebdab6cdfc8009ab569a1fcde8ec75ce6468ac83c",
+      "visual_label": "Des personnes comparent des lots · craies",
+      "visual_keywords": [
+        "craies",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · craies",
+      "current_keywords": "craies lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-74-livres-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "efdb7e175a4bd8dab55698ab7276cf43ac9e96447cc8cebe161b944b9f7bda00",
+      "visual_label": "Des personnes font l’inventaire · livres",
+      "visual_keywords": [
+        "livres",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · livres",
+      "current_keywords": "livres inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-74-livres-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "16fd110c792e5bebd38d5d876fa983426fc47364767e775492a59ea04a9d771f",
+      "visual_label": "Des personnes préparent des lots · livres",
+      "visual_keywords": [
+        "livres",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · livres",
+      "current_keywords": "livres tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-74-livres-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8d7e9d425003b255cebe7e0bdd2f234b63168fd794e89b5bc1ae1ac4cc9bc87c",
+      "visual_label": "Des personnes comparent des lots · livres",
+      "visual_keywords": [
+        "livres",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · livres",
+      "current_keywords": "livres lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-77-tomates-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "de3e37135064303a4390fb65f5e31c0ced774202c32f40c43b03f663c8eb9ddd",
+      "visual_label": "Des personnes font l’inventaire · tomates",
+      "visual_keywords": [
+        "tomates",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · tomates",
+      "current_keywords": "tomates inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-77-tomates-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5ad89d827aac2720a7f0f5f10b0e7e80052c820aab199140bbaeb7c28dc23f7c",
+      "visual_label": "Des personnes préparent des lots · tomates",
+      "visual_keywords": [
+        "tomates",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · tomates",
+      "current_keywords": "tomates tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-77-tomates-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8adc42ffc011d7947ba016e7620e3b522b3f68df9e76cb1a9d6c77f081b41100",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · tomates",
+      "visual_keywords": [
+        "tomates",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · tomates",
+      "current_keywords": "tomates réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-77-tomates-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bea42b602079eb3d10d6e45ed6fa7051c9037455a4d2c6a93c89cb1a70bbc531",
+      "visual_label": "Des personnes comparent des lots · tomates",
+      "visual_keywords": [
+        "tomates",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · tomates",
+      "current_keywords": "tomates lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-78-paniers-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6299496aa138cb5a607713b4536d98c6d3a6943433a00787b4ad332ef40fd9bd",
+      "visual_label": "Des personnes font l’inventaire · paniers",
+      "visual_keywords": [
+        "paniers",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · paniers",
+      "current_keywords": "paniers inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-78-paniers-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "2605a53cc284acae6f6139131bac9c84a994e4a359484f7aaaa60c95c2a1bef4",
+      "visual_label": "Des personnes préparent des lots · paniers",
+      "visual_keywords": [
+        "paniers",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · paniers",
+      "current_keywords": "paniers tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-78-paniers-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "be419393dbf7ee8491c93cb8d4a5b5e12c8d1e157284a6ce2613551f2a3ddd63",
+      "visual_label": "Des personnes comparent des lots · paniers",
+      "visual_keywords": [
+        "paniers",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · paniers",
+      "current_keywords": "paniers lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-81-broches-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d51ebcd09670178be890938855d3f2196346f086ddf8fbaaa1f3feac62206a35",
+      "visual_label": "Des personnes font l’inventaire · broches",
+      "visual_keywords": [
+        "broches",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · broches",
+      "current_keywords": "broches inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-81-broches-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7085a9fdbd02753548b0b95e381a5f93fc0b9fed5a0dcfb913916f41fe9a393d",
+      "visual_label": "Des personnes préparent des lots · broches",
+      "visual_keywords": [
+        "broches",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · broches",
+      "current_keywords": "broches tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-81-broches-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0e7b12474385210aa4240a15ebda62e1be64218ca68a117d920e635a4761fde8",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · broches",
+      "visual_keywords": [
+        "broches",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · broches",
+      "current_keywords": "broches réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-81-broches-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ed32df36176e76f66175b17a040951ecbe51b5cc8d9baf6b68d39ea25257f02d",
+      "visual_label": "Des personnes comparent des lots · broches",
+      "visual_keywords": [
+        "broches",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · broches",
+      "current_keywords": "broches lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-84-pions-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d0dd50b91a25d9a309813eaf1d582f54e573f24c9138cf5e0fc584aca94f768a",
+      "visual_label": "Des personnes font l’inventaire · pions",
+      "visual_keywords": [
+        "pions",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · pions",
+      "current_keywords": "pions inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-84-pions-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "282738358382e0299ccbc8fb0ace63a66df51c37eae9a7474e27f2bd31f56c06",
+      "visual_label": "Des personnes préparent des lots · pions",
+      "visual_keywords": [
+        "pions",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · pions",
+      "current_keywords": "pions tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-84-pions-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4cc33a6bdf1bf9dfe8cd8ac4eb45567cabcc825687dade969b8fe6c74d5462b0",
+      "visual_label": "Des personnes comparent des lots · pions",
+      "visual_keywords": [
+        "pions",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · pions",
+      "current_keywords": "pions lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-85-choux-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f06cec0caa8e4f20df6de9847101fed340f91b42aba6b0241116f1f78cceaa83",
+      "visual_label": "Des personnes font l’inventaire · choux",
+      "visual_keywords": [
+        "choux",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · choux",
+      "current_keywords": "choux inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-85-choux-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6dd951d864ba4b424cbf3d7cf67e884f15e22cd7bfe64aaace07c69e3d7817a3",
+      "visual_label": "Des personnes préparent des lots · choux",
+      "visual_keywords": [
+        "choux",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · choux",
+      "current_keywords": "choux tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-85-choux-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bdc5a9e32c5148f16996842b416a8a47ff10d5fcf20bdb2906bf40a81b7d70e7",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · choux",
+      "visual_keywords": [
+        "choux",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · choux",
+      "current_keywords": "choux réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-85-choux-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b6c75b64b5bf95b18328f59301c6c4d36df354049cb2dd0f01c1192b6bc807e7",
+      "visual_label": "Des personnes comparent des lots · choux",
+      "visual_keywords": [
+        "choux",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · choux",
+      "current_keywords": "choux lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-86-bouquets-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "11042df60c65576745825b9fda042dcbd8aa61098e1c9da27f5586711a5d561d",
+      "visual_label": "Des personnes font l’inventaire · bouquets",
+      "visual_keywords": [
+        "bouquets",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · bouquets",
+      "current_keywords": "bouquets inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-86-bouquets-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8928fd80c8e458d1ed29a634977754eed553f4d44bb0955bbb7c1d6c4a480142",
+      "visual_label": "Des personnes préparent des lots · bouquets",
+      "visual_keywords": [
+        "bouquets",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · bouquets",
+      "current_keywords": "bouquets tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-86-bouquets-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f32e3be055d8ddb58a5ac62f34462dd3205d484e7973d5586098820a187a201f",
+      "visual_label": "Des personnes comparent des lots · bouquets",
+      "visual_keywords": [
+        "bouquets",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · bouquets",
+      "current_keywords": "bouquets lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-88-boites-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e313d09ad7d5436d31be249ca4bec529607f3abbdcfaadc7148c4baa92b79f68",
+      "visual_label": "Des personnes font l’inventaire · boîtes",
+      "visual_keywords": [
+        "boîtes",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · boîtes",
+      "current_keywords": "boîtes inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-88-boites-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ddce61c1f67eea1a4c05d4cf7efc687aa0b9a29737f1f1faa9843c3da354182e",
+      "visual_label": "Des personnes préparent des lots · boîtes",
+      "visual_keywords": [
+        "boîtes",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · boîtes",
+      "current_keywords": "boîtes tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-88-boites-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "353dae1ddd6f5baf6481f0546d95822afdcbb8e2f64cb47ba40ce1dc7e2fd644",
+      "visual_label": "Des personnes comparent des lots · boîtes",
+      "visual_keywords": [
+        "boîtes",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · boîtes",
+      "current_keywords": "boîtes lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-90-regles-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bb5d9accf81a37847b170bec7a9290153c37403397810ea388c65ffa68325310",
+      "visual_label": "Des personnes font l’inventaire · règles",
+      "visual_keywords": [
+        "règles",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · règles",
+      "current_keywords": "règles inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-90-regles-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ab09997c36e4c5f47992af0178bfcbfe0a5addb95103e7a3899c2f80c429eccf",
+      "visual_label": "Des personnes préparent des lots · règles",
+      "visual_keywords": [
+        "règles",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · règles",
+      "current_keywords": "règles tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-90-regles-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a6600b3a5512c39219024c956e758c56cc66a263ed45e7b6b65c2d839824da4b",
+      "visual_label": "Des personnes comparent des lots · règles",
+      "visual_keywords": [
+        "règles",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · règles",
+      "current_keywords": "règles lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-91-citrons-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9830a3ef1f6fec9734a81b14490efb32734b1585ce56ad927003cf81a573ff96",
+      "visual_label": "Des personnes font l’inventaire · citrons",
+      "visual_keywords": [
+        "citrons",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · citrons",
+      "current_keywords": "citrons inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-91-citrons-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4d27d88674f1a717929d92db33a696cd3f2c09be7207e50ef8718f2c3e63d260",
+      "visual_label": "Des personnes préparent des lots · citrons",
+      "visual_keywords": [
+        "citrons",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · citrons",
+      "current_keywords": "citrons tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-91-citrons-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d308914af6a16859e91d2f861eefe152dc102aa30a9985dd754429215aa2d3b3",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · citrons",
+      "visual_keywords": [
+        "citrons",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · citrons",
+      "current_keywords": "citrons réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-91-citrons-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8267f64caf91af3b58a8bd4f8a9dcb2125f0bbdeef1b3c567679117aebd4e3a4",
+      "visual_label": "Des personnes comparent des lots · citrons",
+      "visual_keywords": [
+        "citrons",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · citrons",
+      "current_keywords": "citrons lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-92-biscuits-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cccc754e41ea021f52a88060c10af11fccf9d92892908930dcb62bb8b130eab1",
+      "visual_label": "Des personnes font l’inventaire · biscuits",
+      "visual_keywords": [
+        "biscuits",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · biscuits",
+      "current_keywords": "biscuits inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-92-biscuits-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9b79c8c095b6ce3ea193948c5d260b95dd57b191b80ba4919f288b3d5e4a5eda",
+      "visual_label": "Des personnes préparent des lots · biscuits",
+      "visual_keywords": [
+        "biscuits",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · biscuits",
+      "current_keywords": "biscuits tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-92-biscuits-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1e42a72b981c69e02b8d518a17139952f765f53fba53a0ffc56162d8755fd27d",
+      "visual_label": "Des personnes comparent des lots · biscuits",
+      "visual_keywords": [
+        "biscuits",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · biscuits",
+      "current_keywords": "biscuits lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-94-pralines-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1d68ffa9d9002b926248c3ce77b8ffbb1e606f0fc9fea08ecd766c7d92571d70",
+      "visual_label": "Des personnes font l’inventaire · pralines",
+      "visual_keywords": [
+        "pralines",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · pralines",
+      "current_keywords": "pralines inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-94-pralines-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8d017e7ca6065a19bdeeab1d34732b8162e96729a0c149c481232f8a673a73be",
+      "visual_label": "Des personnes préparent des lots · pralines",
+      "visual_keywords": [
+        "pralines",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · pralines",
+      "current_keywords": "pralines tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-94-pralines-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b77119588a557882e941df45497bdff06406cd01ab94423053cc0673f82978bb",
+      "visual_label": "Des personnes comparent des lots · pralines",
+      "visual_keywords": [
+        "pralines",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · pralines",
+      "current_keywords": "pralines lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-95-raisin-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fcb99c310e43f9ad77e42dde7269d48b4acd707859bcd181479fb9ca6fe693de",
+      "visual_label": "Une personne apporte un premier panier · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · grappes de raisin",
+      "current_keywords": "grappes de raisin arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-95-raisin-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6ce18d6fc69e387ba3c9da300edab2bbe8d666d246a66e5bf597fc7d44fd3824",
+      "visual_label": "Une autre personne apporte un panier · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · grappes de raisin",
+      "current_keywords": "grappes de raisin arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-95-raisin-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bf088d10b954f3b537762e54786979bffccae2c0a902243c15edf5dc6d5b53a5",
+      "visual_label": "Des personnes préparent des lots · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · grappes de raisin",
+      "current_keywords": "grappes de raisin tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-95-raisin-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6d23a6db71f09678c2b7572e08e93ea83a282d76096b5f1a2a10b91e9a9d15fd",
+      "visual_label": "Des personnes comparent des lots · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · grappes de raisin",
+      "current_keywords": "grappes de raisin lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-96-ciseaux-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "23278972c095d06d42e208f5fb3394331da23302596d10ba96138b1e94518403",
+      "visual_label": "Une personne apporte un premier panier · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · ciseaux",
+      "current_keywords": "ciseaux arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-96-ciseaux-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4a67c9340764364823f1e9d0645e0fa6708ea297088f574e1f407bb58e634b18",
+      "visual_label": "Une autre personne apporte un panier · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · ciseaux",
+      "current_keywords": "ciseaux arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-96-ciseaux-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7f85235d6fb2cb724369572dc064a843e6c9a7dbc2d43517314caccf3d26f097",
+      "visual_label": "Des personnes font l’inventaire · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · ciseaux",
+      "current_keywords": "ciseaux inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-96-ciseaux-partager-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6a62102a477c6cfe5a7c50cc7aef2b1ecfe862299d9dafe45db17975223b54e2",
+      "visual_label": "Des personnes répartissent les articles en groupes égaux · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "partage",
+        "groupes"
+      ],
+      "current_label": "Des personnes répartissent les articles en groupes égaux · ciseaux",
+      "current_keywords": "ciseaux partage groupes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-96-ciseaux-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ca9ed65f447fae0f5bd466b68e69cd15d571680c0ab5f736641a23f7f0718663",
+      "visual_label": "Des personnes préparent des lots · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · ciseaux",
+      "current_keywords": "ciseaux tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-96-ciseaux-recevoir-des-ciseaux-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5559dec8d6c758462f6cccb3bb49ce6cabd2c186fd84f663465b2f4433dded8a",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · ciseaux",
+      "current_keywords": "ciseaux réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-96-ciseaux-utiliser.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1892180b7cf54ae5740cca94a4e50e5b7aff9cab50f22b7922bb9ba4b7471a20",
+      "visual_label": "Des personnes utilisent les articles · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "manipulation"
+      ],
+      "current_label": "Des personnes utilisent les articles · ciseaux",
+      "current_keywords": "ciseaux manipulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-97-valises-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0e35f0a8a6f0f452e236812ade393093f6c7dc69ec25ae703669b473f63673c6",
+      "visual_label": "Des personnes font l’inventaire · valises",
+      "visual_keywords": [
+        "valises",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · valises",
+      "current_keywords": "valises inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-97-valises-preparer-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5e3abbd9a943882d19da372e0e07160eff0609e5c95a2eb894053ff57269abf1",
+      "visual_label": "Des personnes préparent des lots · valises",
+      "visual_keywords": [
+        "valises",
+        "tri",
+        "lots"
+      ],
+      "current_label": "Des personnes préparent des lots · valises",
+      "current_keywords": "valises tri lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-97-valises-recevoir-des-articles-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "335eb82181c19b5aaddf112c1c940b19f1670a1f571438c9a97769e2535687e7",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · valises",
+      "visual_keywords": [
+        "valises",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · valises",
+      "current_keywords": "valises réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-97-valises-verifier-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5d7af463872dee408cbb572c1b2d326143f42da4c2e85405ceae6d55abb4fea1",
+      "visual_label": "Des personnes comparent des lots · valises",
+      "visual_keywords": [
+        "valises",
+        "lots",
+        "comparaison"
+      ],
+      "current_label": "Des personnes comparent des lots · valises",
+      "current_keywords": "valises lots comparaison",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-99-photo-apporter-premiere-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6a49fb9a5dd0ee6e8eaafc3f6829cf31c7425d5046f81866195f81d0e5042ff2",
+      "visual_label": "Une personne apporte un premier panier · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une personne apporte un premier panier · appareils photo",
+      "current_keywords": "appareils photo arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-99-photo-apporter-seconde-equipe.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "16f7857ec8e86ab622aaddf280fc0530f283346b86eaa09f8b2b2bb20608ad8d",
+      "visual_label": "Une autre personne apporte un panier · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "arrivée",
+        "panier"
+      ],
+      "current_label": "Une autre personne apporte un panier · appareils photo",
+      "current_keywords": "appareils photo arrivée panier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-99-photo-disposer-le-stock.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0981f90c58e3ef5797b40406741de7dc1a0543f4dd6fac35749dbfe7449db536",
+      "visual_label": "Des personnes font l’inventaire · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "inventaire",
+        "stock"
+      ],
+      "current_label": "Des personnes font l’inventaire · appareils photo",
+      "current_keywords": "appareils photo inventaire stock",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-99-photo-mettre-de-cote.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "98982b9ab95e7e2b5fd81447887ad774b0343e5ee4052b98133d6163c822a1d0",
+      "visual_label": "Des personnes placent des articles dans une caisse à part · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "tri",
+        "caisse"
+      ],
+      "current_label": "Des personnes placent des articles dans une caisse à part · appareils photo",
+      "current_keywords": "appareils photo tri caisse",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-99-photo-partager-en-parts-egales.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a60e0e3bcee20641afdc375abd55fb9fc26b7e4b2fc48a495be35ece15e53389",
+      "visual_label": "Des personnes répartissent les articles en groupes égaux · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "partage",
+        "groupes"
+      ],
+      "current_label": "Des personnes répartissent les articles en groupes égaux · appareils photo",
+      "current_keywords": "appareils photo partage groupes",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-99-photo-prendre-dans-la-reserve.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b1e2fad058902fc3ee8f190b040dcad6b4d74d5a720030197d2562165032f8cb",
+      "visual_label": "Une personne récupère du matériel sur une étagère · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "étagère",
+        "réserve"
+      ],
+      "current_label": "Une personne récupère du matériel sur une étagère · appareils photo",
+      "current_keywords": "appareils photo étagère réserve",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-99-photo-preter-un-appareil.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "4e619eaa47ecb5dadf0d2470ef2c6223a23537d267163d380791b3d0b7e69fd8",
+      "visual_label": "Une personne prête des articles · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "prêt"
+      ],
+      "current_label": "Une personne prête des articles · appareils photo",
+      "current_keywords": "appareils photo prêt",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-99-photo-recevoir-des-appareils-en-plus.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "50da0dca23f56abbcdc21f63f3b87f4a504343cd901d063ef0f96df42c012d65",
+      "visual_label": "Des personnes reçoivent des articles supplémentaires · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "réception"
+      ],
+      "current_label": "Des personnes reçoivent des articles supplémentaires · appareils photo",
+      "current_keywords": "appareils photo réception",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-99-photo-recevoir-les-lots.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6762ea7e3b3353760c64a6826dc4f1d19158341aac01cc28dd09e5aa37dccae3",
+      "visual_label": "Une équipe reçoit plusieurs lots · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "livraison",
+        "lots"
+      ],
+      "current_label": "Une équipe reçoit plusieurs lots · appareils photo",
+      "current_keywords": "appareils photo livraison lots",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-objets-99-photo-utiliser-un-appareil.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9aebe6ed895267fb6a2d6f99c18ef1de0bf604d81bf33ef92feba115b4e0cbe7",
+      "visual_label": "Un élève prend une photo · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "photographe",
+        "portrait"
+      ],
+      "current_label": "Un élève prend une photo · appareils photo",
+      "current_keywords": "appareils photo photographe portrait",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-100-chocolat-annuler-seance.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "980caa020707b233ee2dc3f061b9aa0795377ae950e8482d0d325373c20660de",
+      "visual_label": "Une personne barre une ligne sur un planning · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "planning",
+        "annulation"
+      ],
+      "current_label": "Une personne barre une ligne sur un planning · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat planning annulation",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-100-chocolat-temps-activite.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "81609b3d3bc2b5a3fd41ab6caabc2fe1d5813b9eb4828445a74282c9f4d4e940",
+      "visual_label": "Des personnes travaillent près d’un sablier · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "travail",
+        "sablier"
+      ],
+      "current_label": "Des personnes travaillent près d’un sablier · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat travail sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-100-chocolat-temps-creneaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8a13ec44a70153e268e239efc23050300d26ae2511f4c28b71dec01d82944ef1",
+      "visual_label": "Des personnes se répartissent les créneaux d’un planning · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "planning",
+        "créneaux"
+      ],
+      "current_label": "Des personnes se répartissent les créneaux d’un planning · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat planning créneaux",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-100-chocolat-temps-ecoule.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "c15306771e969cd86ce1e909f22a60d375b7790cb8d41188f4b0605eadec58f3",
+      "visual_label": "Une personne regarde un chronomètre · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "temps",
+        "chronomètre"
+      ],
+      "current_label": "Une personne regarde un chronomètre · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat temps chronomètre",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-100-chocolat-temps-pause.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f5aec63782118dd49769794a84ef44eb0a7e4c9e61246ab2abf31ba43235762b",
+      "visual_label": "Des personnes font une pause et boivent de l’eau · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "pause",
+        "bouteille d’eau",
+        "sablier"
+      ],
+      "current_label": "Des personnes font une pause et boivent de l’eau · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat pause bouteille d’eau sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-100-chocolat-temps-prolonger.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "19b03101eb1be35cf99aaf54ab49be72d81dc1bc2c5589a138286a7d26273702",
+      "visual_label": "Une personne retourne un sablier · tablettes de chocolat",
+      "visual_keywords": [
+        "tablettes de chocolat",
+        "temps",
+        "sablier"
+      ],
+      "current_label": "Une personne retourne un sablier · tablettes de chocolat",
+      "current_keywords": "tablettes de chocolat temps sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-93-buches-temps-activite.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6021f938c44dfa569c46b93d904413eef3a6cd7242fc6593431ec5bc12c6134e",
+      "visual_label": "Des personnes travaillent près d’un sablier · bûches",
+      "visual_keywords": [
+        "bûches",
+        "travail",
+        "sablier"
+      ],
+      "current_label": "Des personnes travaillent près d’un sablier · bûches",
+      "current_keywords": "bûches travail sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-93-buches-temps-ecoule.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5f554b48ec8a26a654315e63f965fb56e5e7e674a9406428712fabb0b693ce6d",
+      "visual_label": "Une personne regarde un chronomètre · bûches",
+      "visual_keywords": [
+        "bûches",
+        "temps",
+        "chronomètre"
+      ],
+      "current_label": "Une personne regarde un chronomètre · bûches",
+      "current_keywords": "bûches temps chronomètre",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-94-pralines-temps-activite.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "29ab568d2619ad14625df517b06cd213707bcde40a4ce199ce8f3d45dec493c2",
+      "visual_label": "Des personnes travaillent près d’un sablier · pralines",
+      "visual_keywords": [
+        "pralines",
+        "travail",
+        "sablier"
+      ],
+      "current_label": "Des personnes travaillent près d’un sablier · pralines",
+      "current_keywords": "pralines travail sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-94-pralines-temps-ecoule.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "35e6868366aa7fd7468fe5cf1015340359e9199c9d8283612b7733fcae57473a",
+      "visual_label": "Une personne regarde un chronomètre · pralines",
+      "visual_keywords": [
+        "pralines",
+        "temps",
+        "chronomètre"
+      ],
+      "current_label": "Une personne regarde un chronomètre · pralines",
+      "current_keywords": "pralines temps chronomètre",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-95-raisin-temps-activite.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "57474f242e6359a926772810dd496962665ef46008b80fe4518dc15cd37320a6",
+      "visual_label": "Des personnes travaillent près d’un sablier · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "travail",
+        "sablier"
+      ],
+      "current_label": "Des personnes travaillent près d’un sablier · grappes de raisin",
+      "current_keywords": "grappes de raisin travail sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-95-raisin-temps-ecoule.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "11ac42b64bcfaec68d52592f6d166b219c5c3512ae3eace5a55c528b9aa4a359",
+      "visual_label": "Une personne regarde un chronomètre · grappes de raisin",
+      "visual_keywords": [
+        "grappes de raisin",
+        "temps",
+        "chronomètre"
+      ],
+      "current_label": "Une personne regarde un chronomètre · grappes de raisin",
+      "current_keywords": "grappes de raisin temps chronomètre",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-96-ciseaux-temps-activite.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e1814fd907c4d1db5198e5617afa264d6fed640573ec314aa46d05e5ad6c68ff",
+      "visual_label": "Des personnes travaillent près d’un sablier · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "travail",
+        "sablier"
+      ],
+      "current_label": "Des personnes travaillent près d’un sablier · ciseaux",
+      "current_keywords": "ciseaux travail sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-96-ciseaux-temps-creneaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "edbf405f16c5d8e79b9bfa1ed4edf887ed52fc7da3f54a8d70f0a640c2d85907",
+      "visual_label": "Des personnes se répartissent les créneaux d’un planning · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "planning",
+        "créneaux"
+      ],
+      "current_label": "Des personnes se répartissent les créneaux d’un planning · ciseaux",
+      "current_keywords": "ciseaux planning créneaux",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-96-ciseaux-temps-ecoule.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bd91b934d3973f24e23cf162a2bfb7eaef0e4f11a1b6d8057d30737c749962e1",
+      "visual_label": "Une personne regarde un chronomètre · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "temps",
+        "chronomètre"
+      ],
+      "current_label": "Une personne regarde un chronomètre · ciseaux",
+      "current_keywords": "ciseaux temps chronomètre",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-96-ciseaux-temps-pause.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d591a8f66a2cc8bed574c039ad34ed9f2b3de1fa815c20e228d50244ef1ab74a",
+      "visual_label": "Des personnes font une pause et boivent de l’eau · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "pause",
+        "bouteille d’eau",
+        "sablier"
+      ],
+      "current_label": "Des personnes font une pause et boivent de l’eau · ciseaux",
+      "current_keywords": "ciseaux pause bouteille d’eau sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-96-ciseaux-temps-prolonger.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "748d854d5753bada8633f1902835577e68fed9453ff1762f45a45cb51aea6aef",
+      "visual_label": "Une personne retourne un sablier · ciseaux",
+      "visual_keywords": [
+        "ciseaux",
+        "temps",
+        "sablier"
+      ],
+      "current_label": "Une personne retourne un sablier · ciseaux",
+      "current_keywords": "ciseaux temps sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-97-valises-temps-activite.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6e7c8c2f4c3c04a6733d83a56d24274a18e401386aea26e336a040e6d746a492",
+      "visual_label": "Des personnes travaillent près d’un sablier · valises",
+      "visual_keywords": [
+        "valises",
+        "travail",
+        "sablier"
+      ],
+      "current_label": "Des personnes travaillent près d’un sablier · valises",
+      "current_keywords": "valises travail sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-97-valises-temps-creneaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e3e36631b208fd4a07372eec20ff5acb95e10b81117efddae2471a71e24cf99a",
+      "visual_label": "Des personnes se répartissent les créneaux d’un planning · valises",
+      "visual_keywords": [
+        "valises",
+        "planning",
+        "créneaux"
+      ],
+      "current_label": "Des personnes se répartissent les créneaux d’un planning · valises",
+      "current_keywords": "valises planning créneaux",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-97-valises-temps-ecoule.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "55a762592f952890147e58463b80cd90571d66cf15509b6cd216c229f09d739f",
+      "visual_label": "Une personne regarde un chronomètre · valises",
+      "visual_keywords": [
+        "valises",
+        "temps",
+        "chronomètre"
+      ],
+      "current_label": "Une personne regarde un chronomètre · valises",
+      "current_keywords": "valises temps chronomètre",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-97-valises-temps-pause.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "8381747e83342ec732cbed7fea12c56ed77ad930bc40c6a624f720b5efaca348",
+      "visual_label": "Des personnes font une pause et boivent de l’eau · valises",
+      "visual_keywords": [
+        "valises",
+        "pause",
+        "bouteille d’eau",
+        "sablier"
+      ],
+      "current_label": "Des personnes font une pause et boivent de l’eau · valises",
+      "current_keywords": "valises pause bouteille d’eau sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-97-valises-temps-prolonger.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f3ae1d85982cc59160b7b5282369c3a40c89f71fd0d0f893e5aa0a97854b5f27",
+      "visual_label": "Une personne retourne un sablier · valises",
+      "visual_keywords": [
+        "valises",
+        "temps",
+        "sablier"
+      ],
+      "current_label": "Une personne retourne un sablier · valises",
+      "current_keywords": "valises temps sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-98-pierres-temps-activite.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b7668aafe22854299fdd1821b7ce78fea4a6b1c1115c504853498dd9028c38a7",
+      "visual_label": "Des personnes travaillent près d’un sablier · pierres",
+      "visual_keywords": [
+        "pierres",
+        "travail",
+        "sablier"
+      ],
+      "current_label": "Des personnes travaillent près d’un sablier · pierres",
+      "current_keywords": "pierres travail sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-98-pierres-temps-creneaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "154757dfd2533e9110a3990cf54b13de0dc1ccdf42e5d0f14dbd84a2f0f92c89",
+      "visual_label": "Des personnes se répartissent les créneaux d’un planning · pierres",
+      "visual_keywords": [
+        "pierres",
+        "planning",
+        "créneaux"
+      ],
+      "current_label": "Des personnes se répartissent les créneaux d’un planning · pierres",
+      "current_keywords": "pierres planning créneaux",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-98-pierres-temps-ecoule.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cf2bc2baf8d57e7cb4c621c297805a717be42cf515b7d645fdc78fc8eeb831a3",
+      "visual_label": "Une personne regarde un chronomètre · pierres",
+      "visual_keywords": [
+        "pierres",
+        "temps",
+        "chronomètre"
+      ],
+      "current_label": "Une personne regarde un chronomètre · pierres",
+      "current_keywords": "pierres temps chronomètre",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-98-pierres-temps-pause.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "425ddcdb37e43674a7a2c4c6ad58ca6f9bfb6910656e7e1d8093c9eb6f7c224d",
+      "visual_label": "Des personnes font une pause et boivent de l’eau · pierres",
+      "visual_keywords": [
+        "pierres",
+        "pause",
+        "bouteille d’eau",
+        "sablier"
+      ],
+      "current_label": "Des personnes font une pause et boivent de l’eau · pierres",
+      "current_keywords": "pierres pause bouteille d’eau sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-98-pierres-temps-prolonger.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b05017c08bf7c94cf4954273a33ae331bdd64bba0a5843aed139239b860500dc",
+      "visual_label": "Une personne retourne un sablier · pierres",
+      "visual_keywords": [
+        "pierres",
+        "temps",
+        "sablier"
+      ],
+      "current_label": "Une personne retourne un sablier · pierres",
+      "current_keywords": "pierres temps sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-99-photo-temps-activite.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "25bbe3ac76c3908dc2e38ef01dd7d8f846a708fd55f56c51e8e77139dabc9468",
+      "visual_label": "Des personnes travaillent près d’un sablier · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "travail",
+        "sablier"
+      ],
+      "current_label": "Des personnes travaillent près d’un sablier · appareils photo",
+      "current_keywords": "appareils photo travail sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-99-photo-temps-creneaux.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "1cf89a50e6bc9027ffea9928b1d75efcd518bd37bd6f3dcc563caf50511dbfb2",
+      "visual_label": "Des personnes se répartissent les créneaux d’un planning · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "planning",
+        "créneaux"
+      ],
+      "current_label": "Des personnes se répartissent les créneaux d’un planning · appareils photo",
+      "current_keywords": "appareils photo planning créneaux",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-99-photo-temps-ecoule.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "6004179cfc796b1a0d9d1b0eafc33e0cd54586ed161c76e219c58a85ed5848ce",
+      "visual_label": "Une personne regarde un chronomètre · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "temps",
+        "chronomètre"
+      ],
+      "current_label": "Une personne regarde un chronomètre · appareils photo",
+      "current_keywords": "appareils photo temps chronomètre",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-99-photo-temps-pause.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5ff1e8a43db7f76919bdeeded6e26e1a1affd969342f36bc17ac287ea3662336",
+      "visual_label": "Des personnes font une pause et boivent de l’eau · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "pause",
+        "bouteille d’eau",
+        "sablier"
+      ],
+      "current_label": "Des personnes font une pause et boivent de l’eau · appareils photo",
+      "current_keywords": "appareils photo pause bouteille d’eau sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/suite-temps-99-photo-temps-prolonger.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "e83400475afcc73bbf82b8c3d9c318db9bb757ab76ebf238ff712eee6c53de96",
+      "visual_label": "Une personne retourne un sablier · appareils photo",
+      "visual_keywords": [
+        "appareils photo",
+        "temps",
+        "sablier"
+      ],
+      "current_label": "Une personne retourne un sablier · appareils photo",
+      "current_keywords": "appareils photo temps sablier",
+      "provenance": {
+        "method": "Illustration originale générée, détourée et exportée séparément",
+        "style_reference": "/lib/images/tcf/qcm-audit/71f949130ffe.webp"
+      }
     }
   ]
 }
