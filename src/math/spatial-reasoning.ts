@@ -16,6 +16,7 @@ export const ASSEMBLE_SOLID_PLAN = 'vues-solides-dessiner-depuis-plan'
 export const COMPARE_SOLID_PLANS = 'vues-solides-comparer-plans'
 export const OBLIQUE_GRID = 'reperage-grille-oblique'
 export const CIRCULAR_GRID = 'reperage-grille-circulaire'
+export const GRID_COORDINATE_INSTRUCTION = 'Observez le quadrillage et répondez aux questions.'
 export const spatialGrids = {
   'reperage-grille-carree': 'square',
   'reperage-grille-rectangulaire': 'rectangle',
@@ -361,6 +362,10 @@ export function gridCode({ x, y }: SpatialPoint) {
   return `${choiceLetter(x)}${y + 1}`
 }
 
+export function gridMarksAnswer(marks: readonly GridMark[]) {
+  return marks.map(mark => `${symbolNames[mark.symbol]} en ${gridCode(mark)}`).join(' · ')
+}
+
 const simpleGridSymbols = ['star', 'triangle', 'cross', 'diamond', 'dot'] as const
 
 export function resolveCircularGrid(config: Pick<PageConfig, 'coordCols' | 'coordRows' | 'difficulty'>) {
@@ -378,13 +383,15 @@ function readGrid(grid: GridKind, rng: Rng, difficulty: Difficulty, custom?: {
   const columns = custom?.columns ?? (grid === 'circle' ? size + 2 : grid === 'rectangle' ? size + 1 : size)
   const rows = custom?.rows ?? (grid === 'circle' ? size - 1 : grid === 'rectangle' ? size - 1 : size)
   const spots = shuffle(rng, Array.from({ length: columns * rows }, (_, index) => ({ x: index % columns, y: Math.floor(index / columns) })))
-  const symbols = grid === 'circle' || grid === 'oblique' ? COORD_SHAPES : simpleGridSymbols
-  const marks = shuffle<GridSymbol>(rng, symbols).slice(0, Math.min(5, spots.length))
+  const coordinateGrid = grid === 'circle' || grid === 'oblique'
+  const symbols = coordinateGrid ? COORD_SHAPES : simpleGridSymbols
+  const markCount = !coordinateGrid && difficulty === 'avance' ? 5 : 4
+  const marks = shuffle<GridSymbol>(rng, symbols).slice(0, Math.min(markCount, spots.length))
     .map((symbol, i) => ({ ...spots[i]!, symbol }))
-  const place = marks.slice(2, difficulty === 'avance' ? 5 : 4)
+  const place = marks.slice(2)
   const read = marks.slice(0, 2)
   return { layout: 'text', spatialReasoning: { kind: 'grid', grid, columns, rows, read, place, ...custom },
-    answer: [...read, ...place].map(mark => `${symbolNames[mark.symbol]} en ${gridCode(mark)}`).join(' · ') }
+    answer: gridMarksAnswer([...read, ...place]) }
 }
 
 export function circularGridItem(config: PageConfig, rng: Rng): MathItem {

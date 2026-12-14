@@ -3,6 +3,7 @@ import { createRng, shuffle } from './rng'
 import type { MathItem, RealMapSettings } from './types'
 
 export type RealMapItem = NonNullable<MathItem['sionMap']>
+export const REAL_MAP_INSTRUCTION = 'Répondez aux questions suivantes.'
 type Choice = { label: string; correct: boolean }
 type Post = MapPoint & { column: number; row: number; given: boolean }
 const routeColors = [
@@ -14,7 +15,7 @@ const routeColors = [
 ]
 type Route = { from: MapPoint; to: MapPoint; color: typeof routeColors[number] }
 export type MapQuestion = { prompt: string } & (
-  | { kind: 'text'; answer: string; hint?: string }
+  | { kind: 'text'; answer: string; hint?: string; coordinate?: readonly [string, number] }
   | { kind: 'draw'; answer: string; color: Route['color']; codes?: boolean }
   | { kind: 'check'; choices: Choice[] }
   | { kind: 'place' | 'read'; posts: Post[] }
@@ -32,6 +33,11 @@ function withArticle(name: string) {
 function locate(name: string, variant: number) {
   const place = withArticle(name)
   return [`Où se trouve **${place}** ?`, `Où est **${place}** ?`, `Dans quelle case voyez-vous **${place}** ?`][variant % 3]!
+}
+
+function locateCase(place: RealMapPlan['places'][number], variant: number): MapQuestion {
+  return { kind: 'text', prompt: locate(place.name, variant), answer: `Dans la case ${place.code}.`,
+    coordinate: [REAL_MAP_COLUMNS[place.column]!, place.row + 1] }
 }
 
 function routeCells({ from, to }: Route, { columns, rows }: RealMapPlan['grid']): string {
@@ -92,11 +98,11 @@ function caseQuestions(plan: RealMapPlan, target: number, variant: number): MapP
   const route = { from: first, to: second, color: routeColors[variant % routeColors.length]! }
 
   return { plan, route, posts: [], questions: [
-    { kind: 'text', prompt: locate(first.name, variant), answer: `Dans la case ${first.code}.` },
+    locateCase(first, variant),
     { kind: 'check', prompt: `${lookForEmpty ? 'Quels lieux voyez-vous' : 'Quels lieux sont'} en **${first.code}** ? Cochez toutes les bonnes réponses.`,
       choices: choices([...atFirst, ...nextPlaces.filter(place => place.code !== first.code).slice(0, 2).map(place => place.name)], atFirst) },
     second.country ? { kind: 'text', prompt: `**${second.name}** est la capitale de quel pays ?`, answer: second.country }
-      : { kind: 'text', prompt: locate(second.name, variant + 1), answer: `Dans la case ${second.code}.` },
+      : locateCase(second, variant + 1),
     { kind: 'draw', color: route.color, codes: true,
       prompt: `Trace un trait **en ${route.color.name}** de **${first.name}** à **${second.name}**. Écris les cases traversées.`,
       answer: routeCells(route,plan.grid) },

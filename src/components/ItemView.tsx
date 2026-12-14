@@ -637,7 +637,7 @@ export const ItemView = memo(function ItemView({
         {item.conversionPractice && <ConversionPracticeVisual item={item} mode={mode} />}
         {item.rectangleMeasures && <RectangleMeasuresPractice rectangle={item.rectangleMeasures} mode={mode} />}
         {item.translationPractice && <TranslationPractice practice={item.translationPractice} mode={mode} />}
-        {item.sionMap && <><RealMapFigure data={item.sionMap} mode={mode} /><RealMapQuestions data={item.sionMap} mode={mode} combined /></>}
+        {item.sionMap && <><RealMapFigure data={item.sionMap} mode={mode} /><RealMapQuestions data={item.sionMap} mode={mode} /></>}
         {item.numberLine && <NumberLinePractice line={item.numberLine} />}
         {item.relativeTemperature && <RelativeTemperature temperatures={item.relativeTemperature} />}
         {item.expressionPractice && <ExpressionIllustration practice={item.expressionPractice} mode={mode} />}

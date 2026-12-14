@@ -37,9 +37,9 @@ export function realMapGrid(columns?: number, rows?: number, initial = SION_GRID
 }
 
 export function mapBackgroundLabels(family: RealMapFamily) {
-  if (family === 'imaginary') return { photo: 'Vue aérienne dessinée', annotated: 'Dessin avec routes et chemins', simplified: 'Plan à repères' }
-  if (family === 'europe' || family === 'world') return { photo: 'Image satellite', annotated: 'Image satellite avec les frontières', simplified: 'Carte à repères' }
-  return { photo: 'Photo aérienne réelle', annotated: 'Photo avec routes et chemins', simplified: 'Plan à repères' }
+  return family === 'europe' || family === 'world'
+    ? { simplified: 'Carte à repères', colored: 'Carte en couleurs' }
+    : { simplified: 'Plan à repères', colored: 'Plan en couleurs' }
 }
 
 function withGrid(place: MapPoint, { columns, rows }: RealMapGrid): GridPoint {

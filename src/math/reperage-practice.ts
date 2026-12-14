@@ -1,5 +1,6 @@
 import { COUNT_PICTURES } from './counting-collections'
 import { formatAxesCoord } from './coord-reperage'
+import { QUADRANT_DEFAULT_POINTS, QUADRANT_MAX_POINTS, QUADRANT_RECOGNITION_INSTRUCTION } from './geometry-curriculum-practice'
 import { arrows } from './reperage-games'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { CoordScene, Difficulty, ExerciseType, MathItem } from './types'
@@ -22,7 +23,8 @@ export const reperagePracticeTypes = [
   type(reperageExercises.positions, 'Situer les objets en images', positionSceneInstruction('image'), 5, 1),
   type(reperageExercises.missingArrow, 'Trouver la flèche manquante', 'Suivez les flèches du départ à l’arrivée. Entourez la flèche manquante.', 4, 1),
   type(reperageExercises.positiveAxes, 'Lire un repère à axes positifs', 'Lisez d’abord l’axe horizontal, puis l’axe vertical. Entourez les coordonnées de P.', 4),
-  type(reperageExercises.quadrants, 'Reconnaître les cadrans et les axes', 'Situez chaque point. Entourez la réponse qui convient.', 6),
+  { ...type(reperageExercises.quadrants, 'Reconnaître les cadrans et les axes', QUADRANT_RECOGNITION_INSTRUCTION, QUADRANT_DEFAULT_POINTS, 1),
+    maxCount: QUADRANT_MAX_POINTS },
   type(reperageExercises.alignment, 'Repérer les points alignés', 'Repérez les trois points qui sont sur une même droite. Entourez la lettre du point qui reste.', 4),
 ]
 

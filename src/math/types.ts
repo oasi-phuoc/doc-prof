@@ -248,6 +248,7 @@ export type CoordVertex = {
 }
 
 export type CoordBoardLayout = {
+  slant?: 'left' | 'right'
   columnLabels: 'top' | 'bottom'
   rowLabels: 'left' | 'right'
   listSide: 'left' | 'right'
@@ -344,6 +345,7 @@ export type CoordLine = {
 export type CoordQuestion = {
   prompt: string
   answer: string
+  choices?: string[]
   kind?: CoordShape
   reply?: CoordReply
   libreId?: string
@@ -1077,7 +1079,7 @@ export type CompositeScene = {
   rights?: CompositeRight[]
 }
 
-export type SionMapBackground = 'photo' | 'annotated' | 'simplified'
+export type SionMapBackground = 'photo' | 'annotated' | 'simplified' | 'colored'
 export type RealMapSettings = {
   planId?: string
   columns?: number

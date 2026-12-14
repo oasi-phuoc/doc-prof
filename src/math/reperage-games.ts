@@ -3,6 +3,8 @@ import type { MathItem } from './types'
 
 export const GRID_TRAILS = 'reperage-parcours-fleches'
 export const SNACK_TABLE = 'reperage-gouter'
+export const DAMIER_TRAIL_INSTRUCTION = 'Mathias a suivi les flèches. Retrouvez la case de départ du jeton rouge et cochez-la.'
+export const trailLimits = { columns: [6, 20], rows: [5, 14], arrows: [15, 25] } as const
 export const arrows = ['↑','→','↓','←'] as const
 type Arrow = typeof arrows[number]
 type Point = [number,number]
@@ -22,62 +24,38 @@ export function updateTrail(exercise: Trail, start: Point, steps: Arrow[]): Math
     return 'Gardez tout le parcours dans la grille.'
   }
   const [x, y] = cells.at(-1)!
+  if (!board && (x === 0 || x === exercise.width || y === 0 || y === exercise.height)) {
+    return 'Placez l’arrivée à l’intérieur du quadrillage.'
+  }
   const [dx, dy] = [start[0] - x, start[1] - y]
   if (!dx && !dy) return 'Choisissez un départ et une arrivée différents.'
   const back: Arrow[] = [...Array<Arrow>(Math.abs(dx)).fill(dx < 0 ? '←' : '→'), ...Array<Arrow>(Math.abs(dy)).fill(dy < 0 ? '↑' : '↓')]
-  return { layout: 'text', trail: { ...exercise, start, steps, cells, back },
+  return { layout: 'text', trail: { ...exercise, start, steps, cells, back }, hideItemNumber: true,
     answer: board ? `Colonne ${start[0] + 1}, ligne ${start[1] + 1}.` : back.join(' ') }
 }
 
-function pirateTrail(rng: Rng): Trail {
-  const width = 16
-  const height = 8
-  const length = int(rng, 20, 25)
-  const climb = int(rng, 7, height)
-  const backtrack = int(rng, 2, 4)
-  const forward = length - climb - backtrack
-  const first = int(rng, backtrack + 1, forward - 2)
-  const mirrored = rng() < .5
-  const across: Arrow = mirrored ? '←' : '→'
-  const reverse: Arrow = mirrored ? '→' : '←'
-  const inset = int(rng, 0, Math.min(width - first, width - forward + backtrack))
-  const start: Point = [mirrored ? width - inset : inset, height]
-  const rise = [int(rng, 1, 2), int(rng, 1, 2), int(rng, 1, 2)]
-  const lastRise = climb - rise.reduce((total, part) => total + part, 0)
-  const steps: Arrow[] = [
-    ...Array<Arrow>(rise[0]!).fill('↑'), ...Array<Arrow>(first).fill(across),
-    ...Array<Arrow>(rise[1]!).fill('↑'), ...Array<Arrow>(backtrack).fill(reverse),
-    ...Array<Arrow>(rise[2]!).fill('↑'), ...Array<Arrow>(forward - first).fill(across),
-    ...Array<Arrow>(lastRise).fill('↑'),
-  ]
-  const path = updateTrail({ variant: 'pirate', width, height, start, steps: [], cells: [], back: [] }, start, steps)
-  if (typeof path === 'string' || !path.trail) throw new Error('Le parcours du pirate sort du quadrillage.')
-  return path.trail
-}
-
-function trail(variant: Trail['variant'], rng: Rng): Trail {
-  if (variant === 'pirate') return pirateTrail(rng)
-  const width = 10
-  const height = 10
-  const start: Point = [int(rng,1,8),int(rng,1,8)]
-  const cells = [start]
+export function createTrailItem(variant: Trail['variant'], rng: Rng, options: { width?: number; height?: number; length?: number } = {}): MathItem {
+  const pirate = variant === 'pirate'
+  const { width = pirate ? 16 : 10, height = pirate ? 8 : 10, length = pirate ? 20 : 18 } = options
+  const minimum = Number(pirate)
+  const start: Point = [int(rng, 1, width - 2), int(rng, 1, height - 2)]
+  const visited = new Set([start.join()])
   const steps: Arrow[] = []
   let cell = start
-  const limitX = width - 1
-  const limitY = height - 1
-  for (let i=0;i<18;i++) {
-    const directions = arrows.map(arrow => ({ arrow, point: [cell[0]+vectors[arrow][0],cell[1]+vectors[arrow][1]] as Point }))
-      .filter(({ point:[x,y] }) => x >= 0 && x <= limitX && y >= 0 && y <= limitY)
-    const unseen = directions.filter(({point}) => !cells.some(([x,y]) => point[0] === x && point[1] === y))
-    const possible = unseen.length ? unseen : directions.filter(({point}) => point[0] !== start[0] || point[1] !== start[1])
-    const {arrow,point} = pick(rng,possible)
+  for (let i = 0; i < length; i++) {
+    const directions = arrows.map(arrow => ({
+      arrow, point: [cell[0] + vectors[arrow][0], cell[1] + vectors[arrow][1]] as Point,
+    })).filter(({ point: [x, y] }) => x >= minimum && x < width && y >= minimum && y < height &&
+      (x !== start[0] || y !== start[1]))
+    const unseen = directions.filter(({ point }) => !visited.has(point.join()))
+    const { arrow, point } = pick(rng, unseen.length ? unseen : directions)
     steps.push(arrow)
-    cells.push(point)
+    visited.add(point.join())
     cell = point
   }
-  const [dx,dy] = [start[0]-cell[0],start[1]-cell[1]]
-  const back: Arrow[] = [...Array<Arrow>(Math.abs(dx)).fill(dx < 0 ? '←' : '→'), ...Array<Arrow>(Math.abs(dy)).fill(dy < 0 ? '↑' : '↓')]
-  return { variant, start, steps, cells, back, width, height }
+  const result = updateTrail({ variant, width, height, start, steps: [], cells: [], back: [] }, start, steps)
+  if (typeof result === 'string') throw new Error(result)
+  return result
 }
 
 const girls = ['Alina','Aya','Clara','Inès','Laura','Mina','Nora','Sara','Yasmin','Zoé','Éva','Lina','Sofia','Dina']
@@ -85,11 +63,7 @@ const boys = ['Ali','Arthur','Denis','Elias','Gabriel','Ilyas','Karim','Léo','N
 const snackNames = { filles: girls, garcons: boys }
 const clueTypes = ['left','right','between'] as const
 export function trailItems(count: number, rng: Rng, variant?: string): MathItem[] {
-  return Array.from({ length: count }, () => {
-    const exercise = trail(variant === 'damier' ? 'damier' : 'pirate', rng)
-    return { layout: 'text', trail: exercise,
-      answer: exercise.variant === 'pirate' ? exercise.back.join(' ') : `Colonne ${exercise.start[0]+1}, ligne ${exercise.start[1]+1}.` }
-  })
+  return Array.from({ length: count }, () => createTrailItem(variant === 'damier' ? 'damier' : 'pirate', rng))
 }
 
 export function snackItem(rng: Rng, group?: string): MathItem {

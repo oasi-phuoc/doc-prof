@@ -34,14 +34,13 @@
   gap: 2mm;
 }
 .spatial-grid-questions.is-aligned .spatial-short-answer { margin: 0; }
-.spatial-grid-read-code { margin-inline-start: 15px; }
-.spatial-grid-questions .spatial-question-symbol {
-  display: inline-block;
-  width: 1.1em;
-  height: 1.1em;
-  margin: 0 .14em;
-  vertical-align: -.2em;
-}
+.spatial-coordinate-tasks { margin: 0; padding-inline-start: 7mm; }
+.spatial-coordinate-tasks > li + li { margin-block-start: 3mm; }
+.spatial-coordinate-tasks > li::marker, .spatial-coordinate-shapes strong { color: var(--purple); font-weight: 700; }
+.spatial-coordinate-tasks p { font-weight: 600; }
+.spatial-coordinate-shapes { display: flex; flex-wrap: wrap; gap: 1mm 9mm; margin: 1mm 0 0; padding: 0; list-style: none; }
+.spatial-coordinate-shapes li { display: flex; align-items: baseline; gap: .4em; }
+.spatial-coordinate-shapes .spatial-question-symbol { width: 1.25em; height: 1.25em; align-self: center; }
 .spatial-drawing-example { padding: 2mm 3mm; margin-bottom: 2mm; border: .25mm solid #bdc8d5; border-radius: 2mm; }
 .spatial-drawing-example h4 { margin: 0 0 1mm; color: var(--purple); font-weight: 700; }
 .spatial-drawing-example > div, .spatial-draw-grids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5mm; }

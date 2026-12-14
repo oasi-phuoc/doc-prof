@@ -83,9 +83,13 @@ export function pageForA5Half(page: PageConfig, half: 'left' | 'right'): PageCon
     const sharedItems = sharedEvaluation && half === 'right'
       ? block.libreItems?.map((item) => item.libreId ? { ...item, libreId: undefined } : item)
       : block.libreItems
+    const positionSelection = block.positionSceneSelection
     next = setPageBlock(next, index, {
       contentSeed: seed,
       contentSeedTwin: undefined,
+      ...(half === 'right' && positionSelection?.rightQuestionIds && {
+        positionSceneSelection: { ...positionSelection, questionIds: positionSelection.rightQuestionIds },
+      }),
       a5RightLibre: undefined,
       count: rightLibre?.count ?? block.count,
       calliText: undefined,

@@ -30,7 +30,7 @@ export const townMapLayerLabels = {
 
 export type TownMapLayer = keyof typeof townMapLayerLabels
 export type TownMapPresentation = {
-  background: 'photo' | 'traits'
+  background: 'photo' | 'traits' | 'color'
   layers: TownMapLayer[]
   pins?: boolean
 }
@@ -40,7 +40,7 @@ const defaultTownMapPresentation: TownMapPresentation = { background: 'traits', 
 
 export function townMapPresentationFor(presentation = defaultTownMapPresentation): TownMapPresentation {
   return {
-    background: 'traits',
+    background: presentation.background === 'color' || presentation.background === 'photo' ? 'color' : 'traits',
     layers: presentation.background === 'photo' && presentation.layers.every(layer => layer === 'relief')
       ? [...townMapLayers] : presentation.layers.filter(layer => layer !== 'relief'),
     pins: presentation.pins ?? false,
@@ -126,14 +126,22 @@ export type TownMapPractice = {
   reliefOrder?: ReadonlyArray<typeof townReliefPointIds[number]>
 }
 
-function mapDirections(from: SpatialPoint, to: SpatialPoint) {
+export const townCardinals = { nord: 'N', est: 'E', sud: 'S', ouest: 'O' } as const
+type TownCardinal = keyof typeof townCardinals
+
+function mapDirections(from: SpatialPoint, to: SpatialPoint): { answer: string; directions: TownCardinal[] } {
   const vertical = to.y < from.y ? 'nord' : to.y > from.y ? 'sud' : ''
   const horizontal = to.x < from.x ? 'ouest' : to.x > from.x ? 'est' : ''
-  if (vertical && horizontal) return `Au ${vertical}-${horizontal}.`
-  return horizontal === 'est' || horizontal === 'ouest' ? `À l’${horizontal}.` : `Au ${vertical}.`
+  if (vertical && horizontal) return { answer: `Au ${vertical}-${horizontal}.`, directions: [vertical, horizontal] }
+  if (horizontal) return { answer: `À l’${horizontal}.`, directions: [horizontal] }
+  return { answer: `Au ${vertical}.`, directions: vertical ? [vertical] : [] }
 }
 
-type TownMapTask = { prompt: string; answer: string; path?: SpatialPoint[] }
+type TownMapTask = {
+  prompt: string; answer: string; path?: SpatialPoint[]
+  coordinate?: readonly [string, number]
+  directions?: TownCardinal[]
+}
 
 export function townMapTask(question: TownMapQuestion, plan = townPlan(), reliefOrder?: TownMapPractice['reliefOrder']): TownMapTask {
   if (isTownMapReliefQuestion(question)) return townMapReliefTask(question, plan.relief, reliefOrder)
@@ -141,14 +149,14 @@ export function townMapTask(question: TownMapQuestion, plan = townPlan(), relief
     const place = plan.byId.get(question.place)!
     const code = mapCellCode(place)
     return question.kind === 'case'
-      ? { prompt: `Dans quelle case est « ${place.name} » ?`, answer: code }
+      ? { prompt: `Dans quelle case est « ${place.name} » ?`, answer: code, coordinate: [code[0]!, place.y + 1] }
       : { prompt: `Quel lieu est en ${code} ?`, answer: place.name }
   }
   const from = plan.byId.get(question.from)!
   const to = plan.byId.get(question.to)!
   if (question.kind === 'direction') return {
-    prompt: `Où est « ${to.name} » par rapport à « ${from.name} » ?`,
-    answer: mapDirections(from, to),
+    prompt: `Où est « ${to.name} » par rapport à « ${from.name} » ? Coloriez la ou les directions.`,
+    ...mapDirections(from, to),
   }
   const path = shortestMapPath(from, to, plan.water, townMapGrid.columns, townMapGrid.rows)
   const prompt = `Combien de déplacements au minimum de « ${from.name} » à « ${to.name} » ?`

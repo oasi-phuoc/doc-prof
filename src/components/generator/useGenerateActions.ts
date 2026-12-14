@@ -19,8 +19,10 @@ import { BROKEN_LINES } from '@/math/broken-lines'
 import { FLOORBOARD_PUZZLE } from '@/math/floorboard-puzzle'
 import { PETANQUE } from '@/math/petanque'
 import { countingTypes } from '@/math/counting'
+import { positionSceneRefreshSeed } from '@/math/position-scenes'
+import { reperageExercises } from '@/math/reperage-practice'
 import { pageAsConfig, pageBlocks, replacePageBlock, setPageBlock } from '@/math/page-model'
-import { createRng, pick, randomSeed } from '@/math/rng'
+import { BLOCK_SEED_STEP, PAGE_SEED_STEP, createRng, pick, randomSeed } from '@/math/rng'
 import { tpfPlacementExercises } from '@/tcf/tpf-content'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import type {
@@ -367,6 +369,26 @@ export function useGenerateActions({
     const profile = liveEditorProfile(page.domain, block.exerciseType, half ? 'a5-double-landscape' : 'a4-portrait', block.grammarPresentation)
     if (hasLockedItems(block) && profile !== 'grammaire-graduee' && !hasFlatRegeneration(profile)) return page
     if (wholeSheet && block.a5RightLibre?.items.some(({ libreLocked }) => libreLocked)) return page
+    if (!target && block.exerciseType === reperageExercises.positions) {
+      const baseSeed = seed + index * PAGE_SEED_STEP + targetBlock * BLOCK_SEED_STEP
+      const redrawPositionScene = (entry: PageConfig, side?: 'left' | 'right') => {
+        const currentBlock = pageBlocks(entry)[targetBlock]!
+        const saved = currentBlock.positionSceneSelection
+        const selection = saved && { scene: saved.scene, reference: saved.reference }
+        const previous = renderedActivity(page, index, targetBlock, side)?.items[0]?.reperageVisual
+        const next = previous?.kind === 'position-scene'
+          ? positionSceneRefreshSeed(baseSeed + drawSeed, block.shapeAnswerFormat ?? 'image', block.count, selection, previous) - baseSeed
+          : drawSeed
+        return setPageBlock(entry, targetBlock, {
+          ...(side ? patchBlockSeedForHalf(currentBlock, side, next) : { contentSeed: next, contentSeedTwin: undefined }),
+          ...(side === 'right' ? { a5RightLibre: undefined } : { libreItems: undefined, libreInstruction: undefined }),
+          positionSceneSelection: saved && (side === 'right' ? { ...saved, rightQuestionIds: [] }
+            : { ...selection, rightQuestionIds: side === 'left' ? saved.rightQuestionIds ?? saved.questionIds : undefined }),
+        })
+      }
+      if (wholeSheet && a5Worksheets) return redrawPositionScene(redrawPositionScene(page, 'left'), 'right')
+      return redrawPositionScene(page, half)
+    }
     if ([countingTypes.french, BEACH, PETANQUE, BROKEN_LINES, FLOORBOARD_PUZZLE].includes(block.exerciseType)) {
       const updated = rerollFlat(page, half ?? (wholeSheet && a5Worksheets ? 'left' : undefined))
       return wholeSheet && a5Worksheets ? rerollFlat(updated, 'right') : updated

@@ -61,16 +61,30 @@ function curvePath(points: readonly TownMapPoint[], stream = false) {
   return `M ${start.join(' ')} ${curves.join(' ')}`
 }
 
-export function TownMapLayers({ scene, layers }: { scene: TownMapScene; layers: readonly TownMapLayer[] }) {
+const valleyPalettes: Record<string, readonly [string, string]> = {
+  acores: ['#eef4d9', '#cae2bf'], amazonie: ['#ecf2d9', '#c4dfb6'], australie: ['#f9eddc', '#dae4bd'],
+  canada: ['#eceeea', '#c9ddc9'], congo: ['#f0efdc', '#c1ddae'], ecocite: ['#eef3e1', '#c5e2bb'],
+  ecosse: ['#f3eee6', '#d2dfc5'], equateur: ['#f0f0d9', '#cbdcb7'], exoplanete: ['#f4eef8', '#ddc9eb'],
+  finlande: ['#eff4da', '#c8e2b5'], islande: ['#edf1ef', '#d4e2cc'], italie: ['#f5f0dc', '#d5e2bf'],
+  japon: ['#f6eef0', '#d2e5bf'], jordanie: ['#f9eee0', '#dce4bf'], madere: ['#edf2dd', '#c7debb'],
+  maroc: ['#faebd9', '#d5e2bb'], mars: ['#fae9df', '#e5cfc4'], namibie: ['#faebd8', '#e0e6c7'],
+  nepal: ['#f0f0de', '#c8dcc0'], perou: ['#f5eee1', '#d7e2c4'], polaire: ['#f1f3f6', '#d1dfd9'],
+  polynesie: ['#edf5e3', '#bde0bf'], suisse: ['#eef4df', '#cbe2c0'], utah: ['#f9eae0', '#dedfc0'],
+  vietnam: ['#f0f5dc', '#c8e1ab'],
+}
+
+export function TownMapLayers({ scene, layers, colored }: { scene: TownMapScene; layers: readonly TownMapLayer[]; colored?: boolean }) {
   const stream = curvePath(townMapStream(scene), true)
   const road = curvePath(scene.road)
   const trail = curvePath(scene.trail)
   const forest = curvePath([...scene.forest, scene.forest[0]!])
+  const [ground, woods] = valleyPalettes[scene.id] ?? ['#f3f5e7', '#cee2bf']
   return <RasterDiagram className="town-map-vector" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
-    {layers.includes('foret') && <path d={forest + ' Z'} fill="#ebebeb" stroke="#9b9b9b" strokeWidth=".7" />}
+    {colored && <rect width={width} height={height} fill={ground} />}
+    {layers.includes('foret') && <path d={forest + ' Z'} fill={colored ? woods : '#ebebeb'} stroke="#9b9b9b" strokeWidth=".7" />}
     {layers.includes('eau') && <g strokeLinecap="round" fill="none">
-      <path d={stream} stroke="#a2a2a2" strokeWidth="9" />
-      <path d={stream} stroke="#dedede" strokeWidth="7" />
+      <path d={stream} stroke={colored ? '#85b6ce' : '#a2a2a2'} strokeWidth="9" />
+      <path d={stream} stroke={colored ? '#c1e4f2' : '#dedede'} strokeWidth="7" />
     </g>}
     {layers.includes('routes') && <g strokeLinecap="round" fill="none">
       <path d={road} stroke="#343434" strokeWidth="4.3" />

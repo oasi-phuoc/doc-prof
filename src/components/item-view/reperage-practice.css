@@ -23,7 +23,7 @@
 .reperage-end{border:1px solid var(--purple);color:var(--purple);border-radius:3px}
 .reperage-path-steps{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35em;margin-block-start:.5em;font-size:.9em}
 .reperage-path-steps strong{display:grid;place-items:center;min-width:1.3em;line-height:1.25;font-size:1.25em}
-.reperage-path-steps strong[data-missing]{border:1px solid var(--purple);border-radius:3px;color:var(--purple)}
+.reperage-path-steps strong[data-missing]{color:var(--purple)}
 .reperage-practice-axes .coord-grid.scene-axes{max-width:100%;height:auto}
 .item-content:has(>.reperage-visual) .select-pills-prompt:empty{display:none}
 .item-content:has(>.reperage-visual) .select-pills{justify-content:center}
@@ -177,13 +177,17 @@
   display: grid; grid-template-columns: minmax(26mm, 52mm) minmax(0, 1fr); align-items: center;
   gap: 4mm; padding: 2mm 3mm; border: 1px solid var(--line); border-radius: 2mm; margin: 0;
 }
-.reperage-arrow-code { display: grid; gap: 2mm; justify-items: center; }
+.reperage-arrow-code { display: grid; justify-items: center; }
 .reperage-arrow-code .reperage-path-steps { margin: 0; }
-.reperage-arrow-options { display: flex; flex-wrap: wrap; justify-content: center; gap: .6em; margin: 0; padding: 0; list-style: none; }
+.reperage-arrow-options { display: flex; flex-wrap: wrap; justify-content: center; gap: .6em; margin: 0; padding: 15px 0 0; list-style: none; }
 .reperage-arrow-options li {
   box-sizing: border-box; display: grid; place-items: center; width: 1.7em; aspect-ratio: 1;
-  border: 1px solid var(--ink); border-radius: 50%; line-height: 1;
+  border: 1px solid var(--arrow-option-color); color: var(--arrow-option-color); border-radius: 50%; line-height: 1;
 }
-.reperage-arrow-options li[data-correct] { color: var(--purple); border-color: var(--purple); background: var(--lavender); }
+.reperage-arrow-options li:nth-child(1) { --arrow-option-color: #174eae; }
+.reperage-arrow-options li:nth-child(2) { --arrow-option-color: #b52335; }
+.reperage-arrow-options li:nth-child(3) { --arrow-option-color: #23723b; }
+.reperage-arrow-options li:nth-child(4) { --arrow-option-color: #873e9c; }
+.reperage-arrow-options li[data-correct] { background: var(--arrow-option-color); color: #fff; }
 .a5-half .reperage-missing-arrow { grid-template-columns: minmax(23mm, 34mm) minmax(0, 1fr); gap: 2mm; }
 .a5-half .reperage-arrow-code .reperage-path-steps { gap: .2em; }

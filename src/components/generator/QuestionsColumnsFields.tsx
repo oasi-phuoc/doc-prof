@@ -3,6 +3,7 @@ import { positionSceneDetails } from '@/math/position-scenes'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { CHOOSE_MEASUREMENT_UNIT } from '@/math/measurement-practice'
 import { isReperageFormes } from '@/math/coord-reperage'
+import { geometryPractice } from '@/math/geometry-curriculum-practice'
 import { reperageExercises } from '@/math/reperage-practice'
 import { countingTypes, matchingPairCount } from '@/math/counting'
 import { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
@@ -26,7 +27,7 @@ import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
-import { GENEVA_MAP_ID, mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, realMapPlans } from '@/math/real-map-catalog'
+import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, realMapPlans } from '@/math/real-map-catalog'
 import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
 import { PARK_PERIMETER } from '@/math/park-perimeter'
 import { parkScenesForVariant } from '@/math/park-perimeter-scenes'
@@ -282,7 +283,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const positionVisual = displayedBlock?.items[0]?.reperageVisual
   const positionScene = positionVisual?.kind === 'position-scene' ? positionVisual : undefined
   const positionQuantity = isPositionScene ? 'Questions sur l’image'
-    : isReperageFormes(activeBlock.exerciseType) ? 'Formes' : undefined
+    : isReperageFormes(activeBlock.exerciseType) ? 'Formes'
+      : activeBlock.exerciseType === geometryPractice.coordinates || activeBlock.exerciseType === reperageExercises.quadrants ? 'Points' : undefined
   const maxQuestions = isPositionScene ? Math.min(12, positionScene ? positionSceneDetails(positionScene.id).questions.length : 12)
     : configuredMaxQuestions
   const questionMin = countsPetanque ? PETANQUE_MIN_BALLS : countsBeach ? BEACH_MIN_SWIMMERS : isClosest ? MIN_CLOSEST_QUESTIONS : countsAppleTrees ? APPLE_TREE_MIN : isTransform ? 3
@@ -758,9 +760,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     {realMapPlans.filter(plan => plan.family === mapPlan.family).map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                   </SelectBox>
                   <div className="activity-settings-pair">
-                    <SelectBox label="Fond du plan" value={mapPlan.id === GENEVA_MAP_ID ? 'simplified' : activeBlock.sionMapBackground ?? 'simplified'}
-                      onChange={(value) => updatePage({ sionMapBackground: value === 'annotated' || value === 'simplified' ? value : 'photo' })}>
-                      {Object.entries(mapBackgroundLabels(mapPlan.family)).filter(([value]) => mapPlan.id !== GENEVA_MAP_ID || value === 'simplified')
+                    <SelectBox label="Fond du plan" value={activeBlock.sionMapBackground === 'colored' ? 'colored' : 'simplified'}
+                      onChange={(value) => updatePage({ sionMapBackground: value === 'colored' ? 'colored' : 'simplified' })}>
+                      {Object.entries(mapBackgroundLabels(mapPlan.family))
                         .map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                     </SelectBox>
                     <SelectBox label="Type de repérage" value={activeBlock.realMapNotation ?? 'cases'}

@@ -35,12 +35,12 @@ export function PositionSceneSettings({ block, visual, update }: {
         if (!id) {
           const ids = [...(selection?.questionIds ?? [])]
           ids[index] = undefined
-          update({ positionSceneSelection: { ...selection, scene, questionIds: ids } })
+          update({ positionSceneSelection: { scene, reference, questionIds: ids } })
           return
         }
         const ids = Array.from({ length: block.count }, (_, position) => position === index
           ? id || undefined : questionIds?.[position])
-        update({ positionSceneSelection: { ...selection, scene, questionIds: ids } })
+        update({ positionSceneSelection: { scene, reference, questionIds: ids } })
       }}>
         <option value="">Tirage dans la banque</option>
         {current && !choices.includes(current) && <option value={current.id}>{current.prompt}</option>}

@@ -1,6 +1,6 @@
 import { numericQuestionModel, control } from './libre-question-values'
 import { lcm } from './column-arith'
-import { areaHalfCells, buildFirstQuadrant, buildMissingPile, cubeLayers,
+import { areaHalfCells, buildMissingPile, cubeLayers,
   geometryPractice, measureWithTwoUnits, planScale, readProtractor, reduceOnGrid, sharedPerimeter,
   TWO_UNITS_MAX_LENGTH, TWO_UNITS_MAX_REFERENCE_LENGTH, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildContours, contourBank, contourValues } from './geometry-contours'
@@ -79,12 +79,6 @@ const setups: Partial<Record<string, Setup>> = {
       const printed = saved.marks.flatMap(mark => mark.kind === 'text' && /^(?:\d+|\?)$/.test(mark.text) ? [mark.text] : [])
       return [...printed.map(text => text === '?' ? parseInt(saved.questions[1]?.solution ?? '') : Number(text)), printed.indexOf('?')]
     },
-  },
-  [geometryPractice.coordinates]: {
-    fields: letters(3).flatMap(label => [field('Abscisse de ' + label, 0, 6), field('Ordonnée de ' + label, 0, 6)]),
-    build: ([a, b, c, d, e, f]) => new Set([`${a},${b}`, `${c},${d}`, `${e},${f}`]).size === 3
-      ? buildFirstQuadrant([a!, b!], [c!, d!], [e!, f!]) : 'Placez les trois points à des positions différentes.',
-    recover: saved => [saved.questions[0]?.solution, saved.questions[1]?.prompt].flatMap(text => (text?.match(/\d+/g) ?? []).map(Number)),
   },
   [geometryPractice.reduction]: {
     fields: [field('Facteur de réduction', 2, 3), choice('Sens de la figure', ['Vers la gauche', 'Vers la droite'])],

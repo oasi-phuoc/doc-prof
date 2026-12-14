@@ -93,10 +93,7 @@ export function ReperagePracticeGraphic({ visual, mode, options }: { visual: Rep
             <b className="reperage-start" aria-label="Départ">D</b>
             {visual.steps.map((step, index) => {
               const missing = index === visual.missing
-              return <strong key={index} data-missing={missing || undefined}
-                aria-label={missing && !show ? 'Flèche manquante' : undefined}>
-                {missing && !show ? '\u00a0' : step}
-              </strong>
+              return missing && !show ? null : <strong key={index} data-missing={missing || undefined}>{step}</strong>
             })}
             <b className="reperage-end" aria-label="Arrivée">A</b>
           </div>

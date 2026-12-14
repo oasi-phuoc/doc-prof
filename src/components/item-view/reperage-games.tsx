@@ -12,7 +12,7 @@ function gridImage(exercise: Trail, solved: boolean) {
   const board = exercise.variant === 'damier'
   const { width,height,start,cells } = exercise
   const square = 46
-  const inset = 22
+  const inset = board ? 2 : 11
   canvas.width = width * square + inset * 2
   canvas.height = height * square + inset * 2
   const ctx = canvas.getContext('2d')
@@ -48,7 +48,7 @@ function gridImage(exercise: Trail, solved: boolean) {
     if (solved) dot(start,'#4cb981')
   } else {
     dot(start,'#606f7b')
-    dot(end,'#c89012')
+    if (solved) dot(end,'#c89012')
   }
   return canvas.toDataURL()
 }
@@ -70,11 +70,12 @@ export function GridTrailView({ exercise, mode }: { exercise: Trail; mode: Previ
         <strong>{example.steps.join(' ')}</strong></div>
       {demo && <img src={demo} alt="Exemple de trajet sur les lignes" />}
     </div>}
-    <p>{renderSheetCopy(pirate ? 'Partez du point gris. Tracez en bleu le chemin vers le trésor, marqué par le point doré.' : 'Mathias a suivi les flèches. Le jeton rouge est arrivé. Cochez sa case de départ.', true)}</p>
-    <p className="trail-arrows"><b>Départ</b> {exercise.steps.join(' ')} {pirate
+    {pirate && <p className="trail-prompt">{renderSheetCopy('**Partez** du point gris. **Tracez** en bleu le chemin jusqu’au trésor en suivant les flèches.', true)}</p>}
+    <p className="trail-arrows"><b>Départ</b>{exercise.steps.map((step, index) => <span key={index}>{step}</span>)}{pirate
       ? <img src={art+'coffre-du-quadrillage.webp'} alt="Trésor" /> : <b>Arrivée</b>}</p>
-    {src && <img className="trail-board" src={src} alt={pirate ? 'Quadrillage avec le départ en gris et le trésor en doré' : 'Damier avec le jeton rouge à l’arrivée'} />}
-    {pirate && <p><strong>Tracez</strong> en rouge un chemin de retour le plus court possible. <strong>Écrivez</strong> ses flèches.</p>}
+    {src && <img className="trail-board" src={src} alt={pirate ? (solved ? 'Quadrillage avec le départ en gris et le trésor en doré' : 'Quadrillage avec le départ en gris') : 'Damier avec le jeton rouge à l’arrivée'} />}
+    {pirate && <p className="trail-return"><strong>Tracez</strong> en rouge un chemin de retour le plus court possible.<br />
+      <strong>Écrivez</strong> les flèches pour coder le retour vers le point de départ.</p>}
     {pirate && <div className="answer-line-field">{solved ? exercise.back.join(' ') : ' '}</div>}
   </div>
 }

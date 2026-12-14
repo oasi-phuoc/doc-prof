@@ -27,6 +27,11 @@ export function TownMapFields({ block, updatePage }: {
       {townMapScenes.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
       <option value={originalTownMap.id}>Vallée d’origine</option>
     </SelectBox>
+    <SelectBox label="Fond du plan" value={presentation.background}
+      onChange={value => updatePage({ townMapPresentation: { ...presentation, background: value === 'color' ? 'color' : 'traits' } })}>
+      <option value="traits">Noir et blanc</option>
+      <option value="color">Couleurs claires</option>
+    </SelectBox>
     <label className="select-shell">
       <span>Nombre de questions</span>
       <NumberEntry className="pill-input" min={1} max={TOWN_MAP_MAX_QUESTIONS} value={count}

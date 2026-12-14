@@ -1,4 +1,4 @@
-import { shuffle, type Rng } from './rng'
+import { createRng, shuffle, type Rng } from './rng'
 import type { ShapeAnswerFormat } from './visual-shapes'
 import type { MathItem } from './types'
 
@@ -349,7 +349,12 @@ const scenes = {
 } satisfies Record<string, Scene>
 
 export type PositionSceneId = keyof typeof scenes
-export type PositionSceneSelection = { scene?: PositionSceneId; reference?: SceneObject; questionIds?: (string | undefined)[] }
+export type PositionSceneSelection = {
+  scene?: PositionSceneId
+  reference?: SceneObject
+  questionIds?: (string | undefined)[]
+  rightQuestionIds?: (string | undefined)[]
+}
 export type PositionScene = {
   kind: 'position-scene'
   id: PositionSceneId
@@ -517,7 +522,7 @@ export function positionSceneInstruction(format: ShapeAnswerFormat) {
 }
 
 export function positionSceneItem(id: PositionSceneId | undefined, rng: Rng, format: ShapeAnswerFormat,
-  count: number, selection?: PositionSceneSelection): MathItem {
+  count: number, selection?: PositionSceneSelection): MathItem & { reperageVisual: PositionScene } {
   const sceneId = selection?.scene ?? id ?? shuffle(rng, positionSceneIds)[0]!
   const { questions } = positionSceneDetails(sceneId)
   const limit = Math.min(count, questions.length)
@@ -542,4 +547,18 @@ export function positionSceneItem(id: PositionSceneId | undefined, rng: Rng, for
   return { layout: 'text', hideItemNumber: true,
     reperageVisual: { kind: 'position-scene', id: sceneId, orders, format, questionIds: chosen.map(({ id }) => id) },
     answer: chosen.map(({ answer }) => names(answer)).join(' · ') }
+}
+
+export function positionSceneRefreshSeed(seed: number, format: ShapeAnswerFormat, count: number,
+  selection: PositionSceneSelection | undefined, previous: PositionScene): number {
+  const previousQuestions = positionSceneQuestions(previous).map(({ id }) => id).join()
+  const previousOrder = JSON.stringify(previous.orders)
+  let choiceOrderSeed: number | undefined
+  for (let offset = 0; offset < 24; offset++) {
+    const candidateSeed = seed + offset * 7919
+    const next = positionSceneItem(undefined, createRng(candidateSeed), format, count, selection).reperageVisual
+    if (next.id !== previous.id || selection?.scene && next.questionIds?.join() !== previousQuestions) return candidateSeed
+    if (format !== 'phrase' && JSON.stringify(next.orders) !== previousOrder) choiceOrderSeed ??= candidateSeed
+  }
+  return choiceOrderSeed ?? seed
 }

@@ -50,6 +50,7 @@ import {
 import { DecomposeExample, DecomposeFormulaExample } from '@/components/item-view/decompose'
 import { MathWorkedExample } from '@/components/item-view/guided-practice'
 import { RealMapFigure, RealMapQuestions } from '@/components/item-view/real-map'
+import { GRID_TRAILS } from '@/math/reperage-games'
 import { CountQuestion, IllustratedCountingInstructions } from '@/components/item-view/counting-collections'
 import { CfrGuidedExample } from '@/components/item-view/cfr-guided'
 import { MathGeometryExample } from '@/components/item-view/guided-geometry'
@@ -524,15 +525,17 @@ const WorksheetExercise = memo(function WorksheetExercise({
         data-exercise-type={block.exerciseType}
         data-real-map-part={block.realMapPart}
         data-source-block-index={blockIndex} style={activityStyle}>
-        {block.realMapPart !== 'questions' && <header className="exercise-heading">
+        <header className="exercise-heading">
           <div className="exercise-heading-main">
             <div className="exercise-heading-title-row">
-              <h3>{block.exerciseIndex > 0 ? `Exercice ${block.exerciseIndex}` : 'Exercice'}</h3>{refresh}
+              <h3>{block.realMapPart === 'questions' ? 'Questions sur le plan' : block.title}</h3>
+              {block.realMapPart !== 'questions' && refresh}
             </div>
+            {block.realMapPart !== 'map' && <p className="exercise-instruction">{renderMathInstruction(block.instruction)}</p>}
           </div>
-        </header>}
+        </header>
         {block.realMapPart !== 'questions' && <RealMapFigure data={map} mode={mode} />}
-        {block.realMapPart !== 'map' && <RealMapQuestions data={map} mode={mode} combined={block.realMapPart === 'combined'} />}
+        {block.realMapPart !== 'map' && <RealMapQuestions data={map} mode={mode} />}
       </section>
     )
   }
@@ -743,7 +746,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
       </header>
       )}
       {continuedSlice && sharedCollectionInstructions}
-      {continuedSlice && [MEASURE_UNIT_STRIP, geometryPractice.units, MEASURE_SEGMENTS, TRACE_SEGMENTS, POINTS_ON_LINES, BROKEN_LINES, BALANCE_WEIGHTS].includes(block.exerciseType) && instructionText &&
+      {continuedSlice && [MEASURE_UNIT_STRIP, geometryPractice.units, MEASURE_SEGMENTS, TRACE_SEGMENTS, POINTS_ON_LINES, BROKEN_LINES, BALANCE_WEIGHTS, GRID_TRAILS].includes(block.exerciseType) && instructionText &&
         <p className="exercise-instruction">{renderMathInstruction(instructionText)}</p>}
       {block.exerciseType === TRACE_SEGMENTS && !continuedSlice && <TraceSegmentExample />}
       {block.items[0]?.measurementWorkshop?.twoUnits && (

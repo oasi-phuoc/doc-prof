@@ -2,6 +2,8 @@ import type { DrawingMark, MeasurementWorkshop } from './measurement-workshop'
 import { drawContours, FIGURE_CONTOURS } from './geometry-contours'
 import { lcm } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
+import { formatAxesCoord } from './coord-reperage'
+import type { CoordMark, CoordQuestion, CoordScene, MathItem, PageConfig } from './types'
 
 type Point = readonly [number, number]
 
@@ -234,31 +236,69 @@ export function cubeLayers(rows: number, middle: number, upper: number): Measure
   ] }
 }
 
-function firstQuadrant(rng: Rng): MeasurementWorkshop {
-  const positions = shuffle(rng, [[1, 4], [2, 5], [3, 1], [4, 2], [5, 3]] as const)
-  const [a, b, c] = positions as [Point, Point, Point, ...Point[]]
-  return buildFirstQuadrant(a, b, c)
+export const QUADRANT_INSTRUCTION = 'Observez le repère et ses axes. Pour chaque point, coloriez ses coordonnées.'
+export const QUADRANT_RECOGNITION_INSTRUCTION = 'Observez le repère. Pour chaque point, coloriez le numéro du cadran auquel il appartient.'
+export const QUADRANT_DEFAULT_POINTS = 4
+export const QUADRANT_MAX_POINTS = 8
+export const quadrantVariants = {
+  'cadran-1': { label: 'Cadran I', x: 1, y: 1 },
+  'cadran-2': { label: 'Cadran II', x: -1, y: 1 },
+  'cadran-3': { label: 'Cadran III', x: -1, y: -1 },
+  'cadran-4': { label: 'Cadran IV', x: 1, y: -1 },
+} as const
+
+export function quadrantSettings(config: Pick<PageConfig, 'reperageVariant' | 'coordCols' | 'coordRows'>) {
+  const variant = config.reperageVariant && Object.hasOwn(quadrantVariants, config.reperageVariant)
+    ? config.reperageVariant as keyof typeof quadrantVariants : 'cadran-1'
+  const dimension = (value?: number) => value != null && Number.isFinite(value)
+    ? Math.min(10, Math.max(4, Math.round(value))) : 10
+  return { variant, cols: dimension(config.coordCols), rows: dimension(config.coordRows) }
 }
 
-export function buildFirstQuadrant(a: Point, b: Point, c: Point): MeasurementWorkshop {
-  const step = 9, x = 29, y = 63
-  const at = ([u, v]: Point): Point => [x + step * u, y - step * v]
-  const place = ([u, v]: Point, name: string, solution = false): DrawingMark[] => [
-    dot(u, v, 1.25, solution), label(u + 2.5, v - 2, name, 'middle', solution),
-  ]
-  return { values: [...a, ...b, ...c], width: 116, height: 72, marks: [
-    ...grid(x, y - step * 6, 6, 6, step),
-    { kind: 'line', points: [[x, 5], [x, y], [92, y]], emphasis: true },
-    line([[x - 1.5, 7], [x, 5], [x + 1.5, 7]]), line([[90, y - 1.5], [92, y], [90, y + 1.5]]),
-    label(96, y + 1, 'x'), label(x - 4, 6, 'y'), label(x - 3, y + 5, '0'),
-    ...Array.from({ length: 6 }, (_, i) => [
-      label(x + (i + 1) * step, y + 5, String(i + 1)), label(x - 4, y - (i + 1) * step + 1, String(i + 1)),
-    ]).flat(),
-    ...place(at(a), 'A'), ...place(at(b), 'B'), ...place(at(c), 'C', true),
-  ], questions: [
-    answer('Écris les coordonnées de A et de B.', 'A (' + a.join(' ; ') + ') · B (' + b.join(' ; ') + ')'),
-    answer('Place le point C (' + c.join(' ; ') + ').', 'C est placé sur le repère.'),
-  ] }
+function quadrantPointCount(count: number) {
+  return Math.min(QUADRANT_MAX_POINTS, Math.max(1, Math.round(count || QUADRANT_DEFAULT_POINTS)))
+}
+
+function coordinateQuestionBoard(coordScene: CoordScene, coordQuestions: CoordQuestion[]): MathItem {
+  return { layout: 'coord', hideItemNumber: true, coordTask: 'read', coordScene, coordQuestions,
+    answer: coordQuestions.map(({ prompt, answer }) => `${prompt} ${answer}`).join(' · ') }
+}
+
+export function quadrantCoordinateItem(config: PageConfig, rng: Rng): MathItem {
+  const { variant, cols, rows } = quadrantSettings(config)
+  const signs = quadrantVariants[variant]
+  const candidates = Array.from({ length: (cols - 1) * (rows - 1) }, (_, index) => ({
+    x: signs.x * (index % (cols - 1) + 1),
+    y: signs.y * (Math.floor(index / (cols - 1)) + 1),
+  }))
+  const count = quadrantPointCount(config.count)
+  const marks: CoordMark[] = shuffle(rng, candidates).slice(0, count)
+    .map(({ x, y }, index) => ({ x, y, kind: 'point', label: String.fromCharCode(65 + index) }))
+  const coordQuestions = marks.map(({ x, y, label }) => {
+    const answer = formatAxesCoord(x, y)
+    const nearby = candidates.filter(point => Math.abs(point.x - x) + Math.abs(point.y - y) === 1)
+    const distractors = shuffle(rng, nearby).slice(0, 2).map(point => formatAxesCoord(point.x, point.y))
+    return { prompt: `Point ${label}`, answer, choices: shuffle(rng, [answer, ...distractors]) }
+  })
+  return coordinateQuestionBoard({ variant: 'axes', axis: 'numeric', cols, rows, marks, originCol: signs.x < 0 ? cols : 0,
+      originRow: signs.y < 0 ? rows : 0, step: 1, unitSquares: 1, axisArrows: true, showOrigin: true,
+      gridSizeMm: 76 * cols / Math.max(cols, rows) }, coordQuestions)
+}
+
+export function quadrantRecognitionItem(config: PageConfig, rng: Rng): MathItem {
+  const choices = ['I', 'II', 'III', 'IV']
+  const quadrants = shuffle(rng, Object.values(quadrantVariants).map(({ x, y }, index) => ({
+    answer: choices[index]!,
+    points: shuffle(rng, Array.from({ length: 25 }, (_, i) => ({ x: x * (i % 5 + 1), y: y * (Math.floor(i / 5) + 1) }))),
+  })))
+  const points = Array.from({ length: quadrantPointCount(config.count) }, (_, index) => {
+    const quadrant = quadrants[index % quadrants.length]!
+    return { ...quadrant.points[Math.floor(index / quadrants.length)]!, label: String.fromCharCode(65 + index), answer: quadrant.answer }
+  })
+  const marks = points.map(({ x, y, label }): CoordMark => ({ x, y, kind: 'point', label }))
+  const questions = points.map(({ label, answer }) => ({ prompt: `Point ${label}`, answer, choices }))
+  return coordinateQuestionBoard({ variant: 'axes', axis: 'numeric', cols: 12, rows: 12, marks,
+    originCol: 6, originRow: 6, step: 1, unitSquares: 1, showOrigin: true, axisArrows: true, gridSizeMm: 76 }, questions)
 }
 
 export function reduceOnGrid(divisor: number, direction: number): MeasurementWorkshop {
@@ -314,7 +354,6 @@ export const geometryPracticeDefinitions = {
       const middle = int(rng, 7, rows * 4 - 2)
       return cubeLayers(rows, middle, int(rng, 2, middle - 2))
     }],
-  [geometryPractice.coordinates]: ['reperage', 'Lire et placer dans un repère', 'Partez de 0. Lisez l’axe horizontal, puis l’axe vertical.', firstQuadrant],
   [geometryPractice.reduction]: ['transformations', 'Réduire une figure sur quadrillage', 'Observez les déplacements entre les sommets. Dessinez à partir du point donné.',
     (rng: Rng) => reduceOnGrid(int(rng, 2, 3), pick(rng, [-1, 1]))],
 } as const

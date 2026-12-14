@@ -1,4 +1,4 @@
-import { arrows, GRID_TRAILS, SNACK_TABLE, updateTrail } from './reperage-games'
+import { arrows, createTrailItem, GRID_TRAILS, SNACK_TABLE, trailLimits, updateTrail } from './reperage-games'
 import { positionSceneDetails, positionSceneIds, positionSceneItem } from './position-scenes'
 import { createRng } from './rng'
 import { isGeometryWorkshop, CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, POINT_CLOUD_WORKSHOP,
@@ -17,7 +17,8 @@ const choice = (label: string, value: number, options: readonly string[]) =>
 
 const shapePropertyTypes = new Set(shapeStudies.map(shapePropertyType))
 const editableTypes = new Set<string>([
-  ...Object.values(reperageExercises), GRID_TRAILS, SNACK_TABLE, 'figures-nommer', 'figures-proprietes', SHAPE_PROPERTIES_REVIEW,
+  ...Object.values(reperageExercises).filter(type => type !== reperageExercises.quadrants),
+  GRID_TRAILS, SNACK_TABLE, 'figures-nommer', 'figures-proprietes', SHAPE_PROPERTIES_REVIEW,
 ])
 
 export const hasGeometryValueEditor = (type: string) => editableTypes.has(type) || shapePropertyTypes.has(type) ||
@@ -212,11 +213,19 @@ export function geometryValueEditor(item: MathItem, type: string) {
     const trail = item.trail
     const board = Number(trail.variant === 'damier')
     const directions = ['Haut', 'Droite', 'Bas', 'Gauche']
-    return model([
+    return numericQuestionModel(item)([
+      control('Colonnes', trail.width, ...trailLimits.columns),
+      control('Lignes', trail.height, ...trailLimits.rows),
+      control('Nombre de flèches', trail.steps.length, ...trailLimits.arrows),
       control('Départ horizontal', trail.start[0], 0, trail.width - board),
       control('Départ vertical', trail.start[1], 0, trail.height - board),
       ...trail.steps.map((arrow, i) => choice('Direction ' + (i + 1), arrows.indexOf(arrow), directions)),
-    ], ([a, b, ...steps]) => updateTrail(trail, [a!, b!], steps.map(index => arrows[index]!)))
+    ], ([width, height, length, x, y, ...steps], position) => {
+      if (position >= 3) return updateTrail(trail, [x!, y!], steps.map(index => arrows[index]!))
+      const seed = trail.steps.reduce((code, arrow) => (code * 5 + arrows.indexOf(arrow) + 1) | 0, x! * 31 + y!)
+      return createTrailItem(trail.variant, createRng(seed + position * 7919 + [width!, height!, length!][position]!),
+        { width, height, length })
+    })
   }
   if (item.snackTable) {
     const snack = item.snackTable

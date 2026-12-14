@@ -1,20 +1,35 @@
-import { Fragment } from 'react'
+import { Fragment, useId } from 'react'
 import { formalActivityWording } from '@/lib/activity-wording'
 import { renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
+import { CoordinateResponse } from '@/components/math/CoordinateResponse'
 import { DEFAULT_REAL_MAP_ID, GENEVA_MAP_ID, mapBackgroundLabels, REAL_MAP_COLUMNS, type MapPoint } from '@/math/real-map-catalog'
 import { realMapPractice, type RealMapItem } from '@/math/real-map-practice'
-import type { PreviewMode, SionMapBackground } from '@/math/types'
-import sionPhoto from '@/math/media/spatial/sion-swissimage.webp'
-import sionAnnotatedPhoto from '@/math/media/spatial/sion-photo-chemins.webp'
+import type { PreviewMode } from '@/math/types'
 import sionSimplifiedMap from '@/math/media/spatial/sion-plan-simplifie.png'
 
-const historicImages: Record<SionMapBackground, string> = {
-  photo: sionPhoto, annotated: sionAnnotatedPhoto, simplified: sionSimplifiedMap,
-}
-const mapImages = import.meta.glob<string>('../../math/media/spatial/{swiss,world,imaginary}/*.{png,webp}', {
+const mapImages = import.meta.glob<string>('../../math/media/spatial/{swiss,world,imaginary}/*-simplified.png', {
   eager: true, import: 'default', query: '?url',
 })
+
+type MapPalette = Record<number, readonly [number, number, number]>
+const building = [229, 191, 167] as const
+const water = [188, 221, 241] as const
+const palettes = {
+  sion: { 102: [126, 85, 67], 156: [174, 128, 104], 165: [208, 156, 127], 192: building },
+  geneva: { 36: [171, 113, 84] },
+  swiss: { 186: water, 192: building },
+  imaginary: { 122: [140, 96, 76], 139: [154, 184, 141], 153: [209, 156, 123], 166: [183, 140, 116],
+    182: [219, 234, 207], 196: building, 226: water },
+  world: { 224: [238, 235, 218], 255: water },
+} satisfies Record<string, MapPalette>
+
+function mapPaletteValues(palette: MapPalette) {
+  return [0, 1, 2].map(channel => Array.from({ length: 256 }, (_, value) =>
+    ((palette[value]?.[channel] ?? value) / 255).toFixed(4)).join(' '))
+}
+
+const mapPalettes = Object.fromEntries(Object.entries(palettes).map(([name, palette]) => [name, mapPaletteValues(palette)]))
 
 function labelPositions(points: MapPoint[], width: number, height: number) {
   const labels = [16, 30, 45].map(y => ({ x: width - 14, y, half: 8 }))
@@ -42,15 +57,14 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
   const geneva = plan.id === GENEVA_MAP_ID
   const historic = plan.id === DEFAULT_REAL_MAP_ID
   const capitalMap = plan.family === 'europe' || plan.family === 'world'
-  const city = historic ? 'Sion' : plan.label.split(' · ')[0]!
-  const place = plan.family === 'europe' ? 'd’Europe' : plan.family === 'world' ? 'du monde'
-    : /^[aeiouyàâéèêëîïôùûüœ]/iu.test(city) ? `d’${city}` : `de ${city}`
   const illustrated = plan.family === 'imaginary'
   const imageFolder = capitalMap ? 'world' : plan.family
-  const backgrounds = mapBackgroundLabels(plan.family)
-  const variant = geneva ? 'simplified' : data.background ?? 'simplified'
-  const image = historic ? historicImages[variant]
-    : mapImages[`../../math/media/spatial/${imageFolder}/${plan.id}-${variant}.${variant === 'simplified' ? 'png' : 'webp'}`]
+  const variant = data.background === 'colored' ? 'colored' : 'simplified'
+  const label = mapBackgroundLabels(plan.family)[variant]
+  const id = useId()
+  const palette = variant === 'colored' ? mapPalettes[historic ? 'sion' : geneva ? 'geneva' : imageFolder] : undefined
+  const image = historic ? sionSimplifiedMap
+    : mapImages[`../../math/media/spatial/${imageFolder}/${plan.id}-simplified.png`]
   const w = 432, h = 288, left = 23, top = axes ? 8 : 22, bottom = axes ? 23 : 0, right = axes ? 12 : 0
   const width = w + left + right, height = h + top + bottom
   const xAt = (index: number) => index * w / columns
@@ -58,14 +72,21 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
   const landmarks = [...plan.places, ...posts.filter(post => post.given || show)]
   const labels = labelPositions(landmarks, w, h)
   return (
-    <div className={`math-sion-map is-${variant}${geneva ? ' is-geneva' : ''}`}>
-      <h4 className="real-map-title">{plan.label}</h4>
-      <p className="real-map-intro">{renderSheetCopy(`**Observez** cette carte ${place} et **repérez** les points importants.`)}</p>
+    <div className={`math-sion-map is-simplified${palette ? ' is-colored' : ''}`}>
+      {palette && <svg aria-hidden="true" width="0" height="0" className="math-sion-palette">
+        <defs><filter id={id} colorInterpolationFilters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues={palette[0]} />
+            <feFuncG type="table" tableValues={palette[1]} />
+            <feFuncB type="table" tableValues={palette[2]} />
+          </feComponentTransfer>
+        </filter></defs>
+      </svg>}
       <figure>
         <div className="math-sion-plot">
-          {image && <img className="math-sion-background" src={image} alt="" style={{ left: `${100 * left / width}%`, top: `${100 * top / height}%`, width: `${100 * w / width}%`, height: `${100 * h / height}%` }} />}
+          {image && <img className="math-sion-background" src={image} alt="" style={{ left: `${100 * left / width}%`, top: `${100 * top / height}%`, width: `${100 * w / width}%`, height: `${100 * h / height}%`, filter: palette ? `url("#${id}")` : undefined }} />}
           <RasterDiagram className="math-sion-overlay" viewBox={`${-left} ${-top} ${width} ${height}`} role="img"
-            aria-label={`${backgrounds[variant]}. ${plan.label}. ${axes ? `Axe horizontal de 0 à ${columns}. Axe vertical de 0 à ${rows}.` : `Colonnes A à ${REAL_MAP_COLUMNS[columns - 1]} et lignes 1 à ${rows}.`} Repères visibles. ${landmarks.map(({ name }) => name).join(', ')}.`}>
+            aria-label={`${label}. ${plan.label}. ${axes ? `Axe horizontal de 0 à ${columns}. Axe vertical de 0 à ${rows}.` : `Colonnes A à ${REAL_MAP_COLUMNS[columns - 1]} et lignes 1 à ${rows}.`} Repères visibles. ${landmarks.map(({ name }) => name).join(', ')}.`}>
             <g className="math-sion-grid">
               {Array.from({ length: columns - 1 }, (_, i) => <path key={`col-${i}`} d={`M${xAt(i + 1)} 0V${h}`} />)}
               {Array.from({ length: rows - 1 }, (_, i) => <path key={`row-${i}`} d={`M0 ${yAt(i + 1)}H${w}`} />)}
@@ -100,15 +121,18 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
           </RasterDiagram>
         </div>
         <figcaption>
-          {variant !== 'photo' && <span className="math-sion-legend">
-            {capitalMap ? <span className="math-sion-border-key">Frontière</span>
+          <span className="math-sion-legend">
+            {capitalMap ? <><span className="math-sion-border-key">Frontière</span>{palette && <span className="math-sion-water-key">Eau</span>}</>
               : geneva ? <><span className="math-sion-green-key">Espaces verts</span><span className="math-sion-building-key">Bâtiments</span><span className="math-sion-water-key">Eau</span></>
-                : <><span className="math-sion-road-key">Route</span><span className="math-sion-path-key">Chemin à pied</span></>}
-          </span>}
-          {capitalMap ? <span>{variant === 'simplified' ? 'Natural Earth' : 'NASA Blue Marble · Natural Earth'}</span>
+                : <><span className="math-sion-road-key">Route</span><span className="math-sion-path-key">Chemin à pied</span>
+                  {palette && <><span className="math-sion-building-key">Bâtiments</span>{illustrated && <span className="math-sion-green-key">Espaces verts</span>}
+                    {!historic && <span className="math-sion-water-key">Eau</span>}</>}
+                </>}
+          </span>
+          {capitalMap ? <span>Natural Earth</span>
             : illustrated ? <span>Lieu imaginaire · Dessin original</span>
               : <>
-                {(historic || variant !== 'simplified') && <span>{variant === 'simplified' ? 'Dessin d’après © swisstopo' : 'Photo © swisstopo'}</span>}
+                {historic && <span>Dessin d’après © swisstopo</span>}
                 <span>© OpenStreetMap (ODbL) · openstreetmap.org/copyright</span>
               </>}
         </figcaption>
@@ -120,16 +144,12 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
   )
 }
 
-export function RealMapQuestions({ data, mode, combined }: { data: RealMapItem; mode: PreviewMode; combined?: boolean }) {
-  const { plan, questions } = realMapPractice(data)
+export function RealMapQuestions({ data, mode }: { data: RealMapItem; mode: PreviewMode }) {
+  const { questions } = realMapPractice(data)
   const show = mode === 'answers'
   return (
     <div className="real-map-questions">
-      {!combined && <h3 className="real-map-title">Questions sur le plan <span>{plan.label}</span></h3>}
-      <p className="real-map-instruction">{renderSheetCopy(data.notation === 'coordinates'
-        ? '**Regardez** le plan. **Partez** de 0. **Lisez** d’abord l’axe horizontal, puis l’axe vertical.'
-        : '**Regardez** le plan. Pour **lire** une case, **lisez** la lettre, puis le chiffre.')}</p>
-      <ul className="real-map-question-list" role="list">
+      <ol className="real-map-question-list">
         {questions.map((question, index) => (
           <li key={index}>
             <p>{formalActivityWording(question.prompt).split('**').map((part, i) => i % 2
@@ -137,10 +157,11 @@ export function RealMapQuestions({ data, mode, combined }: { data: RealMapItem; 
                 ? { color: question.color.ink } : undefined}>{part}</strong> : <Fragment key={i}>{renderSheetCopy(part, true)}</Fragment>)}</p>
             {'hint' in question && question.hint && <small>{renderActivityPrompt(question.hint)}</small>}
             {question.kind === 'text' && <div className={`real-map-answer${show ? ' is-corrected' : ''}`}>
-              {show ? question.answer : <><span>Phrase</span><span aria-hidden="true" /></>}
+              {question.coordinate ? <CoordinateResponse value={show ? question.coordinate : undefined} />
+                : show ? question.answer : <><span>Phrase</span><span className="answer-line-field" aria-hidden="true" /></>}
             </div>}
             {question.kind === 'draw' && (show || question.codes) && <div className={`real-map-answer${show ? ' is-corrected' : ''}`}>
-              {show ? question.answer : <><span>Cases</span><span aria-hidden="true" /></>}
+              {show ? question.answer : <><span>Cases</span><span className="answer-line-field" aria-hidden="true" /></>}
             </div>}
             {question.kind === 'check' && <ul className="real-map-options">
               {question.choices.map(({ label, correct }) => <li key={label}>
@@ -151,16 +172,12 @@ export function RealMapQuestions({ data, mode, combined }: { data: RealMapItem; 
             </ul>}
             {(question.kind === 'place' || question.kind === 'read') && <ul className="real-map-posts">
               {question.posts.map(({ name, column, row }) => <li key={name}>
-                <strong>{name}</strong> {question.kind === 'place' ? `(${column} ; ${row})` : <span>(
-                  <span className="real-map-coordinate inline-answer-line">{show ? column : '\u00a0'}</span>
-                  {' ; '}
-                  <span className="real-map-coordinate inline-answer-line">{show ? row : '\u00a0'}</span>
-                )</span>}
+                <strong>{name}</strong>{' '}<CoordinateResponse value={question.kind === 'place' || show ? [column, row] : undefined} />
               </li>)}
             </ul>}
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   )
 }

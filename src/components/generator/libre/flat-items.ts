@@ -17,6 +17,7 @@ import { doughQuestionAnswer, resizeDoughQuestion } from '@/math/measurement-pic
 import { BALANCE_WEIGHTS } from '@/math/measurement-workshop'
 import { BEACH, drawBeach } from '@/math/beach'
 import { drawPetanque, PETANQUE } from '@/math/petanque'
+import { createTrailItem } from '@/math/reperage-games'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import type { ExerciseBlock, MathItem, PageConfig } from '@/math/types'
@@ -220,7 +221,10 @@ export function rerollFlatActivity(
   }
   const next = items.map((item, index): MathItem => {
     if (!eligible(item)) return item
-    const replacement = fixedSeries ? generated[index]
+    const previousTrail = item.trail
+    const replacement = previousTrail ? createTrailItem(previousTrail.variant, createRng(pageSeed + newSeed + index * PAGE_SEED_STEP), {
+      width: previousTrail.width, height: previousTrail.height, length: previousTrail.steps.length,
+    }) : fixedSeries ? generated[index]
       : generated.find((candidate) => !alreadyPresent(candidate) && matchingExercise(item, candidate))
     if (!replacement || alreadyPresent(replacement)) return item
     signatures.add(signature(replacement))

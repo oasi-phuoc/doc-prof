@@ -477,7 +477,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Vérifie où le nord est indiqué avant de choisir la direction.', 'Je suis les déplacements un par un et je compare les distances dans la même unité.'),
     unit('courbes-niveau', [townReliefIllustration], [],
       'Suivez la courbe qui passe exactement par le point.', 'Pour trouver le dénivelé, je soustrais la petite altitude de la grande.'),
-    unit('coordonnees', ['reperage'], [reperageExercises.positiveAxes, geometryPractice.coordinates],
+    unit('coordonnees', ['reperage'], [geometryPractice.coordinates],
       'Lis le déplacement horizontal en premier.', 'Le premier nombre situe le point à gauche ou à droite. Le second le situe en bas ou en haut.'),
     unit('quatre-cadrans', ['reperage-quatre-cadrans'], [reperageExercises.quadrants, 'reperage-cadrans-lire', 'reperage-cadrans-placer', 'reperage-cadrans-libre'],
       'Le signe indique de quel côté de l’origine tu te déplaces.', 'Je lis les deux axes et je note les coordonnées dans l’ordre horizontal, vertical.'),

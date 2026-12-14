@@ -1909,11 +1909,18 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   column-gap:8px;row-gap:7px;justify-content:center;align-items:center
 }
 .coord-questions.is-shapes .coord-question{display:contents}
-.coord-block.is-case-board .coord-questions.is-shapes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
-.coord-block.is-case-board .coord-questions.is-shapes .coord-question{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em}
-.coord-block.is-case-board .coord-question-icon{width:auto;align-self:center}
-.coord-block.is-case-board .coord-question-label{display:inline;flex:0 1 auto;font:inherit}
-.coord-block.is-case-board .coord-question-label strong{color:var(--purple)}
+.coord-point-qcm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:4mm;width:100%}
+.coord-point-qcm .coord-axes-wrap{align-items:flex-start}
+.coord-point-qcm .coord-grid.scene-axes{max-width:100%;height:auto}
+.coord-point-questions{display:grid;gap:var(--question-gap,3mm);list-style:none;margin:0;padding:0}
+.coord-point-questions>li>strong{color:var(--purple)}
+.coord-point-options{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.35em;margin-block-start:.2em}
+.coord-point-options .select-pill{padding:.3em .15em;white-space:nowrap}
+.coord-block.is-case-board{gap:0}
+.coord-block.is-case-board .coord-questions.is-shapes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;padding-block-start:25px}
+.coord-block.is-case-board .coord-questions.is-shapes .coord-question{display:flex;align-items:baseline;gap:.5em}
+.coord-block.is-case-board .coord-question-num{min-inline-size:2ch;font-size:inherit;font-weight:700;color:var(--purple)}
+.coord-block.is-case-board .coord-question-icon{flex:none;align-self:center}
 .coord-block.is-case-board .coord-grid.is-fixed-mm .axis-label{font-size:calc(4.5px * var(--app-font-scale, 1));font-weight:800;fill:var(--purple)}
 .coord-question{display:flex;align-items:baseline;gap:8px;min-width:0}
 .coord-question-icon{display:inline-flex;align-items:center;justify-content:center;width:1.6em}
@@ -8006,6 +8013,7 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .math-translation-guide { stroke: #174a7e; stroke-width: 1.6; }
 .math-sion-map figure { margin: 2mm 0; width: 100%; }
 .math-sion-plot { position: relative; }
+.math-sion-palette { position: absolute; }
 .math-sion-background { position: absolute; display: block; object-fit: fill; }
 .math-sion-overlay { position: relative; display: block; width: 100%; height: auto; font-size: 13px; font-weight: 700; }
 .math-sion-overlay text { fill: var(--purple); }
@@ -8020,7 +8028,7 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .math-sion-map.is-simplified .math-sion-grid { stroke: #585858; stroke-width: .9; }
 .math-sion-map.is-simplified .math-sion-place line { stroke: #626262; }
 .math-sion-map.is-simplified .math-sion-north path { stroke: var(--purple); }
-.math-sion-map:not(.is-photo) figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 6px; }
+.math-sion-map figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 6px; }
 .math-sion-legend { display: flex; flex-wrap: wrap; gap: 2px 8px; }
 .math-sion-legend > span::before {
   display: inline-block;
@@ -8032,34 +8040,27 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .math-sion-road-key::before { border-block: 1px solid currentColor; height: 4px; }
 .math-sion-border-key::before { border-top: 1px solid currentColor; }
 .math-sion-path-key::before { border-top: 1.5px dashed currentColor; }
-.math-sion-map.is-annotated .math-sion-road-key::before { border: 1px solid #302b24; background: #fff9e9; }
-.math-sion-map.is-annotated .math-sion-path-key::before { border-top-color: #865a00; }
 .real-map-sheet { margin-top: 0; }
-.real-map-title { font-size: 17pt; color: var(--purple); margin: 0 0 2mm; }
-.real-map-questions { font-size: 12pt; line-height: 1.3; }
-.real-map-questions .real-map-title { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 1mm 3mm; }
-.real-map-questions .real-map-title span { font-size: .72em; }
+.real-map-questions { line-height: 1.3; }
+.math-sion-map + .real-map-questions { padding-block-start: 25px; }
+.math-sion-map:has(+ .real-map-questions) figure { margin-block-end: 0; }
 .real-map-questions p { margin: 0; }
-.real-map-questions > .real-map-question-list { list-style: none; margin: 2mm 0 0; padding: 0; }
-.real-map-questions > .real-map-question-list > li { padding: 1.4mm 2mm; border: 1px solid var(--line); border-radius: 2mm; break-inside: avoid; }
+.real-map-question-list { margin: 0; padding-inline-start: 1.7em; }
+.real-map-question-list > li { padding-inline-start: .2em; break-inside: avoid; }
+.real-map-question-list > li::marker { color: var(--purple); font-weight: 700; }
 .real-map-questions > .real-map-question-list > li + li { margin-top: var(--question-gap, 3mm); }
 .real-map-questions .real-map-question-list strong { color: var(--purple); font-weight: 700; }
 .real-map-capitals { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1mm 4mm; margin: 2mm 0 0; padding: 0; font-size: 10pt; }
 .real-map-capitals strong { color: var(--purple); }
 .a5-half .real-map-capitals { font-size: 9pt; }
-.real-map-questions small { font-size: .92em; }
-.real-map-answer { display: flex; align-items: baseline; gap: 2mm; min-height: 7mm; margin-top: 1mm; font-size: .93em; }
-.real-map-answer span:last-child { flex: 1; min-height: 1em; border-bottom: 1px solid var(--math-response-line, #707780); }
-.real-map-answer.is-corrected { color: var(--purple); font-weight: 600; min-height: 0; }
+.real-map-questions small { display: block; font-size: inherit; margin-block-start: 1mm; }
+.real-map-answer { display: flex; align-items: baseline; gap: 2mm; margin-block-start: 1.5mm; }
+.real-map-answer > .answer-line-field { flex: 1; min-height: var(--activity-answer-line-height, var(--ex-answer-h)); }
+.real-map-answer.is-corrected { color: var(--purple); font-weight: 600; }
 .real-map-options, .real-map-posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1mm 3mm; margin: 1mm 0 0; padding: 0; list-style: none; }
 .real-map-options li { display: flex; gap: 1.5mm; align-items: baseline; }
-.real-map-coordinate { display: inline-block; min-width: 2.4em; border-bottom: 1px solid var(--math-response-line, currentColor); text-align: center; }
 .real-map-checkbox { flex: 0 0 3.7mm; height: 3.7mm; border: 1px solid currentColor; border-radius: .5mm; color: var(--purple); line-height: 1; text-align: center; }
-.a5-half .real-map-title { font-size: 15pt; }
-.a5-half .real-map-questions { font-size: 10.5pt; line-height: 1.23; }
-.a5-half .real-map-questions > .real-map-question-list { margin-top: 2mm; }
 .a5-half .real-map-questions > .real-map-question-list > li + li { margin-top: var(--question-gap, 1.8mm); }
-.a5-half .real-map-answer:not(.is-corrected) { min-height: 5mm; }
 .a5-half .math-rectangle-question, .a5-half .math-rectangle-example { gap: 2mm; }
 .a5-half .math-translation-practice svg { width: min(100%, 68mm); }
 
@@ -8169,18 +8170,13 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .math-sion-map.is-simplified .math-sion-overlay text { fill: #252c35; font-weight: 600; }
 .math-sion-map.is-simplified .math-sion-place circle { fill: #252c35; stroke: white; stroke-width: 1; }
 .math-sion-map.is-simplified .math-sion-place text { font-size: 10.5px; }
-.math-sion-map.is-geneva .math-sion-background { opacity: 1; }
 .math-sion-green-key::before, .math-sion-building-key::before, .math-sion-water-key::before { height: .7em; }
 .math-sion-green-key::before { background: #e1edda; }
 .math-sion-building-key::before { background: #242424; }
 .math-sion-water-key::before { background: #d6eaf3; }
-.real-map-intro { margin: 0; }
-.real-map-intro strong, .real-map-questions .real-map-instruction strong { color: var(--ink); }
-[data-real-map-part='combined'] .math-sion-map figure { margin-block: 1.5mm; }
+.math-sion-map.is-colored .math-sion-building-key::before { background: #e5bfa7; }
+.math-sion-map.is-colored .math-sion-water-key::before { background: #bcddf1; }
 .a5-half [data-real-map-part='combined'] .math-sion-map figure { max-width: 98mm; margin-inline: auto; }
-[data-real-map-part='combined'] .real-map-questions { font-size: 10.2pt; }
-[data-real-map-part='combined'] .real-map-questions > .real-map-question-list { margin-top: 1mm; }
-[data-real-map-part='combined'] .real-map-questions > .real-map-question-list > li + li { margin-top: 1.5mm; }
 
 
 .real-map-question-settings { grid-column: 1 / -1; display: grid; gap: .7rem; }

@@ -12,6 +12,7 @@ import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { NUMERACY_VARIANTS, type NumeracyVariantType } from '@/math/numeracy-workshop'
 import { UNDERSTAND_PROBLEM } from '@/math/problem-study'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
+import { geometryPractice, quadrantVariants } from '@/math/geometry-curriculum-practice'
 import type { ExerciseBlock } from '@/math/types'
 
 export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
@@ -34,6 +35,8 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
       return [{ additionTableVariant: 'cells' }, { additionTableVariant: 'headers' }, { additionTableVariant: 'mixed' }]
     case GRID_TRAILS:
       return [{ reperageVariant: 'pirate' }, { reperageVariant: 'damier' }]
+    case geometryPractice.coordinates:
+      return Object.keys(quadrantVariants).map(reperageVariant => ({ reperageVariant }))
     case 'reperage-lire':
       return [{ reperageVariant: 'lire' }, { reperageVariant: 'placer' }]
     case SNACK_TABLE:

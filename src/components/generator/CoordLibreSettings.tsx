@@ -1,4 +1,5 @@
 import { CIRCULAR_GRID, resolveCircularGrid } from '@/math/spatial-reasoning'
+import { geometryPractice, quadrantSettings, quadrantVariants } from '@/math/geometry-curriculum-practice'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { CoordGrid } from '@/components/math/CoordGrid'
 import { SelectBox } from '@/components/generator/SelectBox'
@@ -67,6 +68,7 @@ export function CoordLibreSettings({
     ?.items[0]?.coordScene
   const composed = Boolean(activeBlock.coordLibre && !activeBlock.libreItems?.length)
   const oblique = activeBlock.exerciseType === 'reperage-grille-oblique'
+  const quadrant = activeBlock.exerciseType === geometryPractice.coordinates ? quadrantSettings(activeBlock) : undefined
   const circular = resolveCircularGrid(activeAsPage)
   const formConfig = { ...activeAsPage, worksheetPaper: activeSheet?.worksheetPaper }
   const formGrid = resolveCaseBoardGrid(formConfig)
@@ -116,8 +118,24 @@ export function CoordLibreSettings({
             onChange={event => { if (event.currentTarget.value) updatePage({ coordRows: Math.min(10, Math.max(2, event.currentTarget.valueAsNumber)) }) }} /></label>
         </div>
       )}
+      {quadrant && <div className="coord-libre-panel">
+        <SelectBox label="Cadran" value={quadrant.variant} onChange={reperageVariant => updatePage({ reperageVariant })}>
+          {Object.entries(quadrantVariants).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
+        </SelectBox>
+        <div className="coord-size-row">
+          <label>Colonnes <NumberEntry className="pill-input" min={4} max={10} value={quadrant.cols}
+            onChange={event => { if (event.currentTarget.value) updatePage({ coordCols: event.currentTarget.valueAsNumber }) }} /></label>
+          <label>Lignes <NumberEntry className="pill-input" min={4} max={10} value={quadrant.rows}
+            onChange={event => { if (event.currentTarget.value) updatePage({ coordRows: event.currentTarget.valueAsNumber }) }} /></label>
+        </div>
+      </div>}
       {(isReperageFormes(activeBlock.exerciseType) || oblique) && (
         <div className="coord-libre-panel">
+          {oblique && <SelectBox label="Inclinaison du quadrillage" value={boardLayout.slant ?? 'right'} onChange={value =>
+            updatePage({ coordBoardLayout: { ...boardLayout, slant: value === 'left' ? 'left' : 'right' } })}>
+            <option value="right">Du haut à gauche vers le bas à droite</option>
+            <option value="left">Du haut à droite vers le bas à gauche</option>
+          </SelectBox>}
           {!oblique && <SelectBox label="Type de codes" value={formAxis}
             onChange={value => updateFormesGrid({ coordAxis: value as CoordAxis })}>
             <option value="letters">Lettres pour les colonnes</option>

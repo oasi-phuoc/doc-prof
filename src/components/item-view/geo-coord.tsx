@@ -1,11 +1,11 @@
 import { CASE_BOARD_COLORS, DEFAULT_COORD_BOARD_LAYOUT } from '@/math/coord-reperage'
-import { symbolNames } from '@/math/spatial-reasoning'
 import { renderMathInstruction, renderActivityPrompt } from '@/components/sheet-copy'
 import type { CoordShape, MathItem, PreviewMode } from '@/math/types'
 import { resolvePromptPlaceholders } from '@/tpm/libre-recalc'
 import { NamingFigure } from './naming-figure'
 import { CompositeFigure } from '../math/CompositeFigure'
 import { CoordGrid, CoordShapeButton } from '../math/CoordGrid'
+import { CoordinateResponse } from '../math/CoordinateResponse'
 import { GeometryFigure } from '../math/GeometryFigure'
 import { MeasuredPlaneFigure } from '../math/MeasuredPlaneFigure'
 
@@ -211,6 +211,19 @@ export function CoordBlock({
   const questions = item.coordQuestions ?? []
   const columns = item.coordColumns
   const scene = item.coordScene
+  if (scene && questions.some(question => question.choices?.length)) {
+    return <div className="coord-point-qcm">
+      <CoordGrid scene={scene} />
+      <ul className="coord-point-questions">
+        {questions.map(({ prompt, answer, choices }) => <li key={prompt}>
+          <strong>{prompt}</strong>
+          <div className="coord-point-options">
+            {choices?.map(choice => <span key={choice} className={`select-pill${show && choice === answer ? ' selected' : ''}`}>{choice}</span>)}
+          </div>
+        </li>)}
+      </ul>
+    </div>
+  }
   const csc = item.cscTask?.kind === 'coordinates-left'
   const caseLayout = !csc && scene?.variant === 'cells' ? scene.boardLayout ?? DEFAULT_COORD_BOARD_LAYOUT : undefined
   const hasColoredShapes = csc || Boolean(caseLayout)
@@ -391,36 +404,26 @@ export function CoordBlock({
                   !isDraw &&
                   question.reply !== 'text' &&
                   (scene?.variant === 'cells' || scene?.variant === 'polygon' || scene?.variant === 'polar'))
-              const showShape = Boolean(question.kind && question.kind !== 'point')
+              const showShape = Boolean(question.kind && (caseLayout || question.kind !== 'point'))
               return (
                 <div
                   className={`coord-question${isDraw ? ' is-draw' : ''}`}
                   key={`${question.prompt}-${index}`}
                 >
                   {numbered || caseLayout ? <span className="coord-question-num">{index + 1}.</span> : null}
-                  {caseLayout && <span className="coord-question-label">{isPlace ? 'Dessinez' : 'Où se trouve'}{' '}
-                    <strong>{question.kind ? symbolNames[question.kind] : question.prompt}</strong>
-                  </span>}
                   {showShape ? (
                     <span className="coord-question-icon" data-coord-shape={hasColoredShapes ? question.kind : undefined}
-                      role={csc ? 'img' : undefined} aria-label={csc ? question.prompt : undefined} style={{ color: shapeColors?.[question.kind!] }}>
+                      role={hasColoredShapes ? 'img' : undefined} aria-label={hasColoredShapes ? question.prompt : undefined}
+                      style={{ color: shapeColors?.[question.kind!] }}>
                       <CoordShapeButton kind={question.kind!} size={16} cellMm={csc ? (scene?.cellMm ?? 8) * 2 : undefined} />
                     </span>
                   ) : null}
-                  {caseLayout ? <span>{isPlace ? 'en' : '?'}</span> : !csc && <span className="coord-question-label">
+                  {!csc && (!caseLayout || !showShape) && <span className="coord-question-label">
                     {isAxesPoint ? `${question.prompt} est en` : question.prompt}
                   </span>}
                   {isDraw ? null : isPlace || (isPair && show) ? (
                     <strong className={isPlace ? 'coord-given' : 'filled-answer'}>{question.answer}</strong>
-                  ) : isPair ? (
-                    <span className="coord-pair">
-                      (
-                      <span className="answer-line-field compact">{'\u00a0'}</span>
-                      <span className="coord-pair-sep">;</span>
-                      <span className="answer-line-field compact">{'\u00a0'}</span>
-                      )
-                    </span>
-                  ) : show ? (
+                  ) : isPair ? <CoordinateResponse /> : show ? (
                     <strong className="filled-answer">{question.answer}</strong>
                   ) : (
                     <span className={`answer-line-field${question.reply === 'text' ? ' compact' : ''}`}>
