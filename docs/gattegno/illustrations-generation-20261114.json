@@ -2804,21 +2804,21 @@
       "path": "/lib/images/gattegno/verbe-rapporter.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 329940,
-      "sha256": "422a477990518cf380fd53bba8df94795977472a656c8d86bd5ba06e6822d41e",
+      "bytes": 313212,
+      "sha256": "29bc45aeb4b49160ee635989523446d1281955d0b95b93e334c74906454aa06d",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-620b664e-3114-4767-b363-9ff2ac44a22e.png",
-      "sourceSha256": "ddee5a8025da9f78f25fc60b36044edce9acb992318e7f5b4a1eccd877773e9a",
+      "sourceOriginal": "/workspace/generated_images/exec-f03de7bd-6e25-4e92-b7ae-0d38843bf105.png",
+      "sourceSha256": "5851f728f4f81e6ce9a145df5498320a66cd0cc1a851686955eac56375f57a5f",
       "scene": "rapporte/verbe un/determinant souvenir/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -2876,21 +2876,21 @@
       "path": "/lib/images/gattegno/verbe-remercier.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 297280,
-      "sha256": "5e95dfae6db92af0ac773e8137c975d1f98f2a26e075557f77bd387385cc2e46",
+      "bytes": 355446,
+      "sha256": "f6936745202fc329a4f2838826a0253eedbcafc4aefb0450adf8cbab9b7ad312",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-e08eaa9e-610e-4b9c-9b66-7425107f730f.png",
-      "sourceSha256": "f39236886bf25fe3cc43db34af91ebe4b62639da1f2df6368d96ccb2fb684db2",
+      "sourceOriginal": "/workspace/generated_images/exec-ea912695-a284-41f6-ba81-cbc032da422a.png",
+      "sourceSha256": "2c42918c801a404a3b8568abfacfd8004dc2c0dec42faf3b168efec809d1bcd2",
       "scene": "remercie/verbe un/determinant ami/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -2924,21 +2924,21 @@
       "path": "/lib/images/gattegno/verbe-renoncer.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 342244,
-      "sha256": "4dc958780f5c0b597e75e34714f6582a09b2ebe762230c743932ed5f84489528",
+      "bytes": 340026,
+      "sha256": "ced282f1a190e6586cc4d50d20ba7f75a377a0241e2611394d5e8643a7d1360d",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-9fc79e13-b9c6-4d7d-ae94-b58c0031fa41.png",
-      "sourceSha256": "26a9e0f04e2e3a498f63b2005286ac4e29cb6e03f0063aa17ac7cb7b17c2d6c2",
+      "sourceOriginal": "/workspace/generated_images/exec-cc6d41b6-b70c-454e-91f4-280f88a19ac1.png",
+      "sourceSha256": "517e565af541f7f2ce63bcdc5ec596797f316d69888ee7c90382dd4ce55175c5",
       "scene": "renonce/verbe à/preposition un/determinant dessert/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -2972,21 +2972,21 @@
       "path": "/lib/images/gattegno/verbe-rester.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 469552,
-      "sha256": "5731fad13c950741ed991487c9d07fd48d5e6578cf52ba6a92697796fcc5d8f6",
+      "bytes": 332752,
+      "sha256": "b6f5396bc9cf9dad2c609a4baf6cbee2cc9f0a0349c58d4999d01a7aea9ddfc7",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-0c9b95ee-0679-4ef9-8d06-df94ba13eac7.png",
-      "sourceSha256": "69c765c248bddf1aef10c478ffa6194fdbd948a3c083bfc20d054a01df511db3",
+      "sourceOriginal": "/workspace/generated_images/exec-b00220f4-ffe6-43f1-85e0-0265957e6ce6.png",
+      "sourceSha256": "27df963382472e756646900320a3680d85e4d6fc5670e6438a91d8698e6f37ed",
       "scene": "reste/verbe chez/preposition sa/determinant grand-mère/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -2996,21 +2996,21 @@
       "path": "/lib/images/gattegno/verbe-retourner.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 333632,
-      "sha256": "a75c2656ed0e9c81164836885af195c082cf458b70cee096e5977b35a3ed536a",
+      "bytes": 307108,
+      "sha256": "1370971a1708cf35a5c4a76e18be5c44fc4bc70855417658db44df607999e629",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-e17d607d-3e01-400d-aa0c-2c76f72057a9.png",
-      "sourceSha256": "dce16542addc562c651960b0b8404631e43a535fbfca4199902c1db56f511a16",
+      "sourceOriginal": "/workspace/generated_images/exec-b1b1edc1-7e39-4b84-ab6f-58b7c6df66d7.png",
+      "sourceSha256": "39faf26385e9dcd87b8858f3be548818f6e32a663c715ff2e3cf27b034b052a1",
       "scene": "retourne/verbe à/preposition la/determinant maison/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3044,21 +3044,21 @@
       "path": "/lib/images/gattegno/verbe-rougir.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 359032,
-      "sha256": "2a4ad7f53992ac961395b7b9d06c83d1ff1704f28cc18aeee2401270a95107f4",
+      "bytes": 350284,
+      "sha256": "4b70319b0426e3f7dd3e71a4e3e999351b68deed1f3333bdaefc35b70f7b2ff5",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-96b329b0-13fe-4f9c-b30a-de441d9e94bd.png",
-      "sourceSha256": "300e092737ac00b7d82ac8274a94d7be780f3fd51279a2c1201a6084caff701d",
+      "sourceOriginal": "/workspace/generated_images/exec-3fbb6db2-47f9-47b9-91d3-fe6cd2be16e0.png",
+      "sourceSha256": "aba63f980dee96a7071b8db77e3169467a6d10b98fef0f0b151029b09aeaebbe",
       "scene": "une personne rougit de gêne",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3068,21 +3068,21 @@
       "path": "/lib/images/gattegno/verbe-reparer.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 381422,
-      "sha256": "f6658db4ab3e478461688a1dafd724f5b5e3fadbeb6a9916d29bba9fec6c243c",
+      "bytes": 369084,
+      "sha256": "d37309f438d670db796fff621ea5b2dc1eeda835bbf6f30bcf3db7bb48e86f7b",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-3c486238-d738-4171-a9a4-e5483353a1c9.png",
-      "sourceSha256": "990239e0bc21e4b05243e13bb5400102c2e2540d17e435d84508395b9bd752b8",
+      "sourceOriginal": "/workspace/generated_images/exec-d1295d30-d6d7-4fdd-b20e-d7042b6614b7.png",
+      "sourceSha256": "044bb8f71e3943a434d94c6c4bc84df6b3d134dc7c0b2cdd1d04c274ba8bc41b",
       "scene": "répare/verbe un/determinant vélo/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3136,17 +3136,21 @@
       "path": "/lib/images/gattegno/verbe-se-baigner.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 307936,
-      "sha256": "fa8c36e0bd7d7c45fee97eea37d31819c21b7d4d934cde5d5a1b2b7a45a4d939",
+      "bytes": 353286,
+      "sha256": "3b51fe2f216339d89662442260e946995527d065a532b6e07552216231fa2415",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-e867f6dd-a758-4a54-871c-a2407e8b49a6.png",
-      "sourceSha256": "ca4961b57c7a6a4d913f08de5e4dcc65c1d04e5d9da8f0cb79926af544d86a45",
+      "sourceOriginal": "/workspace/generated_images/exec-afff8c38-588c-4627-b61d-f6bf88cf4307.png",
+      "sourceSha256": "551120d024b4e0e7c8edea9fcf6bc2061c68852c98d59ca5c26521e578087990",
       "scene": "se_baigne/verbe dans/preposition le/determinant lac/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
+        },
+        {
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3156,17 +3160,21 @@
       "path": "/lib/images/gattegno/verbe-se-baisser.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 437148,
-      "sha256": "9be2f6713eff3e14f2abeef5315dddced27dd7faf338deeb44f7278ea5e8680c",
+      "bytes": 447708,
+      "sha256": "7a2f37f4f46cd223f617b049016d3f6b5a1e78151e1f03a632229601d46496f1",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-e77a71bc-fea9-44ab-be77-00cb6d4e3c17.png",
-      "sourceSha256": "ce8184b1cebe16b6e931c52363f3198c2d281da7774edd8cfb56f539f0490bfa",
+      "sourceOriginal": "/workspace/generated_images/exec-3fd429d3-93c3-48e9-920d-d6a2b583b54f.png",
+      "sourceSha256": "75330fdc92f7a4be7ac75fdad750b4d2fcb8b2ff9408b96de43e96e507a91550",
       "scene": "se_baisse/verbe sous/preposition la/determinant branche/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
+        },
+        {
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3224,21 +3232,21 @@
       "path": "/lib/images/gattegno/verbe-traverser.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 494762,
-      "sha256": "79237f90eac57ab5e6afa5f30d0095938c807e3882e79eb36d9e8c69b01a189f",
+      "bytes": 351046,
+      "sha256": "7041d307011c1437cd6fb1f843b3e3ad161c5ef51b7fdd8214b8329f666a48e3",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-32a1c660-18bd-40e6-b79a-48ebc1a76564.png",
-      "sourceSha256": "092e6318ff17bf20c03544595a26a1912755263c75228a30f4f848a018ba7c38",
+      "sourceOriginal": "/workspace/generated_images/exec-c5152d0e-9b41-4216-8502-e310305665cd.png",
+      "sourceSha256": "2f05cfaa75c920d9f38f789d951c7ca4840ff0956acfa0968fe13940df136c11",
       "scene": "traverse/verbe une/determinant avenue/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3292,17 +3300,21 @@
       "path": "/lib/images/gattegno/verbe-voir.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 234296,
-      "sha256": "a00b9a04253dd1f9771f862c5062759a8c0ea4bf65d08e0085fc20e0ca71c69c",
+      "bytes": 262592,
+      "sha256": "22b8c59fec8dd1aa47b71b371b947feba19cb3f0efb43a7931464f5014788c8a",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-ca01ff87-7840-48ab-8262-4ee301802942.png",
-      "sourceSha256": "161396ebfddb455fd668c31e43f4d53c998f479039c533b8fef6dc3472e11561",
+      "sourceOriginal": "/workspace/generated_images/exec-86f97c46-08d2-4a75-a4de-e55ed1302759.png",
+      "sourceSha256": "015bbe9a2166b6cf04dfddcb6ce71fcf6dd3a393fa2ae3f781ade8ff45172049",
       "scene": "voit/verbe une/determinant étoile/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
+        },
+        {
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3360,21 +3372,21 @@
       "path": "/lib/images/gattegno/verbe-reussir.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 363646,
-      "sha256": "e58fa9984e1acc3a29c6f5b234cdf8e4be131a9b1ea111d2922e00ff3aa1d2bd",
+      "bytes": 261044,
+      "sha256": "eb13efe286f9b49552f6c6005d07524ab7b8bca245cee96e126279e79dcaa333",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-a26ad0ac-8b80-4f62-bfe0-bae4c42fd166.png",
-      "sourceSha256": "e22149a4f905537601836db72bd285b795e31b8aba0a0c38ef25b39d841cf3f5",
+      "sourceOriginal": "/workspace/generated_images/exec-5a8da544-b766-4a54-a622-404624c59c59.png",
+      "sourceSha256": "3e858056d159b04a65f5ba31d4fbe949b8f0014f6db09ab9c1af4928a3303338",
       "scene": "réussit/verbe une/determinant présentation/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3432,21 +3444,21 @@
       "path": "/lib/images/gattegno/verbe-vendre.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 445390,
-      "sha256": "094ac722b19c9a27921fd6a500f062dfefd4041d492228f16d89bfd1c695453c",
+      "bytes": 387796,
+      "sha256": "84e0e47befa2b278625ddd44065f5f5711a5e039c11502571ba6cedcf60d30f0",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-8f1bba1c-1c23-4b32-8463-1709bd152b83.png",
-      "sourceSha256": "c2c6bae1fd484fe482e224ac1fcc87bd38cbfbf5ffd329ed47b916fbc08e83dc",
+      "sourceOriginal": "/workspace/generated_images/exec-edad9d50-8fad-4c85-8920-8a15806b51c9.png",
+      "sourceSha256": "6ae18853a2fd550dc818b0576ef137d849e1b997c26810543ec4cb31d7b8084e",
       "scene": "vend/verbe un/determinant vélo/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3456,21 +3468,21 @@
       "path": "/lib/images/gattegno/verbe-voyager.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 325928,
-      "sha256": "f43e6377a569795dfdbbbf82c12e86c4068be699c6f1c39a6fb89a9005e985ab",
+      "bytes": 296694,
+      "sha256": "51fdab4a12b80246d3f44a50b9f4b65f72c55f28dd06384c63ea033053d0156b",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-4cdc2614-ab8e-47b2-92e7-9b1ea5ad1c94.png",
-      "sourceSha256": "e102f033e19cde2b754023ec6873f1dd2e0b710dcada7dcc8e6e0e7f76dfc412",
+      "sourceOriginal": "/workspace/generated_images/exec-e98a9890-33a0-492c-bcd4-49ecbe630d80.png",
+      "sourceSha256": "eb42ae13eb71492e9d0ca80444a7139769b611376a3a1d1cd8edba84db831542",
       "scene": "voyage/verbe en/preposition train/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3504,21 +3516,21 @@
       "path": "/lib/images/gattegno/verbe-etre.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 428384,
-      "sha256": "704c8e3d59f1c9d18bf1c59b00867c3840ade1abb76b9aa7ce12b181ae95d86a",
+      "bytes": 361158,
+      "sha256": "94228025982c59071272da6499995773015bb12d266e0ecacecc29ab726fd4aa",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-00f1bbf2-4c05-4af7-bda8-4d68d6ac298a.png",
-      "sourceSha256": "552a189b1edf66b29cae5a197ca7f68585d126d265499a6d30b4d3df0b278573",
+      "sourceOriginal": "/workspace/generated_images/exec-1b87cf22-e48a-454c-8bf8-8058486314da.png",
+      "sourceSha256": "8b8a8775b0ca3bb83c10366c7a72125e95a1f9632af84f754f40d6c57a54dcc0",
       "scene": "est/verbe à/preposition la/determinant maison/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3528,21 +3540,21 @@
       "path": "/lib/images/gattegno/verbe-rever.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 266180,
-      "sha256": "8c940e5e43bf754eb3316f7bfb7cfaf7e1a2d5f015c1a78185fb4a87c1ffd424",
+      "bytes": 271054,
+      "sha256": "afbf62db8feb72fd4b99ee041821f2dfead810b7c020a1a19c1a2aaffb531195",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-4e86e77a-c285-4eed-874b-701e32e3ba8b.png",
-      "sourceSha256": "9e0df01d365b2d506ff2daceb844cf34ea1607fc5bd3a4e63491dc483f3cd405",
+      "sourceOriginal": "/workspace/generated_images/exec-c9718b3b-791e-4765-9b87-e1a065a5693a.png",
+      "sourceSha256": "093bbecf7406e6b84117d4f5d7ed8413e9a5cdd721afe5ab27b3950a09b4e082",
       "scene": "rêve/verbe de/preposition la/determinant mer/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3600,21 +3612,21 @@
       "path": "/lib/images/gattegno/verbe-savoir.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 344218,
-      "sha256": "d3b5fea8c3473c9b2c468543da1a3b491a9d402e34a78214bc1555074a6de3df",
+      "bytes": 342030,
+      "sha256": "df8867ebbd671efc3ccf620a33859e96a2776440be767af8e705634cd0e97170",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-fa6c4210-8fce-42d5-b37c-4b3440ad4c01.png",
-      "sourceSha256": "357b056cf54f80a8b2b0faf43fbe49664df65286c4d5082543d759f4ff52a0b9",
+      "sourceOriginal": "/workspace/generated_images/exec-58b7fd77-b49c-40ef-932b-c2a694a50dee.png",
+      "sourceSha256": "842e174ef48207ea2f88456368aed970e01b0cbc9297dd0dc73297ec0ae2bf49",
       "scene": "sait/verbe la/determinant leçon/nom par/preposition cœur/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3624,21 +3636,21 @@
       "path": "/lib/images/gattegno/verbe-se-brosser.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 282644,
-      "sha256": "18686ca511ade28f7da1d7bc76409338bc27cccb6551e2e5630b8c526617ddd1",
+      "bytes": 275034,
+      "sha256": "035972d8d1352de60e39ac162afa9b24fa3db6d869232d5a4f6041a7fc4233f6",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-c6a2848b-95d1-4cab-b147-bc3d85eb5622.png",
-      "sourceSha256": "bf906e2ddf362cb890daea456a3d859b7bc13f679b55b3766e6e3241cc2b0fbb",
+      "sourceOriginal": "/workspace/generated_images/exec-8c514b9e-f3be-4c6a-bccb-f900bbe2f8f4.png",
+      "sourceSha256": "13a2b5f3ce63138a47746fdc5e55b86c0c2d05ca46516c304cf0db120aebc913",
       "scene": "se_brosse/verbe les/determinant dents/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3696,21 +3708,21 @@
       "path": "/lib/images/gattegno/verbe-vouloir.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 251300,
-      "sha256": "75be0af875aaaa4fbdb86fcc4994e82aa44e54d61533ee7caa4e01aa776322b5",
+      "bytes": 308890,
+      "sha256": "8f0fb501b8d0b44022159dc2febed8cacf8edae995d3b954c7e7a0e5db657856",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-b616f8d5-5d08-4de3-ae45-33af9ebcafbd.png",
-      "sourceSha256": "d94b47a624a341497011b559a85ce2a59655760374c85a407424880a6d2e1eff",
+      "sourceOriginal": "/workspace/generated_images/exec-07f4ce0e-16d5-4af9-9dee-6726fa013556.png",
+      "sourceSha256": "00c3376616c7dccd23b0af2d89a2a5743d242d7a398047098ed95fd3818f549c",
       "scene": "veut/verbe des/determinant chaussures/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
@@ -3720,21 +3732,21 @@
       "path": "/lib/images/gattegno/verbe-echapper.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 472720,
-      "sha256": "14f0f56e4a14e707a4e42dcfb3d1299bd4c8d4eadb022f6c8db3c5bb85db6614",
+      "bytes": 308044,
+      "sha256": "685185e4b0eeb111c64167d323716b3bf39c60a57e036dc6a3b57ad6033cd2df",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-fd3b7c29-0380-465f-bfa1-cacee6532cb9.png",
-      "sourceSha256": "2c32d27a05c8dff5530dc87cf15f3042a762d4e037ca6613a55a3b2ad54ab1fc",
+      "sourceOriginal": "/workspace/generated_images/exec-9e4c150f-5198-4b88-9968-5ed1cdbf1ed3.png",
+      "sourceSha256": "21932abb995cbeee83e2bef5ef028bf94a69be524361f8ce0e6c7bcb15005414",
       "scene": "échappe/verbe à/preposition un/determinant danger/nom",
       "generated": "2026-12-14",
       "references": [
         {
-          "path": "/lib/images/tcf/qcm-audit/71f949130ffe.webp",
-          "sha256": "9d58ebc6cdbdc472358210c6c1c34818c31dbc5455f7d8b1cf9858e7fee2d41e"
+          "path": "/lib/images/gattegno/verbe-recevoir.webp",
+          "sha256": "b17f57da0b22def76c97ea53445d2125fe755118639ce1d5f557e8d64cd505a1"
         },
         {
-          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
-          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+          "path": "/lib/images/gattegno/verbe-utiliser.webp",
+          "sha256": "b3ff478ca55759feb66dd36634a09617231ecf06f4370e13243e99a6b2c31785"
         }
       ]
     },
