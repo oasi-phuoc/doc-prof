@@ -232,8 +232,9 @@ export function geometryValueEditor(item: MathItem, type: string) {
   if (item.reperageVisual) {
     const visual = item.reperageVisual
     if (visual.kind === 'position-scene') {
+      const count = visual.questionIds?.length ?? 3
       return model([choice('Scène', positionSceneIds.indexOf(visual.id), positionSceneIds.map(id => positionSceneDetails(id).title))],
-        ([index]) => positionSceneItem(positionSceneIds[index!]!, createRng(index! + 1), visual.format))
+        ([index]) => positionSceneItem(positionSceneIds[index!]!, createRng(index! + 1), visual.format, count))
     }
     if (visual.kind === 'positions') {
       const ids = Object.keys(positionPictures) as (keyof typeof positionPictures)[]
