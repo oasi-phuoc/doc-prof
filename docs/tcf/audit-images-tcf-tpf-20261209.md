@@ -33,8 +33,9 @@ La revue du 14 décembre compare les images en séquences de quatre aux référe
 | --- | ---: | ---: | ---: |
 | 1 | 100 | 4 | 96 |
 | 2 | 100 | 3 | 97 |
+| 3 | 51 | 3 | 48 |
 
-Il reste 51 images à passer en revue.
+Les 251 images ont été revues. Les 64 séquences ont été contrôlées avec les cinq scènes reprises le 13 décembre.
 
 ## Audio et TPM
 
