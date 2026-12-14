@@ -94,7 +94,7 @@ export type UsePageNavigationParams = {
   activePage: PageConfig
   activeBlock: ExerciseBlock
   pageIndex: number
-  pageExerciseBlocks: ExerciseBlock[]
+  pageExerciseBlocks: readonly ExerciseBlock[]
   spacingForType: (type: string, domain?: Domain) => SpacingPreferences
   worksheets: WorksheetPage[]
   soutienSelection: ReadingSeriesSelection | null

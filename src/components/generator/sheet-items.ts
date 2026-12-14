@@ -4,38 +4,43 @@ export { worksheetBlockColumns } from '@/math/worksheet-columns'
 
 export type WorksheetLocation = { configIndex: number; offset: number }
 
-const sheetsByConfig = new WeakMap<readonly WorksheetPage[], Map<number, number[]>>()
+type SheetEntry = { sheet: WorksheetPage; index: number }
+const sheetsByConfig = new WeakMap<readonly WorksheetPage[], Map<number, SheetEntry[]>>()
+const emptySheets: readonly SheetEntry[] = []
 
-function sheetIndices(worksheets: readonly WorksheetPage[], configIndex: number): readonly number[] {
+export function worksheetSheetsAtConfig(worksheets: readonly WorksheetPage[], configIndex: number): readonly SheetEntry[] {
   let index = sheetsByConfig.get(worksheets)
   if (!index) {
-    index = new Map()
-    worksheets.forEach((sheet, position) => {
+    const groups = new Map<number, SheetEntry[]>()
+    for (const [position, sheet] of worksheets.entries()) {
       const config = sheet.configIndex ?? position
-      const entries = index!.get(config) ?? []
-      entries.push(position)
-      index!.set(config, entries)
-    })
-    sheetsByConfig.set(worksheets, index)
+      const entries = groups.get(config) ?? []
+      entries.push({ sheet, index: position })
+      groups.set(config, entries)
+    }
+    sheetsByConfig.set(worksheets, groups)
+    index = groups
   }
-  return index.get(configIndex) ?? []
+  return index.get(configIndex) ?? emptySheets
 }
 
 export function worksheetLocationAt(worksheets: readonly WorksheetPage[], sheetIndex: number): WorksheetLocation {
   const index = Math.min(Math.max(0, sheetIndex), Math.max(0, worksheets.length - 1))
   const configIndex = worksheets[index]?.configIndex ?? index
-  return { configIndex, offset: Math.max(0, sheetIndices(worksheets, configIndex).indexOf(index)) }
+  const offset = worksheetSheetsAtConfig(worksheets, configIndex).findIndex(entry => entry.index === index)
+  return { configIndex, offset: Math.max(0, offset) }
 }
 
 export function worksheetIndexAt(worksheets: readonly WorksheetPage[], { configIndex, offset }: WorksheetLocation): number {
-  const matching = sheetIndices(worksheets, configIndex)
-  if (matching.length) return matching[Math.min(offset, matching.length - 1)]!
+  const matching = worksheetSheetsAtConfig(worksheets, configIndex)
+  if (matching.length) return matching[Math.min(offset, matching.length - 1)]!.index
   return Math.max(0, worksheets.findLastIndex((sheet, index) => (sheet.configIndex ?? index) < configIndex))
 }
 
 export type SheetBlockItems = Pick<WorksheetBlock, 'items' | 'instruction' | 'givens' | 'soutienSourceWords'>
 
 type BlockPart = { block: WorksheetBlock; continuation: boolean }
+const itemsByActivity = new WeakMap<readonly SheetEntry[], Map<number, SheetBlockItems | null>>()
 
 function joinBlockParts(parts: BlockPart[]): SheetBlockItems {
   parts.sort((a, b) => (a.block.itemOffset ?? 0) - (b.block.itemOffset ?? 0))
@@ -75,9 +80,19 @@ export function blockItemsForConfig(
   configIndex: number,
   blockIndex: number,
 ): SheetBlockItems | null {
+  const sheets = worksheetSheetsAtConfig(worksheets, configIndex)
+  if (!sheets.length) return null
+  const activities = itemsByActivity.get(sheets) ?? new Map<number, SheetBlockItems | null>()
+  if (activities.has(blockIndex)) return activities.get(blockIndex)!
+  const result = collectBlockItems(sheets, blockIndex)
+  activities.set(blockIndex, result)
+  itemsByActivity.set(sheets, activities)
+  return result
+}
+
+function collectBlockItems(sheets: readonly SheetEntry[], blockIndex: number): SheetBlockItems | null {
   const documents = new Map<number, BlockPart[]>()
-  for (const index of sheetIndices(worksheets, configIndex)) {
-    const sheet = worksheets[index]!
+  for (const { sheet } of sheets) {
     sheet.blocks.forEach((block, position) => {
       if ((block.sourceBlockIndex ?? position) !== blockIndex) return
       const document = block.sourceDocumentIndex ?? 0
@@ -98,8 +113,7 @@ export function tcfExerciseOnConfig(
   configIndex: number,
   blockIndex: number,
 ): TcfExercise | undefined {
-  for (const index of sheetIndices(worksheets, configIndex)) {
-    const sheet = worksheets[index]!
+  for (const { sheet } of worksheetSheetsAtConfig(worksheets, configIndex)) {
     const block = sheet.blocks.find((entry, position) => (entry.sourceBlockIndex ?? position) === blockIndex)
     for (const item of block?.items ?? []) {
       const tcf = item.tcf

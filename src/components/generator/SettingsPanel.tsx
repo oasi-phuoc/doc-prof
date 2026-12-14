@@ -76,7 +76,7 @@ export type SettingsPanelProps = {
   setSheetIndex: (index: number) => void
   setBlockIndex: Dispatch<SetStateAction<number>>
   pageIndex: number
-  pageExerciseBlocks: ExerciseBlock[]
+  pageExerciseBlocks: readonly ExerciseBlock[]
   safeBlockIndex: number
   activeSheet: WorksheetPage | undefined
   firstExerciseNo: number

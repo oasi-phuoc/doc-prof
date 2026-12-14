@@ -19,6 +19,24 @@ export function isA5DoubleFormat(format: SheetFormat | undefined): boolean {
 export type A5WorksheetPair = { configIndex: number; left?: WorksheetPage; right?: WorksheetPage }
 const a5ConfigByPage = new WeakMap<PageConfig, Partial<Record<'left' | 'right', PageConfig>>>()
 
+type IndexedPair = { pair: A5WorksheetPair; index: number }
+const a5PairsByConfig = new WeakMap<readonly A5WorksheetPair[], Map<number, IndexedPair[]>>()
+const emptyPairs: readonly IndexedPair[] = []
+
+export function a5PairsAtConfig(pairs: readonly A5WorksheetPair[], configIndex: number): readonly IndexedPair[] {
+  let groups = a5PairsByConfig.get(pairs)
+  if (!groups) {
+    groups = new Map()
+    for (const [index, pair] of pairs.entries()) {
+      const entries = groups.get(pair.configIndex) ?? []
+      entries.push({ pair, index })
+      groups.set(pair.configIndex, entries)
+    }
+    a5PairsByConfig.set(pairs, groups)
+  }
+  return groups.get(configIndex) ?? emptyPairs
+}
+
 export function pairA5Worksheets(left: WorksheetPage[], right: WorksheetPage[]): A5WorksheetPair[] {
   const groups = new Map<number, { left: WorksheetPage[]; right: WorksheetPage[] }>()
   function add(sheets: WorksheetPage[], side: 'left' | 'right') {

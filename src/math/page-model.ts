@@ -266,7 +266,17 @@ function singleSquareCollection(items: MathItem[] | undefined): MathItem[] | und
   return [{ ...item, numberWorkshop, answer: numberWorkshopAnswer(numberWorkshop) }]
 }
 
-export function pageBlocks(page: PageConfig): ExerciseBlock[] {
+const normalizedPageBlocks = new WeakMap<PageConfig, readonly ExerciseBlock[]>()
+
+export function pageBlocks(page: PageConfig): readonly ExerciseBlock[] {
+  const cached = normalizedPageBlocks.get(page)
+  if (cached) return cached
+  const blocks = normalizePageBlocks(page)
+  normalizedPageBlocks.set(page, blocks)
+  return blocks
+}
+
+function normalizePageBlocks(page: PageConfig): ExerciseBlock[] {
   const blocks = [blockFromPage(page), ...(page.extraBlocks ?? [])]
   if (page.domain === LOGISTIQUE_PQ_DOMAIN) return blocks.map(normalizeLogistiquePqBlock)
   if (page.domain === 'géométrie') return blocks.map(block => {
@@ -412,7 +422,22 @@ export function replacePageBlocks(page: PageConfig, blocks: ExerciseBlock[]): Pa
   return next
 }
 
-export function exerciseStartIndex(pages: PageConfig[], pageIndex: number): number {
-  return pages.slice(0, pageIndex).reduce((sum, page) =>
-    sum + pageBlocks(page).filter((block) => block.exerciseNo !== 0).length, 1)
+const exerciseStarts = new WeakMap<readonly PageConfig[], number[]>()
+
+export function exerciseStartIndex(pages: readonly PageConfig[], pageIndex: number): number {
+  const index = Math.trunc(pageIndex) || 0
+  const end = index < 0 ? Math.max(0, pages.length + index) : Math.min(index, pages.length)
+  let starts = exerciseStarts.get(pages)
+  if (!starts) {
+    starts = [1]
+    exerciseStarts.set(pages, starts)
+  }
+  while (starts.length <= end) {
+    let start = starts.at(-1)!
+    for (const block of pageBlocks(pages[starts.length - 1]!)) {
+      if (block.exerciseNo !== 0) start++
+    }
+    starts.push(start)
+  }
+  return starts[end]!
 }

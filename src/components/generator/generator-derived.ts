@@ -245,22 +245,20 @@ export function maxQuestionsFor({
   return 30
 }
 
+const scoresBySheet = new WeakMap<WorksheetPage, { pointsPerQuestion: number; score: number }>()
+
 /** Total des points du document (toutes les feuilles de l’aperçu). */
 export function sheetTotalPoints(
   previewWorksheets: WorksheetPage[],
   pointsPerQuestion: number,
 ): number {
-  return previewWorksheets.reduce(
-    (sum, page) =>
-      sum +
-      (page.blocks?.length
-        ? page.blocks.reduce(
-            (blockSum, block) =>
-              blockSum +
-              blockPointsTotal(block.items, block.pointsPerQuestion ?? pointsPerQuestion),
-            0,
-          )
-        : blockPointsTotal(page.items, page.pointsPerQuestion ?? pointsPerQuestion)),
-    0,
-  )
+  return previewWorksheets.reduce((sum, page) => {
+    const previous = scoresBySheet.get(page)
+    if (previous?.pointsPerQuestion === pointsPerQuestion) return sum + previous.score
+    const score = page.blocks?.length
+      ? page.blocks.reduce((total, block) => total + blockPointsTotal(block.items, block.pointsPerQuestion ?? pointsPerQuestion), 0)
+      : blockPointsTotal(page.items, page.pointsPerQuestion ?? pointsPerQuestion)
+    scoresBySheet.set(page, { pointsPerQuestion, score })
+    return sum + score
+  }, 0)
 }

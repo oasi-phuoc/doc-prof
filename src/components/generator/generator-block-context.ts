@@ -84,8 +84,7 @@ import type { ExerciseBlock, PageConfig, WorksheetPage } from '@/math/types'
 export function deriveBlockContext(
   activePage: PageConfig,
   activeBlock: ExerciseBlock,
-  worksheets: WorksheetPage[],
-  safeSheetIndex: number,
+  activeSheet: WorksheetPage | undefined,
   safeBlockIndex: number,
   questionsOverflow: boolean,
 ) {
@@ -278,7 +277,7 @@ const baseMaxQuestions = maxQuestionsFor({
   isReperage,
   soutienKind,
 })
-const activeSheetBlock = worksheets[safeSheetIndex]?.blocks[safeBlockIndex]
+const activeSheetBlock = activeSheet?.blocks[safeBlockIndex]
 const logistics = logistiqueType(activeBlock.exerciseType)
 const logisticsCap = logistics && !isLogistiqueReferenceType(logistics.id) ?
   activeBlock.logistiqueEvaluation?.mode === 'histoire' && activeSheetBlock?.bankQuestionCap !== undefined

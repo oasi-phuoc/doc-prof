@@ -13,7 +13,8 @@ import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { isGrammaireTheoryType } from '@/grammaire/types'
 import { A4Frame } from '@/components/generator/A4Frame'
 import { GrammarTheoryReading } from '@/components/generator/GrammarTheoryReading'
-import type { A5WorksheetPair } from '@/components/generator/sheet-format'
+import { a5PairsAtConfig, type A5WorksheetPair } from '@/components/generator/sheet-format'
+import { worksheetSheetsAtConfig } from './sheet-items'
 import { DualA5Sheet, WorksheetSheet } from '@/components/generator/WorksheetSheet'
 import { TranscriptionAppendixSheet } from '@/components/tcf/TranscriptionAppendixSheet'
 import {
@@ -100,7 +101,7 @@ export type ResultPanelProps = {
   }
   previewSheet: WorksheetPage | undefined
   previewSheetIndex: number
-  pageExerciseBlocks: ExerciseBlock[]
+  pageExerciseBlocks: readonly ExerciseBlock[]
   activeBlock: ExerciseBlock
   toggleDraftGrid: (itemIndex: number, targetBlock?: number) => void
   cycleOralAnswerMode: (itemIndex: number, targetBlock?: number, renderedSheet?: WorksheetPage) => void
@@ -183,33 +184,36 @@ export function ResultPanel({
     ? a5Pairs.map(({ left, right }) => [left, right].filter((sheet) => sheet !== undefined))
     : previewWorksheets.map((sheet) => [sheet]), [a5Pairs, previewWorksheets])
   const renderedSheets = useMemo(() => physicalSheets.flat(), [physicalSheets])
-  const hasDomainAudio = renderedSheets.some((sheet) =>
+  const hasDomainAudio = useMemo(() => renderedSheets.some((sheet) =>
     (sheet.domain === 'santé' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire') && sheet.blocks.some((block) => block.corrigeAudios?.length),
-  )
+  ), [renderedSheets])
   const showTcfAudioDownload = isTcf || Boolean(isGrammaireExercise) || hasDomainAudio
-  const unavailableLogistique = renderedSheets.some((sheet) =>
-    isLogistiqueDomain(sheet.domain) && sheet.blocks.some((block) => block.bankQuestionCap === 0 && !block.items.length),
-  )
   const unavailableActivity = Boolean(previewSheet?.blocks.length && previewSheet.blocks.every(
     (block) => block.items.length === 0 && !block.document,
   ))
-  const unavailableDocument = unavailableLogistique || renderedSheets.every((sheet) =>
-    sheet.blocks.every((block) => block.items.length === 0 && !block.document),
-  )
-  const logisticsReferenceOnly = renderedSheets.length > 0 && renderedSheets.every((sheet) =>
-    isLogistiqueDomain(sheet.domain) && sheet.blocks.every((block) => isLogistiqueReferenceType(block.exerciseType)),
-  )
+  const { unavailableLogistique, unavailableDocument } = useMemo(() => {
+    const unavailableLogistique = renderedSheets.some(sheet => isLogistiqueDomain(sheet.domain) &&
+      sheet.blocks.some(block => block.bankQuestionCap === 0 && !block.items.length))
+    return {
+      unavailableLogistique,
+      unavailableDocument: unavailableLogistique ||
+        renderedSheets.every(sheet => sheet.blocks.every(block => block.items.length === 0 && !block.document)),
+    }
+  }, [renderedSheets])
   const physicalPageCount = printA5Pairs?.length ?? printWorksheets.length
-  const acmOnly = previewWorksheets.length > 0 && previewWorksheets.every((sheet) => sheet.domain === 'acm')
-  const mathStudyOnly = printWorksheets.length > 0 && printWorksheets.every(({ domain, items }) =>
-    (domain === 'algèbre' || domain === 'géométrie') && items.length > 0 &&
-    items.every(({ mathTheory, layout }) => Boolean(mathTheory) || layout === 'glossary'),
-  )
-  const grammarReadingOnly = printWorksheets.length > 0 && printWorksheets.every(({ items }) =>
-    items.length > 0 && items.every(({ grammarStudy, theoryBlock }) => grammarStudy?.strict && theoryBlock?.kind !== 'practice'),
-  )
-  const pqReferencesOnly = renderedSheets.length > 0 && renderedSheets.every(isPqReferenceSheet)
-  const hasCorrections = !isCalliDomain && !isJeuxDomain && !logisticsReferenceOnly && !acmOnly && !mathStudyOnly && !grammarReadingOnly && !pqReferencesOnly
+  const documentHasCorrections = useMemo(() => {
+    const onlyReferences = renderedSheets.length > 0 && (renderedSheets.every(isPqReferenceSheet) ||
+      renderedSheets.every(sheet => isLogistiqueDomain(sheet.domain) &&
+        sheet.blocks.every(block => isLogistiqueReferenceType(block.exerciseType))))
+    const acmOnly = previewWorksheets.length > 0 && previewWorksheets.every(sheet => sheet.domain === 'acm')
+    const mathStudyOnly = printWorksheets.length > 0 && printWorksheets.every(({ domain, items }) =>
+      (domain === 'algèbre' || domain === 'géométrie') && items.length > 0 &&
+      items.every(({ mathTheory, layout }) => Boolean(mathTheory) || layout === 'glossary'))
+    const grammarReadingOnly = printWorksheets.length > 0 && printWorksheets.every(({ items }) =>
+      items.length > 0 && items.every(({ grammarStudy, theoryBlock }) => grammarStudy?.strict && theoryBlock?.kind !== 'practice'))
+    return !onlyReferences && !acmOnly && !mathStudyOnly && !grammarReadingOnly
+  }, [renderedSheets, previewWorksheets, printWorksheets])
+  const hasCorrections = !isCalliDomain && !isJeuxDomain && documentHasCorrections
   const previewAppendices = sheetProps.mode === 'answers'
     ? worksheetCorrectionAppendices(previewWorksheets, a5Pairs, correctionFontScale) : undefined
   const previewCorrections = useMemo(() => {
@@ -281,11 +285,8 @@ export function ResultPanel({
   const activePreview = previewWorksheets[activePreviewIndex]
   const activeConfig = activePreview?.configIndex ?? activePreviewIndex
   /** Feuilles physiques du bouton de page (principale, puis sauts de page). */
-  const pageGroup = previewWorksheets
-    .map((sheet, index) => ({ sheet, index }))
-    .filter(({ sheet, index }) => (sheet.configIndex ?? index) === activeConfig)
-  const a5Group = a5Pairs?.map((pair, index) => ({ pair, index }))
-    .filter(({ pair }) => pair.configIndex === activeConfig)
+  const pageGroup = worksheetSheetsAtConfig(previewWorksheets, activeConfig)
+  const a5Group = a5Pairs ? a5PairsAtConfig(a5Pairs, activeConfig) : undefined
   const grammarTheoryItems = pageGroup.flatMap(({ sheet }) => sheet.items.filter(item => item.grammarTheoryFalc))
   const showCardStack = activePreview?.domain === 'jeux' && pageGroup.length > 1 && !a5Pairs
   const showPageStack = a5Group ? a5Group.length > 1 : showCardStack || pageGroup.some(({ sheet }) => sheet.isContinuation)

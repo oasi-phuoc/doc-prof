@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { worksheetPageEntries } from './PageStructureTabs'
+import { isWorksheetPageEntryActive, worksheetPageEntries } from './PageStructureTabs'
 import type { WorksheetPage } from '@/math/types'
 import './generator-mobile.css'
 
@@ -70,7 +70,8 @@ export function GeneratorMobileToolbar({
   feedbackRef: (element: HTMLDivElement | null) => void
   children: ReactNode
 }) {
-  const entries = worksheetPageEntries(worksheets, sheetIndex)
+  const entries = worksheetPageEntries(worksheets)
+  const activeConfig = worksheets[sheetIndex]?.configIndex ?? sheetIndex
   return (
     <>
       <div className="generator-mobile-toolbar no-print">
@@ -84,7 +85,7 @@ export function GeneratorMobileToolbar({
       </div>
       {entries.length > 1 && <div className="generator-mobile-page no-print">
         <label htmlFor="generator-mobile-page">Page de la fiche</label>
-        <select id="generator-mobile-page" value={entries.find(({ active }) => active)?.index ?? entries[0]!.index}
+        <select id="generator-mobile-page" value={entries.find(entry => isWorksheetPageEntryActive(entry, sheetIndex, activeConfig))?.index ?? entries[0]!.index}
           onChange={(event) => onPage(Number(event.target.value))}>
           {entries.map(({ index, label, title }) => (
             <option key={index} value={index}>{title ? `${label} · ${title}` : label}</option>

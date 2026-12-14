@@ -3,7 +3,7 @@ import { GeneratorWorkspace } from './GeneratorWorkspace'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { isLogistiqueDomain } from '@/logistique/catalog'
 import { logistiqueDocumentTitle } from '@/logistique/generate'
-import { completeLogistiquePrompt } from '@/logistique/libre'
+import { worksheetOutputStatus } from './worksheet-output-status'
 import { OperationProgressDialog } from '@/components/OperationProgressDialog'
 import { matchesGeneration, useWorksheetGeneration } from './useWorksheetGeneration'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
@@ -72,7 +72,6 @@ import { TransformationEditor } from '@/components/generator/libre/Transformatio
 import { arithmeticActivityId, worksheetActivityIds } from '@/components/generator/libre/flat-items'
 import { isCalculationProfile, isFigureMeasureProfile, isTcfLiveProfile, isWordListProfile, liveEditorProfile, usesIndependentHalves } from '@/components/generator/libre/profiles'
 import { readSpacingPreferences, spacingPreferenceKey } from '@/components/generator/libre/preferences'
-import { hasTcfCorrectionsToReview, isTcfSubjectIncomplete } from '@/tcf/libre-questions'
 import { canRerollGrammarSelection, generateGrammarSelection } from '@/grammaire/curriculum/generate'
 import { DraftRecovery } from '@/components/generator/libre/DraftRecovery'
 import { useLibreDraft } from '@/components/generator/libre/useLibreDraft'
@@ -88,7 +87,6 @@ import {
 import { defaultPage, exerciseTypeById, topicsForDomain } from '@/math/catalog'
 import { isAdditionActivity } from '@/fiches/full-access'
 import { joinCalliLines } from '@/calligraphie/defaults'
-import { isSocieteCoType } from '@/societe/types'
 import { phraseSelection } from '@/francais/phrase-options'
 import { isPhraseThemeId } from '@/francais/phrase-themes'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
@@ -114,7 +112,6 @@ import { createRng, randomSeed } from '@/math/rng'
 import type {
   CoordShape,
   ExerciseBlock,
-  MathItem,
   PageConfig,
   WorksheetPage,
   PhraseVerbGroup,
@@ -319,7 +316,11 @@ export function GeneratorPage({
   const activeSheet = worksheets[safeSheetIndex]
   const pageIndex = activeSheet?.configIndex ?? Math.min(safeSheetIndex, Math.max(0, pages.length - 1))
   const activePage = pages[pageIndex] ?? pages[0]!
-  const setSheetIndex = (index: number) => setSheetSelection(worksheetLocationAt(worksheets, index))
+  const currentWorksheets = useRef(worksheets)
+  useLayoutEffect(() => { currentWorksheets.current = worksheets }, [worksheets])
+  const setSheetIndex = useCallback((index: number) => {
+    setSheetSelection(worksheetLocationAt(currentWorksheets.current, index))
+  }, [])
   const selectConfigPage = (configIndex: number) => setSheetSelection({ configIndex, offset: 0 })
   useLayoutEffect(() => {
     if (typeof sheetSelection === 'number') setSheetSelection(sheetLocation)
@@ -516,13 +517,9 @@ export function GeneratorPage({
     activeBlock.questionGapPx, activeBlock.columns, sheetFormat, fontSize, hideChrome,
   ])
 
-  const ctx = deriveBlockContext(
-    activePage,
-    activeBlock,
-    worksheets,
-    safeSheetIndex,
-    safeBlockIndex,
-    questionsOverflow,
+  const ctx = useMemo(
+    () => deriveBlockContext(activePage, activeBlock, activeSheet, safeBlockIndex, questionsOverflow),
+    [activePage, activeBlock, activeSheet, safeBlockIndex, questionsOverflow],
   )
 
 
@@ -584,21 +581,25 @@ export function GeneratorPage({
     else if (!applyQuestionIncrease({ count })) setCountLimit(countLimitKey)
   }
 
-  const activeAsPage = pageAsConfig(activePage, activeBlock)
-  const assessmentExercise = frenchAssessment ? resolveTcfExercise(activeAsPage,
-    createRng(seed + pageIndex * 7919 + safeBlockIndex * 10007 + (activeBlock.contentSeed ?? 0))) : undefined
-  const editableAssessmentExercise = assessmentExercise && frenchAssessment?.custom
+  const activeAsPage = useMemo(() => pageAsConfig(activePage, activeBlock), [activePage, activeBlock])
+  const activitySeed = seed + pageIndex * 7919 + safeBlockIndex * 10007 + (activeBlock.contentSeed ?? 0)
+  const isFrenchAssessment = Boolean(frenchAssessment)
+  const assessmentExercise = useMemo(
+    () => isFrenchAssessment ? resolveTcfExercise(activeAsPage, createRng(activitySeed)) : undefined,
+    [isFrenchAssessment, activeAsPage, activitySeed],
+  )
+  const editableAssessmentExercise = useMemo(() => assessmentExercise && frenchAssessment?.custom
     ? withEditableTcfPoints(assessmentExercise, activeBlock.pointsPerQuestion, pointsPerQuestion)
-    : assessmentExercise
-  const grammarSelection = (() => {
+    : assessmentExercise, [assessmentExercise, frenchAssessment?.custom, activeBlock.pointsPerQuestion, pointsPerQuestion])
+  const grammarSelection = useMemo(() => {
     if (activeProfile !== 'grammaire-graduee') return null
     try {
-      return generateGrammarSelection(activeAsPage, seed + pageIndex * 7919 + safeBlockIndex * 10007 + (activeBlock.contentSeed ?? 0))
+      return generateGrammarSelection(activeAsPage, activitySeed)
     } catch (error) {
       if (!(error instanceof GrammarCurriculumError)) throw error
       return null
     }
-  })()
+  }, [activeProfile, activeAsPage, activitySeed])
 
   const transformItem = activeProfile === 'symetrie'
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items[0] : undefined
@@ -791,46 +792,10 @@ export function GeneratorPage({
     return false
   }
 
-  function showsGrammarStatements(configIndex: number, blockIndex: number): boolean {
-    return pages[configIndex]?.domain === 'grammaire' &&
-      Boolean(blockItemsForConfig(worksheets, configIndex, blockIndex)?.items.some((item) => item.grammarCoTrueFalse))
-  }
-
-  const correctionsToReview = pages.some((page, configIndex) => pageBlocks(page)
-    .some(({ exerciseType, grammarCoFormat, tcfExercise, libreItems, a5RightLibre, grammarSnapshot, coordQuestionsLibre }, blockIndex) =>
-      (hasTcfCorrectionsToReview(tcfExercise) &&
-        !(grammarCoFormat === 'true-false' && (isSocieteCoType(exerciseType) || showsGrammarStatements(configIndex, blockIndex)))) ||
-      Boolean(grammarSnapshot?.libreCorrectionsPending?.length) ||
-      coordQuestionsLibre?.some((question) => question.correctionPending) ||
-      libreItems?.some((item) => item.libreCorrectionPending) ||
-      isA5DoubleFormat(sheetFormat) && a5RightLibre?.items.some((item) => item.libreCorrectionPending)))
-
-  const incompletePrint = (() => {
-    function missingPrompt(item: MathItem) {
-      if (!item.libreCorrectionPending) return false
-      if (item.logistiqueSource || item.logistiqueLocalModule) return !completeLogistiquePrompt(item)
-      if (item.layout === 'phrase-order') return !item.tokens?.length || item.tokens.some(({ text }) => !text.trim())
-      if (item.layout === 'determinant-fill') return !item.determinantFills?.length ||
-        item.determinantFills.some(({ parts }) => !parts.some((part) => 'blank' in part) ||
-          !parts.some((part) => 't' in part && /\p{L}/u.test(part.t)))
-      return !item.prompt?.trim()
-    }
-    for (const [configIndex, page] of pages.entries()) {
-      const blocks = pageBlocks(page)
-      const exerciseIndex = blocks.findIndex(({ exerciseType, grammarCoFormat, societeCoStatements, tcfExercise, libreItems, a5RightLibre, coordQuestionsLibre }, blockIndex) => {
-        const subjectIncomplete = isSocieteCoType(exerciseType) && grammarCoFormat === 'true-false'
-          ? societeCoStatements?.some((statement) => !statement.text.trim())
-          : isTcfSubjectIncomplete(tcfExercise) && !(grammarCoFormat === 'true-false' && showsGrammarStatements(configIndex, blockIndex))
-        return subjectIncomplete || coordQuestionsLibre?.some((question) => question.correctionPending && !question.prompt.trim()) ||
-          libreItems?.some(missingPrompt) || isA5DoubleFormat(sheetFormat) && a5RightLibre?.items.some(missingPrompt)
-      })
-      if (exerciseIndex !== -1) {
-        const number = blocks[exerciseIndex]!.exerciseNo ?? exerciseStartIndex(pages, configIndex) + exerciseIndex
-        const message = `Page ${configIndex + 1} · Exercice ${number}. Complétez la question ou le support avant d’imprimer.`
-        return { configIndex, exerciseIndex, message }
-      }
-    }
-  })()
+  const { correctionsToReview, incompletePrint } = useMemo(
+    () => worksheetOutputStatus(pages, worksheets, doubleA5),
+    [pages, worksheets, doubleA5],
+  )
 
   function preparePrint(includesCorrections: boolean): boolean | null {
     if (incompletePrint) {
@@ -918,9 +883,10 @@ export function GeneratorPage({
     selectConfigPage(pageIndex)
   }
 
-  const automaticLogistiqueTitle = isLogistiqueDomain(pages[0]?.domain ?? activePage.domain)
-    ? logistiqueDocumentTitle(previewSource ?? pages, evalMode, evalMode)
-    : undefined
+  const documentDomain = pages[0]?.domain ?? activePage.domain
+  const automaticLogistiqueTitle = useMemo(() => isLogistiqueDomain(documentDomain)
+    ? logistiqueDocumentTitle(previewSource ?? pages, evalMode, evalMode) : undefined,
+  [documentDomain, pages, previewSource, evalMode])
   const printInstitutional = useMemo(() => mathAssessment?.custom ? {
     ...institutional, documentTitle: `${institutional.documentTitle.trim() || mathAssessment.title} · Évaluation personnalisée`,
   } : automaticLogistiqueTitle && !institutional.documentTitle.trim()

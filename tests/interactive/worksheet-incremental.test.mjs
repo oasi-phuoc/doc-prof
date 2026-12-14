@@ -9,10 +9,11 @@ const source = file => load(path.join(root, 'src', file))
 const { buildPage, buildWorksheets } = source('math/generate.ts')
 const { worksheetBuildCache } = source('math/worksheet-build-cache.ts')
 const { defaultPage, exerciseTypeById } = source('math/catalog.ts')
-const { blockFromPage, insertWorksheetPage, removePageBlock, removeWorksheetPage, setPageBlock } = source('math/page-model.ts')
-const { pageForA5Half } = source('components/generator/sheet-format.ts')
+const { blockFromPage, exerciseStartIndex, insertWorksheetPage, pageBlocks, removePageBlock, removeWorksheetPage, setPageBlock } = source('math/page-model.ts')
+const { a5PairsAtConfig, pageForA5Half, pairA5Worksheets } = source('components/generator/sheet-format.ts')
 const { arithmeticActivityId, identifyItems, rerollFlatActivity } = source('components/generator/libre/flat-items.ts')
-const { blockItemsForConfig } = source('components/generator/sheet-items.ts')
+const { blockItemsForConfig, worksheetIndexAt, worksheetLocationAt, worksheetSheetsAtConfig } = source('components/generator/sheet-items.ts')
+const { worksheetOutputStatus } = source('components/generator/worksheet-output-status.ts')
 
 const seed = 205
 const config = (domain, exerciseType, count = 2) => ({
@@ -23,6 +24,37 @@ const worksheets = (pages, cache, layout, draw = seed) => {
   assert.deepEqual(result, buildWorksheets(pages, draw, 1, layout))
   return result
 }
+
+test('navigation keeps the location and exercise data of continuation sheets', () => {
+  const first = config('géométrie', 'grandeurs-petits-traits', 6)
+  const pages = [first, { ...config('algèbre', 'addition-ligne', 2), extraBlocks: [blockFromPage(config('algèbre', 'addition-ligne'))] }]
+  const sheets = buildWorksheets(pages, seed)
+  const continuation = worksheetIndexAt(sheets, { configIndex: 0, offset: 1 })
+  assert.deepEqual(worksheetLocationAt(sheets, continuation), { configIndex: 0, offset: 1 })
+  assert.equal(worksheetSheetsAtConfig(sheets, 0)[1].sheet, sheets[continuation])
+  assert.equal(exerciseStartIndex(pages, 1), 2)
+  assert.equal(exerciseStartIndex(pages, 2), 4)
+  assert.equal(pageBlocks(first), pageBlocks(first))
+  assert.equal(blockItemsForConfig(sheets, 0, 0), blockItemsForConfig(sheets, 0, 0))
+  assert.equal(blockItemsForConfig(sheets, 0, 0).items.length, 6)
+
+  const pairs = pairA5Worksheets(sheets, sheets.slice(1))
+  assert.deepEqual(a5PairsAtConfig(pairs, 1), [{ pair: pairs.at(-1), index: pairs.length - 1 }])
+})
+
+test('print checks refresh after an edit and respect the visible A5 halves', () => {
+  const page = { ...config('géométrie', 'aires-carre'), a5RightLibre: { id: 'droite', items: [
+    { layout: 'text', a: 0, b: 0, answer: '', libreCorrectionPending: true },
+  ] } }
+  const edited = setPageBlock(page, 0, { a5RightLibre: {
+    ...page.a5RightLibre, items: [{ ...page.a5RightLibre.items[0], prompt: 'Calculez l’aire.' }],
+  } })
+  assert.equal(worksheetOutputStatus([page], [], false).incompletePrint, undefined)
+  assert.equal(worksheetOutputStatus([page], [], true).incompletePrint?.exerciseIndex, 0)
+  const revised = worksheetOutputStatus([edited], [], true)
+  assert.equal(revised.incompletePrint, undefined)
+  assert.equal(revised.correctionsToReview, true)
+})
 
 test('a question edit reuses adjacent exercises, physical pages and their cached calculations', () => {
   const type = 'addition-ligne'

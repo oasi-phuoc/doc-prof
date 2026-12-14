@@ -1,5 +1,7 @@
+import { memo, useCallback, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { isTheoryMenuType, typeMenuChoicesForBlock } from './generator-derived'
+import { worksheetSheetsAtConfig } from './sheet-items'
 import { TabRemoveButton } from '@/components/generator/TabRemoveButton'
 import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
@@ -13,7 +15,7 @@ export type PageStructureTabsProps = {
   setSheetIndex: (index: number) => void
   setBlockIndex: Dispatch<SetStateAction<number>>
   pageIndex: number
-  pageExerciseBlocks: ExerciseBlock[]
+  pageExerciseBlocks: readonly ExerciseBlock[]
   safeBlockIndex: number
   activeSheet: WorksheetPage | undefined
   firstExerciseNo: number
@@ -27,25 +29,56 @@ export type PageStructureTabsProps = {
   mobileStructureTarget?: HTMLDivElement | null
 }
 
-export function worksheetPageEntries(worksheets: WorksheetPage[], activeIndex: number) {
-  const activeConfig = worksheets[activeIndex]?.configIndex ?? activeIndex
-  return worksheets.flatMap((sheet, index) => {
+type WorksheetPageEntry = {
+  index: number
+  config: number
+  isJeux: boolean
+  label: string
+  short: string
+  title?: string
+}
+
+const pageEntriesByWorksheet = new WeakMap<readonly WorksheetPage[], WorksheetPageEntry[]>()
+
+export function worksheetPageEntries(worksheets: readonly WorksheetPage[]): readonly WorksheetPageEntry[] {
+  const existing = pageEntriesByWorksheet.get(worksheets)
+  if (existing) return existing
+  const entries = worksheets.flatMap((sheet, index) => {
     if (sheet.isContinuation) return []
     const config = sheet.configIndex ?? index
     const isJeux = sheet.domain === 'jeux'
-    const sideLabel = sheet.title?.includes('—') ? sheet.title.split('—').pop()?.trim() : undefined
-    const lotoGrid = sheet.items[0]?.gameBoard?.panels?.[0]?.title
+    const sideLabel = isJeux && sheet.title?.includes('—') ? sheet.title.split('—').pop()?.trim() : undefined
+    const lotoGrid = isJeux ? sheet.items[0]?.gameBoard?.panels?.[0]?.title : undefined
     const lotoPage = lotoGrid ? Math.ceil(Number(lotoGrid.match(/\d+$/)?.[0]) / 3) : 0
     const cue = lotoPage > 0 && sideLabel ? `${sideLabel} ${lotoPage}` : sideLabel
     return [{
-      index,
+      index, config, isJeux,
       label: isJeux && cue ? cue : `Page ${config + 1}`,
       short: isJeux ? cue ?? String(index + 1) : String(config + 1),
       title: sheet.domain === LOGISTIQUE_PQ_DOMAIN ? sheet.blocks[0]?.title : undefined,
-      active: isJeux ? activeIndex === index : config === activeConfig,
     }]
   })
+  pageEntriesByWorksheet.set(worksheets, entries)
+  return entries
 }
+
+export function isWorksheetPageEntryActive(entry: WorksheetPageEntry, activeIndex: number, activeConfig: number) {
+  return entry.isJeux ? entry.index === activeIndex : entry.config === activeConfig
+}
+
+const PageTab = memo(function PageTab({ index, label, short, title, active, onSelect }: {
+  index: number
+  label: string
+  short: string
+  title?: string
+  active: boolean
+  onSelect: (index: number) => void
+}) {
+  return <button type="button" className={active ? 'active' : ''}
+    aria-pressed={active} aria-label={label} title={title} onClick={() => onSelect(index)}>
+    <span className="tab-number">{short}</span>
+  </button>
+})
 
 export function PageStructureTabs({
   worksheets,
@@ -70,11 +103,23 @@ export function PageStructureTabs({
   const placement = pages[pageIndex]?.domain === 'tpf' && pages.some((page) => tpfPlacementTask(page.exerciseType))
   const fixedStructure = isTpmLike || placement || fixedAssessmentStructure
   const activeConfig = activeSheet?.configIndex ?? safeSheetIndex
-  const renderedBlocks = new Map(worksheets
-    .filter((sheet, index) => (sheet.configIndex ?? index) === activeConfig)
-    .flatMap((sheet) => sheet.blocks.map((block, index) => [block.sourceBlockIndex ?? index, block] as const)).reverse())
+  const physicalSheets = worksheetSheetsAtConfig(worksheets, activeConfig)
+  const renderedBlocks = useMemo(() => {
+    const firstBlocks = new Map<number, WorksheetPage['blocks'][number]>()
+    for (const { sheet } of physicalSheets) {
+      sheet.blocks.forEach((block, index) => {
+        const sourceIndex = block.sourceBlockIndex ?? index
+        if (!firstBlocks.has(sourceIndex)) firstBlocks.set(sourceIndex, block)
+      })
+    }
+    return firstBlocks
+  }, [physicalSheets])
+  const selectPage = useCallback((index: number) => {
+    setSheetIndex(index)
+    setBlockIndex(0)
+  }, [setSheetIndex, setBlockIndex])
 
-  const entries = worksheetPageEntries(worksheets, safeSheetIndex)
+  const entries = worksheetPageEntries(worksheets)
   const exercises = pageExerciseBlocks.map((block, index) => {
     const number = renderedBlocks.get(index)?.exerciseIndex ?? firstExerciseNo + index
     const domain = pages[pageIndex]?.domain
@@ -112,12 +157,9 @@ export function PageStructureTabs({
           <div className="page-navigation-controls">
             <div className={`mode-toggle is-tabs page-tabs${activeSheet?.domain === 'jeux' ? ' is-card-tabs' : ''}`}
               role="group" aria-label="Feuilles">
-              {entries.map(({ index, label, short, title, active }) => (
-                <button key={index} type="button" className={active ? 'active' : ''}
-                  aria-pressed={active} aria-label={label} title={title}
-                  onClick={() => { setSheetIndex(index); setBlockIndex(0) }}>
-                  <span className="tab-number">{short}</span>
-                </button>
+              {entries.map(entry => (
+                <PageTab key={entry.index} index={entry.index} label={entry.label} short={entry.short} title={entry.title}
+                  active={isWorksheetPageEntryActive(entry, safeSheetIndex, activeConfig)} onSelect={selectPage} />
               ))}
               {!fixedStructure && pages.length > 1 && (
                 <TabRemoveButton label="Retirer cette page" onRemove={() => removePage(pageIndex)} />
