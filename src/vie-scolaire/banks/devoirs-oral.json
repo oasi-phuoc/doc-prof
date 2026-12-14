@@ -231,5 +231,93 @@
     "captions": [
       "Une élève avec un cahier discute avec une bibliothécaire. Celle-ci lui montre un petit bureau libre."
     ]
+  },
+  {
+    "id": "organiser-un-calendrier-de-revision",
+    "title": "Choisir des jours pour réviser ensemble",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-organiser-un-calendrier-de-revision.webp"
+    ],
+    "description": "Deux élèves regardent un agenda ouvert. Des papiers de couleur sont sur la table.",
+    "questions": [
+      "Sur quel objet notent-elles les jours ?",
+      "À quoi peuvent servir les papiers de couleur ?",
+      "Comment garder du temps pour les autres devoirs ?"
+    ],
+    "learner": "une élève libre le mercredi",
+    "partner": "une amie qui veut préparer un contrôle",
+    "place": "à la bibliothèque",
+    "task": "Proposez deux séances de révision courtes et choisissez les jours avec votre amie.",
+    "model": "On révise vingt minutes mercredi et vendredi ? On peut prendre un exercice différent à chaque séance.",
+    "reply": "Oui. Mercredi, je viens avec mes notes et les exercices corrigés.",
+    "captions": [
+      "Deux élèves regardent un agenda ouvert. Des papiers de couleur sont sur la table."
+    ]
+  },
+  {
+    "id": "demander-une-photo-du-tableau",
+    "title": "Retrouver le dessin du tableau",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-une-photo-du-tableau.webp"
+    ],
+    "description": "Un élève montre un écran avec des formes à sa camarade. Le cahier de celle-ci est ouvert sur la table.",
+    "questions": [
+      "Quelles formes voit-on sur l’écran ?",
+      "Quel document est ouvert sur la table ?",
+      "Pourquoi la camarade pourrait-elle avoir besoin de l’image ?"
+    ],
+    "learner": "une élève qui n’a pas fini de copier le dessin",
+    "partner": "un camarade qui en a une image",
+    "place": "après le cours",
+    "task": "Demandez de revoir le dessin, puis expliquez ce que vous devez ajouter dans votre cahier.",
+    "model": "Tu peux me montrer le dessin du tableau ? Il me manque les deux formes du bas.",
+    "reply": "Oui. Regarde bien le rectangle et le triangle sur l’écran.",
+    "captions": [
+      "Un élève montre un écran avec des formes à sa camarade. Le cahier de celle-ci est ouvert sur la table."
+    ]
+  },
+  {
+    "id": "choisir-un-exemple-pour-son-exercice",
+    "title": "Choisir un exemple pour le devoir",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-un-exemple-pour-son-exercice.webp"
+    ],
+    "description": "Deux élèves tiennent chacun un dessin de triangle. Ils montrent leurs deux cahiers.",
+    "questions": [
+      "Quels dessins comparent-ils ?",
+      "Comment peut-on voir une différence entre les triangles ?",
+      "Comment choisir un dessin qui répond à la consigne ?"
+    ],
+    "learner": "un élève qui doit trouver un exemple",
+    "partner": "une camarade avec un deuxième dessin",
+    "place": "à une table de classe",
+    "task": "Vérifiez quel dessin montre un angle droit et expliquez votre choix.",
+    "model": "On doit montrer un triangle avec un angle droit. Je choisis celui qui a ce petit carré dans le coin.",
+    "reply": "Oui. Sur l’autre triangle, aucun angle n’a ce dessin.",
+    "captions": [
+      "Deux élèves tiennent chacun un dessin de triangle. Ils montrent leurs deux cahiers."
+    ]
+  },
+  {
+    "id": "preparer-un-sac-pour-un-devoir-a-rendre",
+    "title": "Vérifier ce qu’il faut apporter pour rendre un devoir",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-preparer-un-sac-pour-un-devoir-a-rendre.webp"
+    ],
+    "description": "Deux élèves regardent une chemise bleue. Un sac et un cahier ouvert sont sur la table.",
+    "questions": [
+      "Où les élèves ont-ils mis leurs feuilles ?",
+      "Quels autres objets sont sur la table ?",
+      "Comment s’assurer que le devoir est complet ?"
+    ],
+    "learner": "un élève qui termine son devoir",
+    "partner": "une amie qui connaît la consigne",
+    "place": "dans la classe",
+    "task": "Vérifiez avec votre amie les pages à mettre dans la chemise.",
+    "model": "J’ai mis mon texte dans la chemise. Il faut aussi joindre le brouillon et le dessin ?",
+    "reply": "Oui, mets le dessin au-dessus et ajoute le brouillon à la fin.",
+    "captions": [
+      "Deux élèves regardent une chemise bleue. Un sac et un cahier ouvert sont sur la table."
+    ]
   }
 ]

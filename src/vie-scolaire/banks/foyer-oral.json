@@ -143,5 +143,181 @@
     "captions": [
       "Deux jeunes parlent près d’un étendoir. L’un tient un torchon et montre le linge qui sèche."
     ]
+  },
+  {
+    "id": "proposer-de-ranger-le-frigo",
+    "title": "Faire de la place dans le réfrigérateur",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-proposer-de-ranger-le-frigo.webp"
+    ],
+    "description": "Deux personnes regardent les boîtes sur les étagères du réfrigérateur. L’une déplace une boîte de repas.",
+    "questions": [
+      "Que contient le réfrigérateur ?",
+      "Quel geste fait la personne avec la boîte ?",
+      "Comment savoir à qui appartient chaque boîte ?"
+    ],
+    "learner": "une personne qui doit ranger de nouvelles courses",
+    "partner": "un colocataire qui a préparé des repas",
+    "place": "dans la cuisine",
+    "task": "Demandez quelles boîtes peuvent être déplacées. Proposez une place pour les nouvelles courses.",
+    "model": "Est-ce que je peux déplacer cette boîte en haut ? Je voudrais mettre les légumes en bas avec les autres.",
+    "reply": "Oui. Je mets mon nom sur la boîte pour qu’on la reconnaisse.",
+    "captions": [
+      "Deux personnes regardent les boîtes sur les étagères du réfrigérateur. L’une déplace une boîte de repas."
+    ]
+  },
+  {
+    "id": "choisir-un-moment-pour-passer-l-aspirateur",
+    "title": "Choisir quand passer l’aspirateur",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-un-moment-pour-passer-l-aspirateur.webp"
+    ],
+    "description": "Un jeune tient l’aspirateur. Sa colocataire travaille à la table avec un ordinateur et un casque audio.",
+    "questions": [
+      "Quels objets voyez-vous ?",
+      "Que fait la personne à la table ?",
+      "À quel moment peut-il passer l’aspirateur ?"
+    ],
+    "learner": "un colocataire qui fait le ménage",
+    "partner": "une colocataire qui suit un cours en ligne",
+    "place": "dans le salon",
+    "task": "Demandez à quel moment votre colocataire termine son cours. Proposez de nettoyer après.",
+    "model": "Tu as bientôt fini ton cours ? Je peux passer l’aspirateur après si tu as besoin de silence.",
+    "reply": "Je termine dans quinze minutes. Je te préviens quand l’appel est fini.",
+    "captions": [
+      "Un jeune tient l’aspirateur. Sa colocataire travaille à la table avec un ordinateur et un casque audio."
+    ]
+  },
+  {
+    "id": "demander-comment-utiliser-le-lave-linge",
+    "title": "Trier le linge avant la lessive",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-comment-utiliser-le-lave-linge.webp"
+    ],
+    "description": "Deux personnes discutent devant le lave-linge. Les paniers contiennent du linge clair et du linge foncé.",
+    "questions": [
+      "Quelle machine se trouve devant eux ?",
+      "Quelle différence voyez-vous entre les deux paniers ?",
+      "Comment savent-ils où mettre un vêtement clair ?"
+    ],
+    "learner": "une personne qui va faire une lessive",
+    "partner": "une personne qui connaît la machine",
+    "place": "dans la buanderie",
+    "task": "Demandez comment séparer les vêtements et où mettre le tee-shirt blanc.",
+    "model": "Je mets mon tee-shirt blanc dans quel panier ? On lave le linge clair à part ?",
+    "reply": "Oui. Mets-le dans ce panier. Le linge foncé va dans l’autre.",
+    "captions": [
+      "Deux personnes discutent devant le lave-linge. Les paniers contiennent du linge clair et du linge foncé."
+    ]
+  },
+  {
+    "id": "partager-le-nettoyage-apres-le-repas",
+    "title": "Partager le rangement après le repas",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-partager-le-nettoyage-apres-le-repas.webp"
+    ],
+    "description": "Un jeune range une assiette dans le placard. Son amie montre la vaisselle encore sur la table.",
+    "questions": [
+      "Que range le jeune ?",
+      "Quels objets restent sur la table ?",
+      "Comment se répartir le rangement ?"
+    ],
+    "learner": "un colocataire qui range la vaisselle",
+    "partner": "une amie qui débarrasse la table",
+    "place": "à la cuisine",
+    "task": "Proposez de laver les verres pendant que votre partenaire débarrasse la table.",
+    "model": "Je lave les verres. Tu peux mettre les bols près de l’évier et essuyer la table ?",
+    "reply": "Oui, je débarrasse la table maintenant.",
+    "captions": [
+      "Un jeune range une assiette dans le placard. Son amie montre la vaisselle encore sur la table."
+    ]
+  },
+  {
+    "id": "proposer-une-liste-de-taches-pour-les-invites",
+    "title": "Préparer le foyer avant l’arrivée des invités",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-proposer-une-liste-de-taches-pour-les-invites.webp"
+    ],
+    "description": "Quatre personnes discutent à table. Elles ont des assiettes, un torchon et une nappe.",
+    "questions": [
+      "Quels objets sont prêts pour le repas ?",
+      "Que semblent décider les personnes ?",
+      "Quelles tâches peuvent-elles se partager ?"
+    ],
+    "learner": "une personne qui invite des amis",
+    "partner": "une colocataire qui peut aider avant le repas",
+    "place": "autour de la table",
+    "task": "Proposez deux tâches et décidez qui les fera.",
+    "model": "Je peux mettre la nappe et les verres. Tu peux préparer les assiettes pendant que Paul nettoie la table ?",
+    "reply": "Oui. Je sors les assiettes et je compte les couverts.",
+    "captions": [
+      "Quatre personnes discutent à table. Elles ont des assiettes, un torchon et une nappe."
+    ]
+  },
+  {
+    "id": "choisir-ou-etendre-le-linge",
+    "title": "Étendre le linge à l’abri",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-ou-etendre-le-linge.webp"
+    ],
+    "description": "Un jeune tient un panier de linge. Son amie lui montre la corde sous le toit du balcon.",
+    "questions": [
+      "Que contient le panier ?",
+      "Où le linge peut-il sécher ?",
+      "Pourquoi le toit est-il utile quand il pleut ?"
+    ],
+    "learner": "une personne qui vient de faire une lessive",
+    "partner": "une amie qui connaît l’endroit où sécher le linge",
+    "place": "sur le balcon",
+    "task": "Demandez où étendre le linge. Vérifiez qu’il reste de la place pour les petits vêtements.",
+    "model": "On peut étendre les serviettes ici, sous le toit ? Je garde un espace pour les chaussettes.",
+    "reply": "Oui, la corde du fond est libre et la pluie n’arrive pas jusque-là.",
+    "captions": [
+      "Un jeune tient un panier de linge. Son amie lui montre la corde sous le toit du balcon."
+    ]
+  },
+  {
+    "id": "signaler-un-produit-manquant",
+    "title": "Ajouter le produit de ménage à la liste des courses",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-signaler-un-produit-manquant.webp"
+    ],
+    "description": "Une jeune montre une bouteille. Son colocataire écrit une liste juste à côté du placard.",
+    "questions": [
+      "Que montre la jeune ?",
+      "Que fait son colocataire ?",
+      "Pourquoi est-il utile de noter le produit sur une liste ?"
+    ],
+    "learner": "une personne qui vient de terminer le produit de ménage",
+    "partner": "un colocataire qui part faire les courses",
+    "place": "devant le placard",
+    "task": "Dites quel produit manque. Demandez à votre colocataire d’en acheter un.",
+    "model": "Il n’y a plus de produit pour la vaisselle. Tu peux en acheter un flacon quand tu sors ?",
+    "reply": "Oui, je l’ajoute à ma liste.",
+    "captions": [
+      "Une jeune montre une bouteille. Son colocataire écrit une liste juste à côté du placard."
+    ]
+  },
+  {
+    "id": "prevenir-qu-un-robinet-fuit",
+    "title": "Prévenir qu’un robinet goutte",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-prevenir-qu-un-robinet-fuit.webp"
+    ],
+    "description": "Deux personnes regardent l’évier. Une petite fuite vient du robinet et l’une tient un torchon.",
+    "questions": [
+      "Quel problème voyez-vous ?",
+      "Quel objet la personne tient-elle ?",
+      "À qui peuvent-elles demander une réparation ?"
+    ],
+    "learner": "une personne qui a remarqué le problème",
+    "partner": "une colocataire qui peut contacter la régie",
+    "place": "à la cuisine",
+    "task": "Décrivez le problème et demandez qu’on appelle pour faire réparer le robinet.",
+    "model": "Le robinet goutte encore quand il est fermé. Tu peux appeler la régie ?",
+    "reply": "Oui. Je leur explique où est la fuite et je demande un rendez-vous.",
+    "captions": [
+      "Deux personnes regardent l’évier. Une petite fuite vient du robinet et l’une tient un torchon."
+    ]
   }
 ]

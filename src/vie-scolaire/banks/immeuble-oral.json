@@ -124,5 +124,93 @@
     "captions": [
       "Une résidente avec un carnet parle à un voisin devant une salle avec des tables et des chaises."
     ]
+  },
+  {
+    "id": "prevenir-d-un-colis-arrive",
+    "title": "Remettre un colis à la bonne personne",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-prevenir-d-un-colis-arrive.webp"
+    ],
+    "description": "Un résident apporte un colis. Sa voisine regarde l’étiquette devant sa porte.",
+    "questions": [
+      "Que porte le résident ?",
+      "Que fait la personne devant la porte ?",
+      "Comment vérifier que le colis est bien pour elle ?"
+    ],
+    "learner": "un voisin qui a reçu le colis",
+    "partner": "une voisine qui attend une livraison",
+    "place": "sur le palier",
+    "task": "Dites que vous avez reçu le colis. Demandez à la voisine de vérifier son nom.",
+    "model": "Bonjour, le livreur a laissé ce colis chez moi. C’est bien votre nom sur l’étiquette ?",
+    "reply": "Oui, merci de l’avoir gardé. J’attendais ce colis.",
+    "captions": [
+      "Un résident apporte un colis. Sa voisine regarde l’étiquette devant sa porte."
+    ]
+  },
+  {
+    "id": "signaler-une-lampe-en-panne",
+    "title": "Signaler une lampe en panne dans l’escalier",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-signaler-une-lampe-en-panne.webp"
+    ],
+    "description": "Une résidente montre une lampe sombre au-dessus des marches. Le concierge tient une boîte à outils.",
+    "questions": [
+      "Où sont les deux personnes ?",
+      "Quel objet la résidente montre-t-elle ?",
+      "Quelles indications doit-elle donner pour que la lampe soit retrouvée ?"
+    ],
+    "learner": "une résidente qui utilise l’escalier",
+    "partner": "un concierge qui entretient l’immeuble",
+    "place": "dans l’escalier",
+    "task": "Dites à quel étage la lampe ne fonctionne plus. Demandez quand elle pourra être réparée.",
+    "model": "La lampe du premier étage ne s’allume plus. Quand est-ce que vous pourrez regarder ?",
+    "reply": "Je regarde cet après-midi. Merci de me dire de quelle lampe il s’agit.",
+    "captions": [
+      "Une résidente montre une lampe sombre au-dessus des marches. Le concierge tient une boîte à outils."
+    ]
+  },
+  {
+    "id": "proposer-un-horaire-pour-les-travaux",
+    "title": "Choisir un horaire pour des travaux",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-proposer-un-horaire-pour-les-travaux.webp"
+    ],
+    "description": "Deux voisins parlent dans le couloir. L’un présente un calendrier et l’autre tient des pièces pour une étagère.",
+    "questions": [
+      "Que montre le voisin ?",
+      "Quels objets tient la voisine ?",
+      "Pourquoi faut-il prévenir avant de faire des travaux ?"
+    ],
+    "learner": "une résidente qui va monter une étagère",
+    "partner": "un voisin qui travaille depuis chez lui",
+    "place": "sur le palier",
+    "task": "Proposez un horaire pour le montage. Vérifiez que le bruit ne dérange pas votre voisin.",
+    "model": "Je dois monter cette étagère. Est-ce que je peux faire le montage samedi à dix heures ?",
+    "reply": "Oui. À cette heure, je ne serai pas en réunion.",
+    "captions": [
+      "Deux voisins parlent dans le couloir. L’un présente un calendrier et l’autre tient des pièces pour une étagère."
+    ]
+  },
+  {
+    "id": "demander-comment-emmenager-sans-bloquer-l-ascenseur",
+    "title": "Transporter des cartons sans bloquer l’ascenseur",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-comment-emmenager-sans-bloquer-l-ascenseur.webp"
+    ],
+    "description": "Un résident porte un carton près de deux caisses à roulettes. Une personne lui parle devant l’ascenseur.",
+    "questions": [
+      "Que tient le résident ?",
+      "À quoi servent les caisses à roulettes ?",
+      "Comment laisser l’ascenseur libre pour les voisins ?"
+    ],
+    "learner": "un résident qui emménage",
+    "partner": "une personne qui gère l’immeuble",
+    "place": "devant l’ascenseur",
+    "task": "Demandez si vous pouvez utiliser les caisses. Proposez de transporter les cartons en plusieurs fois.",
+    "model": "Je peux utiliser ces caisses pour mes cartons ? Je monte une caisse à la fois pour laisser de la place.",
+    "reply": "Oui. Laissez aussi la porte de l’ascenseur se fermer entre les trajets.",
+    "captions": [
+      "Un résident porte un carton près de deux caisses à roulettes. Une personne lui parle devant l’ascenseur."
+    ]
   }
 ]

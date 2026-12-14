@@ -212,5 +212,93 @@
     "captions": [
       "Une joueuse montre une place sur le dessin du terrain. L’entraîneur tient le tableau."
     ]
+  },
+  {
+    "id": "expliquer-une-regle-du-handball",
+    "title": "Expliquer une règle du handball",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-expliquer-une-regle-du-handball.webp"
+    ],
+    "description": "Trois jeunes regardent la ligne du terrain. L’un tient un ballon et un autre indique la ligne.",
+    "questions": [
+      "Quels objets ou marques voyez-vous au sol ?",
+      "Quelle personne montre la ligne ?",
+      "Que doit faire le joueur avant de tirer ?"
+    ],
+    "learner": "un joueur qui découvre le handball",
+    "partner": "un camarade qui connaît les règles",
+    "place": "dans le gymnase",
+    "task": "Demandez à votre camarade où vous pouvez vous placer avant de tirer.",
+    "model": "Je peux tirer depuis cet endroit ? Je dois rester derrière la ligne ?",
+    "reply": "Oui, reste en dehors de la zone près du but pour ce tir.",
+    "captions": [
+      "Trois jeunes regardent la ligne du terrain. L’un tient un ballon et un autre indique la ligne."
+    ]
+  },
+  {
+    "id": "aider-un-camarade-a-regler-son-casque",
+    "title": "Régler son casque avant de partir à vélo",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-aider-un-camarade-a-regler-son-casque.webp"
+    ],
+    "description": "Deux jeunes se tiennent près de leurs vélos. L’un ajuste la sangle de son casque.",
+    "questions": [
+      "Quels équipements les jeunes portent-ils ?",
+      "Que fait la personne à gauche ?",
+      "Comment savoir si la sangle est bien réglée ?"
+    ],
+    "learner": "un jeune qui met son casque",
+    "partner": "une camarade qui vérifie le matériel",
+    "place": "près de la piste cyclable",
+    "task": "Demandez comment ajuster le casque. Vérifiez qu’il ne bouge pas quand vous tournez la tête.",
+    "model": "Mon casque bouge quand je tourne la tête. Je dois resserrer la sangle ?",
+    "reply": "Oui, resserre-la un peu. Le casque doit rester droit sur ta tête.",
+    "captions": [
+      "Deux jeunes se tiennent près de leurs vélos. L’un ajuste la sangle de son casque."
+    ]
+  },
+  {
+    "id": "ranger-les-tapis-apres-la-gym",
+    "title": "Ranger les tapis ensemble après le cours",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-ranger-les-tapis-apres-la-gym.webp"
+    ],
+    "description": "Deux élèves roulent un tapis bleu. L’enseignante montre une étagère ouverte.",
+    "questions": [
+      "Que font les deux élèves ?",
+      "Où faut-il ranger le tapis ?",
+      "Pourquoi le roule-t-on à deux ?"
+    ],
+    "learner": "une élève qui range le matériel",
+    "partner": "un camarade qui peut l’aider",
+    "place": "dans le gymnase",
+    "task": "Demandez à votre camarade de vous aider à rouler le tapis et à le ranger.",
+    "model": "Tu peux tenir l’autre bord ? Après, on porte le tapis à l’étagère du bas.",
+    "reply": "Oui. On roule en même temps et on soulève ensemble.",
+    "captions": [
+      "Deux élèves roulent un tapis bleu. L’enseignante montre une étagère ouverte."
+    ]
+  },
+  {
+    "id": "organiser-un-tour-de-role-au-tennis-de-table",
+    "title": "Se mettre d’accord sur le tour de jeu",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-organiser-un-tour-de-role-au-tennis-de-table.webp"
+    ],
+    "description": "Trois jeunes sont près d’une table de tennis de table. L’un tient une raquette et l’autre une balle.",
+    "questions": [
+      "À quel sport jouent-ils ?",
+      "Qui tient le matériel du jeu ?",
+      "Comment organiser les tours pour que tous puissent jouer ?"
+    ],
+    "learner": "un élève qui attend de jouer",
+    "partner": "un camarade qui vient de gagner une manche",
+    "place": "à côté de la table",
+    "task": "Proposez une règle simple pour changer de joueur après chaque manche.",
+    "model": "Après cette manche, il y en a un qui se repose et j’entre. On change après chaque manche ?",
+    "reply": "Oui, je joue cette fois et je laisse ma place à la manche suivante.",
+    "captions": [
+      "Trois jeunes sont près d’une table de tennis de table. L’un tient une raquette et l’autre une balle."
+    ]
   }
 ]

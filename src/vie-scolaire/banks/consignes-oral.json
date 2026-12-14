@@ -154,5 +154,61 @@
       "Son camarade met de la colle sur un rabat.",
       "Ils montrent le cube terminé."
     ]
+  },
+  {
+    "id": "lire-la-consigne-avant-de-commencer",
+    "title": "Regarder le modèle avant de colorier",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-lire-la-consigne-avant-de-commencer-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-lire-la-consigne-avant-de-commencer-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-lire-la-consigne-avant-de-commencer-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-lire-la-consigne-avant-de-commencer-04.webp"
+    ],
+    "description": "Deux élèves voient deux cercles sur la feuille. Une élève montre le cercle vide. Son camarade regarde le modèle bleu. Le garçon colorie le cercle vide en bleu.",
+    "questions": [
+      "Quelles formes voit-on sur la feuille ?",
+      "De quelle couleur est le cercle du modèle ?",
+      "Que fait le garçon à la fin ?"
+    ],
+    "learner": "un élève qui va colorier le cercle",
+    "partner": "une camarade qui observe le modèle",
+    "place": "à une table de classe",
+    "task": "Vérifiez quelle forme colorier et quelle couleur utiliser.",
+    "model": "Je colorie le cercle vide en bleu comme sur le modèle ?",
+    "reply": "Oui, regarde le cercle de droite. Il est bleu.",
+    "captions": [
+      "Deux élèves voient deux cercles sur la feuille.",
+      "Une élève montre le cercle vide.",
+      "Son camarade regarde le modèle bleu.",
+      "Le garçon colorie le cercle vide en bleu."
+    ]
+  },
+  {
+    "id": "relier-objets-a-leurs-places",
+    "title": "Relier le livre et le ballon à leur place",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-relier-objets-a-leurs-places-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-relier-objets-a-leurs-places-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-relier-objets-a-leurs-places-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-relier-objets-a-leurs-places-04.webp"
+    ],
+    "description": "Deux élèves regardent quatre dessins. Un élève relie le livre à l’étagère. Sa camarade relie le ballon au panier de basket. Les deux élèves montrent la feuille terminée.",
+    "questions": [
+      "Combien de dessins voyez-vous ?",
+      "À quoi le garçon relie-t-il le livre ?",
+      "À quoi l’élève relie-t-elle le ballon ?"
+    ],
+    "learner": "un élève qui cherche le premier lien",
+    "partner": "une camarade qui a compris la consigne",
+    "place": "en classe",
+    "task": "Dites quel dessin relier en premier. Donnez le deuxième lien.",
+    "model": "Je relie le livre à l’étagère. Ensuite, je relie le ballon au panier de basket.",
+    "reply": "Oui, trace deux lignes sur la feuille.",
+    "captions": [
+      "Deux élèves regardent quatre dessins.",
+      "Un élève relie le livre à l’étagère.",
+      "Sa camarade relie le ballon au panier de basket.",
+      "Les deux élèves montrent la feuille terminée."
+    ]
   }
 ]

@@ -231,5 +231,93 @@
     "captions": [
       "Une cliente tient son stylo démonté. La vendeuse lui montre de petites recharges sur une feuille."
     ]
+  },
+  {
+    "id": "choisir-de-la-colle-pour-un-projet",
+    "title": "Choisir une colle pour le carton",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-de-la-colle-pour-un-projet.webp"
+    ],
+    "description": "Un client compare deux colles. La vendeuse montre une petite maison de carton.",
+    "questions": [
+      "Quel objet est fait en carton ?",
+      "Quels produits compare le client ?",
+      "Pourquoi le choix de la colle est-il important ?"
+    ],
+    "learner": "un élève qui construit une maquette",
+    "partner": "une vendeuse qui connaît les différents produits",
+    "place": "au rayon bricolage",
+    "task": "Demandez quelle colle utiliser pour que le carton tienne bien. Vérifiez le temps de séchage.",
+    "model": "J’assemble du carton pour une maquette. Quelle colle me conseillez-vous ? Elle sèche vite ?",
+    "reply": "Utilisez celle du flacon blanc. Laissez sécher au moins vingt minutes.",
+    "captions": [
+      "Un client compare deux colles. La vendeuse montre une petite maison de carton."
+    ]
+  },
+  {
+    "id": "demander-une-copie-en-couleur",
+    "title": "Choisir une copie en couleur",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-une-copie-en-couleur.webp"
+    ],
+    "description": "Une cliente compare une impression en couleur et une impression en noir et blanc. Le vendeur est près de l’imprimante.",
+    "questions": [
+      "Quels documents voit-on sur le comptoir ?",
+      "Quelle différence voit-on entre les deux copies ?",
+      "Quand est-ce qu’une copie en couleur est plus utile ?"
+    ],
+    "learner": "une cliente dont l’image comporte plusieurs couleurs",
+    "partner": "un vendeur qui fait les copies",
+    "place": "près de l’imprimante",
+    "task": "Demandez deux copies en couleur. Précisez que vous voulez garder le même format.",
+    "model": "Je voudrais deux copies en couleur, s’il vous plaît. Vous pouvez garder le même format que l’original ?",
+    "reply": "Oui. Je vérifie la taille et je lance les deux copies.",
+    "captions": [
+      "Une cliente compare une impression en couleur et une impression en noir et blanc. Le vendeur est près de l’imprimante."
+    ]
+  },
+  {
+    "id": "faire-reliures-a-la-papeterie",
+    "title": "Demander de relier un dossier",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-faire-reliures-a-la-papeterie.webp"
+    ],
+    "description": "Une cliente apporte une pile de papier. La vendeuse lui présente une reliure à spirale et un classeur à anneaux.",
+    "questions": [
+      "Quels objets la vendeuse présente-t-elle ?",
+      "Où est posée la pile de papier ?",
+      "Dans quel cas un classeur est-il pratique ?"
+    ],
+    "learner": "une cliente qui veut ajouter des pages plus tard",
+    "partner": "une vendeuse de papeterie",
+    "place": "au comptoir",
+    "task": "Expliquez votre besoin. Demandez quel système permet d’ajouter des feuilles.",
+    "model": "Je voudrais ajouter d’autres feuilles après la présentation. Quel modèle s’ouvre facilement ?",
+    "reply": "Le classeur s’ouvre. La reliure à spirale est pratique quand le dossier est terminé.",
+    "captions": [
+      "Une cliente apporte une pile de papier. La vendeuse lui présente une reliure à spirale et un classeur à anneaux."
+    ]
+  },
+  {
+    "id": "choisir-un-sac-pour-bricolage",
+    "title": "Choisir un sac pour les grandes fournitures",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-un-sac-pour-bricolage.webp"
+    ],
+    "description": "Un client tient deux sacs de tailles différentes devant une vendeuse. Des fournitures sont sur le comptoir.",
+    "questions": [
+      "Combien de sacs le client compare-t-il ?",
+      "Qu’est-ce qui doit entrer dans le sac ?",
+      "Comment vérifier que le carton peut rester bien à plat ?"
+    ],
+    "learner": "un client qui a acheté de grandes feuilles",
+    "partner": "une vendeuse qui propose deux sacs",
+    "place": "à la caisse",
+    "task": "Expliquez que vous ne voulez pas plier les grandes feuilles. Demandez à vérifier la taille du sac.",
+    "model": "Je ne veux pas plier le carton. Est-ce qu’on peut le mettre dans le grand sac pour vérifier ?",
+    "reply": "Bien sûr. Essayons avec le sac large. Le petit sera trop étroit.",
+    "captions": [
+      "Un client tient deux sacs de tailles différentes devant une vendeuse. Des fournitures sont sur le comptoir."
+    ]
   }
 ]

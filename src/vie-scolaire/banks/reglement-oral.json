@@ -256,5 +256,61 @@
       "L’enseignant lui donne la parole.",
       "L’élève pose sa question."
     ]
+  },
+  {
+    "id": "demander-ou-jeter-un-mouchoir",
+    "title": "Jeter le mouchoir à la poubelle",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-ou-jeter-un-mouchoir-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-ou-jeter-un-mouchoir-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-ou-jeter-un-mouchoir-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-ou-jeter-un-mouchoir-04.webp"
+    ],
+    "description": "Une élève tient un mouchoir devant la classe. Elle demande où se trouve la poubelle. Son camarade montre la poubelle dans le couloir. L’élève jette le mouchoir à la poubelle.",
+    "questions": [
+      "Que tient l’élève ?",
+      "Que montre le garçon ?",
+      "Que fait l’élève à la fin ?"
+    ],
+    "learner": "une élève qui a un mouchoir usagé",
+    "partner": "un camarade qui connaît la classe",
+    "place": "dans le couloir",
+    "task": "Demandez où jeter votre mouchoir. Dites où vous allez le mettre.",
+    "model": "Où est la poubelle ? Ah, près de la porte. Je jette le mouchoir là.",
+    "reply": "Oui, tu peux le jeter dans cette poubelle.",
+    "captions": [
+      "Une élève tient un mouchoir devant la classe.",
+      "Elle demande où se trouve la poubelle.",
+      "Son camarade montre la poubelle dans le couloir.",
+      "L’élève jette le mouchoir à la poubelle."
+    ]
+  },
+  {
+    "id": "demander-la-permission-d-entrer",
+    "title": "Demander la permission d’entrer en classe",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-la-permission-d-entrer-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-la-permission-d-entrer-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-la-permission-d-entrer-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-la-permission-d-entrer-04.webp"
+    ],
+    "description": "Une élève arrive devant la porte fermée. Elle frappe à la porte. L’enseignante ouvre la porte. L’élève entre et s’assoit à sa place.",
+    "questions": [
+      "Où arrive l’élève ?",
+      "Que fait-elle avant d’entrer ?",
+      "Qui lui ouvre la porte ?"
+    ],
+    "learner": "une élève qui arrive après le début du cours",
+    "partner": "une enseignante qui ouvre la porte",
+    "place": "devant la classe",
+    "task": "Saluez l’enseignante, excusez-vous et demandez à entrer.",
+    "model": "Bonjour. Excusez-moi pour le retard. Je peux entrer ?",
+    "reply": "Oui, entre et viens t’asseoir.",
+    "captions": [
+      "Une élève arrive devant la porte fermée.",
+      "Elle frappe à la porte.",
+      "L’enseignante ouvre la porte.",
+      "L’élève entre et s’assoit à sa place."
+    ]
   }
 ]

@@ -212,5 +212,93 @@
     "captions": [
       "Deux élèves regardent un téléphone et parlent calmement autour d’une table."
     ]
+  },
+  {
+    "id": "echanger-sur-un-travail-conteste",
+    "title": "Donner un retour précis sur le travail d’un camarade",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-echanger-sur-un-travail-conteste.webp"
+    ],
+    "description": "Trois élèves regardent un dessin présenté à hauteur de poitrine. Ils discutent du projet.",
+    "questions": [
+      "Que montre le dessin ?",
+      "Quels gestes indiquent qu’ils échangent à son sujet ?",
+      "Comment exprimer un désaccord sans décourager le groupe ?"
+    ],
+    "learner": "un élève qui souhaite améliorer le dessin",
+    "partner": "une camarade qui a préparé le dessin",
+    "place": "dans l’atelier",
+    "task": "Indiquez un point que vous trouvez clair. Proposez une amélioration précise.",
+    "model": "L’entrée est facile à repérer sur le dessin. On pourrait agrandir les chemins pour que le plan soit plus facile à lire.",
+    "reply": "D’accord. Je vais élargir les deux chemins principaux.",
+    "captions": [
+      "Trois élèves regardent un dessin présenté à hauteur de poitrine. Ils discutent du projet."
+    ]
+  },
+  {
+    "id": "dire-qu-un-rire-a-blesse",
+    "title": "Expliquer à un camarade qu’une réaction a blessé",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-dire-qu-un-rire-a-blesse.webp"
+    ],
+    "description": "Deux jeunes discutent sur un banc. L’une écoute attentivement son camarade.",
+    "questions": [
+      "Où les jeunes se sont-ils installés ?",
+      "Quel geste montre que la personne écoute ?",
+      "Comment parler d’une réaction qui a blessé ?"
+    ],
+    "learner": "un élève qui s’est senti mal pendant une présentation",
+    "partner": "une camarade qui a ri en classe",
+    "place": "sur un banc dans la cour",
+    "task": "Décrivez la situation et dites comment vous vous êtes senti. Demandez une autre façon de réagir la prochaine fois.",
+    "model": "Quand tu as ri pendant ma présentation, j’ai perdu le fil. La prochaine fois, j’aimerais que tu me dises ton avis après.",
+    "reply": "Je comprends. Je te parlerai après la présentation.",
+    "captions": [
+      "Deux jeunes discutent sur un banc. L’une écoute attentivement son camarade."
+    ]
+  },
+  {
+    "id": "decider-d-un-reglement-de-groupe",
+    "title": "Fixer des règles pour le travail en groupe",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-decider-d-un-reglement-de-groupe.webp"
+    ],
+    "description": "Quatre élèves regardent une feuille avec des dessins de mains, d’une oreille et d’un crayon.",
+    "questions": [
+      "Que représentent les trois dessins ?",
+      "Qui participe à la discussion ?",
+      "Quelle règle serait utile si plusieurs élèves parlent en même temps ?"
+    ],
+    "learner": "une élève qui prépare les règles du groupe",
+    "partner": "un camarade qui propose une idée",
+    "place": "à la table de groupe",
+    "task": "Choisissez deux règles et donnez un exemple de leur application.",
+    "model": "On écoute la personne qui parle et on note son idée avant de répondre. Si on veut ajouter quelque chose, on attend la fin de sa phrase.",
+    "reply": "D’accord. On peut mettre la feuille au milieu pour s’en souvenir.",
+    "captions": [
+      "Quatre élèves regardent une feuille avec des dessins de mains, d’une oreille et d’un crayon."
+    ]
+  },
+  {
+    "id": "presenter-un-desaccord-sur-le-choix-d-un-projet",
+    "title": "Comparer deux idées quand le groupe hésite",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-presenter-un-desaccord-sur-le-choix-d-un-projet.webp"
+    ],
+    "description": "Trois élèves discutent devant deux maquettes. L’une représente un moulin et l’autre un pont.",
+    "questions": [
+      "Quelles sont les deux idées proposées ?",
+      "Comment les élèves présentent-ils leur idée ?",
+      "Quel critère peut les aider à prendre une décision ?"
+    ],
+    "learner": "une élève qui préfère le moulin",
+    "partner": "un camarade qui préfère le pont",
+    "place": "à la table de l’atelier",
+    "task": "Comparez les deux projets en tenant compte du temps et du matériel. Cherchez un accord.",
+    "model": "Le moulin peut tourner, mais il nous manque une tige. Le pont est réalisable avec le matériel qu’on a aujourd’hui. Est-ce qu’on commence par le pont ?",
+    "reply": "D’accord. On garde l’idée du moulin pour la prochaine séance.",
+    "captions": [
+      "Trois élèves discutent devant deux maquettes. L’une représente un moulin et l’autre un pont."
+    ]
   }
 ]
