@@ -184479,7 +184479,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/cfr/presentation-au-telephone-105b.webp",
-      "sha256": "5bfcf0fffd71cdb8024e49cebeb1f79e79139d23f0a708f9c45de3b8b88b7184",
+      "sha256": "8890fc6d2d9dde3ee3292bc646071b22fcecfa8d8d5d368b134a2c9972c1ceaa",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "",
@@ -184493,8 +184493,9 @@
         "téléphone",
         "portable"
       ],
-      "review_note": "ImageGen, rangée 1, colonne 2 de exec-e2ee98d7-68f0-4daf-afc7-92ca4a3774dd.png. Contenu contrôlé pour le choix de réponse.",
-      "source_sha256": "88ebe17414fded2358d8d1d55062655b7db21aeafcea37a2165fae95ae471a50"
+      "review_note": "La paume gauche reste tournée vers l’avant. Les quatre doigts sont distincts et le pouce se trouve du côté supérieur de la main dans cette pose.",
+      "source_sha256": "88ebe17414fded2358d8d1d55062655b7db21aeafcea37a2165fae95ae471a50",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/cfr/redaction-dun-projet-105a.webp",
