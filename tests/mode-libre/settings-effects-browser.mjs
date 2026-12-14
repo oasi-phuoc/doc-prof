@@ -56,7 +56,6 @@ try {
   const print = page.locator('.print-only-sheets ' + grids)
   await screen.nth(1).waitFor()
   await page.evaluate(() => document.fonts.ready)
-  assert.equal(await page.getByRole('textbox', { name: 'Titre de l’activité', exact: true }).count(), 0)
 
   const columns = () => page.getByRole('group', { name: 'Nombre de colonnes', exact: true })
   for (const value of [1, 3]) {
@@ -65,14 +64,14 @@ try {
   }
 
   const panel = page.locator('#activity-editor')
-  const title = panel.getByRole('textbox', { name: 'Titre de l’activité', exact: true })
-  const presentation = panel.locator('details.worksheet-settings')
+  const title = panel.getByRole('region', { name: 'Contenu de la fiche', exact: true })
+    .getByRole('textbox', { name: 'Titre', exact: true })
   const headings = '.exercise-block[data-exercise-type="addition-ligne"] > .exercise-heading h3'
   const screenHeadings = page.locator(`.a4-frame ${headings}`)
   const printHeadings = page.locator(`.print-only-sheets ${headings}`)
   const originalTitles = await screenHeadings.allTextContents()
   assert.equal(originalTitles.length, 2)
-  await presentation.locator('summary').click()
+  assert.equal(await title.inputValue(), originalTitles[0])
   for (const value of ['Calcul flash', 'Additions du jour']) {
     await title.fill(value)
     assert.deepEqual(await screenHeadings.allTextContents(), [value, originalTitles[1]])

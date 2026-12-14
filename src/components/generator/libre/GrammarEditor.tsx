@@ -88,7 +88,7 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
   return (
     <div className="quad-libre-block">
       <div className="activity-content-heading">
-        <b>Contenu de la fiche</b>
+        <b>Questions</b>
         {onRegenerate && locked.length < selection.questions.length && <UnlockedQuestionsRefresh onClick={() => onRegenerate()} label="Régénérer les unités déverrouillées" />}
       </div>
       <label className="libre-field is-line">

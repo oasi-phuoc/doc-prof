@@ -13,6 +13,7 @@ export type InstitutionalHeader = {
   classNumber: string
   course: string
   documentTitle: string
+  sheetNumber?: string
   /** Pied de page : vide = rien ; sinon « Référence : … ». */
   reference: string
   /** Chemin, URL ou data URL du logo. Vide = emplacement sans image. */
@@ -50,6 +51,7 @@ export const DEFAULT_INSTITUTIONAL: InstitutionalHeader = {
   classNumber: '',
   course: 'Mathématiques',
   documentTitle: '',
+  sheetNumber: '',
   reference: '',
   logoSrc: DEFAULT_INSTITUTIONAL_LOGO,
 }
@@ -85,6 +87,10 @@ export function InstitutionalDocumentHeader({
   fallbackTitle?: string
 }) {
   const title = config.documentTitle.trim() || fallbackTitle || ''
+  const sheetNumber = typeof config.sheetNumber === 'string' && /^\d+$/.test(config.sheetNumber) ? config.sheetNumber : ''
+  const numberCell = <div className={`doc-eval-cell${sheetNumber ? ' doc-sheet-number' : ''}`}>
+    {sheetNumber && <strong style={{ fontSize: `${Math.min(1.5, 5 / sheetNumber.length)}em` }}>{sheetNumber}</strong>}
+  </div>
   return (
     <div className="doc-header institutional">
       <div className="doc-header-top">
@@ -135,12 +141,12 @@ export function InstitutionalDocumentHeader({
             <div className="doc-eval-cell" />
             <div className="doc-eval-cell strong">{totalPoints ?? ''}</div>
             <div className="doc-eval-cell" />
-            <div className="doc-eval-cell" />
+            {numberCell}
           </div>
         ) : (
           <div className="doc-numero-box">
             <div className="doc-eval-cell head">N°</div>
-            <div className="doc-eval-cell" />
+            {numberCell}
           </div>
         )}
       </div>

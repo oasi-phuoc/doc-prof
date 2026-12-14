@@ -28,6 +28,20 @@ export function FooterFields({
   return (
     <div className="custom-header-form">
       <label>
+        Numéro de la fiche
+        <input
+          className="pill-input"
+          type="text"
+          inputMode="numeric"
+          pattern="[0-9]*"
+          value={institutional.sheetNumber ?? ''}
+          onChange={(event) => {
+            const sheetNumber = event.currentTarget.value
+            if (/^\d*$/.test(sheetNumber)) setInstitutional({ ...institutional, sheetNumber })
+          }}
+        />
+      </label>
+      <label>
         Établissement
         <input
           className="pill-input"

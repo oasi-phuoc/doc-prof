@@ -594,7 +594,7 @@ try {
   await glossaryTerm.fill('Notion personnalisée')
   await glossaryPanel.getByRole('textbox', { name: 'Définition', exact: true }).first().fill('Définition de l’atelier.')
   assert.match(await preview(glossary).locator('.logistique-glossary-table').innerText(), /Notion personnalisée.*Définition de l’atelier/s)
-  await glossaryPanel.getByText('Présentation du contenu', { exact: true }).click()
+  await glossaryPanel.getByText('Réglages du contenu', { exact: true }).click()
   await button(glossaryPanel, 'Saut de page après Notion personnalisée').click()
   assert.equal(await glossaryRows.count(), 1)
   await button(glossary, 'Annuler').click()

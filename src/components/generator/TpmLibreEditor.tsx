@@ -793,7 +793,7 @@ export function TpmLibreEditor({
   return (
     <div className="quad-libre-block tpm-libre-editor">
       <div className="activity-content-heading">
-        <b>Contenu de la fiche</b>
+        <b>Questions</b>
         {canRegenerate && <UnlockedQuestionsRefresh onClick={() => onRegenerate?.()} />}
       </div>
       {!liveArithmetic && (

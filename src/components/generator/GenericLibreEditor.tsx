@@ -128,7 +128,7 @@ export function GenericLibreEditor({
     <div className={logistiqueEditView ? 'generic-libre-editor logistique-composition-detail' : 'quad-libre-block generic-libre-editor'}>
       {!logistiqueEditView && <>
       <div className="activity-content-heading">
-        <b>Contenu de la fiche</b>
+        <b>Questions</b>
         {onRegenerate && items.some(({ libreLocked }) => !libreLocked) &&
           <UnlockedQuestionsRefresh onClick={() => onRegenerate()} />}
       </div>

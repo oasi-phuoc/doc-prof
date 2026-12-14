@@ -80,7 +80,7 @@ async function checkDesktopEditor(page) {
     ['Tirage', ['Générer', 'Actualiser']],
     ['Fichiers', ['Enregistrer', 'Imprimer la fiche et le corrigé']],
     ['Affichage', ['Fiche élève (cliquer pour corrigé)']],
-    ['Réglages', ['Mise en page de la fiche', 'En-tête et pied de page', 'Présentation du contenu']],
+    ['Réglages', ['Mise en page de la fiche', 'En-tête et pied de page']],
   ]
   for (const [label, names] of groups) {
     const group = toolbar.getByRole('group', { name: label, exact: true })
@@ -161,6 +161,12 @@ async function checkLayout(page, width) {
   await button(panel, 'Annuler').click()
   await button(page, 'Imprimer la fiche et le corrigé').waitFor()
   const footer = await openOptions(page, 'En-tête et pied de page')
+  const number = footer.getByRole('textbox', { name: 'Numéro de la fiche', exact: true })
+  await number.fill('3')
+  const displayedNumber = preview.locator('.a4-frame .doc-numero-box .doc-sheet-number strong')
+  await displayedNumber.waitFor()
+  assert.equal(await displayedNumber.textContent(), '3')
+  assert.equal(await page.locator('.print-only-sheets .doc-numero-box .doc-sheet-number strong').first().textContent(), '3')
   const title = footer.getByRole('textbox', { name: /Titre de la fiche/ })
   const previousTitle = await title.inputValue()
   await title.fill('Fiche témoin du panneau de paramètres')
@@ -173,9 +179,12 @@ async function checkLayout(page, width) {
   await button(mode, 'Évaluation').click()
   assert.equal(await button(mode, 'Évaluation').getAttribute('aria-pressed'), 'true')
   await preview.locator('.a4-frame .worksheet-sheet.is-eval').waitFor()
+  assert.equal(await preview.locator('.a4-frame .doc-eval-grid .doc-sheet-number strong').first().textContent(), '3')
   await button(mode, 'Exercice').click()
   assert.equal(await button(mode, 'Exercice').getAttribute('aria-pressed'), 'true')
   await preview.locator('.a4-frame .worksheet-sheet.is-eval').waitFor({ state: 'detached' })
+  await (await openOptions(page, 'En-tête et pied de page')).getByRole('textbox', { name: 'Numéro de la fiche', exact: true }).fill('')
+  await displayedNumber.waitFor({ state: 'detached' })
 }
 
 async function checkMobileActions(page) {

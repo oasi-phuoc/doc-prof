@@ -180,7 +180,7 @@ export function GattegnoLibreEditor({ items, instruction, fields, writeField, on
   return (
     <div className="quad-libre-block">
       <div className="activity-content-heading">
-        <b>Contenu de la fiche</b>
+        <b>Questions</b>
         {onRegenerate && items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={() => onRegenerate()} label="Régénérer les phrases déverrouillées" />}
       </div>
       <label className="libre-field is-line">

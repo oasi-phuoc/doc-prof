@@ -185,7 +185,7 @@ export function AlphaQuestionsEditor({ type, items, instruction, fields, writeFi
   return (
     <div className="quad-libre-block">
       <div className="activity-content-heading">
-        <b>Contenu de la fiche</b>
+        <b>Questions</b>
         {items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={() => onRegenerate()} />}
       </div>
       <label className="libre-field is-line">

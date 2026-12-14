@@ -256,7 +256,7 @@ export function PhraseLibreEditor({
   return (
     <div className="phrase-libre-editor">
       <div className="activity-content-heading">
-        <b>Contenu de la fiche</b>
+        <b>Questions</b>
         {onRegenerate && items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={onRegenerate} />}
       </div>
       <label className="phrase-libre-field">

@@ -44,7 +44,7 @@ export function FigureMeasureEditor({ type, difficulty, items, instruction, fiel
   return (
     <section className="quad-libre-block" aria-label={title}>
       <div className="activity-content-heading">
-        <b>Contenu de la fiche</b>
+        <b>Questions</b>
         {items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={() => regenerate()} />}
       </div>
       <label className="libre-field is-line">

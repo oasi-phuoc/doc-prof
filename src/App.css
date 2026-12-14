@@ -2259,6 +2259,8 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .doc-eval-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;width:13em;margin-left:auto;flex-shrink:0;border-left:1.5px solid #111;border-top:1.5px solid #111}
 .doc-eval-cell{display:flex;align-items:center;justify-content:center;border-right:1.5px solid #111;border-bottom:1.5px solid #111;font-size:calc(12px * var(--app-font-scale, 1));min-height:28px}
 .doc-eval-cell.head,.doc-eval-cell.strong{font-weight:800}
+.doc-sheet-number{background:var(--lavender);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.doc-sheet-number strong{line-height:1;font-weight:800}
 .doc-numero-box{display:grid;grid-template-rows:1fr 1fr;width:3.4em;margin-left:auto;flex-shrink:0}
 .doc-numero-box .doc-eval-cell{border:1.5px solid #111}
 .doc-numero-box .doc-eval-cell:last-child{border-top:0}
@@ -5952,8 +5954,9 @@ textarea.pill-input,
 .activity-question-editors .libre-field:has(select){min-width:0}
 .activity-options-panel .libre-page-controls{gap:16px}
 .activity-layout-settings > .libre-theory-block{margin-block-end:12px}
-.activity-chrome-settings > * + *,.activity-content-settings > * + *{margin-block-start:12px}
-.activity-content-settings:has(.activity-title-setting,.worksheet-settings-row) .activity-content-empty{display:none}
+.activity-chrome-settings > * + *{margin-block-start:12px}
+.activity-sheet-content,.activity-title-setting{display:grid;gap:10px;min-width:0}
+.activity-title-setting > button{justify-self:start}
 .worksheet-draw-actions{
   display:flex;flex-wrap:wrap;gap:8px;justify-self:start
 }
@@ -6046,7 +6049,7 @@ textarea.pill-input,
 .libre-sheet-settings .settings-section{padding:8px 4px;min-width:0}
 .libre-sheet-settings .custom-header-form{padding:8px 4px;border-top:0}
 .libre-sheet-settings .custom-header-form>*{min-width:0}
-.worksheet-settings:not(:has(.worksheet-settings-row,.activity-title-setting)){display:none}
+.worksheet-settings:not(:has(.worksheet-settings-row)){display:none}
 .worksheet-settings-list{display:grid;gap:6px}
 .worksheet-settings-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .worksheet-settings-row>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}

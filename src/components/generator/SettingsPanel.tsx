@@ -19,7 +19,7 @@ import { SoutienVocabFields } from '@/components/generator/SoutienVocabFields'
 import { QuestionsColumnsFields } from '@/components/generator/QuestionsColumnsFields'
 import { CoordLibreSettings } from '@/components/generator/CoordLibreSettings'
 import { DraftGridControls } from '@/components/generator/DraftGridControls'
-import { blockItemsForConfig, worksheetBlockColumns } from '@/components/generator/sheet-items'
+import { blockItemsForConfig, worksheetBlockColumns, worksheetSheetsAtConfig } from '@/components/generator/sheet-items'
 import { rememberSpacingPreferences, rememberSpacingSection, spacingSectionOpen } from '@/components/generator/libre/preferences'
 import { RangeSetting } from './RangeSetting'
 import { EtreTheorySettings } from './EtreTheorySettings'
@@ -50,7 +50,6 @@ import type {
 const ACTIVITY_OPTIONS = {
   layout: 'Mise en page de la fiche',
   chrome: 'En-tête et pied de page',
-  content: 'Présentation du contenu',
   questions: 'Questions sélectionnées',
 } as const
 export type ActivityOptionsMenu = keyof typeof ACTIVITY_OPTIONS
@@ -58,7 +57,6 @@ export type ActivityOptionsMenu = keyof typeof ACTIVITY_OPTIONS
 const activityOptionsIcons: readonly { menu: Exclude<ActivityOptionsMenu, 'questions'>; path: string }[] = [
   { menu: 'layout', path: 'M3 5h18v14H3zM7 5v14M17 5v14M10 9h4m-4 3h4m-4 3h4' },
   { menu: 'chrome', path: 'M5 3h14v18H5zM5 8h14M5 16h14m-11-5h8m-8 2h5' },
-  { menu: 'content', path: 'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1' },
 ]
 
 export type SettingsPanelProps = {
@@ -267,9 +265,13 @@ export function SettingsPanel({
             key={activeBlock.exerciseType === ILLUSTRATED_DIVISION ? `${questionScope}:${activeBlock.numeracyVariant ?? ''}` : questionScope}
             block={activeBlock} onApply={settings.applyMathValues}
             onGridColumnsChange={additionColumnDigits => updatePage({ additionColumnDigits })} />}
-          <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions, block: mathAudioBlock }}>
-            {children}
-          </ActivityQuestionsContext.Provider>
+          <section className="activity-sheet-content" aria-label="Contenu de la fiche">
+            <b>Contenu de la fiche</b>
+            <ActivityContentSettings settings={settings} />
+            <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions, block: mathAudioBlock }}>
+              {children}
+            </ActivityQuestionsContext.Provider>
+          </section>
           {mathAudioBlock ? <details className="activity-recordings">
             <summary>Audio de l’exercice complet</summary>
             <MathExerciseAudio block={mathAudioBlock} fullOnly />
@@ -290,6 +292,45 @@ export function SettingsPanel({
         sheetLayout={sheetLayout} sheetChrome={sheetChrome} questionTarget={setTarget} focusQuestions={Boolean(mobileStructureTarget)} />
     </>
   )
+}
+
+function ActivityContentSettings({ settings: p }: { settings: SettingsPanelProps }) {
+  const blockIndex = p.safeBlockIndex
+  const items = blockItemsForConfig(p.worksheets, p.pageIndex, blockIndex)?.items ?? []
+  const standard = p.mathAssessment === 'standard' || p.frenchAssessment === 'standard'
+  let title: string | undefined
+  if (p.libreMode && !standard && !p.isJeuxDomain && !p.isTpmInfoPage) {
+    for (const { sheet } of worksheetSheetsAtConfig(p.worksheets, p.pageIndex)) {
+      const block = sheet.blocks.find((entry, index) => (entry.sourceBlockIndex ?? index) === blockIndex)
+      if (block?.title && !block.realMapPart && block.items.length &&
+          !block.items.every(item => item.countingCase?.id === 'moutons') &&
+          !block.items.some(({ layout, acm, logistiqueGlossaryEntry }) => layout === 'theory' || acm || logistiqueGlossaryEntry)) {
+        title = block.title
+        break
+      }
+    }
+  }
+  const showEtreTheorySettings = p.activeBlock.exerciseType === ETRE_THEORY_TYPE && items.some(item => item.grammarStudy?.spacing)
+  const studyTables = showEtreTheorySettings ? [] : studyTheoryTables(items, ['algèbre', 'géométrie', 'santé'].includes(p.activeAsPage.domain))
+  return <>
+    {title && <div className="activity-title-setting">
+      <label className="libre-field">
+        <span>Titre</span>
+        <input className="pill-input" type="text" maxLength={120} value={p.activeBlock.sheetTitle ?? title}
+          onChange={(event) => p.updatePage({ sheetTitle: event.currentTarget.value })} />
+      </label>
+      {p.activeBlock.sheetTitle !== undefined && <button type="button" className="button small secondary"
+        onClick={() => p.updatePage({ sheetTitle: undefined })}>Rétablir le titre d’origine</button>}
+    </div>}
+    {showEtreTheorySettings && <EtreTheorySettings layout={p.activeBlock.etreTheoryLayout}
+      onChange={etreTheoryLayout => p.updatePage({ etreTheoryLayout })} />}
+    {studyTables.length > 0 && <StudyTheoryTableSettings tables={studyTables} widths={p.activeBlock.studyTableWidths}
+      onChange={studyTableWidths => p.updatePage({ studyTableWidths })} />}
+    <details className="worksheet-settings libre-theory-block">
+      <summary>Réglages du contenu</summary>
+      <div className="worksheet-settings-list" ref={p.onWorksheetSettingsTarget} />
+    </details>
+  </>
 }
 
 function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode; presentation?: ReactNode; mobileStructureTarget?: HTMLDivElement | null }) {
@@ -519,12 +560,6 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
   const hasRowSpacing = items.length > columns || items.some(({ layout }) => layout !== 'inline')
   const hasColumnSpacing = columns > 1 && items.length > 1
   const standard = p.mathAssessment === 'standard' || p.frenchAssessment === 'standard'
-  const heading = libre && !standard && !p.isJeuxDomain
-    ? p.worksheets.filter((sheet, index) => (sheet.configIndex ?? index) === p.pageIndex)
-      .flatMap((sheet) => sheet.blocks.filter(isActiveBlock))
-      .find((block) => block.exerciseIndex > 0 && block.title && block.items.length > 0 &&
-        !block.items.some(({ layout, acm, logistiqueGlossaryEntry }) => layout === 'theory' || acm || logistiqueGlossaryEntry))
-    : undefined
   const [inlineBlankWidth, setInlineBlankWidth] = useState<number>()
   const [answerLineHeight, setAnswerLineHeight] = useState<number>()
   useEffect(() => {
@@ -548,11 +583,6 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
   }
 
   const vocabulary = isSchoolKind(p.activeBlock.exerciseType, 'lexique')
-  const showEtreTheorySettings = p.activeBlock.exerciseType === ETRE_THEORY_TYPE && items.some(item => item.grammarStudy?.spacing)
-  const studyTables = showEtreTheorySettings ? [] : studyTheoryTables(p.worksheets
-    .filter((sheet, index) => (sheet.configIndex ?? index) === p.pageIndex)
-    .flatMap(sheet => sheet.blocks.filter(isActiveBlock).flatMap(block => block.items)),
-  ['algèbre', 'géométrie', 'santé'].includes(p.activeAsPage.domain))
   return (
     <aside className="side-tool-panel activity-options-panel no-print" id="activity-options-panel"
       ref={panel} hidden={!menu} tabIndex={-1} aria-labelledby="activity-options-title"
@@ -603,24 +633,6 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
           <div className="libre-page-controls">{sheetLayout}</div>
         </div>
         <div hidden={menu !== 'chrome'} className="activity-chrome-settings">{sheetChrome}</div>
-        <div hidden={menu !== 'content'} className="activity-content-settings">
-          {heading && <div className="settings-section activity-title-setting">
-            <label className="libre-field">
-              <span>Titre de l’activité</span>
-              <input className="pill-input" type="text" maxLength={120} value={p.activeBlock.sheetTitle ?? ''}
-                placeholder={heading.title}
-                onChange={(event) => p.updatePage({ sheetTitle: event.currentTarget.value || undefined })} />
-            </label>
-            {p.activeBlock.sheetTitle && <button type="button" className="button small secondary"
-              onClick={() => p.updatePage({ sheetTitle: undefined })}>Rétablir le titre d’origine</button>}
-          </div>}
-          {showEtreTheorySettings && <EtreTheorySettings layout={p.activeBlock.etreTheoryLayout}
-            onChange={etreTheoryLayout => p.updatePage({ etreTheoryLayout })} />}
-          {studyTables.length > 0 && <StudyTheoryTableSettings tables={studyTables} widths={p.activeBlock.studyTableWidths}
-            onChange={studyTableWidths => p.updatePage({ studyTableWidths })} />}
-          <div className="worksheet-settings-list" ref={p.onWorksheetSettingsTarget} />
-          {!showEtreTheorySettings && !studyTables.length && <p className="muted activity-content-empty">Aucun réglage de présentation pour cette activité.</p>}
-        </div>
         <div hidden={menu !== 'questions'} className="activity-question-editors" ref={questionTarget} />
       </div>
     </aside>
