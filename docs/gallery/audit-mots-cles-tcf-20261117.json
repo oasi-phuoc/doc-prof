@@ -55033,25 +55033,27 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-024-2.webp",
-      "sha256": "2e7e49449d5ced31f3b2db0b8361c4ea17a64dadcea456ea29cb6bf1bf9d9780",
+      "sha256": "9b50cf2e90f1171cf6582600a872889daf8a2effd7e704d7e8f343cbb0eacddc",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Le vélo — scène 2",
       "previous_keywords": "Le vélo — scène 2 le loueur lui montre les vélos : un vélo de ville, un VTT et un tandem. ",
-      "current_label": "Le loueur lui montre les vélos : un vélo de ville, un VTT et un tandem",
-      "current_keywords": "loueur montre vélos vélo ville vtt tandem",
-      "visual_label": "Le loueur lui montre les vélos : un vélo de ville, un VTT et un tandem",
+      "current_label": "Un loueur montre un vélo de ville, un VTT et un tandem",
+      "current_keywords": "vélo de ville vélo tout-terrain VTT tandem bicyclette panier en osier location lac",
+      "visual_label": "Un loueur montre un vélo de ville, un VTT et un tandem",
       "visual_keywords": [
-        "loueur",
-        "montre",
-        "vélos",
-        "vélo",
-        "ville",
-        "vtt",
-        "tandem"
+        "vélo de ville",
+        "vélo tout-terrain",
+        "VTT",
+        "tandem",
+        "bicyclette",
+        "panier en osier",
+        "location",
+        "lac"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Les trois vélos se distinguent par leur silhouette. Les deux selles et les deux pédaliers du tandem sont visibles.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-024-3.webp",
@@ -55077,23 +55079,27 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-024-4.webp",
-      "sha256": "dbc4b6c3498edddece04e5d722fb87eebf10169a913a8249500702d0722e106a",
+      "sha256": "5cd94a0a23982827719354dc52fc6dd7b138d9dfcf7f4a8578bca0aa80d679b3",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Le vélo — scène 4",
       "previous_keywords": "Le vélo — scène 4 la femme paie avec sa carte et elle donne sa carte d’identité.",
-      "current_label": "La femme paie avec sa carte et elle donne sa carte d’identité",
-      "current_keywords": "femme paie carte donne identité",
-      "visual_label": "La femme paie avec sa carte et elle donne sa carte d’identité",
+      "current_label": "Une cliente paie la location d’un vélo et présente sa carte d’identité",
+      "current_keywords": "location de vélos cliente carte bancaire paiement terminal de paiement carte d’identité comptoir lac",
+      "visual_label": "Une cliente paie la location d’un vélo et présente sa carte d’identité",
       "visual_keywords": [
-        "femme",
-        "paie",
-        "carte",
-        "donne",
-        "identité"
+        "location de vélos",
+        "cliente",
+        "carte bancaire",
+        "paiement",
+        "terminal de paiement",
+        "carte d’identité",
+        "comptoir",
+        "lac"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. La cliente présente deux cartes distinctes et garde son moyen de paiement au-dessus du terminal.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1s-025-1.webp",
@@ -55984,23 +55990,26 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/a1v-008-3.webp",
-      "sha256": "992d36399c72def5edcc2ca30bc9f1bc5b32509af7674ec61eb12e4d9ced87e8",
+      "sha256": "330d9d6675f91c07f748b3d14ee1f40b0fd3bd74b31eaf8912c6784d2e914f48",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "À la papeterie — scène 3",
       "previous_keywords": "À la papeterie — scène 3 elle montre un cartable rouge, mais il dit non. ",
-      "current_label": "Elle montre un cartable rouge, mais il dit non",
-      "current_keywords": "montre cartable rouge dit non",
-      "visual_label": "Elle montre un cartable rouge, mais il dit non",
+      "current_label": "Un client décline un cartable rouge à la papeterie",
+      "current_keywords": "cartable rouge papeterie client vendeuse refus comptoir",
+      "visual_label": "Un client décline un cartable rouge à la papeterie",
       "visual_keywords": [
-        "montre",
         "cartable",
         "rouge",
-        "dit",
-        "non"
+        "papeterie",
+        "client",
+        "vendeuse",
+        "refus",
+        "comptoir"
       ],
-      "review_note": "Description visible reprise de la revue TCF du 9 décembre 2026 et empreinte confirmée par le manifeste.",
-      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json"
+      "review_note": "Reprise de la séquence CSC dans le style TCF. Le geste d’une seule main indique le refus. Le cartable garde son appui sur le comptoir.",
+      "review_batch": "public/lib/images/tcf/po/illustrations-manifest.json",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/po/a1/a1v-008-4.webp",

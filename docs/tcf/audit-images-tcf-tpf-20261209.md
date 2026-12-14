@@ -32,8 +32,9 @@ La revue du 14 décembre compare les images en séquences de quatre aux référe
 | Lot | Images revues | Images redessinées | Images conservées |
 | --- | ---: | ---: | ---: |
 | 1 | 100 | 4 | 96 |
+| 2 | 100 | 3 | 97 |
 
-Il reste 151 images à passer en revue.
+Il reste 51 images à passer en revue.
 
 ## Audio et TPM
 
