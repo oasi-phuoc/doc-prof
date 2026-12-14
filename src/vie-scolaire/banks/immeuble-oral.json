@@ -36,5 +36,93 @@
     "task": "Expliquez quand le bruit vous gêne. Demandez de baisser le son et proposez un horaire.",
     "model": "Bonjour, je révise ce soir et j’entends la musique depuis chez moi. Tu pourrais baisser le son jusqu’à neuf heures ? Après, j’aurai fini.",
     "reply": "Bien sûr, je baisse le volume maintenant. Je mettrai mon casque plus tard."
+  },
+  {
+    "id": "demander-ou-attacher-son-velo",
+    "title": "Trouver où attacher son vélo",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-ou-attacher-son-velo.webp"
+    ],
+    "description": "Une résidente tient son vélo jaune. Un voisin lui montre le support près de l’entrée.",
+    "questions": [
+      "Que tient la résidente ?",
+      "Quel endroit le voisin montre-t-il ?",
+      "Que faut-il vérifier avant de laisser son vélo ?"
+    ],
+    "learner": "une résidente qui arrive à vélo",
+    "partner": "un voisin qui connaît l’immeuble",
+    "place": "devant l’immeuble",
+    "task": "Demandez où attacher le vélo pour laisser l’entrée libre.",
+    "model": "Où est-ce que je peux attacher mon vélo ? Je veux laisser le passage libre.",
+    "reply": "Attachez-le au support près des plantes. La porte doit rester dégagée.",
+    "captions": [
+      "Une résidente tient son vélo jaune. Un voisin lui montre le support près de l’entrée."
+    ]
+  },
+  {
+    "id": "verifier-le-jour-de-sortie-des-bacs",
+    "title": "Vérifier quand sortir le bac de recyclage",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-verifier-le-jour-de-sortie-des-bacs.webp"
+    ],
+    "description": "Un résident montre un calendrier à sa voisine près d’un bac au couvercle jaune.",
+    "questions": [
+      "Quels objets voit-on ?",
+      "Pourquoi parlent-ils près du bac ?",
+      "De quelles informations ont-ils besoin avant de sortir le bac ?"
+    ],
+    "learner": "un résident qui s’occupe du bac cette semaine",
+    "partner": "une voisine qui connaît le jour de ramassage",
+    "place": "devant les bacs",
+    "task": "Demandez le jour de ramassage. Vérifiez quand il faut sortir et rentrer le bac.",
+    "model": "On sort le bac quand ? Il faut le rentrer après le passage du camion ?",
+    "reply": "On le sort mercredi soir et on le rentre jeudi après le ramassage.",
+    "captions": [
+      "Un résident montre un calendrier à sa voisine près d’un bac au couvercle jaune."
+    ]
+  },
+  {
+    "id": "fermer-la-porte-du-palier",
+    "title": "Éviter de laisser la porte du palier ouverte",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-fermer-la-porte-du-palier.webp"
+    ],
+    "description": "Deux voisins regardent une porte ouverte sur le palier. L’un montre le bas de la porte.",
+    "questions": [
+      "Où discutent les deux personnes ?",
+      "Dans quel état est la porte ?",
+      "Comment rappeler la règle avec politesse ?"
+    ],
+    "learner": "une résidente qui trouve la porte du palier ouverte",
+    "partner": "un voisin qui vient de rentrer",
+    "place": "sur le palier",
+    "task": "Demandez de refermer la porte. Expliquez pourquoi elle doit rester fermée.",
+    "model": "Est-ce que tu peux refermer la porte du palier ? On veut éviter que le froid entre.",
+    "reply": "Oui, je la referme. Je vérifierai aussi qu’elle ferme bien.",
+    "captions": [
+      "Deux voisins regardent une porte ouverte sur le palier. L’un montre le bas de la porte."
+    ]
+  },
+  {
+    "id": "demander-l-usage-de-la-salle-commune",
+    "title": "Savoir comment utiliser la salle commune",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-l-usage-de-la-salle-commune.webp"
+    ],
+    "description": "Une résidente avec un carnet parle à un voisin devant une salle avec des tables et des chaises.",
+    "questions": [
+      "Que tient la résidente ?",
+      "Quel mobilier voit-on derrière eux ?",
+      "Que faut-il demander avant d’inviter des personnes ?"
+    ],
+    "learner": "une résidente qui prépare un repas de voisins",
+    "partner": "un voisin qui connaît la salle commune",
+    "place": "devant la salle commune",
+    "task": "Demandez comment réserver la salle et à quelle heure vous devez la libérer.",
+    "model": "J’aimerais utiliser la salle samedi. Comment réserver et jusqu’à quelle heure peut-on rester ?",
+    "reply": "Écrivez au concierge. Le samedi, il faut rendre la salle libre à 21 heures.",
+    "captions": [
+      "Une résidente avec un carnet parle à un voisin devant une salle avec des tables et des chaises."
+    ]
   }
 ]

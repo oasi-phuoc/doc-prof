@@ -55,5 +55,93 @@
     "task": "Proposez une tâche et demandez quoi apporter au stand.",
     "model": "Je peux accueillir les visiteurs devant le stand. Il faut apporter mon appareil photo ou seulement quelques photos imprimées ?",
     "reply": "Apporte quelques photos imprimées. On utilisera l’appareil du club pour la démonstration."
+  },
+  {
+    "id": "demander-a-rejoindre-le-club-de-dessin",
+    "title": "Demander à rejoindre le club de dessin",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-a-rejoindre-le-club-de-dessin.webp"
+    ],
+    "description": "Un élève tient un bloc de dessin. L’animatrice lui montre une place près des crayons.",
+    "questions": [
+      "Que tient l’élève ?",
+      "Que montre l’animatrice ?",
+      "Que peut demander l’élève pour venir la première fois ?"
+    ],
+    "learner": "un élève qui veut dessiner après l’école",
+    "partner": "l’animatrice du club",
+    "place": "dans l’atelier",
+    "task": "Demandez s’il y a une place et quel matériel apporter.",
+    "model": "J’aimerais venir au club de dessin. Il reste une place ? Qu’est-ce que je dois apporter ?",
+    "reply": "Oui. Apporte ton bloc et un crayon. Nous avons le reste.",
+    "captions": [
+      "Un élève tient un bloc de dessin. L’animatrice lui montre une place près des crayons."
+    ]
+  },
+  {
+    "id": "choisir-une-tache-au-club-de-bricolage",
+    "title": "Se répartir le travail au club de bricolage",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-une-tache-au-club-de-bricolage.webp"
+    ],
+    "description": "Deux élèves sont près d’une caisse d’outils. L’un tient une voiture en bois.",
+    "questions": [
+      "Quel objet l’élève tient-il ?",
+      "Que voyez-vous dans la caisse ?",
+      "Comment les élèves peuvent-ils se partager le travail ?"
+    ],
+    "learner": "un élève qui prépare une voiture en bois",
+    "partner": "un camarade qui travaille avec lui",
+    "place": "à l’atelier de bricolage",
+    "task": "Proposez de fixer les roues. Demandez à votre camarade de terminer la peinture.",
+    "model": "Je peux fixer les roues. Tu veux peindre la voiture quand les roues seront prêtes ?",
+    "reply": "Oui. Je prépare un pinceau pendant que tu fixes les roues.",
+    "captions": [
+      "Deux élèves sont près d’une caisse d’outils. L’un tient une voiture en bois."
+    ]
+  },
+  {
+    "id": "assister-a-un-essai-de-danse",
+    "title": "Demander une séance d’essai au club de danse",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-assister-a-un-essai-de-danse.webp"
+    ],
+    "description": "Une élève porte un sac de sport. Elle parle avec l’animatrice dans une salle de danse.",
+    "questions": [
+      "Où se déroule la discussion ?",
+      "Que porte l’élève ?",
+      "Quelles informations faut-il demander avant l’essai ?"
+    ],
+    "learner": "une élève qui découvre le club",
+    "partner": "l’animatrice de danse",
+    "place": "dans la salle de danse",
+    "task": "Demandez à participer à un essai. Vérifiez quand arriver et quelles chaussures porter.",
+    "model": "Je peux essayer un cours ? À quelle heure faut-il arriver ? Je prends quelles chaussures ?",
+    "reply": "Arrive lundi à 16 heures avec des chaussures propres pour la salle.",
+    "captions": [
+      "Une élève porte un sac de sport. Elle parle avec l’animatrice dans une salle de danse."
+    ]
+  },
+  {
+    "id": "organiser-le-prochain-reportage-du-club-photo",
+    "title": "Préparer un reportage au club photo",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-organiser-le-prochain-reportage-du-club-photo.webp"
+    ],
+    "description": "Trois élèves discutent autour d’une table. L’un tient l’appareil. Une élève prend des notes.",
+    "questions": [
+      "Quel objet tient l’un des jeunes ?",
+      "Que fait l’élève au milieu ?",
+      "Comment peuvent-ils partager les rôles pendant le reportage ?"
+    ],
+    "learner": "un membre du club qui prépare le reportage",
+    "partner": "une camarade qui organise l’activité",
+    "place": "à la table du club photo",
+    "task": "Proposez de photographier les ateliers de l’école. Choisissez qui prend les photos et qui demande les autorisations.",
+    "model": "On pourrait photographier les ateliers pour le journal. Je prends les photos. Tu demandes les autorisations ?",
+    "reply": "Oui. Je demanderai aussi à quels moments on peut entrer.",
+    "captions": [
+      "Trois élèves discutent autour d’une table. L’un tient l’appareil. Une élève prend des notes."
+    ]
   }
 ]

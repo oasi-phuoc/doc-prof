@@ -42,5 +42,89 @@
     "task": "Dites où vous êtes et pourquoi vous êtes en retard.",
     "model": "Bonjour, c’est Noah. Je suis à l’arrêt de bus. Il est huit heures et le bus n’est pas là. Je vais arriver en retard.",
     "reply": "Merci d’avoir prévenu. Je transmets le message à ta classe."
+  },
+  {
+    "id": "heure-pour-revenir-diner",
+    "title": "Vérifier l’heure du dîner",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-heure-pour-revenir-diner-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-heure-pour-revenir-diner-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-heure-pour-revenir-diner-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-heure-pour-revenir-diner-04.webp"
+    ],
+    "description": "Un jeune arrive avec un sac. Une personne prépare la table. Elle lui montre l’horloge. Le jeune regarde sa montre en marchant. Ils dînent ensemble à table.",
+    "questions": [
+      "Que prépare la personne à la maison ?",
+      "Quel objet montre-t-elle au jeune ?",
+      "Que regarde le jeune dans la rue ?"
+    ],
+    "learner": "un jeune qui va faire une course",
+    "partner": "une personne qui prépare le dîner",
+    "place": "à la maison",
+    "task": "Demandez à quelle heure il faut rentrer. Dites que vous rentrerez à temps.",
+    "model": "À quelle heure est-ce que je dois rentrer ? D’accord. Je rentre à six heures.",
+    "reply": "Reviens à six heures. On mange ensemble.",
+    "captions": [
+      "Un jeune arrive avec un sac. Une personne prépare la table.",
+      "Elle lui montre l’horloge.",
+      "Le jeune regarde sa montre en marchant.",
+      "Ils dînent ensemble à table."
+    ]
+  },
+  {
+    "id": "heure-du-bus-apres-les-cours",
+    "title": "Regarder l’heure avant de prendre le bus",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-heure-du-bus-apres-les-cours-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-heure-du-bus-apres-les-cours-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-heure-du-bus-apres-les-cours-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-heure-du-bus-apres-les-cours-04.webp"
+    ],
+    "description": "Deux élèves arrivent à l’arrêt de bus. Ils regardent l’horloge. Un élève vérifie l’horaire sur une feuille. Les deux élèves montent dans le bus.",
+    "questions": [
+      "Où sont les élèves ?",
+      "Quelle heure montre l’horloge ?",
+      "Dans quoi montent-ils à la fin ?"
+    ],
+    "learner": "une élève qui veut prendre le bus",
+    "partner": "un camarade qui a l’horaire du bus",
+    "place": "à l’arrêt",
+    "task": "Dites l’heure. Demandez si le bus va bientôt arriver.",
+    "model": "Il est trois heures. Le bus arrive bientôt ?",
+    "reply": "Oui, il passe à trois heures cinq.",
+    "captions": [
+      "Deux élèves arrivent à l’arrêt de bus.",
+      "Ils regardent l’horloge.",
+      "Un élève vérifie l’horaire sur une feuille.",
+      "Les deux élèves montent dans le bus."
+    ]
+  },
+  {
+    "id": "regler-la-minuterie-pour-le-rangement",
+    "title": "Régler la minuterie avant de ranger",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-regler-la-minuterie-pour-le-rangement-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-regler-la-minuterie-pour-le-rangement-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-regler-la-minuterie-pour-le-rangement-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-regler-la-minuterie-pour-le-rangement-04.webp"
+    ],
+    "description": "Deux élèves commencent à ranger les pots de peinture. L’élève prend une minuterie sur l’étagère. Son camarade tourne le bouton de la minuterie. Ils rangent les pinceaux et nettoient la table.",
+    "questions": [
+      "Qu’est-ce que les élèves rangent au début ?",
+      "Quel objet l’élève prend-elle sur l’étagère ?",
+      "Que font-ils pendant que la minuterie est en marche ?"
+    ],
+    "learner": "un élève qui doit nettoyer la table",
+    "partner": "une camarade qui fixe la durée",
+    "place": "dans l’atelier",
+    "task": "Demandez combien de minutes vous avez pour ranger. Répétez la durée.",
+    "model": "On a combien de minutes pour ranger ? D’accord, je règle la minuterie sur cinq minutes.",
+    "reply": "On a cinq minutes pour ranger les pinceaux et nettoyer la table.",
+    "captions": [
+      "Deux élèves commencent à ranger les pots de peinture.",
+      "L’élève prend une minuterie sur l’étagère.",
+      "Son camarade tourne le bouton de la minuterie.",
+      "Ils rangent les pinceaux et nettoient la table."
+    ]
   }
 ]

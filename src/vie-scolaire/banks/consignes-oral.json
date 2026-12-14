@@ -42,5 +42,89 @@
     "task": "Demandez quoi faire d’abord, puis quoi faire ensuite.",
     "model": "Madame, je fais quoi d’abord ? J’entoure le carré ? Et après, je colorie le triangle ?",
     "reply": "Oui. D’abord, entoure le carré. Ensuite, colorie le triangle."
+  },
+  {
+    "id": "tracer-puis-colorier-un-cercle",
+    "title": "Tracer puis colorier un cercle",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-tracer-puis-colorier-un-cercle-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-tracer-puis-colorier-un-cercle-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-tracer-puis-colorier-un-cercle-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-tracer-puis-colorier-un-cercle-04.webp"
+    ],
+    "description": "Deux élèves posent une feuille blanche sur la table. Une élève trace le cercle avec un gabarit. Son camarade colorie le cercle en vert. Ils montrent le cercle à l’enseignante.",
+    "questions": [
+      "Que voient les élèves sur la table ?",
+      "Avec quel objet l’élève trace-t-elle le cercle ?",
+      "De quelle couleur est le cercle ?"
+    ],
+    "learner": "un élève qui vérifie la consigne",
+    "partner": "une camarade qui a écouté la consigne",
+    "place": "en classe",
+    "task": "Demandez ce qu’il faut faire en premier. Répétez la consigne dans l’ordre.",
+    "model": "Je trace d’abord le cercle. Ensuite, je le colorie en vert. C’est juste ?",
+    "reply": "Oui. Après, montre le dessin à l’enseignante.",
+    "captions": [
+      "Deux élèves posent une feuille blanche sur la table.",
+      "Une élève trace le cercle avec un gabarit.",
+      "Son camarade colorie le cercle en vert.",
+      "Ils montrent le cercle à l’enseignante."
+    ]
+  },
+  {
+    "id": "coller-une-photo-sur-une-carte",
+    "title": "Plier le papier et coller une photo",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-coller-une-photo-sur-une-carte-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-coller-une-photo-sur-une-carte-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-coller-une-photo-sur-une-carte-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-coller-une-photo-sur-une-carte-04.webp"
+    ],
+    "description": "Les élèves reçoivent une photo et une feuille verte. Une élève plie la feuille. Son camarade met de la colle au dos de la photo. Ils montrent la carte verte avec la photo.",
+    "questions": [
+      "Quels objets reçoivent les élèves ?",
+      "Que fait l’élève avec le papier vert ?",
+      "Que voient-ils sur la carte à la fin ?"
+    ],
+    "learner": "un élève qui prépare la carte",
+    "partner": "une camarade qui explique la consigne",
+    "place": "en classe",
+    "task": "Expliquez comment préparer la carte. Dites ce que votre camarade doit faire avec la photo.",
+    "model": "Je plie le papier. Ensuite, tu mets de la colle au dos de la photo.",
+    "reply": "D’accord. Je colle la photo dans la carte.",
+    "captions": [
+      "Les élèves reçoivent une photo et une feuille verte.",
+      "Une élève plie la feuille.",
+      "Son camarade met de la colle au dos de la photo.",
+      "Ils montrent la carte verte avec la photo."
+    ]
+  },
+  {
+    "id": "souligner-puis-barrer",
+    "title": "Suivre la consigne « Souligner puis barrer »",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-souligner-puis-barrer-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-souligner-puis-barrer-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-souligner-puis-barrer-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-souligner-puis-barrer-04.webp"
+    ],
+    "description": "Deux élèves regardent un cercle et un carré sur leur feuille. Un élève trace un trait bleu sous le cercle. Son camarade barre le carré en rouge. Ils montrent leur feuille à la classe.",
+    "questions": [
+      "Quelles formes voient les élèves ?",
+      "Que souligne l’élève en bleu ?",
+      "Quelle forme son camarade barre-t-il ?"
+    ],
+    "learner": "un élève qui vérifie les étapes",
+    "partner": "un camarade qui a écouté la consigne",
+    "place": "en classe",
+    "task": "Dites quelle forme souligner. Dites quelle forme barrer ensuite.",
+    "model": "D’abord, je souligne le cercle en bleu. Après, je barre le carré en rouge.",
+    "reply": "Oui. Le trait bleu doit être sous le cercle.",
+    "captions": [
+      "Deux élèves regardent un cercle et un carré sur leur feuille.",
+      "Un élève trace un trait bleu sous le cercle.",
+      "Son camarade barre le carré en rouge.",
+      "Ils montrent leur feuille à la classe."
+    ]
   }
 ]

@@ -36,5 +36,93 @@
     "task": "Décrivez ce qui s’est passé. Proposez une règle pour que chacun puisse parler.",
     "model": "On a répondu avant que Sami puisse finir son idée. Je propose qu’on l’écoute encore un instant, puis qu’on donne notre avis à tour de rôle. Ça vous convient ?",
     "reply": "D’accord. Sami, continue. Je donnerai mon idée juste après toi."
+  },
+  {
+    "id": "faire-circuler-la-parole",
+    "title": "Donner la parole à chaque personne",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-faire-circuler-la-parole.webp"
+    ],
+    "description": "Trois élèves sont autour d’une table. L’un tient un petit objet dans sa main et parle. Les autres l’écoutent.",
+    "questions": [
+      "Comment voyez-vous que les autres écoutent ?",
+      "À quoi pourrait servir l’objet ?",
+      "Comment aider une personne qui hésite à prendre la parole ?"
+    ],
+    "learner": "un élève qui anime la discussion",
+    "partner": "une camarade qui trouve qu’on parle en même temps",
+    "place": "autour d’une table",
+    "task": "Proposez une règle pour répartir la parole. Expliquez ce que peut faire une personne qui veut attendre son tour.",
+    "model": "La personne qui tient l’objet parle pendant une minute. Les autres notent leurs idées et attendent de le recevoir.",
+    "reply": "D’accord. On peut aussi passer son tour et s’exprimer plus tard.",
+    "captions": [
+      "Trois élèves sont autour d’une table. L’un tient un petit objet dans sa main et parle. Les autres l’écoutent."
+    ]
+  },
+  {
+    "id": "partager-les-crayons-du-groupe",
+    "title": "Partager le matériel pendant une activité",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-partager-les-crayons-du-groupe.webp"
+    ],
+    "description": "Trois élèves réalisent une affiche avec des crayons de couleur. Une élève montre les crayons aux deux autres.",
+    "questions": [
+      "Que préparent les élèves ?",
+      "Comment peuvent-ils éviter qu’une personne garde toutes les couleurs ?",
+      "Quel compromis proposer quand deux personnes ont besoin du même crayon ?"
+    ],
+    "learner": "une élève qui a besoin du crayon bleu",
+    "partner": "un camarade qui utilise cette couleur",
+    "place": "en classe",
+    "task": "Demandez le crayon avec politesse. Proposez un partage du matériel.",
+    "model": "Quand tu as fini le ciel, tu me passes le bleu ? On peut mettre les crayons au milieu pour que chacun se serve.",
+    "reply": "D’accord. Je termine cette ligne et je te le donne.",
+    "captions": [
+      "Trois élèves réalisent une affiche avec des crayons de couleur. Une élève montre les crayons aux deux autres."
+    ]
+  },
+  {
+    "id": "inviter-une-camarade-a-s-asseoir",
+    "title": "Accueillir une nouvelle élève dans un groupe",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-inviter-une-camarade-a-s-asseoir.webp"
+    ],
+    "description": "Deux élèves sont près d’une table. L’un avance une chaise pour une personne qui porte un sac.",
+    "questions": [
+      "Quel geste indique que la jeune est la bienvenue ?",
+      "Que peut-on lui expliquer pour qu’elle participe ?",
+      "Comment l’inviter à proposer une idée ?"
+    ],
+    "learner": "un élève qui accueille une nouvelle camarade",
+    "partner": "une élève qui arrive dans la classe",
+    "place": "près d’une table de groupe",
+    "task": "Invitez la nouvelle élève à s’asseoir. Présentez l’activité et proposez-lui un rôle.",
+    "model": "Assieds-toi avec nous si tu veux. On prépare un plan. Tu peux proposer le titre ou écrire les étapes.",
+    "reply": "Merci, je veux bien lire les idées et proposer un titre.",
+    "captions": [
+      "Deux élèves sont près d’une table. L’un avance une chaise pour une personne qui porte un sac."
+    ]
+  },
+  {
+    "id": "demander-avant-de-prendre-une-tablette",
+    "title": "Demander l’accord avant d’utiliser une tablette",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-demander-avant-de-prendre-une-tablette.webp"
+    ],
+    "description": "Deux élèves discutent autour d’une tablette avec une coque foncée. Des cahiers sont ouverts près d’eux.",
+    "questions": [
+      "Quels objets se trouvent sur la table ?",
+      "Comment poser sa demande avec politesse ?",
+      "Que faire si la tablette est utilisée pour un autre travail ?"
+    ],
+    "learner": "un élève qui a besoin d’une tablette",
+    "partner": "une camarade qui est en train de l’utiliser",
+    "place": "dans une salle de travail",
+    "task": "Demandez à utiliser la tablette. Proposez un arrangement si elle n’est pas disponible tout de suite.",
+    "model": "Je peux prendre la tablette quand tu as terminé ? J’en ai besoin dix minutes pour montrer ma présentation.",
+    "reply": "Oui. Je termine mon exercice et je te la passe dans cinq minutes.",
+    "captions": [
+      "Deux élèves discutent autour d’une tablette avec une coque foncée. Des cahiers sont ouverts près d’eux."
+    ]
   }
 ]

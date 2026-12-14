@@ -42,5 +42,61 @@
     "task": "Demandez combien de personnes mangent et dites quand la table est prête.",
     "model": "On mange à deux ? Je mets deux assiettes et deux verres. La table est prête !",
     "reply": "Oui, on est deux. Merci, j’apporte le dîner."
+  },
+  {
+    "id": "enlever-les-chaussures-mouillees",
+    "title": "Ranger ses affaires en rentrant de la pluie",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-enlever-les-chaussures-mouillees-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-enlever-les-chaussures-mouillees-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-enlever-les-chaussures-mouillees-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-enlever-les-chaussures-mouillees-04.webp"
+    ],
+    "description": "Deux jeunes rentrent par la porte. Leurs chaussures sont mouillées. Elles enlèvent leurs chaussures sur le tapis. L’une accroche sa veste. Elles vont dans le salon.",
+    "questions": [
+      "Quel temps fait-il dehors ?",
+      "Que font-elles sur le tapis ?",
+      "Où l’élève met-elle sa veste ?"
+    ],
+    "learner": "une jeune qui vient de rentrer",
+    "partner": "une personne qui habite avec vous",
+    "place": "dans l’entrée",
+    "task": "Dites que vos chaussures sont mouillées. Demandez où les poser.",
+    "model": "Mes chaussures sont mouillées. Je les mets où ?",
+    "reply": "Laisse-les sur le tapis. Tu peux accrocher ta veste ici.",
+    "captions": [
+      "Deux jeunes rentrent par la porte.",
+      "Leurs chaussures sont mouillées.",
+      "Elles enlèvent leurs chaussures sur le tapis.",
+      "L’une accroche sa veste. Elles vont dans le salon."
+    ]
+  },
+  {
+    "id": "preparer-le-gouter-avant-l-ecole",
+    "title": "Préparer le goûter avant l’école",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-le-gouter-avant-l-ecole-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-le-gouter-avant-l-ecole-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-le-gouter-avant-l-ecole-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-le-gouter-avant-l-ecole-04.webp"
+    ],
+    "description": "Deux jeunes choisissent une pomme et des biscuits. Une jeune lave la pomme. Le garçon ouvre la boîte du goûter. Ils mettent le goûter dans la boîte.",
+    "questions": [
+      "Quels aliments voyez-vous ?",
+      "Que fait la jeune au robinet ?",
+      "Dans quoi les jeunes mettent-ils le goûter ?"
+    ],
+    "learner": "une jeune qui prépare son goûter",
+    "partner": "une personne qui prépare la boîte avec vous",
+    "place": "dans la cuisine",
+    "task": "Dites ce que vous prenez pour le goûter. Demandez à votre partenaire d’ouvrir la boîte.",
+    "model": "Je prends une pomme et des biscuits. Tu peux ouvrir la boîte, s’il te plaît ?",
+    "reply": "Oui. Je l’ouvre pendant que tu laves la pomme.",
+    "captions": [
+      "Deux jeunes choisissent une pomme et des biscuits.",
+      "Une jeune lave la pomme.",
+      "Le garçon ouvre la boîte du goûter.",
+      "Ils mettent le goûter dans la boîte."
+    ]
   }
 ]

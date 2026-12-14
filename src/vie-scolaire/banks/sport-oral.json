@@ -36,5 +36,93 @@
     "task": "Dites pourquoi il faut changer le programme. Proposez une autre activité.",
     "model": "Le terrain de basket est déjà occupé. On peut faire des passes sur le terrain libre derrière l’école. Ça te va ?",
     "reply": "Oui, et on revient dans vingt minutes pour voir si la partie est terminée."
+  },
+  {
+    "id": "demander-un-ballon-au-gymnase",
+    "title": "Emprunter un ballon au gymnase",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-un-ballon-au-gymnase.webp"
+    ],
+    "description": "Deux jeunes se parlent près du matériel de sport. L’un tient un ballon de basket.",
+    "questions": [
+      "Quel ballon voyez-vous ?",
+      "Quels objets sont rangés autour ?",
+      "Que faut-il demander avant de prendre le ballon ?"
+    ],
+    "learner": "une élève qui veut jouer au basket",
+    "partner": "un camarade qui a pris le ballon",
+    "place": "dans le gymnase",
+    "task": "Demandez à utiliser le ballon pour vous entraîner. Convenez de l’endroit où le ranger.",
+    "model": "Est-ce que je peux prendre le ballon pour m’entraîner ? Je le range dans le panier après ?",
+    "reply": "Oui. Quand tu as fini, remets-le avec les autres.",
+    "captions": [
+      "Deux jeunes se parlent près du matériel de sport. L’un tient un ballon de basket."
+    ]
+  },
+  {
+    "id": "inviter-a-jouer-au-badminton",
+    "title": "Proposer une partie de badminton",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-inviter-a-jouer-au-badminton.webp"
+    ],
+    "description": "Trois jeunes sont près d’un filet. Deux tiennent une raquette.",
+    "questions": [
+      "Quel matériel voyez-vous ?",
+      "Combien de personnes vont jouer ?",
+      "Comment organiser une partie quand on est trois ?"
+    ],
+    "learner": "une élève qui tient une raquette",
+    "partner": "une camarade qui arrive au gymnase",
+    "place": "près du filet",
+    "task": "Invitez votre camarade à jouer. Proposez de changer de joueur après chaque manche.",
+    "model": "Tu veux jouer avec nous ? On change de joueur après chaque manche.",
+    "reply": "Oui. Je regarde d’abord et je joue la manche suivante.",
+    "captions": [
+      "Trois jeunes sont près d’un filet. Deux tiennent une raquette."
+    ]
+  },
+  {
+    "id": "choisir-un-parcours-de-course",
+    "title": "Choisir où courir ensemble",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-un-parcours-de-course.webp"
+    ],
+    "description": "Deux jeunes regardent un plan avec des parcours de couleur. Une piste de course se trouve derrière eux.",
+    "questions": [
+      "Où sont les deux jeunes ?",
+      "Que montre le plan ?",
+      "Quel parcours choisir si l’on commence à courir ?"
+    ],
+    "learner": "un élève qui connaît les parcours",
+    "partner": "une camarade qui court pour la première fois",
+    "place": "près de la piste",
+    "task": "Proposez le parcours le plus court. Convenez d’un endroit où vous arrêter.",
+    "model": "On commence par le petit parcours rouge ? Ensuite, on se retrouve au banc près de la piste.",
+    "reply": "D’accord. Je préfère le petit tour pour commencer.",
+    "captions": [
+      "Deux jeunes regardent un plan avec des parcours de couleur. Une piste de course se trouve derrière eux."
+    ]
+  },
+  {
+    "id": "boire-apres-un-entrainement",
+    "title": "Prévoir une pause pendant l’entraînement",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-boire-apres-un-entrainement.webp"
+    ],
+    "description": "Des élèves font une pause près d’un terrain. Une élève est assise devant une gourde.",
+    "questions": [
+      "Où sont les élèves ?",
+      "Que voyez-vous près de l’élève assise ?",
+      "Que peuvent-ils faire pour bien reprendre après la pause ?"
+    ],
+    "learner": "un élève qui propose une pause",
+    "partner": "une camarade qui veut encore courir",
+    "place": "près du terrain",
+    "task": "Proposez de boire et de faire une pause de cinq minutes. Dites à quel endroit vous reprenez.",
+    "model": "On boit un peu et on se repose cinq minutes ? On repart du banc.",
+    "reply": "D’accord. Je préviens les autres qu’on reprend dans cinq minutes.",
+    "captions": [
+      "Des élèves font une pause près d’un terrain. Une élève est assise devant une gourde."
+    ]
   }
 ]

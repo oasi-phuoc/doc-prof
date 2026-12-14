@@ -274,5 +274,257 @@
       "Ils mettent leurs affaires d’hiver.",
       "Ils marchent sur le chemin enneigé."
     ]
+  },
+  {
+    "id": "deplacer-le-cours-de-sport-quand-il-fait-tres-chaud",
+    "title": "Jouer au basket à l’abri de la chaleur",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-deplacer-le-cours-de-sport-quand-il-fait-tres-chaud-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-deplacer-le-cours-de-sport-quand-il-fait-tres-chaud-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-deplacer-le-cours-de-sport-quand-il-fait-tres-chaud-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-deplacer-le-cours-de-sport-quand-il-fait-tres-chaud-04.webp"
+    ],
+    "description": "Les élèves arrivent sur le terrain au soleil. Ils regardent l’entrée de la salle. Ils emportent leur ballon et leurs gourdes. Ils jouent dans le gymnase.",
+    "questions": [
+      "Quel temps fait-il sur le terrain ?",
+      "Quels objets les élèves transportent-ils ?",
+      "Où jouent-ils à la fin ?"
+    ],
+    "learner": "une élève qui va jouer au basket",
+    "partner": "un camarade qui connaît le gymnase",
+    "place": "sur le terrain de sport",
+    "task": "Dites qu’il fait trop chaud. Proposez un autre endroit pour jouer.",
+    "model": "Il fait trop chaud ici. On joue dans le gymnase ?",
+    "reply": "Oui. Prends ta gourde, on y va.",
+    "captions": [
+      "Les élèves arrivent sur le terrain au soleil.",
+      "Ils regardent l’entrée de la salle.",
+      "Ils emportent leur ballon et leurs gourdes.",
+      "Ils jouent dans le gymnase."
+    ]
+  },
+  {
+    "id": "proteger-un-dessin-du-vent",
+    "title": "Protéger un dessin quand il y a du vent",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-proteger-un-dessin-du-vent-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-proteger-un-dessin-du-vent-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-proteger-un-dessin-du-vent-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-proteger-un-dessin-du-vent-04.webp"
+    ],
+    "description": "Les deux élèves transportent un dessin dans la cour. Le vent soulève un côté du papier. Les élèves rangent le dessin dans une chemise. Ils montrent le dessin en classe.",
+    "questions": [
+      "Que transportent les deux élèves ?",
+      "Qu’est-ce qui soulève le papier ?",
+      "Où mettent-ils le dessin pour le protéger ?"
+    ],
+    "learner": "une élève qui transporte un dessin",
+    "partner": "un camarade qui tient l’autre côté",
+    "place": "dans la cour de l’école",
+    "task": "Dites ce que fait le vent. Proposez une façon de protéger le dessin.",
+    "model": "Il y a beaucoup de vent. On met le dessin dans la chemise ?",
+    "reply": "Oui. Comme ça, on peut le porter jusqu’à la classe.",
+    "captions": [
+      "Les deux élèves transportent un dessin dans la cour.",
+      "Le vent soulève un côté du papier.",
+      "Les élèves rangent le dessin dans une chemise.",
+      "Ils montrent le dessin en classe."
+    ]
+  },
+  {
+    "id": "deplacer-le-repas-a-l-abri",
+    "title": "Déplacer un repas à l’abri de la pluie",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-deplacer-le-repas-a-l-abri-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-deplacer-le-repas-a-l-abri-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-deplacer-le-repas-a-l-abri-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-deplacer-le-repas-a-l-abri-04.webp"
+    ],
+    "description": "Les élèves posent leurs boîtes de repas sur la table dehors. Les premières gouttes tombent sur la table. Ils emportent leurs repas sous l’abri. Ils mangent à l’abri pendant la pluie.",
+    "questions": [
+      "Que posent-ils sur la table ?",
+      "Quel temps fait-il ensuite ?",
+      "Où mangent-ils à la fin ?"
+    ],
+    "learner": "une élève qui mange dehors",
+    "partner": "un camarade qui trouve une place sous l’abri",
+    "place": "dans le jardin de l’école",
+    "task": "Dites ce qui change avec le temps. Proposez un autre endroit pour manger.",
+    "model": "Il commence à pleuvoir. On va manger sous l’abri ?",
+    "reply": "Oui, il y a une table libre sous l’abri.",
+    "captions": [
+      "Les élèves posent leurs boîtes de repas sur la table dehors.",
+      "Les premières gouttes tombent sur la table.",
+      "Ils emportent leurs repas sous l’abri.",
+      "Ils mangent à l’abri pendant la pluie."
+    ]
+  },
+  {
+    "id": "suivre-la-fonte-de-la-neige-au-printemps",
+    "title": "Observer la fonte de la neige au printemps",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-suivre-la-fonte-de-la-neige-au-printemps-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-suivre-la-fonte-de-la-neige-au-printemps-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-suivre-la-fonte-de-la-neige-au-printemps-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-suivre-la-fonte-de-la-neige-au-printemps-04.webp"
+    ],
+    "description": "Les élèves regardent un reste de neige dans le jardin. Le soleil fait fondre la neige. Ils observent l’eau et les jeunes feuilles. Ils dessinent les pousses.",
+    "questions": [
+      "Que reste-t-il près du bac ?",
+      "Qu’est-ce qui apparaît quand la neige fond ?",
+      "Que dessinent les élèves ?"
+    ],
+    "learner": "un élève qui observe le jardin",
+    "partner": "une camarade qui note les changements",
+    "place": "au jardin de l’école",
+    "task": "Dites ce qui change quand il fait plus chaud. Nommez la saison.",
+    "model": "La neige fond. Je vois de petites feuilles. C’est le printemps.",
+    "reply": "Oui, regardons les pousses dans le bac.",
+    "captions": [
+      "Les élèves regardent un reste de neige dans le jardin.",
+      "Le soleil fait fondre la neige.",
+      "Ils observent l’eau et les jeunes feuilles.",
+      "Ils dessinent les pousses."
+    ]
+  },
+  {
+    "id": "sortir-apres-l-orage",
+    "title": "Attendre la fin de l’orage pour sortir",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-sortir-apres-l-orage-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-sortir-apres-l-orage-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-sortir-apres-l-orage-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-sortir-apres-l-orage-04.webp"
+    ],
+    "description": "Les élèves regardent la pluie et les nuages sombres. Ils attendent sur un banc à l’intérieur. Ils voient que la pluie s’arrête. Ils sortent et contournent une flaque.",
+    "questions": [
+      "Quel temps fait-il sur la première image ?",
+      "Où les élèves attendent-ils ?",
+      "Qu’évitent-ils quand ils sortent ?"
+    ],
+    "learner": "une élève qui attend pour rentrer",
+    "partner": "un camarade qui regarde dehors",
+    "place": "à l’entrée de l’école",
+    "task": "Dites pourquoi vous attendez. Demandez si vous pouvez sortir maintenant.",
+    "model": "J’attends parce qu’il pleut fort. Il ne pleut plus ? On peut sortir ?",
+    "reply": "Oui, la pluie s’arrête. Attention à la flaque.",
+    "captions": [
+      "Les élèves regardent la pluie et les nuages sombres.",
+      "Ils attendent sur un banc à l’intérieur.",
+      "Ils voient que la pluie s’arrête.",
+      "Ils sortent et contournent une flaque."
+    ]
+  },
+  {
+    "id": "ramasser-les-feuilles-d-automne",
+    "title": "Ramasser des feuilles d’automne",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-ramasser-les-feuilles-d-automne-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ramasser-les-feuilles-d-automne-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ramasser-les-feuilles-d-automne-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ramasser-les-feuilles-d-automne-04.webp"
+    ],
+    "description": "Les élèves arrivent dans une cour couverte de feuilles. Le vent fait voler les feuilles. Les élèves mettent des feuilles dans une boîte. Ils étalent les feuilles dans la classe.",
+    "questions": [
+      "De quelles couleurs sont les feuilles ?",
+      "Qu’est-ce qui fait voler les feuilles ?",
+      "Où les deux élèves posent-ils les feuilles à la fin ?"
+    ],
+    "learner": "une élève qui collecte des feuilles",
+    "partner": "un camarade du cours d’arts",
+    "place": "dans la cour de l’école",
+    "task": "Dites quelle saison vous voyez. Proposez de trier les feuilles dans la classe.",
+    "model": "C’est l’automne. Il y a du vent. On trie les feuilles en classe ?",
+    "reply": "Oui. On garde les feuilles jaunes et rouges.",
+    "captions": [
+      "Les élèves arrivent dans une cour couverte de feuilles.",
+      "Le vent fait voler les feuilles.",
+      "Les élèves mettent des feuilles dans une boîte.",
+      "Ils étalent les feuilles dans la classe."
+    ]
+  },
+  {
+    "id": "se-proteger-du-soleil-en-sortie",
+    "title": "Se protéger du soleil avant une sortie",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-proteger-du-soleil-en-sortie-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-proteger-du-soleil-en-sortie-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-proteger-du-soleil-en-sortie-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-proteger-du-soleil-en-sortie-04.webp"
+    ],
+    "description": "Deux élèves sortent avec une gourde. Il y a du soleil. L’une montre une casquette. Avec leur chapeau, elles remplissent leur gourde à la fontaine. Elles boivent de l’eau à l’ombre.",
+    "questions": [
+      "Quel temps fait-il ?",
+      "Qu’ont les élèves sur la tête ?",
+      "Où s’assoient-elles pour boire ?"
+    ],
+    "learner": "une élève qui part en sortie",
+    "partner": "une camarade qui vous conseille",
+    "place": "près de la fontaine de l’école",
+    "task": "Dites le temps qu’il fait. Demandez ce qu’il faut prendre quand il fait chaud.",
+    "model": "Il fait chaud. Je prends ma gourde et ma casquette ?",
+    "reply": "Oui. On peut aussi attendre à l’ombre.",
+    "captions": [
+      "Deux élèves sortent avec une gourde.",
+      "Il y a du soleil. L’une montre une casquette.",
+      "Avec leur chapeau, elles remplissent leur gourde à la fontaine.",
+      "Elles boivent de l’eau à l’ombre."
+    ]
+  },
+  {
+    "id": "observer-les-premieres-fleurs",
+    "title": "Observer les premières fleurs du printemps",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-observer-les-premieres-fleurs-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-observer-les-premieres-fleurs-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-observer-les-premieres-fleurs-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-observer-les-premieres-fleurs-04.webp"
+    ],
+    "description": "Les élèves entrent dans le jardin de l’école. Le garçon montre une fleur jaune. L’élève observe les pousses avec une loupe. Ils dessinent la fleur dans un cahier.",
+    "questions": [
+      "Où vont les deux élèves ?",
+      "De quelle couleur est la fleur ?",
+      "Avec quel objet la fille regarde-t-elle les pousses ?"
+    ],
+    "learner": "une élève qui observe les plantes",
+    "partner": "un camarade qui prépare le dessin",
+    "place": "au jardin de l’école",
+    "task": "Nommez la saison. Dites ce que vous voyez dans le jardin.",
+    "model": "C’est le printemps. Je vois une petite fleur jaune. On la dessine ?",
+    "reply": "Oui. Je dessine aussi les feuilles.",
+    "captions": [
+      "Les élèves entrent dans le jardin de l’école.",
+      "Le garçon montre une fleur jaune.",
+      "L’élève observe les pousses avec une loupe.",
+      "Ils dessinent la fleur dans un cahier."
+    ]
+  },
+  {
+    "id": "adapter-le-trajet-dans-le-brouillard",
+    "title": "Prendre un chemin visible dans le brouillard",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-adapter-le-trajet-dans-le-brouillard-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-adapter-le-trajet-dans-le-brouillard-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-adapter-le-trajet-dans-le-brouillard-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-adapter-le-trajet-dans-le-brouillard-04.webp"
+    ],
+    "description": "Les élèves sortent et voient le brouillard. Elles regardent le petit chemin puis le trottoir. Elles rejoignent la partie éclairée. Elles avancent sur le trottoir.",
+    "questions": [
+      "Quel temps fait-il ?",
+      "Qu’est-ce qui éclaire le trottoir ?",
+      "Quel chemin les élèves prennent-elles ?"
+    ],
+    "learner": "une élève qui rentre à pied",
+    "partner": "une camarade qui connaît les chemins",
+    "place": "devant l’école",
+    "task": "Dites ce que vous voyez. Proposez de prendre le chemin éclairé.",
+    "model": "Il y a du brouillard. Je ne vois pas bien le petit chemin. On prend le trottoir ?",
+    "reply": "Oui, il y a des lampes le long du trottoir.",
+    "captions": [
+      "Les élèves sortent et voient le brouillard.",
+      "Elles regardent le petit chemin puis le trottoir.",
+      "Elles rejoignent la partie éclairée.",
+      "Elles avancent sur le trottoir."
+    ]
   }
 ]

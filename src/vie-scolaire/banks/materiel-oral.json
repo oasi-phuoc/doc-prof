@@ -42,5 +42,89 @@
     "task": "Demandez où sont le pinceau, le papier et le gobelet.",
     "model": "Bonjour, où sont les pinceaux et le papier ? Est-ce que je peux prendre un gobelet aussi ?",
     "reply": "Oui. Le pinceau et le gobelet sont sur la grande table. Tu peux prendre une feuille dans la boîte."
+  },
+  {
+    "id": "emprunter-une-gomme-en-classe",
+    "title": "Demander une gomme à un camarade",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-une-gomme-en-classe-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-une-gomme-en-classe-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-une-gomme-en-classe-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-une-gomme-en-classe-04.webp"
+    ],
+    "description": "Une élève écrit dans son cahier. Elle cherche sa gomme dans sa trousse. Un camarade lui prête une gomme. Elle efface dans son cahier.",
+    "questions": [
+      "Où l’élève travaille-t-elle ?",
+      "Dans quoi cherche-t-elle sa gomme ?",
+      "Que lui prête son camarade ?"
+    ],
+    "learner": "une élève qui veut effacer un mot",
+    "partner": "un camarade qui a une gomme",
+    "place": "en classe",
+    "task": "Demandez une gomme. Remerciez votre camarade.",
+    "model": "Tu as une gomme, s’il te plaît ? Merci. Je te la rends après.",
+    "reply": "Oui, prends la mienne.",
+    "captions": [
+      "Une élève écrit dans son cahier.",
+      "Elle cherche sa gomme dans sa trousse.",
+      "Un camarade lui prête une gomme.",
+      "Elle efface dans son cahier."
+    ]
+  },
+  {
+    "id": "choisir-une-regle-pour-tracer",
+    "title": "Choisir l’outil pour tracer un trait",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-une-regle-pour-tracer-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-une-regle-pour-tracer-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-une-regle-pour-tracer-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-une-regle-pour-tracer-04.webp"
+    ],
+    "description": "Deux élèves ouvrent un sac de matériel. Ils posent une règle, un crayon et de la colle sur la table. L’élève tend la règle à son camarade. Il trace un trait droit sur sa feuille.",
+    "questions": [
+      "Que contiennent les affaires du sac ?",
+      "Quel outil l’élève tend-elle ?",
+      "Que dessine le garçon avec la règle ?"
+    ],
+    "learner": "un élève qui doit tracer un trait droit",
+    "partner": "une camarade qui a le matériel",
+    "place": "à la table de classe",
+    "task": "Demandez l’outil qu’il faut pour tracer un trait droit. Remerciez votre camarade.",
+    "model": "Je prends la règle pour tracer le trait ? Merci.",
+    "reply": "Oui. Tiens la règle avec une main et trace avec le crayon.",
+    "captions": [
+      "Deux élèves ouvrent un sac de matériel.",
+      "Ils posent une règle, un crayon et de la colle sur la table.",
+      "L’élève tend la règle à son camarade.",
+      "Il trace un trait droit sur sa feuille."
+    ]
+  },
+  {
+    "id": "remplacer-une-mine-cassee",
+    "title": "Tailler un crayon dont la mine est cassée",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-remplacer-une-mine-cassee-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-remplacer-une-mine-cassee-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-remplacer-une-mine-cassee-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-remplacer-une-mine-cassee-04.webp"
+    ],
+    "description": "Une élève dessine dans son carnet. Elle montre son crayon à son camarade. Il lui tend un taille-crayon. Elle taille son crayon près de la corbeille.",
+    "questions": [
+      "Que fait l’élève au début ?",
+      "Quel outil son camarade lui prête-t-il ?",
+      "Où taille-t-elle son crayon ?"
+    ],
+    "learner": "une élève dont le crayon est cassé",
+    "partner": "un camarade qui a un taille-crayon",
+    "place": "dans la classe",
+    "task": "Dites que la mine est cassée. Demandez un taille-crayon.",
+    "model": "La mine de mon crayon est cassée. Tu as un taille-crayon ?",
+    "reply": "Oui, prends-le. Tu peux tailler le crayon au-dessus de la corbeille.",
+    "captions": [
+      "Une élève dessine dans son carnet.",
+      "Elle montre son crayon à son camarade.",
+      "Il lui tend un taille-crayon.",
+      "Elle taille son crayon près de la corbeille."
+    ]
   }
 ]

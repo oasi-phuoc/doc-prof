@@ -27,11 +27,26 @@
     "model": "Bonjour, j’ai trouvé cette écharpe verte sur le banc du vestiaire. Je peux la laisser ici ?",
     "reply": "Oui, merci. On va la rendre à la personne qui la cherche.",
     "dialogue": [
-      { "locuteur": "eleve", "texte": "Bonjour, j’ai trouvé cette écharpe verte sur le banc du vestiaire. Je peux la laisser ici ?" },
-      { "locuteur": "examinateur", "texte": "Oui, merci. Elle est facile à reconnaître ?" },
-      { "locuteur": "eleve", "texte": "Oui. Elle est verte avec deux rayures claires." },
-      { "locuteur": "examinateur", "texte": "D’accord. On va la rendre à la personne qui la cherche." },
-      { "locuteur": "eleve", "texte": "Merci. Bonne journée !" }
+      {
+        "locuteur": "eleve",
+        "texte": "Bonjour, j’ai trouvé cette écharpe verte sur le banc du vestiaire. Je peux la laisser ici ?"
+      },
+      {
+        "locuteur": "examinateur",
+        "texte": "Oui, merci. Elle est facile à reconnaître ?"
+      },
+      {
+        "locuteur": "eleve",
+        "texte": "Oui. Elle est verte avec deux rayures claires."
+      },
+      {
+        "locuteur": "examinateur",
+        "texte": "D’accord. On va la rendre à la personne qui la cherche."
+      },
+      {
+        "locuteur": "eleve",
+        "texte": "Merci. Bonne journée !"
+      }
     ]
   },
   {
@@ -56,10 +71,134 @@
     "model": "Bonjour, où est-ce que je mets mon téléphone ? Dans cette case ? C’est fait, je suis prête.",
     "reply": "Oui, dans cette case. Merci. Tu peux t’asseoir et ouvrir ton cahier.",
     "dialogue": [
-      { "locuteur": "eleve", "texte": "Bonjour. Où est-ce que je mets mon téléphone ?" },
-      { "locuteur": "examinateur", "texte": "Tu peux le mettre ici, dans cette case." },
-      { "locuteur": "eleve", "texte": "D’accord. C’est fait. Je suis prête." },
-      { "locuteur": "examinateur", "texte": "Merci. Tu peux t’asseoir et ouvrir ton cahier." }
+      {
+        "locuteur": "eleve",
+        "texte": "Bonjour. Où est-ce que je mets mon téléphone ?"
+      },
+      {
+        "locuteur": "examinateur",
+        "texte": "Tu peux le mettre ici, dans cette case."
+      },
+      {
+        "locuteur": "eleve",
+        "texte": "D’accord. C’est fait. Je suis prête."
+      },
+      {
+        "locuteur": "examinateur",
+        "texte": "Merci. Tu peux t’asseoir et ouvrir ton cahier."
+      }
+    ]
+  },
+  {
+    "id": "parler-doucement-a-la-bibliotheque",
+    "title": "Parler à voix basse à la bibliothèque",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-parler-doucement-a-la-bibliotheque-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-parler-doucement-a-la-bibliotheque-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-parler-doucement-a-la-bibliotheque-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-parler-doucement-a-la-bibliotheque-04.webp"
+    ],
+    "description": "Deux élèves arrivent à la bibliothèque. Ils parlent debout entre les tables. La bibliothécaire leur demande de parler doucement. Ils s’assoient et parlent à voix basse.",
+    "questions": [
+      "Où entrent les élèves ?",
+      "Quel geste fait la bibliothécaire ?",
+      "Que font les élèves à la fin ?"
+    ],
+    "learner": "un élève qui arrive avec un camarade",
+    "partner": "la bibliothécaire",
+    "place": "à la bibliothèque",
+    "task": "Excusez-vous. Demandez où vous pouvez lire ensemble.",
+    "model": "Excusez-moi. Où est-ce qu’on peut lire ensemble ?",
+    "reply": "Vous pouvez vous asseoir ici et parler doucement.",
+    "captions": [
+      "Deux élèves arrivent à la bibliothèque.",
+      "Ils parlent debout entre les tables.",
+      "La bibliothécaire leur demande de parler doucement.",
+      "Ils s’assoient et parlent à voix basse."
+    ]
+  },
+  {
+    "id": "degager-le-passage-entre-les-tables",
+    "title": "Laisser le passage libre entre les tables",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-degager-le-passage-entre-les-tables-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-degager-le-passage-entre-les-tables-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-degager-le-passage-entre-les-tables-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-degager-le-passage-entre-les-tables-04.webp"
+    ],
+    "description": "Deux élèves arrivent à la porte de la classe. Une élève voit un sac dans le passage. Son camarade enlève le sac. L’élève peut passer entre les tables.",
+    "questions": [
+      "Où se trouvent les élèves au début ?",
+      "Quel objet bloque le passage ?",
+      "Que fait le garçon avec le sac ?"
+    ],
+    "learner": "une élève qui veut passer",
+    "partner": "un camarade qui a posé son sac par terre",
+    "place": "en classe",
+    "task": "Demandez à votre camarade de déplacer son sac. Dites pourquoi.",
+    "model": "Tu peux déplacer ton sac ? J’ai besoin de passer.",
+    "reply": "Oui. Je le mets sous ma table.",
+    "captions": [
+      "Deux élèves arrivent à la porte de la classe.",
+      "Une élève voit un sac dans le passage.",
+      "Son camarade enlève le sac.",
+      "L’élève peut passer entre les tables."
+    ]
+  },
+  {
+    "id": "garder-la-sortie-de-secours-libre",
+    "title": "Garder la sortie de secours libre",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-garder-la-sortie-de-secours-libre-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-garder-la-sortie-de-secours-libre-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-garder-la-sortie-de-secours-libre-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-garder-la-sortie-de-secours-libre-04.webp"
+    ],
+    "description": "Deux élèves apportent un carton dans le couloir. L’un pose le carton devant la porte rouge. L’autre montre une étagère. Les deux élèves rangent le carton sur l’étagère.",
+    "questions": [
+      "Que transportent les élèves ?",
+      "De quelle couleur est la porte ?",
+      "Où mettent-ils le carton à la fin ?"
+    ],
+    "learner": "une élève qui voit le carton devant la porte",
+    "partner": "un élève qui a apporté le carton",
+    "place": "dans le couloir",
+    "task": "Demandez de libérer la sortie. Indiquez un autre endroit pour le carton.",
+    "model": "Tu peux enlever le carton ? La sortie doit rester libre. Mets-le sur l’étagère.",
+    "reply": "D’accord. Aide-moi à le porter.",
+    "captions": [
+      "Deux élèves apportent un carton dans le couloir.",
+      "L’un pose le carton devant la porte rouge.",
+      "L’autre montre une étagère.",
+      "Les deux élèves rangent le carton sur l’étagère."
+    ]
+  },
+  {
+    "id": "ranger-sa-trottinette-dehors",
+    "title": "Ranger sa trottinette à l’extérieur",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-sa-trottinette-dehors-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-sa-trottinette-dehors-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-sa-trottinette-dehors-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-sa-trottinette-dehors-04.webp"
+    ],
+    "description": "Un élève arrive avec sa trottinette. Une adulte lui montre un endroit dehors. Ils vont près du support à vélos. L’élève laisse sa trottinette au support.",
+    "questions": [
+      "Avec quoi l’élève arrive-t-il ?",
+      "Que montre l’adulte ?",
+      "Où reste la trottinette ?"
+    ],
+    "learner": "un élève qui arrive en trottinette",
+    "partner": "une adulte à l’entrée de l’école",
+    "place": "devant l’école",
+    "task": "Demandez où ranger la trottinette. Répétez l’endroit.",
+    "model": "Je laisse ma trottinette où ? D’accord, au support dehors.",
+    "reply": "Laisse-la près des vélos, dehors.",
+    "captions": [
+      "Un élève arrive avec sa trottinette.",
+      "Une adulte lui montre un endroit dehors.",
+      "Ils vont près du support à vélos.",
+      "L’élève laisse sa trottinette au support."
     ]
   }
 ]

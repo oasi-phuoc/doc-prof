@@ -55,5 +55,93 @@
     "task": "Demandez une enveloppe où la feuille entre sans pli, puis demandez le prix.",
     "model": "Bonjour, je dois envoyer cette feuille sans la plier. Est-ce qu’elle entre dans la grande enveloppe ? Combien coûte cette enveloppe ?",
     "reply": "Oui, cette grande enveloppe convient. Elle coûte un franc cinquante."
+  },
+  {
+    "id": "comparer-deux-trousses",
+    "title": "Comparer deux trousses",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-comparer-deux-trousses.webp"
+    ],
+    "description": "Une cliente ouvre une trousse bleue. La vendeuse lui présente une trousse grise.",
+    "questions": [
+      "De quelles couleurs sont les trousses ?",
+      "Qu’est-ce que la cliente regarde ?",
+      "Qu’est-ce qui peut l’aider à choisir sa trousse ?"
+    ],
+    "learner": "une cliente qui cherche une trousse",
+    "partner": "la vendeuse",
+    "place": "dans une papeterie",
+    "task": "Comparez la taille des trousses. Demandez un modèle qui peut contenir vos crayons.",
+    "model": "Mes crayons sont assez longs. Est-ce que la trousse bleue est plus grande que la grise ?",
+    "reply": "Oui, la bleue est plus longue et sa poche est plus large.",
+    "captions": [
+      "Une cliente ouvre une trousse bleue. La vendeuse lui présente une trousse grise."
+    ]
+  },
+  {
+    "id": "choisir-des-feuilles-de-couleur",
+    "title": "Choisir du papier de couleur",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-des-feuilles-de-couleur.webp"
+    ],
+    "description": "Deux clients montrent une feuille verte à une vendeuse. Des feuilles de plusieurs couleurs sont sur le comptoir.",
+    "questions": [
+      "Quelles couleurs voyez-vous ?",
+      "Quelle feuille le client tient-il ?",
+      "Que peuvent demander les clients pour comparer les feuilles ?"
+    ],
+    "learner": "un élève qui prépare une affiche",
+    "partner": "la vendeuse",
+    "place": "au rayon papier",
+    "task": "Demandez une feuille verte et une feuille rose. Vérifiez qu’elles ont la même taille.",
+    "model": "Je cherche du vert et du rose pour une affiche. Est-ce que ces deux feuilles ont la même taille ?",
+    "reply": "Oui, elles sont au même format. Vous pouvez les poser côte à côte.",
+    "captions": [
+      "Deux clients montrent une feuille verte à une vendeuse. Des feuilles de plusieurs couleurs sont sur le comptoir."
+    ]
+  },
+  {
+    "id": "essayer-un-stylo-avant-d-acheter",
+    "title": "Essayer un stylo avant de l’acheter",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-essayer-un-stylo-avant-d-acheter.webp"
+    ],
+    "description": "Une cliente et le vendeur écrivent sur des feuilles. Plusieurs stylos sont sur le comptoir.",
+    "questions": [
+      "Quels articles essaient-ils ?",
+      "Sur quoi écrivent-ils ?",
+      "Quelles différences peuvent-ils observer entre deux stylos ?"
+    ],
+    "learner": "une cliente qui écrit chaque jour",
+    "partner": "un vendeur qui propose deux stylos",
+    "place": "au rayon des stylos",
+    "task": "Demandez à essayer les deux stylos. Expliquez quel trait vous préférez.",
+    "model": "Je peux les essayer sur cette feuille ? Je préfère celui qui fait un trait fin.",
+    "reply": "Bien sûr. Le trait du stylo bleu est le plus fin.",
+    "captions": [
+      "Une cliente et le vendeur écrivent sur des feuilles. Plusieurs stylos sont sur le comptoir."
+    ]
+  },
+  {
+    "id": "demander-un-papier-plus-epais",
+    "title": "Demander un papier plus épais",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-un-papier-plus-epais.webp"
+    ],
+    "description": "Un client montre une feuille blanche à une vendeuse. Elle ouvre un grand tiroir.",
+    "questions": [
+      "Que tient le client ?",
+      "Où la vendeuse cherche-t-elle le papier ?",
+      "Quel papier choisir pour dessiner avec beaucoup d’eau ?"
+    ],
+    "learner": "un élève qui va peindre",
+    "partner": "une vendeuse qui connaît le papier",
+    "place": "dans une papeterie",
+    "task": "Expliquez que le papier doit résister à l’eau. Demandez si vous pouvez acheter cinq feuilles.",
+    "model": "Je peins avec de l’eau. Avez-vous du papier plus épais ? Il me faudrait cinq feuilles.",
+    "reply": "Oui. Ce papier est prévu pour l’aquarelle. Nous le vendons aussi à la feuille.",
+    "captions": [
+      "Un client montre une feuille blanche à une vendeuse. Elle ouvre un grand tiroir."
+    ]
   }
 ]

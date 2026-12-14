@@ -414,5 +414,201 @@
       "Ils tournent la page.",
       "Ils marquent la nouvelle page."
     ]
+  },
+  {
+    "id": "marquer-la-date-du-tournoi",
+    "title": "Noter la date d’un tournoi de basket",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-marquer-la-date-du-tournoi-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-marquer-la-date-du-tournoi-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-marquer-la-date-du-tournoi-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-marquer-la-date-du-tournoi-04.webp"
+    ],
+    "description": "Les deux élèves arrivent au gymnase avec un ballon. L’élève regarde le calendrier du gymnase. Les deux élèves vérifient un jour dans un agenda. Le garçon écrit la date sur le banc.",
+    "questions": [
+      "Quel objet les élèves apportent-ils ?",
+      "Où est accroché le calendrier ?",
+      "Que fait le garçon sur la dernière image ?"
+    ],
+    "learner": "une élève de l’équipe de basket",
+    "partner": "un coéquipier qui a les dates",
+    "place": "au gymnase",
+    "task": "Demandez la date du tournoi. Répétez le jour et le mois.",
+    "model": "Le tournoi, c’est quand ? Le 19 avril, d’accord. Je note le 19 avril.",
+    "reply": "Le tournoi, c’est le 19 avril.",
+    "captions": [
+      "Les deux élèves arrivent au gymnase avec un ballon.",
+      "L’élève regarde le calendrier du gymnase.",
+      "Les deux élèves vérifient un jour dans un agenda.",
+      "Le garçon écrit la date sur le banc."
+    ]
+  },
+  {
+    "id": "organiser-l-arrosage-des-plantes",
+    "title": "Choisir les jours d’arrosage des plantes",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-organiser-l-arrosage-des-plantes-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-organiser-l-arrosage-des-plantes-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-organiser-l-arrosage-des-plantes-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-organiser-l-arrosage-des-plantes-04.webp"
+    ],
+    "description": "Les élèves observent les plantes dans la serre. Ils posent un arrosoir à côté des pots. Ils marquent un jour sur le calendrier. L’élève tend l’arrosoir à son camarade.",
+    "questions": [
+      "Que regardent les deux élèves dans la serre ?",
+      "Quel objet utilisent-ils pour arroser ?",
+      "Que font-ils avec le calendrier ?"
+    ],
+    "learner": "une élève qui arrose les plantes",
+    "partner": "un camarade qui peut arroser le vendredi",
+    "place": "dans la serre de l’école",
+    "task": "Choisissez deux jours pour arroser les plantes. Dites quel jour vous pouvez venir.",
+    "model": "Je peux venir mardi. Tu peux arroser vendredi ? Alors, moi mardi et toi vendredi.",
+    "reply": "Oui, je peux arroser vendredi.",
+    "captions": [
+      "Les élèves observent les plantes dans la serre.",
+      "Ils posent un arrosoir à côté des pots.",
+      "Ils marquent un jour sur le calendrier.",
+      "L’élève tend l’arrosoir à son camarade."
+    ]
+  },
+  {
+    "id": "planifier-la-collecte-du-papier",
+    "title": "Choisir le jour de la collecte du papier",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-planifier-la-collecte-du-papier-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-planifier-la-collecte-du-papier-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-planifier-la-collecte-du-papier-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-planifier-la-collecte-du-papier-04.webp"
+    ],
+    "description": "Les élèves rassemblent des feuilles dans un carton. Ils posent le carton près d’un tableau des jours. Ils marquent le jour de la collecte. Ils portent le carton au point de collecte.",
+    "questions": [
+      "Qu’est-ce que les élèves mettent dans le carton ?",
+      "Quel objet regardent-ils pour choisir un jour ?",
+      "Que font-ils ensemble à la fin ?"
+    ],
+    "learner": "un élève qui range le papier",
+    "partner": "une camarade qui organise la collecte",
+    "place": "dans la salle de classe",
+    "task": "Demandez quel jour il faut apporter le papier. Confirmez le jour.",
+    "model": "On apporte le papier lundi ? D’accord, mercredi matin.",
+    "reply": "Non, mercredi matin, avant le cours.",
+    "captions": [
+      "Les élèves rassemblent des feuilles dans un carton.",
+      "Ils posent le carton près d’un tableau des jours.",
+      "Ils marquent le jour de la collecte.",
+      "Ils portent le carton au point de collecte."
+    ]
+  },
+  {
+    "id": "choisir-la-date-de-la-photo-de-classe",
+    "title": "Fixer la date de la photo de classe",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-la-date-de-la-photo-de-classe-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-la-date-de-la-photo-de-classe-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-la-date-de-la-photo-de-classe-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-la-date-de-la-photo-de-classe-04.webp"
+    ],
+    "description": "Les élèves regardent une photo de groupe. Ils préparent l’appareil et regardent le calendrier. Ils marquent la date de la photo. Le groupe pose devant l’appareil.",
+    "questions": [
+      "Que regardent les deux élèves au début ?",
+      "Que tient le garçon près du calendrier ?",
+      "Que préparent-ils devant le groupe ?"
+    ],
+    "learner": "une élève qui prévient sa classe",
+    "partner": "un camarade qui organise la photo",
+    "place": "dans la salle de classe",
+    "task": "Demandez la date de la photo de classe. Répétez la date à annoncer.",
+    "model": "La photo de classe, c’est quand ? Le 3 décembre ? D’accord, je préviens la classe.",
+    "reply": "C’est le 3 décembre.",
+    "captions": [
+      "Les élèves regardent une photo de groupe.",
+      "Ils préparent l’appareil et regardent le calendrier.",
+      "Ils marquent la date de la photo.",
+      "Le groupe pose devant l’appareil."
+    ]
+  },
+  {
+    "id": "choisir-les-jours-de-distribution-des-brochures",
+    "title": "Choisir deux jours de distribution des brochures",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-les-jours-de-distribution-des-brochures-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-les-jours-de-distribution-des-brochures-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-les-jours-de-distribution-des-brochures-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-les-jours-de-distribution-des-brochures-04.webp"
+    ],
+    "description": "Deux élèves rassemblent des brochures. Ils ouvrent un calendrier de table. Ils repèrent deux jours. Il note un jour et sa camarade met une brochure sur le présentoir.",
+    "questions": [
+      "Que rassemblent les élèves ?",
+      "Que regardent-ils pour choisir les jours ?",
+      "Où l’élève met-elle les brochures ?"
+    ],
+    "learner": "une élève qui met les brochures à disposition",
+    "partner": "un camarade qui aide aussi à les distribuer",
+    "place": "dans le hall",
+    "task": "Proposez de distribuer des brochures lundi. Demandez quel deuxième jour est possible.",
+    "model": "Je peux distribuer les brochures lundi. Tu peux le faire quel autre jour ?",
+    "reply": "Je peux le faire mercredi. Je note les deux jours.",
+    "captions": [
+      "Deux élèves rassemblent des brochures.",
+      "Ils ouvrent un calendrier de table.",
+      "Ils repèrent deux jours.",
+      "Il note un jour et sa camarade met une brochure sur le présentoir."
+    ]
+  },
+  {
+    "id": "dater-la-bourse-aux-livres",
+    "title": "Fixer la date d’une bourse aux livres",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-dater-la-bourse-aux-livres-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-dater-la-bourse-aux-livres-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-dater-la-bourse-aux-livres-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-dater-la-bourse-aux-livres-04.webp"
+    ],
+    "description": "Les élèves apportent des livres. Elles ouvrent un calendrier. Elles choisissent un jour. Elles affichent l’annonce.",
+    "questions": [
+      "Que portent les élèves ?",
+      "Sur quoi choisissent-elles un jour ?",
+      "Que mettent-elles sur le tableau ?"
+    ],
+    "learner": "une élève qui organise une bourse aux livres",
+    "partner": "une camarade qui prépare l’affiche",
+    "place": "dans le hall",
+    "task": "Proposez le 17 octobre. Confirmez la date donnée pour l’affiche.",
+    "model": "On fait la bourse le 17 octobre ? D’accord, on écrit le 19 octobre.",
+    "reply": "La salle est libre le 19 octobre.",
+    "captions": [
+      "Les élèves apportent des livres.",
+      "Elles ouvrent un calendrier.",
+      "Elles choisissent un jour.",
+      "Elles affichent l’annonce."
+    ]
+  },
+  {
+    "id": "verifier-la-date-avant-de-rendre-un-devoir",
+    "title": "Vérifier la date pour rendre un devoir",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-verifier-la-date-avant-de-rendre-un-devoir-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-verifier-la-date-avant-de-rendre-un-devoir-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-verifier-la-date-avant-de-rendre-un-devoir-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-verifier-la-date-avant-de-rendre-un-devoir-04.webp"
+    ],
+    "description": "Deux élèves regardent la feuille à rendre. Une élève montre le calendrier à sa camarade. Elles comparent le calendrier et le carnet. L’élève note la date et range sa feuille.",
+    "questions": [
+      "Quel document se passent les deux élèves ?",
+      "Quel objet aide à trouver le jour ?",
+      "Sur quoi la fille écrit-elle la date ?"
+    ],
+    "learner": "une élève qui prépare son devoir",
+    "partner": "un camarade qui connaît la date pour le rendre",
+    "place": "dans la classe",
+    "task": "Demandez si le devoir est pour lundi. Répétez la date donnée par votre camarade.",
+    "model": "Je rends le devoir lundi ? Ah, mardi 7 mai. Je note mardi 7 mai.",
+    "reply": "Le devoir est pour mardi 7 mai.",
+    "captions": [
+      "Deux élèves regardent la feuille à rendre.",
+      "Une élève montre le calendrier à sa camarade.",
+      "Elles comparent le calendrier et le carnet.",
+      "L’élève note la date et range sa feuille."
+    ]
   }
 ]

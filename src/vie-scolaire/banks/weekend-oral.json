@@ -36,5 +36,93 @@
     "task": "Proposez l’activité, précisez le jour et fixez un lieu de rendez-vous.",
     "model": "Samedi, il y a un échange de jeux à la maison de quartier. Tu veux venir avec moi ? On se retrouve à deux heures devant l’entrée ?",
     "reply": "Oui. J’apporte aussi un jeu que je n’utilise plus et je serai devant l’entrée à deux heures."
+  },
+  {
+    "id": "raconter-une-promenade-au-lac",
+    "title": "Raconter une promenade au bord du lac",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-une-promenade-au-lac.webp"
+    ],
+    "description": "Une élève montre à son amie la photo d’un lac. Elles sont assises ensemble après le week-end.",
+    "questions": [
+      "Que montre la photo ?",
+      "À qui l’élève montre-t-elle la photo ?",
+      "Que peut-elle raconter sur la promenade ?"
+    ],
+    "learner": "une élève qui a marché au bord du lac",
+    "partner": "une amie qui demande des nouvelles",
+    "place": "à l’école, après le week-end",
+    "task": "Racontez la promenade en trois étapes. Dites quel moment vous avez préféré.",
+    "model": "Samedi, j’ai pris le train avec mon frère. On a marché jusqu’au lac. J’ai surtout aimé le pique-nique près de l’eau.",
+    "reply": "Ça donne envie. Vous êtes restés longtemps au bord du lac ?",
+    "captions": [
+      "Une élève montre à son amie la photo d’un lac. Elles sont assises ensemble après le week-end."
+    ]
+  },
+  {
+    "id": "montrer-le-gateau-du-samedi",
+    "title": "Raconter comment on a préparé un gâteau",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-montrer-le-gateau-du-samedi.webp"
+    ],
+    "description": "Un élève montre la photo d’un gâteau à sa camarade. Ils parlent autour d’une table.",
+    "questions": [
+      "Que montre la photo ?",
+      "Quel détail de la photo décrit le gâteau ?",
+      "Que peut demander l’amie sur la préparation ?"
+    ],
+    "learner": "un élève qui a préparé un gâteau",
+    "partner": "une camarade qui aime cuisiner",
+    "place": "à l’école, le lundi",
+    "task": "Dites avec qui vous avez fait le gâteau et ce qu’il y avait dedans. Expliquez quand vous l’avez mangé.",
+    "model": "J’ai préparé un gâteau au citron avec ma sœur samedi. On l’a mangé dimanche avec nos voisins.",
+    "reply": "C’était difficile à faire ? Tu pourrais me donner la recette ?",
+    "captions": [
+      "Un élève montre la photo d’un gâteau à sa camarade. Ils parlent autour d’une table."
+    ]
+  },
+  {
+    "id": "expliquer-un-plan-annule-le-weekend",
+    "title": "Raconter un changement de programme",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-expliquer-un-plan-annule-le-weekend.webp"
+    ],
+    "description": "Un élève montre à son amie une photo avec des nuages gris. Ils discutent sur un banc.",
+    "questions": [
+      "Que voyez-vous dans le ciel de la photo ?",
+      "Où discutent les deux personnes ?",
+      "Quelle activité peut remplacer une sortie quand il pleut ?"
+    ],
+    "learner": "un élève qui a changé ses projets",
+    "partner": "une amie qui demande ce qui s’est passé",
+    "place": "dans un parc",
+    "task": "Expliquez pourquoi votre sortie a été annulée. Racontez ce que vous avez fait à la place.",
+    "model": "On voulait pique-niquer dimanche, mais il a plu. On a invité des amis à la maison et on a joué aux cartes.",
+    "reply": "Vous avez choisi un autre jour pour le pique-nique ?",
+    "captions": [
+      "Un élève montre à son amie une photo avec des nuages gris. Ils discutent sur un banc."
+    ]
+  },
+  {
+    "id": "raconter-le-match-du-weekend",
+    "title": "Raconter le match du dimanche",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-le-match-du-weekend.webp"
+    ],
+    "description": "Une élève tient la photo d’un terrain. Son camarade tient une écharpe orange. Ils parlent devant des casiers.",
+    "questions": [
+      "Que voit-on sur la photo ?",
+      "Quel objet tient le jeune ?",
+      "Quelles questions peut-il poser sur le match ?"
+    ],
+    "learner": "une élève qui a vu un match",
+    "partner": "un camarade qui n’est pas venu",
+    "place": "près des casiers",
+    "task": "Dites qui a joué et quel moment vous avez préféré. Répondez à une question sur le résultat.",
+    "model": "L’équipe du quartier a joué dimanche. Mon moment préféré, c’était le dernier but. Elle a gagné deux à un.",
+    "reply": "Tu es restée jusqu’à la fin ?",
+    "captions": [
+      "Une élève tient la photo d’un terrain. Son camarade tient une écharpe orange. Ils parlent devant des casiers."
+    ]
   }
 ]

@@ -124,5 +124,93 @@
     "captions": [
       "Trois élèves comparent deux brochures, l’une pour un musée et l’autre pour un parc. Des pièces et un carnet sont sur la table."
     ]
+  },
+  {
+    "id": "preparer-un-plan-en-cas-de-pluie",
+    "title": "Préparer un autre programme en cas de pluie",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-preparer-un-plan-en-cas-de-pluie.webp"
+    ],
+    "description": "Deux élèves comparent une carte de parc et une brochure de musée. Il pleut derrière la fenêtre.",
+    "questions": [
+      "Quels documents comparent-ils ?",
+      "Quel indice montre qu’il pleut ?",
+      "Quels critères peuvent les aider à choisir l’activité de remplacement ?"
+    ],
+    "learner": "une élève qui organise une sortie au parc",
+    "partner": "un camarade qui a trouvé une visite à l’intérieur",
+    "place": "en classe",
+    "task": "Expliquez quand le groupe choisira le musée. Dites comment informer la classe du changement.",
+    "model": "Si la pluie continue demain matin, on va au musée. Je vérifie les horaires et je préviens la classe avant qu’elle parte de chez elle.",
+    "reply": "D’accord. J’appelle le musée pour vérifier qu’ils peuvent accueillir notre groupe.",
+    "captions": [
+      "Deux élèves comparent une carte de parc et une brochure de musée. Il pleut derrière la fenêtre."
+    ]
+  },
+  {
+    "id": "annoncer-un-changement-d-heure-de-depart",
+    "title": "Annoncer la nouvelle heure de départ",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-annoncer-un-changement-d-heure-de-depart.webp"
+    ],
+    "description": "Un groupe se rassemble devant un portail. Une personne montre une feuille. Son collègue consulte son téléphone.",
+    "questions": [
+      "Qu’est-ce que la personne tient à hauteur du groupe ?",
+      "Quel objet son collègue utilise-t-il ?",
+      "Comment prévenir les élèves qui sont encore en chemin ?"
+    ],
+    "learner": "une élève responsable du trajet",
+    "partner": "un camarade chargé des messages",
+    "place": "au portail de l’école",
+    "task": "Dites que le bus partira vingt minutes plus tard. Précisez si le lieu de rendez-vous change.",
+    "model": "Le bus partira à neuf heures vingt. On garde le rendez-vous devant le portail. Je vous envoie les deux informations.",
+    "reply": "Je transmettrai le message aux élèves qui arrivent en train.",
+    "captions": [
+      "Un groupe se rassemble devant un portail. Une personne montre une feuille. Son collègue consulte son téléphone."
+    ]
+  },
+  {
+    "id": "repartir-le-materiel-pour-la-visite",
+    "title": "Répartir le matériel avant de partir",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-repartir-le-materiel-pour-la-visite.webp"
+    ],
+    "description": "Des élèves préparent deux sacs. Ils ont des gourdes, une carte et une trousse de premiers secours.",
+    "questions": [
+      "Quels objets distinguez-vous ?",
+      "Pourquoi le groupe prend-il deux sacs ?",
+      "Quelles affaires doivent être faciles à trouver ?"
+    ],
+    "learner": "un élève qui vérifie les sacs",
+    "partner": "une camarade qui répartit le matériel",
+    "place": "autour d’une table",
+    "task": "Proposez une répartition pour que chaque sac contienne de l’eau. Décidez ensemble où mettre le plan et la trousse.",
+    "model": "On met de l’eau dans chaque sac. Je garde la carte devant et tu mets la trousse de secours dans la poche extérieure.",
+    "reply": "D’accord. Comme ça, on peut prendre la trousse sans vider le sac.",
+    "captions": [
+      "Des élèves préparent deux sacs. Ils ont des gourdes, une carte et une trousse de premiers secours."
+    ]
+  },
+  {
+    "id": "proposer-un-parcours-court-et-un-parcours-long",
+    "title": "Proposer deux circuits pendant la visite",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-proposer-un-parcours-court-et-un-parcours-long.webp"
+    ],
+    "description": "Deux élèves comparent un circuit bleu et un circuit rouge sur une carte.",
+    "questions": [
+      "Quelles lignes voit-on sur la carte ?",
+      "Comment vérifier la durée de chaque circuit ?",
+      "Où se retrouver à la fin des deux circuits ?"
+    ],
+    "learner": "une élève qui présente deux parcours",
+    "partner": "un camarade qui veut adapter la durée",
+    "place": "au bureau des visites",
+    "task": "Présentez un circuit de trente minutes et un circuit d’une heure. Donnez un point de rendez-vous commun.",
+    "model": "Le circuit bleu dure trente minutes. Le rouge dure une heure. Quel que soit le parcours, on se retrouve à midi devant l’accueil.",
+    "reply": "Je montrerai les deux trajets au groupe avant le départ.",
+    "captions": [
+      "Deux élèves comparent un circuit bleu et un circuit rouge sur une carte."
+    ]
   }
 ]

@@ -36,5 +36,93 @@
     "task": "Demandez où laisser le sac après le départ et jusqu’à quelle heure le reprendre.",
     "model": "Bonjour. Mon train part à cinq heures et je rends ma chambre maintenant. Je peux garder mon sac ici jusqu’à quatre heures ? Où dois-je le poser ?",
     "reply": "Oui. On le garde dans le local derrière la réception. Vous pourrez venir le chercher avant quatre heures et demie."
+  },
+  {
+    "id": "choisir-ses-vetements-de-vacances",
+    "title": "Choisir les affaires à mettre dans la valise",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-ses-vetements-de-vacances.webp"
+    ],
+    "description": "Deux personnes préparent une valise. L’une tient un pull, l’autre tient une carte.",
+    "questions": [
+      "Quel vêtement tient la personne ?",
+      "Que regarde la personne à droite ?",
+      "Que faut-il vérifier pour choisir les vêtements ?"
+    ],
+    "learner": "un jeune qui prépare sa valise",
+    "partner": "une personne qui connaît la région",
+    "place": "dans une chambre",
+    "task": "Demandez quels vêtements prendre pour des vacances au bord d’un lac. Prévoyez une soirée fraîche.",
+    "model": "Je prends surtout des vêtements légers. Tu penses que je dois prendre un pull pour le soir ?",
+    "reply": "Oui, les soirées sont plus fraîches près du lac. Prends aussi une veste légère.",
+    "captions": [
+      "Deux personnes préparent une valise. L’une tient un pull, l’autre tient une carte."
+    ]
+  },
+  {
+    "id": "trouver-la-correspondance-du-train",
+    "title": "Vérifier la correspondance du train",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-trouver-la-correspondance-du-train.webp"
+    ],
+    "description": "Deux personnes avec des valises regardent un plan du trajet devant un train.",
+    "questions": [
+      "Où sont les deux personnes ?",
+      "Quels bagages ont-elles ?",
+      "Que doivent-elles vérifier avant de monter ?"
+    ],
+    "learner": "un voyageur qui doit changer de train",
+    "partner": "une amie qui a le plan du trajet",
+    "place": "sur un quai",
+    "task": "Demandez où changer de train. Vérifiez la durée de la correspondance.",
+    "model": "À quelle gare change-t-on ? On a assez de temps pour aller au deuxième quai ?",
+    "reply": "On change à Lausanne. Nous avons quinze minutes.",
+    "captions": [
+      "Deux personnes avec des valises regardent un plan du trajet devant un train."
+    ]
+  },
+  {
+    "id": "proposer-une-visite-de-jardin",
+    "title": "Proposer de visiter un jardin pendant les vacances",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-proposer-une-visite-de-jardin.webp"
+    ],
+    "description": "Sur un banc, une jeune montre la photo d’un jardin à son amie. Elles ont un carnet et des sacs.",
+    "questions": [
+      "Que montre la photo ?",
+      "Où sont assises les deux jeunes ?",
+      "Que peuvent-elles vérifier avant de partir ?"
+    ],
+    "learner": "une jeune qui veut visiter un jardin",
+    "partner": "une amie qui veut prévoir la matinée",
+    "place": "dans un parc",
+    "task": "Proposez une visite du jardin. Demandez quel jour votre amie préfère et à quelle heure partir.",
+    "model": "Ce jardin est ouvert samedi et dimanche. On y va dimanche matin, vers neuf heures ?",
+    "reply": "Très bien. Je regarde comment on peut y aller depuis la gare.",
+    "captions": [
+      "Sur un banc, une jeune montre la photo d’un jardin à son amie. Elles ont un carnet et des sacs."
+    ]
+  },
+  {
+    "id": "preparer-le-campement",
+    "title": "Choisir sa place au camping",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-preparer-le-campement.webp"
+    ],
+    "description": "Deux personnes sont devant une tente. L’une tient un sac de couchage. L’autre lui montre l’ouverture.",
+    "questions": [
+      "Que voit-on derrière les deux personnes ?",
+      "Quel objet tient la personne près de la tente ?",
+      "Que faut-il vérifier avant de s’installer ?"
+    ],
+    "learner": "une personne qui arrive avec les affaires du camping",
+    "partner": "un ami qui a monté la tente",
+    "place": "au camping",
+    "task": "Demandez où mettre les sacs de couchage et où garder les chaussures s’il pleut.",
+    "model": "Les sacs de couchage vont de quel côté ? Où est-ce qu’on met nos chaussures s’il pleut ?",
+    "reply": "Pose les sacs à l’intérieur. On laisse les chaussures près de l’entrée, sous la toile.",
+    "captions": [
+      "Deux personnes sont devant une tente. L’une tient un sac de couchage. L’autre lui montre l’ouverture."
+    ]
   }
 ]

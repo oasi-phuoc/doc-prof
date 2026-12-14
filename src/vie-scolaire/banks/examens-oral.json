@@ -55,5 +55,181 @@
     "task": "Dites que la lecture vous prend du temps. Demandez quelle aide est possible.",
     "model": "Je comprends les consignes, mais j’ai besoin de plus de temps pour les lire. Est-ce qu’il y a un temps de préparation prévu ? Si j’ai besoin d’aide, à quel moment dois-je en parler ?",
     "reply": "Tu peux nous prévenir avant la date de l’oral. Je te montre les modalités prévues pour que tu saches quoi demander."
+  },
+  {
+    "id": "lire-la-convocation-avant-l-epreuve",
+    "title": "Vérifier où se déroule l’examen",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-lire-la-convocation-avant-l-epreuve.webp"
+    ],
+    "description": "Deux élèves s’arrêtent devant un tableau d’affichage. L’une montre un horaire sur le panneau.",
+    "questions": [
+      "Où se trouvent les élèves ?",
+      "Que montre l’élève devant le panneau ?",
+      "Quelles informations faut-il vérifier avant d’entrer ?"
+    ],
+    "learner": "un élève qui va passer un examen",
+    "partner": "une camarade qui a lu la convocation",
+    "place": "dans le couloir",
+    "task": "Vérifiez l’heure de l’examen et demandez le numéro de la salle. Dites à quelle heure vous arrivez.",
+    "model": "L’épreuve commence à neuf heures. C’est bien dans la salle 14 ? J’arriverai un quart d’heure avant.",
+    "reply": "Oui. L’accueil ouvre à huit heures quarante-cinq, à côté de la salle 14.",
+    "captions": [
+      "Deux élèves s’arrêtent devant un tableau d’affichage. L’une montre un horaire sur le panneau."
+    ]
+  },
+  {
+    "id": "signaler-une-erreur-sur-la-liste-d-examen",
+    "title": "Signaler une erreur sur la liste de présence",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-signaler-une-erreur-sur-la-liste-d-examen.webp"
+    ],
+    "description": "Une élève montre une ligne sur la liste. La personne au bureau lui tend une carte.",
+    "questions": [
+      "Que fait l’élève avec son doigt ?",
+      "Quels documents voit-on ?",
+      "Comment expliquer une erreur de nom au bureau ?"
+    ],
+    "learner": "une élève dont le nom est mal écrit",
+    "partner": "la personne qui vérifie les inscriptions",
+    "place": "au bureau d’accueil des examens",
+    "task": "Expliquez ce qui est incorrect. Montrez votre carte et demandez que la liste soit mise à jour.",
+    "model": "Il manque une lettre à mon nom sur cette liste. Voici ma carte. Est-ce que vous pouvez vérifier mon inscription ?",
+    "reply": "Oui, votre inscription est correcte. Je corrige le nom sur la liste.",
+    "captions": [
+      "Une élève montre une ligne sur la liste. La personne au bureau lui tend une carte."
+    ]
+  },
+  {
+    "id": "demander-un-retour-sur-son-corrige",
+    "title": "Demander comment progresser après un examen",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-demander-un-retour-sur-son-corrige.webp"
+    ],
+    "description": "Un enseignant et une élève regardent ensemble une feuille corrigée. Il montre une partie du travail.",
+    "questions": [
+      "Sur quoi se concentre l’enseignant ?",
+      "De quoi l’élève pourrait-elle avoir besoin ?",
+      "Quelle question précise peut-elle poser pour progresser ?"
+    ],
+    "learner": "une élève qui souhaite comprendre son résultat",
+    "partner": "l’enseignant qui a corrigé le travail",
+    "place": "dans la classe",
+    "task": "Choisissez une erreur qui revient souvent. Demandez une façon de vous entraîner.",
+    "model": "J’ai perdu des points parce que mes réponses sont trop courtes. Quel exercice puis-je faire pour apprendre à mieux les expliquer ?",
+    "reply": "Essaie de donner un exemple après chaque réponse. On peut revoir ensemble un exercice la semaine prochaine.",
+    "captions": [
+      "Un enseignant et une élève regardent ensemble une feuille corrigée. Il montre une partie du travail."
+    ]
+  },
+  {
+    "id": "choisir-un-ordre-pour-les-exercices",
+    "title": "Organiser le temps pendant une épreuve",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-choisir-un-ordre-pour-les-exercices.webp"
+    ],
+    "description": "Deux élèves comparent des exercices sur une table. Une minuterie se trouve entre les feuilles.",
+    "questions": [
+      "Quels objets voyez-vous ?",
+      "À quoi sert la minuterie ?",
+      "Quelle stratégie donne le temps de relire ?"
+    ],
+    "learner": "un élève qui prépare sa méthode",
+    "partner": "une camarade qui a déjà fait un entraînement",
+    "place": "dans une salle d’étude",
+    "task": "Proposez un ordre pour une épreuve de 50 minutes. Gardez cinq minutes pour relire.",
+    "model": "Je commence par les questions que je comprends vite. Si une question me bloque, je la laisse pour après. Je garde les cinq dernières minutes pour relire.",
+    "reply": "Bonne idée. On s’entraîne aujourd’hui avec une minuterie pour voir si ce rythme fonctionne.",
+    "captions": [
+      "Deux élèves comparent des exercices sur une table. Une minuterie se trouve entre les feuilles."
+    ]
+  },
+  {
+    "id": "demander-une-salle-calme-pour-un-examen",
+    "title": "Demander un espace calme pour passer une épreuve",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-demander-une-salle-calme-pour-un-examen.webp"
+    ],
+    "description": "Une élève tient une feuille et regarde le plan des salles présenté par une employée.",
+    "questions": [
+      "Qui montre le plan ?",
+      "Que peut représenter ce plan ?",
+      "Quels détails faut-il donner pour expliquer sa demande ?"
+    ],
+    "learner": "une élève qui a besoin d’une salle calme",
+    "partner": "la personne qui prépare les salles",
+    "place": "au secrétariat",
+    "task": "Expliquez votre besoin et proposez de passer l’épreuve dans une petite salle disponible.",
+    "model": "Quand plusieurs groupes travaillent autour de moi, j’ai du mal à me concentrer. Est-ce qu’une petite salle calme serait libre pour cette épreuve ?",
+    "reply": "Je vérifie la disponibilité et je vous confirme la salle avant vendredi.",
+    "captions": [
+      "Une élève tient une feuille et regarde le plan des salles présenté par une employée."
+    ]
+  },
+  {
+    "id": "revoir-un-bareme-apres-la-correction",
+    "title": "Comprendre le barème de correction",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-revoir-un-bareme-apres-la-correction.webp"
+    ],
+    "description": "Un élève écoute une enseignante qui montre des coches et une croix sur une feuille.",
+    "questions": [
+      "Quels signes voyez-vous sur la feuille ?",
+      "Qui explique la correction ?",
+      "Comment demander combien de points vaut une étape ?"
+    ],
+    "learner": "un élève qui ne comprend pas ses points",
+    "partner": "l’enseignante qui présente le barème",
+    "place": "dans une salle de travail",
+    "task": "Demandez combien de points valent la démarche et la réponse. Reformulez pour vérifier.",
+    "model": "Mon résultat est faux, mais mon calcul commence bien. La démarche donne-t-elle quelques points ? Si je comprends bien, les étapes comptent aussi.",
+    "reply": "Oui. Deux points récompensent la démarche et un point le résultat.",
+    "captions": [
+      "Un élève écoute une enseignante qui montre des coches et une croix sur une feuille."
+    ]
+  },
+  {
+    "id": "rattraper-une-epreuve-apres-une-absence",
+    "title": "Fixer une date pour rattraper une épreuve",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-rattraper-une-epreuve-apres-une-absence.webp"
+    ],
+    "description": "Une élève et un enseignant comparent deux carnets ouverts à une table.",
+    "questions": [
+      "Quels objets sont ouverts ?",
+      "Pourquoi est-il utile de comparer les carnets ?",
+      "Quels détails faut-il confirmer pour le rattrapage ?"
+    ],
+    "learner": "une élève qui a manqué une épreuve",
+    "partner": "l’enseignant qui organise le rattrapage",
+    "place": "à l’école, après le cours",
+    "task": "Expliquez votre absence et proposez deux moments pour rattraper l’épreuve.",
+    "model": "J’ai dû manquer l’épreuve mardi. Je suis libre jeudi après les cours et vendredi à midi. Quel moment vous convient ?",
+    "reply": "Jeudi à 16 heures. Nous utiliserons la salle où vous avez habituellement cours.",
+    "captions": [
+      "Une élève et un enseignant comparent deux carnets ouverts à une table."
+    ]
+  },
+  {
+    "id": "verifier-le-materiel-pour-un-oral",
+    "title": "Vérifier le matériel avant une épreuve orale",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-verifier-le-materiel-pour-un-oral.webp"
+    ],
+    "description": "Une enseignante montre un micro et une minuterie à un élève assis devant un cahier.",
+    "questions": [
+      "Quels objets montre l’enseignante ?",
+      "À quoi sert la minuterie ?",
+      "Comment vérifier que le micro fonctionne ?"
+    ],
+    "learner": "un élève qui prépare son exposé",
+    "partner": "la personne qui organise l’oral",
+    "place": "dans la salle d’examen",
+    "task": "Demandez à faire un essai du micro. Vérifiez aussi la durée de l’oral.",
+    "model": "Puis-je dire quelques mots pour vérifier le micro ? Combien de temps ai-je pour présenter mon sujet ?",
+    "reply": "Oui. Vous aurez huit minutes. Le minuteur indique combien de temps il reste.",
+    "captions": [
+      "Une enseignante montre un micro et une minuterie à un élève assis devant un cahier."
+    ]
   }
 ]

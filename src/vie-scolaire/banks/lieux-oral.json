@@ -42,5 +42,61 @@
     "task": "Montrez le chemin et proposez d’accompagner la visiteuse.",
     "model": "Allez tout droit dans le couloir. Le réfectoire est à gauche, près de la porte vitrée. Je peux vous accompagner.",
     "reply": "Merci, je viens avec toi."
+  },
+  {
+    "id": "reperer-la-salle-de-sciences",
+    "title": "Trouver la salle de sciences",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-reperer-la-salle-de-sciences-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-reperer-la-salle-de-sciences-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-reperer-la-salle-de-sciences-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-reperer-la-salle-de-sciences-04.webp"
+    ],
+    "description": "Deux élèves marchent dans le couloir. Un élève montre le chemin. Ils voient un dessin de flacon sur la porte. Ils utilisent un microscope dans la salle.",
+    "questions": [
+      "Où marchent les élèves ?",
+      "Quel dessin voient-ils sur la porte ?",
+      "Quel objet utilisent-ils dans la salle ?"
+    ],
+    "learner": "une élève qui cherche la salle de sciences",
+    "partner": "un camarade qui connaît l’école",
+    "place": "dans le couloir",
+    "task": "Demandez où se trouve la salle de sciences. Répétez le chemin.",
+    "model": "Où est la salle de sciences ? D’accord. Au fond du couloir, près du dessin du flacon.",
+    "reply": "Continue tout droit. C’est la porte avec le dessin du flacon.",
+    "captions": [
+      "Deux élèves marchent dans le couloir.",
+      "Un élève montre le chemin.",
+      "Ils voient un dessin de flacon sur la porte.",
+      "Ils utilisent un microscope dans la salle."
+    ]
+  },
+  {
+    "id": "trouver-le-vestiaire-du-gymnase",
+    "title": "Trouver le vestiaire du gymnase",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-le-vestiaire-du-gymnase-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-le-vestiaire-du-gymnase-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-le-vestiaire-du-gymnase-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-le-vestiaire-du-gymnase-04.webp"
+    ],
+    "description": "Deux élèves arrivent avec leurs sacs de sport. Ils parlent à leur entraîneuse. Elle montre la porte du vestiaire. Les élèves posent leurs sacs sur un banc.",
+    "questions": [
+      "Que portent les deux élèves ?",
+      "À qui demandent-ils le chemin ?",
+      "Où mettent-ils les sacs ?"
+    ],
+    "learner": "une élève qui vient faire du sport",
+    "partner": "l’entraîneuse qui indique le vestiaire",
+    "place": "dans le gymnase",
+    "task": "Demandez où est le vestiaire. Demandez où poser le sac.",
+    "model": "Où est le vestiaire, s’il vous plaît ? Je peux poser mon sac sur le banc ?",
+    "reply": "Le vestiaire est à droite. Oui, tu peux poser ton sac sur le banc.",
+    "captions": [
+      "Deux élèves arrivent avec leurs sacs de sport.",
+      "Ils parlent à leur entraîneuse.",
+      "Elle montre la porte du vestiaire.",
+      "Les élèves posent leurs sacs sur un banc."
+    ]
   }
 ]
