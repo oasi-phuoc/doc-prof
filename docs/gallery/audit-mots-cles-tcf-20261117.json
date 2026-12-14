@@ -4,12 +4,12 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 13952,
-    "visually_reviewed": 10410,
+    "total": 13980,
+    "visually_reviewed": 10438,
     "pending": 0,
     "not_started": 3542,
     "by_collection": {
-      "Identité visuelle": 2501,
+      "Identité visuelle": 2529,
       "Gattegno": 268,
       "Grammaire": 179,
       "Jeux et interactif": 106,
@@ -245918,6 +245918,510 @@
       ],
       "current_label": "Des employés vérifient leur réserve de boîtes cadeaux",
       "current_keywords": "boîtes cadeaux magasin employés",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-d-26-scene-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "df2894cd6293f878e004f07430a082bb33fdfa75193c1a46229b353fcb325f20",
+      "visual_label": "Des élèves déposent des cahiers dans le couloir de l’école",
+      "visual_keywords": [
+        "cahiers",
+        "couloir",
+        "élèves"
+      ],
+      "current_label": "Des élèves déposent des cahiers dans le couloir de l’école",
+      "current_keywords": "cahiers couloir élèves",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-d-32-scene-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f22a0211f59bf86d8817167f8a19cb11fd91b9a6edf6c4cb8864560c9a65604d",
+      "visual_label": "Des élèves déposent des cartes dans une boîte",
+      "visual_keywords": [
+        "cartes",
+        "boîte",
+        "salle de jeux"
+      ],
+      "current_label": "Des élèves déposent des cartes dans une boîte",
+      "current_keywords": "cartes boîte salle de jeux",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-d-50-scene-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5f48047497b96832eb52608819a8fbb2442a5df04a193ecbd0b1e3ebfe84a602",
+      "visual_label": "Des élèves apportent des cônes au circuit d’entraînement",
+      "visual_keywords": [
+        "cônes",
+        "élèves",
+        "circuit d’entraînement"
+      ],
+      "current_label": "Des élèves apportent des cônes au circuit d’entraînement",
+      "current_keywords": "cônes élèves circuit d’entraînement",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-d-52-scene-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "bd8d58d035941261e9a6472e44c3f426aeb333422ebe84bc11125462b78bfd80",
+      "visual_label": "Des élèves déposent leurs carnets pour le vernissage",
+      "visual_keywords": [
+        "carnets",
+        "exposition",
+        "élèves"
+      ],
+      "current_label": "Des élèves déposent leurs carnets pour le vernissage",
+      "current_keywords": "carnets exposition élèves",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-g-54-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "67088198de3b4d5b7549836821e5c732d797f3a03cf53d08ceff68332fef9464",
+      "visual_label": "Des jeunes rangent les genouillères dans un lot",
+      "visual_keywords": [
+        "genouillères",
+        "skate",
+        "sac"
+      ],
+      "current_label": "Des jeunes rangent les genouillères dans un lot",
+      "current_keywords": "genouillères skate sac",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-g-28-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9b470f1d8f4aeb63a45a57c78eef038b76f797c7be4a10d56126e12094a52e1c",
+      "visual_label": "Une élève range des raquettes dans un lot",
+      "visual_keywords": [
+        "raquettes",
+        "club de tennis",
+        "sacs"
+      ],
+      "current_label": "Une élève range des raquettes dans un lot",
+      "current_keywords": "raquettes club de tennis sacs",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-g-62-scene-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "fa077edad9bf6b1eb6e19856453e184e6ecd74099540217e758e4444486b1279",
+      "visual_label": "Des élèves déposent des salades dans la serre",
+      "visual_keywords": [
+        "salades",
+        "serre",
+        "caissette"
+      ],
+      "current_label": "Des élèves déposent des salades dans la serre",
+      "current_keywords": "salades serre caissette",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-g-62-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "b2a79d3c265fca5dc5f93e1151d2287ed6380f9ee293150f21b195e2e1d0be47",
+      "visual_label": "Des jardiniers déposent des salades dans un panier",
+      "visual_keywords": [
+        "salades",
+        "serre",
+        "panier"
+      ],
+      "current_label": "Des jardiniers déposent des salades dans un panier",
+      "current_keywords": "salades serre panier",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-as-62-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7b3ceeea59cf4b4b73b147bfed01fc463804f913cfd33c8a7f2f2df0ef229b7b",
+      "visual_label": "D’autres élèves apportent une caisse de salades",
+      "visual_keywords": [
+        "salades",
+        "serre",
+        "élèves"
+      ],
+      "current_label": "D’autres élèves apportent une caisse de salades",
+      "current_keywords": "salades serre élèves",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-g-76-scene-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d9a5a9e00058437cdef44b2d260a5ef31c13cbbee71e98a66f3afcac51c47e8a",
+      "visual_label": "Des élèves apportent des puzzles au stand de la tombola",
+      "visual_keywords": [
+        "puzzles",
+        "tombola",
+        "élèves"
+      ],
+      "current_label": "Des élèves apportent des puzzles au stand de la tombola",
+      "current_keywords": "puzzles tombola élèves",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-as-76-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "3fa1000711a61bb98cedd13b5b1cf47c2494e047228bb27d2d34631c70a3ef3d",
+      "visual_label": "Un autre groupe apporte des puzzles au stand",
+      "visual_keywords": [
+        "puzzles",
+        "tombola",
+        "panier"
+      ],
+      "current_label": "Un autre groupe apporte des puzzles au stand",
+      "current_keywords": "puzzles tombola panier",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-d-78-scene-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d92220513397b55689a6655bb97b17f17c0307fb377cc71eaf1306b580d1198e",
+      "visual_label": "Des élèves déposent des paniers à la coopérative",
+      "visual_keywords": [
+        "paniers",
+        "coopérative",
+        "dépôt"
+      ],
+      "current_label": "Des élèves déposent des paniers à la coopérative",
+      "current_keywords": "paniers coopérative dépôt",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-as-78-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "701a9810fce5ff082ed51b6072a9c773c749d2f6f6887f73a9c0311240099b3c",
+      "visual_label": "Un groupe apporte d’autres paniers à la coopérative",
+      "visual_keywords": [
+        "paniers",
+        "coopérative",
+        "élèves"
+      ],
+      "current_label": "Un groupe apporte d’autres paniers à la coopérative",
+      "current_keywords": "paniers coopérative élèves",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-g-82-scene-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "94ba2881dd90ac0607d60989849bfa009aa48ef626d10749f52e3d16dc8aff1a",
+      "visual_label": "Des élèves apportent des feuilles de papier de couleur",
+      "visual_keywords": [
+        "papier",
+        "feuilles colorées",
+        "atelier"
+      ],
+      "current_label": "Des élèves apportent des feuilles de papier de couleur",
+      "current_keywords": "papier feuilles colorées atelier",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-as-82-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "dc877d240f760709ab48ad3fddf1d162d7d5c6dba8899de3d0d444ef2d8adf03",
+      "visual_label": "Un autre groupe apporte sa pile de feuilles colorées",
+      "visual_keywords": [
+        "papier",
+        "feuilles colorées",
+        "élèves"
+      ],
+      "current_label": "Un autre groupe apporte sa pile de feuilles colorées",
+      "current_keywords": "papier feuilles colorées élèves",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-d-84-scene-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "5879012f89dbb50ba0378e802ad88dbaf61581829b506bf378a989f034574cb6",
+      "visual_label": "Des élèves déposent des pions au club de jeux de société",
+      "visual_keywords": [
+        "pions",
+        "jeu de société",
+        "élèves"
+      ],
+      "current_label": "Des élèves déposent des pions au club de jeux de société",
+      "current_keywords": "pions jeu de société élèves",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-as-84-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "ac944dca18c644b9336e10da8ac2b5dd3649bb0dc2e628ebdfeb27b45197949d",
+      "visual_label": "Un autre groupe apporte des pions pour les jeux",
+      "visual_keywords": [
+        "pions",
+        "jeu de société",
+        "bac"
+      ],
+      "current_label": "Un autre groupe apporte des pions pour les jeux",
+      "current_keywords": "pions jeu de société bac",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-d-86-scene-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "0fbaa80bc8c247cac29ca7de6b7015010485e1f2be1fc8bc672c2e7a202918c4",
+      "visual_label": "Des élèves apportent des fleurs dans le hall",
+      "visual_keywords": [
+        "bouquets",
+        "hall",
+        "élèves"
+      ],
+      "current_label": "Des élèves apportent des fleurs dans le hall",
+      "current_keywords": "bouquets hall élèves",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-as-86-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "7289f5a7e66ca5c05c2fcfdf73a1e23ede77606ffeb89b19a08ae7d888a913ea",
+      "visual_label": "D’autres élèves apportent des paniers de bouquets",
+      "visual_keywords": [
+        "bouquets",
+        "hall",
+        "paniers"
+      ],
+      "current_label": "D’autres élèves apportent des paniers de bouquets",
+      "current_keywords": "bouquets hall paniers",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-d-92-scene-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "f6bf1565f96b39bc1ffd27d04f7fc709ba157a28687353ade42700bf4086e148",
+      "visual_label": "Des élèves apportent des biscuits au local près du pique-nique",
+      "visual_keywords": [
+        "biscuits",
+        "boîtes",
+        "élèves"
+      ],
+      "current_label": "Des élèves apportent des biscuits au local près du pique-nique",
+      "current_keywords": "biscuits boîtes élèves",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-as-92-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "023703a214e0ed6efc33cbb81e676ad5d42ad53e31beeacf5a2ce96a2951e7d9",
+      "visual_label": "D’autres élèves déposent leur boîte de biscuits au pique-nique",
+      "visual_keywords": [
+        "biscuits",
+        "pique-nique",
+        "boîte"
+      ],
+      "current_label": "D’autres élèves déposent leur boîte de biscuits au pique-nique",
+      "current_keywords": "biscuits pique-nique boîte",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-as-72-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "42b2724c9ee6666689005fe6ca960d5671ae0d309fe1306ae90954f235168411",
+      "visual_label": "Des élèves se remettent un plan au départ de la visite",
+      "visual_keywords": [
+        "plan de ville",
+        "départ",
+        "visite"
+      ],
+      "current_label": "Des élèves se remettent un plan au départ de la visite",
+      "current_keywords": "plan de ville départ visite",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-as-80-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "726ec76a96ab028184e6ea0422af2bb01a28fb00c79a8013beae6e75e2f0266b",
+      "visual_label": "D’autres élèves apportent des tickets à l’entrée du spectacle",
+      "visual_keywords": [
+        "tickets",
+        "spectacle",
+        "panier"
+      ],
+      "current_label": "D’autres élèves apportent des tickets à l’entrée du spectacle",
+      "current_keywords": "tickets spectacle panier",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-q-63-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "333aa1d67c9d5333cdce541836c6420ac2b899de2f1c9610cea337397147a2f1",
+      "visual_label": "Des campeurs préparent des lots de couvertures",
+      "visual_keywords": [
+        "couvertures",
+        "camping",
+        "sacs"
+      ],
+      "current_label": "Des campeurs préparent des lots de couvertures",
+      "current_keywords": "couvertures camping sacs",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-a-83-scene-1.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "cef1070dff6eba8c1d5288ef234423f754de88ed3892cbcdcf1aab48f84173e0",
+      "visual_label": "Des élèves préparent des lots de tables sur un chariot",
+      "visual_keywords": [
+        "tables",
+        "restaurant",
+        "chariot"
+      ],
+      "current_label": "Des élèves préparent des lots de tables sur un chariot",
+      "current_keywords": "tables restaurant chariot",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-as-88-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "9f6eda73e90a4b130041f9ae87cdbea321737088bda33878106971fb6678dc8f",
+      "visual_label": "D’autres élèves apportent une boîte de paquets cadeaux",
+      "visual_keywords": [
+        "boîtes",
+        "paquets cadeaux",
+        "magasin"
+      ],
+      "current_label": "D’autres élèves apportent une boîte de paquets cadeaux",
+      "current_keywords": "boîtes paquets cadeaux magasin",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-as-90-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "a58f655de69339e7e8971846cc8dda46f65641976c5b10d6840afc0d1d223d35",
+      "visual_label": "D’autres élèves apportent des règles au laboratoire",
+      "visual_keywords": [
+        "règles",
+        "laboratoire",
+        "élèves"
+      ],
+      "current_label": "D’autres élèves apportent des règles au laboratoire",
+      "current_keywords": "règles laboratoire élèves",
+      "provenance": {
+        "method": "Scène originale générée individuellement sur fond transparent",
+        "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
+      }
+    },
+    {
+      "path": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/probleme-objets-as-98-scene-2.webp",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "sha256": "d7e8cc1d687fba0fa79ae6c6b0ac03434ae27596817fc6952d7c375c9befc7c8",
+      "visual_label": "D’autres élèves apportent un deuxième panier de pierres",
+      "visual_keywords": [
+        "pierres",
+        "classe",
+        "coin nature"
+      ],
+      "current_label": "D’autres élèves apportent un deuxième panier de pierres",
+      "current_keywords": "pierres classe coin nature",
       "provenance": {
         "method": "Scène originale générée individuellement sur fond transparent",
         "style_reference": "/lib/images/maths/collections/problemes-illustres/actions/nouveaux-problemes/refuge-croissants-recevoir.webp"
