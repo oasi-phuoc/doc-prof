@@ -22,6 +22,11 @@ try {
       pages: [{ domain: 'santé', topic: 'sante-corps', exerciseType: 'sante-corps-co-a1',
         count: 2, columns: 1, santeListeningTrack: 'phrases' }],
     },
+    {
+      name: 'Fiche de plusieurs pages', sheetFormat: 'a4-portrait', landscape: false,
+      pages: [{ domain: 'algèbre', topic: 'addition', exerciseType: 'addition-ligne',
+        count: 30, columns: 1, questionGapPx: 50 }],
+    },
   ]
   for (const { name, sheetFormat, landscape, expected, pages } of cases) {
     const page = await context.newPage()
@@ -44,7 +49,7 @@ try {
     page.on('download', download => downloads.push(download))
     await page.goto('/generateur')
     const print = page.getByRole('button', { name: 'Imprimer la fiche et le corrigé', exact: true })
-    if (!landscape) {
+    if (!landscape && expected) {
       await page.waitForFunction(() => document.documentElement.dataset.initialPrintSheets !== undefined, undefined, { timeout: 120000 })
       assert.equal(await page.locator('html').getAttribute('data-initial-print-sheets'), '0')
       await page.emulateMedia({ media: 'print' })
@@ -65,7 +70,9 @@ try {
       const file = join(directory, filename)
       await download.saveAs(file)
       const info = execFileSync('pdfinfo', [file], { encoding: 'utf8' })
-      assert.equal(Number(info.match(/^Pages:\s+(\d+)/m)?.[1]), expected[index], filename)
+      const pageCount = Number(info.match(/^Pages:\s+(\d+)/m)?.[1])
+      if (expected) assert.equal(pageCount, expected[index], filename)
+      else assert(pageCount > 1, filename)
       const dimensions = info.match(/^Page size:\s+([\d.]+) x ([\d.]+) pts/m)?.slice(1).map(Number)
       assert(dimensions, filename)
       assert.equal(dimensions[0] > dimensions[1], landscape, filename)
@@ -73,26 +80,6 @@ try {
     await page.close()
     console.log(`${name} — deux PDF vérifiés`)
   }
-  const blocked = await context.newPage()
-  await blocked.addInitScript(() => {
-    history.replaceState({ ...history.state, clairfleFiche: {
-      id: 'pdf-overflow', name: 'Fiche trop longue', recipe: {
-        version: 1, seed: 42, institutional: {}, evalMode: false, pointsPerQuestion: 1,
-        libreMode: false, libreSnapshot: null, printCorrections: true,
-        pages: [{ domain: 'algèbre', topic: 'addition', exerciseType: 'addition-ligne',
-          count: 30, columns: 1, questionGapPx: 50, difficulty: 'facile' }],
-      },
-    } }, '')
-  })
-  await blocked.goto('/generateur')
-  const notice = blocked.waitForEvent('dialog', { timeout: 120000 }).then(async dialog => {
-    const message = dialog.message()
-    await dialog.accept()
-    return message
-  })
-  await blocked.getByRole('button', { name: 'Imprimer la fiche et le corrigé', exact: true }).click({ timeout: 120000 })
-  assert.match(await notice, /page 1.*dépasse la place disponible/)
-  assert.equal(await blocked.getByRole('link', { name: /Fiche trop longue.*\.pdf$/ }).count(), 0)
 } finally {
   await browser.close()
   await rm(directory, { recursive: true, force: true })
