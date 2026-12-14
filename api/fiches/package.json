@@ -6,6 +6,7 @@
     "dev": "wrangler dev",
     "deploy": "node deploy.mjs",
     "db:apply": "wrangler d1 migrations apply clairfle-fiches --remote",
+    "db:apply:resultats": "node deploy.mjs --migration-resultats",
     "db:apply:local": "wrangler d1 migrations apply clairfle-fiches --local"
   },
   "devDependencies": {

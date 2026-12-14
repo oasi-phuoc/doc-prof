@@ -31,7 +31,7 @@ Dans **Workers & Pages → clairfle-fiches → Settings → Builds**, utiliser :
 | Build command | `npm ci` |
 | Deploy command | `npm run deploy` |
 
-Un build lancé depuis la racine avec `npm run build` construit l’interface du site. Le Worker des comptes doit exécuter `api/fiches/src/index.ts`, avec la liaison D1 `DB` définie dans `api/fiches/wrangler.toml`. Le déploiement seul n’applique pas les migrations D1.
+Un build lancé depuis la racine avec `npm run build` construit l’interface du site. Le Worker des comptes doit exécuter `api/fiches/src/index.ts`, avec la liaison D1 `DB` définie dans `api/fiches/wrangler.toml`. La commande `npm run db:apply` applique les migrations générales. Le build Cloudflare de production tente également la migration ciblée des résultats.
 
 Depuis `api/fiches`, avec un accès Cloudflare autorisé :
 
@@ -53,6 +53,22 @@ Seules les clés fournies sont mises à jour : les secrets absents des variables
 
 L’autre possibilité reste d’ajouter le secret au Worker dans **Settings → Variables and Secrets**, en dehors de **Builds**. Si une variable de build du même nom est aussi présente, sa valeur sera remise dans le Worker au prochain déploiement sans options : choisir où gérer la valeur pour garder ces deux réglages cohérents. Les tests du script se lancent avec `node tests/interactive/fiches-deploy.test.mjs` ; ils couvrent neuf cas de transfert, conservation, échec, confidentialité et simulation.
 
+### Activer Résultats TCF et TCM depuis un poste local
+
+Depuis la racine du dépôt, sur la branche `main`, utilisez le compte Cloudflare qui gère le Worker `clairfle-fiches` et sa base D1 de production.
+
+```bash
+git pull --ff-only origin main
+cd api/fiches
+npm ci
+npx wrangler login
+npm run db:apply:resultats
+npx wrangler deploy
+curl -fsS https://clairfle-fiches.phuoc-van.workers.dev/health
+```
+
+La commande `npm run db:apply:resultats` applique la migration `0007_exam_results.sql` à la base D1 distante `clairfle-fiches`. Une relance conserve le dossier existant. Après le déploiement, vérifiez que `checks.examResultsSchemaReady` vaut `true`, puis ouvrez [Résultats](https://doc-prof.vercel.app/resultats) et connectez-vous avec un compte enseignant ou administrateur.
+
 ### Contrôler la configuration du Worker
 
 Après un déploiement réussi, ouvrir `https://clairfle-fiches.phuoc-van.workers.dev/health`. Ce contrôle public ne renvoie que des indicateurs et vérifie les colonnes par des requêtes `SELECT … LIMIT 0`, sans lire de données personnelles ni modifier de fiches.
@@ -63,8 +79,9 @@ Après un déploiement réussi, ouvrir `https://clairfle-fiches.phuoc-van.worker
 | `databaseBound` | La liaison D1 `DB` manque. |
 | `fichesSchemaReady` | La table des fiches ou une de ses colonnes nécessaires, dont `owner_id`, est indisponible. |
 | `accountsSchemaReady` | Les tables des comptes ou sessions, ou leurs colonnes nécessaires, sont indisponibles. |
+| `examResultsSchemaReady` | La migration des résultats doit être appliquée à la base D1 du Worker. |
 
-La réponse porte `service: "clairfle-fiches"`. Le statut HTTP est 200 quand tous les indicateurs sont vrais, 503 sinon ; une réponse 503 contenant ces indicateurs est donc un résultat de diagnostic exploitable. Une réponse 404 indique que cette version de l’API n’est pas encore déployée à l’adresse consultée. Ces indicateurs ne vérifient pas la valeur du mot de passe, l’historique des migrations ni une création effective de compte : après un contrôle positif, poursuivre les vérifications de connexion et de sauvegarde décrites ci-dessous.
+La réponse porte `service: "clairfle-fiches"`. Le statut HTTP est 200 quand les contrôles des comptes et des fiches passent. Le champ `examResultsSchemaReady` confirme séparément l’activation des résultats. Une réponse 503 contenant ces indicateurs aide à diagnostiquer l’accès au Worker. Une réponse 404 indique que cette version de l’API n’est pas encore déployée à l’adresse consultée. Ces indicateurs ne vérifient pas la valeur du mot de passe, l’historique des migrations ni une création effective de compte : après un contrôle positif, poursuivre les vérifications de connexion et de sauvegarde décrites ci-dessous.
 
 Lors d’une demande de gestion des comptes avec un mot de passe saisi, l’absence de `ACCESS_ADMIN` renvoie désormais une erreur de configuration explicite (503), au lieu de signaler un mauvais mot de passe. Un mot de passe incorrect reste refusé (401) ; aucune authentification n’est contournée.
 

@@ -78,7 +78,12 @@ export async function deployWithBuildSecrets({ env = process.env, args = [], run
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   try {
-    process.exitCode = await deployWithBuildSecrets({ args: process.argv.slice(2) })
+    const args = process.argv.slice(2)
+    if (args.length === 1 && args[0] === '--migration-resultats') {
+      process.exitCode = await applyResultsMigration(runWrangler)
+    } else {
+      process.exitCode = await deployWithBuildSecrets({ args })
+    }
   } catch {
     console.error('Le processus de déploiement n’a pas pu être lancé.')
     process.exitCode = 1
