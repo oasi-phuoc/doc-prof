@@ -148,6 +148,7 @@ function ResultsWorkspace() {
       <form onSubmit={reset}>
         <h2 id="results-reset-heading">Commencer une nouvelle année</h2>
         <p>Cette action supprime définitivement les candidats, les classes, les tests, les points et les notes de l’année {data.year} dans cet espace.</p>
+        <p>{countLabel(data.candidates.length, 'candidat', 'candidats')} · {countLabel(data.tests.length, 'test', 'tests')} dans ce dossier.</p>
         <label>Nouvelle année scolaire<input required maxLength={24} value={year} disabled={busy} onChange={event => setYear(event.target.value)} /></label>
         <label>Tapez VIDER pour confirmer<input value={confirmation} disabled={busy} onChange={event => setConfirmation(event.target.value)} autoComplete="off" /></label>
         {resetError && <p className="access-error" role="alert">{resetError}</p>}

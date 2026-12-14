@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf'
-import { exercisesFor, formatNumber, fullName, scoreFor, type Candidate, type Results, type Semester, type Test } from './model'
+import { exercisesFor, formatNumber, fullName, groupScores, scoreFor, type Candidate, type Results, type Semester, type Test } from './model'
 import type { ChartRow, ExerciseRow, PrintOptions } from './Charts'
 
 type Report = {
@@ -11,9 +11,10 @@ type Report = {
   term: ChartRow[]
   skills: ExerciseRow[]
   options: PrintOptions
+  referenceIds?: string[]
 }
 
-export function createResultsPdf({ data, test, semester, roster, global, term, skills, options }: Report) {
+export function createResultsPdf({ data, test, semester, roster, global, term, skills, options, referenceIds = [] }: Report) {
   const doc = new jsPDF({ format: 'a4', unit: 'mm' })
   const width = 210
   const margin = 15
@@ -24,6 +25,9 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
   const ink = '#2a2630'
   let y = 20
   const marks = data.marks[test.id] ?? {}
+  const references = new Set(referenceIds)
+  const format = options.format ?? 'synthesis'
+  const synthesis = format !== 'individual'
   const latin = /^[\u0020-\u00ff\u0152\u0153\u2013\u2014\u2018-\u201d\u2022\u2026\u20ac\u202f]*$/u
   const canvas = typeof document === 'undefined' ? null : document.createElement('canvas')
   const context = canvas?.getContext('2d')
@@ -85,7 +89,7 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
   }
 
   function section(title: string) {
-    room(18)
+    room(28)
     y += 3
     text(title, margin, y, 13, true, violet)
     y += 6
@@ -122,19 +126,24 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
     if (!rows.length) return
     section(title)
     const axisWidth = body - 1
+    const compact = rows.length > 3
+    const barTop = compact ? 5 : 6
+    const barHeight = compact ? 2.6 : 3.5
+    const rowHeight = compact ? 12.6 : 16
     for (const row of rows) {
-      const nameLines = split(row.label, body - 47, 9, true)
+      const nameLines = split(row.label + (references.has(row.id) ? ' · Repère' : ''), body - 47, 9, true)
       const offset = Math.max(0, nameLines.length - 1) * 3.8
-      if (room(17 + offset)) text(title + ' (suite)', margin, y - 3, 10, true, color)
+      if (room(rowHeight + 1 + offset)) text(title + ' (suite)', margin, y - 3, 10, true, color)
       nameLines.forEach((line, index) => text(line, margin, y + 3.5 + index * 3.8, 9, true))
       text(row.mean === null ? 'Sans résultat complet' : formatNumber(row.mean) + ' %', width - margin - 40, y + 3.5, 8)
-      doc.setFillColor('#ede9f2').roundedRect(margin, y + 6 + offset, axisWidth, 3.5, 1, 1, 'F')
-      if (row.mean !== null && row.mean > 0) doc.setFillColor(color).rect(margin, y + 6 + offset, axisWidth * row.mean / 100, 3.5, 'F')
+      const barY = y + barTop + offset
+      doc.setFillColor('#ede9f2').roundedRect(margin, barY, axisWidth, barHeight, 1, 1, 'F')
+      if (row.mean !== null && row.mean > 0) doc.setFillColor(color).rect(margin, barY, axisWidth * row.mean / 100, barHeight, 'F')
       const marker = margin + axisWidth * test.threshold / 100
-      doc.setDrawColor('#514a5c').line(marker, y + 5 + offset, marker, y + 10.5 + offset)
+      doc.setDrawColor('#514a5c').line(marker, barY - 1, marker, barY + barHeight + 1)
       text(row.entered + '/' + row.candidates + ' saisies complètes' + (termChart && row.entered > 0 ? ' · ' + row.acquired + '/' + row.entered + ' acquis' : ''),
-        margin, y + 13 + offset, 8)
-      y += 16 + offset
+        margin, y + rowHeight - 2.3 + offset, 8)
+      y += rowHeight + offset
     }
     y += 3
   }
@@ -151,7 +160,7 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
   y += 8
 
   const termExercises = exercisesFor(test, semester)
-  if (options.charts) {
+  if (synthesis && options.charts) {
     chart('Résultat global du test', global, violet, false)
     if (termExercises.length) {
       chart('Résultat du semestre ' + semester, term, teal, true)
@@ -164,19 +173,19 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
     }
   }
 
-  function totalFor(person: Candidate, termOnly = false) {
-    const score = scoreFor(termOnly ? termExercises : test.exercises, marks[person.id])
+  function totalFor(person: Candidate, exercises = test.exercises) {
+    const score = scoreFor(exercises, marks[person.id])
     if (!score.entered) return '—'
     return formatNumber(score.earned) + ' / ' + formatNumber(score.max) + (score.percentage === null ? ' · en cours' : '')
   }
 
-  if (options.totals && roster.length) {
+  if (synthesis && options.totals && roster.length) {
     section('Points et notes')
     table(['Candidat', 'Classe', 'Niveau', 'Total global', 'Semestre ' + semester, 'Note'], [57, 23, 17, 32, 32, 19],
-      roster.map(person => [fullName(person), person.className, person.level, totalFor(person), totalFor(person, true), marks[person.id]?.grade || '—']))
+      roster.map(person => [fullName(person), person.className, person.level, totalFor(person), totalFor(person, termExercises), marks[person.id]?.grade || '—']))
   }
 
-  if (options.points && roster.length) {
+  if (synthesis && options.points && roster.length) {
     section('Barème des exercices')
     table(['N°', 'Exercice', 'Maximum', 'Semestre'], [14, 106, 28, 32], test.exercises.map((item, index) => [
       String(index + 1), item.label, formatNumber(item.max) + ' pt', item.semester ? String(item.semester) : 'À classer',
@@ -192,6 +201,45 @@ export function createResultsPdf({ data, test, semester, roster, global, term, s
             return point === undefined ? '—' : formatNumber(point)
           }),
         ]))
+    }
+  }
+
+  if (format !== 'synthesis') {
+    for (const [index, person] of roster.entries()) {
+      if (synthesis || index > 0) page()
+      section('Fiche individuelle')
+      for (const line of split(fullName(person), body, 14, true)) {
+        text(line, margin, y, 14, true)
+        y += 6
+      }
+      text('Classe ' + person.className + ' · Niveau ' + person.level, margin, y + 1)
+      y += 9
+      const mark = marks[person.id]
+
+      if (options.totals) {
+        table(['Total global', 'Semestre 1', 'Semestre 2', 'Note'], [46, 46, 46, 42], [[
+          totalFor(person), totalFor(person, exercisesFor(test, 1)), totalFor(person, exercisesFor(test, 2)), mark?.grade || '—',
+        ]])
+      }
+
+      if (options.charts) {
+        const individual = { id: 'candidat:' + person.id, label: fullName(person), candidates: [person] }
+        const benchmarks = (rows: ChartRow[]) => rows.filter(row => references.has(row.id) && row.id !== individual.id)
+        chart('Résultat global du test', [...groupScores([individual], test, 'global', marks), ...benchmarks(global)], violet, false)
+        if (termExercises.length) {
+          chart('Résultat du semestre ' + semester, [...groupScores([individual], test, semester, marks), ...benchmarks(term)], teal, true)
+        }
+      }
+
+      if (options.points) {
+        section('Points par exercice')
+        table(['Exercice', 'Semestre', 'Points', 'Maximum', 'Acquisition'], [83, 25, 20, 23, 29], test.exercises.map(item => {
+          const value = mark?.points[item.id]
+          const status = value === undefined ? '—' : value / item.max * 100 + 1e-9 >= test.threshold ? 'Acquis' : 'Non acquis'
+          return [item.label, item.semester ? String(item.semester) : 'À classer',
+            value === undefined ? '—' : formatNumber(value), formatNumber(item.max), status]
+        }))
+      }
     }
   }
 

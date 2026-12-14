@@ -81,7 +81,7 @@ test('les dossiers de résultats sont privés, révisés et réinitialisés sép
 test('les scores par semestre ignorent les cases vides et conservent les zéros', async () => {
   const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
-    const { readPoints, parseRoster, scoreFor, groupScores, exercisesFor, emptyResults } = await vite.ssrLoadModule('/src/results/model.ts')
+    const { readPoints, parseRoster, scoreFor, groupScores, exercisesFor, exerciseScores, emptyResults } = await vite.ssrLoadModule('/src/results/model.ts')
     const imported = parseRoster('\uFEFFNom;Prénom;Classe;Niveau\n"Lenoir; Rey";Inès;1C;csc\nMartin;Noé;2D;APL\nRoux;Anne;1C;A1')
     assert.equal(imported.rows.length, 2)
     assert.deepEqual(imported.invalid, [4])
@@ -104,6 +104,8 @@ test('les scores par semestre ignorent les cases vides et conservent les zéros'
     assert.equal(groupScores(scope, test, 1, marks)[0].mean, 50)
     assert.equal(groupScores(scope, test, 1, marks)[0].acquired, 1)
     assert.equal(groupScores(scope, test, 2, marks)[0].entered, 1)
+    assert.deepEqual(exerciseScores(test, 2, marks, candidates).map(({ entered, acquired, mean, total }) =>
+      [entered, acquired, mean, total]), [[1, 1, 4, 2]])
     const { createResultsPdf } = await vite.ssrLoadModule('/src/results/pdf.ts')
     const data = { ...emptyResults('2026–2027'), candidates, tests: [test], marks: { [test.id]: marks } }
     const doc = createResultsPdf({ data, test, semester: 1, roster: candidates,
@@ -111,6 +113,12 @@ test('les scores par semestre ignorent les cases vides et conservent les zéros'
       options: { totals: true, points: true, charts: true } })
     assert.equal(doc.output('arraybuffer').byteLength > 2000, true)
     assert.match(doc.output(), /^%PDF/)
+    const individual = createResultsPdf({ data, test, semester: 1, roster: candidates,
+      global: groupScores(scope, test, 'global', marks), term: groupScores(scope, test, 1, marks),
+      skills: [], referenceIds: ['school'], options: { totals: true, points: true, charts: true, format: 'individual' } })
+    assert.equal(individual.getNumberOfPages(), 2)
+    assert.equal((individual.output().match(/Fiche individuelle/g) ?? []).length, 2)
+    assert.doesNotMatch(individual.output(), /Barème des exercices/)
   } finally {
     await vite.close()
   }

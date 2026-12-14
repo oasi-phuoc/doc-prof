@@ -138,3 +138,39 @@
   .results-overview { align-items: start; }
 }
 .results-bar-label strong { min-width: 0; overflow-wrap: anywhere; }
+.results-bar-reference { --bar: #7d718e; }
+.results-bar-reference strong small { font-weight: 500; }
+.results-reference-list { display: flex; flex-wrap: wrap; list-style: none; gap: 8px; padding: 0; margin: 10px 0 0; }
+.results-reference-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 7px 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f8f5fc;
+  font-size: .9rem;
+}
+.results-reference-list button { text-decoration: underline; }
+.results-focus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px;
+  margin: 14px 0;
+  border-inline-start: 3px solid var(--purple);
+  background: #f8f5fd;
+  border-radius: 8px;
+}
+.results-focus :is(h3,p) { margin: 0; }
+.results-focus p { margin-top: 4px; font-size: .86rem; color: #5d526a; }
+.results-breakdown { margin-top: 22px; }
+.results-skill-table td:nth-child(2) { min-width: 7rem; }
+.results-skill-table th[scope=row] { white-space: normal; min-width: 8rem; }
+.results-skill-table .results-track { --bar: #713cca; min-width: 70px; height: 6px; }
+.results-export { align-items: end; }
+.results-export .results-check { align-self: center; }
+.results-filters > label, .results-reference-list li { max-width: 100%; }
+.results-reference-list span { min-width: 0; overflow-wrap: anywhere; }

@@ -68,6 +68,25 @@ export function groupScores(groups: Group[], test: Test, period: Period, marks: 
   })
 }
 
+export function exerciseScores(test: Test, period: Period, marks: Record<string, Mark>, candidates: Candidate[]) {
+  return exercisesFor(test, period).map(item => {
+    let entered = 0
+    let acquired = 0
+    let earned = 0
+    for (const candidate of candidates) {
+      const points = marks[candidate.id]?.points[item.id]
+      if (points === undefined) continue
+      entered++
+      earned += points
+      if (points / item.max * 100 + 1e-9 >= test.threshold) acquired++
+    }
+    return {
+      id: item.id, label: item.label, max: item.max, entered, acquired, total: candidates.length,
+      mean: entered ? earned / entered : null,
+    }
+  })
+}
+
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const id = (value: unknown): value is string => typeof value === 'string' && /^[a-f0-9-]{36}$/i.test(value)
 const text = (value: unknown, max: number): value is string => typeof value === 'string' && value.length <= max && !/[\r\n\u0000]/.test(value)
