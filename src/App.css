@@ -321,6 +321,7 @@ html,body,#root{
 .libre-op-given{display:flex;align-items:center;justify-content:center;min-height:32px;border-radius:6px;background:#f3f1f6;font-weight:700;font-size:calc(13px * var(--app-font-scale, 1))}
 .libre-op-table .libre-seq-toggle{font-size:calc(10px * var(--app-font-scale, 1));padding:2px 0}
 .libre-op-table .libre-field-error{grid-column:1 / -1;margin:0}
+[data-worksheet-domain="algèbre"] :is(.column-op,.division-column){--calculation-grid-color:#c5cad3}
 .column-op.has-partials{margin-bottom:6px}
 .column-prompt{margin:0 0 8px;font-size:calc(13pt * var(--app-font-scale, 1));color:var(--ink);font-weight:600}
 .column-grid.school{
@@ -365,14 +366,14 @@ html,body,#root{
 .digit-cell{
   display:inline-flex;align-items:center;justify-content:center;
   width:28px;height:28px;position:relative;
-  border:1px solid #d8d4de;margin:0;flex:0 0 auto;
+  border:1px solid var(--calculation-grid-color,#d8d4de);margin:0;flex:0 0 auto;
   font-size:calc(15px * var(--app-font-scale, 1));font-weight:600;background:#fff;border-radius:0;text-align:center;line-height:1;
   color:var(--ink)
 }
 .digit-cell.blank{background:#fff}
 .digit-cell.carry{
   height:18px;font-size:calc(10px * var(--app-font-scale, 1));font-weight:700;
-  border-style:dashed;border-color:#e2dee8;color:var(--muted)
+  border-style:dashed;border-color:var(--calculation-grid-color,#e2dee8);color:var(--muted)
 }
 /* Corrigé : chiffres / retenues / virgules des cases à compléter en couleur thème. */
 .digit-cell.is-answer{color:var(--purple)}
@@ -2104,10 +2105,10 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .print-only-sheets{display:none}
 
 @media print{
-  .digit-cell{border-color:#d0ccd8!important}
-  .digit-cell.carry{border-color:#333!important}
+  .digit-cell{border-color:var(--calculation-grid-color,#000)!important}
+  .digit-cell.carry{border-color:var(--calculation-grid-color,#333)!important}
   .column-rule{border-bottom-color:var(--purple)!important}
-  .sequence-term,.select-pill,.digit-cell,.letter-cell{border-color:#000!important}
+  .sequence-term,.select-pill,.letter-cell{border-color:#000!important}
   .compare-circle,.op-name-box,.order-given-box,.geo-block.geo-name-card,.frac-shape-card{border-color:#c8c4d0!important}
   .letter-table,.letter-table td{border:none!important}
   .letter-table-cell{border-color:#d8dde6!important}
