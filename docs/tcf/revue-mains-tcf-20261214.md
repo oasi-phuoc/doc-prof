@@ -85,3 +85,9 @@ Aucune régénération nécessaire.
 ## Lot 18 · 100 images contrôlées
 
 Aucune régénération nécessaire.
+
+## Lot 19 · 67 images contrôlées
+
+Aucune régénération nécessaire.
+
+La revue est terminée pour les 1 869 fichiers recensés. Les 19 lots couvrent 1 867 images distinctes, dont cinq ont été régénérées.
