@@ -13,3 +13,7 @@ Le contrôle suit chaque bras depuis l’épaule pour identifier la main. La pau
 ## Lot 2 · 100 images contrôlées
 
 Aucune régénération nécessaire.
+
+## Lot 3 · 100 images contrôlées
+
+Aucune régénération nécessaire.
