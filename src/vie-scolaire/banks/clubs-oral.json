@@ -143,5 +143,93 @@
     "captions": [
       "Trois élèves discutent autour d’une table. L’un tient l’appareil. Une élève prend des notes."
     ]
+  },
+  {
+    "id": "proposer-une-activite-au-club-sciences",
+    "title": "Proposer un défi au club de sciences",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-proposer-une-activite-au-club-sciences.webp"
+    ],
+    "description": "Trois élèves construisent un pont en papier. L’un présente un dessin pendant que son camarade mesure le pont.",
+    "questions": [
+      "Quelle maquette préparent-ils ?",
+      "Que montre l’élève debout ?",
+      "Comment peuvent-ils vérifier si le pont est solide ?"
+    ],
+    "learner": "une élève qui propose un défi",
+    "partner": "un camarade qui mesure le pont",
+    "place": "au club de sciences",
+    "task": "Proposez de tester le pont avec un objet léger et répartissez les tâches.",
+    "model": "On vérifie d’abord les dimensions. Après, je pose une petite boîte sur le pont pour voir s’il tient.",
+    "reply": "Je mesure les deux côtés pendant que tu prépares la boîte.",
+    "captions": [
+      "Trois élèves construisent un pont en papier. L’un présente un dessin pendant que son camarade mesure le pont."
+    ]
+  },
+  {
+    "id": "participer-au-club-de-jardinage",
+    "title": "Participer à la séance de jardinage",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-participer-au-club-de-jardinage.webp"
+    ],
+    "description": "Une jeune et un animateur regardent des plateaux près d’un arrosoir. Il lui montre des cases vides.",
+    "questions": [
+      "Où se trouvent les deux personnes ?",
+      "Que voit-on sur la table ?",
+      "Dans quel plateau peuvent-ils planter les graines ?"
+    ],
+    "learner": "une élève qui découvre le jardinage",
+    "partner": "l’animateur qui explique la plantation",
+    "place": "au club de jardinage",
+    "task": "Demandez où mettre les graines. Vérifiez s’il faut arroser tout de suite.",
+    "model": "Je mets une graine dans chaque case vide ? Est-ce que j’arrose après ?",
+    "reply": "Oui. Mets un peu d’eau dans chaque case, sans remplir le plateau.",
+    "captions": [
+      "Une jeune et un animateur regardent des plateaux près d’un arrosoir. Il lui montre des cases vides."
+    ]
+  },
+  {
+    "id": "se-repartir-les-roles-au-club-theatre",
+    "title": "Choisir son rôle dans une scène de théâtre",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-se-repartir-les-roles-au-club-theatre.webp"
+    ],
+    "description": "Une élève est sur la scène. Deux camarades discutent avec elle et tiennent des papiers.",
+    "questions": [
+      "Où se tient l’élève ?",
+      "Que tiennent les deux autres ?",
+      "Quels rôles peuvent-ils se répartir ?"
+    ],
+    "learner": "un élève qui veut essayer un rôle",
+    "partner": "une camarade qui prépare la répétition",
+    "place": "au club de théâtre",
+    "task": "Dites quel rôle vous voulez essayer et demandez quand répéter avec le groupe.",
+    "model": "J’aimerais jouer le voisin dans la scène. Est-ce que je peux venir répéter jeudi ?",
+    "reply": "Oui. On répète jeudi à la fin des cours.",
+    "captions": [
+      "Une élève est sur la scène. Deux camarades discutent avec elle et tiennent des papiers."
+    ]
+  },
+  {
+    "id": "preparer-le-materiel-du-club-de-couture",
+    "title": "Préparer une séance de couture",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-preparer-le-materiel-du-club-de-couture.webp"
+    ],
+    "description": "Trois personnes parlent autour d’une machine à coudre. L’animatrice montre deux formes en tissu.",
+    "questions": [
+      "Quels objets voyez-vous sur la table ?",
+      "Quelles formes en tissu l’animatrice montre-t-elle ?",
+      "De quel matériel ont-ils besoin pour les assembler ?"
+    ],
+    "learner": "un élève qui découvre le club",
+    "partner": "une animatrice qui aide à choisir le matériel",
+    "place": "au club de couture",
+    "task": "Choisissez une forme à coudre. Demandez quel fil utiliser.",
+    "model": "Je vais prendre le cœur bleu. Je peux utiliser le fil blanc pour le coudre ?",
+    "reply": "Oui. Le fil blanc sera visible tout autour du cœur.",
+    "captions": [
+      "Trois personnes parlent autour d’une machine à coudre. L’animatrice montre deux formes en tissu."
+    ]
   }
 ]

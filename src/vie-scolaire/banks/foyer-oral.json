@@ -319,5 +319,93 @@
     "captions": [
       "Deux personnes regardent l’évier. Une petite fuite vient du robinet et l’une tient un torchon."
     ]
+  },
+  {
+    "id": "chercher-une-chaussette-apres-la-lessive",
+    "title": "Retrouver une chaussette après la lessive",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-chercher-une-chaussette-apres-la-lessive.webp"
+    ],
+    "description": "Une jeune tient une chaussette bleue. Son colocataire lui montre une autre chaussette près du panier.",
+    "questions": [
+      "De quelle couleur sont les chaussettes ?",
+      "Où le colocataire montre-t-il la deuxième chaussette ?",
+      "Où chercher s’il manque encore un vêtement ?"
+    ],
+    "learner": "une personne à qui il manque une chaussette",
+    "partner": "un colocataire qui range le linge",
+    "place": "près de l’étendoir",
+    "task": "Décrivez la chaussette que vous cherchez. Demandez si elle est dans le panier.",
+    "model": "Je cherche l’autre chaussette bleue. Elle est dans le panier ou sur la table ?",
+    "reply": "Elle est sur la table. Je l’ai pliée avec le linge propre.",
+    "captions": [
+      "Une jeune tient une chaussette bleue. Son colocataire lui montre une autre chaussette près du panier."
+    ]
+  },
+  {
+    "id": "organiser-les-produits-de-nettoyage",
+    "title": "Ranger les produits et les chiffons",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-organiser-les-produits-de-nettoyage.webp"
+    ],
+    "description": "Deux personnes rangent des produits et un panier de chiffons dans un placard.",
+    "questions": [
+      "Que tient chaque personne ?",
+      "Où sont rangés les produits ?",
+      "Comment retrouver facilement le matériel après ?"
+    ],
+    "learner": "un colocataire qui range le placard",
+    "partner": "une colocataire qui utilise les chiffons",
+    "place": "près du placard",
+    "task": "Proposez un rangement avec les produits en haut et les chiffons dans un panier.",
+    "model": "Je mets les produits en haut. Tu peux mettre les chiffons dans le panier, au milieu ?",
+    "reply": "Oui. Comme ça, on trouve vite les chiffons propres.",
+    "captions": [
+      "Deux personnes rangent des produits et un panier de chiffons dans un placard."
+    ]
+  },
+  {
+    "id": "expliquer-comment-faire-la-vaisselle",
+    "title": "Se partager la vaisselle",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-expliquer-comment-faire-la-vaisselle.webp"
+    ],
+    "description": "Un jeune rince un verre. Sa colocataire prépare un torchon à côté de l’évier.",
+    "questions": [
+      "Que fait le jeune à l’évier ?",
+      "À quoi sert le torchon ?",
+      "Qui peut ranger les verres séchés ?"
+    ],
+    "learner": "un colocataire qui fait la vaisselle",
+    "partner": "une personne qui peut l’aider",
+    "place": "à l’évier",
+    "task": "Proposez de laver les verres. Demandez à l’autre personne de les essuyer.",
+    "model": "Je lave les verres. Tu peux les essuyer et les ranger dans le placard ?",
+    "reply": "Oui, je prends le torchon propre.",
+    "captions": [
+      "Un jeune rince un verre. Sa colocataire prépare un torchon à côté de l’évier."
+    ]
+  },
+  {
+    "id": "laver-les-vetements-fragiles",
+    "title": "Vérifier comment laver un pull fragile",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-laver-les-vetements-fragiles.webp"
+    ],
+    "description": "Un jeune montre l’étiquette d’un pull. L’étiquette indique un lavage à la main.",
+    "questions": [
+      "Quel vêtement voit-on ?",
+      "Que montre l’étiquette ?",
+      "Quel objet peut servir à laver le pull à la main ?"
+    ],
+    "learner": "une personne qui veut laver un pull",
+    "partner": "une colocataire qui connaît les symboles",
+    "place": "dans la buanderie",
+    "task": "Montrez l’étiquette et demandez à votre colocataire de vous expliquer le symbole.",
+    "model": "Ce symbole veut dire que je dois laver le pull à la main ? Je peux utiliser cette bassine ?",
+    "reply": "Oui. Mets un peu d’eau froide dans la bassine.",
+    "captions": [
+      "Un jeune montre l’étiquette d’un pull. L’étiquette indique un lavage à la main."
+    ]
   }
 ]

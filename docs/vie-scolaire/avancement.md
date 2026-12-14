@@ -2,7 +2,7 @@
 
 ## Production orale du 14 décembre 2026
 
-Le générateur propose **280 sujets de production orale sur 500**, réemplois compris. 171 nouveaux sujets utilisent 348 illustrations. Les récits A1 présentent quatre scènes successives. Les situations A2 et B1 s’appuient sur une scène. Chaque sujet propose des questions d’observation et un échange à jouer.
+Le générateur propose **292 sujets de production orale sur 500**, réemplois compris. 183 nouveaux sujets utilisent 360 illustrations. Les récits A1 présentent quatre scènes successives. Les situations A2 et B1 s’appuient sur une scène. Chaque sujet propose des questions d’observation et un échange à jouer.
 
 | Thème | Sujets disponibles | Nouveaux sujets | Nouvelles illustrations |
 |---|---:|---:|---:|
@@ -17,14 +17,14 @@ Le générateur propose **280 sujets de production orale sur 500**, réemplois c
 | [Les devoirs et les révisions](../../src/vie-scolaire/banks/devoirs-oral.json) | 17 / 25 | 12 | 12 |
 | [S’inscrire à l’école ou à l’université](../../src/vie-scolaire/banks/inscription-oral.json) | 14 / 25 | 8 | 8 |
 | [À la papeterie](../../src/vie-scolaire/banks/papeterie-oral.json) | 17 / 25 | 12 | 12 |
-| [Les tâches domestiques](../../src/vie-scolaire/banks/foyer-oral.json) | 17 / 25 | 12 | 12 |
+| [Les tâches domestiques](../../src/vie-scolaire/banks/foyer-oral.json) | 21 / 25 | 16 | 16 |
 | [Le règlement de l’immeuble](../../src/vie-scolaire/banks/immeuble-oral.json) | 15 / 25 | 8 | 8 |
-| [Les activités après l’école](../../src/vie-scolaire/banks/clubs-oral.json) | 9 / 25 | 4 | 4 |
+| [Les activités après l’école](../../src/vie-scolaire/banks/clubs-oral.json) | 13 / 25 | 8 | 8 |
 | [Faire du sport](../../src/vie-scolaire/banks/sport-oral.json) | 17 / 25 | 12 | 12 |
 | [Raconter son week-end](../../src/vie-scolaire/banks/weekend-oral.json) | 14 / 25 | 8 | 8 |
 | [Les vacances](../../src/vie-scolaire/banks/vacances-oral.json) | 13 / 25 | 8 | 8 |
 | [Examens et résultats](../../src/vie-scolaire/banks/examens-oral.json) | 13 / 25 | 8 | 8 |
-| [Mieux vivre ensemble en classe](../../src/vie-scolaire/banks/respect-oral.json) | 18 / 25 | 12 | 12 |
+| [Mieux vivre ensemble en classe](../../src/vie-scolaire/banks/respect-oral.json) | 22 / 25 | 16 | 16 |
 | [Organiser une sortie](../../src/vie-scolaire/banks/sortie-oral.json) | 14 / 25 | 8 | 8 |
 
 ## Enrichissement des thèmes « Jours et mois » et « Temps et saisons »

@@ -300,5 +300,93 @@
     "captions": [
       "Trois élèves discutent devant deux maquettes. L’une représente un moulin et l’autre un pont."
     ]
+  },
+  {
+    "id": "demander-l-accord-avant-une-photo",
+    "title": "Demander l’accord du groupe avant de le photographier",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-demander-l-accord-avant-une-photo.webp"
+    ],
+    "description": "Un élève tient un appareil photo près de trois camarades assis sur un banc. Il leur parle avant la photo.",
+    "questions": [
+      "Où sont les élèves ?",
+      "Que tient le jeune debout ?",
+      "Que peut-il proposer si une personne ne souhaite pas apparaître ?"
+    ],
+    "learner": "un élève qui prépare une photo de groupe",
+    "partner": "une camarade qui hésite à être photographiée",
+    "place": "dans la cour",
+    "task": "Demandez l’accord avant de prendre la photo. Proposez un cadrage qui convient à votre camarade.",
+    "model": "Vous êtes d’accord pour la photo ? On peut faire une photo du groupe sans toi si tu préfères rester à côté.",
+    "reply": "Oui, je préfère rester à côté. Je peux aussi tenir l’appareil si vous voulez.",
+    "captions": [
+      "Un élève tient un appareil photo près de trois camarades assis sur un banc. Il leur parle avant la photo."
+    ]
+  },
+  {
+    "id": "respecter-les-prenoms-en-classe",
+    "title": "Vérifier comment prononcer un prénom",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-respecter-les-prenoms-en-classe.webp"
+    ],
+    "description": "Une nouvelle élève montre une petite carte à deux camarades. Ils l’écoutent.",
+    "questions": [
+      "Qu’est-ce que la jeune montre ?",
+      "Comment voient-ils qu’elle veut expliquer quelque chose ?",
+      "Comment redemander un prénom sans mettre mal à l’aise ?"
+    ],
+    "learner": "un élève qui veut prononcer le prénom correctement",
+    "partner": "une camarade qui vient d’arriver",
+    "place": "à une table de travail",
+    "task": "Demandez à votre camarade de répéter son prénom. Confirmez avec elle votre prononciation.",
+    "model": "Tu peux me redire ton prénom, s’il te plaît ? J’aimerais vérifier que je le prononce correctement.",
+    "reply": "D’accord. Je vais le dire lentement. Tu peux le répéter après moi.",
+    "captions": [
+      "Une nouvelle élève montre une petite carte à deux camarades. Ils l’écoutent."
+    ]
+  },
+  {
+    "id": "partager-une-salle-entre-deux-groupes",
+    "title": "Partager la salle entre musique et lecture",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-partager-une-salle-entre-deux-groupes.webp"
+    ],
+    "description": "Deux groupes discutent près d’un panneau avec des dessins de haut-parleur et de livre.",
+    "questions": [
+      "Que représentent les deux dessins ?",
+      "Quels indices montrent que les groupes préparent des activités différentes ?",
+      "Quels horaires pourraient convenir aux deux groupes ?"
+    ],
+    "learner": "une élève qui prépare une répétition musicale",
+    "partner": "un élève qui souhaite étudier au calme",
+    "place": "devant la salle commune",
+    "task": "Proposez un horaire qui laisse du temps à chaque groupe. Répétez l’accord.",
+    "model": "On peut répéter jusqu’à quatre heures. Ensuite, on range et vous gardez la salle calme jusqu’à cinq heures.",
+    "reply": "D’accord. On commencera la lecture à quatre heures juste après votre répétition.",
+    "captions": [
+      "Deux groupes discutent près d’un panneau avec des dessins de haut-parleur et de livre."
+    ]
+  },
+  {
+    "id": "proteger-la-parole-d-un-camarade-timide",
+    "title": "Inviter un camarade à présenter son idée",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-proteger-la-parole-d-un-camarade-timide.webp"
+    ],
+    "description": "Trois élèves discutent autour d’un dessin. Une élève tient la feuille et écoute son camarade.",
+    "questions": [
+      "Quel travail se trouve devant les élèves ?",
+      "Quels gestes indiquent qu’ils prennent le temps de s’écouter ?",
+      "Comment inviter une personne à parler sans l’obliger ?"
+    ],
+    "learner": "un élève qui anime la discussion",
+    "partner": "une camarade qui a préparé un dessin",
+    "place": "dans l’atelier",
+    "task": "Donnez à votre camarade le temps d’expliquer son idée. Laissez-lui le choix de parler maintenant ou plus tard.",
+    "model": "Tu as préparé un dessin. Tu veux nous expliquer ton idée maintenant ou à la fin ?",
+    "reply": "Je veux bien l’expliquer à la fin, après avoir entendu les deux autres idées.",
+    "captions": [
+      "Trois élèves discutent autour d’un dessin. Une élève tient la feuille et écoute son camarade."
+    ]
   }
 ]
