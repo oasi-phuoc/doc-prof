@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect } from 'react'
 import { LIBRE_IMAGE_ACCEPT, readLibreImage } from '@/fiches/libre-media'
-import { AudioProgressDialog } from '@/components/AudioProgressDialog'
+import { OperationProgressDialog } from '@/components/OperationProgressDialog'
 import { useRef, useState } from 'react'
 import { GAME_IMAGE_ACCEPT, readGameImageFile } from '@/jeux/image'
 import { tcfAudioDisplayName, type TcfAudioEntry } from './audio-bank'
@@ -313,7 +313,8 @@ export function AudioField({
         ) : null}
       </div>
       {src ? <audio className="tcf-audio-player" controls preload="none" src={src} /> : null}
-      <AudioProgressDialog progress={pickerLoading ? { label: "Chargement des audios disponibles…" } : null} onCancel={() => setPickerLoading(false)} />
+      <OperationProgressDialog title="Préparation audio" progressLabel="Progression audio"
+        progress={pickerLoading ? { label: "Chargement des audios disponibles…" } : null} onCancel={() => setPickerLoading(false)} />
       {canPick && pickerOpen ? (
         <TcfAudioPicker
           open={pickerOpen}

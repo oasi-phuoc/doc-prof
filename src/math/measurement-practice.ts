@@ -8,6 +8,7 @@ import type { Difficulty, ExerciseType, MathItem } from './types'
 import measurementUnitObjects from './measurement-unit-objects.json'
 
 export const CHOOSE_MEASUREMENT_UNIT = 'grandeurs-choisir-unite'
+export const MEASUREMENT_UNITS_PER_A4 = 7
 export const COMPARE_MEASURES = 'mesures-comparer-grandeurs'
 export const READ_MASS_SCALE = 'grandeurs-lire-balance'
 export const READ_CAPACITY_SCALE = 'grandeurs-lire-doseur'
@@ -24,7 +25,7 @@ export function isMeasurementScaleType(id: string) {
 }
 
 export const measurementSkills: ExerciseType[] = [
-  { id: CHOOSE_MEASUREMENT_UNIT, label: 'Choisir une unité', instruction: 'Cochez la bonne unité.', preferredCount: 6, maxCount: 8 },
+  { id: CHOOSE_MEASUREMENT_UNIT, label: 'Choisir une unité', instruction: 'Cochez la bonne unité.', preferredCount: MEASUREMENT_UNITS_PER_A4, maxCount: 8 },
   { id: READ_MASS_SCALE, label: 'Lire une balance', instruction: 'Lisez le cadran. Écrivez la masse avec son unité.', preferredCount: 3, maxCount: 4 },
   { id: READ_CAPACITY_SCALE, label: 'Lire un verre doseur', instruction: 'Regardez le niveau du liquide. Écrivez la quantité avec son unité.', preferredCount: 3, maxCount: 4 },
   { id: READ_DURATION_SCALE, label: 'Lire un minuteur', instruction: 'Regardez l’aiguille. Écrivez la durée avec son unité.', preferredCount: 3, maxCount: 4 },

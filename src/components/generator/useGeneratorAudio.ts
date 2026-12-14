@@ -38,7 +38,7 @@ import { parseAlphaType } from '@/alphabetisation/kinds'
 import { resolveAlphaSelection } from '@/alphabetisation/themes'
 import type { ExerciseBlock, WorksheetPage } from '@/math/types'
 import { useEffect, useRef, useState } from 'react'
-import type { AudioProgress } from '@/components/AudioProgressDialog'
+import type { OperationProgress as AudioProgress } from '@/components/OperationProgressDialog'
 import { downloadCscAudios } from '@/tcm-csc/audio'
 
 export type UseGeneratorAudioParams = {

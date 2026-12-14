@@ -47,7 +47,7 @@ export function MathGlossaryTable({ block, caption }: { block: WorksheetBlock; c
     return <>
       {caption && <h2 className="shape-vocabulary-title">{caption}</h2>}
       <ul className="shape-vocabulary" aria-label="Vocabulaire des formes">
-        {block.items.map(({ glossary: entry, libreId }, index) => entry && <li key={libreId ?? index}>
+        {block.items.map(({ glossary: entry, libreId }, index) => entry && <li key={libreId ?? index} data-shape={entry.figure}>
           <figure>
             {entry.figure && <GlossaryFigure id={entry.figure} />}
             <figcaption>{entry.term}</figcaption>

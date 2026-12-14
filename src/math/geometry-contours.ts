@@ -7,14 +7,6 @@ type Contour = { name: string; family: 'convex' | 'concave' | 'open' | 'curved';
 export const FIGURE_CONTOURS = 'figures-contours-polygones'
 export const CONTOURS_PER_SHEET = 2
 
-// Keep these first four indices for previously saved figures and the theory diagram.
-const original: Contour[] = [
-  { name: 'Triangle', family: 'convex', mark: { kind: 'polygon', points: [[-6, -12], [12, 7], [-13, 11]], fill: '#d7e4b7' } },
-  { name: 'Cercle', family: 'curved', mark: { kind: 'circle', at: [0, 0], radius: 11, fill: 'none', outline: true } },
-  { name: 'Ligne ouverte', family: 'open', mark: { kind: 'line', points: [[-11, -10], [11, -2], [8, 9], [-11, 12], [-10, 1]] } },
-  { name: 'Pentagone', family: 'convex', mark: { kind: 'polygon', points: [[-13, -3], [-3, -13], [12, -7], [10, 8], [-9, 11]], fill: '#f4cdb6' } },
-]
-
 const convex: Point[][] = [
   [[-12, 9], [0, -12], [12, 9]],
   [[-10, -9], [12, 9], [-10, 9]],
@@ -43,12 +35,45 @@ const concave: Point[][] = [
   [[-11, -5], [0, -5], [0, -11], [12, 0], [0, 11], [0, 5], [-11, 5]],
 ]
 
-const open: Point[][] = [
-  [[-12, 6], [-6, -8], [0, 6], [6, -8], [12, 6]],
-  [[-11, 9], [-11, 3], [-4, 3], [-4, -3], [3, -3], [3, -9], [11, -9]],
-  [[-7, 9], [-11, 1], [-5, -10], [8, -10], [12, 0], [6, 9]],
-  [[-11, -9], [8, -9], [8, 9], [-11, 9], [-11, 1]],
+const openPolygons: Point[][] = [
+  [[-11, -10], [11, -2], [8, 9], [-11, 12]],
+  ...convex,
+  ...concave,
+  [[-11, -11], [11, -11], [11, 11], [-11, 11]],
+  [[-7, -9], [13, -9], [7, 9], [-13, 9]],
+  [[-11, 11], [-11, -3], [0, -13], [11, -3], [11, 11]],
+  [[-11, -9], [5, -9], [12, -3], [12, 7], [-4, 11], [-12, 3]],
+  [[-11, -9], [4, -9], [4, -3], [12, -3], [12, 10], [-11, 10]],
+  [[-12, -11], [12, -11], [12, 11], [5, 11], [5, -4], [-5, -4], [-5, 11], [-12, 11]],
 ]
+
+function gapInSide(points: readonly Point[], side: number): Point[] {
+  const next = (side + 1) % points.length
+  const [x1, y1] = points[side]!
+  const [x2, y2] = points[next]!
+  const halfGap = 1.6 / Math.hypot(x2 - x1, y2 - y1)
+  const along = (ratio: number): Point => [x1 + ratio * (x2 - x1), y1 + ratio * (y2 - y1)]
+  // Follow the whole perimeter, apart from a 3.2-unit gap inside a side.
+  return [along(.5 + halfGap), ...points.slice(next), ...points.slice(0, next), along(.5 - halfGap)]
+}
+
+const openContours: Contour[] = openPolygons.flatMap((points, index) => {
+  const sides = points.map(([x, y], side) => {
+    const [u, v] = points[(side + 1) % points.length]!
+    return { side, length: Math.hypot(u - x, v - y) }
+  }).sort((a, b) => b.length - a.length)
+  return sides.slice(0, 2).map(({ side }, variant) => {
+    const opened = gapInSide(points, side)
+    const angle = (index % 2 ? -1 : 1) * Math.PI / 9
+    const cos = Math.cos(angle)
+    const sin = Math.sin(angle)
+    return {
+      name: `Ligne ouverte ${index * 2 + variant + 1}`,
+      family: 'open',
+      mark: { kind: 'line', points: variant === 0 ? opened : opened.map(([x, y]) => [x * cos - y * sin, x * sin + y * cos]) },
+    }
+  })
+})
 
 // These affine transforms preserve corners, convexity and which ends meet.
 const variations = [
@@ -56,11 +81,11 @@ const variations = [
   [1.04, .95, 0, .17], [.93, 1.02, -.14, -.13], [1.02, .81, .22, .07],
 ] as const
 
-function polygonVariants(templates: Point[][], family: Contour['family'], count: number, name: string): Contour[] {
+function polygonVariants(templates: Point[][], family: 'convex' | 'concave', count: number, name: string): Contour[] {
   return templates.flatMap((points, i) => variations.slice(0, count).map(([sx, sy, skewX, skewY], j) => ({
     name: `${name} ${i * count + j + 1}`,
     family,
-    mark: { kind: family === 'open' ? 'line' : 'polygon', fill: 'none',
+    mark: { kind: 'polygon', fill: 'none',
       points: points.map(([x, y]) => [sx * x + skewX * y, sy * y + skewY * x]) },
   })))
 }
@@ -78,12 +103,39 @@ const puddles: Contour[] = Array.from({ length: 16 }, (_, i) => {
     d: `M -12 0 C -12 -10 -6 ${-10 - rise} -2 -5 C 1 ${-5 + dip} 3 ${-11 + rise} 8 -9 C 14 -8 14 4 9 7 C 5 12 1 ${5 + dip} -3 8 C -9 13 -12 6 -12 0 Z` } }
 })
 
+// Rounded silhouettes remain closed even when some sides are straight.
+const roundedProfiles = [
+  ['Goutte', 11, 1, (height: number) => `M 0 ${-height} C 3 -8 10 -4 10 3 C 10 9 5 12 0 12 C -5 12 -10 9 -10 3 C -10 -4 -3 -8 0 ${-height} Z`],
+  ['Cœur', -7, 1, (dip: number) => `M 0 ${dip} C -4 -14 -13 -12 -13 -5 C -13 2 -5 8 0 12 C 5 8 13 2 13 -5 C 13 -12 4 -14 0 ${dip} Z`],
+  ['Haricot', 1, 1, (notch: number) => `M -12 -1 C -13 -8 -6 -13 0 -9 C 5 ${notch} 7 ${notch} 10 -4 C 15 -7 13 7 8 10 C 1 14 -11 8 -12 -1 Z`],
+  ['Nuage', -12, 1, (rise: number) => `M -12 1 C -14 -4 -10 -8 -6 -7 C -5 ${rise} 2 ${rise} 5 -7 C 12 -9 15 -1 11 3 C 13 8 6 11 2 8 C -3 12 -11 9 -12 1 Z`],
+  ['Capsule', 4, .6, (height: number) => `M -7 ${-height} H 7 A ${height} ${height} 0 0 1 7 ${height} H -7 A ${height} ${height} 0 0 1 -7 ${-height} Z`],
+] as const
+
+const roundedContours: Contour[] = roundedProfiles.flatMap(([name, start, step, outline]) =>
+  Array.from({ length: 5 }, (_, index) => ({
+    name: `${name} ${index + 1}`, family: 'curved',
+    mark: { kind: 'path', at: [0, 0], d: outline(start + index * step) },
+  })),
+)
+
+// Keep these first four indices for previously saved figures and the theory diagram.
+const original: Contour[] = [
+  { name: 'Triangle', family: 'convex', mark: { kind: 'polygon', points: [[-6, -12], [12, 7], [-13, 11]], fill: '#d7e4b7' } },
+  { name: 'Cercle', family: 'curved', mark: { kind: 'circle', at: [0, 0], radius: 11, fill: 'none', outline: true } },
+  openContours[0]!,
+  { name: 'Pentagone', family: 'convex', mark: { kind: 'polygon', points: [[-13, -3], [-3, -13], [12, -7], [10, 8], [-9, 11]], fill: '#f4cdb6' } },
+]
+
 export const contourBank: readonly Contour[] = [
   ...original,
   ...polygonVariants(convex, 'convex', 6, 'Polygone convexe'),
   ...polygonVariants(concave, 'concave', 5, 'Polygone non convexe'),
-  ...polygonVariants(open, 'open', 6, 'Ligne ouverte'),
+  ...openContours.slice(1, 25),
   ...ovals, ...puddles,
+  // Append the new shapes after the original entries so saved indices keep their family.
+  ...openContours.slice(25),
+  ...roundedContours,
 ]
 
 const polygon = ({ family }: Contour) => family === 'convex' || family === 'concave'

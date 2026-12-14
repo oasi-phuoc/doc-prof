@@ -37,8 +37,19 @@ const SHAPE_CHOICE_COUNT = 6
 export const isShapeAnswerExercise = (type: string) => type === OBJECT_SHAPES || type === SHAPE_VOCABULARY_PRACTICE
 export const defaultShapeAnswerFormat = (type: string): ShapeAnswerFormat => type === SHAPE_VOCABULARY_PRACTICE ? 'image' : 'texte'
 export function shapeAnswerInstruction(type: string, format?: ShapeAnswerFormat) {
-  const response = format === 'phrase' ? 'Écrivez une phrase pour nommer la forme.' : 'Cochez la forme qui correspond.'
-  return (type === OBJECT_SHAPES ? 'Observez la partie indiquée sur chaque objet.' : 'Lisez chaque question.') + '\n' + response
+  if (type === OBJECT_SHAPES) return format === 'phrase'
+    ? 'Observez chaque objet.\nÉcrivez une phrase pour nommer la forme.'
+    : 'Cochez la forme que vous reconnaissez dans chaque objet.'
+  return format === 'phrase'
+    ? 'Écrivez une phrase pour nommer la forme décrite.'
+    : 'Cochez la forme qui correspond à la description.'
+}
+
+export function isLegacyShapeAnswerInstruction(type: string, instruction: string | undefined) {
+  const lead = type === OBJECT_SHAPES ? 'Observez la partie indiquée sur chaque objet.' : 'Lisez chaque question.'
+  return ['Cochez la forme qui correspond.', 'Écrivez une phrase pour nommer la forme.'].some(
+    response => instruction?.replace(/\s+/gu, ' ').trim() === lead + ' ' + response,
+  )
 }
 
 export const compositeShapes = {
@@ -96,6 +107,11 @@ export function withShapeAnswerFormat(practice: Exclude<VisualShapesPractice, { 
   const choices = [...new Set([...practice.options, correct])]
   const extraChoices = (Object.keys(names) as Shape[]).filter(shape => !choices.includes(shape)).slice(0, Math.max(0, SHAPE_CHOICE_COUNT - choices.length))
   return { ...practice, format, options: [...choices, ...extraChoices] }
+}
+
+export function shapeVocabularyDescription(prompt: string) {
+  // Saved questions used to add a request to name the shape after the description.
+  return prompt.replace(/(?<=\.)\s+(?:(?:Quel(?:le)?s?\b|Comment\b|À quel(?:le)?\b)[^.!?]+\?|Nommez[^.!?]+\.)$/u, '')
 }
 
 function vocabularyQuestions(count: number, rng: Rng, format: ShapeAnswerFormat, selected?: VocabularyShape): VisualShapesPractice[] {

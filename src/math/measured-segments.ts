@@ -9,6 +9,7 @@ type Options = { seed: number; unit: 'cm' | 'mm'; descending: boolean; width?: n
 export const MEASURE_SEGMENTS = 'grandeurs-segments-a-mesurer'
 export const MEASURE_SEGMENTS_INSTRUCTION = 'Utilisez une règle. Mesurez les segments dans l’unité indiquée.'
 export const MEASURED_SEGMENT_DIFFERENCE_PROMPT = 'Quelle est la différence entre le segment le plus long et le plus court ?'
+export const MEASURED_SEGMENT_ANSWER_PADDING = 10
 export const SEGMENT_FIGURES_PER_SHEET = 2
 export const MAX_MEASURED_SEGMENT_MM = 100
 export const SEGMENT_ANSWER_WIDTH = 15

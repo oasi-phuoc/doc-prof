@@ -4,6 +4,7 @@ import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { hasLockedItems } from '@/components/generator/libre/flat-items'
 import type { SpacingPreferences } from '@/components/generator/libre/preferences'
+import type { WorksheetGenerationRequest } from './useWorksheetGeneration'
 import { grammarCoTypeId } from '@/grammaire/exercises/co-themes'
 import { linkedGrammarTheoryIds } from '@/grammaire/exercises/catalog-exercises'
 import { isGrammaireTheoryType } from '@/grammaire/types'
@@ -108,6 +109,7 @@ export type UsePageNavigationParams = {
   setInstitutional: Dispatch<SetStateAction<InstitutionalHeader>>
   setSeed: Dispatch<SetStateAction<number>>
   setLibreSnapshot: Dispatch<SetStateAction<PageConfig[] | null>>
+  generate: (prepare: () => WorksheetGenerationRequest | undefined) => Promise<void>
 }
 
 export function buildTopicWorksheetPages(
@@ -189,8 +191,12 @@ export function usePageNavigation({
   setInstitutional,
   setSeed,
   setLibreSnapshot,
+  generate,
 }: UsePageNavigationParams) {
-  function loadReadingSeries(series: NonNullable<ReturnType<typeof readingSeries>>, nextSeed = randomSeed()) {
+  const readingSeriesPages = (series: NonNullable<ReturnType<typeof readingSeries>>) =>
+    series.pages.map((page) => ({ ...page, ...spacingForType(page.exerciseType, page.domain) }))
+
+  function loadReadingSeries(series: NonNullable<ReturnType<typeof readingSeries>>, nextSeed = randomSeed(), next = readingSeriesPages(series)) {
     setSeed(nextSeed)
     selectConfigPage(0)
     setBlockIndex(0)
@@ -198,7 +204,7 @@ export function usePageNavigation({
     setMode('student')
     setLibreSnapshot(null)
     setInstitutional((current) => ({ ...current, course: 'Français', documentTitle: series.title }))
-    setPages(series.pages.map((page) => ({ ...page, ...spacingForType(page.exerciseType, page.domain) })))
+    setPages(next)
   }
 
   function selectReadingSeries(selection: ReadingSeriesSelection): boolean {
@@ -222,38 +228,48 @@ export function usePageNavigation({
     setInstitutional((current) => ({ ...current, course, documentTitle: title }))
   }
 
-  function loadMathAssessment(domain: Domain, nextSeed?: number): boolean {
-    const template = isTpmDomain(domain) ? { pages: buildTpmTestPages(), title: TPM_DOCUMENT_TITLE }
+  function mathAssessmentTemplate(domain: Domain) {
+    return isTpmDomain(domain) ? { pages: buildTpmTestPages(), title: TPM_DOCUMENT_TITLE }
       : isTcmCscDomain(domain) ? { pages: buildTcmCscTestPages(), title: TCM_CSC_DOCUMENT_TITLE }
         : isTcmCfrDomain(domain) ? { pages: buildTcmCfrTestPages(), title: TCM_CFR_DOCUMENT_TITLE } : undefined
+  }
+
+  function loadMathAssessment(domain: Domain): boolean {
+    const template = mathAssessmentTemplate(domain)
     if (!template) return false
-    loadAssessmentTemplate(template.pages, 'Mathématiques', template.title, nextSeed ?? randomSeed())
+    loadAssessmentTemplate(template.pages, 'Mathématiques', template.title, randomSeed())
     return true
   }
 
   function generateSheet() {
     if (pages.some((page) => pageBlocks(page).some(hasLockedItems)) &&
         !window.confirm('Remplacer la fiche et ses questions verrouillées ?')) return
-    const domain = activePage.domain
-    const nextSeed = randomSeed()
-    if (isTpfFamilyDomain(domain)) {
-      loadAssessmentTemplate(buildTpfFamilyTestPages(domain, nextSeed), 'Français', tpfDocumentTitle(domain), nextSeed)
-      return
-    }
-    if (loadMathAssessment(domain, nextSeed)) return
-    const series = readingSeries(domain, soutienSelection ?? undefined)
-    if (series) {
-      loadReadingSeries(series, nextSeed)
-      return
-    }
-    const next = buildTopicWorksheetPages(domain, activeBlock, spacingForType)
-    if (!next.length) return
-    setPages(next)
-    setSeed(nextSeed)
-    setMode('student')
-    selectConfigPage(0)
-    setBlockIndex(0)
-    setLibreSnapshot(null)
+    void generate(() => {
+      const domain = activePage.domain
+      const seed = randomSeed()
+      const french = isTpfFamilyDomain(domain)
+      const assessment = french
+        ? { pages: buildTpfFamilyTestPages(domain, seed), title: tpfDocumentTitle(domain) }
+        : mathAssessmentTemplate(domain)
+      if (assessment) return {
+        pages: assessment.pages, seed, evaluation: true, points: 1,
+        apply: () => loadAssessmentTemplate(assessment.pages, french ? 'Français' : 'Mathématiques', assessment.title, seed),
+      }
+      const series = readingSeries(domain, soutienSelection ?? undefined)
+      if (series) {
+        const next = readingSeriesPages(series)
+        return { pages: next, seed, evaluation: false, apply: () => loadReadingSeries(series, seed, next) }
+      }
+      const next = buildTopicWorksheetPages(domain, activeBlock, spacingForType)
+      return { pages: next, seed, apply: () => {
+        setPages(next)
+        setSeed(seed)
+        setMode('student')
+        selectConfigPage(0)
+        setBlockIndex(0)
+        setLibreSnapshot(null)
+      } }
+    })
   }
   /** Prochain type du même thème (même logique que « + Exercice »). */
   const createNextExerciseBlock = (): ExerciseBlock | null => {

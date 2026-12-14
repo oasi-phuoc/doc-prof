@@ -43,10 +43,10 @@ export function squareConstruction(): MeasurementWorkshop {
 
 export const TWO_UNITS_MAX_LENGTH = 108
 export const TWO_UNITS_MAX_REFERENCE_LENGTH = 87
-export const TWO_UNITS_PER_SHEET = 4
+export const TWO_UNITS_PER_SHEET = 5
 const referenceColors = [blue, green]
-const measuredStripColors = [coral, '#dcd1e9', '#c7e0d3', '#efd677']
-const referencePairs: [number, number][] = [[6, 8], [6, 9], [8, 12], [6, 12], [9, 18], [12, 24], [10, 20], [8, 16]]
+const measuredStripColors = [coral, '#dcd1e9', '#c7e0d3', '#efd677', '#e9c6d8']
+const referencePairs: [number, number][] = [[4, 10], [6, 9], [4, 6], [6, 12], [9, 18], [7, 14], [10, 20], [8, 16]]
 
 export function twoUnitTheoryDiagram(): MeasurementWorkshop {
   const strips = (size: number, count: number, y: number, fill: string) =>

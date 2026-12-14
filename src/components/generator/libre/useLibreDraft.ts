@@ -160,13 +160,15 @@ export function useLibreDraft({
         parent: previous?.worksheet === document ? previous.id : null,
         modifiedAt: Date.now(), snapshot: target,
       }
-      await writeLibreDraft(draft)
+      const revisions = await writeLibreDraft(draft)
       head.current = draft
       applied.current = target
       setError('')
       setMessage('Brouillon conservé sur cet appareil.')
-      const entries = await listLibreDrafts(owner)
-      if (readSessionUser()?.id === owner) setAvailable(entries)
+      if (readSessionUser()?.id === owner) setAvailable(current => [
+        ...current.filter(entry => entry.worksheet !== document),
+        ...revisions,
+      ].sort((a, b) => b.modifiedAt - a.modifiedAt))
     }).catch((cause: unknown) => {
       setError(cause instanceof DOMException && cause.name === 'QuotaExceededError'
         ? 'Le stockage local est plein. La révision précédente reste disponible et vos modifications restent dans la fiche ouverte.'
@@ -198,7 +200,11 @@ export function useLibreDraft({
     if (!owner) return
     const reload = () => {
       if (document.visibilityState !== 'visible' || readSessionUser()?.id !== owner) return
-      void listLibreDrafts(owner).then(setAvailable).catch(() => undefined)
+      void listLibreDrafts(owner).then(entries => {
+        if (readSessionUser()?.id !== owner) return
+        setAvailable(current => current.length === entries.length &&
+          current.every((draft, index) => draft.id === entries[index]?.id) ? current : entries)
+      }).catch(() => undefined)
     }
     const checkSession = () => {
       if (readSessionUser()?.id !== owner) window.location.reload()

@@ -1,5 +1,5 @@
 import { renderActivityPrompt } from '@/components/sheet-copy'
-import { objectShapeExamples, shapeAssembly, shapeSilhouette, visualShapeName, visualShapeSolution,
+import { objectShapeExamples, shapeAssembly, shapeSilhouette, shapeVocabularyDescription, visualShapeName, visualShapeSolution,
   type VisualShapesPractice } from '@/math/visual-shapes'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { MeasurementDrawing } from './measurement-workshop'
@@ -44,24 +44,27 @@ export function VisualShapesView({ exercise, show }: { exercise: VisualShapesPra
   return <div className="practice-math-card visual-shapes-card" data-object-shape-format={format}
     data-shape-vocabulary={vocabulary || undefined} data-shape-object={object || undefined}>
     {exercise.kind === 'object' ? <div className="shape-object-question">
-      <ShapeObjectImage object={exercise.object} /><strong>{objectShapeExamples[exercise.object].part}</strong>
-    </div> : exercise.kind === 'vocabulary' ? <p className="shape-vocabulary-question">{renderActivityPrompt(exercise.prompt)}</p>
+      <ShapeObjectImage object={exercise.object} />
+    </div> : exercise.kind === 'vocabulary' ? <p className="shape-vocabulary-question">{renderActivityPrompt(shapeVocabularyDescription(exercise.prompt))}</p>
       : <MeasurementDrawing activity={shapeAssembly(exercise.shape)} alt="Deux triangles colorés sont assemblés par un côté." show={show} />}
     {format === 'phrase' ? <span className="practice-answer">{show && <b className="practice-correct">
-      {exercise.kind === 'object' ? 'Cette partie a la forme d’un' : 'Cette figure est un'} {visualShapeName(solution).toLowerCase()}.
+      Cette forme est un {visualShapeName(solution).toLowerCase()}.
     </b>}</span> : <ul className="visual-shapes-options">
       {exercise.options.map((shape, i) => {
         const correct = show && shape === solution
         const name = visualShapeName(shape)
         return <li key={shape} data-shape-correct={correct || undefined}>
-          {format !== 'texte' && <MeasurementDrawing activity={shapeSilhouette(shape)} alt={name} show />}
           {object ? <>
-            {format === 'texte' && <span className="visual-shape-option-name">{name}</span>}
             <span className="practice-place-check" data-worksheet-checked={correct || undefined} aria-hidden="true" />
-          </> : <div>
-            <span className="practice-place-check" data-worksheet-checked={correct || undefined} aria-hidden="true" />
-            {(!vocabulary || format === 'texte') && <span>{show || format === 'texte' ? name : String.fromCharCode(65 + i)}</span>}
-          </div>}
+            {format === 'texte' ? <span className="visual-shape-option-name">{name}</span>
+              : <MeasurementDrawing activity={shapeSilhouette(shape)} alt={name} show />}
+          </> : <>
+            {format !== 'texte' && <MeasurementDrawing activity={shapeSilhouette(shape)} alt={name} show />}
+            <div>
+              <span className="practice-place-check" data-worksheet-checked={correct || undefined} aria-hidden="true" />
+              {(!vocabulary || format === 'texte') && <span>{show || format === 'texte' ? name : String.fromCharCode(65 + i)}</span>}
+            </div>
+          </>}
         </li>
       })}
     </ul>}

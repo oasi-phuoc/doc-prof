@@ -124,7 +124,11 @@
 :is(.count-panel, .count-panels-area, [data-collection-grid] .exercise-grid) + .count-question { margin-block-start: calc(.3em + 15px); }
 .count-question + .count-question { padding-top: 15px; }
 .count-question-prompt, .count-phrase { display: flex; align-items: baseline; gap: .45em; margin: 0; }
-.count-question-prompt { flex-wrap: wrap; padding-block-end: 15px; }
+.count-question-prompt {
+  display: grid; grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: 15px; padding-block-end: 15px;
+}
+.count-question-prompt:has(> .count-picture) { grid-template-columns: auto minmax(0, 1fr) max-content; }
 .count-phrase > span { flex: 1; border-bottom: 1px solid var(--purple); min-width: 0; }
 .count-question .count-picture { align-self: center; width: 18mm; height: 20mm; }
 .count-answer { display: inline-block; border: 1px solid var(--purple); border-radius: 2px; background: white; min-width: 8mm; min-height: 1.15em; padding: 0 .22em; text-align: center; color: var(--purple); }

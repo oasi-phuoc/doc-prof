@@ -5,6 +5,7 @@ import { waitForWorksheetDiagrams } from '@/components/math/diagram-print'
 import { createWorksheetRasterizer } from '@/livres/raster-sheet'
 import { usesMathAutoPagination } from '@/math/worksheet-math-pagination'
 import { mathOverflowLimit, worksheetExceedsPageLimit, worksheetPanelOverflows } from './worksheet-overflow'
+import { waitForExport } from './abortable-export'
 
 export class MathPdfPagination extends Error {
   readonly limits: Record<number, number>
@@ -46,7 +47,9 @@ export async function createWorksheetPdfs(
   signal: AbortSignal,
   onProgress: (page: number, total: number) => void,
 ) {
-  await Promise.all([document.fonts.ready, waitForGrammarPrintImages(root), waitForWorksheetDiagrams(root), waitForTcfPrintImages(root)])
+  await waitForExport(Promise.all([
+    document.fonts.ready, waitForGrammarPrintImages(root), waitForWorksheetDiagrams(root), waitForTcfPrintImages(root),
+  ]), signal)
   signal.throwIfAborted()
   const pages = Array.from(root.querySelectorAll<HTMLElement>(':scope > .worksheet-sheet'))
   if (studentPageCount < 1 || pages.length < studentPageCount) throw new Error('Les pages de la fiche sont indisponibles.')
@@ -62,7 +65,7 @@ export async function createWorksheetPdfs(
     const mathPages = pages.filter(sheet => usesMathAutoPagination(sheet.dataset.worksheetDomain) ||
       Array.from(sheet.querySelectorAll<HTMLElement>('[data-worksheet-domain]')).some(panel => usesMathAutoPagination(panel.dataset.worksheetDomain)))
     if (mathPages.length) {
-      const limits = await rasterizer.measure(mathPages, mathLimits)
+      const limits = await waitForExport(rasterizer.measure(mathPages, mathLimits), signal)
       signal.throwIfAborted()
       if (Object.keys(limits).length) throw new MathPdfPagination(limits)
     }
@@ -74,12 +77,20 @@ export async function createWorksheetPdfs(
         if (pdf) pdf.addPage('a4', orientation)
         else pdf = new jsPDF({ format: 'a4', orientation, unit: 'mm', compress: true })
         const number = pdf.getNumberOfPages()
-        const canvas = await rasterizer.capture(sheet, stage => {
+        const drawing = rasterizer.capture(sheet, stage => {
+          signal.throwIfAborted()
           if (worksheetExceedsPageLimit(stage)) throw new Error(
             `La page ${number} de « ${name} » dépasse la place disponible. Réduisez le nombre de questions ou ajoutez un saut de page.`,
           )
+        }).then(canvas => {
+          if (signal.aborted) {
+            canvas.width = 0
+            canvas.height = 0
+            signal.throwIfAborted()
+          }
+          return canvas
         })
-        signal.throwIfAborted()
+        const canvas = await waitForExport(drawing, signal)
         try {
           pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0,
             pdf.internal.pageSize.getWidth(), pdf.internal.pageSize.getHeight())

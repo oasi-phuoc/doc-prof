@@ -24,16 +24,20 @@
 .visual-shapes-card[data-object-shape-format="texte"] .visual-shapes-options li { justify-items: start; }
 .visual-shapes-card[data-object-shape-format="image"] .visual-shapes-options .measurement-drawing { max-height: 27px; }
 .visual-shapes-card[data-object-shape-format="image"] .shape-object-question img { height: 80px; }
-.visual-shapes-card[data-shape-vocabulary][data-object-shape-format="image"] .visual-shapes-options,
-.visual-shapes-card[data-shape-object] .visual-shapes-options {
+.visual-shapes-card[data-shape-vocabulary][data-object-shape-format="image"] .visual-shapes-options {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
-.visual-shapes-card[data-shape-object] .visual-shapes-options li {
-  justify-items: center;
-  grid-template-rows: 1fr auto;
-  gap: .3em;
+.visual-shapes-card[data-shape-object] .visual-shapes-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
 }
-.visual-shape-option-name { font-size: .83em; text-align: center; overflow-wrap: anywhere; min-width: 0; }
+.visual-shapes-card[data-shape-object] .visual-shapes-options li {
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  gap: .45em;
+}
+.visual-shapes-card[data-shape-object] .visual-shapes-options .measurement-drawing { width: auto; margin: 0; }
+.visual-shape-option-name { font-size: .83em; text-align: left; overflow-wrap: anywhere; min-width: 0; }
 .visual-shapes-card[data-shape-vocabulary][data-object-shape-format="image"] .measurement-drawing {
   height: 41px; max-height: none;
 }

@@ -4,7 +4,8 @@ import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique
 import { isLogistiqueDomain } from '@/logistique/catalog'
 import { logistiqueDocumentTitle } from '@/logistique/generate'
 import { completeLogistiquePrompt } from '@/logistique/libre'
-import { AudioProgressDialog } from '@/components/AudioProgressDialog'
+import { OperationProgressDialog } from '@/components/OperationProgressDialog'
+import { matchesGeneration, useWorksheetGeneration } from './useWorksheetGeneration'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
 import { linkedGrammarTheoryIds } from '@/grammaire/exercises/catalog-exercises'
 import { isGrammaireTheoryType } from '@/grammaire/types'
@@ -291,7 +292,10 @@ export function GeneratorPage({
     mathMaxItemsByConfig,
     algebraMetricsByConfig,
   }), [sheetFormat, hideChrome, fontSizes.default, evalMode, mathMaxItemsByConfig, algebraMetricsByConfig])
-  const worksheets = useMemo(() => buildWorksheets(pages, seed, pointsPerQuestion, logisticsLayout), [pages, seed, pointsPerQuestion, logisticsLayout])
+  const generation = useWorksheetGeneration(preferredSheetFormat, logisticsLayout, pointsPerQuestion)
+  const prepared = matchesGeneration(generation.prepared, pages, seed, pointsPerQuestion, logisticsLayout) ? generation.prepared : undefined
+  const worksheets = useMemo(() => prepared?.sheets ??
+    buildWorksheets(pages, seed, pointsPerQuestion, logisticsLayout), [prepared, pages, seed, pointsPerQuestion, logisticsLayout])
   const sheetLocation = useMemo(() => typeof sheetSelection === 'number'
     ? worksheetLocationAt(worksheets, sheetSelection) : sheetSelection, [worksheets, sheetSelection])
   const safeSheetIndex = worksheetIndexAt(worksheets, sheetLocation)
@@ -427,22 +431,24 @@ export function GeneratorPage({
   const a5SourcePages = previewSource ?? pages
   const a5LeftWorksheets = useMemo(() => {
     if (!isA5DoubleFormat(sheetFormat)) return null
+    if (prepared?.pages === a5SourcePages && prepared.left) return prepared.left
     return buildWorksheets(
       a5SourcePages.map((page) => pageForA5Half(page, 'left')),
       seed,
       pointsPerQuestion,
       logisticsLayout,
     )
-  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout])
+  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout, prepared])
   const a5RightWorksheets = useMemo(() => {
     if (!isA5DoubleFormat(sheetFormat)) return null
+    if (prepared?.pages === a5SourcePages && prepared.right) return prepared.right
     return buildWorksheets(
       a5SourcePages.map((page) => pageForA5Half(page, 'right')),
       seed,
       pointsPerQuestion,
       logisticsLayout,
     )
-  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout])
+  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout, prepared])
   const previewSheetIndex = worksheetIndexAt(previewWorksheets, sheetLocation)
   const previewSheet = previewWorksheets[previewSheetIndex]
   const a5Pairs = useMemo(() => a5LeftWorksheets && a5RightWorksheets
@@ -633,6 +639,7 @@ export function GeneratorPage({
     setInstitutional,
     setSeed,
     setLibreSnapshot,
+    generate: generation.generate,
   })
 
   const audio = useGeneratorAudio({
@@ -888,12 +895,12 @@ export function GeneratorPage({
   const automaticLogistiqueTitle = isLogistiqueDomain(pages[0]?.domain ?? activePage.domain)
     ? logistiqueDocumentTitle(previewSource ?? pages, evalMode, evalMode)
     : undefined
-  const printInstitutional = mathAssessment?.custom ? {
+  const printInstitutional = useMemo(() => mathAssessment?.custom ? {
     ...institutional, documentTitle: `${institutional.documentTitle.trim() || mathAssessment.title} · Évaluation personnalisée`,
   } : automaticLogistiqueTitle && !institutional.documentTitle.trim()
     ? { ...institutional, documentTitle: automaticLogistiqueTitle }
-    : institutional
-  const chromeProps = {
+    : institutional, [automaticLogistiqueTitle, institutional, mathAssessment?.custom, mathAssessment?.title])
+  const chromeProps = useMemo(() => ({
     themeColor,
     institutional: printInstitutional,
     evalMode,
@@ -901,7 +908,7 @@ export function GeneratorPage({
     documentTotalPoints: sheetTotalPoints,
     pointsPerQuestion,
     hideChrome,
-  } as const
+  }), [themeColor, printInstitutional, evalMode, sheetTotalPoints, pointsPerQuestion, hideChrome])
 
   const sheetProps = {
     mode,
@@ -1151,7 +1158,10 @@ export function GeneratorPage({
         } as CSSProperties
       }
     >
-      <AudioProgressDialog progress={audio.audioProgress} onCancel={audio.cancelAudio} />
+      <OperationProgressDialog title="Préparation audio" progressLabel="Progression audio"
+        progress={audio.audioProgress} onCancel={audio.cancelAudio} />
+      <OperationProgressDialog title="Génération de la fiche" progressLabel="Progression de la génération"
+        progress={generation.progress} onCancel={generation.cancel} />
       <Header
         onCreate={() => undefined}
         generator

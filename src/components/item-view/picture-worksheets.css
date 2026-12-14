@@ -836,8 +836,8 @@
 }
 .picture-petanque-ball span { display: block; text-align: center; font-weight: 700; }
 .picture-petanque-answers {
-  display: grid; grid-template-columns: max-content 8mm; align-items: center; justify-content: start;
-  gap: 1.5mm 4mm;
+  display: grid; grid-template-columns: minmax(0, max-content) 8mm; align-items: center; justify-content: start;
+  gap: 1.5mm 15px;
 }
 .picture-petanque-answers .picture-answer { width: 8mm; height: 8mm; border: 1px solid var(--purple); border-radius: .7mm; }
 .a5-half .picture-petanque-ball { width: 7.5mm; height: 7.5mm; }

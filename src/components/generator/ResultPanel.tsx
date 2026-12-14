@@ -1,6 +1,8 @@
 import { isLogistiqueDomain, isLogistiqueReferenceType } from '@/logistique/catalog'
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { createPortal, flushSync } from 'react-dom'
+import { OperationProgressDialog } from '@/components/OperationProgressDialog'
+import { waitForExport } from './abortable-export'
 import { useWorksheetImageSources, WorksheetPrintImages } from '@/components/WorksheetImage'
 import { waitForGrammarPrintImages } from '@/components/grammar/print-media'
 import { waitForTcfPrintImages } from '@/tcf/object-transparency'
@@ -487,6 +489,13 @@ export function ResultPanel({
     )
   }
 
+  const printSheets = useMemo(() =>
+    <WorksheetPrintImages sources={imageSources}>
+      {renderPrintSheets(includeCorrections && !correctionsToReview)}
+    </WorksheetPrintImages>,
+  [imageSources, includeCorrections, correctionsToReview, printWorksheets, printA5Pairs,
+    correctionFollow, transcriptionPacks, chromeProps, seed])
+
   async function printCurrentRevision() {
     if (printTask.current) return
     const withCorrections = preparePrint(includeCorrections)
@@ -518,12 +527,14 @@ export function ResultPanel({
         if (!root) throw new Error('Les pages de la fiche sont indisponibles.')
         return root
       }
-      const pdf = await import('./worksheet-pdf').catch(() => undefined)
+      const pdf = await waitForExport(import('./worksheet-pdf').catch(() => undefined), task.signal)
       task.signal.throwIfAborted()
       if (!pdf) {
         const root = capture()
         setPdfProgress('browser-print')
-        await Promise.all([document.fonts.ready, waitForGrammarPrintImages(root), waitForWorksheetDiagrams(root), waitForTcfPrintImages(root)])
+        await waitForExport(Promise.all([
+          document.fonts.ready, waitForGrammarPrintImages(root), waitForWorksheetDiagrams(root), waitForTcfPrintImages(root),
+        ]), task.signal)
         task.signal.throwIfAborted()
         window.print()
         return
@@ -565,15 +576,24 @@ export function ResultPanel({
       }
     } finally {
       printTask.current = null
-      if (!task.signal.aborted) {
-        setPrintCapture(null)
-        setPdfProgress(null)
-      }
+      setPrintCapture(null)
+      setPdfProgress(null)
     }
   }
 
   return (
           <section className="result-panel" id="activity-preview" aria-labelledby="activity-preview-title" tabIndex={-1}>
+            {createPortal(
+              <OperationProgressDialog title="Export PDF" progressLabel="Progression de l’export PDF"
+                progress={typeof pdfProgress === 'object' && pdfProgress ? {
+                  label: `Préparation des PDF… ${pdfProgress.page} sur ${pdfProgress.total} pages`,
+                  value: pdfProgress.page, max: pdfProgress.total,
+                } : pdfProgress ? {
+                  label: pdfProgress === 'browser-print' ? 'Ouverture de l’impression du navigateur…' : 'Préparation des PDF…',
+                } : null}
+                onCancel={() => printTask.current?.abort()} />,
+              document.body,
+            )}
             {documentActionsTarget && createPortal(
               <>
                 <button
@@ -595,8 +615,8 @@ export function ResultPanel({
                   className="print-chip is-icon is-generate"
                   type="button"
                   onClick={printCurrentRevision}
-                  disabled={unavailableDocument || printCapture !== null}
-                  aria-busy={printCapture !== null}
+                  disabled={unavailableDocument || pdfProgress !== null}
+                  aria-busy={pdfProgress !== null}
                   aria-label={printLabel}
                   data-mobile-label={includeCorrections ? 'PDF fiche et corrigé' : 'PDF de la fiche'}
                   title={printLabel}
@@ -706,36 +726,15 @@ export function ResultPanel({
               </>,
               documentActionsTarget,
             )}
-            {pdfFeedbackTarget && (pdfProgress || pdfDownloads.length > 0) && createPortal(
-              <>
-                {pdfProgress && (
-                  <div className="no-print">
-                    <p role="status">
-                      {pdfProgress === 'browser-print' ? 'Ouverture de l’impression du navigateur…'
-                        : pdfProgress === 'preparing' ? 'Préparation des PDF…'
-                          : `Préparation des PDF… ${pdfProgress.page} sur ${pdfProgress.total} pages`}
-                    </p>
-                    {pdfProgress !== 'browser-print' && (
-                      <progress
-                        className="worksheet-pdf-progress"
-                        aria-label="Progression de l’export PDF"
-                        max={pdfProgress === 'preparing' ? undefined : pdfProgress.total}
-                        value={pdfProgress === 'preparing' ? undefined : pdfProgress.page}
-                      />
-                    )}
-                  </div>
-                )}
-                {pdfDownloads.length > 0 && (
-                  <p className="no-print">
-                    {pdfDownloads.map((file, index) => (
-                      <Fragment key={file.name}>
-                        {index > 0 && ' · '}
-                        <a className="text-link" href={file.url} download={file.name}>{file.name}</a>
-                      </Fragment>
-                    ))}
-                  </p>
-                )}
-              </>,
+            {pdfFeedbackTarget && pdfDownloads.length > 0 && createPortal(
+              <p className="no-print">
+                {pdfDownloads.map((file, index) => (
+                  <Fragment key={file.name}>
+                    {index > 0 && ' · '}
+                    <a className="text-link" href={file.url} download={file.name}>{file.name}</a>
+                  </Fragment>
+                ))}
+              </p>,
               pdfFeedbackTarget,
             )}
             <div className="result-head workspace-panel-head">
@@ -830,7 +829,7 @@ export function ResultPanel({
             </div>
             {printCapture ?? (printIssue ? <div className="sheet-stage print-only-sheets" aria-hidden>
               <section className="worksheet-sheet sheet-odd"><p>{printIssue}</p></section>
-            </div> : renderPrintSheets(includeCorrections && !correctionsToReview))}
+            </div> : printSheets)}
           </section>
 
   )

@@ -6,7 +6,7 @@ import { buildSplitProducts, buildUnitStrip, isMeasurementWorkshop, MEASURE_UNIT
   BALANCE_QUESTIONS_PER_SHEET, BALANCE_WEIGHTS, restoreBalanceWeights, SPLIT_PRODUCTS, splitProductSize, UNIT_STRIPS_PER_SHEET, unitStripValues } from './measurement-workshop'
 import { geometryPractice, measureWithTwoUnits, TWO_UNITS_PER_SHEET, twoUnitWorkshopData } from './geometry-curriculum-practice'
 import { buildMeasuredSegments, MEASURE_SEGMENTS, MEASURED_SEGMENT_DRAWING_HEIGHT, measuredSegmentLengths, measuredSegmentWidth,
-  SEGMENT_FIGURES_PER_SHEET } from './measured-segments'
+  MEASURED_SEGMENT_ANSWER_PADDING, SEGMENT_FIGURES_PER_SHEET } from './measured-segments'
 import { buildDrawnSegments, restoreDrawnSegments, traceDrawingWidth, TRACE_SEGMENTS, TRACE_FIGURES_PER_SHEET } from './trace-segments'
 import { buildPointsOnLines, POINT_FIGURES_PER_SHEET, POINTS_ON_LINES, restorePointsOnLines } from './points-on-lines'
 import { buildFloorboardPuzzle, FLOORBOARD_PUZZLE } from './floorboard-puzzle'
@@ -17,7 +17,7 @@ import { removePrintScaleInstruction } from './instructions'
 import { buildContours, CONTOURS_PER_SHEET, contourValues, FIGURE_CONTOURS } from './geometry-contours'
 import { SCHOOL_NAMING_COUNT, SCHOOL_NAMING_INK } from './figures-school'
 import { defaultShapeAnswerFormat, isShapeAnswerExercise, OBJECT_SHAPES, SHAPE_ANSWER_FORMATS,
-  shapeAnswerInstruction, visualShapesItems, withShapeAnswerFormat, type ShapeAnswerFormat } from './visual-shapes'
+  isLegacyShapeAnswerInstruction, shapeAnswerInstruction, visualShapesItems, withShapeAnswerFormat, type ShapeAnswerFormat } from './visual-shapes'
 import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
 import { isPercentagePractice, percentagePracticeInstruction } from './percentage-practice'
 import { isOperationPropertyPractice, operationPropertyInstruction } from './operation-properties'
@@ -796,6 +796,7 @@ export function buildPage(
       isShapeAnswerExercise(block.exerciseType) && (
         (Object.keys(SHAPE_ANSWER_FORMATS) as ShapeAnswerFormat[]).some(format =>
           savedInstruction === shapeAnswerInstruction(block.exerciseType, format)) ||
+        isLegacyShapeAnswerInstruction(block.exerciseType, savedInstruction) ||
         block.exerciseType === OBJECT_SHAPES &&
         savedInstruction === 'Observez la partie indiquée sur chaque objet. Cochez la figure qui correspond à son contour.'
       ) ||
@@ -1553,16 +1554,16 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   return block.problemHelp && type === 'problemes-donnees-utiles' ? 2 : 1
 }
 
-export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints = 1,
+export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultPoints = 1,
   logisticsLayout?: LogistiquePageLayout & {
     mathMaxItemsByConfig?: Readonly<Record<number, number>>
     algebraMetricsByConfig?: Readonly<Record<number, AlgebraPageMetrics>>
   },
-): WorksheetPage[] {
+): Generator<number, WorksheetPage[]> {
   let exerciseNo = 1
   const out: WorksheetPage[] = []
   const soutienSources = collectSoutienWords(pages, seed)
-  pages.forEach((page, index) => {
+  const appendPage = (page: PageConfig, index: number) => {
     const worksheet = buildPage(page, seed + index * 7919, exerciseNo, seed, logisticsLayout?.evaluation, soutienSources)
     const scoredBlocks = worksheet.blocks.filter(block => block.exerciseIndex > 0)
     if (scoredBlocks.length) {
@@ -1716,8 +1717,9 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           const pageItems = block.items.slice(offset, end)
           const tracing = block.exerciseType === TRACE_SEGMENTS
           const crossings = pageItems.filter(item => item.measurementWorkshop?.pointDistances?.crossing).length
+          // Leave room for the two 25px margins of the straight-line question on the same sheet.
           const crossingHeight = a5 ? 82 : pageItems.length === 1 ? (expanded ? 146 : 123)
-            : crossings === 2 ? (expanded ? 78 : 53) : expanded ? 142 : 84
+            : crossings === 2 ? (expanded ? 78 : 53) : expanded ? 128 : 70
           const drawingHeight = a5 ? (offset === 0 ? (tracing ? 69 : 72) : 82)
             : pageItems.length === 1 ? (expanded ? 150 : 112)
               : expanded ? 78 : tracing ? 53 : 56
@@ -1728,7 +1730,9 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
             const { brokenLines, drawnSegments, floorboardPuzzle, measuredSegments, pointDistances, values } = workshop
             let measurementWorkshop = workshop
             if (measuredSegments && values) {
-              measurementWorkshop = buildMeasuredSegments(values, { ...measuredSegments, width: measuredSegmentWidth(a5) }, drawingHeight - fontAllowanceMm)
+              const answerPaddingMm = Math.ceil(MEASURED_SEGMENT_ANSWER_PADDING * 25.4 / 96)
+              measurementWorkshop = buildMeasuredSegments(values, { ...measuredSegments, width: measuredSegmentWidth(a5) },
+                drawingHeight - fontAllowanceMm - answerPaddingMm)
             } else if (drawnSegments) {
               measurementWorkshop = buildDrawnSegments(drawnSegments, traceDrawingWidth(a5), drawingHeight - fontAllowanceMm)
             } else if (pointDistances) {
@@ -1995,10 +1999,21 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       offset = sliceEnd
       part++
     }
-  })
+  }
 
+  for (const [index, page] of pages.entries()) {
+    appendPage(page, index)
+    yield index + 1
+  }
   if (pages[0]?.customMathAssessment && isTpmFamilyConsignesType(pages[0].exerciseType)) {
     return withCustomMathAssessmentTotals(out, defaultPoints)
   }
   return withTcfInformationTotals(out, defaultPoints, pages[0]?.customFrenchAssessment ? pages : undefined)
+}
+
+export function buildWorksheets(...args: Parameters<typeof worksheetBuildSteps>): WorksheetPage[] {
+  const steps = worksheetBuildSteps(...args)
+  let step = steps.next()
+  while (!step.done) step = steps.next()
+  return step.value
 }

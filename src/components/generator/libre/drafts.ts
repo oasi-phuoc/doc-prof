@@ -67,15 +67,16 @@ async function updateWorksheet(
 ) {
   const db = await openDrafts()
   try {
-    await new Promise<void>((resolve, reject) => {
+    return await new Promise<LibreDraft[]>((resolve, reject) => {
       const tx = db.transaction('worksheets', 'readwrite')
       const store = tx.objectStore('worksheets')
       const key = [owner, worksheet]
       const request = store.get(key)
+      let revisions: LibreDraft[] = []
       request.onsuccess = () => {
         try {
           const current = request.result as WorksheetDrafts | undefined
-          const revisions = update(current?.revisions ?? [])
+          revisions = update(current?.revisions ?? [])
           if (revisions.length) store.put({ owner, worksheet, revisions })
           else store.delete(key)
         } catch (cause) {
@@ -83,7 +84,7 @@ async function updateWorksheet(
           tx.abort()
         }
       }
-      tx.oncomplete = () => resolve()
+      tx.oncomplete = () => resolve(revisions)
       tx.onerror = () => reject(tx.error)
       tx.onabort = () => reject(tx.error)
     })
@@ -94,7 +95,7 @@ async function updateWorksheet(
 
 /** Replace the selected parent atomically. With a shared parent, the two writes leave two heads. */
 export async function writeLibreDraft(draft: LibreDraft) {
-  await updateWorksheet(draft.owner, draft.worksheet, (revisions) => [
+  return updateWorksheet(draft.owner, draft.worksheet, (revisions) => [
     ...revisions.filter(({ id }) => id !== draft.parent && id !== draft.id),
     draft,
   ])

@@ -1,6 +1,6 @@
 import { balanceKilograms, type DrawingMark, type MeasurementWorkshop } from '@/math/measurement-workshop'
 import { twoUnitReferences } from '@/math/geometry-curriculum-practice'
-import { MEASURED_SEGMENT_DIFFERENCE_PROMPT, SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH, segmentColors } from '@/math/measured-segments'
+import { MEASURED_SEGMENT_ANSWER_PADDING, MEASURED_SEGMENT_DIFFERENCE_PROMPT, SEGMENT_ANSWER_HEIGHT, SEGMENT_ANSWER_WIDTH, segmentColors } from '@/math/measured-segments'
 import type { CSSProperties } from 'react'
 import { traceSegmentExample, traceSegmentNames } from '@/math/trace-segments'
 import { renderMathInstruction, renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
@@ -84,7 +84,7 @@ function MeasuredSegmentsView({ activity, show }: { activity: MeasurementWorksho
         ))}
       </div>
     </div>
-    <div className="practice-row measured-segments-difference">
+    <div className="practice-row measured-segments-difference" style={{ paddingBlockEnd: MEASURED_SEGMENT_ANSWER_PADDING }}>
       <p>{renderActivityPrompt(MEASURED_SEGMENT_DIFFERENCE_PROMPT)}</p>
       <span className="practice-measure-response">
         <span className="practice-answer">{show && <b className="practice-correct">{difference!.solution.split(' ')[0]}</b>}</span>
