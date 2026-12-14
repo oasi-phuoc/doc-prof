@@ -9,3 +9,7 @@ Le contrôle suit chaque bras depuis l’épaule pour identifier la main. La pau
 | Image régénérée | Défaut observé | Correction |
 | --- | --- | --- |
 | [Au cinéma](../../public/lib/images/tcf/po/a2/cinema.webp) | La prise de la carte masquait le rôle des doigts et rendait le pouce de la main droite difficile à distinguer. | Le pouce soutient la carte par-dessous, l’index prend appui sur le bord visible et le poignet prolonge l’avant-bras. |
+
+## Lot 2 · 100 images contrôlées
+
+Aucune régénération nécessaire.
