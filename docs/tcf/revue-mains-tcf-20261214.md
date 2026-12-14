@@ -37,3 +37,7 @@ Aucune régénération nécessaire.
 | Image régénérée | Défaut observé | Correction |
 | --- | --- | --- |
 | [Présentation au téléphone](../../public/lib/images/tcf/qcm-audit/cfr/presentation-au-telephone-105b.webp) | Les deux derniers doigts de la main gauche se confondaient. | Quatre doigts distincts et un pouce bien séparé sur le bord supérieur de la paume dans cette position. |
+
+## Lot 8 · 100 images contrôlées
+
+Aucune régénération nécessaire.
