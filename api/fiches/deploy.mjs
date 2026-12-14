@@ -1,4 +1,7 @@
 import { spawn } from 'node:child_process'
+import { copyFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const directory = fileURLToPath(new URL('.', import.meta.url))
@@ -18,6 +21,21 @@ function runWrangler(args, input) {
       child.stdin.end(input)
     }
   })
+}
+
+export async function applyResultsMigration(run) {
+  const deploymentConfig = await readFile(new URL('./wrangler.toml', import.meta.url), 'utf8')
+  const isolatedConfig = deploymentConfig.replace(/^migrations_dir = "migrations"$/m, 'migrations_dir = "."')
+  if (isolatedConfig === deploymentConfig) throw new Error('Dossier de migrations introuvable.')
+  const temporary = await mkdtemp(join(tmpdir(), 'clairfle-d1-0007-'))
+  try {
+    await copyFile(new URL('./migrations/0007_exam_results.sql', import.meta.url), join(temporary, '0007_exam_results.sql'))
+    const configPath = join(temporary, 'wrangler.toml')
+    await writeFile(configPath, isolatedConfig)
+    return await run(['d1', 'migrations', 'apply', 'clairfle-fiches', '--remote', '--config', configPath])
+  } finally {
+    await rm(temporary, { recursive: true, force: true })
+  }
 }
 
 export async function deployWithBuildSecrets({ env = process.env, args = [], run = runWrangler, log = console.log } = {}) {
@@ -45,6 +63,14 @@ export async function deployWithBuildSecrets({ env = process.env, args = [], run
       // Le PATCH de Wrangler ne modifie que les clés fournies ; aucune clé nulle.
       const code = await run(['secret', 'bulk'], JSON.stringify(secrets))
       if (code !== 0) return code
+    }
+    if (env.WORKERS_CI_BRANCH === 'main') {
+      try {
+        const code = await applyResultsMigration(run)
+        if (code !== 0) log('La migration D1 0007 a échoué. Le module Résultats attend son application.')
+      } catch {
+        log('La migration D1 0007 est indisponible. Le module Résultats attend son application.')
+      }
     }
   }
   return run(['deploy', ...args])

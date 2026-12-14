@@ -123,10 +123,11 @@ async function accountsHealth(request: Request, env: Env): Promise<Response> {
     }
   }
   // LIMIT 0 vérifie les colonnes utilisées, sans lire de données personnelles.
-  const [fichesReady, usersReady, sessionsReady] = await Promise.all([
+  const [fichesReady, usersReady, sessionsReady, examResultsSchemaReady] = await Promise.all([
     checkQuery('SELECT id, name, domains, recipe, created_at, updated_at, owner_id, shared_with_full FROM fiches LIMIT 0'),
     checkQuery('SELECT id, given_name, family_name, email, password_hash, password_salt, domains, account, verified_at, created_at, failed_logins, locked_until FROM users LIMIT 0'),
     checkQuery('SELECT token_hash, user_id, expires_at FROM user_sessions LIMIT 0'),
+    checkQuery('SELECT owner, revision, data FROM exam_results LIMIT 0'),
   ])
   const checks = {
     adminAccessConfigured: adminAccessConfigured(env),
@@ -135,7 +136,7 @@ async function accountsHealth(request: Request, env: Env): Promise<Response> {
     accountsSchemaReady: usersReady && sessionsReady,
   }
   const ok = Object.values(checks).every(Boolean)
-  const response = json(request, ok ? 200 : 503, { ok, service: 'clairfle-fiches', checks })
+  const response = json(request, ok ? 200 : 503, { ok, service: 'clairfle-fiches', checks: { ...checks, examResultsSchemaReady } })
   response.headers.set('Cache-Control', 'no-store')
   return response
 }

@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { readFile, readdir } from 'node:fs/promises'
+import { dirname } from 'node:path'
 import test from 'node:test'
 import { deployWithBuildSecrets } from '../../api/fiches/deploy.mjs'
 
@@ -85,4 +87,33 @@ await test('un espace ajouté autour du mot de passe est signalé sans divulguer
   assert.deepEqual(h.calls, [])
   assert(h.logs[0].includes('ACCESS_ADMIN'))
   assert(!h.logs.join('\n').includes(value.trim()))
+})
+
+await test('Cloudflare Builds applique seulement 0007 sur la base de production', async () => {
+  const calls = []
+  let files, config
+  const status = await deployWithBuildSecrets({
+    env: { WORKERS_CI_BRANCH: 'main' },
+    run: async command => {
+      calls.push(command)
+      if (command[0] === 'd1') {
+        files = await readdir(dirname(command[6]))
+        config = await readFile(command[6], 'utf8')
+      }
+      return 0
+    },
+  })
+  assert.equal(status, 0)
+  assert.equal(calls.length, 2)
+  assert.deepEqual(calls[0].slice(0, 6), ['d1', 'migrations', 'apply', 'clairfle-fiches', '--remote', '--config'])
+  assert.deepEqual(files.sort(), ['0007_exam_results.sql', 'wrangler.toml'])
+  assert.match(config, /migrations_dir = "\."/)
+  assert.deepEqual(calls[1], ['deploy'])
+})
+
+await test('un refus de la migration des résultats laisse le Worker se déployer', async () => {
+  const h = harness({ env: { WORKERS_CI_BRANCH: 'main' }, codes: [5, 0] })
+  assert.equal(await h.run(), 0)
+  assert.deepEqual(h.calls.map(call => call.command[0]), ['d1', 'deploy'])
+  assert.match(h.logs.join('\n'), /0007 a échoué/)
 })

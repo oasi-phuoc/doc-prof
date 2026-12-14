@@ -43,6 +43,7 @@ test('les dossiers de résultats sont privés, révisés et réinitialisés sép
     const first = await teacher('prof.a')
     const second = await teacher('prof.b')
     const path = '/exam-results'
+    assert.equal((await request('GET', '/health')).body.checks.examResultsSchemaReady, true)
     const { emptyResults } = await vite.ssrLoadModule('/src/results/model.ts')
     const data = emptyResults('2026–2027')
     const candidate = { id: randomUUID(), givenName: 'Camille', familyName: 'Martin', className: '1C', level: 'CSC' }
