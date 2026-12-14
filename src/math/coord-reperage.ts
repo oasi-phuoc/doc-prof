@@ -19,7 +19,8 @@ export const AXES_DEFAULT_COLS = 32
 export const AXES_DEFAULT_ROWS = 18
 export const DEFAULT_CELL_MM: CoordAxesCellMm = 5
 export const DEFAULT_FORMES_CELL_MM: CoordFormesCellMm = 8
-export const CASE_BOARD_SHAPES = 7
+export const CASE_BOARD_SHAPES = 10
+export const CASE_BOARD_COLORS = ['#174eae', '#b52335', '#23723b', '#873e9c', '#aa5811', '#087d87', '#a1376a'] as const
 export const DEFAULT_COORD_BOARD_LAYOUT: CoordBoardLayout = { columnLabels: 'bottom', rowLabels: 'right', listSide: 'left' }
 export const DEFAULT_UNIT_SQUARES: CoordUnitSquares = 1
 export const CELL_MM_OPTIONS: CoordAxesCellMm[] = [3, 4, 5]
@@ -682,7 +683,7 @@ export function tryGenerateReperage(
   }
 
   const { cols, rows, cellMm } = grid
-  const markCount = Math.max(1, Math.min(config.count || 5, cols * rows, boardLayout ? CASE_BOARD_SHAPES : COORD_SHAPES.length))
+  const markCount = Math.max(1, Math.min(config.count || CASE_BOARD_SHAPES, cols * rows, boardLayout ? CASE_BOARD_SHAPES : COORD_SHAPES.length))
   const axis: CoordAxis = config.coordAxis ?? (difficulty === 'avance' ? 'numeric' : 'letters')
   const cells = generateCells(rng, cols, rows, markCount, axis, cellMm)
   if (boardLayout) cells.scene.boardLayout = boardLayout

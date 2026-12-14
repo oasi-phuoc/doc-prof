@@ -23,7 +23,7 @@ import { algebraTheoryVisuals } from './algebra-theory-visuals'
 import { geometryFoundationsVisuals } from './geometry-foundations-visuals'
 import { conversionTheoryVisuals } from './conversion-theory-visuals'
 import { relativeDisplacement } from '@/math/relative-practice'
-import { PositionIllustrations } from './reperage-practice'
+import { PositionTheoryTable } from './reperage-practice'
 import './worksheet-practice.css'
 
 const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../../math/media/theory/falc/*.png'], {
@@ -54,8 +54,8 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
   if (lesson.numberWords) return <FrenchNumberChart title={lesson.title} withSummary={lesson.numberWords === true} />
   if (lesson.numberStudy) return <NumberStudy lesson={lesson} {...lesson.numberStudy} />
   if (lesson.placeValueWithZero) return <PlaceValueWithZero lesson={lesson} />
-  if (lesson.illustration === 'reperage-positions-theorie') return <MathStudySheet lesson={lesson} page={page} stepsOnSecondPage={Boolean(page)}
-    visual={<PositionIllustrations />} />
+  if (lesson.illustration === 'reperage-positions-theorie') return <MathStudySheet lesson={lesson} page={page} image="/lib/images/maths/reperage/positions/decouverte.webp"
+    practice={<PositionTheoryTable showImages={!lesson.hideVisual} />} />
   if (lesson.illustrations && !lesson.visualSrc) return <MathStudySheet lesson={lesson} page={page}
     visual={<div className="math-study-side-illustrations">
       {lesson.illustrations.map(({ key, title, alt }) => <div key={key}>

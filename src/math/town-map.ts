@@ -1,17 +1,24 @@
 import { pick, shuffle, type Rng } from './rng'
 import { mapCellCode, shortestMapPath } from './spatial-practice'
-import { TOWN_MAP_RELIEF, townMapReliefTask, townReliefPointIds, type TownMapReliefQuestion } from './town-map-relief'
-import { originalTownMap, townMapGrid, townMapScenes, townMapSize, type TownMapPoint, type TownMapScene } from './town-map-scenes'
+import { townMapReliefTask, type townReliefPointIds, type TownMapReliefQuestion } from './town-map-relief'
+import { originalTownMap, townMapCurve, townMapGrid, townMapScenes, townMapSize, townMapStream, type TownMapPoint, type TownMapScene } from './town-map-scenes'
 import type { Difficulty, MathItem, SpatialPoint } from './types'
 
 export const TOWN_MAP = 'reperage-plan-vallee'
-export const TOWN_MAP_VARIANTS = {
-  cases: 'Lire les cases',
-  orientation: 'S’orienter avec les points cardinaux',
+export const townMapQuestionLabels = {
+  case: 'Lire le code d’une case',
+  lieu: 'Trouver le lieu indiqué par un code',
+  direction: 'S’orienter avec les points cardinaux',
   trajet: 'Trouver le trajet le plus court',
-  mixte: 'Mission mixte',
-  [TOWN_MAP_RELIEF]: 'Courbes de niveau et dénivelé',
 } as const
+
+export type TownMapQuestionKind = keyof typeof townMapQuestionLabels
+export const TOWN_MAP_DEFAULT_QUESTIONS = 5
+
+export function townMapQuestionCount(value?: number) {
+  return value != null && Number.isFinite(value) ? Math.max(1, Math.min(TOWN_MAP_MAX_QUESTIONS, Math.round(value)))
+    : TOWN_MAP_DEFAULT_QUESTIONS
+}
 
 export const townMapLayerLabels = {
   routes: 'Routes',
@@ -28,13 +35,16 @@ export type TownMapPresentation = {
   pins?: boolean
 }
 
-export const townMapLayers = Object.keys(townMapLayerLabels) as TownMapLayer[]
-export const defaultTownMapPresentation: TownMapPresentation = { background: 'photo', layers: [] }
+export const townMapLayers = ['routes', 'chemins', 'eau', 'foret'] as const
+const defaultTownMapPresentation: TownMapPresentation = { background: 'traits', layers: [...townMapLayers], pins: false }
 
-export function townMapPresentationFor(presentation = defaultTownMapPresentation, relief = false): TownMapPresentation {
-  return relief && !presentation.layers.includes('relief')
-    ? { ...presentation, layers: [...presentation.layers, 'relief'] }
-    : presentation
+export function townMapPresentationFor(presentation = defaultTownMapPresentation): TownMapPresentation {
+  return {
+    background: 'traits',
+    layers: presentation.background === 'photo' && presentation.layers.every(layer => layer === 'relief')
+      ? [...townMapLayers] : presentation.layers.filter(layer => layer !== 'relief'),
+    pins: presentation.pins ?? false,
+  }
 }
 
 export const townLandmarks = {
@@ -49,15 +59,16 @@ export const townLandmarks = {
 
 type LandmarkId = keyof typeof townLandmarks
 export const townLandmarkIds = Object.keys(townLandmarks) as LandmarkId[]
+export const TOWN_MAP_MAX_QUESTIONS = townLandmarkIds.length
 const bridgeIds: readonly LandmarkId[] = ['pont-nord', 'pont-sud']
 const cellWidth = townMapSize.width / townMapGrid.columns
 const cellHeight = townMapSize.height / townMapGrid.rows
 
-function intersectStreamAt(stream: readonly TownMapPoint[], y: number): number {
-  const end = stream.findIndex((point, index) => index > 0 && point[1] >= y)
-  const [x1, y1] = stream[end - 1]!
-  const [x2, y2] = stream[end]!
-  return x1 + (x2 - x1) * (y - y1) / (y2 - y1)
+function intersectStreamAt(stream: ReturnType<typeof townMapCurve>, y: number): number {
+  const { from, to, firstX, secondX } = stream.find(segment => segment.to[1] >= y)!
+  const t = (y - from[1]) / (to[1] - from[1])
+  const remaining = 1 - t
+  return remaining ** 3 * from[0] + 3 * remaining ** 2 * t * firstX + 3 * remaining * t ** 2 * secondX + t ** 3 * to[0]
 }
 
 function prepareTownMap(scene: TownMapScene) {
@@ -69,21 +80,25 @@ function prepareTownMap(scene: TownMapScene) {
   })
   const byId = new Map(places.map(place => [place.id, place]))
   const water = new Set<string>()
+  const stream = townMapStream(scene)
+  const river = townMapCurve(stream, true)
   const banks = Array.from({ length: townMapGrid.rows }, (_, row) => {
     const top = row * cellHeight
     const bottom = top + cellHeight
-    const streamXs = scene.id === originalTownMap.id ? [4.5 * cellWidth] : [
-      intersectStreamAt(scene.stream, top),
-      ...scene.stream.flatMap(([x, y]) => y > top && y < bottom ? [x] : []),
-      intersectStreamAt(scene.stream, bottom),
-    ]
+    const streamXs = [intersectStreamAt(river, top),
+      ...stream.flatMap(([x, y]) => y > top && y < bottom ? [x] : []),
+      intersectStreamAt(river, bottom)]
+
     const left = Math.floor(Math.min(...streamXs) / cellWidth)
     const right = Math.floor(Math.max(...streamXs) / cellWidth)
     for (let x = left; x <= right; x++) water.add(mapCellCode({ x, y: row }))
     return { left, right }
   })
   const bridgePlaces = bridgeIds.map(id => byId.get(id)!)
-  for (const bridge of bridgePlaces) water.delete(mapCellCode(bridge))
+  for (const bridge of bridgePlaces) {
+    const { left, right } = banks[bridge.y]!
+    for (let x = left; x <= right; x++) water.delete(mapCellCode({ x, y: bridge.y }))
+  }
   return { ...scene, places, byId, bridgePlaces, water, banks }
 }
 
@@ -126,23 +141,23 @@ export function townMapTask(question: TownMapQuestion, plan = townPlan(), relief
     const place = plan.byId.get(question.place)!
     const code = mapCellCode(place)
     return question.kind === 'case'
-      ? { prompt: `Dans quelle case se trouve le repère « ${place.name} » ?`, answer: code }
-      : { prompt: `Quel repère se trouve en ${code} ?`, answer: place.name }
+      ? { prompt: `Dans quelle case est « ${place.name} » ?`, answer: code }
+      : { prompt: `Quel lieu est en ${code} ?`, answer: place.name }
   }
   const from = plan.byId.get(question.from)!
   const to = plan.byId.get(question.to)!
   if (question.kind === 'direction') return {
-    prompt: `Depuis « ${from.name} », dans quelle direction se situe le repère « ${to.name} » ?`,
+    prompt: `Où est « ${to.name} » par rapport à « ${from.name} » ?`,
     answer: mapDirections(from, to),
   }
   const path = shortestMapPath(from, to, plan.water, townMapGrid.columns, townMapGrid.rows)
-  const prompt = `Tracez un trajet le plus court possible de « ${from.name} » à « ${to.name} ». Combien de déplacements faites-vous ?`
+  const prompt = `Combien de déplacements au minimum de « ${from.name} » à « ${to.name} » ?`
   if (!path.length) return { prompt, answer: 'Aucun trajet possible.' }
   const length = path.length - 1
   const bridge = plan.bridgePlaces.find(place => path.some(cell => cell.x === place.x && cell.y === place.y))
   return {
     prompt,
-    answer: `${length} déplacement${length === 1 ? '' : 's'}.${bridge ? ` Le tracé passe par le ${bridge.name.toLowerCase()}.` : ''} Le corrigé montre un trajet possible.`,
+    answer: `${length} déplacement${length === 1 ? '' : 's'}.${bridge ? ` Le tracé passe par le ${bridge.name.toLowerCase()}.` : ''}`,
     path,
   }
 }
@@ -154,34 +169,35 @@ export function townMapItem(questions: TownMapQuestion[], sceneId?: string, pres
     answer: questions.map(question => townMapTask(question, plan, reliefOrder).answer).join(' · ') }
 }
 
-export function townMapItems(rng: Rng, difficulty: Difficulty, variant?: string, sceneId?: string): MathItem[] {
-  const relief = variant === TOWN_MAP_RELIEF
-  const selected = sceneId && preparedTownMaps.has(sceneId) && !(relief && sceneId === originalTownMap.id)
-  const scene = townPlan(selected ? sceneId : pick(rng, townMapScenes).id)
-  if (relief) {
-    const reliefOrder = shuffle(rng, [...townReliefPointIds])
-    const [a, b, c] = shuffle(rng, [...townReliefPointIds])
-    return [townMapItem([
-      { kind: 'altitude', point: a! },
-      { kind: 'altitude', point: b! },
-      { kind: 'comparer-altitudes', from: a!, to: c! },
-      { kind: 'denivele', from: b!, to: c! },
-    ], scene.id, undefined, reliefOrder)]
-  }
-  const locations: TownMapQuestion[] = shuffle(rng, townLandmarkIds).slice(0, 6)
-    .map((place, index) => ({ kind: index % 2 === 0 ? 'case' : 'lieu', place }))
+export function townMapItems(rng: Rng, difficulty: Difficulty, sceneId?: string,
+  questionCount?: number, questionTypes?: (TownMapQuestionKind | null)[]): MathItem[] {
+  const scene = townPlan(sceneId && preparedTownMaps.has(sceneId) ? sceneId : pick(rng, townMapScenes).id)
+  const locations = shuffle(rng, townLandmarkIds)
   const trips = scene.places.flatMap(from => scene.places.filter(to => to !== from).map(to => ({ from, to })))
   const cardinalTrips = trips.filter(({ from, to }) => from.x === to.x || from.y === to.y)
-  const directions: TownMapQuestion[] = shuffle(rng, difficulty === 'facile' ? cardinalTrips : trips).slice(0, 5)
-    .map(({ from, to }) => ({ kind: 'direction', from: from.id, to: to.id }))
   const riverbank = ({ x, y }: SpatialPoint) => x < scene.banks[y]!.left ? -1 : Number(x > scene.banks[y]!.right)
-  const riverTrips = trips.filter(({ from, to }) => riverbank(from) * riverbank(to) === -1)
-  const routeTrip = pick(rng, riverTrips)
-  const route: TownMapQuestion = { kind: 'trajet', from: routeTrip.from.id, to: routeTrip.to.id }
-  const { from, to } = route
-  const questions: TownMapQuestion[] = variant === 'orientation' ? directions
-    : variant === 'trajet' ? [{ kind: 'case', place: from }, { kind: 'case', place: to }, route]
-    : variant === 'mixte' ? [...locations.slice(0, 2), ...directions.slice(0, 2), route]
-    : locations
+  const riverTrips = trips.filter(({ from, to }) =>
+    riverbank(from) * riverbank(to) === -1 && shortestMapPath(from, to, scene.water, townMapGrid.columns, townMapGrid.rows).length > 0)
+  const toTripQuestions = (kind: 'trajet' | 'direction', candidates: typeof trips): TownMapQuestion[] =>
+    shuffle(rng, candidates).map(({ from, to }) => ({ kind, from: from.id, to: to.id }))
+  const pools: Record<TownMapQuestionKind, TownMapQuestion[]> = {
+    case: locations.map(place => ({ kind: 'case', place })),
+    lieu: locations.map(place => ({ kind: 'lieu', place })),
+    direction: [...toTripQuestions('direction', cardinalTrips),
+      ...toTripQuestions('direction', trips.filter(trip => !cardinalTrips.includes(trip)))],
+    trajet: toTripQuestions('trajet', riverTrips.length ? riverTrips : trips),
+  }
+  if (difficulty !== 'facile') pools.direction = shuffle(rng, pools.direction)
+  const count = townMapQuestionCount(questionCount)
+  const defaults: TownMapQuestionKind[] = count <= 2 ? ['case', 'direction'] : count <= 4
+    ? ['case', 'direction', 'trajet', 'lieu']
+    : ['case', 'lieu', 'direction', 'direction', 'trajet', 'case', 'lieu']
+  const questions = Array.from({ length: count }, (_, index) => {
+    const kind = questionTypes?.[index]
+    const pool = pools[kind && Object.hasOwn(pools, kind) ? kind : defaults[index]!]
+    const question = pool.shift()!
+    pool.push(question)
+    return question
+  })
   return [townMapItem(questions, scene.id)]
 }

@@ -5,6 +5,8 @@
 .spatial-grid-figure { width: auto; max-width: 100%; max-height: 84mm; }
 .spatial-reasoning > .spatial-grid-figure.is-adjustable { max-height: 162mm; object-fit: contain; }
 .a5-half .spatial-reasoning > .spatial-grid-figure.is-adjustable { max-height: 92mm; }
+.spatial-reasoning > .spatial-grid-figure.is-circular { width: min(100%, 150mm); max-height: none; }
+.a5-half .spatial-reasoning > .spatial-grid-figure.is-circular { width: min(100%, 102mm); max-height: none; }
 .spatial-camera-support { text-align: center; }
 .spatial-camera-plan { width: min(100%, 78mm); }
 .spatial-view-options, .spatial-camera-options, .spatial-three-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5mm; align-items: end; }
@@ -32,6 +34,14 @@
   gap: 2mm;
 }
 .spatial-grid-questions.is-aligned .spatial-short-answer { margin: 0; }
+.spatial-grid-questions.has-code-fields li > div { grid-template-columns: minmax(0, 1fr) max-content; }
+.spatial-grid-questions .spatial-question-symbol {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin: 0 .14em;
+  vertical-align: -.2em;
+}
 .spatial-drawing-example { padding: 2mm 3mm; margin-bottom: 2mm; border: .25mm solid #bdc8d5; border-radius: 2mm; }
 .spatial-drawing-example h4 { margin: 0 0 1mm; color: var(--purple); font-weight: 700; }
 .spatial-drawing-example > div, .spatial-draw-grids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5mm; }

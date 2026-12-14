@@ -486,8 +486,8 @@ export function ItemView({
         {item.illustratedArithmetic && <IllustratedArithmeticView item={item} exercise={item.illustratedArithmetic} mode={mode} number={index + 1} />}
         {item.problemStudy && <ProblemStudyView item={item} study={item.problemStudy} mode={mode} format={problemChoiceFormat} />}
         {item.frise && <LogicFrieze frise={item.frise} mode={mode} palette={frisePalette} />}
-        {item.reperageVisual && <ReperagePracticeGraphic visual={item.reperageVisual} mode={mode} />}
-        {item.layout === 'select' && !item.problemStudy && (item.selectVariant === 'measurement-unit'
+        {item.reperageVisual && <ReperagePracticeGraphic visual={item.reperageVisual} mode={mode} options={item.options} />}
+        {item.layout === 'select' && item.reperageVisual?.kind !== 'arrows' && !item.problemStudy && (item.selectVariant === 'measurement-unit'
           ? <MeasurementUnitChoice item={item} show={mode === 'answers'} />
           : <SelectPillsRow item={oralItem} mode={mode} />)}
         {item.layout === 'theory' && (
@@ -635,7 +635,7 @@ export function ItemView({
         {item.conversionPractice && <ConversionPracticeVisual item={item} mode={mode} />}
         {item.rectangleMeasures && <RectangleMeasuresPractice rectangle={item.rectangleMeasures} mode={mode} />}
         {item.translationPractice && <TranslationPractice practice={item.translationPractice} mode={mode} />}
-        {item.sionMap && <><RealMapFigure data={item.sionMap} mode={mode} /><RealMapQuestions data={item.sionMap} mode={mode} /></>}
+        {item.sionMap && <><RealMapFigure data={item.sionMap} mode={mode} /><RealMapQuestions data={item.sionMap} mode={mode} combined /></>}
         {item.numberLine && <NumberLinePractice line={item.numberLine} />}
         {item.relativeTemperature && <RelativeTemperature temperatures={item.relativeTemperature} />}
         {item.expressionPractice && <ExpressionIllustration practice={item.expressionPractice} mode={mode} />}

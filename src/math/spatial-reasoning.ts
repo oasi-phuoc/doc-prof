@@ -1,8 +1,8 @@
 import { createRng, int, shuffle, type Rng } from './rng'
 import solidModels from './media/solid-views/models.json'
 import { solidProjections } from './geometry-measurement'
-import { DEFAULT_COORD_BOARD_LAYOUT, resolveCaseBoardGrid } from './coord-reperage'
-import type { CoordBoardLayout, Difficulty, MathItem, PageConfig, SpatialPoint } from './types'
+import { COORD_SHAPES, DEFAULT_COORD_BOARD_LAYOUT, resolveCaseBoardGrid } from './coord-reperage'
+import type { CoordBoardLayout, CoordShape, Difficulty, MathItem, PageConfig, SpatialPoint } from './types'
 
 export const SIDE_VIEW = 'vues-solides-cote'
 export const TOP_VIEW = 'vues-solides-dessus'
@@ -15,11 +15,12 @@ export const COMPLETE_SOLID_PLAN = 'vues-solides-completer-plan'
 export const ASSEMBLE_SOLID_PLAN = 'vues-solides-dessiner-depuis-plan'
 export const COMPARE_SOLID_PLANS = 'vues-solides-comparer-plans'
 export const OBLIQUE_GRID = 'reperage-grille-oblique'
+export const CIRCULAR_GRID = 'reperage-grille-circulaire'
 export const spatialGrids = {
   'reperage-grille-carree': 'square',
   'reperage-grille-rectangulaire': 'rectangle',
   [OBLIQUE_GRID]: 'oblique',
-  'reperage-grille-circulaire': 'circle',
+  [CIRCULAR_GRID]: 'circle',
 } as const
 
 export function isSpatialFullPageType(type: string) {
@@ -35,8 +36,13 @@ export type CubeColor = 'red' | 'green' | 'blue' | 'yellow' | 'orange' | 'cream'
 export type Board = CubeColor[][][]
 export type FlatView = (CubeColor | null)[][]
 export type GridKind = (typeof spatialGrids)[keyof typeof spatialGrids]
-export const symbolNames = { star: 'l’étoile', triangle: 'le triangle', cross: 'la croix', diamond: 'le losange', dot: 'le rond' } as const
-export type GridSymbol = keyof typeof symbolNames
+export type GridSymbol = CoordShape | 'dot'
+export const symbolNames: Record<GridSymbol, string> = {
+  point: 'le point', circle: 'le disque', triangle: 'le triangle', square: 'le carré', diamond: 'le losange',
+  star: 'l’étoile', plus: 'le signe plus', heart: 'le cœur', pentagon: 'le pentagone', hexagon: 'l’hexagone',
+  oval: 'l’ovale', crescent: 'la lune', arrow: 'la flèche', cross: 'la croix', trapezoid: 'le trapèze',
+  house: 'la maison', dot: 'le rond',
+}
 export type GridMark = SpatialPoint & { symbol: GridSymbol }
 export const solidViewNames = { face: 'Face', right: 'Côté droit', top: 'Dessus' } as const
 export type SolidView = keyof typeof solidViewNames
@@ -355,18 +361,35 @@ export function gridCode({ x, y }: SpatialPoint) {
   return `${choiceLetter(x)}${y + 1}`
 }
 
+const simpleGridSymbols = ['star', 'triangle', 'cross', 'diamond', 'dot'] as const
+
+export function resolveCircularGrid(config: Pick<PageConfig, 'coordCols' | 'coordRows' | 'difficulty'>) {
+  const advanced = config.difficulty === 'avance'
+  return {
+    branches: Math.min(12, Math.max(3, Math.round(config.coordCols || (advanced ? 8 : 7)))),
+    circles: Math.min(10, Math.max(2, Math.round(config.coordRows || (advanced ? 5 : 4)))),
+  }
+}
+
 function readGrid(grid: GridKind, rng: Rng, difficulty: Difficulty, custom?: {
-  columns: number; rows: number; caseMm: number; boardLayout: CoordBoardLayout
+  columns: number; rows: number; caseMm?: number; boardLayout?: CoordBoardLayout
 }): MathItem {
   const size = difficulty === 'avance' ? 6 : 5
   const columns = custom?.columns ?? (grid === 'circle' ? size + 2 : grid === 'rectangle' ? size + 1 : size)
   const rows = custom?.rows ?? (grid === 'circle' ? size - 1 : grid === 'rectangle' ? size - 1 : size)
   const spots = shuffle(rng, Array.from({ length: columns * rows }, (_, index) => ({ x: index % columns, y: Math.floor(index / columns) })))
-  const marks = shuffle(rng, Object.keys(symbolNames) as GridSymbol[]).map((symbol, i) => ({ ...spots[i]!, symbol }))
+  const symbols = grid === 'circle' || grid === 'oblique' ? COORD_SHAPES : simpleGridSymbols
+  const marks = shuffle<GridSymbol>(rng, symbols).slice(0, Math.min(5, spots.length))
+    .map((symbol, i) => ({ ...spots[i]!, symbol }))
   const place = marks.slice(2, difficulty === 'avance' ? 5 : 4)
   const read = marks.slice(0, 2)
   return { layout: 'text', spatialReasoning: { kind: 'grid', grid, columns, rows, read, place, ...custom },
     answer: [...read, ...place].map(mark => `${symbolNames[mark.symbol]} en ${gridCode(mark)}`).join(' · ') }
+}
+
+export function circularGridItem(config: PageConfig, rng: Rng): MathItem {
+  const { branches, circles } = resolveCircularGrid(config)
+  return readGrid('circle', rng, config.difficulty ?? 'moyen', { columns: branches, rows: circles })
 }
 
 export function obliqueGridItem(config: PageConfig, rng: Rng): MathItem {

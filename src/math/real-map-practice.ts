@@ -1,4 +1,4 @@
-import { GENEVA_MAP_ID, REAL_MAP_COLUMNS, realMapGrid, realMapPlan, type MapPoint, type RealMapPlan } from './real-map-catalog'
+import { REAL_MAP_COLUMNS, realMapGrid, realMapPlan, type MapPoint, type RealMapPlan } from './real-map-catalog'
 import { createRng, shuffle } from './rng'
 import type { MathItem, RealMapSettings } from './types'
 
@@ -55,19 +55,6 @@ function routeCells({ from, to }: Route, { columns, rows }: RealMapPlan['grid'])
   }))].join(' → ')
 }
 
-function genevaPractice(plan: RealMapPlan): MapPractice {
-  const point = (name: string) => plan.places.find(place => place.name === name)!
-  const route = { from: point('Genève-Plage'), to: point('Perle du Lac'), color: routeColors[0]! }
-  const cell = point('Servette').code
-  return { plan, route, posts: [], questions: [
-    { kind: 'check', prompt: `Quels lieux sont dans la case **${cell}** ? Coche les bonnes réponses.`,
-      choices: ['Bois de la Bâtie','Charmilles','Gare Cornavin','Servette'].map(label => ({ label, correct: point(label).code === cell })) },
-    { kind: 'text', prompt: 'Dans quelle case est la **gare des Eaux-Vives** ?', answer: point('Gare des Eaux-Vives').code },
-    { kind: 'draw', prompt: 'Un bateau va tout droit de **Genève-Plage** à la **Perle du Lac**. Trace le trajet **en rouge**. Écris les cases traversées.',
-      color: route.color, answer: routeCells(route,plan.grid), codes: true },
-  ] }
-}
-
 function linkQuestion({ from, to, color }: Route, variant: number): MapQuestion {
   return {
     kind: 'draw', color,
@@ -98,8 +85,10 @@ function caseQuestions(plan: RealMapPlan, target: number, variant: number): MapP
     `${REAL_MAP_COLUMNS[index % columns]}${Math.floor(index / columns) + 1}`,
   ).filter(code => !places.some(place => place.code === code))
   const empty = shuffle(createRng(variant), unused).slice(0, 2)
-  const confirm = target % 2 === 0
-  const lookForEmpty = variant % 2 === 1
+  const otherOccupiedCodes = empty.length ? [] : nextPlaces.slice(0, 2).map(place => place.code)
+  const occupiedChoices = [...used, ...otherOccupiedCodes]
+  const confirm = target % 2 === 0 || !empty.length
+  const lookForEmpty = variant % 2 === 1 && empty.length > 0
   const route = { from: first, to: second, color: routeColors[variant % routeColors.length]! }
 
   return { plan, route, posts: [], questions: [
@@ -120,7 +109,7 @@ function caseQuestions(plan: RealMapPlan, target: number, variant: number): MapP
     { kind: 'check', prompt: lookForEmpty
       ? 'Cochez toutes les cases **sans repère nommé**.'
       : 'Dans quelles cases voyez-vous **un repère nommé** ? Cochez toutes les bonnes réponses.',
-      choices: choices([...used, ...empty], lookForEmpty ? empty : used) },
+      choices: choices([...occupiedChoices, ...empty], lookForEmpty ? empty : occupiedChoices) },
   ] }
 }
 
@@ -163,25 +152,64 @@ export function mapQuestionLimit(notation?: RealMapSettings['notation']) {
 
 export function mapQuestionCount(notation: RealMapSettings['notation'], count?: number) {
   const max = mapQuestionLimit(notation)
-  return typeof count === 'number' && Number.isFinite(count) ? Math.max(4, Math.min(max, Math.round(count))) : max
+  return typeof count === 'number' && Number.isFinite(count) ? Math.max(4, Math.min(max, Math.round(count))) : 4
 }
 
-export function realMapPractice({ planId, columns, rows, notation, target, questionCount }: RealMapItem): MapPractice {
+export type MapQuestionSelection = {
+  planId: string
+  notation: 'cases' | 'coordinates'
+  target: number
+  items: ({ id: string; prompt?: string } | undefined)[]
+}
+
+type MapQuestionEntry = { id: string; question: MapQuestion; route?: Route }
+
+function questionsForTarget(plan: RealMapPlan, target: number, coordinates: boolean) {
+  const variant = [...plan.id].reduce((sum, letter) => sum + letter.charCodeAt(0), target * 7)
+  const activity = coordinates ? coordinateQuestions(plan, target, variant + 1) : caseQuestions(plan, target, variant)
+  const entries = activity.questions.map((question, index): MapQuestionEntry => ({
+    id: `${target}-${index}`, question, route: question.kind === 'draw' ? activity.route : undefined,
+  }))
+  return { ...activity, variant, entries }
+}
+
+export function realMapQuestionChoices({ planId, columns, rows, notation, target, questionCount, questionSelection }: RealMapItem, includeBank = true) {
   const original = realMapPlan(planId)
   const plan = realMapPlan(planId, realMapGrid(columns, rows, original.grid))
-  if (plan.id === GENEVA_MAP_ID && notation !== 'coordinates') return genevaPractice(plan)
-  const index = plan.places[target] ? target : 0
-  const variant = [...plan.id].reduce((sum, letter) => sum + letter.charCodeAt(0), index * 7)
   const useCoordinates = notation === 'coordinates'
-  const activity = useCoordinates ? coordinateQuestions(plan, index, variant + 1) : caseQuestions(plan, index, variant)
+  const selection = questionSelection?.planId === plan.id && questionSelection.notation === (notation ?? 'cases')
+    ? questionSelection : undefined
+  const selectedTarget = selection?.target ?? target
+  const index = plan.places[selectedTarget] ? selectedTarget : 0
+  const activity = questionsForTarget(plan, index, useCoordinates)
   const count = mapQuestionCount(notation, questionCount)
-  if (count >= activity.questions.length) return activity
-  const extra = activity.plan.places[0]?.country ? [2, 5, 4] : [5, 6, 4]
-  const offset = variant % extra.length
+  const extra = plan.places[0]?.country ? [2, 5, 4] : [5, 6, 4]
+  const offset = activity.variant % extra.length
   const priority = useCoordinates ? [0, 1, 2, 3, 5, 4]
     : [...new Set([0, 1, 3, ...extra.slice(offset), ...extra.slice(0, offset), 7, 6, 2])]
-  const included = new Set(priority.filter(index => index < activity.questions.length).slice(0, count))
-  return { ...activity, questions: activity.questions.filter((_, index) => included.has(index)) }
+  const defaults = activity.entries.filter((_, position) => priority.filter(i => i < activity.entries.length).slice(0, count).includes(position))
+  const requested = new Set(selection?.items.slice(0, count).map(choice => choice?.id))
+  const requestedTargets = new Set([...requested].flatMap(id => id ? [Number(id.split('-')[0])] : []))
+  const otherEntries = useCoordinates ? [] : plan.places.flatMap((_, target) =>
+    target === index || !includeBank && !requestedTargets.has(target) ? [] : questionsForTarget(plan, target, false).entries)
+  const available = [...activity.entries, ...otherEntries]
+  const shown = new Set<string>()
+  const selected = Array.from({ length: count }, (_, position) => {
+    const entry = selection?.items[position]
+    const fromBank = entry && available.find(choice => choice.id === entry.id && !shown.has(choice.id))
+    const fallback = [...defaults.slice(position), ...defaults, ...available].find(choice => !requested.has(choice.id) && !shown.has(choice.id))
+    const choice = fromBank || fallback
+    if (!choice) return undefined
+    shown.add(choice.id)
+    return fromBank && entry?.prompt?.trim() ? { ...choice, question: { ...choice.question, prompt: entry.prompt.trim() } } : choice
+  }).filter((choice): choice is MapQuestionEntry => Boolean(choice))
+  return { plan, index, bank: available, selected, posts: activity.posts }
+}
+
+export function realMapPractice(data: RealMapItem) {
+  const { plan, selected, posts } = realMapQuestionChoices(data, false)
+  return { plan, posts, questions: selected.map(({ question }) => question),
+    routes: selected.flatMap(({ route }) => route ? [route] : []) }
 }
 
 export function mapPracticeItem(sionMap: RealMapItem): MathItem {

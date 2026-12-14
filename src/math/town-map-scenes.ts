@@ -282,3 +282,31 @@ export const originalTownMap: TownMapScene = {
   markerCells: [[1, 0], [1, 3], [2, 2], [7, 0], [7, 2]],
   relief: [42, 36, 123, 86, 500, 40],
 }
+
+export function townMapStream(scene: TownMapScene): TownMapPoint[] {
+  const bridgeHeights = new Set(scene.bridges.map(([, y]) => y))
+  return [...scene.stream.filter(([, y]) => !bridgeHeights.has(y)), ...scene.bridges].sort((a, b) => a[1] - b[1])
+}
+
+function control(before: TownMapPoint, from: TownMapPoint, to: TownMapPoint, after: TownMapPoint, axis: 0 | 1) {
+  const first = from[axis]
+  const second = to[axis]
+  const low = Math.min(first, second)
+  const high = Math.max(first, second)
+  const clamp = (value: number) => Math.max(low, Math.min(high, value))
+  return [clamp(first + (second - before[axis]) / 6), clamp(second - (after[axis] - first) / 6)] as const
+}
+
+// Interpolates the annotated route while keeping each bend inside its measured interval.
+export function townMapCurve(points: readonly TownMapPoint[], stream = false) {
+  return points.slice(1).map((to, index) => {
+    const from = points[index]!
+    const before = points[index - 1] ?? from
+    const after = points[index + 2] ?? to
+    const [firstX, secondX] = control(before, from, to, after, 0)
+    const [firstY, secondY] = stream
+      ? [from[1] + (to[1] - from[1]) / 3, to[1] - (to[1] - from[1]) / 3]
+      : control(before, from, to, after, 1)
+    return { from, to, firstX, firstY, secondX, secondY }
+  })
+}

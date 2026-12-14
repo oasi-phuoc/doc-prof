@@ -2,6 +2,7 @@ import { shuffle, type Rng } from './rng'
 import type { ShapeAnswerFormat } from './visual-shapes'
 import type { MathItem } from './types'
 
+const vocab = '/lib/images/vocabulaire/'
 const tcf = '/lib/images/tcf/'
 const mobile = 'co/qcm/mobile-a2/detoures/'
 const a1 = 'co/qcm/ecoutes-a1/suite/'
@@ -49,9 +50,48 @@ const objects = {
   soap: ['le savon', 'catalogue/objets/formes/oval-savon.webp'],
   glass: ['le verre', mobile + 'co834-verre-eau-dessine.webp'],
   giftBag: ['le sac cadeau', locationObjects + 'giftBag.webp'],
+  plant: ['la plante', ''],
+  chair: ['la chaise', vocab + 'maison/chaise.webp'],
+  screen: ['l’écran', vocab + 'technologie/ordinateurs-de-bureau.webp'],
+  scanner: ['le scanner', vocab + 'technologie/lecteur-de-code-barres.webp'],
+  letters: ['les lettres', vocab + 'argent-administration/enveloppe.webp'],
+  envelopes: ['les enveloppes jaunes', '/lib/images/maths/collections/problemes-illustres/enveloppe.webp'],
+  tape: ['le ruban adhésif', 'catalogue/objets/ecole/ruban-adhesif.webp'],
+  string: ['la bobine de ficelle', ''],
+  shelf: ['l’étagère', vocab + 'maison/etagere.webp'],
+  window: ['la fenêtre', 'qcm-audit/co57-fenetre.webp'],
+  table: ['la table', vocab + 'maison/table.webp'],
+  counter: ['le comptoir', ''],
+  stool: ['le tabouret', vocab + 'maison/tabouret.webp'],
+  sofa: ['le canapé', vocab + 'maison/canape.webp'],
+  ladder: ['l’échelle', mobile + 'echelle.webp'],
+  tent: ['la tente', vocab + 'loisirs/tente.webp'],
+  piano: ['le piano', mobile + 'piano.webp'],
+  dresser: ['la commode', ''],
+  stove: ['la cuisinière', vocab + 'electromenager/cuisiniere.webp'],
+  nightstand: ['la table de nuit', vocab + 'maison/table-de-nuit.webp'],
+  bed: ['le lit superposé', 'catalogue/objets/meubles/lit-superpose.webp'],
+  mirror: ['le miroir', vocab + 'maison/miroir.webp'],
+  wardrobe: ['l’armoire', vocab + 'maison/armoire.webp'],
+  laptop: ['l’ordinateur', vocab + 'technologie/ordinateur-portable.webp'],
+  crib: ['le berceau', vocab + 'maison/berceau.webp'],
+  stand: ['le porte-manteau', ''],
+  cabinet: ['le meuble à chaussures', 'catalogue/objets/meubles/meuble-a-chaussures.webp'],
+  door: ['la porte', vocab + 'maison/porte.webp'],
+  board: ['le tableau', vocab + 'ecole-bureau/tableau-blanc.webp'],
+  sink: ['le lavabo', vocab + 'hygiene/lavabo.webp'],
+  lounger: ['la chaise longue', 'catalogue/objets/meubles/chaise-longue.webp'],
+  sewing: ['la machine à coudre', ''],
+  basket: ['le panier', 'catalogue/objets/maison/panier-a-linge.webp'],
+  washer: ['la machine à laver', vocab + 'electromenager/machine-a-laver.webp'],
+  blanket: ['la couverture', ''],
+  apple: ['les pommes', ''],
+  orange: ['les oranges', ''],
+  tree: ['l’arbre', ''],
+  cartons: ['les cartons bruns', ''],
 } as const
 
-type SceneObject = keyof typeof objects
+export type SceneObject = keyof typeof objects
 type Question = readonly [prompt: string, answer: SceneObject]
 type Scene = { title: string; questions: readonly [Question, Question, Question] }
 
@@ -309,30 +349,197 @@ const scenes = {
 } satisfies Record<string, Scene>
 
 export type PositionSceneId = keyof typeof scenes
-export type PositionScene = { kind: 'position-scene'; id: PositionSceneId; orders: SceneObject[][]; format: ShapeAnswerFormat }
+export type PositionSceneSelection = { scene?: PositionSceneId; reference?: SceneObject; questionIds?: (string | undefined)[] }
+export type PositionScene = {
+  kind: 'position-scene'
+  id: PositionSceneId
+  orders: SceneObject[][]
+  format: ShapeAnswerFormat
+  questionIds?: string[]
+}
 export const positionSceneIds = Object.keys(scenes) as PositionSceneId[]
+
+// Each group is ordered as seen in the illustration. Depth groups run from front to back.
+type SceneRelations = Partial<Record<'horizontal' | 'vertical' | 'depth' | 'on' | 'inside', SceneObject[][]>>
+const relations: Record<PositionSceneId, SceneRelations> = {
+  accueil: { horizontal: [['bouquet','shelf','window']], vertical: [['clock','book','bin']], on: [['book','shelf']] },
+  aeroport: { horizontal: [['passport','bag']], vertical: [['bench','watch']], on: [['bag','bench'],['passport','bench']], depth: [['bench','window']] },
+  animaux: { horizontal: [['plant','sofa','shelf']], vertical: [['tissues','cat'],['sofa','box']], on: [['cat','cushion'],['cushion','sofa']], depth: [['plant','window']] },
+  anniversaire: { horizontal: [['cake','gift']], vertical: [['balloon','gift']], depth: [['gift','chair']], on: [['cake','table'],['gift','table']] },
+  atelier: { horizontal: [['ruler','clay','scissors']], depth: [['pencil','scissors']], on: [['pencil','table'],['ruler','table'],['clay','table']] },
+  bibliotheque: { horizontal: [['stool','shelf']], vertical: [['cup','book','box']], inside: [['box','shelf']] },
+  boulangerie: { horizontal: [['cup','glass']], vertical: [['cake','cup'],['cake','glass']] },
+  'bricolage-ampoule': { horizontal: [['bench','ladder','box']], on: [['lightbulb','bench'],['lantern','ladder']] },
+  bureau: { horizontal: [['eraser','pencilCase','ruler']], vertical: [['table','box']], on: [['eraser','table'],['pencilCase','table'],['ruler','table']] },
+  cafe: { horizontal: [['book','cake','cup']], vertical: [['table','bag']], on: [['book','table'],['cake','table'],['cup','table']] },
+  campement: { horizontal: [['cap','lantern'],['tent','bench']], depth: [['lantern','tent']], inside: [['box','tent']] },
+  cartable: { horizontal: [['eraser','pencilCase']], depth: [['ruler','pencilCase']], inside: [['pencil','pencilCase']] },
+  'chambre-bebe': { horizontal: [['crib','rocker']], vertical: [['crib','box']], on: [['book','rocker']] },
+  chaussures: { horizontal: [['boot','box'],['window','shelf']], vertical: [['boot','shoe']] },
+  classe: { horizontal: [['plant','board','shelf'],['boardEraser','sharpener']], vertical: [['clock','board']], depth: [['plant','window']] },
+  coiffeuse: { horizontal: [['tissues','watch','bouquet']], vertical: [['mirror','watch','box']] },
+  colis: {
+    horizontal: [['window','shelf','clock'],['chair','screen','scanner'],['letters','tape','string'],['envelopes','cartons'],['box','giftBag']],
+    vertical: [['clock','giftBag'],['envelopes','letters'],['cartons','tape'],['shelf','chair']],
+    depth: [['plant','window'],['counter','chair','shelf'],['counter','screen','shelf'],['counter','scanner']],
+    on: [['box','counter'],['giftBag','counter']],
+    inside: [['letters','shelf'],['tape','shelf'],['envelopes','shelf'],['cartons','shelf'],['string','shelf']],
+  },
+  'cour-ecole': { horizontal: [['tree','bench']], vertical: [['bench','book']], depth: [['cap','bench']], on: [['pencilCase','bench']] },
+  couture: { horizontal: [['pencilCase','scissors','box']], vertical: [['table','basket']], depth: [['scissors','sewing']], inside: [['shirt','basket']] },
+  cuisine: { horizontal: [['box','stove','bin']], on: [['cake','stove']] },
+  eau: { horizontal: [['plant','shelf'],['bottle','glass']], vertical: [['shelf','boot']], depth: [['plant','window']] },
+  entree: { horizontal: [['keys','cabinet','door']], depth: [['bag','cabinet']], on: [['cap','cabinet']] },
+  epicerie: { horizontal: [['banana','jam','bottle']], vertical: [['banana','apple'],['bottle','orange']] },
+  'fete-centre': { horizontal: [['bouquet','shelf']], vertical: [['balloon','gift','cake']], inside: [['cake','shelf'],['gift','shelf']] },
+  'foot-banc': { horizontal: [['bin','bench']], vertical: [['cushion','bench','bottle']], depth: [['cap','bench']], on: [['cushion','bench']] },
+  gare: { horizontal: [['box','bench','bag'],['window','bench']], vertical: [['clock','bench']] },
+  hall: { horizontal: [['window','dresser','door']], vertical: [['clock','bouquet']], depth: [['bag','dresser']], on: [['bouquet','dresser']] },
+  hygiene: { horizontal: [['tissues','soap']], vertical: [['lightbulb','mirror','tissues'],['mirror','sink']], on: [['tissues','shelf'],['soap','shelf']] },
+  jardin: { horizontal: [['table','bench']], vertical: [['table','lantern'],['bench','box']], on: [['bouquet','table']] },
+  jardinage: { horizontal: [['plant','cap','ladder','box'],['door','ladder','window']], vertical: [['lantern','ladder']] },
+  laverie: { horizontal: [['basket','washer','sink'],['cap','box']], vertical: [['shirt','washer']], depth: [['box','washer'],['plant','window']] },
+  lecture: { horizontal: [['lamp','rocker','shelf']], depth: [['book','rocker']], on: [['cushion','rocker']] },
+  librairie: { horizontal: [['plant','shelf'],['gift','tissues']], vertical: [['book','gift'],['book','tissues']], depth: [['plant','window']] },
+  linge: { horizontal: [['cap','wardrobe','bag']], depth: [['box','wardrobe']], inside: [['shirt','wardrobe']] },
+  marche: { horizontal: [['banana','cup','jam']], vertical: [['bouquet','cup']] },
+  musique: { horizontal: [['guitar','piano']], depth: [['bench','piano']], on: [['book','bench']] },
+  nuit: { horizontal: [['bed','nightstand']], vertical: [['book','box']], on: [['lamp','nightstand'],['book','bed']] },
+  papeterie: { horizontal: [['scissors','clay','ruler'],['plant','shelf']], depth: [['sharpener','clay'],['plant','window']], inside: [['tape','shelf']] },
+  'petit-dejeuner': {
+    horizontal: [['banana','jam','cup']],
+    depth: [['jam','cake','chair'],['table','chair']],
+    on: [['banana','table'],['cake','table'],['jam','table'],['cup','table']],
+  },
+  'pique-nique': { horizontal: [['cup','banana','jam']], depth: [['box','blanket']], on: [['cup','blanket'],['banana','blanket'],['jam','blanket']] },
+  plage: { horizontal: [['lounger','bottle']], depth: [['cap','lounger']], on: [['book','lounger']] },
+  recyclage: { horizontal: [['plant','bin','waterBottle']], vertical: [['box','bin']], depth: [['book','bin'],['plant','window']], on: [['box','shelf']] },
+  'salle-fete': { horizontal: [['plant','table','chair']], vertical: [['balloon','cake'],['table','giftBag']], on: [['cake','table']] },
+  salon: { depth: [['cat','table','sofa']], on: [['book','table'],['cushion','sofa']] },
+  terrasse: { horizontal: [['cup','glass']], vertical: [['table','bag']], depth: [['table','chair']], on: [['cup','table'],['glass','table']] },
+  travail: { horizontal: [['lamp','laptop','book']], depth: [['watch','laptop']], on: [['lamp','table'],['laptop','table'],['book','table']] },
+  tri: { horizontal: [['bin','box']], depth: [['book','box']], inside: [['waterBottle','box']] },
+  vestiaire: { horizontal: [['cabinet','stand','wardrobe']], vertical: [['cap','shirt'],['window','cabinet']], depth: [['bag','stand']] },
+  vetements: { horizontal: [['plant','shirt','shelf']], vertical: [['cap','shirt','bag']] },
+  voyage: { horizontal: [['watch','bag'],['dresser','box']], on: [['bag','dresser']], inside: [['passport','bag']] },
+}
 
 export function positionSceneObject(id: SceneObject) {
   const [name, file] = objects[id]
-  return { name, src: file.startsWith('/') ? file : tcf + file }
+  return { name, src: file ? file.startsWith('/') ? file : tcf + file : undefined }
 }
 
+const genitive = (name: string) => name.replace(/^le /u, 'du ').replace(/^les /u, 'des ').replace(/^(la |l’)/u, 'de $1')
+type BankQuestion = { id: string; prompt: string; answer: SceneObject; references: SceneObject[]; choices: SceneObject[] }
+const names = (id: SceneObject) => objects[id][0]
+
+function createPositionScene(id: PositionSceneId) {
+  const { title, questions } = scenes[id]
+  const annotated = relations[id]
+  const oldChoices = questions.map(([, answer]) => answer)
+  const available = [...new Set([...oldChoices, ...Object.values(annotated).flat(2)])]
+  const referenceNames = [...available].sort((a,b) => names(b).length - names(a).length)
+  const bank: BankQuestion[] = questions.map(([prompt, answer], index) => {
+    let remaining = prompt.toLowerCase()
+    const references = referenceNames.filter(object => {
+      if (object === answer) return false
+      const name = names(object)
+      const phrase = [genitive(name), name].find(form => remaining.includes(form))
+      if (!phrase) return false
+      remaining = remaining.replace(phrase, '')
+      return true
+    })
+    return { id: `base-${index}`, prompt, answer, references, choices: oldChoices }
+  })
+
+  function add(answer: SceneObject, references: SceneObject[], relation: string, prompt: string, exclusions: SceneObject[]) {
+    if (bank.filter(question => question.answer === answer).length >= 5 || bank.some(question => question.prompt === prompt)) return
+    const choices = [...new Set([answer, ...references, ...available.filter(object => !exclusions.includes(object))])].slice(0, 3)
+    if (choices.length !== 3) return
+    bank.push({ id: [relation, answer, ...references].join(':'), prompt, answer, references, choices })
+  }
+
+  function addNeighbors(groups: SceneObject[][] = [], before: string, after: string, between = false) {
+    for (const group of groups) group.forEach((reference, index) => {
+      const previous = group[index - 1]
+      const next = group[index + 1]
+      if (previous) add(previous, [reference], before, `Qu’est-ce qui se trouve ${before} ${genitive(names(reference))} ?`, group.slice(0,index))
+      if (next) add(next, [reference], after, `Qu’est-ce qui se trouve ${after} ${genitive(names(reference))} ?`, group.slice(index + 1))
+      if (between && previous && next) add(reference, [previous,next], 'entre',
+        `Qu’est-ce qui se trouve entre ${names(previous)} et ${names(next)} ?`, group)
+    })
+  }
+  addNeighbors(annotated.horizontal, 'juste à gauche', 'juste à droite', true)
+  addNeighbors(annotated.vertical, 'juste au-dessus', 'juste au-dessous')
+  for (const group of annotated.depth ?? []) group.forEach((reference, index) => {
+    const previous = group[index - 1]
+    const next = group[index + 1]
+    if (previous) add(previous, [reference], 'devant', `Qu’est-ce qui est juste devant ${names(reference)} ?`, group.slice(0,index))
+    if (next) add(next, [reference], 'derrière', `Qu’est-ce qui est juste derrière ${names(reference)} ?`, group.slice(index + 1))
+  })
+  for (const [key, label] of [['on','sur'],['inside','dans']] as const) {
+    const pairs = annotated[key] ?? []
+    for (const pair of pairs) {
+      const [answer, reference] = pair
+      if (!answer || !reference) continue
+      const shared = pairs.filter(other => other[1] === reference).map(other => other[0]!)
+      // For supports carrying several objects, ask about the support itself.
+      if (shared.length === 1) add(answer, [reference], key, `Qu’est-ce qui est ${label} ${names(reference)} ?`, [])
+      add(reference, [answer], `${key}-support`,
+        `${key === 'on' ? 'Sur quel support' : 'Dans quoi'} voyez-vous ${names(answer)} ?`, [])
+    }
+  }
+  return { title, src: `/lib/images/maths/reperage/scenes/${id}.webp`, questions: bank, objects: available }
+}
+
+const bankByScene = new Map<PositionSceneId, ReturnType<typeof createPositionScene>>()
+
 export function positionSceneDetails(id: PositionSceneId) {
-  return { ...scenes[id], src: `/lib/images/maths/reperage/scenes/${id}.webp` }
+  const existing = bankByScene.get(id)
+  if (existing) return existing
+  const details = createPositionScene(id)
+  bankByScene.set(id, details)
+  return details
+}
+
+export function positionSceneQuestions(scene: PositionScene) {
+  const { questions } = positionSceneDetails(scene.id)
+  if (!scene.questionIds) return questions.slice(0, 3)
+  return scene.questionIds.flatMap(id => {
+    const question = questions.find(entry => entry.id === id)
+    return question ? [question] : []
+  })
 }
 
 export function positionSceneInstruction(format: ShapeAnswerFormat) {
-  return format === 'phrase' ? 'Observez chaque image. Répondez par une phrase.'
-    : 'Observez chaque image. Pour chaque question, cochez une réponse.'
+  return format === 'phrase' ? 'Observez l’image. Répondez par une phrase.'
+    : 'Observez l’image. Pour chaque question, cochez une réponse.'
 }
 
-export function positionSceneItems(total: number, rng: Rng, format: ShapeAnswerFormat): MathItem[] {
-  return shuffle(rng, positionSceneIds).slice(0, total).map(id => positionSceneItem(id, rng, format))
-}
-
-export function positionSceneItem(id: PositionSceneId, rng: Rng, format: ShapeAnswerFormat): MathItem {
-  const choices = scenes[id].questions.map(([, answer]) => answer)
-  const orders = choices.map(() => shuffle(rng, choices))
-  return { layout: 'text', hideItemNumber: true, reperageVisual: { kind: 'position-scene', id, orders, format },
-    answer: choices.map(answer => objects[answer][0]).join(' · ') }
+export function positionSceneItem(id: PositionSceneId | undefined, rng: Rng, format: ShapeAnswerFormat,
+  count: number, selection?: PositionSceneSelection): MathItem {
+  const sceneId = selection?.scene ?? id ?? shuffle(rng, positionSceneIds)[0]!
+  const { questions } = positionSceneDetails(sceneId)
+  const limit = Math.min(count, questions.length)
+  const ordered = shuffle(rng, questions)
+  const reference = selection?.reference
+  const preferred = reference ? ordered.filter(question => question.references.includes(reference)) : ordered
+  const answers = new Set<SceneObject>()
+  const firstByObject = [...preferred, ...ordered].filter(({ answer }) => {
+    if (answers.has(answer)) return false
+    answers.add(answer)
+    return true
+  })
+  const queue = [...new Set([...preferred.filter((question) => firstByObject.includes(question)),
+    ...(reference ? preferred : []), ...firstByObject, ...ordered])]
+  const requested = (selection?.questionIds ?? []).slice(0, limit).map((id, index, ids) =>
+    ids.indexOf(id) === index ? questions.find(question => question.id === id) : undefined)
+  const used = new Set(requested)
+  const remaining = queue.filter(question => !used.has(question))
+  const chosen = Array.from({ length: limit }, (_, index) =>
+    requested[index] ?? remaining.shift()!)
+  const orders = chosen.map(({ choices }) => shuffle(rng, choices))
+  return { layout: 'text', hideItemNumber: true,
+    reperageVisual: { kind: 'position-scene', id: sceneId, orders, format, questionIds: chosen.map(({ id }) => id) },
+    answer: chosen.map(({ answer }) => names(answer)).join(' · ') }
 }

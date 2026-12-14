@@ -33,7 +33,7 @@ function ExplanationTables({ tables }: { tables: MathTheoryExplanationTable[] })
   ))
 }
 
-export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnSecondPage, separateSummary, summary }: {
+export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnSecondPage, separateSummary, summary, practice }: {
   lesson: Lesson
   image?: string
   visual?: ReactNode
@@ -42,6 +42,7 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
   stepsOnSecondPage?: boolean
   separateSummary?: boolean
   summary?: ReactNode
+  practice?: ReactNode
 }) {
   const { guide, subtraction } = lesson
   const geometry = guide?.geometry
@@ -52,7 +53,7 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
   const takeaway = subtraction?.takeaway ?? guide?.takeaway ?? lesson.studyTakeaway ?? lesson.steps.at(-1)
   const examples: readonly (SubtractionTheoryExample & { ruler?: NonNullable<MathItem['rulerSegment']> })[] =
     subtraction?.examples ?? geometry?.examples ?? []
-  const reading = lesson.example.trim().split(/(?<=[.!?])\s+/u).filter(Boolean)
+  const reading = (practice ? '' : lesson.example.trim()).split(/(?<=[.!?])\s+/u).filter(Boolean)
   const plain = lesson.stepNumbering !== 'circle'
   const showImages = !lesson.hideVisual
   const wordRoles = new Map(lesson.words.map(([word, , role]) => [word, wordRole(word, role)]))
@@ -144,9 +145,9 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
       </div>
     ),
   })
-  else if (lesson.studyPractice) sections.push({
+  else if (practice || lesson.studyPractice) sections.push({
     title: 'J’utilise',
-    content: <TheoryBlockView item={{ layout: 'theory', answer: '', theoryBlock: lesson.studyPractice }} study />,
+    content: practice ?? <TheoryBlockView item={{ layout: 'theory', answer: '', theoryBlock: lesson.studyPractice }} study />,
   })
   const opening = page == null || page === 1
   const shownSections = page === 1 ? sections.slice(0, openingCount)

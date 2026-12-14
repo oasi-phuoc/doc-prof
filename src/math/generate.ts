@@ -48,12 +48,12 @@ import { isShortProblemType } from './short-problems'
 import { comparisonOperations, isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItem, trailItems } from './reperage-games'
 import { reperageExercises } from './reperage-practice'
-import { positionSceneInstruction, positionSceneItems } from './position-scenes'
-import { OBLIQUE_GRID, obliqueGridItem } from './spatial-reasoning'
+import { positionSceneInstruction, positionSceneItem } from './position-scenes'
+import { CIRCULAR_GRID, OBLIQUE_GRID, circularGridItem, obliqueGridItem } from './spatial-reasoning'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopVariant, DECIMAL_SURFACES, isComparisonWorkshop, isNumberLineWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, numberWorkshopAnswer, THROWING_GAME } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop,
   isSimpleColoringMosaic, isSquareCloud, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, restoreShapeSearch, shapeSearchCounts, SUPERPOSITION_WORKSHOP } from './geometry-workshop'
-import { townMapItem, townMapPresentationFor } from './town-map'
+import { TOWN_MAP, isTownMapReliefQuestion, townMapItem, townMapPresentationFor } from './town-map'
 import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
@@ -67,9 +67,9 @@ import { keyDoorCounts, keyDoorInstruction } from './key-doors'
 import { BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, isBagArithmetic, isFishingPractice, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagArithmetic, normalizeBubbles, normalizeFishingPractice, resizeCalculationChain, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, readProblemPrompt, UNDERSTAND_PROBLEM } from './problem-study'
 import { COLUMN_GRID_GAP } from './activity-spacing'
-import { GENEVA_MAP_ID } from './real-map-catalog'
 import { MEASUREMENT_RULER, REAL_MAP_TYPE, RULER_QUESTIONS_PER_SHEET } from './guided-practice'
 import { mapPracticeItem } from './real-map-practice'
+import { realMapPlan } from './real-map-catalog'
 import { splitLogistiquePages, type LogistiquePageLayout } from '@/logistique/pagination'
 import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTypeForDomain } from '@/logistique/catalog'
 import { generateLogistique, logistiqueDocumentTitle } from '@/logistique/generate'
@@ -410,8 +410,10 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   }
   if (config.exerciseType === reperageExercises.positions) {
     const format = config.shapeAnswerFormat ?? 'image'
-    return { title: fallbackTitle, instruction: positionSceneInstruction(format), items: positionSceneItems(config.count, rng, format) }
+    return { title: fallbackTitle, instruction: positionSceneInstruction(format), items: [positionSceneItem(undefined, rng, format, config.count, config.positionSceneSelection)] }
   }
+  if (config.exerciseType === CIRCULAR_GRID) return { title: fallbackTitle,
+    instruction: 'Lisez la lettre de la branche et le numéro du cercle.', items: [circularGridItem(config, rng)] }
   if (config.exerciseType === OBLIQUE_GRID) return { title: fallbackTitle,
     instruction: type?.instruction ?? '', items: [obliqueGridItem(config, rng)] }
   const reperage = tryGenerateReperage(isReperageFormes(config.exerciseType)
@@ -617,6 +619,8 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
       numeracyVariant: config.numeracyVariant,
       parkPerimeterScene: config.parkPerimeterScene,
       townMapScene: config.townMapScene,
+      townMapQuestionCount: config.townMapQuestionCount,
+      townMapQuestionTypes: config.townMapQuestionTypes,
       divisionWithRemainder: config.divisionWithRemainder,
       repeatedAdditionCardCount: config.repeatedAdditionCardCount,
       additionColumnVariant: config.additionColumnVariant,
@@ -624,7 +628,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
       pyramidLevels: config.pyramidLevels, pyramidVariant: config.pyramidVariant,
       targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, chainLoopCount: config.chainLoopCount, bubbleCount: config.bubbleCount, bubbleTarget: config.bubbleTarget, fishingRodCount: config.fishingRodCount, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
       realMap: { planId: config.realMapId, columns: config.realMapColumns, rows: config.realMapRows,
-        notation: config.realMapNotation, questionCount: config.realMapQuestionCount } },
+        notation: config.realMapNotation, questionCount: config.realMapQuestionCount, questionSelection: config.realMapQuestionSelection } },
   )
   const plainDecomposition = config.exerciseType === NUMBER_DECOMPOSITION && config.numeracyVariant === 'ligne'
   const compareOperations = comparisonOperations(config.exerciseType)
@@ -696,7 +700,7 @@ function isInfoPageType(typeId: string): boolean {
 }
 
 function isUnnumberedExercise(typeId: string): boolean {
-  return [REAL_MAP_TYPE, COMPLETE_GRID_SQUARES, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, COPY_FIGURES_WORKSHOP,
+  return [COMPLETE_GRID_SQUARES, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, COPY_FIGURES_WORKSHOP,
     PETANQUE, BEACH, measurementTypes.weights, countingTypes.french, countingTypes.matching].includes(typeId) ||
     isInfoPageType(typeId)
 }
@@ -784,9 +788,13 @@ export function buildPage(
         savedInstruction === 'Comparez les deux bandes. Comptez les unités de chaque taille.' ||
       block.exerciseType === MEASUREMENT_RULER &&
         savedInstruction === 'Lisez la règle dessinée. Calculez la longueur de chaque segment.' ||
+      block.exerciseType === reperageExercises.missingArrow &&
+        savedInstruction === 'Suivez les flèches du départ à l’arrivée. Entourez la flèche manquante.' ||
       block.exerciseType === reperageExercises.positions && (
         savedInstruction === 'Observez les objets. Entourez le nom de l’objet demandé.' ||
-        savedInstruction === positionSceneInstruction('image') || savedInstruction === positionSceneInstruction('phrase')
+        savedInstruction === positionSceneInstruction('image') || savedInstruction === positionSceneInstruction('phrase') ||
+        savedInstruction === 'Observez chaque image. Répondez par une phrase.' ||
+        savedInstruction === 'Observez chaque image. Pour chaque question, cochez une réponse.'
       ) ||
       isShapeAnswerExercise(block.exerciseType) && (
         (Object.keys(SHAPE_ANSWER_FORMATS) as ShapeAnswerFormat[]).some(format =>
@@ -944,9 +952,16 @@ export function buildPage(
     const firstWorkshop = displayedItems[0]?.measurementWorkshop
     const sharedUnitLengths = block.exerciseType === geometryPractice.units && firstWorkshop
       ? twoUnitWorkshopData(firstWorkshop)?.lengths : undefined
-    const items = (block.exerciseType === SNACK_TABLE ? displayedItems.slice(0, 1) : displayedItems).map<MathItem>((originalItem, index) => {
+    const items = ([SNACK_TABLE, reperageExercises.positions].includes(block.exerciseType) ? displayedItems.slice(0, 1) : displayedItems).map<MathItem>((originalItem, index) => {
+      if (block.exerciseType === reperageExercises.missingArrow && originalItem.reperageVisual?.kind === 'arrows') {
+        if (originalItem.reperageVisual.steps.length !== 8) return result.items[index] ?? originalItem
+        return { ...originalItem, hideItemNumber: true }
+      }
+      if (block.exerciseType === GRID_TRAILS && originalItem.trail?.variant === 'pirate' && originalItem.trail.steps.length < 20) {
+        return result.items[index] ?? originalItem
+      }
       if (block.exerciseType === SNACK_TABLE) return { ...originalItem, hideItemNumber: true }
-      if (block.exerciseType === OBLIQUE_GRID) {
+      if (block.exerciseType === OBLIQUE_GRID || block.exerciseType === CIRCULAR_GRID) {
         const current = originalItem.spatialReasoning
         const fresh = result.items[index]?.spatialReasoning
         if (current?.kind === 'grid' && fresh?.kind === 'grid') {
@@ -964,10 +979,12 @@ export function buildPage(
       }
       if (block.exerciseType === reperageExercises.positions) {
         const visual = originalItem.reperageVisual
-        if (visual?.kind === 'position-scene') return { ...originalItem, hideItemNumber: true,
-          reperageVisual: { ...visual, format: block.shapeAnswerFormat ?? 'image' } }
-        const fresh = result.items[index]
-        if (fresh) return { ...originalItem, ...fresh, prompt: undefined, options: undefined }
+        if (libre && visual?.kind === 'position-scene' && !block.positionSceneSelection?.scene) {
+          const selection = { ...block.positionSceneSelection, questionIds: block.positionSceneSelection?.questionIds ?? visual.questionIds }
+          return { ...originalItem, ...positionSceneItem(visual.id, createRng(blockGenerationSeed),
+            block.shapeAnswerFormat ?? 'image', block.count, selection), prompt: undefined, options: undefined }
+        }
+        return { ...originalItem, ...result.items[0], prompt: undefined, options: undefined }
       }
       const shapePractice = originalItem.worksheetPractice?.visualShapes
       if (isShapeAnswerExercise(block.exerciseType) && shapePractice && shapePractice.kind !== 'assembly') {
@@ -1080,10 +1097,15 @@ export function buildPage(
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
       if (block.exerciseType === CHOOSE_MEASUREMENT_UNIT) return { ...sanitized, selectVariant: 'measurement-unit' as const }
-      if (sanitized.townMap) {
-        const { questions, sceneId, presentation, reliefOrder } = sanitized.townMap
-        const plan = result.items[index]?.townMap?.sceneId ?? sceneId
-        return { ...sanitized, ...townMapItem(questions, plan, townMapPresentationFor(block.townMapPresentation ?? presentation, Boolean(reliefOrder)), reliefOrder) }
+      if (block.exerciseType === TOWN_MAP && sanitized.townMap) {
+        const current = sanitized.townMap
+        const fresh = result.items[0]?.townMap
+        const questions = fresh?.questions.map((question, index) => {
+          const saved = current.questions[index]
+          return saved && !isTownMapReliefQuestion(saved) && saved.kind === question.kind ? saved : question
+        }) ?? current.questions.filter(question => !isTownMapReliefQuestion(question))
+        return { ...sanitized, ...townMapItem(questions, fresh?.sceneId ?? current.sceneId,
+          townMapPresentationFor(block.townMapPresentation ?? current.presentation)) }
       }
       const currentWorkshop = sanitized.geometryWorkshop
       const freshWorkshop = result.items[index]?.geometryWorkshop
@@ -1253,11 +1275,12 @@ export function buildPage(
       }
       if (clean.sionMap && block.exerciseType === REAL_MAP_TYPE) {
         const { planId, columns, rows, notation, background, target, questionCount } = clean.sionMap
+        const legacyGenevaGrid = planId === 'geneve-reperes' && columns === 6 && rows === 6
         return { ...clean, ...mapPracticeItem({
-          planId: block.realMapId ?? planId, columns: block.realMapColumns ?? columns,
-          rows: block.realMapRows ?? rows, notation: block.realMapNotation ?? notation,
+          planId: block.realMapId ?? planId, columns: block.realMapColumns ?? (legacyGenevaGrid ? undefined : columns),
+          rows: block.realMapRows ?? (legacyGenevaGrid ? undefined : rows), notation: block.realMapNotation ?? notation,
           background: block.sionMapBackground ?? background, target,
-          questionCount: block.realMapQuestionCount ?? questionCount,
+          questionCount: block.realMapQuestionCount ?? questionCount, questionSelection: block.realMapQuestionSelection,
         }) }
       }
       const upgradedSolid = upgradeLegacySolid(clean, block.exerciseType)
@@ -1343,7 +1366,7 @@ export function buildPage(
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
       sourceQuestionCount: items.length,
-      columns: block.exerciseType === CHOOSE_MEASUREMENT_UNIT || isSingleMeasurementScene(block.exerciseType) || isShapeAnswerExercise(block.exerciseType) ? 1
+      columns: block.exerciseType === reperageExercises.missingArrow || block.exerciseType === CHOOSE_MEASUREMENT_UNIT || isSingleMeasurementScene(block.exerciseType) || isShapeAnswerExercise(block.exerciseType) ? 1
         : block.exerciseType === DECIMAL_SURFACES || isMathCardPractice(block.exerciseType) ? block.columns
         : isCrossedNumbers(block.exerciseType) || items.some(item => item.worksheetPractice?.priority) ? 2
         : isTopicGlossary || combineDigits || page.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
@@ -1477,7 +1500,7 @@ export function worksheetActivityCanContinue(type: string): boolean {
   return isWorksheetPractice(type) || isMeasurementWorkshop(type) || chartExerciseTypes.some(entry => entry.id === type) || isFalcProblem(type) || Object.values<string>(mentalTypes).includes(type) || Boolean(picturePracticeCapacity(type, false)) ||
     isMathTopicGlossary(type) || isProblemStudyType(type) || isNumberWorkshop(type) || isIllustratedArithmetic(type) || isConfigurableArithmeticLine(type) ||
     isGeometryWorkshop(type) || isFigureConstructionType(type) || type === MEASUREMENT_RULER ||
-    [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, SIDE_VIEW, TOP_VIEW,
+    [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, reperageExercises.positions, reperageExercises.missingArrow, SIDE_VIEW, TOP_VIEW,
       'nombres-groupements', 'figures-nommer'].includes(type)
 }
 
@@ -1491,7 +1514,8 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   noHeader: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
-  if (type === reperageExercises.positions) return a5 ? 1 : 2
+  if (type === reperageExercises.positions) return 1
+  if (type === reperageExercises.missingArrow) return a5 ? 3 : 4
   if (type === FIGURE_CONTOURS) return a5 ? 1 : CONTOURS_PER_SHEET
   if (type === MEASURE_SEGMENTS) return a5 ? 1 : SEGMENT_FIGURES_PER_SHEET
   if (type === TRACE_SEGMENTS) return a5 ? 1 : TRACE_FIGURES_PER_SHEET
@@ -1624,7 +1648,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === FRACTION_STRIPS || block.exerciseType === DECIMAL_SURFACES || block.exerciseType === 'decimaux-placer-droite' ||
         block.exerciseType === DECIMAL_EQUAL_RESULTS && block.items.every(item => item.worksheetPractice?.equalResults))
     const hasFullPageContent = (block: WorksheetBlock) =>
-      (!flowsWithMath(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
+      block.exerciseType === TOWN_MAP || block.exerciseType === reperageExercises.positions || (!flowsWithMath(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
       block.exerciseType === pictureMathTypes.bee || fillsPictureActivityPage(block.exerciseType) ||
       (block.problemHelp && !isGroupedProblem(block.exerciseType)) || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
@@ -1666,14 +1690,11 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         appendOrdinary(preceding)
         preceding = []
         if (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) {
-          const map = block.items[0].sionMap
-          const combined = map.planId === GENEVA_MAP_ID && map.notation !== 'coordinates' &&
-            !(logisticsLayout?.a5 ?? page.worksheetPaper === 'a5')
-          if (combined) append([{ ...block, sourceBlockIndex, realMapPart: 'combined' }])
-          else {
+          const { family } = realMapPlan(block.items[0].sionMap.planId)
+          if (family === 'europe' || family === 'world') {
             append([{ ...block, sourceBlockIndex, realMapPart: 'map' }])
             append([{ ...block, sourceBlockIndex, realMapPart: 'questions' }])
-          }
+          } else append([{ ...block, sourceBlockIndex, realMapPart: 'combined' }])
           return
         }
         const scenario = grammarScenarioFor(block.exerciseType)
@@ -1791,7 +1812,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
           const lesson = slice.items[0]?.mathTheory
           if ((page.domain === 'algèbre' || page.domain === 'géométrie') &&
               lesson && !lesson.singleStudyPage && !lesson.placeValueWithZero && (lesson.subtraction || lesson.guide || lesson.studyExplanationTables?.length || lesson.chart || lesson.jumps ||
-                lesson.topic === MEASUREMENT_TOPIC || lesson.topic === COMPARISON_TOPIC)) {
+                lesson.topic === MEASUREMENT_TOPIC || lesson.topic === COMPARISON_TOPIC || lesson.illustration === 'reperage-positions-theorie')) {
             append([{ ...slice, mathStudyPage: 1 }])
             append([{ ...slice, title: '', instruction: '', mathStudyPage: 2 }])
             if (mathStudySummaryOnThirdPage(lesson, a5)) {

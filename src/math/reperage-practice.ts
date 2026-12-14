@@ -19,8 +19,8 @@ const type = (id: string, label: string, instruction: string, preferredCount: nu
 })
 
 export const reperagePracticeTypes = [
-  type(reperageExercises.positions, 'Situer les objets en images', positionSceneInstruction('image'), 2, 1),
-  type(reperageExercises.missingArrow, 'Trouver la flèche manquante', 'Suivez les flèches du départ à l’arrivée. Entourez la flèche manquante.', 4),
+  type(reperageExercises.positions, 'Situer les objets en images', positionSceneInstruction('image'), 3, 1),
+  type(reperageExercises.missingArrow, 'Trouver la flèche manquante', 'Suivez les flèches du départ à l’arrivée. Corrigez la flèche soulignée. Entourez la flèche manquante.', 4, 1),
   type(reperageExercises.positiveAxes, 'Lire un repère à axes positifs', 'Lisez d’abord l’axe horizontal, puis l’axe vertical. Entourez les coordonnées de P.', 4),
   type(reperageExercises.quadrants, 'Reconnaître les cadrans et les axes', 'Situez chaque point. Entourez la réponse qui convient.', 6),
   type(reperageExercises.alignment, 'Repérer les points alignés', 'Repérez les trois points qui sont sur une même droite. Entourez la lettre du point qui reste.', 4),
@@ -47,7 +47,7 @@ export const missingArrowBoard = { columns: 6, rows: 5 } as const
 export type ReperageVisual =
   | { kind: 'positions'; center: Picture; neighbors: Picture[] }
   | PositionScene
-  | { kind: 'arrows'; cells: Point[]; steps: Arrow[]; missing: number }
+  | { kind: 'arrows'; cells: Point[]; steps: Arrow[]; missing: number; wrong?: { index: number; shown: Arrow } }
   | { kind: 'axes'; scene: CoordScene }
 
 export const positionExample: ReperageVisual = {
@@ -67,11 +67,16 @@ function positions(rng: Rng, direction: number): MathItem {
 }
 
 const moves: Record<Arrow, Point> = { '↑': { x: 0, y: -1 }, '→': { x: 1, y: 0 }, '↓': { x: 0, y: 1 }, '←': { x: -1, y: 0 } }
-const routes = [[0, 1, 0, 1, 2], [1, 1, 2, 2, 3], [1, 0, 0, 3, 0], [2, 1, 1, 0, 1]] as const
+const arrowRoutes: readonly (readonly number[])[] = [
+  [0, 1, 0, 1, 2, 1, 0, 1], [1, 1, 2, 2, 3, 2, 1, 1],
+  [1, 0, 0, 3, 0, 1, 1, 2], [2, 1, 1, 0, 1, 2, 1, 0],
+  [0, 1, 1, 2, 1, 2, 3, 2], [1, 1, 2, 1, 0, 0, 3, 0],
+]
 
-function missingArrow(rng: Rng, length: number): MathItem {
+function missingArrow(rng: Rng, missing: number): MathItem {
   const turn = int(rng, 0, arrows.length - 1)
-  const steps = pick(rng, routes).slice(0, length).map(index => arrows[(index + turn) % arrows.length]!)
+  const direction = pick(rng, [-1, 1])
+  const steps = pick(rng, arrowRoutes).map(index => arrows[(index * direction + turn + arrows.length) % arrows.length]!)
   const cells: Point[] = [{ x: 0, y: 0 }]
   for (const step of steps) {
     const previous = cells.at(-1)!
@@ -79,10 +84,15 @@ function missingArrow(rng: Rng, length: number): MathItem {
   }
   const offsetX = int(rng, -Math.min(...cells.map(({ x }) => x)), missingArrowBoard.columns - 1 - Math.max(...cells.map(({ x }) => x)))
   const offsetY = int(rng, -Math.min(...cells.map(({ y }) => y)), missingArrowBoard.rows - 1 - Math.max(...cells.map(({ y }) => y)))
-  const missing = int(rng, 0, steps.length - 1)
   const answer = steps[missing]!
-  return choice(rng, { kind: 'arrows', cells: cells.map(({ x, y }) => ({ x: x + offsetX, y: y + offsetY })), steps, missing },
-    '', answer, arrows.filter(arrow => arrow !== answer))
+  // Two unknown steps have one solution if they match, or if they are perpendicular
+  // and swapping them would leave the underlined arrow unchanged.
+  const wrongIndex = pick(rng, steps.flatMap((step, index) =>
+    index !== missing && (step === answer || moves[step].x * moves[answer].x + moves[step].y * moves[answer].y === 0) ? [index] : []))
+  const wrong = { index: wrongIndex, shown: steps[wrongIndex] === answer ? pick(rng, arrows.filter(arrow => arrow !== answer)) : answer }
+  return { ...choice(rng, {
+    kind: 'arrows', cells: cells.map(({ x, y }) => ({ x: x + offsetX, y: y + offsetY })), steps, missing, wrong,
+  }, '', answer, arrows.filter(arrow => arrow !== answer)), hideItemNumber: true }
 }
 
 function axesScene(points: readonly Point[], positive = false): CoordScene {
@@ -141,6 +151,12 @@ export function updatedReperageVisual(item: MathItem, type: string, visual: Repe
       return 'Le parcours doit rester dans la grille.'
     }
     const answer = visual.steps[visual.missing]!
+    const flagged = visual.wrong
+    const corrected = flagged && visual.steps[flagged.index]
+    if (flagged && corrected && (flagged.index === visual.missing || flagged.shown === corrected ||
+      corrected !== answer && (flagged.shown !== answer || moves[corrected].x * moves[answer].x + moves[corrected].y * moves[answer].y !== 0))) {
+      return 'Le code doit permettre de retrouver une seule flèche manquante.'
+    }
     return question({ ...visual, cells }, item.prompt ?? '', answer, [answer, ...arrows.filter(arrow => arrow !== answer)])
   }
   const points = visual.scene.marks
@@ -186,14 +202,16 @@ function alignment(rng: Rng): MathItem {
   return choice(rng, { kind: 'axes', scene }, '', answer, labels.filter(label => label !== answer))
 }
 
-export function reperagePracticeItems(id: string, count: number, rng: Rng, difficulty: Difficulty): MathItem[] | undefined {
+export function reperagePracticeItems(id: string, count: number, rng: Rng, _difficulty: Difficulty): MathItem[] | undefined {
   switch (id) {
     case reperageExercises.positions: {
       const directions = shuffle(rng, [0, 1, 2, 3])
       return Array.from({ length: count }, (_, i) => positions(rng, directions[i % directions.length]!))
     }
-    case reperageExercises.missingArrow:
-      return Array.from({ length: count }, () => missingArrow(rng, difficulty === 'facile' ? 3 : difficulty === 'avance' ? 5 : 4))
+    case reperageExercises.missingArrow: {
+      const positions = shuffle(rng, Array.from({ length: 8 }, (_, index) => index))
+      return Array.from({ length: count }, (_, index) => missingArrow(rng, positions[index % positions.length]!))
+    }
     case reperageExercises.positiveAxes: {
       const points = Array.from({ length: 49 }, (_, i) => ({ x: i % 7, y: Math.floor(i / 7) }))
       return shuffle(rng, points.filter(({ x, y }) => x !== y)).slice(0, count).map(point => coordinates(rng, point))

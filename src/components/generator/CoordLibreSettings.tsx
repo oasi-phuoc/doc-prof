@@ -1,3 +1,4 @@
+import { CIRCULAR_GRID, resolveCircularGrid } from '@/math/spatial-reasoning'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { CoordGrid } from '@/components/math/CoordGrid'
 import { SelectBox } from '@/components/generator/SelectBox'
@@ -66,6 +67,7 @@ export function CoordLibreSettings({
     ?.items[0]?.coordScene
   const composed = Boolean(activeBlock.coordLibre && !activeBlock.libreItems?.length)
   const oblique = activeBlock.exerciseType === 'reperage-grille-oblique'
+  const circular = resolveCircularGrid(activeAsPage)
   const formConfig = { ...activeAsPage, worksheetPaper: activeSheet?.worksheetPaper }
   const formGrid = resolveCaseBoardGrid(formConfig)
   const boardLayout = activeBlock.coordBoardLayout ?? (oblique
@@ -104,6 +106,14 @@ export function CoordLibreSettings({
             <NumberEntry min={3} max={30} step={1} value={cfrMax}
               onChange={event => { const value = event.currentTarget.valueAsNumber; if (Number.isFinite(value)) updatePage({ coordRange: Math.max(3, Math.min(30, Math.round(value))), coordUnitSquares: cfrUnit, libreItems: undefined, libreInstruction: undefined }) }} />
           </label>
+        </div>
+      )}
+      {activeBlock.exerciseType === CIRCULAR_GRID && (
+        <div className="coord-size-row">
+          <label>Branches <NumberEntry className="pill-input" min={3} max={12} value={circular.branches}
+            onChange={event => { if (event.currentTarget.value) updatePage({ coordCols: Math.min(12, Math.max(3, event.currentTarget.valueAsNumber)) }) }} /></label>
+          <label>Cercles <NumberEntry className="pill-input" min={2} max={10} value={circular.circles}
+            onChange={event => { if (event.currentTarget.value) updatePage({ coordRows: Math.min(10, Math.max(2, event.currentTarget.valueAsNumber)) }) }} /></label>
         </div>
       )}
       {(isReperageFormes(activeBlock.exerciseType) || oblique) && (

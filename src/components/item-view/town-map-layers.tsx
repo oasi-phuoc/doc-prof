@@ -1,6 +1,7 @@
+import { RasterDiagram } from '@/components/math/RasterDiagram'
 import { townMapLayerLabels, type TownMapLayer } from '@/math/town-map'
 import { townMapContours, townReliefExample, townReliefPointIds, type TownMapRelief } from '@/math/town-map-relief'
-import { townMapSize, type TownMapPoint, type TownMapScene } from '@/math/town-map-scenes'
+import { townMapSize, townMapCurve, townMapStream, type TownMapPoint, type TownMapScene } from '@/math/town-map-scenes'
 import './town-map.css'
 
 const { width, height } = townMapSize
@@ -52,14 +53,34 @@ export function TownMapReliefExample() {
   </div>
 }
 
+function curvePath(points: readonly TownMapPoint[], stream = false) {
+  const [start, ...rest] = points
+  if (!start || !rest.length) return ''
+  const curves = townMapCurve(points, stream).map(({ to, firstX, firstY, secondX, secondY }) =>
+    `C ${firstX} ${firstY} ${secondX} ${secondY} ${to[0]} ${to[1]}`)
+  return `M ${start.join(' ')} ${curves.join(' ')}`
+}
+
 export function TownMapLayers({ scene, layers }: { scene: TownMapScene; layers: readonly TownMapLayer[] }) {
-  return <div className="town-map-traces" aria-hidden="true">
-    {layers.includes('relief') && <div className="town-map-layer is-relief"><Relief relief={scene.relief} /></div>}
-    {layers.includes('foret') && <div className="town-map-layer is-foret"><MapTrace points={scene.forest} closed /></div>}
-    {layers.includes('eau') && <div className="town-map-layer is-eau"><MapTrace points={scene.stream} /></div>}
-    {layers.includes('routes') && <div className="town-map-layer is-routes"><MapTrace points={scene.road} /></div>}
-    {layers.includes('chemins') && <div className="town-map-layer is-chemins"><MapTrace points={scene.trail} /></div>}
-  </div>
+  const stream = curvePath(townMapStream(scene), true)
+  const road = curvePath(scene.road)
+  const trail = curvePath(scene.trail)
+  const forest = curvePath([...scene.forest, scene.forest[0]!])
+  return <RasterDiagram className="town-map-vector" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+    {layers.includes('foret') && <path d={forest + ' Z'} fill="#ebebeb" stroke="#9b9b9b" strokeWidth=".7" />}
+    {layers.includes('eau') && <g strokeLinecap="round" fill="none">
+      <path d={stream} stroke="#a2a2a2" strokeWidth="9" />
+      <path d={stream} stroke="#dedede" strokeWidth="7" />
+    </g>}
+    {layers.includes('routes') && <g strokeLinecap="round" fill="none">
+      <path d={road} stroke="#343434" strokeWidth="4.3" />
+      <path d={road} stroke="#fff" strokeWidth="2.7" />
+    </g>}
+    {layers.includes('chemins') && <g strokeLinecap="round" fill="none">
+      <path d={trail} stroke="#fff" strokeWidth="3.5" />
+      <path d={trail} stroke="#393939" strokeWidth="1.3" strokeDasharray="4 3" />
+    </g>}
+  </RasterDiagram>
 }
 
 export function TownMapLegend({ layers }: { layers: readonly TownMapLayer[] }) {

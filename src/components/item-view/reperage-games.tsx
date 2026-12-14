@@ -48,7 +48,7 @@ function gridImage(exercise: Trail, solved: boolean) {
     if (solved) dot(start,'#4cb981')
   } else {
     dot(start,'#606f7b')
-    if (solved) dot(end,'#c89012')
+    dot(end,'#c89012')
   }
   return canvas.toDataURL()
 }
@@ -70,10 +70,10 @@ export function GridTrailView({ exercise, mode }: { exercise: Trail; mode: Previ
         <strong>{example.steps.join(' ')}</strong></div>
       {demo && <img src={demo} alt="Exemple de trajet sur les lignes" />}
     </div>}
-    <p>{renderSheetCopy(pirate ? 'Partez du point gris. Tracez en bleu le chemin vers le trésor.' : 'Mathias a suivi les flèches. Le jeton rouge est arrivé. Cochez sa case de départ.', true)}</p>
+    <p>{renderSheetCopy(pirate ? 'Partez du point gris. Tracez en bleu le chemin vers le trésor, marqué par le point doré.' : 'Mathias a suivi les flèches. Le jeton rouge est arrivé. Cochez sa case de départ.', true)}</p>
     <p className="trail-arrows"><b>Départ</b> {exercise.steps.join(' ')} {pirate
       ? <img src={art+'coffre-du-quadrillage.webp'} alt="Trésor" /> : <b>Arrivée</b>}</p>
-    {src && <img className="trail-board" src={src} alt={pirate ? 'Quadrillage avec le point de départ' : 'Damier avec le jeton rouge à l’arrivée'} />}
+    {src && <img className="trail-board" src={src} alt={pirate ? 'Quadrillage avec le départ en gris et le trésor en doré' : 'Damier avec le jeton rouge à l’arrivée'} />}
     {pirate && <p><strong>Tracez</strong> en rouge un chemin de retour le plus court possible. <strong>Écrivez</strong> ses flèches.</p>}
     {pirate && <div className="answer-line-field">{solved ? exercise.back.join(' ') : ' '}</div>}
   </div>
@@ -83,20 +83,21 @@ const seats: readonly (readonly [number,number])[] = [[50,2],[82,15],[94,49],[76
 
 export function SnackTableView({ snack, mode }: { snack: SnackTable; mode: PreviewMode }) {
   const solved = mode === 'answers'
+  const visible = snack.visible === snack.goal ? 0 : snack.visible
   const names = snack.seats.toSorted((a,b) => a.localeCompare(b,'fr'))
   return <div className="reperage-game snack-game">
     <p>{names.slice(0,-1).join(', ')} et {names.at(-1)} prennent le goûter autour d’une table.</p>
     <p><strong>Lisez</strong> les indices. <strong>Écrivez</strong> un prénom à chaque place.</p>
     <div className="snack-illustration-area"><figure className="snack-seats">
-      <img src={art+`gouter-${snack.group}.webp`} alt={`Sept ${snack.group === 'filles' ? 'filles' : 'garçons'} autour de la table. La personne en haut à gauche prend un gâteau.`} />
+      <img src={art+`gouter-${snack.group}.webp`} alt={`Sept ${snack.group === 'filles' ? 'filles' : 'garçons'} autour de la table. La personne en haut à gauche prend un biscuit.`} />
       {seats.map(([x,y],i) => <span key={i} style={{ '--seat-x': x+'%','--seat-y': y+'%' } as CSSProperties}
-        data-seat-answer={solved && i===snack.goal || undefined}>{solved || snack.visible===i ? snack.seats[i] : ' '}</span>)}
+        data-seat-answer={solved && i===snack.goal || undefined}>{solved || i === visible ? snack.seats[i] : ' '}</span>)}
     </figure></div>
     <ul className="snack-clues">
       {snack.clues.map(clue => <li key={clue}>{clue}</li>)}
     </ul>
     <div className="snack-question">
-      <p>Qui prend un gâteau dans le plat ?</p>
+      <p>Qui prend un biscuit dans le plat ?</p>
       <span className="answer-line-field">{solved ? snack.seats[snack.goal] : ' '}</span>
     </div>
   </div>

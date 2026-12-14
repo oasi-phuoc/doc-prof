@@ -479,7 +479,13 @@ const WorksheetExercise = memo(function WorksheetExercise({
         data-exercise-type={block.exerciseType}
         data-real-map-part={block.realMapPart}
         data-source-block-index={blockIndex} style={activityStyle}>
-        {refresh && block.realMapPart !== 'questions' && <div className="no-print exercise-refresh-floating">{refresh}</div>}
+        {block.realMapPart !== 'questions' && <header className="exercise-heading">
+          <div className="exercise-heading-main">
+            <div className="exercise-heading-title-row">
+              <h3>{block.exerciseIndex > 0 ? `Exercice ${block.exerciseIndex}` : 'Exercice'}</h3>{refresh}
+            </div>
+          </div>
+        </header>}
         {block.realMapPart !== 'questions' && <RealMapFigure data={map} mode={mode} />}
         {block.realMapPart !== 'map' && <RealMapQuestions data={map} mode={mode} combined={block.realMapPart === 'combined'} />}
       </section>

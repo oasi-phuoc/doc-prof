@@ -8030,10 +8030,10 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .real-map-questions .real-map-title { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 1mm 3mm; }
 .real-map-questions .real-map-title span { font-size: .72em; }
 .real-map-questions p { margin: 0; }
-.real-map-questions > ol { list-style: decimal outside; margin: 3mm 0 0; padding-inline-start: 7mm; }
-.real-map-questions > ol > li { padding-inline-start: 1mm; break-inside: avoid; }
-.real-map-questions > ol > li + li { margin-top: var(--question-gap, 3mm); }
-.real-map-questions > ol > li::marker, .real-map-questions strong { color: var(--purple); font-weight: 700; }
+.real-map-questions > .real-map-question-list { list-style: none; margin: 2mm 0 0; padding: 0; }
+.real-map-questions > .real-map-question-list > li { padding: 1.4mm 2mm; border: 1px solid var(--line); border-radius: 2mm; break-inside: avoid; }
+.real-map-questions > .real-map-question-list > li + li { margin-top: var(--question-gap, 3mm); }
+.real-map-questions .real-map-question-list strong { color: var(--purple); font-weight: 700; }
 .real-map-capitals { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1mm 4mm; margin: 2mm 0 0; padding: 0; font-size: 10pt; }
 .real-map-capitals strong { color: var(--purple); }
 .a5-half .real-map-capitals { font-size: 9pt; }
@@ -8047,8 +8047,8 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .real-map-checkbox { flex: 0 0 3.7mm; height: 3.7mm; border: 1px solid currentColor; border-radius: .5mm; color: var(--purple); line-height: 1; text-align: center; }
 .a5-half .real-map-title { font-size: 15pt; }
 .a5-half .real-map-questions { font-size: 10.5pt; line-height: 1.23; }
-.a5-half .real-map-questions > ol { margin-top: 2mm; }
-.a5-half .real-map-questions > ol > li + li { margin-top: var(--question-gap, 1.8mm); }
+.a5-half .real-map-questions > .real-map-question-list { margin-top: 2mm; }
+.a5-half .real-map-questions > .real-map-question-list > li + li { margin-top: var(--question-gap, 1.8mm); }
 .a5-half .real-map-answer:not(.is-corrected) { min-height: 5mm; }
 .a5-half .math-rectangle-question, .a5-half .math-rectangle-example { gap: 2mm; }
 .a5-half .math-translation-practice svg { width: min(100%, 68mm); }
@@ -8159,11 +8159,20 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .math-sion-map.is-simplified .math-sion-overlay text { fill: #252c35; font-weight: 600; }
 .math-sion-map.is-simplified .math-sion-place circle { fill: #252c35; stroke: white; stroke-width: 1; }
 .math-sion-map.is-simplified .math-sion-place text { font-size: 10.5px; }
-.math-sion-map.is-geneva .math-sion-place text { font-size: 10px; }
-.math-sion-map.is-geneva figure { max-width: 136mm; margin-inline: auto; }
-[data-real-map-part='combined'] .math-sion-map.is-geneva figure { max-width: 110mm; margin-block: 1.5mm; }
+.math-sion-map.is-geneva .math-sion-background { opacity: 1; }
+.math-sion-green-key::before, .math-sion-building-key::before, .math-sion-water-key::before { height: .7em; }
+.math-sion-green-key::before { background: #e1edda; }
+.math-sion-building-key::before { background: #242424; }
+.math-sion-water-key::before { background: #d6eaf3; }
+.real-map-intro { margin: 0; }
+.real-map-intro strong, .real-map-questions .real-map-instruction strong { color: var(--ink); }
+[data-real-map-part='combined'] .math-sion-map figure { margin-block: 1.5mm; }
+.a5-half [data-real-map-part='combined'] .math-sion-map figure { max-width: 98mm; margin-inline: auto; }
 [data-real-map-part='combined'] .real-map-questions { font-size: 10.2pt; }
-[data-real-map-part='combined'] .real-map-questions > ol { margin-top: 1mm; }
-[data-real-map-part='combined'] .real-map-questions > ol > li + li { margin-top: 1.5mm; }
+[data-real-map-part='combined'] .real-map-questions > .real-map-question-list { margin-top: 1mm; }
+[data-real-map-part='combined'] .real-map-questions > .real-map-question-list > li + li { margin-top: 1.5mm; }
 
-.a5-half .math-sion-map.is-geneva figure { max-width: 101mm; }
+
+.real-map-question-settings { grid-column: 1 / -1; display: grid; gap: .7rem; }
+.real-map-question-settings > div { display: grid; gap: .4rem; }
+.real-map-question-settings textarea { width: 100%; resize: vertical; }

@@ -16,7 +16,6 @@ import type { Difficulty, MathItem } from './types'
 import { MULTIPLICATION_DESSERT_VARIANTS, MULTIPLICATION_GRID_VARIANTS, MULTIPLICATION_IMAGE_VARIANTS, pictureMathTypes } from './arithmetic-pictures'
 import { ILLUSTRATED_DIVISION, ILLUSTRATED_DIVISION_VARIANTS } from './illustrated-division'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
-import { TOWN_MAP, TOWN_MAP_VARIANTS } from './town-map'
 import { PARK_PERIMETER, PARK_PERIMETER_VARIANTS } from './park-perimeter'
 import { MEASUREMENT_RULER, RULER_START_VARIANTS } from './guided-practice'
 
@@ -122,7 +121,6 @@ export const NUMERACY_VARIANTS = {
   [pictureMathTypes.grids]: MULTIPLICATION_GRID_VARIANTS,
   [pictureMathTypes.dessertTrays]: MULTIPLICATION_DESSERT_VARIANTS,
   [ILLUSTRATED_DIVISION]: ILLUSTRATED_DIVISION_VARIANTS,
-  [TOWN_MAP]: TOWN_MAP_VARIANTS,
   [PARK_PERIMETER]: PARK_PERIMETER_VARIANTS,
 } as const
 export type NumeracyVariantType = keyof typeof NUMERACY_VARIANTS

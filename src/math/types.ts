@@ -1084,6 +1084,7 @@ export type RealMapSettings = {
   rows?: number
   notation?: 'cases' | 'coordinates'
   questionCount?: number
+  questionSelection?: import('./real-map-practice').MapQuestionSelection
 }
 
 export type ExerciseBlock = {
@@ -1193,6 +1194,7 @@ export type ExerciseBlock = {
   geometryWorkshopCorrectCount?: number
   geometryWorkshopDecoyCount?: number
   shapeAnswerFormat?: import('./visual-shapes').ShapeAnswerFormat
+  positionSceneSelection?: import('./position-scenes').PositionSceneSelection
   vocabularyShape?: import('./visual-shapes').VocabularyShape
   figureCompletionVariant?: import('./figure-construction').FigureCompletionVariant
   friseMode?: import('@/logique/frise').FriseMode
@@ -1239,8 +1241,11 @@ export type ExerciseBlock = {
   realMapRows?: number
   realMapNotation?: RealMapSettings['notation']
   realMapQuestionCount?: number
+  realMapQuestionSelection?: RealMapSettings['questionSelection']
   parkPerimeterScene?: string
   townMapScene?: string
+  townMapQuestionCount?: number
+  townMapQuestionTypes?: (import('./town-map').TownMapQuestionKind | null)[]
   townMapPresentation?: import('./town-map').TownMapPresentation
   /** Formulaire grammaire / TPF : cases lettre à la place des traits. */
   formulaireLetterGrid?: boolean

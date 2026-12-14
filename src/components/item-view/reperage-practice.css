@@ -29,23 +29,11 @@
 .item-content:has(>.reperage-visual) .select-pills{justify-content:center}
 .item-content:has(>.reperage-visual) .select-pills-row{gap:.3em}
 
-.position-theory-illustrations {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 2mm;
-}
-.position-theory-illustrations figure {
-  display: grid;
-  grid-template-rows: 24mm auto;
-  margin: 0;
-  padding: 1mm;
-  border: 1px solid var(--line);
-  border-radius: 2mm;
-  text-align: center;
-}
-.math-study-discovery .position-theory-illustrations img { width: 100%; height: 100%; object-fit: contain; }
-.position-theory-illustrations figcaption { font-weight: 700; }
-.a5-half .position-theory-illustrations figure { grid-template-rows: 16mm auto; font-size: .83em; }
+.position-theory-table { width: 100%; border-collapse: collapse; }
+.position-theory-table :is(th, td) { border: 1px solid currentColor; padding: .25em .45em; text-align: left; }
+.position-theory-table th[scope="row"] { color: var(--purple); }
+.position-theory-table td img { display: block; width: 23mm; height: 12mm; object-fit: contain; }
+.a5-half .position-theory-table td img { width: 16mm; height: 8mm; }
 
 .sheet-body > [data-exercise-type="reperage-positions-images"] {
   display: flex;
@@ -71,8 +59,12 @@
   border-radius: 2mm;
 }
 .position-scene-image { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
-.position-scene-questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; }
-.position-scene-questions > div { display: grid; grid-template-rows: 1fr auto; gap: 1mm; min-width: 0; }
+.position-scene-questions { display: grid; gap: 2mm; }
+.position-scene-questions > div {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  align-items: center; gap: 3mm; min-width: 0; padding: 1mm 2mm;
+  border: 1px solid var(--line); border-radius: 2mm;
+}
 .position-scene-questions p { margin: 0; line-height: 1.25; }
 .position-scene-options {
   display: grid;
@@ -99,3 +91,22 @@
 .a5-half .position-scene-options img { height: 8.5mm; }
 .glossary-card.is-completion .answer-line-field{min-width:min(100%,15em);margin-top:.5em}
 .glossary-card.is-completion .glossary-definition{text-align:start}
+
+.position-scene-card[data-many-questions] .position-scene-options img { height: 8mm; }
+.reperage-missing-arrow {
+  display: grid; grid-template-columns: minmax(26mm, 52mm) minmax(0, 1fr); align-items: center;
+  gap: 4mm; padding: 2mm 3mm; border: 1px solid var(--line); border-radius: 2mm; margin: 0;
+}
+.reperage-arrow-code { display: grid; gap: 2mm; justify-items: center; }
+.reperage-arrow-code .reperage-path-steps { margin: 0; }
+.reperage-path-steps strong[data-incorrect] { text-decoration: underline; text-underline-offset: .14em; }
+.reperage-arrow-options { display: flex; flex-wrap: wrap; justify-content: center; gap: .6em; margin: 0; padding: 0; list-style: none; }
+.reperage-arrow-options li {
+  box-sizing: border-box; display: grid; place-items: center; width: 1.7em; aspect-ratio: 1;
+  border: 1px solid var(--ink); border-radius: 50%; line-height: 1;
+}
+.reperage-arrow-options li[data-correct] { color: var(--purple); border-color: var(--purple); background: var(--lavender); }
+.reperage-arrow-fix { display: flex; align-items: baseline; gap: .35em; font-size: .9em; }
+.reperage-arrow-fix span { display: inline-block; min-width: 1.8em; min-height: 1em; border-bottom: 1px solid var(--purple); text-align: center; }
+.a5-half .reperage-missing-arrow { grid-template-columns: minmax(23mm, 34mm) minmax(0, 1fr); gap: 2mm; }
+.a5-half .reperage-arrow-code .reperage-path-steps { gap: .2em; }

@@ -1,3 +1,6 @@
+import { RealMapQuestionSettings } from './RealMapQuestionSettings'
+import { PositionSceneSettings } from './PositionSceneSettings'
+import { positionSceneDetails } from '@/math/position-scenes'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { CHOOSE_MEASUREMENT_UNIT } from '@/math/measurement-practice'
 import { isReperageFormes } from '@/math/coord-reperage'
@@ -237,7 +240,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     questionsOverflow,
     changeQuestionCount,
     questionCountAtLimit,
-    maxQuestions,
+    maxQuestions: configuredMaxQuestions,
     isPhraseChart,
     isVocabLearn,
     isVocabPool,
@@ -275,8 +278,14 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const countsPetanque = activeBlock.exerciseType === PETANQUE
   const countsBeach = activeBlock.exerciseType === BEACH
   const isClosest = isClosestResultPractice(activeBlock.exerciseType)
-  const positionQuantity = activeBlock.exerciseType === reperageExercises.positions ? 'Scènes'
+  const isPositionScene = activeBlock.exerciseType === reperageExercises.positions
+  const displayedBlock = activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === safeBlockIndex)
+  const positionVisual = displayedBlock?.items[0]?.reperageVisual
+  const positionScene = positionVisual?.kind === 'position-scene' ? positionVisual : undefined
+  const positionQuantity = isPositionScene ? 'Questions sur l’image'
     : isReperageFormes(activeBlock.exerciseType) ? 'Formes' : undefined
+  const maxQuestions = isPositionScene ? Math.min(12, positionScene ? positionSceneDetails(positionScene.id).questions.length : 12)
+    : configuredMaxQuestions
   const questionMin = countsPetanque ? PETANQUE_MIN_BALLS : countsBeach ? BEACH_MIN_SWIMMERS : isClosest ? MIN_CLOSEST_QUESTIONS : countsAppleTrees ? APPLE_TREE_MIN : isTransform ? 3
     : activeBlock.exerciseType === 'tcm-csc-ex14' || countsGroups || countsBowls || countsPairs ? 2
       : problemFamilyMinimumCount(activeBlock.exerciseType, activeBlock.problemSelection)
@@ -509,7 +518,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       questionMin,
                       Math.min(maxQuestions, Math.trunc(Number(event.target.value)) || questionMin),
                     )
-                    if (isClosest) updatePage({ count: next })
+                    if (isClosest || isPositionScene) updatePage({ count: next })
                     else changeQuestionCount(next)
                   }}
                 />
@@ -531,6 +540,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 ) : null}
               </div>
               )}
+              {isPositionScene && <PositionSceneSettings block={activeBlock} visual={positionScene} update={updatePage} />}
               {isSoutienRelier ? (
                 <div className="mode-toggle-block activity-columns-field" data-control-help>
                   <b>Colonnes <FieldHelp label="les colonnes">Chaque colonne mélange ses propres mots.</FieldHelp></b>
@@ -740,39 +750,46 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <>
                   <SelectBox label="Série de plans" value={mapPlan.family} onChange={(family) => {
                     const first = realMapPlans.find(plan => plan.family === family)
-                    if (first) updatePage({ realMapId: first.id, libreItems: undefined, libreInstruction: undefined })
+                    if (first) updatePage({ realMapId: first.id, realMapQuestionSelection: undefined, libreItems: undefined, libreInstruction: undefined })
                   }}>
                     {realMapFamilies.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                   </SelectBox>
                   <SelectBox label="Lieu du plan" value={mapPlan.id}
-                    onChange={(value) => updatePage({ realMapId: realMapPlan(value).id, libreItems: undefined, libreInstruction: undefined })}>
+                    onChange={(value) => updatePage({ realMapId: realMapPlan(value).id, realMapQuestionSelection: undefined, libreItems: undefined, libreInstruction: undefined })}>
                     {realMapPlans.filter(plan => plan.family === mapPlan.family).map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                   </SelectBox>
-                  {mapPlan.id !== GENEVA_MAP_ID && <SelectBox label="Fond du plan" value={activeBlock.sionMapBackground ?? 'simplified'}
-                    onChange={(value) => updatePage({ sionMapBackground: value === 'annotated' || value === 'simplified' ? value : 'photo' })}>
-                    {Object.entries(mapBackgroundLabels(mapPlan.family)).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                  </SelectBox>}
-                  <ColumnsToggle label="Colonnes du plan" value={realMapGrid(activeBlock.realMapColumns, undefined, mapPlan.grid).columns}
-                    choices={Array.from({ length: REAL_MAP_GRID_LIMITS.maxColumns - REAL_MAP_GRID_LIMITS.minColumns + 1 }, (_, index) => index + REAL_MAP_GRID_LIMITS.minColumns)}
-                    onChange={realMapColumns => updatePage({ realMapColumns })} />
-                  <SelectBox label="Lignes du plan" value={String(realMapGrid(undefined, activeBlock.realMapRows, mapPlan.grid).rows)}
-                    onChange={(value) => updatePage({ realMapRows: Number(value) })}>
-                    {Array.from({ length: REAL_MAP_GRID_LIMITS.maxRows - REAL_MAP_GRID_LIMITS.minRows + 1 }, (_, index) => index + REAL_MAP_GRID_LIMITS.minRows)
-                      .map(count => <option key={count} value={count}>{count}</option>)}
-                  </SelectBox>
-                  <SelectBox label="Type de repérage" value={activeBlock.realMapNotation ?? 'cases'}
-                    onChange={(value) => updatePage({ realMapNotation: value === 'coordinates' ? 'coordinates' : 'cases' })}>
-                    <option value="cases">Cases (B3)</option>
-                    <option value="coordinates">Coordonnées (2 ; 3)</option>
-                  </SelectBox>
-                  {(mapPlan.id !== GENEVA_MAP_ID || activeBlock.realMapNotation === 'coordinates') && (
-                    <label className="select-shell">
-                      <span>Questions du plan</span>
-                      <NumberEntry className="pill-input" min={4} max={mapQuestionLimit(activeBlock.realMapNotation)}
-                        value={mapQuestionCount(activeBlock.realMapNotation, activeBlock.realMapQuestionCount)}
-                        onChange={event => updatePage({ realMapQuestionCount: mapQuestionCount(activeBlock.realMapNotation, event.currentTarget.valueAsNumber) })} />
-                    </label>
-                  )}
+                  <div className="activity-settings-pair">
+                    <SelectBox label="Fond du plan" value={mapPlan.id === GENEVA_MAP_ID ? 'simplified' : activeBlock.sionMapBackground ?? 'simplified'}
+                      onChange={(value) => updatePage({ sionMapBackground: value === 'annotated' || value === 'simplified' ? value : 'photo' })}>
+                      {Object.entries(mapBackgroundLabels(mapPlan.family)).filter(([value]) => mapPlan.id !== GENEVA_MAP_ID || value === 'simplified')
+                        .map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                    </SelectBox>
+                    <SelectBox label="Type de repérage" value={activeBlock.realMapNotation ?? 'cases'}
+                      onChange={(value) => updatePage({ realMapNotation: value === 'coordinates' ? 'coordinates' : 'cases', realMapQuestionSelection: undefined })}>
+                      <option value="cases">Lettres et chiffres</option>
+                      <option value="coordinates">Chiffres uniquement</option>
+                    </SelectBox>
+                  </div>
+                  <div className="activity-settings-pair">
+                    <SelectBox label="Colonnes du plan" value={String(realMapGrid(activeBlock.realMapColumns, undefined, mapPlan.grid).columns)}
+                      onChange={value => updatePage({ realMapColumns: Number(value) })}>
+                      {Array.from({ length: REAL_MAP_GRID_LIMITS.maxColumns - REAL_MAP_GRID_LIMITS.minColumns + 1 }, (_, index) => index + REAL_MAP_GRID_LIMITS.minColumns)
+                        .map(count => <option key={count} value={count}>{count}</option>)}
+                    </SelectBox>
+                    <SelectBox label="Lignes du plan" value={String(realMapGrid(undefined, activeBlock.realMapRows, mapPlan.grid).rows)}
+                      onChange={value => updatePage({ realMapRows: Number(value) })}>
+                      {Array.from({ length: REAL_MAP_GRID_LIMITS.maxRows - REAL_MAP_GRID_LIMITS.minRows + 1 }, (_, index) => index + REAL_MAP_GRID_LIMITS.minRows)
+                        .map(count => <option key={count} value={count}>{count}</option>)}
+                    </SelectBox>
+                  </div>
+                  <label className="select-shell">
+                    <span>Questions du plan</span>
+                    <NumberEntry className="pill-input" min={4} max={mapQuestionLimit(activeBlock.realMapNotation)}
+                      value={mapQuestionCount(activeBlock.realMapNotation, activeBlock.realMapQuestionCount)}
+                      onChange={event => updatePage({ realMapQuestionCount: mapQuestionCount(activeBlock.realMapNotation, event.currentTarget.valueAsNumber) })} />
+                  </label>
+                  {displayedBlock?.items[0]?.sionMap &&
+                    <RealMapQuestionSettings data={displayedBlock.items[0].sionMap} update={updatePage} />}
                 </>
               )}
               {showAllFormats || showMultipleFormats || singleFormats.length > 0 || (showRegularFormat && presentation) ? <>

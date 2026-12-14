@@ -1,3 +1,4 @@
+import { CASE_BOARD_COLORS } from '@/math/coord-reperage'
 import { renderMathInstruction, renderActivityPrompt } from '@/components/sheet-copy'
 import type { CoordShape, MathItem, PreviewMode } from '@/math/types'
 import { resolvePromptPlaceholders } from '@/tpm/libre-recalc'
@@ -212,9 +213,8 @@ export function CoordBlock({
   const csc = item.cscTask?.kind === 'coordinates-left'
   const caseLayout = scene?.boardLayout
   const hasSideLegend = csc || Boolean(caseLayout)
-  const palette = ['#174eae', '#b52335', '#23723b', '#873e9c', '#aa5811', '#087d87', '#a1376a']
   const shapeColors = hasSideLegend ? Object.fromEntries((scene?.marks ?? []).map((mark, index) =>
-    [mark.kind, palette[index % (csc ? 6 : palette.length)]])) : undefined
+    [mark.kind, CASE_BOARD_COLORS[index % (csc ? 6 : CASE_BOARD_COLORS.length)]])) : undefined
   const hasLines = Boolean(scene?.lines?.length)
   const numbered = hasLines || (isConstruct && questions.length > 0)
   const displayScene = !scene

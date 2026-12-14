@@ -1,3 +1,4 @@
+import genevaLandmarks from './media/spatial/swiss/geneve-reperes.json'
 import towns from './media/spatial/swiss/towns.json'
 import historicSion from './media/spatial/swiss/sion-historique-reperes.json'
 import capitalPlans from './media/spatial/world/plans.json'
@@ -62,33 +63,22 @@ function cataloguePlans(entries: Array<{ id: string; label: string; places: MapP
   return entries.map(({ id, label, places }) => ({ id, label, family, grid: SION_GRID, places: places.map(place => withGrid(place, SION_GRID)) }))
 }
 
-const genevaGrid = { columns: 6, rows: 6 }
-const genevaPoints: readonly [string, number, number][] = [
-  ['Jet d’eau', .615, .527], ['Palexpo', .14, .09], ['Aéroport', .065, .163],
-  ['Château de Penthes', .413, .117], ['Jardin botanique', .466, .197], ['ONU', .383, .224],
-  ['Balexert', .091, .265], ['Perle du Lac', .534, .314], ['Bouchet', .134, .362],
-  ['Servette', .249, .405], ['Charmilles', .215, .465], ['Gare Cornavin', .409, .445],
-  ['Genève-Plage', .801, .409], ['Bains des Pâquis', .564, .449], ['Saint-Jean', .217, .55],
-  ['Bois de la Bâtie', .211, .638], ['Bel-Air', .414, .554], ['Cathédrale', .478, .601],
-  ['Rive', .555, .588], ['Gare des Eaux-Vives', .733, .617], ['Vernets', .306, .71],
-  ['Uni Mail', .394, .721], ['Hôpital', .47, .76], ['Stade de Genève', .224, .925], ['Cité universitaire', .63, .86],
-]
 const geneva: RealMapPlan = {
-  id: GENEVA_MAP_ID, label: 'Plan de Genève', family: 'swiss', grid: genevaGrid,
-  places: genevaPoints.map(([name,x,y]) => withGrid({ name,x,y },genevaGrid)),
+  id: GENEVA_MAP_ID, label: 'Genève', family: 'swiss', grid: SION_GRID,
+  places: genevaLandmarks.map(place => withGrid(place, SION_GRID)),
 }
 
 export const realMapPlans: RealMapPlan[] = [
   sion,
   geneva,
-  ...cataloguePlans(towns, 'swiss'),
+  ...cataloguePlans(towns.filter(town => town.id !== 'geneve'), 'swiss'),
   ...cataloguePlans(capitalPlans.filter(plan => plan.family === 'europe'), 'europe'),
   ...cataloguePlans(capitalPlans.filter(plan => plan.family === 'world'), 'world'),
   ...cataloguePlans(imaginaryPlans, 'imaginary'),
 ]
 
 export function realMapPlan(id?: string, grid?: RealMapGrid): RealMapPlan {
-  const plan = realMapPlans.find((plan) => plan.id === id) ?? sion
+  const plan = realMapPlans.find((plan) => plan.id === (id === 'geneve' ? GENEVA_MAP_ID : id)) ?? sion
   if (!grid || grid.columns === plan.grid.columns && grid.rows === plan.grid.rows) return plan
   return { ...plan, grid, places: plan.places.map(place => withGrid(place, grid)) }
 }
