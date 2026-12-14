@@ -1,14 +1,13 @@
 import { isLogistiqueDomain, isLogistiqueReferenceType } from '@/logistique/catalog'
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { Fragment, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { OperationProgressDialog } from '@/components/OperationProgressDialog'
 import { waitForExport } from './abortable-export'
-import { useWorksheetImageSources, WorksheetPrintImages } from '@/components/WorksheetImage'
+import { useWorksheetImageSources } from '@/components/WorksheetImage'
 import { waitForGrammarPrintImages } from '@/components/grammar/print-media'
 import { waitForTcfPrintImages } from '@/tcf/object-transparency'
 import { waitForWorksheetDiagrams } from '@/components/math/diagram-print'
 import { PeEvaluationSheet } from '@/components/tcf/PeEvaluationSheet'
-import { peEvaluationsOf, type PeEvaluation } from '@/tcf/pe-evaluation'
 import { isGrammarReadingType } from '@/grammaire/exercises/reading-types'
 import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { isGrammaireTheoryType } from '@/grammaire/types'
@@ -16,15 +15,16 @@ import { A4Frame } from '@/components/generator/A4Frame'
 import { GrammarTheoryReading } from '@/components/generator/GrammarTheoryReading'
 import type { A5WorksheetPair } from '@/components/generator/sheet-format'
 import { DualA5Sheet, WorksheetSheet } from '@/components/generator/WorksheetSheet'
-import { InteractionCorrigeSheet, OralDescriptionCorrigeSheet } from '@/components/tcf/InteractionCorrigeSheet'
 import { TranscriptionAppendixSheet } from '@/components/tcf/TranscriptionAppendixSheet'
-import { interactionCorrectionPages, isOralOnlyWorksheet, oralInteractionsOf, oralRepliesOf, type InteractionTurn, type OralCorrectionExercise } from '@/tcf/interaction-lines'
-import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
-import type { TcfRepliqueLocuteur } from '@/tcf/types'
 import {
-  collectWorksheetTranscriptions,
-  paginateTranscriptions,
-} from '@/tcf/transcriptions'
+  isPqReferenceSheet,
+  renderOralAppendix,
+  worksheetCorrectionAppendices,
+  WorksheetPrintDocument,
+  type CorrectionAppendix,
+  type WorksheetPrintChrome,
+  type WorksheetPrintRevision,
+} from './WorksheetPrintDocument'
 import { isOralComprehensionExercise, isProblemExercise } from '@/components/generator/page-helpers'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import type {
@@ -36,12 +36,6 @@ import type {
 import type { TcfTypeReponse } from '@/tcf/types'
 
 type PdfExportProgress = 'preparing' | 'browser-print' | { page: number; total: number }
-
-type OralCorrectionAppendix = { exercise: OralCorrectionExercise; domain: string; afterSheet: number; activityKey: string } & (
-  { kind: 'po-description' } | { kind: 'po'; speaker: TcfRepliqueLocuteur; turns: InteractionTurn[]; part: number }
-)
-
-type CorrectionAppendix = { kind: 'pe'; evaluation: PeEvaluation; afterSheet: number } | OralCorrectionAppendix
 
 type PreviewAppendix = CorrectionAppendix | { kind: 'transcription'; index: number }
 
@@ -97,13 +91,7 @@ export type ResultPanelProps = {
     showExerciseRefresh?: boolean
     hideChrome?: boolean
   }
-  chromeProps: {
-    institutional: InstitutionalHeader
-    evalMode: boolean
-    documentTotalPoints: number
-    pointsPerQuestion: number
-    hideChrome?: boolean
-  }
+  chromeProps: WorksheetPrintChrome
   a5Pairs: A5WorksheetPair[] | null
   printA5Pairs: A5WorksheetPair[] | null
   repaginateMathForPrint: (limits: Readonly<Record<number, number>>) => {
@@ -126,15 +114,6 @@ export type ResultPanelProps = {
   placeCoordMark: (x: number, y: number, kind: CoordShape) => void
   placeOrigin: (col: number, row: number) => void
   removeCoordMark: (x: number, y: number) => void
-}
-
-function isPqReferenceSheet(page: WorksheetPage): boolean {
-  return page.domain === LOGISTIQUE_PQ_DOMAIN && page.blocks.length > 0 &&
-    page.blocks.every(block => Boolean(block.document) && block.items.length === 0)
-}
-
-function hasRegularCorrection(page: WorksheetPage): boolean {
-  return !isPqReferenceSheet(page) && !isOralOnlyWorksheet(page)
 }
 
 export function ResultPanel({
@@ -204,10 +183,6 @@ export function ResultPanel({
     ? a5Pairs.map(({ left, right }) => [left, right].filter((sheet) => sheet !== undefined))
     : previewWorksheets.map((sheet) => [sheet]), [a5Pairs, previewWorksheets])
   const renderedSheets = useMemo(() => physicalSheets.flat(), [physicalSheets])
-  const transcriptionPacks = useMemo(
-    () => paginateTranscriptions(collectWorksheetTranscriptions(renderedSheets)),
-    [renderedSheets],
-  )
   const hasDomainAudio = renderedSheets.some((sheet) =>
     (sheet.domain === 'santé' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire') && sheet.blocks.some((block) => block.corrigeAudios?.length),
   )
@@ -235,31 +210,11 @@ export function ResultPanel({
   )
   const pqReferencesOnly = renderedSheets.length > 0 && renderedSheets.every(isPqReferenceSheet)
   const hasCorrections = !isCalliDomain && !isJeuxDomain && !logisticsReferenceOnly && !acmOnly && !mathStudyOnly && !grammarReadingOnly && !pqReferencesOnly
-  const correctionFollow = useMemo(() => {
-    const pages = new Map<string, CorrectionAppendix>()
-    physicalSheets.forEach((sheets, afterSheet) => {
-      for (const sheet of sheets) {
-        for (const evaluation of peEvaluationsOf(sheet)) {
-          pages.set(`pe:${evaluation.id}:${evaluation.title}`, { kind: 'pe', evaluation, afterSheet })
-        }
-        for (const { key: activityKey, exercise } of oralInteractionsOf(sheet)) {
-          const descriptionKey = `po-description:${activityKey}`
-          if (pages.has(descriptionKey)) continue
-          const common = { exercise, domain: sheet.domain, afterSheet, activityKey }
-          pages.set(descriptionKey, { ...common, kind: 'po-description' })
-          const roles = [...new Set(oralRepliesOf(exercise).map(({ locuteur }) => locuteur))]
-          for (const speaker of roles) {
-            const key = `po:${activityKey}:${speaker}`
-            interactionCorrectionPages(exercise, speaker, true, correctionFontScale).forEach((turns, part) =>
-              pages.set(`${key}:${part}`, { ...common, kind: 'po', speaker, turns, part }))
-          }
-        }
-      }
-    })
-    return [...pages.values()]
-  }, [physicalSheets, correctionFontScale])
+  const previewAppendices = sheetProps.mode === 'answers'
+    ? worksheetCorrectionAppendices(previewWorksheets, a5Pairs, correctionFontScale) : undefined
   const previewCorrections = useMemo(() => {
-    if (sheetProps.mode !== 'answers') return null
+    if (!previewAppendices) return null
+    const { correctionFollow, transcriptionPacks } = previewAppendices
     const groups: PreviewAppendix[][] = physicalSheets.map(() => [])
     const lastPageByExercise = new Map<number, number>()
     physicalSheets.forEach((sheets, index) => {
@@ -281,9 +236,11 @@ export function ResultPanel({
       pageNumber += 1 + appendices.length
       return group
     })
-  }, [sheetProps.mode, physicalSheets, transcriptionPacks, correctionFollow])
-  const corrigeTotalPages = physicalSheets.length + correctionFollow.length + transcriptionPacks.length
-  const [printCapture, setPrintCapture] = useState<ReactNode>(null)
+  }, [physicalSheets, previewAppendices])
+  const corrigeTotalPages = physicalSheets.length +
+    (previewAppendices ? previewAppendices.correctionFollow.length + previewAppendices.transcriptionPacks.length : 0)
+  const [printCapture, setPrintCapture] = useState<{ revision: WorksheetPrintRevision; style: CSSProperties } | null>(null)
+  const [nativePrinting, setNativePrinting] = useState(false)
   const printRoot = useRef<HTMLDivElement>(null)
   const printTask = useRef<AbortController | null>(null)
   const [pdfProgress, setPdfProgress] = useState<PdfExportProgress | null>(null)
@@ -294,6 +251,32 @@ export function ResultPanel({
   }, [pdfDownloads])
   const imageSources = useWorksheetImageSources()
   const includeCorrections = printCorrections && hasCorrections
+  const printRevision = useMemo<WorksheetPrintRevision>(() => ({
+    worksheets: printWorksheets, pairs: printA5Pairs, chromeProps, imageSources, fontScale: correctionFontScale,
+    withCorrections: includeCorrections && !correctionsToReview, seed, issue: printIssue,
+  }), [printWorksheets, printA5Pairs, chromeProps, imageSources, correctionFontScale, includeCorrections,
+    correctionsToReview, seed, printIssue])
+  const deferredPrintRevision = useDeferredValue<WorksheetPrintRevision | null>(printRevision, null)
+  const renderedPrintRevision = printCapture?.revision ?? (nativePrinting ? printRevision : deferredPrintRevision)
+
+  useLayoutEffect(() => {
+    const media = window.matchMedia('print')
+    const syncMedia = () => setNativePrinting(media.matches)
+    const beforePrint = () => {
+      // The browser can start pagination before a pending background render commits.
+      flushSync(() => setNativePrinting(true))
+    }
+    syncMedia()
+    window.addEventListener('beforeprint', beforePrint)
+    window.addEventListener('afterprint', syncMedia)
+    media.addEventListener('change', syncMedia)
+    return () => {
+      window.removeEventListener('beforeprint', beforePrint)
+      window.removeEventListener('afterprint', syncMedia)
+      media.removeEventListener('change', syncMedia)
+    }
+  }, [])
+
   const printLabel = includeCorrections ? 'Imprimer la fiche et le corrigé' : 'Imprimer la fiche'
   const activePreview = previewWorksheets[activePreviewIndex]
   const activeConfig = activePreview?.configIndex ?? activePreviewIndex
@@ -364,22 +347,11 @@ export function ResultPanel({
     />
   )
 
-  function renderOralAppendix(appendix: OralCorrectionAppendix, pageNumber: number, total: number) {
-    const props = { exercise: appendix.exercise, domain: appendix.domain, pageNumber, totalPages: total,
-      reference: chromeProps.institutional.reference, hideChrome: chromeProps.hideChrome }
-    if (appendix.kind === 'po-description') return <OralDescriptionCorrigeSheet key={`${appendix.activityKey}:description`} {...props} />
-    return <InteractionCorrigeSheet
-      key={`${appendix.activityKey}:${appendix.speaker}:${appendix.part}`}
-      {...props}
-      speaker={appendix.speaker}
-      turns={appendix.turns}
-      continuation={appendix.part > 0}
-    />
-  }
-
   function renderPreviewAppendices(index: number) {
     const group = previewCorrections?.[index]
-    return group?.appendices.map((appendix, offset) => (
+    if (!group || !previewAppendices) return null
+    const { transcriptionPacks } = previewAppendices
+    return group.appendices.map((appendix, offset) => (
       <A4Frame key={`appendix-${index}-${offset}`}>
         {appendix.kind === 'transcription' ? (
           <TranscriptionAppendixSheet
@@ -392,109 +364,10 @@ export function ResultPanel({
           />
         ) : appendix.kind === 'pe' ? (
           <PeEvaluationSheet evaluation={appendix.evaluation} />
-        ) : renderOralAppendix(appendix, group.pageNumber + offset + 1, corrigeTotalPages)}
+        ) : renderOralAppendix(appendix, group.pageNumber + offset + 1, corrigeTotalPages, chromeProps)}
       </A4Frame>
     ))
   }
-
-  function renderPrintSheets(withCorrections: boolean, style?: CSSProperties,
-    worksheets = printWorksheets, pairs = printA5Pairs) {
-    const total = pairs?.length ?? worksheets.length
-    const regularCorrectionCount = pairs
-      ? pairs.filter(({ left, right }) => [left, right].some(page => page && hasRegularCorrection(page))).length
-      : worksheets.filter(hasRegularCorrection).length
-    const correctionTotal = regularCorrectionCount + correctionFollow.length + transcriptionPacks.length
-    const correctionByExercise = new Map<string, OralCorrectionAppendix[]>()
-    for (const appendix of correctionFollow) {
-      if (appendix.kind === 'pe') continue
-      const existing = correctionByExercise.get(appendix.activityKey) ?? []
-      existing.push(appendix)
-      correctionByExercise.set(appendix.activityKey, existing)
-    }
-    let answerPageNumber = 0
-    const printOralAppendices = (sheets: (WorksheetPage | undefined)[]) => sheets.flatMap((sheet) => {
-      if (!sheet) return []
-      return oralInteractionsOf(sheet).flatMap(({ key }) => {
-        const appendices = correctionByExercise.get(key) ?? []
-        correctionByExercise.delete(key)
-        return appendices.map(appendix => renderOralAppendix(appendix, ++answerPageNumber, correctionTotal))
-      })
-    })
-    return (
-      <div ref={printRoot} className="sheet-stage print-only-sheets" style={style} aria-hidden>
-        {pairs
-          ? pairs.map(({ left, right }, index) => (
-              <DualA5Sheet
-                key={`print-student-a5-${seed}-${index}`}
-                leftPage={left}
-                rightPage={right}
-                pageNumber={index + 1}
-                sheetIndex={index + 1}
-                total={total}
-                {...chromeProps}
-                mode="student"
-              />
-            ))
-          : worksheets.map((page, index) => (
-              <WorksheetSheet
-                key={`print-student-${page.exerciseType}-${seed}-${index}`}
-                page={page}
-                pageNumber={index + 1}
-                sheetIndex={index + 1}
-                total={total}
-                {...chromeProps}
-                mode="student"
-              />
-            ))}
-        {withCorrections ? (
-          <>
-            {pairs
-              ? pairs.map(({ left, right }, index) => {
-                  const regularCorrection = [left, right].some(page => page && hasRegularCorrection(page))
-                  const pageNumber = regularCorrection ? ++answerPageNumber : 0
-                  return <Fragment key={`print-answers-a5-${seed}-${index}`}>
-                    {regularCorrection && <DualA5Sheet leftPage={left} rightPage={right} pageNumber={pageNumber}
-                      sheetIndex={style ? pageNumber : total + pageNumber} total={correctionTotal}
-                      {...chromeProps} mode="answers" />}
-                    {printOralAppendices([left, right])}
-                  </Fragment>
-                })
-              : worksheets.map((page, index) => {
-                  const regularCorrection = hasRegularCorrection(page)
-                  const pageNumber = regularCorrection ? ++answerPageNumber : 0
-                  return <Fragment key={`print-answers-${page.exerciseType}-${seed}-${index}`}>
-                    {regularCorrection && <WorksheetSheet page={page} pageNumber={pageNumber}
-                      sheetIndex={style ? pageNumber : total + pageNumber} total={correctionTotal}
-                      {...chromeProps} mode="answers" />}
-                    {printOralAppendices([page])}
-                  </Fragment>
-                })}
-            {correctionFollow.flatMap((page, i) => page.kind === 'pe'
-              ? [<PeEvaluationSheet key={`print-pe-${page.evaluation.id}-${i}`} evaluation={page.evaluation} />]
-              : [])}
-            {transcriptionPacks.map((entries, i) => (
-              <TranscriptionAppendixSheet
-                key={`print-transcription-${i}`}
-                entries={entries}
-                pageNumber={regularCorrectionCount + correctionFollow.length + i + 1}
-                totalPages={correctionTotal}
-                institutional={chromeProps.institutional}
-                appendixIndex={i + 1}
-                appendixTotal={transcriptionPacks.length}
-              />
-            ))}
-          </>
-        ) : null}
-      </div>
-    )
-  }
-
-  const printSheets = useMemo(() =>
-    <WorksheetPrintImages sources={imageSources}>
-      {renderPrintSheets(includeCorrections && !correctionsToReview)}
-    </WorksheetPrintImages>,
-  [imageSources, includeCorrections, correctionsToReview, printWorksheets, printA5Pairs,
-    correctionFollow, transcriptionPacks, chromeProps, seed])
 
   async function printCurrentRevision() {
     if (printTask.current) return
@@ -518,11 +391,10 @@ export function ResultPanel({
       let worksheets = printWorksheets
       let pairs = printA5Pairs
       const capture = () => {
-        flushSync(() => setPrintCapture(
-          <WorksheetPrintImages sources={imageSources}>
-            {renderPrintSheets(withCorrections, style, worksheets, pairs)}
-          </WorksheetPrintImages>,
-        ))
+        flushSync(() => setPrintCapture({
+          style,
+          revision: { ...printRevision, worksheets, pairs, withCorrections, issue: undefined },
+        }))
         const root = printRoot.current
         if (!root) throw new Error('Les pages de la fiche sont indisponibles.')
         return root
@@ -827,9 +699,9 @@ export function ResultPanel({
                 </div>
               </div>
             </div>
-            {printCapture ?? (printIssue ? <div className="sheet-stage print-only-sheets" aria-hidden>
-              <section className="worksheet-sheet sheet-odd"><p>{printIssue}</p></section>
-            </div> : printSheets)}
+            <div ref={printRoot} className="sheet-stage print-only-sheets" style={printCapture?.style} aria-hidden>
+              {renderedPrintRevision && <WorksheetPrintDocument revision={renderedPrintRevision} exporting={Boolean(printCapture)} />}
+            </div>
           </section>
 
   )

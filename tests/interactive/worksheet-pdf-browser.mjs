@@ -30,11 +30,31 @@ try {
         version: 1, seed: 42, institutional: {}, evalMode: false, pointsPerQuestion: 1, libreMode: false,
         libreSnapshot: null, printCorrections: true, sheetFormat, pages: pages.map(config => ({ ...config, difficulty: 'facile' })),
       } } }, '')
+      if (sheetFormat === 'a4-portrait') {
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector('.a4-frame .worksheet-sheet')) return
+          observer.disconnect()
+          document.documentElement.dataset.initialPrintSheets =
+            String(document.querySelectorAll('.print-only-sheets .worksheet-sheet').length)
+        })
+        observer.observe(document, { childList: true, subtree: true })
+      }
     }, { name, sheetFormat, pages })
     const downloads = []
     page.on('download', download => downloads.push(download))
     await page.goto('/generateur')
-    await page.getByRole('button', { name: 'Imprimer la fiche et le corrigé', exact: true }).click({ timeout: 120000 })
+    const print = page.getByRole('button', { name: 'Imprimer la fiche et le corrigé', exact: true })
+    if (!landscape) {
+      await page.waitForFunction(() => document.documentElement.dataset.initialPrintSheets !== undefined, undefined, { timeout: 120000 })
+      assert.equal(await page.locator('html').getAttribute('data-initial-print-sheets'), '0')
+      await page.emulateMedia({ media: 'print' })
+      const nativePath = join(directory, 'impression-navigateur.pdf')
+      await page.pdf({ path: nativePath, preferCSSPageSize: true })
+      const info = execFileSync('pdfinfo', [nativePath], { encoding: 'utf8' })
+      assert.equal(Number(info.match(/^Pages:\s+(\d+)/m)?.[1]), expected[0] + expected[1])
+      await page.emulateMedia({ media: 'screen' })
+    }
+    await print.click({ timeout: 120000 })
     const names = [`${name}.pdf`, `${name}_CORRIGE.pdf`]
     for (const [index, filename] of names.entries()) {
       const link = page.getByRole('link', { name: filename, exact: true })
