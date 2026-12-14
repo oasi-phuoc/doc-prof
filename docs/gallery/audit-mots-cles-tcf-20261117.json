@@ -181405,7 +181405,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/cfr/candidat-tendu-devant-une-feuille-141a.webp",
-      "sha256": "d2e6a8726376367ec0cb6b29ba8ed23deae922f3273096cc1b6eae0a6c7b6175",
+      "sha256": "e3ca010bef5588b6240a4b83146d675dfdfde3bd640c430825e8aa710ea9e5ee",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "",
@@ -181420,8 +181420,9 @@
         "devant",
         "feuille"
       ],
-      "review_note": "ImageGen, rangée 1, colonne 4 de exec-8d941500-a561-4b64-be71-7bd23e9e802f.png. Contenu contrôlé pour le choix de réponse.",
-      "source_sha256": "8d05da2fe2170818fd734d48ae58d101a86237e5f7cd7e2e554fa7bc3db9d461"
+      "review_note": "Les deux poings sont séparés. Chaque pouce repose sur les doigts de sa propre main et le poignet prolonge l’avant-bras.",
+      "source_sha256": "8d05da2fe2170818fd734d48ae58d101a86237e5f7cd7e2e554fa7bc3db9d461",
+      "review_date": "2026-12-14"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/cfr/carnet-ouvert-051c.webp",

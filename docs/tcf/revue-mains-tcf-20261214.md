@@ -17,3 +17,9 @@ Aucune régénération nécessaire.
 ## Lot 3 · 100 images contrôlées
 
 Aucune régénération nécessaire.
+
+## Lot 4 · 100 images contrôlées
+
+| Image régénérée | Défaut observé | Correction |
+| --- | --- | --- |
+| [Candidat tendu devant une feuille](../../public/lib/images/tcf/qcm-audit/cfr/candidat-tendu-devant-une-feuille-141a.webp) | Les pouces se confondaient au milieu des poings, sous le bureau. | Deux poings séparés, chacun avec son pouce replié et son poignet aligné. |
