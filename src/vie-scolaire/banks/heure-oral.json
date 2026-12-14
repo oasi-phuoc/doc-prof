@@ -266,5 +266,117 @@
       "L’autre règle un rappel sur son téléphone.",
       "Plus tard, elle appelle depuis le hall."
     ]
+  },
+  {
+    "id": "se-donner-rendez-vous-apres-la-cantine",
+    "title": "Se donner rendez-vous après le repas",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-donner-rendez-vous-apres-la-cantine-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-donner-rendez-vous-apres-la-cantine-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-donner-rendez-vous-apres-la-cantine-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-donner-rendez-vous-apres-la-cantine-04.webp"
+    ],
+    "description": "Deux élèves arrivent à la cantine. Le garçon montre l’horloge. Sa camarade vérifie quand elle est libre. Ils se retrouvent près du tableau d’affichage.",
+    "questions": [
+      "Où les élèves arrivent-ils ?",
+      "Que montre le garçon ?",
+      "À quel endroit se retrouvent-ils ?"
+    ],
+    "learner": "une élève qui veut rejoindre son camarade après le repas",
+    "partner": "un élève qui propose l’heure",
+    "place": "près de la cantine",
+    "task": "Fixez l’heure et le lieu du rendez-vous.",
+    "model": "On se retrouve à une heure devant le tableau d’affichage ?",
+    "reply": "Oui, une heure devant le tableau.",
+    "captions": [
+      "Deux élèves arrivent à la cantine.",
+      "Le garçon montre l’horloge.",
+      "Sa camarade vérifie quand elle est libre.",
+      "Ils se retrouvent près du tableau d’affichage."
+    ]
+  },
+  {
+    "id": "demander-l-heure-du-dejeuner",
+    "title": "Demander à quelle heure ouvre la cantine",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-l-heure-du-dejeuner-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-l-heure-du-dejeuner-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-l-heure-du-dejeuner-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-l-heure-du-dejeuner-04.webp"
+    ],
+    "description": "Une élève arrive devant la cantine fermée. Elle demande l’heure au cuisinier. Le cuisinier lui montre l’horloge. L’élève revient chercher son plateau.",
+    "questions": [
+      "Quelle porte est fermée au début ?",
+      "Qui montre l’horloge ?",
+      "Qu’est-ce que l’élève reçoit à la fin ?"
+    ],
+    "learner": "une élève qui veut déjeuner",
+    "partner": "un cuisinier de la cantine",
+    "place": "devant la réserve de la cantine",
+    "task": "Demandez à quelle heure vous pouvez venir déjeuner. Répétez l’heure.",
+    "model": "À quelle heure ouvre la cantine ? D’accord, je reviens à midi.",
+    "reply": "Oui, on ouvre à midi.",
+    "captions": [
+      "Une élève arrive devant la cantine fermée.",
+      "Elle demande l’heure au cuisinier.",
+      "Le cuisinier lui montre l’horloge.",
+      "L’élève revient chercher son plateau."
+    ]
+  },
+  {
+    "id": "attendre-la-fin-de-la-recreation",
+    "title": "Vérifier l’heure à la fin de la récréation",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-la-fin-de-la-recreation-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-la-fin-de-la-recreation-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-la-fin-de-la-recreation-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-la-fin-de-la-recreation-04.webp"
+    ],
+    "description": "Deux élèves jouent à la corde dans la cour. Ils regardent l’horloge de l’école. L’une enroule la corde pendant que son camarade vérifie sa montre. Ils rentrent en classe.",
+    "questions": [
+      "À quoi jouent les élèves ?",
+      "Quels objets leur donnent l’heure ?",
+      "Que font-ils à la fin de la récréation ?"
+    ],
+    "learner": "une élève qui joue à la corde",
+    "partner": "un camarade qui regarde l’heure",
+    "place": "dans la cour",
+    "task": "Demandez si la récréation est finie. Dites ce que vous faites avec la corde.",
+    "model": "On doit déjà rentrer ? Je range la corde et j’arrive.",
+    "reply": "Oui, c’est l’heure de retourner en classe.",
+    "captions": [
+      "Deux élèves jouent à la corde dans la cour.",
+      "Ils regardent l’horloge de l’école.",
+      "L’une enroule la corde pendant que son camarade vérifie sa montre.",
+      "Ils rentrent en classe."
+    ]
+  },
+  {
+    "id": "verifier-combien-de-temps-il-reste",
+    "title": "Vérifier le temps restant pour finir la maquette",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-verifier-combien-de-temps-il-reste-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-verifier-combien-de-temps-il-reste-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-verifier-combien-de-temps-il-reste-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-verifier-combien-de-temps-il-reste-04.webp"
+    ],
+    "description": "Deux élèves écoutent la consigne. La minuterie affiche le temps de travail. Ils construisent un pont. L’élève montre le temps qui reste pendant que son camarade colle la dernière pièce. Ils terminent la maquette avant la fin du temps.",
+    "questions": [
+      "Quel objet mesure le temps ?",
+      "Que fabriquent les élèves ?",
+      "Que fait le garçon quand il reste peu de temps ?"
+    ],
+    "learner": "un élève qui termine la maquette",
+    "partner": "une camarade qui surveille la minuterie",
+    "place": "dans l’atelier",
+    "task": "Demandez combien de temps il reste. Dites ce que vous allez finir.",
+    "model": "Il reste combien de temps ? Je colle encore cette pièce et le pont est fini.",
+    "reply": "Il reste environ deux minutes. On a le temps de terminer.",
+    "captions": [
+      "Deux élèves écoutent la consigne. La minuterie affiche le temps de travail.",
+      "Ils construisent un pont.",
+      "L’élève montre le temps qui reste pendant que son camarade colle la dernière pièce.",
+      "Ils terminent la maquette avant la fin du temps."
+    ]
   }
 ]

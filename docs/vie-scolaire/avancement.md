@@ -2,30 +2,30 @@
 
 ## Production orale du 14 décembre 2026
 
-Le générateur propose **413 sujets de production orale sur 500**, réemplois compris. 304 nouveaux sujets utilisent 559 illustrations. Les récits A1 présentent quatre scènes successives. Les situations A2 et B1 s’appuient sur une scène. Chaque sujet propose des questions d’observation et un échange à jouer.
+Le générateur propose **457 sujets de production orale sur 500**, réemplois compris. 348 nouveaux sujets utilisent 690 illustrations. Les récits A1 présentent quatre scènes successives. Les situations A2 et B1 s’appuient sur une scène. Chaque sujet propose des questions d’observation et un échange à jouer.
 
 | Thème | Sujets disponibles | Nouveaux sujets | Nouvelles illustrations |
 |---|---:|---:|---:|
-| [Règlement de l’école](../../src/vie-scolaire/banks/reglement-oral.json) | 17 / 25 | 14 | 56 |
-| [Consignes de classe](../../src/vie-scolaire/banks/consignes-oral.json) | 13 / 25 | 11 | 44 |
-| [Matériel scolaire](../../src/vie-scolaire/banks/materiel-oral.json) | 17 / 25 | 13 | 52 |
-| [Lire et dire l’heure](../../src/vie-scolaire/banks/heure-oral.json) | 15 / 25 | 8 | 32 |
-| [Se repérer dans l’école](../../src/vie-scolaire/banks/lieux-oral.json) | 10 / 25 | 5 | 20 |
+| [Règlement de l’école](../../src/vie-scolaire/banks/reglement-oral.json) | 19 / 25 | 16 | 64 |
+| [Consignes de classe](../../src/vie-scolaire/banks/consignes-oral.json) | 19 / 25 | 17 | 68 |
+| [Matériel scolaire](../../src/vie-scolaire/banks/materiel-oral.json) | 23 / 25 | 19 | 76 |
+| [Lire et dire l’heure](../../src/vie-scolaire/banks/heure-oral.json) | 19 / 25 | 12 | 48 |
+| [Se repérer dans l’école](../../src/vie-scolaire/banks/lieux-oral.json) | 17 / 25 | 12 | 48 |
 | [Jours et mois](../../src/vie-scolaire/banks/jours-mois-oral.json) | 25 / 25 | 15 | 60 |
 | [Temps et saisons](../../src/vie-scolaire/banks/temps-saisons-oral.json) | 25 / 25 | 15 | 60 |
-| [Une journée à la maison](../../src/vie-scolaire/banks/quotidien-oral.json) | 6 / 25 | 4 | 16 |
+| [Une journée à la maison](../../src/vie-scolaire/banks/quotidien-oral.json) | 10 / 25 | 8 | 32 |
 | [Les devoirs et les révisions](../../src/vie-scolaire/banks/devoirs-oral.json) | 25 / 25 | 20 | 20 |
 | [S’inscrire à l’école ou à l’université](../../src/vie-scolaire/banks/inscription-oral.json) | 25 / 25 | 19 | 19 |
 | [À la papeterie](../../src/vie-scolaire/banks/papeterie-oral.json) | 25 / 25 | 20 | 20 |
 | [Les tâches domestiques](../../src/vie-scolaire/banks/foyer-oral.json) | 25 / 25 | 20 | 20 |
 | [Le règlement de l’immeuble](../../src/vie-scolaire/banks/immeuble-oral.json) | 25 / 25 | 18 | 18 |
-| [Les activités après l’école](../../src/vie-scolaire/banks/clubs-oral.json) | 17 / 25 | 12 | 12 |
+| [Les activités après l’école](../../src/vie-scolaire/banks/clubs-oral.json) | 25 / 25 | 20 | 20 |
 | [Faire du sport](../../src/vie-scolaire/banks/sport-oral.json) | 25 / 25 | 20 | 20 |
 | [Raconter son week-end](../../src/vie-scolaire/banks/weekend-oral.json) | 25 / 25 | 19 | 19 |
 | [Les vacances](../../src/vie-scolaire/banks/vacances-oral.json) | 25 / 25 | 20 | 20 |
 | [Examens et résultats](../../src/vie-scolaire/banks/examens-oral.json) | 25 / 25 | 20 | 20 |
 | [Mieux vivre ensemble en classe](../../src/vie-scolaire/banks/respect-oral.json) | 25 / 25 | 19 | 19 |
-| [Organiser une sortie](../../src/vie-scolaire/banks/sortie-oral.json) | 18 / 25 | 12 | 12 |
+| [Organiser une sortie](../../src/vie-scolaire/banks/sortie-oral.json) | 25 / 25 | 19 | 19 |
 
 ## Enrichissement des thèmes « Jours et mois » et « Temps et saisons »
 

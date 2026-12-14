@@ -350,5 +350,173 @@
       "Elles collent les formes dans deux colonnes.",
       "Elles montrent les deux colonnes terminées."
     ]
+  },
+  {
+    "id": "cocher-une-seule-case",
+    "title": "Cocher une case sous le modèle",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-cocher-une-seule-case-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-cocher-une-seule-case-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-cocher-une-seule-case-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-cocher-une-seule-case-04.webp"
+    ],
+    "description": "Deux élèves observent le modèle en haut de la feuille. L’élève montre une des cases vides en bas. Son camarade coche cette case. Ils montrent le résultat à l’enseignant.",
+    "questions": [
+      "Où se trouve la coche du modèle ?",
+      "Quelles cases sont vides avant de commencer ?",
+      "Combien de cases ont-ils cochées sous le modèle ?"
+    ],
+    "learner": "un élève qui doit cocher sa réponse",
+    "partner": "une camarade qui vérifie la consigne",
+    "place": "en classe",
+    "task": "Dites où se trouve l’exemple. Demandez combien de cases vous devez cocher en bas.",
+    "model": "En haut, c’est le modèle. En bas, je coche une seule case ?",
+    "reply": "Oui. Coche une case en bas et laisse l’autre vide.",
+    "captions": [
+      "Deux élèves observent le modèle en haut de la feuille.",
+      "L’élève montre une des cases vides en bas.",
+      "Son camarade coche cette case.",
+      "Ils montrent le résultat à l’enseignant."
+    ]
+  },
+  {
+    "id": "dessiner-un-triangle-en-haut",
+    "title": "Dessiner un triangle au-dessus d’un carré",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-dessiner-un-triangle-en-haut-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-dessiner-un-triangle-en-haut-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-dessiner-un-triangle-en-haut-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-dessiner-un-triangle-en-haut-04.webp"
+    ],
+    "description": "Deux élèves regardent le modèle. Ils tracent un triangle en haut. Ils dessinent un carré en dessous. Ils montrent les deux formes sur leur feuille.",
+    "questions": [
+      "Quelles formes voit-on sur le modèle ?",
+      "Quelle forme est en haut ?",
+      "Où est le carré ?"
+    ],
+    "learner": "un élève qui doit dessiner les formes",
+    "partner": "une camarade qui montre le modèle",
+    "place": "dans la salle d’arts",
+    "task": "Dites quelle forme dessiner en haut et où placer le carré.",
+    "model": "Je dessine le triangle en haut. Le carré va au-dessous, c’est bien ça ?",
+    "reply": "Oui, laisse un espace entre les deux formes.",
+    "captions": [
+      "Deux élèves regardent le modèle.",
+      "Ils tracent un triangle en haut.",
+      "Ils dessinent un carré en dessous.",
+      "Ils montrent les deux formes sur leur feuille."
+    ]
+  },
+  {
+    "id": "poser-la-feuille-dans-le-bac-bleu",
+    "title": "Poser le travail dans le bac bleu",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-poser-la-feuille-dans-le-bac-bleu-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-poser-la-feuille-dans-le-bac-bleu-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-poser-la-feuille-dans-le-bac-bleu-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-poser-la-feuille-dans-le-bac-bleu-04.webp"
+    ],
+    "description": "Deux élèves tiennent leur feuille. L’une montre le bac bleu devant le tableau. Son camarade y dépose sa feuille. Ils rangent leurs affaires dans leur sac.",
+    "questions": [
+      "Qu’est-ce que les élèves tiennent au début ?",
+      "Quelle est la couleur du bon bac ?",
+      "Que font-ils avant de quitter la classe ?"
+    ],
+    "learner": "un élève qui veut rendre son travail",
+    "partner": "une camarade qui a écouté la consigne",
+    "place": "en classe",
+    "task": "Vérifiez dans quel bac mettre votre feuille. Dites ce que vous faites ensuite.",
+    "model": "Dans quel bac je pose la feuille ? D’accord, le bleu, puis je range mes affaires.",
+    "reply": "Oui, le bac bleu, près du tableau.",
+    "captions": [
+      "Deux élèves tiennent leur feuille.",
+      "L’une montre le bac bleu devant le tableau.",
+      "Son camarade y dépose sa feuille.",
+      "Ils rangent leurs affaires dans leur sac."
+    ]
+  },
+  {
+    "id": "utiliser-une-seule-couleur",
+    "title": "Colorier la feuille avec une seule couleur",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-utiliser-une-seule-couleur-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-utiliser-une-seule-couleur-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-utiliser-une-seule-couleur-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-utiliser-une-seule-couleur-04.webp"
+    ],
+    "description": "Les élèves regardent trois couleurs sur la table. L’enseignant montre une feuille d’arbre verte. Les élèves prennent la peinture verte. Les élèves peignent la feuille en vert.",
+    "questions": [
+      "Combien de pots de peinture voyez-vous ?",
+      "Quelle couleur l’enseignant montre-t-il ?",
+      "Que peignent les élèves ?"
+    ],
+    "learner": "un élève qui va peindre la feuille",
+    "partner": "une camarade qui a observé le modèle",
+    "place": "dans l’atelier",
+    "task": "Demandez quelle couleur prendre. Dites combien de couleurs vous allez utiliser.",
+    "model": "Je prends seulement le vert pour la feuille ?",
+    "reply": "Oui, une seule couleur. Utilise le pot vert.",
+    "captions": [
+      "Les élèves regardent trois couleurs sur la table.",
+      "L’enseignant montre une feuille d’arbre verte.",
+      "Les élèves prennent la peinture verte.",
+      "Les élèves peignent la feuille en vert."
+    ]
+  },
+  {
+    "id": "remplir-la-ligne-du-prenom",
+    "title": "Écrire son prénom sur la bonne ligne",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-remplir-la-ligne-du-prenom-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-remplir-la-ligne-du-prenom-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-remplir-la-ligne-du-prenom-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-remplir-la-ligne-du-prenom-04.webp"
+    ],
+    "description": "Une élève regarde une fiche avec deux lignes. L’enseignante montre la ligne du haut. L’élève écrit sur cette ligne. Elle rend la fiche à l’enseignante.",
+    "questions": [
+      "Combien de lignes la fiche montre-t-elle ?",
+      "Où l’élève écrit-elle ?",
+      "À qui donne-t-elle la fiche ?"
+    ],
+    "learner": "une élève qui doit écrire son prénom",
+    "partner": "une enseignante qui montre la ligne",
+    "place": "en classe",
+    "task": "Demandez sur quelle ligne écrire votre prénom. Vérifiez ce que vous faites ensuite.",
+    "model": "J’écris mon prénom en haut ? Après, je vous rends la fiche ?",
+    "reply": "Oui, écris sur la première ligne et donne-moi la fiche.",
+    "captions": [
+      "Une élève regarde une fiche avec deux lignes.",
+      "L’enseignante montre la ligne du haut.",
+      "L’élève écrit sur cette ligne.",
+      "Elle rend la fiche à l’enseignante."
+    ]
+  },
+  {
+    "id": "fermer-le-livre-et-ranger-le-crayon",
+    "title": "Fermer le cahier et ranger le crayon",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-fermer-le-livre-et-ranger-le-crayon-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fermer-le-livre-et-ranger-le-crayon-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fermer-le-livre-et-ranger-le-crayon-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fermer-le-livre-et-ranger-le-crayon-04.webp"
+    ],
+    "description": "Deux élèves terminent leurs exercices. L’enseignante leur montre le dessin d’un cahier fermé. Ils ferment leurs cahiers. Ils rangent leurs cahiers et leurs crayons dans leurs affaires.",
+    "questions": [
+      "Que font les deux élèves au début ?",
+      "Quel dessin est sur le tableau ?",
+      "Où rangent-ils leurs cahiers ?"
+    ],
+    "learner": "un élève qui termine son exercice",
+    "partner": "une camarade qui écoute la consigne",
+    "place": "en classe",
+    "task": "Répétez les deux actions à faire avant de partir.",
+    "model": "Je ferme mon cahier et je range aussi mon crayon ?",
+    "reply": "Oui. Ferme le cahier et mets le crayon dans ta trousse.",
+    "captions": [
+      "Deux élèves terminent leurs exercices.",
+      "L’enseignante leur montre le dessin d’un cahier fermé.",
+      "Ils ferment leurs cahiers.",
+      "Ils rangent leurs cahiers et leurs crayons dans leurs affaires."
+    ]
   }
 ]

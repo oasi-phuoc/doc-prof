@@ -300,5 +300,159 @@
     "captions": [
       "Deux élèves examinent des boîtes de repas et des dessins d’aliments. Une gourde est posée près des boîtes."
     ]
+  },
+  {
+    "id": "planifier-la-pause-des-groupes",
+    "title": "Prévoir une pause pendant la sortie",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-planifier-la-pause-des-groupes.webp"
+    ],
+    "description": "Le groupe regarde une feuille illustrée avec un parcours et une table de pique-nique.",
+    "questions": [
+      "Quels repères le plan montre-t-il ?",
+      "Où peuvent-ils s’asseoir pour la pause ?",
+      "Comment s’organiser si deux groupes font la visite à des rythmes différents ?"
+    ],
+    "learner": "un élève qui coordonne la pause",
+    "partner": "une accompagnatrice qui connaît le parcours",
+    "place": "près du point de départ",
+    "task": "Fixez la durée de la pause et proposez un créneau différent pour chaque groupe.",
+    "model": "Le premier groupe fait une pause de vingt minutes à midi. Le deuxième arrive à midi vingt, quand les tables se libèrent.",
+    "reply": "Ça fonctionne si chacun repart à l’heure. Je donne l’horaire aux responsables de groupe.",
+    "captions": [
+      "Le groupe regarde une feuille illustrée avec un parcours et une table de pique-nique."
+    ]
+  },
+  {
+    "id": "repartir-le-groupe-pour-le-trajet",
+    "title": "Former deux groupes avant le départ",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-repartir-le-groupe-pour-le-trajet.webp"
+    ],
+    "description": "Les élèves se distribuent des cartes bleues et jaunes près du bus. Un panneau présente les deux couleurs.",
+    "questions": [
+      "Comment distingue-t-on les groupes ?",
+      "Où les élèves reçoivent-ils leur carte ?",
+      "Comment vérifier que tout le monde a le bon accompagnateur ?"
+    ],
+    "learner": "une élève qui distribue les cartes",
+    "partner": "un camarade qui contrôle les présences",
+    "place": "près du bus",
+    "task": "Expliquez ce que signifie chaque couleur et dites comment vérifier les présences.",
+    "model": "La carte bleue correspond au groupe de Sonia et la jaune au groupe de Rachid. Avant de monter, chaque responsable vérifie les présents.",
+    "reply": "D’accord. Je garde une carte de chaque couleur pour les élèves qui arrivent.",
+    "captions": [
+      "Les élèves se distribuent des cartes bleues et jaunes près du bus. Un panneau présente les deux couleurs."
+    ]
+  },
+  {
+    "id": "choisir-entre-deux-visites-guidees",
+    "title": "Comparer deux visites guidées",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-choisir-entre-deux-visites-guidees.webp"
+    ],
+    "description": "Deux élèves tiennent les photos de deux bâtiments et discutent avec une guide au comptoir.",
+    "questions": [
+      "Quels lieux montrent les photos ?",
+      "À qui les élèves demandent-ils conseil ?",
+      "Quels critères peuvent servir à choisir une visite pour la classe ?"
+    ],
+    "learner": "une élève qui organise une sortie",
+    "partner": "une guide qui connaît les deux visites",
+    "place": "au comptoir des visites",
+    "task": "Demandez la durée et les activités. Choisissez celle qui permet de manipuler ou d’observer des objets.",
+    "model": "Quelle visite dure moins d’une heure et permet aux élèves d’observer les objets de près ? La deuxième semble mieux convenir à notre groupe.",
+    "reply": "Oui, la deuxième se termine par un petit atelier de quinze minutes.",
+    "captions": [
+      "Deux élèves tiennent les photos de deux bâtiments et discutent avec une guide au comptoir."
+    ]
+  },
+  {
+    "id": "rediger-un-bilan-de-sortie",
+    "title": "Dire ce qui a bien fonctionné pendant la sortie",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-rediger-un-bilan-de-sortie.webp"
+    ],
+    "description": "Trois élèves parlent d’une photo de cascade. Ils ont des feuilles de bilan sur la table.",
+    "questions": [
+      "Que montre la photo ?",
+      "À quoi ressemblent les documents sur la table ?",
+      "Comment recueillir les idées de tous les élèves ?"
+    ],
+    "learner": "un élève qui note les impressions",
+    "partner": "une camarade qui fait le bilan avec lui",
+    "place": "en classe après la sortie",
+    "task": "Proposez deux questions pour le bilan. Expliquez comment partager les réponses au groupe.",
+    "model": "On demande ce que chacun a préféré et ce qu’il changerait. Ensuite, on relève deux idées qui reviennent souvent.",
+    "reply": "Bonne idée. Je note aussi un exemple de réponse à lire à la classe.",
+    "captions": [
+      "Trois élèves parlent d’une photo de cascade. Ils ont des feuilles de bilan sur la table."
+    ]
+  },
+  {
+    "id": "demander-ou-rendre-le-badge-de-visite",
+    "title": "Demander où restituer les badges de visite",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-demander-ou-rendre-le-badge-de-visite.webp"
+    ],
+    "description": "Une visiteuse tient un badge au bout d’un cordon. L’employée se tient près d’une corbeille.",
+    "questions": [
+      "Quel objet la personne porte-t-elle ?",
+      "Que voit-on sur le comptoir ?",
+      "Comment organiser le retour de tous les badges ?"
+    ],
+    "learner": "une élève chargée de ramener les badges",
+    "partner": "une employée du musée",
+    "place": "à l’accueil après la visite",
+    "task": "Demandez où les remettre et dites comment vérifier leur nombre.",
+    "model": "Est-ce qu’on remet tous les badges dans cette corbeille ? Je les compte pour vérifier que chacun a rendu le sien.",
+    "reply": "Oui, déposez-les ici. Je vous aide à les compter.",
+    "captions": [
+      "Une visiteuse tient un badge au bout d’un cordon. L’employée se tient près d’une corbeille."
+    ]
+  },
+  {
+    "id": "respecter-le-temps-de-voyage-au-retour",
+    "title": "Choisir le trajet de retour selon le temps disponible",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-respecter-le-temps-de-voyage-au-retour.webp"
+    ],
+    "description": "Des élèves comparent une carte et une montre à un arrêt. Deux chemins sont marqués sur la carte.",
+    "questions": [
+      "Quel document regardent les élèves ?",
+      "Quel objet leur donne l’heure ?",
+      "Comment choisir un trajet si le bus part bientôt ?"
+    ],
+    "learner": "un élève qui connaît le plus court trajet",
+    "partner": "une camarade qui vérifie le temps",
+    "place": "avant le retour",
+    "task": "Comparez les deux trajets et justifiez votre choix en fonction de l’heure du bus.",
+    "model": "Le bus part dans quinze minutes. Le trajet vert prend dix minutes, on peut l’utiliser et rester ensemble jusqu’à l’arrêt.",
+    "reply": "Oui, on prend le trajet vert et je préviens les deux élèves qui attendent encore.",
+    "captions": [
+      "Des élèves comparent une carte et une montre à un arrêt. Deux chemins sont marqués sur la carte."
+    ]
+  },
+  {
+    "id": "identifier-une-sortie-avec-moins-de-dechets",
+    "title": "Prévoir un pique-nique avec moins de déchets",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-identifier-une-sortie-avec-moins-de-dechets.webp"
+    ],
+    "description": "Trois élèves comparent des gourdes, des emballages et des serviettes à une table.",
+    "questions": [
+      "Quels objets peut-on utiliser plusieurs fois ?",
+      "Quels emballages voyez-vous ?",
+      "Quelles consignes donner à la classe avant de partir ?"
+    ],
+    "learner": "une élève qui propose une sortie avec moins de déchets",
+    "partner": "un camarade qui prépare le message",
+    "place": "autour d’une table",
+    "task": "Proposez deux objets réutilisables et donnez un exemple pour le repas.",
+    "model": "Chacun peut apporter une gourde et une boîte à repas. Les sandwiches peuvent être placés directement dans la boîte.",
+    "reply": "D’accord. On ajoute ces deux objets à la liste de matériel.",
+    "captions": [
+      "Trois élèves comparent des gourdes, des emballages et des serviettes à une table."
+    ]
   }
 ]

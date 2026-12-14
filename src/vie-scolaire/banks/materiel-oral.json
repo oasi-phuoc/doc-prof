@@ -406,5 +406,173 @@
       "Elle écrit sur sa feuille.",
       "Elle remet le crayon dans sa trousse."
     ]
+  },
+  {
+    "id": "choisir-le-bon-taille-crayon",
+    "title": "Choisir la grande ouverture du taille-crayon",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-bon-taille-crayon-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-bon-taille-crayon-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-bon-taille-crayon-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-bon-taille-crayon-04.webp"
+    ],
+    "description": "Une élève montre deux crayons. Son camarade compare les deux ouvertures du taille-crayon. L’élève taille le gros crayon rouge. Elle montre le crayon taillé.",
+    "questions": [
+      "Combien de crayons l’élève montre-t-elle ?",
+      "Quel objet a deux ouvertures ?",
+      "Quel crayon l’élève taille-t-elle ?"
+    ],
+    "learner": "une élève qui veut tailler un crayon épais",
+    "partner": "un camarade qui a le taille-crayon",
+    "place": "à la table d’arts",
+    "task": "Demandez quel trou utiliser. Vérifiez que la pointe du crayon est prête.",
+    "model": "Le crayon rouge est gros. Je le mets dans le grand trou ?",
+    "reply": "Oui. Utilise la grande ouverture et tourne doucement.",
+    "captions": [
+      "Une élève montre deux crayons.",
+      "Son camarade compare les deux ouvertures du taille-crayon.",
+      "L’élève taille le gros crayon rouge.",
+      "Elle montre le crayon taillé."
+    ]
+  },
+  {
+    "id": "emprunter-un-compas-pour-le-cercle",
+    "title": "Demander un compas pour tracer un cercle",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-un-compas-pour-le-cercle-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-un-compas-pour-le-cercle-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-un-compas-pour-le-cercle-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-un-compas-pour-le-cercle-04.webp"
+    ],
+    "description": "Deux élèves regardent les cercles du modèle. L’élève prend un compas dans la boîte de matériel. Il prête le compas à sa camarade. Elle trace un cercle.",
+    "questions": [
+      "Quelle forme les élèves doivent-ils tracer ?",
+      "Quel outil le garçon choisit-il ?",
+      "Que fait sa camarade avec le compas ?"
+    ],
+    "learner": "une élève qui doit tracer un cercle",
+    "partner": "un camarade qui a le matériel",
+    "place": "en classe",
+    "task": "Demandez de quel outil vous avez besoin. Demandez à l’emprunter.",
+    "model": "Il me faut un compas pour tracer le cercle. Je peux prendre celui de ta boîte ?",
+    "reply": "Oui. Tiens. Tu me le rends après le dessin.",
+    "captions": [
+      "Deux élèves regardent les cercles du modèle.",
+      "L’élève prend un compas dans la boîte de matériel.",
+      "Il prête le compas à sa camarade.",
+      "Elle trace un cercle."
+    ]
+  },
+  {
+    "id": "retrouver-son-carnet-dans-le-casier",
+    "title": "Retrouver son carnet orange",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-son-carnet-dans-le-casier-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-son-carnet-dans-le-casier-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-son-carnet-dans-le-casier-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-son-carnet-dans-le-casier-04.webp"
+    ],
+    "description": "Un élève cherche son carnet près de sa table. L’enseignant lui montre les casiers. Il ouvre son casier et retrouve son carnet orange. Il revient poser le carnet près de son livre.",
+    "questions": [
+      "Que cherche le garçon ?",
+      "Où retrouve-t-il son carnet ?",
+      "De quelle couleur est le carnet ?"
+    ],
+    "learner": "un élève qui cherche son carnet",
+    "partner": "un enseignant qui montre les casiers",
+    "place": "en classe",
+    "task": "Dites quel carnet vous cherchez et demandez à regarder dans votre casier.",
+    "model": "Je cherche mon carnet orange. Je peux vérifier dans mon casier ?",
+    "reply": "Oui. Regarde dans le casier bleu, près de la porte.",
+    "captions": [
+      "Un élève cherche son carnet près de sa table.",
+      "L’enseignant lui montre les casiers.",
+      "Il ouvre son casier et retrouve son carnet orange.",
+      "Il revient poser le carnet près de son livre."
+    ]
+  },
+  {
+    "id": "proteger-ses-livres-dans-le-sac",
+    "title": "Ranger ses livres pour protéger les pages",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-proteger-ses-livres-dans-le-sac-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-proteger-ses-livres-dans-le-sac-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-proteger-ses-livres-dans-le-sac-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-proteger-ses-livres-dans-le-sac-04.webp"
+    ],
+    "description": "Une élève ouvre son sac près des livres. Elle montre la poche de devant. Elle glisse ses livres et ses cahiers dans la grande partie du sac. Elle met sa boîte dans la poche de devant et ferme le sac.",
+    "questions": [
+      "Que voit-on sur la table ?",
+      "Dans quelle partie du sac l’élève met-elle les livres ?",
+      "Où se trouve sa boîte à la fin ?"
+    ],
+    "learner": "une élève qui veut protéger les pages de ses livres",
+    "partner": "un camarade qui l’aide à ranger",
+    "place": "près de la table de classe",
+    "task": "Dites où vous mettez les livres et où vous rangez la boîte.",
+    "model": "Je mets les livres au fond de la grande poche. Je mets la boîte dans la petite poche devant.",
+    "reply": "Oui, la boîte ne va pas appuyer sur les pages.",
+    "captions": [
+      "Une élève ouvre son sac près des livres.",
+      "Elle montre la poche de devant.",
+      "Elle glisse ses livres et ses cahiers dans la grande partie du sac.",
+      "Elle met sa boîte dans la poche de devant et ferme le sac."
+    ]
+  },
+  {
+    "id": "choisir-un-classeur-pour-les-sciences",
+    "title": "Choisir un classeur pour les feuilles de sciences",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-un-classeur-pour-les-sciences-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-un-classeur-pour-les-sciences-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-un-classeur-pour-les-sciences-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-un-classeur-pour-les-sciences-04.webp"
+    ],
+    "description": "Deux élèves observent une plante en sciences. Ils comparent un classeur jaune et un classeur violet. Ils regardent les dessins de la plante sur leurs fiches. L’élève met les fiches dans le classeur violet.",
+    "questions": [
+      "De quelles couleurs sont les classeurs ?",
+      "Qu’est-ce qui est dessiné sur les fiches ?",
+      "Dans quel classeur les fiches sont-elles rangées ?"
+    ],
+    "learner": "une élève qui veut ranger ses feuilles de sciences",
+    "partner": "un camarade qui montre deux classeurs",
+    "place": "dans la salle de sciences",
+    "task": "Demandez quel classeur utiliser. Dites quelles feuilles vous allez y mettre.",
+    "model": "Le classeur violet, c’est pour les sciences ? J’y range les dessins de la plante.",
+    "reply": "Oui, mets les fiches avec les dessins dans le classeur violet.",
+    "captions": [
+      "Deux élèves observent une plante en sciences.",
+      "Ils comparent un classeur jaune et un classeur violet.",
+      "Ils regardent les dessins de la plante sur leurs fiches.",
+      "L’élève met les fiches dans le classeur violet."
+    ]
+  },
+  {
+    "id": "retrouver-une-colle-seche",
+    "title": "Choisir un nouveau bâton de colle",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-une-colle-seche-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-une-colle-seche-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-une-colle-seche-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-une-colle-seche-04.webp"
+    ],
+    "description": "Une élève essaie de coller un morceau de papier. Elle montre que son bâton de colle ne colle plus. Son camarade lui donne un nouveau bâton. Elle colle le papier sur le dessin.",
+    "questions": [
+      "Quel objet l’élève utilise-t-elle au début ?",
+      "Que lui passe son camarade ?",
+      "Que fait-elle avec le nouveau bâton ?"
+    ],
+    "learner": "une élève dont la colle ne fonctionne plus",
+    "partner": "un camarade qui a un autre bâton",
+    "place": "à la table d’arts",
+    "task": "Dites ce qui se passe avec la colle. Demandez un autre bâton.",
+    "model": "Ma colle est sèche. Tu as un autre bâton, s’il te plaît ?",
+    "reply": "Oui. Essaie celui avec le couvercle bleu.",
+    "captions": [
+      "Une élève essaie de coller un morceau de papier.",
+      "Elle montre que son bâton de colle ne colle plus.",
+      "Son camarade lui donne un nouveau bâton.",
+      "Elle colle le papier sur le dessin."
+    ]
   }
 ]

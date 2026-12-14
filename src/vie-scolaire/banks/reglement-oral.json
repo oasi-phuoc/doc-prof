@@ -480,5 +480,61 @@
       "L’élève lui rend la corde.",
       "L’entraîneur accroche la corde pendant que les deux élèves partent."
     ]
+  },
+  {
+    "id": "fermer-son-casier-avant-de-partir",
+    "title": "Fermer la porte du casier",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-fermer-son-casier-avant-de-partir-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fermer-son-casier-avant-de-partir-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fermer-son-casier-avant-de-partir-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-fermer-son-casier-avant-de-partir-04.webp"
+    ],
+    "description": "Une élève range ses affaires dans son casier. Elle commence à s’éloigner. Le gardien lui montre la porte entrouverte. Elle ferme bien le casier.",
+    "questions": [
+      "Où l’élève met-elle ses affaires ?",
+      "Quel problème voit le gardien ?",
+      "Que fait l’élève avant de partir ?"
+    ],
+    "learner": "une élève qui pense avoir fermé son casier",
+    "partner": "un gardien qui voit la porte ouverte",
+    "place": "devant les casiers",
+    "task": "Demandez si la porte est fermée. Dites ce que vous allez faire.",
+    "model": "Mon casier est encore ouvert ? Je vais le fermer.",
+    "reply": "Oui, pousse la porte jusqu’au clic.",
+    "captions": [
+      "Une élève range ses affaires dans son casier.",
+      "Elle commence à s’éloigner.",
+      "Le gardien lui montre la porte entrouverte.",
+      "Elle ferme bien le casier."
+    ]
+  },
+  {
+    "id": "rapporter-son-plateau-au-chariot",
+    "title": "Rapporter le plateau après le repas",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-son-plateau-au-chariot-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-son-plateau-au-chariot-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-son-plateau-au-chariot-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-son-plateau-au-chariot-04.webp"
+    ],
+    "description": "Deux élèves terminent leur repas. Le garçon prend son plateau. Sa camarade lui montre le chariot. Les deux élèves rangent leur plateau dans le chariot.",
+    "questions": [
+      "Où sont les élèves ?",
+      "Que prend le garçon sur la table ?",
+      "Où rangent-ils les plateaux ?"
+    ],
+    "learner": "un élève qui vient de finir son repas",
+    "partner": "une camarade qui connaît le rangement",
+    "place": "dans la cantine",
+    "task": "Demandez où mettre votre plateau. Répétez l’endroit.",
+    "model": "Où est-ce que je mets mon plateau ? D’accord, dans le chariot.",
+    "reply": "Le chariot est à droite. Tu peux le mettre dedans.",
+    "captions": [
+      "Deux élèves terminent leur repas.",
+      "Le garçon prend son plateau.",
+      "Sa camarade lui montre le chariot.",
+      "Les deux élèves rangent leur plateau dans le chariot."
+    ]
   }
 ]

@@ -319,5 +319,181 @@
     "captions": [
       "Trois personnes comparent une recette illustrée à un bol de fruits."
     ]
+  },
+  {
+    "id": "choisir-le-theme-d-une-rencontre-du-club",
+    "title": "Choisir un thème pour la rencontre des clubs",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-le-theme-d-une-rencontre-du-club.webp"
+    ],
+    "description": "Plusieurs élèves montrent des cartes avec des masques, une note de musique et un appareil photo.",
+    "questions": [
+      "Quels symboles montrent-ils ?",
+      "Combien d’activités peut-on reconnaître ?",
+      "Quel thème permet de faire participer plusieurs clubs ?"
+    ],
+    "learner": "un élève qui propose une rencontre",
+    "partner": "une camarade qui représente un autre club",
+    "place": "autour de la table des clubs",
+    "task": "Proposez un thème qui associe deux activités et demandez l’avis du groupe.",
+    "model": "On peut préparer un petit concert et prendre des photos pour l’affiche. Vous en pensez quoi ?",
+    "reply": "D’accord. Le club photo peut aussi montrer ses images pendant le concert.",
+    "captions": [
+      "Plusieurs élèves montrent des cartes avec des masques, une note de musique et un appareil photo."
+    ]
+  },
+  {
+    "id": "afficher-les-horaires-du-club",
+    "title": "Afficher les horaires du club",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-afficher-les-horaires-du-club.webp"
+    ],
+    "description": "Deux élèves fixent un planning au tableau. Une autre élève regarde sa montre.",
+    "questions": [
+      "Quel document est affiché ?",
+      "Quel geste fait l’élève près du tableau ?",
+      "Où doit-on mettre l’horaire pour que les membres le voient ?"
+    ],
+    "learner": "un membre du club qui affiche le planning",
+    "partner": "une camarade qui veut vérifier son horaire",
+    "place": "devant le tableau",
+    "task": "Choisissez une place pour le planning. Vérifiez le jour et l’heure de la prochaine activité.",
+    "model": "On met le planning au milieu du panneau ? La prochaine séance est bien jeudi à quatre heures ?",
+    "reply": "Oui. Jeudi à quatre heures. Ici, on le verra en entrant.",
+    "captions": [
+      "Deux élèves fixent un planning au tableau. Une autre élève regarde sa montre."
+    ]
+  },
+  {
+    "id": "raconter-sa-premiere-seance-au-club",
+    "title": "Raconter sa première séance de chorale",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-raconter-sa-premiere-seance-au-club.webp"
+    ],
+    "description": "Un élève montre une photo de chorale. Sa camarade l’écoute à table.",
+    "questions": [
+      "Que voit-on sur la photo ?",
+      "Comment le jeune présente-t-il son souvenir ?",
+      "Quelles informations peuvent donner envie à sa camarade d’essayer ?"
+    ],
+    "learner": "un élève qui a essayé la chorale",
+    "partner": "une amie qui veut connaître ce club",
+    "place": "près de l’école",
+    "task": "Décrivez ce que vous avez fait pendant la première séance. Invitez votre amie à venir.",
+    "model": "On a d’abord fait des exercices de voix, puis on a chanté ensemble. Tu peux venir essayer mercredi si tu veux.",
+    "reply": "Oui, j’aimerais essayer. On se retrouve devant la salle de musique ?",
+    "captions": [
+      "Un élève montre une photo de chorale. Sa camarade l’écoute à table."
+    ]
+  },
+  {
+    "id": "organiser-une-petite-expo-du-club",
+    "title": "Préparer une exposition de dessins",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-organiser-une-petite-expo-du-club.webp"
+    ],
+    "description": "Des membres du club regardent plusieurs dessins sur un chevalet. L’un propose une place pour une image.",
+    "questions": [
+      "Quels sujets voyez-vous dans les dessins ?",
+      "Sur quoi les images sont-elles exposées ?",
+      "Comment placer les dessins pour qu’ils se voient de loin ?"
+    ],
+    "learner": "une élève du club de dessin",
+    "partner": "un ami qui aide à monter l’exposition",
+    "place": "près du chevalet",
+    "task": "Proposez quelle image placer en haut et expliquez votre choix.",
+    "model": "Je mettrais le paysage en haut. Ses grandes couleurs se voient bien. On place les fleurs juste en dessous ?",
+    "reply": "Oui. Le petit dessin ira sur la table, plus près des visiteurs.",
+    "captions": [
+      "Des membres du club regardent plusieurs dessins sur un chevalet. L’un propose une place pour une image."
+    ]
+  },
+  {
+    "id": "s-inscrire-a-un-concours-avec-le-club",
+    "title": "Inscrire la maquette du club à un concours",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-s-inscrire-a-un-concours-avec-le-club.webp"
+    ],
+    "description": "Deux jeunes et un animateur examinent une maquette de bateau. Ils ont un formulaire sur la table.",
+    "questions": [
+      "Qu’ont-ils construit ?",
+      "Où est le formulaire ?",
+      "Quelles informations faut-il donner sur leur projet ?"
+    ],
+    "learner": "une élève qui a construit la maquette",
+    "partner": "un animateur qui connaît le concours",
+    "place": "à l’atelier",
+    "task": "Demandez comment inscrire la maquette. Vérifiez le dernier jour pour déposer le formulaire.",
+    "model": "On veut inscrire notre bateau. Où faut-il déposer le formulaire et jusqu’à quand ?",
+    "reply": "Donnez-le-moi jeudi au plus tard. Ajoutez le nom du club et une photo de la maquette.",
+    "captions": [
+      "Deux jeunes et un animateur examinent une maquette de bateau. Ils ont un formulaire sur la table."
+    ]
+  },
+  {
+    "id": "organiser-une-rencontre-entre-clubs",
+    "title": "Choisir des activités pour une rencontre",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-organiser-une-rencontre-entre-clubs.webp"
+    ],
+    "description": "Trois jeunes regardent un plan. Des images indiquent le sport, la musique et le théâtre.",
+    "questions": [
+      "Quelles activités les images montrent-elles ?",
+      "Que dessinent-ils sur la grande feuille ?",
+      "Comment laisser de la place aux différents clubs ?"
+    ],
+    "learner": "une élève qui propose une rencontre",
+    "partner": "un camarade qui réserve la salle",
+    "place": "dans le gymnase",
+    "task": "Choisissez deux espaces dans la salle et expliquez à quoi ils servent.",
+    "model": "On peut mettre les jeux près de l’entrée et la musique au fond. Il y aura assez de place pour les visiteurs.",
+    "reply": "Oui. Je marque les deux espaces sur le plan.",
+    "captions": [
+      "Trois jeunes regardent un plan. Des images indiquent le sport, la musique et le théâtre."
+    ]
+  },
+  {
+    "id": "accueillir-un-nouveau-membre-au-club",
+    "title": "Expliquer l’activité à un nouveau membre",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-accueillir-un-nouveau-membre-au-club.webp"
+    ],
+    "description": "Un jeune arrive avec une planche à roulettes. Une animatrice lui montre une place et un dessin de la planche.",
+    "questions": [
+      "Quel objet le jeune apporte-t-il ?",
+      "Où peut-il s’asseoir ?",
+      "Comment l’animatrice peut-elle l’aider à participer ?"
+    ],
+    "learner": "un jeune qui vient pour la première fois",
+    "partner": "une animatrice du club de skate",
+    "place": "dans l’atelier",
+    "task": "Demandez où poser votre planche et quelle activité faire pour commencer.",
+    "model": "Je pose ma planche où ? Je peux commencer avec le groupe près de la table ?",
+    "reply": "Oui, pose-la à côté de ton siège. On va vérifier les roues ensemble.",
+    "captions": [
+      "Un jeune arrive avec une planche à roulettes. Une animatrice lui montre une place et un dessin de la planche."
+    ]
+  },
+  {
+    "id": "demander-ou-stocker-une-creation-du-club",
+    "title": "Trouver où ranger la maquette du club",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-ou-stocker-une-creation-du-club.webp"
+    ],
+    "description": "Deux membres du club portent une maquette de village. L’animatrice désigne une étagère libre.",
+    "questions": [
+      "Que représente la maquette ?",
+      "Où les personnes vont-elles la poser ?",
+      "Comment vérifier qu’il y a assez d’espace ?"
+    ],
+    "learner": "un membre du club qui porte la maquette",
+    "partner": "une animatrice qui s’occupe du rangement",
+    "place": "près des étagères",
+    "task": "Demandez où poser le village et comment le protéger.",
+    "model": "On peut poser le village sur cette grande étagère ? Il faut le couvrir pour éviter la poussière ?",
+    "reply": "Oui. Posez-le au milieu et recouvrez-le avec le tissu propre.",
+    "captions": [
+      "Deux membres du club portent une maquette de village. L’animatrice désigne une étagère libre."
+    ]
   }
 ]

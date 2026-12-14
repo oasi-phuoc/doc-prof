@@ -154,5 +154,117 @@
       "La jeune range son maillot et ses lunettes dans le sac.",
       "Elle prend son sac et salue sa sœur."
     ]
+  },
+  {
+    "id": "mettre-ses-livres-au-bon-endroit",
+    "title": "Ranger les livres et préparer celui du lendemain",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-mettre-ses-livres-au-bon-endroit-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-mettre-ses-livres-au-bon-endroit-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-mettre-ses-livres-au-bon-endroit-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-mettre-ses-livres-au-bon-endroit-04.webp"
+    ],
+    "description": "Une jeune rentre avec plusieurs livres. Son frère lui montre une étagère libre. Ils rangent les livres ensemble. La jeune met le livre du lendemain près du sac.",
+    "questions": [
+      "Que porte la jeune au début ?",
+      "Où rangent-ils les livres ?",
+      "Quel livre garde-t-elle près de son sac ?"
+    ],
+    "learner": "une jeune qui range ses affaires pour demain",
+    "partner": "un frère qui aide à trouver une place",
+    "place": "dans une chambre",
+    "task": "Demandez où ranger les livres. Dites où mettre celui dont vous avez besoin demain.",
+    "model": "Je mets les livres sur cette étagère. Je laisse le livre de demain près du sac, d’accord ?",
+    "reply": "Oui, tu le retrouveras tout de suite demain matin.",
+    "captions": [
+      "Une jeune rentre avec plusieurs livres.",
+      "Son frère lui montre une étagère libre.",
+      "Ils rangent les livres ensemble.",
+      "La jeune met le livre du lendemain près du sac."
+    ]
+  },
+  {
+    "id": "choisir-entre-la-douche-et-les-devoirs",
+    "title": "Préparer sa serviette et commencer les devoirs",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-entre-la-douche-et-les-devoirs-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-entre-la-douche-et-les-devoirs-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-entre-la-douche-et-les-devoirs-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-entre-la-douche-et-les-devoirs-04.webp"
+    ],
+    "description": "Un jeune arrive à la maison avec deux sacs. Il parle à son père de son programme. Il accroche sa serviette près de la porte. Il s’assoit à son bureau pour faire ses devoirs.",
+    "questions": [
+      "Quels objets le jeune apporte-t-il ?",
+      "Où accroche-t-il la serviette ?",
+      "Que fait-il au bureau ?"
+    ],
+    "learner": "un jeune qui rentre après le sport",
+    "partner": "un père qui demande son programme",
+    "place": "à la maison",
+    "task": "Dites dans quel ordre vous voulez faire les devoirs et prendre votre douche.",
+    "model": "Je fais d’abord mes devoirs. Après, je prends ma douche. J’accroche ma serviette ici.",
+    "reply": "D’accord, viens me voir si tu as une question pendant les devoirs.",
+    "captions": [
+      "Un jeune arrive à la maison avec deux sacs.",
+      "Il parle à son père de son programme.",
+      "Il accroche sa serviette près de la porte.",
+      "Il s’assoit à son bureau pour faire ses devoirs."
+    ]
+  },
+  {
+    "id": "faire-tourner-le-lave-vaisselle",
+    "title": "Mettre la vaisselle dans le lave-vaisselle",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-faire-tourner-le-lave-vaisselle-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-faire-tourner-le-lave-vaisselle-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-faire-tourner-le-lave-vaisselle-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-faire-tourner-le-lave-vaisselle-04.webp"
+    ],
+    "description": "Deux personnes débarrassent la table. Elles placent les assiettes dans le lave-vaisselle. Le jeune montre le petit compartiment du produit. Une personne ferme la machine. L’autre essuie le plan de travail.",
+    "questions": [
+      "Que portent les deux personnes au début ?",
+      "Où placent-elles les assiettes ?",
+      "Que nettoie le jeune à la fin ?"
+    ],
+    "learner": "un jeune qui aide après le repas",
+    "partner": "une personne qui connaît le lave-vaisselle",
+    "place": "dans la cuisine",
+    "task": "Demandez où mettre le produit. Dites ce que vous nettoyez ensuite.",
+    "model": "Je mets le produit dans le petit compartiment ? Après, j’essuie le plan de travail.",
+    "reply": "Oui, mets-le ici. Je ferme la machine et je la lance.",
+    "captions": [
+      "Deux personnes débarrassent la table.",
+      "Elles placent les assiettes dans le lave-vaisselle.",
+      "Le jeune montre le petit compartiment du produit.",
+      "Une personne ferme la machine. L’autre essuie le plan de travail."
+    ]
+  },
+  {
+    "id": "vider-sa-boite-apres-l-ecole",
+    "title": "Vider et laver la boîte du repas en rentrant",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-vider-sa-boite-apres-l-ecole-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-vider-sa-boite-apres-l-ecole-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-vider-sa-boite-apres-l-ecole-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-vider-sa-boite-apres-l-ecole-04.webp"
+    ],
+    "description": "Un jeune ouvre son sac à la maison. Il sort une boîte bleue du sac. Il rince la boîte dans l’évier. Il place la boîte et le couvercle sur l’égouttoir.",
+    "questions": [
+      "Que sort le jeune du sac ?",
+      "Quel objet utilise-t-il pour rincer la boîte ?",
+      "Où la boîte sèche-t-elle ?"
+    ],
+    "learner": "un jeune qui rentre de l’école",
+    "partner": "une personne qui l’aide à ranger dans la cuisine",
+    "place": "à la maison",
+    "task": "Dites ce que vous faites de votre boîte. Demandez où la mettre pour la sécher.",
+    "model": "Je rince ma boîte. Après, je la mets sur l’égouttoir avec le couvercle ?",
+    "reply": "Oui. Pose-la à côté du couvercle pour bien la laisser sécher.",
+    "captions": [
+      "Un jeune ouvre son sac à la maison.",
+      "Il sort une boîte bleue du sac.",
+      "Il rince la boîte dans l’évier.",
+      "Il place la boîte et le couvercle sur l’égouttoir."
+    ]
   }
 ]

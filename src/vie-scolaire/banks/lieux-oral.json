@@ -182,5 +182,201 @@
       "Ils voient des pinceaux et des tabliers près de la salle.",
       "L’élève pose son carnet dans l’atelier."
     ]
+  },
+  {
+    "id": "faire-le-tour-par-la-rampe",
+    "title": "Passer par la rampe avec le chariot",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-faire-le-tour-par-la-rampe-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-faire-le-tour-par-la-rampe-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-faire-le-tour-par-la-rampe-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-faire-le-tour-par-la-rampe-04.webp"
+    ],
+    "description": "Deux élèves arrivent avec un chariot de livres. Ils voient les marches et la rampe. Ils poussent le chariot sur la rampe. Ils arrivent devant la porte de l’école.",
+    "questions": [
+      "Qu’est-ce que les élèves transportent ?",
+      "Quels deux chemins voient-ils ?",
+      "Quel chemin prennent-ils ?"
+    ],
+    "learner": "un élève qui pousse le chariot",
+    "partner": "une camarade qui connaît la rampe",
+    "place": "devant l’école",
+    "task": "Demandez quel chemin prendre. Demandez de l’aide avec le chariot.",
+    "model": "On prend la rampe avec le chariot ? Tu peux pousser avec moi ?",
+    "reply": "Oui. Elle est à droite des marches.",
+    "captions": [
+      "Deux élèves arrivent avec un chariot de livres.",
+      "Ils voient les marches et la rampe.",
+      "Ils poussent le chariot sur la rampe.",
+      "Ils arrivent devant la porte de l’école."
+    ]
+  },
+  {
+    "id": "suivre-le-couloir-jusqu-a-l-infirmerie",
+    "title": "Trouver l’infirmerie en suivant le couloir",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-suivre-le-couloir-jusqu-a-l-infirmerie-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-suivre-le-couloir-jusqu-a-l-infirmerie-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-suivre-le-couloir-jusqu-a-l-infirmerie-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-suivre-le-couloir-jusqu-a-l-infirmerie-04.webp"
+    ],
+    "description": "Deux élèves quittent le coin de la cantine. Un élève montre le panneau avec une croix. Ils arrivent devant la porte. L’infirmière leur montre où s’asseoir.",
+    "questions": [
+      "D’où viennent les deux élèves ?",
+      "Quel dessin est sur le panneau ?",
+      "Qui les accueille dans la salle ?"
+    ],
+    "learner": "un élève qui cherche l’infirmerie",
+    "partner": "un camarade qui connaît le chemin",
+    "place": "dans le couloir",
+    "task": "Demandez où se trouve l’infirmerie. Indiquez le panneau que vous devez suivre.",
+    "model": "Où est l’infirmerie ? Je suis les panneaux bleus avec la croix ?",
+    "reply": "Oui. C’est tout droit jusqu’à la porte avec la croix bleue.",
+    "captions": [
+      "Deux élèves quittent le coin de la cantine.",
+      "Un élève montre le panneau avec une croix.",
+      "Ils arrivent devant la porte.",
+      "L’infirmière leur montre où s’asseoir."
+    ]
+  },
+  {
+    "id": "trouver-le-bureau-de-la-direction",
+    "title": "Trouver le bureau de la direction",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-le-bureau-de-la-direction-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-le-bureau-de-la-direction-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-le-bureau-de-la-direction-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-le-bureau-de-la-direction-04.webp"
+    ],
+    "description": "Un élève arrive dans le couloir avec un dossier. Il pose sa question à l’accueil. Une personne lui montre une porte avec un pictogramme de bureau. L’élève rencontre la personne de la direction.",
+    "questions": [
+      "Quel objet l’élève tient-il ?",
+      "À qui demande-t-il le chemin ?",
+      "Quel dessin voit-on sur la porte ?"
+    ],
+    "learner": "un élève qui cherche le bureau de la direction",
+    "partner": "une personne qui travaille à l’accueil",
+    "place": "dans le hall",
+    "task": "Demandez où est la direction. Confirmez le dessin sur la porte.",
+    "model": "Où est le bureau de la direction ? C’est la porte avec le petit dessin d’un bureau ?",
+    "reply": "Oui. Continue dans le couloir et prends la porte avec ce dessin.",
+    "captions": [
+      "Un élève arrive dans le couloir avec un dossier.",
+      "Il pose sa question à l’accueil.",
+      "Une personne lui montre une porte avec un pictogramme de bureau.",
+      "L’élève rencontre la personne de la direction."
+    ]
+  },
+  {
+    "id": "trouver-le-local-des-instruments",
+    "title": "Trouver le local des instruments",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-le-local-des-instruments-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-le-local-des-instruments-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-le-local-des-instruments-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-le-local-des-instruments-04.webp"
+    ],
+    "description": "Un élève montre son étui au professeur. Le professeur indique la porte avec une note de musique. Ils arrivent devant l’armoire des instruments. L’élève prend un étui dans l’armoire.",
+    "questions": [
+      "Quel objet l’élève montre-t-il ?",
+      "Quel dessin voit-on sur la porte ?",
+      "Où les étuis sont-ils rangés ?"
+    ],
+    "learner": "un élève qui cherche un instrument",
+    "partner": "un professeur qui indique le local",
+    "place": "près de la salle de musique",
+    "task": "Demandez où sont rangés les instruments. Répétez le dessin à chercher sur la porte.",
+    "model": "Où est le local des instruments ? Je prends la porte avec la note de musique ?",
+    "reply": "Oui, les instruments sont dans l’armoire derrière cette porte.",
+    "captions": [
+      "Un élève montre son étui au professeur.",
+      "Le professeur indique la porte avec une note de musique.",
+      "Ils arrivent devant l’armoire des instruments.",
+      "L’élève prend un étui dans l’armoire."
+    ]
+  },
+  {
+    "id": "retrouver-le-preau",
+    "title": "Trouver le préau en traversant la cour",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-le-preau-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-le-preau-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-le-preau-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-retrouver-le-preau-04.webp"
+    ],
+    "description": "Deux élèves traversent la cour avec leurs livres. L’une montre le toit du préau. Elles marchent sous le toit. Elles s’assoient sur un banc sous le préau.",
+    "questions": [
+      "Que portent les deux élèves ?",
+      "Que montre l’élève ?",
+      "Où s’assoient-elles ?"
+    ],
+    "learner": "une élève qui doit attendre avant le cours",
+    "partner": "une camarade qui connaît le préau",
+    "place": "dans la cour de l’école",
+    "task": "Demandez le chemin du préau. Indiquez le banc où vous voulez attendre.",
+    "model": "Le préau est de quel côté ? On s’assoit sur ce banc sous le toit ?",
+    "reply": "Oui. Le préau est le long de la cour et le banc est libre.",
+    "captions": [
+      "Deux élèves traversent la cour avec leurs livres.",
+      "L’une montre le toit du préau.",
+      "Elles marchent sous le toit.",
+      "Elles s’assoient sur un banc sous le préau."
+    ]
+  },
+  {
+    "id": "attendre-le-car-sous-le-bon-abri",
+    "title": "Trouver l’abri où il faut attendre le bus",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-le-car-sous-le-bon-abri-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-le-car-sous-le-bon-abri-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-le-car-sous-le-bon-abri-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-attendre-le-car-sous-le-bon-abri-04.webp"
+    ],
+    "description": "Deux élèves passent le portail de l’école. Ils voient deux abris différents. Un adulte montre l’abri près du panneau de bus. Les élèves attendent sur le banc.",
+    "questions": [
+      "Par où passent les élèves au début ?",
+      "Quel panneau est près de l’arrêt ?",
+      "Où s’assoient les deux élèves ?"
+    ],
+    "learner": "un élève qui cherche l’arrêt du bus",
+    "partner": "un adulte qui connaît le bon abri",
+    "place": "devant le portail",
+    "task": "Demandez sous quel abri attendre. Montrez le panneau qui confirme l’endroit.",
+    "model": "On attend sous quel abri ? Celui qui est à côté du panneau bleu ?",
+    "reply": "Oui, attends sous l’abri près du panneau de bus.",
+    "captions": [
+      "Deux élèves passent le portail de l’école.",
+      "Ils voient deux abris différents.",
+      "Un adulte montre l’abri près du panneau de bus.",
+      "Les élèves attendent sur le banc."
+    ]
+  },
+  {
+    "id": "reperer-le-point-d-eau-dans-le-hall",
+    "title": "Trouver le point d’eau dans le hall",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-reperer-le-point-d-eau-dans-le-hall-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-reperer-le-point-d-eau-dans-le-hall-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-reperer-le-point-d-eau-dans-le-hall-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-reperer-le-point-d-eau-dans-le-hall-04.webp"
+    ],
+    "description": "Un élève arrive dans le hall avec sa gourde. Une personne utilise déjà le robinet. L’élève lui demande s’il peut remplir sa gourde ensuite. Il remplit sa gourde au point d’eau.",
+    "questions": [
+      "Où l’élève arrive-t-il ?",
+      "Quel objet tient-il ?",
+      "Où remplit-il sa gourde à la fin ?"
+    ],
+    "learner": "un élève qui cherche où remplir sa gourde",
+    "partner": "une personne qui utilise le point d’eau",
+    "place": "dans le hall",
+    "task": "Demandez si le point d’eau est pour les élèves. Demandez quand vous pourrez l’utiliser.",
+    "model": "On peut remplir sa gourde ici ? Je peux passer après vous ?",
+    "reply": "Oui, c’est le point d’eau du hall. Je termine et je te laisse la place.",
+    "captions": [
+      "Un élève arrive dans le hall avec sa gourde.",
+      "Une personne utilise déjà le robinet.",
+      "L’élève lui demande s’il peut remplir sa gourde ensuite.",
+      "Il remplit sa gourde au point d’eau."
+    ]
   }
 ]
