@@ -61,11 +61,16 @@ const presentationOnlyFields = new Set<keyof PageConfig>([
   'correctionInstruction', 'oralAnswerModes', 'problemDraftGrids',
 ])
 
+// The math generator applies these overrides to the drawn questions afterwards.
+const mathOverlayFields = new Set<keyof PageConfig>(['libreId', 'libreItems', 'libreInstruction'])
+
 // A loaded recipe omits unset fields. The editor can write them back as undefined.
 export function sameActivityInput(previous: PageConfig, current: PageConfig, drawOnly = false): boolean {
   const keys = new Set([...Object.keys(previous), ...Object.keys(current)] as (keyof PageConfig)[])
+  const mathOverlay = drawOnly && (current.domain === 'algèbre' || current.domain === 'géométrie')
   for (const key of keys) {
     if (drawOnly && presentationOnlyFields.has(key)) continue
+    if (mathOverlay && mathOverlayFields.has(key)) continue
     if (!sameWorksheetData(previous[key], current[key])) return false
   }
   return true

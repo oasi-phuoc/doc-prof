@@ -4,7 +4,7 @@ import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { hasLockedItems } from '@/components/generator/libre/flat-items'
 import type { SpacingPreferences } from '@/components/generator/libre/preferences'
-import type { WorksheetGenerationRequest } from './useWorksheetGeneration'
+import type { StartWorksheetGeneration } from './useWorksheetGeneration'
 import { grammarCoTypeId } from '@/grammaire/exercises/co-themes'
 import { linkedGrammarTheoryIds } from '@/grammaire/exercises/catalog-exercises'
 import { isGrammaireTheoryType } from '@/grammaire/types'
@@ -109,7 +109,7 @@ export type UsePageNavigationParams = {
   setInstitutional: Dispatch<SetStateAction<InstitutionalHeader>>
   setSeed: Dispatch<SetStateAction<number>>
   setLibreSnapshot: Dispatch<SetStateAction<PageConfig[] | null>>
-  generate: (prepare: () => WorksheetGenerationRequest | undefined) => Promise<void>
+  generate: StartWorksheetGeneration
 }
 
 export function buildTopicWorksheetPages(

@@ -461,8 +461,9 @@ export function GeneratorPage({
       pointsPerQuestion,
       logisticsLayout,
       buildCaches.right,
+      buildCaches.left,
     )
-  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout, prepared, buildCaches])
+  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout, prepared, buildCaches, a5LeftWorksheets])
   const previewSheetIndex = worksheetIndexAt(previewWorksheets, sheetLocation)
   const previewSheet = previewWorksheets[previewSheetIndex]
   const a5Pairs = useMemo(() => a5LeftWorksheets && a5RightWorksheets
@@ -680,6 +681,7 @@ export function GeneratorPage({
     worksheets,
     previewSource,
     previewWorksheets,
+    generate: generation.generate,
     buildValidationActivity: (recipes, index, position) => {
       const cache = { ...buildCaches.main }
       const sheets = buildWorksheets(recipes, seed, pointsPerQuestion, logisticsLayout, cache)
@@ -1184,8 +1186,7 @@ export function GeneratorPage({
     >
       <OperationProgressDialog title="Préparation audio" progressLabel="Progression audio"
         progress={audio.audioProgress} onCancel={audio.cancelAudio} />
-      <OperationProgressDialog title="Génération de la fiche" progressLabel="Progression de la génération"
-        progress={generation.progress} onCancel={generation.cancel} />
+      {generation.dialog}
       <Header
         onCreate={() => undefined}
         generator

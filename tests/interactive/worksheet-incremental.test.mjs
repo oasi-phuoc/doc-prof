@@ -54,6 +54,7 @@ test('an edit to the first exercise is independent of extra exercises from saved
   const cache = worksheetBuildCache()
   const original = worksheets([page], cache)
   const rectangle = cache.pages[0].activities[1]
+  const originalDraw = cache.pages[0].activities[0].draw
   const question = original[0].blocks[0].items[0]
   const edited = setPageBlock(page, 0, {
     libreId: 'carré-édité',
@@ -64,9 +65,10 @@ test('an edit to the first exercise is independent of extra exercises from saved
   const revised = worksheets([savedEdit], cache)
   assert.equal(cache.pages[0].activities[1], rectangle)
   assert.equal(revised[0].blocks[1], original[0].blocks[1])
-  const draw = cache.pages[0].activities[0].draw
+  assert.equal(revised[0].blocks[0].items[0].answer, '121 cm²')
+  assert.equal(cache.pages[0].activities[0].draw, originalDraw)
   const spaced = worksheets([setPageBlock(savedEdit, 0, { questionGapPx: 24 })], cache)
-  assert.equal(cache.pages[0].activities[0].draw, draw)
+  assert.equal(cache.pages[0].activities[0].draw, originalDraw)
   assert.equal(spaced[0].blocks[0].questionGapPx, 24)
 })
 
@@ -86,6 +88,24 @@ test('changing pagination or an A5 half invalidates only the pages it affects', 
   const otherHalf = right.pages[1].sheets
   worksheets([edited, geometry].map(page => pageForA5Half(page, 'right')), right, { a5: true })
   assert.equal(right.pages[1].sheets, otherHalf)
+})
+
+test('double A5 reuses matching pages and draws each independent half with its own settings', () => {
+  const pages = [
+    config('algèbre', 'addition-ligne', 8),
+    { ...config('géométrie', 'aires-carre'), contentSeedTwin: 345 },
+    config('géométrie', 'grandeurs-petits-traits'),
+  ]
+  const left = worksheetBuildCache()
+  const right = worksheetBuildCache()
+  const layout = { a5: true }
+  const leftSheets = worksheets(pages.map(page => pageForA5Half(page, 'left')), left, layout)
+  const rightRecipes = pages.map(page => pageForA5Half(page, 'right'))
+  const rightSheets = buildWorksheets(rightRecipes, seed, 1, layout, right, left)
+  assert.deepEqual(rightSheets, buildWorksheets(rightRecipes, seed, 1, layout))
+  assert.equal(rightSheets[0], leftSheets[0])
+  assert.equal(right.pages[2], left.pages[2])
+  assert.notDeepEqual(right.pages[1].activities[0].result.items, left.pages[1].activities[0].result.items)
 })
 
 test('rerolling one question keeps the other questions, adjacent exercise and opposite A5 half', () => {

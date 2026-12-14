@@ -41,6 +41,7 @@ import { redrawLogistiqueEvaluation, retainLogistiqueQuestions } from '@/logisti
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { generateGrammarSelection, grammarCutIds, rerollGrammarSelection } from '@/grammaire/curriculum/generate'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
+import type { StartWorksheetGeneration } from './useWorksheetGeneration'
 
 export type UseGenerateActionsParams = {
   pages: PageConfig[]
@@ -48,6 +49,7 @@ export type UseGenerateActionsParams = {
   previewSource: PageConfig[] | null
   previewWorksheets: WorksheetPage[]
   buildValidationActivity: (pages: PageConfig[], pageIndex: number, blockIndex: number) => SheetBlockItems | null
+  generate: StartWorksheetGeneration
   a5Worksheets?: Record<'left' | 'right', WorksheetPage[]>
   setPages: Dispatch<SetStateAction<PageConfig[]>>
   setSeed: Dispatch<SetStateAction<number>>
@@ -73,6 +75,7 @@ export function useGenerateActions({
   previewSource,
   previewWorksheets,
   buildValidationActivity,
+  generate,
   a5Worksheets,
   setPages,
   setSeed,
@@ -245,29 +248,43 @@ export function useGenerateActions({
   }
 
   function refreshSheet() {
-    const nextSeed = randomSeed()
-    if (pages[0]?.domain === 'tcm-csc') setSeed(nextSeed)
-    setPages((current) => {
-      const domain = current[0]?.domain
+    void generate(async checkpoint => {
+      const nextSeed = randomSeed()
+      const domain = pages[0]?.domain
       const templateByType = new Map<string, PageConfig[]>()
-      if (domain && frenchAssessmentFormat(current, evalMode)?.custom === false) {
+      if (domain && frenchAssessmentFormat(pages, evalMode)?.custom === false) {
         for (const page of buildTpfFamilyTestPages(domain, nextSeed)) {
           const templates = templateByType.get(page.exerciseType) ?? []
           templates.push(page)
           templateByType.set(page.exerciseType, templates)
         }
       }
-      const reserved = worksheetActivityIds(current)
-      const evaluation = evalMode ? evaluationRefreshViews(current) : []
-      return current.map((page, index) => pageBlocks(page).reduce<PageConfig>((updated, block, targetBlock) => {
-        if (page.domain === LOGISTIQUE_EVALUATION_DOMAIN && evaluation.length) {
-          return refreshEvaluationActivity(updated, block, index, targetBlock, nextSeed, reserved, evaluation)
+      const reserved = worksheetActivityIds(pages)
+      const evaluation = evalMode ? evaluationRefreshViews(pages) : []
+      const updatedPages: PageConfig[] = []
+      for (const [index, page] of pages.entries()) {
+        let updated = page
+        for (const [targetBlock, block] of pageBlocks(page).entries()) {
+          if (page.domain === LOGISTIQUE_EVALUATION_DOMAIN && evaluation.length) {
+            updated = refreshEvaluationActivity(updated, block, index, targetBlock, nextSeed, reserved, evaluation)
+          } else {
+            const template = templateByType.get(block.exerciseType)?.shift()
+            updated = redrawBlock(updated, pages, index, targetBlock, nextSeed, { wholeSheet: true, template, reserved })
+          }
+          const pause = checkpoint()
+          if (pause) await pause
         }
-        const template = templateByType.get(block.exerciseType)?.shift()
-        return redrawBlock(updated, current, index, targetBlock, nextSeed, { wholeSheet: true, template, reserved })
-      }, page))
+        updatedPages.push(updated)
+      }
+      return {
+        pages: updatedPages, seed: domain === 'tcm-csc' ? nextSeed : seed, reuseCurrentDraws: true,
+        apply: () => {
+          if (domain === 'tcm-csc') setSeed(nextSeed)
+          setPages(updatedPages)
+          setLibreSnapshot(null)
+        },
+      }
     })
-    setLibreSnapshot(null)
   }
 
   function evaluationRefreshViews(current: PageConfig[]) {
@@ -378,6 +395,10 @@ export function useGenerateActions({
       })
     }
     if (hasFlatRegeneration(profile)) {
+      if (wholeSheet && a5Worksheets &&
+          hasFlatRegeneration(liveEditorProfile(page.domain, block.exerciseType, 'a5-double-landscape', block.grammarPresentation))) {
+        return rerollFlat(rerollFlat(page, 'left'), 'right')
+      }
       const customizedArithmetic = block.libreItems?.some(({ libreId }) => libreId)
       if (half === 'right' && !libreMode && !block.a5RightLibre) {
         return setPageBlock(page, targetBlock, patchBlockSeedForHalf(block, half, nextSeed))

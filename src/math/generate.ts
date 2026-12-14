@@ -1414,7 +1414,11 @@ function soutienSourceKey(page: PageConfig, exerciseType: string): string {
 
 /** Uniquement les mots affichés dans les exercices sources de la même leçon. */
 function collectSoutienWords(pages: PageConfig[], seed: number,
-  cache?: { previous: WorksheetBuildCache['wordSources']; next: WorksheetBuildCache['wordSources'] }) {
+  cache?: {
+    previous: WorksheetBuildCache['wordSources']
+    next: WorksheetBuildCache['wordSources']
+    shared?: WorksheetBuildCache['wordSources']
+  }) {
   const sources = new Map<string, { type1?: Set<string>; type5?: Record<string, string> }>()
   pages.forEach((page, pageIndex) => {
     if (page.domain !== 'soutien-fr' && page.domain !== 'alphabetisation') return
@@ -1431,9 +1435,11 @@ function collectSoutienWords(pages: PageConfig[], seed: number,
       const activitySeed = pageSeed + blockIndex * BLOCK_SEED_STEP + (block.contentSeed ?? 0)
       const cacheKey = `${pageIndex}:${blockIndex}`
       const previous = cache?.previous.get(cacheKey)
+      const shared = cache?.shared?.get(cacheKey)
+      const reused = [previous, shared].find(entry =>
+        entry?.seed === activitySeed && entry.worksheetSeed === seed && sameActivityInput(entry.config, single))
       const items = block.libreItems?.length ? block.libreItems
-        : previous?.seed === activitySeed && previous.worksheetSeed === seed && sameActivityInput(previous.config, single)
-          ? previous.items : buildSingleBlock(single, activitySeed, seed).items
+        : reused?.items ?? buildSingleBlock(single, activitySeed, seed).items
       if (!block.libreItems?.length) cache?.next.set(cacheKey, { config: single, seed: activitySeed, worksheetSeed: seed, items })
       if (kind === 'mots') {
         source.type1 ??= new Set()
@@ -1563,22 +1569,27 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
     algebraMetricsByConfig?: Readonly<Record<number, AlgebraPageMetrics>>
   },
   cache?: WorksheetBuildCache,
+  sharedCache?: WorksheetBuildCache,
 ): Generator<number, WorksheetPage[]> {
   let exerciseNo = 1
   const out: WorksheetPage[] = []
   const wordSources: WorksheetBuildCache['wordSources'] = new Map()
-  const soutienSources = collectSoutienWords(pages, seed, cache && { previous: cache.wordSources, next: wordSources })
+  const soutienSources = collectSoutienWords(pages, seed, cache && {
+    previous: cache.wordSources, next: wordSources, shared: sharedCache?.wordSources,
+  })
   const oldPages = cache?.pages
   const nextPages: BuiltConfigPage[] = []
   let drawsBySeed: Map<number, BuiltActivity[]> | undefined
   const findDraw = (input: PageConfig, activitySeed: number) => {
     if (!drawsBySeed) {
       drawsBySeed = new Map()
-      for (const previous of oldPages ?? []) for (const activity of previous.activities) {
-        if (activity.worksheetSeed !== seed) continue
-        const group = drawsBySeed.get(activity.seed) ?? []
-        group.push(activity)
-        drawsBySeed.set(activity.seed, group)
+      for (const cachedPages of [oldPages, sharedCache?.pages]) {
+        for (const page of cachedPages ?? []) for (const activity of page.activities) {
+          if (activity.worksheetSeed !== seed) continue
+          const group = drawsBySeed.get(activity.seed) ?? []
+          group.push(activity)
+          drawsBySeed.set(activity.seed, group)
+        }
       }
     }
     return drawsBySeed.get(activitySeed)?.find(activity => sameActivityInput(activity.input, input, true))?.draw
@@ -2036,10 +2047,13 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
             return source && { type1: [...(source.type1 ?? [])], type5: source.type5 }
           }) : undefined,
       }
-      if (previous && sameWorksheetData(previous.key, key)) {
-        out.push(...previous.sheets)
-        exerciseNo = previous.end
-        nextPages.push(previous)
+      const shared = sharedCache?.pages[index]
+      const reusable = previous && sameWorksheetData(previous.key, key) ? previous
+        : shared && sameWorksheetData(shared.key, key) ? shared : undefined
+      if (reusable) {
+        out.push(...reusable.sheets)
+        exerciseNo = reusable.end
+        nextPages.push(reusable)
       } else {
         const first = out.length
         const activities: BuiltActivity[] = []

@@ -64,12 +64,19 @@ export function useQuestionsOverflow({
       setQuestionsOverflow(overflow)
     }
 
-    measure()
-    const raf = requestAnimationFrame(measure)
-    const observer = new ResizeObserver(measure)
+    let pendingFrame: number | undefined
+    const scheduleMeasurement = () => {
+      if (pendingFrame !== undefined) return
+      pendingFrame = requestAnimationFrame(() => {
+        pendingFrame = undefined
+        measure()
+      })
+    }
+    const observer = new ResizeObserver(scheduleMeasurement)
     stage.querySelectorAll('.worksheet-sheet, .sheet-body, .exercise-grid, .exercise-block').forEach((node) => observer.observe(node))
+    scheduleMeasurement()
     return () => {
-      cancelAnimationFrame(raf)
+      if (pendingFrame !== undefined) cancelAnimationFrame(pendingFrame)
       observer.disconnect()
     }
   }, [
