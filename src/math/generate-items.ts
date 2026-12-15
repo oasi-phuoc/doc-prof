@@ -254,7 +254,7 @@ function generateOne(
   variant?: string,
 ): MathItem {
   const routed =
-    relativePractice(typeId, rng, index, difficulty) ??
+    relativePractice(typeId, rng, index, difficulty, range) ??
     tryGenerateFigure(typeId, index) ??
     tryGenerateConversion(typeId, rng, difficulty, range) ??
     tryGenerateMesure(typeId, rng, difficulty, range, shapes)
@@ -686,7 +686,7 @@ function generateOne(
         ['1/10', '10 %'],
       ] as const
       const pair = pick(rng, pairs)
-      const askPct = rng() < 0.5
+      const askPct = variant === 'versPourcentage'
       return { layout: 'inline', prompt: askPct ? `${pair[0]} =` : `${pair[1]} =`, answer: askPct ? pair[1] : pair[0] }
     }
     case 'proportion-de': {

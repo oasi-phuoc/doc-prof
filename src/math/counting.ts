@@ -53,7 +53,7 @@ const key = (x: number, y: number) => `${x},${y}`
 const crosswordText = (number: number) => numberToFrench(number).replace(/[^\p{L}]/gu, '').toUpperCase()
 export type CountingActivity =
   | { kind: 'dots'; scene: number; variant?: number; start?: number }
-  | { kind: 'line'; form: 'bubbles' | 'arrow' | 'interval'; start: number; step: number; graduations: number; known: number[]; blanks: number[]; slope: number; decimalScale?: number; angle?: DecimalLineAngle }
+  | { kind: 'line'; form: 'bubbles' | 'arrow' | 'interval'; start: number; step: number; graduations: number; known: number[]; blanks: number[]; slope: number; slopePercent?: number; decimalScale?: number; angle?: DecimalLineAngle }
   | { kind: 'french'; caseIndex: number; words: CrosswordWord[]; bank: number[] }
   | { kind: 'matching'; left: NumberReading[]; right: NumberReading[] }
   | { kind: 'place'; form: 'write' | 'choice' | 'tiles'; value: number; reversed: boolean; hideParts: boolean; candidates: number[];
@@ -206,8 +206,12 @@ function activity(counting: CountingActivity, answer: string): MathItem {
   return { layout: 'counting-activity', counting, answer }
 }
 
-export function countingLineAnswer({ form, start, step, blanks, decimalScale = 1 }: Extract<CountingActivity, { kind: 'line' }>) {
-  return [...(form === 'interval' ? [step] : []), ...blanks.map(at => start + at * step)].map(value => fmt(value / decimalScale)).join(' ; ')
+export function countingLineLabel(value: number, signed = false): string {
+  return signed ? (value > 0 ? '+' : '') + fmt(value).replace('-', '−') : fmt(value)
+}
+
+export function countingLineAnswer({ form, start, step, blanks, slopePercent, decimalScale = 1 }: Extract<CountingActivity, { kind: 'line' }>) {
+  return [...(form === 'interval' ? [step] : []), ...blanks.map(at => start + at * step)].map(value => countingLineLabel(value / decimalScale, slopePercent != null)).join(' ; ')
 }
 
 export function countingItems(type: string, count: number, rng: Rng, caseIndex?: number, range?: NumberRange,

@@ -1,4 +1,5 @@
 import { withMathObjectQuantities } from './object-quantities'
+import { NUMBER_CROSSWORDS, numberCrosswordInstruction } from './number-crosswords'
 import { ALICIA_DOMAIN } from '@/alicia/access'
 import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
@@ -20,7 +21,7 @@ import { FIGURE_PROPERTIES, figurePropertyLines, SCHOOL_NAMING_COUNT, SCHOOL_NAM
 import { defaultShapeAnswerFormat, isShapeAnswerExercise, OBJECT_SHAPES, SHAPE_ANSWER_FORMATS,
   isLegacyShapeAnswerInstruction, shapeAnswerInstruction, visualShapesItems, withShapeAnswerFormat, type ShapeAnswerFormat } from './visual-shapes'
 import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
-import { isPercentagePractice, percentagePracticeInstruction } from './percentage-practice'
+import { isPercentagePractice, PERCENTAGE_NOTION, percentageNotionInstruction, percentagePracticeInstruction } from './percentage-practice'
 import { isOperationPropertyPractice, operationPropertyInstruction } from './operation-properties'
 import { isPowerPractice, powerPracticeInstruction, PRIORITIES_EXERCISE } from './power-practice'
 import { FRACTION_PRIORITIES } from './fraction-priorities'
@@ -92,10 +93,10 @@ import { tryGenerateAlgebraBatch } from './algebra'
 import { tryGenerateRootPractice } from './root-practice'
 import { tryGeneratePriorityPractice } from './priority-practice'
 import { tryGenerateAlgebraWorksheet } from './algebra-worksheet'
-import { tryGenerateProportionWorksheet } from './proportion-worksheet'
+import { PROPORTION_TABLE, proportionTableInstruction, tryGenerateProportionWorksheet } from './proportion-worksheet'
 import { FORMULA_ISOLATION, normalizeFormulaIsolation, tryGenerateEquationWorksheet } from './equation-worksheet'
 import { exerciseTypeById, topicById } from './catalog'
-import { normalizeSavedRelativeItem } from './relative-practice'
+import { normalizeSavedRelativeItem, READ_TEMPERATURE, TEMPERATURE_VARIATION } from './relative-practice'
 import { noWorksheetValues, numberRangeFrom } from './difficulty'
 import { worksheetValueError, worksheetValueRange } from './worksheet-values'
 import { REPEATED_ADDITION } from './number-representations'
@@ -534,7 +535,8 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const priorities = tryGeneratePriorityPractice(config.exerciseType, config.count, rng, config.numeracyVariant, range)
   if (priorities) return { title: fallbackTitle, ...priorities }
   const proportions = tryGenerateProportionWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant, config.numberLibre)
-  if (proportions) return { title: fallbackTitle, items: proportions, instruction: type?.instruction ?? '' }
+  if (proportions) return { title: fallbackTitle, items: proportions,
+    instruction: config.exerciseType === PROPORTION_TABLE ? proportionTableInstruction(config.numeracyVariant) : type?.instruction ?? '' }
   const equations = tryGenerateEquationWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant)
   if (equations) return { title: fallbackTitle, items: equations, instruction: type?.instruction ?? '' }
   const algebraWorksheet = tryGenerateAlgebraWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant)
@@ -616,7 +618,8 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const practice = worksheetPracticeItems(config.exerciseType, config.count, rng, difficulty, range, config.numeracyVariant, fractionTemplateRng)
   if (practice) return {
     title: fallbackTitle,
-    instruction: config.exerciseType === FRACTION_STRIPS ? fractionStripInstruction(config.numeracyVariant)
+    instruction: config.exerciseType === NUMBER_CROSSWORDS ? numberCrosswordInstruction(practice[0]?.worksheetPractice?.numberCrossword?.color)
+      : config.exerciseType === FRACTION_STRIPS ? fractionStripInstruction(config.numeracyVariant)
       : config.exerciseType === DECIMAL_SURFACES ? decimalSurfaceInstruction(config.numeracyVariant)
         : isPercentagePractice(config.exerciseType) ? percentagePracticeInstruction(config.exerciseType, config.numeracyVariant)
           : isPowerPractice(config.exerciseType) ? powerPracticeInstruction(config.exerciseType, config.numeracyVariant)
@@ -631,6 +634,9 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   if (falc) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: falc }
   const mental = mentalPracticeItems(config, difficulty, rng, range)
   if (mental) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: mental }
+  if (config.numberLibre && config.topic === 'relatifs' && worksheetValueError(config)) {
+    return { title: fallbackTitle, instruction: type?.instruction ?? '', items: [noWorksheetValues()] }
+  }
   const generationType = decimalBoundsExerciseType(arithmeticVariantExerciseType(config.exerciseType, config.numeracyVariant), config.numeracyVariant)
   const generated = generateItems(
     generationType,
@@ -670,7 +676,9 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   const compareOperations = comparisonOperations(config.exerciseType)
   const comparisonFormat = supportsComparisonAnswerFormat(config.exerciseType)
   const compareLine = comparisonFormat && config.numeracyVariant !== 'pastilles'
-  const arithmeticInstruction = config.exerciseType === COMMON_NUMBER_LISTS
+  const arithmeticInstruction = config.exerciseType === PERCENTAGE_NOTION
+    ? percentageNotionInstruction(config.numeracyVariant)
+    : config.exerciseType === COMMON_NUMBER_LISTS
     ? config.numeracyVariant === 'diviseurs'
       ? 'Écrivez les diviseurs de chaque nombre dans l’ordre croissant, puis indiquez le PGDC.'
       : 'Écrivez les premiers multiples positifs de chaque nombre dans l’ordre croissant, puis indiquez le PPMC.'
@@ -1590,6 +1598,8 @@ function activityNumberSpan(type: string, items: readonly MathItem[]) {
 function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText: boolean,
   noHeader: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
+  if (type === READ_TEMPERATURE) return 6
+  if (type === TEMPERATURE_VARIATION) return 3
   if (type === CLASSIFY_ANGLES || type === FIGURE_PROPERTIES) return 8
   if (type === geometryPractice.protractor) return 2
   if (type === RIGHT_ANGLE_WORKSHOP) return 1
@@ -1729,6 +1739,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
         isCrossedNumbers(block.exerciseType) || block.exerciseType === FRACTION_PARTITION || block.exerciseType === FRACTION_NUMBER_LINE || block.exerciseType === FRACTION_STRIPS || block.exerciseType === DECIMAL_SURFACES || block.exerciseType === 'decimaux-placer-droite' ||
         block.exerciseType === DECIMAL_EQUAL_RESULTS && block.items.every(item => item.worksheetPractice?.equalResults))
     const hasFullPageContent = (block: WorksheetBlock) =>
+      block.exerciseType === READ_TEMPERATURE || block.exerciseType === TEMPERATURE_VARIATION ||
       block.exerciseType === CLASSIFY_ANGLES || block.exerciseType === FIGURE_PROPERTIES || block.exerciseType === TOWN_MAP || block.exerciseType === reperageExercises.positions || (!flowsWithMath(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || isFishingPractice(block.exerciseType) || block.exerciseType === mentalTypes.squirrel ||
       block.exerciseType === pictureMathTypes.bee || fillsPictureActivityPage(block.exerciseType) ||

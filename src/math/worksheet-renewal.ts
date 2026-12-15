@@ -1,13 +1,23 @@
 import { buildPage } from './generate'
 import { FRACTION_PRIORITIES } from './fraction-priorities'
+import { NUMBER_CROSSWORDS } from './number-crosswords'
+import { PERCENTAGE_COLLECTION, PERCENTAGE_DISCOUNT, percentageCollectionDetails, percentageProductIndex } from './percentage-practice'
 import { PAGE_SEED_STEP } from './rng'
 import type { AlgebraGiven, MathItem, PageConfig } from './types'
 
 export function hasNumericWorksheetBank(type: string): boolean {
-  return type === FRACTION_PRIORITIES || /^(?:racines-|puissances-|priorites-|expressions-|equations-|proportion-|fonctions-|graphiques-)/.test(type)
+  return type === NUMBER_CROSSWORDS || type === FRACTION_PRIORITIES || /^(?:racines-|puissances-|priorites-|expressions-|equations-|proportion-|fonctions-|graphiques-)/.test(type)
 }
 
 export function worksheetItemNumbers(item: MathItem): number[] {
+  const crossword = item.worksheetPractice?.numberCrossword?.grids[0]
+  if (crossword) return crossword.cells.map(cell => cell ?? -1)
+  const percentage = item.worksheetPractice?.percentage
+  if (percentage?.kind === 'collection') {
+    const { count, total } = percentageCollectionDetails(percentage)
+    return [count, total - count]
+  }
+  if (percentage?.kind === 'discount') return [percentage.initial, percentage.rate]
   const chart = item.readingChart
   const visible = [item.prompt, item.a, item.b, item.left, item.right, item.worksheetPractice,
     item.functionExercise, item.functionPairs, item.graphPractice, item.expressionPractice,
@@ -38,9 +48,23 @@ export function hasRenewedNumbers(previous: Draw, next: Draw): boolean {
 
 export function renewedWorksheetSeed(config: PageConfig, seed: number, worksheetSeed: number, candidate: number, previous: Draw): number | undefined {
   const fresh = { ...config, extraBlocks: undefined, contentSeedTwin: undefined, libreItems: undefined, libreInstruction: undefined, a5RightLibre: undefined }
+  const previousProducts = new Set(config.exerciseType === PERCENTAGE_DISCOUNT ? previous.items.flatMap(item => {
+    const percentage = item.worksheetPractice?.percentage
+    return percentage?.kind === 'discount' ? [percentageProductIndex(percentage.product)] : []
+  }) : [])
   for (let attempt = 0; attempt < 16; attempt++) {
     const contentSeed = candidate + attempt * PAGE_SEED_STEP
     const draw = buildPage({ ...fresh, contentSeed }, seed, 1, worksheetSeed).blocks[0]
-    if (draw && hasRenewedNumbers(previous, draw)) return contentSeed
+    if (!draw || !hasRenewedNumbers(previous, draw)) continue
+    if (config.exerciseType === PERCENTAGE_COLLECTION && draw.items.some((item, index) => {
+      const [count, other] = worksheetItemNumbers(item)
+      const [previousCount, previousOther] = worksheetItemNumbers(previous.items[index]!)
+      return count === previousCount && other === previousOther
+    })) continue
+    if (previousProducts.size && draw.items.some(item => {
+      const percentage = item.worksheetPractice?.percentage
+      return percentage?.kind === 'discount' && previousProducts.has(percentageProductIndex(percentage.product))
+    })) continue
+    return contentSeed
   }
 }

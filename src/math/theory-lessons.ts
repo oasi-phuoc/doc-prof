@@ -367,7 +367,7 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     title: 'Compléter une grille de nombres croisés',
     goal: 'Je cherche les nombres qui entrent dans la grille.',
     words: [['Horizontalement', 'De gauche à droite.'], ['Verticalement', 'De haut en bas.'], ['Indice', 'Une information pour trouver le nombre.']],
-    steps: ['Je commence par un indice que je sais calculer.', 'Je mets un chiffre par case blanche. Je m’arrête devant une case grise.',
+    steps: ['Je commence par un indice que je sais calculer.', 'Je mets un chiffre dans chaque case à remplir. Je m’arrête devant une case grise.',
       'Je lis un indice dans l’autre sens. Un chiffre déjà écrit m’aide à trouver le nombre.', 'Si une ligne est coupée, A1 est le premier nombre et A2 le deuxième.'],
     example: 'A vaut 12. Le chiffre 1 est aussi le premier chiffre de E. La colonne E vaut 13.',
     visualAlt: 'Grille de deux lignes. La première ligne contient 1 et 2. La première colonne contient 1 et 3.', illustration: 'nombres-croises',

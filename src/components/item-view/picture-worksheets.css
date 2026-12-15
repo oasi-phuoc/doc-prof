@@ -968,3 +968,49 @@
 
 .a5-half .picture-crossword svg { max-height: 89mm; }
 .a5-half .picture-word-bank { line-height: 1.2; }
+
+[data-exercise-type="relatifs-droite"] .picture-number-line-frame { max-width: 560px; }
+:is(.a5-half, .a5-preview-half) [data-exercise-type="relatifs-droite"] .picture-number-line-frame { max-width: 400px; }
+.picture-number-line[data-slope-percent] { --number-line-rail: #2d608a; --number-line-mark: #2d608a; }
+.picture-number-line[data-slope-percent] :is(line, path) { stroke-width: 1.3; }
+.picture-number-line[data-slope-percent] rect { print-color-adjust: exact; }
+
+.sheet-body [data-fill-picture-page]:is([data-exercise-type="relatifs-temperature"], [data-exercise-type="relatifs-variation-temperature"]) .exercise-grid {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+}
+:is([data-exercise-type="relatifs-temperature"], [data-exercise-type="relatifs-variation-temperature"]) .exercise-grid .exercise-item {
+  border: 1px solid #d6d4da;
+  border-radius: 6px;
+  padding: 5px;
+}
+:is([data-exercise-type="relatifs-temperature"], [data-exercise-type="relatifs-variation-temperature"]) .item-content { justify-content: center; }
+:is([data-exercise-type="relatifs-temperature"], [data-exercise-type="relatifs-variation-temperature"]) .math-relative-thermometer {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  print-color-adjust: exact;
+}
+.thermometer-answer-box rect { fill: white; stroke: #c8c6cd; }
+.thermometer-answer-box path { fill: none; stroke: currentColor; }
+.thermometer-answer-box text { fill: var(--math-answer-color, var(--purple)); font-weight: 700; }
+
+.math-temperature-variation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: .7em;
+  min-height: 0;
+  width: 100%;
+}
+.math-temperature-variation .math-relative-temperature-pair { min-height: 0; }
+.math-temperature-variation figure { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+.math-temperature-fields { display: grid; align-content: center; gap: .35em; margin: 0; }
+.math-temperature-fields dt { font-weight: 600; }
+.math-temperature-fields dd {
+  margin: 0 0 .6em;
+  color: var(--math-answer-color, var(--purple));
+  min-height: 1.35em;
+  border-bottom: 1px solid #89858d;
+}
+.math-temperature-fields .math-temperature-calculation { border-bottom-style: dotted; }

@@ -1015,7 +1015,7 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
     item.labels?.some((l) => l.startsWith('frac-')) ||
     /[-−]?\d+\s*\/\s*[-−]?\d+/.test(prompt)
   const isRelatif = item.labels?.includes('relatif')
-  if (item.op && item.a != null && item.b != null && !isFracItem && !isRelatif) {
+  if (item.op && item.a != null && item.b != null && !isFracItem && (!isRelatif || item.missing === 'b')) {
     return <EquationRow item={item} mode={mode} />
   }
 

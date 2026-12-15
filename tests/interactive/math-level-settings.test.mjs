@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import test from 'node:test'
 
 const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-loader.cjs')
-const { buildWorksheets } = load(root + '/src/math/generate.ts')
+const { buildPage, buildWorksheets } = load(root + '/src/math/generate.ts')
 const { exerciseTypeById, topicsForDomain, typesForTopic } = load(root + '/src/math/catalog.ts')
 const { worksheetValueError, worksheetValueKind, worksheetValueRange } = load(root + '/src/math/worksheet-values.ts')
 const { freeDivisionColumnItem, normalizeLegacyArithmeticVariant, normalizeLegacySchoolColumn } = load(root + '/src/math/column-arith.ts')
@@ -25,6 +25,8 @@ const { mentalValueEditor } = load(root + '/src/math/libre-mental-values.ts')
 const { DIVISION_MOSAIC, PRODUCT_MOSAIC, productCategory } = load(root + '/src/math/product-mosaic.ts')
 const { completePriorityGrid, DECIMAL_EQUAL_RESULTS, equalResultCards, CROSSED_DIVISIONS, CROSSED_NUMBERS, ESTIMATE_QUOTIENTS_ON_TRACK } = load(root + '/src/math/worksheet-practice.ts')
 const { worksheetPracticeValueEditor } = load(root + '/src/math/libre-worksheet-practice.ts')
+const { PERCENTAGE_FRUITS, PERCENTAGE_PRODUCTS, percentageCollectionDetails, percentageProductIndex } = load(root + '/src/math/percentage-practice.ts')
+const { worksheetItemNumbers, renewedWorksheetSeed } = load(root + '/src/math/worksheet-renewal.ts')
 const { updateColumnCalculation } = load(root + '/src/components/generator/libre/column-calculation.ts')
 const { rerollFlatActivity } = load(root + '/src/components/generator/libre/flat-items.ts')
 const { mathTopicVariants } = load(root + '/src/components/generator/math-topic-variants.ts')
@@ -45,14 +47,18 @@ test('percentage practice variants are in the theme and keep their answers consi
   const order = ['proportion-grille', 'proportion-notion', 'proportion-collection', 'proportion-reperes',
     'proportion-de', 'proportion-taux-total', 'proportion-var', 'proportion-remises-images', 'proportion-problemes']
   assert.deepEqual(types.filter(type => order.includes(type)), order)
+  assert.equal(exerciseTypeById['proportion-de'].preferredCount, 10)
+  assert.equal(exerciseTypeById['proportion-var'].preferredCount, 10)
+  assert(PERCENTAGE_PRODUCTS.length >= 200)
+  assert.equal(percentageProductIndex(3), 3)
   assert.deepEqual(mathTopicVariants('proportion-grille').map(({ numeracyVariant }) => numeracyVariant), ['lire', 'colorier'])
   assert.deepEqual(mathTopicVariants('proportion-taux-total').map(({ numeracyVariant }) => numeracyVariant), ['taux', 'total'])
 
   for (const [exerciseType, numeracyVariant, count, columns] of [
-    ['proportion-grille', 'lire', 6, 2], ['proportion-grille', 'colorier', 6, 2],
-    ['proportion-collection', undefined, 4, 2], ['proportion-reperes', undefined, 4, 1],
-    ['proportion-taux-total', 'taux', 6, 2], ['proportion-taux-total', 'total', 6, 2],
-    ['proportion-remises-images', undefined, 4, 2],
+    ['proportion-grille', 'lire', 10, 2], ['proportion-grille', 'colorier', 10, 2],
+    ['proportion-collection', undefined, 4, 2], ['proportion-reperes', undefined, 5, 1],
+    ['proportion-taux-total', 'taux', 8, 2], ['proportion-taux-total', 'total', 8, 2],
+    ['proportion-remises-images', undefined, 8, 2],
   ]) {
     const type = exerciseTypeById[exerciseType]
     assert.deepEqual([type.preferredCount, type.preferredColumns], [count, columns])
@@ -63,6 +69,16 @@ test('percentage practice variants are in the theme and keep their answers consi
       const items = pages.flatMap(page => page.items)
       assert.equal(items.length, count)
       assert(pages.every(page => worksheetBlockColumns(page.blocks[0]) === columns))
+      if (exerciseType === 'proportion-grille' || exerciseType === 'proportion-remises-images') {
+        const rates = items.map(item => item.worksheetPractice.percentage.rate)
+        assert.equal(new Set(rates).size, count)
+        assert.equal(rates.filter(rate => rate % 5 === 0).length, count / 2)
+        if (exerciseType === 'proportion-remises-images') {
+          const products = items.map(item => item.worksheetPractice.percentage.product)
+          assert.equal(new Set(products).size, count)
+          assert(products.every(product => PERCENTAGE_PRODUCTS[percentageProductIndex(product)].image === product))
+        }
+      }
       for (const item of items) {
         const practice = item.worksheetPractice.percentage
         const editor = worksheetPracticeValueEditor(item, exerciseType)
@@ -76,11 +92,12 @@ test('percentage practice variants are in the theme and keep their answers consi
           }
           case 'collection': {
             const changed = editor.change(1, 2)
-            const red = practice.apples.filter(Boolean).length
-            assert(practice.apples.length > red && red > 0)
-            assert.equal(changed.worksheetPractice.percentage.apples.filter(Boolean).length, 2)
-            assert.equal(changed.worksheetPractice.percentage.apples.length, practice.apples.length)
-            assert.equal(readNumbers(changed.answer).at(-1), 200 / practice.apples.length)
+            const { count, total, target, other } = percentageCollectionDetails(practice)
+            const edited = percentageCollectionDetails(changed.worksheetPractice.percentage)
+            assert(total > count && count > 0)
+            assert.equal(item.hideItemNumber, true)
+            assert.deepEqual([edited.count, edited.total, edited.target, edited.other], [2, total, target, other])
+            assert.equal(readNumbers(changed.answer).at(-1), 200 / total)
             break
           }
           case 'benchmarks': {
@@ -102,6 +119,121 @@ test('percentage practice variants are in the theme and keep their answers consi
             break
           }
         }
+      }
+    }
+  }
+})
+
+test('fruit collection regeneration changes the counts in each frame and uses ten fruit species', () => {
+  const config = {
+    domain: 'algèbre', topic: 'proportionnalite', exerciseType: 'proportion-collection', difficulty: 'facile', count: 4, columns: 2,
+  }
+  const legacy = { worksheetPractice: { percentage: { kind: 'collection', apples: [true, false, false, true] } } }
+  assert.deepEqual(worksheetItemNumbers(legacy), [2, 2])
+  let previous = buildPage(config, 42, 1, 42).blocks[0]
+  const varieties = new Set()
+  for (let candidate = 1; candidate <= 20; candidate++) {
+    const seed = renewedWorksheetSeed(config, 42, 42, candidate, previous)
+    assert.notEqual(seed, undefined)
+    const next = buildPage({ ...config, contentSeed: seed }, 42, 1, 42).blocks[0]
+    next.items.forEach((item, index) => {
+      assert.notDeepEqual(worksheetItemNumbers(item), worksheetItemNumbers(previous.items[index]))
+      const { target, other, contents } = percentageCollectionDetails(item.worksheetPractice.percentage)
+      assert.notEqual(target, other)
+      assert(contents.every(fruit => Object.hasOwn(PERCENTAGE_FRUITS, fruit)))
+      varieties.add(target.endsWith('Apple') ? 'apple' : target)
+    })
+    previous = next
+  }
+  assert.equal(varieties.size, 10)
+})
+
+test('proportion tables have one column and a shared instruction for each available variant', () => {
+  const exerciseType = 'proportion-tableaux'
+  assert.equal(exerciseTypeById[exerciseType].preferredColumns, 1)
+  assert.deepEqual(mathTopicVariants(exerciseType).map(({ numeracyVariant }) => numeracyVariant), ['completer', 'facteur'])
+  for (const numeracyVariant of ['completer', 'facteur', 'verifier']) {
+    const factor = numeracyVariant === 'facteur'
+    const [page] = buildWorksheets([{
+      domain: 'algèbre', topic: 'proportionnalite', exerciseType, difficulty: 'facile', count: 4, columns: 3, numeracyVariant,
+    }], 42)
+    const [block] = page.blocks
+    assert.equal(worksheetBlockColumns(block), 1)
+    assert.match(block.instruction, factor ? /coefficient.*x vers y/ : /Complétez les cases vides/)
+    for (const item of block.items) {
+      assert.equal(item.prompt, undefined)
+      assert.equal(item.functionPairs.filter(pair => pair.hidden || pair.hiddenX).length, factor ? 0 : 2)
+      const { coefficient } = item.proportionTable
+      assert.equal(coefficient !== undefined, factor)
+      if (factor) assert(item.functionPairs.every(({ x, y }) => x * coefficient === y))
+    }
+  }
+})
+
+test('relative worksheets use readable scales, show the requested operations and respect the configured bounds', () => {
+  const types = typesForTopic('relatifs').map(({ id }) => id)
+  assert(!types.includes('relatifs-oppose'))
+  assert.equal(types.indexOf('relatifs-soustraction-droite') + 1, types.indexOf('relatifs-soustraction'))
+  assert.equal(types.indexOf('relatifs-mul') + 1, types.indexOf('relatifs-facteur-diviseur-manquant'))
+  const draw = (exerciseType, count, extra = {}) => buildWorksheets([{
+    domain: 'algèbre', topic: 'relatifs', exerciseType, difficulty: 'facile', count, columns: 3, ...extra,
+  }], 42)
+  for (const [id, count, columns] of [['relatifs-droite', 6, 1], ['relatifs-temperature', 6, 2], ['relatifs-variation-temperature', 3, 1]]) {
+    assert.equal(exerciseTypeById[id].preferredCount, count)
+    const pages = draw(id, count)
+    assert.equal(pages.flatMap(page => page.items).length, count)
+    assert(pages.every(page => worksheetBlockColumns(page.blocks[0]) === columns))
+    if (id !== 'relatifs-droite') {
+      assert.equal(pages.length, 1)
+      assert(pages[0].items.every(item => item.hideItemNumber))
+    } else for (const { counting } of pages.flatMap(page => page.items)) {
+      assert(counting.blanks.length >= 2 && counting.blanks.length <= 3)
+      assert(counting.slopePercent >= 0 && counting.slopePercent <= 5)
+    }
+  }
+  for (const [id, op] of [['relatifs-deplacements', '+'], ['relatifs-soustraction-droite', '−']]) {
+    assert.deepEqual([worksheetValueRange({ exerciseType: id }).min, worksheetValueRange({ exerciseType: id }).max], [1, 10])
+    const items = draw(id, 6, { numberLibre: true, numberMin: 32, numberMax: 35 }).flatMap(page => page.items)
+    assert.equal(items.length, 6)
+    for (const { a, b, numberLine, prompt } of items) {
+      const end = op === '+' ? a + b : a - b
+      assert(Math.abs(a) >= 32 && Math.abs(a) <= 35 && Math.abs(b) >= 32 && Math.abs(b) <= 35)
+      assert(numberLine.start >= -50 && numberLine.start + numberLine.intervals <= 50)
+      assert.equal(numberLine.start + numberLine.target, end)
+      assert(prompt.includes(` ${op} `))
+    }
+  }
+  for (const [id, operators] of [['relatifs-terme-manquant', ['+', '−']], ['relatifs-facteur-diviseur-manquant', ['×', '÷']]]) {
+    assert.equal(exerciseTypeById[id].preferredCount, 8)
+    const items = draw(id, 8).flatMap(page => page.items)
+    assert.equal(items.length, 8)
+    for (const op of operators) assert.equal(items.filter(item => item.op === op).length, 4)
+    for (const { a, b, missing, op, result, layout } of items) {
+      assert.equal(layout, 'inline')
+      assert.equal(missing, 'b')
+      assert.equal(result, op === '+' ? a + b : op === '−' ? a - b : op === '×' ? a * b : a / b)
+    }
+  }
+})
+
+test('percentage notation gives one conversion direction and the matching instruction', () => {
+  const exerciseType = 'proportion-notion'
+  assert.deepEqual(mathTopicVariants(exerciseType).map(({ numeracyVariant }) => numeracyVariant), ['versFraction', 'versPourcentage'])
+  for (const numeracyVariant of [undefined, 'versFraction', 'versPourcentage']) {
+    const pages = buildWorksheets([{
+      domain: 'algèbre', topic: 'proportionnalite', exerciseType, difficulty: 'facile', count: 6, columns: 2, numeracyVariant,
+    }], 42)
+    const toPercentage = numeracyVariant === 'versPourcentage'
+    for (const page of pages) for (const { items, instruction } of page.blocks) {
+      assert.equal(instruction, toPercentage ? 'Écrivez chaque fraction sous forme de pourcentage.'
+        : 'Écrivez chaque pourcentage sous forme de fraction.')
+      for (const { prompt, answer } of items) {
+        const fraction = toPercentage ? prompt : answer
+        const percentage = toPercentage ? answer : prompt
+        assert.match(fraction, /^\d+\/\d+/)
+        assert.match(percentage, /^\d+ %/)
+        const [top, bottom] = readNumbers(fraction)
+        assert.equal(top * 100, readNumbers(percentage)[0] * bottom)
       }
     }
   }

@@ -31,7 +31,7 @@ import { TcfItemView } from './tcf/TcfItemView'
 import { WorksheetSettings } from './generator/WorksheetSettings'
 import { GrammarQuestionView } from './item-view/grammar'
 import { isGrammarQuestion } from '@/grammaire/curriculum/validation'
-import { AlgebraEvaluationTable, AlgebraRow, PriorityResponseRow } from './item-view/algebra'
+import { AlgebraEvaluationTable, AlgebraRow, EquationRow, PriorityResponseRow } from './item-view/algebra'
 import { ColumnOp, DivisionColumn } from './item-view/columns'
 import { DecomposeBlock } from './item-view/decompose'
 import { CscTaskBlock, CscProblemBlock } from './item-view/tcm-csc'
@@ -363,6 +363,8 @@ export const ItemView = memo(function ItemView({
     hideNumberOverride || centerColumnCalculation && isColumnCalculation ||
     Boolean(item.spatialReasoning) ||
     Boolean(item.hideItemNumber) ||
+    item.worksheetPractice?.percentage?.kind === 'collection' ||
+    Boolean(item.relativeTemperature) ||
     Boolean(item.problemStudy) ||
     item.cscTask?.kind === 'large-count' ||
     item.cscTask?.kind === 'number-grid' ||
@@ -649,16 +651,22 @@ export const ItemView = memo(function ItemView({
         {item.rectangleMeasures && <RectangleMeasuresPractice rectangle={item.rectangleMeasures} mode={mode} />}
         {item.translationPractice && <TranslationPractice practice={item.translationPractice} mode={mode} />}
         {item.sionMap && <><RealMapFigure data={item.sionMap} mode={mode} /><RealMapQuestions data={item.sionMap} mode={mode} /></>}
-        {item.numberLine && <NumberLinePractice line={item.numberLine} />}
-        {item.relativeTemperature && <RelativeTemperature temperatures={item.relativeTemperature} />}
+        {item.numberLine && (item.numberLine.from != null
+          ? <div className="relative-movement-exercise">
+            <EquationRow item={item.op ? item : { ...item, op: '+' }} mode={mode} />
+            <NumberLinePractice line={item.numberLine} show={mode === 'answers'} />
+          </div>
+          : <NumberLinePractice line={item.numberLine} />)}
+        {item.relativeTemperature && <RelativeTemperature temperatures={item.relativeTemperature} show={mode === 'answers'} />}
         {item.expressionPractice && <ExpressionIllustration practice={item.expressionPractice} mode={mode} answer={item.answer} />}
         {item.functionExercise && <FunctionExerciseVisual exercise={item.functionExercise} mode={mode} />}
         {item.commonNumberLists && item.a != null && item.b != null &&
           <CommonNumberLists kind={item.commonNumberLists} a={item.a} b={item.b} answer={item.answer} mode={mode} />}
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}
-        {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} show={mode === 'answers'} />}
+        {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} show={mode === 'answers'}
+          proportionTable={item.proportionTable} />}
         {item.algebraEvaluationTable && <AlgebraEvaluationTable table={item.algebraEvaluationTable} show={mode === 'answers'} />}
-        {isStackedText && !item.algebraEvaluationTable && !item.townMap && !item.parkPerimeter && item.reperageVisual?.kind !== 'position-scene' &&
+        {isStackedText && item.numberLine?.from == null && !item.relativeTemperature && !item.proportionTable && !item.algebraEvaluationTable && !item.townMap && !item.parkPerimeter && item.reperageVisual?.kind !== 'position-scene' &&
           item.functionExercise?.kind !== 'table' && item.functionExercise?.kind !== 'draw' &&
           item.expressionPractice?.kind !== 'rectangle' &&
           item.conversionPractice?.kind !== 'table' &&

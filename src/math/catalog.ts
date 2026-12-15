@@ -1,6 +1,7 @@
 import { CASE_BOARD_SHAPES, COMPOSER_INSTRUCTION, DEFAULT_CASE_BOARD_SHAPES } from './coord-reperage'
 import { REAL_MAP_INSTRUCTION } from './real-map-practice'
 import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, LEGACY_ADDITION_COLUMN, SUBTRACTION_COLUMN, LEGACY_SUBTRACTION_COLUMN, schoolColumnVariants } from './column-arith'
+import { PERCENTAGE_NOTION, percentageNotionInstruction } from './percentage-practice'
 import { ADDITION_TABLE, ADDITION_TABLE_VARIANTS, LEGACY_ADDITION_TABLES, SUBTRACTION_TABLE, LEGACY_SUBTRACTION_TABLES, operationTableVariants } from './op-table'
 import { NUMBER_RIDDLE_MAX_QUESTIONS } from './number-riddles'
 import { measurementWorkshopTypes } from './measurement-workshop'
@@ -918,23 +919,27 @@ export const exerciseTypes: ExerciseType[] = [
   t('decimaux-mul-ligne', 'decimaux', 'Multiplication en ligne (facteurs)', 'Astuces × 0,5 · 0,25 · 0,2 · 0,1…', 'Calculez.', 'ligne'),
   t('decimaux-div-ligne', 'decimaux', 'Division en ligne (facteurs)', 'Astuces ÷ 0,5 · 0,25 · 0,2 · 0,1…', 'Calculez.', 'ligne'),
 
-  t('proportion-notion', 'proportionnalite', 'Notion de pourcentage', 'Écrire 1/4 = 25 %.', 'Complétez.', 'ligne'),
-  t('proportion-de', 'proportionnalite', 'Pourcentage d’un nombre', 'Calculer 20 % de 80.', 'Calculez.', 'ligne'),
-  t('proportion-var', 'proportionnalite', 'Augmentation et réduction', 'Augmenter ou diminuer d’un pourcentage.', 'Calculez le nouveau montant.', 'ligne'),
+  t(PERCENTAGE_NOTION, 'proportionnalite', 'Notion de pourcentage', 'Convertir entre un pourcentage et une fraction.', percentageNotionInstruction(), 'ligne'),
+  t('proportion-de', 'proportionnalite', 'Pourcentage d’un nombre', 'Calculer 20 % de 80.', 'Calculez.', 'ligne', { preferredCount: 10 }),
+  t('proportion-var', 'proportionnalite', 'Augmentation et réduction', 'Augmenter ou diminuer d’un pourcentage.', 'Calculez le nouveau montant.', 'ligne', { preferredCount: 10 }),
   t('proportion-problemes', 'proportionnalite', 'Problèmes', 'Situations de proportionnalité.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
   ...proportionWorksheetTypes,
 
-  t('relatifs-droite', 'relatifs', 'Lire sur une droite graduée', 'Trouver le nombre indiqué par une flèche.', 'Écrivez le nombre indiqué par chaque flèche.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
-  t('relatifs-temperature', 'relatifs', 'Lire un thermomètre', 'Lire des températures au-dessus et en dessous de zéro.', 'Lisez chaque thermomètre. Écrivez la température en degrés Celsius.', 'texte', { preferredColumns: 2, preferredCount: 4 }),
+  t('relatifs-droite', 'relatifs', 'Lire sur une droite graduée', 'Trouver les nombres indiqués par les flèches.', 'Écrivez dans chaque case le nombre indiqué par la flèche.', 'texte', { preferredColumns: 1, preferredCount: 6 }),
+  t('relatifs-temperature', 'relatifs', 'Lire un thermomètre', 'Lire des températures au-dessus et en dessous de zéro.', 'Écrivez dans chaque case la température indiquée, en degrés Celsius.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
   t('relatifs-comparer', 'relatifs', 'Comparer', 'Comparer (−7) et (−3).', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
-  t('relatifs-oppose', 'relatifs', 'Trouver l’opposé', 'Trouver le nombre à la même distance de zéro de l’autre côté.', 'Écrivez l’opposé de chaque nombre.', 'ligne', { preferredColumns: 2, preferredCount: 8 }),
   t('relatifs-deplacements', 'relatifs', 'Additionner sur une droite graduée', 'Suivre le déplacement indiqué sur la droite.', 'Repérez le départ. Suivez le déplacement pour trouver la somme.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
   t('relatifs-addition', 'relatifs', 'Additionner', 'Calculer (−8) + (+5).', 'Calculez les sommes.', 'ligne'),
+  t('relatifs-soustraction-droite', 'relatifs', 'Soustraire sur une droite graduée', 'Suivre le déplacement pour trouver la différence.',
+    'Repérez le départ. Suivez le déplacement pour trouver la différence.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
   t('relatifs-soustraction', 'relatifs', 'Soustraire', 'Calculer (+3) − (−2).', 'Calculez les différences.', 'ligne'),
-  t('relatifs-variation-temperature', 'relatifs', 'Calculer une variation de température', 'Soustraire la température du matin à celle de l’après-midi.', 'Lisez les deux thermomètres. Soustrayez la température du matin à celle de l’après-midi. Écrivez le calcul et la variation en degrés Celsius.', 'texte', { preferredColumns: 2, preferredCount: 4 }),
-  t('relatifs-terme-manquant', 'relatifs', 'Trouver le nombre manquant', 'Compléter une addition ou une soustraction de nombres relatifs.', 'Écrivez le nombre qui complète chaque égalité.', 'texte', { preferredColumns: 2, preferredCount: 6 }),
+  t('relatifs-variation-temperature', 'relatifs', 'Variation de température', 'Soustraire la température du matin à celle de l’après-midi.', 'Soustrayez la température du matin à celle de l’après-midi. Écrivez le calcul et la variation en degrés Celsius.', 'texte', { preferredColumns: 1, preferredCount: 3 }),
+  t('relatifs-terme-manquant', 'relatifs', 'Trouver le nombre manquant', 'Compléter une addition ou une soustraction de nombres relatifs.', 'Écrivez le nombre qui complète chaque égalité.', 'ligne', { preferredColumns: 2, preferredCount: 8 }),
   t('relatifs-add', 'relatifs', 'Additions et soustractions mélangées', 'Réviser les deux opérations avec des nombres relatifs.', 'Calculez.', 'ligne'),
   t('relatifs-mul', 'relatifs', 'Multiplication et division', 'Calculer (−6) × (+3).', 'Calculez.', 'ligne'),
+  t('relatifs-facteur-diviseur-manquant', 'relatifs', 'Trouver le facteur ou le diviseur manquant',
+    'Compléter une multiplication ou une division de nombres relatifs.', 'Écrivez le nombre qui complète chaque égalité.',
+    'ligne', { preferredColumns: 2, preferredCount: 8 }),
 
   t('puissances-calcul', 'puissances', 'Calculer une puissance', 'Calculer 3², 2⁴.', 'Calculez.', 'ligne'),
   t('puissances-10', 'puissances', 'Puissances de 10', 'Écrire 10³ ou 0,01.', 'Écrivez le nombre demandé.', 'ligne'),

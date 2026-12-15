@@ -12,7 +12,7 @@ import { isPythagorasPractice, pythagorasItems, pythagorasTypes, type Pythagoras
 import { isPowerPractice, powerPracticeItems, powerPracticeTypes, type PowerPractice } from './power-practice'
 import { isPowerTemplate, powerTemplateItems, powerTemplateTypes, type PowerQuestion } from './power-templates'
 import { FRACTION_PRIORITIES, fractionPrioritiesType, fractionPriorityItems, type FractionPriorityQuestion } from './fraction-priorities'
-import { NUMBER_CROSSWORDS, NUMBER_CROSSWORDS_COUNT, numberCrosswordAnswers, numberCrosswordExercise, numberCrosswordSeries, type NumberCrosswordSeries } from './number-crosswords'
+import { NUMBER_CROSSWORDS, drawNumberCrossword, numberCrosswordAnswers, numberCrosswordExercise, type NumberCrosswordSeries } from './number-crosswords'
 
 export const PLACE_LARGE_NUMBERS = 'nombres-placer-entiers'
 export const ESTIMATE_PRODUCTS_ON_TRACK = 'multiplication-placer-produits'
@@ -810,7 +810,7 @@ export function worksheetPracticeItems(type: string, count: number, rng: Rng, le
   if (isPowerTemplate(type)) return powerTemplateItems(type, count, rng, level)
   if (type === FRACTION_PRIORITIES) return fractionPriorityItems(count, rng, level, templateRng)
   if (type === NUMBER_CROSSWORDS) {
-    const series = numberCrosswordSeries(variant === 'aleatoire' ? int(rng, 1, NUMBER_CROSSWORDS_COUNT) : Number(variant ?? '1'))
+    const series = drawNumberCrossword(rng)
     return [{ layout: 'picture-math', hideItemNumber: true, worksheetPractice: { numberCrossword: series }, answer: numberCrosswordAnswers(series) }]
   }
   if (isArithmeticMosaic(type)) {

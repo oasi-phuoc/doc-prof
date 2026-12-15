@@ -7,7 +7,7 @@ import { REPEATED_ADDITION, REPEATED_ADDITION_MAX_CARDS } from './number-represe
 import { COMMON_MULTIPLE_MAX_BOXES, COMMON_NUMBER_LISTS, COMMON_NUMBER_MAX, commonNumberListItem, multipleBoxCount, recognizeMultipleItem } from './common-number-lists'
 import type { MathItem } from './types'
 import { parseFrNumber, parseRelatifPrompt } from '@/tpm/libre-parse'
-import { readTemperature, relativeCalculation, relativeDisplacement, relativeMissingTerm, relativeOpposite, temperatureChange } from './relative-practice'
+import { readTemperature, RELATIVE_AXIS_LIMIT, RELATIVE_MISSING_PRODUCT, relativeCalculation, relativeDisplacement, relativeMissingTerm, relativeOpposite, temperatureChange } from './relative-practice'
 
 const TYPES = new Set([
   'estimation-dizaine', 'estimation-centaine', 'estimation-somme', 'estimation-difference',
@@ -16,7 +16,7 @@ const TYPES = new Set([
   'fractions-add', 'fractions-sub', 'fractions-mul', 'fractions-div', 'decimaux-mul-ligne', 'decimaux-div-ligne',
   'proportion-notion', 'proportion-de', 'proportion-var',
   'relatifs-add', 'relatifs-addition', 'relatifs-soustraction', 'relatifs-mul', 'relatifs-oppose',
-  'relatifs-deplacements', 'relatifs-temperature', 'relatifs-variation-temperature', 'relatifs-terme-manquant',
+  'relatifs-deplacements', 'relatifs-soustraction-droite', 'relatifs-temperature', 'relatifs-variation-temperature', 'relatifs-terme-manquant', RELATIVE_MISSING_PRODUCT,
   'puissances-calcul', 'puissances-10', 'puissances-racine', 'puissances-priorite',
   'addition-comparer', 'soustraction-comparer', 'fractions-comparer', 'mesures-comparer-grandeurs',
   'tcm-cfr-ex21',
@@ -182,18 +182,34 @@ export function numericExerciseFields(item: MathItem, type: string): ExerciseFie
     case 'relatifs-oppose':
       return editor([signed('Nombre', item.a!)], ([value]) => relativeOpposite(value!))
     case 'relatifs-terme-manquant':
-      return editor([signed('Premier nombre', item.a!), signed('Résultat donné', item.b!)],
+      return editor([signed('Premier nombre', item.a!), signed('Résultat donné', item.result ?? item.b!)],
         ([first, result]) => relativeMissingTerm(item.op === '−' ? '−' : '+', first!, result!))
+    case RELATIVE_MISSING_PRODUCT: {
+      const op = item.op === '÷' ? '÷' : '×'
+      return editor([signed('Premier nombre', item.a!), signed('Résultat donné', item.result!)], ([first, result]) => {
+        if (first === 0 || (op === '÷' && result === 0)) return 'Choisissez des nombres qui donnent une réponse unique.'
+        const value = op === '×' ? result! / first! : first! / result!
+        if (Math.abs(roundToPlaces(value, 6) - value) > 1e-9) return 'Choisissez des nombres dont le résultat est exact en six décimales.'
+        return relativeMissingTerm(op, first!, result!)
+      })
+    }
     case 'relatifs-deplacements':
-      return editor([field('Départ', item.a!, -5, 5), field('Déplacement', item.b!, -5, 5)],
-        ([start, move]) => relativeDisplacement(start!, move!))
+    case 'relatifs-soustraction-droite': {
+      const op = type === 'relatifs-soustraction-droite' ? '−' : '+'
+      return editor([field('Départ', item.a!, -RELATIVE_AXIS_LIMIT, RELATIVE_AXIS_LIMIT),
+        field('Nombre à ajouter ou à soustraire', item.b!, -RELATIVE_AXIS_LIMIT, RELATIVE_AXIS_LIMIT)], ([start, operand]) => {
+        const end = op === '+' ? start! + operand! : start! - operand!
+        if (Math.abs(end) > RELATIVE_AXIS_LIMIT) return 'Gardez le résultat entre −50 et +50.'
+        return relativeDisplacement(start!, operand!, op)
+      })
+    }
     case 'relatifs-temperature':
     case 'relatifs-variation-temperature': {
       const readings = item.relativeTemperature
       if (!readings) return
       return readings.end == null
-        ? editor([field('Température', readings.start, -20, 20)], ([value]) => readTemperature(value!))
-        : editor([field('Température du matin', readings.start, -20, 20), field('Température de l’après-midi', readings.end, -20, 20)],
+        ? editor([field('Température', readings.start, -RELATIVE_AXIS_LIMIT, RELATIVE_AXIS_LIMIT)], ([value]) => readTemperature(value!))
+        : editor([field('Température du matin', readings.start, -RELATIVE_AXIS_LIMIT, RELATIVE_AXIS_LIMIT), field('Température de l’après-midi', readings.end, -RELATIVE_AXIS_LIMIT, RELATIVE_AXIS_LIMIT)],
           ([start, end]) => temperatureChange(start!, end!))
     }
     case 'decimaux-mul-ligne':

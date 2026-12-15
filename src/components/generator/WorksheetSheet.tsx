@@ -1,4 +1,5 @@
 import { isExpressionEvaluation } from '@/math/evaluate-expressions'
+import { READ_TEMPERATURE, TEMPERATURE_VARIATION } from '@/math/relative-practice'
 import { GrammarCoTrueFalse } from '@/components/item-view/grammar-co-true-false'
 import { FractionChoiceTracks } from '@/components/item-view/worksheet-practice'
 import { TraceSegmentExample, TwoUnitReferences } from '@/components/item-view/measurement-workshop'
@@ -687,7 +688,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
     <section
       className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}${answerLineClass}`}
       data-exercise-type={block.exerciseType}
-      data-fill-picture-page={angleCards || fillsPictureActivityPage(block.exerciseType) || undefined}
+      data-fill-picture-page={angleCards || block.exerciseType === READ_TEMPERATURE || block.exerciseType === TEMPERATURE_VARIATION || fillsPictureActivityPage(block.exerciseType) || undefined}
       data-plain-instruction-colors={mathInstruction && block.plainInstructionColors || undefined}
       data-collection-grid={collectionGrid ? collection?.id : undefined}
       data-source-block-index={blockIndex}

@@ -6718,35 +6718,13 @@ textarea.pill-input,
 .math-number-tick-label{line-height:1.4;white-space:nowrap}
 .math-number-line-signed { position: relative; }
 .math-number-line-signed .math-number-tick-label { font-size: .85em; }
-.math-relative-move {
-  position: absolute;
-  top: .6em;
-  height: .6em;
-  border-top: 2px solid currentColor;
-}
-.math-relative-move::before, .math-relative-move::after {
-  content: "";
-  position: absolute;
-}
-.math-relative-move::before {
-  top: -4px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.math-relative-move::after {
-  top: -4px;
-  width: 7px;
-  height: 7px;
-  border: solid currentColor;
-  border-width: 2px 2px 0 0;
-}
-.math-relative-move[data-direction="right"]::before { left: -3px; }
-.math-relative-move[data-direction="left"]::before { right: -3px; }
-.math-relative-move[data-direction="right"]::after { right: 0; transform: rotate(45deg); }
-.math-relative-move[data-direction="left"]::after { left: 0; transform: rotate(-135deg); }
-.math-number-tick-mark[data-arrival] { border-left-width: 3px; }
+.relative-movement-exercise { display: grid; gap: .2em; min-width: 0; }
+.relative-movement-track { display: block; width: 100%; max-width: 560px; margin-inline: auto; }
+.relative-movement-track path { fill: none; }
+.relative-movement-rail { stroke: #2d608a; stroke-width: 1.4; }
+.relative-movement-arrow { stroke: var(--math-answer-color, #17645b); stroke-width: 1.8; }
+.relative-movement-point { fill: var(--math-answer-color, #17645b); }
+.relative-movement-track text { fill: currentColor; font-size: 13px; }
 .math-relative-thermometer {
   display: block;
   width: min(100%, 150px);

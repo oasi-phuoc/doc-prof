@@ -23,6 +23,7 @@ import { REDUCTION_EXERCISE } from './reduction-practice'
 import { isExpressionEvaluation } from './evaluate-expressions'
 import { PRIORITIES_EXERCISE } from './power-practice'
 import { PRIORITY_PLACE_GROUPS, PRIORITY_REWRITE, PRIORITY_VALUE_MAX, PRIORITY_VALUE_MIN } from './priority-calculation'
+import { READ_TEMPERATURE, RELATIVE_ADD_LINE, RELATIVE_AXIS_LIMIT, RELATIVE_LINE, RELATIVE_MISSING_PRODUCT, RELATIVE_SUBTRACT_LINE } from './relative-practice'
 import type { ExerciseBlock } from './types'
 
 const integerTypes = new Set<string>([
@@ -34,6 +35,12 @@ const integerTypes = new Set<string>([
   countingTypes.matching, countingTypes.write, countingTypes.choice, countingTypes.tiles,
   countingTypes.bubbles, countingTypes.arrow, countingTypes.interval, 'nombres-intercaler',
 ])
+
+const relativeCalculationValues = new Set([
+  RELATIVE_ADD_LINE, RELATIVE_SUBTRACT_LINE, RELATIVE_MISSING_PRODUCT, 'relatifs-add', 'relatifs-addition', 'relatifs-soustraction',
+  'relatifs-mul', 'relatifs-comparer', 'relatifs-terme-manquant',
+])
+const relativeReadingValues = new Set([RELATIVE_LINE, READ_TEMPERATURE, 'relatifs-variation-temperature'])
 
 const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>>> = {
   'estimation-dizaine': [1, 100], 'estimation-centaine': [1, 100],
@@ -60,7 +67,7 @@ const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>
   'multiples-pgcd': [2, 100], 'multiples-ppcm': [2, 100],
   'proportion-problemes': [1, 120], 'proportion-de': [1, 120], 'proportion-var': [1, 120],
   'puissances-calcul': [2, 9], 'puissances-10': [1, 4], 'puissances-racine': [4, 144],
-  'relatifs-add': [0, 15], 'relatifs-addition': [0, 15], 'relatifs-soustraction': [0, 15], 'relatifs-mul': [1, 9],
+  ...Object.fromEntries([...relativeCalculationValues, ...relativeReadingValues].map(type => [type, [1, 10] as const])),
   'expressions-evaluer-avances': [0, 100], 'expressions-produits': [0, 20],
   'expressions-developper': [0, 20], 'expressions-factoriser': [0, 100],
   'expressions-distribuer': [0, 20], 'expressions-double-distribuer': [0, 20],
@@ -94,6 +101,7 @@ export function worksheetValueKind(config: ValueConfig) {
   if (isExpressionEvaluation(type)) return 'evaluation'
   if (Object.hasOwn(INTEGER_TRACK_RANGES, type)) return 'integer'
   if (isColumnMultiplication(type)) return 'column-multiplication'
+  if (relativeReadingValues.has(type) || type === 'relatifs-comparer') return 'integer'
   if (type === ILLUSTRATED_DIVISION || Object.hasOwn(activityBounds, type)) return 'bounded-activity'
   if (freeArithmeticType(type) || /^(?:addition|soustraction)-comparer$/.test(type)) return 'operands'
   if (isOperationTable(type)) return 'table'
@@ -153,6 +161,10 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   }
   if (kind === 'column-multiplication') return columnMultiplicationRange(config)
   const type = config.exerciseType
+  if (relativeReadingValues.has(type) || relativeCalculationValues.has(type)) {
+    if (!config.numberLibre && !includeActivityDefaults && relativeReadingValues.has(type)) return undefined
+    return { min: config.numberMin ?? 1, max: config.numberMax ?? 10, decimals: false, resultMax: config.numberResultMax }
+  }
   if (isDecimalColumnDivision(type)) {
     const defaults = DECIMAL_DIVISION_COLUMN_RANGE
     return {
@@ -272,6 +284,10 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
     if (!valid(secondMin, secondMax, capacityMin, capacityMax)) return `Choisissez une capacité entre ${capacityMin} et ${capacityMax} et des bornes dans l’ordre.`
     if (resultMax != null && (!Number.isInteger(resultMax) || resultMax < 0)) return 'Choisissez un résultat maximal entier et positif ou nul.'
     return undefined
+  }
+  if ([RELATIVE_ADD_LINE, RELATIVE_SUBTRACT_LINE, READ_TEMPERATURE, 'relatifs-variation-temperature', RELATIVE_LINE].includes(config.exerciseType) &&
+      (config.numberMax ?? 10) > RELATIVE_AXIS_LIMIT) {
+    return `Choisissez un maximum de ${RELATIVE_AXIS_LIMIT} pour que les graduations restent lisibles.`
   }
   if (config.exerciseType === COUNT_COLLECTIONS) {
     const low = config.numberMin ?? COUNTING_COLLECTION_RANGE.min

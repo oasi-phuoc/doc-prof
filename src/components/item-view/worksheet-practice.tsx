@@ -3,7 +3,7 @@ import { fmt } from '@/math/column-arith'
 import { renderMathInstruction, renderMathInstructionWords, renderActivityPrompt, renderWorksheetNumerals } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
-import { PERCENTAGE_PRODUCTS, percentageBenchmarkCalculation, percentageBenchmarks, percentageDiscount, type PercentagePractice } from '@/math/percentage-practice'
+import { PERCENTAGE_FRUITS, PERCENTAGE_PRODUCTS, percentageBenchmarkCalculation, percentageBenchmarks, percentageCollectionDetails, percentageDiscount, percentageProductIndex, type PercentagePractice } from '@/math/percentage-practice'
 import redApple from '@/math/media/theory/elements/pomme.png'
 import greenApple from '@/math/media/theory/elements/pomme-verte.png'
 import { VisualShapesView } from './visual-shapes'
@@ -329,20 +329,23 @@ function PercentagePracticeView({ exercise, show }: { exercise: PercentagePracti
       </div>
     }
     case 'collection': {
-      const total = exercise.apples.length
-      const red = exercise.apples.filter(Boolean).length
-      return <div className="practice-math-card">
-        <div className="practice-percentage-apples" role="group" aria-label="Pommes à compter">
-          {exercise.apples.map((isRed, index) => <img src={isRed ? redApple : greenApple}
-            alt={isRed ? 'Pomme rouge' : 'Pomme verte'} key={index} />)}
+      const { target, contents, count, total } = percentageCollectionDetails(exercise)
+      const { plural } = PERCENTAGE_FRUITS[target]
+      return <div className="practice-math-card practice-percentage-collection">
+        <div className="practice-percentage-fruits" role="group" aria-label="Fruits à compter">
+          {contents.map((fruit, index) => {
+            const { name, image } = PERCENTAGE_FRUITS[fruit]
+            const src = image ? `/lib/images/maths/collections/${image}` : fruit === 'redApple' ? redApple : greenApple
+            return <img src={src} alt={name} key={index} />
+          })}
         </div>
         <dl className="practice-math-fields">
-          <dt>{renderMathInstructionWords('Pommes rouges')}</dt>
-          <dd><PictureAnswer label="Nombre de pommes rouges" value={show ? red : undefined} /></dd>
-          <dt>Total de pommes</dt>
-          <dd><PictureAnswer label="Nombre total de pommes" value={show ? total : undefined} /></dd>
-          <dt>Pourcentage de {renderMathInstructionWords('pommes rouges')}</dt>
-          <dd><PictureAnswer label="Pourcentage de pommes rouges" value={show ? fmt(red * 100 / total) : undefined} /> %</dd>
+          <dt>{plural[0]!.toUpperCase() + plural.slice(1)}</dt>
+          <dd><PictureAnswer label={`Nombre de ${plural}`} value={show ? count : undefined} /></dd>
+          <dt>Total de fruits</dt>
+          <dd><PictureAnswer label="Nombre total de fruits" value={show ? total : undefined} /></dd>
+          <dt>Pourcentage</dt>
+          <dd><PictureAnswer label={`Pourcentage de ${plural}`} value={show ? fmt(count * 100 / total) : undefined} /> %</dd>
         </dl>
       </div>
     }
@@ -383,11 +386,11 @@ function PercentagePracticeView({ exercise, show }: { exercise: PercentagePracti
     }
     case 'discount': {
       const { product, initial, rate } = exercise
-      const article = PERCENTAGE_PRODUCTS[product]!
+      const article = PERCENTAGE_PRODUCTS[percentageProductIndex(product)]!
       const { discount, final } = percentageDiscount(initial, rate)
       return <div className="practice-math-card">
         <div className="practice-percentage-sale">
-          <figure><img src={article.image} alt="" /><figcaption>{article.name}</figcaption></figure>
+          <img src={article.image} alt={article.name} />
           <div>
             <span>Prix initial</span>
             <strong>{fmt(initial)} CHF</strong>

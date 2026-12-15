@@ -802,6 +802,7 @@ export type MathItem = {
   sionMap?: RealMapSettings & { target: number; background?: SionMapBackground }
   lengthUnits?: { a: number; b: number }
   functionPairs?: { x: number; y: number; hidden?: boolean; hiddenX?: boolean }[]
+  proportionTable?: { coefficient?: number }
   graphPractice?: { pairs: { x: number; y: number }[]; task: 'read' | 'plot'; yStep: number }
   expressionPractice?: import('./expression-practice').ExpressionPractice
   functionExercise?: import('./function-exercises').FunctionExercise

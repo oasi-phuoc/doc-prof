@@ -1,5 +1,5 @@
 import { fmt } from './column-arith'
-import { PERCENTAGE_PRODUCTS, percentageApples, percentagePracticeAnswer } from './percentage-practice'
+import { PERCENTAGE_FRUITS, PERCENTAGE_PRODUCTS, percentageCollectionDetails, percentageFruitCollection, percentagePracticeAnswer, percentageProductIndex } from './percentage-practice'
 import { createRng } from './rng'
 import { operationPropertyAnswer, PROPERTY_JUDGMENT_FORM_COUNT } from './operation-properties'
 import { pythagorasAnswer, validTriangle } from './pythagoras'
@@ -219,13 +219,17 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
       case 'grid':
         return model([control('Cases coloriées sur 100', percentage.rate, 0, 100)], ([rate]) =>
           update({ percentage: { ...percentage, rate: rate! } }))
-      case 'collection':
-        return model([control('Total de pommes', percentage.apples.length, 2, 30),
-          control('Pommes rouges', percentage.apples.filter(Boolean).length, 0, 30)], ([total, red]) => {
-          if (red! > total!) return 'Le nombre de pommes rouges doit être inférieur ou égal au total.'
-          if (red! * 10_000 % total!) return 'Choisissez un total qui donne un pourcentage exact à deux décimales au maximum.'
-          return update({ percentage: { kind: 'collection', apples: percentageApples(createRng(total! * 31 + red!), total!, red!) } })
+      case 'collection': {
+        const { target, other, total, count } = percentageCollectionDetails(percentage)
+        const fruit = PERCENTAGE_FRUITS[target].plural
+        return model([control('Total de fruits', total, 2, 30),
+          control(fruit[0]!.toUpperCase() + fruit.slice(1), count, 0, 30)], ([newTotal, newCount]) => {
+          if (newCount! > newTotal!) return 'Le nombre de fruits demandés doit être inférieur ou égal au total.'
+          if (newCount! * 10_000 % newTotal!) return 'Choisissez un total qui donne un pourcentage exact à deux décimales au maximum.'
+          const rng = createRng(newTotal! * 31 + newCount!)
+          return update({ percentage: percentageFruitCollection(rng, target, other, newTotal!, newCount!) })
         })
+      }
       case 'benchmarks':
         return model([totalField(percentage.total), control('Pourcentage à calculer', percentage.rate, 11, 99)],
           ([total, rate]) => update({ percentage: { ...percentage, total: total!, rate: rate! } }))
@@ -244,10 +248,10 @@ export function worksheetPracticeValueEditor(item: MathItem, type: string) {
             return update({ percentage: { ...percentage, part: part!, rate: rate!, total: part! * 10_000 / rateHundredths } })
           })
       case 'discount':
-        return model([{ ...control('Article', percentage.product, 0, PERCENTAGE_PRODUCTS.length - 1),
+        return model([{ ...control('Article', percentageProductIndex(percentage.product), 0, PERCENTAGE_PRODUCTS.length - 1),
           options: PERCENTAGE_PRODUCTS.map(({ name }) => name) }, control('Prix initial en CHF', percentage.initial, 1, 9_999),
         control('Remise en %', percentage.rate, 0, 100)], ([product, initial, rate]) =>
-          update({ percentage: { ...percentage, product: product!, initial: initial!, rate: rate! } }))
+          update({ percentage: { ...percentage, product: PERCENTAGE_PRODUCTS[product!]!.image, initial: initial!, rate: rate! } }))
     }
   }
   const power = practice.power

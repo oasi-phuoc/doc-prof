@@ -1,6 +1,8 @@
 import { FRACTION_STRIPS } from '@/math/fraction-exercises'
 import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { PERCENTAGE_BENCHMARKS } from '@/math/percentage-practice'
+import { PROPORTION_TABLE } from '@/math/proportion-worksheet'
+import { READ_TEMPERATURE, RELATIVE_LINE, TEMPERATURE_VARIATION } from '@/math/relative-practice'
 import { DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, isDecimalSurfaceCalculation } from '@/math/worksheet-practice'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, comparisonWorkshopVariant, NUMBER_PLACEMENT_MAX_QUESTIONS } from '@/math/numeracy-workshop'
 import { isLogistiqueReferenceType, logistiquePresentationFor, logistiqueType } from '@/logistique/catalog'
@@ -185,7 +187,7 @@ const isAlphaSyllabeTableCols =
 const isAlphaPrononcerCols = isAlphabetisation && soutienKind === 'syllabes-prononcer'
 /** Types sans option colonnes (lettre / souligner). */
 const hideColumnsOption =
-  [DECIMAL_EQUAL_RESULTS, PERCENTAGE_BENCHMARKS].includes(activeBlock.exerciseType) || isDecimalSurfaceCalculation(activeBlock.exerciseType) ||
+  [DECIMAL_EQUAL_RESULTS, PERCENTAGE_BENCHMARKS, PROPORTION_TABLE, READ_TEMPERATURE, RELATIVE_LINE, TEMPERATURE_VARIATION].includes(activeBlock.exerciseType) || isDecimalSurfaceCalculation(activeBlock.exerciseType) ||
   isSingleMeasurementScene(activeBlock.exerciseType) ||
   [FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, FRACTION_STRIPS].includes(activeBlock.exerciseType) ||
   activeBlock.exerciseType === BASE_TEN_EXCHANGES || activeBlock.exerciseType === 'nombres-groupements' ||

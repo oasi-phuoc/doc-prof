@@ -18,6 +18,8 @@ import { CLASSIFY_ANGLES } from './geometry-practice'
 import { FIGURE_PROPERTIES } from './figures-school'
 import { ILLUSTRATED_DIVISION } from './illustrated-division'
 import { PERCENTAGE_BENCHMARKS } from './percentage-practice'
+import { PROPORTION_TABLE } from './proportion-worksheet'
+import { READ_TEMPERATURE, RELATIVE_LINE, TEMPERATURE_VARIATION } from './relative-practice'
 import { isShapeAnswerExercise } from './visual-shapes'
 import { CHOOSE_MEASUREMENT_UNIT } from './measurement-practice'
 import { reperageExercises } from './reperage-practice'
@@ -29,7 +31,8 @@ const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
 ])
 
 export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
-  if (exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||
+  if (exerciseType === READ_TEMPERATURE) return 2
+  if (exerciseType === RELATIVE_LINE || exerciseType === TEMPERATURE_VARIATION || exerciseType === PROPORTION_TABLE || exerciseType === PERCENTAGE_BENCHMARKS || exerciseType === CHOOSE_MEASUREMENT_UNIT ||
     isShapeAnswerExercise(exerciseType) || exerciseType === reperageExercises.positions ||
     exerciseType === NUMBER_CROSSWORDS || exerciseType === FRACTION_PRIORITIES || exerciseType === CLASSIFY_ANGLES || exerciseType === FIGURE_PROPERTIES) return 1
   if (isMathCardPractice(exerciseType)) return Math.min(columns ?? 2, 2)

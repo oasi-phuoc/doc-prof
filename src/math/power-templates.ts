@@ -195,9 +195,9 @@ simplifyTemplates.push(...bases.flatMap((left, index) => ['×', '÷'].map(op => 
 }))))
 
 const groups = {
-  [POWER_CALCULATE]: { label: 'Calculer et compléter', instruction: 'Calculez ou complétez chaque égalité.', templates: calculate, count: 8, columns: 2 },
   [POWER_CHAINS]: { label: 'Compléter des chaînes de calcul', instruction: 'Calculez. Suivez ensuite les flèches dans l’ordre.', templates: chainTemplates, count: 6, columns: 1 },
   [POWER_COMPARE]: { label: 'Comparer et ordonner', instruction: 'Calculez les valeurs pour comparer ou ranger les expressions.', templates: compares, count: 6, columns: 1 },
+  [POWER_CALCULATE]: { label: 'Calculer et compléter', instruction: 'Calculez ou complétez chaque égalité.', templates: calculate, count: 8, columns: 2 },
   [POWER_OPERATIONS]: { label: 'Effectuer des calculs', instruction: 'Calculez en respectant les priorités des opérations. Réduisez la fraction si nécessaire.', templates: operationTemplates, count: 6, columns: 1 },
   [POWER_PROBLEMS]: { label: 'Problèmes de puissances', instruction: 'Lisez le problème. Écrivez une puissance dans votre calcul et donnez la réponse.', templates: problemTemplates, count: 4, columns: 1 },
   [POWER_SIMPLIFY]: { label: 'Simplifier des puissances', instruction: 'Écrivez une seule puissance ou simplifiez. Les bases sont supposées non nulles.', templates: simplifyTemplates, count: 8, columns: 2 },

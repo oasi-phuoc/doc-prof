@@ -174,7 +174,7 @@ export function DocumentFooter({
   return (
     <footer className="sheet-footer doc-footer">
       <div className="doc-footer-brand">
-        <strong>ClairFLE - Support imprimable</strong>
+        <strong>ClairFLE - Support adapté par Thanh Phuoc VAN</strong>
       </div>
       {showPageNumber && <div className="doc-footer-page">Page {pageNumber} / {total}</div>}
       <div className="doc-footer-ref">

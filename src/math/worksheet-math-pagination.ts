@@ -55,7 +55,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (percentage) {
     switch (percentage.kind) {
       case 'grid': return a5 ? 130 : 160
-      case 'collection': return (a5 ? 96 : 108) + Math.ceil(percentage.apples.length / 5) * (a5 ? 27 : 33)
+      case 'collection': return a5 ? 201 : 235
       case 'benchmarks': return a5 ? 116 : 132
       case 'missing': return a5 ? 145 : 170
       case 'discount': return a5 ? 170 : 195
@@ -136,6 +136,9 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.numberWorkshop?.kind === 'sort') return 100
   if (item.numberWorkshop?.kind === 'extreme') return 62
   if (item.numberWorkshop?.kind === 'axis' && item.numberWorkshop.decimalScale) return a5 ? 77 : 106
+  if (item.counting?.kind === 'line' && item.counting.slopePercent != null) {
+    return Math.ceil((70 + item.counting.slopePercent * 4.06) * (a5 ? .92 : 1.3)) + 12
+  }
   if (item.counting?.kind === 'line' && item.counting.decimalScale) {
     return item.counting.angle ? (a5 ? 151 : 216) : (a5 ? 102 : 124)
   }
@@ -166,7 +169,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.layout === 'count-icons') return 350
   if (item.coordScene || item.layout === 'coord' || item.spatialReasoning) return 320
   if (item.layout === 'geo' && (item.calcAnswer || item.responseAnswer)) return 310
-  if (item.relativeTemperature) return 216
+  if (item.relativeTemperature) return item.relativeTemperature.end == null ? (a5 ? 126 : 174) : 216
   if (item.numberLine?.signed) return 104
   if (item.conversionPractice) {
     const { kind } = item.conversionPractice
