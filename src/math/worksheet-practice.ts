@@ -1,3 +1,4 @@
+import { isRootCardPractice } from './root-practice'
 import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
 import { fmt, fmtOperand, gcd } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
@@ -778,7 +779,7 @@ const definitions = {
 } satisfies Record<string, Definition>
 
 export function isMathCardPractice(type: string): boolean {
-  return isPercentagePractice(type) || isPowerPractice(type) || isPowerTemplate(type) || isOperationPropertyPractice(type) || isPythagorasPractice(type) || isVisualShapesPractice(type)
+  return isPercentagePractice(type) || isPowerPractice(type) || isPowerTemplate(type) || isRootCardPractice(type) || isOperationPropertyPractice(type) || isPythagorasPractice(type) || isVisualShapesPractice(type)
 }
 
 export function isWorksheetPractice(type: string): boolean {

@@ -339,16 +339,21 @@ test('power, root and priority practice are available in their respective themes
   assert(!powers.includes('puissances-cubes-images'))
   assert.equal(worksheet('algèbre', 'puissances-cubes-images', 'facile', 42, { count: 4 }).length, 4)
   assert(!powers.includes('math-theorie-puissances-priorites'))
+  assert(!roots.includes('puissances-encadrer-racine'))
+  assert.deepEqual(roots.filter(id => !id.startsWith('math-theorie-')), [
+    'racines-carrees-images', 'racines-notation', 'puissances-racine', 'racines-completer', 'racines-comparer',
+    'racines-calculer-completer', 'racines-operations', 'racines-extraire', 'math-glossaire-racines',
+  ])
   assert.deepEqual(typesForTopic('priorites-operatoires').slice(0, 2).map(({ id }) => id),
     ['math-theorie-puissances-priorites', 'puissances-priorite'])
 
   for (const [exerciseType, numeracyVariant, count] of [
-    ['puissances-carres-images', undefined, 8], ['racines-carrees-images', undefined, 6],
+    ['puissances-carres-images', undefined, 8], ['racines-carrees-images', undefined, 8],
     ['puissances-produit-puissance', 'puissance', 8], ['puissances-produit-puissance', 'produit', 8],
     ['puissances-completer', 'base', 6], ['puissances-completer', 'exposant', 6], ['puissances-encadrer-racine', undefined, 6],
   ]) {
     const isRoot = exerciseType === 'racines-carrees-images' || exerciseType === 'puissances-encadrer-racine'
-    assert((isRoot ? roots : powers).includes(exerciseType))
+    if (exerciseType !== 'puissances-encadrer-racine') assert((isRoot ? roots : powers).includes(exerciseType))
     const type = exerciseTypeById[exerciseType]
     assert.equal(type.preferredCount, count)
     assert.equal(type.preferredColumns, 2)

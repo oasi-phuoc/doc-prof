@@ -1616,22 +1616,10 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   display:block;padding:6px 8px;font-size:calc(13px * var(--app-font-scale, 1));line-height:1.35;
   white-space:pre-line;font-weight:600
 }
-.draft-pad.has-correction{
-  overflow:auto;aspect-ratio:auto;min-height:4.5cm;height:auto;
-  background-image:none;padding:4px 2px
-}
-/* TPM 28–34 : même emprise que la fiche élève ; contenu en colonnes si besoin. */
-.draft-pad.draft-pad-short.has-correction{
-  aspect-ratio:var(--grid-cols) / var(--grid-rows);
-  min-height:0;height:auto;overflow:hidden;padding:3px 5px;box-sizing:border-box
-}
-.draft-pad.draft-pad-short.with-grid.has-correction{
-  background-image:
-    linear-gradient(to right, #e6e2ec 1px, transparent 1px),
-    linear-gradient(to bottom, #e6e2ec 1px, transparent 1px);
-  background-size:calc(100% / var(--grid-cols)) calc(100% / var(--grid-rows));
-  background-position:0 0
-}
+.draft-correction-overlay{position:absolute;inset:3px 5px;overflow:hidden}
+.draft-correction-content{width:100%;transform-origin:top left}
+.draft-correction-content .draft-pad-answer{padding:0}
+.draft-correction-content .algebra-dev-eq{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
 .equation-correction{
   width:100%;border-collapse:collapse;
   font-family:inherit;
@@ -1703,8 +1691,14 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   display:flex;align-items:baseline;gap:8px;flex:1 1 8em;min-width:6em
 }
 .equation-answer-line .response-label{color:var(--purple)}
+[data-exercise-type="equations-simple"] .equation-answer-line .response-label{color:#000}
+[data-exercise-type="equations-simple"] .equation-answer-line .alg-letter{font-size:2em;line-height:1}
 .equation-answer-line .answer-line-field,
 .equation-answer-line .response-value{flex:1;min-width:3em}
+.equation-answer-line .answer-line-field{position:relative;height:0;min-height:0;padding:0;border:0}
+.equation-answer-line .answer-line-field::after{
+  content:"";position:absolute;inset:0 0 auto;border-top:1.5px solid var(--purple)
+}
 .problem-fields{display:flex;flex-direction:column;gap:var(--ex-pad-y)}
 .problem-fields.compact{gap:var(--ex-prompt-gap)}
 .problem-field{display:flex;flex-direction:column;gap:4px;width:100%;min-width:0}

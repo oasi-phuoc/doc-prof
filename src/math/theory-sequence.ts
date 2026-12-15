@@ -33,11 +33,11 @@ import { CHART_CHANGE, CHART_DRAW, CHART_GROUPED, CHART_PIE, CHART_SCALE, CHART_
 import { OBJECT_SHAPES, SHAPE_ASSEMBLY, SHAPE_VOCABULARY_PRACTICE } from './visual-shapes'
 import { PYTHAGORAS_CHECK, PYTHAGORAS_CONTEXT, PYTHAGORAS_EQUATION, PYTHAGORAS_GRID, PYTHAGORAS_HYPOTENUSE, PYTHAGORAS_IDENTIFY, PYTHAGORAS_LEG, PYTHAGORAS_SQUARES, PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC, PROPERTY_ARRAYS, PROPERTY_COMPENSATION, PROPERTY_DISTRIBUTION, PROPERTY_GROUPING, PROPERTY_IDENTITIES, PROPERTY_PROBLEMS, PROPERTY_SPLIT_GRID, PROPERTY_TRUE_FALSE } from './operation-properties'
-import { POWER_MISSING, POWER_NOTATION, POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOT_SQUARES, ROOT_CUBES, ROOTS_TOPIC } from './power-practice'
+import { POWER_MISSING, POWER_NOTATION, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOT_SQUARES, ROOTS_TOPIC } from './power-practice'
 import { POWER_CALCULATE, POWER_CHAINS, POWER_COMPARE, POWER_OPERATIONS, POWER_PROBLEMS, POWER_SIMPLIFY } from './power-templates'
 import { NUMBER_CROSSWORDS, NUMBER_CROSSWORDS_TOPIC } from './number-crosswords'
 import { FRACTION_PRIORITIES } from './fraction-priorities'
-import { ROOT_CALCULATE, ROOT_COMBINE, ROOT_COMPLETE, ROOT_ESTIMATE, ROOT_OPERATIONS, ROOT_SIGNED, ROOT_SIMPLIFY } from './root-practice'
+import { ROOT_CALCULATE, ROOT_CALCULATE_COMPLETE, ROOT_COMPARE, ROOT_COMPLETE, ROOT_NOTATION, ROOT_OPERATIONS, ROOT_SIMPLIFY } from './root-practice'
 import { priorityPracticeTypes } from './priority-practice'
 
 type TheoryUnitPlan = {
@@ -199,12 +199,15 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Dans 2 + 3 × 4, la multiplication se calcule en premier.', 'Je traite les groupes de l’intérieur vers l’extérieur, puis les puissances, les produits et quotients, et enfin les sommes et différences.', PRIORITIES_TOPIC),
   ],
   [ROOTS_TOPIC]: [
-    unit('carrees', ['racines'], [ROOT_SQUARES, ROOT_CALCULATE, ROOT_COMPLETE, ROOT_SIGNED, ROOT_COMBINE, ROOT_SIMPLIFY, ROOT_OPERATIONS], 'La racine carrée donne un nombre positif ou nul.',
-      'Je retrouve le côté du carré quand je connais son aire.'),
-    unit('encadrer', ['racines-encadrer-theorie'], [POWER_ROOT_BOUNDS, ROOT_ESTIMATE], 'Choisissez deux carrés parfaits qui se suivent.',
-      'Si 4² < 20 < 5², alors 4 < √20 < 5.'),
-    unit('cubiques', ['racines-cubiques-theorie'], [ROOT_CUBES], 'Une racine cubique peut être négative.',
-      'Je cherche le nombre dont le cube donne le nombre sous la racine.'),
+    unit('carrees', ['racines', 'racines-cubiques-theorie'], [ROOT_SQUARES, ROOT_NOTATION, ROOT_CALCULATE, ROOT_COMPLETE],
+      'La racine carrée est positive ou nulle. Une racine d’indice impair peut être négative.',
+      'Je cherche le nombre dont la puissance indiquée donne le radicande.'),
+    unit('encadrer', ['racines-encadrer-theorie'], [ROOT_COMPARE], 'À indice égal, plus le radicande est grand, plus la racine est grande.',
+      'Je calcule, je compare les radicandes ou j’encadre chaque racine entre des nombres connus.'),
+    unit('calculs', ['racines-calculs-theorie'], [ROOT_CALCULATE_COMPLETE, ROOT_OPERATIONS], 'Calculez d’abord le nombre sous le radical.',
+      'Je calcule les racines, puis les produits et les quotients, puis les sommes et les différences.'),
+    unit('simplifier', ['racines-simplifier-theorie'], [ROOT_SIMPLIFY], 'On peut regrouper des racines carrées dans un produit, mais pas dans une somme.',
+      'J’extrais les facteurs carrés avant d’additionner les racines semblables.'),
   ],
   [OPERATION_PROPERTIES_TOPIC]: [
     unit('commutativite', ['proprietes-commutativite'], [PROPERTY_ARRAYS],

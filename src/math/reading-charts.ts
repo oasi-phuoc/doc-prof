@@ -38,6 +38,8 @@ const legacyChartTypes: ExerciseType[] = Object.entries(chartTopics).map(([id, l
 }))
 
 export const chartExerciseTypes = [...chartPracticeTypes, ...legacyChartTypes, ...chartSituationTypes]
+const chartExerciseIds = new Set(chartExerciseTypes.map(({ id }) => id))
+export const isReadingChartExercise = (type: string) => chartExerciseIds.has(type)
 
 const format = (value: number) => value.toLocaleString('fr-CH').replace(/[’']/g, ' ')
 const question = (prompt: string, answer: string) => ({ prompt, answer })

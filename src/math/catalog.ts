@@ -12,13 +12,13 @@ import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import { PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC } from './operation-properties'
 import { POWER_CHAINS, POWER_PROBLEMS } from './power-templates'
-import { POWER_CUBES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOTS_TOPIC } from './power-practice'
+import { POWER_CUBES, POWER_ROOT_BOUNDS, PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOT_CUBES, ROOTS_TOPIC } from './power-practice'
 import { NUMBER_CROSSWORDS_TOPIC } from './number-crosswords'
-import { rootPracticeTypes } from './root-practice'
+import { ROOT_COMBINE, ROOT_ESTIMATE, ROOT_SIGNED, rootPracticeTypes } from './root-practice'
 import { archivedPriorityPracticeTypes, priorityPracticeTypes } from './priority-practice'
 import { algebraWorksheetTypes, algebraSituationType } from './algebra-worksheet'
 import { proportionWorksheetTypes } from './proportion-worksheet'
-import { equationWorksheetTypes } from './equation-worksheet'
+import { EQUATION_GRAPHS, equationWorksheetTypes } from './equation-worksheet'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
@@ -30,7 +30,7 @@ import { MEASUREMENT_TOPIC, TIME_MEASUREMENT_TOPIC, measurementTypes } from './m
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyMultiplicationPicturePractices, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionBlackjackPractice, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_CONVERSION_THEORIES, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_EXPRESSION_THEORIES, ARCHIVED_POWER_THEORIES, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_RELIEF_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
+import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_EQUATION_ADDITION_THEORY, ARCHIVED_ROOT_CUBIC_THEORY, ARCHIVED_CONVERSION_THEORIES, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_EXPRESSION_THEORIES, ARCHIVED_POWER_THEORIES, ARCHIVED_MULTIPLES_COMMON_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_RELIEF_THEORY, ARCHIVED_RELATIVE_OPERATIONS_THEORY, ARCHIVED_ROUNDING_HUNDRED_THEORY, ARCHIVED_SUBTRACTION_FORWARD_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, SUBTRACTION_JUMPS_THEORY } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { DIVISION_PICTURE_MAX_QUESTIONS, divisionPictureInstruction, ILLUSTRATED_DIVISION } from './illustrated-division'
@@ -266,7 +266,7 @@ const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
 
 // Ces types restent résolus par leur identifiant pour les fiches déjà enregistrées.
 const archivedWorksheetPracticeIds = new Set([
-  POWER_CUBES, POWER_CHAINS, POWER_PROBLEMS,
+  POWER_CUBES, POWER_CHAINS, POWER_PROBLEMS, ROOT_CUBES, POWER_ROOT_BOUNDS,
   'nombres-encadrements-et-intervalles', 'nombres-droite-indice-manquant', LEGACY_HEXAGON_ADDITION,
   'estimation-remplacer-nombres-ronds', 'estimation-placer-resultats', 'estimation-nombres-cibles',
   'decimaux-placer-droite', 'decimaux-correspondances', 'decimaux-monnaie-rendue',
@@ -288,7 +288,13 @@ const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES
   return bounds || between ? { ...type, preferredColumns: 2 } : type
 })
 
+const retiredRootExercises = new Set([ROOT_COMBINE, ROOT_ESTIMATE, ROOT_SIGNED])
+
 const archivedMathPractices = [
+  ...rootPracticeTypes.filter(({ id }) => retiredRootExercises.has(id)),
+  ...equationWorksheetTypes.filter(({ id }) => id === EQUATION_GRAPHS),
+  theoryType(ARCHIVED_EQUATION_ADDITION_THEORY, 'equations', mathTheoryUnitForType(ARCHIVED_EQUATION_ADDITION_THEORY)!.label),
+  theoryType(ARCHIVED_ROOT_CUBIC_THEORY, ROOTS_TOPIC, mathTheoryUnitForType(ARCHIVED_ROOT_CUBIC_THEORY)!.label),
   ...archivedPriorityPracticeTypes,
   ...ARCHIVED_POWER_THEORIES.map(id => theoryType(id, 'puissances', mathTheoryUnitForType(id)!.label)),
   t('puissances-10', 'puissances', 'Puissances de 10', 'Écrire 10³ ou 0,01.', 'Écrivez le nombre demandé.', 'ligne'),
@@ -946,8 +952,8 @@ export const exerciseTypes: ExerciseType[] = [
     'ligne', { preferredColumns: 2, preferredCount: 8 }),
 
   t('puissances-calcul', 'puissances', 'Calculer une puissance', 'Calculer 3², 2⁴.', 'Calculez.', 'ligne', { preferredCount: 12, preferredColumns: 3 }),
-  t('puissances-racine', ROOTS_TOPIC, 'Calculer une racine carrée', 'Calculer √81.', 'Calculez.', 'ligne'),
-  ...rootPracticeTypes,
+  t('puissances-racine', ROOTS_TOPIC, 'Calculer une racine carrée', 'Calculer √81.', 'Calculez.', 'ligne', { preferredCount: 12, preferredColumns: 3 }),
+  ...rootPracticeTypes.filter(({ id }) => !retiredRootExercises.has(id)),
   t(PRIORITIES_EXERCISE, PRIORITIES_TOPIC, 'Calculer dans le bon ordre', 'Calculer une expression avec des signes de groupement.',
     'Calculez en respectant les priorités. Écrivez les étapes de votre calcul.', 'ligne', { preferredColumns: 1, preferredCount: 5, maxCount: 100 }),
   ...priorityPracticeTypes,
@@ -970,7 +976,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('equations-deux-cotes', 'equations', 'Inconnue des deux côtés', 'Résoudre 3x + 2 = x + 10.', 'Résolvez l’équation. Écrivez le développement, puis la valeur de x.', 'ligne', { preferredColumns: 1 }),
   t('equations-fractions', 'equations', 'Avec fractions', 'Résoudre x/2 + 3 = 7.', 'Résolvez l’équation. Écrivez le développement, puis la valeur de x.', 'ligne', { preferredColumns: 1 }),
   t('equations-systeme', 'equations', 'Systèmes à deux inconnues', 'Deux équations, deux inconnues.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
-  ...equationWorksheetTypes,
+  ...equationWorksheetTypes.filter(({ id }) => id !== EQUATION_GRAPHS),
 
   t('figures-nommer', 'figures', 'Nommer des figures', 'Reconnaître des figures planes de différentes tailles et orientations.', 'Écrivez le nom de chaque figure.', 'geo',
     { preferredColumns: 2, preferredCount: SCHOOL_NAMING_COUNT, maxCount: SCHOOL_NAMING_COUNT }),

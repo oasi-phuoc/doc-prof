@@ -1,3 +1,4 @@
+import { DraftCorrection } from './draft-correction'
 import type { ReactNode } from 'react'
 import { formatRelative } from '@/math/relative-practice'
 import { fmt, fmtOperand } from '@/math/column-arith'
@@ -366,7 +367,6 @@ export function AlgebraRow({
   const development =
     item.development ?? (item.calcAnswer ? item.calcAnswer.split('\n').filter(Boolean) : [])
   const operations = item.operations ?? []
-  const padCorrection = development.length > 0 || (show && !answerBelow && Boolean(item.calcAnswer || item.answer))
 
   return (
     <div className={`algebra-stack${number ? ' has-expression-number' : ''}`}>
@@ -394,15 +394,13 @@ export function AlgebraRow({
         </>}
       </div>
       <div
-        className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}${
-          show && padCorrection ? ' has-correction' : ''
-        }`}
+        className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`}
         aria-label="Zone de brouillon"
       >
         {show && development.length > 0 ? (
-          <AlgebraDevelopmentLines lines={development} operations={operations} />
+          <DraftCorrection><AlgebraDevelopmentLines lines={development} operations={operations} /></DraftCorrection>
         ) : show && !answerBelow && (item.calcAnswer || item.answer) ? (
-          <strong className="filled-answer draft-pad-answer">{item.calcAnswer ?? item.answer}</strong>
+          <DraftCorrection><strong className="filled-answer draft-pad-answer">{item.calcAnswer ?? item.answer}</strong></DraftCorrection>
         ) : null}
       </div>
       {answerBelow && <AlgebraResponseBelow answer={answerLabel} mode={mode} />}

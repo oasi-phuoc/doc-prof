@@ -151,6 +151,7 @@ export const ItemView = memo(function ItemView({
   santeVocabulary = false,
   schoolVocabulary = false,
   mathInstructions = false,
+  expandReadingChart = false,
   mathAnswerColor,
   mathStudyLayout = false,
   studyTheory = false,
@@ -210,6 +211,7 @@ export const ItemView = memo(function ItemView({
   santeVocabulary?: boolean
   schoolVocabulary?: boolean
   mathInstructions?: boolean
+  expandReadingChart?: boolean
   mathAnswerColor?: string
   mathStudyLayout?: boolean
   studyTheory?: boolean
@@ -366,7 +368,7 @@ export const ItemView = memo(function ItemView({
     Boolean(item.spatialReasoning) ||
     Boolean(item.hideItemNumber) ||
     item.worksheetPractice?.percentage?.kind === 'collection' ||
-    (item.worksheetPractice?.power?.kind === 'square' && !item.worksheetPractice.power.root) ||
+    item.worksheetPractice?.power?.kind === 'square' ||
     Boolean(item.relativeTemperature) ||
     Boolean(item.problemStudy) ||
     item.cscTask?.kind === 'large-count' ||
@@ -483,7 +485,7 @@ export const ItemView = memo(function ItemView({
         {item.counting && <CountingActivityView activity={item.counting} show={mode === 'answers'} />}
         {item.measurementWorkshop && <MeasurementWorkshopView activity={item.measurementWorkshop} show={mode === 'answers'} draftGrid={draftGrid} />}
         {item.worksheetPractice && <WorksheetPracticeView powerColumnSample={powerColumnSample} activity={item.worksheetPractice} show={mode === 'answers'} />}
-        {item.readingChart && <ReadingChartView chart={item.readingChart} show={mode === 'answers'} />}
+        {item.readingChart && <ReadingChartView chart={item.readingChart} show={mode === 'answers'} expand={expandReadingChart} />}
         {item.mentalPractice && <MentalPracticeView activity={item.mentalPractice} show={mode === 'answers'} />}
         {item.pictureMath && <ArithmeticPictureView activity={item.pictureMath} answer={item.answer} show={mode === 'answers'} />}
         {item.measurement && <MeasurementPictureView activity={item.measurement} answer={item.answer} show={mode === 'answers'} />}

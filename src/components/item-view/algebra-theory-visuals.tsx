@@ -32,6 +32,8 @@ export const algebraTheoryVisuals: Readonly<Record<string, ReactNode>> = {
   'puissances-situations-theorie': <Examples formulas={['3 caisses → 3 boîtes par caisse → 3 jetons par boîte', '3 × 3 × 3 = 3³ = 27 jetons']} />,
   'puissances-simplifier-theorie': <Examples formulas={['x² × x³ = x⁵', 'x⁵ ÷ x² = x³ si x est non nul', '(x²)³ = x⁶']} />,
   'racines-encadrer-theorie': <Examples formulas={['4² = 16', '16 < 20 < 25', '5² = 25', '4 < √20 < 5']} />,
+  'racines-calculs-theorie': <Examples formulas={['√(10 − 1) = √9 = 3', '2 + 3 × √9 = 11', '∛64 = 4 car 4³ = 64']} />,
+  'racines-simplifier-theorie': <Examples formulas={['√12 = √(4 × 3) = 2√3', '√27 = 3√3', '2√3 + 3√3 = 5√3']} />,
   'racines-cubiques-theorie': <Examples formulas={['3 couches · 9 cubes par couche', '3 × 3 × 3 = 27', '∛27 = 3']} />,
   'fractions-priorites-theorie': <Examples formulas={['1/2 + 1/3 × 3/4', '= 1/2 + 1/4', '= 2/4 + 1/4', '= 3/4']} />,
   'expressions-ecriture-theorie': <ExpressionIllustration practice={{ kind: 'bags', bags: 3, counters: 4 }} mode="answers" />,

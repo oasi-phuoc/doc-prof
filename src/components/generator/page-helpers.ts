@@ -1,3 +1,4 @@
+import { PRIORITY_PLACE_GROUPS, priorityPlacementDefaults } from '@/math/priority-calculation'
 import { logistiqueType } from '@/logistique/catalog'
 import { isSanteType } from '@/sante/types'
 import { SANTE_BODY_LISTEN_TYPE, santePracticeForType } from '@/sante/catalog'
@@ -674,6 +675,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
       ? resizeOralAnswerModes(prev?.oralAnswerModes, 4)
       : undefined,
     ...(tcfPeSlotDefaults(type.id, tcfNiveauFromDifficulty(prev?.difficulty)) ?? {}),
+    ...(type.id === PRIORITY_PLACE_GROUPS && priorityPlacementDefaults(prev?.exerciseType === type.id ? prev.numeracyVariant : undefined)),
   }
 }
 
