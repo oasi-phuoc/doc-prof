@@ -2,8 +2,8 @@
   "date": "2026-12-14",
   "lot": 4,
   "objectif": 100,
-  "imagesValidées": 75,
-  "imagesRestantes": 25,
+  "imagesValidées": 84,
+  "imagesRestantes": 16,
   "sujetsComplets": [
     "gram-po-c2-08",
     "gram-po-c2-09",
@@ -16,7 +16,12 @@
     "gram-po-c3-06",
     "gram-po-c3-07",
     "gram-po-c3-09",
-    "gram-po-c3-10"
+    "gram-po-c3-10",
+    "gram-po-c4-01",
+    "gram-po-c4-02",
+    "gram-po-c4-03",
+    "gram-po-c4-04",
+    "gram-po-c4-05"
   ],
   "sujets": [
     {
@@ -554,10 +559,15 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "ff58d04c081f7c1bad118f5d871bba75ac3bcb7bfde7b06faae77ec947e75dd7"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-01-04.webp",
+          "alt": "Elles regardent la neige ensemble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "30fca4bb29bec8d5d36254c4e53588f2882d68d520f8beab29455bf20c6f3cef"
         }
-      ],
-      "plansManquants": [
-        4
       ]
     },
     {
@@ -583,11 +593,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "7d99e557ff0288fbb2c7e6cd6d0a49bdbdbaccccc04e8ff0bf1e7a4440fd3980"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-02-03.webp",
+          "alt": "Son camarade regarde le dessin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "82c5a1ac66581dfb97b94c29c7547ccee00b295abfa9f616b40f8d64eb539dca"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-02-04.webp",
+          "alt": "Ils affichent le dessin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "31a85d3a9ab84dc27057fea60e565b5b9e26c91e86d8080752b8dbdcf8c13eb4"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -613,11 +635,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "cc77eefe8da41158549a6719473ceef63f89618aabc50a6c84b99f9f631ef9bd"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-03-03.webp",
+          "alt": "Un ami s’approche pour l’aider.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6903a1a9eea62adf082c0304db5f9c14a212aedeffd0a2b9625e26d3560519cf"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-03-04.webp",
+          "alt": "Ils portent le sac ensemble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "286b411b373a8c7bd54020eae5cdea048e8bd3e8eebcdfcffe6157bcd7c856ab"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -643,11 +677,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "05af369d61775ca77180b29aa94c68a4f3666554c06c15cb6506322a912151a7"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-04-03.webp",
+          "alt": "Les proches se rapprochent du gâteau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b9b0dce79c09f2144a71157a23ac456dcc4184babec1deb91b4ede061ffc54d9"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-04-04.webp",
+          "alt": "Ils admirent le gâteau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "94f91ce70f9081a408129a472e436f34739bf0c4c2e95ceaa052687ead14ad2f"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -673,11 +719,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "4038df990eb4f6fa6d30e1551c0a3b29aab8c7eb2bc54a8fbb2f2e7ded33ffd8"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-05-03.webp",
+          "alt": "Il ouvre la fenêtre de la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "38481c971d8519125d77c745d367ad8673311aaea998f650c4023aa7bf052eb4"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c4-05-04.webp",
+          "alt": "Ils s’installent près de la fenêtre ouverte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "07eba42b956b7dfab408e584e0ccc79819eeec254d0ec0c1f262291bf99c3f4d"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -939,6 +997,11 @@
     "gram-po-c3-06",
     "gram-po-c3-07",
     "gram-po-c3-09",
-    "gram-po-c3-10"
+    "gram-po-c3-10",
+    "gram-po-c4-01",
+    "gram-po-c4-02",
+    "gram-po-c4-03",
+    "gram-po-c4-04",
+    "gram-po-c4-05"
   ]
 }

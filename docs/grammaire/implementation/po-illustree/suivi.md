@@ -48,9 +48,9 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 **Troisième lot terminé.** 100 nouvelles illustrations pour 25 sujets A1 sur les verbes pronominaux, les questions fermées et les questions ouvertes. [Registre du troisième lot](po-illustree-lot-images-03.json)
 
-**Quatrième lot en cours.** 75 illustrations vérifiées sur 100. Il reste 25 scènes pour compléter 13 séries A1. [Registre du quatrième lot](po-illustree-lot-images-04.json)
+**Quatrième lot en cours.** 84 illustrations vérifiées sur 100. Il reste 16 scènes pour compléter huit séries A1. [Registre du quatrième lot](po-illustree-lot-images-04.json)
 
-**Reprise du 15 décembre.** La branche publiée à `9758f11` contient 146 des 332 sujets du chantier. Cinq nouvelles séries sur les trajets et douze séries reconstituées à partir des plans publiés portent le total accessible à 163. Parmi les 169 sujets qui restent à intégrer dans cette copie, 34 avaient été vérifiés dans les commits locaux jusqu’à `d25a5ac`. Le redémarrage du Cloud a effacé leur volume temporaire. [Registre des prépositions et adverbes de lieu](po-illustree-e6-medias.json)
+**Reprise du 15 décembre.** La branche publiée à `9758f11` contient 146 des 332 sujets du chantier. Cinq nouvelles séries sur les trajets et dix-sept séries reconstituées à partir des plans publiés portent le total accessible à 168. Parmi les 164 sujets qui restent à intégrer dans cette copie, 29 avaient été vérifiés dans les commits locaux jusqu’à `d25a5ac`. Le redémarrage du Cloud a effacé leur volume temporaire. [Registre des prépositions et adverbes de lieu](po-illustree-e6-medias.json)
 
 **Revue des bras et des mains.** Deux scènes sont marquées « À modifier ». [Détail des retouches](audit-mains-lots-01-04.md)
 
@@ -91,7 +91,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [La phrase exclamative](exclamation.md#c4) | P2 | 5 / 5 / 0 | Illustrer et vérifier les 5 sujets restants | Intégré 5/10 · [Registre du quatrième lot](po-illustree-lot-images-04.json) | Réaction visible et exclamation naturelle | [Scènes A2](po-illustree-a2-nouvelles-scenes.json) |
+| [La phrase exclamative](exclamation.md#c4) | P2 | 5 / 5 / 0 | Disponible dans le générateur | Intégré 10/10 · [Registre du quatrième lot](po-illustree-lot-images-04.json) | Réaction visible et exclamation naturelle | [Scènes A2](po-illustree-a2-nouvelles-scenes.json) |
 
 ### [Parler d’une activité](activite.md)
 

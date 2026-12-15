@@ -7023,5 +7023,462 @@
         }
       ]
     }
+  ],
+  "gram-ex-c4-curriculum-p": [
+    {
+      "id": "gram-po-c4-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "La première neige\nDeux personnes découvrent que la neige est tombée.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Exprimez votre surprise avec « Quelle… ! ».",
+      "answers": [
+        "Elle ouvre les rideaux et découvre la neige. Elle appelle son amie. Elles regardent la cour ensemble.",
+        "« Quelle surprise ! Il a neigé ! »\n« Regarde comme la cour est blanche ! »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une exclamation adaptée."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/exclamation.md",
+        "typeId": "gram-ex-c4-curriculum-p",
+        "position": 17,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-c4-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/7772d6b5dfea9dd92e8afe47e46cc3e727a124d6ca07c8d44b221bb13550ee6b.webp",
+          "sha256": "7772d6b5dfea9dd92e8afe47e46cc3e727a124d6ca07c8d44b221bb13550ee6b",
+          "alt": "Une personne ouvre les rideaux.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/6d48580100ac4737c667265b9b9fabe4ffeaa5acf8d33c4d6ed081e539fcdf42.webp",
+          "sha256": "6d48580100ac4737c667265b9b9fabe4ffeaa5acf8d33c4d6ed081e539fcdf42",
+          "alt": "Elle découvre une cour blanche.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/ff58d04c081f7c1bad118f5d871bba75ac3bcb7bfde7b06faae77ec947e75dd7.webp",
+          "sha256": "ff58d04c081f7c1bad118f5d871bba75ac3bcb7bfde7b06faae77ec947e75dd7",
+          "alt": "Elle appelle son amie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/30fca4bb29bec8d5d36254c4e53588f2882d68d520f8beab29455bf20c6f3cef.webp",
+          "sha256": "30fca4bb29bec8d5d36254c4e53588f2882d68d520f8beab29455bf20c6f3cef",
+          "alt": "Elles regardent la neige ensemble.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c4-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un dessin terminé\nUne élève montre son dessin terminé.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Réagissez avec « Quel… ! » ou « Que… ! ».",
+      "answers": [
+        "Elle pose les crayons et montre le dessin. Son camarade le regarde. Ils l’affichent.",
+        "« Quel beau dessin ! »\n« Merci. On l’affiche ? »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une exclamation adaptée."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/exclamation.md",
+        "typeId": "gram-ex-c4-curriculum-p",
+        "position": 18,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-c4-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/b9efac14c5427cbf794c90f905544e1d3d8b78dc3c34b24051546d80110b1a44.webp",
+          "sha256": "b9efac14c5427cbf794c90f905544e1d3d8b78dc3c34b24051546d80110b1a44",
+          "alt": "Une élève pose les crayons.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/7d99e557ff0288fbb2c7e6cd6d0a49bdbdbaccccc04e8ff0bf1e7a4440fd3980.webp",
+          "sha256": "7d99e557ff0288fbb2c7e6cd6d0a49bdbdbaccccc04e8ff0bf1e7a4440fd3980",
+          "alt": "L’élève soulève la feuille pour montrer le dessin des deux bateaux.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/82c5a1ac66581dfb97b94c29c7547ccee00b295abfa9f616b40f8d64eb539dca.webp",
+          "sha256": "82c5a1ac66581dfb97b94c29c7547ccee00b295abfa9f616b40f8d64eb539dca",
+          "alt": "Son camarade regarde le dessin.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/31a85d3a9ab84dc27057fea60e565b5b9e26c91e86d8080752b8dbdcf8c13eb4.webp",
+          "sha256": "31a85d3a9ab84dc27057fea60e565b5b9e26c91e86d8080752b8dbdcf8c13eb4",
+          "alt": "Ils affichent le dessin.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-02-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c4-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un sac très lourd\nUne personne essaie de soulever un gros sac.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Exprimez votre surprise devant le poids.",
+      "answers": [
+        "Elle prend le sac et peine à le soulever. Un ami la rejoint et ils le portent ensemble.",
+        "« Que ce sac est lourd ! »\n« Je t’aide. On le porte à deux. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une exclamation adaptée."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/exclamation.md",
+        "typeId": "gram-ex-c4-curriculum-p",
+        "position": 19,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-c4-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/dbe85de34de8db8c432789c7cd9b2088abf90cc7ebdb0012697ff473d092a779.webp",
+          "sha256": "dbe85de34de8db8c432789c7cd9b2088abf90cc7ebdb0012697ff473d092a779",
+          "alt": "Une personne prend un sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/cc77eefe8da41158549a6719473ceef63f89618aabc50a6c84b99f9f631ef9bd.webp",
+          "sha256": "cc77eefe8da41158549a6719473ceef63f89618aabc50a6c84b99f9f631ef9bd",
+          "alt": "Elle peine à le soulever.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/6903a1a9eea62adf082c0304db5f9c14a212aedeffd0a2b9625e26d3560519cf.webp",
+          "sha256": "6903a1a9eea62adf082c0304db5f9c14a212aedeffd0a2b9625e26d3560519cf",
+          "alt": "Un ami s’approche pour l’aider.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/286b411b373a8c7bd54020eae5cdea048e8bd3e8eebcdfcffe6157bcd7c856ab.webp",
+          "sha256": "286b411b373a8c7bd54020eae5cdea048e8bd3e8eebcdfcffe6157bcd7c856ab",
+          "alt": "Ils portent le sac ensemble.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c4-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un gâteau d’anniversaire\nUn gâteau arrive sur la table pour un anniversaire.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Faites un compliment sur le gâteau.",
+      "answers": [
+        "Il ouvre la boîte et pose le gâteau. Ses proches se rapprochent et réagissent.",
+        "« Quel beau gâteau ! »\n« Oui, il a l’air délicieux. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une exclamation adaptée."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/exclamation.md",
+        "typeId": "gram-ex-c4-curriculum-p",
+        "position": 20,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-c4-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/8ab89d8f348eeb641f2a68640a700724c18a88d60af23e047e24294e5f7021cd.webp",
+          "sha256": "8ab89d8f348eeb641f2a68640a700724c18a88d60af23e047e24294e5f7021cd",
+          "alt": "Un adulte ouvre une boîte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/05af369d61775ca77180b29aa94c68a4f3666554c06c15cb6506322a912151a7.webp",
+          "sha256": "05af369d61775ca77180b29aa94c68a4f3666554c06c15cb6506322a912151a7",
+          "alt": "Il pose au milieu de la table le gâteau aux fraises et ses bougies.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/b9b0dce79c09f2144a71157a23ac456dcc4184babec1deb91b4ede061ffc54d9.webp",
+          "sha256": "b9b0dce79c09f2144a71157a23ac456dcc4184babec1deb91b4ede061ffc54d9",
+          "alt": "Les proches se rapprochent du gâteau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/94f91ce70f9081a408129a472e436f34739bf0c4c2e95ceaa052687ead14ad2f.webp",
+          "sha256": "94f91ce70f9081a408129a472e436f34739bf0c4c2e95ceaa052687ead14ad2f",
+          "alt": "Ils admirent le gâteau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-c4-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Il fait chaud dans la salle\nDeux élèves entrent dans une salle où il fait chaud.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites « Qu’est-ce qu’il fait chaud ! » ou une autre exclamation.",
+      "answers": [
+        "Ils entrent. Elle enlève sa veste et il ouvre la fenêtre. Ils s’installent.",
+        "« Qu’est-ce qu’il fait chaud ! »\n« J’ouvre la fenêtre. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève formule une exclamation adaptée."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/exclamation.md",
+        "typeId": "gram-ex-c4-curriculum-p",
+        "position": 21,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-c4-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/6062eccd3a1895697fbb0429fb1cfeb80ad815a2ab80234ae4d343be9406c1ba.webp",
+          "sha256": "6062eccd3a1895697fbb0429fb1cfeb80ad815a2ab80234ae4d343be9406c1ba",
+          "alt": "Deux élèves entrent dans une pièce ensoleillée.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/4038df990eb4f6fa6d30e1551c0a3b29aab8c7eb2bc54a8fbb2f2e7ded33ffd8.webp",
+          "sha256": "4038df990eb4f6fa6d30e1551c0a3b29aab8c7eb2bc54a8fbb2f2e7ded33ffd8",
+          "alt": "L’un enlève sa veste.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/38481c971d8519125d77c745d367ad8673311aaea998f650c4023aa7bf052eb4.webp",
+          "sha256": "38481c971d8519125d77c745d367ad8673311aaea998f650c4023aa7bf052eb4",
+          "alt": "Il ouvre la fenêtre de la salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-c4-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/07eba42b956b7dfab408e584e0ccc79819eeec254d0ec0c1f262291bf99c3f4d.webp",
+          "sha256": "07eba42b956b7dfab408e584e0ccc79819eeec254d0ec0c1f262291bf99c3f4d",
+          "alt": "Ils s’installent près de la fenêtre ouverte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-c4-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-lot-images-04.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    }
   ]
 }
