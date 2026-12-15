@@ -1,0 +1,89 @@
+{
+  "lot": "Le moment",
+  "sujets": [
+    {
+      "id": "gram-po-e2-01",
+      "niveau": "A1",
+      "titre": "Un atelier le mardi",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-01-01.webp",
+          "alt": "Deux amies ouvrent le programme dans le centre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cae48e1bf4f5cbea2002f574881b023ad165743e8fb2af8627ecd59509ffe334"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-01-02.webp",
+          "alt": "L’une trouve l’atelier de peinture, indiqué le mardi à 14 heures.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9de841283fedc40fb600006e7fae608cf4aa017e7bbfc6b34c9d9c257214532f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-01-03.webp",
+          "alt": "Elle montre la date et l’heure de l’atelier à son amie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d00d60e93f68bbb774a9e849673e192a9c3ffb41780df3aa5c2891b093579855"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-01-04.webp",
+          "alt": "Les deux amies entourent le mardi sur le calendrier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cb202b9958f92029effe9cf8ea11f393fb23ce70fe3ce9a07ed60c24a23ddc83"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e2-02",
+      "niveau": "A1",
+      "titre": "Le bus de huit heures",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-02-01.webp",
+          "alt": "Un voyageur regarde sa montre devant l’arrêt de bus.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "57ca36c650e06390160fc63e7d0da1bfccf853664b856148079bc72098f88ef4"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-02-02.webp",
+          "alt": "Il pose une question à une personne qui attend près de l’horaire de 8 heures.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d745f26bc0533d5bfdcbc1b325d90363ade243c0964ec9b641783ae1b4fc1a35"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-02-03.webp",
+          "alt": "Le bus arrive à l’arrêt.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7563d4128e2d1c7ead242e1e9d4bf262ada08031c48ab3321b6197cadc7b27df"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e2-02-04.webp",
+          "alt": "Devant la porte ouverte, le voyageur vérifie l’heure avant de monter.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7cd0f162eaeba6860256dedeb363c3d1b7c921bb3fa76c54984c06378df8b5a0"
+        }
+      ]
+    }
+  ]
+}
