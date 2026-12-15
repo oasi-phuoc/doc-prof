@@ -801,14 +801,14 @@ const otherWorksheetPracticeTypes: ExerciseType[] = Object.entries(definitions).
 export const worksheetPracticeTypes = [...otherWorksheetPracticeTypes, numberCrosswordExercise, fractionPrioritiesType,
   ...percentagePracticeTypes, ...powerTemplateTypes, ...powerPracticeTypes, ...operationPropertyTypes, ...pythagorasTypes, ...visualShapesTypes]
 
-export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty, range?: NumberRange, variant?: string): MathItem[] | undefined {
+export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty, range?: NumberRange, variant?: string, templateRng?: Rng): MathItem[] | undefined {
   if (isPercentagePractice(type)) return percentagePracticeItems(type, count, rng, level, variant)
   if (isOperationPropertyPractice(type)) return operationPropertyItems(type, count, rng, level, variant)
   if (isVisualShapesPractice(type)) return visualShapesItems(type, count, rng)
   if (isPythagorasPractice(type)) return pythagorasItems(type, count, rng, level, variant, range)
   if (isPowerPractice(type)) return powerPracticeItems(type, count, rng, level, variant)
   if (isPowerTemplate(type)) return powerTemplateItems(type, count, rng, level)
-  if (type === FRACTION_PRIORITIES) return fractionPriorityItems(count, rng, level, variant ?? '1')
+  if (type === FRACTION_PRIORITIES) return fractionPriorityItems(count, rng, level, templateRng)
   if (type === NUMBER_CROSSWORDS) {
     const series = numberCrosswordSeries(variant === 'aleatoire' ? int(rng, 1, NUMBER_CROSSWORDS_COUNT) : Number(variant ?? '1'))
     return [{ layout: 'picture-math', hideItemNumber: true, worksheetPractice: { numberCrossword: series }, answer: numberCrosswordAnswers(series) }]

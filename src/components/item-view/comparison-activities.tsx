@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { renderWorksheetNumerals } from '@/components/sheet-copy'
 import { comparisonSelectionLayout, COMPARISON_ASSETS, COMPARISON_PORTRAIT_LIMIT, type ComparisonActivity } from '@/math/comparison'
 import { ChoiceNumber, PictureAnswer, PictureSprite } from './picture-elements'
 
@@ -102,11 +103,11 @@ export function ComparisonActivityView({ activity, prompt, answer, show }: {
     </div>
   }
   if ('cards' in activity) return <div className="picture-lotto">
-    <p><strong>Nombres proposés</strong> {activity.numbers.join('  –  ')}</p>
+    <p><strong>Nombres proposés</strong> {renderWorksheetNumerals(activity.numbers.join('  –  '))}</p>
     <div className="picture-lotto-cards">{activity.cards.map(({ name, groups }) =>
       <section className="picture-lotto-card" key={name}><h4>Carte de {name}</h4>
         <div className="picture-lotto-groups">{groups.map(({ label, matches }) =>
-          <div key={label}><div>{label}</div><strong>{show && matches.join(' · ')}</strong></div>)}</div>
+          <div key={label}><div>{renderWorksheetNumerals(label)}</div><strong>{show && matches.join(' · ')}</strong></div>)}</div>
       </section>)}</div>
     <p>Qui place le plus de nombres&nbsp;?</p>
     <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? answer : '\u00a0'}</span>

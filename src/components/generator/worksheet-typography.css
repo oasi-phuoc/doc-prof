@@ -842,5 +842,31 @@
   --fraction-outline: #000;
 }
 
-.common-number-equation{display:grid;grid-template-columns:4em 7em 1em minmax(3em,1fr);align-items:center;column-gap:.35em}
+.common-number-equation{
+  display:grid;align-items:center;
+  grid-template-columns:max-content minmax(0,calc(var(--common-number-arguments-width, 7em) + 15px)) max-content minmax(2em,1fr)
+}
+.common-number-arguments{padding-inline:5px 10px;text-align:end;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.common-number-equals{margin-inline-end:10px}
 [data-worksheet-domain="algèbre"] :is(.activity-count-answer,.common-number-list-box,.picture-place-aligned .picture-answer,.fraction-read-answer){border-radius:.65mm}
+
+[data-worksheet-domain="algèbre"] .exercise-block{--worksheet-digit-weight:700}
+[data-worksheet-domain="algèbre"] .exercise-block :is(
+  .worksheet-numeral, .alg-num, .fraction-num, .fraction-den, .digit-cell, .digit-comma, .eq-num, .math-number-tick-label,
+  .encadrement-mid, .place-value-num, .order-given-term, .numeracy-sequence-cells > span, .numeracy-axis-tick > span,
+  .sum-bubble, .fishing-calculation, .picture-bee text, .decompose-given, .missing-number-equation,
+  .missing-number-options > span, .subtraction-target, .picture-maze-grid > span, .picture-key-tag,
+  .picture-pirate-scroll-content li, .picture-parcel > span, .picture-match-card, .picture-order-given,
+  .practice-comma-digit, .practice-equal-results > li, .practice-track-entries > span, .practice-crossed-cell,
+  .multiply-dessert-example, .ladybug-leaf > span, .common-number-list-box, .math-expression-area th,
+  .picture-number-line text, .practice-number-track text, .practice-mosaic td, .practice-percentage-table td,
+  .algebra-table-value, .math-function-graph text
+){font-weight:700}
+
+:is([data-exercise-type^="fractions-"], [data-exercise-type^="math-theorie-fractions-"], [data-exercise-type="math-glossaire-fractions"]) .fraction-stack{
+  --fraction-bar-color:#000
+}
+:is([data-exercise-type^="fractions-"], [data-exercise-type^="math-theorie-fractions-"], [data-exercise-type="math-glossaire-fractions"])
+  :is(.fraction-stack:is(.fraction-answer,.fraction-answer-blank), :is(.filled-answer,.answer-line-field.filled,.fraction-priority-working .is-final) .fraction-stack){
+  --fraction-bar-color:var(--purple)
+}

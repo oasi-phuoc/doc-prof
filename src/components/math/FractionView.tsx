@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { renderWorksheetNumerals } from '@/components/sheet-copy'
 
 const FRAC_TOKEN = /^(?:[-−]?(?:[A-Za-z]|\d+))\s*\/\s*([-−]?\d+)$/
 
@@ -31,7 +32,7 @@ export function FractionStack({
 export function FractionView({ value, className = '' }: { value: string; className?: string }) {
   const trimmed = value.trim()
   const match = FRAC_TOKEN.exec(trimmed)
-  if (!match) return <span className={className}>{displaySigned(value)}</span>
+  if (!match) return <span className={className}>{renderWorksheetNumerals(displaySigned(value))}</span>
   const slash = trimmed.indexOf('/')
   const num = displaySigned(trimmed.slice(0, slash).trim())
   const den = displaySigned(trimmed.slice(slash + 1).trim())
@@ -87,7 +88,7 @@ export function renderMathText(
     if (/^□\/\d+$/.test(part)) {
       const den = part.slice(2)
       return (
-        <span className="fraction-stack" key={index} aria-label={`trou sur ${den}`}>
+        <span className="fraction-stack fraction-answer" key={index} aria-label={`trou sur ${den}`}>
           <span className="fraction-num">
             <span className="frac-write-slot">{blankContent ?? '\u00a0'}</span>
           </span>
@@ -99,7 +100,7 @@ export function renderMathText(
     if (/^[-−]?\d+\/□$/.test(part)) {
       const num = displaySigned(part.slice(0, part.indexOf('/')))
       return (
-        <span className="fraction-stack" key={index} aria-label={`${num} sur trou`}>
+        <span className="fraction-stack fraction-answer" key={index} aria-label={`${num} sur trou`}>
           <span className="fraction-num">{num}</span>
           <span className="fraction-bar" />
           <span className="fraction-den">
@@ -111,6 +112,6 @@ export function renderMathText(
     if (/^[-−]?(?:[A-Za-z]|\d+)\/[-−]?\d+$/.test(part)) {
       return <FractionView key={index} value={part} />
     }
-    return <span key={index}>{part}</span>
+    return <span key={index}>{renderWorksheetNumerals(part)}</span>
   })
 }

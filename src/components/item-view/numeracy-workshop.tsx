@@ -1,4 +1,4 @@
-import { renderActivityPrompt, renderSheetCopy } from '@/components/sheet-copy'
+import { renderActivityPrompt, renderSheetCopy, renderWorksheetNumerals } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
 import { beamConnections, classifyNumbers, extremeWorkshopNumber, FROG_COLORS, sortedWorkshopNumbers, squareCollection, type NumberWorkshop } from '@/math/numeracy-workshop'
 import { boundsItem } from '@/math/number-intervals'
@@ -214,7 +214,7 @@ function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>;
       <div className="numeracy-frogs">
         {FROG_COLORS.map(({ name }, index) => <figure key={name}>
           <img data-frog={name} src={COUNT_PICTURES.frog} alt={`Grenouille ${name}`} />
-          <figcaption>{data.clues?.[index]?.split(' · ').at(-1)}</figcaption>
+          <figcaption>{renderWorksheetNumerals(data.clues?.[index]?.split(' · ').at(-1) ?? '')}</figcaption>
         </figure>)}
       </div>
       <div className="numeracy-fly-frame" role="group" aria-label="Mouches à colorier">
@@ -272,7 +272,7 @@ function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>;
       {data.options.map(({text},i)=><b key={i} style={{left:positions[i]![0]+'%',top:positions[i]![1]+'%'}}>{text}</b>)}
     </div> : <div className="numeracy-chips">{data.options.map(({text,color,match},i)=><b key={i} data-match={solved&&match||undefined}
       style={solved&&color?{background:color}:undefined}>{text}</b>)}</div>}
-    {data.rows?.map(({text,answer},i)=><div className="numeracy-prompt-row" key={i}><span>{text}</span>{blank(answer,solved)}</div>)}
+    {data.rows?.map(({text,answer},i)=><div className="numeracy-prompt-row" key={i}><span>{renderWorksheetNumerals(text)}</span>{blank(answer,solved)}</div>)}
   </div>
 }
 
@@ -309,7 +309,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
           <td className="numeracy-tag-checkbox" data-solution={solved && match || undefined}>
             <span aria-hidden data-worksheet-checked={solved && match || undefined} />
           </td>
-          <td data-solution={solved && match || undefined}>{text}</td>
+          <td data-solution={solved && match || undefined}>{renderWorksheetNumerals(text)}</td>
         </tr>)}</tbody>
       </table>
     </div>

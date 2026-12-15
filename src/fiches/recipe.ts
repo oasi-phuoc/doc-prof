@@ -20,6 +20,7 @@ import { REDUCTION_EXERCISE, reductionVariant } from '@/math/reduction-practice'
 import { expressionEvaluationVariant, isExpressionEvaluation } from '@/math/evaluate-expressions'
 import { PRIORITY_PLACE_GROUPS, PRIORITY_REWRITE } from '@/math/priority-calculation'
 import { priorityCalculationVariant } from '@/math/priority-calculation-templates'
+import { FRACTION_PRIORITIES } from '@/math/fraction-priorities'
 import { POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_THEORY, PRIORITIES_TOPIC, ROOT_SQUARES, ROOTS_TOPIC } from '@/math/power-practice'
 import { normalizeLegacyMentalBlock, normalizeLegacyPyramidBlock } from '@/math/arithmetic-pictures'
 import type { Domain, PageConfig } from '@/math/types'
@@ -138,6 +139,7 @@ function migrateArithmeticSettings<T extends import('@/math/types').ExerciseBloc
       numberDecimals: migrated.numberDecimals ?? (migrated.numeracyVariant === 'decimaux' ? true : undefined),
     }
   }
+  if (migrated.exerciseType === FRACTION_PRIORITIES) return { ...migrated, numeracyVariant: undefined }
   if (migrated.exerciseType === PRIORITIES_THEORY) return { ...migrated, topic: PRIORITIES_TOPIC }
   if (migrated.exerciseType === REDUCTION_EXERCISE) return { ...migrated, numeracyVariant: reductionVariant(migrated.numeracyVariant) }
   if (isExpressionEvaluation(migrated.exerciseType)) {

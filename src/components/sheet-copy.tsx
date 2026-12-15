@@ -38,13 +38,19 @@ export function parseListLine(line: string): ListLine | null {
   return null
 }
 
+export function renderWorksheetNumerals(text: string): ReactNode {
+  if (!/[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]/u.test(text)) return text
+  return text.split(/([0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)/u).map((part, index) =>
+    index % 2 ? <span className="worksheet-numeral" key={index}>{part}</span> : part)
+}
+
 /** Marqueurs `[[em]]` et `[[bell]]` dans une consigne ou un texte. */
 function renderInline(text: string, boldVerbs = false, math = false): ReactNode {
   const plain = (value: string) => {
     if (!boldVerbs) return value
     return activityWordParts(value).map(({ text: part, bold }, index) =>
       bold ? <strong key={index} data-instruction-color={math ? instructionColor(part) : undefined}>{part}</strong>
-        : math ? <Fragment key={index}>{renderMathInstructionWords(part)}</Fragment> : part)
+        : <Fragment key={index}>{math ? renderMathInstructionWords(part) : renderWorksheetNumerals(part)}</Fragment>)
   }
   if (!text.includes('[[') && !text.includes('**')) return plain(text)
   const parts: ReactNode[] = []
@@ -143,7 +149,7 @@ export function renderMathInstructionWords(text: string): ReactNode {
     const color = instructionColor(word)
     return color || imperativeVerbs.has(word)
       ? <strong key={index} data-instruction-color={color}>{part}</strong>
-      : part
+      : <Fragment key={index}>{renderWorksheetNumerals(part)}</Fragment>
   })
 }
 
@@ -161,7 +167,7 @@ export function renderActivityWords(text: string): ReactNode {
 /** For fields that may instead contain an example or a sentence to complete. */
 export function renderActivityPrompt(text?: string): ReactNode {
   if (!text) return text
-  return isActivityPrompt(text) ? renderInline(formalActivityWording(text), true) : text
+  return isActivityPrompt(text) ? renderInline(formalActivityWording(text), true) : renderWorksheetNumerals(text)
 }
 
 export function SheetCopy({ text, boldVerbs }: { text: string; boldVerbs?: boolean }) {

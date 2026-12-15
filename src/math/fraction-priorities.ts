@@ -5,20 +5,41 @@ import { int, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
 export const FRACTION_PRIORITIES = 'fractions-priorites-operatoires'
-export const fractionPrioritiesVariants = { '1': 'Série 1', '2': 'Série 2', '3': 'Série 3', '4': 'Série 4' } as const
+const FRACTION_PRIORITY_LIMIT = 12
 export const fractionPrioritiesType: ExerciseType = {
   id: FRACTION_PRIORITIES, topic: 'fractions', label: 'Priorité des opérations',
   description: 'Calculez avec des fractions, des parenthèses et parfois des puissances.',
   instruction: 'Calculez dans le bon ordre. Écrivez le résultat sous forme de fraction irréductible ou d’entier.',
-  visual: 'texte', preferredCount: 10, maxCount: 12, preferredColumns: 1, supportsNumberRange: false,
+  visual: 'texte', preferredCount: 10, maxCount: FRACTION_PRIORITY_LIMIT, preferredColumns: 1, supportsNumberRange: false,
 }
 
-const series = [
-  ['a + b × c', 'a + b ÷ c', '(a − b) × c', '(a + b) × (c − d)', 'a ÷ (b + c)', 'a × b − A', 'a ÷ b + c', 'A + B × I', '(A)² × b × c', '(a + b) ÷ c'],
-  ['a × b − I', 'a − (b + c)', 'a ÷ b − I', 'a × b + c × d', '(D − a) × b', 'a × b − c', '(a + b) ÷ (c − d)', 'a × b + c', 'A − I × b', '(a − b) × c'],
-  ['(a − b) × c', 'a − b × c', '(a + b) ÷ c', 'a × b + c × d', '(a)³ × b', 'a ÷ (b + c)', '(a − b) × (c + d)', '(I + a) ÷ b', 'a × b − c ÷ d', 'I − (a + b)'],
-  ['a − b × c', '(a + b) × c', 'a + b ÷ c', '(a + b)²', '(a)² × b', 'a ÷ (b + c)', 'a × b − c × d', '(a − b) ÷ (c + d)', 'I × a − b', 'a + (b)³'],
+// a–d : fractions positives, A–B : fractions négatives, I : entier et D : décimal.
+const forms = [
+  'a + b × c', 'a + b ÷ c', '(a − b) × c', '(a + b) × (c − d)', 'a ÷ (b + c)',
+  'a × b − A', 'a ÷ b + c', 'A + B × I', '(A)² × b × c', '(a + b) ÷ c',
+  'a × b − I', 'a − (b + c)', 'a ÷ b − I', 'a × b + c × d', '(D − a) × b',
+  'a × b − c', '(a + b) ÷ (c − d)', 'a × b + c', 'A − I × b',
+  'a − b × c', '(a)³ × b', '(a − b) × (c + d)', '(I + a) ÷ b', 'a × b − c ÷ d',
+  'I − (a + b)', '(a + b) × c', '(a + b)²', '(a)² × b',
+  'a × b − c × d', '(a − b) ÷ (c + d)', 'I × a − b', 'a + (b)³',
+  'a ? (b + c × d)', 'a × (b ? c) − I', '(I − a) ? (b − c)', '(a ? b)² × c',
+  'A × [I + (b ? c)]', '[(a + b) ? c] ÷ d', 'D ? (a × b)', '(I ? a) ÷ (b + c)',
+  '(a − b)³ ? I', '(a + D) ? (b × c)', 'a ? [I − (b ÷ c)]', 'a ÷ [I ? (b × c)]',
+  '(A ? B) + (c ÷ d)', '(a ? b) × (A + I)', '(a + b)² ? (c − d)',
+  'a ? (b − c)²', 'a ? (b + c)³', 'I × [(a ? b) − c]',
+  'D + [a × (b ? c)]', '(a × b) ? (c ÷ d)', '[a + (b ? D)] × c',
+  'a × b ? (c − D)', '(I + a)² ? (b + c)', '(a ? b) × (c − I)',
+  '(a ÷ b)² ? (c + D)', 'I ? (a + b × c)', 'A ? (b − c ÷ d)',
 ] as const
+
+const patterns = forms.flatMap(pattern => pattern.includes('?')
+  ? (['+', '−', '×', '÷'] as const).map(operator => pattern.replace('?', operator))
+  : [pattern])
+
+// Deux expressions qui ne diffèrent que par le nom des nombres ont la même structure.
+export const FRACTION_PRIORITY_TEMPLATES = [...new Map(patterns.map(pattern => [
+  pattern.replace(/[a-d]/g, 'f').replace(/[AB]/g, 'n'), pattern,
+])).values()]
 
 export type FractionPriorityQuestion = { expression: string; development: string[]; answer: string }
 const operators: Record<CalculationOperator, (a: Rational, b: Rational) => Rational> = {
@@ -44,8 +65,24 @@ function nextStep(node: Exclude<Calculation, CalculationValue>): Calculation {
   }
 }
 
+function calculationValue(n: number, d = 1, display?: string): CalculationValue {
+  return { kind: 'value', value: rational(n, d), display: display ?? (d > 1 ? `${n}/${d}` : undefined) }
+}
+
+const fallbackValues = {
+  a: calculationValue(3, 4), b: calculationValue(2, 5), c: calculationValue(1, 3), d: calculationValue(2, 7),
+  A: calculationValue(-1, 2), B: calculationValue(-2, 3), I: calculationValue(4), D: calculationValue(3, 10, '0,3'),
+}
+
+function expressionShape(expression: string) {
+  return expression.replace(/\d+(?:[.,]\d+)?/g, 'n').replace(/\s/g, '').replaceAll('-', '−')
+}
+
+const templatesByShape = new Map(FRACTION_PRIORITY_TEMPLATES.map(pattern => [
+  expressionShape(displayCalculation(parseCalculation(pattern, fallbackValues))), pattern,
+]))
+
 function makeExercise(pattern: string, rng: Rng, difficulty: Difficulty): FractionPriorityQuestion {
-  const value = (n: number, d = 1, display?: string): CalculationValue => ({ kind: 'value', value: rational(n, d), display: display ?? (d > 1 ? `${n}/${d}` : undefined) })
   const max = difficulty === 'facile' ? 6 : difficulty === 'moyen' ? 10 : 12
   function build(values: Record<string, CalculationValue>) {
     let node = parseCalculation(pattern, values)
@@ -59,23 +96,36 @@ function makeExercise(pattern: string, rng: Rng, difficulty: Difficulty): Fracti
     return { expression, development, answer: writeRational(node.value) }
   }
   for (let attempt = 0; attempt < 16; attempt++) {
-    const draw = (sign = 1) => value(sign * int(rng, 1, max), int(rng, 2, max))
+    const draw = (sign = 1) => calculationValue(sign * int(rng, 1, max), int(rng, 2, max))
     const decimal = int(rng, 1, 9)
     try {
       return build({ a: draw(), b: draw(), c: draw(), d: draw(), A: draw(-1), B: draw(-1),
-        I: value(int(rng, 2, max)), D: value(decimal, 10, fmt(decimal / 10)) })
+        I: calculationValue(int(rng, 2, max)), D: calculationValue(decimal, 10, fmt(decimal / 10)) })
     } catch (error) {
       if (!(error instanceof RangeError)) throw error
     }
   }
-  return build({ a: value(3, 4), b: value(2, 5), c: value(1, 3), d: value(2, 7), A: value(-1, 2), B: value(-2, 3), I: value(4), D: value(3, 10, '0,3') })
+  return build(fallbackValues)
 }
 
-export function fractionPriorityItems(count: number, rng: Rng, level: Difficulty, variant?: string): MathItem[] {
-  const selected = variant && Object.hasOwn(fractionPrioritiesVariants, variant) ? series[Number(variant) - 1] : undefined
-  const patterns = selected ? [...selected] : shuffle(rng, [...new Set(series.flat())])
-  return Array.from({ length: Math.min(count, 12) }, (_, index) => {
-    const fractionPriority = makeExercise(patterns[index % patterns.length], rng, level)
+export function fractionPriorityItems(count: number, rng: Rng, level: Difficulty, templateRng: Rng = rng): MathItem[] {
+  const templates = shuffle(templateRng, FRACTION_PRIORITY_TEMPLATES)
+  return templates.slice(0, Math.min(count, FRACTION_PRIORITY_LIMIT)).map(pattern => {
+    const fractionPriority = makeExercise(pattern, rng, level)
     return { layout: 'picture-math', worksheetPractice: { fractionPriority }, answer: fractionPriority.answer }
   })
+}
+
+export function redrawFractionPriority(item: MathItem, rng: Rng): MathItem {
+  const practice = item.worksheetPractice
+  const expression = practice?.fractionPriority?.expression
+  const pattern = expression && templatesByShape.get(expressionShape(expression))
+  if (!pattern) return item
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const fractionPriority = makeExercise(pattern, rng, 'facile')
+    if (fractionPriority.expression !== expression) {
+      return { ...item, answer: fractionPriority.answer, worksheetPractice: { ...practice, fractionPriority } }
+    }
+  }
+  return item
 }

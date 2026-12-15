@@ -44,6 +44,7 @@ import { FIGURE_PROPERTIES } from '@/math/figures-school'
 import { RIGHT_ANGLE_WORKSHOP } from '@/math/geometry-workshop'
 import { ClassifyAnglesTable, FigurePropertiesTable } from '@/components/item-view/classify-angles'
 import { minimumColumnGap } from '@/math/activity-spacing'
+import { COMMON_NUMBER_EQUATION } from '@/math/common-number-lists'
 import { boundsSteps, INSERT_NUMBER } from '@/math/number-intervals'
 import { ItemView, tokenizeAlgebra } from '@/components/ItemView'
 import { WorksheetSettings, WorksheetSettingsScope } from './WorksheetSettings'
@@ -620,8 +621,13 @@ const WorksheetExercise = memo(function WorksheetExercise({
     : []
   const priorityGrid = block.items.some(item => item.worksheetPractice?.priority)
   const intervalColumnGap = minimumColumnGap(blockColumns, block.items)
+  const commonNumberEquations = block.exerciseType === 'multiples-pgcd' || block.exerciseType === 'multiples-ppcm'
+  const commonArgumentsWidth = commonNumberEquations
+    ? Math.max(0, ...block.items.map(item => COMMON_NUMBER_EQUATION.exec(item.prompt ?? '')?.[2]?.length ?? 0))
+    : 0
   const columnGap = blockColumns > 1 ? block.columnGapPx ??
     (block.exerciseType === 'figures-nommer' ? (asHalf ? 25 : 40)
+      : commonNumberEquations ? (asHalf ? 24 : 32)
       : block.items[0]?.illustratedArithmetic?.kind === 'dice' ? 28 : undefined) : undefined
   const perQ = block.pointsPerQuestion ?? pointsPerQuestion
   const blockPts = block.pointsWeights
@@ -841,6 +847,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               : block.questionGapPx,
             columnGap: priorityGrid ? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
             '--sheet-columns': blockColumns,
+            '--common-number-arguments-width': commonArgumentsWidth ? `${commonArgumentsWidth}ch` : undefined,
           } as CSSProperties
         }
       >

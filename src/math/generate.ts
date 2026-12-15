@@ -610,7 +610,10 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
     instruction: shapeAnswerInstruction(config.exerciseType, config.shapeAnswerFormat),
     items: visualShapesItems(config.exerciseType, config.count, rng, config.shapeAnswerFormat, config.vocabularyShape),
   }
-  const practice = worksheetPracticeItems(config.exerciseType, config.count, rng, difficulty, range, config.numeracyVariant)
+  // Le tirage des structures ne dépend pas de la graine de régénération du bloc.
+  const fractionTemplateRng = config.exerciseType === FRACTION_PRIORITIES
+    ? createRng(seed - (config.contentSeed ?? 0)) : undefined
+  const practice = worksheetPracticeItems(config.exerciseType, config.count, rng, difficulty, range, config.numeracyVariant, fractionTemplateRng)
   if (practice) return {
     title: fallbackTitle,
     instruction: config.exerciseType === FRACTION_STRIPS ? fractionStripInstruction(config.numeracyVariant)

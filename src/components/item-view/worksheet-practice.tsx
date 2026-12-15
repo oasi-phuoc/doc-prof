@@ -1,6 +1,6 @@
 import { FractionAnswerBlank, FractionStack, FractionView, renderMathText } from '@/components/math/FractionView'
 import { fmt } from '@/math/column-arith'
-import { renderMathInstruction, renderMathInstructionWords, renderActivityPrompt } from '@/components/sheet-copy'
+import { renderMathInstruction, renderMathInstructionWords, renderActivityPrompt, renderWorksheetNumerals } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
 import { mathInstructionLines } from '@/math/instructions'
 import { PERCENTAGE_PRODUCTS, percentageBenchmarkCalculation, percentageBenchmarks, percentageDiscount, type PercentagePractice } from '@/math/percentage-practice'
@@ -209,7 +209,7 @@ function FractionTrackView({ track, rows, show }: { track: PracticeTrack; rows: 
         <span className="fraction-track-entry" key={point.label}>
           <b className="fraction-letter" data-fraction-color={track.points.indexOf(point)}>{point.label}</b>
           <span>=</span>
-          {show || !given ? <FractionView value={point.at + '/' + track.labelEvery} /> : <FractionAnswerBlank />}
+          {show || !given ? <FractionView value={point.at + '/' + track.labelEvery} className={given ? 'fraction-answer' : undefined} /> : <FractionAnswerBlank />}
         </span>)}</div>
     </div>)}
     <PracticeNumberTrack track={track} show={show} fractionLetters />
@@ -242,13 +242,13 @@ function FractionStripView({ strip, show }: { strip: NonNullable<WorksheetPracti
       </div>)}
     </div>
     <div className="fraction-strip-equation">
-      {show || !precolored ? <FractionView value={`${numerator}/${parts}`} /> : <FractionAnswerBlank />}
+      {show || !precolored ? <FractionView value={`${numerator}/${parts}`} className={precolored ? 'fraction-answer' : undefined} /> : <FractionAnswerBlank />}
       <span>=</span>
       <span className="fraction-strip-whole" aria-label={show ? `${Math.floor(numerator / parts)} unités entières` : 'Nombre d’unités entières à compléter'}>
         {show ? Math.floor(numerator / parts) : null}
       </span>
       <span>+</span>
-      {show ? <FractionView value={`${numerator % parts}/${parts}`} /> : <FractionAnswerBlank />}
+      {show ? <FractionView value={`${numerator % parts}/${parts}`} className="fraction-answer" /> : <FractionAnswerBlank />}
     </div>
   </div>
 }
@@ -413,7 +413,7 @@ function PowerPracticeView({ exercise, show }: { exercise: PowerPractice; show: 
       return <div className="practice-math-card practice-power-square">
         <TileGrid rows={side} columns={side} />
         <div className="practice-power-square-values">
-          <span>{root ? `${cells} cases en tout` : `${side} cases de côté`}</span>
+          <span>{renderWorksheetNumerals(root ? `${cells} cases en tout` : `${side} cases de côté`)}</span>
           <div className="practice-power-equation">
             <strong>{root ? `√${cells}` : powerNotation(side, 2)}</strong>
             <span>=</span>
@@ -565,7 +565,7 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
       }
       if (response === 'fraction') return <div className="practice-row practice-fraction-response" key={index}>
         <p>{renderMathInstruction(question)}</p>
-        {show ? <FractionView value={answer} /> : <FractionAnswerBlank />}
+        {show ? <FractionView value={answer} className="fraction-answer" /> : <FractionAnswerBlank />}
       </div>
       const comma = response === 'decimal-comma' ? decimalCommaParts(answer) : undefined
       if (comma) return <div className="practice-row practice-comma-response" key={index}>
@@ -614,7 +614,7 @@ function Mosaic({ mosaic, show }: { mosaic: NonNullable<WorksheetPractice['mosai
       <ul className="practice-mosaic-legend" aria-label="Couleurs à utiliser">
         {mosaic.legend.map(({ name, color, rule }) => <li key={name}>
           <span className="practice-mosaic-swatch" style={{ backgroundColor: color }} aria-hidden />
-          <span><strong>{name}</strong> · {rule}</span>
+          <span><strong>{name}</strong> · {renderWorksheetNumerals(rule)}</span>
         </li>)}
       </ul>
       <table className="practice-mosaic is-three-color" aria-label={show ? mosaic.name : 'Motif à colorier'}><tbody>

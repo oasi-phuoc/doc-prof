@@ -1,4 +1,4 @@
-import { renderMathInstruction, renderActivityPrompt } from '@/components/sheet-copy'
+import { renderMathInstruction, renderActivityPrompt, renderWorksheetNumerals } from '@/components/sheet-copy'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { renderEnonceText } from '@/components/tcf/TcfQuestions'
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
@@ -22,6 +22,7 @@ import {
   theoryTableColumns,
 } from './theory-marks'
 import { problemAid } from '@/math/problem-help'
+import { COMMON_NUMBER_EQUATION } from '@/math/common-number-lists'
 import { withoutWrittenProblemTitle } from '@/math/falc-problems'
 import { ShortProblemDiagram } from './short-problems'
 import { GroupedProblemActionSequence, GroupedProblemIllustrations, GroupedProblemPrompt } from './grouped-problem-illustrations'
@@ -1034,9 +1035,11 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
     )
   }
 
-  const common = /^(PGDC|PPMC)\s*(\(.+\))\s*=\s*$/u.exec(prompt)
+  const common = COMMON_NUMBER_EQUATION.exec(prompt)
   if (common) return <div className="common-number-equation">
-    <strong>{common[1]}</strong><span>{common[2]}</span><span>=</span>
+    <strong>{common[1]}</strong>
+    <span className="common-number-arguments">{renderWorksheetNumerals(common[2]!)}</span>
+    <span className="common-number-equals">=</span>
     <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? item.answer : '\u00a0'}</span>
   </div>
 
@@ -1226,11 +1229,11 @@ export function ProblemBlock({
         {cards.map(({ label, lines }) => crateLabels
           ? <figure className="mental-crate" key={label}>
             <img src="/lib/images/maths/parcours/caisse.webp" alt="" />
-            <figcaption><strong>{label}</strong> · {lines[0]}</figcaption>
+            <figcaption><strong>{label}</strong> · {renderWorksheetNumerals(lines[0] ?? '')}</figcaption>
           </figure>
           : <div key={label} className="complex-problem-card">
             <strong>{label}</strong>
-            {lines.map((line, index) => <span key={index}>{line}</span>)}
+            {lines.map((line, index) => <span key={index}>{renderWorksheetNumerals(line)}</span>)}
           </div>)}
       </div>
       <p className="problem-prompt"><strong className="problem-question">{renderActivityPrompt(question)}</strong></p>

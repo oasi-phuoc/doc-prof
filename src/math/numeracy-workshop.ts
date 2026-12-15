@@ -21,7 +21,6 @@ import { equationWorksheetVariants } from './equation-worksheet'
 import { chartSituationVariants } from './chart-situations'
 import { functionExerciseVariants } from './function-exercises'
 import { NUMBER_CROSSWORDS, numberCrosswordVariants } from './number-crosswords'
-import { FRACTION_PRIORITIES, fractionPrioritiesVariants } from './fraction-priorities'
 import { NUMBER_RIDDLE_INSTRUCTION, NUMBER_RIDDLE_MAX_QUESTIONS, numberRiddle, numberRiddleOrder } from './number-riddles'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
@@ -111,7 +110,6 @@ export const NUMERACY_VARIANTS = {
   [PERCENTAGE_GRID]: PERCENTAGE_GRID_VARIANTS,
   [PERCENTAGE_MISSING]: PERCENTAGE_MISSING_VARIANTS,
   [NUMBER_CROSSWORDS]: { ...numberCrosswordVariants, aleatoire: 'Série au hasard' },
-  [FRACTION_PRIORITIES]: { ...fractionPrioritiesVariants, aleatoire: 'Mélanger les séries' },
   [POWER_NOTATION]: POWER_NOTATION_VARIANTS,
   [POWER_MISSING]: POWER_MISSING_VARIANTS,
   [ROOT_CALCULATE]: ROOT_CALCULATE_VARIANTS,

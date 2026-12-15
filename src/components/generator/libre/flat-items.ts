@@ -7,6 +7,7 @@ import { isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
 import { isCfrProblemExercise } from '@/tcm-cfr/problems'
 import { hasTcfLockedQuestions } from '@/tcf/libre-questions'
 import { buildPage } from '@/math/generate'
+import { FRACTION_PRIORITIES, redrawFractionPriority } from '@/math/fraction-priorities'
 import { hasNumericWorksheetBank, worksheetItemNumbers } from '@/math/worksheet-renewal'
 import { countingTypes, nextFrenchCountingCase } from '@/math/counting'
 import { ALL_OPERATIONS_PROBLEMS, isGroupedProblem, singleProblemOperation } from '@/math/grouped-problems'
@@ -108,6 +109,16 @@ export function rerollFlatActivity(
     ? Boolean(item.libreId && targeted.has(item.libreId))
     : !item.logistiqueRetained)
   if (!items.some(eligible)) return page
+
+  if (block.exerciseType === FRACTION_PRIORITIES) {
+    const rng = createRng(pageSeed + newSeed)
+    const next = items.map(item => eligible(item) ? redrawFractionPriority(item, rng) : item)
+    if (next.every((item, index) => item === items[index])) return page
+    const previousInstruction = instruction ?? previous().instruction
+    return setPageBlock(page, blockIndex, right
+      ? { a5RightLibre: { id: activityId, items: next, instruction: previousInstruction, count: next.length } }
+      : { libreId: activityId, libreItems: next, libreInstruction: previousInstruction })
+  }
 
   if (block.exerciseType === FRACTION_CHOICE_TRACK && items.every(item => item.worksheetPractice?.fractionChoice)) {
     const tracks = items.map(item => item.worksheetPractice!.track!)

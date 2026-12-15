@@ -1411,10 +1411,10 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
   padding:0 4px;font-size:calc(13pt * var(--app-font-scale, 1));line-height:1.2;font-weight:700;
   min-height:1.35em;box-sizing:border-box
 }
-/* Barre de fraction = couleur du thème (pas de trait de réponse séparé). */
+/* La barre centrale sert aussi de trait de réponse pour les fractions à compléter. */
 .fraction-bar{
   display:block;width:100%;min-width:1.6em;height:0;flex:0 0 auto;
-  border-top:2px solid var(--fraction-ink,var(--purple));margin:0.1em 0
+  border-top:2px solid var(--fraction-bar-color,var(--fraction-ink,var(--purple)));margin:0.1em 0
 }
 /* Case d’écriture num/den : pas de souligné — la barre centrale suffit. */
 .frac-write-slot{
@@ -2093,7 +2093,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .algebra-row.has-answer-below .algebra-expr{display:flex;flex-wrap:wrap;gap:.12em}
 .algebra-response-below{display:flex;align-items:baseline;gap:.6em;margin-top:.3em}
 .algebra-response-below>span:first-child{white-space:nowrap;font-weight:600}
-.algebra-response-below .answer-line-field{flex:1;min-width:0;margin:0;font-weight:400}
+.algebra-response-below .answer-line-field{flex:1;min-width:0;margin:0;font-weight:var(--worksheet-digit-weight,400)}
 .math-function-values .algebra-table-value[data-value-column="0"]{background:#eee7fb}
 .math-function-values .algebra-table-value[data-value-column="1"]{background:#e2effa}
 .math-function-values .algebra-table-value[data-value-column="2"]{background:#e4f2e8}
@@ -2113,7 +2113,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 }
 .alg-token{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
 .alg-pad{min-width:1.1ch}
-.alg-num{text-align:center;padding-inline:0;font-weight:400}
+.alg-num{text-align:center;padding-inline:0;font-weight:var(--worksheet-digit-weight,400)}
 .alg-letter{color:var(--purple);font-style:italic;font-family:'DM Sans',sans-serif;font-weight:700}
 .alg-frac{align-self:center;padding-inline:2px}
 .alg-frac .fraction-stack{top:0}
@@ -2128,10 +2128,10 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   color:var(--fraction-ink)
 }
 :is(.alg-frac, .layout-algebra, .algebra-response-below, .exercise-block[data-exercise-type^="expressions-"], .exercise-block[data-exercise-type^="equations-"]) .fraction-stack :is(.fraction-num,.fraction-den){
-  font-weight:400
+  font-weight:var(--worksheet-digit-weight,400)
 }
 .alg-frac .alg-letter{color:var(--fraction-ink,inherit)}
-.exercise-block[data-exercise-type="puissances-priorite"] .algebra-dev-eq{font-weight:400}
+.exercise-block[data-exercise-type="puissances-priorite"] .algebra-dev-eq{font-weight:var(--worksheet-digit-weight,400)}
 .eq-corr-lhs .fraction-stack,.eq-corr-rhs .fraction-stack,.eq-corr-body .fraction-stack{vertical-align:middle}
 /* Anciens trous compact dans une fraction : plus de souligné (barre thème). */
 .fraction-stack .answer-line-field.compact{
@@ -8196,6 +8196,17 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .a4-frame .worksheet-sheet .grammar-co-true-false .tcf-question-page-chip{position:static;display:inline-flex;margin-inline-end:.35em;vertical-align:middle}
 .grammar-co-true-false tbody small{display:block;color:#394758;line-height:1.35;margin-top:1mm}
 .grammar-co-true-false td,.grammar-co-true-false thead th:not(:first-child){width:14mm;text-align:center}
+[data-exercise-type="multiples-reconnaitre"] .grammar-co-true-false{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+[data-exercise-type="multiples-reconnaitre"] .grammar-co-true-false thead th:first-child{
+  border-top:0;border-left:0;text-align:left
+}
+[data-exercise-type="multiples-reconnaitre"] .true-false-number{color:var(--purple);font-weight:700}
+[data-exercise-type="multiples-reconnaitre"] .grammar-co-true-false :is(th,td):nth-child(2){
+  background:color-mix(in srgb,var(--green) 15%,white)
+}
+[data-exercise-type="multiples-reconnaitre"] .grammar-co-true-false :is(th,td):nth-child(3){
+  background:color-mix(in srgb,var(--red) 11%,white)
+}
 .a5-half [data-exercise-type^="vie-scolaire-"] .grammar-co-true-false { margin-top: 1mm; }
 .a5-half [data-exercise-type^="vie-scolaire-"] .grammar-co-true-false :is(th, td) { padding: .9mm 1.5mm; }
 .a5-half [data-exercise-type^="vie-scolaire-"] .grammar-co-true-false small { line-height: 1.25; }

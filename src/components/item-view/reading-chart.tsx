@@ -1,4 +1,4 @@
-import { renderActivityPrompt } from '@/components/sheet-copy'
+import { renderActivityPrompt, renderWorksheetNumerals } from '@/components/sheet-copy'
 import { useId } from 'react'
 import type { ReadingChart } from '@/math/reading-charts'
 import './reading-chart.css'
@@ -135,7 +135,7 @@ export function ReadingChartView({ chart, show }: { chart: ReadingChart; show: b
   const title = useId()
   return <div className="reading-chart">
     <h4 id={title}>{chart.title}</h4>
-    {chart.context && <p>{chart.context}</p>}
+    {chart.context && <p>{renderWorksheetNumerals(chart.context)}</p>}
     {chart.construction && (chart.kind === 'bars' || chart.kind === 'lines') && <ConstructionTable chart={chart} show={show} />}
     {chart.kind === 'pie' ? <PiePlot chart={chart} show={show} title={title} />
       : <CartesianPlot chart={chart} show={show} title={title} />}

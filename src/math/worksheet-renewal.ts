@@ -1,9 +1,10 @@
 import { buildPage } from './generate'
+import { FRACTION_PRIORITIES } from './fraction-priorities'
 import { PAGE_SEED_STEP } from './rng'
 import type { AlgebraGiven, MathItem, PageConfig } from './types'
 
 export function hasNumericWorksheetBank(type: string): boolean {
-  return /^(?:racines-|puissances-|priorites-|expressions-|equations-|proportion-|fonctions-|graphiques-)/.test(type)
+  return type === FRACTION_PRIORITIES || /^(?:racines-|puissances-|priorites-|expressions-|equations-|proportion-|fonctions-|graphiques-)/.test(type)
 }
 
 export function worksheetItemNumbers(item: MathItem): number[] {
