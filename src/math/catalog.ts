@@ -39,6 +39,8 @@ import { reperageExercises, reperagePracticeTypes } from './reperage-practice'
 import { geometryPractice, QUADRANT_DEFAULT_POINTS, QUADRANT_INSTRUCTION, QUADRANT_MAX_POINTS } from './geometry-curriculum-practice'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, DECIMAL_NUMBER_LINE, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, LEGACY_COMPARISON_HUNDREDS_BOUNDS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS, SORT_NUMBERS } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
+import { CLASSIFY_ANGLES } from './geometry-practice'
+import { FIGURE_PROPERTIES } from './figures-school'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
 import { BAG_ADD, BAG_MAX_MOVED, BAG_MAX_START, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUBTRACTION_TARGETS, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, PROBLEM_CHOICE_COUNT, PROBLEM_READING_COUNT, READ_PROBLEM, READ_PROBLEM_INSTRUCTION, UNDERSTAND_PROBLEM, UNDERSTAND_PROBLEM_INSTRUCTION } from './problem-study'
@@ -967,7 +969,9 @@ export const exerciseTypes: ExerciseType[] = [
   geometryWorkshopType(DESCRIPTION_WORKSHOP, SHAPE_PROPERTIES_TOPIC, 'Associer une figure à sa description', 'Retrouver dix figures à partir de leurs propriétés.'),
   geometryWorkshopType(POINT_CLOUD_WORKSHOP, 'figures', 'Figures dans les nuages de points', 'Relier des points pour dessiner des carrés et des rectangles.'),
   geometryWorkshopType(COPY_FIGURES_WORKSHOP, 'transformations', 'Six figures sur un quadrillage', 'Recopier six figures avec des sommets sur les intersections.'),
-  t('figures-proprietes', SHAPE_PROPERTIES_TOPIC, 'Propriétés', 'Côtés, angles droits et symétries, y compris les triangles et les trapèzes.', 'Complétez les propriétés.', 'geo', { preferredColumns: 1 }),
+  t(FIGURE_PROPERTIES, SHAPE_PROPERTIES_TOPIC, 'Propriétés', 'Compter les angles, les côtés, les paires de côtés parallèles, les axes de symétrie et les sommets.',
+    'Observez chaque figure. Écrivez le nombre demandé dans chaque colonne. Écrivez 0 s’il n’y en a pas.', 'geo',
+    { preferredColumns: 1, preferredCount: 6, maxCount: 8, supportsNumberRange: false }),
 
   t('fonctions-regle', 'fonctions', 'Retrouver la règle de calcul', 'Déduire une règle à partir de valeurs d’entrée et de sortie.', 'Écrivez la règle qui donne y à partir de x. Elle est de la forme y = ax + b.', 'texte', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('fonctions-graphe-tableau', 'fonctions', 'Passer du graphique au tableau', 'Lire les valeurs sur un graphique ou tracer le graphique à partir du tableau.', 'Suivez la consigne pour chaque tableau et graphique.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
@@ -995,7 +999,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(CAMERA_VIEWS, 'vues-solides', 'Associer les vues aux flèches', 'Reconnaître les vues de face et depuis un coin d’un assemblage.', 'Regardez les flèches autour de l’assemblage. Sous chaque image, écrivez le numéro de la flèche qui donne cette vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(DRAW_SOLID_VIEWS, 'vues-solides', 'Dessiner les trois vues d’un solide', 'Dessiner les vues de face, du côté droit et du dessus sur trois quadrillages.', 'Suivez les flèches. Dessinez les trois vues. Pour chaque cube visible, coloriez un carreau de la même couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
   t(ASSEMBLE_SOLID, 'vues-solides', 'Dessiner un solide à partir des trois vues', 'Construire un assemblage de cubes sur un quadrillage isométrique.', 'Lisez les trois vues. Dessinez les piles sur le quadrillage. Chaque pile a une seule couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
-  t('figures-angles', SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître des angles aigus, droits et obtus dans différentes orientations.', 'Indiquez si chaque angle est aigu, droit ou obtus.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
+  t(CLASSIFY_ANGLES, SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître les angles aigus, droits, plats et obtus.', 'Regardez l’ouverture de chaque angle. Cochez une seule case par ligne.', 'geo', { preferredColumns: 1, preferredCount: 6, maxCount: 8, supportsNumberRange: false }),
   t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures',

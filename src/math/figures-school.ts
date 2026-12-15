@@ -1,7 +1,8 @@
 import { int, shuffle, type Rng } from './rng'
 import type { Figure, FigureDims, MathItem } from './types'
 
-type Line = { label: string; answer: string }
+export const FIGURE_PROPERTIES = 'figures-proprietes'
+export const FIGURE_PROPERTY_LABELS = ['Angles', 'Côtés', 'Paires de côtés parallèles', 'Axes de symétrie', 'Sommets'] as const
 
 const NAMES: { figure: Figure; answer: string; dims?: FigureDims }[] = [
   { figure: 'square', answer: 'carré' },
@@ -35,136 +36,47 @@ export const schoolNamedPolygons = {
   kite: [[0, -1], [.8, -.35], [0, 1], [-.8, -.35]],
 } as const
 
-function lines(rows: Line[]): MathItem['propertyLines'] {
-  return rows
+type PropertyFigure = {
+  figure: Figure
+  name: string
+  corners: number
+  pairs: number
+  axes: number | '∞'
+  dims?: FigureDims
 }
 
-const PROPERTIES: { figure: Figure; dims?: FigureDims; rows: Line[] }[] = [
-  {
-    figure: 'square',
-    rows: [
-      { label: 'Nom', answer: 'carré' },
-      { label: 'Côtés égaux', answer: '4' },
-      { label: 'Angles droits', answer: '4' },
-      { label: 'Axes de symétrie', answer: '4' },
-    ],
-  },
-  {
-    figure: 'rectangle',
-    rows: [
-      { label: 'Nom', answer: 'rectangle' },
-      { label: 'Côtés égaux', answer: 'côtés opposés' },
-      { label: 'Angles droits', answer: '4' },
-      { label: 'Axes de symétrie', answer: '2' },
-    ],
-  },
-  {
-    figure: 'rhombus',
-    rows: [
-      { label: 'Nom', answer: 'losange' },
-      { label: 'Côtés égaux', answer: '4' },
-      { label: 'Angles opposés', answer: 'égaux' },
-      { label: 'Axes de symétrie', answer: '2' },
-    ],
-  },
-  {
-    figure: 'parallelogram',
-    rows: [
-      { label: 'Nom', answer: 'parallélogramme' },
-      { label: 'Côtés égaux', answer: 'côtés opposés' },
-      { label: 'Angles droits', answer: '0' },
-      { label: 'Axes de symétrie', answer: '0' },
-    ],
-  },
-  {
-    figure: 'circle',
-    rows: [
-      { label: 'Nom', answer: 'cercle' },
-      { label: 'Côtés', answer: '0' },
-      { label: 'Angles droits', answer: '0' },
-      { label: 'Axes de symétrie', answer: 'une infinité' },
-    ],
-  },
-  {
-    figure: 'oval',
-    rows: [
-      { label: 'Nom', answer: 'ovale' },
-      { label: 'Côtés', answer: '0' },
-      { label: 'Axes de symétrie', answer: '2' },
-    ],
-  },
-  {
-    figure: 'triangle',
-    dims: { triangleKind: 'equilateral' },
-    rows: [
-      { label: 'Nom', answer: 'triangle équilatéral' },
-      { label: 'Côtés égaux', answer: '3' },
-      { label: 'Angles droits', answer: '0' },
-      { label: 'Axes de symétrie', answer: '3' },
-    ],
-  },
-  {
-    figure: 'triangle',
-    dims: { triangleKind: 'isosceles' },
-    rows: [
-      { label: 'Nom', answer: 'triangle isocèle' },
-      { label: 'Côtés égaux', answer: '2' },
-      { label: 'Angles droits', answer: '0' },
-      { label: 'Axes de symétrie', answer: '1' },
-    ],
-  },
-  {
-    figure: 'triangle',
-    dims: { triangleKind: 'right' },
-    rows: [
-      { label: 'Nom', answer: 'triangle rectangle' },
-      { label: 'Côtés égaux', answer: '0' },
-      { label: 'Angles droits', answer: '1' },
-      { label: 'Axes de symétrie', answer: '0' },
-    ],
-  },
-  {
-    figure: 'triangle',
-    dims: { triangleKind: 'scalene' },
-    rows: [
-      { label: 'Nom', answer: 'triangle quelconque' },
-      { label: 'Côtés égaux', answer: '0' },
-      { label: 'Angles droits', answer: '0' },
-      { label: 'Axes de symétrie', answer: '0' },
-    ],
-  },
-  {
-    figure: 'trapezoid',
-    dims: { trapezoidKind: 'rectangle' },
-    rows: [
-      { label: 'Nom', answer: 'trapèze rectangle' },
-      { label: 'Côtés parallèles', answer: '1 paire' },
-      { label: 'Angles droits', answer: '2' },
-      { label: 'Axes de symétrie', answer: '0' },
-    ],
-  },
-  {
-    figure: 'trapezoid',
-    dims: { trapezoidKind: 'isosceles' },
-    rows: [
-      { label: 'Nom', answer: 'trapèze isocèle' },
-      { label: 'Côtés parallèles', answer: '1 paire' },
-      { label: 'Côtés non parallèles', answer: 'égaux' },
-      { label: 'Angles droits', answer: '0' },
-      { label: 'Axes de symétrie', answer: '1' },
-    ],
-  },
-  {
-    figure: 'trapezoid',
-    dims: { trapezoidKind: 'scalene' },
-    rows: [
-      { label: 'Nom', answer: 'trapèze quelconque' },
-      { label: 'Côtés parallèles', answer: '1 paire' },
-      { label: 'Angles droits', answer: '0' },
-      { label: 'Axes de symétrie', answer: '0' },
-    ],
-  },
+const PROPERTIES: readonly PropertyFigure[] = [
+  { figure: 'square', name: 'Carré', corners: 4, pairs: 2, axes: 4 },
+  { figure: 'triangle', dims: { triangleKind: 'equilateral' }, name: 'Triangle équilatéral', corners: 3, pairs: 0, axes: 3 },
+  { figure: 'trapezoid', dims: { trapezoidKind: 'scalene' }, name: 'Trapèze quelconque', corners: 4, pairs: 1, axes: 0 },
+  { figure: 'rectangle', name: 'Rectangle', corners: 4, pairs: 2, axes: 2 },
+  { figure: 'triangle', dims: { triangleKind: 'right' }, name: 'Triangle rectangle', corners: 3, pairs: 0, axes: 0 },
+  { figure: 'oval', name: 'Ellipse', corners: 0, pairs: 0, axes: 2 },
+  { figure: 'trapezoid', dims: { trapezoidKind: 'isosceles' }, name: 'Trapèze isocèle', corners: 4, pairs: 1, axes: 1 },
+  { figure: 'rhombus', name: 'Losange', corners: 4, pairs: 2, axes: 2 },
+  { figure: 'parallelogram', name: 'Parallélogramme', corners: 4, pairs: 2, axes: 0 },
+  { figure: 'triangle', dims: { triangleKind: 'isosceles' }, name: 'Triangle isocèle', corners: 3, pairs: 0, axes: 1 },
+  { figure: 'trapezoid', dims: { trapezoidKind: 'rectangle' }, name: 'Trapèze rectangle', corners: 4, pairs: 1, axes: 0 },
+  { figure: 'triangle', dims: { triangleKind: 'scalene' }, name: 'Triangle quelconque', corners: 3, pairs: 0, axes: 0 },
+  { figure: 'circle', name: 'Cercle', corners: 0, pairs: 0, axes: '∞' },
 ]
+
+export function figurePropertyLines(item: Pick<MathItem, 'figure' | 'dims'>): NonNullable<MathItem['propertyLines']> {
+  const { figure, dims } = item
+  const model = PROPERTIES.find(model => model.figure === figure &&
+    (figure !== 'triangle' || model.dims?.triangleKind === (dims?.triangleKind ?? 'scalene')) &&
+    (figure !== 'trapezoid' || model.dims?.trapezoidKind === (dims?.trapezoidKind ?? 'scalene')))
+  if (!model) return []
+  const { corners, pairs, axes } = model
+  return [corners, corners, pairs, axes === '∞' ? 'Une infinité' : axes, corners]
+    .map((answer, i) => ({ label: FIGURE_PROPERTY_LABELS[i]!, answer: String(answer) }))
+}
+
+function propertyItem(fig: PropertyFigure): MathItem {
+  const item: Pick<MathItem, 'figure' | 'dims'> = { figure: fig.figure, dims: fig.dims }
+  const propertyLines = figurePropertyLines(item)
+  return { ...item, layout: 'geo', propertyLines, answer: propertyLines.map(({ label, answer }) => label + ' : ' + answer).join(' · ') }
+}
 
 export function tryGenerateFigure(typeId: string, index: number): MathItem | null {
   if (typeId === 'figures-nommer') {
@@ -176,26 +88,14 @@ export function tryGenerateFigure(typeId: string, index: number): MathItem | nul
       answer: fig.answer,
     }
   }
-  if (typeId === 'figures-proprietes') {
-    const fig = PROPERTIES[index % PROPERTIES.length]!
-    return {
-      layout: 'geo',
-      figure: fig.figure,
-      dims: fig.dims,
-      propertyLines: lines(fig.rows),
-      answer: fig.rows.map((row) => `${row.label} : ${row.answer}`).join(' · '),
-    }
-  }
+  if (typeId === FIGURE_PROPERTIES) return propertyItem(PROPERTIES[index % PROPERTIES.length]!)
   return null
 }
 
 export function schoolFigureChoices(typeId: string): { label: string; item: MathItem }[] {
   if (typeId === 'figures-nommer') return NAMING_FORMS.map(([figure, answer]) => ({ label: answer, item: { layout: 'geo', figure, answer } }))
-  if (typeId !== 'figures-proprietes') return []
-  return PROPERTIES.map((_, index) => {
-    const item = tryGenerateFigure(typeId, index)!
-    return { label: item.propertyLines?.[0]?.answer ?? item.answer, item }
-  })
+  if (typeId !== FIGURE_PROPERTIES) return []
+  return PROPERTIES.map(fig => ({ label: fig.name, item: propertyItem(fig) }))
 }
 
 export type FigureAppearance = { color: string; scale: number; angle: number; proportion: number; outline?: boolean; offsetX?: number; offsetY?: number }

@@ -37,6 +37,10 @@ import { WorksheetImage } from '@/components/WorksheetImage'
 import { isMathCardPractice, DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, isDecimalSurfaceCalculation, isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from '@/math/worksheet-practice'
 import { NUMBER_CROSSWORDS } from '@/math/number-crosswords'
 import { FRACTION_PRIORITIES } from '@/math/fraction-priorities'
+import { CLASSIFY_ANGLES } from '@/math/geometry-practice'
+import { FIGURE_PROPERTIES } from '@/math/figures-school'
+import { RIGHT_ANGLE_WORKSHOP } from '@/math/geometry-workshop'
+import { ClassifyAnglesTable, FigurePropertiesTable } from '@/components/item-view/classify-angles'
 import { minimumColumnGap } from '@/math/activity-spacing'
 import { boundsSteps, INSERT_NUMBER } from '@/math/number-intervals'
 import { ItemView, tokenizeAlgebra } from '@/components/ItemView'
@@ -318,7 +322,8 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   const compactMathHeader = Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
     collectionPage || hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects, readingChart }) => subtractionObjects || readingChart) || page.blocks.some(({ exerciseType }) =>
       Boolean(picturePracticeCapacity(exerciseType, true)) || [BROKEN_LINES, FLOORBOARD_PUZZLE, BALANCE_WEIGHTS, DECIMAL_EQUAL_RESULTS,
-        MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, TRACE_SEGMENTS, POINTS_ON_LINES, geometryPractice.units, NUMBER_CROSSWORDS, FRACTION_PRIORITIES].includes(exerciseType) ||
+        MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, TRACE_SEGMENTS, POINTS_ON_LINES, geometryPractice.units, NUMBER_CROSSWORDS, FRACTION_PRIORITIES,
+        CLASSIFY_ANGLES, FIGURE_PROPERTIES, RIGHT_ANGLE_WORKSHOP, geometryPractice.protractor].includes(exerciseType) ||
       isMathCardPractice(exerciseType) || isDecimalSurfaceCalculation(exerciseType) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(
@@ -607,6 +612,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const studyTheory = isStudyTheoryBlock(block)
   const isTheoryBlock = studyTheory || block.items.some((item) => item.layout === 'theory')
   const blockColumns = worksheetBlockColumns(block)
+  const angleCards = block.exerciseType === RIGHT_ANGLE_WORKSHOP && block.items.length === 1 && block.items[0]?.geometryWorkshop?.angleCards
   const fractionChoices = block.exerciseType === FRACTION_CHOICE_TRACK
     ? block.items.flatMap(({ worksheetPractice: practice }) => practice?.fractionChoice && practice.track ? [practice.track] : [])
     : []
@@ -661,7 +667,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
     <section
       className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}${answerLineClass}`}
       data-exercise-type={block.exerciseType}
-      data-fill-picture-page={fillsPictureActivityPage(block.exerciseType) || undefined}
+      data-fill-picture-page={angleCards || fillsPictureActivityPage(block.exerciseType) || undefined}
       data-plain-instruction-colors={mathInstruction && block.plainInstructionColors || undefined}
       data-collection-grid={collectionGrid ? collection?.id : undefined}
       data-source-block-index={blockIndex}
@@ -803,6 +809,10 @@ const WorksheetExercise = memo(function WorksheetExercise({
           statements={block.items.map((item, index) => ({ id: String(index), text: item.prompt!, correct: item.answer === 'Vrai', evidence: '' }))} />
         : fractionChoices.length > 0 && fractionChoices.length === block.items.length
         ? <FractionChoiceTracks tracks={fractionChoices} show={mode === 'answers'} />
+        : block.exerciseType === CLASSIFY_ANGLES && block.items.length > 0 && block.items.every(item => item.exerciseImage?.kind === 'angles')
+        ? <ClassifyAnglesTable items={block.items} show={mode === 'answers'} offset={itemOffset} />
+        : block.exerciseType === FIGURE_PROPERTIES && block.items.length > 0 && block.items.every(item => item.propertyLines?.length)
+        ? <FigurePropertiesTable items={block.items} show={mode === 'answers'} offset={itemOffset} />
         : isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0}
         show={mode === 'answers'} evaluation={evalMode} organisedCalculation={isOrganisedCalculation(block.exerciseType)} /> : <WorksheetItems
         data-columns={blockColumns}
@@ -935,7 +945,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
               seriesNumber={/^tcm-(?:csc|cfr)-ex16$/.test(block.exerciseType) ? index + itemOffset + 1 : undefined}
               numberedSeries={block.exerciseType === 'tcm-csc-ex16'}
-              hideNumber={block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||
+              hideNumber={block.exerciseType === RIGHT_ANGLE_WORKSHOP || block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||
                 item.illustratedArithmetic?.kind === 'fishing' || item.illustratedArithmetic?.kind === 'bubbles' || item.illustratedArithmetic?.kind === 'dice' || item.illustratedArithmetic?.kind === 'chain' ||
                 item.pictureMath?.kind === 'bee' || item.pictureMath?.kind === 'thirty' || item.pictureMath?.kind === 'pyramid' || item.pictureMath?.kind === 'birds' ||
                 /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}

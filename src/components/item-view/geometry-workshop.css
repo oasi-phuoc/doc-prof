@@ -55,6 +55,33 @@
 
 .geometry-workshop[data-fill-page] figure:has(strong) { grid-template-rows: minmax(0, 1fr) auto; }
 .geometry-workshop[data-fill-page] figure strong { font-size: .8em; line-height: 1.1; }
+
+.geometry-workshop[data-angle-cards] { display: flex; flex: 1 1 0; min-height: 0; container-type: size; }
+.geometry-workshop[data-angle-cards] .geometry-workshop-panels {
+  --angle-gap: 2mm;
+  --angle-card-size: min(
+    calc((100cqw - (var(--workshop-columns) - 1) * var(--angle-gap)) / var(--workshop-columns)),
+    calc((100cqh - (var(--workshop-rows) - 1) * var(--angle-gap)) / var(--workshop-rows))
+  );
+  width: 100%;
+  gap: var(--angle-gap);
+  grid-template-columns: repeat(var(--workshop-columns), var(--angle-card-size));
+  grid-auto-rows: var(--angle-card-size);
+  justify-content: center;
+  align-content: start;
+}
+.geometry-workshop[data-angle-cards] figure {
+  min-height: 0;
+  min-width: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+  padding: .2em .35em .3em;
+  border-color: #ccd1d8;
+}
+.geometry-workshop[data-angle-cards] figure:has(.workshop-choices) { grid-template-rows: auto minmax(0, 1fr) auto; }
+.geometry-workshop[data-angle-cards] figcaption { color: var(--theme-color, var(--purple)); padding: 0 .2em; font-size: .86em; }
+.geometry-workshop[data-angle-cards] img { height: 100%; min-height: 0; width: 100%; }
+.geometry-workshop[data-angle-cards] .workshop-choices { line-height: 1.1; }
 .copy-grid-workshop { display: flex; flex: 1; flex-direction: column; gap: 3mm; min-height: 0; }
 .copy-grid-workshop figure { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; margin: 0; }
 .copy-grid-workshop figcaption { margin-bottom: 1mm; font-weight: 700; }

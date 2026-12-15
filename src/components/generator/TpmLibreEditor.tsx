@@ -59,7 +59,7 @@ import { problemNumberSource } from '@/math/problem-number-source'
 import { opTableAnswer, opTableCell, opTableError } from '@/math/op-table'
 import { mulAudioParts, numberAudioParts } from '@/tcm-cfr/audio-nombres'
 import { clampFracShapeCfr } from '@/math/fraction-shapes'
-import { schoolFigureChoices } from '@/math/figures-school'
+import { FIGURE_PROPERTIES, schoolFigureChoices } from '@/math/figures-school'
 import { numericExerciseFields } from '@/math/libre-numeric-exercises'
 import { constructionEditor, type MathEditorModel } from '@/math/libre-constructions'
 import { problemNumberEditor, textExerciseEditor } from '@/math/libre-text-exercises'
@@ -3240,7 +3240,9 @@ function renderFields(
   if (item.layout === 'geo' && item.figure && !item.geoDualPads && !item.geoNameCard) {
     const choices = liveArithmetic ? schoolFigureChoices(exerciseType) : []
     if (choices.length) {
-      const choice = choices.find(({ item: option }) => option.answer === item.answer)
+      const choice = choices.find(({ item: option }) => exerciseType === FIGURE_PROPERTIES
+        ? option.figure === item.figure && option.dims?.triangleKind === item.dims?.triangleKind && option.dims?.trapezoidKind === item.dims?.trapezoidKind
+        : option.answer === item.answer)
       return (
         <>
           <Field label="Forme">

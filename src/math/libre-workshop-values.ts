@@ -4,7 +4,7 @@ import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, sequenceValues, squareCollection, SQUARE_COLLECTION_MAX_SIDE, type NumberWorkshop } from './numeracy-workshop'
-import { buildAngleComparison, buildAreaCutout, buildSplitProducts, buildUnitStrip, MEASURE_UNIT_STRIP, SPLIT_PRODUCTS, splitProductSize, unitStripValues, type MeasurementWorkshop } from './measurement-workshop'
+import { buildAngleComparison, buildAreaCutout, buildSplitProducts, buildUnitStrip, COMPARE_ANGLES, MEASURE_UNIT_STRIP, restoreAngleComparison, SPLIT_PRODUCTS, splitProductSize, unitStripValues, type MeasurementWorkshop } from './measurement-workshop'
 import { buildMeasuredSegments, MAX_MEASURED_SEGMENT_MM, MEASURE_SEGMENTS, measuredSegmentLengths, segmentLabels } from './measured-segments'
 import { buildDrawnSegments, restoreDrawnSegments, TRACE_SEGMENTS, traceSegmentNames, traceUnitBounds, traceUnitFactors } from './trace-segments'
 import { buildPointsOnLines, restorePointsOnLines, POINTS_ON_LINES, POINT_DISTANCE_MIN, POINT_DISTANCE_MIN_CROSS, POINT_DISTANCE_MAX_CROSS, POINT_DISTANCE_MAX_STRAIGHT } from './points-on-lines'
@@ -285,18 +285,13 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
       return model(lines.counts.map((count, i) => control(`Nombre de segments · ligne ${'AB'[i]}`, count,
         BROKEN_LINE_MIN_SEGMENTS, BROKEN_LINE_MAX_SEGMENTS)), ([a, b]) => updated(buildBrokenLines({ ...lines, counts: [a!, b!] })))
     }
-    if (type === 'figures-comparer-angles') {
-      const rays = marks.flatMap(mark => mark.kind === 'line' && mark.points.length === 3 ? [mark.points] : [])
-      if (rays.length !== 4) return undefined
-      const dimensions = rays.map(([start, center, end]) => {
-        const direction = ([x, y]: readonly [number, number]) => Math.atan2(center![1] - y, x - center![0]) * 180 / Math.PI
-        const rotation = direction(start!)
-        const angle = (direction(end!) - rotation + 360) % 360
-        return { angle: Math.round(angle), rotation, size: 20 }
-      })
-      return model(dimensions.map(({ angle }, index) => control(`Angle ${'ABCD'[index]} (degrés)`, angle, 5, 179)),
-        values => new Set(values).size !== values.length ? 'Choisissez quatre angles différents pour pouvoir les classer.'
-          : updated(buildAngleComparison(values, dimensions)), mathObjects('Angle', 'Angles', dimensions.length))
+    if (type === COMPARE_ANGLES) {
+      const activity = restoreAngleComparison(item.measurementWorkshop).angleComparison
+      if (!activity) return undefined
+      const { figures, descending } = activity
+      return model(figures.map(({ degrees, label }) => control(`Angle ${label} (degrés)`, degrees, 5, 179)),
+        values => new Set(values).size !== values.length ? 'Choisissez des angles de mesures différentes.'
+          : updated(buildAngleComparison(values, figures.map(({ rotation, lengths }) => ({ rotation, size: lengths[0]! })), descending)), mathObjects('Angle', 'Angles', figures.length))
     }
     if (type === 'mesures-aires-decompositions') {
       const outline = marks.find(mark => mark.kind === 'polygon')

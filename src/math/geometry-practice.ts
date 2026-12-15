@@ -3,6 +3,9 @@ import { fmt } from './column-arith'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { CoordPath, MathItem } from './types'
 
+export const CLASSIFY_ANGLES = 'figures-angles'
+export const ANGLE_CLASSES = ['aigu', 'droit', 'plat', 'obtus'] as const
+
 const ANGLES = [
   { image: '01', answer: 'aigu' },
   { image: '02', answer: 'droit' },
@@ -17,6 +20,23 @@ const ANGLES = [
   { image: '11', answer: 'droit' },
   { image: '12', answer: 'obtus' },
 ] as const
+
+const angleOpenings = { aigu: [32, 45, 58, 71], droit: [90, 90, 90, 90], plat: [180, 180, 180, 180], obtus: [112, 126, 140, 154] } as const
+
+const drawnAngles = ANGLE_CLASSES.map((answer, group) => angleOpenings[answer].map((degrees, index) => {
+  const style = (index + group) % 4
+  return {
+    id: String(13 + group * 4 + index), answer, degrees,
+    rotation: [-22, 18, 60, 163][style]! + group * 19,
+    lengths: [[38, 32], [29, 32], [33, 24], [29, 40]][style]!,
+    color: ['#245895', '#922651', '#216a55', '#8d451c'][style]!,
+  }
+}))
+
+const drawnAngleById = new Map(drawnAngles.flat().map(angle => [angle.id, angle]))
+export function classificationAngleDrawing(id: string) {
+  return drawnAngleById.get(id)
+}
 
 export function generateRulerSegments(rng: Rng): NonNullable<MathItem['segments']> {
   const lengthsMm = shuffle(rng, [
@@ -54,7 +74,7 @@ const CUBE_NETS = [
 ] as const
 
 export function geometryImageChoices(type: string): MathItem[] {
-  if (type === 'figures-angles') return ANGLES.map(({ image: id, answer }) => ({
+  if (type === CLASSIFY_ANGLES) return [...ANGLES.map(({ image, answer }) => ({ id: image, answer })), ...drawnAngles.flat()].map(({ id, answer }) => ({
     layout: 'text', exerciseImage: { kind: 'angles', id }, answer,
   }))
   if (type === 'figures-patrons-cube') return CUBE_NETS.map(({ image: id, valid }) => ({
@@ -96,12 +116,10 @@ export function buildTranslationConstruction(points: { x: number; y: number }[],
 export function tryGenerateGeometryPractice(typeId: string, rng: Rng, count: number): MathItem[] | null {
   const isometry = isometryItems(typeId, count, rng)
   if (isometry) return isometry.items
-  if (typeId === 'figures-angles') {
-    const angles = shuffle(rng, [...ANGLES])
-    return Array.from({ length: count }, (_, i) => {
-      const angle = angles[i % angles.length]!
-      return { layout: 'text', exerciseImage: { kind: 'angles', id: angle.image }, answer: angle.answer }
-    })
+  if (typeId === CLASSIFY_ANGLES) {
+    const groups = shuffle(rng, drawnAngles.map(group => shuffle(rng, group)))
+    const angles = groups[0]!.flatMap((_, index) => groups.map(group => group[index]!))
+    return shuffle(rng, angles.slice(0, count)).map(({ id, answer }) => ({ layout: 'text', exerciseImage: { kind: 'angles', id }, answer }))
   }
   if (typeId === 'figures-patrons-cube') {
     const variants = shuffle(rng, CUBE_NETS)

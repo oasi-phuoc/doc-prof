@@ -12,6 +12,12 @@ export const POINT_CLOUD_WORKSHOP = 'figures-constellations'
 export const COPY_FIGURES_WORKSHOP = 'figures-six-sur-quadrillage'
 export const SUPERPOSITION_WORKSHOP = 'mesures-superposables'
 export const SYMMETRY_WORKSHOP = 'transformations-atelier-symetrie'
+export const RIGHT_ANGLE_MAX = 20
+
+export function rightAngleFigureCount(variant?: string, count?: number) {
+  const initial = variant === 'robot' ? 8 : variant === 'tracer' ? 4 : 12
+  return Math.min(RIGHT_ANGLE_MAX, Math.max(1, count != null && Number.isFinite(count) ? Math.round(count) : initial))
+}
 
 export const WORKSHOP_VARIANTS = {
   [RIGHT_ANGLE_WORKSHOP]: { voir: 'À vue d’œil', reperer: 'Marquer les angles droits', robot: 'Les virages du robot', tracer: 'Tracer un angle droit' },
@@ -57,6 +63,7 @@ export type Workshop = {
   copyGrid?: boolean
   superposition?: true
   mosaic?: true
+  angleCards?: true
   variant?: string
 }
 
@@ -89,6 +96,76 @@ const blue = '#73cbde'
 const violet = '#a083ce'
 const green = '#5eae7d'
 const tones = ['#067f98', '#8c52a8', '#368354', '#bf631e', '#bc4d68']
+
+function fitAngleCard(path: WorkshopPath, rotation: number, mirror = false): WorkshopPath {
+  const rotated = transform(path, rotation, 1, [0, 0], mirror)
+  const xs = rotated.map(([x]) => x), ys = rotated.map(([, y]) => y)
+  const left = Math.min(...xs), top = Math.min(...ys), width = Math.max(...xs) - left, height = Math.max(...ys) - top
+  const scale = 84 / Math.max(width, height)
+  return rotated.map(([x, y]) => [50 + (x - left - width / 2) * scale, 50 + (y - top - height / 2) * scale])
+}
+
+export function angleCardLayout(panels: WorkshopPanel[]): Workshop {
+  const columns = panels.length > 12 ? 4 : panels.length > 5 ? 3 : panels.length > 1 ? 2 : 1
+  return { columns, panels: panels.map((panel, i) => ({ ...panel, label: String(i + 1) })), angleCards: true }
+}
+
+const forwardHeadings = [-60, -30, 0, 30, 60]
+
+export const robotTurnRoutes = (() => {
+  const routes = new Map<string, number[]>()
+  function complete(headings: number[]) {
+    if (headings.length < 6) {
+      forwardHeadings.filter(heading => heading !== headings.at(-1)).forEach(heading => complete([...headings, heading]))
+      return
+    }
+    const turns = headings.slice(1).map((heading, i) => heading - headings[i]!)
+    const rightCount = turns.filter(turn => Math.abs(turn) === 90).length
+    if (!rightCount || rightCount === turns.length) return
+    const reflected = turns.map(turn => -turn)
+    const key = [turns, reflected, turns.toReversed(), reflected.toReversed()].map(list => list.join(',')).sort()[0]!
+    if (!routes.has(key)) routes.set(key, headings)
+  }
+  complete([])
+  return [...routes.values()]
+})()
+
+function robotAngleCards(count: number, rng: Rng) {
+  return shuffle(rng, robotTurnRoutes).slice(0, count).map((headings, index): WorkshopPanel => {
+    const route: WorkshopPoint[] = [[0, 0]]
+    for (const heading of headings) {
+      const [x, y] = route.at(-1)!
+      const radians = heading * Math.PI / 180
+      const length = int(rng, 12, 20)
+      route.push([x + length * Math.cos(radians), y + length * Math.sin(radians)])
+    }
+    const points = fitAngleCard(rng() < .5 ? route : route.toReversed(), int(rng, 0, 359), rng() < .5)
+    return { paths: [points], color: tones[index % tones.length], points: [points[0]!, points.at(-1)!], pointLabels: ['D', 'A'],
+      mark: { kind: 'turn', path: points, indices: points.flatMap((_, i) => i > 0 && i < points.length - 1 && !rightAngle(points, i, false) ? [i] : []) } }
+  })
+}
+
+const curve = (angle: number, radiusX: number, radiusY: number): WorkshopPath =>
+  Array.from({ length: 41 }, (_, i) => [radiusX * Math.cos(i * angle * Math.PI / 7200), radiusY * Math.sin(i * angle * Math.PI / 7200)])
+
+function markAngleCards(count: number, rng: Rng): WorkshopPanel[] {
+  const polygons = shuffle(rng, [right, square, rectangle, rightTrap, rightIso, [[0, -22], [25, -22], [25, 24], [-25, 24], [-25, 1], [0, 1]] as WorkshopPath])
+  const others = shuffle(rng, [rhombus, trapezoid, parallelogram, equilateral, triangle, irregular])
+  const rounded = [curve(180, 28, 28), curve(245, 27, 23), curve(360, 31, 22)]
+  const groups = shuffle(rng, [0, 1, 2, 0, 0, 1])
+  const used = [0, 0, 0]
+  return Array.from({ length: count }, (_, i) => {
+    const group = groups[i % groups.length]!
+    const shapes = [polygons, others, rounded][group]!
+    const next = used[group]!
+    used[group] = next + 1
+    const shape = shapes[next % shapes.length]!
+    const closed = group !== 2
+    const points = fitAngleCard(shape, int(rng, 0, 359), rng() < .5)
+    const indices = closed ? points.flatMap((_, j) => rightAngle(points, j, true) ? [j] : []) : []
+    return { paths: [points], closed, color: tones[i % tones.length], mark: { kind: 'right', path: points, indices } }
+  })
+}
 
 function varyPointCloud(points: WorkshopPath, rng: Rng): WorkshopPath {
   const transpose = rng() < .5, flipX = rng() < .5, flipY = rng() < .5
@@ -134,8 +211,8 @@ function instruction(type: string, variant?: string): string {
   switch (type) {
     case RIGHT_ANGLE_WORKSHOP:
       switch (variant) {
-        case 'reperer': return 'Cherche les angles droits. Dessine un petit carré dans chaque angle droit.'
-        case 'robot': return 'Le robot part d’un point coloré. Il peut tourner si le virage est un angle droit. Entoure les virages qu’il doit éviter.'
+        case 'reperer': return 'Cherchez les angles droits. Dessinez un petit carré dans chaque angle droit. Certaines figures n’en ont pas.'
+        case 'robot': return 'Le robot va de D à A. Il peut tourner à angle droit. Entourez les virages qu’il doit éviter.'
         case 'tracer': return 'Trace un nouveau trait à une extrémité du trait de couleur. Ton trait doit traverser la tache et former un angle droit.'
         default: return 'Regarde chaque angle. Coche « oui » si tu penses que c’est un angle droit. Sinon, coche « non ».'
       }
@@ -156,41 +233,26 @@ function instruction(type: string, variant?: string): string {
   }
 }
 
-function workshop(type: string, variant: string | undefined, rng: Rng): Workshop {
+function workshop(type: string, variant: string | undefined, rng: Rng, figureCount?: number): Workshop {
   if (type === RIGHT_ANGLE_WORKSHOP) {
-    if (variant === 'robot') {
-      const templates: WorkshopPath[] = [
-        [[-29,29],[-29,0],[-3,0],[-3,-29],[21,-16],[25,22]],
-        [[-27,29],[-2,9],[-18,-11],[7,-31],[28,-4],[11,14]],
-        [[-32,18],[-25,-8],[-1,-1],[5,-29],[28,-23],[19,17]],
-        [[-29,-25],[-29,15],[0,15],[0,28],[27,28],[22,-22]],
-      ]
-      return { columns: 2, plotSize: 'medium', panels: templates.map((path, i) => {
-        const points = transform(path, int(rng, -20, 20), 1, [50, 50], rng() < .5)
-        return { paths: [points], color: tones[i], points: [points[0]!, points.at(-1)!],
-          mark: { kind: 'turn', path: points, indices: points.flatMap((_, j) => j > 0 && j < points.length - 1 && !rightAngle(points, j, false) ? [j] : []) } }
-      }) }
-    }
+    const count = rightAngleFigureCount(variant, figureCount)
+    if (variant === 'robot') return angleCardLayout(robotAngleCards(count, rng))
+    if (variant === 'reperer') return angleCardLayout(markAngleCards(count, rng))
     if (variant === 'tracer') {
-      return { columns: 3, panels: tones.map((color, i) => {
-        const reference = transform([[-26,13],[15,13],[15,-23]], int(rng, -70, 70))
-        return { paths: [reference.slice(0,2)], target: reference[2], color,
-          solution: [[reference[1]!, reference[2]!]], mark: { kind: 'right', path: reference, indices: [1] }, label: String(i + 1) }
-      }) }
+      return angleCardLayout(Array.from({ length: count }, (_, i) => {
+        const reference = fitAngleCard([[-int(rng, 20, 39), 0], [0, 0], [0, -int(rng, 23, 40)]], int(rng, 0, 359), rng() < .5)
+        return { paths: [reference.slice(0, 2)], target: reference[2], color: tones[i % tones.length],
+          solution: [[reference[1]!, reference[2]!]], mark: { kind: 'right', path: reference, indices: [1] } }
+      }))
     }
-    if (variant === 'reperer') {
-      return { columns: 3, panels: shuffle(rng, [right, square, trapezoid, rectangle, rightTrap, rhombus, rightIso, irregular, parallelogram]).map((path, i) => {
-        const points = transform(path, int(rng, -75, 75))
-        return { label: String(i + 1), paths: [points], closed: true,
-          mark: { kind: 'right', path: points, indices: points.flatMap((_, j) => rightAngle(points, j, true) ? [j] : []) } }
-      }) }
-    }
-    return { columns: 3, panels: shuffle(rng, [90, 111, 87, 92, 90, 90, 86, 95, 90]).map((angle, i) => {
-      const points = transform([[31,0],[0,0],[32 * Math.cos(angle*Math.PI/180),32 * Math.sin(angle*Math.PI/180)]],
-        int(rng, -160, 160))
-      return { label: String(i+1), paths: [points], choice: angle === 90,
+    const choices = shuffle(rng, Array.from({ length: count }, (_, i) => i % 2 === 0 ? 90 : pick(rng, [64, 73, 81, 85, 96, 103, 115, 128])))
+    return angleCardLayout(choices.map((angle, i) => {
+      const radians = angle * Math.PI / 180
+      const length = int(rng, 23, 37)
+      const points = fitAngleCard([[int(rng, 22, 39), 0], [0, 0], [length * Math.cos(radians), length * Math.sin(radians)]], int(rng, 0, 359))
+      return { paths: [points], color: tones[i % tones.length], choice: angle === 90,
         mark: { kind: 'right', path: points, indices: angle === 90 ? [1] : [] } }
-    }) }
+    }))
   }
   if (type === DESCRIPTION_WORKSHOP) {
     const records: { shape: WorkshopPath; clue: string }[] = [
@@ -430,11 +492,11 @@ export function geometryWorkshopItems(type: string, count: number, rng: Rng, var
   }
   const models = type === SUPERPOSITION_WORKSHOP ? shuffle(rng, superpositionModels) : undefined
   return { instruction: instruction(type, variant), items: Array.from({ length: count }, (_, index) => {
-    const activity = models ? superpositionModel(models[index % models.length]!, variant, rng) : workshop(type, variant, rng)
+    const activity = models ? superpositionModel(models[index % models.length]!, variant, rng) : workshop(type, variant, rng, figureCount)
     const geometryWorkshop = { ...activity, variant }
     const keys = geometryWorkshop.panels.flatMap(panel => panel.selected ? [panel.label] :
       panel.choice !== undefined ? [panel.choice ? 'oui' : 'non'] : [])
-    return { layout: 'text', geometryWorkshop, answer: geometryWorkshop.clues?.map(clue => clue.answer).join(' · ') ||
+    return { layout: 'text', geometryWorkshop, hideItemNumber: type === RIGHT_ANGLE_WORKSHOP || undefined, answer: geometryWorkshop.clues?.map(clue => clue.answer).join(' · ') ||
       keys.join(' · ') || 'Tracés dans le corrigé.' }
   }) }
 }

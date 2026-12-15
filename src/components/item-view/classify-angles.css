@@ -1,0 +1,43 @@
+.classify-angles-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+  line-height: 1.2;
+}
+.classify-angles-table th, .classify-angles-table td { border: 1px solid #ccd1d8; padding: .16em; }
+.classify-angles-table thead th { background: #f2f3f6; padding-block: .4em; print-color-adjust: exact; }
+.classify-angles-table th:first-child { width: 36%; }
+.classify-angles-table tbody th { position: relative; }
+.classify-angles-number { position: absolute; inset: 50% auto auto .65em; transform: translateY(-50%); color: var(--theme-color, var(--purple)); }
+.classify-angles-table :is(.classification-angle-image, .math-exercise-image) {
+  display: block;
+  width: calc(100% - 3em);
+  height: 17mm;
+  margin: auto;
+  object-fit: contain;
+  print-color-adjust: exact;
+}
+.classify-angles-check {
+  display: inline-grid;
+  place-items: center;
+  width: 4.5mm;
+  height: 4.5mm;
+  border: 1px solid var(--theme-color, var(--purple));
+  border-radius: 2px;
+  color: var(--theme-color, var(--purple));
+  line-height: 1;
+}
+.a5-half .classify-angles-table tbody :is(th, td) { padding-block: .1em; }
+.a5-half .classify-angles-table :is(.classification-angle-image, .math-exercise-image) { height: 10.5mm; }
+.classify-angles-check[data-worksheet-checked] { color: #fff; background: var(--theme-color, var(--purple)); border-color: var(--theme-color, var(--purple)); }
+.classify-angles-check[data-worksheet-checked]::after { content: '✓'; font-weight: 700; }
+.classification-angle-image { width: 5em; }
+.figure-properties-table th:first-child { width: 23%; }
+.figure-properties-table :is(th, td):nth-child(4) { width: 21%; }
+.figure-properties-table :is(th, td):nth-child(5) { width: 20%; }
+.figure-properties-table .geometry-figure { display: block; width: calc(100% - 2.4em); height: 15.5mm; margin: auto; }
+.figure-properties-table td strong { color: var(--theme-color, var(--purple)); }
+.figure-properties-line { display: inline-block; width: min(72%, 3em); height: 1.15em; border-bottom: 1px solid var(--theme-color, var(--purple)); }
+.a5-half .figure-properties-table { font-size: .9em; }
+.a5-half .figure-properties-table .geometry-figure { height: 10.5mm; }

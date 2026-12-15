@@ -30,7 +30,8 @@ import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, isDecimalClueLine, isNumberLineWorkshop, NUMBER_SEQUENCE, SEQUENCE_STEP_DISPLAYS, sequenceStepLimit, type NumeracyVariantType, type SequenceStepDisplay } from '@/math/numeracy-workshop'
 import { NUMBER_CROSSWORDS } from '@/math/number-crosswords'
 import { FRACTION_PRIORITIES } from '@/math/fraction-priorities'
-import { CIRCLE_SHAPE_WORKSHOP, POINT_CLOUD_WORKSHOP, SHAPE_SEARCH_CAPACITY, shapeSearchCounts, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
+import { COMPARE_ANGLES, COMPARE_ANGLE_MAX, comparisonAngleCount } from '@/math/measurement-workshop'
+import { CIRCLE_SHAPE_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_MAX, RIGHT_ANGLE_WORKSHOP, rightAngleFigureCount, SHAPE_SEARCH_CAPACITY, shapeSearchCounts, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { defaultShapeAnswerFormat, isShapeAnswerExercise, SHAPE_ANSWER_FORMATS, SHAPE_VOCABULARY_PRACTICE,
   visualShapeName, vocabularyShapes, type ShapeAnswerFormat, type VocabularyShape } from '@/math/visual-shapes'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
@@ -588,8 +589,22 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {workshopVariants && (
                 <SelectBox label="Variante" value={activeBlock.geometryWorkshopVariant && Object.hasOwn(workshopVariants, activeBlock.geometryWorkshopVariant)
                   ? activeBlock.geometryWorkshopVariant : Object.keys(workshopVariants)[0]}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value })}>
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value,
+                    ...(activeBlock.exerciseType === RIGHT_ANGLE_WORKSHOP && { geometryWorkshopFigureCount: undefined }) })}>
                   {Object.entries(workshopVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === RIGHT_ANGLE_WORKSHOP && (
+                <SelectBox label={activeBlock.geometryWorkshopVariant === 'robot' ? 'Nombre de parcours' : activeBlock.geometryWorkshopVariant === 'reperer' ? 'Nombre de figures' : 'Nombre d’angles'}
+                  value={String(rightAngleFigureCount(activeBlock.geometryWorkshopVariant, activeBlock.geometryWorkshopFigureCount))}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopFigureCount: Number(value), count: 1 })}>
+                  {Array.from({ length: RIGHT_ANGLE_MAX }, (_, i) => i + 1).map(count => <option key={count} value={count}>{count}</option>)}
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === COMPARE_ANGLES && (
+                <SelectBox label="Nombre d’angles" value={String(comparisonAngleCount(activeBlock.geometryWorkshopFigureCount))}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopFigureCount: Number(value), count: 1 })}>
+                  {Array.from({ length: COMPARE_ANGLE_MAX - 1 }, (_, i) => i + 2).map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
               )}
               {activeBlock.exerciseType === COMPLETE_FIGURES && (

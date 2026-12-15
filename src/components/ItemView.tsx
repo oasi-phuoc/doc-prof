@@ -59,6 +59,7 @@ import {
 import { GridTrailView, SnackTableView } from './item-view/reperage-games'
 import { NumberWorkshopView } from './item-view/numeracy-workshop'
 import { GeometryWorkshopView } from './item-view/geometry-workshop'
+import { ClassificationAngleImage } from './item-view/classify-angles'
 import { GridFriezeView } from './item-view/grid-frieze'
 import { FigureConstructionView } from './item-view/figure-construction'
 import { ConnectNumberDrawing } from './item-view/number-reading'
@@ -123,7 +124,7 @@ import { ExpressionIllustration } from './item-view/expression-practice'
 import { FunctionExerciseVisual } from './item-view/function-exercises'
 import { ConversionPracticeVisual } from './item-view/conversion-practice'
 
-const exerciseImages = import.meta.glob<string>(['../math/media/angles/*.png', '../math/media/cube-nets/*.png'], {
+const exerciseImages = import.meta.glob<string>('../math/media/cube-nets/*.png', {
   eager: true,
   import: 'default',
   query: '?url',
@@ -611,11 +612,11 @@ export const ItemView = memo(function ItemView({
         {item.layout === 'metro-map' && <MetroMapBlock item={item} mode={mode} />}
         {item.menuPrices && <MenuPriceTable prices={item.menuPrices} />}
         {isProblem && <ProblemBlock mathInstructions={mathInstructions} item={item} mode={mode} draftGrid={draftGrid} showHelp={problemHelp} grouped={groupedProblem} textLevel={problemTextLevel} />}
-        {item.exerciseImage && (
+        {item.exerciseImage?.kind === 'angles' ? <ClassificationAngleImage id={item.exerciseImage.id} /> : item.exerciseImage && (
           <img
             className="math-exercise-image"
             src={exerciseImages[`../math/media/${item.exerciseImage.kind}/${item.exerciseImage.id}.png`]}
-            alt={item.exerciseImage.kind === 'angles' ? 'Angle à classer' : 'Assemblage de six carrés'}
+            alt="Assemblage de six carrés"
           />
         )}
         {item.baseTen && (mixedBaseTen ? <MixedBaseTenCollection collection={item.baseTen} mode={mode} />
