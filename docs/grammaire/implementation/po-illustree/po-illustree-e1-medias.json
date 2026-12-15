@@ -2,48 +2,6 @@
   "lot": "Les prépositions de lieu",
   "sujets": [
     {
-      "id": "gram-po-e1-02",
-      "niveau": "A1",
-      "titre": "Poser les sacs avant le cours",
-      "source": {
-        "type": "generation"
-      },
-      "images": [
-        {
-          "ordre": 1,
-          "src": "/lib/images/grammaire/po/a1/gram-po-e1-02-01.webp",
-          "alt": "Deux élèves arrivent avec leurs sacs.",
-          "largeur": 1200,
-          "hauteur": 900,
-          "sha256": "c00017d9731d66dc20dc8dd93e68e11c64dba464d56c21ec927b8e1736ffce37"
-        },
-        {
-          "ordre": 2,
-          "src": "/lib/images/grammaire/po/a1/gram-po-e1-02-02.webp",
-          "alt": "L’enseignant leur montre une table.",
-          "largeur": 1200,
-          "hauteur": 900,
-          "sha256": "c6faeb0dbbc0f31ab89bdebb7c518d8871bb46431b96d7734bec44d603ab6b1f"
-        },
-        {
-          "ordre": 3,
-          "src": "/lib/images/grammaire/po/a1/gram-po-e1-02-03.webp",
-          "alt": "Elle pose son sac sous la table.",
-          "largeur": 1200,
-          "hauteur": 900,
-          "sha256": "5cc40553ea230298e8f15d77057ca5a00371845ddb73a7915ec127e1a4e98b59"
-        },
-        {
-          "ordre": 4,
-          "src": "/lib/images/grammaire/po/a1/gram-po-e1-02-04.webp",
-          "alt": "Il pose son sac près de la porte.",
-          "largeur": 1200,
-          "hauteur": 900,
-          "sha256": "e222fbe36503426d0730eebb46e50a168a65ff4ea8bdd5e45c3f61cf14712225"
-        }
-      ]
-    },
-    {
       "id": "gram-po-e1-01",
       "niveau": "A1",
       "titre": "Les clés dans trois endroits",
@@ -82,6 +40,48 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "1787348fa6775a0589c45d9361df117360f38a6fc52a9e9dd45493c9361c8627"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-02",
+      "niveau": "A1",
+      "titre": "Poser les sacs avant le cours",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-02-01.webp",
+          "alt": "Deux élèves arrivent avec leurs sacs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c00017d9731d66dc20dc8dd93e68e11c64dba464d56c21ec927b8e1736ffce37"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-02-02.webp",
+          "alt": "L’enseignant leur montre une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c6faeb0dbbc0f31ab89bdebb7c518d8871bb46431b96d7734bec44d603ab6b1f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-02-03.webp",
+          "alt": "Elle pose son sac sous la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5cc40553ea230298e8f15d77057ca5a00371845ddb73a7915ec127e1a4e98b59"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-02-04.webp",
+          "alt": "Il pose son sac près de la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e222fbe36503426d0730eebb46e50a168a65ff4ea8bdd5e45c3f61cf14712225"
         }
       ]
     },
@@ -166,6 +166,258 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "bc146a9092fb92ee016b8ed51a4d2006a90b5603a321bc97bb8708714e2330d3"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-05",
+      "niveau": "A1",
+      "titre": "Où sont les verres ?",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-05-01.webp",
+          "alt": "Elle prépare la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7c29d1d58374492de3de31251b444e4ec10245a0f36d9e99385dda9daa15715a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-05-02.webp",
+          "alt": "Elle ouvre le placard où se trouvent les assiettes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b62b180a84f931d8d5cf9916f85b6a8915044999e0a6ab9cb0c71fd383d0df77"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-05-03.webp",
+          "alt": "Son ami lui montre les verres à côté des tasses.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "72d57a873d2139cdbfe9b6bdad5b74f24f1b678490aac3df2efe82fd9b005c17"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-05-04.webp",
+          "alt": "Elle pose deux verres sur la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "34f145263bc39cd2bf539116055a63d258da02bf117fd3e16c367625c2ec2499"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-06",
+      "niveau": "A1",
+      "titre": "La chaise devant le bureau",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-06-01.webp",
+          "alt": "Les collègues préparent la salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c746c546a1b9f5b119e9e50f77ed259bca1abb4da1df33fa0935fa671226808e"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-06-02.webp",
+          "alt": "Une personne montre le bureau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "55a678ed478f9356c82f2233de0d1d33d0cf28b9050926b8b0e9b2dae2802a84"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-06-03.webp",
+          "alt": "Ils placent une chaise devant le bureau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "126a2e1dc74aa04c1fb84256d0c15906e57fdb22e52ac3404fa1e2bca623dff4"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-06-04.webp",
+          "alt": "Ils posent un panier à côté du bureau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c21344e3bd6fb2da7cb66b9e8b254b30081ca1ab2bc1d82bbdc29e1038217ca1"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-07",
+      "niveau": "A1",
+      "titre": "Un cahier entre deux dossiers",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-07-01.webp",
+          "alt": "Elle ouvre son sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ce46f774fe1d29a22e14e6d1636f87635254e50e3f37664e3fbb6624d96510d3"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-07-02.webp",
+          "alt": "Elle sort deux dossiers.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "aeb811a6dd8157756c496de7273885e783c515bcf908b7db5f8010e204badaed"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-07-03.webp",
+          "alt": "Le cahier était entre les deux dossiers.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "41d2c7fdaccf9f873a9b05df3571299d6573989e6547e6926c4e76ba823c4c08"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-07-04.webp",
+          "alt": "Elle montre le cahier à une collègue.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f9852ce09a816ffa681428b84a981e49cb73ec776f3690c63f7a997bf724af8d"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-08",
+      "niveau": "A1",
+      "titre": "Les chaussures de l’atelier",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-08-01.webp",
+          "alt": "Ils entrent au vestiaire.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3b3ecfe8184f05ee9aa06992ce5395d81e547b300d7e94630d7d6f0e16ab8271"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-08-02.webp",
+          "alt": "Une personne regarde près des bancs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3090c33d982b405488e902c4a3c4082e233d519fe780049ac4ab1cbdbc638226"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-08-03.webp",
+          "alt": "Elle trouve les chaussures sous le banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "64084936e9957901ac566274e32a0a71c1a6e8b4d59f320d5d52873304f594ef"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-08-04.webp",
+          "alt": "Elle les pose devant son casier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f4834dbea5228ac21b7827d7fec3f1e578f866986b70531769a9240c5880a6aa"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-09",
+      "niveau": "A1",
+      "titre": "Le chat sous la table",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-09-01.webp",
+          "alt": "Elle entre dans la cuisine.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5ce84e0ae78cfd79b4ebe535a1331508bca49326e2ecddcd9e360c4c794a3288"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-09-02.webp",
+          "alt": "Elle regarde la chaise vide.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "62b3944cfc8e7348f983c608d55338261f1b041e9f71cd93ee2b3fca1baeba72"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-09-03.webp",
+          "alt": "Son amie montre le chat sous la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3bacb2ec8353df14ee0d69080cfb417a98a5f562d85ae621fc9e7ce68e39a5e5"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-09-04.webp",
+          "alt": "Le chat sort de dessous la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d5e6999af1e0ffde651cabac06e7af15ca45b835f7872bdf3f11c6dd761638c2"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-10",
+      "niveau": "A1",
+      "titre": "Des livres près de la fenêtre",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-10-01.webp",
+          "alt": "Elle trie les livres.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5024e9dccc6d600923c4880621de6e2e96e75cd408ad888eec497d2c59f43007"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-10-02.webp",
+          "alt": "Elle libère une place sur le meuble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "968e07760333dfebf43b11bd3d7d13bfccce31bea9d73dcff83570ed18b1b259"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-10-03.webp",
+          "alt": "Elle pose les livres près de la fenêtre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c704f0c427962522c9356b4a416564a552499c782f6a43bd4c13a86df2bdea51"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-10-04.webp",
+          "alt": "Elle montre les livres à son amie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b0dfffa9ed0b8b0fb8ea3a792c76da0cb0947bb3d20637ffe50f7a2c431f81b0"
         }
       ]
     }

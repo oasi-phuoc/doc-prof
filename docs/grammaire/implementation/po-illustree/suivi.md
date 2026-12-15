@@ -50,7 +50,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 **Quatrième lot terminé.** 100 illustrations vérifiées pour 25 séries A1. [Registre du quatrième lot](po-illustree-lot-images-04.json)
 
-**Reprise du 15 décembre.** La branche publiée à `9758f11` contient 146 des 332 sujets du chantier. Cinq nouvelles séries sur les trajets et quarante séries reconstituées portent le total accessible à 191. Parmi les 141 sujets qui restent à intégrer dans cette copie, 6 avaient été vérifiés dans les commits locaux jusqu’à `d25a5ac`. Le redémarrage du Cloud a effacé leur volume temporaire. [Registre des prépositions et adverbes de lieu](po-illustree-e6-medias.json)
+**Reprise du 15 décembre.** La branche publiée à `9758f11` contient 146 des 332 sujets du chantier. Cinq nouvelles séries sur les trajets et quarante-six séries reconstituées portent le total accessible à 197. Les 46 séries de l’ancienne copie temporaire ont été reconstituées. Il reste 135 sujets à illustrer. [Registre des prépositions et adverbes de lieu](po-illustree-e6-medias.json)
 
 **Revue des bras et des mains.** Le plan de l’accord de guitare a été corrigé. Il reste une scène à modifier. [Détail des retouches](audit-mains-lots-01-04.md)
 
@@ -105,7 +105,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 
 | Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Les prépositions de lieu](espace.md#e1) | P2 | 10 / 0 / 0 | Illustrer et vérifier les six sujets restants | Intégré 4/10 · [Registre des images](po-illustree-e1-medias.json) | Position identifiable à l’image | — |
+| [Les prépositions de lieu](espace.md#e1) | P2 | 10 / 0 / 0 | Disponible dans le générateur | Intégré 10/10 · [Registre des images](po-illustree-e1-medias.json) | Position identifiable à l’image | — |
 | [Autres prépositions et adverbes de lieu](espace.md#e6) | P2 | 5 / 5 / 0 | Disponible dans le générateur | Intégré 10/10 · [Séries A1](po-illustree-e6-medias.json) · [Scènes A2](po-illustree-a2-nouvelles-scenes.json) | Repères et trajet, du point de vue du rôle | [Banque A1](../../../../src/grammaire/curriculum/data/po-illustree-a1-series.json) |
 
 ### [Se situer dans le temps](temps.md)

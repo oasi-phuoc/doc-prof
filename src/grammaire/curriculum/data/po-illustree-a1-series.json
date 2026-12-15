@@ -9216,97 +9216,6 @@
   ],
   "gram-ex-e1-communication-po": [
     {
-      "id": "gram-po-e1-02",
-      "kind": "production",
-      "mode": "oral",
-      "writeLines": 0,
-      "prompt": "Poser les sacs avant le cours\nDeux élèves arrivent dans une salle de cours avec leurs sacs.",
-      "task": "Observez les images et racontez la scène dans l’ordre. Dites où se trouve chaque sac.",
-      "answers": [
-        "Ils entrent. L’enseignant montre la table. Elle pose son sac sous la table et il pose le sien près de la porte.",
-        "« Le sac rouge est sous la table. Le sac bleu est près de la porte. »"
-      ],
-      "rubric": [
-        {
-          "id": "observation",
-          "label": "L’élève décrit au moins deux étapes dans l’ordre."
-        },
-        {
-          "id": "interaction",
-          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
-        },
-        {
-          "id": "langue",
-          "label": "L’élève utilise les prépositions de lieu pour situer les objets ou les personnes."
-        }
-      ],
-      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
-      "source": {
-        "path": "docs/grammaire/implementation/po-illustree/espace.md",
-        "typeId": "gram-ex-e1-communication-po",
-        "position": 18,
-        "partition": "A1 — production orale illustrée"
-      },
-      "imageSupports": [
-        {
-          "id": "gram-po-e1-02-01",
-          "src": "/lib/images/grammaire/curriculum/sha256/c00017d9731d66dc20dc8dd93e68e11c64dba464d56c21ec927b8e1736ffce37.webp",
-          "sha256": "c00017d9731d66dc20dc8dd93e68e11c64dba464d56c21ec927b8e1736ffce37",
-          "alt": "Deux élèves arrivent avec leurs sacs.",
-          "width": 1200,
-          "height": 900,
-          "source": {
-            "path": "/lib/images/grammaire/po/a1/gram-po-e1-02-01.webp",
-            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
-            "rights": "project-generated",
-            "note": "Illustration créée pour ce sujet de production orale."
-          }
-        },
-        {
-          "id": "gram-po-e1-02-02",
-          "src": "/lib/images/grammaire/curriculum/sha256/c6faeb0dbbc0f31ab89bdebb7c518d8871bb46431b96d7734bec44d603ab6b1f.webp",
-          "sha256": "c6faeb0dbbc0f31ab89bdebb7c518d8871bb46431b96d7734bec44d603ab6b1f",
-          "alt": "L’enseignant leur montre une table.",
-          "width": 1200,
-          "height": 900,
-          "source": {
-            "path": "/lib/images/grammaire/po/a1/gram-po-e1-02-02.webp",
-            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
-            "rights": "project-generated",
-            "note": "Illustration créée pour ce sujet de production orale."
-          }
-        },
-        {
-          "id": "gram-po-e1-02-03",
-          "src": "/lib/images/grammaire/curriculum/sha256/5cc40553ea230298e8f15d77057ca5a00371845ddb73a7915ec127e1a4e98b59.webp",
-          "sha256": "5cc40553ea230298e8f15d77057ca5a00371845ddb73a7915ec127e1a4e98b59",
-          "alt": "Elle pose son sac sous la table.",
-          "width": 1200,
-          "height": 900,
-          "source": {
-            "path": "/lib/images/grammaire/po/a1/gram-po-e1-02-03.webp",
-            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
-            "rights": "project-generated",
-            "note": "Illustration créée pour ce sujet de production orale."
-          }
-        },
-        {
-          "id": "gram-po-e1-02-04",
-          "src": "/lib/images/grammaire/curriculum/sha256/e222fbe36503426d0730eebb46e50a168a65ff4ea8bdd5e45c3f61cf14712225.webp",
-          "sha256": "e222fbe36503426d0730eebb46e50a168a65ff4ea8bdd5e45c3f61cf14712225",
-          "alt": "Il pose son sac près de la porte.",
-          "width": 1200,
-          "height": 900,
-          "source": {
-            "path": "/lib/images/grammaire/po/a1/gram-po-e1-02-04.webp",
-            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
-            "rights": "project-generated",
-            "note": "Illustration créée pour ce sujet de production orale."
-          }
-        }
-      ]
-    },
-    {
       "id": "gram-po-e1-01",
       "kind": "production",
       "mode": "oral",
@@ -9390,6 +9299,97 @@
           "height": 900,
           "source": {
             "path": "/lib/images/grammaire/po/a1/gram-po-e1-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-02",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Poser les sacs avant le cours\nDeux élèves arrivent dans une salle de cours avec leurs sacs.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites où se trouve chaque sac.",
+      "answers": [
+        "Ils entrent. L’enseignant montre la table. Elle pose son sac sous la table et il pose le sien près de la porte.",
+        "« Le sac rouge est sous la table. Le sac bleu est près de la porte. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise les prépositions de lieu pour situer les objets ou les personnes."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e1-communication-po",
+        "position": 18,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e1-02-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/c00017d9731d66dc20dc8dd93e68e11c64dba464d56c21ec927b8e1736ffce37.webp",
+          "sha256": "c00017d9731d66dc20dc8dd93e68e11c64dba464d56c21ec927b8e1736ffce37",
+          "alt": "Deux élèves arrivent avec leurs sacs.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-02-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-02-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/c6faeb0dbbc0f31ab89bdebb7c518d8871bb46431b96d7734bec44d603ab6b1f.webp",
+          "sha256": "c6faeb0dbbc0f31ab89bdebb7c518d8871bb46431b96d7734bec44d603ab6b1f",
+          "alt": "L’enseignant leur montre une table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-02-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-02-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/5cc40553ea230298e8f15d77057ca5a00371845ddb73a7915ec127e1a4e98b59.webp",
+          "sha256": "5cc40553ea230298e8f15d77057ca5a00371845ddb73a7915ec127e1a4e98b59",
+          "alt": "Elle pose son sac sous la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-02-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-02-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/e222fbe36503426d0730eebb46e50a168a65ff4ea8bdd5e45c3f61cf14712225.webp",
+          "sha256": "e222fbe36503426d0730eebb46e50a168a65ff4ea8bdd5e45c3f61cf14712225",
+          "alt": "Il pose son sac près de la porte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-02-04.webp",
             "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
             "rights": "project-generated",
             "note": "Illustration créée pour ce sujet de production orale."
@@ -9572,6 +9572,552 @@
           "height": 900,
           "source": {
             "path": "/lib/images/grammaire/po/a1/gram-po-e1-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-05",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Où sont les verres ?\nUne personne met la table et cherche des verres.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites où sont les verres, puis où elle les pose.",
+      "answers": [
+        "Elle prépare la table puis ouvre un placard. Son ami lui montre les verres à côté des tasses. Elle les pose sur la table.",
+        "« Les verres sont à côté des tasses. Maintenant, ils sont sur la table. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise les prépositions de lieu pour situer les objets ou les personnes."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e1-communication-po",
+        "position": 21,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e1-05-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/7c29d1d58374492de3de31251b444e4ec10245a0f36d9e99385dda9daa15715a.webp",
+          "sha256": "7c29d1d58374492de3de31251b444e4ec10245a0f36d9e99385dda9daa15715a",
+          "alt": "Elle prépare la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-05-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-05-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/b62b180a84f931d8d5cf9916f85b6a8915044999e0a6ab9cb0c71fd383d0df77.webp",
+          "sha256": "b62b180a84f931d8d5cf9916f85b6a8915044999e0a6ab9cb0c71fd383d0df77",
+          "alt": "Elle ouvre le placard où se trouvent les assiettes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-05-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-05-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/72d57a873d2139cdbfe9b6bdad5b74f24f1b678490aac3df2efe82fd9b005c17.webp",
+          "sha256": "72d57a873d2139cdbfe9b6bdad5b74f24f1b678490aac3df2efe82fd9b005c17",
+          "alt": "Son ami lui montre les verres à côté des tasses.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-05-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-05-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/34f145263bc39cd2bf539116055a63d258da02bf117fd3e16c367625c2ec2499.webp",
+          "sha256": "34f145263bc39cd2bf539116055a63d258da02bf117fd3e16c367625c2ec2499",
+          "alt": "Elle pose deux verres sur la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-05-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-06",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "La chaise devant le bureau\nDeux collègues préparent une salle.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites où placer une chaise et un panier.",
+      "answers": [
+        "Ils entrent et l’un montre le bureau. Ils mettent une chaise devant le bureau et un panier à côté.",
+        "« Mettez la chaise devant le bureau et le panier à côté. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise les prépositions de lieu pour situer les objets ou les personnes."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e1-communication-po",
+        "position": 22,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e1-06-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/c746c546a1b9f5b119e9e50f77ed259bca1abb4da1df33fa0935fa671226808e.webp",
+          "sha256": "c746c546a1b9f5b119e9e50f77ed259bca1abb4da1df33fa0935fa671226808e",
+          "alt": "Les collègues préparent la salle.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-06-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-06-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/55a678ed478f9356c82f2233de0d1d33d0cf28b9050926b8b0e9b2dae2802a84.webp",
+          "sha256": "55a678ed478f9356c82f2233de0d1d33d0cf28b9050926b8b0e9b2dae2802a84",
+          "alt": "Une personne montre le bureau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-06-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-06-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/126a2e1dc74aa04c1fb84256d0c15906e57fdb22e52ac3404fa1e2bca623dff4.webp",
+          "sha256": "126a2e1dc74aa04c1fb84256d0c15906e57fdb22e52ac3404fa1e2bca623dff4",
+          "alt": "Ils placent une chaise devant le bureau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-06-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-06-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/c21344e3bd6fb2da7cb66b9e8b254b30081ca1ab2bc1d82bbdc29e1038217ca1.webp",
+          "sha256": "c21344e3bd6fb2da7cb66b9e8b254b30081ca1ab2bc1d82bbdc29e1038217ca1",
+          "alt": "Ils posent un panier à côté du bureau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-06-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-07",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un cahier entre deux dossiers\nUne personne cherche un cahier dans son sac.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites où était le cahier.",
+      "answers": [
+        "Elle ouvre le sac, sort les dossiers et trouve le cahier entre eux. Elle le montre à sa collègue.",
+        "« Le cahier était entre les deux dossiers. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise les prépositions de lieu pour situer les objets ou les personnes."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e1-communication-po",
+        "position": 23,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e1-07-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/ce46f774fe1d29a22e14e6d1636f87635254e50e3f37664e3fbb6624d96510d3.webp",
+          "sha256": "ce46f774fe1d29a22e14e6d1636f87635254e50e3f37664e3fbb6624d96510d3",
+          "alt": "Elle ouvre son sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-07-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-07-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/aeb811a6dd8157756c496de7273885e783c515bcf908b7db5f8010e204badaed.webp",
+          "sha256": "aeb811a6dd8157756c496de7273885e783c515bcf908b7db5f8010e204badaed",
+          "alt": "Elle sort deux dossiers.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-07-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-07-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/41d2c7fdaccf9f873a9b05df3571299d6573989e6547e6926c4e76ba823c4c08.webp",
+          "sha256": "41d2c7fdaccf9f873a9b05df3571299d6573989e6547e6926c4e76ba823c4c08",
+          "alt": "Le cahier était entre les deux dossiers.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-07-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-07-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/f9852ce09a816ffa681428b84a981e49cb73ec776f3690c63f7a997bf724af8d.webp",
+          "sha256": "f9852ce09a816ffa681428b84a981e49cb73ec776f3690c63f7a997bf724af8d",
+          "alt": "Elle montre le cahier à une collègue.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-07-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-08",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Les chaussures de l’atelier\nDeux adultes arrivent au vestiaire d’un atelier.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Décrivez les deux emplacements des chaussures.",
+      "answers": [
+        "Ils entrent et regardent près des bancs. Une personne trouve ses chaussures sous un banc et les pose devant son casier.",
+        "« Les chaussures sont sous le banc. Il les pose devant son casier. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise les prépositions de lieu pour situer les objets ou les personnes."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e1-communication-po",
+        "position": 24,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e1-08-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/3b3ecfe8184f05ee9aa06992ce5395d81e547b300d7e94630d7d6f0e16ab8271.webp",
+          "sha256": "3b3ecfe8184f05ee9aa06992ce5395d81e547b300d7e94630d7d6f0e16ab8271",
+          "alt": "Ils entrent au vestiaire.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-08-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-08-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/3090c33d982b405488e902c4a3c4082e233d519fe780049ac4ab1cbdbc638226.webp",
+          "sha256": "3090c33d982b405488e902c4a3c4082e233d519fe780049ac4ab1cbdbc638226",
+          "alt": "Une personne regarde près des bancs.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-08-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-08-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/64084936e9957901ac566274e32a0a71c1a6e8b4d59f320d5d52873304f594ef.webp",
+          "sha256": "64084936e9957901ac566274e32a0a71c1a6e8b4d59f320d5d52873304f594ef",
+          "alt": "Elle trouve les chaussures sous le banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-08-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-08-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/f4834dbea5228ac21b7827d7fec3f1e578f866986b70531769a9240c5880a6aa.webp",
+          "sha256": "f4834dbea5228ac21b7827d7fec3f1e578f866986b70531769a9240c5880a6aa",
+          "alt": "Elle les pose devant son casier.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-08-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-09",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Le chat sous la table\nUne personne cherche son chat dans la cuisine.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites où se trouve le chat.",
+      "answers": [
+        "Elle entre et regarde une chaise vide. Son amie lui montre le dessous de la table. Le chat sort.",
+        "« Le chat est sous la table. Puis il sort. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise les prépositions de lieu pour situer les objets ou les personnes."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e1-communication-po",
+        "position": 25,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e1-09-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5ce84e0ae78cfd79b4ebe535a1331508bca49326e2ecddcd9e360c4c794a3288.webp",
+          "sha256": "5ce84e0ae78cfd79b4ebe535a1331508bca49326e2ecddcd9e360c4c794a3288",
+          "alt": "Elle entre dans la cuisine.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-09-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-09-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/62b3944cfc8e7348f983c608d55338261f1b041e9f71cd93ee2b3fca1baeba72.webp",
+          "sha256": "62b3944cfc8e7348f983c608d55338261f1b041e9f71cd93ee2b3fca1baeba72",
+          "alt": "Elle regarde la chaise vide.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-09-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-09-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/3bacb2ec8353df14ee0d69080cfb417a98a5f562d85ae621fc9e7ce68e39a5e5.webp",
+          "sha256": "3bacb2ec8353df14ee0d69080cfb417a98a5f562d85ae621fc9e7ce68e39a5e5",
+          "alt": "Son amie montre le chat sous la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-09-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-09-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/d5e6999af1e0ffde651cabac06e7af15ca45b835f7872bdf3f11c6dd761638c2.webp",
+          "sha256": "d5e6999af1e0ffde651cabac06e7af15ca45b835f7872bdf3f11c6dd761638c2",
+          "alt": "Le chat sort de dessous la table.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-09-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Des livres près de la fenêtre\nUne personne range des livres.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites où elle les pose en utilisant deux prépositions.",
+      "answers": [
+        "Elle trie les livres, libère une place sur un meuble et y pose les livres. Elle montre le rangement à son amie.",
+        "« Les livres sont sur le meuble près de la fenêtre. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise les prépositions de lieu pour situer les objets ou les personnes."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e1-communication-po",
+        "position": 26,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e1-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/5024e9dccc6d600923c4880621de6e2e96e75cd408ad888eec497d2c59f43007.webp",
+          "sha256": "5024e9dccc6d600923c4880621de6e2e96e75cd408ad888eec497d2c59f43007",
+          "alt": "Elle trie les livres.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/968e07760333dfebf43b11bd3d7d13bfccce31bea9d73dcff83570ed18b1b259.webp",
+          "sha256": "968e07760333dfebf43b11bd3d7d13bfccce31bea9d73dcff83570ed18b1b259",
+          "alt": "Elle libère une place sur le meuble.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/c704f0c427962522c9356b4a416564a552499c782f6a43bd4c13a86df2bdea51.webp",
+          "sha256": "c704f0c427962522c9356b4a416564a552499c782f6a43bd4c13a86df2bdea51",
+          "alt": "Elle pose les livres près de la fenêtre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/b0dfffa9ed0b8b0fb8ea3a792c76da0cb0947bb3d20637ffe50f7a2c431f81b0.webp",
+          "sha256": "b0dfffa9ed0b8b0fb8ea3a792c76da0cb0947bb3d20637ffe50f7a2c431f81b0",
+          "alt": "Elle montre les livres à son amie.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-10-04.webp",
             "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
             "rights": "project-generated",
             "note": "Illustration créée pour ce sujet de production orale."
