@@ -16,6 +16,10 @@ import { normalizeLegacyArithmeticVariant } from '@/math/column-arith'
 import { normalizeLegacyOperationTable } from '@/math/op-table'
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from '@/math/number-intervals'
 import { COMPARISON_BOUNDS, LEGACY_COMPARISON_HUNDREDS_BOUNDS } from '@/math/numeracy-workshop'
+import { REDUCTION_EXERCISE, reductionVariant } from '@/math/reduction-practice'
+import { expressionEvaluationVariant, isExpressionEvaluation } from '@/math/evaluate-expressions'
+import { PRIORITY_PLACE_GROUPS, PRIORITY_REWRITE } from '@/math/priority-calculation'
+import { priorityCalculationVariant } from '@/math/priority-calculation-templates'
 import { POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_THEORY, PRIORITIES_TOPIC, ROOT_SQUARES, ROOTS_TOPIC } from '@/math/power-practice'
 import { normalizeLegacyMentalBlock, normalizeLegacyPyramidBlock } from '@/math/arithmetic-pictures'
 import type { Domain, PageConfig } from '@/math/types'
@@ -128,8 +132,19 @@ function migrateArithmeticSettings<T extends import('@/math/types').ExerciseBloc
     return { ...migrated, topic: ROOTS_TOPIC, exerciseType: ROOT_SQUARES, numeracyVariant: undefined }
   }
   if (migrated.exerciseType === 'puissances-racine' || migrated.exerciseType === POWER_ROOT_BOUNDS) return { ...migrated, topic: ROOTS_TOPIC }
-  if (migrated.exerciseType === PRIORITIES_EXERCISE || migrated.exerciseType === PRIORITIES_THEORY) {
-    return { ...migrated, topic: PRIORITIES_TOPIC }
+  if ([PRIORITIES_EXERCISE, PRIORITY_REWRITE, PRIORITY_PLACE_GROUPS].includes(migrated.exerciseType)) {
+    return {
+      ...migrated, topic: PRIORITIES_TOPIC, numeracyVariant: priorityCalculationVariant(migrated.numeracyVariant),
+      numberDecimals: migrated.numberDecimals ?? (migrated.numeracyVariant === 'decimaux' ? true : undefined),
+    }
+  }
+  if (migrated.exerciseType === PRIORITIES_THEORY) return { ...migrated, topic: PRIORITIES_TOPIC }
+  if (migrated.exerciseType === REDUCTION_EXERCISE) return { ...migrated, numeracyVariant: reductionVariant(migrated.numeracyVariant) }
+  if (isExpressionEvaluation(migrated.exerciseType)) {
+    return {
+      ...migrated, numeracyVariant: expressionEvaluationVariant(migrated.numeracyVariant),
+      numberDecimals: migrated.numberDecimals ?? (migrated.numeracyVariant === 'decimaux' ? true : undefined),
+    }
   }
   if (migrated.exerciseType === 'equations-systeme-add') {
     return { ...migrated, exerciseType: 'equations-systeme', numeracyVariant: 'combinaison' }

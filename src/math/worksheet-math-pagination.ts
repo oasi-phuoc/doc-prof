@@ -174,7 +174,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
     if (kind === 'ruler' || kind === 'timeline' || kind === 'table') return 134
   }
   if (item.expressionPractice) {
-    if (item.expressionPractice.kind === 'rectangle') return 155
+    if (item.expressionPractice.kind === 'rectangle') return 200
     if (item.expressionPractice.kind === 'tiles' || item.expressionPractice.kind === 'bags') return 145
     if (item.expressionPractice.kind === 'program') return 132
   }
@@ -196,6 +196,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   }
   if (item.layout === 'division-column') return Math.max(175, 55 + (item.digitsPartials?.length ?? 0) * 30)
   if (item.layout === 'equation') return 265
+  if (item.algebraAnswerBelow) return 205 + (item.prompt?.includes('/') ? 38 : 0)
   if (item.layout === 'algebra' || block.problemDraftGrids?.length) return 180
   if (item.layout === 'text' && (item.prompt?.length ?? 0) > 95) return 125
   if (item.layout === 'text') return 78
@@ -241,7 +242,11 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
       const exampleHeight = workshop?.kind === 'bounds' || workshop?.kind === 'between' ||
         boundsSteps[block.exerciseType] || block.exerciseType === INSERT_NUMBER ? 164 * Math.max(1, paper.fontScale)
         : workshop?.kind === 'group' && workshop.consecutiveNumbers ? 36 * Math.max(1, paper.fontScale) : 0
-      let sliceHeight = start === 0 ? metrics?.first ?? headingHeight + exampleHeight : metrics?.continued ?? 16
+      const hasSharedValues = block.givens?.length && block.items[0]?.algebraAnswerBelow
+      const valuesHeight = hasSharedValues ? 42 * Math.max(1, paper.fontScale) : 0
+      const answerClearance = block.items[0]?.algebraAnswerBelow ? 26 : 0
+      let sliceHeight = (start === 0 ? metrics?.first ?? headingHeight + exampleHeight + valuesHeight
+        : metrics?.continued ?? 16 + valuesHeight) + answerClearance
       while (end < block.items.length) {
         const item = block.items[end]
         const example = item?.pictureMath?.kind === 'pyramid' && item.pictureMath.example

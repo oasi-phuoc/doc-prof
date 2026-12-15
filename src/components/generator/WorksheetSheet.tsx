@@ -1,3 +1,4 @@
+import { isExpressionEvaluation } from '@/math/evaluate-expressions'
 import { GrammarCoTrueFalse } from '@/components/item-view/grammar-co-true-false'
 import { FractionChoiceTracks } from '@/components/item-view/worksheet-practice'
 import { TraceSegmentExample, TwoUnitReferences } from '@/components/item-view/measurement-workshop'
@@ -635,6 +636,18 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const firstTableRange = block.logistiqueTheorySlices?.[0]?.subquestionRange
   const continuedSlice = !interview && ((block.itemOffset ?? 0) > 0 || Boolean(firstTableRange?.start || firstTableRange?.hideSupport)) && !isGrammarScenario &&
     !(block.document && block.logistiqueDetachedNarratives?.length)
+  const variableValues = block.givens?.length ? (
+    <p className={`sheet-givens${isExpressionEvaluation(block.exerciseType) ? ' is-expression-values' : ''}`} aria-label="Valeurs des variables">
+      {block.givens.map((given, index) => (
+        <span key={given.letter}>
+          {index > 0 ? <span className="given-sep"> · </span> : null}
+          <span className="given-letter">{given.letter}</span>
+          {' = '}
+          <span className="given-value">{String(given.value).replace('.', ',')}</span>
+        </span>
+      ))}
+    </p>
+  ) : null
   const dualForm = isGramDualFormExercise(block.exerciseType)
   const marginForm = isGramMarginFormExercise(block.exerciseType)
   const firstQuestion = block.items.find(
@@ -740,22 +753,12 @@ const WorksheetExercise = memo(function WorksheetExercise({
           {isMentalArithmetic(block.exerciseType) && (mentalExample
             ? <DecomposeFormulaExample calculation={mentalExample} />
             : <DecomposeExample op={block.exerciseType === SUBTRACTION_MENTAL ? '−' : '+'} />)}
-          {block.givens && block.givens.length > 0 ? (
-            <p className="sheet-givens" aria-label="Valeurs des variables">
-              {block.givens.map((given, index) => (
-                <span key={given.letter}>
-                  {index > 0 ? <span className="given-sep"> · </span> : null}
-                  <span className="given-letter">{given.letter}</span>
-                  {' = '}
-                  <span className="given-value">{String(given.value).replace('.', ',')}</span>
-                </span>
-              ))}
-            </p>
-          ) : null}
+          {variableValues}
         </div>
       </header>
       )}
       {continuedSlice && sharedCollectionInstructions}
+      {continuedSlice && isExpressionEvaluation(block.exerciseType) && variableValues}
       {continuedSlice && [MEASURE_UNIT_STRIP, geometryPractice.units, MEASURE_SEGMENTS, TRACE_SEGMENTS, POINTS_ON_LINES, BROKEN_LINES, BALANCE_WEIGHTS, GRID_TRAILS].includes(block.exerciseType) && instructionText &&
         <p className="exercise-instruction">{renderMathInstruction(instructionText)}</p>}
       {block.exerciseType === TRACE_SEGMENTS && !continuedSlice && <TraceSegmentExample />}
@@ -848,7 +851,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
         {wrapLogistiqueFigures(block.logistiqueWrappedFigures, block.items.map((item, index) => {
           const controls = questionActionsAt(index)
           const padLeft =
-            item.layout === 'algebra' ? Math.max(0, maxTokens - tokenizeAlgebra(item.prompt ?? '').length) : 0
+            item.layout === 'algebra' && !item.algebraAnswerBelow
+              ? Math.max(0, maxTokens - tokenizeAlgebra(item.prompt ?? '').length) : 0
           const draftGrid = isLogistiqueDomain(domain) ||
             (block.problemDraftGrids?.[index] ?? pageDraftGrids?.[index] ?? true)
           const oralAnswerMode =

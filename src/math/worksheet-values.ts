@@ -19,6 +19,10 @@ import { COMMON_NUMBER_LISTS, COMMON_NUMBER_MAX } from './common-number-lists'
 import { CONNECT_NUMBERS } from './number-reading'
 import { hasPythagorasValues, PYTHAGORAS_CHECK, PYTHAGORAS_GRID } from './pythagoras'
 import { hasConversionPracticeValues } from './conversion-practice'
+import { REDUCTION_EXERCISE } from './reduction-practice'
+import { isExpressionEvaluation } from './evaluate-expressions'
+import { PRIORITIES_EXERCISE } from './power-practice'
+import { PRIORITY_PLACE_GROUPS, PRIORITY_REWRITE, PRIORITY_VALUE_MAX, PRIORITY_VALUE_MIN } from './priority-calculation'
 import type { ExerciseBlock } from './types'
 
 const integerTypes = new Set<string>([
@@ -55,10 +59,9 @@ const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>
   [COMMON_NUMBER_LISTS]: [1, COMMON_NUMBER_MAX],
   'multiples-pgcd': [2, 100], 'multiples-ppcm': [2, 100],
   'proportion-problemes': [1, 120], 'proportion-de': [1, 120], 'proportion-var': [1, 120],
-  'puissances-calcul': [2, 9], 'puissances-10': [1, 4], 'puissances-racine': [4, 144], 'puissances-priorite': [2, 6],
+  'puissances-calcul': [2, 9], 'puissances-10': [1, 4], 'puissances-racine': [4, 144],
   'relatifs-add': [0, 15], 'relatifs-addition': [0, 15], 'relatifs-soustraction': [0, 15], 'relatifs-mul': [1, 9],
-  'expressions-substituer': [0, 20], 'expressions-evaluer-2var': [0, 20], 'expressions-evaluer-3var': [0, 20],
-  'expressions-evaluer-avances': [0, 100], 'expressions-produits': [0, 20], 'expressions-reduire': [0, 20],
+  'expressions-evaluer-avances': [0, 100], 'expressions-produits': [0, 20],
   'expressions-developper': [0, 20], 'expressions-factoriser': [0, 100],
   'expressions-distribuer': [0, 20], 'expressions-double-distribuer': [0, 20],
   'expressions-identites': [0, 20], 'expressions-factoriser-litteral': [0, 100],
@@ -86,6 +89,9 @@ export function worksheetOperandOperation(type: string): '×' | '÷' | undefined
 export function worksheetValueKind(config: ValueConfig) {
   const { exerciseType: type } = config
   if (isGroupedProblem(type) && type !== 'problemes-horaires') return 'problem'
+  if (type === PRIORITIES_EXERCISE || type === PRIORITY_REWRITE || type === PRIORITY_PLACE_GROUPS) return 'priority'
+  if (type === REDUCTION_EXERCISE) return 'reduction'
+  if (isExpressionEvaluation(type)) return 'evaluation'
   if (Object.hasOwn(INTEGER_TRACK_RANGES, type)) return 'integer'
   if (isColumnMultiplication(type)) return 'column-multiplication'
   if (type === ILLUSTRATED_DIVISION || Object.hasOwn(activityBounds, type)) return 'bounded-activity'
@@ -135,6 +141,15 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
   if (kind === 'problem') {
     if (!includeActivityDefaults && !config.numberLibre) return undefined
     return { min: config.numberMin ?? 0, max: config.numberMax ?? 100, decimals: config.numberDecimals ?? true, places: freeDecimalPlaces(config.numberDecimalPlaces ?? 2) }
+  }
+  if (kind === 'priority') return {
+    min: config.numberMin ?? PRIORITY_VALUE_MIN, max: config.numberMax ?? PRIORITY_VALUE_MAX,
+    decimals: config.numberDecimals ?? config.numeracyVariant === 'decimaux',
+    places: freeDecimalPlaces(config.numberDecimalPlaces),
+  }
+  if (kind === 'evaluation' || kind === 'reduction') return {
+    min: config.numberMin ?? 1, max: config.numberMax ?? (kind === 'reduction' ? 20 : 10),
+    decimals: config.numberDecimals ?? config.numeracyVariant === 'decimaux', places: freeDecimalPlaces(config.numberDecimalPlaces),
   }
   if (kind === 'column-multiplication') return columnMultiplicationRange(config)
   const type = config.exerciseType
@@ -218,6 +233,17 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
 export function worksheetValueError(config: ValueConfig): string | undefined {
   const kind = worksheetValueKind(config)
   if (!kind) return undefined
+  if (kind === 'priority') {
+    const { min, max, decimals, places } = worksheetValueRange(config)!
+    if (!Number.isFinite(min) || !Number.isFinite(max) || min < PRIORITY_VALUE_MIN || max > PRIORITY_VALUE_MAX || min > max) {
+      return 'Choisissez des bornes entre 1 et 10, du minimum au maximum.'
+    }
+    const scale = 10 ** (decimals ? places ?? 1 : 0)
+    if (Math.ceil(min * scale - 1e-9) > Math.floor(max * scale + 1e-9)) {
+      return 'La plage ne contient aucune valeur utilisable avec cette précision.'
+    }
+    return undefined
+  }
   if (kind === 'problem') {
     const { numberMin = 0, numberMax = Number.MAX_SAFE_INTEGER / 1000 } = config
     if (!Number.isFinite(numberMin) || !Number.isFinite(numberMax) || numberMin < 0 || numberMax < numberMin) {
@@ -281,13 +307,16 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
   const columnRange = kind === 'column-multiplication' ? columnMultiplicationRange(config) : undefined
   const activityRange = activityBounds[config.exerciseType]
   const min = columnRange?.min ?? config.numberMin ?? activityRange?.[0] ?? defaults?.min ?? 1
-  const max = columnRange?.max ?? config.numberMax ?? activityRange?.[1] ?? defaults?.max ?? 100
+  const max = columnRange?.max ?? config.numberMax ?? activityRange?.[1] ?? defaults?.max ?? (kind === 'evaluation' ? 10 : kind === 'reduction' ? 20 : 100)
   const decimals = variableRange?.decimals ?? (kind !== 'integer' && kind !== 'bounded-activity' && (config.numberDecimals ?? decimalDivision))
   if (!Number.isFinite(min) || !Number.isFinite(max) || min < 0 || max < min) {
     return 'Choisissez des bornes positives ou nulles, avec un minimum inférieur ou égal au maximum.'
   }
   if (defaults && Math.floor(max) - Math.ceil(min) < 2) {
     return 'Choisissez une plage d’au moins trois entiers pour tracer la droite.'
+  }
+  if (kind === 'reduction' && max < 10 ** -(decimals ? freeDecimalPlaces(config.numberDecimalPlaces) : 0)) {
+    return 'Choisissez une plage qui contient au moins un coefficient positif.'
   }
   const resultMax = config.numberResultMax
   if (worksheetHasResultMax(kind) && resultMax != null && (!Number.isFinite(resultMax) || resultMax < 0)) {

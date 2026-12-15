@@ -1,87 +1,34 @@
-import { evalPrioriteExpression, fillPrioriteTemplate, type PrioriteTemplate } from '@/tpm/priorite'
+import type { NumberRange } from './difficulty'
 import { fmt } from './column-arith'
 import { int, shuffle, type Rng } from './rng'
 import { PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
+import {
+  PRIORITY_PLACE_GROUPS, PRIORITY_PLACE_OPERATORS, PRIORITY_REWRITE, PRIORITY_VALUE_MAX, PRIORITY_VALUE_MIN, priorityCalculationItems,
+} from './priority-calculation'
+import { priorityCalculationVariant } from './priority-calculation-templates'
 import type { ExerciseType, MathItem } from './types'
-
-const calculatePatterns = [
-  'a + b × c', '(a + b) × c', 'a − b × c', '(a − b) × c',
-  'a × b + c × d', 'a × b − c × d', 'a × (b + c × d)', 'a − b × (c + d)',
-  '(a + b) × (c + d)', '(a − b) × (c − d)', 'a − (b − c)', 'a − [b − (c + d)]',
-  'a + (b − c) × (d + e)', 'a × [b − (c + d) × e]',
-  'a ÷ b × c', 'a ÷ (b × c)', 'a × b ÷ c ÷ d', 'a × b ÷ (c ÷ d)',
-  '(a − b) ÷ (c + d)', 'a ÷ (b + c) − d', 'a + b ÷ (c − d)',
-  '(a ÷ b + c) × d', 'a − b ÷ (c ÷ d)', '(a ÷ b) × (c ÷ d)',
-  '(a + b) ÷ c + (d − e) ÷ f', 'a + b × c^2 − d', 'a^2 − b × (c − d)',
-  'a^2 ÷ b − c^3', 'a/b + c^2', 'a/b − c/d × e^2', 'a^2 × (b/c + d/e)',
-  'a/b ÷ (c^2 − d)', '(a/b + c) × d^2 − e', 'a^3 − (b/c + d/e)',
-] as const
-
-const calculateTemplates: PrioriteTemplate[] = calculatePatterns.map((pattern, index) => ({
-  id: `priorites-calcul-${index + 1}`,
-  kind: /[/^]/.test(pattern) ? 'frac-pow' : 'ops',
-  pattern: pattern.replace(/[a-f]/g, letter => `{${letter}}`),
-}))
 
 type Values = Readonly<Record<'a' | 'b' | 'c' | 'd' | 'e', number>>
 type Template = (numbers: Values, rng: Rng) => readonly [prompt: string, answer: string]
-const replace = (pattern: string, numbers: Values) => pattern.replace(/[a-e]/g, letter => String(numbers[letter as keyof Values]))
 
-export const PRIORITY_CALCULATION_VARIANTS = { melange: 'Calculs mélangés', decimaux: 'Nombres décimaux' } as const
-const naturalOrDecimal = { naturels: 'Nombres naturels', decimaux: 'Nombres décimaux' } as const
-export const priorityExerciseVariants = {
-  'priorites-parentheses-inutiles': naturalOrDecimal,
-  'priorites-placer-parentheses': naturalOrDecimal,
-  'priorites-un-seul-calcul': naturalOrDecimal,
-} as const
+const calculationInstruction = 'Calculez en respectant les priorités. Écrivez les étapes de votre calcul.'
+const rewriteInstruction = 'Barrez les signes de groupement inutiles. Réécrivez l’expression sans la calculer.'
+const placeGroupInstructions = {
+  parentheses: 'Placez les parenthèses pour rendre l’égalité vraie.',
+  crochets: 'Placez les parenthèses et les crochets pour rendre l’égalité vraie.',
+  accolades: 'Placez les parenthèses, les crochets et les accolades pour rendre l’égalité vraie.',
+}
+const placeOperatorInstruction = 'Placez les signes +, −, × ou ÷ dans les cases. Ajoutez des signes de groupement si nécessaire.'
 
-const decimalCalculations = [
-  (a: number, b: number, c: number) => [`${fmt(a)} + ${fmt(b)} × ${c}`, `${fmt(a)} + ${fmt(b * c)}`, fmt(a + b * c)],
-  (a: number, b: number, c: number) => [`(${fmt(a)} + ${fmt(b)}) × ${c}`, `${fmt(a + b)} × ${c}`, fmt((a + b) * c)],
-  (a: number, b: number, c: number) => [`${fmt(a * c)} ÷ ${c} − ${fmt(b)}`, `${fmt(a)} − ${fmt(b)}`, fmt(a - b)],
-  (a: number, b: number, c: number) => [`${fmt((a + b) * c)} ÷ (${fmt(a)} + ${fmt(b)})`, `${fmt((a + b) * c)} ÷ ${fmt(a + b)}`, fmt(c)],
-  (a: number, b: number, c: number) => [`${fmt(a)} − (${fmt(b)} − ${fmt(c / 10)})`, `${fmt(a)} − ${fmt(b - c / 10)}`, fmt(a - b + c / 10)],
-  (a: number, b: number, c: number) => [`${fmt(a)} × ${fmt(b)} + ${c}`, `${fmt(a * b)} + ${c}`, fmt(a * b + c)],
-]
-
-function decimalItems(count: number, rng: Rng): MathItem[] {
-  const order = shuffle(rng, decimalCalculations)
-  return Array.from({ length: count }, (_, i) => {
-    const a = int(rng, 11, 37) / 10, b = int(rng, 12, 29) / 10, c = int(rng, 2, 8)
-    const [expression, step, answer] = order[i % order.length]!(a, b, c)
-    return { layout: 'algebra', prompt: `${expression} =`, answer: answer!, development: [expression!, step!, answer!] }
-  })
+function practiceType(id: string, label: string, instruction: string, range = false): ExerciseType {
+  return { id, topic: PRIORITIES_TOPIC, label, description: instruction, instruction, visual: 'ligne',
+    preferredCount: 6, preferredColumns: 1, ...(range ? {} : { supportsNumberRange: false }) }
 }
 
-function exactDevelopment(steps: string[], expected: number) {
-  return steps.filter(step => {
-    try {
-      return Math.abs(evalPrioriteExpression(step.replaceAll(',', '.')) - expected) < 1e-8
-    } catch {
-      return false
-    }
-  })
-}
-
-const unnecessary: readonly Template[] = [
-  ...[
-    ['a + (b × c)', 'a + b × c'], ['(a ÷ b) × c', 'a ÷ b × c'], ['(a − b) − c', 'a − b − c'],
-    ['a × (b + (c × d))', 'a × (b + c × d)'], ['(a × b) − (c + d)', 'a × b − (c + d)'],
-    ['a ÷ ((b + c))', 'a ÷ (b + c)'], ['(a + b) × (c^2)', '(a + b) × c^2'],
-    ['(a + b) + (c − d)', 'a + b + c − d'], ['a − ((b × c) − d)', 'a − (b × c − d)'],
-  ].map(([before, after]): Template => numbers => [replace(before!, numbers).replaceAll('^2', '²'), replace(after!, numbers).replaceAll('^2', '²')]),
-  ({ a, b, c }) => [`(${a} × ${b}) + (${c} − ${c}) = (${a * b})`, `${a} × ${b} + ${c} − ${c} = ${a * b}`],
-]
-
-const parentheses: readonly Template[] = [
-  ({ a, b, c }) => [`${a} + ${b} × ${c} = ${(a + b) * c}`, `(${a} + ${b}) × ${c}`],
-  ({ a, b, c, d }) => [`${a} × ${b} + ${c} × ${d} = ${a * (b + c) * d}`, `${a} × (${b} + ${c}) × ${d}`],
-  ({ a, b, c }) => [`${a} − ${b} − ${c} = ${a - (b - c)}`, `${a} − (${b} − ${c})`],
-  ({ a, b, c }) => [`${a * b * c} ÷ ${b} × ${c} = ${a}`, `${a * b * c} ÷ (${b} × ${c})`],
-  ({ a, b, c, d }) => [`${a * (b + c)} ÷ ${b} + ${c} − ${d} = ${a - d}`, `${a * (b + c)} ÷ (${b} + ${c}) − ${d}`],
-  ({ a, b, c, d }) => [`${a} + ${b} × ${c} − ${d} = ${(a + b) * (c - d)}`, `(${a} + ${b}) × (${c} − ${d})`],
-  ({ a, b, c }) => [`${a} + ${b}² − ${c} = ${(a + b) ** 2 - c}`, `(${a} + ${b})² − ${c}`],
-  ({ a, b, c, d }) => [`${a} × ${b} − ${c} + ${d} = ${a * (b - (c + d))}`, `${a} × (${b} − (${c} + ${d}))`],
+export const priorityPracticeTypes = [
+  { ...practiceType(PRIORITY_REWRITE, 'Repérer les parenthèses inutiles', rewriteInstruction, true), maxCount: 100 },
+  practiceType(PRIORITY_PLACE_GROUPS, 'Placer des parenthèses', placeGroupInstructions.parentheses, true),
+  practiceType(PRIORITY_PLACE_OPERATORS, 'Placer des signes opératoires', placeOperatorInstruction),
 ]
 
 const operators: readonly Template[] = [
@@ -107,15 +54,6 @@ const singleCalculation: readonly Template[] = [
 ]
 
 const decimalTasks: Readonly<Record<string, readonly Template[]>> = {
-  'priorites-parentheses-inutiles': [
-    ({ a, b, c }) => [`(${fmt(a / 10)} × ${b}) + ${fmt(c / 10)}`, `${fmt(a / 10)} × ${b} + ${fmt(c / 10)}`],
-    ({ a, b, c, d }) => [`${fmt(a / 10)} × ((${fmt(b / 10)} + ${c}) − ${d})`, `${fmt(a / 10)} × (${fmt(b / 10)} + ${c} − ${d})`],
-  ],
-  'priorites-placer-parentheses': [
-    ({ a, b, c }) => [`${fmt(a / 10)} + ${fmt(b / 10)} × ${c} = ${fmt((a + b) * c / 10)}`, `(${fmt(a / 10)} + ${fmt(b / 10)}) × ${c}`],
-    ({ a, b, c }) => [`${fmt(a / 10)} − ${fmt(b / 10)} − ${fmt(c / 10)} = ${fmt((a - b + c) / 10)}`, `${fmt(a / 10)} − (${fmt(b / 10)} − ${fmt(c / 10)})`],
-    ({ a, b, c }) => [`${fmt(a * (b + c) / 10)} ÷ ${fmt(b / 10)} + ${fmt(c / 10)} = ${a}`, `${fmt(a * (b + c) / 10)} ÷ (${fmt(b / 10)} + ${fmt(c / 10)})`],
-  ],
   'priorites-un-seul-calcul': [
     ({ a, b, c }) => [`Multipliez la différence entre ${fmt(a / 10)} et ${fmt(b / 10)} par ${c}.`, `(${fmt(a / 10)} − ${fmt(b / 10)}) × ${c} = ${fmt((a - b) * c / 10)}`],
     ({ a, b, c }) => [`${fmt(a / 10)} × ${b} = ${fmt(a * b / 10)}, puis ${fmt(a * b / 10)} + ${fmt(c / 10)} = ${fmt((a * b + c) / 10)}.`, `${fmt(a / 10)} × ${b} + ${fmt(c / 10)}`],
@@ -149,41 +87,36 @@ const targetTemplates: Template[] = puzzles.map(puzzle => (numbers, rng) => {
 })
 
 const exercises = {
-  'priorites-parentheses-inutiles': { label: 'Repérer les parenthèses inutiles', instruction: 'Réécrivez chaque expression en supprimant les parenthèses inutiles.', templates: unnecessary },
-  'priorites-placer-parentheses': { label: 'Placer des parenthèses', instruction: 'Ajoutez des parenthèses pour rendre l’égalité vraie.', templates: parentheses },
-  'priorites-placer-signes': { label: 'Placer des signes opératoires', instruction: 'Gardez les nombres dans cet ordre. Intercalez des signes +, −, × ou ÷ et ajoutez des parenthèses si nécessaire. Une solution suffit.', templates: operators },
   'priorites-un-seul-calcul': { label: 'Écrire en un seul calcul', instruction: 'Écrivez chaque suite d’opérations sous la forme d’une seule expression.', templates: singleCalculation },
   'priorites-egalite': { label: 'Établir une égalité', instruction: 'Réordonnez les nombres et les signes pour écrire une égalité. Utilisez chacun une seule fois et ajoutez des parenthèses si nécessaire.', templates: equalityTemplates },
   'priorites-nombre-cible': { label: 'Atteindre un nombre cible', instruction: 'Écrivez un calcul qui donne la cible. Vous pouvez utiliser +, −, ×, ÷ et des parenthèses. Chaque nombre proposé peut servir une seule fois.', templates: targetTemplates },
 } satisfies Record<string, { label: string; instruction: string; templates: readonly Template[] }>
 
-export const priorityPracticeTypes: ExerciseType[] = Object.entries(exercises).map(([id, { label, instruction }]) => ({
+export const archivedPriorityPracticeTypes = Object.entries(exercises).map(([id, { label, instruction }]): ExerciseType => ({
   id, topic: PRIORITIES_TOPIC, label, description: instruction, instruction, visual: 'ligne',
   preferredCount: 6, preferredColumns: 2, supportsNumberRange: false,
 }))
 
-export function tryGeneratePriorityPractice(type: string, count: number, rng: Rng, customRange: boolean, variant?: string) {
-  if (type === PRIORITIES_EXERCISE && !customRange) {
-    const instruction = 'Calculez en respectant les priorités. Écrivez les étapes de votre calcul.'
-    if (variant === 'decimaux') return { items: decimalItems(count, rng), instruction }
-    const order = shuffle(rng, calculateTemplates)
-    const items: MathItem[] = []
-    for (let index = 0; items.length < count && index < count + order.length; index++) {
-      const filled = fillPrioriteTemplate(order[index % order.length]!, rng)
-      if (!filled) continue
-      const { prompt, answer, development } = filled
-      const expected = evalPrioriteExpression(prompt.replace(/\s*=\s*$/, ''))
-      items.push({ layout: 'algebra', prompt, answer, development: exactDevelopment(development, expected) })
-    }
-    return { items, instruction }
+export function tryGeneratePriorityPractice(type: string, count: number, rng: Rng, variant?: string,
+  range: NumberRange = { min: PRIORITY_VALUE_MIN, max: PRIORITY_VALUE_MAX, decimals: false }) {
+  if (type === PRIORITIES_EXERCISE) {
+    return { items: priorityCalculationItems('calculate', count, rng, range, variant), instruction: calculationInstruction }
   }
+  if (type === PRIORITY_REWRITE) {
+    return { items: priorityCalculationItems('rewrite', count, rng, range, variant), instruction: rewriteInstruction }
+  }
+  if (type === PRIORITY_PLACE_GROUPS) {
+    return { items: priorityCalculationItems('place-groups', count, rng, range, variant),
+      instruction: placeGroupInstructions[priorityCalculationVariant(variant)] }
+  }
+  const placeOperators = type === PRIORITY_PLACE_OPERATORS
   const exercise = Object.hasOwn(exercises, type) ? exercises[type as keyof typeof exercises] : undefined
-  if (!exercise) return undefined
-  const order = shuffle(rng, variant === 'decimaux' ? decimalTasks[type] ?? exercise.templates : exercise.templates)
+  if (!placeOperators && !exercise) return undefined
+  const order = shuffle(rng, placeOperators ? operators : (variant === 'decimaux' ? decimalTasks[type] : undefined) ?? exercise!.templates)
   const items = Array.from({ length: count }, (_, index): MathItem => {
     const a = int(rng, 4, 12), b = int(rng, 2, 8), c = int(rng, 3, 9), d = int(rng, 2, 7), e = int(rng, 2, 10)
     const [prompt, answer] = order[index % order.length]!({ a, b, c, d, e }, rng)
-    return { layout: 'inline', prompt, answer }
+    return { layout: 'inline', prompt, answer, ...(placeOperators && { priorityResponse: 'insert-operators' }) }
   })
-  return { items, instruction: exercise.instruction }
+  return { items, instruction: placeOperators ? placeOperatorInstruction : exercise!.instruction }
 }

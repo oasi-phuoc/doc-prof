@@ -572,6 +572,8 @@ export type MathItem = {
   shapeReasonTarget?: import('./figure-construction').TargetShape
   figureAppearance?: import('./figures-school').FigureAppearance
   lineOperands?: number[]
+  algebraAnswerBelow?: true
+  priorityResponse?: 'rewrite' | 'insert-groups' | 'insert-operators'
   repeatedAdditionCards?: true
   commonNumberLists?: import('./common-number-lists').CommonNumberListKind
   additionObject?: import('./addition-theory-content').AdditionObject

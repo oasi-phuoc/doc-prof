@@ -1,4 +1,5 @@
 import { fmt, gcd } from './column-arith'
+import { closingGroup, type OpeningGroup } from './grouped-calculation'
 import type { AlgebraGiven, MathItem } from './types'
 
 const SHARED = new Set([
@@ -46,16 +47,16 @@ function parse(source: string, givens: readonly AlgebraGiven[] = [], evaluate = 
   const superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹'
   const text = source.replace(/\s+/g, '').replaceAll('−', '-').replace(/[·×]/g, '*').replaceAll('÷', '/')
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (token) => '^' + superscripts.indexOf(token))
-  const tokens = text.match(/\d+(?:[,.]\d+)?|[a-z]|[+*/^()√-]/g) ?? []
+  const tokens = text.match(/\d+(?:[,.]\d+)?|[a-z]|[+*/^()[\]{}√-]/g) ?? []
   if (!tokens.length || tokens.join('') !== text) throw new Error('Vérifiez l’écriture de l’expression.')
   let cursor = 0
   const lookup = new Map(givens.map(({ letter, value }) => [letter, value]))
 
   function atom(): Polynomial {
     const token = tokens[cursor++]
-    if (token === '(') {
+    if (token && Object.hasOwn(closingGroup, token)) {
       const nested = expression()
-      if (tokens[cursor++] !== ')') throw new Error('Fermez la parenthèse.')
+      if (tokens[cursor++] !== closingGroup[token as OpeningGroup]) throw new Error('Vérifiez les signes de groupement.')
       return nested
     }
     if (token === '√') {
@@ -101,7 +102,7 @@ function parse(source: string, givens: readonly AlgebraGiven[] = [], evaluate = 
         const divisor = constant(factor())
         if (!divisor) throw new Error('Le diviseur doit être un nombre différent de zéro.')
         result = scaled(result, 1 / divisor)
-      } else if (/^[a-z\d(√]/.test(op)) {
+      } else if (/^[a-z\d([{√]/.test(op)) {
         result = product(result, factor())
       } else break
     }

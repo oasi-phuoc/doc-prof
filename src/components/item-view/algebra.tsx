@@ -192,7 +192,7 @@ export function tokenizeAlgebra(expression: string): string[] {
   const { masked, fracs } = extractCompoundFractions(expression)
   const tokens: string[] = []
   const re = new RegExp(
-    `${COMPOUND_FRAC_MARK}\\d+${COMPOUND_FRAC_MARK}|√\\d+|√|[-−]?[A-Za-z]\\/\\d+|[-−]?\\d+\\/[-−]?\\d+|\\d+[¹²³⁴]|[A-Za-z][²³⁴]?|\\d+(?:,\\d+)?|[+\\-−×÷·=/()[\\]]`,
+    `${COMPOUND_FRAC_MARK}\\d+${COMPOUND_FRAC_MARK}|√\\d+|√|[-−]?[A-Za-z]\\/\\d+|[-−]?\\d+\\/[-−]?\\d+|\\d+(?:,\\d+)?[¹²³⁴⁵⁶⁷⁸⁹]|[A-Za-z][¹²³⁴⁵⁶⁷⁸⁹]?|\\d+(?:,\\d+)?|[+\\-−×÷·=/()[\\]{}]`,
     'gu',
   )
   let last = 0
@@ -233,7 +233,7 @@ function parseCompoundFracToken(token: string): AlgebraFracToken | null {
 }
 
 function isAlgebraLetter(token: string): boolean {
-  return /^[A-Za-z][²³⁴]?$/.test(token)
+  return /^[A-Za-z][¹²³⁴⁵⁶⁷⁸⁹]?$/.test(token)
 }
 
 function isAlgebraOp(token: string): boolean {
@@ -272,7 +272,7 @@ export function AlgebraToken({ token }: { token: string }) {
     )
   }
   if (token === '√') return <span className="alg-token alg-sqrt">√</span>
-  if (/^\d+[¹²³⁴]$/.test(token)) {
+  if (/^\d+(?:,\d+)?[¹²³⁴⁵⁶⁷⁸⁹]$/.test(token)) {
     return (
       <span className="alg-token alg-num">
         {token.slice(0, -1)}
@@ -291,8 +291,31 @@ export function AlgebraToken({ token }: { token: string }) {
     )
   }
   if (isAlgebraOp(token)) return <span className={`alg-token alg-op${token === '=' ? ' alg-eq' : ''}`}>{token}</span>
-  if (/^[()[\]]$/.test(token)) return <span className="alg-token alg-paren">{token}</span>
+  if (/^[()[\]{}]$/.test(token)) return <span className="alg-token alg-paren">{token}</span>
   return <span className="alg-token alg-num">{token}</span>
+}
+
+export function PriorityResponseRow({ item, mode }: { item: MathItem; mode: PreviewMode }) {
+  const answered = mode === 'answers'
+  const rewrite = item.priorityResponse === 'rewrite'
+  const tokenLine = (expression: string, markGroups: boolean, operatorBoxes = false) => (
+    <span className="priority-expression">
+      {tokenizeAlgebra(expression).map((token, index) => {
+        if (operatorBoxes && token === '·') return <span key={index} className="priority-operator-box" aria-label="Signe opératoire" />
+        const framed = markGroups && /^[()[\]{}]$/.test(token)
+        return <span key={index} className={framed ? 'priority-group-box' : undefined}><AlgebraToken token={token} /></span>
+      })}
+    </span>
+  )
+  if (rewrite) return <div className="priority-rewrite">
+    {tokenLine(item.prompt ?? '', true)}
+    <span className={`answer-line-field priority-rewrite-answer${answered ? ' filled' : ''}`} aria-label="Expression réécrite">
+      {answered ? tokenLine(item.answer, false) : '\u00a0'}
+    </span>
+  </div>
+  return <div className={`priority-insert${answered ? ' filled-answer' : ''}`}>
+    {tokenLine(answered ? item.answer : item.prompt ?? '', false, !answered && item.priorityResponse === 'insert-operators')}
+  </div>
 }
 
 export function tokenIsFrac(token: string): boolean {
@@ -302,9 +325,9 @@ export function tokenIsFrac(token: string): boolean {
 export function AlgebraEvaluationTable({ table, show }: { table: NonNullable<MathItem['algebraEvaluationTable']>; show: boolean }) {
   return <table className="math-function-values math-function-fill-table" aria-label="Tableau de valeurs de l’expression">
     <tbody>
-      <tr><th scope="row">x</th>{table.inputs.map(input => <td key={input}>{input.replace('-', '−')}</td>)}</tr>
+      <tr><th scope="row">x</th>{table.inputs.map((input, index) => <td className="algebra-table-value" data-value-column={index} key={index}>{input.replace('-', '−')}</td>)}</tr>
       <tr><th scope="row">{tokenizeAlgebra(table.expression).map((token, index) => <AlgebraToken key={index} token={token} />)}</th>
-        {table.values.map((value, index) => <td key={index}>{show ? <FractionView value={value} /> : '\u00a0'}</td>)}</tr>
+        {table.values.map((value, index) => <td className="algebra-table-value" data-value-column={index} key={index}>{show ? <FractionView value={value} /> : '\u00a0'}</td>)}</tr>
     </tbody>
   </table>
 }
@@ -324,7 +347,8 @@ export function AlgebraRow({
   draftGrid?: boolean
 }) {
   const show = mode === 'answers'
-  const prompt = item.prompt ?? ''
+  const answerBelow = item.algebraAnswerBelow
+  const prompt = answerBelow ? (item.prompt ?? '').replace(/\s*=\s*$/, '') : item.prompt ?? ''
   const hasEquals = prompt.includes('=')
   const tokens = tokenizeAlgebra(prompt)
   const hasFrac = tokens.some(tokenIsFrac)
@@ -336,44 +360,57 @@ export function AlgebraRow({
   const development =
     item.development ?? (item.calcAnswer ? item.calcAnswer.split('\n').filter(Boolean) : [])
   const operations = item.operations ?? []
-  const padCorrection = development.length > 0 || (show && Boolean(item.calcAnswer || item.answer))
+  const padCorrection = development.length > 0 || (show && !answerBelow && Boolean(item.calcAnswer || item.answer))
 
   return (
     <div className="algebra-stack">
-    <div
-      className={`algebra-row${hasEquals ? ' has-inline-eq' : ''}${hasFrac ? ' has-frac' : ''}`}
-      aria-label="Expression algébrique"
-    >
       <div
-        className={`algebra-expr${hasFrac ? ' has-frac' : ''}`}
-        style={{ gridTemplateColumns: `repeat(${padLeft + tokens.length}, minmax(1.1ch, max-content))` }}
+        className={`algebra-row${answerBelow ? ' has-answer-below' : hasEquals ? ' has-inline-eq' : ''}${hasFrac ? ' has-frac' : ''}`}
+        aria-label="Expression algébrique"
       >
-        {Array.from({ length: padLeft }, (_, i) => (
-          <span className="alg-token alg-pad" key={`pad-${i}`} />
-        ))}
-        {tokens.map((token, i) => (
-          <AlgebraToken key={`${token}-${i}`} token={token} />
-        ))}
+        <div
+          className={`algebra-expr${hasFrac ? ' has-frac' : ''}`}
+          style={{ gridTemplateColumns: `repeat(${padLeft + tokens.length}, minmax(1.1ch, max-content))` }}
+        >
+          {Array.from({ length: padLeft }, (_, i) => (
+            <span className="alg-token alg-pad" key={`pad-${i}`} />
+          ))}
+          {tokens.map((token, i) => (
+            <AlgebraToken key={`${token}-${i}`} token={token} />
+          ))}
+        </div>
+        {!answerBelow && <>
+          {!hasEquals && <span className="alg-token alg-eq">=</span>}
+          <span className={`answer-line-field algebra-answer ${show ? 'filled' : ''}`}>
+            {show ? answerLabel.includes('/') ? renderMathText(answerLabel) : answerLabel : '\u00a0'}
+          </span>
+        </>}
       </div>
-      {!hasEquals && <span className="alg-token alg-eq">=</span>}
-      <span className={`answer-line-field algebra-answer ${show ? 'filled' : ''}`}>
-        {show ? answerLabel.includes('/') ? renderMathText(answerLabel) : answerLabel : '\u00a0'}
-      </span>
-    </div>
-    <div
-      className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}${
-        show && padCorrection ? ' has-correction' : ''
-      }`}
-      aria-label="Zone de brouillon"
-    >
-      {show && development.length > 0 ? (
-        <AlgebraDevelopmentLines lines={development} operations={operations} />
-      ) : show && (item.calcAnswer || item.answer) ? (
-        <strong className="filled-answer draft-pad-answer">{item.calcAnswer ?? item.answer}</strong>
-      ) : null}
-    </div>
+      <div
+        className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}${
+          show && padCorrection ? ' has-correction' : ''
+        }`}
+        aria-label="Zone de brouillon"
+      >
+        {show && development.length > 0 ? (
+          <AlgebraDevelopmentLines lines={development} operations={operations} />
+        ) : show && !answerBelow && (item.calcAnswer || item.answer) ? (
+          <strong className="filled-answer draft-pad-answer">{item.calcAnswer ?? item.answer}</strong>
+        ) : null}
+      </div>
+      {answerBelow && <AlgebraResponseBelow answer={answerLabel} mode={mode} />}
     </div>
   )
+}
+
+export function AlgebraResponseBelow({ answer, mode }: { answer: string; mode: PreviewMode }) {
+  const show = mode === 'answers'
+  return <div className="algebra-response-below">
+    <span>Réponse :</span>
+    <span className={`answer-line-field${show ? ' filled' : ''}`}>
+      {show ? renderMathText(answer) : '\u00a0'}
+    </span>
+  </div>
 }
 
 /**

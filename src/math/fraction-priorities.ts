@@ -1,5 +1,6 @@
 import { fmt } from './column-arith'
-import { addRationals, divideRationals, exponentText, multiplyRationals, raiseRational, rational, subtractRationals, writeRational, type Rational } from './rational-calculation'
+import { addRationals, divideRationals, multiplyRationals, raiseRational, rational, subtractRationals, writeRational, type Rational } from './rational-calculation'
+import { displayCalculation, parseCalculation, type Calculation, type CalculationOperator, type CalculationValue } from './grouped-calculation'
 import { int, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
@@ -19,63 +20,12 @@ const series = [
   ['a − b × c', '(a + b) × c', 'a + b ÷ c', '(a + b)²', '(a)² × b', 'a ÷ (b + c)', 'a × b − c × d', '(a − b) ÷ (c + d)', 'I × a − b', 'a + (b)³'],
 ] as const
 
-type Operator = '+' | '−' | '×' | '÷'
-type Node = { kind: 'value'; value: Rational; display?: string }
-  | { kind: 'operation'; op: Operator; left: Node; right: Node }
-  | { kind: 'power'; base: Node; exponent: number }
-  | { kind: 'group'; child: Node }
-
 export type FractionPriorityQuestion = { expression: string; development: string[]; answer: string }
-const operators: Record<Operator, (a: Rational, b: Rational) => Rational> = {
+const operators: Record<CalculationOperator, (a: Rational, b: Rational) => Rational> = {
   '+': addRationals, '−': subtractRationals, '×': multiplyRationals, '÷': divideRationals,
 }
 
-function parse(pattern: string, values: Record<string, Node>) {
-  const tokens = [...pattern.replaceAll(' ', '')]
-  let cursor = 0
-  function factor(): Node {
-    const token = tokens[cursor++]
-    let node: Node
-    if (token === '(') {
-      node = { kind: 'group', child: expression() }
-      cursor++
-    } else node = values[token]
-    const suffix = tokens[cursor]
-    if (suffix === '²' || suffix === '³') {
-      cursor++
-      node = { kind: 'power', base: node, exponent: suffix === '²' ? 2 : 3 }
-    }
-    return node
-  }
-  function products(): Node {
-    let node = factor()
-    while (tokens[cursor] === '×' || tokens[cursor] === '÷') node = { kind: 'operation', op: tokens[cursor++] as Operator, left: node, right: factor() }
-    return node
-  }
-  function expression(): Node {
-    let node = products()
-    while (tokens[cursor] === '+' || tokens[cursor] === '−') node = { kind: 'operation', op: tokens[cursor++] as Operator, left: node, right: products() }
-    return node
-  }
-  return expression()
-}
-
-function display(node: Node, inline = false): string {
-  switch (node.kind) {
-    case 'value': {
-      const value = node.display ?? writeRational(node.value)
-      return inline && node.value.n < 0 ? `(${value})` : value
-    }
-    case 'group': return `(${display(node.child)})`
-    case 'power': {
-      const base = node.base.kind === 'value' && node.base.value.d !== 1 ? `(${display(node.base)})` : display(node.base, true)
-      return `${base}${exponentText(node.exponent)}`
-    }
-    case 'operation': return `${display(node.left, true)} ${node.op} ${display(node.right, true)}`
-  }
-}
-
-function nextStep(node: Exclude<Node, { kind: 'value' }>): Node {
+function nextStep(node: Exclude<Calculation, CalculationValue>): Calculation {
   switch (node.kind) {
     case 'group': return node.child.kind === 'value' ? node.child : { ...node, child: nextStep(node.child) }
     case 'power': return node.base.kind === 'value' ? { kind: 'value', value: raiseRational(node.base.value, node.exponent) }
@@ -95,15 +45,15 @@ function nextStep(node: Exclude<Node, { kind: 'value' }>): Node {
 }
 
 function makeExercise(pattern: string, rng: Rng, difficulty: Difficulty): FractionPriorityQuestion {
-  const value = (n: number, d = 1, display?: string): Node => ({ kind: 'value', value: rational(n, d), display: display ?? (d > 1 ? `${n}/${d}` : undefined) })
+  const value = (n: number, d = 1, display?: string): CalculationValue => ({ kind: 'value', value: rational(n, d), display: display ?? (d > 1 ? `${n}/${d}` : undefined) })
   const max = difficulty === 'facile' ? 6 : difficulty === 'moyen' ? 10 : 12
-  function build(values: Record<string, Node>) {
-    let node = parse(pattern, values)
-    const expression = display(node)
+  function build(values: Record<string, CalculationValue>) {
+    let node = parseCalculation(pattern, values)
+    const expression = displayCalculation(node)
     const development: string[] = []
     while (node.kind !== 'value') {
       node = nextStep(node)
-      const step = display(node)
+      const step = displayCalculation(node)
       if (step !== (development.at(-1) ?? expression)) development.push(step)
     }
     return { expression, development, answer: writeRational(node.value) }

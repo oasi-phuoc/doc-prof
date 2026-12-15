@@ -10,23 +10,23 @@ export const algebraWorksheetTypes: ExerciseType[] = [{
   id: TABLE, topic: 'expressions', label: 'Calculer des valeurs dans un tableau', visual: 'texte',
   description: 'Remplacer plusieurs fois x dans la même expression.',
   instruction: 'Remplacez x par chacune des valeurs du tableau, puis calculez.',
-  preferredCount: 3, preferredColumns: 1, supportsNumberRange: false,
-}, {
+  preferredCount: 8, preferredColumns: 1, supportsNumberRange: false,
+}]
+
+export const algebraSituationType: ExerciseType = {
   id: SITUATIONS, topic: 'expressions', label: 'Exprimer une situation avec une lettre', visual: 'texte',
   description: 'Écrire un périmètre, un prix ou une quantité avec x.',
   instruction: 'Écrivez une expression avec x, puis réduisez-la si possible.',
   preferredCount: 4, preferredColumns: 2, supportsNumberRange: false,
-}]
+}
 
 const classical = { classique: 'Exercices classiques' }
 export const algebraWorksheetVariants = {
-  'expressions-substituer': { ...classical, relatifs: 'Nombres relatifs', decimaux: 'Valeurs décimales', fractions: 'Fractions', priorites: 'Parenthèses et puissances' },
   'expressions-coefficients': { ...classical, monomes: 'Coefficient, partie littérale et degré', semblables: 'Regrouper les monômes semblables' },
   'expressions-equivalentes': { ...classical, associer: 'Associer à la forme réduite', corriger: 'Vérifier et corriger les calculs' },
   'expressions-traduire': { ...classical, traductions: 'Traduire dans les deux sens' },
-  'expressions-reduire': { ...classical, sommes: 'Additions et soustractions', quotients: 'Multiplications et divisions', priorites: 'Opérations mélangées', racines: 'Calculs avec des racines' },
   'expressions-developper': { ...classical, distributivite: 'Distributivité', double: 'Double distributivité', revisions: 'Révisions mélangées' },
-  'expressions-identites': { ...classical, cubes: 'Identités du troisième degré', revisions: 'Deuxième et troisième degrés' },
+  'expressions-identites': { mixte: 'Banque commune', cubes: 'Identités du troisième degré', revisions: 'Deuxième et troisième degrés' },
   'expressions-factoriser': { ...classical, parentheses: 'Facteur commun entre parenthèses', regroupement: 'Regroupement', identites: 'Identités remarquables', trinomes: 'Trinômes du deuxième degré', revisions: 'Révisions mélangées' },
 } as const
 
@@ -42,37 +42,6 @@ const fraction = (numerator: number, denominator: number) => {
 }
 const compound = (numerator: string, denominator: number) => `(${numerator})/(${denominator})`
 
-const relatives: readonly Template[] = [
-  ({ a, b, x }) => [`${polynomial(a, b)}   (x = ${-x})`, -a * x + b],
-  ({ a, b, x }) => [`${polynomial(-a, -b)}   (x = ${-x})`, a * x - b],
-  ({ a, b, c, x }) => [`${polynomial(a, -b, -c)}   (x = ${-x})`, a * x ** 2 + b * x - c],
-  ({ a, b, x }) => [`${a} − ${b}(x − ${a})   (x = ${-x})`, a + b * (x + a)],
-]
-
-const substitutions: readonly Template[] = [
-  ({ a, b, x }) => [`${a}(x − ${b})²   (x = ${x})`, a * (x - b) ** 2],
-  ({ a, b, c, x }) => [`(${polynomial(a, -b)})(${polynomial(1, c)})   (x = ${x})`, (a * x - b) * (x + c)],
-  ({ a, b, x }) => [`${a} − (x + ${b})³   (x = ${-x})`, a - (b - x) ** 3],
-  ({ a, b, c, x }) => [`${a}x² − (${b}x − ${c})   (x = ${-x})`, a * x ** 2 + b * x + c],
-  ({ a, b, c, x }) => [`√${a ** 2} × x² − ${b}(${c} − x)   (x = ${x})`, a * x ** 2 - b * (c - x)],
-]
-
-const sums: readonly Template[] = [
-  ({ a, b, c, d }) => [`${a}x² + ${b}x − ${c}x² + ${d}x`, polynomial(a - c, b + d, 0)],
-  ({ a, b, c, d }) => [`${a}x + ${b} − (${c}x − ${d})`, polynomial(a - c, b + d)],
-  ({ a, b, c, d }) => [`−(${a}x² − ${b}x + ${c}) + ${d}x`, polynomial(-a, b + d, -c)],
-  ({ a, b, c, d }) => [`${a}xy + ${b}x² − ${c}xy + ${d}x²`, polynomialText([{ coefficient: a - c, literal: 'xy' }, { coefficient: b + d, literal: 'x²' }])],
-  ({ a, b, c, d }) => [`${a}x³ − [${b}x³ − (${c}x + ${d})]`, polynomial(a - b, 0, c, d)],
-]
-
-const quotients: readonly Template[] = [
-  ({ a, b }) => [`(${a * b}x³) ÷ (${b}x), x ≠ 0`, polynomial(a, 0, 0)],
-  ({ a, b }) => [`${compound(`${a * b}x³`, b)} × x`, `${a}x⁴`],
-  ({ a, b }) => [`(${a}x²y) × (−${b}xy²)`, `−${a * b}x³y³`],
-  ({ a, b }) => [`(${a}x²)² ÷ (${b}x), x ≠ 0`, `(${fraction(a ** 2, b)})x³`],
-  ({ a, b }) => [`(${a * b}x²y) ÷ (${b}x²), x ≠ 0`, `${a}y`],
-]
-
 const distribution: readonly Template[] = [
   ({ a, b, c }) => [`${a}x(${polynomial(b, -c)})`, polynomial(a * b, -a * c, 0)],
   ({ a, b, c, d }) => [`−${a}(${polynomial(b, -c, d)})`, polynomial(-a * b, a * c, -a * d)],
@@ -86,6 +55,12 @@ const doubleDistribution: readonly Template[] = [
   ({ a, b, c, d }) => [`−(${polynomial(a, -b)})(${polynomial(c, -d)})`, polynomial(-a * c, a * d + b * c, -b * d)],
   ({ a, b, c, d }) => [`(${polynomial(a, b, 0)})(${polynomial(c, d)})`, polynomial(a * c, a * d + b * c, b * d, 0)],
   ({ a, b, c, d }) => [`(${polynomial(a, b)})(${polynomial(c, d)}) − ${a * c}x²`, polynomial(a * d + b * c, b * d)],
+]
+
+const identitySquares: readonly Template[] = [
+  ({ a, b }) => [`(${polynomial(a, b)})²`, polynomial(a ** 2, 2 * a * b, b ** 2)],
+  ({ a, b }) => [`(${polynomial(a, -b)})²`, polynomial(a ** 2, -2 * a * b, b ** 2)],
+  ({ a, b }) => [`(${polynomial(a, b)})(${polynomial(a, -b)})`, polynomial(a ** 2, 0, -(b ** 2))],
 ]
 
 const cubes: readonly Template[] = [
@@ -122,15 +97,6 @@ const factorQuadratics: readonly Template[] = [
 ]
 
 const banks: Readonly<Record<string, Readonly<Record<string, readonly Template[]>>>> = {
-  'expressions-substituer': { relatifs: relatives, priorites: substitutions, decimaux: [
-    ({ a, b, x }) => { const y = 1 + x / 10; return [`${a}y − ${b}   (y = ${fmt(y)})`, fmt(a * y - b)] },
-    ({ a, b, x }) => { const y = 2 + x / 10; return [`${a}y² + ${b}   (y = ${fmt(y)})`, fmt(a * y ** 2 + b)] },
-    ({ a, b, x }) => { const y = 1 + x / 10; return [`(${b} − y)² ÷ ${a}   (y = ${fmt(y)})`, fraction((10 * b - 10 - x) ** 2, 100 * a)] },
-  ], fractions: [
-    ({ a, b, x }) => [`${compound(`${a}x + ${b}`, x + 1)}   (x = ${x})`, fraction(a * x + b, x + 1)],
-    ({ a, b, c, x }) => [`(${fraction(a, b)}) × x − ${c}   (x = ${x})`, fraction(a * x - b * c, b)],
-    ({ a, b, c, x }) => [`${compound('x²', a)} + ${fraction(b, c)}   (x = ${-x})`, fraction(x * x * c + a * b, a * c)],
-  ] },
   'expressions-coefficients': { semblables: [
     ({ a, b, c, d }) => [`${a}xy , ${b}x² , −${c}yx , ${d}x²`, `${a}xy et −${c}yx ; ${b}x² et ${d}x²`],
     ({ a, b, c, d }) => [`${a}a²b , ${b}ab² , −${c}ba² , ${d}a²b²`, `${a}a²b et −${c}ba²`],
@@ -157,17 +123,11 @@ const banks: Readonly<Record<string, Readonly<Record<string, readonly Template[]
     ({ a, b }) => [`Écrivez en mots l’expression ${a}x² + ${b}.`, `La somme du produit de ${a} par le carré de x et de ${b}.`],
     ({ a, b }) => [`Écrivez le quotient de la différence entre ${a} et x par ${b}.`, compound(`${a} − x`, b)],
   ] },
-  'expressions-reduire': { sommes: sums, quotients, priorites: [...sums, ...quotients, ...distribution], racines: [
-    ({ a, b, c }) => { const n = c === 4 ? 7 : c; return [`${a}x√${4 * n} + ${b}x√${9 * n}`, `${2 * a + 3 * b}x√${n}`] },
-    ({ a,b }) => [`${a}x√8 − ${b}x√18`, `${polynomialText([{ coefficient: 2 * a - 3 * b, literal: 'x√2' }])}`],
-    ({ a,b }) => [`(${a}x√3) × (${b}x√12)`, polynomial(6 * a * b, 0, 0)],
-    ({ a,b }) => [`(${a * b}x²√20) ÷ (${b}x√5), x ≠ 0`, polynomial(2 * a, 0)],
-  ] },
   'expressions-developper': { distributivite: distribution, double: doubleDistribution, revisions: [...distribution, ...doubleDistribution, ...cubes] },
-  'expressions-identites': { cubes, revisions: [...cubes, ...factorIdentities.slice(0, 3).map((template): Template => values => {
-    const [expanded, factored] = template(values)
-    return [String(factored), expanded]
-  })] },
+  'expressions-identites': {
+    mixte: [...distribution, ...doubleDistribution, ...identitySquares, ...cubes],
+    cubes, revisions: [...identitySquares, ...cubes],
+  },
   'expressions-factoriser': { parentheses: factorParentheses, regroupement: factorGrouping, identites: factorIdentities,
     trinomes: factorQuadratics, revisions: [...factorParentheses, ...factorGrouping, ...factorIdentities, ...factorQuadratics] },
 }
@@ -187,22 +147,23 @@ export function tryGenerateAlgebraWorksheet(type: string, count: number, rng: Rn
   if (type === TABLE) {
     const order = shuffle(rng, [0, 1, 2, 3, 4])
     return {
-    items: Array.from({ length: count }, (_, i): MathItem => {
-      const { a, b, c } = quantities(rng)
-      const rule = [
-        { expression: polynomial(a, -b), value: (x: number) => a * x - b },
-        { expression: polynomial(1, 0, -c), value: (x: number) => x ** 2 - c },
-        { expression: `${a}(x − ${b})`, value: (x: number) => a * (x - b) },
-        { expression: compound(`${a}x + ${c}`, b), value: (x: number) => fraction(a * x + c, b) },
-        { expression: `(${polynomial(1, -b)})² + ${c}`, value: (x: number) => (x - b) ** 2 + c },
-      ][order[i % order.length]!]!
-      const inputs = [-int(rng, 2, 8), -1, 0, 1, int(rng, 2, 8)].map(String)
-      const values = inputs.map(x => String(rule.value(Number(x))))
-      return { layout: 'text', algebraEvaluationTable: { expression: rule.expression, inputs, values }, answer: values.join(' · ') }
-    }),
+      items: Array.from({ length: count }, (_, i): MathItem => {
+        const { a, b, c } = quantities(rng)
+        const rule = [
+          { expression: polynomial(a, -b), value: (x: number) => a * x - b },
+          { expression: polynomial(1, 0, -c), value: (x: number) => x ** 2 - c },
+          { expression: `${a}(x − ${b})`, value: (x: number) => a * (x - b) },
+          { expression: compound(`${a}x + ${c}`, b), value: (x: number) => fraction(a * x + c, b) },
+          { expression: `(${polynomial(1, -b)})² + ${c}`, value: (x: number) => (x - b) ** 2 + c },
+        ][order[i % order.length]!]!
+        const inputs = [-int(rng, 2, 8), -1, 0, 1, int(rng, 2, 8)].map(String)
+        const values = inputs.map(x => String(rule.value(Number(x))))
+        return { layout: 'text', algebraEvaluationTable: { expression: rule.expression, inputs, values }, answer: values.join(' · ') }
+      }),
     }
   }
-  const templates = type === SITUATIONS ? situations : variant ? banks[type]?.[variant] : undefined
+  const selected = type === 'expressions-identites' && (!variant || variant === 'classique') ? 'mixte' : variant
+  const templates = type === SITUATIONS ? situations : selected ? banks[type]?.[selected] : undefined
   if (!templates) return undefined
   const order = shuffle(rng, templates)
   const instructions: Record<string, string> = {

@@ -107,6 +107,8 @@ export const ARCHIVED_TURNED_SHAPES_THEORY = `${MATH_THEORY_PREFIX}figures-forme
 export const ARCHIVED_OBJECT_SHAPES_THEORY = `${MATH_THEORY_PREFIX}figures-objets`
 export const ARCHIVED_CAPACITY_THEORY = `${MATH_THEORY_PREFIX}${MEASUREMENT_TOPIC}-contenance`
 export const ARCHIVED_RELIEF_THEORY = `${MATH_THEORY_PREFIX}reperage-courbes-niveau`
+const archivedExpressionUnits = new Set(['lire-et-ecrire', 'puissances', 'double-distributivite', 'equivalence'])
+export const ARCHIVED_EXPRESSION_THEORIES = [...archivedExpressionUnits].map(id => `${MATH_THEORY_PREFIX}expressions-${id}`)
 export const ARCHIVED_ROUNDING_HUNDRED_THEORY = `${MATH_THEORY_PREFIX}estimation-centaine`
 export const ARCHIVED_MULTIPLES_COMMON_THEORY = `${MATH_THEORY_PREFIX}multiples-communs`
 export const ARCHIVED_RELATIVE_OPERATIONS_THEORY = `${MATH_THEORY_PREFIX}relatifs-deplacements`
@@ -433,8 +435,9 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     steps: ['Je lis 2x comme 2 × x. Je remplace x par 4.',
       'Je calcule d’abord 2 × 4. J’obtiens 8.', 'J’ajoute 3. J’obtiens 11.',
       'Si x vaut −4, j’écris 2 × (−4) + 3. J’obtiens −5.',
-      'Quand il y a des parenthèses, je commence par les calculs qu’elles contiennent.'],
-    example: 'Pour x = 4, 2x + 3 = 2 × 4 + 3 = 11. Pour la même valeur, 2(x + 3) = 2 × (4 + 3) = 14.',
+      'Quand il y a des parenthèses, je commence par les calculs qu’elles contiennent.',
+      'Pour une puissance, je place la valeur négative entre parenthèses avant d’appliquer l’exposant.'],
+    example: 'Pour x = 4, 2x + 3 = 2 × 4 + 3 = 11. Pour x = −3, x² + 2 = (−3)² + 2 = 11 et x³ = (−3)³ = −27.',
     visualAlt: 'Le nombre 4 entre dans le programme. Il est multiplié par 2, puis augmenté de 3. Le résultat est 11.',
     illustration: 'expressions',
   },
@@ -898,7 +901,8 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
   topic,
   plan.map(({ id, lessons, exercises, warning, takeaway, targetTopic }, index) => {
     // La planche de vocabulaire occupe la place de la théorie II des figures.
-    const lessonIndex = topic === 'figures' && index > 0 ? index + 1 : index
+    const earlierArchived = topic === 'expressions' ? plan.slice(0, index).filter(unit => archivedExpressionUnits.has(unit.id)).length : 0
+    const lessonIndex = topic === 'figures' && index > 0 ? index + 1 : index - earlierArchived
     const numeral = targetTopic === PRIORITIES_TOPIC ? 'I' : theoryNumerals[lessonIndex] ?? String(lessonIndex + 1)
     const numberStudy = topic === 'nombres' && (id === 'numeration' || id === 'pair') ? id === 'numeration' ? 'place-value' : 'parity' : undefined
     const parts: MathTheoryLesson[] = numberStudy ? ([1, 2] as const).map(page => ({
@@ -927,7 +931,7 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
 const archivedTheoryIds = new Set([
   ARCHIVED_OBJECT_SHAPES_THEORY, ARCHIVED_CAPACITY_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_COUNT_SHAPES_THEORY,
   ARCHIVED_WRITE_NUMBERS_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_RELIEF_THEORY,
-  ...ARCHIVED_CONVERSION_THEORIES,
+  ...ARCHIVED_EXPRESSION_THEORIES, ...ARCHIVED_CONVERSION_THEORIES,
   ...[...archivedFigureUnits].map(id => `${MATH_THEORY_PREFIX}figures-${id}`),
 ])
 const archivedTheoryUnits: MathTheoryUnit[] = [

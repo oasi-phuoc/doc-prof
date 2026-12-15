@@ -31,7 +31,7 @@ import { TcfItemView } from './tcf/TcfItemView'
 import { WorksheetSettings } from './generator/WorksheetSettings'
 import { GrammarQuestionView } from './item-view/grammar'
 import { isGrammarQuestion } from '@/grammaire/curriculum/validation'
-import { AlgebraEvaluationTable, AlgebraRow } from './item-view/algebra'
+import { AlgebraEvaluationTable, AlgebraRow, PriorityResponseRow } from './item-view/algebra'
 import { ColumnOp, DivisionColumn } from './item-view/columns'
 import { DecomposeBlock } from './item-view/decompose'
 import { CscTaskBlock, CscProblemBlock } from './item-view/tcm-csc'
@@ -268,7 +268,7 @@ export const ItemView = memo(function ItemView({
   const isGeoCalc = item.layout === 'geo' && Boolean(item.calcAnswer || item.responseAnswer)
   const isAlgebraDraft = item.layout === 'algebra'
   /** Inline (ex. substitution) : brouillon seulement si le chip grille est branché. */
-  const isInlineDraft = item.layout === 'inline' && Boolean(onToggleDraftGrid)
+  const isInlineDraft = item.layout === 'inline' && !item.priorityResponse && Boolean(onToggleDraftGrid)
   const isDraftPad = isProblem || isEquation || isGeoCalc || isAlgebraDraft || isInlineDraft || item.measurementWorkshop?.calculationDraft
   const isStackedText = item.layout === 'text' && !item.aliciaVoca && !item.problemStudy && !item.numberDrawing && !item.countingCase && !item.figureConstruction && !item.geometryWorkshop && !item.numberWorkshop && !item.trail && !item.snackTable && !item.illustratedArithmetic && !isProblem && !item.rectangleMeasures && !item.translationPractice && !item.sionMap && !item.cfrGuided && !item.commonNumberLists && !item.rulerSegment?.unit
   const isOralSelect = item.layout === 'select' && item.selectVariant === 'oral'
@@ -644,7 +644,7 @@ export const ItemView = memo(function ItemView({
         {item.sionMap && <><RealMapFigure data={item.sionMap} mode={mode} /><RealMapQuestions data={item.sionMap} mode={mode} /></>}
         {item.numberLine && <NumberLinePractice line={item.numberLine} />}
         {item.relativeTemperature && <RelativeTemperature temperatures={item.relativeTemperature} />}
-        {item.expressionPractice && <ExpressionIllustration practice={item.expressionPractice} mode={mode} />}
+        {item.expressionPractice && <ExpressionIllustration practice={item.expressionPractice} mode={mode} answer={item.answer} />}
         {item.functionExercise && <FunctionExerciseVisual exercise={item.functionExercise} mode={mode} />}
         {item.commonNumberLists && item.a != null && item.b != null &&
           <CommonNumberLists kind={item.commonNumberLists} a={item.a} b={item.b} answer={item.answer} mode={mode} />}
@@ -653,13 +653,15 @@ export const ItemView = memo(function ItemView({
         {item.algebraEvaluationTable && <AlgebraEvaluationTable table={item.algebraEvaluationTable} show={mode === 'answers'} />}
         {isStackedText && !item.algebraEvaluationTable && !item.townMap && !item.parkPerimeter && item.reperageVisual?.kind !== 'position-scene' &&
           item.functionExercise?.kind !== 'table' && item.functionExercise?.kind !== 'draw' &&
+          item.expressionPractice?.kind !== 'rectangle' &&
           item.conversionPractice?.kind !== 'table' &&
           !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab &&
           <StackedPrompt mathInstructions={mathInstructions} item={item} mode={mode} showHelp={problemHelp} />}
         {!isProblem &&
           !isStackedText &&
           !item.bagObject && !item.illustratedArithmetic && item.layout === 'inline' &&
-          (item.convert ? <ConvertRow item={item} mode={mode} /> : <InlinePrompt item={item} mode={mode} />)}
+          (item.priorityResponse ? <PriorityResponseRow item={item} mode={mode} />
+            : item.convert ? <ConvertRow item={item} mode={mode} /> : <InlinePrompt item={item} mode={mode} />)}
         {isInlineDraft ? (
           <div
             className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`}

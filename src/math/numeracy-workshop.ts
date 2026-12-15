@@ -10,8 +10,11 @@ import { CHART_DRAW, CHART_DRAW_VARIANTS } from './reading-chart-practice'
 import { PROPERTY_COMPENSATION, PROPERTY_COMPENSATION_VARIANTS, PROPERTY_DISTRIBUTION, PROPERTY_DISTRIBUTION_VARIANTS, PROPERTY_GROUPING, PROPERTY_GROUPING_VARIANTS, PROPERTY_GRID_VARIANTS, PROPERTY_IDENTITIES, PROPERTY_IDENTITIES_VARIANTS, PROPERTY_SPLIT_GRID } from './operation-properties'
 import { PYTHAGORAS_HYPOTENUSE, PYTHAGORAS_LEG, PYTHAGORAS_LENGTH_VARIANTS } from './pythagoras'
 import { POWER_MISSING, POWER_MISSING_VARIANTS, POWER_NOTATION, POWER_NOTATION_VARIANTS, POWER_ROOT_BOUNDS, PRIORITIES_EXERCISE } from './power-practice'
-import { PRIORITY_CALCULATION_VARIANTS, priorityExerciseVariants } from './priority-practice'
+import { PRIORITY_CALCULATION_VARIANTS } from './priority-calculation-templates'
+import { PRIORITY_PLACE_GROUPS, PRIORITY_REWRITE } from './priority-calculation'
 import { ROOT_BOUNDS_VARIANTS, ROOT_CALCULATE, ROOT_CALCULATE_VARIANTS } from './root-practice'
+import { REDUCTION_EXERCISE, reductionVariants } from './reduction-practice'
+import { expressionEvaluationVariants } from './evaluate-expressions'
 import { algebraWorksheetVariants } from './algebra-worksheet'
 import { proportionWorksheetVariants } from './proportion-worksheet'
 import { equationWorksheetVariants } from './equation-worksheet'
@@ -114,8 +117,13 @@ export const NUMERACY_VARIANTS = {
   [ROOT_CALCULATE]: ROOT_CALCULATE_VARIANTS,
   [POWER_ROOT_BOUNDS]: ROOT_BOUNDS_VARIANTS,
   [PRIORITIES_EXERCISE]: PRIORITY_CALCULATION_VARIANTS,
-  ...priorityExerciseVariants,
+  [PRIORITY_REWRITE]: PRIORITY_CALCULATION_VARIANTS,
+  [PRIORITY_PLACE_GROUPS]: PRIORITY_CALCULATION_VARIANTS,
   ...algebraWorksheetVariants,
+  [REDUCTION_EXERCISE]: reductionVariants,
+  'expressions-substituer': expressionEvaluationVariants,
+  'expressions-evaluer-2var': expressionEvaluationVariants,
+  'expressions-evaluer-3var': expressionEvaluationVariants,
   ...proportionWorksheetVariants,
   ...equationWorksheetVariants,
   ...chartSituationVariants,

@@ -10,6 +10,7 @@ import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureForm, divisionPictureStyle, 
 import type { ExerciseBlock } from '@/math/types'
 import { worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, worksheetValueKind, worksheetValueRange, type WorksheetValueFields } from '@/math/worksheet-values'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
+import { PRIORITY_VALUE_MAX, PRIORITY_VALUE_MIN } from '@/math/priority-calculation'
 import { hasPythagorasValues } from '@/math/pythagoras'
 
 export type ApplyMathValues = (fields: WorksheetValueFields, all: boolean) => { applied: number; message: string }
@@ -42,7 +43,8 @@ export function MathValuesSettings({ block, onApply, onGridColumnsChange }: {
   const inputBounds = collection || divisionPicture || dotDrawing ? {
     min: 1, max: collection ? COUNTING_COLLECTION_MAX : dotDrawing ? 100 : DIVISION_PICTURE_MAX_TOTAL, step: 1, inputMode: 'numeric' as const,
   }
-    : allowsDecimals ? { min: 0, step: 'any', inputMode: 'decimal' as const }
+    : kind === 'priority' ? { min: PRIORITY_VALUE_MIN, max: PRIORITY_VALUE_MAX, step: 'any', inputMode: 'decimal' as const }
+      : allowsDecimals ? { min: 0, step: 'any', inputMode: 'decimal' as const }
       : { min: 0, step: 1, inputMode: 'numeric' as const }
   const problem = kind === 'problem'
   const swissMoney = block.exerciseType === 'problemes-argent'

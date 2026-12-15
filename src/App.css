@@ -2076,6 +2076,20 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .algebra-row.has-inline-eq{
   grid-template-columns:max-content minmax(4.5em,1fr)
 }
+.algebra-row.has-answer-below{grid-template-columns:minmax(0,1fr)}
+.algebra-row.has-answer-below .algebra-expr{display:flex;flex-wrap:wrap;gap:.12em}
+.algebra-response-below{display:flex;align-items:baseline;gap:.6em;margin-top:.3em}
+.algebra-response-below>span:first-child{white-space:nowrap;font-weight:600}
+.algebra-response-below .answer-line-field{flex:1;min-width:0;margin:0}
+.math-function-values .algebra-table-value[data-value-column="0"]{background:#eee7fb}
+.math-function-values .algebra-table-value[data-value-column="1"]{background:#e2effa}
+.math-function-values .algebra-table-value[data-value-column="2"]{background:#e4f2e8}
+.math-function-values .algebra-table-value[data-value-column="3"]{background:#fbefd9}
+.math-function-values .algebra-table-value[data-value-column="4"]{background:#f8e5ec}
+.sheet-givens.is-expression-values{
+  display:inline-flex;flex-wrap:wrap;align-items:baseline;padding:.2em .7em;
+  background:var(--lavender);border:1px solid var(--line);border-radius:5px
+}
 .algebra-expr{
   display:grid;column-gap:0.12em;align-items:center;justify-content:start
 }
@@ -2105,6 +2119,24 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .alg-letter sup{font-style:normal;font-size:0.7em}
 .alg-op,.alg-eq{font-weight:700;min-width:1.2ch}
 .alg-paren{font-weight:700}
+.priority-rewrite{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1.1em;min-height:2.1em
+}
+.priority-expression{
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:.12em
+}
+.priority-group-box,.priority-operator-box{
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box
+}
+.priority-group-box{
+  background:#f3f3f5;border:1px solid #e0dfe4;border-radius:3px;min-width:.9em;min-height:1.38em
+}
+.priority-rewrite .priority-rewrite-answer{margin:0;min-width:0;min-height:1.5em}
+.priority-rewrite-answer .priority-expression{justify-content:flex-start}
+.priority-insert .priority-expression{gap:.36em;min-height:1.9em}
+.priority-operator-box{
+  width:1.05em;height:1.05em;border:1px solid var(--purple);border-radius:3px;flex-shrink:0
+}
 .alg-sqrt{font-family:'DM Sans',sans-serif}
 .alg-sqrt-arg{font-variant-numeric:tabular-nums}
 .algebra-answer{
@@ -6835,7 +6867,8 @@ textarea.pill-input,
   table-layout: fixed;
 }
 .math-expression-area tr > :first-child { width: 1.8em; }
-.math-expression-area th { padding: .15em; font-weight: 400; }
+.math-expression-area th { padding: .15em; font-weight: 600; color: var(--purple); }
+.math-expression-rectangle .math-expression-area{margin-bottom:15px}
 .math-expression-area tbody td { height: 2.25em; border: 1px solid currentColor; }
 .tcm-cfr-symmetry{width:100%}
 /* Grille 20×10 : toute la largeur utile, les cases suivent cette largeur. */

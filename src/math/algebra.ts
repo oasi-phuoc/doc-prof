@@ -2,6 +2,8 @@ import { fmt, gcd } from './column-arith'
 import { noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { int, pick, shuffle, type Rng } from './rng'
 import { generateTpmEvaluerBatch } from '@/tpm/evaluer'
+import { REDUCTION_EXERCISE, reductionItems } from './reduction-practice'
+import { generateExpressionEvaluation, isExpressionEvaluation } from './evaluate-expressions'
 import type { AlgebraGiven, Difficulty, MathItem } from './types'
 
 export type { AlgebraGiven }
@@ -326,32 +328,26 @@ export function polynomialText(terms: readonly { coefficient: number; literal: s
 
 /** Simplifiez les produits — generateProductQuestion (soutien). */
 export function generateSimplifyProducts(rng: Rng, count: number): AlgebraBatch {
-  const items: MathItem[] = []
-  for (let i = 0; i < count; i++) {
-    const seed = int(rng, 0, 200) + i * 7
-    const factorCount = 3 + (seed % 4)
-    const powers: Record<string, number> = {}
-    let coefficient = 1
-    const factors: string[] = []
-    for (let index = 0; index < factorCount; index++) {
-      const numeric = (seed + index) % 3 === 0
-      if (numeric) {
-        const value = 2 + ((seed * 3 + index) % 7)
-        coefficient *= value
-        factors.push(String(value))
-      } else {
-        const letter = SYMBOLS[(seed + index * 2) % SYMBOLS.length]!
-        const exponent = (seed + index) % 5 === 0 ? 2 : 1
-        powers[letter] = (powers[letter] ?? 0) + exponent
-        factors.push(`${letter}${SUPER[exponent]}`)
-      }
-    }
-    items.push(algebraExpr(factors.join(' · '), monomialText(coefficient, literalText(powers))))
-  }
-  return {
-    items,
-    instruction: 'Simplifiez les produits.',
-  }
+  const items = Array.from({ length: count }, (_, index): MathItem => {
+    const [x, y] = shuffle(rng, SYMBOLS) as [string, string, ...string[]]
+    const a = int(rng, 2, 7), b = int(rng, 2, 5), c = int(rng, 2, 8)
+    const d = int(rng, 2, 6), e = int(rng, 2, 8)
+    const square = index % 3 === 0
+    const common = square ? literalText({ [x]: 2 }) : literalText({ [x]: 1, [y]: 1 })
+    const unlike = square ? literalText({ [x]: 1, [y]: 1 }) : literalText({ [y]: 2 })
+    const factors = (group: string[]) => shuffle(rng, group).join(' · ')
+    const first = factors([String(a), x, square ? x : y])
+    const second = factors([String(b), String(c), y, square ? x : y])
+    const third = factors([String(d), String(e), x, square ? x : y])
+    const plusThenMinus = rng() < .5
+    const prompt = plusThenMinus ? `${first} + ${second} − ${third}` : `${first} − ${second} + ${third}`
+    const simplified = polynomialText([
+      { coefficient: a + (plusThenMinus ? -1 : 1) * d * e, literal: common },
+      { coefficient: (plusThenMinus ? 1 : -1) * b * c, literal: unlike },
+    ])
+    return { ...algebraExpr(prompt, simplified), algebraAnswerBelow: true }
+  })
+  return { items, instruction: 'Simplifiez chaque produit, puis regroupez les termes semblables.' }
 }
 
 /** Réduction d’expressions — generateReductionQuestion (soutien). */
@@ -865,20 +861,20 @@ function drawAlgebraBatch(
           const factor = difficulty !== 'facile' && index % 3 === 0 ? -q : q
           const constant = index % 2 ? -p : p
           const inside = polynomialText([{ coefficient: 1, literal: letter }, { coefficient: constant, literal: '' }])
-          return algebraExpr(`${String(factor).replace('-', '−')}(${inside})`, polynomialText([
+          return { ...algebraExpr(`${String(factor).replace('-', '−')}(${inside})`, polynomialText([
             { coefficient: factor, literal: letter }, { coefficient: factor * constant, literal: '' },
-          ]))
+          ])) }
         }
         if (exerciseType === 'expressions-double-distribuer') {
           const a = difficulty === 'avance' ? int(rng, 2, 4) : 1
           const b = difficulty !== 'facile' && index % 2 === 0 ? -p : p
           const c = difficulty === 'facile' ? 1 : int(rng, 1, 3)
           const d = index % 3 === 1 ? -q : q
-          return algebraExpr(`(${monomialText(a, letter)}${signed(b)})(${monomialText(c, letter)}${signed(d)})`, polynomialText([
+          return { ...algebraExpr(`(${monomialText(a, letter)}${signed(b)})(${monomialText(c, letter)}${signed(d)})`, polynomialText([
             { coefficient: a * c, literal: `${letter}²` },
             { coefficient: a * d + b * c, literal: letter },
             { coefficient: b * d, literal: '' },
-          ]))
+          ])) }
         }
         if (exerciseType === 'expressions-identites') {
           const a = difficulty === 'facile' ? 1 : int(rng, 1, 4)
@@ -917,8 +913,10 @@ function drawAlgebraBatch(
 const algebraNumbers = (text = '') => (text.match(/\d+(?:[,.]\d+)?/g) ?? []).map(value => Number(value.replace(',', '.')))
 
 export function tryGenerateAlgebraBatch(
-  exerciseType: string, count: number, rng: Rng, difficulty: Difficulty = 'moyen', range?: NumberRange,
+  exerciseType: string, count: number, rng: Rng, difficulty: Difficulty = 'moyen', range?: NumberRange, variant?: string,
 ): AlgebraBatch | null {
+  if (isExpressionEvaluation(exerciseType)) return generateExpressionEvaluation(exerciseType, count, rng, variant, range)
+  if (exerciseType === REDUCTION_EXERCISE) return { items: reductionItems(count, rng, variant, range), instruction: 'Réduisez chaque expression.' }
   let draw = drawAlgebraBatch(exerciseType, count, rng, difficulty)
   if (!range || !draw) return draw
   const valid = (item: MathItem, givens: readonly AlgebraGiven[] = []) => valuesInRange(range,

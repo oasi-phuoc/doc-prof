@@ -213,6 +213,12 @@ function pageActivityParts(page: PageConfig, seed: number, cache?: ActivityPageC
   })
 }
 
+const algebraAnswerBelowTypes = new Set([
+  'expressions-substituer', 'expressions-evaluer-2var', 'expressions-evaluer-3var', 'expressions-produits', 'expressions-reduire',
+  'expressions-distribuer', 'expressions-double-distribuer', 'expressions-factoriser', 'expressions-factoriser-litteral',
+  'expressions-identites',
+])
+
 function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed): ActivityDraw {
   if (isLogistiqueDomain(config.domain)) return generateLogistique(config, seed)
   if (config.domain === LOGISTIQUE_PQ_DOMAIN) return generateLogistiquePq(config, seed)
@@ -524,7 +530,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   }
   const roots = tryGenerateRootPractice(config.exerciseType, config.count, rng, config.numeracyVariant)
   if (roots) return { title: fallbackTitle, ...roots }
-  const priorities = tryGeneratePriorityPractice(config.exerciseType, config.count, rng, Boolean(config.numberLibre), config.numeracyVariant)
+  const priorities = tryGeneratePriorityPractice(config.exerciseType, config.count, rng, config.numeracyVariant, range)
   if (priorities) return { title: fallbackTitle, ...priorities }
   const proportions = tryGenerateProportionWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant, config.numberLibre)
   if (proportions) return { title: fallbackTitle, items: proportions, instruction: type?.instruction ?? '' }
@@ -532,7 +538,7 @@ function buildSingleBlock(config: PageConfig, seed: number, worksheetSeed = seed
   if (equations) return { title: fallbackTitle, items: equations, instruction: type?.instruction ?? '' }
   const algebraWorksheet = tryGenerateAlgebraWorksheet(config.exerciseType, config.count, rng, config.numeracyVariant)
   if (algebraWorksheet) return { title: fallbackTitle, ...algebraWorksheet, instruction: algebraWorksheet.instruction ?? type?.instruction ?? 'Calculez.' }
-  const algebra = tryGenerateAlgebraBatch(config.exerciseType, config.count, rng, difficulty, range)
+  const algebra = tryGenerateAlgebraBatch(config.exerciseType, config.count, rng, difficulty, range, config.numeracyVariant)
   if (algebra) {
     return {
       title: fallbackTitle,
@@ -1159,6 +1165,9 @@ export function buildPage(
       const sanitized = item.logistiqueWording || block.exerciseType === 'decimaux-comparer' && item.layout === 'compare'
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      if (sanitized.layout === 'algebra' && algebraAnswerBelowTypes.has(block.exerciseType)) {
+        return { ...sanitized, algebraAnswerBelow: true as const }
+      }
       if (block.exerciseType === CHOOSE_MEASUREMENT_UNIT) return { ...sanitized, selectVariant: 'measurement-unit' as const }
       if (block.exerciseType === TOWN_MAP && sanitized.townMap) {
         const current = sanitized.townMap
