@@ -168,6 +168,258 @@
           "sha256": "a94fa828a60d973391fdd2654b85db7bd102e544cc4d0b3facea6f271fe93921"
         }
       ]
+    },
+    {
+      "id": "gram-po-d2-01",
+      "niveau": "A1",
+      "titre": "S’échauffer avant la course",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-01-01.webp",
+          "alt": "Les coureurs s’installent au bord de la piste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d53054110a3454e6f53af4977a14405eaa5408c0f7fd4f83f9017474c1946069"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-01-02.webp",
+          "alt": "Ils s’échauffent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "73ef7b9419a3fcadfc624a8c643326b83da5b69a2ae0be349ae95b47b828fdab"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-01-03.webp",
+          "alt": "Ils se placent près de la ligne.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c9420060d71b6a1a01075f2b120b53392b6464a723daad9b7315dc757a9e50b1"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-01-04.webp",
+          "alt": "Ils se mettent à courir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cb8b7013fe2142dae6c82aff7e3c25930b6916c764c3c86dd643f71ca47bda73"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d2-09",
+      "niveau": "A1",
+      "titre": "Se préparer pour l’atelier photo",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-09-01.webp",
+          "alt": "Il fixe l’objectif sur l’appareil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f0e5a50f5e2036d5b800c783bc804415c216159fb2bcaeb931a47a35e5b1bb0b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-09-02.webp",
+          "alt": "Il s’installe près de la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f5d67eeb5ca396bf04f0bbe00690a8ab5dbd1cc7fbb994128aabe16f6cc4205a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-09-03.webp",
+          "alt": "Il se penche pour cadrer la coupe de fruits.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "671bb9e5a39cf5a5148614680ea20ed79a0001a3a26399f00aa39fe2cb8632c8"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-09-04.webp",
+          "alt": "Il se redresse et montre la photo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2c954fb949b39adbc9e52faa1705e10b2d61b5a41048e1acf0a38e320c5570a3"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d2-10",
+      "niveau": "A1",
+      "titre": "Se détendre après la randonnée",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-10-01.webp",
+          "alt": "Les deux amis arrivent au refuge.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c455fdb830ed1cb8cf2d4b89b6c560212877e4e57f3ba2f73ce4bdc5e252591f"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-10-02.webp",
+          "alt": "Ils s’assoient sur le banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "39295ff8624c71ad57872bf51235a810cf0edebfa2371e4c48c222aeb4327729"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-10-03.webp",
+          "alt": "Ils se reposent devant le refuge.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "da3e0b870377f98813b596b5b6ce2705612a71c8c38a147a1c861d5219e7f70e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-10-04.webp",
+          "alt": "Ils se lèvent pour repartir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c6b7c06912ec221c355cc1c9887ad867695f3785c96513d036f95f1481f0380f"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d2-07",
+      "niveau": "A1",
+      "titre": "S’entraîner à la bibliothèque",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-07-01.webp",
+          "alt": "Elle ouvre un livre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fa37bd52e7b2379d5484dddcb8f6ffbc98f04d41946d48aa7ebf1e216e00d735"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-07-02.webp",
+          "alt": "Elle s’entraîne à lire à voix haute.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4998f92b54e814d2a45f7c08085de3802e2307e6f9293a91350ef2024e16e84a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-07-03.webp",
+          "alt": "Elle s’arrête pour écouter son amie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c67f7243f0806df897c1a63c5b4cbc630cf5577aa56a8296f0c7538b97beb864"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-07-04.webp",
+          "alt": "Elle se remet à lire.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fe465b1e10b6aa221b48f315c9eb435987400a784c721865d14529f832365fa0"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d2-06",
+      "niveau": "A1",
+      "titre": "Se retrouver pour courir",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-06-01.webp",
+          "alt": "Une femme attend à l’entrée du parc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ef3ae8cea60c152a5eb0391e7a548a04aa6f6ccbbabcc29c7e27df8f704e6456"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-06-02.webp",
+          "alt": "Son amie la rejoint.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f8d68541f827a339b179c3dc13e967e6d9ffc00632dd38423e46aed633883c7c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-06-03.webp",
+          "alt": "Les deux amies se saluent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a2839ad25a9d4d992a73694500e33cbb6f91a711ff5bb36e90e57d99a96baa0d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-06-04.webp",
+          "alt": "Elles se mettent à courir dans le parc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1a33a191a0b5cc8df9868be385fdddaf57008db078940e1b3ca34949531f27d7"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-d2-08",
+      "niveau": "A1",
+      "titre": "Se protéger les mains avant le jardinage",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-08-01.webp",
+          "alt": "Il ouvre la caisse de jardinage.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d7f1c90254847172809f2e3615b6fc788d243662708cb5f04793811f32e23c2c"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-08-02.webp",
+          "alt": "Il choisit ses gants.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e6edfe8cad82789a47bb761bfa7e5b5f9fb5a273a0df24eb5fb1c86b183a790f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-08-03.webp",
+          "alt": "Il se prépare et enfile les gants.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "caee05f8572d626ee29393e9ffa5882d626f8603cf2e89230e81cc4537ddb66b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d2-08-04.webp",
+          "alt": "Il se baisse près d’un plant.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "be977dd959f1d36963c746ba6f171a3b30129e35c579dda7a1597cd067535725"
+        }
+      ]
     }
   ]
 }
