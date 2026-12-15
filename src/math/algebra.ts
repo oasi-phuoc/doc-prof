@@ -17,7 +17,6 @@ export type AlgebraBatch = {
 
 const SUPER: Record<number, string> = { 1: '', 2: '²', 3: '³', 4: '⁴' }
 const SYMBOLS = ['a', 'b', 'c', 'm', 'n', 'p', 'x', 'y'] as const
-const SQRT_CHOICES = [4, 9, 16, 25, 36, 49, 64, 81] as const
 
 function signed(n: number): string {
   return n < 0 ? ` − ${Math.abs(n)}` : ` + ${n}`
@@ -150,6 +149,7 @@ export function generateEvalMultiVar(
   count: number,
   variant: 'two' | 'three' | 'advanced',
 ): AlgebraBatch {
+  if (variant === 'advanced') return generateExpressionEvaluation('expressions-evaluer-3var', count, rng, 'puissances')
   const vars = shuffle(rng, [...SYMBOLS])
   const varCount = variant === 'two' ? 2 : 3
   const letters = vars.slice(0, varCount)
@@ -219,61 +219,7 @@ export function generateEvalMultiVar(
     },
   ]
 
-  const makersAdv: Maker[] = [
-    () => {
-      const a = int(rng, 2, 5)
-      const sq = pick(rng, SQRT_CHOICES)
-      const root = Math.sqrt(sq)
-      return { expression: `${u}² + ${a}${v} − √${sq}`, result: uv! * uv! + a * vv! - root }
-    },
-    () => {
-      const a = int(rng, 2, 5)
-      const b = int(rng, 2, 5)
-      return { expression: `${a}${u}² − ${b}${v} + ${w}`, result: a * uv! * uv! - b * vv! + wv! }
-    },
-    () => {
-      const a = int(rng, 2, 5)
-      const sq = pick(rng, SQRT_CHOICES)
-      const root = Math.sqrt(sq)
-      return {
-        expression: `√${sq} + ${a}(${u} − ${v}) + ${w}²`,
-        result: root + a * (uv! - vv!) + wv! * wv!,
-      }
-    },
-    () => {
-      const a = int(rng, 2, 5)
-      const b = int(rng, 2, 5)
-      return { expression: `${a}${u}² + ${b}${v}² − ${w}`, result: a * uv! * uv! + b * vv! * vv! - wv! }
-    },
-    () => {
-      const a = int(rng, 2, 5)
-      const sq = pick(rng, SQRT_CHOICES)
-      const root = Math.sqrt(sq)
-      return {
-        expression: `${a}(${u} + ${v})² − √${sq} − ${w}`,
-        result: a * (uv! + vv!) * (uv! + vv!) - root - wv!,
-      }
-    },
-    () => {
-      const a = int(rng, 2, 4)
-      const sq = pick(rng, SQRT_CHOICES)
-      const root = Math.sqrt(sq)
-      return { expression: `${u}³ + ${a}${v} − √${sq}`, result: uv! * uv! * uv! + a * vv! - root }
-    },
-    () => {
-      const a = int(rng, 2, 5)
-      const b = int(rng, 2, 5)
-      return { expression: `${a}${u}² − ${b}${w}² + ${v}`, result: a * uv! * uv! - b * wv! * wv! + vv! }
-    },
-    () => {
-      const sq = pick(rng, SQRT_CHOICES)
-      const root = Math.sqrt(sq)
-      const a = int(rng, 2, 5)
-      return { expression: `√${sq} · ${a} + ${u}² − ${v}`, result: root * a + uv! * uv! - vv! }
-    },
-  ]
-
-  const source = variant === 'two' ? makers2 : variant === 'three' ? makers3 : makersAdv
+  const source = variant === 'two' ? makers2 : makers3
   const picked = shuffle(rng, [...source])
   const items = Array.from({ length: count }, (_, i) => {
     const { expression, result } = picked[i % picked.length]!()
@@ -283,9 +229,7 @@ export function generateEvalMultiVar(
   const instruction =
     variant === 'two'
       ? 'Évaluez les expressions avec deux variables. Les expressions utilisent les mêmes valeurs.'
-      : variant === 'three'
-        ? 'Évaluez les expressions avec trois variables. Les expressions utilisent les mêmes valeurs.'
-        : 'Évaluez les expressions avec puissances et racines. Les expressions utilisent les mêmes valeurs.'
+      : 'Évaluez les expressions avec trois variables. Les expressions utilisent les mêmes valeurs.'
 
   return {
     items,
@@ -839,7 +783,6 @@ function drawAlgebraBatch(
     case 'expressions-evaluer-3var':
       return generateEvalMultiVar(rng, count, 'three')
     case 'expressions-evaluer-avances':
-      // Toujours des puissances / racines (pas de repli vers two/three selon le niveau).
       return generateEvalMultiVar(rng, count, 'advanced')
     case 'expressions-produits':
       return generateSimplifyProducts(rng, count)

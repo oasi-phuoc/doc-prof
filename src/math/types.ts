@@ -705,6 +705,7 @@ export type MathItem = {
   /** Inconnues à afficher sur les lignes de réponse (équations). */
   unknowns?: string[]
   equationPositiveOnly?: boolean
+  equationIsolate?: true
   /** Lignes de développement (corrigé équations, style soutien-scolaire). */
   development?: string[]
   /** Opérations en marge gauche, alignées sur development. */

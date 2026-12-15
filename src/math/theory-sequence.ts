@@ -228,7 +228,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
     unit('substitution', ['expressions', 'expressions-plusieurs-lettres'], ['expressions-tableaux', 'expressions-substituer', 'expressions-evaluer-2var', 'expressions-evaluer-3var'],
       'Écris un nombre négatif entre parenthèses quand il remplace une lettre dans un produit.', 'Je remplace chaque lettre par sa valeur, puis je calcule les puissances avant les produits et les sommes.'),
     unit('puissances', ['expressions-puissances-theorie'], ['expressions-evaluer-avances'],
-      'Pour x = −3, x² se calcule en écrivant (−3)².', 'Je remplace les lettres, puis je calcule les parenthèses, les puissances et les racines avant les produits et les sommes.'),
+      'Pour x = −3, x² se calcule en écrivant (−3)².', 'Je remplace les lettres, puis je calcule les parenthèses et les puissances avant les produits et les sommes.'),
     unit('produits', ['expressions-produits-theorie'], ['expressions-produits'],
       'x × x donne x².', 'Dans un produit, je multiplie les nombres puis les lettres.'),
     unit('reduire', ['expressions-reduction-theorie'], ['expressions-reduire'],

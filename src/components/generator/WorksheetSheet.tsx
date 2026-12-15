@@ -38,6 +38,7 @@ import { WorksheetImage } from '@/components/WorksheetImage'
 import { isMathCardPractice, DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, isDecimalSurfaceCalculation, isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from '@/math/worksheet-practice'
 import { NUMBER_CROSSWORDS } from '@/math/number-crosswords'
 import { FRACTION_PRIORITIES } from '@/math/fraction-priorities'
+import { PRIORITIES_EXERCISE } from '@/math/power-practice'
 import { CLASSIFY_ANGLES } from '@/math/geometry-practice'
 import { FIGURE_PROPERTIES } from '@/math/figures-school'
 import { RIGHT_ANGLE_WORKSHOP } from '@/math/geometry-workshop'
@@ -957,6 +958,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               index={pyramid ? Math.max(0, sourceIndex - 1) : block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(domain) || interview || domain === 'grammaire' ||
                 domain === 'santé' || domain === 'algèbre' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
               algebraPadLeft={padLeft}
+              centerAlgebraNumber={block.exerciseType === PRIORITIES_EXERCISE || exerciseTypeById[block.exerciseType]?.topic === 'equations'}
               draftGrid={draftGrid}
               cscProblemMarking={markingInDraft ? tcmMarking ?? undefined : undefined}
               problemHelp={block.problemHelp ?? false}

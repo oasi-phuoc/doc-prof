@@ -5,7 +5,7 @@ import type { ExerciseType, MathItem } from './types'
 
 const PROBLEMS = 'equations-problemes'
 const QUADRATICS = 'equations-second-degre'
-const FORMULAS = 'equations-isoler-formule'
+export const FORMULA_ISOLATION = 'equations-isoler-formule'
 const GRAPHS = 'equations-graphiques'
 
 export const equationWorksheetVariants = {
@@ -21,7 +21,7 @@ export const equationWorksheetVariants = {
 export const equationWorksheetTypes: ExerciseType[] = [
   { id: PROBLEMS, label: 'Résoudre des problèmes par une équation', instruction: 'Définissez les inconnues, écrivez une équation ou un système, puis résolvez.' },
   { id: QUADRATICS, label: 'Équations du deuxième degré', instruction: 'Résolvez chaque équation dans les nombres réels. Indiquez toutes les solutions.' },
-  { id: FORMULAS, label: 'Isoler une inconnue dans une formule', instruction: 'Exprimez la grandeur indiquée en fonction des autres grandeurs.' },
+  { id: FORMULA_ISOLATION, label: 'Isoler une inconnue', instruction: 'Exprimez la grandeur indiquée en fonction des autres grandeurs.' },
   { id: GRAPHS, label: 'Résoudre graphiquement', instruction: 'Utilisez l’intersection des courbes pour résoudre.', maxCount: 4 },
 ].map(entry => ({ ...entry, topic: 'equations', description: entry.instruction, visual: 'texte',
   preferredCount: entry.id === GRAPHS ? 1 : 4, preferredColumns: 1, supportsNumberRange: false,
@@ -121,21 +121,32 @@ const viete: readonly Template[] = [
   ({ a, b, c }) => symbolic(`${c}x² − ${c * (a + b)}x + ${c * a * b} = 0`, `Après division par ${c}, somme ${a + b} et produit ${a * b}. S = {${[...new Set([a, b])].sort((x, y) => x - y).join(' ; ')}}`),
 ]
 
+function isolation(prompt: string, target: string, answer: string): MathItem {
+  return { layout: 'equation', prompt, unknowns: [target], equationIsolate: true, development: [answer], answer }
+}
+
+export function normalizeFormulaIsolation(item: MathItem): MathItem {
+  const previous = (item.prompt ?? '').match(/^(.*?)\s+Isoler (\p{L})$/u)
+  if (!previous) return item
+  const updated = isolation(previous[1]!, previous[2]!, item.answer)
+  return { ...item, ...updated, development: item.development ?? updated.development }
+}
+
 const formulas: readonly Template[] = [
-  () => symbolic('P = 2(L + l)   Isoler L', 'L = P/2 − l'),
-  () => symbolic('A = (b × h)/(2)   Isoler h', 'h = (2A)/(b), avec b > 0'),
-  () => symbolic('V = L × l × h   Isoler l', 'l = (V)/(L × h), avec L > 0 et h > 0'),
-  () => symbolic('A = π × r²   Isoler r', 'r = √(A ÷ π)'),
-  () => symbolic('A = [(B + b) × h] ÷ 2   Isoler B', 'B = (2A)/(h) − b, avec h > 0'),
-  () => symbolic('d = v × t   Isoler t', 't = (d)/(v), avec v > 0'),
-  ({ a }) => symbolic(`P = ${a}c   Isoler c`, `c = P/${a}`),
-  () => symbolic('A = a × b   Isoler b', 'b = (A)/(a), avec a > 0'),
-  () => symbolic('A = (D × d)/(2)   Isoler d', 'd = (2A)/(D), avec D > 0'),
-  () => symbolic('V = π × r² × h   Isoler h', 'h = (V)/(π × r²), avec r > 0'),
-  () => symbolic('V = (c² × h)/(3)   Isoler c', 'c = √(3V ÷ h), avec h > 0'),
-  () => symbolic('V = (a × b × h)/(2)   Isoler a', 'a = (2V)/(b × h), avec b > 0 et h > 0'),
-  () => symbolic('V = (4π × r³)/(3)   Isoler r', 'r = ∛(3V ÷ (4π))'),
-  () => symbolic('L = (2π × r × α)/(360)   Isoler α', 'α = (360L)/(2π × r), avec r > 0'),
+  () => isolation('P = 2(L + l)', 'L', 'L = P/2 − l'),
+  () => isolation('A = (b × h)/(2)', 'h', 'h = (2A)/(b), avec b > 0'),
+  () => isolation('V = L × l × h', 'l', 'l = (V)/(L × h), avec L > 0 et h > 0'),
+  () => isolation('A = π × r²', 'r', 'r = √(A ÷ π)'),
+  () => isolation('A = [(B + b) × h] ÷ 2', 'B', 'B = (2A)/(h) − b, avec h > 0'),
+  () => isolation('d = v × t', 't', 't = (d)/(v), avec v > 0'),
+  ({ a }) => isolation(`P = ${a}c`, 'c', `c = P/${a}`),
+  () => isolation('A = a × b', 'b', 'b = (A)/(a), avec a > 0'),
+  () => isolation('A = (D × d)/(2)', 'd', 'd = (2A)/(D), avec D > 0'),
+  () => isolation('V = π × r² × h', 'h', 'h = (V)/(π × r²), avec r > 0'),
+  () => isolation('V = (c² × h)/(3)', 'c', 'c = √(3V ÷ h), avec h > 0'),
+  () => isolation('V = (a × b × h)/(2)', 'a', 'a = (2V)/(b × h), avec b > 0 et h > 0'),
+  () => isolation('V = (4π × r³)/(3)', 'r', 'r = ∛(3V ÷ (4π))'),
+  () => isolation('L = (2π × r × α)/(360)', 'α', 'α = (360L)/(2π × r), avec r > 0'),
 ]
 
 function graph(rng: Rng, variant?: string): MathItem {
@@ -175,7 +186,7 @@ export function tryGenerateEquationWorksheet(type: string, count: number, rng: R
   const banks: Record<string, readonly Template[] | undefined> = {
     [PROBLEMS]: variant === 'comparaison' ? comparisons : variant === 'fractions' ? partProblems : variant === 'deux' ? systems : variant === 'surfaces' ? surfaces : basicProblems,
     [QUADRATICS]: variant === 'viete' ? viete : quadratics,
-    [FORMULAS]: formulas,
+    [FORMULA_ISOLATION]: formulas,
     'equations-simple': variant === 'variees' ? inverse : undefined,
     'equations-deux-cotes': variant === 'parentheses' ? parentheses : variant === 'revisions' ? [...inverse, ...parentheses, ...fractions] : undefined,
     'equations-fractions': variant === 'denoms' ? fractions : variant === 'revisions' ? [...fractions, ...parentheses] : undefined,

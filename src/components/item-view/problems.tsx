@@ -1350,18 +1350,20 @@ export function EquationBlock({
   item,
   mode,
   draftGrid = true,
+  number,
 }: {
   item: MathItem
   mode: PreviewMode
   draftGrid?: boolean
+  number?: ReactNode
 }) {
   const show = mode === 'answers'
   const unknowns = item.unknowns ?? ['x']
   const values = new Map<string, string>()
   const raw = item.responseAnswer ?? item.answer ?? ''
   for (const part of raw.split(';')) {
-    const m = part.trim().match(/^([a-z])\s*=\s*(.+)$/i)
-    if (m) values.set(m[1]!.toLowerCase(), m[2]!.trim())
+    const m = part.trim().match(/^(\p{L})\s*=\s*(.+)$/u)
+    if (m) values.set(m[1]!, m[2]!.trim())
   }
 
   const promptLines = (item.prompt ?? '').split('\n').filter(Boolean)
@@ -1369,7 +1371,8 @@ export function EquationBlock({
   const operations = item.operations ?? []
 
   return (
-    <div className="equation-block">
+    <div className={`equation-block${number ? ' has-expression-number' : ''}${item.equationIsolate ? ' is-isolation' : ''}`}>
+      {number}
       {item.systemBrace && promptLines.length >= 2 ? (
         <div className="equation-system" aria-label="Système d’équations">
           <div className="equation-system-labels">
@@ -1400,7 +1403,8 @@ export function EquationBlock({
           </div>
         </div>
       ) : (
-        <div className="equation-prompt" aria-label="Équation">
+        <div className="equation-prompt" aria-label={item.equationIsolate ? 'Formule' : 'Équation'}>
+          {item.equationIsolate && <p className="equation-isolate-instruction">Isolez {unknowns[0]}.</p>}
           {promptLines.map((line, i) => {
             const tokens = tokenizeAlgebra(line)
             const hasFrac = tokens.some(tokenIsFrac)
@@ -1421,23 +1425,20 @@ export function EquationBlock({
         </div>
       )}
       {item.equationPositiveOnly && <p className="equation-positive-only">Cherchez la solution positive.</p>}
-      <div className="problem-field">
-        <span className="field-label">{show ? 'Correction' : 'Développement'}</span>
-        <div
-          className={`draft-pad ${draftGrid ? 'with-grid' : 'plain'}${show ? ' has-correction' : ''}`}
-          aria-label="Zone de développement"
-        >
-          {show && development.length > 0 ? (
-            <EquationCorrectionLines lines={development} operations={operations} />
-          ) : null}
-        </div>
+      <div
+        className={`draft-pad${item.equationIsolate ? ' draft-pad-short' : ''} ${draftGrid ? 'with-grid' : 'plain'}${show ? ' has-correction' : ''}`}
+        aria-label="Zone de développement"
+      >
+        {show && development.length > 0 ? (
+          <EquationCorrectionLines lines={development} operations={operations} />
+        ) : null}
       </div>
       <div className="equation-answer-lines">
         {unknowns.map((u) => (
           <div className="equation-answer-line" key={u}>
-            <span className="response-label">{u} =</span>
+            <span className="response-label"><span className="alg-letter">{u}</span> =</span>
             {show ? (
-              <strong className="filled-answer response-value">{values.get(u) ?? '\u00a0'}</strong>
+              <strong className="filled-answer response-value">{renderMathText(values.get(u) ?? '\u00a0')}</strong>
             ) : (
               <span className="answer-line-field">{'\u00a0'}</span>
             )}

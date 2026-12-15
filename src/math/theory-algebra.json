@@ -1147,16 +1147,16 @@
         "Termes qui ont les mêmes lettres avec les mêmes exposants."
       ],
       "steps": [
-        "Je calcule les puissances et les racines qui peuvent être simplifiées. Par exemple, √9 = 3.",
+        "Je calcule les puissances numériques. Par exemple, 2² = 4.",
         "Je simplifie les produits et les quotients. Par exemple, 2x × 3x = 6x².",
         "Je repère chaque terme avec son signe. Je garde les termes en x et en x² dans des groupes différents.",
         "Pour réunir les termes semblables, j’additionne ou je soustrais les coefficients. La partie littérale reste la même."
       ],
-      "answer": "3x² + 2x × 3x − √9 × x² + 4x − x = 6x² + 3x. Deux termes opposés, comme 2x − 2x, s’annulent.",
+      "answer": "3x² + 2x × 3x − 2² × x² + 4x − x = 5x² + 3x. Deux termes opposés, comme 2x − 2x, s’annulent.",
       "diagram": [
         [
-          "Racine",
-          "√9 = 3"
+          "Puissance",
+          "2² = 4"
         ],
         [
           "Produit",
@@ -1164,11 +1164,11 @@
         ],
         [
           "Termes semblables",
-          "3x² + 6x² − 3x² + 4x − x"
+          "3x² + 6x² − 4x² + 4x − x"
         ],
         [
           "Résultat",
-          "6x² + 3x"
+          "5x² + 3x"
         ]
       ]
     },
@@ -1342,8 +1342,8 @@
     },
     {
       "id": "expressions-puissances-theorie",
-      "title": "Évaluer avec des puissances et des racines",
-      "question": "Comment calculer x² + √16 quand x vaut −3 ?",
+      "title": "Évaluer avec des puissances",
+      "question": "Comment calculer x² + 2² quand x vaut −3 ?",
       "goal": "J’écris la substitution avant de calculer.",
       "word": [
         "Carré d’un nombre",
@@ -1351,19 +1351,19 @@
       ],
       "steps": [
         "Je remplace x par (−3). Les parenthèses indiquent que le carré porte sur tout le nombre.",
-        "Je calcule (−3)² = 9 et √16 = 4.",
+        "Je calcule (−3)² = 9 et 2² = 4.",
         "J’additionne 9 et 4. Je trouve 13.",
         "Sans les parenthèses, −3² signifie −(3²), soit −9.",
-        "Dans un calcul avec une racine carrée, le nombre sous la racine doit être positif ou nul."
+        "Le cube d’un nombre négatif est négatif."
       ],
-      "answer": "Pour x = −3, x² + √16 = (−3)² + 4 = 13. Par contre, x³ = (−3)³ = −27.",
+      "answer": "Pour x = −3, x² + 2² = (−3)² + 4 = 13. Par contre, x³ = (−3)³ = −27.",
       "diagram": [
         [
           "Substitution",
-          "(−3)² + √16"
+          "(−3)² + 2²"
         ],
         [
-          "Puissances et racines",
+          "Puissances",
           "9 + 4"
         ],
         [

@@ -196,7 +196,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   }
   if (item.layout === 'division-column') return Math.max(175, 55 + (item.digitsPartials?.length ?? 0) * 30)
   if (item.priorityResponse === 'rewrite') return item.prompt?.includes('/') ? 106 : 82
-  if (item.layout === 'equation') return 265
+  if (item.layout === 'equation') return item.equationIsolate ? 200 : 265
   if (item.algebraAnswerBelow) return 205 + (item.prompt?.includes('/') ? 38 : 0)
   if (item.layout === 'algebra' || block.problemDraftGrids?.length) return 180
   if (item.layout === 'text' && (item.prompt?.length ?? 0) > 95) return 125

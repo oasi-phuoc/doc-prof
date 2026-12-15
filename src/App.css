@@ -1579,9 +1579,12 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 /* Géométrie dual (ex. 22–26 CFR, etc.) : grille 9 × 4, cases carrées. */
 .draft-pad.draft-pad-geo{--grid-cols:9;--grid-rows:4;margin-top:0}
 .draft-pad.plain{background-image:none;background-color:#fff}
-.algebra-stack{display:flex;flex-direction:column;gap:0;width:100%}
+.algebra-stack{--expression-grid-gap:15px;display:flex;flex-direction:column;gap:0;width:100%}
+.algebra-stack.has-expression-number{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:var(--ex-num-gap)}
+.algebra-stack.has-expression-number>.item-number{grid-row:1;align-self:center;margin-bottom:var(--expression-grid-gap)}
+.algebra-stack.has-expression-number>:not(.item-number){grid-column:2}
 /* TPM 28 / 32–34 : 15 px sous la donnée / expression, avant le cadre brouillon. */
-.algebra-stack > .algebra-row{padding-bottom:15px}
+.algebra-stack > .algebra-row{padding-bottom:var(--expression-grid-gap)}
 .sheet-instruction-main > .sheet-givens{margin-bottom:15px}
 .exercise-item.layout-inline .item-content > .draft-pad{margin-top:15px}
 .convert-row{
@@ -1659,7 +1662,16 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;
   overflow:visible;position:relative
 }
-.equation-prompt{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;align-items:center}
+.equation-block.has-expression-number{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:var(--ex-num-gap)}
+.equation-block.has-expression-number>:not(.item-number){grid-column:2}
+.equation-block.has-expression-number>.item-number{grid-row:1;align-self:center}
+.equation-block.is-isolation>.item-number{align-self:start}
+.equation-prompt{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;align-items:flex-start}
+.equation-isolate-instruction{margin:0;color:#000;font-style:normal;font-weight:400}
+.equation-block.is-isolation{row-gap:4px}
+.exercise-item.layout-equation:has(.is-isolation){padding-block:4px}
+.equation-block.is-isolation .equation-answer-lines{margin-top:0;padding-bottom:0}
+.equation-block.is-isolation .equation-answer-lines :is(.fraction-num,.fraction-den){font-size:.88em;min-height:1.2em}
 .equation-line{
   justify-content:start;align-items:baseline;font-size:calc(15px * var(--app-font-scale, 1));line-height:1.5;
   font-weight:600;font-variant-numeric:tabular-nums;
@@ -1668,7 +1680,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .equation-line.has-frac{align-items:center}
 .equation-system{
   display:grid;grid-template-columns:auto auto 1fr;align-items:center;
-  column-gap:8px;width:fit-content;max-width:100%;margin:0 auto;
+  column-gap:8px;width:fit-content;max-width:100%;margin:0;
   font-family:inherit;
 }
 .equation-system-labels{
@@ -1690,6 +1702,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .equation-answer-line{
   display:flex;align-items:baseline;gap:8px;flex:1 1 8em;min-width:6em
 }
+.equation-answer-line .response-label{color:var(--purple)}
 .equation-answer-line .answer-line-field,
 .equation-answer-line .response-value{flex:1;min-width:3em}
 .problem-fields{display:flex;flex-direction:column;gap:var(--ex-pad-y)}
@@ -2374,6 +2387,8 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .glossary-table tbody th,.glossary-table tbody td{vertical-align:middle}
 .glossary-table tbody tr{break-inside:avoid}
 .glossary-table figure{margin:0}
+.glossary-text-example{text-align:center;line-height:1.45;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.glossary-text-example .theory-mark-theme{font-weight:inherit}
 .glossary-table img{display:block;width:100%;height:76px;object-fit:contain}
 .glossary-table:not(.logistique-glossary-table) img{height:72px}
 .glossary-table img[src*="-photo-"]{height:116px}

@@ -3,6 +3,7 @@ import { WorksheetImage } from '@/components/WorksheetImage'
 import { WorksheetSettings } from '@/components/generator/WorksheetSettings'
 import { GlossaryFigure } from '@/components/math/GlossaryFigure'
 import { FORMES_VOCABULARY } from '@/math/glossary-banks'
+import { glossaryTextExample } from '@/math/glossary-text-examples'
 import type { WorksheetBlock } from '@/math/types'
 import { TheoryInlineContent } from './theory-marks'
 
@@ -14,7 +15,12 @@ type GlossaryRow = {
   action?: ReactNode
 }
 
-function GlossaryTable({ rows, caption, className = '' }: { rows: GlossaryRow[]; caption?: string; className?: string }) {
+function GlossaryTable({ rows, caption, className = '', exampleHeading = 'Image' }: {
+  rows: GlossaryRow[]
+  caption?: string
+  className?: string
+  exampleHeading?: string
+}) {
   return (
     <table className={`theory-table has-col-head glossary-table${className ? ` ${className}` : ''}`} aria-label="Glossaire">
       {caption && <caption>{caption}</caption>}
@@ -24,7 +30,7 @@ function GlossaryTable({ rows, caption, className = '' }: { rows: GlossaryRow[];
         <col />
       </colgroup>
       <thead>
-        <tr><th scope="col">Image</th><th scope="col">Notion</th><th scope="col">Explication / définition</th></tr>
+        <tr><th scope="col">{exampleHeading}</th><th scope="col">Notion</th><th scope="col">Explication / définition</th></tr>
       </thead>
       <tbody>
         {rows.map(({ key, term, definition, image, action }) => (
@@ -56,7 +62,8 @@ export function MathGlossaryTable({ block, caption }: { block: WorksheetBlock; c
       </ul>
     </>
   }
-  return <GlossaryTable caption={caption} rows={block.items.flatMap(({ glossary: entry, libreId }, index) => entry ? [{
+  const hasTextExamples = block.items.some(({ glossary }) => glossary?.figure && glossaryTextExample(glossary.figure))
+  return <GlossaryTable caption={caption} exampleHeading={hasTextExamples ? 'Exemple' : undefined} rows={block.items.flatMap(({ glossary: entry, libreId }, index) => entry ? [{
     key: libreId ?? index,
     term: entry.term,
     definition: <>{entry.definition}{entry.example && <p className="glossary-example">{entry.example}</p>}</>,

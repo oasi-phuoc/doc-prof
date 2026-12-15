@@ -193,7 +193,7 @@ export function tokenizeAlgebra(expression: string): string[] {
   const { masked, fracs } = extractCompoundFractions(expression)
   const tokens: string[] = []
   const re = new RegExp(
-    `${COMPOUND_FRAC_MARK}\\d+${COMPOUND_FRAC_MARK}|√\\d+|√|[-−]?[A-Za-z]\\/\\d+|[-−]?\\d+\\/[-−]?\\d+|\\d+(?:,\\d+)?[¹²³⁴⁵⁶⁷⁸⁹]|[A-Za-z][¹²³⁴⁵⁶⁷⁸⁹]?|\\d+(?:,\\d+)?|[+\\-−×÷·=/()[\\]{}]`,
+    `${COMPOUND_FRAC_MARK}\\d+${COMPOUND_FRAC_MARK}|√\\d+|√|[-−]?[A-Za-z]\\/\\d+|[-−]?\\d+\\/[-−]?\\d+|\\d+(?:,\\d+)?[¹²³⁴⁵⁶⁷⁸⁹]|[A-Za-zα][¹²³⁴⁵⁶⁷⁸⁹]?|\\d+(?:,\\d+)?|[+\\-−×÷·=/()[\\]{}]`,
     'gu',
   )
   let last = 0
@@ -234,7 +234,7 @@ function parseCompoundFracToken(token: string): AlgebraFracToken | null {
 }
 
 function isAlgebraLetter(token: string): boolean {
-  return /^[A-Za-z][¹²³⁴⁵⁶⁷⁸⁹]?$/.test(token)
+  return /^[A-Za-zα][¹²³⁴⁵⁶⁷⁸⁹]?$/.test(token)
 }
 
 function isAlgebraOp(token: string): boolean {
@@ -342,11 +342,13 @@ export function AlgebraRow({
   mode,
   padLeft = 0,
   draftGrid = true,
+  number,
 }: {
   item: MathItem
   mode: PreviewMode
   padLeft?: number
   draftGrid?: boolean
+  number?: ReactNode
 }) {
   const show = mode === 'answers'
   const answerBelow = item.algebraAnswerBelow
@@ -365,7 +367,8 @@ export function AlgebraRow({
   const padCorrection = development.length > 0 || (show && !answerBelow && Boolean(item.calcAnswer || item.answer))
 
   return (
-    <div className="algebra-stack">
+    <div className={`algebra-stack${number ? ' has-expression-number' : ''}`}>
+      {number}
       <div
         className={`algebra-row${answerBelow ? ' has-answer-below' : hasEquals ? ' has-inline-eq' : ''}${hasFrac ? ' has-frac' : ''}`}
         aria-label="Expression algébrique"

@@ -156,6 +156,7 @@ export const ItemView = memo(function ItemView({
   mathStudyPage,
   compactMathStudy = false,
   algebraPadLeft = 0,
+  centerAlgebraNumber = false,
   draftGrid = true,
   problemHelp = false,
   problemTextLevel,
@@ -214,6 +215,7 @@ export const ItemView = memo(function ItemView({
   compactMathStudy?: boolean
   /** Cases vides à gauche pour aligner verticalement les atomes entre questions. */
   algebraPadLeft?: number
+  centerAlgebraNumber?: boolean
   /** Zone de brouillon avec grille 4×4 mm (problèmes). */
   draftGrid?: boolean
   problemHelp?: boolean
@@ -398,6 +400,7 @@ export const ItemView = memo(function ItemView({
   const itemNumber = item.coordScene || santeNumberInside || (hideNumber && itemLabel === undefined) || seriesNumber !== undefined
     ? null
     : <div className="item-number">{itemLabel ?? (grammarPart?.kind === 'question' ? grammarPart.number : index + 1)}.</div>
+  const numberBesideAlgebra = centerAlgebraNumber && item.layout === 'algebra' && item.cscTask?.kind !== 'problem'
   const hasFalcWording = (item.logistiqueWording && item.logistiqueWording.falc === item.prompt) ||
     item.logistiqueTable?.questions?.some(({ wording, prompt }) => wording?.falc === prompt && wording.falc !== wording.normal)
   return (
@@ -459,7 +462,7 @@ export const ItemView = memo(function ItemView({
       </WorksheetSettings>
       {pageBreakInPreview && pageBreakChip}
       {tcfFormsOnSheet && tcfFormIcons}
-      {item.priorityResponse !== 'rewrite' && itemNumber}
+      {item.priorityResponse !== 'rewrite' && item.layout !== 'equation' && !numberBesideAlgebra && itemNumber}
       <div className="item-content">
         {item.aliciaVoca && <AliciaVocaView word={item.aliciaVoca} />}
         {item.logistiqueNarrative && <p className="logistique-narrative-passage">{item.logistiqueNarrative}</p>}
@@ -506,7 +509,7 @@ export const ItemView = memo(function ItemView({
           <div className={`glossary-card${item.glossary.figure ? '' : ' without-figure'}${item.glossary.completeTerm ? ' is-completion' : ''}`}>
             {item.glossary.figure && (
               <div className="glossary-figure-wrap">
-                <GlossaryFigure id={item.glossary.figure} />
+                <GlossaryFigure id={item.glossary.figure} legacyId={item.glossary.sourceId} />
               </div>
             )}
             <div className="glossary-text">
@@ -534,9 +537,10 @@ export const ItemView = memo(function ItemView({
         {item.layout === 'coord' && <CoordBlock item={item} mode={mode} coordEdit={coordEdit} />}
         {item.layout === 'algebra' && item.cscTask?.kind === 'problem' && <CscProblemBlock item={item} mode={mode} draftGrid={draftGrid} marking={cscProblemMarking} />}
         {item.layout === 'algebra' && item.cscTask?.kind !== 'problem' && (
-          <AlgebraRow item={item} mode={mode} padLeft={algebraPadLeft} draftGrid={draftGrid} />
+          <AlgebraRow item={item} mode={mode} padLeft={algebraPadLeft} draftGrid={draftGrid}
+            number={numberBesideAlgebra ? itemNumber : undefined} />
         )}
-        {item.layout === 'equation' && <EquationBlock item={item} mode={mode} draftGrid={draftGrid} />}
+        {item.layout === 'equation' && <EquationBlock item={item} mode={mode} draftGrid={draftGrid} number={itemNumber} />}
         {item.layout === 'place-value' && <PlaceValueRow item={item} mode={mode} />}
         {item.layout === 'phrase-svc' && <PhraseSvcBlock item={item} mode={mode} />}
         {item.layout === 'phrase-color' && <PhraseColorBlock item={item} mode={mode} />}

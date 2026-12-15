@@ -289,7 +289,7 @@ const archivedMathPractices = [
   ...archivedPriorityPracticeTypes,
   t('expressions-developper', 'expressions', 'Développement', 'Développer 3(x + 4).', 'Développez, puis réduisez si besoin.', 'ligne', { preferredColumns: 2 }),
   t('expressions-equivalentes', 'expressions', 'Vérifier des expressions équivalentes', 'Développer ou trouver un contre-exemple.', 'Comparez les deux expressions et justifiez votre réponse.', 'texte', { preferredColumns: 2, preferredCount: 6, supportsNumberRange: false }),
-  t('expressions-evaluer-avances', 'expressions', 'Évaluer (puissances et racines)', 'Évaluer avec carrés, cubes et racines carrées.', 'Évaluez les expressions avec puissances et racines. Les expressions utilisent les mêmes valeurs.', 'ligne', { preferredColumns: 2 }),
+  t('expressions-evaluer-avances', 'expressions', 'Évaluer (puissances)', 'Évaluer avec des carrés et des cubes.', 'Évaluez les expressions avec des puissances. Les expressions utilisent les mêmes valeurs.', 'ligne', { preferredColumns: 2 }),
   t('expressions-tuiles', 'expressions', 'Réduire à l’aide de tuiles algébriques', 'Rassembler les tuiles du même type et annuler les opposés.', 'Réunissez les deux groupes. Écrivez l’expression réduite qui représente les tuiles.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
   algebraSituationType,
   t('expressions-lire-dessin', 'expressions', 'Écrire une expression d’après un dessin', 'Traduire des sachets et des jetons en expression.', 'Chaque sachet contient x jetons. Écrivez une expression pour le nombre total de jetons.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),
@@ -1336,7 +1336,9 @@ for (const { id: topic, domain } of [...algebraTopics, ...geometryTopics, legacy
     exerciseTypes.push(t(FORMES_VOCABULARY, topic, 'Vocabulaire des formes', 'Les formes planes et leurs noms sur une page.',
       '', 'texte', { preferredColumns: 1, preferredCount: vocabularyCount, maxCount: vocabularyCount, supportsNumberRange: false }))
   }
-  exerciseTypes.push(t(id, topic, 'Glossaire', 'Notions du thème avec des définitions et des illustrations.',
+  const description = domain === 'algèbre' ? 'Notions du thème avec des définitions et des exemples.'
+    : 'Notions du thème avec des définitions et des illustrations.'
+  exerciseTypes.push(t(id, topic, 'Glossaire', description,
     '', 'texte', { preferredColumns: 1, preferredCount: bank.length, maxCount: bank.length, supportsNumberRange: false }))
   if (domain === 'géométrie') {
     archivedMathPractices.push(t(mathGlossaryCompletionType(topic), topic, 'Compléter le glossaire', 'Retrouver les termes du thème à partir de leurs définitions.',

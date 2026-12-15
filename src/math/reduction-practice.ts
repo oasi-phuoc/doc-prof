@@ -9,7 +9,7 @@ export const reductionVariants = {
   mixte: 'Opérations mixtes',
   sommes: 'Additions et soustractions',
   quotients: 'Multiplications et divisions',
-  puissances: 'Puissances et racines',
+  puissances: 'Puissances',
 } as const
 export const reductionVariant = (variant?: string): keyof typeof reductionVariants =>
   variant === 'sommes' || variant === 'quotients' ? variant : variant === 'puissances' || variant === 'racines' ? 'puissances' : 'mixte'
@@ -47,23 +47,23 @@ const sums: readonly Form[] = [
 const products: readonly Form[] = [
   ([a, b]) => ({ prompt: `${term(a, 'x²y')} × (${term(subtract(rational(0), b), 'xy²')})`, terms: [[subtract(rational(0), multiply(a, b)), 'x³y³']] }),
   ([a, b, c]) => ({ prompt: `${term(a, 'x³')} ÷ ${term(b, '')} × ${term(c, 'x')}`, terms: [[multiply(divide(a, b), c), 'x⁴']] }),
-  ([a, b]) => ({ prompt: `(${term(a, 'x³')}) ÷ (${term(b, 'x')}), avec x ≠ 0`, terms: [[divide(a, b), 'x²']] }),
+  ([a, b]) => ({ prompt: `(${term(a, 'x³')}) ÷ (${term(b, 'x')})`, terms: [[divide(a, b), 'x²']] }),
   ([a, b, c]) => ({ prompt: `${term(a, 'x')} × ${term(b, 'y')} ÷ ${term(c, '')}`, terms: [[divide(multiply(a, b), c), 'xy']] }),
-  ([a, b]) => ({ prompt: `(${term(a, 'x²y')}) ÷ (${term(b, 'x²')}), avec x ≠ 0`, terms: [[divide(a, b), 'y']] }),
+  ([a, b]) => ({ prompt: `(${term(a, 'x²y')}) ÷ (${term(b, 'x²')})`, terms: [[divide(a, b), 'y']] }),
 ]
 
 const powers: readonly Form[] = [
-  ([a, b]) => ({ prompt: `${term(a, 'x')} × √8 + ${term(b, 'x')} × √18`, terms: [[add(multiply(rational(2), a), multiply(rational(3), b)), 'x√2']] }),
+  ([a, b]) => ({ prompt: `(${term(a, 'x')})² + ${term(b, 'x²')}`, terms: [[add(raiseRational(a, 2), b), 'x²']] }),
   ([a, b]) => ({ prompt: `(${term(a, 'x²')})² + ${term(b, 'x⁴')}`, terms: [[add(raiseRational(a, 2), b), 'x⁴']] }),
-  ([a, b]) => ({ prompt: `${term(a, 'x²')} × √9 − ${term(b, 'x²')}`, terms: [[subtract(multiply(rational(3), a), b), 'x²']] }),
-  ([a, b]) => ({ prompt: `${term(a, 'x')} × √3 × ${term(b, 'x')} × √12`, terms: [[multiply(rational(6), multiply(a, b)), 'x²']] }),
+  ([a, b]) => ({ prompt: `(${term(a, 'x')})³ − ${term(b, 'x³')}`, terms: [[subtract(raiseRational(a, 3), b), 'x³']] }),
+  ([a, b]) => ({ prompt: `${term(a, 'x²')} × (${term(b, 'x')})²`, terms: [[multiply(a, raiseRational(b, 2)), 'x⁴']] }),
   ([a, b]) => ({ prompt: `${term(a, 'x²')} × x³ − ${term(b, 'x⁵')}`, terms: [[subtract(a, b), 'x⁵']] }),
 ]
 
 const mixed: readonly Form[] = [
-  ([a, b, c, d]) => ({ prompt: `${term(a, 'x²')} + ${term(b, 'x')} × x − √9 × ${term(c, 'x²')} + ${term(d, 'x')}`, terms: [[subtract(add(a, b), multiply(rational(3), c)), 'x²'], [d, 'x']] }),
+  ([a, b, c, d]) => ({ prompt: `${term(a, 'x²')} + ${term(b, 'x')} × x − (${term(c, 'x')})² + ${term(d, 'x')}`, terms: [[subtract(add(a, b), raiseRational(c, 2)), 'x²'], [d, 'x']] }),
   ([a, b, c, d]) => ({ prompt: `(${term(a, 'x')})² − ${term(b, 'x²')} + ${term(c, 'x')} ÷ ${term(d, '')}`, terms: [[subtract(raiseRational(a, 2), b), 'x²'], [divide(c, d), 'x']] }),
-  ([a, b, c, d]) => ({ prompt: `${term(a, 'x')} × √4 − (${term(b, 'x')} + ${term(c, '')}) + ${term(d, '')}`, terms: [[subtract(multiply(rational(2), a), b), 'x'], [subtract(d, c), '']] }),
+  ([a, b, c, d]) => ({ prompt: `(${term(a, 'x')})² − (${term(b, 'x')} + ${term(c, '')}) + ${term(d, '')}`, terms: [[raiseRational(a, 2), 'x²'], [subtract(rational(0), b), 'x'], [subtract(d, c), '']] }),
 ]
 
 export function reductionItems(count: number, rng: Rng, variant?: string,

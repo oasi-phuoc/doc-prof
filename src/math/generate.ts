@@ -93,7 +93,7 @@ import { tryGenerateRootPractice } from './root-practice'
 import { tryGeneratePriorityPractice } from './priority-practice'
 import { tryGenerateAlgebraWorksheet } from './algebra-worksheet'
 import { tryGenerateProportionWorksheet } from './proportion-worksheet'
-import { tryGenerateEquationWorksheet } from './equation-worksheet'
+import { FORMULA_ISOLATION, normalizeFormulaIsolation, tryGenerateEquationWorksheet } from './equation-worksheet'
 import { exerciseTypeById, topicById } from './catalog'
 import { normalizeSavedRelativeItem } from './relative-practice'
 import { noWorksheetValues, numberRangeFrom } from './difficulty'
@@ -1166,7 +1166,8 @@ export function buildPage(
       const sanitized = item.logistiqueWording || block.exerciseType === 'decimaux-comparer' && item.layout === 'compare'
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
-      if (sanitized.layout === 'algebra' && algebraAnswerBelowTypes.has(block.exerciseType)) {
+      if (block.exerciseType === FORMULA_ISOLATION) return normalizeFormulaIsolation(sanitized)
+      if (sanitized.layout === 'algebra' && (algebraAnswerBelowTypes.has(block.exerciseType) || exerciseTypeById[block.exerciseType]?.topic === 'equations')) {
         return { ...sanitized, algebraAnswerBelow: true as const }
       }
       if (block.exerciseType === CHOOSE_MEASUREMENT_UNIT) return { ...sanitized, selectVariant: 'measurement-unit' as const }
