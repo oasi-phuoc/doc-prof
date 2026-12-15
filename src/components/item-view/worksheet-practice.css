@@ -618,8 +618,9 @@
 .a5-half .practice-power-square .picture-tile-grid { --tile-side: 8px; }
 .a5-half .practice-power-layer { grid-template-columns: repeat(var(--cube-side), minmax(0, 13px)); }
 .number-crossword {
+  --crossword-side: 2.85em;
   display: grid;
-  gap: .8em;
+  row-gap: 25px;
   width: 100%;
   line-height: 1.25;
   --crossword-cell: #e0f3e5;
@@ -627,7 +628,14 @@
 .number-crossword[data-crossword-color="roses"] { --crossword-cell: #f9e3eb; }
 .number-crossword[data-crossword-color="bleues"] { --crossword-cell: #e0effa; }
 .number-crossword[data-crossword-color="jaunes"] { --crossword-cell: #fbefcf; }
-.number-crossword-clues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1em; font-size: .94em; }
+.number-crossword-clues { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8em; font-size: .94em; }
+.number-crossword-clues > div {
+  border: 1px solid #57535c;
+  border-radius: 4px;
+  padding: .4em .85em;
+  break-inside: avoid;
+}
+.number-crossword-clues > div > strong { color: var(--theme-color, var(--purple)); }
 .number-crossword-clues dl { margin: .3em 0 0; }
 .number-crossword-clues dl > div { display: grid; grid-template-columns: 1.45em 1fr; gap: .2em; align-items: baseline; }
 .number-crossword-clues dt { font-weight: 700; }
@@ -637,16 +645,16 @@
 .number-crossword-table tbody td {
   border: 1px solid #343039;
   box-sizing: border-box;
-  width: 3.6em;
-  height: 3.6em;
+  width: var(--crossword-side, 3.6em);
+  height: var(--crossword-side, 3.6em);
   background: var(--crossword-cell);
   print-color-adjust: exact;
 }
 .number-crossword-table [data-blocked] { background: #c5c5c9; }
 .number-crossword-table td strong, .power-template-explanation, .fraction-priority-working { color: var(--theme-color, var(--purple)); }
-.a5-half .number-crossword { font-size: .85em; gap: .55em; }
-.a5-half .number-crossword-clues { column-gap: .55em; }
-.a5-half .number-crossword-table tbody td { width: 2.65em; height: 2.65em; }
+.a5-half .number-crossword { --crossword-side: 2.05em; font-size: .85em; }
+.a5-half .number-crossword-clues { gap: .55em; }
+.a5-half .number-crossword-table tbody td { width: var(--crossword-side, 2.65em); height: var(--crossword-side, 2.65em); }
 .power-template-question p { margin: 0; }
 .power-template-line { display: flex; column-gap: .35em; row-gap: .38em; flex-wrap: wrap; align-items: center; min-width: 0; }
 .power-template-line + .power-template-line { margin-top: .5em; }
