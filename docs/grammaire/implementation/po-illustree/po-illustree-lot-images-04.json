@@ -2,14 +2,21 @@
   "date": "2026-12-14",
   "lot": 4,
   "objectif": 100,
-  "imagesValidées": 67,
-  "imagesRestantes": 33,
+  "imagesValidées": 75,
+  "imagesRestantes": 25,
   "sujetsComplets": [
     "gram-po-c2-08",
     "gram-po-c2-09",
     "gram-po-c2-10",
+    "gram-po-c3-01",
     "gram-po-c3-02",
-    "gram-po-c3-03"
+    "gram-po-c3-03",
+    "gram-po-c3-04",
+    "gram-po-c3-05",
+    "gram-po-c3-06",
+    "gram-po-c3-07",
+    "gram-po-c3-09",
+    "gram-po-c3-10"
   ],
   "sujets": [
     {
@@ -161,11 +168,23 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "3e88e441670bb11074f8db31cad449f12233127c521e7ce284c1034582e9c82e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-01-03.webp",
+          "alt": "L’agente montre le bus jaune.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "22de4491288ec48502bdd582a62d89af4b6dfc0a6c6d5c04090716a3b3047cda"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-01-04.webp",
+          "alt": "Le voyageur monte dans le bus indiqué.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "17745de0e8449ed7922ffec82ad0c517e869d2a43dbde2c1a82500aa23f0ee32"
         }
-      ],
-      "plansManquants": [
-        3,
-        4
       ]
     },
     {
@@ -283,10 +302,15 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "fcb270227be42612ca099f0b3e09d4b4b6b688b044797033a36e87212066e46c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-04-04.webp",
+          "alt": "Il met les chaussures noires indiquées.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5cc44ce2c0197e4b2eaf2ffc2d66bbf63d0c1fb0550d1c616f35d8c59694b38a"
         }
-      ],
-      "plansManquants": [
-        4
       ]
     },
     {
@@ -320,10 +344,15 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "0378b6e202cf08b0292c35cc84daf2269cfb2bbb04e8a9e4b580699b85ced88c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-05-04.webp",
+          "alt": "Elles entourent le jour retenu dans l’agenda.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8c5a58bce1379fea7450cad4f77a644871a40563016f4ec9b5623558ca58207a"
         }
-      ],
-      "plansManquants": [
-        4
       ]
     },
     {
@@ -357,10 +386,15 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "b0279d65128597ee5b7e97206aa5705adf86080522d538aed1f8ab780d779966"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-06-04.webp",
+          "alt": "Le groupe s’assoit à la table ronde.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3687a18178d1aa1d51d3d810cc3d1aa5d2a20fcd5bd33bd499c3bc054e3327f1"
         }
-      ],
-      "plansManquants": [
-        4
       ]
     },
     {
@@ -394,10 +428,15 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "6b9998c855ceb737ad919876c59a6dbbf6ae9af6e80b603a6f278b72909f5a5f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-07-04.webp",
+          "alt": "Elle commence à travailler sur le cadre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "10180eb4172f0a0e2618522813576d6d735e956bed1a101e4f5e231418da9bd4"
         }
-      ],
-      "plansManquants": [
-        4
       ]
     },
     {
@@ -431,10 +470,15 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "26a67cc8149c59dc18c33a9630e16eea50a93a4ed0a6b363e4a7c44707210317"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-09-04.webp",
+          "alt": "Il reconnaît son cahier bleu et le prend.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "daac20ba2d3210b399a46f33a722a69c33b0d7badbb8440ab0014cc91373c3bc"
         }
-      ],
-      "plansManquants": [
-        4
       ]
     },
     {
@@ -468,10 +512,15 @@
           "largeur": 1200,
           "hauteur": 900,
           "sha256": "7f779a622554faac3bb86bc8be1416aba431c7e31e8594501acc126961b4db33"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-c3-10-04.webp",
+          "alt": "La personne se dirige vers l’entrée accessible.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ce3ad8f139174c93c4fe36d082535366a3c9e6b095d40f11e157f320b38ecc3e"
         }
-      ],
-      "plansManquants": [
-        4
       ]
     },
     {
@@ -882,7 +931,14 @@
     "gram-po-c2-08",
     "gram-po-c2-09",
     "gram-po-c2-10",
+    "gram-po-c3-01",
     "gram-po-c3-02",
-    "gram-po-c3-03"
+    "gram-po-c3-03",
+    "gram-po-c3-04",
+    "gram-po-c3-05",
+    "gram-po-c3-06",
+    "gram-po-c3-07",
+    "gram-po-c3-09",
+    "gram-po-c3-10"
   ]
 }
