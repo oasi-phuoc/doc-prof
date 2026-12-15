@@ -8209,6 +8209,97 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-d1-10",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Les cours à la piscine\nUne nageuse se prépare pour un cours à la piscine.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Expliquez qui fait de la natation.",
+      "answers": [
+        "Elle ouvre son sac, enfile son bonnet et nage dans une ligne d’eau. Puis elle rejoint le banc.",
+        "« Elle fait de la natation. »\n« Elle va à la piscine le mercredi. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève emploie faire de pour parler d’une activité."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/activite.md",
+        "typeId": "gram-ex-d1-communication-po",
+        "position": 26,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-d1-10-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/35bf60909a773f91b61b10dd32208b28298aa784181bf079dc82afb6987968b7.webp",
+          "sha256": "35bf60909a773f91b61b10dd32208b28298aa784181bf079dc82afb6987968b7",
+          "alt": "La nageuse sort son bonnet de son sac.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-10-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-10-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/4c79481149ef5c75e2d9672d7e93b95064a3fa5a3fc17f9fb7a7964d6a75426e.webp",
+          "sha256": "4c79481149ef5c75e2d9672d7e93b95064a3fa5a3fc17f9fb7a7964d6a75426e",
+          "alt": "Elle enfile son bonnet au bord du bassin.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-10-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-10-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/79cd361a4a4373c6732d0d83092518db4c6b1e6d47a54e144e329ed8c0605809.webp",
+          "sha256": "79cd361a4a4373c6732d0d83092518db4c6b1e6d47a54e144e329ed8c0605809",
+          "alt": "Elle nage dans une ligne d’eau.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-10-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-d1-10-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/77fe46039bb50971fa3f4ec9ed81426229c85d060b6752c4d1c6cfea4607e43e.webp",
+          "sha256": "77fe46039bb50971fa3f4ec9ed81426229c85d060b6752c4d1c6cfea4607e43e",
+          "alt": "Elle rejoint le banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-d1-10-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-d1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "lot": "Faire une activité",
+  "sujets": [
+    {
+      "id": "gram-po-d1-10",
+      "niveau": "A1",
+      "titre": "Les cours à la piscine",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-10-01.webp",
+          "alt": "La nageuse sort son bonnet de son sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "35bf60909a773f91b61b10dd32208b28298aa784181bf079dc82afb6987968b7"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-10-02.webp",
+          "alt": "Elle enfile son bonnet au bord du bassin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4c79481149ef5c75e2d9672d7e93b95064a3fa5a3fc17f9fb7a7964d6a75426e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-10-03.webp",
+          "alt": "Elle nage dans une ligne d’eau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "79cd361a4a4373c6732d0d83092518db4c6b1e6d47a54e144e329ed8c0605809"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-d1-10-04.webp",
+          "alt": "Elle rejoint le banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "77fe46039bb50971fa3f4ec9ed81426229c85d060b6752c4d1c6cfea4607e43e"
+        }
+      ]
+    }
+  ]
+}
