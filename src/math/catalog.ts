@@ -10,7 +10,8 @@ import { ESTIMATE_QUOTIENTS_ON_TRACK, worksheetPracticeTypes } from './worksheet
 import { DECIMAL_TENTH_BOUNDS, DECIMAL_UNIT_BOUNDS } from './number-intervals'
 import { PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC } from './operation-properties'
-import { PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
+import { PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOTS_TOPIC } from './power-practice'
+import { NUMBER_CROSSWORDS_TOPIC } from './number-crosswords'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMMON_NUMBER_LISTS } from './common-number-lists'
@@ -97,6 +98,7 @@ import { ALICIA_VOCA_TOPIC, ALICIA_VOCA_TYPE } from '@/alicia/voca'
 // Thèmes des anciennes fiches, disponibles uniquement quand le glossaire correspondant est actif.
 const legacyAlgebraGlossaryTopic: Topic = { id: 'glossaire-algebre', label: 'Glossaire', domain: 'algèbre' }
 const legacyGeometryGlossaryTopic: Topic = { id: 'glossaire-geometrie', label: 'Glossaire', domain: 'géométrie' }
+const legacyPrioritiesTopic: Topic = { id: PRIORITIES_TOPIC, label: 'Priorités des opérations', domain: 'algèbre' }
 
 export const topics: Topic[] = [
   ALICIA_VOCA_TOPIC,
@@ -116,8 +118,9 @@ export const topics: Topic[] = [
   { id: 'decimaux', label: 'Nombres décimaux', domain: 'algèbre' },
   { id: 'proportionnalite', label: 'Pourcentages et proportions', domain: 'algèbre' },
   { id: 'relatifs', label: 'Nombres relatifs', domain: 'algèbre' },
-  { id: 'puissances', label: 'Puissances et racines', domain: 'algèbre' },
-  { id: PRIORITIES_TOPIC, label: 'Priorités des opérations', domain: 'algèbre' },
+  { id: NUMBER_CROSSWORDS_TOPIC, label: 'Nombres croisés', domain: 'algèbre' },
+  { id: 'puissances', label: 'Puissances', domain: 'algèbre' },
+  { id: ROOTS_TOPIC, label: 'Racines', domain: 'algèbre' },
   { id: OPERATION_PROPERTIES_TOPIC, label: 'Propriétés des opérations', domain: 'algèbre' },
   { id: 'expressions', label: 'Expressions algébriques', domain: 'algèbre' },
   { id: CHART_TOPIC, label: 'Lecture de graphiques', domain: 'algèbre' },
@@ -195,9 +198,11 @@ export const tpmTopics = [
 /** Ordre des thèmes dans le générateur, y compris à l’ouverture d’un domaine. */
 export function topicsForDomain(domain: Domain, currentType?: string): Topic[] {
   if (isTpfFamilyDomain(domain)) return tcfTopics
-  if (domain === 'tpm') return tpmTopics
+  if (domain === 'tpm') return currentType && exerciseTypeById[currentType]?.topic === PRIORITIES_TOPIC
+    ? [...tpmTopics, legacyPrioritiesTopic] : tpmTopics
   if (domain === 'français') return algebraTopics
   if (domain === 'algèbre' && currentType === LEGACY_ALGEBRA_GLOSSARY) return [...algebraTopics, legacyAlgebraGlossaryTopic]
+  if (domain === 'algèbre' && currentType && exerciseTypeById[currentType]?.topic === PRIORITIES_TOPIC) return [...algebraTopics, legacyPrioritiesTopic]
   if (domain === 'géométrie' && currentType === LEGACY_GEOMETRY_GLOSSARY) return [...geometryTopics, legacyGeometryGlossaryTopic]
   const topicDomain = domain === LOGISTIQUE_EVALUATION_DOMAIN
     ? logistiqueTypeForDomain(currentType ?? '', domain)?.domain ?? 'logistique-afp'
@@ -905,7 +910,7 @@ export const exerciseTypes: ExerciseType[] = [
 
   t('puissances-calcul', 'puissances', 'Calculer une puissance', 'Calculer 3², 2⁴.', 'Calculez.', 'ligne'),
   t('puissances-10', 'puissances', 'Puissances de 10', 'Écrire 10³ ou 0,01.', 'Écrivez le nombre demandé.', 'ligne'),
-  t('puissances-racine', 'puissances', 'Racine carrée', 'Calculer √81.', 'Calculez.', 'ligne'),
+  t('puissances-racine', ROOTS_TOPIC, 'Calculer une racine carrée', 'Calculer √81.', 'Calculez.', 'ligne'),
   t(PRIORITIES_EXERCISE, PRIORITIES_TOPIC, 'Calculer dans le bon ordre', 'Calculer 3 + 2 × 4.', 'Calculez en respectant les priorités.', 'ligne'),
 
   t('expressions-lire-dessin', 'expressions', 'Écrire une expression d’après un dessin', 'Traduire des sachets et des jetons en expression.', 'Chaque sachet contient x jetons. Écrivez une expression pour le nombre total de jetons.', 'texte', { preferredColumns: 2, preferredCount: 4, supportsNumberRange: false }),

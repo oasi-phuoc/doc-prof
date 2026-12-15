@@ -27,6 +27,8 @@ import { parkScenesForVariant } from '@/math/park-perimeter-scenes'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, countingCollectionTemplateFor } from '@/math/counting-collections'
 import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, isDecimalClueLine, isNumberLineWorkshop, NUMBER_SEQUENCE, SEQUENCE_STEP_DISPLAYS, sequenceStepLimit, type NumeracyVariantType, type SequenceStepDisplay } from '@/math/numeracy-workshop'
+import { NUMBER_CROSSWORDS } from '@/math/number-crosswords'
+import { FRACTION_PRIORITIES } from '@/math/fraction-priorities'
 import { CIRCLE_SHAPE_WORKSHOP, POINT_CLOUD_WORKSHOP, SHAPE_SEARCH_CAPACITY, shapeSearchCounts, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { defaultShapeAnswerFormat, isShapeAnswerExercise, SHAPE_ANSWER_FORMATS, SHAPE_VOCABULARY_PRACTICE,
   visualShapeName, vocabularyShapes, type ShapeAnswerFormat, type VocabularyShape } from '@/math/visual-shapes'
@@ -522,7 +524,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {numeracyVariants && (
-                <SelectBox label="Variante" value={activeBlock.exerciseType === BASE_TEN_EXCHANGES && activeBlock.numeracyVariant === 'compter'
+                <SelectBox label={[NUMBER_CROSSWORDS, FRACTION_PRIORITIES].includes(activeBlock.exerciseType) ? 'Série' : 'Variante'} value={activeBlock.exerciseType === BASE_TEN_EXCHANGES && activeBlock.numeracyVariant === 'compter'
                   ? 'blocs' : activeBlock.numeracyVariant ?? (isNumberLineWorkshop(activeBlock.exerciseType) ? 'fleches' : Object.keys(numeracyVariants)[0])}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), numeracyVariant: value,
                     ...(activeBlock.exerciseType === ILLUSTRATED_DIVISION && { numberSecondMin: undefined, numberSecondMax: undefined }),

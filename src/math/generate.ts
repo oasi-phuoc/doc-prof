@@ -23,6 +23,7 @@ import { FRACTION_STRIPS, fractionStripInstruction } from './fraction-exercises'
 import { isPercentagePractice, percentagePracticeInstruction } from './percentage-practice'
 import { isOperationPropertyPractice, operationPropertyInstruction } from './operation-properties'
 import { isPowerPractice, powerPracticeInstruction } from './power-practice'
+import { FRACTION_PRIORITIES } from './fraction-priorities'
 import { FRACTION_CHOICE_MAX, FRACTION_CHOICE_TRACK, FRACTION_NUMBER_LINE, FRACTION_PARTITION, fractionTrackPractice, CROSSED_NUMBERS, DECIMAL_EQUAL_RESULTS, LEGACY_EQUAL_RESULTS_INSTRUCTION, DECIMAL_PLACE_PAGE_CAPACITY, DECIMAL_PLACE_VALUE, DECIMAL_SURFACE_CALCULATION_CAPACITY, decimalSurfaceInstruction, isDecimalSurfaceCalculation, ESTIMATE_PRODUCTS_ON_TRACK, isCrossedNumbers, isIntegerTrackPractice, isMathCardPractice, isWorksheetPractice, withDecimalPlaceAnswerFormats, worksheetPracticeItems } from './worksheet-practice'
 import { isArithmeticMosaic, PRODUCT_MOSAIC } from './product-mosaic'
 import { chartPracticeInstruction, isChartPractice } from './reading-chart-practice'
@@ -1667,7 +1668,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
             hasSoutienOrderFilters(block)) soutienOrders.add(worksheetBlock)
       })
     }
-    const flowsWithMath = (block: WorksheetBlock) => isShapeAnswerExercise(block.exerciseType) ||
+    const flowsWithMath = (block: WorksheetBlock) => isShapeAnswerExercise(block.exerciseType) || block.exerciseType === FRACTION_PRIORITIES ||
       isMathCardPractice(block.exerciseType) || page.domain === 'algèbre' &&
       ![CONNECT_NUMBERS, COUNT_COLLECTIONS, LARGE_COLLECTIONS, THROWING_GAME, NUMBER_RIDDLES].includes(block.exerciseType) &&
       !(block.items[0]?.numberWorkshop?.kind === 'group' && (block.items[0].numberWorkshop.circle || block.items[0].numberWorkshop.frogs)) &&

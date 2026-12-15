@@ -33,7 +33,10 @@ import { CHART_CHANGE, CHART_DRAW, CHART_GROUPED, CHART_PIE, CHART_SCALE, CHART_
 import { OBJECT_SHAPES, SHAPE_ASSEMBLY, SHAPE_VOCABULARY_PRACTICE } from './visual-shapes'
 import { PYTHAGORAS_CHECK, PYTHAGORAS_CONTEXT, PYTHAGORAS_EQUATION, PYTHAGORAS_GRID, PYTHAGORAS_HYPOTENUSE, PYTHAGORAS_IDENTIFY, PYTHAGORAS_LEG, PYTHAGORAS_SQUARES, PYTHAGORAS_TOPIC } from './pythagoras'
 import { OPERATION_PROPERTIES_TOPIC, PROPERTY_ARRAYS, PROPERTY_COMPENSATION, PROPERTY_DISTRIBUTION, PROPERTY_GROUPING, PROPERTY_IDENTITIES, PROPERTY_PROBLEMS, PROPERTY_SPLIT_GRID, PROPERTY_TRUE_FALSE } from './operation-properties'
-import { POWER_CUBES, POWER_MISSING, POWER_NOTATION, POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC } from './power-practice'
+import { POWER_CUBES, POWER_MISSING, POWER_NOTATION, POWER_ROOT_BOUNDS, POWER_SQUARES, PRIORITIES_EXERCISE, PRIORITIES_TOPIC, ROOT_SQUARES, ROOT_CUBES, ROOTS_TOPIC } from './power-practice'
+import { POWER_CALCULATE, POWER_CHAINS, POWER_COMPARE, POWER_OPERATIONS, POWER_PROBLEMS, POWER_SIMPLIFY } from './power-templates'
+import { NUMBER_CROSSWORDS, NUMBER_CROSSWORDS_TOPIC } from './number-crosswords'
+import { FRACTION_PRIORITIES } from './fraction-priorities'
 
 type TheoryUnitPlan = {
   id: string
@@ -134,6 +137,8 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Les dénominateurs se multiplient aussi.', 'Je multiplie les numérateurs entre eux et les dénominateurs entre eux.'),
     unit('divisions', ['fractions-division-theorie'], ['fractions-div'],
       'Retourne seulement la fraction après le signe ÷.', 'Je divise par une fraction en multipliant par son inverse.'),
+    unit('priorites', ['fractions-priorites-theorie'], [FRACTION_PRIORITIES],
+      'Vérifiez le résultat des parenthèses avant de multiplier ou de diviser.', 'Je calcule les parenthèses, les puissances, les produits et les quotients, puis les sommes et les différences.'),
   ],
   decimaux: [
     unit('droite', ['decimaux-droite'], ['decimaux-droite-graduee', DECIMAL_UNIT_BOUNDS, DECIMAL_PLACE_VALUE, DECIMAL_EQUAL_RESULTS],
@@ -169,14 +174,35 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
     unit('produits-quotients', ['relatifs-signes-theorie'], ['relatifs-mul'],
       'Les règles des signes du produit s’appliquent aussi au quotient de deux nombres non nuls.', 'Deux signes identiques donnent un résultat positif. Deux signes différents donnent un résultat négatif.'),
   ],
+  [NUMBER_CROSSWORDS_TOPIC]: [
+    unit('lire', ['nombres-croises'], [NUMBER_CROSSWORDS], 'Écrivez un seul chiffre dans chaque case blanche.',
+      'Le chiffre dans une case blanche doit convenir à la ligne et à la colonne.'),
+  ],
   puissances: [
-    unit('carres-racines', ['puissances'], [POWER_SQUARES, POWER_CUBES, POWER_NOTATION, 'puissances-calcul',
-      POWER_MISSING, 'puissances-racine', POWER_ROOT_BOUNDS],
-      '3² signifie 3 × 3.', 'La racine carrée de 9 est 3, car 3² vaut 9.'),
+    unit('carres-racines', ['puissances', 'puissances-signes-theorie'], [POWER_CALCULATE, POWER_SQUARES, POWER_CUBES, POWER_NOTATION, 'puissances-calcul', POWER_MISSING],
+      '3² signifie 3 × 3.', 'La base est le nombre qui se répète. L’exposant indique combien de fois il apparaît comme facteur.'),
     unit('dix', ['puissances-dix-theorie'], ['puissances-10'],
       '10³ contient trois facteurs 10.', 'Une puissance de 10 à exposant entier positif s’écrit 1 suivi du nombre de zéros indiqué.'),
+    unit('chaines', ['puissances-chaines-theorie'], [POWER_CHAINS], 'Calculez chaque étape avant de suivre la flèche suivante.',
+      'Chaque résultat devient le nombre de départ de l’étape suivante.'),
+    unit('comparaison', ['puissances-comparer-theorie'], [POWER_COMPARE], 'Repérez les parenthèses autour d’une base négative.',
+      'Pour comparer des puissances, je peux d’abord calculer leurs valeurs.'),
+    unit('calculs', ['puissances-calculs-theorie'], [POWER_OPERATIONS], 'Calculez les puissances avant les produits et les sommes.',
+      'Les parenthèses indiquent le calcul à faire en premier.'),
+    unit('situations', ['puissances-situations-theorie'], [POWER_PROBLEMS], 'Repérez combien de fois la même quantité est utilisée comme facteur.',
+      'Je relie chaque niveau de rangement à un facteur et je donne le résultat avec son unité.'),
+    unit('simplifier', ['puissances-simplifier-theorie'], [POWER_SIMPLIFY], 'Additionnez les exposants d’un produit seulement si les bases sont identiques.',
+      'Pour une puissance de puissance, je multiplie les exposants.'),
     unit('priorites', ['puissances-priorites-theorie'], [PRIORITIES_EXERCISE],
       'Dans 2 + 3 × 4, la multiplication se calcule en premier.', 'Je traite les parenthèses, puis les puissances, les produits et quotients, et enfin les sommes et différences.', PRIORITIES_TOPIC),
+  ],
+  [ROOTS_TOPIC]: [
+    unit('carrees', ['racines'], [ROOT_SQUARES, 'puissances-racine'], 'La racine carrée donne un nombre positif ou nul.',
+      'Je retrouve le côté du carré quand je connais son aire.'),
+    unit('encadrer', ['racines-encadrer-theorie'], [POWER_ROOT_BOUNDS], 'Choisissez deux carrés parfaits qui se suivent.',
+      'Si 4² < 20 < 5², alors 4 < √20 < 5.'),
+    unit('cubiques', ['racines-cubiques-theorie'], [ROOT_CUBES], 'Une racine cubique peut être négative.',
+      'Je cherche le nombre dont le cube donne le nombre sous la racine.'),
   ],
   [OPERATION_PROPERTIES_TOPIC]: [
     unit('commutativite', ['proprietes-commutativite'], [PROPERTY_ARRAYS],

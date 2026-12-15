@@ -1,4 +1,4 @@
-import { FractionAnswerBlank, FractionStack, FractionView } from '@/components/math/FractionView'
+import { FractionAnswerBlank, FractionStack, FractionView, renderMathText } from '@/components/math/FractionView'
 import { fmt } from '@/math/column-arith'
 import { renderMathInstruction, renderMathInstructionWords, renderActivityPrompt } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
@@ -10,6 +10,7 @@ import { VisualShapesView } from './visual-shapes'
 import { PythagorasView } from './pythagoras'
 import { OperationPropertiesView } from './operation-properties'
 import { powerNotation, powerProduct, type PowerPractice } from '@/math/power-practice'
+import { NumberCrosswordsView } from './number-crosswords'
 import cubePicture from '@/math/media/base-ten/cube.png'
 import { PictureAnswer, TileGrid } from './picture-elements'
 import { DECIMAL_SURFACE_DECOMPOSITION, DECIMAL_DIGIT_PLACES, decimalCommaParts, decimalDigitPlace, decimalSurfaceComparisonValues, equalResultCards, integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
@@ -473,10 +474,36 @@ function PowerPracticeView({ exercise, show }: { exercise: PowerPractice; show: 
         </div>
       </div>
     }
+    case 'cube-root': return <div className="practice-math-card practice-power-equation">
+      <strong>∛{fmt(exercise.result ** 3)}</strong><span>=</span>
+      <PictureAnswer label="Racine cubique" value={show ? exercise.result : undefined} />
+    </div>
   }
 }
 
 export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
+  if (activity.numberCrossword) return <NumberCrosswordsView series={activity.numberCrossword} show={show} />
+  if (activity.fractionPriority) {
+    const { expression, development } = activity.fractionPriority
+    return <div className="fraction-priority-question" data-fraction-priority>
+      <span className="fraction-priority-expression">{renderMathText(expression + ' = ')}</span>
+      {show ? <span className="fraction-priority-working">{development.map((step, index) =>
+        <span key={index} className={index === development.length - 1 ? 'is-final' : undefined}>{renderMathText((index > 0 ? '= ' : '') + step)}</span>)}</span>
+        : <span className="fraction-priority-line" aria-label="Écrivez le calcul et le résultat" />}
+    </div>
+  }
+  if (activity.powerQuestion) {
+    const { template, prompt, lines, explanation } = activity.powerQuestion
+    return <div className="practice-math-card power-template-question" data-power-template={template}>
+      {prompt && <p>{renderMathInstruction(prompt)}</p>}
+      {lines.map((parts, index) => <div className="power-template-line" key={index}>
+        {parts.map((part, i) => typeof part === 'string' ? <span key={i}>{renderMathText(part)}</span>
+          : <PictureAnswer key={i} label={part.label} className={['Ordre des expressions', 'Phrase réponse', 'Calcul avec une puissance'].includes(part.label) ? 'power-template-wide' : ''}
+            value={show ? renderMathText(part.answer) : undefined} />)}
+      </div>)}
+      {show && explanation && <p className="power-template-explanation">{renderMathText(explanation)}</p>}
+    </div>
+  }
   if (activity.visualShapes) return <VisualShapesView exercise={activity.visualShapes} show={show} />
   if (activity.pythagoras) return <PythagorasView exercise={activity.pythagoras} show={show} />
   if (activity.operationProperty) return <OperationPropertiesView exercise={activity.operationProperty} show={show} />

@@ -35,6 +35,8 @@ import { ExerciseFrame } from '@/components/math/ExerciseFrame'
 import { renderMathInstruction, renderSheetCopy } from '@/components/sheet-copy'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { isMathCardPractice, DECIMAL_EQUAL_RESULTS, FRACTION_CHOICE_TRACK, isDecimalSurfaceCalculation, isIntegerTrackPractice, TRACK_QUESTION_EXTRA_GAP } from '@/math/worksheet-practice'
+import { NUMBER_CROSSWORDS } from '@/math/number-crosswords'
+import { FRACTION_PRIORITIES } from '@/math/fraction-priorities'
 import { minimumColumnGap } from '@/math/activity-spacing'
 import { boundsSteps, INSERT_NUMBER } from '@/math/number-intervals'
 import { ItemView, tokenizeAlgebra } from '@/components/ItemView'
@@ -316,7 +318,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   const compactMathHeader = Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
     collectionPage || hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects, readingChart }) => subtractionObjects || readingChart) || page.blocks.some(({ exerciseType }) =>
       Boolean(picturePracticeCapacity(exerciseType, true)) || [BROKEN_LINES, FLOORBOARD_PUZZLE, BALANCE_WEIGHTS, DECIMAL_EQUAL_RESULTS,
-        MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, TRACE_SEGMENTS, POINTS_ON_LINES, geometryPractice.units].includes(exerciseType) ||
+        MEASURE_SEGMENTS, MEASURE_UNIT_STRIP, TRACE_SEGMENTS, POINTS_ON_LINES, geometryPractice.units, NUMBER_CROSSWORDS, FRACTION_PRIORITIES].includes(exerciseType) ||
       isMathCardPractice(exerciseType) || isDecimalSurfaceCalculation(exerciseType) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(

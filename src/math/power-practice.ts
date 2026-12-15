@@ -7,11 +7,13 @@ export const POWER_CUBES = 'puissances-cubes-images'
 export const POWER_NOTATION = 'puissances-produit-puissance'
 export const POWER_MISSING = 'puissances-completer'
 export const POWER_ROOT_BOUNDS = 'puissances-encadrer-racine'
+export const ROOTS_TOPIC = 'racines'
+export const ROOT_SQUARES = 'racines-carrees-images'
+export const ROOT_CUBES = 'racines-cubiques'
 export const PRIORITIES_TOPIC = 'priorites-operatoires'
 export const PRIORITIES_EXERCISE = 'puissances-priorite'
 export const PRIORITIES_THEORY = 'math-theorie-puissances-priorites'
 
-export const POWER_SQUARE_VARIANTS = { carre: 'Calculer le carré', racine: 'Retrouver le côté' } as const
 export const POWER_NOTATION_VARIANTS = { puissance: 'Écrire la puissance', produit: 'Écrire le produit' } as const
 export const POWER_MISSING_VARIANTS = { base: 'Trouver la base', exposant: 'Trouver l’exposant' } as const
 
@@ -21,9 +23,12 @@ export type PowerPractice =
   | { kind: 'notation'; base: number; exponent: number; expand: boolean }
   | { kind: 'missing'; base: number; exponent: number; missing: keyof typeof POWER_MISSING_VARIANTS }
   | { kind: 'root-bounds'; radicand: number }
+  | { kind: 'cube-root'; result: number }
 
 const exercises = {
-  [POWER_SQUARES]: { label: 'Carrés et racines en images', count: 6, columns: 2 },
+  [POWER_SQUARES]: { label: 'Carrés en images', count: 6, columns: 2 },
+  [ROOT_SQUARES]: { label: 'Racines carrées en images', count: 6, columns: 2 },
+  [ROOT_CUBES]: { label: 'Calculer une racine cubique', count: 8, columns: 2 },
   [POWER_CUBES]: { label: 'Cubes en couches', count: 4, columns: 2 },
   [POWER_NOTATION]: { label: 'Du produit à la puissance', count: 6, columns: 2 },
   [POWER_MISSING]: { label: 'Compléter une puissance', count: 6, columns: 2 },
@@ -37,9 +42,12 @@ export function isPowerPractice(type: string): type is keyof typeof exercises {
 export function powerPracticeInstruction(type: keyof typeof exercises, variant?: string): string {
   switch (type) {
     case POWER_SQUARES:
-      return variant === 'racine'
-        ? 'Retrouvez la longueur du côté du carré. Écrivez la racine carrée du nombre de cases.'
-        : 'Comptez les cases sur un côté du carré. Calculez le nombre total de cases.'
+      if (variant !== 'racine') return 'Comptez les cases sur un côté du carré. Calculez le nombre total de cases.'
+      return 'Retrouvez la longueur du côté du carré. Écrivez la racine carrée du nombre de cases.'
+    case ROOT_SQUARES:
+      return 'Retrouvez la longueur du côté du carré. Écrivez la racine carrée du nombre de cases.'
+    case ROOT_CUBES:
+      return 'Trouvez le nombre qui donne le nombre sous la racine quand on l’utilise trois fois comme facteur.'
     case POWER_CUBES:
       return 'Comptez les cubes dans une couche, puis le nombre de couches. Écrivez le nombre total de cubes sous forme de puissance, puis calculez.'
     case POWER_NOTATION:
@@ -56,7 +64,7 @@ export function powerPracticeInstruction(type: keyof typeof exercises, variant?:
 export const powerPracticeTypes: ExerciseType[] = Object.entries(exercises).map(([id, { label, count, columns }]) => {
   const instruction = powerPracticeInstruction(id as keyof typeof exercises)
   return {
-    id, topic: 'puissances', label, description: instruction, instruction, visual: 'texte',
+    id, topic: [ROOT_SQUARES, ROOT_CUBES, POWER_ROOT_BOUNDS].includes(id) ? ROOTS_TOPIC : 'puissances', label, description: instruction, instruction, visual: 'texte',
     preferredCount: count, preferredColumns: columns, maxCount: 12, supportsNumberRange: false,
   }
 })
@@ -84,17 +92,20 @@ export function powerPracticeAnswer(exercise: PowerPractice): string {
       const lower = Math.floor(Math.sqrt(exercise.radicand))
       return `${lower} < √${exercise.radicand} < ${lower + 1}`
     }
+    case 'cube-root': return String(exercise.result)
   }
 }
 
 export function powerPracticeItems(type: keyof typeof exercises, count: number, rng: Rng, level: Difficulty, variant?: string): MathItem[] {
   const squareSides = shuffle(rng, Array.from({ length: level === 'facile' ? 7 : 9 }, (_, i) => i + 2))
   const cubeSides = shuffle(rng, [2, 3, 4, 5])
+  const cubeRoots = type === ROOT_CUBES ? shuffle(rng, Array.from({ length: level === 'avance' ? 25 : 13 }, (_, i) => level === 'avance' ? i - 12 : i)) : []
   return Array.from({ length: Math.min(count, 12) }, (_, index): MathItem => {
     let power: PowerPractice
     switch (type) {
       case POWER_SQUARES:
-        power = { kind: 'square', side: squareSides[index % squareSides.length]!, root: variant === 'racine' }
+      case ROOT_SQUARES:
+        power = { kind: 'square', side: squareSides[index % squareSides.length]!, root: type === ROOT_SQUARES || variant === 'racine' }
         break
       case POWER_CUBES:
         power = { kind: 'cube', side: cubeSides[index % cubeSides.length]! }
@@ -112,6 +123,9 @@ export function powerPracticeItems(type: keyof typeof exercises, count: number, 
         power = { kind: 'root-bounds', radicand: lower ** 2 + int(rng, 1, lower * 2) }
         break
       }
+      case ROOT_CUBES:
+        power = { kind: 'cube-root', result: cubeRoots[index]! }
+        break
     }
     return { layout: 'picture-math', worksheetPractice: { power }, answer: powerPracticeAnswer(power) }
   })
