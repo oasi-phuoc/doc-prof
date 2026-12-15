@@ -9305,6 +9305,279 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-e1-01",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Les clés dans trois endroits\nUne femme cherche sa clé avant de sortir.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Distinguez « sur », « sous » et « dans » d’après les images.",
+      "answers": [
+        "Elle pose la clé sur le meuble. Elle cherche sous le coussin. Son amie indique une boîte. Elle retrouve la clé dans la boîte.",
+        "« La clé était sur le meuble. Elle cherche sous le coussin. La clé est dans la boîte. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise les prépositions de lieu pour situer les objets ou les personnes."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e1-communication-po",
+        "position": 17,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e1-01-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/3824199172d275d8b800ff5edc60253e044b6e6da67e762b2314ca8726355b24.webp",
+          "sha256": "3824199172d275d8b800ff5edc60253e044b6e6da67e762b2314ca8726355b24",
+          "alt": "Elle pose la clé sur le meuble.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-01-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-01-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/b4587140954546520f305d650c5018ca785d2233eddc522e78d9ec92c360221c.webp",
+          "sha256": "b4587140954546520f305d650c5018ca785d2233eddc522e78d9ec92c360221c",
+          "alt": "Elle cherche sous le coussin.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-01-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-01-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/430ad9a5cb60ed5098723bdb5d86a07dfbc7689f77ca1b3706c023caeda42e05.webp",
+          "sha256": "430ad9a5cb60ed5098723bdb5d86a07dfbc7689f77ca1b3706c023caeda42e05",
+          "alt": "Son amie lui montre la boîte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-01-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-01-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/1787348fa6775a0589c45d9361df117360f38a6fc52a9e9dd45493c9361c8627.webp",
+          "sha256": "1787348fa6775a0589c45d9361df117360f38a6fc52a9e9dd45493c9361c8627",
+          "alt": "Elle retrouve la clé dans la boîte.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-01-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un ballon derrière le banc\nDeux amis jouent au ballon dans un parc.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Dites où est le ballon par rapport au banc.",
+      "answers": [
+        "Ils jouent et le ballon roule. Une personne regarde devant le banc. Son ami lui montre le ballon derrière le banc.",
+        "« Le ballon est derrière le banc. Regarde de l’autre côté. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise les prépositions de lieu pour situer les objets ou les personnes."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e1-communication-po",
+        "position": 19,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e1-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/d404457232ee38acb14627a5b4d41efc5bd29e7d76377d5b345d62eabb271119.webp",
+          "sha256": "d404457232ee38acb14627a5b4d41efc5bd29e7d76377d5b345d62eabb271119",
+          "alt": "Les deux amis jouent au parc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/632a3c1555daa56bf90ec5666694bc605b03a8d75026ea5fc7325ca386bcef25.webp",
+          "sha256": "632a3c1555daa56bf90ec5666694bc605b03a8d75026ea5fc7325ca386bcef25",
+          "alt": "Le ballon roule vers le banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/50ea080780b9f61778609e7f148432d39d2ec4a6bae063b7b33f04dcf2906a77.webp",
+          "sha256": "50ea080780b9f61778609e7f148432d39d2ec4a6bae063b7b33f04dcf2906a77",
+          "alt": "Une personne cherche devant le banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/47601e4e0be33cd6a10cc0b0d5cef5eb49bf2b53605b48ec50f40f5c8fa8c365.webp",
+          "sha256": "47601e4e0be33cd6a10cc0b0d5cef5eb49bf2b53605b48ec50f40f5c8fa8c365",
+          "alt": "L’autre lui montre le ballon derrière le banc.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Ranger un jeu sur l’étagère\nDeux personnes rangent un jeu dans une salle d’activités.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Expliquez où mettre la boîte de jeu.",
+      "answers": [
+        "L’animatrice ouvre le meuble, montre une étagère libre et l’élève y pose la boîte. Il ferme le meuble.",
+        "« Posez la boîte sur l’étagère vide, dans le meuble. »"
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève utilise les prépositions de lieu pour situer les objets ou les personnes."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/espace.md",
+        "typeId": "gram-ex-e1-communication-po",
+        "position": 20,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e1-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/1fdd929ea295dfd3ff0e90c65a086efa81b64b0d17fd18ce5005467709f4124e.webp",
+          "sha256": "1fdd929ea295dfd3ff0e90c65a086efa81b64b0d17fd18ce5005467709f4124e",
+          "alt": "L’animatrice ouvre le meuble.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/2ad50c4051ef037d6e8639c4aa6fe0aeb39338e1505edeb2aa877fed07b5adc0.webp",
+          "sha256": "2ad50c4051ef037d6e8639c4aa6fe0aeb39338e1505edeb2aa877fed07b5adc0",
+          "alt": "Elle montre une étagère libre.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/0344771ba666ffae7776bb9dbbef8fd427d549d6fb8a6247c2c0a1a01c314cd0.webp",
+          "sha256": "0344771ba666ffae7776bb9dbbef8fd427d549d6fb8a6247c2c0a1a01c314cd0",
+          "alt": "L’élève pose le jeu sur l’étagère.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e1-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/bc146a9092fb92ee016b8ed51a4d2006a90b5603a321bc97bb8708714e2330d3.webp",
+          "sha256": "bc146a9092fb92ee016b8ed51a4d2006a90b5603a321bc97bb8708714e2330d3",
+          "alt": "L’élève ferme le meuble.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e1-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e1-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

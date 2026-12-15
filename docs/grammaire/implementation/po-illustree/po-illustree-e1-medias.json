@@ -42,6 +42,132 @@
           "sha256": "e222fbe36503426d0730eebb46e50a168a65ff4ea8bdd5e45c3f61cf14712225"
         }
       ]
+    },
+    {
+      "id": "gram-po-e1-01",
+      "niveau": "A1",
+      "titre": "Les clés dans trois endroits",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-01-01.webp",
+          "alt": "Elle pose la clé sur le meuble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3824199172d275d8b800ff5edc60253e044b6e6da67e762b2314ca8726355b24"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-01-02.webp",
+          "alt": "Elle cherche sous le coussin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b4587140954546520f305d650c5018ca785d2233eddc522e78d9ec92c360221c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-01-03.webp",
+          "alt": "Son amie lui montre la boîte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "430ad9a5cb60ed5098723bdb5d86a07dfbc7689f77ca1b3706c023caeda42e05"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-01-04.webp",
+          "alt": "Elle retrouve la clé dans la boîte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1787348fa6775a0589c45d9361df117360f38a6fc52a9e9dd45493c9361c8627"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-03",
+      "niveau": "A1",
+      "titre": "Un ballon derrière le banc",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-03-01.webp",
+          "alt": "Les deux amis jouent au parc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d404457232ee38acb14627a5b4d41efc5bd29e7d76377d5b345d62eabb271119"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-03-02.webp",
+          "alt": "Le ballon roule vers le banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "632a3c1555daa56bf90ec5666694bc605b03a8d75026ea5fc7325ca386bcef25"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-03-03.webp",
+          "alt": "Une personne cherche devant le banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "50ea080780b9f61778609e7f148432d39d2ec4a6bae063b7b33f04dcf2906a77"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-03-04.webp",
+          "alt": "L’autre lui montre le ballon derrière le banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "47601e4e0be33cd6a10cc0b0d5cef5eb49bf2b53605b48ec50f40f5c8fa8c365"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e1-04",
+      "niveau": "A1",
+      "titre": "Ranger un jeu sur l’étagère",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-04-01.webp",
+          "alt": "L’animatrice ouvre le meuble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1fdd929ea295dfd3ff0e90c65a086efa81b64b0d17fd18ce5005467709f4124e"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-04-02.webp",
+          "alt": "Elle montre une étagère libre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2ad50c4051ef037d6e8639c4aa6fe0aeb39338e1505edeb2aa877fed07b5adc0"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-04-03.webp",
+          "alt": "L’élève pose le jeu sur l’étagère.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0344771ba666ffae7776bb9dbbef8fd427d549d6fb8a6247c2c0a1a01c314cd0"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e1-04-04.webp",
+          "alt": "L’élève ferme le meuble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bc146a9092fb92ee016b8ed51a4d2006a90b5603a321bc97bb8708714e2330d3"
+        }
+      ]
     }
   ]
 }
