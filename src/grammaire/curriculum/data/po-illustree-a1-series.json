@@ -11220,6 +11220,188 @@
           }
         }
       ]
+    },
+    {
+      "id": "gram-po-e4-03",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Deux habitudes au club\nNora et Sam comparent leurs habitudes au club.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Comparez la fréquence donnée par les cartes.",
+      "answers": [
+        "Nora vient le mardi et le jeudi. Sam vient le jeudi. Elle joue deux fois par semaine et lui une fois. Ils jouent ensemble le jeudi.",
+        "— Tu viens combien de fois par semaine ?\n— Deux fois, le mardi et le jeudi.\n— Moi, je viens seulement le jeudi."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique à quelle fréquence une action se répète."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e4-curriculum-p",
+        "position": 61,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e4-03-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/59665e63f1afeeebf353eeb51f738bc31ab025073b33cb12fc8b60a67310577b.webp",
+          "sha256": "59665e63f1afeeebf353eeb51f738bc31ab025073b33cb12fc8b60a67310577b",
+          "alt": "Ils comparent les cartes du club.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-03-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-03-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/31faf9873f7352ab07557adf7ae8093c8f096f81152a662002054f1cb99c547f.webp",
+          "sha256": "31faf9873f7352ab07557adf7ae8093c8f096f81152a662002054f1cb99c547f",
+          "alt": "Nora montre ses deux jours de séance.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-03-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-03-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/798afb886e314e84bbb15119a69086e491ee797de68a0d63a61631468e267e81.webp",
+          "sha256": "798afb886e314e84bbb15119a69086e491ee797de68a0d63a61631468e267e81",
+          "alt": "Sam montre son seul jour de séance.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-03-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-03-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/aa88732c7691e1cae7f90123af29ca688f8eca0a09175468124d6c5420f6d5d7.webp",
+          "sha256": "aa88732c7691e1cae7f90123af29ca688f8eca0a09175468124d6c5420f6d5d7",
+          "alt": "Ils jouent ensemble le jeudi.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-03-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e4-04",
+      "kind": "production",
+      "mode": "oral",
+      "writeLines": 0,
+      "prompt": "Un instrument qu’on joue rarement\nUne personne sort sa guitare de temps en temps.",
+      "task": "Observez les images et racontez la scène dans l’ordre. Choisissez un adverbe adapté au rôle.",
+      "answers": [
+        "Elle ouvre l’étui et joue quelques notes. Puis elle range la guitare. Le calendrier montre seulement deux séances en trois mois. Elle joue rarement de la guitare.",
+        "— Est-ce que vous jouez souvent de la guitare ?\n— Non, je joue rarement."
+      ],
+      "rubric": [
+        {
+          "id": "observation",
+          "label": "L’élève décrit au moins deux étapes dans l’ordre."
+        },
+        {
+          "id": "interaction",
+          "label": "L’élève répond à son partenaire en tenant compte de son rôle."
+        },
+        {
+          "id": "langue",
+          "label": "L’élève indique à quelle fréquence une action se répète."
+        }
+      ],
+      "explanation": "Le récit et le dialogue sont des exemples. Toute formulation adaptée à la situation est recevable.",
+      "source": {
+        "path": "docs/grammaire/implementation/po-illustree/temps.md",
+        "typeId": "gram-ex-e4-curriculum-p",
+        "position": 62,
+        "partition": "A1 — production orale illustrée"
+      },
+      "imageSupports": [
+        {
+          "id": "gram-po-e4-04-01",
+          "src": "/lib/images/grammaire/curriculum/sha256/06de9756e5d67306b63e963561f4aa9fe917e372e7c148d472a6a590a23d96e5.webp",
+          "sha256": "06de9756e5d67306b63e963561f4aa9fe917e372e7c148d472a6a590a23d96e5",
+          "alt": "Elle ouvre l’étui de la guitare.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-04-01.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-04-02",
+          "src": "/lib/images/grammaire/curriculum/sha256/dd72739fcdd3c5151ff81932a5e85d4628a35ff1677b1ae10ce296787ff30380.webp",
+          "sha256": "dd72739fcdd3c5151ff81932a5e85d4628a35ff1677b1ae10ce296787ff30380",
+          "alt": "Elle joue quelques notes.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-04-02.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-04-03",
+          "src": "/lib/images/grammaire/curriculum/sha256/d3c84e2b092a675c222b3db986041e34d30176439b856d80346646ab4ba9d57c.webp",
+          "sha256": "d3c84e2b092a675c222b3db986041e34d30176439b856d80346646ab4ba9d57c",
+          "alt": "Elle remet la guitare dans son étui.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-04-03.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        },
+        {
+          "id": "gram-po-e4-04-04",
+          "src": "/lib/images/grammaire/curriculum/sha256/fef05846abe5364eda8add4723c22c44d07f60d61e08c3d26b7db0080ec36396.webp",
+          "sha256": "fef05846abe5364eda8add4723c22c44d07f60d61e08c3d26b7db0080ec36396",
+          "alt": "Elle montre deux dates de pratique dans un calendrier de trois mois.",
+          "width": 1200,
+          "height": 900,
+          "source": {
+            "path": "/lib/images/grammaire/po/a1/gram-po-e4-04-04.webp",
+            "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-e4-medias.json",
+            "rights": "project-generated",
+            "note": "Illustration créée pour ce sujet de production orale."
+          }
+        }
+      ]
     }
   ]
 }

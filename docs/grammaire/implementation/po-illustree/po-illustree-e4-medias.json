@@ -84,6 +84,90 @@
           "sha256": "933dd1a33294240f0f33558c8707aea031b4d75485e750df18df64160bf0998a"
         }
       ]
+    },
+    {
+      "id": "gram-po-e4-03",
+      "niveau": "A1",
+      "titre": "Deux habitudes au club",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-03-01.webp",
+          "alt": "Ils comparent les cartes du club.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "59665e63f1afeeebf353eeb51f738bc31ab025073b33cb12fc8b60a67310577b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-03-02.webp",
+          "alt": "Nora montre ses deux jours de séance.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "31faf9873f7352ab07557adf7ae8093c8f096f81152a662002054f1cb99c547f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-03-03.webp",
+          "alt": "Sam montre son seul jour de séance.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "798afb886e314e84bbb15119a69086e491ee797de68a0d63a61631468e267e81"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-03-04.webp",
+          "alt": "Ils jouent ensemble le jeudi.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "aa88732c7691e1cae7f90123af29ca688f8eca0a09175468124d6c5420f6d5d7"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-e4-04",
+      "niveau": "A1",
+      "titre": "Un instrument qu’on joue rarement",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-04-01.webp",
+          "alt": "Elle ouvre l’étui de la guitare.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "06de9756e5d67306b63e963561f4aa9fe917e372e7c148d472a6a590a23d96e5"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-04-02.webp",
+          "alt": "Elle joue quelques notes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dd72739fcdd3c5151ff81932a5e85d4628a35ff1677b1ae10ce296787ff30380"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-04-03.webp",
+          "alt": "Elle remet la guitare dans son étui.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d3c84e2b092a675c222b3db986041e34d30176439b856d80346646ab4ba9d57c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-e4-04-04.webp",
+          "alt": "Elle montre deux dates de pratique dans un calendrier de trois mois.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fef05846abe5364eda8add4723c22c44d07f60d61e08c3d26b7db0080ec36396"
+        }
+      ]
     }
   ]
 }
