@@ -171,9 +171,17 @@ test('an edit to the first exercise is independent of extra exercises from saved
   assert.equal(revised[0].blocks[1], original[0].blocks[1])
   assert.equal(revised[0].blocks[0].items[0].answer, '121 cm²')
   assert.equal(cache.pages[0].activities[0].draw, originalDraw)
-  const spaced = worksheets([setPageBlock(savedEdit, 0, { questionGapPx: 24 })], cache)
+  const spaced = worksheets([setPageBlock(savedEdit, 0, {
+    questionGapPx: 24, questionPaddingPx: 16, answerLineWidthPx: 95, answerLineAutoWidth: true,
+  })], cache)
   assert.equal(cache.pages[0].activities[0].draw, originalDraw)
   assert.equal(spaced[0].blocks[0].questionGapPx, 24)
+  assert.equal(spaced[0].blocks[0].questionPaddingPx, 16)
+  assert.equal(spaced[0].blocks[0].answerLineWidthPx, 95)
+  assert.equal(spaced[0].blocks[0].answerLineAutoWidth, true)
+  const otherActivity = spaced.flatMap(sheet => sheet.blocks).find(block => block.exerciseType === 'aires-rectangle')
+  assert(otherActivity)
+  assert.equal(otherActivity.questionPaddingPx, undefined)
 })
 
 test('changing pagination or an A5 half invalidates only the pages it affects', () => {

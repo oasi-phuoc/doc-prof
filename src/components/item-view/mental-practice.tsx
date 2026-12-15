@@ -23,7 +23,7 @@ export function MentalTable({ items, offset, show, evaluation, organisedCalculat
   const first = items[0]?.mentalPractice
   if (first?.kind === 'closest') {
     return <div className={`mental-closest${organisedCalculation ? ' is-unnumbered' : ''}`}
-      style={organisedCalculation ? { rowGap: `calc(max(3mm, var(--question-gap, 3mm)) + ${ORGANISED_CALCULATION_EXTRA_GAP}px)` } : undefined}>
+      style={organisedCalculation ? { rowGap: `calc(max(3mm, var(--question-gap, 3mm)) + ${ORGANISED_CALCULATION_EXTRA_GAP}px + var(--worksheet-question-padding, 0px))` } : undefined}>
       {[...closestResultGroups(items)].map(([group, entries]) => {
       const choices = entries.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'closest' ? [mentalPractice] : [])
       const distractors = choices[0]?.distractors ?? [choices[0]!.distractor]

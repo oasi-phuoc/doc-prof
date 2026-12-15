@@ -528,6 +528,9 @@ export function usePageConfig({
             // Changement de type → lever le contenu figé (sinon refresh / type restent bloqués après le mode libre).
             ...(patch.exerciseType != null ? {
               ...clearLibreContentFreeze(), libreId: undefined, questionGapPx: undefined, columnGapPx: undefined, inlineBlankPx: undefined,
+              ...(patch.exerciseType !== activeBlock.exerciseType && {
+                questionPaddingPx: undefined, answerLineWidthPx: undefined, answerLineAutoWidth: undefined,
+              }),
               coordSymmetryAxis: undefined,
               ...spacingForType(patch.exerciseType, patch.domain),
             } : {}),

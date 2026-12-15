@@ -780,13 +780,15 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <>
                   <SelectBox label="Série de plans" value={mapSeries?.id ?? 'legacy'} onChange={(family) => {
                     const first = selectableRealMapPlans.find(plan => plan.family === family)
-                    if (first) updatePage({ realMapId: first.id, realMapQuestionSelection: undefined, libreItems: undefined, libreInstruction: undefined })
+                    if (first) updatePage({ realMapId: first.id, realMapQuestionSelection: undefined, realMapTwin: undefined,
+                      libreItems: undefined, libreInstruction: undefined })
                   }}>
                     {!mapSeries && <option value="legacy">Plan enregistré</option>}
                     {realMapFamilies.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                   </SelectBox>
                   <SelectBox label="Lieu du plan" value={mapPlan.id}
-                    onChange={(value) => updatePage({ realMapId: realMapPlan(value).id, realMapQuestionSelection: undefined, libreItems: undefined, libreInstruction: undefined })}>
+                    onChange={(value) => updatePage({ realMapId: realMapPlan(value).id, realMapQuestionSelection: undefined, realMapTwin: undefined,
+                      libreItems: undefined, libreInstruction: undefined })}>
                     {!selectableRealMapPlans.some(plan => plan.id === mapPlan.id) && <option value={mapPlan.id}>{mapPlan.label}</option>}
                     {selectableRealMapPlans.filter(plan => plan.family === mapPlan.family).map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                   </SelectBox>

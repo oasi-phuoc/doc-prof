@@ -38,6 +38,32 @@ try {
     const printed = page.locator('.print-only-sheets .worksheet-sheet').last().locator('svg.coord-grid').first()
     const preview = page.locator('.a4-frame svg.coord-grid').first()
     await page.locator('.a4-frame .worksheet-diagram-png.coord-grid').first().waitFor()
+    if (exerciseType === 'reperage-cadrans-lire') {
+      const graduations = await printed.locator('[data-axis-value]').evaluateAll(nodes => nodes.map(label => {
+        const axis = label.dataset.axisValue
+        const tick = label.closest('svg').querySelector(`[data-axis-tick="${axis}"][data-coordinate="${label.dataset.coordinate}"]`)
+        const horizontal = axis === 'x'
+        const coordinate = horizontal ? 'y' : 'x'
+        const labelPosition = Number(label.getAttribute(coordinate))
+        return { axis, value: Number(label.dataset.coordinate), separated: tick && (
+          labelPosition < Number(tick.getAttribute(`${coordinate}1`)) ||
+          labelPosition > Number(tick.getAttribute(`${coordinate}2`))
+        ) }
+      }))
+      for (const axis of ['x', 'y']) assert(graduations.some(entry => entry.axis === axis && entry.value < 0))
+      assert(graduations.every(entry => entry.separated))
+      assert((await printed.locator('.grid-point').evaluateAll(points => points.map(point => Number(point.getAttribute('r')))))
+        .every(radius => radius === 1.1))
+    }
+    if (exerciseType === 'reperage-cadrans-placer') {
+      const cards = page.locator('.a4-frame .coord-question')
+      const styles = await cards.evaluateAll(nodes => nodes.map(node => {
+        const style = getComputedStyle(node)
+        return { color: style.backgroundColor, radius: parseFloat(style.borderRadius) }
+      }))
+      assert.equal(new Set(styles.map(({ color }) => color)).size, 2)
+      assert(styles.every(({ radius }) => radius > 0))
+    }
     const marks = (grid) => shapes
       ? grid.locator('[data-coord-shape]').evaluateAll((nodes) => nodes.map((node) =>
         [node.getAttribute('data-coord-shape'), node.parentElement.getAttribute('data-coord-cell')]))
@@ -108,6 +134,10 @@ try {
     return page
   }
 
+  const board = await openActivity('reperage-lire', { count: 8 })
+  assert.equal(await board.locator('.a4-frame .coord-questions.is-shapes').first().evaluate(node => getComputedStyle(node).rowGap), '19px')
+  await board.close()
+
   for (const type of ['reperage-premier-quadrant', 'reperage-identifier-cadran']) {
     const page = await openActivity(type)
     const qcm = page.locator('.a4-frame .coord-point-qcm').first()
@@ -117,6 +147,9 @@ try {
       const grid = await qcm.locator('.coord-axes-wrap').boundingBox()
       assert(qs.y >= grid.y + grid.height)
       assert(Math.abs(qs.x + qs.width / 2 - (grid.x + grid.width / 2)) < 2)
+      assert.equal(await qcm.evaluate(node => getComputedStyle(node).rowGap), '50px')
+      assert.equal(await qcm.locator('.coord-point-questions').evaluate(node => getComputedStyle(node).rowGap), '25px')
+      assert(Math.abs(await qcm.locator('.coord-point-questions').evaluate(node => parseFloat(getComputedStyle(node).columnGap)) - 4 * 96 / 25.4) < .01)
       const bounds = await qcm.locator('.coord-point-questions > li').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()))
       assert.equal(bounds.length, 4)
       assert(bounds[1].x > bounds[0].x && bounds[2].y > bounds[0].y)
@@ -212,7 +245,12 @@ try {
   assert(bounds[0].height > bounds[0].width && bounds[1].height > bounds[1].width)
   assert(bounds[1].height / bounds[2].height > .85 && bounds[1].height <= bounds[2].height + 1)
   assert.equal(await maps.locator('.print-only-sheets [data-real-map-part="questions"] img.math-sion-background').count(), 0)
-  assert(await maps.locator('.print-only-sheets [data-real-map-part="questions"] .real-map-question-list > li').count() >= 4)
+  const mapQuestions = maps.locator('.print-only-sheets [data-real-map-part="questions"] .real-map-question-list > li > p')
+  const previousQuestions = await mapQuestions.allTextContents()
+  assert(previousQuestions.length >= 4)
+  await picture.getByRole('button', { name: 'Régénérer cet exercice', exact: true }).click()
+  await picture.locator('img.math-sion-background:not([src*="capitale-fr-paris"])').waitFor()
+  assert.notDeepEqual(await mapQuestions.allTextContents(), previousQuestions)
   await maps.close()
   await context.close()
   console.log('Repérages et plans de Géométrie et TPM vérifiés en A4, y compris tailles, alignement et saut de page.')

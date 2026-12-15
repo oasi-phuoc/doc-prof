@@ -62,7 +62,7 @@
 .town-map-key{margin:0 0 .45em;font-size:.9em;line-height:1.35}
 .town-map-key{display:flex;gap:.5em;align-items:baseline}
 .town-map-key>span{display:inline-block;width:1em;height:1em;flex:0 0 auto;border:1px solid #35454a}
-.town-map-questions{display:grid;gap:var(--question-gap,.45em);margin:0;padding-inline-start:1.5em}
+.town-map-questions{display:grid;gap:calc(var(--question-gap, .45em) + var(--worksheet-question-padding, 0px));margin:0;padding-inline-start:1.5em}
 .town-map-questions>li{padding-inline-start:.1em;min-width:0}
 .town-map-questions>li+li{padding-block-start:15px}
 .town-map-questions>li>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(13mm,18%);align-items:end;gap:.5em}
@@ -74,7 +74,7 @@
 .town-map-directions>li{display:grid;place-items:center;width:1.55em;aspect-ratio:1;border:1px solid var(--ink);border-radius:50%;font-weight:400}
 .town-map-directions [data-correct]{background:var(--purple);border-color:var(--purple);color:#fff}
 .a5-half .town-map-figure{width:min(100%,112mm)}
-.a5-half .town-map-questions{gap:var(--question-gap,.3em)}
+.a5-half .town-map-questions{gap:calc(var(--question-gap, .3em) + var(--worksheet-question-padding, 0px))}
 .town-map-legend .is-eau{--town-line:#b8b8b8}
 .town-map-legend .is-chemins{--town-line:#343434}
 .town-map-legend .is-foret{--town-line:#999;background:#ebebeb;height:.55em}

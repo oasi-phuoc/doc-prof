@@ -88,7 +88,7 @@ async function checkDesktopEditor(page) {
     assert(await group.locator('small').isVisible())
   }
   const layout = await openOptions(page, 'Mise en page de la fiche')
-  await layout.getByText('Espacement de l’activité', { exact: true }).waitFor()
+  await panel.getByText('Options spéciales', { exact: true }).waitFor()
   const side = await layout.boundingBox()
   const center = await panel.boundingBox()
   assert(side.x >= center.x + center.width - 1)

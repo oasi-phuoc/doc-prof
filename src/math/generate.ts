@@ -1458,6 +1458,9 @@ export function buildPage(
           comparisonFormat && !comparisonUsesLine && !result.instruction.includes('Entourez') ? 'Entourez le bon symbole.' : result.instruction),
       plainInstructionColors: block.plainInstructionColors,
       answerLineHeightPx: block.answerLineHeightPx,
+      answerLineWidthPx: block.answerLineWidthPx,
+      answerLineAutoWidth: block.answerLineAutoWidth,
+      questionPaddingPx: block.questionPaddingPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
       sourceQuestionCount: items.length,

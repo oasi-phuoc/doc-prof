@@ -950,7 +950,7 @@
   margin-bottom: 2mm;
 }
 .a5-half .exercise-grid:has(:is(.layout-comparison-activity, .layout-counting-activity, .layout-picture-math, .layout-measurement-picture)) {
-  row-gap: 1.3mm;
+  --exercise-default-row-gap: 1.3mm;
 }
 .a5-half .exercise-item:is(.layout-comparison-activity, .layout-counting-activity, .layout-picture-math, .layout-measurement-picture) {
   padding-block: 1mm;

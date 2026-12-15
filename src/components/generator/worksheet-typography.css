@@ -526,7 +526,7 @@
 }
 
 .logistique-document-questions > li + li {
-  margin-top: var(--question-gap, 4px);
+  margin-top: calc(var(--question-gap, 4px) + var(--worksheet-question-padding, 0px));
 }
 
 .logistique-document-questions .answer-line-field {

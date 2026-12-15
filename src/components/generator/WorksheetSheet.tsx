@@ -47,7 +47,8 @@ import { CLASSIFY_ANGLES } from '@/math/geometry-practice'
 import { FIGURE_PROPERTIES } from '@/math/figures-school'
 import { RIGHT_ANGLE_WORKSHOP } from '@/math/geometry-workshop'
 import { ClassifyAnglesTable, FigurePropertiesTable } from '@/components/item-view/classify-angles'
-import { minimumColumnGap } from '@/math/activity-spacing'
+import { CASE_BOARD_EXTRA_ROW_GAP, minimumColumnGap } from '@/math/activity-spacing'
+import { isReperageFormes } from '@/math/coord-reperage'
 import { COMMON_NUMBER_EQUATION } from '@/math/common-number-lists'
 import { boundsSteps, INSERT_NUMBER } from '@/math/number-intervals'
 import { ItemView, tokenizeAlgebra } from '@/components/ItemView'
@@ -181,7 +182,11 @@ export function fallbackBlocks(page: WorksheetPage): WorksheetBlock[] {
       formulaireLetterGrid: page.formulaireLetterGrid,
       inlineBlankPx: page.inlineBlankPx,
       questionGapPx: page.questionGapPx,
+      questionPaddingPx: page.questionPaddingPx,
       columnGapPx: page.columnGapPx,
+      answerLineHeightPx: page.answerLineHeightPx,
+      answerLineWidthPx: page.answerLineWidthPx,
+      answerLineAutoWidth: page.answerLineAutoWidth,
       oralAnswerModes: page.oralAnswerModes,
     },
   ]
@@ -517,10 +522,20 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const peBlank = tcfPeSlotDefaults(block.exerciseType)?.inlineBlankPx
   const inlineBlankClass = blankPx == null ? '' : ' has-inline-blank-width'
   const answerLineClass = block.answerLineHeightPx == null ? '' : ' has-answer-line-height'
+  const answerLineSizing = block.answerLineAutoWidth ? 'auto' : block.answerLineWidthPx != null ? 'fixed' : undefined
+  const caseBoardExtra = isReperageFormes(block.exerciseType) ? CASE_BOARD_EXTRA_ROW_GAP : 0
+  const spacingAttributes = {
+    'data-answer-line-sizing': answerLineSizing,
+    'data-question-padding': block.questionPaddingPx || undefined,
+  }
   const activityStyle = {
     '--inline-blank-px': blankPx == null ? undefined : `${blankPx}px`,
     '--tcf-blank-inline-px': peBlank == null ? undefined : `${peBlank}px`,
     '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
+    '--worksheet-question-padding': block.questionPaddingPx ? `${block.questionPaddingPx}px` : undefined,
+    '--case-board-row-extra': caseBoardExtra ? `${caseBoardExtra}px` : undefined,
+    '--worksheet-answer-line-width': answerLineSizing === 'auto' ? '100%' : block.answerLineWidthPx == null
+      ? undefined : `${block.answerLineWidthPx}px`,
     '--activity-answer-line-height': block.answerLineHeightPx == null ? undefined : `${block.answerLineHeightPx}px`,
   } as CSSProperties
   const refreshLabel = asHalf === 'left' ? 'Régénérer la mini-fiche de gauche'
@@ -537,7 +552,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
   const map = block.items[0]?.sionMap
   if (block.realMapPart && map) {
     return (
-      <section key={`plan-${blockIndex}-${block.realMapPart}`} className={`exercise-block real-map-sheet${inlineBlankClass}`}
+      <section key={`plan-${blockIndex}-${block.realMapPart}`} className={`exercise-block real-map-sheet${inlineBlankClass}${answerLineClass}`}
+        {...spacingAttributes}
         data-exercise-type={block.exerciseType}
         data-real-map-part={block.realMapPart}
         data-source-block-index={blockIndex} style={activityStyle}>
@@ -560,7 +576,8 @@ const WorksheetExercise = memo(function WorksheetExercise({
   if (block.items.length && block.items.every((item) => item.logistiqueGlossaryEntry)) {
     return (
       <WorksheetSettingsScope target={activitySettingsTarget} key={`glossaire-${blockIndex}`}>
-        <section className="exercise-block" data-exercise-type={block.exerciseType}>
+        <section className={`exercise-block${answerLineClass}`} {...spacingAttributes} data-exercise-type={block.exerciseType}
+          data-source-block-index={blockIndex} style={activityStyle}>
           <LogistiqueGlossaryTable block={block}
             onBreakAfter={interactiveTcfPageBreaks && onToggleTcfPageBreak
               ? (index) => onToggleTcfPageBreak(index + 1, blockIndex, undefined) : undefined} />
@@ -573,7 +590,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
       headerTitle === block.title
     return (
       <WorksheetSettingsScope target={activitySettingsTarget} key={`glossaire-${blockIndex}`}>
-        <section className="exercise-block" data-exercise-type={block.exerciseType}
+        <section className={`exercise-block${answerLineClass}`} {...spacingAttributes} data-exercise-type={block.exerciseType}
           data-source-block-index={blockIndex} style={activityStyle}>
           <MathGlossaryTable block={block} caption={titleInHeader ? undefined : block.title} />
         </section>
@@ -701,6 +718,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
     <WorksheetSettingsScope target={activitySettingsTarget} key={`${block.exerciseType}-${block.exerciseIndex}`}>
     <section
       className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}${answerLineClass}`}
+      {...spacingAttributes}
       data-exercise-type={block.exerciseType}
       data-chart-page={chartPage || undefined}
       data-fill-picture-page={chartPage || angleCards || block.exerciseType === READ_TEMPERATURE || block.exerciseType === TEMPERATURE_VARIATION || fillsPictureActivityPage(block.exerciseType) || undefined}
@@ -858,9 +876,9 @@ const WorksheetExercise = memo(function WorksheetExercise({
         }`}
         style={
           {
-            rowGap: priorityGrid ? 50 : isIntegerTrackPractice(block.exerciseType)
-              ? `calc(${block.questionGapPx == null ? 'var(--ex-grid-row-gap)' : `${block.questionGapPx}px`} + ${TRACK_QUESTION_EXTRA_GAP}px)`
-              : block.questionGapPx ?? (powerSamples ? 22 : undefined),
+            '--exercise-row-gap': priorityGrid ? '50px' : isIntegerTrackPractice(block.exerciseType)
+              ? `calc(var(--question-gap, var(--ex-grid-row-gap)) + ${TRACK_QUESTION_EXTRA_GAP}px)`
+              : block.questionGapPx != null ? `${block.questionGapPx}px` : powerSamples ? '22px' : undefined,
             columnGap: priorityGrid ? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
             '--sheet-columns': blockColumns,
             '--common-number-arguments-width': commonArgumentsWidth ? `${commonArgumentsWidth}ch` : undefined,
@@ -991,6 +1009,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
               groupedProblem={groupedProblem}
               problemChoiceFormat={block.problemChoiceFormat}
               geometryWorkshopPart={block.geometryWorkshopPart}
+              coordQuestionPadding={caseBoardExtra + (block.questionPaddingPx ?? 0)}
               frisePalette={block.frisePalette}
               stackGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType) || block.exerciseType.includes('peri-aire')}
               readableGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType)}

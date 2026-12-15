@@ -399,10 +399,10 @@ function AxesScene({
   const showOrigin = Boolean(scene.showOrigin)
   const step = scene.step ?? 1
   const basePads = mmPads('axes')
-  const padL = scene.gridSizeMm ? 9 : basePads.padL
+  const padL = scene.gridSizeMm || originCol === 0 ? 9 : basePads.padL
   const padR = basePads.padR + (axisArrows ? 3 : 0)
   const padT = basePads.padT + (axisArrows ? 3 : 0)
-  const padB = basePads.padB
+  const padB = originRow === 0 ? 7 : basePads.padB
   const gridW = cols * cellMm
   const gridH = rows * cellMm
   const svgW = padL + gridW + padR
@@ -420,12 +420,15 @@ function AxesScene({
   const labelStepX = scene.labelStep ?? (rangeX >= 20 ? 4 : rangeX >= 12 ? 2 : 1)
   const labelStepY = scene.labelStep ?? (rangeY >= 20 ? 4 : rangeY >= 12 ? 2 : 1)
   const dashScale = cellMm / 5
-  const tickX = Array.from({ length: cols + 1 }, (_, col) => mathAtCol(col)).filter(
-    (v) => Number.isInteger(v) && v !== 0 && v % labelStepX === 0 && Number.isInteger(v / step),
-  )
-  const tickY = Array.from({ length: rows + 1 }, (_, row) => mathAtRow(row)).filter(
-    (v) => Number.isInteger(v) && v !== 0 && v % labelStepY === 0 && Number.isInteger(v / step),
-  )
+  const isGraduation = (value: number, labelStep: number) =>
+    value !== 0 && (scene.originZeroInNegCell && value === -1 ||
+      Number.isInteger(value / labelStep) && Number.isInteger(value / step))
+  const tickX = Array.from({ length: visibleCols + 1 }, (_, col) => mathAtCol(col)).filter(value => isGraduation(value, labelStepX))
+  const tickY = Array.from({ length: visibleRows + 1 }, (_, row) => mathAtRow(row)).filter(value => isGraduation(value, labelStepY))
+  const tickHalf = Math.min(1.25, Math.max(0.65, decorationCellMm * 0.22))
+  const labelOffset = tickHalf + 0.85
+  const xLabelsAbove = originRow === rows
+  const yLabelsRight = originCol === cols
   const visibleTopY = rowY(visibleRows)
   const visibleRightX = colX(visibleCols)
   const originSvg = to(0, 0)
@@ -524,97 +527,16 @@ function AxesScene({
           />
         )
       })}
-      {/* Graduations : un trait par pas d’unité d’axe (unitSquares × labelStep cases). */}
-      {!hideAxes
-        ? (() => {
-            const tickEvery = Math.max(1, Math.round(unit * labelStepX))
-            return [
-              ...Array.from({ length: Math.floor(visibleCols / tickEvery) }, (_, i) => {
-                const col = originCol + (i + 1) * tickEvery
-                // Inclure la dernière unité (ex. +24) ; exclure tout au-delà du bord.
-                if (col <= 0 || col > cols || col === originCol) return null
-                if (col > visibleCols) return null
-                const cx = colX(col)
-                const oy = originSvg.cy
-                const tick = Math.max(1.1, decorationCellMm * 0.28)
-                return (
-                  <line
-                    key={`tick-x-${col}`}
-                    x1={cx}
-                    y1={oy - tick}
-                    x2={cx}
-                    y2={oy + tick}
-                    className="axis-tick"
-                  />
-                )
-              }),
-              // Marge −1 : un seul trait au bout des 2 cases négatives (indépendant de unitSquares).
-              ...(scene.originZeroInNegCell && originCol > 0
-                ? [
-                    (() => {
-                      const cx = colX(0)
-                      const oy = originSvg.cy
-                      const tick = Math.max(1.1, decorationCellMm * 0.28)
-                      return (
-                        <line
-                          key="tick-x-neg-1"
-                          x1={cx}
-                          y1={oy - tick}
-                          x2={cx}
-                          y2={oy + tick}
-                          className="axis-tick"
-                        />
-                      )
-                    })(),
-                  ]
-                : []),
-            ]
-          })()
-        : null}
-      {!hideAxes
-        ? (() => {
-            const tickEvery = Math.max(1, Math.round(unit * labelStepY))
-            return [
-              ...Array.from({ length: Math.floor(visibleRows / tickEvery) }, (_, i) => {
-                const row = originRow + (i + 1) * tickEvery
-                if (row <= 0 || row > rows || row === originRow) return null
-                if (row > visibleRows) return null
-                const cy = rowY(row)
-                const ox = originSvg.cx
-                const tick = Math.max(1.1, decorationCellMm * 0.28)
-                return (
-                  <line
-                    key={`tick-y-${row}`}
-                    x1={ox - tick}
-                    y1={cy}
-                    x2={ox + tick}
-                    y2={cy}
-                    className="axis-tick"
-                  />
-                )
-              }),
-              ...(scene.originZeroInNegCell && originRow > 0
-                ? [
-                    (() => {
-                      const cy = rowY(0)
-                      const ox = originSvg.cx
-                      const tick = Math.max(1.1, decorationCellMm * 0.28)
-                      return (
-                        <line
-                          key="tick-y-neg-1"
-                          x1={ox - tick}
-                          y1={cy}
-                          x2={ox + tick}
-                          y2={cy}
-                          className="axis-tick"
-                        />
-                      )
-                    })(),
-                  ]
-                : []),
-            ]
-          })()
-        : null}
+      {!hideAxes && tickX.map((value) => {
+        const { cx, cy } = to(value, 0)
+        return <line key={`tx-${value}`} data-axis-tick="x" data-coordinate={value}
+          x1={cx} y1={cy - tickHalf} x2={cx} y2={cy + tickHalf} className="axis-tick" />
+      })}
+      {!hideAxes && tickY.map((value) => {
+        const { cx, cy } = to(0, value)
+        return <line key={`ty-${value}`} data-axis-tick="y" data-coordinate={value}
+          x1={cx - tickHalf} y1={cy} x2={cx + tickHalf} y2={cy} className="axis-tick" />
+      })}
       {axisArrows ? (
         <g className="axis-arrows" aria-hidden>
           <polygon
@@ -627,27 +549,6 @@ function AxesScene({
           />
         </g>
       ) : null}
-      {showAxisLabels
-        ? tickX.map((v) => {
-            const onX = to(v, 0)
-            return (
-              <text key={`lx-${v}`} x={onX.cx} y={onX.cy + (!scene.gridSizeMm ? 3.2 : originRow === rows ? -2 : 3.6)} className="axis-label" textAnchor="middle" fontSize={3.4}>
-                {formatAxesNum(v)}
-              </text>
-            )
-          })
-        : null}
-      {showAxisLabels
-        ? tickY.map((v) => {
-            const onY = to(0, v)
-            return (
-              <text key={`ly-${v}`} x={onY.cx + (!scene.gridSizeMm ? -1.2 : originCol === cols ? 1.8 : -1.8)} y={onY.cy + (scene.gridSizeMm ? 1.05 : 0.8)}
-                className="axis-label" textAnchor={scene.gridSizeMm && originCol === cols ? 'start' : 'end'} fontSize={3.4}>
-                {formatAxesNum(v)}
-              </text>
-            )
-          })
-        : null}
       {showAxisLabels ? (
         <text x={(scene.gridSizeMm ? axisTipX : padL + gridW) + 0.8} y={to(0, 0).cy - 1.2} className="axis-label" fontSize={3.4}>
           x
@@ -788,7 +689,7 @@ function AxesScene({
           : found.label
         return (
           <g key={`m-${found.label ?? i}-${found.x}-${found.y}`} pointerEvents={editable ? 'none' : undefined}>
-            <circle cx={p.cx} cy={p.cy} r={Math.max(0.85, decorationCellMm * 0.22)} className="grid-point" />
+            <circle cx={p.cx} cy={p.cy} r={1.1} className="grid-point" />
             {caption ? (
               <text
                 x={p.cx + (flipX ? -1.4 : 1.4)}
@@ -802,6 +703,19 @@ function AxesScene({
             ) : null}
           </g>
         )
+      })}
+      {showAxisLabels && tickX.map((value) => {
+        const { cx, cy } = to(value, 0)
+        return <text key={`lx-${value}`} data-axis-value="x" data-coordinate={value} x={cx}
+          y={cy + (xLabelsAbove ? -labelOffset : labelOffset)}
+          className="axis-label axis-value" dominantBaseline={xLabelsAbove ? 'text-after-edge' : 'hanging'}
+          textAnchor="middle">{formatAxesNum(value)}</text>
+      })}
+      {showAxisLabels && tickY.map((value) => {
+        const { cx, cy } = to(0, value)
+        return <text key={`ly-${value}`} data-axis-value="y" data-coordinate={value}
+          x={cx + (yLabelsRight ? labelOffset : -labelOffset)} y={cy} className="axis-label axis-value"
+          dominantBaseline="middle" textAnchor={yLabelsRight ? 'start' : 'end'}>{formatAxesNum(value)}</text>
       })}
     </Diagram>
   )

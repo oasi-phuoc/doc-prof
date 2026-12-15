@@ -447,10 +447,12 @@ export function GeneratorPage({
         if ((live.domain === 'algèbre' || live.domain === 'géométrie') && previous.difficulty !== block.difficulty) {
           return applied
         }
-        const { inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat,
+        const { inlineBlankPx, questionGapPx, columnGapPx, questionPaddingPx,
+          answerLineHeightPx, answerLineWidthPx, answerLineAutoWidth, santePainFormat, santePainComprehensionFormat,
           tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds } = block
         const displayed = { ...previous,
-          inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat,
+          inlineBlankPx, questionGapPx, columnGapPx, questionPaddingPx,
+          answerLineHeightPx, answerLineWidthPx, answerLineAutoWidth, santePainFormat, santePainComprehensionFormat,
           tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds }
         if (sameActivityInput(pageAsConfig(live, block), pageAsConfig(live, displayed))) return applied
         return replacePageBlock(applied, index, displayed)
@@ -536,7 +538,8 @@ export function GeneratorPage({
   const [countLimit, setCountLimit] = useState('')
   const countLimitKey = JSON.stringify([
     pageIndex, safeBlockIndex, activeBlock.exerciseType, activeBlock.count,
-    activeBlock.questionGapPx, activeBlock.columns, sheetFormat, fontSize, hideChrome,
+    activeBlock.questionGapPx, activeBlock.questionPaddingPx, activeBlock.answerLineWidthPx, activeBlock.answerLineAutoWidth,
+    activeBlock.columns, sheetFormat, fontSize, hideChrome,
   ])
 
   const ctx = useMemo(

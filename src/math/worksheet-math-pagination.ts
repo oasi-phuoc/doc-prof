@@ -239,7 +239,7 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
     const fullWidth = block.exerciseType !== 'transformations-tracer-axes' && block.items.some(item => item.layout === 'coord')
     const columns = fullWidth ? 1 : Math.max(1, Math.min(worksheetBlockColumns(block), paper.maxItems ?? Infinity))
     const metrics = block.sourceBlockIndex == null ? undefined : paper.metrics?.blocks[block.sourceBlockIndex]
-    const gap = Math.max(8, block.questionGapPx ?? 0) +
+    const gap = Math.max(8, block.questionGapPx ?? 0) + (block.questionPaddingPx ?? 0) +
       (isIntegerTrackPractice(block.exerciseType) ? TRACK_QUESTION_EXTRA_GAP : 0)
     const answerExtra = Math.max(0, (block.answerLineHeightPx ?? 0) - 28)
     let start = 0

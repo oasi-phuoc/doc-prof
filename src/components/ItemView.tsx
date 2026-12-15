@@ -151,6 +151,7 @@ export const ItemView = memo(function ItemView({
   santeVocabulary = false,
   schoolVocabulary = false,
   mathInstructions = false,
+  coordQuestionPadding,
   expandReadingChart = false,
   mathAnswerColor,
   mathStudyLayout = false,
@@ -219,6 +220,7 @@ export const ItemView = memo(function ItemView({
   compactMathStudy?: boolean
   /** Cases vides à gauche pour aligner verticalement les atomes entre questions. */
   algebraPadLeft?: number
+  coordQuestionPadding?: number
   centerAlgebraNumber?: boolean
   /** Zone de brouillon avec grille 4×4 mm (problèmes). */
   draftGrid?: boolean
@@ -541,7 +543,7 @@ export const ItemView = memo(function ItemView({
         ) : (
           <GeoBlock item={item} mode={mode} draftGrid={draftGrid} stack={stackGeo} showFigure={showGeoFigure} readableGeo={readableGeo} mathInstructions={mathInstructions} />
         ))}
-        {item.layout === 'coord' && <CoordBlock item={item} mode={mode} coordEdit={coordEdit} />}
+        {item.layout === 'coord' && <CoordBlock item={item} mode={mode} coordEdit={coordEdit} questionPadding={coordQuestionPadding} />}
         {item.layout === 'algebra' && item.cscTask?.kind === 'problem' && <CscProblemBlock item={item} mode={mode} draftGrid={draftGrid} marking={cscProblemMarking} />}
         {item.layout === 'algebra' && item.cscTask?.kind !== 'problem' && (
           <AlgebraRow item={item} mode={mode} padLeft={algebraPadLeft} draftGrid={draftGrid}

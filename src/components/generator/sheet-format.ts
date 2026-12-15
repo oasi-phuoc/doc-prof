@@ -87,6 +87,11 @@ export function pageForA5Half(page: PageConfig, half: 'left' | 'right'): PageCon
     next = setPageBlock(next, index, {
       contentSeed: seed,
       contentSeedTwin: undefined,
+      ...(half === 'right' && block.realMapTwin && {
+        realMapId: block.realMapTwin.planId,
+        realMapQuestionSelection: block.realMapTwin.questionSelection,
+      }),
+      realMapTwin: undefined,
       ...(half === 'right' && positionSelection?.rightQuestionIds && {
         positionSceneSelection: { ...positionSelection, questionIds: positionSelection.rightQuestionIds },
       }),

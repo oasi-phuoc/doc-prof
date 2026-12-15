@@ -1,4 +1,5 @@
 import { DraftCorrection } from './draft-correction'
+import type { CSSProperties } from 'react'
 import { CASE_BOARD_COLORS, DEFAULT_COORD_BOARD_LAYOUT } from '@/math/coord-reperage'
 import { renderMathInstruction, renderActivityPrompt } from '@/components/sheet-copy'
 import type { CoordShape, MathItem, PreviewMode } from '@/math/types'
@@ -193,9 +194,11 @@ export function CoordBlock({
   item,
   mode,
   coordEdit,
+  questionPadding = 0,
 }: {
   item: MathItem
   mode: PreviewMode
+  questionPadding?: number
   coordEdit?: {
     selectedKind: CoordShape | null
     placingOrigin?: boolean
@@ -211,7 +214,8 @@ export function CoordBlock({
   const columns = item.coordColumns
   const scene = item.coordScene
   if (scene && questions.some(question => question.choices?.length)) {
-    return <div className="coord-point-qcm" data-rows={Math.ceil(questions.length / 2)}>
+    const rows = Math.ceil(questions.length / 2)
+    return <div className="coord-point-qcm" data-rows={rows} style={{ '--coord-question-interspaces': rows - 1 } as CSSProperties}>
       <CoordGrid scene={scene} />
       <ul className="coord-point-questions">
         {questions.map(({ prompt, answer, choices }) => <li key={prompt}>
@@ -228,10 +232,10 @@ export function CoordBlock({
   const hasColoredShapes = csc || Boolean(caseLayout)
   const cellMm = scene?.cellMm ?? 8
   const questionRows = Math.ceil(questions.length / 2)
-  // Réserver 14 mm aux graduations, 25 px avant les questions et 4 px entre les lignes.
-  const availableMm = 168 - 14 - (25 + 4 * Math.max(0, questionRows - 1)) * 25.4 / 96
+  // Réserver de la place aux graduations et aux lignes de questions.
+  const availableMm = 168 - 14 - (25 + (4 + questionPadding) * Math.max(0, questionRows - 1)) * 25.4 / 96
   const shapeCellMm = caseLayout && scene
-    ? Math.min(2 * cellMm, availableMm / (scene.rows + questionRows * 0.32 * 1.8), (availableMm - 7 * questionRows) / scene.rows)
+    ? Math.max(3, Math.min(2 * cellMm, availableMm / (scene.rows + questionRows * 0.32 * 1.8), (availableMm - 7 * questionRows) / scene.rows))
     : csc ? 2 * cellMm : undefined
   const shapeColors = hasColoredShapes ? Object.fromEntries((scene?.marks ?? []).map((mark, index) =>
     [mark.kind, CASE_BOARD_COLORS[index % (csc ? 6 : CASE_BOARD_COLORS.length)]])) : undefined
@@ -415,6 +419,8 @@ export function CoordBlock({
                 <div
                   className={`coord-question${isDraw ? ' is-draw' : ''}`}
                   key={`${question.prompt}-${index}`}
+                  style={isPlace && scene?.variant === 'axes'
+                    ? { '--coord-card-hue': (index * 137.5 + 215) % 360 } as CSSProperties : undefined}
                 >
                   {numbered || caseLayout ? <span className="coord-question-num">{index + 1}.</span> : null}
                   {showShape ? (

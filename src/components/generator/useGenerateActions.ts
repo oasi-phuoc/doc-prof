@@ -21,6 +21,8 @@ import { PETANQUE } from '@/math/petanque'
 import { countingTypes } from '@/math/counting'
 import { positionSceneRefreshSeed } from '@/math/position-scenes'
 import { reperageExercises } from '@/math/reperage-practice'
+import { REAL_MAP_TYPE } from '@/math/guided-practice'
+import { pickOtherRealMap } from '@/math/real-map-catalog'
 import { pageAsConfig, pageBlocks, replacePageBlock, setPageBlock } from '@/math/page-model'
 import { BLOCK_SEED_STEP, PAGE_SEED_STEP, createRng, pick, randomSeed } from '@/math/rng'
 import { tpfPlacementExercises } from '@/tcf/tpf-content'
@@ -381,6 +383,27 @@ export function useGenerateActions({
     const profile = liveEditorProfile(page.domain, block.exerciseType, half ? 'a5-double-landscape' : 'a4-portrait', block.grammarPresentation)
     if (hasLockedItems(block) && profile !== 'grammaire-graduee' && !hasFlatRegeneration(profile)) return page
     if (wholeSheet && block.a5RightLibre?.items.some(({ libreLocked }) => libreLocked)) return page
+    if (!target && block.exerciseType === REAL_MAP_TYPE) {
+      const redrawMap = (entry: PageConfig, side?: 'left' | 'right') => {
+        const active = pageBlocks(entry)[targetBlock]!
+        const fallback = side === 'right' && active.realMapTwin ? active.realMapTwin.planId : active.realMapId
+        const previous = renderedActivity(page, index, targetBlock, side)?.items[0]?.sionMap?.planId ?? fallback
+        const localSeed = side === 'right' ? drawSeed + 7919 : drawSeed
+        const planId = pickOtherRealMap(previous, createRng(localSeed)).id
+        if (side === 'right') return setPageBlock(entry, targetBlock, {
+          ...patchBlockSeedForHalf(active, side, localSeed), realMapTwin: { planId }, a5RightLibre: undefined,
+        })
+        return setPageBlock(entry, targetBlock, {
+          ...(side ? patchBlockSeedForHalf(active, side, localSeed) : { contentSeed: localSeed, contentSeedTwin: undefined }),
+          realMapId: planId, realMapQuestionSelection: undefined,
+          realMapTwin: side === 'left' ? active.realMapTwin ?? {
+            planId: active.realMapId, questionSelection: active.realMapQuestionSelection,
+          } : undefined,
+          libreItems: undefined, libreInstruction: undefined,
+        })
+      }
+      return wholeSheet && a5Worksheets ? redrawMap(redrawMap(page, 'left'), 'right') : redrawMap(page, half)
+    }
     if (!target && block.exerciseType === reperageExercises.positions) {
       const baseSeed = seed + index * PAGE_SEED_STEP + targetBlock * BLOCK_SEED_STEP
       const redrawPositionScene = (entry: PageConfig, side?: 'left' | 'right') => {
